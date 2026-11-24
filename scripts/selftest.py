@@ -5179,9 +5179,17 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     a malformed link is skipped and any other error is "unclear"; and the
     workflow's own shell, run: a count it cannot read asks nothing, and the
     URL it passes on has no query and no fragment.
+
+    The second blind review of 2026-11-24 added: the model is asked this
+    board's question (US state and local government or schools), and a
+    "yes" quote naming only a federal buyer or one outside the US is
+    unclear; the close brake knows every buyer the "yes" check knows (one
+    sample per strict term) and the SLED words it lacked; and a page longer
+    than MAX_TEXT is a partial read, which never closes.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import add_company
+    import agents
     import fetch_profiles as fp
     import llm
     import sled_review as sr
@@ -5545,6 +5553,188 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     if len({add_company.ALREADY_TRACKED, add_company.NOT_SLED, add_company.NEEDS_PERSON,
             0, 1}) != 5:
         errors += fail("add_company's exit codes are not five distinct answers")
+
+    # THE SECOND BLIND REVIEW OF 2026-11-24, one case each.
+    #
+    # R1. THE QUESTION IS THIS BOARD'S, AND THE "YES" QUOTE MUST SHOW IT: a
+    # federal-only vendor and a UK councils vendor came back "belongs", and
+    # the pull request said they sell to state and local government or
+    # schools. The model is asked about US state and local government and
+    # schools, under BUYER_RULES with only the question and the meaning of
+    # "yes" changed (the door's other rules, word for word)...
+    run(gov, yes)
+    sent = calls[0] if calls else {}
+    rules = json.loads(sent.get("user") or "{}").get("rules") or {}
+    if sr.SLED_QUESTION not in sent.get("system", "") \
+            or "is a government one of them" in sent.get("system", "") \
+            or rules.get("question") != sr.SLED_RULES["question"]:
+        errors += fail("the review does not ask the SLED question (US state and local "
+                       "government or schools); it asks whether any government buys")
+    changed = {k for k in set(agents.BUYER_RULES) | set(sr.SLED_RULES)
+               if agents.BUYER_RULES.get(k) != sr.SLED_RULES.get(k)}
+    said_yes = str(sr.SLED_RULES.get("sells_to_gov", "")) + " " + \
+        str(sr.SLED_RULES.get("buyer_evidence", ""))
+    if changed != {"question", "sells_to_gov", "buyer_evidence"} \
+            or any(w not in said_yes for w in ("federal", "outside the US", "20",
+                                                "unbroken", "'yes'", "'no'", "'unclear'")):
+        errors += fail(f"SLED_RULES is not BUYER_RULES with the question and the meaning of "
+                       f"'yes' replaced (changed: {sorted(changed)}), or no longer says that "
+                       f"federal and outside the US are not a yes, or no longer states the "
+                       f"door's 20-character unbroken quote")
+    if "Return ONE JSON object:" not in sr.sled_task():
+        errors += fail("the SLED task lost BUYER_TASK's answer shape, which the door reads")
+    # ...and a "yes" whose quote names only a federal buyer, or only one
+    # outside the US, is a person's to read, never a pull request
+    fed_text = ("FedSys\nCase management software trusted by federal agencies across the "
+                "Department of Defense.\nWe build case management for the federal government.\n"
+                "Trusted by federal law enforcement agencies and the intelligence community.\n"
+                "Used by the Department of Justice and the Department of Labor.\n"
+                "The planning platform for UK local government and 140 councils.\n"
+                "Trusted by 200 municipalities across Canada and their staff.\n"
+                "Trusted by federal, state and local agencies nationwide.\n"
+                "Trusted by local governments in the US and Canada alike.\n"
+                "Built for the Texas Department of Transportation and its districts.\n"
+                "Serving school districts across New England since 1998.")
+    fed = site("https://fedsys.test/", fed_text)
+    for q, want in (
+            ("Case management software trusted by federal agencies across the Department "
+             "of Defense", sr.UNCLEAR),
+            ("We build case management for the federal government", sr.UNCLEAR),
+            ("Trusted by federal law enforcement agencies", sr.UNCLEAR),
+            ("Used by the Department of Justice and the Department of Labor", sr.UNCLEAR),
+            ("The planning platform for UK local government", sr.UNCLEAR),
+            ("Trusted by 200 municipalities across Canada", sr.UNCLEAR),
+            # and the check does not overreach: a quote that names a state or
+            # local buyer beside a federal or foreign one still belongs
+            ("Trusted by federal, state and local agencies nationwide", sr.BELONGS),
+            ("Trusted by local governments in the US and Canada", sr.BELONGS),
+            ("Built for the Texas Department of Transportation", sr.BELONGS),
+            ("Serving school districts across New England", sr.BELONGS)):
+        r = run(fed, dict(yes, buyer_url="https://fedsys.test/", buyer_quote=q))
+        if r["verdict"] != want:
+            errors += fail(f"a 'yes' quoting {q!r} read as {r['verdict']}, not {want}"
+                           + (f" ({r['reason']})" if r["reason"] else ""))
+    # the pull request claims what the quote shows, and no more
+    said = sr.report(run(gov, yes))
+    if not said.startswith("REVIEW: belongs. The company's own site names a state or "
+                           "local government or school buyer") \
+            or "sells to state and local government or schools" in said:
+        errors += fail(f"the belongs report claims more than its quote shows: {said[:120]!r}")
+    rc, said, rows = drive(["https://fedsys.test/", "--review"], fed,
+                           dict(yes, buyer_url="https://fedsys.test/",
+                                buyer_quote="Case management software trusted by federal "
+                                            "agencies across the Department of Defense"),
+                           base)
+    if rc != add_company.NEEDS_PERSON or "PROPOSED" in said or len(rows) != 1:
+        errors += fail(f"a federal-only vendor returned {rc}, not NEEDS_PERSON, or was "
+                       f"proposed: {said[-300:]!r}")
+
+    # R2. THE BRAKE KNOWS EVERY BUYER THE "YES" CHECK KNOWS, and the SLED
+    # words it lacked: 14 of the strict list's own phrases (health
+    # departments, state legislatures, PSAPs...) did not stop a close, and
+    # an honest "no" on a page whose short 'Who we serve' lines named them -
+    # lines dechrome keeps from the model - closed the issue. One sample per
+    # strict term, so a term added without one fails here by name.
+    strict_samples = (
+        "state and local agencies", "state, local and tribal", "state or local buyers",
+        "localities nationwide", "state agencies", "state departments of revenue",
+        "Texas Department of Transportation", "Commonwealth of Virginia",
+        "local governments", "SLED customers", "municipalities", "cities and counties",
+        "City of Austin", "counties", "county of Marin", "county clerks", "town clerks",
+        "townships", "tribal nations", "county agencies", "housing authorities",
+        "special districts", "schools", "public schools", "school districts", "K-12",
+        "higher education", "universities", "colleges", "education agencies",
+        "sheriffs", "fire departments", "building departments",
+        "departments of public works", "departments of transportation", "transit agencies",
+        "public works", "911 centers", "PSAPs", "public safety answering points",
+        "emergency communications centers", "county courts", "election officials",
+        "boards of elections", "legislatures", "water utilities", "utility districts",
+        "parks and recreation", "jails", "police", "law enforcement", "first responders",
+        "public safety", "corrections agencies", "district courts", "court administrators",
+        "clerks of court", "the judiciary", "judicial branch", "health departments",
+        "state legislatures", "e911 centers", "9-1-1 centers", "water departments",
+        "election offices", "corrections departments", "county jails", "state departments",
+        "motor vehicles departments")
+    for term in sr._BUYER_TERMS:
+        if not any(re.search(r"\b(" + term + r")\b", sr._fold(s)) for s in strict_samples):
+            errors += fail(f"the strict buyer term {term!r} has no sample here, so nothing "
+                           f"shows the close brake knows it: add one")
+    for s in strict_samples:
+        if not sr.names_public_buyer(s):
+            errors += fail(f"the sample {s!r} no longer names a buyer by the strict list")
+        elif not sr.names_public(s):
+            errors += fail(f"the close brake does not know {s!r}, which the strict list "
+                           f"counts as a public buyer")
+    for s in ("Used by 22 states to run Medicaid eligibility.",
+              "Trusted by 3,000 libraries and bookstores.",
+              "Trusted by election officials in 40 states.",
+              "Bill drafting software for legislatures.",
+              "Inmate communications for correctional facilities.",
+              "Loved by 2 million teachers and students in their classrooms.",
+              "CAD for PSAPs and dispatch centers.",
+              "Built for state DOTs and toll operators.",
+              "Case management for health and human services.",
+              "Public housing compliance software.",
+              "Built for federal civilian agencies and the DoD.",
+              "Permitting and zoning for growing communities."):
+        if not sr.names_public(s):
+            errors += fail(f"the close brake lets a 'no' close a page that says {s!r}")
+    # broad, but not so broad that it stops every close: everyday private
+    # uses of 'libraries', 'dispatch', 'parks' and 'United States'
+    for s in ("Our open-source component libraries ship with every plan.",
+              "Freight dispatch for trucking fleets and their drivers.",
+              "Leasing software for office parks and warehouses.",
+              "Checkout for online stores across the United States."):
+        if sr.names_public(s):
+            errors += fail(f"the close brake reads {s!r} as a public market, so no "
+                           f"private-only company could ever be closed")
+    desk = site("https://servicedesk.test/",
+                "ServiceDesk\nScheduling and inspection software built for restaurant groups, "
+                "hotel chains and franchise operators.\nWho we serve\nRestaurant groups\n"
+                "Hotel chains\nHealth Departments\nState Legislatures\nPSAPs\n"
+                "More than 900 hospitality brands run their daily checklists on ServiceDesk.")
+    r = run(desk, dict(no, other_url="https://servicedesk.test/",
+                       other_quote="built for restaurant groups, hotel chains and franchise "
+                                   "operators"))
+    shown_to_model = " ".join(ln for pg in json.loads(calls[0]["user"])["pages"]
+                              for ln in pg["lines"]) if calls else ""
+    if r["verdict"] != sr.UNCLEAR:
+        errors += fail(f"a page whose short lines name health departments, state "
+                       f"legislatures and PSAPs was closed as naming only private buyers "
+                       f"({r['verdict']}); the model was shown: {shown_to_model[:160]!r}")
+
+    # R3. A PAGE READ IN PART NEVER CLOSES: grab keeps the first MAX_TEXT
+    # characters, and a footer past the cut ('state and local government')
+    # was never read by anything. Through the real fetch_profiles.grab, the
+    # network stubbed at requests.get; and with the footer gone too, because
+    # the rule is the cut, not the footer.
+    stories = "".join(f"<p>Story {i}: a retailer cut abandoned carts by a third with "
+                      f"one-click checkout.</p>" for i in range(400))
+    for footer in ("<footer><p>Industries we serve: retail, hospitality and state and "
+                   "local government.</p></footer>", ""):
+        long_html = ("<html><body><h1>ShopCart</h1><p>Checkout software for online "
+                     f"retailers and consumer brands.</p>{stories}{footer}</body></html>")
+        web = {"https://shopcart.test/": Resp("https://shopcart.test/", 200, long_html)}
+        keep = (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+                llm.ask, llm.key, sr._asked)
+        try:
+            ats.requests.get = lambda u, **kw: web.get(u) or Resp(u, 404)
+            ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = (lambda u: None), (lambda u: None), None
+            llm.ask, llm.key, sr._asked = (lambda *a_, **k_: no), (lambda: "k"), 0
+            page = fp.grab("https://shopcart.test/")
+            sr._asked = 0
+            r = sr.review("https://shopcart.test/")
+        finally:
+            (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+             llm.ask, llm.key, sr._asked) = keep
+        if not page.get("chars", 0) > len(page.get("text", "")):
+            errors += fail(f"the long page was not cut at MAX_TEXT ({page.get('chars')} "
+                           f"chars, {len(page.get('text', ''))} kept), so this case tests "
+                           f"nothing")
+        elif r["verdict"] != sr.UNCLEAR or "longer than the reader keeps" not in r["reason"]:
+            errors += fail(f"a page read only in part closed the issue as naming only "
+                           f"private buyers ({'with' if footer else 'without'} a public "
+                           f"footer past the cut): {r['verdict']} {r['reason']!r}")
 
     # THE PAGES COME THROUGH THE REPO'S OWN READER, never a bare request
     src = (ROOT / "scripts" / "sled_review.py").read_text()
