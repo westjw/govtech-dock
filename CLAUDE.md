@@ -5574,6 +5574,60 @@ an icon the site declares.
   review of d969c7c (2 reviewers, a skeptic per finding): 14 real, all
   fixed; 41 of 42 breakages caught across both commits.
 
+## Add a company: a suggestion, read against the company's own words (2026-11-24)
+
+The legal check of 2026-11-22 (fix-now 1) and the owner's answer of
+2026-11-24: "add a company doesnt claim ownership, the system should review
+what the company is and whether it actually belongs on sledjobs".
+
+- **Only the website goes public.** `/api/submit` opens the issue with the
+  URL and one fixed line (`ISSUE_FOOTER`), nothing else. What the visitor
+  typed is kept in KV under `submitnote:<issue number>` for `NOTE_DAYS` (90,
+  the number the dialog states), written only once the issue exists. No
+  endpoint lists that prefix, and the workflow holds no Cloudflare secret.
+  Issue #18 predates this and still carries one visitor's words (the owner
+  was asked and left it).
+- **A claimant's words to a person stay in KV too.** `sync_claims.public_edit`
+  is an ALLOWLIST: what is written for the page crosses (description,
+  paragraphs, the logo url, a job's title, location and url, a category
+  request's `wants`); the "Something else" `note` and a category request's
+  `why` do not, and the row names them in `edit.private`. The desk's claim
+  row and `_accept_claim` say where they are. Never add a free-text field to
+  `PUBLIC_EDIT`.
+- **The owner reads both** with `python3 scripts/private_notes.py` (or
+  `--issue N`). It needs CF_ACCOUNT_ID, CF_KV_NAMESPACE_ID and CF_API_TOKEN in
+  the environment, as verify_claims does, and it writes nothing.
+- **The review comes before any proposal.** `add_company.py --review` (the
+  workflow's first pass; the `--write` pass does not repeat it) runs
+  `scripts/sled_review.py` after the duplicate check: the home page and at
+  most two of the company's own pages about who it sells to, read through
+  `fetch_profiles.grab` (robots.txt at every hop, the crawler's own name, the
+  host gate), then ONE model call asking write_profiles' BUYER_TASK under
+  agents.BUYER_RULES, the answer checked by `agents.check_buyer` against the
+  text read. Exit codes: 0 belongs (a checked quote naming a public buyer:
+  the pull request as before, the quote in its body); 3 already on file (as
+  before, no read, no call); 4 not SLED (a checked quote naming private
+  buyers and no page read naming a public one: closed "not planned", the
+  quote in the comment); 5 unclear (no quote either way, a site that will not
+  read, no key, the day's budget spent, a refused answer: labelled
+  `needs-a-person`, left open, no pull request). Never close on missing
+  evidence. Never print the model's own words: only fixed sentences and the
+  checked quote (`sled_review.shown` defuses @mentions and backticks).
+- **What it costs.** `sled_review.MODEL` is claude-sonnet-5, the model every
+  judging script here asks (llm.DEFAULT_MODEL), at $2 in / $10 out a million
+  tokens, thinking off, max_tokens 1000. One call is at most three pages of
+  7,000 characters plus the rules: about 7,500 tokens in and 300 out, so
+  about 2 cents, and under $1 on a full day of 40 (`MAX_PER_DAY`). The day is
+  counted from GitHub's own list of the day's add-company issues, because an
+  issue opened on GitHub directly skips the form's caps; a count that cannot
+  be read asks nothing. The key is the existing ANTHROPIC_API_KEY repository
+  secret; without it every new company waits for a person. Its spend-log row
+  (`kind: sled-review`) stays on the runner: the pull request commits
+  companies.json only.
+- **Held by** check_the_add_company_review_decides_on_the_sites_own_words and
+  check_what_people_type_stays_out_of_the_public_repo. The dialog's sentences
+  are pinned in the second: change the code and the words together.
+
 ## Conventions
 
 - Company `id` = kebab-case name (parenthetical suffixes dropped).

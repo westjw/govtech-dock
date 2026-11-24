@@ -54,23 +54,51 @@ r = await post({ website: "https://opengov.com", company_fax: "spam" },
   { GITHUB_SUBMIT_TOKEN: "x" });
 check(r.status === 200 && !reached, "honeypot submission never reaches GitHub");
 
-// --- happy path: opens a labelled issue carrying only the URL and context
+// --- happy path: opens a labelled issue carrying ONLY the URL and the fixed
+// line; what the visitor typed is kept privately in KV, never in the issue
+// (legal check, 2026-11-22: the repo is public and the form says only the
+// website is posted)
 let sent = null;
 globalThis.fetch = async (url, init) => {
   sent = { url, init, body: JSON.parse(init.body) };
   return new Response(JSON.stringify({ number: 42, html_url: "https://github.com/x/y/issues/42" }),
     { status: 201 });
 };
+const puts = [];
+const keeping = () => {
+  const m = new Map();
+  return { async get(k) { return m.has(k) ? m.get(k) : null; },
+           async put(k, v, o) { puts.push({ k, v, o }); m.set(k, v); },
+           async delete(k) { m.delete(k); } };
+};
+const typed = "thanks @westjw, they sell to counties. Call me on 555-0100";
 r = await post(
-  { website: "https://www.opengov.com/products", context: "thanks @westjw, they sell to counties" },
-  { GITHUB_SUBMIT_TOKEN: "secret-token" });
+  { website: "https://www.opengov.com/products", context: typed },
+  { GITHUB_SUBMIT_TOKEN: "secret-token", ALERTS: keeping() });
 j = await r.json();
 check(r.status === 200 && j.ok && j.number === 42, "happy path returns the issue");
 check(sent.body.labels.includes("add-company"), "issue carries the add-company label");
 check(sent.body.title === "Add: opengov.com", "title uses the bare hostname");
-check(sent.body.body.includes("https://www.opengov.com/products"), "body carries the submitted URL");
-check(!sent.body.body.includes("@westjw"), "@mention is defused, cannot ping a person");
+check(sent.body.body === "https://www.opengov.com/products\n\n" + mod.ISSUE_FOOTER,
+  "the public issue is the website and the fixed line, nothing else");
+check(!/counties|555-0100|westjw/.test(sent.body.body),
+  "nothing the visitor typed reaches the public issue");
+const note = puts.find((p) => p.k === "submitnote:42");
+check(note && JSON.parse(note.v).note.includes("555-0100") &&
+      JSON.parse(note.v).website === "https://www.opengov.com/products",
+  "what the visitor typed is kept privately, keyed by the issue it belongs to");
+check(note && note.o && note.o.expirationTtl === 60 * 60 * 24 * mod.NOTE_DAYS && mod.NOTE_DAYS === 90,
+  "the private note expires after the 90 days the form promises");
+check(j.note_kept === true, "the caller is told the note was kept");
+check(!JSON.parse(note.v).note.includes("@westjw"), "@mention is defused, cannot ping a person");
 check(sent.init.headers.authorization === "Bearer secret-token", "token is sent to GitHub only");
+
+// --- no note typed: nothing is kept
+puts.length = 0;
+r = await post({ website: "https://www.opengov.com/" },
+  { GITHUB_SUBMIT_TOKEN: "secret-token", ALERTS: keeping() });
+check(r.status === 200 && !puts.some((p) => p.k.startsWith("submitnote:")),
+  "a submission with no note keeps nothing");
 
 // --- GitHub refusing: never leaks its response to the caller
 globalThis.fetch = async () =>
