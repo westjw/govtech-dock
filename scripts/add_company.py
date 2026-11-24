@@ -24,6 +24,13 @@ worse than not being added.
 --write appends to data/companies.json after the checks pass. Without it, the
 proposal is printed for review, which is what the public flow uses: an Action
 runs this on an issue submission and opens a pull request.
+
+--review asks first whether the company belongs on SLED JOBS at all: whether
+its own site says it sells to US state and local government or to schools
+(scripts/sled_review.py, one model call, a verdict only on a quote checked
+against the page). A submission is a suggestion, not a claim to own the
+company, so what it is and whether it belongs are read off the company's own
+words, never off the submitter's (owner, 2026-11-24).
 """
 from __future__ import annotations
 
@@ -39,8 +46,12 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import ats            # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-# The public form's workflow reads this: 0 proposed, 1 could not, 3 we have it.
+# The public form's workflow reads this: 0 proposed, 1 could not, 3 we have it,
+# and with --review: 4 its own site names only private buyers (the issue is
+# closed), 5 the review could not tell (a person decides, no pull request).
 ALREADY_TRACKED = 3
+NOT_SLED = 4
+NEEDS_PERSON = 5
 
 DATA = ROOT / "data"
 
@@ -375,6 +386,14 @@ def main() -> int:
     ap.add_argument("--by", default=None,
                     help='who is adding it: "owner", or "bot:<label>"')
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--review", action="store_true",
+                    help="first ask whether the company's own site says it sells "
+                         "to US state and local government or schools "
+                         "(scripts/sled_review.py); the public form's workflow "
+                         "passes it, the --write pass does not")
+    ap.add_argument("--reviews-today", dest="reviews_today", type=int, default=None,
+                    help="submissions reviewed today, counted by the workflow; "
+                         "over sled_review.MAX_PER_DAY no model is asked")
     a = ap.parse_args()
 
     url = a.url if a.url.startswith("http") else "https://" + a.url
@@ -397,6 +416,20 @@ def main() -> int:
         # being broken when the board is simply already right.
         print(f"already tracked: {dupe['name']} ({dupe['id']})")
         return ALREADY_TRACKED
+
+    if a.review:
+        # BEFORE ANYTHING IS PROPOSED, and after the duplicate check, so a
+        # company already on file costs no model call. Only "belongs" goes on
+        # to a proposal; the other two are answered here and nothing is
+        # written, whatever the rest of this function would have found.
+        import sled_review
+        got = sled_review.review(url, reviews_today=a.reviews_today)
+        print(sled_review.report(got))
+        print()
+        if got["verdict"] == sled_review.NOT_SLED:
+            return NOT_SLED
+        if got["verdict"] != sled_review.BELONGS:
+            return NEEDS_PERSON
 
     home, fetch_note = fetch(url)
     if not home:

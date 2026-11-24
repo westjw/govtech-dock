@@ -1990,18 +1990,31 @@
      noscript rule hides it under the page write_noscript() adds. -->
 <noscript><style>.boot{display:none}</style></noscript>
 
-<!-- Anyone can propose a company. Nothing here writes to the map: it opens a
-     submission, a bot researches it and opens a pull request, a person merges.
-     The link behind it still works with JavaScript off. -->
+<!-- Anyone can suggest a company. Nothing here writes to the map: it opens a
+     public issue carrying the website only, a bot reads the company's own site
+     to check it sells to state and local government or schools
+     (scripts/sled_review.py) and opens a pull request, a person merges. What
+     the visitor types is kept privately (functions/api/submit.js). Every
+     sentence below is what the code does, and a selftest holds them:
+     check_what_people_type_stays_out_of_the_public_repo. The link behind it
+     still works with JavaScript off. -->
 <dialog id="add-dlg" aria-labelledby="add-h" style="border:1px solid var(--line);border-radius:14px;padding:0;
     background:var(--panel);color:var(--ink);max-width:min(520px,92vw);width:100%">
   <form method="dialog" id="add-form" style="padding:22px 24px 20px;margin:0">
     <h2 id="add-h" style="margin:0 0 4px;font-size:19px;letter-spacing:-.02em">Add a company</h2>
+    <p style="margin:0 0 8px;font-size:13px;color:var(--dim);line-height:1.5">
+      Suggest a company we are missing. This is a suggestion, not a claim to
+      own or speak for the company.</p>
     <p style="margin:0 0 16px;font-size:13px;color:var(--dim);line-height:1.5">
-      A govtech company we are missing. A bot reads the site, works out the sector
-      and job board, and opens a pull request, and a person reviews it before the
-      company appears here. What you send is posted at once as a public issue on
-      GitHub, where anyone can read it, so leave out anything private.</p>
+      Of what you send, only the website is made public: it opens an issue on
+      this site's public GitHub repository. Anything after a “?” or “#” in
+      the address is left off. If we already list the company, the issue is
+      closed. If not, a bot reads the company's own site to check that it
+      sells to state or local government or to schools, and posts what it
+      finds on the issue. It proposes an entry only when the site shows that;
+      when the site names only private buyers, it closes the issue; when it
+      cannot check or cannot tell, a person looks. A person merges what passes
+      before it appears here.</p>
 
     <label for="add-url" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">
       Company website</label>
@@ -2011,11 +2024,14 @@
              box-sizing:border-box">
 
     <label for="add-ctx" style="display:block;font-size:12.5px;font-weight:600;margin:14px 0 5px">
-      Anything the bot will get wrong <span style="font-weight:400;color:var(--dim)">(optional)</span></label>
+      Anything the bot will get wrong <span style="font-weight:400;color:var(--dim)">(optional, kept private)</span></label>
     <textarea id="add-ctx" rows="3" placeholder="What they actually sell, or where their job board really lives."
       style="width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;
              background:var(--bg);color:var(--ink);font:inherit;font-size:14px;
-             box-sizing:border-box;resize:vertical"></textarea>
+             box-sizing:border-box;resize:vertical" aria-describedby="add-ctx-note"></textarea>
+    <p id="add-ctx-note" style="margin:5px 0 0;font-size:12px;color:var(--dim);line-height:1.45">
+      This is never posted. Only the person who runs SLED JOBS reads it, and it
+      is deleted after 90 days.</p>
 
     <!-- not for people -->
     <input id="add-fax" name="company_fax" tabindex="-1" autocomplete="off"
@@ -2059,8 +2075,8 @@ async function sendAdd(){
    this is the copy for when it cannot be reached, and it must not be an
    element lookup. Kept in step with functions/api/submit.js by hand: it is
    two constants, and the page has no build step to derive one from the other.
-   The repository is public, so this link works for anyone with a GitHub
-   account, and what they type there is public too. */
+   The repo is public, so the link works for anyone with a GitHub account,
+   and an issue opened there is public in full (its template says so). */
 const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=add-company.yml";
   const url=document.getElementById("add-url"),
         msg=document.getElementById("add-msg"),
@@ -2085,8 +2101,13 @@ const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=a
   go.removeAttribute("aria-disabled"); go.textContent="Submit";
   if(j && j.ok){
     msg.style.color="var(--accent)";
+    /* note_kept false: the issue opened but the store would not take the
+       note (functions/api/submit.js), so the visitor is told, not thanked
+       for words nobody will read. */
     msg.innerHTML="Thank you. It is queued as submission "
-      +(j.number?("#"+esc(j.number)):"")+", and a person reviews it before it appears.";
+      +(j.number?("#"+esc(j.number)):"")+". The bot looks at it first, and a "
+      +"person merges what passes before it appears here."
+      +(j.note_kept===false?" Your note could not be saved, so only the website went through.":"");
     url.value=""; document.getElementById("add-ctx").value="";
     return;
   }
