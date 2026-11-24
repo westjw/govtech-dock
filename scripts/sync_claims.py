@@ -48,23 +48,27 @@ EMAILY = re.compile(r"[^\s@]+@[^\s@]+\.[a-z]{2,}", re.I)
 # "Something else" note (a message to a person: claim.html says it "reaches a
 # person") and a category request's "why" would have been published whole
 # in data/agent_proposals.json, names and phone numbers included. What a
-# claimant writes FOR THE PAGE crosses, because landing it is the point; what
-# they write TO A PERSON stays in KV (claimprop:, 90 days) and the owner
-# reads it with scripts/private_notes.py. A field somebody adds later crosses
-# only when it is named here.
+# claimant writes FOR THE PAGE crosses, because landing it on the page is the
+# point, and claim.html tells them so before they send it: it is in the
+# public repo the next night, reviewed or not, and stays in its history.
+# What they write TO A PERSON stays in KV (claimprop:, 90 days) and the owner
+# reads it with scripts/private_notes.py: the "Something else" note, and the
+# whole of a category request - its "why" and its free-text "wants", which no
+# code ever lands (blind review, 2026-11-24). A field somebody adds later
+# crosses only when it is named here, and only if it is written for the page.
 PUBLIC_EDIT = {
     "description": ("description",),
     "profile": ("paragraphs",),
     "logo": ("url",),
     "job": ("title", "location", "url"),
-    "category": ("wants",),
+    "category": (),
     "contact": (),
 }
 EDIT_ALWAYS = ("kind", "at", "by_domain", "company_id", "token_tail",
                "self_serve_expected")
 # the words a person reads, kept in KV; named on the row so the desk and the
 # applier can say where they are instead of showing a blank
-PRIVATE_TEXT = {"contact": ("note",), "category": ("why",)}
+PRIVATE_TEXT = {"contact": ("note",), "category": ("wants", "why")}
 
 
 def public_edit(p: dict) -> dict:

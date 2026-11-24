@@ -2,7 +2,7 @@ name: add-company
 
 # Public submission flow for a static site: an issue comes in, a bot reads the
 # company's own site to check it sells to US state and local government or
-# schools, proposes an entry, and a pull request goes out. No backend,
+# schools, and when it does, proposes an entry in a pull request. No backend,
 # publicly auditable, and moderated by default because merging is a human
 # action. The review (scripts/sled_review.py) has three answers: belongs (the
 # pull request, its quote in the body), not SLED (the issue is closed, the
@@ -39,9 +39,15 @@ jobs:
         env:
           BODY: ${{ github.event.issue.body }}
         run: |
-          # Take the first http(s) URL in the issue body. Nothing else from the
-          # submission is trusted or used: the bot derives every field itself.
-          URL=$(printf '%s' "$BODY" | grep -oE 'https?://[^ )>"]+' | head -1)
+          # Take the first http(s) URL in the issue body, up to any "?" or "#":
+          # a query or a fragment is the person who pasted the link (an email
+          # address, a tracking token, words typed after "#"), never the
+          # company, and what this step passes on reaches the public log, the
+          # bot's comment, the pull request and companies.json (blind review,
+          # 2026-11-24; the form already sends no more: submit.js publicSite).
+          # Nothing else from the submission is trusted or used: the bot
+          # derives every field itself.
+          URL=$(printf '%s' "$BODY" | grep -oE 'https?://[^ )>"?#]+' | head -1)
           if [ -z "$URL" ]; then
             echo "::error::no http(s) URL in the issue body, so there is nothing to research" >&2
             exit 1

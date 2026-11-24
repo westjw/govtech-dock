@@ -4499,8 +4499,9 @@ const PROPOSAL_KINDS = {
   claim: {
     /* WHAT A CLAIMANT WROTE TO A PERSON IS NOT IN THE REPO (legal check,
        2026-11-22): sync_claims.public_edit keeps the "Something else" note
-       and a category request's "why" in KV and names them in ed.private,
-       so the row says where the words are instead of showing a blank. */
+       and the whole of a category request (its "wants" and its "why") in
+       KV and names them in ed.private, so the row says where the words are
+       instead of showing a blank. */
     accept: 'Accept their correction',
     evidence(p, line){
       /* THE COMPANY IS THE SOURCE HERE, so what a reader needs is the words
@@ -4527,8 +4528,9 @@ const PROPOSAL_KINDS = {
         e.appendChild(line('Role:', (ed.title || '') + (ed.location ? ' · ' + ed.location : '')));
         e.appendChild(el('div', 'kv', ed.url || ''));
       } else if (ed.kind === 'category') {
-        e.appendChild(line('They ask to be filed under:', ed.wants || '?'));
-        e.appendChild(el('div', 'kv', ed.why || keptPrivate('why')));
+        const hid = keptPrivate('wants') || keptPrivate('why');
+        e.appendChild(line('They ask to be filed under:', ed.wants || (hid ? 'kept private' : '?')));
+        e.appendChild(el('div', 'kv', ed.why || hid));
         e.appendChild(el('div', 'kv', 'A request, not an edit. Accepting is refused here — move them on the wrong-bucket queue if it is right.'));
       } else if (ed.kind === 'contact') {
         e.appendChild(el('div', 'kv', ed.note || keptPrivate('note')));

@@ -15,11 +15,12 @@
  * ONLY THE WEBSITE GOES PUBLIC (legal check, 2026-11-22). The issue is on a
  * PUBLIC repository, and until then it carried whatever the visitor typed,
  * while the form said "nothing you send goes live on its own" (issue #18
- * holds one visitor's words). Now the issue body is the URL and one fixed
- * line, and what the visitor typed is kept in this site's KV under
- * submitnote:<issue number> for NOTE_DAYS, where nothing public reads it:
- * no endpoint lists that prefix, the workflow holds no Cloudflare secret,
- * and the owner reads it with scripts/private_notes.py.
+ * holds one visitor's words). Now the issue body is the website address
+ * (publicSite: no query, no fragment) and fixed lines, and what the visitor
+ * typed is kept in this site's KV under submitnote:<issue number> for
+ * NOTE_DAYS, where nothing public reads it: no endpoint lists that prefix,
+ * the workflow holds no Cloudflare secret, and the owner reads it with
+ * scripts/private_notes.py.
  *
  * Setup (one time, and optional): create a fine-grained GitHub token with
  * Issues:write on this one repository, and add it to the Cloudflare Pages
@@ -40,6 +41,26 @@ export const ISSUE_FOOTER =
   `---\nSubmitted from the public form on ${DOMAIN}. ` +
   `Only the website is posted here. The bot checks the company's own site ` +
   `before it proposes anything, and a person reviews the pull request.`;
+/* ...and, when the visitor wrote a note, this line too: fixed words, none of
+ * theirs, so whoever handles the issue knows to read it privately
+ * (scripts/private_notes.py --issue N). It says only that a note came,
+ * which is true when the issue is opened, whatever the store does next. */
+export const NOTE_LINE = "A note came with this suggestion. It is not posted here.";
+/* THE WEBSITE, AND ONLY THE WEBSITE (blind review, 2026-11-24). `url.href`
+ * went on the public issue whole, so a link pasted from a marketing email or
+ * a signed-in page carried the person in its query (email=, mkt_tok,
+ * _hsenc), and anything typed after "#" rode along with it. What is posted,
+ * kept and handed to the bot is the scheme, the host and a plain path: no
+ * query, no fragment, and a path that is anything but plain words (an
+ * escape, an "@", more than PATH_MAX characters) becomes "/". A company's
+ * own section is a plain path and is kept: /public-safety/ and
+ * /en-us/gateway.page are two of the 66 such websites on the board. */
+const PATH_MAX = 100;
+const PLAIN_PATH = /^(\/[A-Za-z0-9._~-]*)+$/;
+export function publicSite(u) {
+  const p = u.pathname || "/";
+  return u.origin + (p.length <= PATH_MAX && PLAIN_PATH.test(p) ? p : "/");
+}
 /* EVERY SUBMISSION OPENS A PUBLIC ISSUE AND STARTS A WORKFLOW (review,
  * 2026-10-28), so this endpoint is capped like its siblings: per caller a
  * day (the IP-day key every cap in functions/ uses), and for everyone a day,
@@ -106,10 +127,11 @@ export async function onRequestPost({ request, env }) {
     return json({ error: "That does not look like a company website. Include https://" }, 400);
   }
   const context = clean(body.context);
+  const site = publicSite(url);
 
   const token = env.GITHUB_SUBMIT_TOKEN;
-  // The website and the fixed line. NOT the context: see the head comment.
-  const issueBody = `${url.href}\n\n${ISSUE_FOOTER}`;
+  // The website and the fixed lines. NOT the context: see the head comment.
+  const issueBody = `${site}\n\n${ISSUE_FOOTER}` + (context ? `\n${NOTE_LINE}` : "");
 
   if (!token || !env.ALERTS) {
     // Not configured yet - no token, or no store to hold the daily caps in,
@@ -176,7 +198,7 @@ export async function onRequestPost({ request, env }) {
   if (context && Number.isInteger(issue.number)) {
     try {
       await env.ALERTS.put(`submitnote:${issue.number}`,
-        JSON.stringify({ website: url.href, note: context,
+        JSON.stringify({ website: site, note: context,
                          at: new Date().toISOString() }),
         { expirationTtl: 60 * 60 * 24 * NOTE_DAYS });
       kept = true;
