@@ -5613,24 +5613,34 @@ what the company is and whether it actually belongs on sledjobs".
   `scripts/sled_review.py` after the duplicate check: the home page and at
   most two of the company's own pages about who it sells to, read through
   `fetch_profiles.grab` (robots.txt at every hop, the crawler's own name, the
-  host gate), then ONE model call asking write_profiles' BUYER_TASK under
-  agents.BUYER_RULES, the answer checked by `agents.check_buyer` against the
-  text read. Every hop of every page is held to the company's own site
-  (`fetch_profiles.same_site`, through grab's `may`): a page that redirects
-  to a parent company did not read, and that host is never asked. Exit
-  codes: 0 belongs (a checked quote that NAMES a state, local or school
-  buyer, by `PUBLIC_BUYER`, the strict list: 'marketing agencies' or
-  'Kansas City' do not; the pull request as before, the quote in its body);
-  3 already on file (as before, no read, no call); 4 not SLED (a checked
-  quote naming private buyers, every page picked as saying who it sells to
-  read, and no page read so much as mentioning a public market, by
-  `PUBLIC_WORDS`, the broad list: closed "not planned", the quote in the
-  comment); 5 unclear (everything else, an error inside the review
-  included: labelled `needs-a-person`, left open, no pull request). Both
-  lists read `agents._pf_norm`-folded text, so K–12 with any dash is k-12.
-  Never close on missing evidence. Never print the model's own words: only
-  fixed sentences and the checked quote (`sled_review.shown` defuses
-  @mentions and backticks).
+  host gate), then ONE model call asking THIS BOARD'S question: whether a US
+  state or local government, or a school, buys (`sled_task()` under
+  `SLED_RULES`, which is agents.BUYER_RULES with only the question and the
+  meaning of "yes" replaced: a federal agency, the military or a government
+  outside the US is not a yes, because federal is out of scope here), the
+  answer checked by `agents.check_buyer` against the text read. Every hop of
+  every page is held to the company's own site (`fetch_profiles.same_site`,
+  through grab's `may`): a page that redirects to a parent company did not
+  read, and that host is never asked. Exit codes: 0 belongs (a checked quote
+  that NAMES a state or local government or school buyer itself,
+  `sled_buyer_problem`: 'marketing agencies', 'Kansas City', bare
+  'governments', 'public sector' and 'government agencies' do not; police,
+  law enforcement, public safety and the courts count only beside nothing
+  federal; a place outside the US counts only beside the US; the pull
+  request as before, the quote in its body, which says the site names such
+  a buyer and no more); 3 already on file (as before, no read, no call); 4
+  not SLED (a checked quote naming private buyers, every page picked as
+  saying who it sells to read, IN FULL - a page longer than
+  `fetch_profiles.MAX_TEXT` is a partial read - and no page read so much as
+  mentioning a public market, by `names_public`: the broad `PUBLIC_WORDS`
+  OR the strict lists OR `FEDERAL`, so the brake never knows fewer buyers
+  than the "yes" check; closed "not planned", the quote in the comment); 5
+  unclear (everything else, an error inside the review included: labelled
+  `needs-a-person`, left open, no pull request). Every list reads
+  `agents._pf_norm`-folded text, so K–12 with any dash is k-12. Never close
+  on missing evidence. Never print the model's own words: only fixed
+  sentences and the checked quote (`sled_review.shown` defuses @mentions
+  and backticks).
 - **What it costs.** `sled_review.MODEL` is claude-sonnet-5, the model every
   judging script here asks (llm.DEFAULT_MODEL), at $2 in / $10 out a million
   tokens, thinking off, max_tokens 1000. One call is at most three pages of
@@ -5647,7 +5657,12 @@ what the company is and whether it actually belongs on sledjobs".
   check_what_people_type_stays_out_of_the_public_repo. The dialog's and the
   claim page's sentences are pinned in the second: change the code and the
   words together. Blind review of 2026-11-24 (privacy lens): 10 findings,
-  all fixed, each with a case that fails without its fix.
+  all fixed, each with a case that fails without its fix. Second blind
+  review the same day: federal-only and UK-only vendors read as belongs, the
+  close brake missed 14 of the strict list's own phrases, and a page cut at
+  MAX_TEXT counted as read in full; all three fixed, each held there. A new
+  strict buyer term needs a sample in that check's `strict_samples`, or it
+  fails by name.
 
 ## Conventions
 
