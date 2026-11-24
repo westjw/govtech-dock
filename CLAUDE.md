@@ -8810,19 +8810,30 @@ The legal check of 2026-11-22 (fix-now 1) and the owner's answer of
 what the company is and whether it actually belongs on sledjobs".
 
 - **Only the website goes public.** `/api/submit` opens the issue with the
-  URL and one fixed line (`ISSUE_FOOTER`), nothing else. What the visitor
-  typed is kept in KV under `submitnote:<issue number>` for `NOTE_DAYS` (90,
-  the number the dialog states), written only once the issue exists. No
+  website and fixed lines, nothing else: `publicSite` keeps the scheme, the
+  host and a plain path (no query, no fragment, and a path that is not plain
+  words or runs past 100 characters becomes "/"), because a link pasted from
+  a marketing email carries the person who got it; `ISSUE_FOOTER`, and
+  `NOTE_LINE` when a note was written ("A note came with this suggestion. It
+  is not posted here.", so whoever handles the issue knows to read it). The
+  workflow's own extraction also stops at "?" or "#". What the visitor typed
+  is kept in KV under `submitnote:<issue number>` for `NOTE_DAYS` (90, the
+  number the dialog states), written only once the issue exists; when the
+  store refuses it, `note_kept: false` and the dialog tells the visitor. No
   endpoint lists that prefix, and the workflow holds no Cloudflare secret.
   Issue #18 predates this and still carries one visitor's words (the owner
   was asked and left it).
 - **A claimant's words to a person stay in KV too.** `sync_claims.public_edit`
-  is an ALLOWLIST: what is written for the page crosses (description,
-  paragraphs, the logo url, a job's title, location and url, a category
-  request's `wants`); the "Something else" `note` and a category request's
-  `why` do not, and the row names them in `edit.private`. The desk's claim
-  row and `_accept_claim` say where they are. Never add a free-text field to
-  `PUBLIC_EDIT`.
+  is an ALLOWLIST: what is written FOR THE PAGE crosses (description,
+  paragraphs, the logo url, a job's title, location and url) and claim.html
+  says so above the forms, before anything is sent: it is in the public repo
+  at the next nightly refresh, reviewed or not, and stays in its history.
+  What is written TO A PERSON does not cross: the "Something else" `note`
+  and the whole of a category request (`wants` and `why`; no code lands
+  either), and the row names them in `edit.private`. The desk's claim row
+  and `_accept_claim` say where they are. Never add to `PUBLIC_EDIT` a field
+  a claimant writes to a person; a new field for the page crosses only with
+  claim.html's sentence changed to name it.
 - **The owner reads both** with `python3 scripts/private_notes.py` (or
   `--issue N`). It needs CF_ACCOUNT_ID, CF_KV_NAMESPACE_ID and CF_API_TOKEN in
   the environment, as verify_claims does, and it writes nothing.
@@ -8833,15 +8844,22 @@ what the company is and whether it actually belongs on sledjobs".
   `fetch_profiles.grab` (robots.txt at every hop, the crawler's own name, the
   host gate), then ONE model call asking write_profiles' BUYER_TASK under
   agents.BUYER_RULES, the answer checked by `agents.check_buyer` against the
-  text read. Exit codes: 0 belongs (a checked quote naming a public buyer:
-  the pull request as before, the quote in its body); 3 already on file (as
-  before, no read, no call); 4 not SLED (a checked quote naming private
-  buyers and no page read naming a public one: closed "not planned", the
-  quote in the comment); 5 unclear (no quote either way, a site that will not
-  read, no key, the day's budget spent, a refused answer: labelled
-  `needs-a-person`, left open, no pull request). Never close on missing
-  evidence. Never print the model's own words: only fixed sentences and the
-  checked quote (`sled_review.shown` defuses @mentions and backticks).
+  text read. Every hop of every page is held to the company's own site
+  (`fetch_profiles.same_site`, through grab's `may`): a page that redirects
+  to a parent company did not read, and that host is never asked. Exit
+  codes: 0 belongs (a checked quote that NAMES a state, local or school
+  buyer, by `PUBLIC_BUYER`, the strict list: 'marketing agencies' or
+  'Kansas City' do not; the pull request as before, the quote in its body);
+  3 already on file (as before, no read, no call); 4 not SLED (a checked
+  quote naming private buyers, every page picked as saying who it sells to
+  read, and no page read so much as mentioning a public market, by
+  `PUBLIC_WORDS`, the broad list: closed "not planned", the quote in the
+  comment); 5 unclear (everything else, an error inside the review
+  included: labelled `needs-a-person`, left open, no pull request). Both
+  lists read `agents._pf_norm`-folded text, so K–12 with any dash is k-12.
+  Never close on missing evidence. Never print the model's own words: only
+  fixed sentences and the checked quote (`sled_review.shown` defuses
+  @mentions and backticks).
 - **What it costs.** `sled_review.MODEL` is claude-sonnet-5, the model every
   judging script here asks (llm.DEFAULT_MODEL), at $2 in / $10 out a million
   tokens, thinking off, max_tokens 1000. One call is at most three pages of
@@ -8849,13 +8867,16 @@ what the company is and whether it actually belongs on sledjobs".
   about 2 cents, and under $1 on a full day of 40 (`MAX_PER_DAY`). The day is
   counted from GitHub's own list of the day's add-company issues, because an
   issue opened on GitHub directly skips the form's caps; a count that cannot
-  be read asks nothing. The key is the existing ANTHROPIC_API_KEY repository
-  secret; without it every new company waits for a person. Its spend-log row
+  be read is 9999 and asks nothing. The key is the existing ANTHROPIC_API_KEY
+  repository secret; without it every new company waits for a person. Its spend-log row
   (`kind: sled-review`) stays on the runner: the pull request commits
   companies.json only.
-- **Held by** check_the_add_company_review_decides_on_the_sites_own_words and
-  check_what_people_type_stays_out_of_the_public_repo. The dialog's sentences
-  are pinned in the second: change the code and the words together.
+- **Held by** check_the_add_company_review_decides_on_the_sites_own_words
+  (which also runs the workflow's count and extraction steps in bash) and
+  check_what_people_type_stays_out_of_the_public_repo. The dialog's and the
+  claim page's sentences are pinned in the second: change the code and the
+  words together. Blind review of 2026-11-24 (privacy lens): 10 findings,
+  all fixed, each with a case that fails without its fix.
 
 ## Conventions
 

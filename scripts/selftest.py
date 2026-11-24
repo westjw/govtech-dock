@@ -5167,6 +5167,18 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
       every hop, the crawler's name) and only on the company's own host; a
       company already on file costs no read and no call; the workflow wires
       all three outcomes and only "belongs" can open a pull request.
+
+    The blind review of 2026-11-24 added, one case each: a page picked as
+    saying who it sells to that would not read never lets the issue close;
+    the close brake reads folded text and the words schools and government
+    vendors use (K–12 with an en dash, higher education, SLED, GovTech,
+    public entities, utilities); a "yes" must name a public buyer, not a
+    word private buyers share (marketing agencies, Kansas City, courts,
+    911); none of the model's own words leave the review; a redirect off
+    the company's site is refused before that host is asked for anything;
+    a malformed link is skipped and any other error is "unclear"; and the
+    workflow's own shell, run: a count it cannot read asks nothing, and the
+    URL it passes on has no query and no fragment.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import add_company
@@ -5181,15 +5193,17 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
             pages[u] = (t, "")
         return pages
 
-    asked_urls, calls = [], []
+    asked_urls, calls, hops = [], [], []
 
     def run(pages, answer, *, key="k", today=None, url=None):
         url = url or next(iter(pages))
         asked_urls.clear()
         calls.clear()
+        hops.clear()
 
-        def grab(u, keep_html=False):
+        def grab(u, keep_html=False, may=None):
             asked_urls.append(u)
+            hops.append(may)
             if u not in pages:
                 return {"url": u, "unread": "HTTP 404 (blocked)"}
             text, html_ = pages[u]
@@ -5248,7 +5262,7 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     # ONE CALL A SUBMISSION, EVEN ASKED TWICE IN ONE RUN
     keep = (fp.grab, llm.ask, llm.key, sr._asked)
     try:
-        fp.grab = lambda u, keep_html=False: dict(
+        fp.grab = lambda u, keep_html=False, may=None: dict(
             {"url": u, "text": gov.get(u, ("x", ""))[0], "chars": 1, "sha": "x"},
             **({"html": gov.get(u, ("", ""))[1]} if keep_html else {}))
         llm.ask = lambda *a_, **k_: calls.append(1) or yes
@@ -5323,6 +5337,153 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     if run(gov, yes, today=sr.MAX_PER_DAY)["verdict"] != sr.BELONGS:
         errors += fail("the last review of the day's budget was refused")
 
+    # THE BLIND REVIEW OF 2026-11-24, one case each.
+    #
+    # A PARTIAL READ NEVER CLOSES: the pages picked as saying who it sells to
+    # answered 403, the home page listed private customers, and the issue was
+    # closed on the one page that read.
+    walled = site("https://flowbase.test/",
+                  "Flowbase\nWorkflow software that keeps every request moving.\n"
+                  "Trusted by Shopify, Stripe and 500 online retailers.",
+                  '<a href="/who-we-serve">Who we serve</a> <a href="/customers">Customers</a>')
+    r = run(walled, dict(no, other_url="https://flowbase.test/",
+                         other_quote="Trusted by Shopify, Stripe and 500 online retailers"))
+    if r["verdict"] != sr.UNCLEAR or r.get("unread") != [
+            "https://flowbase.test/who-we-serve", "https://flowbase.test/customers"]:
+        errors += fail(f"the company's pages about who it sells to would not read, and "
+                       f"the review still closed it: {r}")
+    elif "could not read https://flowbase.test/who-we-serve" not in sr.report(r):
+        errors += fail("the report does not say which of the company's pages would not read")
+
+    # THE CLOSE BRAKE READS WHAT THE QUOTE DOOR READS, and the words schools
+    # and government vendors use: 'K–12' with an en dash or a non-breaking
+    # hyphen, higher education, SLED, GovTech, public entities and water
+    # utilities each let a private-buyer "no" close the issue.
+    learn_no = dict(no, other_url="https://learnly.test/",
+                    other_quote="Trusted by Pearson, McGraw Hill and 200 other publishers")
+    for phrase in ("The reading platform for K–12 classrooms.",
+                   "The reading platform for K‑12 classrooms.",
+                   "Built for higher education and research teams.",
+                   "Proud to serve SLED customers nationwide.",
+                   "A GovTech platform for modern teams.",
+                   "Trusted by public entities nationwide.",
+                   "Billing for water utilities and their crews."):
+        page = site("https://learnly.test/", "Learnly\n" + phrase + "\nTrusted by Pearson, "
+                    "McGraw Hill and 200 other publishers worldwide.")
+        r = run(page, learn_no)
+        if r["verdict"] != sr.UNCLEAR:
+            errors += fail(f"a page saying {phrase!r} was closed as naming only private "
+                           f"buyers ({r['verdict']})")
+
+    # A "YES" MUST NAME A PUBLIC BUYER, NOT A WORD PRIVATE BUYERS SHARE:
+    # 'marketing agencies', 'Kansas City Royals', 'tennis courts' and 'Porsche
+    # 911' all read as public buyers and would have opened a pull request.
+    ads = site("https://adflow.test/",
+               "Adflow\nCampaign software built for marketing agencies and consumer brands.\n"
+               "Trusted by the Kansas City Royals and 400 agencies nationwide.\n"
+               "Book tennis courts and tune a Porsche 911 between campaigns.\n"
+               "Learnly-style rosters for K–12 classrooms everywhere.")
+    for q in ("Campaign software built for marketing agencies and consumer brands",
+              "Trusted by the Kansas City Royals and 400 agencies nationwide",
+              "Book tennis courts and tune a Porsche 911 between campaigns"):
+        r = run(ads, dict(yes, buyer_url="https://adflow.test/", buyer_quote=q))
+        if r["verdict"] != sr.UNCLEAR:
+            errors += fail(f"a 'yes' on {q!r}, which names no public buyer, read as "
+                           f"{r['verdict']}")
+    r = run(ads, dict(yes, buyer_url="https://adflow.test/",
+                      buyer_quote="rosters for K–12 classrooms everywhere"))
+    if r["verdict"] != sr.BELONGS:
+        errors += fail(f"a 'yes' quoting 'K–12' (an en dash) was not read as naming "
+                       f"schools: {r}")
+
+    # NEVER THE MODEL'S OWN WORDS: of its answer only the checked quote and its
+    # page leave the review, on every path
+    words = {"why": "MODELSAID why it thinks so", "buyer": "MODELSAID the buyer sentence"}
+    for label, pages, answer in (
+            ("belongs", gov, dict(yes, **words)),
+            ("not SLED", shop, dict(no, **words)),
+            ("unclear", gov, dict(yes, buyer_quote="Permitly is used by every state agency "
+                                                   "in America", **words))):
+        r = run(pages, answer)
+        if "MODELSAID" in json.dumps(r) + sr.report(r):
+            errors += fail(f"a {label} review let the model's own words out: "
+                           f"{sr.report(r)[:200]!r}")
+
+    # EVERY PAGE IS READ WITH THE HOP RULE, and a page that leaves the site is
+    # a page that did not read: /about 301'd to a parent company, the parent's
+    # words were read as the company's own, and they closed the issue. Through
+    # the real fetch_profiles.grab, ats._page and ats.follow, the network
+    # stubbed at requests.get: the other host is never asked for anything,
+    # its robots.txt included.
+    if len(hops) and not all(callable(h) for h in hops):
+        errors += fail("sled_review read a page without the hop rule (grab's `may`)")
+    fill = " ".join(["Field crews log every job, every photo and every signature."] * 5)
+
+    class Resp:
+        def __init__(self, url, status=200, text="", loc=None):
+            self.url, self.status_code, self.text = url, status, text
+            self.headers = ats.requests.structures.CaseInsensitiveDict(
+                {"content-type": "text/html; charset=utf-8", **({"Location": loc} if loc else {})})
+            self.encoding, self.content = "utf-8", text.encode()
+
+        def close(self):
+            pass
+
+        def iter_content(self, chunk_size=1):
+            yield self.content
+    web = {"https://acmeworks.test/": Resp(
+               "https://acmeworks.test/", 200, "<html><body><nav><a href='/about'>About us"
+               f"</a></nav><p>Acme Works</p><p>{fill}</p></body></html>"),
+           "https://acmeworks.test/about": Resp(
+               "https://acmeworks.test/about", 301, "", "https://parentco.test/about-us"),
+           "https://parentco.test/about-us": Resp(
+               "https://parentco.test/about-us", 200, "<html><body><p>ParentCo builds "
+               "checkout software for Fortune 500 retailers and consumer brands.</p>"
+               f"<p>{fill}</p></body></html>")}
+    sent, robots_of = [], []
+    parent_no = dict(no, other_url="https://acmeworks.test/about",
+                     other_quote="ParentCo builds checkout software for Fortune 500 retailers")
+    keep = (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+            llm.ask, llm.key, sr._asked)
+    try:
+        ats.requests.get = lambda u, **kw: sent.append(u) or web.get(u) or Resp(u, 404)
+        ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = robots_of.append, (lambda u: None), None
+        llm.ask, llm.key, sr._asked = (lambda *a_, **k_: parent_no), (lambda: "k"), 0
+        r = sr.review("https://acmeworks.test/")
+    finally:
+        (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+         llm.ask, llm.key, sr._asked) = keep
+    if any("parentco" in u for u in sent + robots_of):
+        errors += fail(f"the review asked another host for a page the company's site "
+                       f"redirected to: sent {sent}, robots.txt of {robots_of}")
+    if r["verdict"] == sr.NOT_SLED or r.get("unread") != ["https://acmeworks.test/about"]:
+        errors += fail(f"a page that redirected off the company's site was read as its "
+                       f"own words: {r}")
+
+    # A LINK THAT IS NO ADDRESS IS SKIPPED, AND NOTHING CRASHES THE REVIEW: one
+    # 'http://[' on a readable home page raised ValueError out of review(),
+    # and the workflow would have posted the traceback on the public issue.
+    try:
+        got = fp.links('<a href="http://[">x</a> <a href="https://[your-domain].com/">y</a>'
+                       ' <a href="/who-we-serve">Who we serve</a>', "https://permitly.test/")
+    except Exception as exc:                                    # noqa: BLE001
+        got = f"raised {type(exc).__name__}: {exc}"
+    if got != ["https://permitly.test/who-we-serve"]:
+        errors += fail(f"fetch_profiles.links did not skip a link that is no address: {got}")
+    keep = (fp.grab, llm.key, sr._asked)
+    try:
+        fp.grab = lambda *a_, **k_: (_ for _ in ()).throw(RuntimeError("at /secret/path"))
+        llm.key, sr._asked = (lambda: "k"), 0
+        r = sr.review("https://permitly.test/")
+    except Exception as exc:                                    # noqa: BLE001
+        r = {"verdict": f"raised {type(exc).__name__}", "reason": ""}
+    finally:
+        fp.grab, llm.key, sr._asked = keep
+    if r["verdict"] != sr.UNCLEAR or "RuntimeError" not in r["reason"] \
+            or "secret" in json.dumps(r):
+        errors += fail(f"an error inside the review was not an unclear review in fixed "
+                       f"words: {r}")
+
     # THE WHOLE PATH: add_company --review, in a sandbox
     def drive(argv, pages, answer, rows):
         with _sandbox_admin({"companies.json": rows, "suppliers.json": []}) as tmp:
@@ -5339,7 +5500,7 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
             add_company.guess_sector = lambda text: ("General Gov", "Permitting & Licensing",
                                                      "high", ["x"])
 
-            def grab(u, keep_html=False):
+            def grab(u, keep_html=False, may=None):
                 if u not in pages:
                     return {"url": u, "unread": "HTTP 404 (blocked)"}
                 text, html_ = pages[u]
@@ -5416,6 +5577,66 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     write = wf[wf.find("--write"):]
     if "--review" in write.split("\n", 1)[0]:
         errors += fail("the --write pass reviews again: one model call a submission")
+
+    # THE WORKFLOW'S OWN SHELL, RUN (blind review, 2026-11-24): a count that
+    # cannot be read asks nothing, and the URL passed on to the log, the
+    # comment, the pull request and companies.json carries no query and no
+    # fragment.
+    lines = (ROOT / ".github" / "workflows" / "add-company.yml").read_text().splitlines()
+
+    def step(name):
+        at = next((n for n, ln in enumerate(lines) if ln.strip() == f"- name: {name}"), None)
+        run_at = None if at is None else next(
+            (n for n in range(at + 1, len(lines)) if lines[n].strip() == "run: |"), None)
+        if run_at is None:
+            return None
+        body, ind = [], None
+        for ln in lines[run_at + 1:]:
+            if not ln.strip():
+                body.append("")
+                continue
+            cur = len(ln) - len(ln.lstrip())
+            ind = cur if ind is None else ind
+            if cur < ind:
+                break
+            body.append(ln[ind:])
+        return "\n".join(body)
+
+    def shell(script, env_extra, gh=None):
+        with tempfile.TemporaryDirectory() as td:
+            out = pathlib.Path(td) / "out"
+            out.write_text("")
+            env = dict(os.environ, GITHUB_OUTPUT=str(out), GITHUB_REPOSITORY="o/r", **env_extra)
+            if gh is not None:
+                (pathlib.Path(td) / "gh").write_text("#!/bin/sh\n" + gh + "\n")
+                os.chmod(pathlib.Path(td) / "gh", 0o755)
+                env["PATH"] = td + os.pathsep + env.get("PATH", "")
+            p = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                               env=env, capture_output=True, text=True, timeout=30)
+            return p.returncode, dict(ln.split("=", 1) for ln in out.read_text().splitlines()
+                                      if "=" in ln)
+
+    count, extract = step("Count today's reviews"), step("Extract the submitted URL")
+    if not count or not extract:
+        errors += fail("add-company.yml lost its 'Count today's reviews' or 'Extract the "
+                       "submitted URL' step, so neither can be run here")
+    elif shutil.which("bash"):
+        for gh, want in (("exit 1", None), ("echo 'not a number'", None), ("echo 7", "7")):
+            rc, got = shell(count, {}, gh=gh)
+            n = got.get("today", "")
+            if rc or (n != want if want else not (n.isdigit() and int(n) > sr.MAX_PER_DAY)):
+                errors += fail(f"with `gh` answering {gh!r}, today's count is {n!r} (exit {rc}): "
+                               f"a count that cannot be read must ask nothing")
+        for body, want in (
+                ("https://acme.example/?utm_source=x&email=visitor%40example.com\n\n---",
+                 "https://acme.example/"),
+                ("https://acme.example/products#call me on 555-0100", "https://acme.example/products"),
+                ("### Company website\n\nhttps://www.acme.example/public-safety/\n\n### More",
+                 "https://www.acme.example/public-safety/")):
+            rc, got = shell(extract, {"BODY": body})
+            if rc or got.get("url") != want:
+                errors += fail(f"the workflow passed on {got.get('url')!r} for "
+                               f"{body.splitlines()[0]!r}, not {want!r}")
     return errors
 
 
@@ -5442,7 +5663,16 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
       5. the dialog says it is a suggestion and not a claim to own the
          company, that only the website goes public, that the bot checks the
          company sells to state or local government or schools, that a person
-         merges, and how long the note is kept - the same number the code uses.
+         merges, and how long the note is kept - the same number the code uses;
+         and, after the blind review of 2026-11-24, that a query or fragment is
+         left off (the endpoint's cases run it), when an entry is and is not
+         proposed, and that a note the store would not keep is told to the
+         visitor (sendAdd, run);
+      6. the claim page says, before anything is sent, that what is written
+         for the page reaches the public repository at the next nightly
+         update, reviewed or not, and that what is written to a person (the
+         "Something else" note and the whole category request) is kept
+         private for 90 days; handing a claim back says the same.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     errors = 0
@@ -5455,9 +5685,19 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
                      "nothing the visitor typed reaches the public issue",
                      "what the visitor typed is kept privately, keyed by the issue it belongs to",
                      "the private note expires after the 90 days the form promises",
-                     "a submission with no note keeps nothing"):
+                     "a submission with no note keeps nothing",
+                     "the issue says a note came, in fixed words, when one was written",
+                     "with no note, the issue says nothing about one",
+                     *(f"only the website reaches the issue and the note: {w}" for w in (
+                         "a query", "a fragment", "a query with an @mention",
+                         "a path with escapes", "a path with an @",
+                         "a path past 100 characters", "the company's own section, kept")),
+                     "a note the store could not keep is reported as not kept"):
             if f"ok   {case}" not in t.stdout:
                 errors += fail(f"the submit endpoint does not pass: {case}")
+        if t.returncode:
+            errors += fail("tests/test_submit.mjs fails: " + "; ".join(
+                ln for ln in t.stdout.splitlines() if ln.startswith("FAIL"))[:300])
     else:
         print("  SKIP: node is not installed here, so the submit endpoint was not run")
     js = (ROOT / "functions" / "api" / "submit.js").read_text()
@@ -5474,7 +5714,7 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
         {"company_id": "acme", "kind": "contact", "note": said_privately[0],
          "at": "2026-11-24T10:00:00Z", "by_domain": "acme.test", "token_tail": "aaaaaa",
          "_key": "claimprop:acme:1:aa"},
-        {"company_id": "acme", "kind": "category", "wants": "General Gov / Citizen Services",
+        {"company_id": "acme", "kind": "category", "wants": "Public Safety, or ring 555-0177",
          "why": said_privately[1], "at": "2026-11-24T10:01:00Z", "by_domain": "acme.test",
          "token_tail": "aaaaaa", "_key": "claimprop:acme:2:bb"},
         {"company_id": "acme", "kind": "description", "description": "Permits for cities.",
@@ -5487,16 +5727,15 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
     ]
     rows = sync_claims.as_proposals(props, [{"id": "acme", "name": "Acme"}])
     blob = json.dumps(rows)
-    for words in said_privately + ("555-0123",):
+    for words in said_privately + ("555-0123", "555-0177"):
         if words in blob:
             errors += fail(f"words written to a person reached the repo's proposal: {words!r}")
     edits = {r["edit"]["kind"]: r["edit"] for r in rows}
     if edits.get("contact", {}).get("private") != ["note"] \
-            or edits.get("category", {}).get("private") != ["why"]:
+            or edits.get("category", {}).get("private") != ["wants", "why"]:
         errors += fail("a claim row kept private does not say which words are kept")
     if edits.get("description", {}).get("description") != "Permits for cities." \
             or edits.get("job", {}).get("url") != "https://acme.test/jobs/1" \
-            or edits.get("category", {}).get("wants") != "General Gov / Citizen Services" \
             or edits.get("job", {}).get("by_domain") != "acme.test":
         errors += fail("what a claimant writes for the page no longer crosses, so "
                        "self-serve and the desk would land nothing")
@@ -5562,11 +5801,17 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             if "scripts/private_notes.py" not in drawn.get(k, ""):
                 errors += fail(f"the desk shows a blank where a private claim {k} note "
                                f"is kept: {drawn.get(k) or r.stderr.strip()[:200]!r}")
+        if not re.search(r"filed under:\s+kept private", drawn.get("category", "")):
+            errors += fail(f"the desk's category row does not say where the shelf they "
+                           f"asked for is kept: {drawn.get('category', '')[:200]!r}")
     elif i < 0 or j < 0:
         errors += fail("admin.html: PROPOSAL_KINDS is gone, so the desk's claim row "
                        "cannot be driven")
 
-    # 5. THE FORM'S WORDS
+    # 5. THE FORM'S WORDS, each one what the code does: publicSite drops the
+    # query and the fragment; status 3 and 4 close, 5 waits for a person, and
+    # only 0 proposes (add-company.yml); the review is skipped, so nothing is
+    # checked, on a day over budget or with no key (sled_review.review)
     site = (ROOT / "index.html").read_text()
     dlg = site[site.find('<dialog id="add-dlg"'):site.find("</dialog>", site.find('<dialog id="add-dlg"'))]
     words = " ".join(re.sub(r"<[^>]+>", " ", dlg).split())
@@ -5574,8 +5819,13 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             "This is a suggestion, not a claim to own or speak for the company.",
             "Of what you send, only the website is made public: it opens an issue on "
             "this site's public GitHub repository.",
-            "A bot reads the company's own site to check that it sells to state or local "
-            "government or to schools,",
+            "Anything after a \u201c?\u201d or \u201c#\u201d in the address is left off.",
+            "If we already list the company, the issue is closed.",
+            "If not, a bot reads the company's own site to check that it sells to state or "
+            "local government or to schools, and posts what it finds on the issue.",
+            "It proposes an entry only when the site shows that; when the site names only "
+            "private buyers, it closes the issue; when it cannot check or cannot tell, a "
+            "person looks.",
             "A person merges what passes before it appears here.",
             "(optional, kept private)",
             "This is never posted. Only the person who runs SLED JOBS reads it, and it is "
@@ -5584,6 +5834,75 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             errors += fail(f"the Add a company dialog no longer says: {sentence!r}")
     if "goes live on its own" in site:
         errors += fail("the dialog still says nothing goes live on its own")
+    if "and proposes an entry." in words:
+        errors += fail("the dialog says the bot proposes an entry for every company; it "
+                       "proposes one only when the site shows the company belongs")
+    # ...and a note the store would not keep is told to the visitor, not
+    # thanked for: sendAdd run as written, its page stubbed
+    i = site.find("async function sendAdd(){")
+    j = site.find("\n}\n", i)
+    if i < 0 or j < 0:
+        errors += fail("index.html: sendAdd is gone, so the form's answer cannot be run")
+    elif shutil.which("node"):
+        script = (
+            "const els = {};\n"
+            "const mk = (id) => els[id] || (els[id] = {id, style: {}, attrs: {}, textContent: '',"
+            " innerHTML: '', value: id === 'add-url' ? 'https://acme.example/' : '',"
+            " checkValidity: () => true, reportValidity: () => {},"
+            " getAttribute(k) { return k in this.attrs ? this.attrs[k] : null; },"
+            " setAttribute(k, v) { this.attrs[k] = String(v); },"
+            " removeAttribute(k) { delete this.attrs[k]; }});\n"
+            "const document = {getElementById: mk};\n"
+            "const esc = (s) => String(s == null ? '' : s); const safeUrl = (u) => u;\n"
+            + site[i:j + 2] + "\n"
+            "(async () => { const out = {};\n"
+            "  for (const kept of [true, false, null]) {\n"
+            "    for (const k of Object.keys(els)) delete els[k];\n"
+            "    globalThis.fetch = async () => ({json: async () => ({ok: true, number: 7,"
+            " note_kept: kept})});\n"
+            "    await sendAdd(); out[String(kept)] = els['add-msg'].innerHTML; }\n"
+            "  console.log(JSON.stringify(out)); })();")
+        r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
+        said = json.loads(r.stdout) if r.returncode == 0 and r.stdout.strip() else {}
+        lost = "Your note could not be saved, so only the website went through."
+        if not said or lost not in said.get("false", "") \
+                or lost in said.get("true", "") + said.get("null", ""):
+            errors += fail(f"the form does not tell a visitor whose note was not kept: "
+                           f"{said or r.stderr.strip()[:200]!r}")
+
+    # 6. THE CLAIM PAGE SAYS WHAT GOES PUBLIC BEFORE IT IS SENT (privacy 7):
+    # what is written for the page crosses at the next night's refresh,
+    # reviewed or not, and stays in the history; what is written to a person
+    # does not, and is gone with its 90-day record. The sentences name the
+    # kinds, so the kinds are held to them.
+    claim = (ROOT / "claim.html").read_text()
+    said_c = " ".join(re.sub(r"<[^>]+>", " ", claim).split())
+    for sentence in (
+            "What you send for your page (a description, a longer description, a logo "
+            "link or a role) is copied into this site's public GitHub repository at the "
+            "next nightly update, whether or not a person has reviewed it yet, and it "
+            "stays in the repository's history.",
+            "Your email address is never copied there; your company's domain and the date are.",
+            "What you write under \u201cWhere you are filed\u201d and \u201cSomething "
+            "else\u201d is kept private: only the person who runs SLED JOBS reads it, and "
+            "it is deleted after 90 days."):
+        if sentence not in said_c:
+            errors += fail(f"the claim page no longer says: {sentence[:90]!r}...")
+    crossing = {k for k, v in sync_claims.PUBLIC_EDIT.items() if v}
+    if crossing != {"description", "profile", "logo", "job"} \
+            or set(sync_claims.PRIVATE_TEXT) != {"contact", "category"}:
+        errors += fail(f"what crosses into the repo ({sorted(crossing)}) or stays private "
+                       f"({sorted(sync_claims.PRIVATE_TEXT)}) is no longer what the claim "
+                       f"page says")
+    if "expirationTtl: 60 * 60 * 24 * 90" not in (ROOT / "functions" / "api" / "claim.js") \
+            .read_text() or "python scripts/sync_claims.py --write" not in (
+                ROOT / ".github" / "workflows" / "refresh.yml").read_text():
+        errors += fail("the claim page's 90 days or its 'next nightly update' is no longer "
+                       "what claim.js and refresh.yml do")
+    if "Nothing you sent us is deleted" in claim \
+            or "deleted 90 days after you sent them" not in claim:
+        errors += fail("handing a claim back still says nothing sent is deleted; private "
+                       "notes go with their 90-day record")
     return errors
 
 

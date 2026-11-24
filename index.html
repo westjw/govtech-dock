@@ -2003,10 +2003,14 @@
       own or speak for the company.</p>
     <p style="margin:0 0 16px;font-size:13px;color:var(--dim);line-height:1.5">
       Of what you send, only the website is made public: it opens an issue on
-      this site's public GitHub repository. A bot reads the company's own site
-      to check that it sells to state or local government or to schools, posts
-      what it finds on that issue, and proposes an entry. A person merges what
-      passes before it appears here.</p>
+      this site's public GitHub repository. Anything after a “?” or “#” in
+      the address is left off. If we already list the company, the issue is
+      closed. If not, a bot reads the company's own site to check that it
+      sells to state or local government or to schools, and posts what it
+      finds on the issue. It proposes an entry only when the site shows that;
+      when the site names only private buyers, it closes the issue; when it
+      cannot check or cannot tell, a person looks. A person merges what passes
+      before it appears here.</p>
 
     <label for="add-url" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">
       Company website</label>
@@ -2090,9 +2094,13 @@ const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=a
   go.removeAttribute("aria-disabled"); go.textContent="Submit";
   if(j && j.ok){
     msg.style.color="var(--accent)";
+    /* note_kept false: the issue opened but the store would not take the
+       note (functions/api/submit.js), so the visitor is told, not thanked
+       for words nobody will read. */
     msg.innerHTML="Thank you. It is queued as submission "
-      +(j.number?("#"+esc(j.number)):"")+". The bot checks the company's own site "
-      +"first, and a person merges what passes before it appears here.";
+      +(j.number?("#"+esc(j.number)):"")+". The bot looks at it first, and a "
+      +"person merges what passes before it appears here."
+      +(j.note_kept===false?" Your note could not be saved, so only the website went through.":"");
     url.value=""; document.getElementById("add-ctx").value="";
     return;
   }
