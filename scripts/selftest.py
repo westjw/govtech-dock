@@ -12877,6 +12877,136 @@ def check_the_policy_says_what_the_forms_make_public() -> int:
     return errors
 
 
+# WHAT THE JOB HUNTER SECTION SHARES WITH JOB HUNTER'S OWN NOTICE (blind
+# review of legal-pages, 2026-11-24, R2). Job Hunter's notice (core/notice.py
+# in ~/job-hunter, its jh-legal branch) sends its readers to
+# privacy.html#job-hunter, and the section said the opposite on where the
+# backups live and what goes to Anthropic. Each: the fact, the words the
+# section must carry, the words the notice must carry, and the words the
+# section said before that must not return (None when there were none).
+_JH_SAYS = [
+    ("the notice comes first", "nothing is stored or run for you until you say yes",
+     "nothing is stored or run for you until you do", None),
+    ("backups stay off every cloud service", "in a folder no cloud service syncs",
+     "in a folder no cloud service syncs", "iCloud"),
+    ("every backup copy ages out at 14 days", "each copy is deleted once it is 14 days old",
+     "each copy is deleted once it is 14 days old", "removed by hand"),
+    ("the AI hears a requirement's result, never the answer",
+     "passes, needs a check or fails, never your answer",
+     "passes, needs a check or fails, never your answer", "can state your answer in words"),
+    ("tailoring takes the name and contact lines off",
+     "with your name and contact lines taken off first and put back afterwards",
+     "with your name and contact lines taken off first and put back afterwards",
+     "including its name and contact lines"),
+    ("Anthropic does not train on it", "Anthropic does not train its models on",
+     "Anthropic does not train its models on", None),
+    ("Anthropic deletes it within 30 days", "within 30 days", "within 30 days", None),
+    ("a yes before the account is deleted at 30 days", "deleted after 30 days if no account is made for you",
+     "deleted after 30 days if no account is made for you", None),
+    ("an unused account is due for deletion at 12 months",
+     "An account nobody has used for 12 months is due to be deleted",
+     "An account nobody has used for 12 months is due to be deleted", "nobody has used for 365 days"),
+    ("the AI can be wrong", "can be wrong", "The AI can be wrong", None),
+    ("the record of AI requests is on GitHub", "private code repository on GitHub",
+     "private code repository on GitHub", None),
+]
+
+
+def _job_hunter_notice(root: pathlib.Path) -> dict | None:
+    """The words Job Hunter's notice serves, read from core/notice.py under
+    `root` without importing it: SECTIONS, REFUSED and POLICY_URL, an
+    f-string's fields as '{}'. None when the file is not there."""
+    import ast
+    path = root / "core" / "notice.py"
+    if not path.is_file():
+        return None
+    tree = ast.parse(path.read_text())
+    named = {n.targets[0].id: n.value for n in tree.body
+             if isinstance(n, ast.Assign) and len(n.targets) == 1 and isinstance(n.targets[0], ast.Name)}
+
+    def text(n) -> str:
+        if isinstance(n, ast.Constant) and isinstance(n.value, str):
+            return n.value
+        if isinstance(n, ast.JoinedStr):
+            return "".join(v.value if isinstance(v, ast.Constant) else "{}" for v in n.values)
+        if isinstance(n, (ast.Tuple, ast.List)):
+            return "\n".join(text(e) for e in n.elts)
+        return ""
+    return {k: text(named.get(k)) for k in ("SECTIONS", "REFUSED", "POLICY_URL")}
+
+
+def _job_hunter_root() -> pathlib.Path | None:
+    """Where a Job Hunter checkout sits beside this repo: JOB_HUNTER_DIR when
+    it is set, else ~/job-hunter when it is there; None (CI) otherwise."""
+    env = os.environ.get("JOB_HUNTER_DIR")
+    if env:
+        return pathlib.Path(env).expanduser()
+    home = pathlib.Path.home() / "job-hunter"
+    return home if (home / "core").is_dir() else None
+
+
+def check_the_job_hunter_section_says_what_its_notice_says() -> int:
+    """privacy.html#job-hunter and Job Hunter's own notice state the same
+    facts, and go live together (blind review of legal-pages, 2026-11-24, R2).
+
+    Job Hunter's notice (its core/notice.py, from its jh-legal branch) links
+    here, and the section had been written to Job Hunter's main branch: it
+    said the backups sit in iCloud Drive, that the AI is told a person's
+    citizenship answer in words, and that tailoring sends the resume's name
+    and contact lines, where the notice says a folder no cloud service syncs,
+    a result never the answer, and the name and contact lines taken off
+    first. A person agreeing to the one and following its link would have
+    read the other. The section now says what the notice says, as of the
+    job-hunter commit its source comment names. Held here:
+
+    1. always (CI included): the section carries each of _JH_SAYS's words,
+       none of the words it said before, and the comment naming the commit;
+    2. wherever a Job Hunter checkout sits beside this repo (JOB_HUNTER_DIR,
+       else ~/job-hunter): its core/notice.py must exist, link here, and
+       carry each fact's own words. A checkout with no notice is a Job
+       Hunter that has not taken its legal branch yet, so this page would
+       describe a Job Hunter nobody runs: the check FAILS until the two go
+       live together. This only reads that one file.
+    """
+    errors = 0
+    fold = lambda s: re.sub(r"\s+", " ", html.unescape(s)).replace("’", "'")  # noqa: E731
+    src = (ROOT / "privacy.html").read_text()
+    at = src.find('<h2 id="job-hunter">')
+    section = fold(src[at:src.find("</main>", at)]) if at >= 0 else ""
+    if not section:
+        errors += fail("privacy.html has no Job Hunter section (#job-hunter), which Job Hunter's notice links to")
+        return errors
+    for label, ours, _theirs, old in _JH_SAYS:
+        if fold(ours) not in section:
+            errors += fail(f"({label}) privacy.html's Job Hunter section no longer says {ours!r}")
+        if old and fold(old).lower() in section.lower():
+            errors += fail(f"({label}) privacy.html's Job Hunter section says again {old!r}, which Job "
+                           f"Hunter's notice contradicts")
+    commit = re.search(r"as\s+of\s+job-hunter\s+commit\s+([0-9a-f]{7,40})\b", src[max(0, at - 600):at])
+    if not commit:
+        errors += fail("privacy.html no longer says, beside its Job Hunter section, which job-hunter commit "
+                       "the section describes")
+    root = _job_hunter_root()
+    if root is None:
+        print("  SKIP: no Job Hunter checkout beside this repo, so its notice was not compared")
+        return errors
+    said = _job_hunter_notice(root)
+    if said is None:
+        errors += fail(f"privacy.html's Job Hunter section describes Job Hunter's notice "
+                       f"({commit.group(1) if commit else 'its legal branch'}), and the Job Hunter at "
+                       f"{root} has no core/notice.py: the two go live together, so land Job Hunter's "
+                       f"legal branch there first")
+        return errors
+    theirs = fold(said["SECTIONS"] + "\n" + said["REFUSED"])
+    if not said["POLICY_URL"].endswith("/privacy#job-hunter"):
+        errors += fail(f"Job Hunter's notice links to {said['POLICY_URL']!r}, not this section")
+    for label, _ours, words, _old in _JH_SAYS:
+        if fold(words) not in theirs:
+            errors += fail(f"({label}) Job Hunter's notice at {root} no longer says {words!r}, and "
+                           f"privacy.html's section does: change them together")
+    return errors
+
+
 def check_a_build_with_a_placeholder_never_ships() -> int:
     """The deploy itself refuses the operator's placeholders (review, 2026-11-24).
 
@@ -67805,6 +67935,7 @@ def main() -> int:
     errors += check_the_sentences_the_code_contradicted_stay_corrected()
     errors += check_the_policy_pages_say_what_the_code_does()
     errors += check_the_policy_says_what_the_forms_make_public()
+    errors += check_the_job_hunter_section_says_what_its_notice_says()
     # FAILS BY DESIGN until the owner fills in functions/_brand.js (2026-11-24)
     errors += check_the_operator_is_named_before_anything_ships()
     errors += check_a_build_with_a_placeholder_never_ships()

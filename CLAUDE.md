@@ -200,15 +200,17 @@ site).
   anywhere that publishes. `check_a_build_with_a_placeholder_never_ships`
   holds it (each fact, the exact override, the call before the first write,
   and the real build refusing).
-- **TWO CHECKS FAIL BY DESIGN on this branch until it may go live:**
+- **THREE CHECKS FAIL BY DESIGN on this branch until it may go live:**
   `check_the_operator_is_named_before_anything_ships` while any of the four
   is a placeholder (it also fails whenever a placeholder reaches any built
   page, the digest, the gate's card, a sign-in page or the alert and sign-in
   emails, and proves the facts DO reach the footer, each policy page and a
-  digest), and `check_share_cards` until `assets/og/home.png` is redrawn
-  (below). Both must be green before this is merged: a red selftest also
-  stops the nightly refresh, whose first step it is. Nothing else in the
-  suite is allowed to fail.
+  digest), `check_share_cards` until `assets/og/home.png` is redrawn
+  (below), and, on the owner's Mac, `check_the_job_hunter_section_says_what_its_notice_says`
+  until Job Hunter's legal branch is live in `~/job-hunter` (below). All
+  three must be green before this is merged: a red selftest also stops the
+  nightly refresh, whose first step it is. Nothing else in the suite is
+  allowed to fail.
 - **THIS BRANCH CARRIES legal-forms** (fix-now item 1, merged here at
   563d7e96; blind review, 2026-11-24, R1). Its forms post only the website
   of an Add a company suggestion, keeping the note in KV `submitnote:` for
@@ -246,16 +248,30 @@ site).
   release record 400, and what the nightly copies into the public repository
   kept there for good, IP-day hashes 26-48 hours, an unused Job Hunter
   sign-in code until the next one is minted or spent), who receives what
-  (Cloudflare, Resend, GitHub, Google Fonts, Anthropic, SLED HQ), and Job
-  Hunter's section from `~/job-hunter` origin/main (the database on the
-  owner's Mac, backups in the iCloud-synced `~/Documents/job-hunter-backups`,
-  what goes to Claude including the gate texts such as "US citizen" and the
-  resume's contact lines, Anthropic's no-training and 30-day deletion,
-  deletion by request through `forget.py`). **Change the code and the page
-  together**: a page that promises what the code does not do is the exact
-  defect the check was about. When a Job Hunter fix lands (the citizenship
-  answers sent as pass/check/fail, the contact header stripped, backups out
-  of iCloud), the Job Hunter section changes with it.
+  (Cloudflare, Resend, GitHub, Google Fonts, Anthropic, SLED HQ). **Change
+  the code and the page together**: a page that promises what the code does
+  not do is the exact defect the check was about.
+- **THE JOB HUNTER SECTION IS WRITTEN TO JOB HUNTER'S OWN NOTICE**
+  (`core/notice.py` on job-hunter's `jh-legal` branch, commit a374a0f, named
+  in a comment above the section; blind review, 2026-11-24, R2). That
+  notice links here (`POLICY_URL`), so the two must agree: the backups in a
+  folder no cloud service syncs, every copy deleted at 14 days, the AI told
+  only whether a requirement passes, needs a check or fails, never the
+  answer, the resume's name and contact lines taken off before tailoring,
+  the yes kept first, the 12 months. Job Hunter's `main` does NOT do these
+  yet (backups in the iCloud-synced `~/Documents`, the answers and contact
+  lines sent), so **this branch and jh-legal go live together**, after the
+  owner's one-time `scripts/move_backups.py` there has moved the old copies
+  out of `~/Documents`.
+  `check_the_job_hunter_section_says_what_its_notice_says` holds the section
+  to `_JH_SAYS` everywhere, and wherever a Job Hunter checkout sits beside
+  this repo (`JOB_HUNTER_DIR`, else `~/job-hunter`) it reads that checkout's
+  `core/notice.py` (only that file, parsed, never imported) and FAILS while
+  it is missing or says otherwise. In CI there is no checkout and that half
+  is skipped. From the other side, Job Hunter's `scripts/policy_agrees.py
+  <this privacy.html>` reads the same section against its notice. When
+  either side changes a fact, change the other and `_JH_SAYS` with it, and
+  name the new job-hunter commit in the comment.
   `check_the_policy_pages_say_what_the_code_does` reads every number the
   privacy policy states from the constant or TTL that makes it true (and the
   cookie table's lifetimes), holds "On your own device" to every
