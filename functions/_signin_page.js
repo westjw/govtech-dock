@@ -10,6 +10,7 @@ import { NAME } from "./_brand.js";
 import { G_MARK, GOOGLE } from "./_gate.js";
 import { CARD_CSS, FORM_CSS, THEME_HTML, switchSlot, emailForm, esc, themeOf, themeSwitch } from "./_card.js";
 import { LINK_MINUTES, SESSION_DAYS, unseal, ours, PENDING } from "./_session.js";
+import { footerHTML } from "./_footer.js";
 
 export { esc };
 
@@ -30,7 +31,9 @@ ${CARD_CSS}${FORM_CSS}
 <p class="kick">${esc(NAME)}</p>
 ${inner}
 ${switchSlot(here)}
-</div></main></body></html>
+</div></main>
+${footerHTML()}
+</body></html>
 `;
 }
 

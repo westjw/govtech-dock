@@ -25,17 +25,40 @@
  * that is what the note on the minted code is for.
  */
 import { json, callerKey } from "../_mail.js";
+import { SITE, CONTACT } from "../_brand.js";
 
 /* The words a redeemer agrees to, versioned. Stored WITH the redemption so a
  * consent record says what was consented to, rather than pointing at a page
- * that has since been edited - which is a record of nothing. */
-export const CONSENT = {
-  version: "2026-09-23",
-  text: "Job Hunter is a closed beta. It is not running yet: redeeming a code "
+ * that has since been edited - which is a record of nothing.
+ *
+ * VERSION 2026-09-23 SAID JOB HUNTER WAS NOT RUNNING (legal check,
+ * 2026-11-22): "It is not running yet ... Nothing you send is processed until
+ * you are told, in writing". Job Hunter has been live since 2026-10-14, so
+ * every redemption since then recorded a promise the service did not keep.
+ * Version 2026-11-24 says what happens now and points at the Job Hunter
+ * section of the privacy policy, which says the rest. THE OLD WORDS STAY
+ * HERE EXACTLY AS THEY WERE SHOWN, and no stored record is rewritten: a
+ * redemption made under 2026-09-23 carries that text and that version, and
+ * is read as what it was - a yes to those words, not to these. The /beta/
+ * page tells such a person the old words are out of date. Add a version;
+ * never edit one (selftest pins 2026-09-23 word for word). */
+export const CONSENTS = {
+  "2026-09-23": "Job Hunter is a closed beta. It is not running yet: redeeming a code "
       + "puts you on the list and the owner will be in touch before anything "
       + "of yours is collected. Nothing you send is processed until you are "
       + "told, in writing, what is kept and how to have it deleted.",
+  "2026-11-24": "Job Hunter is a closed beta, running since 14 October 2026. Redeeming a "
+      + "code puts you on the beta list; it does not open Job Hunter by itself: the "
+      + "owner gives you access. Once you use it, what you upload and type is kept "
+      + "on the owner's computer and in its backups, and each posting you score is sent "
+      + "to Anthropic's Claude with what the task needs about you: your confirmed facts, "
+      + "some profile answers and, when you ask for a tailored resume, your resume's lines. "
+      + "What is kept, where every copy "
+      + "is, who receives what and how to have it deleted are in the Job Hunter "
+      + `section of the privacy policy: ${SITE}/privacy#job-hunter. To have your data `
+      + `deleted, write to ${CONTACT}.`,
 };
+export const CONSENT = { version: "2026-11-24", text: CONSENTS["2026-11-24"] };
 
 const SHAPE = /^JH-[0-9A-HJKMNP-TV-Z]{4}-[0-9A-HJKMNP-TV-Z]{4}$/;
 /* Redemption attempts one caller may make in a day. A person types their

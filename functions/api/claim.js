@@ -27,7 +27,7 @@
  * and acquired brands are all real and all judgment calls, so they get a
  * link that files a submission for a person rather than a rule that guesses.
  */
-import { json, mintToken, emailKey, underDailyCap, validEmail, cleanToken, send, button, shell,
+import { json, mintToken, emailKey, underDailyCap, validEmail, cleanToken, send, button, shell, mailFooterText,
          SITE, NAME } from "../_mail.js";
 
 /* Addresses that prove nothing. A gmail address is not evidence of working
@@ -258,18 +258,22 @@ async function startClaim(body, env, request) {
 
   const link = `${SITE}/claim?t=${token}`;
   const ok = await send(env, email, `Claim ${co.name} on ${NAME}`,
-    `Confirm you can read mail at ${want} to claim ${co.name}: ${link}`,
+    `Confirm you can read mail at ${want} to claim ${co.name}: ${link}\n\n`
+      + mailFooterText(`You get this because someone asked to claim ${co.name} on ${NAME} with this address.`),
     shell(`Confirm your claim on ${co.name}`,
       `<p style="margin:0 0 14px">Somebody asked to claim <strong>${co.name}</strong>
        on ${NAME} using this address. If that was you, confirm below.</p>
        <p style="margin:0 0 18px">Claiming lets you send corrections to the page and
-       post your open roles. Every change is reviewed by a person before it appears,
-       and you can hand the claim back at any time.</p>
+       post your open roles. A person checks your claim first. After that, your
+       description, write-up, logo and roles go onto the page without being
+       reviewed; category requests and notes are always read by a person. You can
+       hand the claim back at any time.</p>
        ${button(link, "Confirm the claim")}
        <p style="margin:18px 0 0;font-size:13px;color:#556F82">If this was not you,
        ignore this email and nothing happens.</p>`,
       [["Their page", co.page ? `${SITE}/c/${id}` : `${SITE}/?co=${encodeURIComponent(id)}`],
-       [NAME, SITE]]));
+       [NAME, SITE]],
+      `You get this because someone asked to claim ${co.name} on ${NAME} with this address.`));
   if (!ok) return json({ error: "We could not send that email just now." }, 502);
   return json({ ok: true, check_your_email: true });
 }

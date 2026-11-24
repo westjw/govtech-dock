@@ -162,6 +162,85 @@ and the eight-colour palette. Nothing may hardcode any of them.
 - The mascot is in `assets/mascot/svg/`: `head-ghosted` for an empty state,
   `head-offer-in` for success, `head-competitive-pay` for a refusal.
 
+## Who runs the site, and the four policy pages (owner, 2026-11-24)
+
+The 2026-11-22 legal check (79 requirements, 7 to fix now) found that neither
+site named who runs it or how to reach him, and that there was no privacy
+policy, terms, copyright or accessibility page. The owner answered on
+2026-11-24: "I run it personally" (an LLC may come later); the contact address
+is contact@sledjobs.com, forwarded by Cloudflare Email Routing, which he sets
+up; a postal address is coming (a P.O. box or a mailbox service); New York law;
+then "do 3 fo sho" (item 3: the four pages and a footer naming who runs the
+site).
+
+- **WHERE TO FILL IN HIS FACTS: `functions/_brand.js`, and nowhere else.**
+  `OPERATOR` (his exact legal name, as on the assumed-name certificate if he
+  files one), `POSTAL` (the postal address every page and every email
+  prints) and `PHONE` (the copyright agent's number the Copyright page
+  prints: 17 U.S.C. 512(c)(2) asks for the agent's name, address, phone and
+  email). Until he gives them they are PLACEHOLDERS, anything between `[[`
+  and `]]` (`brand.PLACEHOLDER`). `scripts/brand.py` reads all three out of
+  that file for the Python half; `CONTACT` is `contact@` + the domain on both
+  sides. Never restate one anywhere else.
+- **`check_the_operator_is_named_before_anything_ships` FAILS BY DESIGN while
+  any of the three is a placeholder**, naming the constant, and whenever a
+  placeholder reaches any built page, the digest, the gate's card, a sign-in
+  page or the alert and sign-in emails. It also proves the facts DO reach the
+  footer, each policy page and a digest. So this work cannot be published
+  until the owner's facts are in; nothing else in the suite is allowed to fail.
+- **The four pages** are `privacy.html`, `terms.html`, `copyright.html` and
+  `accessibility.html` at the root, in `build_site.SHIP`, served at `/privacy`,
+  `/terms`, `/copyright` and `/accessibility`. They are PUBLIC
+  (`functions/_gate.js` PUBLIC: every spelling Pages answers, nothing that only
+  looks like one; `gate_harness.mjs` drives them signed out, on the alias, and
+  seven near misses). Their CSP kind is `legal` (`scripts/csp.py` ROUTES,
+  `LEGAL_FILES`, the one theme script alerts.html carries). They load no
+  Google Fonts. Double-brace tokens (`{{OPERATOR}}`, `{{POSTAL}}`, `{{PHONE}}`,
+  `{{CONTACT}}`, `{{NAME}}`, `{{DOMAIN}}`) are filled at ship time by
+  `scripts/legal.py fill()`; never put a token inside a script (the CSP
+  hashes the source).
+- **EVERY STATEMENT ON THEM IS TRUE OF THE CODE TODAY**, read off the code on
+  2026-11-24: what each store keeps and for how long (the session cookie 30
+  days, the pending 15 minutes, the D1 saved list under a hash with notes
+  cleared after 90 days only on the next save, alerts KV until Stop and
+  unconfirmed 7 days, claims 30 days / until released / proposals 90 /
+  release record 400, IP-day hashes 26-48 hours), who receives what
+  (Cloudflare, Resend, GitHub, Google Fonts, Anthropic, SLED HQ), and Job
+  Hunter's section from `~/job-hunter` origin/main (the database on the
+  owner's Mac, backups in the iCloud-synced `~/Documents/job-hunter-backups`,
+  what goes to Claude including the gate texts such as "US citizen" and the
+  resume's contact lines, Anthropic's no-training and 30-day deletion,
+  deletion by request through `forget.py`). **Change the code and the page
+  together**: a page that promises what the code does not do is the exact
+  defect the check was about. When a Job Hunter fix lands (the citizenship
+  answers sent as pass/check/fail, the contact header stripped, backups out
+  of iCloud), the Job Hunter section changes with it.
+- **The footer**: `scripts/legal.py footer_html()` for every page the build
+  ships (the mark `<!--site-footer-->` in each static page; `_page()`, the
+  404, `/beta/`), and `functions/_footer.js footerHTML()` for the gate's card
+  and every sign-in page. They are the same bytes; the mail footer
+  (`mail_footer_html`/`mailFooterHTML`, `_text`/`Text`) likewise: why this
+  address gets the email, beside the unsubscribe, then who runs the site, the
+  postal address, contact and the Privacy link. Every email builder passes its
+  own `why`. `check_every_page_names_who_runs_it` holds all of it, every
+  built page once (the admin excepted), and the Terms notice beside the
+  sign-in and claim buttons.
+- **The sentences the code contradicted** (the check's content-consumer-4,
+  a-j) are corrected and pinned by
+  `check_the_sentences_the_code_contradicted_stay_corrected` (`_CONTRADICTED`:
+  each corrected sentence must stand, the untrue one must never return, and
+  "every open sales role at" may not come back to anything served or mailed).
+  `data/brand.json` "what" still carries the old tagline: nothing reads it,
+  and data/ is not this work's to edit. `assets/og/home.png` was drawn from
+  the old words: run `scripts/make_og_cards.py` (Playwright, network) again.
+- **The Job Hunter beta consent** (`functions/api/beta.js`): version
+  2026-11-24 says Job Hunter has run since 2026-10-14, what is kept and sent,
+  and points at `/privacy#job-hunter`. Version 2026-09-23 ("It is not running
+  yet") stays in `CONSENTS` word for word and no stored record is rewritten:
+  a redemption made under it is read as a yes to those words, and `/beta/`
+  shows such a record as the words agreed to then, out of date. Add a
+  version; never edit one (`check_a_beta_code_is_one_person_and_records_consent`).
+
 ## Where a job is, and the three ways we can fail to say
 
 `roles.geography()` returns three separate facts and each is honest about

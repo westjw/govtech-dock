@@ -1840,8 +1840,10 @@ def check_continue_with_google_waits_for_its_own_door() -> int:
         shipped = (tmp / "landing.html").read_text()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    # (and with its footer filled in, as every shipped page is: legal.fill)
+    import legal as _legal
     if ("<!--google-" in shipped or "<!--/google-" in shipped
-            or shipped != bs.sign_in_version(page, bs.google_sign_in())):
+            or shipped != _legal.fill(bs.sign_in_version(page, bs.google_sign_in()))):
         errors += fail("the build ships landing.html with both versions in it: /landing shows "
                        "every changed line twice to a signed-in person")
     # the card on the site's own address carries the address box itself
@@ -3808,6 +3810,15 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
         if c.get("status") != 200 or not c.get("reached"):
             errors += fail(f"the landing page's own file {k} is not served to a visitor "
                            f"({c.get('status')}); the public page would draw broken")
+    # THE FOUR POLICY PAGES (owner, 2026-11-24): a stranger must be able to
+    # read the privacy policy, the terms, how to send a takedown and how to
+    # report a barrier, by every spelling, on every hostname
+    for k in ("public_privacy", "public_privacy_html", "public_privacy_slash", "public_terms",
+              "public_copyright", "public_accessibility", "public_terms_alias"):
+        c = out.get(k) or {}
+        if c.get("status") != 200 or not c.get("reached"):
+            errors += fail(f"a policy page ({k}) is not served to a visitor with no sign-in "
+                           f"({c.get('status')}); every footer and email links it")
     shut = {
         "anon_home": "the jobs board (/?tab=jobs) with no sign-in",
         "anon_role": "a role, deep-linked, with tracking on it",
@@ -3822,6 +3833,12 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
         "trick_public_qs": "a page named like a public file",
         "trick_public_post": "a POST to a public file",
         "trick_front_post": "a POST to the front door",
+        "trick_legal_dot": "a dot-dot path out of a policy page",
+        "trick_legal_sub": "a file under a policy page's address",
+        "trick_legal_ext": "a policy page's name with another extension",
+        "trick_legal_more": "a path that only begins like a policy page",
+        "trick_legal_enc": "an encoded spelling of a policy page",
+        "trick_legal_post": "a POST to a policy page",
         "trick_front_path": "// (not the front door)",
         "sub_page_none": "the alerts page with no token",
         "sub_page_bad": "the alerts page with a malformed token",
@@ -10778,6 +10795,10 @@ def check_a_beta_code_is_one_person_and_records_consent() -> int:
     src, n = re.subn(r'from\s*"\.\./_mail\.js"', f'from "{mail}"', src, count=1)
     if n != 1:
         return errors + fail("beta.js no longer imports json from ../_mail.js")
+    # and its other real imports (../_brand.js since 2026-11-24), resolved the
+    # same way, so the copy run from a temp file walks the real chain
+    src = re.sub(r'from\s*"\.\./(_[a-z]+\.js)"',
+                 lambda m: f'from "{(ROOT / "functions" / m.group(1)).resolve().as_uri()}"', src)
     src += """
 const store = new Map();
 const env = { ALERTS: {
@@ -10801,6 +10822,8 @@ out.capped = last;
 out.otherCaller = await (await post("JH-ZZZZ-ZZZZ", "203.0.113.9")).json();
 out.tryCounts = [...store.keys()].filter((k) => k.startsWith("betatry:"))
   .map((k) => Number(store.get(k)));
+out.consents = CONSENTS;
+out.current = CONSENT;
 console.log(JSON.stringify(out));
 """
     with tempfile.NamedTemporaryFile("w", suffix=".mjs", delete=False) as f:
@@ -10848,14 +10871,443 @@ console.log(JSON.stringify(out));
                        "record of nothing")
     if not rec.get("consent_version") or not rec.get("on"):
         errors += fail(f"the consent record is missing its version or date: {rec}")
-    if "@" in json.dumps(rec):
+    # NO PERSON'S ADDRESS. The words name the site's own contact address
+    # (2026-11-24), which privacy.addresses does not count as anybody's.
+    import privacy as _privacy
+    if _privacy.addresses(json.dumps(rec)):
         errors += fail("an address reached the beta redemption record")
-    # the words must say the thing that is actually true today
-    txt = (rec.get("consent_text") or "").lower()
-    if "not" not in txt or "deleted" not in txt:
-        errors += fail("the consent text does not say that nothing is "
-                       "processed yet and how deletion is handled, which is "
-                       "the only reason storing it is worth anything")
+    # THE WORDS MUST SAY WHAT IS TRUE TODAY (legal check, 2026-11-22). Version
+    # 2026-09-23 said Job Hunter "is not running yet" and that nothing would
+    # be processed until people were told in writing - untrue since Job
+    # Hunter went live on 2026-10-14. A redemption now stores the current
+    # version, which says what happens, points at the privacy policy's Job
+    # Hunter section and says how to have data deleted.
+    txt = rec.get("consent_text") or ""
+    low = txt.lower()
+    cur = got.get("current") or {}
+    if rec.get("consent_version") != cur.get("version") or txt != cur.get("text"):
+        errors += fail(f"a redemption stored version {rec.get('consent_version')!r}, not the "
+                       f"current words ({cur.get('version')!r}) word for word")
+    if rec.get("consent_version") == "2026-09-23" or "not running" in low or "is processed until" in low:
+        errors += fail("a redemption stores the 2026-09-23 promise that Job Hunter is not running "
+                       "and processes nothing; it has run since 2026-10-14")
+    for need, what in (("/privacy#job-hunter", "the privacy policy's Job Hunter section"),
+                       ("deleted", "how to have the data deleted"),
+                       ("anthropic", "that Anthropic's Claude reads what it scores"),
+                       ("running since 14 october 2026", "that Job Hunter is running")):
+        if need not in low:
+            errors += fail(f"the consent text no longer says {what} ({need!r})")
+    # THE OLD VERSION IS KEPT AS WHAT IT WAS: its words, exactly as they were
+    # shown, so a record stored under it is read as a yes to those words and
+    # not to these. Edit a version and every record under it means something
+    # else; add one instead.
+    OLD = ("Job Hunter is a closed beta. It is not running yet: redeeming a code "
+           "puts you on the list and the owner will be in touch before anything "
+           "of yours is collected. Nothing you send is processed until you are "
+           "told, in writing, what is kept and how to have it deleted.")
+    consents = got.get("consents") or {}
+    if consents.get("2026-09-23") != OLD:
+        errors += fail("beta.js CONSENTS no longer holds version 2026-09-23 word for word; a "
+                       "redemption stored under it would stop reading as what it was")
+    if cur.get("version") not in consents or consents.get(cur.get("version")) != cur.get("text") \
+            or not str(cur.get("version") or "") > "2026-09-23":
+        errors += fail(f"CONSENT is not the newest entry of CONSENTS: {cur.get('version')!r}")
+    # and the /beta/ page shows a record kept before the new words as those
+    # words, said to be out of date, never as today's
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_site as _bs
+    hp = _bs._hunter_page(json.loads((DATA / "brand.json").read_text()))
+    for need in ('rec.consent_version || "2026-09-23"', "Those words are out of date",
+                 'consent_version: (r.consent || {}).version', '/privacy#job-hunter'):
+        if need not in hp:
+            errors += fail(f"the /beta/ page no longer reads an old redemption as what it was ({need!r})")
+    return errors
+
+
+def _legal_node(js: str) -> dict | None:
+    """Run a module snippet that imports the Functions by absolute url and
+    prints one JSON object; None when node is missing or it threw."""
+    import subprocess
+    if not shutil.which("node"):
+        return None
+    fn = (ROOT / "functions").resolve().as_uri()
+    r = subprocess.run(["node", "--input-type=module", "-e", js.replace("@FN@", fn)],
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode:
+        return {"_error": (r.stderr or "").strip().splitlines()[-1:] or ["no output"]}
+    try:
+        return json.loads(r.stdout.strip().splitlines()[-1])
+    except Exception as exc:                                    # noqa: BLE001
+        return {"_error": [f"no JSON: {exc}"]}
+
+
+# What the Functions draw and send, rendered for the two checks below: the
+# gate's card, every sign-in page, the alert confirmation and settings mail,
+# the sign-in mail and the claim mail, each with the footer it ends with.
+_LEGAL_JS = """
+const brand = await import("@FN@/_brand.js");
+const foot = await import("@FN@/_footer.js");
+const gate = await import("@FN@/_gate.js");
+const sp = await import("@FN@/_signin_page.js");
+const out = { brand: { OPERATOR: brand.OPERATOR, POSTAL: brand.POSTAL, PHONE: brand.PHONE,
+                       CONTACT: brand.CONTACT, DOMAIN: brand.DOMAIN },
+              footer: foot.footerHTML(), mailHTML: foot.mailFooterHTML("WHY-LINE"),
+              mailText: foot.mailFooterText("WHY-LINE"), pages: {}, mails: {} };
+out.pages.holding = await gate.holdingPage(new URL("https://sledjobs.com/?tab=jobs"), 403, "line").text();
+out.pages.signin = await sp.signinForm("/").text();
+out.pages.check = await sp.checkPage("someone@example.com", "/").text();
+out.pages.message = await sp.messagePage(400, "Heading", "Line").text();
+out.pages.confirm = await sp.confirmPage("someone@example.com", "t".repeat(48)).text();
+out.pages.signedout = await sp.signedOutPage().text();
+out.pages.signout = await sp.signoutPage().text();
+console.log(JSON.stringify(out));
+"""
+
+
+def _legal_mails() -> dict | None:
+    """The alert confirmation and settings emails and the sign-in email, built
+    by their own modules' builders (not exported, so each file is run with
+    its imports resolved to the real files and one line appended), as
+    check_mail_is_built_from_the_shell runs alerts.js."""
+    import subprocess
+    import tempfile
+    if not shutil.which("node"):
+        return None
+    got = {}
+    for rel, tail in (("api/alerts.js", 'console.log(JSON.stringify({confirm: confirmMail("t".repeat(48), '
+                                        '{cadence: "weekly"}), settings: settingsMail("t".repeat(48))}));'),
+                      ("signin/email.js", 'console.log(JSON.stringify({signin: mail("https://x/link", '
+                                          '"ABCDE12345")}));')):
+        f = ROOT / "functions" / rel
+        src = f.read_text()
+        src = re.sub(r'from\s*"(\.\.?/[A-Za-z_./-]+\.js)"',
+                     lambda m: f'from "{(f.parent / m.group(1)).resolve().as_uri()}"', src)
+        with tempfile.NamedTemporaryFile("w", suffix=".mjs", delete=False) as t:
+            t.write(src + "\n" + tail + "\n")
+            path = t.name
+        try:
+            r = subprocess.run(["node", path], capture_output=True, text=True, timeout=60)
+        finally:
+            pathlib.Path(path).unlink(missing_ok=True)
+        if r.returncode:
+            return {"_error": [rel] + (r.stderr or "").strip().splitlines()[-1:]}
+        got.update(json.loads(r.stdout.strip().splitlines()[-1]))
+    return got
+
+
+def check_the_operator_is_named_before_anything_ships() -> int:
+    """Who runs the site is filled in before any page or email prints it.
+
+    The owner answered the 2026-11-22 legal check on 2026-11-24: he runs the
+    sites personally, a postal address (a P.O. box or a mailbox service) is
+    coming, and the pages name him once he confirms his exact legal name and
+    address. Until then functions/_brand.js - the ONE place they are written,
+    read by scripts/brand.py for the Python half - holds PLACEHOLDERS for
+    OPERATOR, POSTAL and PHONE (the copyright agent's number the Copyright
+    page prints). A build carrying one would publish "SLED JOBS is run by
+    [[OPERATOR'S LEGAL NAME]]" on every page and in every alert email.
+
+    SO THIS CHECK FAILS WHILE ANY IS A PLACEHOLDER, naming the constant and
+    where to fill it: the branch cannot be published by accident. It also
+    fails when a placeholder reaches a built page or a rendered email from
+    anywhere else, and it proves the three facts DO reach the footer, the
+    policy pages and an email - a guard over a footer that printed nothing
+    would pass for ever.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import html as _h
+    import brand as _brand
+    import digest as _digest
+    import legal as _legal
+    errors = 0
+    what = {"OPERATOR": "exact legal name", "POSTAL": "postal address (a P.O. box or a mailbox service will do)",
+            "PHONE": "phone number for the copyright agent"}
+    for name, words in what.items():
+        v = getattr(_brand, name)
+        if _brand.is_placeholder(v):
+            errors += fail(f"functions/_brand.js {name} is still a placeholder ({v!r}). Fill in the "
+                           f"owner's {words} there and nowhere else (CLAUDE.md, \"Who runs the site\") "
+                           f"before this is published: "
+                           + ("the Copyright page prints it" if name == "PHONE"
+                              else "every page's footer and every email print it"))
+    if _brand.CONTACT != "contact@" + _brand.DOMAIN:
+        errors += fail(f"the contact address is {_brand.CONTACT!r}, not contact@ the site's domain")
+
+    # the facts REACH the pages and the email, so the guard above is not
+    # standing over a footer that prints nothing
+    foot = _legal.footer_html()
+    for name in ("OPERATOR", "POSTAL", "CONTACT"):
+        if _h.escape(getattr(_brand, name)) not in foot:
+            errors += fail(f"the site footer does not print {name}")
+    pages = {f: _legal.fill((ROOT / f).read_text()) for _p, _w, f in _legal.PAGES}
+    for f, need in (("privacy.html", ("OPERATOR", "POSTAL", "CONTACT")),
+                    ("terms.html", ("OPERATOR", "POSTAL", "CONTACT")),
+                    ("copyright.html", ("OPERATOR", "POSTAL", "PHONE", "CONTACT")),
+                    ("accessibility.html", ("OPERATOR", "POSTAL", "CONTACT"))):
+        for name in need:
+            if _h.escape(getattr(_brand, name)) not in pages[f].split('<footer class="sitefoot"')[0]:
+                errors += fail(f"{f} does not print {name} in its own text")
+    roles = [{"id": "acme::Account Executive", "title": "Account Executive", "company": "Acme",
+              "sector": "General Gov", "quota_carrying": True, "location": "Austin, TX",
+              "states": ["TX"], "work_mode": "not stated", "office": {"city": "Austin", "state": "TX"}}]
+    _subj, text, html_out = _digest.render({"roles": roles, "since": "2026-09-01"}, {"token": "t" * 48}, {})
+    for name in ("OPERATOR", "POSTAL", "CONTACT"):
+        v = getattr(_brand, name)
+        if _h.escape(v) not in html_out or v not in text:
+            errors += fail(f"an alert digest does not print {name} in both its parts")
+
+    # NO PLACEHOLDER REACHES A READER, from this file or from anywhere else
+    rx = re.compile(_brand.PLACEHOLDER)
+    out = _built_site()
+    if out is None:
+        errors += fail(f"the site would not build, so no page was read: {_BUILT_SITE.get('why')}")
+    else:
+        hit = [f.relative_to(out).as_posix() for f in sorted(out.rglob("*.html")) if rx.search(f.read_text())]
+        if hit:
+            errors += fail(f"{len(hit)} built page(s) print a placeholder, {hit[0]} first")
+    if rx.search(html_out) or rx.search(text):
+        errors += fail("an alert digest prints a placeholder")
+    got = _legal_node(_LEGAL_JS)
+    if got is None:
+        note("node is not installed: the Functions' pages and mail were not read for placeholders")
+    elif got.get("_error"):
+        errors += fail(f"the Functions' pages and mail would not render: {got['_error']}")
+    else:
+        for k in ("OPERATOR", "POSTAL", "PHONE"):
+            if got["brand"].get(k) != getattr(_brand, k):
+                errors += fail(f"functions/_brand.js {k} reads differently in node and in brand.py")
+        for k, page in (got.get("pages") or {}).items():
+            if rx.search(page or ""):
+                errors += fail(f"the Functions' {k} page prints a placeholder")
+    mails = _legal_mails()
+    if mails is not None:
+        if mails.get("_error"):
+            errors += fail(f"the Functions' emails would not build: {mails['_error']}")
+        for k, m in mails.items():
+            if k != "_error" and rx.search(json.dumps(m, ensure_ascii=False)):
+                errors += fail(f"the {k} email prints a placeholder")
+    return errors
+
+
+def check_every_page_names_who_runs_it() -> int:
+    """Every page wears the footer; the four policy pages are public; every
+    email says who sends it, from where, and why it reached you.
+
+    Item 3 of the 2026-11-22 legal check (owner, 2026-11-24: "do 3 fo sho"):
+    neither site named who runs it or how to reach him, and there was no
+    privacy policy, terms, copyright or accessibility page. California's and
+    Delaware's privacy laws want the policy linked from the first page with
+    the word "Privacy"; Google wants it where a stranger can read it; Resend
+    wants a name and a postal address in every alert email, and a plain line
+    saying why the mail came.
+
+    Held here: the three lists of policy pages agree (scripts/legal.py
+    PAGES, csp.LEGAL_FILES, build_site.SHIP); the footer the build writes
+    and the one the Functions draw are the same bytes; EVERY built page
+    carries it once; the gate's card and every sign-in page carry it; the
+    gate serves the four pages to a visitor with no sign-in (and nothing
+    else new); the mail footer is the same in both languages and every
+    email builder passes a reason.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_site as _bs
+    import csp as _csp
+    import legal as _legal
+    errors = 0
+    files = [f for _p, _w, f in _legal.PAGES]
+    if tuple(files) != tuple(_csp.LEGAL_FILES):
+        errors += fail(f"scripts/legal.py PAGES ({files}) and csp.LEGAL_FILES ({_csp.LEGAL_FILES}) differ")
+    for f in files:
+        if f not in _bs.SHIP:
+            errors += fail(f"{f} is not in build_site.SHIP, so the footer links a page that is never built")
+        if not (ROOT / f).exists():
+            errors += fail(f"{f} is missing")
+        elif _legal.MARK not in (ROOT / f).read_text():
+            errors += fail(f"{f} carries no {_legal.MARK}, so it would ship without the footer")
+    if [w for _p, w, _f in _legal.PAGES][0] != "Privacy":
+        errors += fail("the footer's first link is not the word Privacy (Cal. Bus. & Prof. Code 22577(b))")
+    foot = _legal.footer_html()
+
+    # EVERY PAGE THE BUILD SHIPS, ONCE
+    out = _built_site()
+    if out is None:
+        errors += fail(f"the site would not build: {_BUILT_SITE.get('why')}")
+    else:
+        pages = sorted(out.rglob("*.html"))
+        if len(pages) < 100:
+            errors += fail(f"only {len(pages)} built pages were read")
+        # the admin is the owner's own tool, not a page of the board
+        pages = [f for f in pages if not f.relative_to(out).as_posix().startswith("admin/")]
+        bad = [f.relative_to(out).as_posix() for f in pages if f.read_text().count(foot) != 1]
+        if bad:
+            errors += fail(f"{len(bad)} built page(s) do not carry the footer exactly once, {bad[:3]}")
+        for f in files:
+            if not (out / f).exists():
+                errors += fail(f"the build did not ship {f}")
+            elif _legal.MARK in (out / f).read_text() or "{{" in (out / f).read_text():
+                errors += fail(f"{f} shipped with a token or the footer mark unfilled")
+
+    # THE FUNCTIONS' PAGES, the same footer byte for byte
+    got = _legal_node(_LEGAL_JS)
+    if got is None:
+        note("node is not installed: the Functions' footer was not compared")
+    elif got.get("_error"):
+        errors += fail(f"the Functions' pages would not render: {got['_error']}")
+    else:
+        if got.get("footer") != foot:
+            errors += fail("functions/_footer.js footerHTML() and scripts/legal.py footer_html() have "
+                           "drifted: the sign-in pages would name the site's operator differently")
+        if got.get("mailHTML") != _legal.mail_footer_html("WHY-LINE") \
+                or got.get("mailText") != _legal.mail_footer_text("WHY-LINE"):
+            errors += fail("the mail footer differs between functions/_footer.js and scripts/legal.py")
+        for k, page in (got.get("pages") or {}).items():
+            if (page or "").count(foot) != 1:
+                errors += fail(f"the Functions' {k} page does not carry the footer once")
+        for k in ("holding", "signin"):
+            p = (got.get("pages") or {}).get(k) or ""
+            if 'href="/terms"' not in p or 'href="/privacy"' not in p or "By signing in you agree" not in p:
+                errors += fail(f"the {k} page's sign-in carries no notice of the Terms beside its button")
+    mails = _legal_mails()
+    if mails is not None:
+        if mails.get("_error"):
+            errors += fail(f"the Functions' emails would not build: {mails['_error']}")
+        for k in ("confirm", "settings", "signin"):
+            subj_text_html = mails.get(k) or ["", "", ""]
+            _subj, mtext, mhtml = (list(subj_text_html) + ["", "", ""])[:3]
+            for part, body in (("text", mtext), ("html", mhtml)):
+                if "You get this because" not in (body or "") or _legal.brand.CONTACT not in (body or ""):
+                    errors += fail(f"the {k} email's {part} part says nowhere why it came, or who runs the site")
+
+    # EVERY EMAIL BUILDER GIVES ITS REASON, beside the unsubscribe where it has one
+    mails = {"functions/api/alerts.js": ("WHY_CONFIRM);", "WHY_SETTINGS)]", "mailFooterText(WHY_CONFIRM)",
+                                         "mailFooterText(WHY_SETTINGS)"),
+             "functions/signin/email.js": ("[], WHY);", "mailFooterText(WHY)"),
+             "functions/api/claim.js": ("mailFooterText(`You get this because",),
+             "scripts/digest.py": ("WHY_DIGEST)", "legal.mail_footer_text(WHY_DIGEST)"),
+             "scripts/verify_claims.py": ("legal.mail_footer_text(",)}
+    for rel, needs in mails.items():
+        src = (ROOT / rel).read_text()
+        for n in needs:
+            if n not in src:
+                errors += fail(f"{rel} no longer gives its email's reason ({n!r})")
+    js = (ROOT / "functions" / "_mail.js").read_text()
+    py = (ROOT / "scripts" / "digest.py").read_text()
+    if "${mailFooterHTML(why)}" not in js or "{legal.mail_footer_html(why)}" not in py:
+        errors += fail("a mail shell no longer ends with who runs the site and why the mail came")
+    import digest as _digest
+    roles = [{"id": "a::b", "title": "Account Executive", "company": "Acme", "sector": "General Gov",
+              "quota_carrying": False, "location": "Austin, TX", "states": ["TX"],
+              "work_mode": "not stated", "office": {"city": "Austin", "state": "TX"}}]
+    _s, text, html_out = _digest.render({"roles": roles, "since": "2026-09-01"}, {"token": "t" * 48}, {})
+    i_stop, i_why = html_out.find("Stop these emails"), html_out.find("You get this because")
+    if i_why < 0 or "You get this because" not in text:
+        errors += fail("an alert digest says nowhere why it reached the address")
+    elif not (0 <= i_stop < i_why) or i_why - i_stop > 400:
+        errors += fail("an alert digest's reason does not sit beside its unsubscribe link")
+    return errors
+
+
+# THE SENTENCES THE CODE CONTRADICTED (legal check, 2026-11-22, item 4 of
+# "Fix now"; content-consumer-4 a-j). Each: the file, the corrected words that
+# must stand, and the untrue words that must never come back. Whitespace is
+# folded before comparing, because these sit in wrapped markup.
+_CONTRADICTED = [
+    ("a: Add a company publishes what is typed", "index.html",
+     "What you send is posted at once as a public issue on GitHub, where anyone can read it",
+     "nothing you send goes live on its own"),
+    ("b: claim notes are copied into the public repository", "claim.html",
+     "it is also copied each night into this site&rsquo;s public code repository",
+     "This reaches a person, not a form handler"),
+    ("c: verified claimants are not reviewed (the app)", "index.html",
+     "what they send for this page goes up without being reviewed first",
+     "reviewed here like any other"),
+    ("c: verified claimants are not reviewed (company pages)", "scripts/build_site.py",
+     "what they send for this page goes up without '\n                 f'being reviewed first",
+     "are reviewed here like any other"),
+    ("c: verified claimants are not reviewed (the claim email)", "functions/api/claim.js",
+     "go onto the page without being reviewed",
+     "Every change is reviewed by a person before it appears, and you can hand"),
+    ("d: not every open sales role (landing)", "landing.html",
+     "Sales roles at state and local government technology companies, read every night from the job boards we can reach.",
+     "Every open sales role at state and local government technology companies"),
+    ("d: not every open sales role (alerts page)", "alerts.html",
+     "Sales roles at state &amp; local govtech companies, read every night from the job boards we can reach.",
+     "Every open sales role at state &amp; local govtech companies"),
+    ("d: not every open sales role (page heads)", "functions/_middleware.js",
+     'const TAGLINE = "Sales roles at state and local government technology companies.";',
+     "Every open sales role"),
+    ("d: not every open sales role (emails)", "functions/_mail.js",
+     "&mdash; sales roles at state and local government technology companies.",
+     "every open sales role"),
+    ("d: not every open sales role (digests)", "scripts/digest.py",
+     "&mdash; sales roles at state and local government technology companies.",
+     "every open sales role at state"),
+    ("d: not every open sales role (no-script page)", "scripts/build_site.py",
+     "Sales roles at state and local government technology companies, '\n        f'from the job boards we can reach.",
+     "Every open sales role at state and local government technology '"),
+    ("e: the boards need a sign-in", "index.html",
+     "employer; this board hosts no application.</p>",
+     "asks you for no account"),
+    ("f: LinkedIn is not read", "index.html",
+     "The board does not read LinkedIn, ",
+     "those rows are read from it"),
+    ("g: a look is not a verification (the app)", "index.html",
+     '<p class="coprov">Board last checked${',
+     "Record last verified"),
+    ("g: a look is not a verification (company pages)", "scripts/build_site.py",
+     "<p class=\"coprov\">Board last checked'",
+     "Record last verified"),
+    ("h: the alerts page names what it keeps and who counts views", "alerts.html",
+     "No advertising or cross-site trackers; Cloudflare counts page views without cookies.",
+     "no name, no password, no tracking"),
+    ("h: an unconfirmed address is sent the request to confirm", "alerts.html",
+     "Until an address confirms, these alerts send it nothing but the request to confirm.",
+     "Nothing is ever sent to an address that has not confirmed"),
+    ("i: a confirmed claim does not expire in thirty days", "claim.html",
+     "A claim link that is never confirmed lasts thirty days; a confirmed claim lasts until it is handed back.",
+     "Claim links last thirty days."),
+    ("j: no promise about future pricing", "scripts/verify_claims.py",
+     "Posting roles on {brand.NAME} is free.",
+     "stays free"),
+]
+
+
+def check_the_sentences_the_code_contradicted_stay_corrected() -> int:
+    """Ten sentences the site said that its own code contradicted, corrected.
+
+    The 2026-11-22 legal check found them (FTC Act s.5 and N.Y. GBL 349: an
+    express claim must be true): "nothing you send goes live on its own" over
+    a form that posts to a public GitHub issue; "this reaches a person, not
+    a form handler" over a note the nightly copies into the public
+    repository; "reviewed here like any other" over claimants whose edits land
+    unreviewed once verified; "every open sales role" beside a How page that
+    lists the boards it cannot read; "asks you for no account" on boards
+    behind a sign-in; LinkedIn rows "read from it" that are not read; "Record
+    last verified" over the crawler's last look; "no tracking" on a page
+    Cloudflare counts; "claim links last thirty days" over a confirmed claim
+    kept until released; "free and stays free" binding future pricing.
+
+    Each corrected sentence must stand in its file, and the untrue one must
+    never return there. "Every open sales role" may not return to anything a
+    reader is served or mailed, whichever file it comes back in.
+    """
+    errors = 0
+    fold = lambda s: re.sub(r"\s+", " ", s)                       # noqa: E731
+    for label, rel, good, bad in _CONTRADICTED:
+        src = (ROOT / rel).read_text()
+        if fold(good) not in fold(src):
+            errors += fail(f"({label}) {rel} lost its corrected sentence {good[:70]!r}")
+        if fold(bad).lower() in fold(src).lower():
+            errors += fail(f"({label}) {rel} says again what its code contradicts: {bad[:70]!r}")
+    served = ["index.html", "alerts.html", "claim.html", "landing.html", "scripts/digest.py",
+              "scripts/build_site.py", "scripts/verify_claims.py", "scripts/alert.py",
+              *[f"{p.relative_to(ROOT)}" for p in sorted((ROOT / "functions").rglob("*.js"))]]
+    for rel in served:
+        src = fold((ROOT / rel).read_text()).lower()
+        if rel.endswith(".py"):
+            src = fold(re.sub(r"#[^\n]*", "", (ROOT / rel).read_text())).lower()
+        if "every open sales role at" in src:
+            errors += fail(f"{rel} tells a reader again that the board holds every open sales role")
     return errors
 
 
@@ -14994,7 +15446,7 @@ def check_an_unread_board_is_never_described_as_read() -> int:
         errors += fail(f"an unread board nobody looked at for 31 days says {note!r}")
     if bs._co_open_note(old, 1, False, now, "unread", None, "2026-10-01") != "none added in 30 days":
         errors += fail("an unread board looked at last week lost 'none added in 30 days'")
-    for needle in ("lastLooked(o)?` · last ${esc(lastLooked(o))}`", "Record last verified${\n      lastLooked(o)",
+    for needle in ("lastLooked(o)?` · last ${esc(lastLooked(o))}`", "Board last checked${\n      lastLooked(o)",
                    "coOpenNote(mine,open,readable,state,o.read_since,lastLooked(o))"):
         if needle not in js:
             errors += fail(f"the app still dates a look by the probe alone: {needle[:40]}")
@@ -31786,7 +32238,7 @@ def check_static_company_page_matches_the_app() -> int:
                  '<section class="cosec coabout">', '<h2>About</h2>',
                  '<h2>News</h2>', '<h2>Open roles</h2>', '</main>',
                  '<aside class="corail">', '<h2>Links</h2>', '<h2>Competitors</h2>',
-                 'Record last verified', '</aside>', 'See this company in the board')
+                 'Board last checked', '</aside>', 'See this company in the board')
         for k, src in pages.items():
             pos = -1
             for m in ORDER:
@@ -31883,7 +32335,7 @@ def check_static_company_page_matches_the_app() -> int:
              'Browse all 6 in Permitting &rarr;',
              '<a href="https://www.full.test/" target="_blank" rel="nofollow noopener">www.full.test</a>',
              'Their hiring board</a></div>',
-             'Record last verified 2026-09-01 by hand. Roles read from greenhouse nightly.',
+             'Board last checked 2026-09-01. Roles read from greenhouse nightly.',
              '<a class="cobtn fill" href="/?co=full">Open in the board</a>',
              '<a class="cobtn" href="/alerts?company=full">Alert on new roles</a>',
              '<a href="/?tab=companies">Companies</a>',
@@ -31913,10 +32365,12 @@ def check_static_company_page_matches_the_app() -> int:
              'This list may be incomplete: their board is not one we can read in full.',
              'Their hiring board</a><span class="tag">unreadable</span>',
              'Not researched yet. The companies below share this category',
-             'Record last verified 2026-08-30. Roles are checked by hand.',
+             'Board last checked 2026-08-30. Roles are checked by hand.',
              '<title>Roles Only is hiring · SLED JOBS</title>')
         refuse("rolesonly", "<sup>", '<blockquote class="coquote">', "Written from",
-               '<div class="coempty">', "checked 2026", "Nobody else on this board")
+               # a competitor check's date (", checked <date>"), not the board's
+               # own "Board last checked <date>" (2026-11-24)
+               '<div class="coempty">', ", checked 2026", "Nobody else on this board")
         # profonly: a claimed write-up, nothing open, a scanned page, no rivals
         want("profonly",
              '<span class="smeta">in their own words, claimed page</span>',
@@ -31931,7 +32385,7 @@ def check_static_company_page_matches_the_app() -> int:
              '<a class="cobtn" href="/alerts?company=profonly">Alert me when they post</a>',
              "Nobody else on this board sells what they sell into this market. "
              "That is a finding, checked 2026-08-28, not an empty field.",
-             "Record last verified. Roles are checked by hand.",
+             "Board last checked. Roles are checked by hand.",
              "<h2>Links</h2></section>",
              '<title>Profile Only · SLED JOBS</title>')
         refuse("profonly", "is hiring", 'class="corow"', "Open their hiring board",
@@ -65623,6 +66077,10 @@ def main() -> int:
     errors += check_a_page_sweep_stays_inside_one_sector()
     errors += check_the_preview_route_serves_only_built_company_pages()
     errors += check_a_beta_code_is_one_person_and_records_consent()
+    errors += check_every_page_names_who_runs_it()
+    errors += check_the_sentences_the_code_contradicted_stay_corrected()
+    # FAILS BY DESIGN until the owner fills in functions/_brand.js (2026-11-24)
+    errors += check_the_operator_is_named_before_anything_ships()
     errors += check_a_logo_is_the_size_it_is_drawn_at()
     errors += check_a_supplier_lands_with_a_tag_read_off_its_own_words()
     errors += check_the_claim_alert_names_nobody()

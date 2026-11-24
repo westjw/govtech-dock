@@ -99,6 +99,7 @@ export function emailForm(to, email = "") {
 <input id="em" type="email" name="email" value="${esc(email)}" required autocomplete="email" inputmode="email" maxlength="254">
 <input type="hidden" name="to" value="${esc(to)}">
 <button class="btn" type="submit">Email me a sign-in link</button>
+<p style="margin:8px 0 0;font-size:14px;line-height:20px;color:var(--dim)">By signing in you agree to the <a href="/terms" style="color:var(--link)">Terms</a>. The <a href="/privacy" style="color:var(--link)">privacy policy</a> says what we keep.</p>
 </form>`;
 }
 

@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ONE OF THE FOUR POLICY PAGES (owner, 2026-11-24: "do 3 fo sho", item 3
+     of the 2026-11-22 legal check). Public: functions/_gate.js PUBLIC serves
+     it to anyone. Every statement here is meant to be true of the code
+     today; change the code and this page together. The double-brace tokens and
+     the site-footer mark are filled at build time by scripts/legal.py fill()
+     from functions/_brand.js, the one place the operator's facts live. The
+     head, band and theme line are the same in all four pages. -->
+<script>(function(){var t=null,m=/(?:^|;\s*)sled-theme=(light|dark)(?:;|$)/.exec(document.cookie||"");if(m)t=m[1];else{try{t=localStorage.getItem("sled-theme")}catch(e){}}if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)})();</script>
+<title>Privacy &middot; {{NAME}}</title>
+<meta name="description" content="What {{NAME}} and Job Hunter keep about you, where, for how long, and who else receives it.">
+<link rel="icon" href="/assets/mascot/svg/favicon.svg" type="image/svg+xml">
+<style>
+  /* The board's palette, restated as alerts.html restates it (no build step
+     templates a static page). --dim is Fog darkened to 4.6:1; no text here
+     is Fog itself, so every line clears WCAG AA in both themes. */
+  :root{ color-scheme:light; --bg:#E8F1F7; --panel:#FAF7F0; --line:#C9DCE8; --ink:#1F2536;
+         --dim:#556F82; --accent-text:#0B57C4; --beak:#F5A623;
+         --hdr-bg:#161B29; --hdr-ink:#E8F1F7; --hdr-mute:#9FB3C4; --hdr-line:#39435C; --hdr-tile:#E8F1F7; }
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){ color-scheme:dark;
+    --bg:#1F2536; --panel:#262E42; --line:#39435C; --ink:#E8F1F7; --dim:#A8BCCA; --accent-text:#76ABF9; }}
+  :root[data-theme=dark]{ color-scheme:dark;
+    --bg:#1F2536; --panel:#262E42; --line:#39435C; --ink:#E8F1F7; --dim:#A8BCCA; --accent-text:#76ABF9; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 Archivo,ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent-text);text-underline-offset:2px}
+  a:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:12px;background:var(--panel);padding:8px 12px;z-index:2}
+  header{background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:3px solid var(--beak)}
+  .hwrap{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--hdr-ink)}
+  .brand .mark{height:62px;width:auto;display:block;padding:5px 13px;background:var(--hdr-tile);border-radius:16px}
+  .brand .word{font-weight:800;font-size:25px;letter-spacing:.02em;line-height:1;white-space:nowrap}
+  .hwrap a:focus-visible{outline-color:var(--beak)}
+  main{max-width:760px;margin:0 auto;padding:36px 24px 24px}
+  h1{font-size:32px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+  h2{font-size:21px;line-height:1.3;margin:36px 0 8px;letter-spacing:-.01em;
+     padding-top:16px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 6px}
+  p,li{max-width:70ch}
+  ul,ol{padding-left:22px}
+  li{margin:0 0 6px}
+  .when{color:var(--dim);margin:0 0 18px}
+  .box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--beak);
+       padding:14px 18px;margin:18px 0}
+  .box p:first-child{margin-top:0}.box p:last-child,.box ul:last-child{margin-bottom:0}
+  nav.toc ul{list-style:none;padding:0;columns:2;column-gap:28px}
+  .tbl{overflow-x:auto;margin:12px 0}
+  table{border-collapse:collapse;font-size:14.5px;min-width:560px}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{font-weight:700}
+  code{font-size:13.5px;overflow-wrap:anywhere}
+  @media (max-width:640px){
+    .hwrap{padding:10px 16px}.brand .mark{height:48px;padding:4px 10px;border-radius:12px}
+    .brand .word{font-size:20px} main{padding:28px 16px 16px} h1{font-size:27px}
+    nav.toc ul{columns:1}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><div class="hwrap">
+  <a class="brand" href="/" aria-label="{{NAME}} home">
+    <img class="mark" src="/assets/mascot/svg/mascot-stand.svg" alt="">
+    <span class="word">{{NAME}}</span>
+  </a>
+</div></header>
+<main id="main" tabindex="-1">
+<h1>Privacy</h1>
+<p class="when">Effective 24 November 2026.</p>
+
+<p>{{NAME}} is run by {{OPERATOR}}, {{POSTAL}}. This policy covers {{DOMAIN}}:
+the job, company and conference boards, job alerts, company claims and the Job
+Hunter beta page. It also covers Job Hunter at hunter.{{DOMAIN}}, which has
+<a href="#job-hunter">its own section</a> below. Questions, corrections and
+requests go to <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</p>
+
+<div class="box">
+<p><strong>The short version.</strong></p>
+<ul>
+<li>We keep as little as we can: an email address to sign you in and send the
+alerts you ask for, and what you choose to save or send.</li>
+<li>We do not sell personal information, show ads, or let any other company
+track you across sites through our pages.</li>
+<li>Some things you send are public by design. What you type into
+<em>Add a company</em> is posted on GitHub at once. What a company claimant
+sends is copied into this site&rsquo;s public code repository, with email
+addresses taken out.</li>
+<li>Job Hunter sends job postings and parts of your record to Anthropic&rsquo;s
+Claude to score and tailor. Anthropic does not train on it.</li>
+</ul>
+</div>
+
+<nav class="toc" aria-label="On this page"><ul>
+<li><a href="#signing-in">Signing in</a></li>
+<li><a href="#saved">Saved roles</a></li>
+<li><a href="#device">On your own device</a></li>
+<li><a href="#alerts">Job alerts</a></li>
+<li><a href="#claims">Claiming a company page</a></li>
+<li><a href="#add">Add a company</a></li>
+<li><a href="#votes">Conference votes and beta codes</a></li>
+<li><a href="#limits">Limits against abuse</a></li>
+<li><a href="#others">Who else receives it</a></li>
+<li><a href="#not">What we do not do</a></li>
+<li><a href="#cookies">Cookies</a></li>
+<li><a href="#rights">Seeing, correcting and deleting</a></li>
+<li><a href="#nevada">Nevada</a></li>
+<li><a href="#children">Children</a></li>
+<li><a href="#changes">Changes to this policy</a></li>
+<li><a href="#job-hunter">Job Hunter</a></li>
+</ul></nav>
+
+<h2 id="signing-in">Signing in</h2>
+<p>The boards need a free sign-in. You sign in with your email address (we
+email you a link and a code) or, where it is offered, with Google.</p>
+<ul>
+<li><strong>A cookie on your device</strong> holds your address, how you signed
+in and when, for 30 days. It is signed so nobody can forge it, but it is not
+encrypted. We keep no record of your sign-in on our side, and signing out
+deletes the cookie.</li>
+<li><strong>While a sign-in is in progress</strong>, a second cookie holds your
+address and the page you were going to, for 15 minutes.</li>
+<li><strong>To limit how many sign-in emails go out</strong>, we keep three
+counts for 26 hours: one for the whole site, one under a one-way hash of your
+network and the date, and one under a one-way hash of your mailbox and the
+date.</li>
+<li><strong>With Google</strong>, we ask Google only for your email address and
+whether Google has verified it, and we use it only to sign you in, as if you had
+typed it: it is kept in the sign-in cookie on your device, and goes nowhere else
+unless you use it yourself for alerts or Job Hunter. A third cookie holds a
+random check value for the 10 minutes a Google sign-in can take.</li>
+<li><strong>If the owner gives you a role</strong> on the site, such as an admin
+or a place in the Job Hunter beta, the site&rsquo;s public code repository on
+GitHub lists a one-way hash of your address (SHA-256, not salted), a short name
+for you, your roles and a label the owner writes.</li>
+</ul>
+
+<h2 id="saved">Saved roles</h2>
+<ul>
+<li>When you save a role while signed in, your list follows your sign-in. It is
+stored in Cloudflare&rsquo;s database under a one-way hash of your address,
+never the address itself, with a copy of each role&rsquo;s details and when you
+saved it.</li>
+<li>When you unsave a role, a note that you unsaved it is kept, so your other
+browsers learn of it. Notes older than 90 days are cleared the next time your
+list is saved. A count of the day&rsquo;s changes to your list is kept under the
+same hash.</li>
+<li>A cookie holds a short tag made from your address, for 30 days, so the page
+knows whose list it is showing.</li>
+<li>The list is kept until you unsave its roles. Stopping your alerts does not
+delete it, and there is no single button that deletes the whole list yet:
+write to <a href="mailto:{{CONTACT}}">{{CONTACT}}</a> and we will delete
+it.</li>
+</ul>
+
+<h2 id="device">On your own device</h2>
+<p>Your browser keeps some things for you in its own storage: the roles and
+companies you saved, the roles you marked as applied to, your saved searches
+(with any words you searched for), the date of your last visit, your own
+conference votes, and your choice of light or dark (also a cookie, for a year).
+Saved roles reach us only when they follow your sign-in or your alerts sync
+them; the rest stays in your browser. None of it expires on its own. Clearing
+this site&rsquo;s data in your browser removes it.</p>
+
+<h2 id="alerts">Job alerts</h2>
+<ul>
+<li><strong>What we store:</strong> your email address, your alert settings, the
+roles you saved and the ones you unsaved (if you sync them), when the
+subscription was made, and when we last emailed it. No name and no
+password.</li>
+<li><strong>Where:</strong> Cloudflare&rsquo;s key-value store. Each night a
+program on GitHub&rsquo;s servers (GitHub Actions) reads the subscriptions,
+sends the digests through Resend, and records when it last emailed each
+one.</li>
+<li><strong>How long:</strong> a sign-up that is never confirmed is deleted
+after 7 days. A confirmed subscription is kept until you stop it, and stopping
+deletes it. If you subscribe while signed in with the same address, it starts
+confirmed.</li>
+<li>So that a stranger cannot keep mailing you, we keep a one-way hash of your
+address with a count of confirmation emails, for up to 30 days. It is deleted
+when the address confirms.</li>
+<li>Anyone who has your settings link can see and change your settings, so keep
+it to yourself.</li>
+</ul>
+
+<h2 id="claims">Claiming a company page</h2>
+<ul>
+<li><strong>What we store:</strong> your work email address, its domain, the
+company, and what you send: a description, a write-up, a logo&rsquo;s address,
+roles, a request for another category and why, and notes.</li>
+<li><strong>How long:</strong> a claim link that is never confirmed lasts 30
+days. A confirmed claim is kept until you hand it back. Each thing you send is
+kept for 90 days. When you hand a claim back we keep a short record of it (the
+domain, the last six characters of your link and the date) for 400 days, so
+that what you sent stops being published. A note that your address asked
+recently is kept for 2 days, under a one-way hash of the address.</li>
+<li><strong>What becomes public:</strong> each night, the claim&rsquo;s domain,
+the last six characters of its link, its dates, and what you send, with email
+addresses taken out, are copied into this site&rsquo;s public code repository
+on GitHub. The domain, the six characters and the dates are copied even for a
+claim that is never confirmed. Your email address is not copied there. The
+company&rsquo;s page says it has been claimed.</li>
+<li>The owner reads claimants&rsquo; addresses on his own computer, to check
+claims and send the welcome email.</li>
+</ul>
+
+<h2 id="add">Add a company</h2>
+<p>What you type into <em>Add a company</em>, the website and your note, is
+posted at once as a public issue on GitHub, where it stays and anyone can read
+it. Leave out anything private. To have an issue removed, write to
+<a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</p>
+
+<h2 id="votes">Conference votes and beta codes</h2>
+<p>The &ldquo;Worth it?&rdquo; vote on a conference is anonymous: we store only
+the running count for each conference, and your own vote stays in your
+browser.</p>
+<p>Redeeming a Job Hunter beta code stores the code, the date and the exact words
+you were shown, with no address and no end date. The owner&rsquo;s note of whom
+he gave each code to is kept on his own computer and in Cloudflare&rsquo;s
+store.</p>
+
+<h2 id="limits">Limits against abuse</h2>
+<p>Some forms count requests from each network each day, so that one script
+cannot flood them. The count is kept under a one-way hash of your IP address
+(or the block of addresses it belongs to) and the date, for 26 to 48 hours.
+The date is the only other ingredient, so whoever could read our store could
+work an IPv4 address back out of it. That is why these are kept for so short a
+time. The site&rsquo;s own code writes no log of your visits and keeps no IP
+address itself.</p>
+
+<h2 id="others">Who else receives it</h2>
+<ul>
+<li><strong>Cloudflare</strong> runs the site: its servers, the stores above, the
+admin&rsquo;s sign-in, and the protection against automated traffic, which may
+run a check in your browser and set its own cookie. Every request passes
+through Cloudflare, with your IP address and browser details. Cloudflare Web
+Analytics counts page views, without cookies.</li>
+<li><strong>Resend</strong> sends every email: sign-in links, alerts and claim
+emails. It receives your address and the whole email. Open and click tracking
+are off. Resend keeps its records of a message for 30 days.</li>
+<li><strong>GitHub</strong> holds the site&rsquo;s public code repository and runs
+its nightly jobs, which read alert and claim records to send digests and
+publish claims. <em>Add a company</em> issues are public there. While the boards
+need a sign-in, the picture in each email loads from GitHub, so opening an email
+with pictures on tells GitHub your IP address.</li>
+<li><strong>Google</strong> serves the site&rsquo;s typeface on most pages, so it
+receives your IP address and browser details when a page loads it. The alerts
+page, the Job Hunter beta page and these policy pages load none. If you sign in
+with Google, Google tells us your email address, as above.</li>
+<li><strong>Anthropic</strong>: the board&rsquo;s company descriptions are
+written with Anthropic&rsquo;s Claude from the companies&rsquo; own public pages.
+Nothing about visitors goes to it from the board. What Job Hunter sends is in
+<a href="#job-hunter">its section</a>.</li>
+<li><strong>SLED HQ</strong>, another site the owner runs, sends this board job
+postings and company records. Nothing about you is sent to it.</li>
+<li><strong>Job Hunter</strong> learns from the board what its section below
+says, and only for people in its beta.</li>
+<li>Nobody else, unless the law makes us, for example a court order.</li>
+</ul>
+
+<h2 id="not">What we do not do</h2>
+<ul>
+<li>We do not sell or rent personal information, and we do not share it for
+advertising.</li>
+<li>No ads, no advertising or social-media trackers, no session recording and
+no chat widgets.</li>
+<li><strong>Do Not Track.</strong> We do not track you across other sites, so a
+Do Not Track signal changes nothing here. No other company is allowed to
+collect information about your activity across sites through our pages.
+Google and Cloudflare receive the details of the requests they serve, under
+their own privacy policies.</li>
+</ul>
+
+<h2 id="cookies">Cookies</h2>
+<div class="tbl"><table>
+<thead><tr><th scope="col">Cookie</th><th scope="col">Set by</th><th scope="col">What it holds</th><th scope="col">How long</th></tr></thead>
+<tbody>
+<tr><td><code>__Host-sj_session</code></td><td>{{NAME}}</td><td>Your sign-in: address, method, times</td><td>30 days</td></tr>
+<tr><td><code>__Host-sj_pending</code></td><td>{{NAME}}</td><td>A sign-in in progress: address, the page you were going to</td><td>15 minutes</td></tr>
+<tr><td><code>__Host-sj_oauth</code></td><td>{{NAME}}</td><td>A Google sign-in&rsquo;s random check value</td><td>10 minutes</td></tr>
+<tr><td><code>__Host-sj_oidc</code></td><td>{{NAME}}</td><td>A Job Hunter sign-in in progress (no address)</td><td>10 minutes</td></tr>
+<tr><td><code>__Host-sj_owner</code></td><td>{{NAME}}</td><td>A short tag of your account, for your saved list</td><td>30 days</td></tr>
+<tr><td><code>sled-theme</code></td><td>{{NAME}}</td><td>Light or dark</td><td>1 year</td></tr>
+<tr><td><code>CF_Authorization</code></td><td>Cloudflare Access</td><td>The admin&rsquo;s sign-in (the owner and admins only)</td><td>Set by Access</td></tr>
+<tr><td>Bot-check cookies</td><td>Cloudflare</td><td>Telling people from automated traffic</td><td>Short-lived</td></tr>
+<tr><td><code>__Host-jh_token</code></td><td>Job Hunter</td><td>Your Job Hunter sign-in</td><td>30 days</td></tr>
+</tbody></table></div>
+<p>None of them is for advertising, so there is no cookie banner.</p>
+
+<h2 id="rights">Seeing, correcting and deleting your data</h2>
+<ul>
+<li><strong>Alerts:</strong> the settings link in every alert email changes what
+you get, and Stop deletes the subscription.</li>
+<li><strong>Saved roles:</strong> unsave them on the board.</li>
+<li><strong>A claim:</strong> hand it back from your claim page.</li>
+<li><strong>Anything else</strong>, such as a correction, a copy of what we hold
+about you, or deleting it: write to <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.
+We may ask you to show the address is yours, for example by writing from
+it.</li>
+</ul>
+
+<h2 id="nevada">Nevada</h2>
+<p>We do not sell personal information. Nevada residents can still ask us not to:
+write to <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>, which is our address for
+these requests, and we will answer within 60 days.</p>
+
+<h2 id="children">Children</h2>
+<p>{{NAME}} is for people looking for sales jobs, not for children. We do not
+knowingly collect information from anyone under 13, and Job Hunter is for
+adults (18 and over). If we learn we hold a child&rsquo;s information, we
+delete it.</p>
+
+<h2 id="changes">Changes to this policy</h2>
+<p>When we change this policy, the new version goes on this page with a new
+effective date, and the top of the page says what changed.</p>
+
+<h2 id="job-hunter">Job Hunter (hunter.{{DOMAIN}})</h2>
+<p>Job Hunter is a closed beta. It scores job postings against what you tell it
+about yourself, and tailors your resume to the ones you choose. Only people the
+owner admits can use it, and it takes no payments.</p>
+
+<h3>How you sign in</h3>
+<p>Job Hunter&rsquo;s door is Cloudflare Access. It signs you in with your
+{{NAME}} sign-in, or with another way Access offers, such as Google or a code
+sent by email. Whichever you use tells Cloudflare your email address, and
+Cloudflare tells Job Hunter. With your {{NAME}} sign-in, the board gives
+Cloudflare your address and a one-way hash of it as your id; for the few minutes
+that takes, the board&rsquo;s database holds your address with a one-time code,
+deleted once it is used. To recognise you, Job Hunter keeps a one-way hash of
+each address linked to your account. Its own cookie keeps you signed in for 30
+days.</p>
+
+<h3>What it keeps</h3>
+<ul>
+<li>What you type into your profile: your name and email address, where you live
+and would work, whether you would relocate or travel, your answers on US
+citizenship, work authorization, visa sponsorship, a driver&rsquo;s license and
+a security clearance, your years in sales and your title level, and pay floors
+if you set them.</li>
+<li>Every resume you upload, exactly as you sent it, and the text read out of it;
+the claims found in it, and the facts you confirm.</li>
+<li>The roles you add or flag, with each posting&rsquo;s text and details; your
+applications, their stages and your notes; and the tailored resumes and
+punchlists it writes for you.</li>
+<li>A record of each AI call: when, what kind, which model, its size and cost,
+and your account id. Never what was sent or what came back.</li>
+<li>Its server&rsquo;s log: the address of each request and any error, without
+your IP address.</li>
+</ul>
+
+<h3>Where the copies are</h3>
+<ul>
+<li>One database file on the owner&rsquo;s own computer, reached only through
+Cloudflare (a Cloudflare Tunnel behind Cloudflare Access). Every page and every
+request is limited to your own account. The owner can read the database on his
+computer.</li>
+<li>Each night a backup copy of the whole database is written to a folder on that
+computer which Apple&rsquo;s iCloud Drive keeps in sync, so the copies are in the
+owner&rsquo;s iCloud account too. A nightly clean-up keeps up to 14 copies. A
+few copies made before maintenance work are not cleaned up that way, and stay
+until they are removed by hand.</li>
+<li>The record of AI calls (your account id, and nothing you sent) is also kept
+in Job Hunter&rsquo;s private code repository on GitHub.</li>
+</ul>
+
+<h3>Who receives what</h3>
+<ul>
+<li><strong>Anthropic&rsquo;s Claude.</strong> Scoring a role sends the
+posting&rsquo;s text and details, your city, years in sales and title level,
+your answer on relocating, whether you set pay floors (not the amounts), and
+every fact you have confirmed. When a posting states a citizenship,
+work-authorization, sponsorship or clearance requirement, it also sends how
+your answer measured against it, which can state your answer in words, for
+example &ldquo;US citizen&rdquo;. Tailoring a resume also sends every line of
+the resume being tailored, including its name and contact lines. Under
+Anthropic&rsquo;s commercial terms, Anthropic does not train its models on what
+we send, and deletes it within 30 days by default. A request its systems flag
+under its usage policy can be kept for up to 2 years.</li>
+<li><strong>Cloudflare</strong>, which every request passes through, and which
+knows your email address from signing you in.</li>
+<li><strong>Google</strong>, which serves Job Hunter&rsquo;s typeface, so it
+receives your IP address and browser details; and Google sign-in, if you use
+it at Cloudflare&rsquo;s door.</li>
+<li><strong>{{NAME}}.</strong> The board&rsquo;s Flag link tells Job Hunter the
+role you flagged: its id, company, title, address and place, in the link itself.
+When you open a role&rsquo;s Job Hunter panel on the board, the board sends Job
+Hunter your email address and that role&rsquo;s id, so it can answer with your
+score for it, and counts those requests each minute under a one-way hash of
+your address.</li>
+<li><strong>Employers&rsquo; websites.</strong> When you give Job Hunter a
+posting&rsquo;s address, it reads that page once, from the owner&rsquo;s
+computer. It never reads LinkedIn.</li>
+<li><strong>Apple</strong> (iCloud Drive) holds the backup copies, and
+<strong>GitHub</strong> the record of AI calls.</li>
+<li>Job Hunter itself sends nothing to any employer, and emails no one.</li>
+</ul>
+
+<h3>Check what it writes</h3>
+<p>Scores and tailored resumes are written by an AI model and can be wrong. Check
+every line before you send it to anyone.</p>
+
+<h3>Copies, and deleting your data</h3>
+<p>You can download each tailored resume, as text or PDF, and each punchlist. For
+a copy of everything else, write to <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</p>
+<p>There is no delete button yet. Write to
+<a href="mailto:{{CONTACT}}">{{CONTACT}}</a> from the address you sign in with,
+and the owner deletes your account and everything in it from the database. That
+does not reach, at once:</p>
+<ul>
+<li>the backup copies, until they are replaced: the nightly ones within 14
+nights, and the copies made before maintenance work when they are removed by
+hand;</li>
+<li>the record of AI calls, which keeps your account id, and the server&rsquo;s
+log;</li>
+<li>what Cloudflare, Google, Apple and Anthropic keep under their own terms;</li>
+<li>the board&rsquo;s record of your beta code.</li>
+</ul>
+<p>An account nobody has used for 365 days is due to be deleted, and the owner
+deletes such accounts by hand.</p>
+</main>
+<!--site-footer-->
+</body>
+</html>

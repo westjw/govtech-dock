@@ -69,6 +69,7 @@ import { verify, tokenOf } from "./_access.js";
 import { SITE, NAME } from "./_brand.js";
 import { sessionOf, ours as ourCookie, onSite, unseal, SESSION, PENDING } from "./_session.js";
 import { CARD_CSS, FORM_CSS, emailForm, themeOf, themeSwitch } from "./_card.js";
+import { footerHTML } from "./_footer.js";
 
 export const GATED = true;
 
@@ -129,6 +130,13 @@ export const PUBLIC = [
   // the sector names, which the alerts page draws its choices from: the
   // public taxonomy, not the board (company-names.json stays gated)
   /^\/data\/sectors\.json$/,
+  // THE FOUR POLICY PAGES (owner, 2026-11-24, "do 3 fo sho"): Privacy,
+  // Terms, Copyright and Accessibility, readable by anyone. California and
+  // Delaware want the policy reachable from the first page, Google wants it
+  // where a stranger can read it, and a takedown notice must not need a
+  // sign-in. Every spelling Pages answers (it sends /privacy.html and
+  // /privacy/ to /privacy), and nothing else: they carry no board data.
+  /^\/(privacy|terms|copyright|accessibility)(\.html|\/)?$/,
 ];
 
 /* The front door: / with no query, or only the tracking parameters a
@@ -227,7 +235,9 @@ ${box}` : `<a class="btn" href="${esc(back)}">Sign in with email</a>`}<!--/googl
 <a class="about" href="${esc(SITE)}/">What is ${esc(NAME)}?</a>
 </div>
 ${themeSwitch(theme, here)}
-</div></main></body></html>
+</div></main>
+${footerHTML()}
+</body></html>
 `;
   return new Response(signinBlocks(html, google), {
     status, headers: { ...HEADERS, "content-type": "text/html; charset=utf-8" } });

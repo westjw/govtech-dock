@@ -85,7 +85,10 @@ async function themeSignin(res, request) {
   return new Response(request.method === "HEAD" ? null : themed(html, request), res);
 }
 
-const TAGLINE = "Every open sales role at state and local government technology companies.";
+/* TRUE OF THE BOARD (legal check, 2026-11-22): it reads the boards it can
+ * reach, and its own How page lists the ones it cannot. Pinned by
+ * selftest::check_the_sentences_the_code_contradicted_stay_corrected. */
+const TAGLINE = "Sales roles at state and local government technology companies.";
 
 /* The index is a static asset of this same deployment, read through
  * env.ASSETS: no network hop, and no second trip through this middleware.
@@ -265,7 +268,7 @@ export async function describe(request, env) {
   // canonical and no card (launch audit, 2026-10-06). Alerts is its own page,
   // /alerts. Each key's card is assets/og/<key>.png (check_share_cards).
   const TABS = {
-    jobs: ["Sales jobs in govtech", "Every open sales role at state and local government technology companies, in one list."],
+    jobs: ["Sales jobs in govtech", "Sales roles at state and local government technology companies, in one list."],
     companies: ["Govtech companies", "The companies selling technology to state and local government, and which of them are hiring."],
     conferences: ["Govtech conferences", "Where these companies exhibit, with dates, so you know which floor to stand on."],
     intel: ["Govtech market intel", "What the hiring across state and local government technology actually looks like."],

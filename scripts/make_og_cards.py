@@ -30,8 +30,11 @@ OUT = ROOT / "assets" / "og"
 # Title, then the line under it. The words are the ones the tab itself uses -
 # a card that promises something the page does not say is a card that lies.
 CARDS = {
-    "home": ("Every open sales role",
-             "at state and local government technology companies"),
+    # NOT "Every open sales role" (legal check, 2026-11-22): the board reads
+    # the boards it can reach, and its How page lists the ones it cannot.
+    # assets/og/home.png was drawn from the old words: run this script again.
+    "home": ("Sales roles at govtech companies",
+             "state and local government, from the job boards we can reach"),
     # {hiring}, NOT {orgs}. This said "across {orgs} companies" and rendered
     # 2,113 - every company on the map, including the 583 with no public board
     # and everyone hiring nobody. 152 companies carry a quota-carrying role.

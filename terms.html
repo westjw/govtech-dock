@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ONE OF THE FOUR POLICY PAGES (owner, 2026-11-24: "do 3 fo sho", item 3
+     of the 2026-11-22 legal check). Public: functions/_gate.js PUBLIC serves
+     it to anyone. Every statement here is meant to be true of the code
+     today; change the code and this page together. The double-brace tokens and
+     the site-footer mark are filled at build time by scripts/legal.py fill()
+     from functions/_brand.js, the one place the operator's facts live. The
+     head, band and theme line are the same in all four pages. -->
+<script>(function(){var t=null,m=/(?:^|;\s*)sled-theme=(light|dark)(?:;|$)/.exec(document.cookie||"");if(m)t=m[1];else{try{t=localStorage.getItem("sled-theme")}catch(e){}}if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)})();</script>
+<title>Terms of use &middot; {{NAME}}</title>
+<meta name="description" content="The terms for using {{NAME}} and Job Hunter: what the site is, fair use, claims and posting, and the law that applies.">
+<link rel="icon" href="/assets/mascot/svg/favicon.svg" type="image/svg+xml">
+<style>
+  /* The board's palette, restated as alerts.html restates it (no build step
+     templates a static page). --dim is Fog darkened to 4.6:1; no text here
+     is Fog itself, so every line clears WCAG AA in both themes. */
+  :root{ color-scheme:light; --bg:#E8F1F7; --panel:#FAF7F0; --line:#C9DCE8; --ink:#1F2536;
+         --dim:#556F82; --accent-text:#0B57C4; --beak:#F5A623;
+         --hdr-bg:#161B29; --hdr-ink:#E8F1F7; --hdr-mute:#9FB3C4; --hdr-line:#39435C; --hdr-tile:#E8F1F7; }
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){ color-scheme:dark;
+    --bg:#1F2536; --panel:#262E42; --line:#39435C; --ink:#E8F1F7; --dim:#A8BCCA; --accent-text:#76ABF9; }}
+  :root[data-theme=dark]{ color-scheme:dark;
+    --bg:#1F2536; --panel:#262E42; --line:#39435C; --ink:#E8F1F7; --dim:#A8BCCA; --accent-text:#76ABF9; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 Archivo,ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent-text);text-underline-offset:2px}
+  a:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:12px;background:var(--panel);padding:8px 12px;z-index:2}
+  header{background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:3px solid var(--beak)}
+  .hwrap{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--hdr-ink)}
+  .brand .mark{height:62px;width:auto;display:block;padding:5px 13px;background:var(--hdr-tile);border-radius:16px}
+  .brand .word{font-weight:800;font-size:25px;letter-spacing:.02em;line-height:1;white-space:nowrap}
+  .hwrap a:focus-visible{outline-color:var(--beak)}
+  main{max-width:760px;margin:0 auto;padding:36px 24px 24px}
+  h1{font-size:32px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+  h2{font-size:21px;line-height:1.3;margin:36px 0 8px;letter-spacing:-.01em;
+     padding-top:16px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 6px}
+  p,li{max-width:70ch}
+  ul,ol{padding-left:22px}
+  li{margin:0 0 6px}
+  .when{color:var(--dim);margin:0 0 18px}
+  .box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--beak);
+       padding:14px 18px;margin:18px 0}
+  .box p:first-child{margin-top:0}.box p:last-child,.box ul:last-child{margin-bottom:0}
+  nav.toc ul{list-style:none;padding:0;columns:2;column-gap:28px}
+  .tbl{overflow-x:auto;margin:12px 0}
+  table{border-collapse:collapse;font-size:14.5px;min-width:560px}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{font-weight:700}
+  code{font-size:13.5px;overflow-wrap:anywhere}
+  @media (max-width:640px){
+    .hwrap{padding:10px 16px}.brand .mark{height:48px;padding:4px 10px;border-radius:12px}
+    .brand .word{font-size:20px} main{padding:28px 16px 16px} h1{font-size:27px}
+    nav.toc ul{columns:1}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><div class="hwrap">
+  <a class="brand" href="/" aria-label="{{NAME}} home">
+    <img class="mark" src="/assets/mascot/svg/mascot-stand.svg" alt="">
+    <span class="word">{{NAME}}</span>
+  </a>
+</div></header>
+<main id="main" tabindex="-1">
+<h1>Terms of use</h1>
+<p class="when">Effective 24 November 2026.</p>
+
+<p>These terms are the agreement between you and {{OPERATOR}}, who runs
+{{NAME}} ({{POSTAL}}). They cover {{DOMAIN}} and Job Hunter at
+hunter.{{DOMAIN}}. By signing in, subscribing to alerts, claiming a company page
+or sending us anything, you agree to them. If you do not agree, do not use the
+site. What we keep about you is in the <a href="/privacy">privacy policy</a>.
+Questions go to <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</p>
+
+<h2>What {{NAME}} is, and is not</h2>
+<ul>
+<li>{{NAME}} lists sales roles at companies that sell to state and local
+government and schools, read from the job boards we can reach, with the
+companies behind them and the conferences they go to.</li>
+<li>We are not an employer, a recruiter or an employment agency. We do not take
+applications or pass them on: the apply link goes to the employer, and what
+happens there is between you and them.</li>
+<li>Using {{NAME}} or Job Hunter does not promise you a job, an interview or a
+reply.</li>
+</ul>
+
+<h2>The information is as we found it</h2>
+<p>We read postings and company pages by machine and by hand, and we try to get
+them right. Even so:</p>
+<ul>
+<li>a role may be filled or withdrawn before we notice;</li>
+<li>pay is read out of the posting&rsquo;s text by code, and level, family and
+whether a role carries a quota are inferred from its title by rules;</li>
+<li>company descriptions are written with an AI model from the company&rsquo;s
+own pages, and categories, competitors and conference details are our own
+judgment;</li>
+<li>Job Hunter&rsquo;s scores and tailored resumes are written by an AI model.</li>
+</ul>
+<p>Any of it can be wrong or out of date. Check anything that matters with the
+employer or the source before you rely on it. If you find a mistake, tell us at
+<a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</p>
+
+<h2>Your sign-in</h2>
+<p>Signing in is free. You must be at least 18 to use {{NAME}}. Your sign-in
+email, its code and your alert settings link open your account: keep them to
+yourself. You are responsible for what is done with them.</p>
+
+<h2>Using the site fairly</h2>
+<p>Do not:</p>
+<ul>
+<li>copy the boards in bulk, or read them with a script, a crawler or any tool
+other than an ordinary browser;</li>
+<li>try to get around the sign-in, a limit or a security measure, or put strain
+on the site on purpose;</li>
+<li>pretend to be someone else, claim a company you do not work for, or send
+anything false or misleading;</li>
+<li>post or send anything unlawful, including a job ad that discriminates or a
+role that is not real;</li>
+<li>send anything that holds malware, or that infringes someone else&rsquo;s
+rights;</li>
+<li>use our forms to send spam or to harass anyone.</li>
+</ul>
+
+<h2>Claiming a company page, and posting roles</h2>
+<ul>
+<li>Claim a page only for a company you work for and may speak for, with an
+address at its own domain.</li>
+<li>What you send must be accurate, and yours to send, or sent with the
+permission of whoever owns it. A role you post must be real, open, lawful, and
+carry any pay range or other detail the law where the job is requires.</li>
+<li>A person checks a claim first. After that, your description, write-up, logo
+and roles go onto the page without being reviewed first. Category requests and
+notes are always read by a person. Who your competitors are, and the category we
+file you under, stay ours to decide.</li>
+<li>We may edit, refuse or remove anything you send, and end a claim, at any
+time.</li>
+<li>You can hand a claim back at any time.</li>
+<li>Posting roles on {{NAME}} is free.</li>
+<li>You will cover our reasonable costs if what you send breaks these terms or
+someone else&rsquo;s rights and a claim is made against us because of it.</li>
+</ul>
+
+<h2>What you send us</h2>
+<p>You keep whatever rights you have in what you send: a company suggestion, a
+correction, a claim&rsquo;s description, write-up, logo or roles. You give us
+permission, which is not exclusive, costs nothing and runs worldwide, to store,
+copy, format, shorten, publish and display it on {{NAME}}, in its emails and in
+its public code repository, and to keep records of it, for as long as we need
+to. What you type into <em>Add a company</em> is posted at once as a public issue
+on GitHub, so leave out anything private. Nothing in these terms stops you from
+saying what you honestly think about a conference, a company or us.</p>
+
+<h2>Copyright and repeat infringers</h2>
+<p>If you believe something on {{NAME}} infringes your copyright, the
+<a href="/copyright">copyright page</a> says how to tell us and how a counter
+notice works. In appropriate circumstances we end the claims of anyone who
+repeatedly sends us infringing material, and remove what they sent.</p>
+
+<h2>Other people&rsquo;s sites and names</h2>
+<p>Postings, company websites and news items link out to sites we do not run, and
+we are not responsible for them. Company names and logos belong to their owners
+and are used only to show which company a role or page is about. {{NAME}} is not
+affiliated with, or endorsed by, the companies it lists, unless a page says the
+company has claimed it.</p>
+
+<h2>Job Hunter</h2>
+<p>Job Hunter is a closed beta, open only to people the owner admits, and it
+takes no payments. It may change, pause or end at any time. Check every line it
+writes before you send it to anyone: it can be wrong. What it keeps and sends is
+in the <a href="/privacy#job-hunter">privacy policy&rsquo;s Job Hunter
+section</a>.</p>
+
+<h2>No warranties</h2>
+<p>{{NAME}} and Job Hunter are provided &ldquo;as is&rdquo; and &ldquo;as
+available&rdquo;. To the fullest extent the law allows, we make no promise, of
+any kind, that they will be accurate, complete, available, secure or free of
+errors, or fit for any purpose, and we disclaim every warranty the law would
+otherwise imply, including merchantability, fitness for a particular purpose and
+non-infringement.</p>
+
+<h2>Limit on our liability</h2>
+<p>To the fullest extent the law allows, {{OPERATOR}} is not liable for any
+indirect, incidental, special, consequential or punitive damages, or for any
+lost profits, data, opportunities or goodwill, arising from {{NAME}}, Job Hunter
+or these terms, even if told they were possible. Our total liability for
+everything arising from them is limited to US$100. Some places do not allow some
+of these limits; where they do not, they apply as far as they can.</p>
+
+<h2>Ending</h2>
+<p>You can stop using {{NAME}} at any time, and the
+<a href="/privacy#rights">privacy policy</a> says how to have your data deleted.
+We may end your claim, stop your alerts, take back a role the owner gave you, or
+remove what you sent, if you break these terms or to protect the site or other
+people.</p>
+
+<h2>Parental controls</h2>
+<p>Parental control protections, such as computer hardware, software and
+filtering services, are commercially available and may help in limiting access to
+material that is harmful to minors. Lists of providers are published by consumer
+groups and by the Federal Trade Commission, at consumer.ftc.gov.</p>
+
+<h2>Changes to these terms</h2>
+<p>When we change these terms, the new version goes on this page with a new
+effective date. Using the site after that means you accept the new terms.</p>
+
+<h2>The law, and where disputes go</h2>
+<p>These terms are governed by the law of the State of New York, without regard
+to its rules on conflicts of law. Any dispute about {{NAME}}, Job Hunter or these
+terms will be heard only in the state or federal courts located in the State of
+New York, and you and we both agree to those courts&rsquo; jurisdiction.</p>
+
+<h2>The rest</h2>
+<p>If a part of these terms cannot be enforced, the rest still applies. Not
+enforcing a part at once does not waive it. These terms, with the privacy policy
+and the copyright page, are the whole agreement between you and us about the
+site.</p>
+</main>
+<!--site-footer-->
+</body>
+</html>

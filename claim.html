@@ -104,6 +104,9 @@
       company's own domain. That is the whole proof — we do not ask for a
       password, and we never store one.</p>
     <div class="row"><button id="go">Send me the link</button></div>
+    <p class="note" style="margin-top:8px">By claiming a page you agree to the
+      <a href="/terms">Terms</a>. The <a href="/privacy">privacy policy</a> says
+      what we keep and who sees it.</p>
     <div class="msg" id="m1" role="status"></div>
   </div>
   <div class="flag">Confirm your address, then we check you over by hand &mdash;
@@ -189,8 +192,10 @@
 
   <div class="panel" id="pane-contact" hidden>
     <h2 id="h-contact">Something else</h2>
-    <p class="note">Anything we have wrong that does not fit above. This reaches
-      a person, not a form handler.</p>
+    <p class="note">Anything we have wrong that does not fit above. A person
+      reads it. Like everything sent from this page, it is also copied each
+      night into this site&rsquo;s public code repository, with email addresses
+      taken out, so leave out anything private.</p>
     <textarea id="f-note" maxlength="600" aria-labelledby="h-contact"></textarea>
     <div class="row"><button data-send="contact">Send it</button></div>
     <div class="msg" id="m-contact" role="status"></div>
@@ -235,12 +240,14 @@
 
 <div id="dead" hidden>
   <h1>That link has expired</h1>
-  <p class="sub">Claim links last thirty days. Start again and we will send a
-    fresh one.</p>
+  <p class="sub">A claim link that is never confirmed lasts thirty days; a
+    confirmed claim lasts until it is handed back. Start again and we will send
+    a fresh one.</p>
   <p><a href="/claim">Claim a page →</a></p>
 </div>
 
 </div>
+<!--site-footer-->
 <script>
 const $ = (s) => document.querySelector(s);
 const qs = new URLSearchParams(location.search);

@@ -1979,6 +1979,10 @@
  </div>
 </header>
 <main><div id="stale"></div><div class="panel" id="view" tabindex="-1"><p class="empty boot" role="status">Loading the job board&hellip;</p></div></main>
+<!-- WHO RUNS THE SITE, and the four policy pages (owner, 2026-11-24). The
+     build puts scripts/legal.py footer_html() here; the operator's facts are
+     written once, in functions/_brand.js. -->
+<!--site-footer-->
 <!-- NOT A BLANK PANEL WHILE THE BOARD DOWNLOADS. #view was empty until
      data/board.json (about 700 KB compressed) had arrived and parsed, so a
      stranger on a slow connection saw the header over nothing (launch audit).
@@ -1995,8 +1999,9 @@
     <h2 id="add-h" style="margin:0 0 4px;font-size:19px;letter-spacing:-.02em">Add a company</h2>
     <p style="margin:0 0 16px;font-size:13px;color:var(--dim);line-height:1.5">
       A govtech company we are missing. A bot reads the site, works out the sector
-      and job board, and opens a pull request. A person reviews it before it
-      appears here, so nothing you send goes live on its own.</p>
+      and job board, and opens a pull request, and a person reviews it before the
+      company appears here. What you send is posted at once as a public issue on
+      GitHub, where anyone can read it, so leave out anything private.</p>
 
     <label for="add-url" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">
       Company website</label>
@@ -2051,8 +2056,8 @@ async function sendAdd(){
    this is the copy for when it cannot be reached, and it must not be an
    element lookup. Kept in step with functions/api/submit.js by hand: it is
    two constants, and the page has no build step to derive one from the other.
-   NOTE: the repo is private today, so this link only works for the owner
-   until it is flipped public. */
+   The repository is public, so this link works for anyone with a GitHub
+   account, and what they type there is public too. */
 const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=add-company.yml";
   const url=document.getElementById("add-url"),
         msg=document.getElementById("add-msg"),
@@ -3242,7 +3247,8 @@ function aggNote(){
   const names=hit.map(o=>o.name).join(" and ");
   return (hit.length===1?"One company":hit.length+" companies")
     +" &mdash; "+esc(names)+" &mdash; use a LinkedIn page as their careers page, "
-    +"because that is where they actually post; those rows are read from it. "
+    +"because that is where they actually post. The board does not read LinkedIn, "
+    +"so their roles appear here only when a person copies one in by hand. "
     +"Every other row comes off the company&rsquo;s own board.";
 }
 
@@ -7748,9 +7754,9 @@ function co(id,fromUrl){
     : claimed
     ? `<section class="coclaim"><h3>Claimed by the company</h3>
         <p>Somebody at ${esc(dom||o.name)} confirmed an address on that domain${
-          claimed.on?` in ${esc(claimed.on)}`:""}. Corrections from them are
-          reviewed here like any other, and they cannot edit who their
-          competitors are.</p></section>`
+          claimed.on?` in ${esc(claimed.on)}`:""}. Once a person here has
+          checked the claim, what they send for this page goes up without being
+          reviewed first. They cannot edit who their competitors are.</p></section>`
     : `<section class="coclaim"><h3>Work at ${esc(o.name)}?</h3>
         <p>Claim this page and you can correct what it says, post your open
           roles, and tell us if we have filed you in the wrong place. It takes
@@ -7777,9 +7783,8 @@ function co(id,fromUrl){
     </section>`:""}
     ${coRivals(o,sibs,inCat)}
     ${coClaim(o)}
-    <section><p class="coprov">Record last verified${
-      lastLooked(o)?" "+esc(lastLooked(o)):""}${
-      o.researched?" by hand":""}. ${
+    <section><p class="coprov">Board last checked${
+      lastLooked(o)?" "+esc(lastLooked(o)):""}. ${
       readable&&o.ats&&o.ats!=="html"
         ? `Roles read from ${esc(o.ats)} nightly.`
         : "Roles are checked by hand."}</p></section>
@@ -8014,7 +8019,7 @@ function how(){
     rows arrived that way${bySrc.manual?`, and ${n(bySrc.manual)} were read by hand off a
     page no fetcher can enumerate`:""}. Nothing here is written by a person
     guessing. ${aggNote()} The apply link goes straight out to the
-    employer; this board hosts no application and asks you for no account.</p>
+    employer; this board hosts no application.</p>
 
   <div class="sechead"><h2>What we cannot see, and why that is on the page</h2></div>
   <p class="hint" style="max-width:80ch"><strong>A page scan never proves absence.</strong>
@@ -8054,8 +8059,8 @@ function how(){
     this board without somebody agreeing with it.</p>
 
   <p class="foot">If a row here is wrong &mdash; a filled role still listed, a board
-    pointed at the wrong company, a company we have miscategorised &mdash; the fastest fix
-    is to send it in the same way. This page is the record of what the board knows about
+    pointed at the wrong company, a company we have miscategorised &mdash; write to the
+    address at the foot of this page. This page is the record of what the board knows about
     itself; it is generated from the same file the job list is.</p>
 
   ${/* THE STATIC PAGES, LINKED FROM SOMEWHERE A PERSON CAN REACH.

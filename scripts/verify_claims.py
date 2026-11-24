@@ -46,6 +46,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import brand                                                    # noqa: E402
 import digest                                                   # noqa: E402
+import legal                                                    # noqa: E402
 import employer_log                                             # noqa: E402
 import sync_claims                                              # noqa: E402
 
@@ -218,7 +219,7 @@ def welcome(row: dict) -> tuple[str, str, str]:
     text = (
         f"{row['name']} is verified on {brand.NAME}.\n\n"
         f"From now on {listed} go straight onto your page - no review, no "
-        f"waiting on us. Posting roles is free and stays free.\n\n"
+        f"waiting on us. Posting roles on {brand.NAME} is free.\n\n"
         f"Three things stay ours, and they are worth saying out loud:\n"
         f"  - your competitors. Who a buyer shortlists you against is not "
         f"yours to edit, and a market map where vendors curate their own "
@@ -236,7 +237,7 @@ def welcome(row: dict) -> tuple[str, str, str]:
         We looked, and you are who you said you were.</p>
         <p style="margin:0 0 14px">From now on {listed} go straight onto your page
         &mdash; no review, no waiting on us.
-        Posting roles is free and stays free.</p>
+        Posting roles on {brand.NAME} is free.</p>
         <p style="margin:0 0 8px">Three things stay ours, and they are worth saying
         out loud:</p>
         <ul style="margin:0 0 18px;padding-left:20px">
@@ -251,7 +252,10 @@ def welcome(row: dict) -> tuple[str, str, str]:
         {digest.button(page, "Open your page")}
         <p style="margin:18px 0 0;font-size:13px;color:#556F82">You can hand the
         claim back at any time, and nothing you sent is held hostage if you do.</p>""",
-        [["Their page", page], [brand.NAME, SITE]])
+        [["Their page", page], [brand.NAME, SITE]],
+        f"You get this because you claimed {row['name']} on {brand.NAME} with this address.")
+    text += "\n" + legal.mail_footer_text(
+        f"You get this because you claimed {row['name']} on {brand.NAME} with this address.")
     return sub, text, html
 
 

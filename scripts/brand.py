@@ -18,5 +18,38 @@ PUBLIC_ASSETS = _DATA["public_assets"]
 PALETTE = {k: v["hex"] for k, v in _DATA["palette"].items()}
 
 
+# WHO RUNS THE SITE, read out of functions/_brand.js, which is the one place
+# it is written (2026-11-24). Not restated here: a second copy is the thing
+# that would rot, and a Worker cannot read this side. Placeholders until the
+# owner fills them in there; selftest refuses a build that would print one.
+_JS = (ROOT / "functions" / "_brand.js").read_text()
+
+
+def _js_const(name: str) -> str:
+    import re
+    m = re.search(r'^export const %s = "([^"\n]*)";' % name, _JS, re.M)
+    if not m:
+        raise SystemExit(f"functions/_brand.js has no plain string `export const {name}`")
+    return m.group(1)
+
+
+OPERATOR = _js_const("OPERATOR")
+POSTAL = _js_const("POSTAL")
+PHONE = _js_const("PHONE")
+CONTACT = "contact@" + DOMAIN
+
+
+# A PLACEHOLDER is a capital letter and up to 80 more characters between [[
+# and ]], on one line: "[[OPERATOR'S LEGAL NAME]]", or its HTML-escaped form.
+# Not a JSON array of arrays, which the board's own pages carry ([["Parks"...).
+PLACEHOLDER = r"\[\[[A-Z][^\[\]<>\"\n]{0,80}\]\]"
+
+
+def is_placeholder(value: str) -> bool:
+    """A value the owner has not filled in yet, or one with a placeholder in it."""
+    import re
+    return bool(re.search(PLACEHOLDER, value or "")) or not (value or "").strip()
+
+
 def all_of() -> dict:
     return _DATA

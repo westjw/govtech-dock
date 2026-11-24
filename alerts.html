@@ -153,16 +153,26 @@
 </header>
 <div class="wrap">
   <h1>Role alerts</h1>
-  <p class="sub">Every open sales role at state &amp;
-    local govtech companies. It&rsquo;s tough SLEDing out there.</p>
+  <p class="sub">Sales roles at state &amp; local govtech companies, read
+    every night from the job boards we can reach. It&rsquo;s tough SLEDing out there.</p>
   <div id="view"></div>
+  <!-- TRUE OF THE CODE (legal check, 2026-11-22): functions/api/alerts.js
+       keeps the address, the settings, the saved and unsaved roles and the
+       times below; Cloudflare's Web Analytics counts page views without a
+       cookie (DEPLOY.md, "Done 2026-10-14"); an address that has not
+       confirmed is sent the confirmation request and nothing else. Pinned by
+       selftest::check_the_sentences_the_code_contradicted_stay_corrected. -->
   <p class="foot">
-    We store your email address, these settings, and any roles you saved. Nothing
-    else: no name, no password, no tracking. Unsubscribing deletes the record
-    rather than filing it away. Nothing is ever sent to an address that has not
-    confirmed it wants mail.
+    We store your email address, these settings, the roles you saved and the
+    ones you unsaved, when the subscription was made and when we last emailed
+    it. No name and no password. No advertising or cross-site trackers;
+    Cloudflare counts page views without cookies. Unsubscribing deletes the
+    subscription rather than filing it away. Until an address confirms, these
+    alerts send it nothing but the request to confirm. The whole of it is in
+    the <a href="/privacy">privacy policy</a>.
   </p>
 </div>
+<!--site-footer-->
 
 <script>
 const $=s=>document.querySelector(s);

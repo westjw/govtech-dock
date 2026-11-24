@@ -27,6 +27,29 @@ export const SITE = "https://sledjobs.com";
 export const DOMAIN = "sledjobs.com";
 export const NAME = "SLED JOBS";
 export const FROM = "SLED JOBS <alerts@sledjobs.com>";
+
+/* WHO RUNS THE SITE, AND WHERE TO WRITE (owner, 2026-11-24: "I run it
+ * personally"; a postal address, a P.O. box or a mailbox service, is coming).
+ * Every page's footer, the Privacy, Terms, Copyright and Accessibility pages,
+ * and every email print these. THIS IS THE ONE PLACE THEY ARE WRITTEN:
+ * scripts/brand.py reads them out of this file for the Python half (the
+ * site build, the digests), and functions/_footer.js for the Functions.
+ *
+ * OPERATOR and POSTAL ARE PLACEHOLDERS until the owner gives his exact legal
+ * name and his postal address, and PHONE until he gives the number the
+ * Copyright page prints for the copyright agent (17 U.S.C. 512(c)(2) asks
+ * for the agent's name, address, phone and email; a forwarding number will
+ * do). A placeholder is anything between [[ and ]],
+ * and selftest::check_the_operator_is_named_before_anything_ships fails while
+ * any one is, or while "[[" reaches any built page or rendered email - so a
+ * build carrying them cannot be published by accident. Fill them in here and
+ * nowhere else (CLAUDE.md, "Who runs the site"). CONTACT is the site's own
+ * address, forwarded by Cloudflare Email Routing once the owner sets it up. */
+export const OPERATOR = "[[OPERATOR'S LEGAL NAME]]";
+export const POSTAL = "[[OPERATOR'S POSTAL ADDRESS]]";
+export const PHONE = "[[COPYRIGHT AGENT'S PHONE NUMBER]]";
+export const CONTACT = `contact@${DOMAIN}`;
+
 // Where an email loads its images while the site is signed-in only; see
 // data/brand.json _public_assets_comment.
 export const PUBLIC_ASSETS = "https://raw.githubusercontent.com/westjw/govtech-dock/main";

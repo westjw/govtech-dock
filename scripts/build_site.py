@@ -32,6 +32,8 @@ import sys
 import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(ROOT / "scripts"))
+import legal                                                    # noqa: E402
 
 def claim_href(company_id: str) -> str:
     """Where "Claim this page" goes: SLED HQ's claim page once the switch is
@@ -62,8 +64,11 @@ def stamp_claims(board: dict) -> None:
 # Everything the public site is allowed to serve. Adding a file here is a
 # deliberate act; nothing is included by walking a directory.
 # landing.html is the public front page: functions/_gate.js serves it at / to a
-# visitor with no sign-in (owner, 2026-10-22).
-SHIP = ["index.html", "alerts.html", "claim.html", "landing.html"]
+# visitor with no sign-in (owner, 2026-10-22). The four policy pages
+# (scripts/legal.py PAGES; owner, 2026-11-24, "do 3 fo sho") are public too:
+# the gate's PUBLIC list serves them to anyone.
+SHIP = ["index.html", "alerts.html", "claim.html", "landing.html",
+        "privacy.html", "terms.html", "copyright.html", "accessibility.html"]
 
 
 # Queue-row fields the admin page never reads. "why" and "evidence" are the
@@ -111,6 +116,7 @@ a{{color:var(--link)}}</style></head><body>
 <div class="band"><a href="/">{name}</a> &middot; Job Hunter, closed beta</div>
 <main><h1>Job Hunter</h1><p class="kv" id="who">Checking who you are&hellip;</p><div id="body"></div>
 <p><a href="/">Back to the board</a><span id="adm"></span></p></main>
+{legal.footer_html()}
 <script>
 (async () => {{
   const who = document.getElementById("who"), body = document.getElementById("body");
@@ -124,7 +130,7 @@ a{{color:var(--link)}}</style></head><body>
     const adm = document.getElementById("adm"); adm.append(" \u00b7 ", a);
   }}
   if (roles.includes("hunter") || roles.includes("owner")) {{
-    body.innerHTML = '<div class="in"><b>You are in the beta.</b> Job Hunter reads the roles on this board, scores them against what you have told it about yourself, and drafts nothing on its own: every application is yours to send. <a href="{app}">Open Job Hunter</a>. On this board, the Flag beside any role puts it on your Job Hunter board.</div>';
+    body.innerHTML = '<div class="in"><b>You are in the beta.</b> Job Hunter reads the roles on this board, scores them against what you have told it about yourself, and drafts nothing on its own: every application is yours to send. <a href="{app}">Open Job Hunter</a>. On this board, the Flag beside any role puts it on your Job Hunter board. What it keeps and what it sends to Anthropic are in the <a href="/privacy#job-hunter">Job Hunter section of the privacy policy</a>.</div>';
     return;
   }}
   /* A CODE, FOR SOMEBODY THE OWNER HAS MET. Access plus the Users board is
@@ -140,9 +146,21 @@ a{{color:var(--link)}}</style></head><body>
   const KEY = "sledjobs.beta.v1";
   let held = null;
   try {{ held = JSON.parse(localStorage.getItem(KEY) || "null"); }} catch (e) {{}}
+  /* A RECORD IS READ AS WHAT IT WAS (2026-11-24). A code redeemed before
+     then was shown version 2026-09-23 of the words, which said Job Hunter
+     was not running; this browser kept that text, with no version. It is
+     shown as the words agreed to then, and said to be out of date, never
+     passed off as today's (functions/api/beta.js CONSENTS). */
   const inBeta = (rec) => {{
+    const ver = rec.consent_version || "2026-09-23";
+    const old = ver === "2026-09-23";
     body.innerHTML = '<div class="in"><b>You are on the beta list.</b> '
-      + 'Redeemed ' + esc(rec.on || "") + '.<br><br>' + esc(rec.consent_text || "")
+      + 'Redeemed ' + esc(rec.on || "") + '. The words you were shown (version '
+      + esc(ver) + '):<br><br>' + esc(rec.consent_text || "")
+      + (old ? '<br><br><b>Those words are out of date.</b> Job Hunter has been '
+        + 'running since 14 October 2026.' : '')
+      + '<br><br>What Job Hunter keeps and sends today is in the '
+      + '<a href="/privacy#job-hunter">Job Hunter section of the privacy policy</a>.'
       + '</div>';
   }};
   const esc = (t) => String(t).replace(/[&<>"]/g, c =>
@@ -171,7 +189,8 @@ a{{color:var(--link)}}</style></head><body>
     }} catch (e) {{ r = {{ error: "unreachable" }}; }}
     go.disabled = false;
     if (r.ok) {{
-      const rec = {{ code, on: r.on, consent_text: (r.consent || {{}}).text }};
+      const rec = {{ code, on: r.on, consent_text: (r.consent || {{}}).text,
+                    consent_version: (r.consent || {{}}).version }};
       try {{ localStorage.setItem(KEY, JSON.stringify(rec)); }} catch (e) {{}}
       return inBeta(rec);
     }}
@@ -899,6 +918,7 @@ def _page(title: str, desc: str, canonical: str, body: str, brand: dict,
 <style>{css}</style></head><body>
 <div class="band"><a href="/">{html.escape(brand['name'])}</a></div>
 {main}
+{legal.footer_html()}
 </body></html>
 """
 
@@ -2175,9 +2195,10 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
         when = esc(str(claimed.get("on") or ""))
         rail += ('<section class="coclaim"><h3>Claimed by the company</h3>'
                  f'<p>Somebody at {esc(dom or o["name"])} confirmed an address on '
-                 f'that domain{f" in {when}" if when else ""}. Corrections from them '
-                 f'are reviewed here like any other, and they cannot edit who their '
-                 f'competitors are.</p></section>')
+                 f'that domain{f" in {when}" if when else ""}. Once a person here has '
+                 f'checked the claim, what they send for this page goes up without '
+                 f'being reviewed first. They cannot edit who their competitors '
+                 f'are.</p></section>')
     else:
         rail += ('<section class="coclaim">'
                  f'<h3>Work at {esc(o["name"])}?</h3>'
@@ -2191,9 +2212,8 @@ def company_page_html(o: dict, mine: list, board: dict, brand: dict,
     # system that does not exist; the strip one screen up already says the
     # page is scanned rather than enumerated, and this line agrees with it.
     nightly = readable and ats and ats not in ("html", "unknown")
-    rail += (f'<section><p class="coprov">Record last verified'
-             f'{" " + esc(last_looked(o)) if last_looked(o) else ""}'
-             f'{" by hand" if o.get("researched") else ""}. '
+    rail += (f'<section><p class="coprov">Board last checked'
+             f'{" " + esc(last_looked(o)) if last_looked(o) else ""}. '
              f'{f"Roles read from {esc(ats)} nightly." if nightly else "Roles are checked by hand."}'
              f'</p></section>')
 
@@ -3376,8 +3396,8 @@ def write_noscript(out: pathlib.Path, board: dict, brand: dict) -> int:
     block = (
         '<noscript><div class="nojs">'
         f'<h1>{html.escape(name)}</h1>'
-        f'<p>Every open sales role at state and local government technology '
-        f'companies. <strong>{n_roles:,} open sales roles</strong> at '
+        f'<p>Sales roles at state and local government technology companies, '
+        f'from the job boards we can reach. <strong>{n_roles:,} open sales roles</strong> at '
         f'{n_cos:,} companies, out of '
         f'{len(board.get("organizations") or []):,} we track, rebuilt every '
         f'night.</p>'
@@ -3498,7 +3518,7 @@ def _write_404(out: pathlib.Path, brand: dict) -> None:
 <p>The page you asked for is not here. A role that has come off the board, or a
 company record that was merged into another, both end up looking like this.</p>
 <p><a href="/">Go to the front page</a></p>
-</div></body></html>
+</div>{legal.footer_html()}</body></html>
 """)
 
 
@@ -3526,11 +3546,13 @@ def sign_in_version(html: str, google: bool) -> str:
 
 
 def ship_file(name: str, out: pathlib.Path) -> None:
-    """One of SHIP into the output, landing.html with its sign-in chosen."""
+    """One of SHIP into the output, landing.html with its sign-in chosen, and
+    every page with its footer and the operator's facts filled in
+    (legal.fill: who runs the site is written once, in functions/_brand.js)."""
+    text = (ROOT / name).read_text()
     if name == "landing.html":
-        (out / name).write_text(sign_in_version((ROOT / name).read_text(), google_sign_in()))
-    else:
-        shutil.copy2(ROOT / name, out / name)
+        text = sign_in_version(text, google_sign_in())
+    (out / name).write_text(legal.fill(text))
 
 
 def boards_signed_in() -> bool:
