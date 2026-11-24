@@ -35,6 +35,7 @@ import { whoIs } from "../_roles.js";
 import { configured, onSite, seal, unseal, ours, random, now, setCookie, dropCookie, sameCode } from "../_session.js";
 import { redirect } from "../_signin_page.js";
 import { CARD_CSS, FORM_CSS, esc, themeOf } from "../_card.js";
+import { footerHTML } from "../_footer.js";
 import { setUp, readAuthorize, checkAuthorize, mintCode, JH_ORIGIN, JH_ROLES, AUTHORIZE,
          REQUEST_MINUTES } from "../_oidc.js";
 
@@ -65,7 +66,9 @@ ${CARD_CSS}${FORM_CSS}
 <h1>${esc(heading)}</h1>
 ${lines.map((l) => `<p>${l}</p>`).join("\n")}
 <div class="acts">${acts}</div>
-</div></main></body></html>
+</div></main>
+${footerHTML()}
+</body></html>
 `;
   const h = new Headers({ "content-type": "text/html; charset=utf-8", "cache-control": "no-store",
     "x-robots-tag": "noindex", "referrer-policy": "no-referrer", "x-frame-options": "DENY" });

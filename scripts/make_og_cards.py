@@ -32,7 +32,9 @@ OUT = ROOT / "assets" / "og"
 CARDS = {
     # NOT "Every open sales role" (legal check, 2026-11-22): the board reads
     # the boards it can reach, and its How page lists the ones it cannot.
-    # assets/og/home.png was drawn from the old words: run this script again.
+    # assets/og/home.png was drawn from the old words: run this script again
+    # (it needs the network, for the typeface). Until it is, rendered.json
+    # records no words for it and selftest::check_share_cards fails.
     "home": ("Sales roles at govtech companies",
              "state and local government, from the job boards we can reach"),
     # {hiring}, NOT {orgs}. This said "across {orgs} companies" and rendered
@@ -131,10 +133,17 @@ def main() -> int:
     # preview still said solesourcejobs.com five weeks later, because the
     # domain guard reads text. This record is the text it can read:
     # selftest.check_share_cards refuses cards drawn for another domain.
+    #
+    # AND THE WORDS (review, 2026-11-24). CARDS was changed off "Every open
+    # sales role" and home.png kept saying it, because nothing compared the
+    # picture with the words it was drawn from. The words each card was drawn
+    # with are recorded too, and check_share_cards holds them to CARDS.
     (OUT / "rendered.json").write_text(json.dumps({
         "domain": brand["domain"], "name": brand["name"],
         "rendered_on": dt.date.today().isoformat(),
-        "orgs": orgs, "hiring": hiring}, indent=1) + "\n")
+        "orgs": orgs, "hiring": hiring,
+        "cards": {name: [title, sub.format(orgs=orgs, hiring=hiring)]
+                  for name, (title, sub) in CARDS.items()}}, indent=1) + "\n")
     print("  wrote assets/og/rendered.json")
     return 0
 

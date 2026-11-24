@@ -8,7 +8,7 @@
  */
 import { NAME } from "./_brand.js";
 import { G_MARK, GOOGLE } from "./_gate.js";
-import { CARD_CSS, FORM_CSS, THEME_HTML, switchSlot, emailForm, esc, themeOf, themeSwitch } from "./_card.js";
+import { CARD_CSS, FORM_CSS, THEME_HTML, TERMS_NOTE, switchSlot, emailForm, esc, themeOf, themeSwitch } from "./_card.js";
 import { LINK_MINUTES, SESSION_DAYS, unseal, ours, PENDING } from "./_session.js";
 import { footerHTML } from "./_footer.js";
 
@@ -94,6 +94,7 @@ ${note(message)}
 ${google ? `<a class="btn btn-g" href="/signin/google?to=${esc(encodeURIComponent(to))}">${G_MARK}Continue with Google</a>
 <p class="or">or with your email</p>` : ""}
 ${emailForm(to, email)}
+${TERMS_NOTE}
 </div>
 <p class="next">We email you a link and a code. There is no account to make and nothing to remember: the sign-in is kept on this device for ${SESSION_DAYS} days.</p>
 <a class="about" href="/">What is ${esc(NAME)}?</a>`;

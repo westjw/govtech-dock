@@ -10807,9 +10807,18 @@ const env = { ALERTS: {
 } };
 store.set("beta:codes", JSON.stringify({ "JH-AAAA-BBBB": { minted_on: "2026-09-01" } }));
 const hdr = (ip) => ({ get: (k) => (k === "cf-connecting-ip" ? ip : null) });
-const post = (code, ip = "192.0.2.1") => onRequestPost({
-  request: { json: async () => ({ code }), headers: hdr(ip) }, env });
+// every redemption names the version of the words its page showed
+const post = (code, ip = "192.0.2.1", ver = CONSENT.version) => onRequestPost({
+  request: { json: async () => ({ code, consent_version: ver }), headers: hdr(ip) }, env });
 const out = {};
+// THE WORDS BEFORE THE YES: a GET with no code answers them, and a POST that
+// names no version, or another one, is refused before anything is written
+out.words = await (await onRequestGet({ request: { url: "https://sledjobs.com/api/beta" }, env: {} })).json();
+const keysBefore = [...store.keys()].length;
+out.unshown = await (await onRequestPost({ request: { json: async () => ({ code: "JH-AAAA-BBBB" }),
+                                                      headers: hdr("192.0.2.1") }, env })).json();
+out.staleWords = await (await post("JH-AAAA-BBBB", "192.0.2.1", "2026-09-23")).json();
+out.writtenBeforeYes = [...store.keys()].length - keysBefore;
 out.good = await (await post("jh-aaaa-bbbb ".trim())).json();
 out.twice = await (await post("JH-AAAA-BBBB")).json();
 out.unknown = await (await post("JH-ZZZZ-ZZZZ")).json();
@@ -10841,6 +10850,20 @@ console.log(JSON.stringify(out));
         return errors + fail(f"beta.js threw: {tail[-1][:120] if tail else 'no output'}")
     got = json.loads(r.stdout)
 
+    # THE WORDS ARE SHOWN BEFORE THE YES (review, 2026-11-24): /beta/ showed
+    # a code box alone, the POST stored CONSENT as agreed, and the words were
+    # printed for the first time after the click. Now the GET answers them and
+    # a POST must name the version shown; nothing else is stored.
+    cur0 = got.get("current") or {}
+    if (got.get("words") or {}).get("consent") != cur0:
+        errors += fail(f"GET /api/beta with no code does not answer the current words: {got.get('words')}")
+    for k in ("unshown", "staleWords"):
+        r0 = got.get(k) or {}
+        if r0.get("ok") or r0.get("why") != "consent_not_shown" or r0.get("consent") != cur0:
+            errors += fail(f"a redemption naming {'no' if k == 'unshown' else 'an old'} version of the "
+                           f"words was not refused with the current words: {r0}")
+    if got.get("writtenBeforeYes"):
+        errors += fail(f"a refused redemption still wrote {got.get('writtenBeforeYes')} key(s)")
     if not got["good"].get("ok"):
         errors += fail(f"a live code was refused: {got['good']}")
     # lowercase in, uppercase out - a code is typed by somebody reading it
@@ -10921,6 +10944,56 @@ console.log(JSON.stringify(out));
                  'consent_version: (r.consent || {}).version', '/privacy#job-hunter'):
         if need not in hp:
             errors += fail(f"the /beta/ page no longer reads an old redemption as what it was ({need!r})")
+    if "The words you were shown" in hp:
+        errors += fail("the /beta/ page labels the stored words as the ones shown before the yes")
+    # AND THE PAGE ITSELF, RUN: the words are on it, above the button, before
+    # anything is posted, and the POST names the version it showed
+    main_js = next((x for x in re.findall(r"<script>(.*?)</script>", hp, re.S) if "/api/whoami" in x), "")
+    words = {"version": cur.get("version"), "text": cur.get("text")}
+    page_run = """
+const els = {};
+const el = (id) => els[id] || (els[id] = { id, innerHTML: "", textContent: "", value: "", disabled: false,
+  append() {}, addEventListener() {}, click() { return this.onclick && this.onclick(); } });
+globalThis.document = { getElementById: el, createElement: () => ({}), cookie: "" };
+globalThis.localStorage = { getItem: () => null, setItem() {} };
+const W = @WORDS@;
+const calls = [];
+globalThis.fetch = async (url, init) => {
+  const method = (init && init.method) || "GET";
+  calls.push({ url, method, body: init && init.body });
+  if (url === "/api/whoami") return { ok: true, json: async () => ({ signed_in: true, roles: [], handle: "x" }) };
+  if (url === "/api/beta" && method === "GET") return { ok: true, json: async () => ({ consent: W }) };
+  return { ok: true, json: async () => ({ ok: true, on: "2026-11-24", consent: W }) };
+};
+""" + main_js + """
+await new Promise((r) => setTimeout(r, 50));
+const before = (els.body || {}).innerHTML || "";
+const posted = calls.filter((c) => c.method === "POST").length;
+if (els.bc) els.bc.value = "JH-AAAA-BBBB";
+if (els.bgo && els.bgo.onclick) await els.bgo.onclick();
+const p = calls.find((c) => c.method === "POST");
+console.log(JSON.stringify({ before, posted, post: p ? JSON.parse(p.body) : null,
+                             after: (els.body || {}).innerHTML || "" }));
+"""
+    r2 = subprocess.run(["node", "--input-type=module", "-e", page_run.replace("@WORDS@", json.dumps(words))],
+                        capture_output=True, text=True, timeout=30)
+    if r2.returncode or not main_js:
+        return errors + fail(f"the /beta/ page's script would not run: {(r2.stderr or 'no script')[-160:]}")
+    run = json.loads(r2.stdout.strip().splitlines()[-1])
+    shown = (cur.get("text") or "").replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;") \
+        .replace('"', "&quot;")
+    before = run.get("before") or ""
+    if not shown or shown not in before:
+        errors += fail("the /beta/ page does not show the words a redemption agrees to before the click")
+    elif 'id="bgo"' not in before or before.index(shown) > before.index('id="bgo"') \
+            or "Agree and redeem" not in before or "By redeeming you agree" not in before:
+        errors += fail("the /beta/ page's words are not above an 'Agree and redeem' button that says it agrees")
+    if run.get("posted"):
+        errors += fail("the /beta/ page posted before anybody pressed its button")
+    if (run.get("post") or {}) != {"code": "JH-AAAA-BBBB", "consent_version": cur.get("version")}:
+        errors += fail(f"the /beta/ page's redemption does not name the version it showed: {run.get('post')}")
+    if "The words recorded with your redemption" not in (run.get("after") or ""):
+        errors += fail("after redeeming, the /beta/ page does not show the words recorded")
     return errors
 
 
@@ -10950,7 +11023,7 @@ const foot = await import("@FN@/_footer.js");
 const gate = await import("@FN@/_gate.js");
 const sp = await import("@FN@/_signin_page.js");
 const out = { brand: { OPERATOR: brand.OPERATOR, POSTAL: brand.POSTAL, PHONE: brand.PHONE,
-                       CONTACT: brand.CONTACT, DOMAIN: brand.DOMAIN },
+                       EFFECTIVE: brand.EFFECTIVE, CONTACT: brand.CONTACT, DOMAIN: brand.DOMAIN },
               footer: foot.footerHTML(), mailHTML: foot.mailFooterHTML("WHY-LINE"),
               mailText: foot.mailFooterText("WHY-LINE"), pages: {}, mails: {} };
 out.pages.holding = await gate.holdingPage(new URL("https://sledjobs.com/?tab=jobs"), 403, "line").text();
@@ -10960,6 +11033,20 @@ out.pages.message = await sp.messagePage(400, "Heading", "Line").text();
 out.pages.confirm = await sp.confirmPage("someone@example.com", "t".repeat(48)).text();
 out.pages.signedout = await sp.signedOutPage().text();
 out.pages.signout = await sp.signoutPage().text();
+// WITH GOOGLE ON, and off the site's own address, where the card has no form
+// (review, 2026-11-24: the notice sat inside the email form only)
+out.pages.holding_google = await gate.holdingPage(new URL("https://sledjobs.com/?tab=jobs"), 403, "line",
+                                                  undefined, true).text();
+out.pages.holding_away = await gate.holdingPage(new URL("https://www.sledjobs.com/?tab=jobs"), 403, "line",
+                                                undefined, false).text();
+out.pages.holding_away_google = await gate.holdingPage(new URL("https://www.sledjobs.com/?tab=jobs"), 403,
+                                                       "line", undefined, true).text();
+out.pages.signin_google = await sp.signinForm("/", { google: true }).text();
+// THE JOB HUNTER SIGN-IN PAGES THE BOARD DRAWS (functions/oidc/authorize.js
+// page(), behind every one of them): the one an unconfigured board answers
+const az = await import("@FN@/oidc/authorize.js");
+out.pages.oidc = await (await az.onRequestGet({ request: new Request("https://sledjobs.com/oidc/authorize"),
+                                                env: {} })).text();
 console.log(JSON.stringify(out));
 """
 
@@ -11020,16 +11107,27 @@ def check_the_operator_is_named_before_anything_ships() -> int:
     import digest as _digest
     import legal as _legal
     errors = 0
-    what = {"OPERATOR": "exact legal name", "POSTAL": "postal address (a P.O. box or a mailbox service will do)",
-            "PHONE": "phone number for the copyright agent"}
+    what = {"OPERATOR": "the owner's exact legal name",
+            "POSTAL": "the owner's postal address (a P.O. box or a mailbox service will do)",
+            "PHONE": "the owner's phone number for the copyright agent",
+            "EFFECTIVE": "the day the four policy pages go live, written as \"24 November 2026\","}
     for name, words in what.items():
         v = getattr(_brand, name)
         if _brand.is_placeholder(v):
-            errors += fail(f"functions/_brand.js {name} is still a placeholder ({v!r}). Fill in the "
-                           f"owner's {words} there and nowhere else (CLAUDE.md, \"Who runs the site\") "
-                           f"before this is published: "
+            errors += fail(f"functions/_brand.js {name} is still a placeholder ({v!r}). Fill in "
+                           f"{words} there and nowhere else (CLAUDE.md, \"Who runs the site\") before "
+                           f"this is published (build_site.py refuses to build until then): "
                            + ("the Copyright page prints it" if name == "PHONE"
+                              else "each policy page prints it as its effective date" if name == "EFFECTIVE"
                               else "every page's footer and every email print it"))
+    # A FILLED-IN DATE IS A DATE: "Effective 1 Dec" or "tomorrow" is no
+    # effective date (CalOPPA asks for one)
+    if not _brand.is_placeholder(_brand.EFFECTIVE):
+        try:
+            dt.datetime.strptime(_brand.EFFECTIVE, "%d %B %Y")
+        except ValueError:
+            errors += fail(f"functions/_brand.js EFFECTIVE is {_brand.EFFECTIVE!r}, not a date written "
+                           f"as \"24 November 2026\"")
     if _brand.CONTACT != "contact@" + _brand.DOMAIN:
         errors += fail(f"the contact address is {_brand.CONTACT!r}, not contact@ the site's domain")
 
@@ -11047,6 +11145,10 @@ def check_the_operator_is_named_before_anything_ships() -> int:
         for name in need:
             if _h.escape(getattr(_brand, name)) not in pages[f].split('<footer class="sitefoot"')[0]:
                 errors += fail(f"{f} does not print {name} in its own text")
+        # ITS EFFECTIVE DATE IS THE ONE IN _brand.js, not a date typed into
+        # the page before it could go live (review, 2026-11-24)
+        if f'<p class="when">Effective {_h.escape(_brand.EFFECTIVE)}.</p>' not in pages[f]:
+            errors += fail(f"{f} does not print functions/_brand.js EFFECTIVE as its effective date")
     roles = [{"id": "acme::Account Executive", "title": "Account Executive", "company": "Acme",
               "sector": "General Gov", "quota_carrying": True, "location": "Austin, TX",
               "states": ["TX"], "work_mode": "not stated", "office": {"city": "Austin", "state": "TX"}}]
@@ -11073,7 +11175,7 @@ def check_the_operator_is_named_before_anything_ships() -> int:
     elif got.get("_error"):
         errors += fail(f"the Functions' pages and mail would not render: {got['_error']}")
     else:
-        for k in ("OPERATOR", "POSTAL", "PHONE"):
+        for k in ("OPERATOR", "POSTAL", "PHONE", "EFFECTIVE"):
             if got["brand"].get(k) != getattr(_brand, k):
                 errors += fail(f"functions/_brand.js {k} reads differently in node and in brand.py")
         for k, page in (got.get("pages") or {}).items():
@@ -11141,6 +11243,14 @@ def check_every_page_names_who_runs_it() -> int:
         bad = [f.relative_to(out).as_posix() for f in pages if f.read_text().count(foot) != 1]
         if bad:
             errors += fail(f"{len(bad)} built page(s) do not carry the footer exactly once, {bad[:3]}")
+        # AND IT IS THE PAGE'S ONE <footer> (review, 2026-11-24): landing.html
+        # wore it inside its own <footer>, which is invalid HTML and made two
+        # contentinfo landmarks, against the WCAG 2.2 AA the accessibility
+        # page states
+        two = [f.relative_to(out).as_posix() for f in pages if f.read_text().count("<footer") != 1]
+        if two:
+            errors += fail(f"{len(two)} built page(s) carry more than one <footer>, {two[:3]}: the site "
+                           f"footer must be the page's only one, never nested in another")
         for f in files:
             if not (out / f).exists():
                 errors += fail(f"the build did not ship {f}")
@@ -11163,10 +11273,49 @@ def check_every_page_names_who_runs_it() -> int:
         for k, page in (got.get("pages") or {}).items():
             if (page or "").count(foot) != 1:
                 errors += fail(f"the Functions' {k} page does not carry the footer once")
-        for k in ("holding", "signin"):
+        # ONE NOTICE UNDER EVERY WAY TO SIGN IN, Google's included (review,
+        # 2026-11-24: it sat inside the email form, so Continue with Google,
+        # above the form or on a card with no form, signed people in past none)
+        for k in ("holding", "signin", "holding_google", "holding_away", "holding_away_google",
+                  "signin_google"):
             p = (got.get("pages") or {}).get(k) or ""
-            if 'href="/terms"' not in p or 'href="/privacy"' not in p or "By signing in you agree" not in p:
-                errors += fail(f"the {k} page's sign-in carries no notice of the Terms beside its button")
+            if 'href="/terms"' not in p or 'href="/privacy"' not in p or p.count("By signing in you agree") != 1:
+                errors += fail(f"the {k} page's sign-in does not carry one notice of the Terms")
+                continue
+            at = p.index("By signing in you agree")
+            for control in ("Continue with Google", "Email me a sign-in link", ">Sign in<"):
+                if control in p and p.index(control) > at:
+                    errors += fail(f"the {k} page's Terms notice sits above {control!r}, so that way to "
+                                   f"sign in passes no notice")
+        if "Continue with Google" not in ((got.get("pages") or {}).get("holding_away_google") or "") \
+                or "Continue with Google" not in ((got.get("pages") or {}).get("signin_google") or ""):
+            errors += fail("the Google renders carry no Google button, so they prove nothing")
+    # THE LANDING PAGE, with Google on: a notice beside each Google button
+    land = (ROOT / "landing.html").read_text()
+    for google in (True, False):
+        page = _legal.fill(_bs.sign_in_version(land, google))
+        g = [m.start() for m in re.finditer("Continue with Google", page)]
+        if google and len(g) < 2:
+            errors += fail(f"the landing page with Google on carries {len(g)} Google button(s); this check "
+                           f"expects the hero's and the badge's")
+        for i, at in enumerate(g):
+            nxt = g[i + 1] if i + 1 < len(g) else len(page)
+            seg = page[at:nxt]
+            if "By signing in you agree to the" not in seg[:2500] or 'href="/terms"' not in seg[:2500]:
+                errors += fail(f"the landing page's Google button {i + 1} has no notice of the Terms beside it")
+    # BESIDE THE OTHER BUTTONS THE TERMS NAME: subscribe, claim, add a company
+    for rel, button, notice in (
+            ("alerts.html", '<button id="go">Send me the confirmation</button>',
+             'By subscribing you agree to the <a href="/terms">Terms</a>'),
+            ("claim.html", '<button id="go">Send me the link</button>',
+             'By claiming a page you agree to the\n      <a href="/terms">Terms</a>'),
+            ("index.html", 'id="add-go"', 'By submitting you agree to the <a href="/terms">Terms</a>')):
+        src = (ROOT / rel).read_text()
+        at = src.find(button)
+        if at < 0:
+            errors += fail(f"{rel} no longer has its button {button!r}")
+        elif notice not in src[at:at + 900]:
+            errors += fail(f"{rel}: the notice of the Terms is not beside {button!r} ({notice[:40]!r})")
     mails = _legal_mails()
     if mails is not None:
         if mails.get("_error"):
@@ -11230,6 +11379,9 @@ _CONTRADICTED = [
     ("d: not every open sales role (landing)", "landing.html",
      "Sales roles at state and local government technology companies, read every night from the job boards we can reach.",
      "Every open sales role at state and local government technology companies"),
+    ("d: not every open sales role (landing, the boards row)", "landing.html",
+     "Sales roles from the job boards we can reach, with the quota-carrying ones marked.",
+     "Every open sales role we can find"),
     ("d: not every open sales role (alerts page)", "alerts.html",
      "Sales roles at state &amp; local govtech companies, read every night from the job boards we can reach.",
      "Every open sales role at state &amp; local govtech companies"),
@@ -11299,15 +11451,351 @@ def check_the_sentences_the_code_contradicted_stay_corrected() -> int:
             errors += fail(f"({label}) {rel} lost its corrected sentence {good[:70]!r}")
         if fold(bad).lower() in fold(src).lower():
             errors += fail(f"({label}) {rel} says again what its code contradicts: {bad[:70]!r}")
+    # (the share cards are pictures: check_share_cards holds them to
+    # make_og_cards.py CARDS, which is read here as text)
     served = ["index.html", "alerts.html", "claim.html", "landing.html", "scripts/digest.py",
               "scripts/build_site.py", "scripts/verify_claims.py", "scripts/alert.py",
+              "scripts/make_og_cards.py", "privacy.html", "terms.html", "copyright.html", "accessibility.html",
               *[f"{p.relative_to(ROOT)}" for p in sorted((ROOT / "functions").rglob("*.js"))]]
     for rel in served:
         src = fold((ROOT / rel).read_text()).lower()
         if rel.endswith(".py"):
             src = fold(re.sub(r"#[^\n]*", "", (ROOT / rel).read_text())).lower()
-        if "every open sales role at" in src:
+        if "every open sales role" in src:
             errors += fail(f"{rel} tells a reader again that the board holds every open sales role")
+    return errors
+
+
+# WHAT THE POLICY PAGES SAY THAT THE CODE MADE UNTRUE (review of the
+# legal-pages branch, 2026-11-24). Each: the file, the words that must stand,
+# and the untrue words that must never come back (None when there were none).
+# Whitespace is folded before comparing.
+_POLICY_SAYS = [
+    ("saved companies follow the sign-in too", "privacy.html",
+     "When you save a role or a company while signed in, your list follows your sign-in.",
+     "Saved roles reach us only when they follow your sign-in"),
+    ("an alert sync carries saved companies too", "privacy.html",
+     "roles and companies you saved and the ones you unsaved (if you sync them)",
+     "address, your alert settings, the roles you saved and the ones you unsaved"),
+    ("what a claim copies into the repository stays there", "privacy.html",
+     "What is copied there stays there</strong>, in the repository and in its history",
+     "so that what you sent stops being published"),
+    ("handing a claim back takes nothing down", "privacy.html",
+     "It does not take down what is already on the page or in the repository", None),
+    ("the saved list's version row is kept", "privacy.html",
+     "that day&rsquo;s count of changes) is kept with no end date.",
+     "A count of the day&rsquo;s changes to your list is kept under the same hash."),
+    ("an unused Job Hunter sign-in code waits for the next sign-in", "privacy.html",
+     "A code that is never used is deleted at the next Job Hunter sign-in, by anyone, once it is ten minutes old.",
+     "for the few minutes that takes"),
+    ("CF_Authorization is Job Hunter's cookie too", "privacy.html",
+     "The admin&rsquo;s sign-in, and Job Hunter&rsquo;s (everyone in its beta",
+     "(the owner and admins only)"),
+    ("Job Hunter's door names Auth0 and what Google gives", "privacy.html",
+     "an email address and a password</strong>, kept by Auth0, a sign-in service", None),
+    ("Google's profile data at Job Hunter's door", "privacy.html",
+     "which gives Cloudflare your name, your email address and your profile picture", None),
+    ("Job Hunter reads only the address from the door", "privacy.html",
+     "that is the only thing Job Hunter reads from it", None),
+    ("the beta words are shown before the yes", "privacy.html",
+     "the exact words shown above its button, which you agree to by redeeming",
+     "the exact words you were shown"),
+    ("assent only where a button says so", "terms.html",
+     "each say beside them that using them means you agree to these terms",
+     "or sending us anything, you agree to them"),
+    ("the site's own feed and calendars are for apps", "terms.html",
+     "The feed of new roles and the calendar files the boards offer are made for feed readers and calendar apps",
+     None),
+    ("the pay range is the linked posting's", "terms.html",
+     "the posting its link opens must carry any pay range",
+     "lawful, and carry any pay range"),
+    ("family and quota come from stored judgments too", "terms.html",
+     "inferred from its title, by rules and by stored judgments, some of them made with an AI model",
+     "are inferred from its title by rules;"),
+]
+
+# Everything the board keeps in a browser's storage, and the words in the
+# privacy policy's "On your own device" that cover it. A key the pages use
+# that is not here fails the check below: say what it keeps first.
+_DEVICE_SAYS = {
+    "solesource.saved.v1": "the roles and companies you saved",
+    "solesource.unsaved.v1": "notes of the ones you unsaved",
+    "solesource.applied.v1": "the roles you marked as applied to",
+    "solesource.searches.v1": "your saved searches (with any words you searched for)",
+    "solesource.lastvisit.v1": "the date of your last visit",
+    "sled-rated": "your own conference votes",
+    "sled-rated-fresh": "your own conference votes",
+    "solesource.synctoken.v1": "the key to your alert settings",
+    "sledjobs.beta.v1": "the record of a Job Hunter beta code you redeemed here",
+    "sled-theme": "your choice of light or dark",
+    "solesource.saved.owner.v1": "a short tag of your account",
+    "solesource.acctsync.v1": "a few working notes",
+    "solesource.folded.v1": "a few working notes",
+    "solesource.clockskew.v1": "how far your clock is from ours",
+    "solesource.saved.showgone.v1": "display choices",
+    # written and removed at once, to learn whether storage works at all
+    "sled-probe": None,
+}
+
+
+def _js_number(rel: str, rx: str) -> int | None:
+    """The product of the integers in the expression `rx` captures from
+    `rel` (`60 * 60 * 24 * 30`, `172800`, `30`), or None when it is gone."""
+    m = re.search(rx, (ROOT / rel).read_text(), re.M)
+    if not m:
+        return None
+    return math.prod(int(x.replace("_", "")) for x in re.findall(r"\d[\d_]*", m.group(1)))
+
+
+def check_the_policy_pages_say_what_the_code_does() -> int:
+    """The privacy policy's numbers and stores are the code's; corrected
+    sentences stay corrected (review of the legal-pages branch, 2026-11-24).
+
+    Nothing tied the 30-day session, the 15-minute pending sign-in, the 7-day
+    unconfirmed alert or the 90 and 400 days of a claim to SESSION_DAYS,
+    LINK_MINUTES, PENDING_TTL or the TTLs that make them true: change the
+    code and the page became untrue with no check failing. And the review
+    found the page saying saved companies stay in the browser (they follow
+    the sign-in and the alert sync), that handing a claim back stops what
+    was sent being published (the public repository keeps it), that only
+    admins get Cloudflare Access's cookie (Job Hunter's beta does), and
+    nothing of Auth0 or of what Google gives at Job Hunter's door.
+
+    Held here: every number the page states, read from the constant or the
+    TTL that makes it true; the cookie table's lifetimes likewise; every
+    browser-storage key the pages use is covered by "On your own device";
+    the boards need a sign-in exactly while GATED says so; and each
+    corrected sentence stands while its untrue one never returns.
+    """
+    errors = 0
+    fold = lambda s: re.sub(r"\s+", " ", s)                       # noqa: E731
+    pol = fold((ROOT / "privacy.html").read_text())
+
+    # 1. EVERY NUMBER, FROM THE CODE THAT MAKES IT TRUE
+    day, hour = 86400, 3600
+    facts = [
+        ("the sign-in cookie", "functions/_session.js", r"^export const SESSION_DAYS = ([\d_ *]+);", 1,
+         "how you signed in and when, for {n} days", "days"),
+        ("a sign-in in progress", "functions/_session.js", r"^export const LINK_MINUTES = ([\d_ *]+);", 1,
+         "the page you were going to, for {n} minutes", "minutes"),
+        ("a Google sign-in's check value", "functions/_session.js", r"^export const OAUTH_MINUTES = ([\d_ *]+);",
+         1, "random check value for the {n} minutes a Google sign-in can take", "minutes"),
+        ("the sign-in email counts", "functions/signin/email.js",
+         r"const ttl = \{ expirationTtl: ([\d_ *]+) \};", hour, "we keep three counts for {n} hours", None),
+        ("an unsave note", "functions/_saved.js", r"^export const TOMBSTONE_DAYS = ([\d_ *]+);", 1,
+         "Notes older than {n} days are cleared the next time your list is saved", None),
+        ("the saved list's cookie tag", "functions/_middleware.js", r"Max-Age=\$\{([\d_ *]+)\}", day,
+         "a short tag made from your address, for {n} days", "days"),
+        ("an unconfirmed alert sign-up", "functions/api/alerts.js", r"^const PENDING_TTL = ([\d_ *]+);", day,
+         "a sign-up that is never confirmed is deleted after {n} days", None),
+        ("the confirmation count", "functions/api/alerts.js", r"^const BUDGET_TTL = ([\d_ *]+);", day,
+         "a count of confirmation emails, for up to {n} days", None),
+        ("an unconfirmed claim link", "functions/api/claim.js",
+         r'put\("claim:" \+ token, JSON\.stringify\(rec\),\s*\{ expirationTtl: ([\d_ *]+) \}', day,
+         "a claim link that is never confirmed lasts {n} days", None),
+        ("what a claimant sends", "functions/api/claim.js",
+         r"claimprop:\$\{rec\.company_id\}[\s\S]*?expirationTtl: ([\d_ *]+) \}", day,
+         "Each thing you send is kept there for {n} days", None),
+        ("a handed-back claim's record", "functions/api/claim.js",
+         r"`claimrel:[\s\S]*?expirationTtl: ([\d_ *]+) \}", day, "the date) for {n} days, so that", None),
+        ("a claim's asked-recently note", "functions/api/claim.js",
+         r'put\("claimem:" \+ ek,[\s\S]*?expirationTtl: ([\d_ *]+) \}', day,
+         "A note that your address asked recently is kept for {n} days", None),
+        ("a Job Hunter sign-in on its way", "functions/_oidc.js", r"^export const REQUEST_MINUTES = ([\d_ *]+);",
+         1, None, "minutes"),
+    ]
+    rows = dict(re.findall(r"<tr><td><code>([^<]+)</code></td><td>[^<]*</td><td>.*?</td><td>([^<]+)</td></tr>",
+                           pol))
+    cookie_of = {"the sign-in cookie": "__Host-sj_session", "a sign-in in progress": "__Host-sj_pending",
+                 "a Google sign-in's check value": "__Host-sj_oauth",
+                 "the saved list's cookie tag": "__Host-sj_owner",
+                 "a Job Hunter sign-in on its way": "__Host-sj_oidc"}
+    for label, rel, rx, unit, phrase, row_unit in facts:
+        v = _js_number(rel, rx)
+        if v is None:
+            errors += fail(f"{rel} no longer sets {label} where this check reads it; say in privacy.html "
+                           f"how long it lasts now, and read it here")
+            continue
+        if v % unit:
+            errors += fail(f"{label} lasts {v} seconds, not a whole number of the policy's units")
+            continue
+        n = v // unit
+        if phrase and fold(phrase.format(n=n)) not in pol:
+            errors += fail(f"privacy.html does not say {label} lasts {n}: {phrase.format(n=n)!r}")
+        if row_unit:
+            ck = cookie_of[label]
+            if rows.get(ck) != f"{n} {row_unit}":
+                errors += fail(f"privacy.html's cookie table gives {ck} {rows.get(ck)!r}; the code sets "
+                               f"{n} {row_unit}")
+    theme = _js_number("functions/signin/theme.js", r"Max-Age=([\d_ *]+);")
+    if theme != 365 * day or rows.get("sled-theme") != "1 year" or "(also a cookie, for a year)" not in pol:
+        errors += fail(f"the theme cookie lasts {theme} seconds; privacy.html says a year")
+    # the counts each network gets, under a hash of its address and the date
+    hours = [(_js_number(rel, rx) or 0) // hour for rel, rx in (
+        ("functions/_mail.js", r"async function underDailyCap[\s\S]*?expirationTtl: ([\d_ *]+) \}"),
+        ("functions/api/beta.js", r"put\(tryKey, [^;]*?expirationTtl: ([\d_ *]+) \}"),
+        ("functions/api/rate.js", r"put\(key, String\(used \+ 1\), \{ expirationTtl: ([\d_ *]+) \}"))]
+    if 0 in hours or f"and the date, for {min(hours)} to {max(hours)} hours." not in pol:
+        errors += fail(f"the per-network day counts last {sorted(set(hours))} hours; privacy.html's "
+                       f"'Limits against abuse' says otherwise")
+    code_s = _js_number("functions/_oidc.js", r"^export const CODE_SECONDS = ([\d_ *]+);")
+    stale_s = _js_number("functions/_oidc.js", r"^export const STALE_SECONDS = ([\d_ *]+);")
+    if code_s != 120 or "a one-time code that is good for two minutes" not in pol \
+            or stale_s != 600 or "once it is ten minutes old" not in pol:
+        errors += fail(f"a Job Hunter sign-in code is good for {code_s}s and cleared after {stale_s}s; "
+                       f"privacy.html says two minutes and ten")
+    gated = re.search(r"^export const GATED = (true|false);", (ROOT / "functions" / "_gate.js").read_text(), re.M)
+    says_gated = "The boards need a free sign-in." in pol
+    if not gated or says_gated != (gated.group(1) == "true"):
+        errors += fail("privacy.html says the boards need a sign-in, and functions/_gate.js GATED disagrees")
+
+    # 2. EVERY KEY A PAGE KEEPS IN THE BROWSER IS IN "ON YOUR OWN DEVICE"
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import build_site as _bs
+    device = pol.split('<h2 id="device">', 1)[-1].split("<h2", 1)[0]
+    sources = {f: (ROOT / f).read_text() for f in _bs.SHIP}
+    sources["/beta/ (build_site._hunter_page)"] = _bs._hunter_page(json.loads((DATA / "brand.json").read_text()))
+    keys = set()
+    for f, src in sources.items():
+        consts = dict(re.findall(r'\b([A-Z][A-Z_]*)\s*=\s*"([^"]+)"', src))
+        for arg in re.findall(r"localStorage\.(?:get|set|remove)Item\(\s*([^,)]+)", src):
+            arg = arg.strip()
+            lit = re.fullmatch(r'"([^"]+)"', arg)
+            name = re.match(r"([A-Z][A-Z_]*)", arg)
+            if lit:
+                keys.add(lit.group(1))
+            elif name and name.group(1) in consts:
+                keys.add(consts[name.group(1)])
+    if len(keys) < 10:
+        errors += fail(f"only {len(keys)} storage keys were found in the pages; this check reads them wrong")
+    for k in sorted(keys):
+        if k not in _DEVICE_SAYS:
+            errors += fail(f"a page keeps {k!r} in the browser and privacy.html's 'On your own device' "
+                           f"does not say so: add it there and to _DEVICE_SAYS")
+        elif _DEVICE_SAYS[k] and fold(_DEVICE_SAYS[k]) not in device:
+            errors += fail(f"privacy.html's 'On your own device' no longer covers {k!r} "
+                           f"({_DEVICE_SAYS[k]!r})")
+    for k in sorted(set(_DEVICE_SAYS) - keys):
+        errors += fail(f"_DEVICE_SAYS names {k!r}, which no page keeps any more")
+
+    # 3. THE CORRECTED SENTENCES STAND, AND THE UNTRUE ONES STAY GONE
+    for label, rel, good, bad in _POLICY_SAYS:
+        src = fold((ROOT / rel).read_text())
+        if fold(good) not in src:
+            errors += fail(f"({label}) {rel} lost its corrected words {good[:70]!r}")
+        if bad and fold(bad).lower() in src.lower():
+            errors += fail(f"({label}) {rel} says again what the code contradicts: {bad[:70]!r}")
+    if 'href="/feed.xml"' not in (ROOT / "index.html").read_text():
+        errors += fail("the Terms exempt the board's feed, and index.html no longer links one")
+    return errors
+
+
+def check_a_build_with_a_placeholder_never_ships() -> int:
+    """The deploy itself refuses the operator's placeholders (review, 2026-11-24).
+
+    Cloudflare Pages deploys every push to main by running
+    `python3 scripts/build_site.py`, and it cannot wait for a GitHub check
+    (.github/workflows/selftest.yml says so). So
+    check_the_operator_is_named_before_anything_ships, red as it was, would
+    have turned red only after "SLED JOBS is run by [[OPERATOR'S LEGAL NAME]]"
+    was on all 2,463 pages and, through functions/_brand.js, in every email
+    the Functions send - and the nightly, whose first step is the selftest,
+    would then have stopped with the placeholder site still up.
+
+    build_site.placeholder_refusal() names every fact in functions/_brand.js
+    (OPERATOR, POSTAL, PHONE, EFFECTIVE) that is still a placeholder, and
+    main() returns 1 on it BEFORE writing anything, whatever --force says: a
+    failed Pages build deploys nothing, Functions included. Held here:
+
+    1. the refusal answers for each fact alone, for an empty one, and not at
+       all once all four are filled; the selftest's own throwaway build gets
+       past it by its exact name and by nothing else;
+    2. main() asks it before the first write (the output folder is removed
+       and rebuilt right after);
+    3. while _brand.js still carries a placeholder, the real build, run as
+       Pages runs it (plus --force), exits non-zero, writes nothing and says
+       why.
+    """
+    import ast
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import brand as _brand
+    import build_site as bs
+    errors = 0
+    var, ok_value = bs.PLACEHOLDERS_OK
+    filled = {"OPERATOR": "A. Person", "POSTAL": "PO Box 1, Albany, NY 12201",
+              "PHONE": "+1 555 0100", "EFFECTIVE": "1 December 2026"}
+    if set(bs.FACTS) != set(filled):
+        errors += fail(f"build_site.FACTS is {bs.FACTS}; this check knows {sorted(filled)}")
+    keep = {n: getattr(_brand, n, None) for n in filled}
+    keep_env = os.environ.pop(var, None)
+    try:
+        for n, v in filled.items():
+            setattr(_brand, n, v)
+        if bs.placeholder_refusal() is not None:
+            errors += fail(f"the build refuses with every fact filled in: {bs.placeholder_refusal()!r}")
+        for n in filled:
+            for bad in (f"[[{n} TO COME]]", "", "   "):
+                setattr(_brand, n, bad)
+                why = bs.placeholder_refusal()
+                if not why or n not in why:
+                    errors += fail(f"the build does not refuse while functions/_brand.js {n} is {bad!r}: {why!r}")
+                os.environ[var] = ok_value
+                if bs.placeholder_refusal() is not None:
+                    errors += fail("the selftest's own build is refused, so nothing can read what a placeholder reaches")
+                for other in ("1", "true", ok_value.upper(), ok_value + " "):
+                    os.environ[var] = other
+                    if bs.placeholder_refusal() is None:
+                        errors += fail(f"{var}={other!r} lets a placeholder past the build; only its exact "
+                                       f"name may, and nothing that publishes sets it")
+                del os.environ[var]
+            setattr(_brand, n, filled[n])
+    finally:
+        for n, v in keep.items():
+            setattr(_brand, n, v)
+        if keep_env is None:
+            os.environ.pop(var, None)
+        else:
+            os.environ[var] = keep_env
+
+    # 2. main() asks before it writes
+    src = (ROOT / "scripts" / "build_site.py").read_text()
+    main_fn = next((n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "main"), None)
+    asked = writes = None
+    for node in ast.walk(main_fn) if main_fn else []:
+        if isinstance(node, ast.Call):
+            f = node.func
+            name = f.id if isinstance(f, ast.Name) else f.attr if isinstance(f, ast.Attribute) else ""
+            if name == "placeholder_refusal":
+                asked = min(asked or node.lineno, node.lineno)
+            if name in ("rmtree", "mkdir", "ship_file", "write_text", "copytree", "copy2"):
+                writes = min(writes or node.lineno, node.lineno)
+    if not asked:
+        errors += fail("build_site.main() never calls placeholder_refusal(): Pages would publish a placeholder")
+    elif writes and asked > writes:
+        errors += fail(f"build_site.main() writes (line {writes}) before it asks placeholder_refusal() (line {asked})")
+
+    # 3. the real build, as Pages runs it
+    left = [n for n in bs.FACTS if _brand.is_placeholder(getattr(_brand, n))]
+    if not left:
+        note("functions/_brand.js carries no placeholder, so the real build was not asked to refuse one")
+        return errors
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    try:
+        out = tmp / "public"
+        env = {k: v for k, v in os.environ.items() if k != var}
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
+        r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py"), "--out", str(out),
+                            "--force"], cwd=ROOT, env=env, capture_output=True, text=True, timeout=900)
+        if r.returncode == 0:
+            errors += fail(f"build_site.py exits 0 while functions/_brand.js {', '.join(left)} "
+                           f"{'is a placeholder' if len(left) == 1 else 'are placeholders'}: "
+                           f"Cloudflare Pages would publish it on every page and in every email")
+        elif "placeholder" not in (r.stderr or "") or "functions/_brand.js" not in (r.stderr or ""):
+            errors += fail(f"build_site.py failed, but not saying why: {(r.stderr or r.stdout)[-200:]!r}")
+        if out.exists():
+            errors += fail("the refused build wrote its output folder anyway")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
 
@@ -13752,7 +14240,11 @@ def _built_site() -> pathlib.Path | None:
     import tempfile
     out = pathlib.Path(tempfile.mkdtemp())
     atexit.register(shutil.rmtree, out, True)
-    env = {**os.environ, "SHIP_ADMIN": "1", "PYTHONDONTWRITEBYTECODE": "1"}
+    # THE ONE BUILD ALLOWED PAST THE PLACEHOLDER REFUSAL (build_site
+    # PLACEHOLDERS_OK): a throwaway, read by the checks that look for what a
+    # placeholder would reach. Nothing that publishes sets it.
+    env = {**os.environ, "SHIP_ADMIN": "1", "PYTHONDONTWRITEBYTECODE": "1",
+           "SLED_BUILD_PLACEHOLDERS": "selftest-only"}
     r = subprocess.run([sys.executable, str(ROOT / "scripts" / "build_site.py"),
                         "--out", str(out), "--force"], cwd=ROOT, env=env,
                        capture_output=True, text=True, timeout=900)
@@ -15706,6 +16198,33 @@ def check_a_stranger_cannot_mail_somebody_without_end() -> int:
     js = " ".join((ROOT / "functions" / "api" / "alerts.js").read_text().split())
     if "expires on its own in a week." in js or js.count("a week after it was first made") < 2:
         errors += fail("the confirmation mail still promises a week from the latest mail")
+    # WHAT EACH OF THOSE MAILS SAYS COMES NEXT (review, 2026-11-24): the line
+    # under them said "Nothing more is sent unless you confirm", and the next
+    # request re-sent it. Read off the mails the harness sent, with its
+    # numbers held to the constants that make them true.
+    src = (ROOT / "functions" / "api" / "alerts.js").read_text()
+
+    def const(name):
+        m = re.search(rf"^const {name} = ([\d_ *]+);", src, re.M)
+        return math.prod(int(x.replace("_", "")) for x in re.findall(r"\d[\d_]*", m.group(1))) if m else None
+    texts = [" ".join((t or "").split()) for t in (d.get("strangerTexts") or [])]
+    resends = (const("MAX_CONFIRMS") or 0) - 1
+    say = {1: "once", 2: "twice"}.get(resends, f"{resends} times")
+    gap = {3600: "an hour or more apart"}.get(const("CONFIRM_COOLDOWN"))
+    lapse = {7 * 86400: "a week after it was first made"}.get(const("PENDING_TTL"))
+    if len(texts) != (d.get("strangerMails") or 0) or not texts:
+        errors += fail(f"the harness read {len(texts)} of the {d.get('strangerMails')} confirmation mails")
+    if not gap or not lapse:
+        errors += fail("CONFIRM_COOLDOWN or PENDING_TTL changed: say in WHY_CONFIRM what it is now")
+    want = f"Asking again re-sends this request at most {say}, {gap}, and it lapses {lapse}."
+    for i, t in enumerate(texts):
+        if "nothing more is sent unless you confirm" in t.lower() or "until you do, nothing is sent" in t.lower():
+            errors += fail(f"confirmation mail {i + 1} promises that nothing more will come, and asking "
+                           f"again re-sends it")
+        if "No alerts are sent unless you confirm." not in t or want not in t:
+            errors += fail(f"confirmation mail {i + 1} does not say what comes next ({want!r})")
+    if (d.get("strangerMails") or 0) - 1 > resends:
+        errors += fail(f"the request was re-sent {d.get('strangerMails', 0) - 1} times; its mail says {say}")
     return errors
 
 
@@ -31941,6 +32460,24 @@ def check_share_cards() -> int:
         errors += fail(f"the share cards were drawn for "
                        f"{drawn.get('domain') or 'an unrecorded domain'}, and the "
                        f"site is {brand['domain']} - run scripts/make_og_cards.py")
+    # AND FROM THE WORDS CARDS SAYS (review, 2026-11-24): CARDS was moved off
+    # "Every open sales role" and home.png, the preview of every link to
+    # sledjobs.com, kept saying it, because nothing compared a picture with
+    # the words it was drawn from. make_og_cards.py records each card's words;
+    # a card drawn from other words, or before they were recorded, is stale.
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import make_og_cards as _moc
+    want = {k: [t, sub.format(orgs=drawn.get("orgs", ""), hiring=drawn.get("hiring", ""))]
+            for k, (t, sub) in _moc.CARDS.items()}
+    got = drawn.get("cards") if isinstance(drawn.get("cards"), dict) else {}
+    stale = sorted(k for k in want if got.get(k) != want[k])
+    if stale:
+        errors += fail(f"the share card(s) {', '.join(stale)} were drawn from other words than "
+                       f"make_og_cards.py CARDS (or before the words were recorded), so a link "
+                       f"preview shows words the site no longer says - run scripts/make_og_cards.py "
+                       f"(it needs the network, for the typeface)")
+    for k in sorted(set(want) - have):
+        errors += fail(f"make_og_cards.py CARDS names {k}, and assets/og/{k}.png does not exist")
     ship = (ROOT / "scripts" / "build_site.py").read_text()
     if '"og"' not in ship:
         errors += fail("build_site does not copy assets/og into the published "
@@ -66079,8 +66616,10 @@ def main() -> int:
     errors += check_a_beta_code_is_one_person_and_records_consent()
     errors += check_every_page_names_who_runs_it()
     errors += check_the_sentences_the_code_contradicted_stay_corrected()
+    errors += check_the_policy_pages_say_what_the_code_does()
     # FAILS BY DESIGN until the owner fills in functions/_brand.js (2026-11-24)
     errors += check_the_operator_is_named_before_anything_ships()
+    errors += check_a_build_with_a_placeholder_never_ships()
     errors += check_a_logo_is_the_size_it_is_drawn_at()
     errors += check_a_supplier_lands_with_a_tag_read_off_its_own_words()
     errors += check_the_claim_alert_names_nobody()

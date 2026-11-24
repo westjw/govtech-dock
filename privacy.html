@@ -73,7 +73,7 @@
 </div></header>
 <main id="main" tabindex="-1">
 <h1>Privacy</h1>
-<p class="when">Effective 24 November 2026.</p>
+<p class="when">Effective {{EFFECTIVE}}.</p>
 
 <p>{{NAME}} is run by {{OPERATOR}}, {{POSTAL}}. This policy covers {{DOMAIN}}:
 the job, company and conference boards, job alerts, company claims and the Job
@@ -99,7 +99,7 @@ Claude to score and tailor. Anthropic does not train on it.</li>
 
 <nav class="toc" aria-label="On this page"><ul>
 <li><a href="#signing-in">Signing in</a></li>
-<li><a href="#saved">Saved roles</a></li>
+<li><a href="#saved">Saved roles and companies</a></li>
 <li><a href="#device">On your own device</a></li>
 <li><a href="#alerts">Job alerts</a></li>
 <li><a href="#claims">Claiming a company page</a></li>
@@ -141,19 +141,20 @@ GitHub lists a one-way hash of your address (SHA-256, not salted), a short name
 for you, your roles and a label the owner writes.</li>
 </ul>
 
-<h2 id="saved">Saved roles</h2>
+<h2 id="saved">Saved roles and companies</h2>
 <ul>
-<li>When you save a role while signed in, your list follows your sign-in. It is
-stored in Cloudflare&rsquo;s database under a one-way hash of your address,
-never the address itself, with a copy of each role&rsquo;s details and when you
-saved it.</li>
-<li>When you unsave a role, a note that you unsaved it is kept, so your other
+<li>When you save a role or a company while signed in, your list follows your
+sign-in. It is stored in Cloudflare&rsquo;s database under a one-way hash of
+your address, never the address itself, with a copy of each one&rsquo;s details
+and when you saved it.</li>
+<li>When you unsave one, a note that you unsaved it is kept, so your other
 browsers learn of it. Notes older than 90 days are cleared the next time your
-list is saved. A count of the day&rsquo;s changes to your list is kept under the
-same hash.</li>
+list is saved. A small record under the same hash (a version number, the last
+day your list changed and that day&rsquo;s count of changes) is kept with no end
+date.</li>
 <li>A cookie holds a short tag made from your address, for 30 days, so the page
 knows whose list it is showing.</li>
-<li>The list is kept until you unsave its roles. Stopping your alerts does not
+<li>The list is kept until you unsave what is on it. Stopping your alerts does not
 delete it, and there is no single button that deletes the whole list yet:
 write to <a href="mailto:{{CONTACT}}">{{CONTACT}}</a> and we will delete
 it.</li>
@@ -161,17 +162,24 @@ it.</li>
 
 <h2 id="device">On your own device</h2>
 <p>Your browser keeps some things for you in its own storage: the roles and
-companies you saved, the roles you marked as applied to, your saved searches
-(with any words you searched for), the date of your last visit, your own
-conference votes, and your choice of light or dark (also a cookie, for a year).
-Saved roles reach us only when they follow your sign-in or your alerts sync
-them; the rest stays in your browser. None of it expires on its own. Clearing
-this site&rsquo;s data in your browser removes it.</p>
+companies you saved and notes of the ones you unsaved, the roles you marked as
+applied to, your saved searches (with any words you searched for), the date of
+your last visit, your own conference votes, the key to your alert settings if you
+chose on your settings page to sync your saved list with your alerts (the same
+key your settings link carries, so keep it to yourself), the record of a Job Hunter beta code you
+redeemed here (the code, the date and the words you agreed to), your choice of
+light or dark (also a cookie, for a year), and a few working notes: a short tag
+of your account, how far your clock is from ours, and display choices.</p>
+<p>Your saved roles and companies, and the notes of the ones you unsaved, reach
+us when they follow your sign-in or your alerts sync them; the key to your
+settings is sent with each sync; the beta record was sent to us when you
+redeemed the code. The rest stays in your browser. None of it expires on its
+own. Clearing this site&rsquo;s data in your browser removes it.</p>
 
 <h2 id="alerts">Job alerts</h2>
 <ul>
 <li><strong>What we store:</strong> your email address, your alert settings, the
-roles you saved and the ones you unsaved (if you sync them), when the
+roles and companies you saved and the ones you unsaved (if you sync them), when the
 subscription was made, and when we last emailed it. No name and no
 password.</li>
 <li><strong>Where:</strong> Cloudflare&rsquo;s key-value store. Each night a
@@ -194,18 +202,25 @@ it to yourself.</li>
 <li><strong>What we store:</strong> your work email address, its domain, the
 company, and what you send: a description, a write-up, a logo&rsquo;s address,
 roles, a request for another category and why, and notes.</li>
-<li><strong>How long:</strong> a claim link that is never confirmed lasts 30
-days. A confirmed claim is kept until you hand it back. Each thing you send is
-kept for 90 days. When you hand a claim back we keep a short record of it (the
-domain, the last six characters of your link and the date) for 400 days, so
-that what you sent stops being published. A note that your address asked
+<li><strong>How long, in our store:</strong> a claim link that is never
+confirmed lasts 30 days. A confirmed claim is kept until you hand it back. Each
+thing you send is kept there for 90 days. A note that your address asked
 recently is kept for 2 days, under a one-way hash of the address.</li>
 <li><strong>What becomes public:</strong> each night, the claim&rsquo;s domain,
 the last six characters of its link, its dates, and what you send, with email
 addresses taken out, are copied into this site&rsquo;s public code repository
 on GitHub. The domain, the six characters and the dates are copied even for a
 claim that is never confirmed. Your email address is not copied there. The
-company&rsquo;s page says it has been claimed.</li>
+company&rsquo;s page says it has been claimed. <strong>What is copied there
+stays there</strong>, in the repository and in its history, after the 90 days
+and after you hand the claim back, and what went onto the company&rsquo;s page
+stays on it.</li>
+<li><strong>Handing a claim back</strong> deletes the claim from our store. We
+keep a short record of it (the domain, the last six characters of your link and
+the date) for 400 days, so that what you sent and is not yet on the page no
+longer goes up without a person reviewing it first. It does not take down what
+is already on the page or in the repository: to have that removed, write to
+<a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</li>
 <li>The owner reads claimants&rsquo; addresses on his own computer, to check
 claims and send the welcome email.</li>
 </ul>
@@ -221,7 +236,8 @@ it. Leave out anything private. To have an issue removed, write to
 the running count for each conference, and your own vote stays in your
 browser.</p>
 <p>Redeeming a Job Hunter beta code stores the code, the date and the exact words
-you were shown, with no address and no end date. The owner&rsquo;s note of whom
+shown above its button, which you agree to by redeeming, with no address and no
+end date. The owner&rsquo;s note of whom
 he gave each code to is kept on his own computer and in Cloudflare&rsquo;s
 store.</p>
 
@@ -287,7 +303,7 @@ their own privacy policies.</li>
 <tr><td><code>__Host-sj_oidc</code></td><td>{{NAME}}</td><td>A Job Hunter sign-in in progress (no address)</td><td>10 minutes</td></tr>
 <tr><td><code>__Host-sj_owner</code></td><td>{{NAME}}</td><td>A short tag of your account, for your saved list</td><td>30 days</td></tr>
 <tr><td><code>sled-theme</code></td><td>{{NAME}}</td><td>Light or dark</td><td>1 year</td></tr>
-<tr><td><code>CF_Authorization</code></td><td>Cloudflare Access</td><td>The admin&rsquo;s sign-in (the owner and admins only)</td><td>Set by Access</td></tr>
+<tr><td><code>CF_Authorization</code></td><td>Cloudflare Access</td><td>The admin&rsquo;s sign-in, and Job Hunter&rsquo;s (everyone in its beta, at hunter.{{DOMAIN}})</td><td>Set by Access</td></tr>
 <tr><td>Bot-check cookies</td><td>Cloudflare</td><td>Telling people from automated traffic</td><td>Short-lived</td></tr>
 <tr><td><code>__Host-jh_token</code></td><td>Job Hunter</td><td>Your Job Hunter sign-in</td><td>30 days</td></tr>
 </tbody></table></div>
@@ -297,7 +313,7 @@ their own privacy policies.</li>
 <ul>
 <li><strong>Alerts:</strong> the settings link in every alert email changes what
 you get, and Stop deletes the subscription.</li>
-<li><strong>Saved roles:</strong> unsave them on the board.</li>
+<li><strong>Saved roles and companies:</strong> unsave them on the board.</li>
 <li><strong>A claim:</strong> hand it back from your claim page.</li>
 <li><strong>Anything else</strong>, such as a correction, a copy of what we hold
 about you, or deleting it: write to <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.
@@ -327,12 +343,24 @@ owner admits can use it, and it takes no payments.</p>
 
 <h3>How you sign in</h3>
 <p>Job Hunter&rsquo;s door is Cloudflare Access. It signs you in with your
-{{NAME}} sign-in, or with another way Access offers, such as Google or a code
-sent by email. Whichever you use tells Cloudflare your email address, and
-Cloudflare tells Job Hunter. With your {{NAME}} sign-in, the board gives
-Cloudflare your address and a one-way hash of it as your id; for the few minutes
-that takes, the board&rsquo;s database holds your address with a one-time code,
-deleted once it is used. To recognise you, Job Hunter keeps a one-way hash of
+{{NAME}} sign-in, or with one of the other ways the owner set up there on 14
+October 2026:</p>
+<ul>
+<li><strong>Google</strong>, which gives Cloudflare your name, your email address
+and your profile picture;</li>
+<li><strong>a code Cloudflare emails you</strong>, which gives Cloudflare your
+email address;</li>
+<li><strong>an email address and a password</strong>, kept by Auth0, a sign-in
+service Cloudflare sends you to. Auth0 holds that address and your password
+(Job Hunter never sees the password).</li>
+</ul>
+<p>Which of these Access offers is set at Cloudflare. Whichever you use, Cloudflare
+tells Job Hunter your email address, and that is the only thing Job Hunter reads
+from it. With your {{NAME}} sign-in, the board gives Cloudflare your address and a
+one-way hash of it as your id; the board&rsquo;s database holds your address with
+a one-time code that is good for two minutes and is deleted once it is used. A
+code that is never used is deleted at the next Job Hunter sign-in, by anyone,
+once it is ten minutes old. To recognise you, Job Hunter keeps a one-way hash of
 each address linked to your account. Its own cookie keeps you signed in for 30
 days.</p>
 
@@ -383,7 +411,8 @@ Anthropic&rsquo;s commercial terms, Anthropic does not train its models on what
 we send, and deletes it within 30 days by default. A request its systems flag
 under its usage policy can be kept for up to 2 years.</li>
 <li><strong>Cloudflare</strong>, which every request passes through, and which
-knows your email address from signing you in.</li>
+knows your email address from signing you in; and <strong>Auth0</strong>, if you
+sign in with an email address and a password.</li>
 <li><strong>Google</strong>, which serves Job Hunter&rsquo;s typeface, so it
 receives your IP address and browser details; and Google sign-in, if you use
 it at Cloudflare&rsquo;s door.</li>
@@ -418,7 +447,7 @@ nights, and the copies made before maintenance work when they are removed by
 hand;</li>
 <li>the record of AI calls, which keeps your account id, and the server&rsquo;s
 log;</li>
-<li>what Cloudflare, Google, Apple and Anthropic keep under their own terms;</li>
+<li>what Cloudflare, Google, Auth0, Apple and Anthropic keep under their own terms;</li>
 <li>the board&rsquo;s record of your beta code.</li>
 </ul>
 <p>An account nobody has used for 365 days is due to be deleted, and the owner

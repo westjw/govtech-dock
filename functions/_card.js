@@ -99,9 +99,19 @@ export function emailForm(to, email = "") {
 <input id="em" type="email" name="email" value="${esc(email)}" required autocomplete="email" inputmode="email" maxlength="254">
 <input type="hidden" name="to" value="${esc(to)}">
 <button class="btn" type="submit">Email me a sign-in link</button>
-<p style="margin:8px 0 0;font-size:14px;line-height:20px;color:var(--dim)">By signing in you agree to the <a href="/terms" style="color:var(--link)">Terms</a>. The <a href="/privacy" style="color:var(--link)">privacy policy</a> says what we keep.</p>
 </form>`;
 }
+
+/* THE TERMS NOTICE, ONCE, UNDER EVERY WAY TO SIGN IN (review, 2026-11-24).
+ * It sat inside the email form, so "Continue with Google" above it - and the
+ * Google button on a card with no form at all (www, the alias) - signed
+ * people in past no notice. The card and /signin put this under the whole
+ * row of sign-in buttons, Google's included; the landing page carries its own
+ * beside each Google button. Pinned by check_every_page_names_who_runs_it,
+ * with Google switched on. */
+export const TERMS_NOTE = '<p class="terms" style="margin:8px 0 0;font-size:14px;line-height:20px;color:var(--dim)">'
+  + 'By signing in you agree to the <a href="/terms" style="color:var(--link)">Terms</a>. '
+  + 'The <a href="/privacy" style="color:var(--link)">privacy policy</a> says what we keep.</p>';
 
 /* The way to the other theme, back to `here` (a path on this site; the
  * switch holds it again with _to.js). */

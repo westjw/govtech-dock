@@ -21,7 +21,8 @@ PALETTE = {k: v["hex"] for k, v in _DATA["palette"].items()}
 # WHO RUNS THE SITE, read out of functions/_brand.js, which is the one place
 # it is written (2026-11-24). Not restated here: a second copy is the thing
 # that would rot, and a Worker cannot read this side. Placeholders until the
-# owner fills them in there; selftest refuses a build that would print one.
+# owner fills them in there; while one is, build_site.py refuses to build
+# (placeholder_refusal), so a placeholder never reaches a deploy.
 _JS = (ROOT / "functions" / "_brand.js").read_text()
 
 
@@ -36,6 +37,8 @@ def _js_const(name: str) -> str:
 OPERATOR = _js_const("OPERATOR")
 POSTAL = _js_const("POSTAL")
 PHONE = _js_const("PHONE")
+# the day the four policy pages go live, "24 November 2026"
+EFFECTIVE = _js_const("EFFECTIVE")
 CONTACT = "contact@" + DOMAIN
 
 

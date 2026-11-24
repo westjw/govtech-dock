@@ -155,7 +155,7 @@ a{{color:var(--link)}}</style></head><body>
     const ver = rec.consent_version || "2026-09-23";
     const old = ver === "2026-09-23";
     body.innerHTML = '<div class="in"><b>You are on the beta list.</b> '
-      + 'Redeemed ' + esc(rec.on || "") + '. The words you were shown (version '
+      + 'Redeemed ' + esc(rec.on || "") + '. The words recorded with your redemption (version '
       + esc(ver) + '):<br><br>' + esc(rec.consent_text || "")
       + (old ? '<br><br><b>Those words are out of date.</b> Job Hunter has been '
         + 'running since 14 October 2026.' : '')
@@ -167,47 +167,76 @@ a{{color:var(--link)}}</style></head><body>
     ({{ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }}[c]));
   if (held && held.code) return inBeta(held);
 
-  body.innerHTML =
-    '<div class="in">The beta is closed. If the owner gave you a code, put it in.</div>'
-    + '<p><label for="bc">Beta code</label><br>'
-    + '<input id="bc" placeholder="JH-XXXX-XXXX" autocomplete="off" spellcheck="false"'
-    + ' style="font:inherit;padding:8px;width:220px;text-transform:uppercase">'
-    + ' <button id="bgo" style="font:inherit;padding:8px 14px">Redeem</button></p>'
-    + '<p class="kv" id="bmsg"></p>';
-  const go = document.getElementById("bgo"), inp = document.getElementById("bc"),
-        msg = document.getElementById("bmsg");
-  go.onclick = async () => {{
-    const code = (inp.value || "").trim().toUpperCase();
-    if (!code) return;
-    go.disabled = true; msg.textContent = "Checking\u2026";
-    let r = {{}};
-    try {{
-      const res = await fetch("/api/beta", {{ method: "POST",
-        headers: {{ "content-type": "application/json" }},
-        body: JSON.stringify({{ code }}) }});
-      r = await res.json();
-    }} catch (e) {{ r = {{ error: "unreachable" }}; }}
-    go.disabled = false;
-    if (r.ok) {{
-      const rec = {{ code, on: r.on, consent_text: (r.consent || {{}}).text,
-                    consent_version: (r.consent || {{}}).version }};
-      try {{ localStorage.setItem(KEY, JSON.stringify(rec)); }} catch (e) {{}}
-      return inBeta(rec);
-    }}
-    /* EVERY REFUSAL SAYS WHICH ONE IT IS. "That did not work" makes somebody
-       retype a code that is spent, and makes a real typo indistinguishable
-       from a code the owner revoked. */
-    msg.textContent =
-      r.why === "already_redeemed" ? "That code has already been used"
-        + (r.on ? " (on " + r.on + ")" : "") + ". Codes are one per person \u2014 "
-        + "ask the owner for another."
-      : r.why === "not_a_code" ? "That is not a code we minted, or it was revoked."
-      : r.error === "bad_code" ? "That does not look like a code. They read JH-XXXX-XXXX."
-      : r.error === "too_many" ? "Too many tries today. Try again tomorrow."
-      : r.error === "not_configured" ? "Redeeming is not switched on yet."
-      : "Could not reach the server. Nothing was sent.";
+  /* THE WORDS BEFORE THE YES (review, 2026-11-24). What a redemption agrees
+     to is fetched from /api/beta and shown ABOVE the button, and the POST
+     names the version shown: functions/api/beta.js refuses any other, and
+     answers with the current words, which are then shown and asked again.
+     Until then this page showed a code box alone and printed the words for
+     the first time after the click. */
+  let words = null;
+  try {{
+    const r = await fetch("/api/beta", {{credentials: "include"}});
+    if (r.ok) words = (await r.json()).consent || null;
+  }} catch (e) {{}}
+  if (!words || !words.version || !words.text) {{
+    body.innerHTML = '<div class="in">The beta is closed. The words a redemption agrees to '
+      + 'could not be loaded, so there is nothing to agree to yet. Reload the page to try again.</div>';
+    return;
+  }}
+  const ask = (note) => {{
+    body.innerHTML =
+      '<div class="in">The beta is closed. If the owner gave you a code, put it in.</div>'
+      + '<p><b>What you agree to by redeeming</b> (version ' + esc(words.version) + '):</p>'
+      + '<div class="in" id="bwords">' + esc(words.text) + '</div>'
+      + '<p><label for="bc">Beta code</label><br>'
+      + '<input id="bc" placeholder="JH-XXXX-XXXX" autocomplete="off" spellcheck="false"'
+      + ' style="font:inherit;padding:8px;width:220px;text-transform:uppercase">'
+      + ' <button id="bgo" style="font:inherit;padding:8px 14px">Agree and redeem</button></p>'
+      + '<p class="kv">By redeeming you agree to the words above and to the '
+      + '<a href="/terms">Terms</a>.</p>'
+      + '<p class="kv" id="bmsg">' + esc(note || "") + '</p>';
+    const go = document.getElementById("bgo"), inp = document.getElementById("bc"),
+          msg = document.getElementById("bmsg");
+    go.onclick = async () => {{
+      const code = (inp.value || "").trim().toUpperCase();
+      if (!code) return;
+      go.disabled = true; msg.textContent = "Checking\u2026";
+      let r = {{}};
+      try {{
+        const res = await fetch("/api/beta", {{ method: "POST",
+          headers: {{ "content-type": "application/json" }},
+          body: JSON.stringify({{ code, consent_version: words.version }}) }});
+        r = await res.json();
+      }} catch (e) {{ r = {{ error: "unreachable" }}; }}
+      go.disabled = false;
+      if (r.ok) {{
+        const rec = {{ code, on: r.on, consent_text: (r.consent || {{}}).text,
+                      consent_version: (r.consent || {{}}).version }};
+        try {{ localStorage.setItem(KEY, JSON.stringify(rec)); }} catch (e) {{}}
+        return inBeta(rec);
+      }}
+      /* THE WORDS CHANGED since this page loaded: show the new ones and ask
+         again. Nothing was stored. */
+      if (r.why === "consent_not_shown" && r.consent && r.consent.version && r.consent.text) {{
+        words = r.consent;
+        return ask("The words changed since this page loaded. Read them again above, then redeem.");
+      }}
+      /* EVERY REFUSAL SAYS WHICH ONE IT IS. "That did not work" makes somebody
+         retype a code that is spent, and makes a real typo indistinguishable
+         from a code the owner revoked. */
+      msg.textContent =
+        r.why === "already_redeemed" ? "That code has already been used"
+          + (r.on ? " (on " + r.on + ")" : "") + ". Codes are one per person \u2014 "
+          + "ask the owner for another."
+        : r.why === "not_a_code" ? "That is not a code we minted, or it was revoked."
+        : r.error === "bad_code" ? "That does not look like a code. They read JH-XXXX-XXXX."
+        : r.error === "too_many" ? "Too many tries today. Try again tomorrow."
+        : r.error === "not_configured" ? "Redeeming is not switched on yet."
+        : "Could not reach the server. Nothing was sent.";
+    }};
+    inp.addEventListener("keydown", e => {{ if (e.key === "Enter") go.click(); }});
   }};
-  inp.addEventListener("keydown", e => {{ if (e.key === "Enter") go.click(); }});
+  ask("");
 }})();
 </script></body></html>"""
 
@@ -3555,6 +3584,43 @@ def ship_file(name: str, out: pathlib.Path) -> None:
     (out / name).write_text(legal.fill(text))
 
 
+# NOTHING SHIPS WHILE WHO RUNS THE SITE IS A PLACEHOLDER (review of the
+# legal-pages branch, 2026-11-24). Every page's footer, the four policy pages
+# and, through functions/_brand.js, every email the Functions send print the
+# operator's name and postal address, and each policy page its effective
+# date. Cloudflare Pages deploys whatever this script builds and cannot wait
+# for a GitHub check (.github/workflows/selftest.yml), so a guard in the
+# selftest alone turned red only after "[[OPERATOR'S LEGAL NAME]]" was live
+# on every page and in every email. So the refusal is HERE, in main(), before
+# anything is written, as the sanity gate refuses a board that collapsed: a
+# failed Pages build deploys nothing, Functions included, and the previous
+# deployment stays up. --force does not get past it. The one way past is the
+# selftest's own throwaway build (selftest._built_site), which names itself
+# in the environment so it can read what a placeholder would reach; nothing
+# that publishes may set it. Pinned by
+# selftest::check_a_build_with_a_placeholder_never_ships.
+PLACEHOLDERS_OK = ("SLED_BUILD_PLACEHOLDERS", "selftest-only")
+FACTS = ("OPERATOR", "POSTAL", "PHONE", "EFFECTIVE")
+
+
+def placeholder_refusal() -> str | None:
+    """Why this build must not ship, or None: a fact in functions/_brand.js
+    that the owner has not filled in yet."""
+    import brand as facts
+    if os.environ.get(PLACEHOLDERS_OK[0]) == PLACEHOLDERS_OK[1]:
+        return None
+    left = [n for n in FACTS if facts.is_placeholder(getattr(facts, n))]
+    if not left:
+        return None
+    one = len(left) == 1
+    return ("refusing to build: functions/_brand.js " + ", ".join(left)
+            + (" is still a placeholder" if one else " are still placeholders")
+            + ", and every page's footer, the four policy pages and every email would "
+            "print " + ("it" if one else "them") + ". Fill in the owner's facts there "
+            "and nowhere else (CLAUDE.md, \"Who runs the site\"), then build again. "
+            "Nothing was written.")
+
+
 def boards_signed_in() -> bool:
     """Whether the boards are for signed-in members only: functions/_gate.js
     GATED, read off the source the Function runs, so the crawl files and
@@ -3742,6 +3808,11 @@ def main() -> int:
                   f"{prev[1]} on {prev[0]}, within limits")
     if a.check_only:
         return 0
+    # before anything is written, and whatever --force says (see FACTS)
+    refusal = placeholder_refusal()
+    if refusal:
+        print(refusal, file=sys.stderr)
+        return 1
 
     out = ROOT / a.out
     if out.exists():

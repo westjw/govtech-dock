@@ -102,6 +102,7 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <a class="lnk-dark" href="https://sledjobs.com/signin?to=%2Falerts" style="display:inline-flex;align-items:center;justify-content:center;min-height:60px;padding:0 30px;border:2px solid #E8F1F7;border-radius:999px;color:#E8F1F7;font-size:20px;font-weight:800;text-decoration:none">Subscribe to job alerts</a>
 </div>
 <p style="margin-top:16px;font-size:16px;line-height:24px;color:#E8F1F7"><!--google-off-->Both free. Your email and a one-time code, no password.<!--/google-off--><!--google-on-->All free. Google, or your email and a one-time code. No password.<!--/google-on--></p>
+<!--google-on--><p class="terms" style="margin-top:8px;font-size:14px;line-height:20px;color:#E8F1F7">By signing in you agree to the <a href="/terms" style="color:#478EF5">Terms</a>. The <a href="/privacy" style="color:#478EF5">privacy policy</a> says what we keep.</p><!--/google-on-->
 </div>
 <div class="hero-art" style="display:flex;justify-content:flex-end;align-items:flex-end">
 <img src="/assets/mascot/svg/mascot-slide.svg" width="460" height="483" alt="The SLED JOBS penguin sliding on its belly with a briefcase and a badge" style="display:block;width:100%;max-width:460px;height:auto">
@@ -166,7 +167,7 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <h3 class="booth-h3" style="margin-top:12px;font-size:44px;line-height:1;font-weight:800;letter-spacing:-0.03em;color:#E8F1F7;overflow-wrap:anywhere">Jobs</h3>
 </div>
 <div style="flex:1;display:flex;flex-direction:column;gap:20px;padding:28px 32px 32px">
-<p style="font-size:19px;line-height:1.4;font-weight:600;color:#1F2536">Every open sales role we can find, with the quota-carrying ones marked.</p>
+<p style="font-size:19px;line-height:1.4;font-weight:600;color:#1F2536">Sales roles from the job boards we can reach, with the quota-carrying ones marked.</p>
 <ul style="list-style:none;padding:0;margin:0;display:grid;gap:12px">
 <li style="display:flex;gap:12px;font-size:16px;line-height:24px;color:#1F2536"><span aria-hidden="true" style="flex:none;display:block;width:8px;height:8px;margin-top:8px;background:#C1341F"></span><span>Sales and go-to-market roles in every SLED sector, from General Gov to Courts &amp; Justice.</span></li>
 <li style="display:flex;gap:12px;font-size:16px;line-height:24px;color:#1F2536"><span aria-hidden="true" style="flex:none;display:block;width:8px;height:8px;margin-top:8px;background:#C1341F"></span><span>Pay shown only when the posting states it.</span></li>
@@ -264,6 +265,7 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 <a class="btn-light" href="https://sledjobs.com/signin?to=%2F" style="display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:64px;padding:0 36px;border-radius:999px;background:#0B57C4;color:#E8F1F7;font-size:20px;font-weight:800;text-decoration:none"><!--google-off-->Sign in free<!--/google-off--><!--google-on-->Sign in with email<!--/google-on--><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="flex:none"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg></a>
 <a class="lnk-light" href="https://sledjobs.com/signin?to=%2Falerts" style="display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding:0 32px;border:2px solid #0B57C4;border-radius:999px;color:#0B57C4;font-size:20px;font-weight:800;text-decoration:none">Subscribe to job alerts</a>
 </div>
+<!--google-on--><p class="terms" style="margin-top:12px;font-size:14px;line-height:20px;color:#1F2536">By signing in you agree to the <a href="/terms" style="color:#0B57C4">Terms</a>. The <a href="/privacy" style="color:#0B57C4">privacy policy</a> says what we keep.</p><!--/google-on-->
 </div>
 <div class="badge-art" style="align-self:end;display:flex;flex-direction:column;align-items:center">
 <img src="/assets/mascot/svg/mascot-stand.svg" width="200" height="400" alt="The SLED JOBS penguin standing, ready for the floor" style="display:block;width:200px;height:auto">
@@ -282,7 +284,10 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 
 </main>
 
-<footer class="on-dark" style="background:#1F2536;color:#E8F1F7">
+<!-- NOT A FOOTER ELEMENT: the site footer inside this band is the page's one
+     footer (review, 2026-11-24). A footer in a footer is invalid HTML and made
+     two contentinfo landmarks; the band keeps its look as a plain div. -->
+<div class="on-dark" style="background:#1F2536;color:#E8F1F7">
 <div class="wrap" style="max-width:1280px;margin:0 auto;padding:64px 40px 32px">
 <div class="g2f" style="display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:32px 40px;align-items:start">
 <div>
@@ -305,7 +310,7 @@ a:focus-visible{outline:3px solid #0B57C4;outline-offset:3px}
 </div>
 <!--site-footer-->
 </div>
-</footer>
+</div>
 
 </div>
 </body>

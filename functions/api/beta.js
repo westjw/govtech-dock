@@ -17,8 +17,17 @@
  * THE REDEMPTION IS A CONSENT RECORD. SPEC-jobhunter.md (2026-09-18) says a
  * consent record, a right-to-delete path and a retention period must exist
  * before a real person is onboarded. This writes the first: which code, when,
- * and the exact version of the words they were shown. The other two are not
- * built, so a redemption admits somebody to a LIST and starts no processing.
+ * and the exact version of the words they were shown. A redemption admits
+ * somebody to a LIST; Job Hunter's own door is Access (above).
+ *
+ * THE WORDS ARE SHOWN BEFORE THE YES (review, 2026-11-24). Until then /beta/
+ * showed only a code box, this stored CONSENT as agreed, and the page printed
+ * the words for the first time after the click - a record of assent to words
+ * nobody had seen. Now GET /api/beta with no code answers the current words,
+ * the page shows them above the button ("Agree and redeem"), and the POST
+ * carries the version it showed. Any other version, or none, is refused
+ * before anything is read or written, with the current words, so the page
+ * can show them and ask again: a stored version is always the one shown.
  *
  * NO ADDRESS IS ASKED FOR OR STORED. A beta list is not a reason to start a
  * contact database, and the owner already knows who he handed a code to -
@@ -75,6 +84,13 @@ export async function onRequestPost({ request, env }) {
   const code = String(body.code || "").trim().toUpperCase();
   if (!SHAPE.test(code)) return json({ error: "bad_code" }, 400);
 
+  /* ONLY A YES TO THE WORDS ON THE PAGE. The version the page showed must be
+   * the current one; otherwise nothing is spent, read or stored, and the
+   * answer carries the words to show (see THE WORDS ARE SHOWN, above). */
+  if (body.consent_version !== CONSENT.version) {
+    return json({ ok: false, why: "consent_not_shown", consent: CONSENT });
+  }
+
   /* A DAY CAP ON GUESSES, PER CALLER. 40 bits is not a guessable space, but
    * a door with no cap invites somebody to find out. This was ONE counter for
    * everybody: 501 guesses from one script locked redemption for every person
@@ -110,13 +126,18 @@ export async function onRequestPost({ request, env }) {
   return json({ ok: true, on: rec.on, consent: CONSENT });
 }
 
-/* Whether a code is live and unredeemed, so the page can tell somebody their
- * code is spent without making them type it twice. Deliberately answers the
- * same shape for "never minted" and "revoked": this endpoint must not become
- * a way to find out which codes exist. */
+/* With no code: the words a redemption agrees to, which /beta/ shows above
+ * its button before anybody redeems. They name no person and read nothing.
+ *
+ * With a code: whether it is live and unredeemed, so the page can tell
+ * somebody their code is spent without making them type it twice.
+ * Deliberately answers the same shape for "never minted" and "revoked": this
+ * endpoint must not become a way to find out which codes exist. */
 export async function onRequestGet({ request, env }) {
+  const q = new URL(request.url).searchParams;
+  if (!q.has("code")) return json({ consent: CONSENT });
   if (!env.ALERTS) return json({ error: "not_configured" }, 501);
-  const code = String(new URL(request.url).searchParams.get("code") || "")
+  const code = String(q.get("code") || "")
     .trim().toUpperCase();
   if (!SHAPE.test(code)) return json({ error: "bad_code" }, 400);
   const live = JSON.parse((await env.ALERTS.get("beta:codes")) || "{}");

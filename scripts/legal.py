@@ -16,8 +16,9 @@ bytes - the pattern functions/_brand.js and the mail shell already follow.
 
 THE OPERATOR'S FACTS ARE NOT HERE. They live in functions/_brand.js and
 reach this module through brand.py; they are placeholders until the owner
-fills them in, and fill() writes whatever is there (the selftest is what
-refuses a placeholder, so a page never says nothing and never guesses).
+fills them in, and fill() writes whatever is there. What refuses a
+placeholder is build_site.placeholder_refusal(), before anything is built,
+so a page never says nothing, never guesses, and never ships a placeholder.
 """
 from __future__ import annotations
 
@@ -69,6 +70,7 @@ def fill(text: str) -> str:
             .replace("{{OPERATOR}}", _html.escape(brand.OPERATOR))
             .replace("{{POSTAL}}", _html.escape(brand.POSTAL))
             .replace("{{PHONE}}", _html.escape(brand.PHONE))
+            .replace("{{EFFECTIVE}}", _html.escape(brand.EFFECTIVE))
             .replace("{{DOMAIN}}", _html.escape(brand.DOMAIN))
             .replace("{{CONTACT}}", _html.escape(brand.CONTACT))
             .replace("{{NAME}}", _html.escape(brand.NAME)))

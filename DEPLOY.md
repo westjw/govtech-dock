@@ -478,16 +478,22 @@ answer, and nothing else changes.
 
 Built on the `legal-pages` branch, not live. The four pages (`/privacy`,
 `/terms`, `/copyright`, `/accessibility`) and the footer on every page and
-email name who runs the site, and the build refuses to be published until
-they can (`check_the_operator_is_named_before_anything_ships`).
+email name who runs the site. `scripts/build_site.py`, the Pages build
+command, exits 1 before writing anything while any of those facts is still a
+placeholder (`placeholder_refusal`), so the Pages build fails and the site
+already up stays up (`check_a_build_with_a_placeholder_never_ships`;
+`check_the_operator_is_named_before_anything_ships` stays red until then).
 
 **Your steps, in this order:**
 1. **Your facts.** Tell Claude your exact legal name, the postal address to
    print (a P.O. box or a mailbox service will do) and a phone number for the
    copyright agent (a forwarding number will do). They go in
-   `functions/_brand.js` (`OPERATOR`, `POSTAL`, `PHONE`) and nowhere else. If
-   you run SLED JOBS under your own name in New York, the county clerk's
-   assumed-name certificate is a short filing (GBL 130).
+   `functions/_brand.js` (`OPERATOR`, `POSTAL`, `PHONE`) and nowhere else,
+   with `EFFECTIVE`, the day the pages go live. If you run SLED JOBS under
+   your own name in New York, the county clerk's assumed-name certificate is
+   a short filing (GBL 130). Before the merge, Claude redraws the share cards
+   (`scripts/make_og_cards.py`, which needs the network): the front page's
+   card still says "Every open sales role".
 2. **Mail to contact@sledjobs.com.** Cloudflare → `sledjobs.com` → **Email →
    Email Routing → Get started**; add the custom address `contact`, forwarding
    to your own inbox, and let Cloudflare add the MX and TXT records it offers.

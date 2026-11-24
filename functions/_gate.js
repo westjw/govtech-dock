@@ -68,7 +68,7 @@
 import { verify, tokenOf } from "./_access.js";
 import { SITE, NAME } from "./_brand.js";
 import { sessionOf, ours as ourCookie, onSite, unseal, SESSION, PENDING } from "./_session.js";
-import { CARD_CSS, FORM_CSS, emailForm, themeOf, themeSwitch } from "./_card.js";
+import { CARD_CSS, FORM_CSS, TERMS_NOTE, emailForm, themeOf, themeSwitch } from "./_card.js";
 import { footerHTML } from "./_footer.js";
 
 export const GATED = true;
@@ -232,6 +232,7 @@ ${CARD_CSS}${FORM_CSS}</style></head>
 ${inline ? `<p class="or">or with your email</p>
 ${box}` : `<a class="btn" href="${esc(back)}">Sign in with email</a>`}<!--/google-on-->
 <!--google-off-->${inline ? box : `<a class="btn" href="${esc(back)}">Sign in</a>`}<!--/google-off-->
+${TERMS_NOTE}
 <a class="about" href="${esc(SITE)}/">What is ${esc(NAME)}?</a>
 </div>
 ${themeSwitch(theme, here)}

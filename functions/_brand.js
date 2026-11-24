@@ -39,15 +39,28 @@ export const FROM = "SLED JOBS <alerts@sledjobs.com>";
  * name and his postal address, and PHONE until he gives the number the
  * Copyright page prints for the copyright agent (17 U.S.C. 512(c)(2) asks
  * for the agent's name, address, phone and email; a forwarding number will
- * do). A placeholder is anything between [[ and ]],
- * and selftest::check_the_operator_is_named_before_anything_ships fails while
- * any one is, or while "[[" reaches any built page or rendered email - so a
- * build carrying them cannot be published by accident. Fill them in here and
+ * do). EFFECTIVE is the day the four policy pages go live, written as
+ * "24 November 2026"; each page prints it as its effective date (CalOPPA
+ * asks for one), so it is filled in with the others, on the day of the
+ * publish, and a page never states a date on which it was not in effect.
+ * When one page changes later, write that page's own new date in place of
+ * its {{EFFECTIVE}} token, so the other three keep theirs.
+ *
+ * A placeholder is anything between [[ and ]] (scripts/brand.py PLACEHOLDER).
+ * WHILE ANY OF THE FOUR IS ONE, scripts/build_site.py REFUSES TO BUILD: it
+ * exits 1 before writing anything, as its sanity gate does, so the Cloudflare
+ * Pages build fails and the previous deployment, Functions included, stays
+ * up. Pages cannot wait for the selftest (.github/workflows/selftest.yml), so
+ * the refusal has to live in the build itself. The selftest holds it too:
+ * check_a_build_with_a_placeholder_never_ships, and
+ * check_the_operator_is_named_before_anything_ships, which fails while any
+ * is a placeholder or one reaches a page or an email. Fill them in here and
  * nowhere else (CLAUDE.md, "Who runs the site"). CONTACT is the site's own
  * address, forwarded by Cloudflare Email Routing once the owner sets it up. */
 export const OPERATOR = "[[OPERATOR'S LEGAL NAME]]";
 export const POSTAL = "[[OPERATOR'S POSTAL ADDRESS]]";
 export const PHONE = "[[COPYRIGHT AGENT'S PHONE NUMBER]]";
+export const EFFECTIVE = "[[THE DAY THE POLICY PAGES GO LIVE]]";
 export const CONTACT = `contact@${DOMAIN}`;
 
 // Where an email loads its images while the site is signed-in only; see
