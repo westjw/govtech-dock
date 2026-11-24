@@ -12313,12 +12313,24 @@ def check_every_page_names_who_runs_it() -> int:
 # must stand, and the untrue words that must never come back. Whitespace is
 # folded before comparing, because these sit in wrapped markup.
 _CONTRADICTED = [
-    ("a: Add a company publishes what is typed", "index.html",
-     "What you send is posted at once as a public issue on GitHub, where anyone can read it",
+    # a and b as the legal-forms branch made them true (blind review of
+    # legal-pages, 2026-11-24, R1): Add a company posts only the website, and a
+    # claimant's "Something else" note is kept private. The second entry of
+    # each holds off the sentence this branch had pinned before that merge,
+    # which those forms make untrue.
+    ("a: Add a company posts only the website", "index.html",
+     "Of what you send, only the website is made public: it opens an issue on "
+     "this site's public GitHub repository.",
      "nothing you send goes live on its own"),
-    ("b: claim notes are copied into the public repository", "claim.html",
-     "it is also copied each night into this site&rsquo;s public code repository",
+    ("a: Add a company does not post the note", "index.html",
+     "Of what you send, only the website is made public",
+     "What you send is posted at once as a public issue on GitHub"),
+    ("b: a claimant's note to a person is kept private", "claim.html",
+     "It is kept private, never copied\n      into the public repository, and deleted after 90 days.",
      "This reaches a person, not a form handler"),
+    ("b: a claimant's note is not copied into the public repository", "claim.html",
+     "Only the\n      person who runs SLED JOBS reads it.",
+     "it is also copied each night into this site&rsquo;s public code repository"),
     ("c: verified claimants are not reviewed (the app)", "index.html",
      "what they send for this page goes up without being reviewed first",
      "reviewed here like any other"),
@@ -12394,6 +12406,14 @@ def check_the_sentences_the_code_contradicted_stay_corrected() -> int:
     Each corrected sentence must stand in its file, and the untrue one must
     never return there. "Every open sales role" may not return to anything a
     reader is served or mailed, whichever file it comes back in.
+
+    a and b are corrected the way the legal-forms branch, merged into this
+    one, made true: only the website of a suggestion is posted, and a
+    claimant's note to a person is kept private (blind review, 2026-11-24:
+    this branch had said and pinned that both were public, which those forms
+    make untrue). check_the_policy_says_what_the_forms_make_public ties the
+    privacy policy's and the terms' words on both to the code that makes
+    them true.
     """
     errors = 0
     fold = lambda s: re.sub(r"\s+", " ", s)                       # noqa: E731
@@ -12639,6 +12659,221 @@ def check_the_policy_pages_say_what_the_code_does() -> int:
             errors += fail(f"({label}) {rel} says again what the code contradicts: {bad[:70]!r}")
     if 'href="/feed.xml"' not in (ROOT / "index.html").read_text():
         errors += fail("the Terms exempt the board's feed, and index.html no longer links one")
+    return errors
+
+
+# WHAT A CLAIMANT CAN SEND, KIND BY KIND (functions/api/claim.js KINDS), the
+# words the privacy policy uses for it, and whether it is written for the page
+# (copied into the public repository each night) or to a person (kept
+# private). A kind claim.js takes that is not here fails the check below.
+_CLAIM_KINDS_SAY = {
+    "description": ("a description", True),
+    "profile": ("a longer description", True),
+    "logo": ("a logo link", True),
+    "job": ("a role", True),
+    "category": ("a request to be filed somewhere else", False),
+    "contact": ("a note under &ldquo;Something else&rdquo;", False),
+}
+
+# The words the policy pages say about the two forms, and the words they said
+# before the legal-forms branch was merged here, which its code makes untrue
+# (blind review of legal-pages, 2026-11-24, R1). {days} is the note's
+# lifetime, read from the code. Whitespace is folded before comparing.
+_FORMS_SAY = [
+    ("the short version: a note to us is private", "privacy.html",
+     "A note you write to us with either is kept private, read only by the person who runs {{NAME}}, "
+     "and deleted after {days} days.",
+     "What you type into <em>Add a company</em> is posted on GitHub at once"),
+    ("the short version: a claimant's page words are public", "privacy.html",
+     "and what a company claimant writes for its page.",
+     "What a company claimant sends is copied into this site&rsquo;s public code repository"),
+    ("Add a company posts only the website", "privacy.html",
+     "Of what you send with <em>Add a company</em>, only the website is made public.",
+     "the website and your note, is posted at once as a public issue"),
+    ("a suggestion's note is never posted", "privacy.html",
+     "A note you add is never posted. The issue says only that a note came.", None),
+    ("a suggestion's note is kept for its days", "privacy.html",
+     "and it is deleted after {days} days.", None),
+    ("the address loses its query and fragment", "privacy.html",
+     "with anything after a &ldquo;?&rdquo; or &ldquo;#&rdquo; in the address left off", None),
+    ("a claim copies only what is written for the page", "privacy.html",
+     "and so is what you send for the page, whether or not a person has reviewed it yet.",
+     "its dates, and what you send, with email addresses taken out, are copied"),
+    ("GitHub holds the website of a suggestion", "privacy.html",
+     "The website named in each <em>Add a company</em> suggestion is public there, on its issue.",
+     "<em>Add a company</em> issues are public there."),
+    ("the bot never sends the note", "privacy.html",
+     "never the note that came with the suggestion", None),
+    ("the terms: only the website goes public", "terms.html",
+     "Of what you send with <em>Add a company</em>, only the website is made public, on an issue in "
+     "that repository.",
+     "What you type into <em>Add a company</em> is posted at once as a public issue"),
+    ("the terms: a note to us is not published", "terms.html",
+     "and a category request or &ldquo;Something else&rdquo; note from a claim page, is kept private "
+     "and is not published.", None),
+]
+
+# Add a company, run as Cloudflare runs it: one suggestion with a note, an
+# address carrying a query and a fragment, a stubbed GitHub and store.
+_FORMS_JS = """
+const mod = await import("@FN@/api/submit.js");
+const puts = [];
+const m = new Map();
+const store = { async get(k) { return m.has(k) ? m.get(k) : null; },
+                async put(k, v, o) { puts.push({ k, v: String(v), ttl: o ? o.expirationTtl : null });
+                                     m.set(k, v); },
+                async delete(k) { m.delete(k); } };
+let issue = null;
+globalThis.fetch = async (url, init) => {
+  issue = JSON.parse(init.body);
+  return new Response(JSON.stringify({ number: 7, html_url: "https://github.com/x/y/issues/7" }),
+                      { status: 201 });
+};
+const r = await mod.onRequestPost({
+  request: new Request("https://sledjobs.com/api/submit", { method: "POST",
+    headers: { "content-type": "application/json" },
+    body: JSON.stringify({ website: "https://acme.example/who-we-serve?ref=PROBE-QUERY#PROBE-FRAG",
+                           context: "PROBE-NOTE they sell to parks" }) }),
+  env: { GITHUB_SUBMIT_TOKEN: "x", ALERTS: store } });
+console.log(JSON.stringify({ status: r.status, issue: issue ? String(issue.body || "") : null, puts,
+                             note_days: mod.NOTE_DAYS ?? null, footer: mod.ISSUE_FOOTER ?? null,
+                             note_line: mod.NOTE_LINE ?? null }));
+"""
+
+
+def check_the_policy_says_what_the_forms_make_public() -> int:
+    """The privacy policy and the terms say what the two forms make public,
+    and the code that makes it so is run (blind review of legal-pages,
+    2026-11-24, R1).
+
+    This branch said, and pinned, that what is typed into Add a company and
+    everything a claimant sends is made public. The legal-forms branch (the
+    legal check's fix-now item 1, merged into this one) posts only the website
+    of a suggestion and keeps a claimant's notes to a person private, so after
+    both merged the dialog, the claim page, the privacy policy and the terms
+    would have disagreed, and nothing held the policy's and the terms' words
+    to the code at all. Held here, each against the code that makes it true:
+
+    1. Add a company, run (functions/api/submit.js): the public issue is the
+       website, its query and fragment left off, and the endpoint's own fixed
+       lines, one of which says a note came; the note is kept in the store
+       under submitnote: for NOTE_DAYS, the number the policy prints;
+    2. a claimant's proposal, run (scripts/sync_claims.as_proposals) with a
+       marker in every field functions/api/claim.js stores for each kind:
+       each kind the policy calls public crosses into the repository, each
+       one it calls private crosses in no field, and every kind claim.js
+       takes is in _CLAIM_KINDS_SAY; the policy names each kind on the right
+       side, and the private ones are deleted with their claimprop: record at
+       its TTL;
+    3. the words (_FORMS_SAY): each stands, and the sentence this branch had
+       before the merge never returns.
+    """
+    errors = 0
+    fold = lambda s: re.sub(r"\s+", " ", s)                       # noqa: E731
+    pol = fold((ROOT / "privacy.html").read_text())
+    claims = pol.split('<h2 id="claims">', 1)[-1].split("<h2", 1)[0]
+    day = 86400
+
+    # 1. ADD A COMPANY, RUN
+    days = None
+    got = _legal_node(_FORMS_JS)
+    if got is None:
+        print("  SKIP: node is not installed here, so the Add a company endpoint was not run")
+    elif got.get("_error"):
+        errors += fail(f"functions/api/submit.js would not run: {got['_error']}")
+    else:
+        body = got.get("issue")
+        if got.get("status") != 200 or not body:
+            errors += fail(f"the Add a company endpoint opened no issue (status {got.get('status')})")
+        else:
+            fixed = set()
+            for c in (got.get("footer"), got.get("note_line")):
+                fixed |= set(str(c or "").splitlines())
+            extra = [ln for ln in body.splitlines()
+                     if ln.strip() and ln != "https://acme.example/who-we-serve" and ln not in fixed]
+            if "PROBE-NOTE" in body:
+                errors += fail("privacy.html and terms.html say only the website of a suggestion is made "
+                               "public, and the endpoint posts the note on the public issue")
+            if "PROBE-QUERY" in body or "PROBE-FRAG" in body:
+                errors += fail("privacy.html says what follows a '?' or '#' is left off the public issue, "
+                               "and the endpoint posts it")
+            if "https://acme.example/who-we-serve" not in body.splitlines():
+                errors += fail("the public issue no longer carries the website on a line of its own")
+            if extra:
+                errors += fail(f"the public issue carries more than the website and the endpoint's fixed "
+                               f"lines: {extra[:2]}")
+            if not got.get("note_line") or got["note_line"] not in body:
+                errors += fail("privacy.html says the issue says a note came, and it does not")
+        days = got.get("note_days")
+        notes = [p for p in got.get("puts") or [] if str(p.get("k", "")).startswith("submitnote:")]
+        if not isinstance(days, int) or not notes or "PROBE-NOTE" not in notes[0].get("v", "") \
+                or notes[0].get("ttl") != days * day:
+            errors += fail(f"privacy.html says a suggestion's note is kept privately for NOTE_DAYS; the "
+                           f"endpoint kept {notes[:1]} with NOTE_DAYS {days!r}")
+            days = None
+
+    # 2. A CLAIMANT'S PROPOSAL, RUN
+    import sync_claims
+    js = (ROOT / "functions" / "api" / "claim.js").read_text()
+    m = re.search(r"const KINDS = new Set\(\[([^\]]*)\]\)", js)
+    kinds = re.findall(r'"(\w+)"', m.group(1)) if m else []
+    if set(kinds) != set(_CLAIM_KINDS_SAY):
+        errors += fail(f"claim.js takes {sorted(kinds)} and the policy pages say what happens to "
+                       f"{sorted(_CLAIM_KINDS_SAY)}: say where each one goes")
+    at = js.find('if (kind === "description") {')
+    end = js.find("A TIMESTAMP IS NOT A KEY", at)
+    blocks = re.split(r'kind === "(\w+)"\) \{', js[at:end] if at >= 0 and end > at else "")
+    fields = {blocks[i]: re.findall(r"\bp\.(\w+) =", blocks[i + 1]) for i in range(1, len(blocks) - 1, 2)}
+    props = []
+    for i, kind in enumerate(_CLAIM_KINDS_SAY):
+        if not fields.get(kind):
+            errors += fail(f"claim.js no longer stores any field of a {kind} proposal where this check reads it")
+            continue
+        p = {"company_id": "acme", "kind": kind, "at": f"2026-11-24T10:0{i}:00Z", "by_domain": "acme.test",
+             "token_tail": "aaaaaa", "_key": f"claimprop:acme:{i}:probe"}
+        for f in fields[kind]:
+            p[f] = [f"PROBE-{kind}-{f}"] if f == "paragraphs" else f"PROBE-{kind}-{f}"
+        props.append(p)
+    blob = json.dumps(sync_claims.as_proposals(props, [{"id": "acme", "name": "Acme"}]))
+    private = claims.split("<strong>What stays private:</strong>", 1)[-1].split("</li>", 1)[0] \
+        if "<strong>What stays private:</strong>" in claims else ""
+    for_page = re.search(r"For the page, that is ([^.]*)\.", claims)
+    for_page = for_page.group(1) if for_page else ""
+    if not private or not for_page:
+        errors += fail("privacy.html's claims section no longer says, kind by kind, what is for the page "
+                       "and what stays private")
+    for kind, (words, public) in _CLAIM_KINDS_SAY.items():
+        crossed = [f for f in fields.get(kind, ()) if f"PROBE-{kind}-{f}" in blob]
+        if public and set(crossed) != set(fields.get(kind, ())):
+            errors += fail(f"privacy.html says {words} is copied into the public repository; sync_claims "
+                           f"copies only {crossed} of its fields {fields.get(kind)}")
+        if not public and crossed:
+            errors += fail(f"privacy.html and terms.html say {words} is kept private; sync_claims copies "
+                           f"its {crossed} into the public repository")
+        if public and (fold(words) not in for_page or fold(words) in private):
+            errors += fail(f"privacy.html no longer names {words} among what is copied for the page")
+        if not public and fold(words) not in private:
+            errors += fail(f"privacy.html no longer names {words} among what stays private")
+    kept = _js_number("functions/api/claim.js", r"claimprop:\$\{rec\.company_id\}[\s\S]*?expirationTtl: ([\d_ *]+) \}")
+    if not kept or "never copied into the public repository" not in private \
+            or f"deleted with their record after {kept // day} days" not in private:
+        errors += fail(f"privacy.html's 'What stays private' does not say those words stay out of the "
+                       f"repository and go with their {kept and kept // day}-day record")
+    if days is not None and kept and kept // day != days:
+        errors += fail(f"privacy.html's short version gives one lifetime for a note to us; a suggestion's "
+                       f"note is kept {days} days and a claimant's {kept // day}")
+
+    # 3. THE WORDS, AND THE ONES THE MERGE MADE UNTRUE
+    for label, rel, good, bad in _FORMS_SAY:
+        src = fold((ROOT / rel).read_text())
+        if "{days}" in good:
+            if days is None:
+                continue
+            good = good.replace("{days}", str(days))
+        if fold(good) not in src:
+            errors += fail(f"({label}) {rel} lost its words {good[:70]!r}")
+        if bad and fold(bad).lower() in src.lower():
+            errors += fail(f"({label}) {rel} says again what the forms' code makes untrue: {bad[:70]!r}")
     return errors
 
 
@@ -67569,6 +67804,7 @@ def main() -> int:
     errors += check_every_page_names_who_runs_it()
     errors += check_the_sentences_the_code_contradicted_stay_corrected()
     errors += check_the_policy_pages_say_what_the_code_does()
+    errors += check_the_policy_says_what_the_forms_make_public()
     # FAILS BY DESIGN until the owner fills in functions/_brand.js (2026-11-24)
     errors += check_the_operator_is_named_before_anything_ships()
     errors += check_a_build_with_a_placeholder_never_ships()

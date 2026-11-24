@@ -209,6 +209,23 @@ site).
   (below). Both must be green before this is merged: a red selftest also
   stops the nightly refresh, whose first step it is. Nothing else in the
   suite is allowed to fail.
+- **THIS BRANCH CARRIES legal-forms** (fix-now item 1, merged here at
+  563d7e96; blind review, 2026-11-24, R1). Its forms post only the website
+  of an Add a company suggestion, keeping the note in KV `submitnote:` for
+  `submit.js NOTE_DAYS`, and copy into the public repository only what a
+  claimant writes for the page (`sync_claims.PUBLIC_EDIT`); a category
+  request and a "Something else" note stay in their 90-day `claimprop:`
+  record. This branch had said and pinned that both forms publish
+  everything, so the two branches could not both be true: the privacy
+  policy, the terms, the claim page's "Something else" note and
+  `_CONTRADICTED` a/b now say what legal-forms does. Merge legal-forms
+  first or with this one, never this one without it; when legal-forms
+  gains commits, merge them in here again.
+  `check_the_policy_says_what_the_forms_make_public` RUNS the endpoint and
+  `sync_claims.as_proposals` (a marker in every field `claim.js` stores, kind
+  by kind) and holds the policy's and the terms' words to what crosses
+  (`_CLAIM_KINDS_SAY`, `_FORMS_SAY`): change a form and those pages
+  together.
 - **The four pages** are `privacy.html`, `terms.html`, `copyright.html` and
   `accessibility.html` at the root, in `build_site.SHIP`, served at `/privacy`,
   `/terms`, `/copyright` and `/accessibility`. They are PUBLIC

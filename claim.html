@@ -205,10 +205,14 @@
 
   <div class="panel" id="pane-contact" hidden>
     <h2 id="h-contact">Something else</h2>
-    <p class="note">Anything we have wrong that does not fit above. A person
-      reads it. Like everything sent from this page, it is also copied each
-      night into this site&rsquo;s public code repository, with email addresses
-      taken out, so leave out anything private.</p>
+    <!-- KEPT PRIVATE (blind review of legal-pages, 2026-11-24, R1): the
+         note is sync_claims.PRIVATE_TEXT["contact"], held in its claimprop
+         record for claim.js's 90 days and never copied into the public
+         repository. Held by check_the_sentences_the_code_contradicted_stay_corrected
+         and check_the_policy_says_what_the_forms_make_public. -->
+    <p class="note">Anything we have wrong that does not fit above. Only the
+      person who runs SLED JOBS reads it. It is kept private, never copied
+      into the public repository, and deleted after 90 days.</p>
     <textarea id="f-note" maxlength="600" aria-labelledby="h-contact"></textarea>
     <div class="row"><button data-send="contact">Send it</button></div>
     <div class="msg" id="m-contact" role="status"></div>
