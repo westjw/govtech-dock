@@ -42,6 +42,41 @@ import proposal_rulings                                         # noqa: E402
 CLAIMS = "claims.json"
 EMAILY = re.compile(r"[^\s@]+@[^\s@]+\.[a-z]{2,}", re.I)
 
+# WHAT OF A CLAIMANT'S PROPOSAL MAY CROSS INTO THE PUBLIC REPO, by kind, as an
+# ALLOWLIST (legal check, 2026-11-22). Every field used to cross but the ones
+# starting with "_", and scrub() drops only address-shaped values, so the
+# "Something else" note (a message to a person: claim.html says it "reaches a
+# person") and a category request's "why" would have been published whole
+# in data/agent_proposals.json, names and phone numbers included. What a
+# claimant writes FOR THE PAGE crosses, because landing it is the point; what
+# they write TO A PERSON stays in KV (claimprop:, 90 days) and the owner
+# reads it with scripts/private_notes.py. A field somebody adds later crosses
+# only when it is named here.
+PUBLIC_EDIT = {
+    "description": ("description",),
+    "profile": ("paragraphs",),
+    "logo": ("url",),
+    "job": ("title", "location", "url"),
+    "category": ("wants",),
+    "contact": (),
+}
+EDIT_ALWAYS = ("kind", "at", "by_domain", "company_id", "token_tail",
+               "self_serve_expected")
+# the words a person reads, kept in KV; named on the row so the desk and the
+# applier can say where they are instead of showing a blank
+PRIVATE_TEXT = {"contact": ("note",), "category": ("why",)}
+
+
+def public_edit(p: dict) -> dict:
+    """The part of one claimant proposal that may be published."""
+    kind = p.get("kind")
+    keep = EDIT_ALWAYS + PUBLIC_EDIT.get(kind, ())
+    out = {k: p[k] for k in keep if k in p}
+    held = [k for k in PRIVATE_TEXT.get(kind, ()) if str(p.get(k) or "").strip()]
+    if held:
+        out["private"] = held
+    return out
+
 
 def _kv():
     """The same client send_digests uses, or None when nothing is configured.
@@ -209,7 +244,7 @@ def as_proposals(props: list, companies: list) -> list:
             "confidence": "medium",
             "why": f"sent by somebody at {p.get('by_domain') or 'the company'}",
             "evidence": f"claimed page, confirmed at {p.get('by_domain')}",
-            "edit": {k: v for k, v in p.items() if not k.startswith("_")},
+            "edit": public_edit(p),
         })
     return out
 

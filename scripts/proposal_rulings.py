@@ -396,6 +396,13 @@ def _accept_claim(p: dict, by: str, why: str, force: bool) -> dict:
 
     if kind == "contact":
         text = (edit.get("note") or "").strip()
+        if not text and "note" in (edit.get("private") or []):
+            # KEPT IN KV, NOT IN THE REPO (sync_claims.public_edit): a message
+            # to a person is not copied into a public company record by a
+            # click. Read it, act on it by hand, then dismiss this row.
+            return {"error": "their note is kept private, off the public repo: "
+                             "read it with python3 scripts/private_notes.py, act "
+                             "on it by hand, then dismiss this"}
         if not text:
             return {"error": "nothing was written"}
         try:
