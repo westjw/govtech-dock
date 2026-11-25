@@ -214,10 +214,12 @@ site).
 - **THIS BRANCH CARRIES legal-forms** (fix-now item 1, merged here at
   563d7e96; blind review, 2026-11-24, R1). Its forms post only the website
   of an Add a company suggestion, keeping the note in KV `submitnote:` for
-  `submit.js NOTE_DAYS`, and copy into the public repository only what a
-  claimant writes for the page (`sync_claims.PUBLIC_EDIT`); a category
-  request and a "Something else" note stay in their 90-day `claimprop:`
-  record. This branch had said and pinned that both forms publish
+  `submit.js NOTE_DAYS`, and copy nothing a claimant types into the public
+  repository until it goes onto the page (`sync_claims.public_edit` writes a
+  stub; the words stay in their 90-day `claimprop:` record until a person
+  accepts them or the self-serve lander lands a verified claim's own edit;
+  a category request and a "Something else" note never cross; owner,
+  2026-11-25, "Private until reviewed"). This branch had said and pinned that both forms publish
   everything, so the two branches could not both be true: the privacy
   policy, the terms, the claim page's "Something else" note and
   `_CONTRADICTED` a/b now say what legal-forms does. Merge legal-forms
@@ -245,8 +247,8 @@ site).
   under a hash with notes cleared after 90 days only on the next save and
   its `saved_owners` row kept with no end date, alerts KV until Stop and
   unconfirmed 7 days, claims 30 days / until released / proposals 90 /
-  release record 400, and what the nightly copies into the public repository
-  kept there for good, IP-day hashes 26-48 hours, an unused Job Hunter
+  release record 400, and what goes onto a company's page (and so into the
+  public repository) kept there for good, IP-day hashes 26-48 hours, an unused Job Hunter
   sign-in code until the next one is minted or spent), who receives what
   (Cloudflare, Resend, GitHub, Google Fonts, Anthropic, SLED HQ). **Change
   the code and the page together**: a page that promises what the code does

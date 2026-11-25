@@ -89,9 +89,10 @@ alerts you ask for, and what you choose to save or send.</li>
 <li>We do not sell personal information, show ads, or let any other company
 track you across sites through our pages.</li>
 <li>Some things you send are public by design: the website you suggest with
-<em>Add a company</em>, and what a company claimant writes for its page. A note
-you write to us with either is kept private, read only by the person who runs
-{{NAME}}, and deleted after 90 days.</li>
+<em>Add a company</em>, and what a company claimant writes for its page once it
+goes onto the page; until then that stays private too. A note you write to us
+with either is kept private, read only by the person who runs {{NAME}}, and
+deleted after 90 days.</li>
 <li>Job Hunter sends job postings and parts of your record to Anthropic&rsquo;s
 Claude to score and tailor. Anthropic does not train on it.</li>
 </ul>
@@ -209,19 +210,23 @@ thing you send is kept there for 90 days. A note that your address asked
 recently is kept for 2 days, under a one-way hash of the address.</li>
 <li><strong>What becomes public:</strong> each night, the claim&rsquo;s domain,
 the last six characters of its link and its dates are copied into this
-site&rsquo;s public code repository on GitHub, and so is what you send for the
-page, whether or not a person has reviewed it yet. The domain, the six
-characters and the dates are copied even for a claim that is never confirmed.
+site&rsquo;s public code repository on GitHub, with a note of each thing you send
+(which kind, and when) but none of its words. What you send for the page is
+copied there only when it goes onto the company&rsquo;s page: when a person
+accepts it, or, once a person has checked your claim, at the next nightly
+update. The domain, the six characters and the dates are copied even for a
+claim that is never confirmed.
 Your email address is not copied there. The company&rsquo;s page says it has
 been claimed. <strong>What is copied there stays there</strong>, in the
 repository and in its history, after the 90 days and after you hand the claim
 back, and what went onto the company&rsquo;s page stays on it.</li>
-<li><strong>What stays private:</strong> a request to be filed somewhere else,
-with its why, and a note under &ldquo;Something else&rdquo;. Only the person
-who runs {{NAME}} reads them. They are never copied into the public
-repository, which records only that one was sent, for which company, from
-which domain and when, and they are deleted with their record after 90
-days.</li>
+<li><strong>What stays private:</strong> what you send for the page, until it
+goes onto the page, and always a request to be filed somewhere else, with its
+why, and a note under &ldquo;Something else&rdquo;. Only the person who runs
+{{NAME}} reads them. A request and a note are never copied into the public
+repository, which records only that one was sent, of which kind, for which
+company, from which domain and when, and they are deleted with their record
+after 90 days.</li>
 <li><strong>Handing a claim back</strong> deletes the claim from our store. We
 keep a short record of it (the domain, the last six characters of your link and
 the date) for 400 days, so that what you sent and is not yet on the page no
@@ -229,8 +234,9 @@ longer goes up without a person reviewing it first. It does not take down what
 is already on the page or in the repository: to have that removed, write to
 <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</li>
 <li>The owner reads claimants&rsquo; addresses on his own computer, to check
-claims and send the welcome email, and reads the private requests and notes
-there too.</li>
+claims and send the welcome email, and reads there, from our store, what
+claimants send before it goes onto a page, and the private requests and
+notes.</li>
 </ul>
 
 <h2 id="add">Add a company</h2>
@@ -238,9 +244,10 @@ there too.</li>
 public. It opens an issue on this site&rsquo;s public GitHub repository, where
 it stays and anyone can read it, with anything after a &ldquo;?&rdquo; or
 &ldquo;#&rdquo; in the address left off. Unless we already list the company, a
-bot then reads pages of the company&rsquo;s own site to check that it sells to
-state or local government or to schools, and posts what it finds on the
-issue.</p>
+person looks at it. While the automatic check is switched on, a bot first reads
+pages of the company&rsquo;s own site to check that it sells to US state or
+local government or to schools, and posts what it finds on the issue; while it
+is off, nothing is read.</p>
 <p>A note you add is never posted. The issue says only that a note came. The
 note is kept in our store at Cloudflare, where only the person who runs
 {{NAME}} reads it, and it is deleted after 90 days.</p>
@@ -278,8 +285,9 @@ Analytics counts page views, without cookies.</li>
 emails. It receives your address and the whole email. Open and click tracking
 are off. Resend keeps its records of a message for 30 days.</li>
 <li><strong>GitHub</strong> holds the site&rsquo;s public code repository and runs
-its nightly jobs, which read alert and claim records to send digests and
-publish what claimants write for their pages. The website named in each
+its nightly jobs, which read alert and claim records to send digests, and put
+onto a company&rsquo;s page what a claimant whose claim a person has checked
+sends for it. The website named in each
 <em>Add a company</em> suggestion is public there, on its issue. While the boards
 need a sign-in, the picture in each email loads from GitHub, so opening an email
 with pictures on tells GitHub your IP address.</li>
@@ -289,8 +297,9 @@ page, the Job Hunter beta page and these policy pages load none. If you sign in
 with Google, Google tells us your email address, as above.</li>
 <li><strong>Anthropic</strong>: the board&rsquo;s company descriptions are
 written with Anthropic&rsquo;s Claude from the companies&rsquo; own public pages,
-and the <em>Add a company</em> bot sends it pages of a suggested company&rsquo;s
-own site, never the note that came with the suggestion. Nothing about visitors
+and, while its automatic check is switched on, the <em>Add a company</em> bot
+sends it pages of a suggested company&rsquo;s own site, never the note that
+came with the suggestion. Nothing about visitors
 goes to it from the board. What Job Hunter sends is in
 <a href="#job-hunter">its section</a>.</li>
 <li><strong>SLED HQ</strong>, another site the owner runs, sends this board job

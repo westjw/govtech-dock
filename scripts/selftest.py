@@ -13191,8 +13191,9 @@ def check_the_policy_pages_say_what_the_code_does() -> int:
 
 # WHAT A CLAIMANT CAN SEND, KIND BY KIND (functions/api/claim.js KINDS), the
 # words the privacy policy uses for it, and whether it is written for the page
-# (copied into the public repository each night) or to a person (kept
-# private). A kind claim.js takes that is not here fails the check below.
+# (copied into the public repository only when it goes onto the page; owner,
+# 2026-11-25, "Private until reviewed") or to a person (never copied). A kind
+# claim.js takes that is not here fails the check below.
 _CLAIM_KINDS_SAY = {
     "description": ("a description", True),
     "profile": ("a longer description", True),
@@ -13211,8 +13212,9 @@ _FORMS_SAY = [
      "A note you write to us with either is kept private, read only by the person who runs {{NAME}}, "
      "and deleted after {days} days.",
      "What you type into <em>Add a company</em> is posted on GitHub at once"),
-    ("the short version: a claimant's page words are public", "privacy.html",
-     "and what a company claimant writes for its page.",
+    ("the short version: a claimant's page words are public once on the page", "privacy.html",
+     "and what a company claimant writes for its page once it goes onto the page; until then that "
+     "stays private too.",
      "What a company claimant sends is copied into this site&rsquo;s public code repository"),
     ("Add a company posts only the website", "privacy.html",
      "Of what you send with <em>Add a company</em>, only the website is made public.",
@@ -13223,9 +13225,12 @@ _FORMS_SAY = [
      "and it is deleted after {days} days.", None),
     ("the address loses its query and fragment", "privacy.html",
      "with anything after a &ldquo;?&rdquo; or &ldquo;#&rdquo; in the address left off", None),
-    ("a claim copies only what is written for the page", "privacy.html",
-     "and so is what you send for the page, whether or not a person has reviewed it yet.",
-     "its dates, and what you send, with email addresses taken out, are copied"),
+    ("a claim copies what is written for the page only when it goes onto the page", "privacy.html",
+     "What you send for the page is copied there only when it goes onto the company&rsquo;s page",
+     "whether or not a person has reviewed it yet"),
+    ("the Add a company bot reads only while the check is on", "privacy.html",
+     "While the automatic check is switched on, a bot first reads pages of the company&rsquo;s own site",
+     "Unless we already list the company, a bot then reads pages"),
     ("GitHub holds the website of a suggestion", "privacy.html",
      "The website named in each <em>Add a company</em> suggestion is public there, on its issue.",
      "<em>Add a company</em> issues are public there."),
@@ -13286,9 +13291,9 @@ def check_the_policy_says_what_the_forms_make_public() -> int:
        lines, one of which says a note came; the note is kept in the store
        under submitnote: for NOTE_DAYS, the number the policy prints;
     2. a claimant's proposal, run (scripts/sync_claims.as_proposals) with a
-       marker in every field functions/api/claim.js stores for each kind:
-       each kind the policy calls public crosses into the repository, each
-       one it calls private crosses in no field, and every kind claim.js
+       marker in every field functions/api/claim.js stores for each kind: no
+       kind crosses into the repository in any field (the row is a stub
+       until a person accepts it; owner, 2026-11-25), and every kind claim.js
        takes is in _CLAIM_KINDS_SAY; the policy names each kind on the right
        side, and the private ones are deleted with their claimprop: record at
        its TTL;
@@ -13371,12 +13376,9 @@ def check_the_policy_says_what_the_forms_make_public() -> int:
                        "and what stays private")
     for kind, (words, public) in _CLAIM_KINDS_SAY.items():
         crossed = [f for f in fields.get(kind, ()) if f"PROBE-{kind}-{f}" in blob]
-        if public and set(crossed) != set(fields.get(kind, ())):
-            errors += fail(f"privacy.html says {words} is copied into the public repository; sync_claims "
-                           f"copies only {crossed} of its fields {fields.get(kind)}")
-        if not public and crossed:
-            errors += fail(f"privacy.html and terms.html say {words} is kept private; sync_claims copies "
-                           f"its {crossed} into the public repository")
+        if crossed:
+            errors += fail(f"privacy.html and terms.html say {words} is kept private until a person "
+                           f"accepts it; sync_claims copies its {crossed} into the public repository")
         if public and (fold(words) not in for_page or fold(words) in private):
             errors += fail(f"privacy.html no longer names {words} among what is copied for the page")
         if not public and fold(words) not in private:
