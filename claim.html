@@ -118,18 +118,23 @@
   <h1 id="ptitle">Your page</h1>
   <p class="who" id="pwho"></p>
   <!-- WHAT GOES PUBLIC, SAID BEFORE IT IS SENT (legal check, privacy 7;
-       blind review, 2026-11-24). Every sentence is what the code does:
-       sync_claims.PUBLIC_EDIT and PRIVATE_TEXT, the nightly refresh's
-       commit, claim.js's 90-day claimprop records. Held by
-       check_what_people_type_stays_out_of_the_public_repo. -->
+       owner, 2026-11-25: "Private until reviewed"). Every sentence is what
+       the code does: sync_claims.public_edit copies a stub with no words,
+       the words stay in claim.js's 90-day claimprop records until a person
+       accepts them at the desk or the self-serve lander lands a verified
+       claim's own edit, and only what lands reaches the public repository.
+       Held by check_what_people_type_stays_out_of_the_public_repo. -->
   <p class="note" id="public-note">What you send for your page (a
-    description, a longer description, a logo link or a role) is copied into
-    this site's public GitHub repository at the next nightly update, whether
-    or not a person has reviewed it yet, and it stays in the repository's
+    description, a longer description, a logo link or a role) is kept private
+    until it goes onto your page. Until your claim is verified, a person reads
+    each change first; once it is verified, your changes go onto your page at
+    the next nightly update. Only what goes onto your page is copied into this
+    site's public GitHub repository, where it stays in the repository's
     history. Your email address is never copied there; your company's domain
     and the date are. What you write under “Where you are filed” and
-    “Something else” is kept private: only the person who runs SLED JOBS
-    reads it, and it is deleted after 90 days.</p>
+    “Something else” is always kept private: only the person who runs SLED
+    JOBS reads it. Our store deletes everything you send 90 days after you
+    send it; what went onto your page stays there.</p>
 
   <div class="tabs" id="tabs"></div>
 
@@ -416,10 +421,10 @@ function portal(r) {
       $("#portal").hidden = true; $("#dead").hidden = false;
       $("#dead").querySelector("h1").textContent = "Claim handed back";
       $("#dead").querySelector(".sub").textContent =
-        "The page is unclaimed again. Changes already on it stay, and "
-        + "anything still waiting goes to a person. What you sent for the page "
-        + "stays in our public repository's history; your private notes are "
-        + "deleted 90 days after you sent them.";
+        "The page is unclaimed again. Changes already on it stay, and so "
+        + "does their copy in our public repository's history. Anything still "
+        + "waiting goes to a person, and our store deletes what you sent 90 "
+        + "days after you sent it.";
     } else { say("#m-release", r2.message || r2.error || "That did not work.", true); }
   };
 }

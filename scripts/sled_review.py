@@ -14,8 +14,23 @@ proposes anything, and add-company.yml branches on the answer:
   not_sled   the site's own words name private buyers, and no page read
              names a public one -> the issue is closed, the quote with it
   unclear    everything else: no quote either way, a site that will not
-             read, no model key, the day's budget spent, an answer the door
-             refused -> the issue stays open for a person, no pull request
+             read, the day's budget spent, an answer the door refused -> the
+             issue stays open for a person, no pull request. Three of them
+             carry `held`, so the issue says which in a plain sentence:
+               held "off"      no model key: the review is switched off
+                               (owner, 2026-11-25: "Hold this step for later
+                               but build the infrastructure now"), nothing is
+                               read and nothing is asked. Adding the
+                               ANTHROPIC_API_KEY repository secret turns it
+                               on; no code changes (CLAUDE.md says how)
+               held "federal"  the pages read name no US state or local
+                               government or school buyer, and do name a
+                               federal one: it reads as federal-only
+               held "abroad"   ...and name only public buyers outside the US
+             The owner, 2026-11-25, "No, SLED only": a vendor that sells only
+             to the federal government, or only outside the US, does not
+             belong here. It is HELD, never closed on that ground alone,
+             because a closed issue is a ruling and this is a reading.
 
 NEVER CLOSED ON MISSING EVIDENCE. "not_sled" needs a quote naming private
 buyers that is really on the page, no page read that names a public one,
@@ -38,9 +53,14 @@ of "yes" replaced, and every other rule as written (blind review,
 against the text this run fetched: a verdict stands only on a verbatim quote
 of at least 20 characters that is really on the page it names, and a "yes"
 quote must name a state or local government or school buyer itself, not
-only a federal one or one outside the US (sled_buyer_problem). The model's
-own words are never shown to anyone; what is printed is a fixed sentence and
-the checked quote.
+only a federal one or one outside the US (sled_buyer_problem), and AS A
+BUYER: a county, a school or K-12 named as a place, a consumer, a past job
+or under a negation is not one (second blind review, 2026-11-24, held over
+to 2026-11-25: 'homeowners in 12 counties', 'homes near top-rated schools',
+'K-12 students and their parents' and 'we do not sell to government
+agencies or schools' each counted as a public buyer). The model's own words
+are never shown to anyone; what is printed is a fixed sentence and the
+checked quote.
 
 THE PAGES ARE READ THE WAY EVERY COMPANY PAGE IS READ: fetch_profiles.grab,
 which goes through ats._page (robots.txt asked at every hop, the crawler's own
@@ -90,6 +110,19 @@ MAX_PER_DAY = 40         # model calls a day, every submission counted
 KIND = "sled-review"     # what the spend log calls it
 
 BELONGS, NOT_SLED, UNCLEAR = "belongs", "not_sled", "unclear"
+# an unclear review that says why in a plain sentence of its own (`held`)
+OFF, FEDERAL_ONLY, ABROAD_ONLY = "off", "federal", "abroad"
+SAYS = {
+    OFF: "the automatic review is switched off, so nothing was read and no "
+         "model was asked",
+    FEDERAL_ONLY: "the company's own site reads as federal-only: every US "
+                  "government buyer its pages name is federal, and this board "
+                  "lists companies that sell to US state and local government "
+                  "or schools",
+    ABROAD_ONLY: "the company's own site reads as selling only to governments "
+                 "outside the US, and this board lists companies that sell to "
+                 "US state and local government or schools",
+}
 
 # THE QUESTION THIS BOARD ASKS. Only `question`, `sells_to_gov` and
 # `buyer_evidence` differ from agents.BUYER_RULES; the absence, confidence,
@@ -365,6 +398,83 @@ IN_US = re.compile(
     r"america\w*|" + "|".join(_US_STATES) + r")(?!\w)")
 IN_US_RAW = re.compile(r"(?<![A-Za-z])(U\.S\.(A\.)?|USA|US)(?![A-Za-z])")
 
+# A BUYER WORD IS A BUYER ONLY WHERE IT NAMES ONE (second blind review,
+# 2026-11-24, held over to 2026-11-25). 'counties', 'schools', 'K-12' and
+# 'colleges' are places and consumers as often as buyers: "serving homeowners
+# in 12 counties", "homes near top-rated schools", "tutoring for K-12
+# students and their parents", "jobs for college students" and "we do not
+# sell to government agencies or schools" each passed the "yes" check, and a
+# model that said yes on one would have opened a pull request saying the site
+# names a state or local buyer. So every match of the two strict tiers is
+# read in its frame, and does not count:
+#
+#   a place     after in / across / near / throughout / within / around /
+#               at / from (up to four words such as 'the', 'top-rated', '12'
+#               between), unless a use word comes first: "used in 5,000
+#               schools" is a buyer, "homeowners in 12 counties" is a place
+#   a consumer  before students, parents, families, kids, homeowners,
+#               residents, admissions, tuition and the like, or after
+#               "residents of" / "students of"
+#   a past job  right after former, retired, ex- or veterans of: "founded
+#               by former police officers" names no customer
+#   a negation  after not, never, without, except, don't and the like, or
+#               "no government (customers)", earlier in the same sentence
+#
+# The close brake (names_public) does NOT read frames: there a false match
+# costs a person's look, never a wrong close, so it stays broad.
+_MOD = (r"(?:the|a|an|our|your|their|its|this|that|all|every|each|many|most|"
+        r"several|some|other|top|best|leading|local|nearby|surrounding|area|"
+        r"neighbou?ring|major|[a-z]+-rated|rated|\d[\d,]*\+?|hundreds|"
+        r"thousands|dozens|of)")
+_PLACE_BEFORE = re.compile(
+    r"\b(in|across|near|nearby|throughout|within|around|at|from|outside|"
+    r"beyond|between|among)\s+(?:" + _MOD + r"\s+){0,4}$")
+_USE_BEFORE = re.compile(
+    r"\b(used|uses|use|deployed|installed|running|runs|live|adopted|"
+    r"implemented|rolled out|in place|in use|available|trusted|operating|"
+    r"operates|relied on|chosen|selected)\s+$")
+_CONSUMERS = (r"students?|learners?|kids|children|child|parents?|famil(?:y|ies)|"
+              r"graduates?|grads?|alumni|applicants?|athletes?|homeowners?|"
+              r"homebuyers?|home buyers|residents?|tutoring|tutors?|homework|"
+              r"admissions?|sports|fans?|apparel|merchandise|rankings?|"
+              r"tuition|prep|essays?|tours?|dorms?|supplies|uniforms?|"
+              r"photos?|friends|voters?|taxpayers?|citizens?")
+_CONSUMER_AFTER = re.compile(r"^(?:'s)?[\s-]+(?:" + _CONSUMERS + r")\b")
+_CONSUMER_OF = re.compile(r"\b(?:" + _CONSUMERS + r")\s+of\s+(?:" + _MOD +
+                          r"\s+){0,3}$")
+_PAST_BEFORE = re.compile(r"\b(former|formerly|retired|ex|onetime|one-time|"
+                          r"veterans? of)[\s-]+(?:" + _MOD + r"\s+){0,2}$")
+_NEGATION = re.compile(
+    r"\b(not|never|nor|neither|without|except|excluding|cannot|dont|doesnt|"
+    r"didnt|isnt|arent|wont|cant)\b|n't\b|\bno (longer |more )?(government|"
+    r"public|state|local|city|county|municipal|school|federal|sled|education|"
+    r"k-12|police|agency|agencies|customers?|clients?|buyers?|sales|"
+    r"contracts?)\b")
+
+
+def _framed(t: str, m: re.Match) -> bool:
+    """Is this match of a buyer term in folded text `t` a place, a consumer,
+    a past job or under a negation, and so not a buyer?"""
+    before = t[max(0, m.start() - 120):m.start()]
+    # the negation must be in the same sentence as the word it negates
+    clause = re.split(r"[.!?;:]\s", before)[-1]
+    if _NEGATION.search(clause):
+        return True
+    if _CONSUMER_AFTER.match(t[m.end():m.end() + 40]):
+        return True
+    if _CONSUMER_OF.search(before) or _PAST_BEFORE.search(before):
+        return True
+    place = _PLACE_BEFORE.search(before)
+    return bool(place and not _USE_BEFORE.search(before[:place.start()]))
+
+
+def _as_buyer(rx: re.Pattern, t: str) -> re.Match | None:
+    """The first match of `rx` in folded text `t` that names a buyer."""
+    for m in rx.finditer(t):
+        if not _framed(t, m):
+            return m
+    return None
+
 
 def _fold(text: str) -> str:
     """What the word lists read: the quote door's own fold (curly quotes
@@ -382,7 +492,9 @@ def names_public(text: str) -> bool:
 
 
 def names_public_buyer(text: str) -> bool:
-    """Does this text name a public buyer by the strict list (either tier)?"""
+    """Does this text use a word of the strict list (either tier)? Read
+    without frames, for the close brake: 'homeowners in 12 counties' is True
+    here and is not a buyer to the "yes" check (sled_buyer_problem)."""
     return bool(PUBLIC_BUYER.search(_fold(text)))
 
 
@@ -390,8 +502,12 @@ def sled_buyer_problem(text: str) -> str | None:
     """Why a "yes" quote does not show a US state or local government or
     school buyer, in fixed words; None when it does."""
     t = _fold(text)
-    own = SLED_BUYER.search(t)
-    if not (own or SHARED_BUYER.search(t)):
+    own = _as_buyer(SLED_BUYER, t)
+    if not (own or _as_buyer(SHARED_BUYER, t)):
+        if PUBLIC_BUYER.search(t):
+            return ("the quote names a state, local or school word only as a "
+                    "place, a consumer, a past job or under a negation, not "
+                    "as a buyer")
         return ("the quote offered for a state, local or school buyer does "
                 "not name one")
     # These two say "may be": the word that trips them can be incidental
@@ -410,6 +526,37 @@ def names_sled_buyer(text: str) -> bool:
     """The belongs check: does this quote name a US state or local
     government or school buyer?"""
     return sled_buyer_problem(text) is None
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in re.split(r"(?<=[.!?;])\s+|\n+", str(text or ""))
+            if s.strip()]
+
+
+def reach(texts) -> str | None:
+    """Which public buyers the pages read name, sentence by sentence: "sled"
+    when any sentence names a US state or local government or school buyer
+    by the "yes" check's own test (sled_buyer_problem), else FEDERAL_ONLY
+    when any names a federal one, else ABROAD_ONLY when any names a public
+    buyer outside the US, else None.
+
+    THE OWNER'S RULING, 2026-11-25 ("No, SLED only"): a vendor that sells only
+    to the federal government, or only outside the US, does not belong here.
+    It is held for a person with a plain sentence saying how it reads, never
+    closed on that alone: this reads pages, and a closed issue is a ruling."""
+    fed = abroad = False
+    for text in texts:
+        for s in _sentences(text):
+            if sled_buyer_problem(s) is None:
+                return "sled"
+            f = _fold(s)
+            away = bool(ABROAD.search(f)) and not (IN_US.search(f)
+                                                   or IN_US_RAW.search(s))
+            if FEDERAL.search(f) and not away:
+                fed = True
+            elif away and names_public(s):
+                abroad = True
+    return FEDERAL_ONLY if fed else ABROAD_ONLY if abroad else None
 
 
 _asked = 0               # one call per submission: per process, at most one
@@ -502,18 +649,37 @@ def review(url: str, *, reviews_today: int | None = None) -> dict:
 
 def _review(url: str, *, reviews_today: int | None = None) -> dict:
     global _asked
+    # SWITCHED OFF UNTIL THE KEY IS THERE, AND SAID SO (owner, 2026-11-25:
+    # "Hold this step for later but build the infrastructure now"). No key is
+    # not an error: nothing is read, nothing is asked, and the issue is
+    # labelled for a person with a sentence saying the review is off. The
+    # workflow hands the ANTHROPIC_API_KEY repository secret to this step, so
+    # the day the owner adds it the review runs, with no code change.
+    if not llm.key():
+        return dict(_unclear(SAYS[OFF]), held=OFF)
     # NOTHING TO ASK WITH, NOTHING READ: somebody else's server is not spent
     # on a review that cannot happen.
     if reviews_today is not None and reviews_today > MAX_PER_DAY:
         return _unclear(f"today's {MAX_PER_DAY} reviews are used up, so no "
                         f"model was asked")
-    if not llm.key():
-        return _unclear("no model key is set here, so nothing was asked")
     if _asked:
         return _unclear("this run already asked once")
     pages, missed, why = read_site(url)
     if not pages:
         return _unclear(why)
+    texts = {p["url"]: p["text"] for p in pages}
+
+    def held(why: str) -> dict:
+        """A person decides, the pages read. When they read as federal-only
+        or as selling only outside the US, THAT is the reason, in its own
+        plain sentence (owner, 2026-11-25, "No, SLED only"), and the issue
+        is held open for a person, never closed on that alone."""
+        r = _unclear(why, pages, missed)
+        scope = reach(texts.values())
+        if scope in (FEDERAL_ONLY, ABROAD_ONLY):
+            r.update(reason=SAYS[scope], held=scope)
+        return r
+
     task = sled_task()                  # the SLED question, BUYER_TASK's shape
     brief = {"id": "submission", "website": url,
              "pages": agents._brief_pages(pages), "rules": SLED_RULES}
@@ -524,26 +690,25 @@ def _review(url: str, *, reviews_today: int | None = None) -> dict:
             got = llm.ask(task, json.dumps(brief, indent=1),
                           KIND, model=MODEL, max_tokens=MAX_OUT, thinking=False)
     except llm.Refused:
-        return _unclear("the run's model budget is spent, so no answer was "
-                        "taken", pages, missed)
+        return held("the run's model budget is spent, so no answer was taken")
     if not isinstance(got, dict):
-        return _unclear("the model gave no usable answer", pages, missed)
-    texts = {p["url"]: p["text"] for p in pages}
+        return held("the model gave no usable answer")
     err = agents.check_buyer(got, texts)
     if err:
         rule = err.split(".", 1)[0]
-        return _unclear(f"the model's answer did not pass the quote check "
-                        f"(agents.check_buyer rule {rule})", pages, missed)
+        return held(f"the model's answer did not pass the quote check "
+                    f"(agents.check_buyer rule {rule})")
     # WHAT LEAVES HERE IS FIXED WORDS AND THE CHECKED QUOTE. Of the model's
     # answer only the quote that carried the verdict and the page it is on
     # are kept: its why, its buyer sentence and the other quote are not.
     if got.get("sells_to_gov") == "yes":
         q, u = str(got.get("buyer_quote") or ""), str(got.get("buyer_url") or "")
         # THE QUOTE ITSELF MUST SHOW IT: a state or local government or a
-        # school, not only a federal buyer or one outside the US.
+        # school, named as a buyer, not only a federal buyer or one outside
+        # the US.
         problem = sled_buyer_problem(q)
         if problem:
-            return _unclear(problem, pages, missed)
+            return held(problem)
         # A partial read still proves a "yes": the quote is on a page read.
         return {"verdict": BELONGS, "reason": "", "quote": q.strip(),
                 "page": u.strip(), "read": [p["url"] for p in pages],
@@ -554,9 +719,9 @@ def _review(url: str, *, reviews_today: int | None = None) -> dict:
         # was picked as saying who it sells to is the one most likely to name
         # a public buyer, and it said nothing because it was not read.
         if missed:
-            return _unclear(f"the site names private buyers, but {len(missed)} "
-                            f"of its own pages about who it sells to would not "
-                            f"read", pages, missed)
+            return held(f"the site names private buyers, but {len(missed)} "
+                        f"of its own pages about who it sells to would not "
+                        f"read")
         # NOR DOES A PAGE READ IN PART. grab keeps the first MAX_TEXT
         # characters and reports the page's whole length in `chars`; what is
         # past the cut was never read, by the brake or by anyone, and a
@@ -564,19 +729,19 @@ def _review(url: str, *, reviews_today: int | None = None) -> dict:
         # 2026-11-24).
         cut = [p["url"] for p in pages if _cut_short(p)]
         if cut:
-            return _unclear("the site names private buyers, but "
-                            + ("one of the pages read is" if len(cut) == 1 else
-                               f"{len(cut)} of the pages read are")
-                            + " longer than the reader keeps, so part of the "
-                              "site was never read", pages, missed)
+            return held("the site names private buyers, but "
+                        + ("one of the pages read is" if len(cut) == 1 else
+                           f"{len(cut)} of the pages read are")
+                        + " longer than the reader keeps, so part of the "
+                          "site was never read")
         if names_public(q) or any(names_public(t) for t in texts.values()):
-            return _unclear("the site names private buyers, and its pages also "
-                            "mention public ones", pages, missed)
+            return held("the site names private buyers, and its pages also "
+                        "mention public ones")
         return {"verdict": NOT_SLED, "reason": "", "quote": q.strip(),
                 "page": u.strip(), "read": [p["url"] for p in pages],
                 "unread": []}
-    return _unclear("the company's own pages do not show that it sells to "
-                    "state or local government or schools", pages, missed)
+    return held("the company's own pages do not show that it sells to "
+                "state or local government or schools")
 
 
 def _cut_short(page: dict) -> bool:
@@ -606,6 +771,12 @@ def report(r: dict) -> str:
     if r["verdict"] == NOT_SLED:
         return ("REVIEW: not added. The company's own site names only private "
                 f"buyers: \"{shown(r['quote'])}\" ({r['page']})."
+                + (f"\n{read}" if read else ""))
+    if r.get("held") == OFF:
+        return f"REVIEW: off. A person decides: {SAYS[OFF]}."
+    if r.get("held") in (FEDERAL_ONLY, ABROAD_ONLY):
+        reason = SAYS[r["held"]]
+        return (f"REVIEW: held for a person. {reason[0].upper()}{reason[1:]}."
                 + (f"\n{read}" if read else ""))
     return (f"REVIEW: unclear, so a person decides: {r['reason']}."
             + (f"\n{read}" if read else ""))

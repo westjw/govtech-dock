@@ -4497,11 +4497,12 @@ const PROPOSAL_KINDS = {
     needsForce: p => false,
   },
   claim: {
-    /* WHAT A CLAIMANT WROTE TO A PERSON IS NOT IN THE REPO (legal check,
-       2026-11-22): sync_claims.public_edit keeps the "Something else" note
-       and the whole of a category request (its "wants" and its "why") in
-       KV and names them in ed.private, so the row says where the words are
-       instead of showing a blank. */
+    /* NOTHING A CLAIMANT TYPED IS IN THE REPO UNTIL A PERSON ACCEPTS IT
+       (owner, 2026-11-25: "Private until reviewed"). The queue row is a
+       stub (sync_claims.public_edit): its words stay in KV, and admin.py
+       reads them back for this tab (_claim_words), so they are drawn here
+       and written nowhere. A row whose words this desk could not read says
+       where they are and why, instead of showing a blank. */
     accept: 'Accept their correction',
     evidence(p, line){
       /* THE COMPANY IS THE SOURCE HERE, so what a reader needs is the words
@@ -4511,21 +4512,25 @@ const PROPOSAL_KINDS = {
       const ed = p.edit || {};
       /* inside the literal, so check_the_claim_queue_draws_what_was_sent and
          check_what_people_type_stays_out_of_the_public_repo run it as is */
-      const keptPrivate = (f) => (ed.private || []).includes(f)
-        ? 'Their words are kept private, off the public repo. Read them with: python3 scripts/private_notes.py'
+      const keptPrivate = (f) => (ed.private || []).includes(f) && ed[f] == null
+        ? 'Their words are kept private, off the public repo'
+          + (ed.held_unread ? ', and this desk could not read them: ' + ed.held_unread + '.' : '.')
+          + ' Read them with: python3 scripts/private_notes.py'
         : '';
       e.appendChild(line('Sent by somebody at:', ed.by_domain || 'unknown domain'));
       if (ed.kind === 'description') {
         e.appendChild(line('They would like it to read:', ''));
-        e.appendChild(el('div', 'kv', ed.description || ''));
+        e.appendChild(el('div', 'kv', ed.description || keptPrivate('description')));
       } else if (ed.kind === 'profile') {
         (ed.paragraphs || []).forEach(t => e.appendChild(el('div', 'kv', t)));
+        if (!ed.paragraphs && keptPrivate('paragraphs')) e.appendChild(el('div', 'kv', keptPrivate('paragraphs')));
         e.appendChild(el('div', 'kv', 'Lands as their own words — the page will say so, and carry no citation.'));
       } else if (ed.kind === 'logo') {
-        e.appendChild(line('New logo:', ed.url || ''));
+        e.appendChild(line('New logo:', ed.url || keptPrivate('url')));
         e.appendChild(el('div', 'kv', 'Fetched from their own domain at landing, sniffed for what the bytes actually are, and it replaces any other file on this id. SVG is refused at the endpoint.'));
       } else if (ed.kind === 'job') {
-        e.appendChild(line('Role:', (ed.title || '') + (ed.location ? ' · ' + ed.location : '')));
+        const hid = keptPrivate('title') || keptPrivate('url');
+        e.appendChild(line('Role:', (ed.title || '') + (ed.location ? ' · ' + ed.location : '') || hid));
         e.appendChild(el('div', 'kv', ed.url || ''));
       } else if (ed.kind === 'category') {
         const hid = keptPrivate('wants') || keptPrivate('why');
@@ -4534,6 +4539,8 @@ const PROPOSAL_KINDS = {
         e.appendChild(el('div', 'kv', 'A request, not an edit. Accepting is refused here — move them on the wrong-bucket queue if it is right.'));
       } else if (ed.kind === 'contact') {
         e.appendChild(el('div', 'kv', ed.note || keptPrivate('note')));
+        if (ed.note && (ed.private || []).includes('note'))
+          e.appendChild(el('div', 'kv', 'A message to you, not an edit: act on it by hand, then close this row with Reject, saying what you did. It is never copied into the public repo.'));
       } else {
         e.appendChild(line('Kind:', String(ed.kind)));
       }
