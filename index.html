@@ -1991,11 +1991,13 @@
 <noscript><style>.boot{display:none}</style></noscript>
 
 <!-- Anyone can suggest a company. Nothing here writes to the map: it opens a
-     public issue carrying the website only, a bot reads the company's own site
-     to check it sells to state and local government or schools
-     (scripts/sled_review.py) and opens a pull request, a person merges. What
-     the visitor types is kept privately (functions/api/submit.js). Every
-     sentence below is what the code does, and a selftest holds them:
+     public issue carrying the website only; while the review is switched on
+     (the ANTHROPIC_API_KEY repository secret) a bot reads the company's own
+     site to check it sells to US state and local government or schools
+     (scripts/sled_review.py) and opens a pull request, and while it is off a
+     person looks at every suggestion; a person merges. What the visitor types
+     is kept privately (functions/api/submit.js). Every sentence below is what
+     the code does in either state, and a selftest holds them:
      check_what_people_type_stays_out_of_the_public_repo. The link behind it
      still works with JavaScript off. -->
 <dialog id="add-dlg" aria-labelledby="add-h" style="border:1px solid var(--line);border-radius:14px;padding:0;
@@ -2009,11 +2011,14 @@
       Of what you send, only the website is made public: it opens an issue on
       this site's public GitHub repository. Anything after a “?” or “#” in
       the address is left off. If we already list the company, the issue is
-      closed. If not, a bot reads the company's own site to check that it
-      sells to state or local government or to schools, and posts what it
-      finds on the issue. It proposes an entry only when the site shows that;
-      when the site names only private buyers, it closes the issue; when it
-      cannot check or cannot tell, a person looks. A person merges what passes
+      closed. If not: while the automatic check is switched off, a person
+      looks at every suggestion; when it is on, a bot first reads the
+      company's own site to check that it sells to US state or local
+      government or to schools, and posts what it finds on the issue. The bot
+      proposes an entry only when the site shows that, and closes the issue
+      when the site names only private buyers. Anything else waits for a
+      person, including a company whose site reads as selling only to the
+      federal government or only outside the US. A person merges what passes
       before it appears here.</p>
 
     <label for="add-url" style="display:block;font-size:12.5px;font-weight:600;margin-bottom:5px">
@@ -2105,8 +2110,8 @@ const ADD_FALLBACK="https://github.com/westjw/govtech-dock/issues/new?template=a
        note (functions/api/submit.js), so the visitor is told, not thanked
        for words nobody will read. */
     msg.innerHTML="Thank you. It is queued as submission "
-      +(j.number?("#"+esc(j.number)):"")+". The bot looks at it first, and a "
-      +"person merges what passes before it appears here."
+      +(j.number?("#"+esc(j.number)):"")+". Nothing appears here until a "
+      +"person merges it."
       +(j.note_kept===false?" Your note could not be saved, so only the website went through.":"");
     url.value=""; document.getElementById("add-ctx").value="";
     return;
@@ -8082,9 +8087,10 @@ function how(){
 
   <div class="sechead"><h2>How a company gets on the list</h2></div>
   <p class="hint" style="max-width:80ch">Anyone can send one in with the button at the top
-    of the page. A bot reads the site and proposes a sector and a job board; a person
-    reviews it before it appears. A submission is a claim, not a fact, and nothing reaches
-    this board without somebody agreeing with it.</p>
+    of the page. While the automatic check is on, a bot reads the company's own site, holds
+    it to selling to US state or local government or to schools, and proposes a sector and a
+    job board; while it is off, a person looks at each one. A submission is a suggestion,
+    not a fact, and nothing reaches this board without a person agreeing with it.</p>
 
   <p class="foot">If a row here is wrong &mdash; a filled role still listed, a board
     pointed at the wrong company, a company we have miscategorised &mdash; write to the

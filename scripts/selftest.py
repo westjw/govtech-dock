@@ -4867,6 +4867,17 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     unclear; the close brake knows every buyer the "yes" check knows (one
     sample per strict term) and the SLED words it lacked; and a page longer
     than MAX_TEXT is a partial read, which never closes.
+
+    The owner's rulings of 2026-11-25 added: a site that reads as
+    federal-only, or as selling only outside the US, is held for a person
+    with a sentence saying so (7 and 8), whatever the model answered, and
+    never closed; with no model key the review is off, reads and asks
+    nothing and says so (6), and the ANTHROPIC_API_KEY variable alone
+    switches it on; CLAUDE.md says how, at the cost the code gives. And that
+    review's open edges: a buyer word in a place's, a consumer's, a past
+    job's or a negation's frame is no "yes"; one picked page of two unread
+    never closes; and the report step is run for every status with a stub
+    `gh`, so only 3 and 4 close and everything that waits is labelled.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import add_company
@@ -4910,7 +4921,10 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
             return answer
 
         keep = (fp.grab, llm.ask, llm.key, sr._asked)
-        fp.grab, llm.ask, llm.key, sr._asked = grab, ask, (lambda: key), 0
+        # key=None keeps the real llm.key, which reads ANTHROPIC_API_KEY
+        fp.grab, llm.ask, sr._asked = grab, ask, 0
+        if key is not None:
+            llm.key = lambda: key
         try:
             return sr.review(url, reviews_today=today)
         finally:
@@ -5174,7 +5188,7 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
                        f"words: {r}")
 
     # THE WHOLE PATH: add_company --review, in a sandbox
-    def drive(argv, pages, answer, rows):
+    def drive(argv, pages, answer, rows, key="k"):
         with _sandbox_admin({"companies.json": rows, "suppliers.json": []}) as tmp:
             keep = (add_company.DATA, add_company.fetch, add_company.find_ats,
                     add_company.verify, add_company.guess_sector, sys.argv,
@@ -5195,10 +5209,12 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
                 text, html_ = pages[u]
                 return dict({"url": u, "text": text, "chars": len(text), "sha": "x"},
                             **({"html": html_} if keep_html else {}))
-            fp.grab = grab
+            fp.grab = lambda u, keep_html=False, may=None: (asked_urls.append(u)
+                                                            or grab(u, keep_html, may))
             llm.ask = lambda *a_, **k_: calls.append(1) or answer
-            llm.key = lambda: "k"
+            llm.key = lambda: key
             sr._asked = 0
+            asked_urls.clear()
             sys.argv = ["add_company.py", *argv]
             out = io.StringIO()
             try:
@@ -5231,9 +5247,11 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     if rc != add_company.ALREADY_TRACKED or calls:
         errors += fail(f"a company already on file returned {rc} or cost a model call "
                        f"({len(calls)})")
-    if len({add_company.ALREADY_TRACKED, add_company.NOT_SLED, add_company.NEEDS_PERSON,
-            0, 1}) != 5:
-        errors += fail("add_company's exit codes are not five distinct answers")
+    codes = (0, 1, add_company.ALREADY_TRACKED, add_company.NOT_SLED,
+             add_company.NEEDS_PERSON, add_company.REVIEW_OFF, add_company.FEDERAL_ONLY,
+             add_company.ABROAD_ONLY)
+    if len(set(codes)) != len(codes):
+        errors += fail(f"add_company's exit codes are not {len(codes)} distinct answers")
 
     # THE SECOND BLIND REVIEW OF 2026-11-24, one case each.
     #
@@ -5417,6 +5435,171 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
                            f"private buyers ({'with' if footer else 'without'} a public "
                            f"footer past the cut): {r['verdict']} {r['reason']!r}")
 
+    # THE OWNER'S RULINGS OF 2026-11-25, one case each.
+    #
+    # "NO, SLED ONLY": a site whose pages name only federal buyers, or only
+    # public buyers outside the US, is held for a person with one plain
+    # sentence saying how it reads - whatever the model answered, a "yes" on
+    # the federal sentence, the 'unclear' SLED_RULES asks for, or a "no" on a
+    # private one - and is never closed on that alone (a closed issue is a
+    # ruling; this is a reading).
+    fed_only = site("https://fedonly.test/",
+                    "FedOnly\nMission software trusted by federal agencies across the "
+                    "Department of Defense.\nWe hold FedRAMP High and an ATO at IL5.\n"
+                    "Trusted by Fortune 500 defense contractors and manufacturers.")
+    uk_only = site("https://councilco.test/",
+                   "CouncilCo\nThe planning platform for UK local government, used by 140 "
+                   "councils in England and Wales.\nTrusted by housing associations and "
+                   "planning consultancies.")
+    held_unclear = {"id": "submission", "confidence": "medium", "why": "the pages say",
+                    "sells_to_gov": "unclear",
+                    "buyer": "The pages name no US state, local or school buyer.",
+                    "names_other_buyers": "unclear"}
+    for scope, pages, url, gov_q, private_q, word in (
+            (sr.FEDERAL_ONLY, fed_only, "https://fedonly.test/",
+             "Mission software trusted by federal agencies across the Department of Defense",
+             "Trusted by Fortune 500 defense contractors and manufacturers",
+             "reads as federal-only"),
+            (sr.ABROAD_ONLY, uk_only, "https://councilco.test/",
+             "The planning platform for UK local government, used by 140 councils",
+             "Trusted by housing associations and planning consultancies",
+             "reads as selling only to governments outside the US")):
+        for label, answer in (
+                ("a 'yes' on its government sentence",
+                 dict(yes, buyer_url=url, buyer_quote=gov_q)),
+                ("an 'unclear'", held_unclear),
+                ("a 'no' on its private buyers",
+                 dict(no, other_url=url, other_quote=private_q))):
+            r = run(pages, answer)
+            said = sr.report(r)
+            if r["verdict"] != sr.UNCLEAR or r.get("held") != scope \
+                    or r["reason"] != sr.SAYS[scope] \
+                    or not said.startswith("REVIEW: held for a person.") or word not in said:
+                errors += fail(f"a site that {word} came back {r['verdict']} "
+                               f"(held {r.get('held')!r}) on {label}, not held for a person "
+                               f"with the sentence saying so: {said[:160]!r}")
+    # ...and the reading does not overreach: a federal buyer beside a state
+    # or local one is not federal-only, whatever the model said
+    mixed_fed = site("https://mixedfed.test/",
+                     "MixedFed\nTrusted by federal agencies across the Department of "
+                     "Defense.\nAnd by 300 county sheriffs and their deputies.")
+    r = run(mixed_fed, held_unclear)
+    if r.get("held") or r["verdict"] != sr.UNCLEAR:
+        errors += fail(f"a site naming county sheriffs beside federal agencies was read as "
+                       f"{r.get('held')!r}: {r}")
+    r = run(mixed_fed, dict(yes, buyer_url="https://mixedfed.test/",
+                            buyer_quote="And by 300 county sheriffs and their deputies"))
+    if r["verdict"] != sr.BELONGS:
+        errors += fail(f"a checked quote naming county sheriffs on a site that also names "
+                       f"federal buyers did not belong: {r}")
+    for argv0, pages, answer, want in (
+            ("https://fedonly.test/", fed_only, held_unclear, add_company.FEDERAL_ONLY),
+            ("https://councilco.test/", uk_only, held_unclear, add_company.ABROAD_ONLY)):
+        rc, said, rows = drive([argv0, "--review"], pages, answer, base)
+        if rc != want or "PROPOSED" in said or len(rows) != 1:
+            errors += fail(f"{argv0} returned {rc}, not {want}, or was proposed: "
+                           f"{said[-200:]!r}")
+
+    # A BUYER WORD IS A BUYER ONLY WHERE IT NAMES ONE (second blind review,
+    # 2026-11-24, held over): a county, a school or K-12 named as a place, a
+    # consumer, a past job or under a negation is no "yes", and the same words
+    # naming a buyer still are.
+    places = site("https://placeco.test/",
+                  "PlaceCo\nServing homeowners in 12 counties across New Jersey.\n"
+                  "Homes for sale near top-rated schools in Austin.\n"
+                  "Internships and jobs for college students nationwide.\n"
+                  "Online tutoring for K-12 students and their parents.\n"
+                  "We do not sell to government agencies or schools.\n"
+                  "Homes for sale in the best school districts in Austin.\n"
+                  "Founded by former police officers who wanted better tools.\n"
+                  "Trusted by 300 counties across the country.\n"
+                  "Used in 5,000 schools nationwide.\n"
+                  "Built for K-12 districts and their IT teams.\n"
+                  "Partnering with universities across the country.")
+    for q, want in (
+            ("Serving homeowners in 12 counties across New Jersey", sr.UNCLEAR),
+            ("Homes for sale near top-rated schools in Austin", sr.UNCLEAR),
+            ("Internships and jobs for college students nationwide", sr.UNCLEAR),
+            ("Online tutoring for K-12 students and their parents", sr.UNCLEAR),
+            ("We do not sell to government agencies or schools", sr.UNCLEAR),
+            ("Homes for sale in the best school districts in Austin", sr.UNCLEAR),
+            ("Founded by former police officers who wanted better tools", sr.UNCLEAR),
+            ("Trusted by 300 counties across the country", sr.BELONGS),
+            ("Used in 5,000 schools nationwide", sr.BELONGS),
+            ("Built for K-12 districts and their IT teams", sr.BELONGS),
+            ("Partnering with universities across the country", sr.BELONGS)):
+        r = run(places, dict(yes, buyer_url="https://placeco.test/", buyer_quote=q))
+        if r["verdict"] != want:
+            errors += fail(f"a 'yes' quoting {q!r} read as {r['verdict']}, not {want}"
+                           + (f" ({r['reason']})" if r["reason"] else ""))
+    # the place words still stop a close: the brake reads without frames
+    if not sr.names_public("Serving homeowners in 12 counties across New Jersey."):
+        errors += fail("the close brake no longer sees a county named as a place")
+
+    # A PARTIAL READ NEVER CLOSES, ONE PAGE OUT OF TWO EITHER (second blind
+    # review: the rule held with both picked pages unread, and a mutant that
+    # closed when one of two would not read passed every case)
+    half = site("https://halfread.test/",
+                "Halfread\nWorkflow software that keeps every request moving.\n"
+                "Trusted by Shopify, Stripe and 500 online retailers.",
+                '<a href="/who-we-serve">Who we serve</a> <a href="/customers">Customers</a>',
+                {"https://halfread.test/customers":
+                     "Customers\nOnline retailers, marketplaces and consumer brands."})
+    r = run(half, dict(no, other_url="https://halfread.test/",
+                       other_quote="Trusted by Shopify, Stripe and 500 online retailers"))
+    if r["verdict"] != sr.UNCLEAR or r.get("unread") != ["https://halfread.test/who-we-serve"]:
+        errors += fail(f"one of the company's two pages about who it sells to would not "
+                       f"read, and the review still closed it: {r}")
+
+    # "HOLD THIS STEP FOR LATER BUT BUILD THE INFRASTRUCTURE NOW": with no key
+    # the review is off - no page read, no model asked, the plain sentence,
+    # even on a day over budget - and add_company answers REVIEW_OFF
+    for kw in ({"key": ""}, {"key": "", "today": sr.MAX_PER_DAY + 5}):
+        r = run(gov, yes, **kw)
+        said = sr.report(r)
+        if r.get("held") != sr.OFF or r["reason"] != sr.SAYS[sr.OFF] or asked_urls or calls \
+                or said != f"REVIEW: off. A person decides: {sr.SAYS[sr.OFF]}.":
+            errors += fail(f"with no model key the review did not say plainly that it is off "
+                           f"and stop ({len(asked_urls)} page(s) read, {len(calls)} call(s)): "
+                           f"{said!r}")
+    rc, said, rows = drive(["https://permitly.test/", "--review"], gov, yes, base, key="")
+    if rc != add_company.REVIEW_OFF or "PROPOSED" in said or len(rows) != 1 or asked_urls:
+        errors += fail(f"with no model key add_company returned {rc}, not REVIEW_OFF, or "
+                       f"read the site or proposed: {said[-200:]!r}")
+    # ...and THE SWITCH IS THE SECRET: the real llm.key reads ANTHROPIC_API_KEY,
+    # which the workflow fills from the repository secret, so the day it is
+    # added the review runs with no code change
+    keep_env, keep_file = os.environ.get("ANTHROPIC_API_KEY"), llm.KEY_FILE
+    try:
+        llm.KEY_FILE = pathlib.Path(tempfile.mkdtemp()) / "no-key-file-here"
+        os.environ["ANTHROPIC_API_KEY"] = ""
+        off = run(gov, yes, key=None)
+        os.environ["ANTHROPIC_API_KEY"] = "sk-ant-api03-" + "t" * 24
+        on = run(gov, yes, key=None)
+        ran = len(calls)
+    finally:
+        llm.KEY_FILE = keep_file
+        if keep_env is None:
+            os.environ.pop("ANTHROPIC_API_KEY", None)
+        else:
+            os.environ["ANTHROPIC_API_KEY"] = keep_env
+    if off.get("held") != sr.OFF or on["verdict"] != sr.BELONGS or ran != 1:
+        errors += fail(f"the review is not switched by the ANTHROPIC_API_KEY variable alone: "
+                       f"empty gave {off.get('held') or off['verdict']}, set gave "
+                       f"{on['verdict']} with {ran} call(s)")
+    # ...and CLAUDE.md says how to turn it on and off, at the cost the code
+    # gives: one call of about 7,500 tokens in and 300 out on sr.MODEL
+    cost = 7500 * llm.PRICES[sr.MODEL][0] / 1e6 + 300 * llm.PRICES[sr.MODEL][1] / 1e6
+    doc = " ".join((ROOT / "CLAUDE.md").read_text().split())
+    for words, ok in (("gh secret set ANTHROPIC_API_KEY", True),
+                      ("gh secret delete ANTHROPIC_API_KEY", True),
+                      ("about 2 cents a suggestion", round(cost * 100) == 2),
+                      (f"under $1 a day at the form's {sr.MAX_PER_DAY}-a-day cap",
+                       cost * sr.MAX_PER_DAY < 1)):
+        if words not in doc or not ok:
+            errors += fail(f"CLAUDE.md does not say {words!r}, or the code no longer makes it "
+                           f"true (one review about ${cost:.3f})")
+
     # THE PAGES COME THROUGH THE REPO'S OWN READER, never a bare request
     src = (ROOT / "scripts" / "sled_review.py").read_text()
     if "fp.grab(" not in src or re.search(r"\brequests\.|urllib\.request|urlopen", src):
@@ -5435,6 +5618,9 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
             ('--reviews-today "$REVIEWS_TODAY"', "the workflow does not pass today's count"),
             ('PROPOSE_STATUS" = "4"', "the workflow does not answer a company that is not SLED"),
             ('PROPOSE_STATUS" = "5"', "the workflow does not hand an unclear review to a person"),
+            ('PROPOSE_STATUS" = "6"', "the workflow does not say the review is switched off"),
+            ('PROPOSE_STATUS" = "7"', "the workflow does not hold a federal-only site for a person"),
+            ('PROPOSE_STATUS" = "8"', "the workflow does not hold an outside-the-US-only site"),
             ("--add-label needs-a-person", "an unclear review is not labelled for a person"),
             ("if: steps.propose.outputs.status == '0'",
              "something other than a review that said belongs can reach the write")):
@@ -5508,42 +5694,102 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
             if rc or got.get("url") != want:
                 errors += fail(f"the workflow passed on {got.get('url')!r} for "
                                f"{body.splitlines()[0]!r}, not {want!r}")
+
+    # THE REPORT STEP, RUN, for every status the review can give (second
+    # blind review: a mutant that no longer labelled an unclear review for a
+    # person passed, because the check only looked for the label's text). A
+    # stub `gh` records what the step asks GitHub to do: only 3 and 4 close,
+    # and everything that waits for a person - 6, the review switched off,
+    # and 7 and 8, held as federal-only or outside the US only - is labelled
+    # for one, left open, and told so in a sentence of its own.
+    back = step("Report back on the issue")
+    if not back:
+        errors += fail("add-company.yml lost its 'Report back on the issue' step")
+    elif shutil.which("bash"):
+        back = back.replace("${{ github.event.issue.number }}", "42")
+        for status, wrote, closes, labels, says in (
+                ("0", "0", False, False, "A pull request is open with the proposed entry"),
+                ("3", "", True, False, "This company is already on the board"),
+                ("4", "", True, False, "names only private buyers"),
+                ("5", "", False, True, "so a person will look"),
+                ("6", "", False, True, "The automatic review is switched off for now, so a "
+                                       "person will look at this suggestion."),
+                ("7", "", False, True, "Held for a person: the company's own site reads as "
+                                       "federal-only"),
+                ("8", "", False, True, "Held for a person: the company's own site reads as "
+                                       "selling only to governments outside the US"),
+                ("1", "", False, True, "a person needs to fill the gaps")):
+            with tempfile.TemporaryDirectory() as td:
+                log = pathlib.Path(td) / "gh.log"
+                (pathlib.Path(td) / "gh").write_text(
+                    '#!/bin/sh\nprintf "CALL %s\\n" "$*" >> "$GH_LOG"\n')
+                os.chmod(pathlib.Path(td) / "gh", 0o755)
+                (pathlib.Path(td) / "proposal.txt").write_text("REVIEW: the review's lines\n")
+                env = dict(os.environ, PATH=td + os.pathsep + os.environ.get("PATH", ""),
+                           GH_LOG=str(log), GH_TOKEN="x", PROPOSE_STATUS=status, WROTE=wrote)
+                pr = subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c",
+                                     back], env=env, cwd=td, capture_output=True, text=True,
+                                    timeout=30)
+                did = log.read_text() if log.exists() else ""
+            closed = "CALL issue close 42" in did
+            labelled = "CALL issue edit 42 --add-label needs-a-person" in did
+            if pr.returncode or closed != closes or labelled != labels or says not in did \
+                    or "REVIEW: the review's lines" not in did:
+                errors += fail(f"for status {status} the report step "
+                               f"{'closed' if closed else 'left open'} the issue, "
+                               f"{'labelled' if labelled else 'did not label'} it and said "
+                               f"{did[:120]!r} (exit {pr.returncode}); it must "
+                               f"{'close' if closes else 'leave it open'}, "
+                               f"{'label it for a person' if labels else 'not label it'} "
+                               f"and say {says!r}")
     return errors
 
 
 def check_what_people_type_stays_out_of_the_public_repo() -> int:
-    """What a visitor writes to a person is kept privately, never in the
-    public repository, and the forms say exactly what happens.
+    """What a visitor writes is kept privately, never in the public
+    repository until a person accepts it, and the forms say exactly what
+    happens.
 
     The legal check (2026-11-22, fix-now 1): /api/submit posted the visitor's
     text on a PUBLIC GitHub issue at once (issue #18 holds one) while the form
     said "nothing you send goes live on its own", and sync_claims copied the
     claim portal's "Something else" note and a category request's "why" into
     the tracked data/agent_proposals.json, scrubbing only address-shaped text.
-    Held here:
+    The owner, 2026-11-25 ("Private until reviewed"): what a claimant sends
+    for the page stays private too, until a person reviews it - it had been
+    copied into the public repository at the next nightly update, reviewed
+    or not, and the claim page said so. Held here:
 
       1. the public issue is the website and one fixed line; the visitor's
          words go to KV under submitnote:<issue> for NOTE_DAYS (the endpoint's
          own cases in tests/test_submit.mjs, named);
-      2. a claim proposal crosses into the repo by an allowlist: what is
-         written for the page crosses, what is written to a person does not,
-         and a field nobody named does not; the row says where the words are;
-      3. the owner's reader (scripts/private_notes.py) finds both kinds and
-         writes nothing; the workflow holds no key to the private store;
-      4. the desk and the applier say where a private note is;
-      5. the dialog says it is a suggestion and not a claim to own the
-         company, that only the website goes public, that the bot checks the
-         company sells to state or local government or schools, that a person
-         merges, and how long the note is kept - the same number the code uses;
-         and, after the blind review of 2026-11-24, that a query or fragment is
-         left off (the endpoint's cases run it), when an entry is and is not
-         proposed, and that a note the store would not keep is told to the
-         visitor (sendAdd, run);
-      6. the claim page says, before anything is sent, that what is written
-         for the page reaches the public repository at the next nightly
-         update, reviewed or not, and that what is written to a person (the
-         "Something else" note and the whole category request) is kept
-         private for 90 days; handing a claim back says the same.
+      2. a claim proposal crosses into the repo as a STUB: a marker in every
+         field claim.js stores, for every kind it takes, reaches no row; the
+         row says which fields are kept and under which KV key;
+      3. nothing on the way copies them: the real ingest, the desk's tab, a
+         person's Accept and Reject and the self-serve lander, KV stood in
+         for - the tab and the ruling read the words back from KV, the store
+         never holds them (a ruling that fails leaves none behind for the
+         next save to write), a lander refusal prints no word they sent, and
+         a record this machine cannot read lands nothing;
+      4. the owner's reader (scripts/private_notes.py) finds everything kept
+         and writes nothing; the workflow holds no key to the private store;
+      5. the desk and the applier say where words are when they are not on
+         the row;
+      6. the dialog says it is a suggestion and not a claim to own the
+         company, that only the website goes public, how the check works
+         whether the review is on or off, that a person merges, and how long
+         the note is kept - the same number the code uses; and, after the
+         blind review of 2026-11-24, that a query or fragment is left off
+         (the endpoint's cases run it), when an entry is and is not proposed,
+         and that a note the store would not keep is told to the visitor
+         (sendAdd, run);
+      7. the claim page says, before anything is sent, that what is written
+         for the page stays private until it goes onto the page (a person
+         first, or the next nightly update once the claim is verified), that
+         only what goes onto the page reaches the public repository, that
+         what is written to a person always stays private, and that the store
+         deletes it all at 90 days; handing a claim back says the same.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     errors = 0
@@ -5577,70 +5823,203 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
     if not m or "expirationTtl: 60 * 60 * 24 * NOTE_DAYS" not in js:
         errors += fail("submit.js keeps the visitor's note with no stated expiry")
 
-    # 2. THE CLAIM SYNC, BY ALLOWLIST
+    # 2. THE CLAIM SYNC WRITES A STUB, for every kind claim.js takes, with a
+    # marker in every field it stores for that kind (read from claim.js, so a
+    # field added there is held here without anybody remembering to)
     import sync_claims
-    said_privately = ("call our sales lead on 555-0100 about the rivals",
-                      "our buyers sit in county IT, ask 555-0199")
-    props = [
-        {"company_id": "acme", "kind": "contact", "note": said_privately[0],
-         "at": "2026-11-24T10:00:00Z", "by_domain": "acme.test", "token_tail": "aaaaaa",
-         "_key": "claimprop:acme:1:aa"},
-        {"company_id": "acme", "kind": "category", "wants": "Public Safety, or ring 555-0177",
-         "why": said_privately[1], "at": "2026-11-24T10:01:00Z", "by_domain": "acme.test",
-         "token_tail": "aaaaaa", "_key": "claimprop:acme:2:bb"},
-        {"company_id": "acme", "kind": "description", "description": "Permits for cities.",
-         "mobile": "555-0123", "at": "2026-11-24T10:02:00Z", "by_domain": "acme.test",
-         "token_tail": "aaaaaa", "_key": "claimprop:acme:3:cc"},
-        {"company_id": "acme", "kind": "job", "title": "Account Executive",
-         "location": "Austin, TX", "url": "https://acme.test/jobs/1",
-         "at": "2026-11-24T10:03:00Z", "by_domain": "acme.test", "token_tail": "aaaaaa",
-         "_key": "claimprop:acme:4:dd"},
-    ]
+    cjs = (ROOT / "functions" / "api" / "claim.js").read_text()
+    m = re.search(r"const KINDS = new Set\(\[([^\]]*)\]\)", cjs)
+    kinds = re.findall(r'"(\w+)"', m.group(1)) if m else []
+    at = cjs.find('if (kind === "description") {')
+    end = cjs.find("A TIMESTAMP IS NOT A KEY", at)
+    blocks = re.split(r'kind === "(\w+)"\) \{', cjs[at:end] if at >= 0 and end > at else "")
+    fields = {blocks[i]: re.findall(r"\bp\.(\w+) =", blocks[i + 1])
+              for i in range(1, len(blocks) - 1, 2)}
+    if not kinds or set(fields) != set(kinds) or not all(fields.values()):
+        errors += fail(f"claim.js's kinds ({kinds}) and the fields it stores for each "
+                       f"({fields}) can no longer be read here, so nothing holds them")
+    props = []
+    for i, kind in enumerate(kinds):
+        q = {"company_id": "acme", "kind": kind, "at": f"2026-11-25T10:0{i}:00Z",
+             "by_domain": "acme.test", "token_tail": "aaaaaa",
+             "_key": f"claimprop:acme:{i}:probe00{i}", "mobile": "555-0123"}
+        for f in fields.get(kind, ()):
+            q[f] = [f"PROBE-{kind}-{f}"] if f == "paragraphs" else f"PROBE-{kind}-{f}"
+        props.append(q)
     rows = sync_claims.as_proposals(props, [{"id": "acme", "name": "Acme"}])
     blob = json.dumps(rows)
-    for words in said_privately + ("555-0123", "555-0177"):
-        if words in blob:
-            errors += fail(f"words written to a person reached the repo's proposal: {words!r}")
-    edits = {r["edit"]["kind"]: r["edit"] for r in rows}
-    if edits.get("contact", {}).get("private") != ["note"] \
-            or edits.get("category", {}).get("private") != ["wants", "why"]:
-        errors += fail("a claim row kept private does not say which words are kept")
-    if edits.get("description", {}).get("description") != "Permits for cities." \
-            or edits.get("job", {}).get("url") != "https://acme.test/jobs/1" \
-            or edits.get("job", {}).get("by_domain") != "acme.test":
-        errors += fail("what a claimant writes for the page no longer crosses, so "
-                       "self-serve and the desk would land nothing")
+    leaked = sorted(set(re.findall(r"PROBE-\w+-\w+", blob)))
+    if leaked or "555-0123" in blob:
+        errors += fail(f"words a claimant typed reached the repo's proposal row: "
+                       f"{leaked or ['555-0123']}")
+    for q, r in zip(props, rows):
+        ed = r.get("edit") or {}
+        if sorted(ed.get("private") or []) != sorted(fields.get(q["kind"], ())):
+            errors += fail(f"a {q['kind']} claim row does not say which of its words are "
+                           f"kept: {ed.get('private')}")
+        if ed.get("held") != q["_key"] or ed.get("by_domain") != "acme.test" \
+                or ed.get("token_tail") != "aaaaaa" or ed.get("kind") != q["kind"]:
+            errors += fail(f"a {q['kind']} claim row lost where its words are kept or who "
+                           f"sent them: {ed}")
+    if {k: set(v) for k, v in sync_claims.PRIVATE_TEXT.items()} != \
+            {k: set(v) for k, v in fields.items()}:
+        errors += fail("sync_claims.PRIVATE_TEXT no longer names every field claim.js "
+                       "stores, so the desk and the lander would read back too little")
 
-    # 3. THE OWNER'S READER, READ-ONLY; THE WORKFLOW CANNOT REACH IT
+    # 3. NOTHING ON THE WAY COPIES THEM: ingest, the desk's tab, Accept, Reject
+    # and the self-serve lander, through the real code, KV stood in for
+    import admin
+    import agents
+    import employer_log as EL
+    import proposal_rulings
+    store, cos, restore = _claim_sandbox()
+    kv = restore.kv
+    try:
+        def sent(kind, n, tail="ccc333", **kw):
+            return dict(_kv_proposal(kind, f"2026-11-25T11:0{n}:00Z", tail=tail, **kw),
+                        _key=f"claimprop:acme:{n}:held000{n}")
+        mine = [sent("description", 1, description="SHORTMARK1"),
+                sent("description", 2, description="Acme sells LANDMARK2 dispatch to police."),
+                sent("job", 3, title="REJECTMARK3 Account Executive",
+                     url="https://acme.com/jobs/3"),
+                sent("description", 4, tail="ddd444",
+                     description="Acme sells SELFMARK4 dispatch to sheriffs."),
+                sent("logo", 5, tail="ddd444", url="https://cdn.logomark5.example/l.png"),
+                sent("description", 6, description="Acme sells GONEMARK6 dispatch to cities."),
+                sent("description", 7, tail="ddd444",
+                     description="Acme sells LOSTMARK9 dispatch to towns.")]
+        marks = ("SHORTMARK1", "LANDMARK2", "REJECTMARK3", "SELFMARK4", "logomark5", "GONEMARK6",
+                 "LOSTMARK9")
+        held_rows = sync_claims.as_proposals(mine, cos)
+        agents.ingest("claim", held_rows, model="claim:company")
+        keys = [r["key"] for r in held_rows]
+        if any(w in json.dumps(store) for w in marks):
+            errors += fail("ingest wrote a claimant's words into the store")
+        listed = [r for r in admin.q_proposals(cos, {"companies": cos}) if r.get("kind") == "claim"]
+        if any(w in json.dumps(listed) for w in marks):
+            errors += fail("the proposals queue carries a claimant's words; only the tab's own "
+                           "route reads them, and only for its response")
+        tab = json.dumps(admin._claim_words(listed))
+        if not all(w in tab for w in marks):
+            errors += fail("the desk's tab does not show what the claimant sent, read back "
+                           "from KV, so a person cannot review it")
+        # a ruling the door refuses, then one it lands: the second save must
+        # not carry the first row's words
+        bad = proposal_rulings.rule(store, keys[0], True, why="ok", by="owner")
+        good = proposal_rulings.rule(store, keys[1], True, why="ok", by="owner")
+        if not bad.get("error") or good.get("error") or "LANDMARK2" not in cos[0]["description"]:
+            errors += fail(f"the setup did not refuse one ruling and land the next: {bad}, {good}")
+        gone = proposal_rulings.rule(store, keys[2], False, why="not theirs", by="owner")
+        if gone.get("error"):
+            errors += fail(f"a claim could not be rejected: {gone}")
+        # the self-serve lander, for a verified claim: one lands, one its door
+        # refuses, and one whose record the store no longer holds is named so
+        EL.record("claim_verified", "acme", by="owner", domain="acme.com", claim_tail="ddd444")
+        del kv.rows[mine[6]["_key"]]
+        landed = sync_claims.land_self_serve(write=True)
+        if landed["landed"] != 1 or "SELFMARK4" not in cos[0]["description"]:
+            errors += fail(f"the self-serve lander did not land a verified claimant's own edit "
+                           f"from KV: {landed}")
+        why_left = {f["key"]: f["why"] for f in landed["failed"]}
+        if "no longer kept" not in why_left.get(keys[6], "") \
+                or "door refused" not in why_left.get(keys[4], ""):
+            errors += fail(f"the self-serve lander does not tell a record the store no longer "
+                           f"holds from an edit its door refused: {why_left}")
+        if any(w in json.dumps(landed) for w in marks):
+            errors += fail(f"the self-serve lander's report carries what a claimant sent, and "
+                           f"it prints in the nightly's public log: {landed['failed']}")
+        # a record the store no longer holds lands nothing, and says why
+        del kv.rows[mine[5]["_key"]]
+        lost = proposal_rulings.rule(store, keys[5], True, why="ok", by="owner")
+        if not lost.get("error") or "GONEMARK6" in cos[0]["description"] \
+                or "no longer kept" not in lost["error"]:
+            errors += fail(f"a claim whose words are no longer kept was landed, or its refusal "
+                           f"does not say why: {lost}")
+        left = json.dumps(store)
+        if any(w in left for w in marks):
+            errors += fail(f"after the rulings the store holds a claimant's words "
+                           f"({[w for w in marks if w in left]}); the rulings read them into "
+                           f"a copy, and what was not accepted never reaches the repo")
+        # a stub reads only its own claim's record: another claim's key, or a
+        # key that is no claimprop: record of this company, reads nothing
+        kv.rows["claim:" + "z" * 34 + "ccc333"] = {"company_id": "acme", "kind": "description",
+                                                   "description": "OTHERMARK7 from a claim record",
+                                                   "token_tail": "ccc333"}
+        kv.rows["claimprop:acme:8:other008"] = dict(kv.rows[mine[1]["_key"]], token_tail="eee555",
+                                                   description="Acme sells OTHERMARK8 tools.")
+        stub = held_rows[1]["edit"]
+        for label, forged in (("a claim: record", "claim:" + "z" * 34 + "ccc333"),
+                              ("another claim's record", "claimprop:acme:8:other008")):
+            got, why = sync_claims.held_edit(dict(stub, held=forged))
+            if got is not None or "OTHERMARK" in json.dumps(got) or not why:
+                errors += fail(f"a claim row pointed at {label} read its words: {got}")
+        # a desk with no way to read KV says where the words are, lands nothing
+        keep_kv = sync_claims._kv
+        sync_claims._kv = lambda: None
+        try:
+            blind = admin._claim_words([r for r in admin.q_proposals(cos, {"companies": cos})
+                                        if r.get("kind") == "claim"])
+            res = proposal_rulings.rule(store, keys[4], True, why="ok", by="owner")
+        finally:
+            sync_claims._kv = keep_kv
+        if not blind or not all("CF_API_TOKEN" in str((r.get("edit") or {}).get("held_unread"))
+                                for r in blind):
+            errors += fail("a desk that cannot read KV does not say where the words are kept")
+        if not res.get("error") or "CF_API_TOKEN" not in res["error"]:
+            errors += fail(f"accepting a claim on a machine that cannot read KV did not "
+                           f"refuse with why: {res}")
+    finally:
+        restore()
+
+    # 4. THE OWNER'S READER, READ-ONLY; THE WORKFLOW CANNOT REACH IT
     import private_notes
-    store = {"submitnote:18": {"website": "https://x.test/", "note": "they sell to parks",
-                               "at": "2026-11-24T09:00:00Z"},
-             **{p["_key"]: {k: v for k, v in p.items() if k != "_key"} for p in props}}
+    said_privately = ("call our sales lead on 555-0100 about the rivals",
+                      "our buyers sit in county IT, ask 555-0199")
+    kept = {"submitnote:18": {"website": "https://x.test/", "note": "they sell to parks",
+                              "at": "2026-11-24T09:00:00Z"},
+            "claimprop:acme:1:aa": {"company_id": "acme", "kind": "contact",
+                                    "note": said_privately[0], "at": "2026-11-24T10:00:00Z",
+                                    "by_domain": "acme.test", "token_tail": "aaaaaa"},
+            "claimprop:acme:2:bb": {"company_id": "acme", "kind": "category",
+                                    "wants": "Public Safety", "why": said_privately[1],
+                                    "at": "2026-11-24T10:01:00Z", "by_domain": "acme.test",
+                                    "token_tail": "aaaaaa"},
+            "claimprop:acme:3:cc": {"company_id": "acme", "kind": "description",
+                                    "description": "Permits for cities and counties.",
+                                    "at": "2026-11-24T10:02:00Z", "by_domain": "acme.test",
+                                    "token_tail": "aaaaaa"},
+            "claimprop:acme:4:dd": {"company_id": "acme", "kind": "job",
+                                    "title": "Account Executive", "location": "Austin, TX",
+                                    "url": "https://acme.test/jobs/1",
+                                    "at": "2026-11-24T10:03:00Z", "by_domain": "acme.test",
+                                    "token_tail": "aaaaaa"}}
     writes = []
 
     class KV:
         def keys(self, prefix):
-            return [k for k in store if k.startswith(prefix)]
+            return [k for k in kept if k.startswith(prefix)]
 
         def get(self, k):
-            return store.get(k)
+            return kept.get(k)
 
         def put(self, *a):
             writes.append(a)
             return True
 
     found = private_notes.notes(KV())
-    texts = [r["text"] for r in found]
-    if texts != ["they sell to parks", said_privately[0], said_privately[1]] \
-            or found[0]["issue"] != "18" or writes:
-        errors += fail(f"the owner's reader does not list exactly the private notes, "
-                       f"or it wrote: {texts}, {len(writes)} write(s)")
+    texts = " | ".join(r["text"] for r in found)
+    if [r["text"] for r in found][:3] != ["they sell to parks", *said_privately] \
+            or found[0]["issue"] != "18" or writes \
+            or "Permits for cities and counties." not in texts \
+            or "Account Executive" not in texts or "https://acme.test/jobs/1" not in texts:
+        errors += fail(f"the owner's reader does not list everything kept privately, or it "
+                       f"wrote: {texts[:200]!r}, {len(writes)} write(s)")
     wf = (ROOT / ".github" / "workflows" / "add-company.yml").read_text()
     if re.search(r"CF_API_TOKEN|CF_KV_NAMESPACE_ID|submitnote", wf):
         errors += fail("the public add-company workflow can reach the private notes")
 
-    # 4. THE DESK AND THE APPLIER SAY WHERE THE WORDS ARE
-    import proposal_rulings
+    # 5. THE DESK AND THE APPLIER SAY WHERE THE WORDS ARE
+    edits = {r["edit"]["kind"]: r["edit"] for r in rows}
     acme = [{"id": "acme", "name": "Acme", "sector": "General Gov",
              "category": "Citizen Services", "website": "https://acme.test",
              "ats": {"type": "unknown", "ref": None}, "hiring": "Unknown"}]
@@ -5662,27 +6041,32 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             "const line = (label, val) => { const d = el('div'); d.appendChild(el('b', null, label));"
             " d.appendChild(document.createTextNode(val)); return d; };\n"
             + desk[i:j + 3] + "\nconst rows = " + json.dumps(
-                {k: edits.get(k, {}) for k in ("contact", "category")}) + ";\n"
+                {**{k: edits.get(k, {}) for k in ("contact", "category", "description")},
+                 "unread": dict(edits.get("description", {}),
+                                held_unread="this machine cannot read it")}) + ";\n"
             "const out = {}; for (const [k, edit] of Object.entries(rows))"
             " out[k] = flat(PROPOSAL_KINDS.claim.evidence({kind: 'claim', id: 'acme', edit}, line));\n"
             "console.log(JSON.stringify(out));")
         r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
         drawn = json.loads(r.stdout) if r.returncode == 0 else {}
-        for k in ("contact", "category"):
+        for k in ("contact", "category", "description", "unread"):
             if "scripts/private_notes.py" not in drawn.get(k, ""):
-                errors += fail(f"the desk shows a blank where a private claim {k} note "
-                               f"is kept: {drawn.get(k) or r.stderr.strip()[:200]!r}")
+                errors += fail(f"the desk shows a blank where a private claim {k} is kept: "
+                               f"{drawn.get(k) or r.stderr.strip()[:200]!r}")
         if not re.search(r"filed under:\s+kept private", drawn.get("category", "")):
             errors += fail(f"the desk's category row does not say where the shelf they "
                            f"asked for is kept: {drawn.get('category', '')[:200]!r}")
+        if "could not read them: this machine cannot read it" not in drawn.get("unread", ""):
+            errors += fail(f"the desk does not say why it could not read a claimant's words: "
+                           f"{drawn.get('unread', '')[:200]!r}")
     elif i < 0 or j < 0:
         errors += fail("admin.html: PROPOSAL_KINDS is gone, so the desk's claim row "
                        "cannot be driven")
 
-    # 5. THE FORM'S WORDS, each one what the code does: publicSite drops the
-    # query and the fragment; status 3 and 4 close, 5 waits for a person, and
-    # only 0 proposes (add-company.yml); the review is skipped, so nothing is
-    # checked, on a day over budget or with no key (sled_review.review)
+    # 6. THE FORM'S WORDS, each one what the code does: publicSite drops the
+    # query and the fragment; status 3 and 4 close, 5 to 8 wait for a person,
+    # and only 0 proposes (add-company.yml); with no key the review is off and
+    # nothing is checked (sled_review.review)
     site = (ROOT / "index.html").read_text()
     dlg = site[site.find('<dialog id="add-dlg"'):site.find("</dialog>", site.find('<dialog id="add-dlg"'))]
     words = " ".join(re.sub(r"<[^>]+>", " ", dlg).split())
@@ -5692,22 +6076,43 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
             "this site's public GitHub repository.",
             "Anything after a \u201c?\u201d or \u201c#\u201d in the address is left off.",
             "If we already list the company, the issue is closed.",
-            "If not, a bot reads the company's own site to check that it sells to state or "
-            "local government or to schools, and posts what it finds on the issue.",
-            "It proposes an entry only when the site shows that; when the site names only "
-            "private buyers, it closes the issue; when it cannot check or cannot tell, a "
-            "person looks.",
+            "If not: while the automatic check is switched off, a person looks at every "
+            "suggestion; when it is on, a bot first reads the company's own site to check "
+            "that it sells to US state or local government or to schools, and posts what it "
+            "finds on the issue.",
+            "The bot proposes an entry only when the site shows that, and closes the issue "
+            "when the site names only private buyers.",
+            "Anything else waits for a person, including a company whose site reads as "
+            "selling only to the federal government or only outside the US.",
             "A person merges what passes before it appears here.",
             "(optional, kept private)",
             "This is never posted. Only the person who runs SLED JOBS reads it, and it is "
             f"deleted after {days} days."):
         if sentence not in words:
             errors += fail(f"the Add a company dialog no longer says: {sentence!r}")
+    # ...and the two other places that describe the same flow: GitHub's own
+    # issue form, and the How page
+    tpl = " ".join((ROOT / ".github" / "ISSUE_TEMPLATE" / "add-company.yml").read_text().split())
+    how = " ".join(site[site.find("How a company gets on the list"):][:900].split())
+    for where, text, sentence in (
+            ("the issue form", tpl, "If not, and while the automatic check is switched on, a "
+                                    "bot first reads the company's own site"),
+            ("the issue form", tpl, "if the site reads as selling only to the federal government "
+                                    "or only outside the US, or the bot cannot check or cannot "
+                                    "tell, a person looks."),
+            ("the issue form", tpl, "While the check is switched off, a person looks at every "
+                                    "suggestion."),
+            ("the How page", how, "While the automatic check is on, a bot reads the company's own "
+                                  "site"),
+            ("the How page", how, "while it is off, a person looks at each one.")):
+        if sentence not in text:
+            errors += fail(f"{where} no longer says: {sentence!r}")
     if "goes live on its own" in site:
         errors += fail("the dialog still says nothing goes live on its own")
-    if "and proposes an entry." in words:
-        errors += fail("the dialog says the bot proposes an entry for every company; it "
-                       "proposes one only when the site shows the company belongs")
+    if "and proposes an entry." in words or "If not, a bot reads" in words:
+        errors += fail("the dialog says the bot reads and proposes for every company; it "
+                       "reads only while the review is on, and proposes only when the site "
+                       "shows the company belongs")
     # ...and a note the store would not keep is told to the visitor, not
     # thanked for: sendAdd run as written, its page stubbed
     i = site.find("async function sendAdd(){")
@@ -5740,40 +6145,52 @@ def check_what_people_type_stays_out_of_the_public_repo() -> int:
                 or lost in said.get("true", "") + said.get("null", ""):
             errors += fail(f"the form does not tell a visitor whose note was not kept: "
                            f"{said or r.stderr.strip()[:200]!r}")
+        elif any("bot looks at it" in v for v in said.values()):
+            errors += fail("the form's thank-you says the bot looks at every suggestion; "
+                           "with the review off a person does")
 
-    # 6. THE CLAIM PAGE SAYS WHAT GOES PUBLIC BEFORE IT IS SENT (privacy 7):
-    # what is written for the page crosses at the next night's refresh,
-    # reviewed or not, and stays in the history; what is written to a person
-    # does not, and is gone with its 90-day record. The sentences name the
-    # kinds, so the kinds are held to them.
+    # 7. THE CLAIM PAGE SAYS WHAT GOES PUBLIC BEFORE IT IS SENT (privacy 7;
+    # owner, 2026-11-25): what is written for the page stays private until it
+    # goes onto the page - a person first, or the next nightly update once the
+    # claim is verified (land_self_serve, run nightly by refresh.yml) - and only
+    # what goes onto the page reaches the repository; what is written to a
+    # person always stays private; the store deletes it all at its 90 days.
     claim = (ROOT / "claim.html").read_text()
     said_c = " ".join(re.sub(r"<[^>]+>", " ", claim).split())
     for sentence in (
             "What you send for your page (a description, a longer description, a logo "
-            "link or a role) is copied into this site's public GitHub repository at the "
-            "next nightly update, whether or not a person has reviewed it yet, and it "
-            "stays in the repository's history.",
+            "link or a role) is kept private until it goes onto your page.",
+            "Until your claim is verified, a person reads each change first; once it is "
+            "verified, your changes go onto your page at the next nightly update.",
+            "Only what goes onto your page is copied into this site's public GitHub "
+            "repository, where it stays in the repository's history.",
             "Your email address is never copied there; your company's domain and the date are.",
             "What you write under \u201cWhere you are filed\u201d and \u201cSomething "
-            "else\u201d is kept private: only the person who runs SLED JOBS reads it, and "
-            "it is deleted after 90 days."):
+            "else\u201d is always kept private: only the person who runs SLED JOBS reads it.",
+            "Our store deletes everything you send 90 days after you send it; what went "
+            "onto your page stays there."):
         if sentence not in said_c:
             errors += fail(f"the claim page no longer says: {sentence[:90]!r}...")
-    crossing = {k for k, v in sync_claims.PUBLIC_EDIT.items() if v}
-    if crossing != {"description", "profile", "logo", "job"} \
-            or set(sync_claims.PRIVATE_TEXT) != {"contact", "category"}:
-        errors += fail(f"what crosses into the repo ({sorted(crossing)}) or stays private "
-                       f"({sorted(sync_claims.PRIVATE_TEXT)}) is no longer what the claim "
-                       f"page says")
+    if "whether or not a person has reviewed it yet" in claim:
+        errors += fail("the claim page still says what is sent for the page is copied into "
+                       "the public repository before a person reviews it")
+    import proposal_rulings as _PR
+    if set(_PR.SELF_SERVE_KINDS) != {"description", "profile", "logo", "job"}:
+        errors += fail("the claim page says all four page kinds go on unreviewed once a "
+                       "claim is verified; SELF_SERVE_KINDS no longer says so")
     if "expirationTtl: 60 * 60 * 24 * 90" not in (ROOT / "functions" / "api" / "claim.js") \
             .read_text() or "python scripts/sync_claims.py --write" not in (
                 ROOT / ".github" / "workflows" / "refresh.yml").read_text():
         errors += fail("the claim page's 90 days or its 'next nightly update' is no longer "
                        "what claim.js and refresh.yml do")
-    if "Nothing you sent us is deleted" in claim \
-            or "deleted 90 days after you sent them" not in claim:
-        errors += fail("handing a claim back still says nothing sent is deleted; private "
-                       "notes go with their 90-day record")
+    joined = re.sub(r'"\s*\+\s*"', "", claim)     # the release text is one JS string
+    if "Nothing you sent us is deleted" in joined \
+            or "stays in our public repository's history; your private notes" in joined \
+            or "Changes already on it stay, and so does their copy in our public " \
+               "repository's history." not in joined \
+            or "our store deletes what you sent 90 days after you sent it" not in joined:
+        errors += fail("handing a claim back does not say what stays (what is on the page) "
+                       "and what goes (everything else, at 90 days)")
     return errors
 
 
@@ -33944,19 +34361,50 @@ def check_a_company_can_correct_its_own_record() -> int:
     return errors
 
 
+class _ClaimKV:
+    """A stand-in for Cloudflare KV with the claimant records in it. Since
+    2026-11-25 ("Private until reviewed") a claim row in the store is a stub
+    and its words are read back from KV (sync_claims.held_edit), so a check
+    that drives the ruling or the lander needs the records they read."""
+
+    def __init__(self):
+        self.rows: dict = {}
+        self.reads: list = []
+
+    def keys(self, prefix):
+        return [k for k in self.rows if k.startswith(prefix)]
+
+    def get(self, k):
+        self.reads.append(k)
+        return self.rows.get(k)
+
+
 def _claim_sandbox(companies=None):
     """(store, companies, restore) with every writer stubbed and the log in tmp.
 
     Shared by the claim-path checks below. The suite must not write to what it
     checks, and these drive the REAL ingest, queue, lander and ruling - all of
-    which write in production.
+    which write in production. KV is a _ClaimKV: every proposal handed to
+    sync_claims.as_proposals is also put in it under its own `_key`, as
+    claim.js puts it, so the real held_edit finds the words where the
+    endpoint left them.
     """
     import admin
     import agents
     import employer_log as EL
     import proposal_rulings as PR
+    import sync_claims
 
     store: dict = {}
+    kv = _ClaimKV()
+    real_as_proposals, real_kv = sync_claims.as_proposals, sync_claims._kv
+
+    def as_proposals(props, companies_):
+        for q in props:
+            if q.get("_key"):
+                kv.rows[q["_key"]] = {k: v for k, v in q.items() if k != "_key"}
+        return real_as_proposals(props, companies_)
+    sync_claims.as_proposals, sync_claims._kv = as_proposals, (lambda: kv)
     cos = companies or [{"id": "acme", "name": "Acme", "sector": "Public Safety",
                          "category": "Police",
                          "description": "Old line about Acme."}]
@@ -33990,7 +34438,9 @@ def _claim_sandbox(companies=None):
         if saved["admin.act_capture"] is not None:
             admin.act_capture = saved["admin.act_capture"]
         EL.LOG = saved["EL.LOG"]
+        sync_claims.as_proposals, sync_claims._kv = real_as_proposals, real_kv
 
+    restore.kv = kv
     return store, cos, restore
 
 
@@ -34022,6 +34472,11 @@ def check_a_claimants_words_survive_the_whole_path() -> int:
 
     A guard that drives the applier proves nothing about the four things in
     front of it.
+
+    AND THE WORDS TRAVEL ONLY WHERE A PERSON READS THEM (owner, 2026-11-25:
+    "Private until reviewed"): the stored row is a stub that says where they
+    are kept, the desk's tab reads them back from KV (admin._claim_words),
+    and the ruling lands them from there - the store never holds them.
     """
     import agents
     import proposal_rulings as PR
@@ -34029,12 +34484,11 @@ def check_a_claimants_words_survive_the_whole_path() -> int:
 
     errors = 0
     store, cos, restore = _claim_sandbox()
+    words = "Acme sells computer-aided dispatch."
     try:
         import admin
-        rows = sync_claims.as_proposals(
-            [_kv_proposal("description", "2026-09-16T10:00:00Z",
-                          description="Acme sells computer-aided dispatch.")],
-            cos)
+        sent = _kv_proposal("description", "2026-09-16T10:00:00Z", description=words)
+        rows = sync_claims.as_proposals([sent], cos)
         rep = agents.ingest("claim", rows, model="claim:company")
         key = rows[0]["key"]
         if rep["kept"] != 1:
@@ -34045,9 +34499,13 @@ def check_a_claimants_words_survive_the_whole_path() -> int:
             errors += fail("the claimant's domain did not survive intake; the "
                            "applier refuses an unattributable correction, so "
                            "nothing they send can ever land")
-        if (row.get("edit") or {}).get("description") != \
-                "Acme sells computer-aided dispatch.":
-            errors += fail("the words the company sent did not survive intake")
+        if words in json.dumps(store):
+            errors += fail("the words the company sent were written into the store, "
+                           "which is the public data/agent_proposals.json; they stay "
+                           "in KV until a person accepts them")
+        if (row.get("edit") or {}).get("held") != sent["_key"]:
+            errors += fail("the stored row does not say where its words are kept, so "
+                           "nothing can read them back")
         drawn = [r for r in admin.q_proposals(cos, {"companies": cos})
                  if r.get("key") == key]
         if not drawn:
@@ -34062,13 +34520,21 @@ def check_a_claimants_words_survive_the_whole_path() -> int:
                            f"a key in the store, so ruling it answers 'no "
                            f"proposal on file'")
         else:
+            shown = admin._claim_words(drawn)
+            if (shown[0].get("edit") or {}).get("description") != words:
+                errors += fail("the desk's tab does not show the words the company "
+                               "sent, read back from where they are kept, so a "
+                               "person would rule on a blank")
             res = PR.rule(store, drawn[0]["key"], True, why="ok", by="owner")
             if res.get("error"):
                 errors += fail(f"a claim listed in the queue could not be "
                                f"ruled from it: {res['error']}")
-            elif cos[0]["description"] != "Acme sells computer-aided dispatch.":
+            elif cos[0]["description"] != words:
                 errors += fail("the ruling reported ok and the record did not "
                                "change")
+            elif words in json.dumps(store):
+                errors += fail("accepting a claim wrote its words back into the "
+                               "stored row; the ruling reads them into a copy")
     finally:
         restore()
     return errors

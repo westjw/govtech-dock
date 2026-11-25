@@ -3872,6 +3872,34 @@ def q_proposals(companies, board) -> list:
     return out
 
 
+def _claim_words(items: list) -> list:
+    """The proposals tab's claim rows with what the claimant sent, read back
+    from KV for this one response.
+
+    PRIVATE UNTIL A PERSON REVIEWS IT (owner, 2026-11-25). A claim row in
+    agent_proposals.json is a stub (sync_claims.public_edit) and the words
+    stay in their claimprop: record, so the person deciding reads them here,
+    on the owner's own machine, and nowhere else: a COPY of each row, never
+    written back. q_proposals itself stays a reader of files - the batch
+    piles, the page belt and the counts call it, and none of them needs the
+    words - so only the tab's own route asks KV. A row this desk cannot read
+    (no CF_* variables here, or a record past its 90 days) carries
+    `held_unread`, and admin.html says where the words are and why."""
+    import sync_claims
+    kv = None
+    out = []
+    for r in items:
+        ed = r.get("edit") if isinstance(r, dict) else None
+        if not isinstance(ed, dict) or r.get("kind") != "claim" or not ed.get("held"):
+            out.append(r)
+            continue
+        if kv is None:
+            kv = sync_claims._kv() or False
+        got, why = sync_claims.held_edit(ed, kv or None)
+        out.append(dict(r, edit=got if got is not None else dict(ed, held_unread=why)))
+    return out
+
+
 def profile_dismissed(key: str, row: dict) -> bool:
     """Is THIS draft dismissed? A dismissal that names the draft it saw
     (saw.at, the draft's own timestamp) covers that draft only: the writer
@@ -7191,7 +7219,9 @@ class Handler(http.server.BaseHTTPRequestHandler):
             items = QUEUES[name](companies, board)
             items, did_filter = in_sector(name, items, want, companies)
             return self._json({
-                "items": items[:400],
+                # a claim row's words come from KV, for this response only
+                "items": (_claim_words(items[:400]) if name == "proposals"
+                          else items[:400]),
                 # WHETHER THE NUMBER ABOVE IS THE FILTERED ONE. A queue that
                 # cannot resolve a company reports the whole thing and says so,
                 # rather than answering a question it did not understand.
