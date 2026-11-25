@@ -42,7 +42,7 @@ import { signedIn } from "../_identity.js";
 import { fromOurPage } from "../_session.js";
 import { cleanSaved, cleanRemoved } from "../_saved.js";
 import { ownerTag } from "./saved.js";
-import { json, mintToken, emailKey, underDailyCap, validEmail, cleanToken, send, button, shell,
+import { json, mintToken, emailKey, underDailyCap, validEmail, cleanToken, send, button, shell, mailFooterText,
          SITE, FROM, NAME } from "../_mail.js";
 const CONFIRM_COOLDOWN = 3600;  // seconds between mails per address, either kind
 /* AN UNCONFIRMED SIGNUP EXPIRES. The confirmation mail has always said "the
@@ -160,6 +160,22 @@ function cleanPrefs(raw) {
 
 /* A token from a URL, used only as a KV key. Constrain its shape so a crafted
  * one cannot reach for a neighbouring key. */
+/* Why each of these reaches the address: one plain line beside the
+ * footer's links (Resend's rule for list mail; legal check, 2026-11-22).
+ *
+ * NOT "Nothing more is sent unless you confirm" (review, 2026-11-24): asking
+ * again re-sends this same request, up to MAX_CONFIRMS in all, CONFIRM_COOLDOWN
+ * apart, so the second and third of these arrived saying no more would - the
+ * promise launch audit 3 took out for that reason. What it says now is what
+ * the code does; selftest::check_a_stranger_cannot_mail_somebody_without_end
+ * reads it off the mails alerts_harness sends and holds the numbers to these
+ * constants. */
+const WHY_CONFIRM = `You get this because someone asked for ${NAME} role alerts at this address. `
+  + "No alerts are sent unless you confirm. Asking again re-sends this request at most "
+  + "twice, an hour or more apart, and it lapses a week after it was first made.";
+const WHY_SETTINGS = `You get this because someone asked for the settings link of the ${NAME} `
+  + "alerts this address already gets.";
+
 function confirmMail(token, prefs) {
   const link = `${SITE}/alerts?t=${token}&confirm=1`;
   const when = { daily: "every weekday morning",
@@ -169,30 +185,32 @@ function confirmMail(token, prefs) {
 `Confirm your SLED JOBS alerts
 
 Someone - hopefully you - asked for govtech sales role alerts ${when}.
-Click to confirm. Until you do, nothing is sent.
+Click to confirm. Until you do, no alerts are sent.
 
 ${link}
 
 If this was not you, ignore this email. The request expires on its own a week
-after it was first made, and nothing is sent once it has.
+after it was first made, and nothing more is sent for it once it has.
 
 The same link is your settings page afterwards: change what you get, or stop
-the alerts, without a password.`;
+the alerts, without a password.
+
+${mailFooterText(WHY_CONFIRM)}`;
   const html = shell(
     `Confirm to start getting govtech sales roles ${when}.`,
     `<div style="font-size:20px;font-weight:800;letter-spacing:-.015em;
  line-height:1.3">Confirm your ${NAME} alerts</div>
 <p style="margin:12px 0 0;color:#1F2536">Someone &mdash; hopefully you &mdash; asked
  for govtech sales role alerts <strong>${when}</strong>. Until you confirm,
- nothing is sent.</p>
+ no alerts are sent.</p>
 <div style="padding:20px 0 4px">${button(link, "Confirm alerts")}</div>
 <p style="margin:16px 0 0;color:#556F82;font-size:13px">If this was not you,
  ignore this email. The request expires on its own a week after it was first
- made, and nothing is sent once it has.</p>
+ made, and nothing more is sent for it once it has.</p>
 <p style="margin:8px 0 0;color:#556F82;font-size:13px">The same link is your
  settings page afterwards &mdash; change what you get, or stop the alerts,
  no password.</p>`,
-    []);
+    [], WHY_CONFIRM);
   return ["Confirm your SLED JOBS alerts", text, html];
 }
 
@@ -356,7 +374,7 @@ function settingsMail(token) {
   return ["Your SLED JOBS alert settings",
     `Your settings link:\n\n${SITE}/alerts?t=${token}\n\n` +
     `You are already subscribed, so nothing changed. Use the link to ` +
-    `adjust what you get or stop the emails.`,
+    `adjust what you get or stop the emails.\n\n` + mailFooterText(WHY_SETTINGS),
     shell(
       "Your settings link - nothing changed on your subscription.",
       `<div style="font-size:20px;font-weight:800;letter-spacing:-.015em;
@@ -367,7 +385,7 @@ function settingsMail(token) {
         "Open settings")}</div>
 <p style="margin:16px 0 0;color:#556F82;font-size:13px">If you did not ask for
  this, ignore it &mdash; nothing about your subscription has changed.</p>`,
-      [])];
+      [], WHY_SETTINGS)];
 }
 
 async function subscribe(body, env, request) {

@@ -153,16 +153,26 @@
 </header>
 <div class="wrap">
   <h1>Role alerts</h1>
-  <p class="sub">Every open sales role at state &amp;
-    local govtech companies. It&rsquo;s tough SLEDing out there.</p>
+  <p class="sub">Sales roles at state &amp; local govtech companies, read
+    every night from the job boards we can reach. It&rsquo;s tough SLEDing out there.</p>
   <div id="view"></div>
+  <!-- TRUE OF THE CODE (legal check, 2026-11-22): functions/api/alerts.js
+       keeps the address, the settings, the saved and unsaved roles and the
+       times below; Cloudflare's Web Analytics counts page views without a
+       cookie (DEPLOY.md, "Done 2026-10-14"); an address that has not
+       confirmed is sent the confirmation request and nothing else. Pinned by
+       selftest::check_the_sentences_the_code_contradicted_stay_corrected. -->
   <p class="foot">
-    We store your email address, these settings, and any roles you saved. Nothing
-    else: no name, no password, no tracking. Unsubscribing deletes the record
-    rather than filing it away. Nothing is ever sent to an address that has not
-    confirmed it wants mail.
+    We store your email address, these settings, the roles you saved and the
+    ones you unsaved, when the subscription was made and when we last emailed
+    it. No name and no password. No advertising or cross-site trackers;
+    Cloudflare counts page views without cookies. Unsubscribing deletes the
+    subscription rather than filing it away. Until an address confirms, these
+    alerts send it nothing but the request to confirm. The whole of it is in
+    the <a href="/privacy">privacy policy</a>.
   </p>
 </div>
+<!--site-footer-->
 
 <script>
 const $=s=>document.querySelector(s);
@@ -408,6 +418,8 @@ function signupView(){
     <div style="height:16px"></div>
     ${formHTML(null)}
     <button id="go">Send me the confirmation</button>
+    <p class="note terms">By subscribing you agree to the <a href="/terms">Terms</a>.
+      The <a href="/privacy">privacy policy</a> says what we keep.</p>
     <div id="msg" class="msg" role="status" aria-live="polite"></div>
   </div>`;
   fillSectors(); paintCompanies();
@@ -451,7 +463,7 @@ function signupView(){
       // Deliberately the same words whether or not this address was already
       // subscribed. The page must not become a way to test whether someone
       // has an account here.
-      say("ok","Check your email and click the link to confirm. Until you do, nothing is sent.");
+      say("ok","Check your email and click the link to confirm. Until you do, no alerts are sent.");
       $("#go").disabled=true;
     }else{
       // message first: a refusal like the daily sign-up allowance carries a
@@ -633,7 +645,7 @@ function settingsView(data){
   let justConfirmed=false;
   if(WANT_CONFIRM&&d.ok&&!d.confirmed){
     await button("Confirm your alerts",
-      "Press the button to start your alerts. If you did not ask for them, close this tab and nothing is sent.",
+      "Press the button to start your alerts. If you did not ask for them, close this tab and no alerts are sent.",
       "Confirm alerts");
     let c=await api({action:"confirm",token:TOKEN});
     // our failure: say so, and let them press again (review, 2026-10-22: it

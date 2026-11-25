@@ -14,6 +14,7 @@
 import { FROM, SITE, NAME, DOMAIN, PUBLIC_ASSETS } from "./_brand.js";
 import { GATED } from "./_gate.js";
 import { validEmail } from "./_address.js";
+import { mailFooterHTML, mailFooterText } from "./_footer.js";
 
 // A MAIL CLIENT FETCHES IMAGES WITH NO SIGN-IN. While the site is gated every
 // image under sledjobs.com answers the sign-in redirect, so the mascot came
@@ -149,7 +150,13 @@ const button = (href, label) =>
  * there is no {{TOKEN}} left for a caller to forget. selftest asserts it.
  */
 
-function shell(preheader, body, links) {
+/* WHO SENDS IT AND WHY YOU GET IT (legal check, 2026-11-22; owner,
+ * 2026-11-24): every email ends with one plain line saying why this address
+ * gets it, beside the unsubscribe where there is one, then who runs the site,
+ * the postal address and where to write (_footer.js, from _brand.js). Resend
+ * requires the name and the address in every list email; `why` is the
+ * caller's, because only the caller knows why this mail went out. */
+function shell(preheader, body, links, why) {
   const foot = (links || [])
     .map(l => `<a href="${l[1]}" style="color:#556F82;text-decoration:underline">${l[0]}</a>`)
     .join(" &nbsp;&middot;&nbsp; ");
@@ -227,12 +234,13 @@ function shell(preheader, body, links) {
  <tr><td class="belly mute pad" align="left" bgcolor="#FAF7F0" style="background-color:#FAF7F0;
   padding:14px 24px 26px;font-family:${FONT};font-size:12px;line-height:1.7;color:#556F82">
   <a href="${SITE}" style="color:#0B57C4;text-decoration:none;font-weight:700">${NAME}</a>
-  &mdash; every open sales role at state and local government technology companies.${
+  &mdash; sales roles at state and local government technology companies.${
   foot ? `<br>${foot}` : ""}<br>
+  ${mailFooterHTML(why)}<br>
   <span class="faint" style="color:#7C97AA">It&rsquo;s tough SLEDing out there.</span>
  </td></tr>
 </table></td></tr></table></body></html>`;
 }
 
 export { json, mintToken, emailKey, callerKey, callerNet, underDailyCap, validEmail, cleanToken, send, button, shell,
-         FONT, MASCOT, MAIL_ASSETS, FROM, SITE, NAME, DOMAIN };
+         mailFooterText, FONT, MASCOT, MAIL_ASSETS, FROM, SITE, NAME, DOMAIN };

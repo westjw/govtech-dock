@@ -474,6 +474,45 @@ Switching the panel off for everybody is deleting the `board popout` service
 token (Zero Trust → Service Tokens): the panel then says Job Hunter did not
 answer, and nothing else changes.
 
+## 3g. Who runs the site, before the policy pages go live (2026-11-24)
+
+Built on the `legal-pages` branch, not live. The four pages (`/privacy`,
+`/terms`, `/copyright`, `/accessibility`) and the footer on every page and
+email name who runs the site. `scripts/build_site.py`, the Pages build
+command, exits 1 before writing anything while any of those facts is still a
+placeholder (`placeholder_refusal`), so the Pages build fails and the site
+already up stays up (`check_a_build_with_a_placeholder_never_ships`;
+`check_the_operator_is_named_before_anything_ships` stays red until then).
+
+**Your steps, in this order:**
+1. **Your facts.** Tell Claude your exact legal name, the postal address to
+   print (a P.O. box or a mailbox service will do) and a phone number for the
+   copyright agent (a forwarding number will do). They go in
+   `functions/_brand.js` (`OPERATOR`, `POSTAL`, `PHONE`) and nowhere else,
+   with `EFFECTIVE`, the day the pages go live. If you run SLED JOBS under
+   your own name in New York, the county clerk's assumed-name certificate is
+   a short filing (GBL 130). Before the merge, Claude redraws the share cards
+   (`scripts/make_og_cards.py`, which needs the network): the front page's
+   card still says "Every open sales role".
+2. **Mail to contact@sledjobs.com.** Cloudflare → `sledjobs.com` → **Email →
+   Email Routing → Get started**; add the custom address `contact`, forwarding
+   to your own inbox, and let Cloudflare add the MX and TXT records it offers.
+   Send a test from another account. Every page and email gives this address,
+   so it must work before they go live.
+3. **The copyright agent.** At copyright.gov/dmca-directory register yourself
+   as SLED JOBS's designated agent ($6, renew every three years), with the
+   same name, address, phone and contact@sledjobs.com the Copyright page
+   prints. The directory asks for the service provider's own street address
+   too.
+4. **Google's consent screens, once the pages are live.** For the SLED JOBS
+   sign-in client (§3a step 3) and for Job Hunter's Access client, put
+   `https://sledjobs.com/privacy` as the privacy policy, `https://sledjobs.com/`
+   as the home page and contact@sledjobs.com as the support email.
+
+The pages' text is a careful draft, not legal advice: have a lawyer read the
+Terms and Privacy pages before paid credits go live. A status here is not
+evidence: check the live site before believing any status in this file.
+
 ## 3. Signed-in only until launch (decided 2026-10-05)
 **Read §3a first. Since 2026-11-13 Access covers `/admin` ONLY, for good.**
 Steps 3 to 5 and the Verify below are the 2026-10-05 history, when Access

@@ -39,6 +39,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 import brand  # noqa: E402
+import legal  # noqa: E402
 
 SITE = brand.SITE
 NAME = brand.NAME
@@ -306,7 +307,11 @@ def button(href: str, label: str) -> str:
         '</td></tr></table>')
 
 
-def shell(preheader: str, body: str, links: list) -> str:
+def shell(preheader: str, body: str, links: list, why: str = "") -> str:
+    """The email shell. Its last lines say why this address gets the mail
+    (`why`, beside the unsubscribe), who runs the site and the postal address
+    (legal.mail_footer_html, from functions/_brand.js) - the same as
+    functions/_mail.js shell(), which check_mail_shell holds it to."""
     foot = " &nbsp;&middot;&nbsp; ".join(
         f'<a href="{u}" style="color:#556F82;text-decoration:underline">{t}</a>'
         for t, u in (links or []))
@@ -384,11 +389,20 @@ def shell(preheader: str, body: str, links: list) -> str:
  <tr><td class="belly mute pad" align="left" bgcolor="#FAF7F0" style="background-color:#FAF7F0;
   padding:14px 24px 26px;font-family:{MAIL_FONT};font-size:12px;line-height:1.7;color:#556F82">
   <a href="{SITE}" style="color:#0B57C4;text-decoration:none;font-weight:700">{NAME}</a>
-  &mdash; every open sales role at state and local government technology companies.{
+  &mdash; sales roles at state and local government technology companies.{
   ("<br>" + foot) if foot else ""}<br>
+  {legal.mail_footer_html(why)}<br>
   <span class="faint" style="color:#7C97AA">It&rsquo;s tough SLEDing out there.</span>
  </td></tr>
 </table></td></tr></table></body></html>"""
+
+
+# WHY A DIGEST REACHES THIS ADDRESS, the one plain line beside its unsubscribe
+# (Resend's rule for list mail: "explicitly disclose why you are contacting
+# the recipient"). True of both ways in: confirmed by email, or subscribed
+# while signed in with this very address (functions/api/alerts.js).
+WHY_DIGEST = (f"You get this because you asked for {brand.NAME} role alerts at "
+              f"this address. Stop them with the link above.")
 
 
 def render(digest: dict, sub: dict, board: dict) -> tuple[str, str, str]:
@@ -416,6 +430,8 @@ def render(digest: dict, sub: dict, board: dict) -> tuple[str, str, str]:
     lines.append(f"Since {digest['since']}. Every role here first appeared on the board "
                  f"on or after that date, so nothing repeats between digests.")
     lines.append(f"Change what you get or stop these: {SITE}/alerts?t={sub.get('token','')}")
+    lines.append("")
+    lines.append(legal.mail_footer_text(WHY_DIGEST))
     text = "\n".join(lines)
 
     esc = (lambda s: str(s or "").replace("&", "&amp;").replace("<", "&lt;")
@@ -453,7 +469,8 @@ def render(digest: dict, sub: dict, board: dict) -> tuple[str, str, str]:
         f"{n} new role(s) on the board since {esc(digest['since'])}.",
         body,
         [("Change what you get", f"{SITE}/alerts?t={tok}"),
-         ("Stop these emails", f"{SITE}/alerts?t={tok}&amp;stop=1")])
+         ("Stop these emails", f"{SITE}/alerts?t={tok}&amp;stop=1")],
+        WHY_DIGEST)
 
     return subject, text, html
 

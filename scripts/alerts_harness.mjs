@@ -19,6 +19,7 @@ const out = {};
 const KV = new Map();          // key -> {v, exp}
 const writes = [];             // every put, in order: {k, exp}
 const sent = [];
+const sentText = [];           // each mail's plain-text part, in the same order
 let clock = 1_800_000_000_000;
 Date.now = () => clock;
 const nowS = () => Math.floor(clock / 1000);
@@ -45,6 +46,7 @@ const env = {
 globalThis.fetch = async (url, init) => {
   if (String(url).includes("api.resend.com")) {
     sent.push(JSON.parse(init.body).subject);
+    sentText.push(JSON.parse(init.body).text);
     return { ok: true };
   }
   return { ok: false, json: async () => ({}) };
@@ -296,6 +298,8 @@ out.driftSubscriptions = cnt();
     if (h === 6 * 24) out.strangerMailsFirstSixDays = sent.length - before;
   }
   out.strangerMails = sent.length - before;
+  // what each of those mails told the address about what comes next
+  out.strangerTexts = sentText.slice(before);
 }
 
 /* 15. A SAVED COMPANY keeps its kind through sync, so the other device

@@ -162,6 +162,173 @@ and the eight-colour palette. Nothing may hardcode any of them.
 - The mascot is in `assets/mascot/svg/`: `head-ghosted` for an empty state,
   `head-offer-in` for success, `head-competitive-pay` for a refusal.
 
+## Who runs the site, and the four policy pages (owner, 2026-11-24)
+
+The 2026-11-22 legal check (79 requirements, 7 to fix now) found that neither
+site named who runs it or how to reach him, and that there was no privacy
+policy, terms, copyright or accessibility page. The owner answered on
+2026-11-24: "I run it personally" (an LLC may come later); the contact address
+is contact@sledjobs.com, forwarded by Cloudflare Email Routing, which he sets
+up; a postal address is coming (a P.O. box or a mailbox service); New York law;
+then "do 3 fo sho" (item 3: the four pages and a footer naming who runs the
+site).
+
+- **WHERE TO FILL IN HIS FACTS: `functions/_brand.js`, and nowhere else.**
+  `OPERATOR` (his exact legal name, as on the assumed-name certificate if he
+  files one), `POSTAL` (the postal address every page and every email
+  prints), `PHONE` (the copyright agent's number the Copyright page prints:
+  17 U.S.C. 512(c)(2) asks for the agent's name, address, phone and email)
+  and `EFFECTIVE` (the day the four pages go live, written "24 November
+  2026", filled in on the day of the publish: every policy page prints it as
+  its effective date, through its `{{EFFECTIVE}}` token; when one page
+  changes later, write that page's own new date in place of its token).
+  Until he gives them they are PLACEHOLDERS, anything between `[[` and `]]`
+  (`brand.PLACEHOLDER`). `scripts/brand.py` reads all four out of that file
+  for the Python half; `CONTACT` is `contact@` + the domain on both sides.
+  Never restate one anywhere else.
+- **THE BUILD REFUSES A PLACEHOLDER: this is what keeps it off the site.**
+  Cloudflare Pages deploys every push to main by running
+  `scripts/build_site.py` and cannot wait for the selftest, so
+  `build_site.placeholder_refusal()` runs in `main()` before anything is
+  written and returns 1 while any of the four is a placeholder, whatever
+  `--force` says: the Pages build fails and the previous deployment,
+  Functions included, stays up (review, 2026-11-24: until then merging this
+  branch would have published the placeholders on all 2,463 pages and in
+  every email, and the selftest would only have turned red afterwards). The
+  one way past is `SLED_BUILD_PLACEHOLDERS=selftest-only`, which only
+  `selftest._built_site()` sets for its throwaway build; never set it
+  anywhere that publishes. `check_a_build_with_a_placeholder_never_ships`
+  holds it (each fact, the exact override, the call before the first write,
+  and the real build refusing).
+- **THREE CHECKS FAIL BY DESIGN on this branch until it may go live:**
+  `check_the_operator_is_named_before_anything_ships` while any of the four
+  is a placeholder (it also fails whenever a placeholder reaches any built
+  page, the digest, the gate's card, a sign-in page or the alert and sign-in
+  emails, and proves the facts DO reach the footer, each policy page and a
+  digest), `check_share_cards` until `assets/og/home.png` is redrawn
+  (below), and, on the owner's Mac, `check_the_job_hunter_section_says_what_its_notice_says`
+  until Job Hunter's legal branch is live in `~/job-hunter` (below). All
+  three must be green before this is merged: a red selftest also stops the
+  nightly refresh, whose first step it is. Nothing else in the suite is
+  allowed to fail.
+- **THIS BRANCH CARRIES legal-forms** (fix-now item 1, merged here at
+  563d7e96; blind review, 2026-11-24, R1). Its forms post only the website
+  of an Add a company suggestion, keeping the note in KV `submitnote:` for
+  `submit.js NOTE_DAYS`, and copy into the public repository only what a
+  claimant writes for the page (`sync_claims.PUBLIC_EDIT`); a category
+  request and a "Something else" note stay in their 90-day `claimprop:`
+  record. This branch had said and pinned that both forms publish
+  everything, so the two branches could not both be true: the privacy
+  policy, the terms, the claim page's "Something else" note and
+  `_CONTRADICTED` a/b now say what legal-forms does. Merge legal-forms
+  first or with this one, never this one without it; when legal-forms
+  gains commits, merge them in here again.
+  `check_the_policy_says_what_the_forms_make_public` RUNS the endpoint and
+  `sync_claims.as_proposals` (a marker in every field `claim.js` stores, kind
+  by kind) and holds the policy's and the terms' words to what crosses
+  (`_CLAIM_KINDS_SAY`, `_FORMS_SAY`): change a form and those pages
+  together.
+- **The four pages** are `privacy.html`, `terms.html`, `copyright.html` and
+  `accessibility.html` at the root, in `build_site.SHIP`, served at `/privacy`,
+  `/terms`, `/copyright` and `/accessibility`. They are PUBLIC
+  (`functions/_gate.js` PUBLIC: every spelling Pages answers, nothing that only
+  looks like one; `gate_harness.mjs` drives them signed out, on the alias, and
+  seven near misses). Their CSP kind is `legal` (`scripts/csp.py` ROUTES,
+  `LEGAL_FILES`, the one theme script alerts.html carries). They load no
+  Google Fonts. Double-brace tokens (`{{OPERATOR}}`, `{{POSTAL}}`, `{{PHONE}}`,
+  `{{EFFECTIVE}}`, `{{CONTACT}}`, `{{NAME}}`, `{{DOMAIN}}`) are filled at ship time by
+  `scripts/legal.py fill()`; never put a token inside a script (the CSP
+  hashes the source).
+- **EVERY STATEMENT ON THEM IS TRUE OF THE CODE TODAY**, read off the code on
+  2026-11-24: what each store keeps and for how long (the session cookie 30
+  days, the pending 15 minutes, the D1 saved list of roles AND companies
+  under a hash with notes cleared after 90 days only on the next save and
+  its `saved_owners` row kept with no end date, alerts KV until Stop and
+  unconfirmed 7 days, claims 30 days / until released / proposals 90 /
+  release record 400, and what the nightly copies into the public repository
+  kept there for good, IP-day hashes 26-48 hours, an unused Job Hunter
+  sign-in code until the next one is minted or spent), who receives what
+  (Cloudflare, Resend, GitHub, Google Fonts, Anthropic, SLED HQ). **Change
+  the code and the page together**: a page that promises what the code does
+  not do is the exact defect the check was about.
+- **THE JOB HUNTER SECTION IS WRITTEN TO JOB HUNTER'S OWN NOTICE**
+  (`core/notice.py` on job-hunter's `jh-legal` branch, commit a374a0f, named
+  in a comment above the section; blind review, 2026-11-24, R2). That
+  notice links here (`POLICY_URL`), so the two must agree: the backups in a
+  folder no cloud service syncs, every copy deleted at 14 days, the AI told
+  only whether a requirement passes, needs a check or fails, never the
+  answer, the resume's name and contact lines taken off before tailoring,
+  the yes kept first, the 12 months. Job Hunter's `main` does NOT do these
+  yet (backups in the iCloud-synced `~/Documents`, the answers and contact
+  lines sent), so **this branch and jh-legal go live together**, after the
+  owner's one-time `scripts/move_backups.py` there has moved the old copies
+  out of `~/Documents`.
+  `check_the_job_hunter_section_says_what_its_notice_says` holds the section
+  to `_JH_SAYS` everywhere, and wherever a Job Hunter checkout sits beside
+  this repo (`JOB_HUNTER_DIR`, else `~/job-hunter`) it reads that checkout's
+  `core/notice.py` (only that file, parsed, never imported) and FAILS while
+  it is missing or says otherwise. In CI there is no checkout and that half
+  is skipped. From the other side, Job Hunter's `scripts/policy_agrees.py
+  <this privacy.html>` reads the same section against its notice. When
+  either side changes a fact, change the other and `_JH_SAYS` with it, and
+  name the new job-hunter commit in the comment.
+  `check_the_policy_pages_say_what_the_code_does` reads every number the
+  privacy policy states from the constant or TTL that makes it true (and the
+  cookie table's lifetimes), holds "On your own device" to every
+  browser-storage key the pages use (`_DEVICE_SAYS`: a new key fails until it
+  is described there), and keeps the review's corrected sentences
+  (`_POLICY_SAYS`: saved companies, what a claim leaves in the repository,
+  Auth0 and Google's profile at Job Hunter's door, CF_Authorization, the pay
+  range, stored family judgments, the feed exemption, which buttons carry
+  assent).
+- **The footer**: `scripts/legal.py footer_html()` for every page the build
+  ships (the mark `<!--site-footer-->` in each static page; `_page()`, the
+  404, `/beta/`), and `functions/_footer.js footerHTML()` for the gate's card
+  and every sign-in page. They are the same bytes; the mail footer
+  (`mail_footer_html`/`mailFooterHTML`, `_text`/`Text`) likewise: why this
+  address gets the email, beside the unsubscribe, then who runs the site, the
+  postal address, contact and the Privacy link. Every email builder passes its
+  own `why`. `check_every_page_names_who_runs_it` holds all of it: every
+  built page carries it once and it is the page's only `<footer>` (the admin
+  excepted; landing.html's dark band is a div, not a second footer), the Job
+  Hunter sign-in pages `functions/oidc/authorize.js` draws carry it, and the
+  Terms notice stands beside every button the Terms say carries assent: one
+  `_card.js TERMS_NOTE` under all the sign-in buttons on the card and on
+  /signin (Google's included, with Google on, on and off the site), one
+  beside each Google button on the landing page, and the alerts subscribe,
+  claim and Add a company buttons. /beta/'s "Agree and redeem" carries its
+  own.
+- **The sentences the code contradicted** (the check's content-consumer-4,
+  a-j) are corrected and pinned by
+  `check_the_sentences_the_code_contradicted_stay_corrected` (`_CONTRADICTED`:
+  each corrected sentence must stand, the untrue one must never return, and
+  "every open sales role" may not come back to anything served or mailed).
+  `data/brand.json` "what" still carries the old tagline: nothing reads it,
+  and data/ is not this work's to edit. `assets/og/home.png` was drawn from
+  the old words: run `scripts/make_og_cards.py` (Playwright, network) again
+  before this is merged. It now records the words each card was drawn with in
+  `assets/og/rendered.json`, and `check_share_cards` holds them to `CARDS`;
+  the five other cards' words were read off their pictures on 2026-11-24.
+- **The Job Hunter beta consent** (`functions/api/beta.js`): version
+  2026-11-24 says Job Hunter has run since 2026-10-14, what is kept and sent,
+  and points at `/privacy#job-hunter`. Version 2026-09-23 ("It is not running
+  yet") stays in `CONSENTS` word for word and no stored record is rewritten:
+  a redemption made under it is read as a yes to those words, and `/beta/`
+  shows such a record as the words agreed to then, out of date. Add a
+  version; never edit one (`check_a_beta_code_is_one_person_and_records_consent`).
+  THE WORDS ARE SHOWN BEFORE THE YES (review, 2026-11-24): `GET /api/beta`
+  with no code answers `CONSENT`, `/beta/` shows it above "Agree and
+  redeem", and the POST names the version it showed; `beta.js` refuses any
+  other version, or none, before reading or writing anything, and answers the
+  current words so the page shows them and asks again. The same check runs
+  the page's own script, with a stubbed fetch and page, to prove the order.
+- **The alert confirmation mail** says what comes next, not "nothing more is
+  sent": no alerts until you confirm, at most two re-sends an hour or more
+  apart, and the request lapses a week after it was first made
+  (`MAX_CONFIRMS`, `CONFIRM_COOLDOWN`, `PENDING_TTL`;
+  `check_a_stranger_cannot_mail_somebody_without_end` reads it off the mails
+  `alerts_harness.mjs` sends).
+
 ## Where a job is, and the three ways we can fail to say
 
 `roles.geography()` returns three separate facts and each is honest about

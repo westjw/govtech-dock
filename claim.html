@@ -104,6 +104,9 @@
       company's own domain. That is the whole proof — we do not ask for a
       password, and we never store one.</p>
     <div class="row"><button id="go">Send me the link</button></div>
+    <p class="note" style="margin-top:8px">By claiming a page you agree to the
+      <a href="/terms">Terms</a>. The <a href="/privacy">privacy policy</a> says
+      what we keep and who sees it.</p>
     <div class="msg" id="m1" role="status"></div>
   </div>
   <div class="flag">Confirm your address, then we check you over by hand &mdash;
@@ -202,8 +205,14 @@
 
   <div class="panel" id="pane-contact" hidden>
     <h2 id="h-contact">Something else</h2>
-    <p class="note">Anything we have wrong that does not fit above. This reaches
-      a person, not a form handler.</p>
+    <!-- KEPT PRIVATE (blind review of legal-pages, 2026-11-24, R1): the
+         note is sync_claims.PRIVATE_TEXT["contact"], held in its claimprop
+         record for claim.js's 90 days and never copied into the public
+         repository. Held by check_the_sentences_the_code_contradicted_stay_corrected
+         and check_the_policy_says_what_the_forms_make_public. -->
+    <p class="note">Anything we have wrong that does not fit above. Only the
+      person who runs SLED JOBS reads it. It is kept private, never copied
+      into the public repository, and deleted after 90 days.</p>
     <textarea id="f-note" maxlength="600" aria-labelledby="h-contact"></textarea>
     <div class="row"><button data-send="contact">Send it</button></div>
     <div class="msg" id="m-contact" role="status"></div>
@@ -248,12 +257,14 @@
 
 <div id="dead" hidden>
   <h1>That link has expired</h1>
-  <p class="sub">Claim links last thirty days. Start again and we will send a
-    fresh one.</p>
+  <p class="sub">A claim link that is never confirmed lasts thirty days; a
+    confirmed claim lasts until it is handed back. Start again and we will send
+    a fresh one.</p>
   <p><a href="/claim">Claim a page →</a></p>
 </div>
 
 </div>
+<!--site-footer-->
 <script>
 const $ = (s) => document.querySelector(s);
 const qs = new URLSearchParams(location.search);

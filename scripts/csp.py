@@ -58,8 +58,16 @@ ROUTES = [
     # with no sign-in (under the holding page's policy, which allows no
     # script either)
     ("landing", r"^/landing(\.html)?/?$"),
+    # the four policy pages, public like the landing page (owner,
+    # 2026-11-24): their one script is the theme line alerts.html carries
+    ("legal", r"^/(privacy|terms|copyright|accessibility)(\.html)?/?$"),
     ("none", r""),
 ]
+
+# The four policy pages' source files: the same four scripts/legal.py PAGES
+# names and build_site.SHIP ships (selftest::check_every_page_names_who_runs_it
+# holds the three lists together).
+LEGAL_FILES = ("privacy.html", "terms.html", "copyright.html", "accessibility.html")
 
 NONCE = "{{NONCE}}"
 ORIGIN = "{{ORIGIN}}"
@@ -103,6 +111,8 @@ def kind_of(rel: str) -> str | None:
         return "none"
     if rel == "landing.html":
         return "landing"
+    if rel in LEGAL_FILES:
+        return "legal"
     if rel == "admin/index.html":
         return "admin"
     if rel == "beta/index.html":
@@ -266,6 +276,7 @@ def expected(root: pathlib.Path, brand: dict, hunter: str, lightmark: str) -> di
         "claim": of(src("claim.html")),
         "admin": of(src("admin-web.html")),
         "beta": of(hunter),
+        "legal": [s for n in LEGAL_FILES for s in of(src(n))],
         "company": of(lightmark),
         "static": [], "none": [], "landing": [], "signin": [],
     }

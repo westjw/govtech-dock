@@ -87,6 +87,21 @@ out.public_favicon   = await ask("/assets/mascot/favicon/favicon-32.png");
 out.public_og        = await ask("/assets/og/home.png");
 out.public_robots    = await ask("/robots.txt");
 out.public_sitemap   = await ask("/sitemap.xml");
+// THE FOUR POLICY PAGES, open to anyone (owner, 2026-11-24), by every
+// spelling Pages answers - and nothing that only looks like one
+out.public_privacy       = await ask("/privacy");
+out.public_privacy_html  = await ask("/privacy.html");
+out.public_privacy_slash = await ask("/privacy/");
+out.public_terms         = await ask("/terms");
+out.public_copyright     = await ask("/copyright.html");
+out.public_accessibility = await ask("/accessibility");
+out.public_terms_alias   = await ask("/terms", { host: ALIAS });
+out.trick_legal_dot      = await ask("/privacy/../data/board.json");
+out.trick_legal_sub      = await ask("/privacy/board.json");
+out.trick_legal_ext      = await ask("/privacy.json");
+out.trick_legal_more     = await ask("/privacyx");
+out.trick_legal_enc      = await ask("/%70rivacy");
+out.trick_legal_post     = await ask("/terms", { method: "POST" });
 landingUp = false;
 out.front_no_landing = await ask("/");
 landingUp = true;

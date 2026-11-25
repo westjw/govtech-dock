@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ONE OF THE FOUR POLICY PAGES (owner, 2026-11-24: "do 3 fo sho", item 3
+     of the 2026-11-22 legal check). Public: functions/_gate.js PUBLIC serves
+     it to anyone. Every statement here is meant to be true of the code
+     today; change the code and this page together. The double-brace tokens and
+     the site-footer mark are filled at build time by scripts/legal.py fill()
+     from functions/_brand.js, the one place the operator's facts live. The
+     head, band and theme line are the same in all four pages. -->
+<script>(function(){var t=null,m=/(?:^|;\s*)sled-theme=(light|dark)(?:;|$)/.exec(document.cookie||"");if(m)t=m[1];else{try{t=localStorage.getItem("sled-theme")}catch(e){}}if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)})();</script>
+<title>Accessibility &middot; {{NAME}}</title>
+<meta name="description" content="{{NAME}} aims for WCAG 2.2 AA. How to report a barrier, and what is not there yet.">
+<link rel="icon" href="/assets/mascot/svg/favicon.svg" type="image/svg+xml">
+<style>
+  /* The board's palette, restated as alerts.html restates it (no build step
+     templates a static page). --dim is Fog darkened to 4.6:1; no text here
+     is Fog itself, so every line clears WCAG AA in both themes. */
+  :root{ color-scheme:light; --bg:#E8F1F7; --panel:#FAF7F0; --line:#C9DCE8; --ink:#1F2536;
+         --dim:#556F82; --accent-text:#0B57C4; --beak:#F5A623;
+         --hdr-bg:#161B29; --hdr-ink:#E8F1F7; --hdr-mute:#9FB3C4; --hdr-line:#39435C; --hdr-tile:#E8F1F7; }
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){ color-scheme:dark;
+    --bg:#1F2536; --panel:#262E42; --line:#39435C; --ink:#E8F1F7; --dim:#A8BCCA; --accent-text:#76ABF9; }}
+  :root[data-theme=dark]{ color-scheme:dark;
+    --bg:#1F2536; --panel:#262E42; --line:#39435C; --ink:#E8F1F7; --dim:#A8BCCA; --accent-text:#76ABF9; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 Archivo,ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent-text);text-underline-offset:2px}
+  a:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:12px;background:var(--panel);padding:8px 12px;z-index:2}
+  header{background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:3px solid var(--beak)}
+  .hwrap{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--hdr-ink)}
+  .brand .mark{height:62px;width:auto;display:block;padding:5px 13px;background:var(--hdr-tile);border-radius:16px}
+  .brand .word{font-weight:800;font-size:25px;letter-spacing:.02em;line-height:1;white-space:nowrap}
+  .hwrap a:focus-visible{outline-color:var(--beak)}
+  main{max-width:760px;margin:0 auto;padding:36px 24px 24px}
+  h1{font-size:32px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+  h2{font-size:21px;line-height:1.3;margin:36px 0 8px;letter-spacing:-.01em;
+     padding-top:16px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 6px}
+  p,li{max-width:70ch}
+  ul,ol{padding-left:22px}
+  li{margin:0 0 6px}
+  .when{color:var(--dim);margin:0 0 18px}
+  .box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--beak);
+       padding:14px 18px;margin:18px 0}
+  .box p:first-child{margin-top:0}.box p:last-child,.box ul:last-child{margin-bottom:0}
+  nav.toc ul{list-style:none;padding:0;columns:2;column-gap:28px}
+  .tbl{overflow-x:auto;margin:12px 0}
+  table{border-collapse:collapse;font-size:14.5px;min-width:560px}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{font-weight:700}
+  code{font-size:13.5px;overflow-wrap:anywhere}
+  @media (max-width:640px){
+    .hwrap{padding:10px 16px}.brand .mark{height:48px;padding:4px 10px;border-radius:12px}
+    .brand .word{font-size:20px} main{padding:28px 16px 16px} h1{font-size:27px}
+    nav.toc ul{columns:1}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><div class="hwrap">
+  <a class="brand" href="/" aria-label="{{NAME}} home">
+    <img class="mark" src="/assets/mascot/svg/mascot-stand.svg" alt="">
+    <span class="word">{{NAME}}</span>
+  </a>
+</div></header>
+<main id="main" tabindex="-1">
+<h1>Accessibility</h1>
+<p class="when">Effective {{EFFECTIVE}}.</p>
+
+<p>We want everyone to be able to use {{NAME}} and Job Hunter, whatever device
+or assistive technology they use. Our target is the Web Content Accessibility
+Guidelines (WCAG) 2.2 at level AA, across {{DOMAIN}} and hunter.{{DOMAIN}}.</p>
+
+<h2>Report a barrier</h2>
+<div class="box">
+<p>If something on the site is hard or impossible for you to use, write to
+<a href="mailto:{{CONTACT}}">{{CONTACT}}</a>. Tell us the page&rsquo;s address,
+what you were trying to do, and what got in the way, and, if you like, the
+browser and assistive technology you use. We will reply, and if you need what is
+on a page in another form, we will send it to you another way.</p>
+<p>By post: {{OPERATOR}}, {{POSTAL}}.</p>
+</div>
+
+<h2>What is in place</h2>
+<ul>
+<li>Each view has one main heading, and the board has a link to skip straight to
+the listings.</li>
+<li>Form fields carry labels, and messages that change on the page, such as a
+form&rsquo;s reply, are announced to screen readers.</li>
+<li>Keyboard focus is shown, and dialogs return focus to where you were when
+they close.</li>
+<li>Light and dark themes, chosen on the board or the sign-in pages.</li>
+<li>Pages for each company, state and conference that work with JavaScript
+off.</li>
+</ul>
+
+<h2>What we know is not there yet</h2>
+<ul>
+<li>Some small grey labels are below the 4.5:1 contrast WCAG asks for.</li>
+<li>No one has yet tested every page with a screen reader from start to finish,
+and Job Hunter&rsquo;s pages have not been checked against WCAG at all.</li>
+</ul>
+<p>We are working through both, and a report from you moves a page up the
+list.</p>
+</main>
+<!--site-footer-->
+</body>
+</html>

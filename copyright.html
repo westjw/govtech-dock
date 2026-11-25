@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ONE OF THE FOUR POLICY PAGES (owner, 2026-11-24: "do 3 fo sho", item 3
+     of the 2026-11-22 legal check). Public: functions/_gate.js PUBLIC serves
+     it to anyone. Every statement here is meant to be true of the code
+     today; change the code and this page together. The double-brace tokens and
+     the site-footer mark are filled at build time by scripts/legal.py fill()
+     from functions/_brand.js, the one place the operator's facts live. The
+     head, band and theme line are the same in all four pages. -->
+<script>(function(){var t=null,m=/(?:^|;\s*)sled-theme=(light|dark)(?:;|$)/.exec(document.cookie||"");if(m)t=m[1];else{try{t=localStorage.getItem("sled-theme")}catch(e){}}if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)})();</script>
+<title>Copyright &middot; {{NAME}}</title>
+<meta name="description" content="How to send {{NAME}} a copyright notice or a counter notice, and our repeat-infringer policy.">
+<link rel="icon" href="/assets/mascot/svg/favicon.svg" type="image/svg+xml">
+<style>
+  /* The board's palette, restated as alerts.html restates it (no build step
+     templates a static page). --dim is Fog darkened to 4.6:1; no text here
+     is Fog itself, so every line clears WCAG AA in both themes. */
+  :root{ color-scheme:light; --bg:#E8F1F7; --panel:#FAF7F0; --line:#C9DCE8; --ink:#1F2536;
+         --dim:#556F82; --accent-text:#0B57C4; --beak:#F5A623;
+         --hdr-bg:#161B29; --hdr-ink:#E8F1F7; --hdr-mute:#9FB3C4; --hdr-line:#39435C; --hdr-tile:#E8F1F7; }
+  @media (prefers-color-scheme:dark){:root:not([data-theme=light]){ color-scheme:dark;
+    --bg:#1F2536; --panel:#262E42; --line:#39435C; --ink:#E8F1F7; --dim:#A8BCCA; --accent-text:#76ABF9; }}
+  :root[data-theme=dark]{ color-scheme:dark;
+    --bg:#1F2536; --panel:#262E42; --line:#39435C; --ink:#E8F1F7; --dim:#A8BCCA; --accent-text:#76ABF9; }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+       font:16px/1.6 Archivo,ui-sans-serif,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent-text);text-underline-offset:2px}
+  a:focus-visible{outline:3px solid var(--accent-text);outline-offset:2px}
+  .skip{position:absolute;left:-9999px}
+  .skip:focus{left:16px;top:12px;background:var(--panel);padding:8px 12px;z-index:2}
+  header{background:var(--hdr-bg);color:var(--hdr-ink);border-bottom:3px solid var(--beak)}
+  .hwrap{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--hdr-ink)}
+  .brand .mark{height:62px;width:auto;display:block;padding:5px 13px;background:var(--hdr-tile);border-radius:16px}
+  .brand .word{font-weight:800;font-size:25px;letter-spacing:.02em;line-height:1;white-space:nowrap}
+  .hwrap a:focus-visible{outline-color:var(--beak)}
+  main{max-width:760px;margin:0 auto;padding:36px 24px 24px}
+  h1{font-size:32px;line-height:1.15;margin:0 0 6px;letter-spacing:-.02em}
+  h2{font-size:21px;line-height:1.3;margin:36px 0 8px;letter-spacing:-.01em;
+     padding-top:16px;border-top:1px solid var(--line)}
+  h3{font-size:17px;margin:24px 0 6px}
+  p,li{max-width:70ch}
+  ul,ol{padding-left:22px}
+  li{margin:0 0 6px}
+  .when{color:var(--dim);margin:0 0 18px}
+  .box{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--beak);
+       padding:14px 18px;margin:18px 0}
+  .box p:first-child{margin-top:0}.box p:last-child,.box ul:last-child{margin-bottom:0}
+  nav.toc ul{list-style:none;padding:0;columns:2;column-gap:28px}
+  .tbl{overflow-x:auto;margin:12px 0}
+  table{border-collapse:collapse;font-size:14.5px;min-width:560px}
+  th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+  th{font-weight:700}
+  code{font-size:13.5px;overflow-wrap:anywhere}
+  @media (max-width:640px){
+    .hwrap{padding:10px 16px}.brand .mark{height:48px;padding:4px 10px;border-radius:12px}
+    .brand .word{font-size:20px} main{padding:28px 16px 16px} h1{font-size:27px}
+    nav.toc ul{columns:1}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the text</a>
+<header><div class="hwrap">
+  <a class="brand" href="/" aria-label="{{NAME}} home">
+    <img class="mark" src="/assets/mascot/svg/mascot-stand.svg" alt="">
+    <span class="word">{{NAME}}</span>
+  </a>
+</div></header>
+<main id="main" tabindex="-1">
+<h1>Copyright</h1>
+<p class="when">Effective {{EFFECTIVE}}.</p>
+
+<p>{{NAME}} respects copyright, and asks the people who send it material to do
+the same. From job postings and company pages it publishes facts, titles and
+short quotes, and it links to the postings themselves. A company that has
+claimed its page can publish its own description, write-up, logo and roles on
+it.</p>
+
+<h2>Our agent for copyright notices</h2>
+<div class="box">
+<p>{{OPERATOR}}<br>
+{{POSTAL}}<br>
+Phone: {{PHONE}}<br>
+Email: <a href="mailto:{{CONTACT}}">{{CONTACT}}</a></p>
+</div>
+
+<h2>If you think something here infringes your copyright</h2>
+<p>Send our agent a notice, in writing, that includes:</p>
+<ol>
+<li>your physical or electronic signature, as the owner or as someone authorized
+to act for the owner;</li>
+<li>the work you say is infringed (or, for several works, a list of them);</li>
+<li>the material you say infringes it, and where it is on {{NAME}}, such as the
+page&rsquo;s address, in enough detail for us to find it;</li>
+<li>your name, postal address, phone number and email address;</li>
+<li>a statement that you believe in good faith that the use is not authorized by
+the owner, its agent or the law; and</li>
+<li>a statement that the information in the notice is accurate and, under
+penalty of perjury, that you are the owner or authorized to act for the
+owner.</li>
+</ol>
+<p>When we receive a notice that has these parts, we remove or disable the
+material promptly, and, where we know who sent it to us, we tell them and send
+them a copy of the notice.</p>
+
+<h2>Counter notice</h2>
+<p>If material you sent was removed and you believe that was a mistake or a
+misidentification, you can send our agent a counter notice that includes:</p>
+<ol>
+<li>your physical or electronic signature;</li>
+<li>the material that was removed, and where it was before;</li>
+<li>a statement, under penalty of perjury, that you believe in good faith it was
+removed by mistake or misidentification; and</li>
+<li>your name, address and phone number, and a statement that you consent to the
+jurisdiction of the federal district court for your address (or, if you are
+outside the United States, any district where we may be found), and that you
+will accept service of process from the person who sent the notice or their
+agent.</li>
+</ol>
+<p>We send a copy to the person who sent the notice. Unless, before then, they
+tell us they have filed a court action to stop the infringement, we put the
+material back no sooner than 10 and no later than 14 business days after we
+received your counter notice.</p>
+
+<h2>Repeat infringers</h2>
+<p>In appropriate circumstances we end the claim of anyone who repeatedly sends
+us infringing material, and remove what they sent.</p>
+
+<h2>Knowingly false notices</h2>
+<p>Anyone who knowingly says that material infringes, or that it was removed by
+mistake, when that is not true, can be liable for the damages and costs it
+causes (17 U.S.C. &sect; 512(f)). If you are not sure, ask a lawyer first.</p>
+
+<h2>Company names and logos</h2>
+<p>Company names and logos belong to their owners. {{NAME}} uses them only to
+show which company a role or page is about, and is not affiliated with, or
+endorsed by, the companies it lists. To ask us to change how your company or its
+logo appears, write to <a href="mailto:{{CONTACT}}">{{CONTACT}}</a>.</p>
+</main>
+<!--site-footer-->
+</body>
+</html>
