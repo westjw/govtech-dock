@@ -4850,6 +4850,17 @@ def check_the_add_company_review_decides_on_the_sites_own_words() -> int:
     unclear; the close brake knows every buyer the "yes" check knows (one
     sample per strict term) and the SLED words it lacked; and a page longer
     than MAX_TEXT is a partial read, which never closes.
+
+    The owner's rulings of 2026-11-25 added: a site that reads as
+    federal-only, or as selling only outside the US, is held for a person
+    with a sentence saying so (7 and 8), whatever the model answered, and
+    never closed; with no model key the review is off, reads and asks
+    nothing and says so (6), and the ANTHROPIC_API_KEY variable alone
+    switches it on; CLAUDE.md says how, at the cost the code gives. And that
+    review's open edges: a buyer word in a place's, a consumer's, a past
+    job's or a negation's frame is no "yes"; one picked page of two unread
+    never closes; and the report step is run for every status with a stub
+    `gh`, so only 3 and 4 close and everything that waits is labelled.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import add_company
