@@ -262,6 +262,22 @@ def dechrome(pages: list[dict]) -> list[dict]:
     return out
 
 
+def same_site(u: str, base: str) -> bool:
+    """Whether `u` is on `base`'s own site: the same host, a subdomain of it,
+    or the domain it is a subdomain of, with or without www. The one rule for
+    "the company's own pages": links() keeps only these, and sled_review
+    refuses a redirect hop to anything else (blind review, 2026-11-24: an
+    /about that 301'd to a parent company's site was read as the company's
+    own words). An address that will not parse is not on anybody's site."""
+    try:
+        host = (up.urlsplit(base).hostname or "").lower().removeprefix("www.")
+        h = (up.urlsplit(u).hostname or "").lower().removeprefix("www.")
+    except ValueError:
+        return False
+    return bool(h and host) and (h == host or h.endswith("." + host)
+                                 or host.endswith("." + h))
+
+
 def links(body: str, base: str) -> list[str]:
     """Absolute, same-registrable-domain links, in page order, deduped.
 
@@ -270,18 +286,25 @@ def links(body: str, base: str) -> list[str]:
     words as the company's own. The engines that read this store are told
     every URL is first-party; that has to be true here or nowhere.
     """
-    host = (up.urlsplit(base).hostname or "").lower().removeprefix("www.")
     out, seen = [], set()
     for _, href in HREF.findall(body or ""):
         href = htmllib.unescape(href.strip()).split("#")[0]
         if not href or href.lower().startswith(("mailto:", "tel:", "javascript:")):
             continue
-        u = up.urljoin(base, href)
-        parts = up.urlsplit(u)
+        # A LINK THAT IS NO ADDRESS IS SKIPPED, NEVER A CRASH. 'http://[' (and
+        # on Python 3.12 a placeholder such as 'https://[your-domain].com')
+        # raises ValueError out of urljoin and urlsplit, and one such href on
+        # a readable home page stopped the add-company review with a
+        # traceback (blind review, 2026-11-24).
+        try:
+            u = up.urljoin(base, href)
+            parts = up.urlsplit(u)
+            h = (parts.hostname or "").lower().removeprefix("www.")
+        except ValueError:
+            continue
         if parts.scheme not in ("http", "https"):
             continue
-        h = (parts.hostname or "").lower().removeprefix("www.")
-        if not h or not (h == host or h.endswith("." + host) or host.endswith("." + h)):
+        if not same_site(u, base):
             continue
         # DEDUPE ON THE PAGE, NOT THE SPELLING. www.brincdrones.com/about/
         # and brincdrones.com/about/ are one page, and the first pass fetched
@@ -325,13 +348,17 @@ def _out_of_time() -> str | None:
     return None
 
 
-def grab(url: str, keep_html: bool = False) -> dict:
-    """One page, as {url, text, chars, sha} or {url, unread: why}."""
+def grab(url: str, keep_html: bool = False, may=None) -> dict:
+    """One page, as {url, text, chars, sha} or {url, unread: why}.
+
+    `may(u)`, when given, is asked of every redirect hop before anything is
+    sent to it (ats.follow) and raises to refuse it; a refused hop is a page
+    that did not read."""
     late = _out_of_time()
     if late:
         return {"url": url, "unread": late}
     try:
-        resp = ats._page(url)                     # asks robots.txt first
+        resp = ats._page(url, may=may)            # asks robots.txt first
     except Exception as exc:                      # ats raises its own type
         return {"url": url, "unread": str(exc)[:120]}
     body = getattr(resp, "text", "") or ""

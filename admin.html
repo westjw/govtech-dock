@@ -4497,6 +4497,11 @@ const PROPOSAL_KINDS = {
     needsForce: p => false,
   },
   claim: {
+    /* WHAT A CLAIMANT WROTE TO A PERSON IS NOT IN THE REPO (legal check,
+       2026-11-22): sync_claims.public_edit keeps the "Something else" note
+       and the whole of a category request (its "wants" and its "why") in
+       KV and names them in ed.private, so the row says where the words are
+       instead of showing a blank. */
     accept: 'Accept their correction',
     evidence(p, line){
       /* THE COMPANY IS THE SOURCE HERE, so what a reader needs is the words
@@ -4504,6 +4509,11 @@ const PROPOSAL_KINDS = {
          what every other kind's evidence block is. */
       const e = el('div', 'evi');
       const ed = p.edit || {};
+      /* inside the literal, so check_the_claim_queue_draws_what_was_sent and
+         check_what_people_type_stays_out_of_the_public_repo run it as is */
+      const keptPrivate = (f) => (ed.private || []).includes(f)
+        ? 'Their words are kept private, off the public repo. Read them with: python3 scripts/private_notes.py'
+        : '';
       e.appendChild(line('Sent by somebody at:', ed.by_domain || 'unknown domain'));
       if (ed.kind === 'description') {
         e.appendChild(line('They would like it to read:', ''));
@@ -4518,11 +4528,12 @@ const PROPOSAL_KINDS = {
         e.appendChild(line('Role:', (ed.title || '') + (ed.location ? ' · ' + ed.location : '')));
         e.appendChild(el('div', 'kv', ed.url || ''));
       } else if (ed.kind === 'category') {
-        e.appendChild(line('They ask to be filed under:', ed.wants || '?'));
-        e.appendChild(el('div', 'kv', ed.why || ''));
+        const hid = keptPrivate('wants') || keptPrivate('why');
+        e.appendChild(line('They ask to be filed under:', ed.wants || (hid ? 'kept private' : '?')));
+        e.appendChild(el('div', 'kv', ed.why || hid));
         e.appendChild(el('div', 'kv', 'A request, not an edit. Accepting is refused here — move them on the wrong-bucket queue if it is right.'));
       } else if (ed.kind === 'contact') {
-        e.appendChild(el('div', 'kv', ed.note || ''));
+        e.appendChild(el('div', 'kv', ed.note || keptPrivate('note')));
       } else {
         e.appendChild(line('Kind:', String(ed.kind)));
       }

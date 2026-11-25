@@ -5574,6 +5574,96 @@ an icon the site declares.
   review of d969c7c (2 reviewers, a skeptic per finding): 14 real, all
   fixed; 41 of 42 breakages caught across both commits.
 
+## Add a company: a suggestion, read against the company's own words (2026-11-24)
+
+The legal check of 2026-11-22 (fix-now 1) and the owner's answer of
+2026-11-24: "add a company doesnt claim ownership, the system should review
+what the company is and whether it actually belongs on sledjobs".
+
+- **Only the website goes public.** `/api/submit` opens the issue with the
+  website and fixed lines, nothing else: `publicSite` keeps the scheme, the
+  host and a plain path (no query, no fragment, and a path that is not plain
+  words or runs past 100 characters becomes "/"), because a link pasted from
+  a marketing email carries the person who got it; `ISSUE_FOOTER`, and
+  `NOTE_LINE` when a note was written ("A note came with this suggestion. It
+  is not posted here.", so whoever handles the issue knows to read it). The
+  workflow's own extraction also stops at "?" or "#". What the visitor typed
+  is kept in KV under `submitnote:<issue number>` for `NOTE_DAYS` (90, the
+  number the dialog states), written only once the issue exists; when the
+  store refuses it, `note_kept: false` and the dialog tells the visitor. No
+  endpoint lists that prefix, and the workflow holds no Cloudflare secret.
+  Issue #18 predates this and still carries one visitor's words (the owner
+  was asked and left it).
+- **A claimant's words to a person stay in KV too.** `sync_claims.public_edit`
+  is an ALLOWLIST: what is written FOR THE PAGE crosses (description,
+  paragraphs, the logo url, a job's title, location and url) and claim.html
+  says so above the forms, before anything is sent: it is in the public repo
+  at the next nightly refresh, reviewed or not, and stays in its history.
+  What is written TO A PERSON does not cross: the "Something else" `note`
+  and the whole of a category request (`wants` and `why`; no code lands
+  either), and the row names them in `edit.private`. The desk's claim row
+  and `_accept_claim` say where they are. Never add to `PUBLIC_EDIT` a field
+  a claimant writes to a person; a new field for the page crosses only with
+  claim.html's sentence changed to name it.
+- **The owner reads both** with `python3 scripts/private_notes.py` (or
+  `--issue N`). It needs CF_ACCOUNT_ID, CF_KV_NAMESPACE_ID and CF_API_TOKEN in
+  the environment, as verify_claims does, and it writes nothing.
+- **The review comes before any proposal.** `add_company.py --review` (the
+  workflow's first pass; the `--write` pass does not repeat it) runs
+  `scripts/sled_review.py` after the duplicate check: the home page and at
+  most two of the company's own pages about who it sells to, read through
+  `fetch_profiles.grab` (robots.txt at every hop, the crawler's own name, the
+  host gate), then ONE model call asking THIS BOARD'S question: whether a US
+  state or local government, or a school, buys (`sled_task()` under
+  `SLED_RULES`, which is agents.BUYER_RULES with only the question and the
+  meaning of "yes" replaced: a federal agency, the military or a government
+  outside the US is not a yes, because federal is out of scope here), the
+  answer checked by `agents.check_buyer` against the text read. Every hop of
+  every page is held to the company's own site (`fetch_profiles.same_site`,
+  through grab's `may`): a page that redirects to a parent company did not
+  read, and that host is never asked. Exit codes: 0 belongs (a checked quote
+  that NAMES a state or local government or school buyer itself,
+  `sled_buyer_problem`: 'marketing agencies', 'Kansas City', bare
+  'governments', 'public sector' and 'government agencies' do not; police,
+  law enforcement, public safety and the courts count only beside nothing
+  federal; a place outside the US counts only beside the US; the pull
+  request as before, the quote in its body, which says the site names such
+  a buyer and no more); 3 already on file (as before, no read, no call); 4
+  not SLED (a checked quote naming private buyers, every page picked as
+  saying who it sells to read, IN FULL - a page longer than
+  `fetch_profiles.MAX_TEXT` is a partial read - and no page read so much as
+  mentioning a public market, by `names_public`: the broad `PUBLIC_WORDS`
+  OR the strict lists OR `FEDERAL`, so the brake never knows fewer buyers
+  than the "yes" check; closed "not planned", the quote in the comment); 5
+  unclear (everything else, an error inside the review included: labelled
+  `needs-a-person`, left open, no pull request). Every list reads
+  `agents._pf_norm`-folded text, so K–12 with any dash is k-12. Never close
+  on missing evidence. Never print the model's own words: only fixed
+  sentences and the checked quote (`sled_review.shown` defuses @mentions
+  and backticks).
+- **What it costs.** `sled_review.MODEL` is claude-sonnet-5, the model every
+  judging script here asks (llm.DEFAULT_MODEL), at $2 in / $10 out a million
+  tokens, thinking off, max_tokens 1000. One call is at most three pages of
+  7,000 characters plus the rules: about 7,500 tokens in and 300 out, so
+  about 2 cents, and under $1 on a full day of 40 (`MAX_PER_DAY`). The day is
+  counted from GitHub's own list of the day's add-company issues, because an
+  issue opened on GitHub directly skips the form's caps; a count that cannot
+  be read is 9999 and asks nothing. The key is the existing ANTHROPIC_API_KEY
+  repository secret; without it every new company waits for a person. Its spend-log row
+  (`kind: sled-review`) stays on the runner: the pull request commits
+  companies.json only.
+- **Held by** check_the_add_company_review_decides_on_the_sites_own_words
+  (which also runs the workflow's count and extraction steps in bash) and
+  check_what_people_type_stays_out_of_the_public_repo. The dialog's and the
+  claim page's sentences are pinned in the second: change the code and the
+  words together. Blind review of 2026-11-24 (privacy lens): 10 findings,
+  all fixed, each with a case that fails without its fix. Second blind
+  review the same day: federal-only and UK-only vendors read as belongs, the
+  close brake missed 14 of the strict list's own phrases, and a page cut at
+  MAX_TEXT counted as read in full; all three fixed, each held there. A new
+  strict buyer term needs a sample in that check's `strict_samples`, or it
+  fails by name.
+
 ## Conventions
 
 - Company `id` = kebab-case name (parenthetical suffixes dropped).

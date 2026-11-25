@@ -117,6 +117,19 @@
 <div id="portal" hidden>
   <h1 id="ptitle">Your page</h1>
   <p class="who" id="pwho"></p>
+  <!-- WHAT GOES PUBLIC, SAID BEFORE IT IS SENT (legal check, privacy 7;
+       blind review, 2026-11-24). Every sentence is what the code does:
+       sync_claims.PUBLIC_EDIT and PRIVATE_TEXT, the nightly refresh's
+       commit, claim.js's 90-day claimprop records. Held by
+       check_what_people_type_stays_out_of_the_public_repo. -->
+  <p class="note" id="public-note">What you send for your page (a
+    description, a longer description, a logo link or a role) is copied into
+    this site's public GitHub repository at the next nightly update, whether
+    or not a person has reviewed it yet, and it stays in the repository's
+    history. Your email address is never copied there; your company's domain
+    and the date are. What you write under “Where you are filed” and
+    “Something else” is kept private: only the person who runs SLED JOBS
+    reads it, and it is deleted after 90 days.</p>
 
   <div class="tabs" id="tabs"></div>
 
@@ -403,7 +416,10 @@ function portal(r) {
       $("#portal").hidden = true; $("#dead").hidden = false;
       $("#dead").querySelector("h1").textContent = "Claim handed back";
       $("#dead").querySelector(".sub").textContent =
-        "The page is unclaimed again. Nothing you sent us is deleted.";
+        "The page is unclaimed again. Changes already on it stay, and "
+        + "anything still waiting goes to a person. What you sent for the page "
+        + "stays in our public repository's history; your private notes are "
+        + "deleted 90 days after you sent them.";
     } else { say("#m-release", r2.message || r2.error || "That did not work.", true); }
   };
 }
