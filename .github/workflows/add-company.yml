@@ -7,8 +7,13 @@ name: add-company
 # action. The review (scripts/sled_review.py) has three answers: belongs (the
 # pull request, its quote in the body), not SLED (the issue is closed, the
 # quote in the reason) and unclear (labelled needs-a-person, left open, no
-# pull request). Nothing the visitor typed into the form is here: the issue
-# carries the website only (functions/api/submit.js).
+# pull request). Three unclear answers say why in a sentence of their own:
+# the review is switched off (6: no ANTHROPIC_API_KEY repository secret, the
+# owner's ruling of 2026-11-25 - CLAUDE.md says how to turn it on and off),
+# and the site reads as federal-only (7) or as selling only outside the US
+# (8), which are held for a person and never closed on that alone. Nothing
+# the visitor typed into the form is here: the issue carries the website only
+# (functions/api/submit.js).
 on:
   issues:
     # OPENED ONLY. functions/api/submit.js creates the issue with the
@@ -76,13 +81,18 @@ jobs:
         env:
           SUBMITTED_URL: ${{ steps.url.outputs.url }}
           REVIEWS_TODAY: ${{ steps.budget.outputs.today }}
-          # The same repository secret write-profiles.yml reads. Without it
-          # nothing is asked and every new company waits for a person.
+          # THE SWITCH. The same repository secret write-profiles.yml reads
+          # (that workflow runs only by hand). Not set, this is empty: the
+          # review is off, nothing is read or asked, and every suggestion is
+          # labelled for a person with a sentence saying so (status 6). Set,
+          # the review runs from the next suggestion on, with no code change.
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
           set +e
           # --review first: 4 = its own site names only private buyers,
-          # 5 = the review could not tell. Only 0 goes on to a pull request.
+          # 5 = the review could not tell, 6 = the review is off, 7 = it
+          # reads as federal-only, 8 = as selling only outside the US. Only 0
+          # goes on to a pull request.
           python scripts/add_company.py "$SUBMITTED_URL" --review \
             --reviews-today "$REVIEWS_TODAY" > proposal.txt 2>&1
           echo "status=$?" >> "$GITHUB_OUTPUT"
@@ -90,8 +100,9 @@ jobs:
 
       - name: Write it in, if nothing is blocking
         id: write
-        # ONLY A REVIEW THAT SAID "BELONGS" GETS HERE: status 0. Not SLED (4)
-        # and unclear (5) never write, so they never open a pull request.
+        # ONLY A REVIEW THAT SAID "BELONGS" GETS HERE: status 0. Not SLED (4),
+        # unclear (5), review off (6), federal-only (7) and outside the US
+        # only (8) never write, so they never open a pull request.
         # No --review on this pass: one model call a submission.
         if: steps.propose.outputs.status == '0'
         env:
@@ -132,8 +143,8 @@ jobs:
 
       # THE LAST STEP MUST NOT BE THE ONE THAT FAILS. Reporting back is how a
       # submitter learns what happened; a red X here tells them nothing and
-      # hides the finding. It runs whatever came before it, says which of the
-      # three outcomes this was, and never exits nonzero.
+      # hides the finding. It runs whatever came before it, says which
+      # outcome this was, and never exits nonzero.
       - name: Report back on the issue
         if: always()
         env:
@@ -152,6 +163,15 @@ jobs:
           elif [ "$PROPOSE_STATUS" = "5" ]; then
             MSG="The bot could not tell from the company's own site whether it sells to state or local government or schools, so a person will look. Nothing has been added."
             PERSON=1
+          elif [ "$PROPOSE_STATUS" = "6" ]; then
+            MSG="The automatic review is switched off for now, so a person will look at this suggestion. Nothing has been added."
+            PERSON=1
+          elif [ "$PROPOSE_STATUS" = "7" ]; then
+            MSG="Held for a person: the company's own site reads as federal-only, and this board lists companies that sell to US state and local government or schools. Nothing has been added, and the issue stays open."
+            PERSON=1
+          elif [ "$PROPOSE_STATUS" = "8" ]; then
+            MSG="Held for a person: the company's own site reads as selling only to governments outside the US, and this board lists companies that sell to US state and local government or schools. Nothing has been added, and the issue stays open."
+            PERSON=1
           else
             MSG="The bot could not add this automatically. Its findings are below; a person needs to fill the gaps."
             PERSON=1
@@ -162,13 +182,15 @@ jobs:
           # ALREADY TRACKED AND NOT SLED CLOSE THE ISSUE. Each is answered, not
           # abandoned, and "not SLED" rests on the site's own words, quoted and
           # checked against the page (never on a page that said nothing).
+          # Federal-only and outside-the-US-only (7, 8) are readings, not
+          # rulings, so they never close: a person does.
           if [ "$PROPOSE_STATUS" = "3" ] || [ "$PROPOSE_STATUS" = "4" ]; then
             gh issue close ${{ github.event.issue.number }} --reason "not planned" || true
           fi
           # A PERSON DECIDES: labelled for them, left open, no pull request.
           if [ "$PERSON" = "1" ]; then
             gh label create needs-a-person --color D93F0B \
-              --description "The add-company bot could not decide; a person looks" 2>/dev/null || true
+              --description "A person looks at this add-company suggestion" 2>/dev/null || true
             gh issue edit ${{ github.event.issue.number }} --add-label needs-a-person || true
           fi
           exit 0

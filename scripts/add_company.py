@@ -30,7 +30,9 @@ its own site says it sells to US state and local government or to schools
 (scripts/sled_review.py, one model call, a verdict only on a quote checked
 against the page). A submission is a suggestion, not a claim to own the
 company, so what it is and whether it belongs are read off the company's own
-words, never off the submitter's (owner, 2026-11-24).
+words, never off the submitter's (owner, 2026-11-24). With no model key the
+review is switched off and every suggestion waits for a person (owner,
+2026-11-25); the ANTHROPIC_API_KEY repository secret turns it on.
 """
 from __future__ import annotations
 
@@ -48,10 +50,17 @@ import ats            # noqa: E402
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # The public form's workflow reads this: 0 proposed, 1 could not, 3 we have it,
 # and with --review: 4 its own site names only private buyers (the issue is
-# closed), 5 the review could not tell (a person decides, no pull request).
+# closed), 5 the review could not tell (a person decides, no pull request),
+# and three answers that hold the issue for a person in a sentence of their
+# own: 6 the review is switched off (no model key; owner, 2026-11-25), 7 the
+# site reads as federal-only and 8 as selling only outside the US (owner,
+# 2026-11-25, "No, SLED only": held, never closed on that alone).
 ALREADY_TRACKED = 3
 NOT_SLED = 4
 NEEDS_PERSON = 5
+REVIEW_OFF = 6
+FEDERAL_ONLY = 7
+ABROAD_ONLY = 8
 
 DATA = ROOT / "data"
 
@@ -476,7 +485,10 @@ def main() -> int:
         if got["verdict"] == sled_review.NOT_SLED:
             return NOT_SLED
         if got["verdict"] != sled_review.BELONGS:
-            return NEEDS_PERSON
+            return {sled_review.OFF: REVIEW_OFF,
+                    sled_review.FEDERAL_ONLY: FEDERAL_ONLY,
+                    sled_review.ABROAD_ONLY: ABROAD_ONLY}.get(got.get("held"),
+                                                              NEEDS_PERSON)
 
     home, fetch_note = fetch(url)
     if not home:

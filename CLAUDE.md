@@ -3886,11 +3886,12 @@ Setup the owner does once, in this order: create the KV namespace and bind it
 as `ALERTS`; add `RESEND_KEY` to the Pages project; add `CF_ACCOUNT_ID`,
 `CF_KV_NAMESPACE_ID`, `CF_API_TOKEN` and `RESEND_KEY` as repository secrets.
 A fifth repository secret, `ANTHROPIC_API_KEY`, is read by `write-profiles.yml`
-only; that workflow is `workflow_dispatch` and its cron line is a comment
-until the owner decides the nightly spend. (The four alerts secrets are
-confirmed present by the 2026-09-17 refresh log; whether `ANTHROPIC_API_KEY`
-is a repository secret cannot be established from this repo - it is OWNER-TODO
-T1 in job-hunter, unticked.)
+(`workflow_dispatch`; its cron line is a comment until the owner decides the
+nightly spend) and by `add-company.yml`, where it is the switch for the
+Add a company review (see "Add a company", below: off until it is set).
+It was NOT set on 2026-11-25 (`gh secret list` showed ALERT_TO, CF_ACCOUNT_ID,
+CF_API_TOKEN, CF_KV_NAMESPACE_ID and RESEND_KEY). (The four alerts secrets
+are confirmed present by the 2026-09-17 refresh log.)
 Every one is optional — with none set, the endpoint reports "not configured"
 and the CI step prints that and exits 0. A refresh must never fail because
 nobody set up email.
@@ -8060,7 +8061,8 @@ takes the claim and the confirm and writes only to KV.
 re-checks the domain against the website on file, sends the one welcome mail
 and appends `claim_verified` (or `claim_refused`, which needs a `why`) to
 `data/employer_events.jsonl`. `scripts/sync_claims.py --write` pulls KV,
-ingests corrections and then lands the ones a verified claimant sent, through
+ingests corrections (as stubs: what they typed stays in KV until a person
+accepts it, 2026-11-25) and then lands the ones a verified claimant sent, through
 `proposal_rulings.rule()` — the same door the owner clicks.
 `scripts/logos.py` is the only writer of `assets/logos/`.
 
@@ -8807,7 +8809,13 @@ an icon the site declares.
 
 The legal check of 2026-11-22 (fix-now 1) and the owner's answer of
 2026-11-24: "add a company doesnt claim ownership, the system should review
-what the company is and whether it actually belongs on sledjobs".
+what the company is and whether it actually belongs on sledjobs". Then his
+three rulings of 2026-11-25, on a question card: "No, SLED only" (a
+federal-only or foreign-only vendor does not belong, and is held for a
+person), "Private until reviewed" (nothing a claimant types reaches the
+public repo before a person accepts it) and "Hold this step for later but
+build the infrastructure now" (the model review is built and off until the
+key is added).
 
 - **Only the website goes public.** `/api/submit` opens the issue with the
   website and fixed lines, nothing else: `publicSite` keeps the scheme, the
@@ -8823,20 +8831,35 @@ what the company is and whether it actually belongs on sledjobs".
   endpoint lists that prefix, and the workflow holds no Cloudflare secret.
   Issue #18 predates this and still carries one visitor's words (the owner
   was asked and left it).
-- **A claimant's words to a person stay in KV too.** `sync_claims.public_edit`
-  is an ALLOWLIST: what is written FOR THE PAGE crosses (description,
-  paragraphs, the logo url, a job's title, location and url) and claim.html
-  says so above the forms, before anything is sent: it is in the public repo
-  at the next nightly refresh, reviewed or not, and stays in its history.
-  What is written TO A PERSON does not cross: the "Something else" `note`
-  and the whole of a category request (`wants` and `why`; no code lands
-  either), and the row names them in `edit.private`. The desk's claim row
-  and `_accept_claim` say where they are. Never add to `PUBLIC_EDIT` a field
-  a claimant writes to a person; a new field for the page crosses only with
-  claim.html's sentence changed to name it.
-- **The owner reads both** with `python3 scripts/private_notes.py` (or
-  `--issue N`). It needs CF_ACCOUNT_ID, CF_KV_NAMESPACE_ID and CF_API_TOKEN in
-  the environment, as verify_claims does, and it writes nothing.
+- **Everything a claimant types stays in KV until a person accepts it**
+  (owner, 2026-11-25, on a question card: "Private until reviewed"; it had
+  crossed at the next nightly refresh, reviewed or not, and claim.html said
+  so). `sync_claims.public_edit` writes a STUB into data/agent_proposals.json:
+  `EDIT_ALWAYS` (kind, date, domain, company id, the six-character tail,
+  `self_serve_expected`), `private` (which of `PRIVATE_TEXT`'s fields - every
+  field claim.js stores for that kind - were typed) and `held` (the
+  claimprop: KV key, which employer_log's `proposal_sent` already names). The
+  words are read back from KV by `sync_claims.held_edit`, into a copy, never
+  the row (a ruling that failed would otherwise leave them for the next
+  save), and only for the record of that same claim (company, kind and tail
+  must match): by the desk's proposals tab (`admin._claim_words`, for that
+  response only; `q_proposals` itself stays a reader of files), by a person's
+  Accept (`proposal_rulings._accept_claim`) and by the self-serve lander
+  (`land_self_serve`, whose report prints no word they sent, because the
+  nightly's log is public). What lands on the page is public from then on;
+  what is not accepted never reaches the repo and KV deletes it at its 90
+  days. A category request and a "Something else" note are never landed by
+  a click: both are read on the row, acted on by hand (a category on the
+  wrong-bucket queue), then closed with Reject. The desk needs
+  CF_ACCOUNT_ID, CF_KV_NAMESPACE_ID and CF_API_TOKEN in its environment to
+  show and land a claim (start `scripts/admin.py` with them, as
+  verify_claims needs them); without them the row says where the words are
+  and Accept refuses. Never add a typed
+  field to `EDIT_ALWAYS`, and claim.html's notice changes with the code.
+- **The owner reads everything kept** with `python3 scripts/private_notes.py`
+  (or `--issue N`): the suggestion notes and every claimprop word, page words
+  included. It needs CF_ACCOUNT_ID, CF_KV_NAMESPACE_ID and CF_API_TOKEN in the
+  environment, as verify_claims does, and it writes nothing.
 - **The review comes before any proposal.** `add_company.py --review` (the
   workflow's first pass; the `--write` pass does not repeat it) runs
   `scripts/sled_review.py` after the duplicate check: the home page and at
@@ -8847,7 +8870,9 @@ what the company is and whether it actually belongs on sledjobs".
   `SLED_RULES`, which is agents.BUYER_RULES with only the question and the
   meaning of "yes" replaced: a federal agency, the military or a government
   outside the US is not a yes, because federal is out of scope here), the
-  answer checked by `agents.check_buyer` against the text read. Every hop of
+  answer checked by `agents.check_buyer` against the text read (owner,
+  2026-11-25, "No, SLED only": a vendor that sells only to the federal
+  government, or only outside the US, does not belong). Every hop of
   every page is held to the company's own site (`fetch_profiles.same_site`,
   through grab's `may`): a page that redirects to a parent company did not
   read, and that host is never asked. Exit codes: 0 belongs (a checked quote
@@ -8855,7 +8880,12 @@ what the company is and whether it actually belongs on sledjobs".
   `sled_buyer_problem`: 'marketing agencies', 'Kansas City', bare
   'governments', 'public sector' and 'government agencies' do not; police,
   law enforcement, public safety and the courts count only beside nothing
-  federal; a place outside the US counts only beside the US; the pull
+  federal; a place outside the US counts only beside the US; and a word of
+  either strict list counts only as a buyer, never in a place's frame ('in
+  12 counties', 'near top-rated schools', unless a use word comes first:
+  'used in 5,000 schools'), a consumer's ('K-12 students', 'residents of'),
+  a past job's ('former police officers') or under a negation in its
+  sentence ('we do not sell to ... schools'), `_framed`; the pull
   request as before, the quote in its body, which says the site names such
   a buyer and no more); 3 already on file (as before, no read, no call); 4
   not SLED (a checked quote naming private buyers, every page picked as
@@ -8865,7 +8895,14 @@ what the company is and whether it actually belongs on sledjobs".
   OR the strict lists OR `FEDERAL`, so the brake never knows fewer buyers
   than the "yes" check; closed "not planned", the quote in the comment); 5
   unclear (everything else, an error inside the review included: labelled
-  `needs-a-person`, left open, no pull request). Every list reads
+  `needs-a-person`, left open, no pull request); and three unclear answers
+  that say why in a sentence of their own, each labelled `needs-a-person`,
+  left open, never closed and never a pull request: 6 the review is
+  switched off (no key: nothing read, nothing asked), 7 the pages read as
+  federal-only and 8 as selling only outside the US (`reach`: no sentence
+  names a US state or local government or school buyer by the "yes"
+  check's own test, and one names a federal buyer, or a public one outside
+  the US; a reading, not a ruling, so a person decides). Every list reads
   `agents._pf_norm`-folded text, so K–12 with any dash is k-12. Never close
   on missing evidence. Never print the model's own words: only fixed
   sentences and the checked quote (`sled_review.shown` defuses @mentions
@@ -8874,13 +8911,30 @@ what the company is and whether it actually belongs on sledjobs".
   judging script here asks (llm.DEFAULT_MODEL), at $2 in / $10 out a million
   tokens, thinking off, max_tokens 1000. One call is at most three pages of
   7,000 characters plus the rules: about 7,500 tokens in and 300 out, so
-  about 2 cents, and under $1 on a full day of 40 (`MAX_PER_DAY`). The day is
-  counted from GitHub's own list of the day's add-company issues, because an
-  issue opened on GitHub directly skips the form's caps; a count that cannot
-  be read is 9999 and asks nothing. The key is the existing ANTHROPIC_API_KEY
-  repository secret; without it every new company waits for a person. Its spend-log row
-  (`kind: sled-review`) stays on the runner: the pull request commits
-  companies.json only.
+  about 2 cents a suggestion, and under $1 a day at the form's 40-a-day cap
+  (`MAX_PER_DAY`). The day is counted from GitHub's own list of the day's
+  add-company issues, because an issue opened on GitHub directly skips the
+  form's caps; a count that cannot be read is 9999 and asks nothing. Its
+  spend-log row (`kind: sled-review`) stays on the runner: the pull request
+  commits companies.json only.
+- **The review is OFF until the owner adds the key** (owner, 2026-11-25, on a
+  question card: "Hold this step for later but build the infrastructure
+  now"). The ANTHROPIC_API_KEY repository secret was not set that day (`gh
+  secret list`: ALERT_TO, CF_ACCOUNT_ID, CF_API_TOKEN, CF_KV_NAMESPACE_ID,
+  RESEND_KEY). Without it every suggestion is labelled `needs-a-person` with
+  "The automatic review is switched off for now, so a person will look at
+  this suggestion." - not an error, and nothing is read or asked. The
+  workflow already hands `secrets.ANTHROPIC_API_KEY` to the review step, so:
+  - **To turn it on**, add that one secret: `gh secret set ANTHROPIC_API_KEY`
+    (paste an Anthropic API key, `sk-ant-api...`, at the prompt), or
+    Settings > Secrets and variables > Actions > New repository secret. The
+    next suggestion is reviewed, with no code change. It costs about 2 cents
+    a suggestion, under $1 a day at the form's 40-a-day cap. The same secret
+    is read by write-profiles.yml, which runs only by hand, so adding it
+    starts no other spending.
+  - **To turn it off again**, delete it: `gh secret delete ANTHROPIC_API_KEY`
+    (or Remove on that settings page). Suggestions go back to waiting for a
+    person at once; write-profiles.yml then has no key either.
 - **Held by** check_the_add_company_review_decides_on_the_sites_own_words
   (which also runs the workflow's count and extraction steps in bash) and
   check_what_people_type_stays_out_of_the_public_repo. The dialog's and the
@@ -8891,7 +8945,10 @@ what the company is and whether it actually belongs on sledjobs".
   close brake missed 14 of the strict list's own phrases, and a page cut at
   MAX_TEXT counted as read in full; all three fixed, each held there. A new
   strict buyer term needs a sample in that check's `strict_samples`, or it
-  fails by name.
+  fails by name. The owner's rulings of 2026-11-25 (SLED only, private until
+  reviewed, the review off until the key) and that review's open edges
+  (place and consumer words, one picked page of two unread, the report step
+  run for every status with a stub `gh`) are held in the same two checks.
 
 ## Conventions
 
