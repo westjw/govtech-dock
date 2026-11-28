@@ -4037,10 +4037,11 @@ round.
   asked FIRST, in one request (`ats.workday_total`: `total` on the first reply
   to an empty search), a giant is never read at all, and a board whose total
   cannot be had is skipped with the giants. Oracle has no way to ask, so every
-  Oracle find is skipped. The Phenom reader walks the same two searches, and
-  its board's total is the unfiltered search page's totalHits
-  (`ats.phenom_total`, one request, which the identity probe then takes
-  without asking again: `ats.phenom_kept`). A count from the identity probe
+  Oracle find is skipped. The Phenom reader reads the same two searches (each
+  whole, in one answer of the site's own API), and its board's total is the
+  unfiltered search page's totalHits, a count of postings (`ats.phenom_total`,
+  one request, which the read and the identity probe then take without asking
+  again: `ats.phenom_kept`). A count from the identity probe
   skips a board when it is 500 or more and is never read as "small".
   A reader that reads the
   whole board but is told its size first is asked that total before the read
@@ -5592,87 +5593,141 @@ type `clearcompany`. No record is rewired by this; the session runs the door.
   door's words and skips, the home link's forms, the count's words, the
   posting id), each caught; tenant and brand rows also in SITE_BOARD_NOT_ONE.
 
-## Phenom: the reader (2026-11-27)
+## Phenom: the reader (2026-11-27; through the site's own API since 2026-11-28)
 
 Six companies on file have a Phenom career site on their own domain
 (research of 2026-11-23): Conduent (430 open by its own count), Fiserv
 (411), Snowflake (381), Adobe (256), Qualtrics (177) and WEX (86). All six
 were type html and read 0 to 10 rows: a Phenom page draws its rows from JSON
 it carries, and none of a page's ten titles is in its markup.
-`ats.fetch_phenom` reads the type `phenom`. No record is rewired by this; the
-session runs the door.
+`ats.fetch_phenom` reads the type `phenom`. Conduent was wired to it on
+2026-11-27; no record is rewired by the API read; the session runs the door.
 
 - **The ref is the site's own baseUrl**, `https://<host>[/<prefix>]/<cc>/<lang>/`
   (`https://careers.conduent.com/us/en/`, `https://www.qualtrics.com/careers/us/en/`),
   as the page's inline `var phApp = phApp || {...}` states it (`ats.phenom_app`,
   raw_decode; `ats.phenom_base`: a lower-case host, a two-letter country and
   language, the last slash). One locale is one board, its count that locale's.
-- **Rows are keyword walks only**: fetch_workday's two searches,
-  `<baseUrl>search-results?keywords=<term>` then `&from=10, 20, ...`
-  (`ats.phenom_walk`, through `ats._paged`; every page read by `ats._ph_read`:
-  robots.txt at every hop through `ats.follow`, one request a hop by `ats._one`,
-  as a stream refused past `PHENOM_PAGE_MAX` bytes as it arrives, answered in
-  place, no redirect followed, a hop to itself included). NEVER `s=1` (it
-  silently drops the keyword: Qualtrics answered its whole board) and NEVER the
-  unfiltered list for rows (its offset paging reorders between requests). Each
-  page must echo the keyword asked, state the walk's one totalHits, carry `hits`
-  rows and name this baseUrl in its one phApp, in its one ddo; nothing is asked
-  past the total; a search whose distinct rows (by jobId) are not its own
-  totalHits raises - a walk that comes up short is never published as read. The
-  two searches are deduplicated by jobId. **What the count cannot see** (blind
-  review of 2026-11-27): a posting that closes while another opens in the
-  seconds a search is walked leaves totalHits the same on every page while the
-  offsets shift, so one open posting can be missed and the closed one kept for
-  that night, and the walk still counts whole; the next night reads them right.
-  It is the residual risk of every offset walk, the Workday reader's included -
-  a matched count is not proof of a whole walk, and nothing here claims more.
-  A search of 591 to 600 reads whole without the paginator's 'TRUNCATED' line
-  (one page past the ceiling, never asked).
+- **Each search is read whole, in one answer of the site's own API**
+  (2026-11-28): the unfiltered page `<baseUrl>search-results` once
+  (`ats.phenom_site`: its count, its names, which place its cards show, and
+  what the API is asked with), then fetch_workday's two searches, ONE POST
+  each to the page's own `phApp.widgetApiEndpoint` with Phenom's refineSearch
+  body (`ats.phenom_body`: ddoKey 'refineSearch', the term, from 0, size
+  `PHENOM_SEARCH_MAX` (600), sortBy '' - the site's own ranking - and the
+  site's refNum, pageId, facets, locale, country, deviceType and siteType).
+  **Why not pages**: the reader first walked keyword pages ten rows at a time
+  (`?keywords=<term>&from=0, 10, ...`) and refused every night on Snowflake,
+  Qualtrics and Fiserv (Qualtrics' 'account executive' counted 148 and its
+  pages gave 140; Snowflake 338 and 318; Fiserv 196 and 192): a ten-row page
+  is ranked otherwise than the whole result (Snowflake's page 1 held the whole
+  read's first ten in another order, Qualtrics' not even the same ten), so
+  offset pages cut through rows of tied score, and a sort is no cure (sortBy
+  sorts on a date cut to the day: 23 of Snowflake's 33 page boundaries fell
+  inside a tie). The API answered every search whole in one request on all
+  three (hits = totalHits = rows = distinct jobSeqNo on nine answers; a repeat
+  gave the same 338 in the same order) and on Conduent (2026-11-28, read by
+  this reader: 43 and 33), with no cookie or CSRF token. NEVER `s=1` on a
+  search page (it silently drops the keyword), which the reader no longer
+  walks.
+- **Every value the API is asked with is the page's own, never guessed and
+  never another site's** (`ats.phenom_api`): the endpoint held to the site's
+  own host and prefix, `https://<host>[/<prefix>]/widgets`
+  (www.qualtrics.com/careers/widgets, under /careers/, never the host root);
+  refNum in its own form; the locale and country the baseUrl's; pageName
+  'search-results'; deviceType and siteType as words; pageId as last given
+  inline (`phApp.pageId = "page11-ds"`, else phApp's own: Fiserv's 'page23');
+  the facets its siteConfig's enabledFacets, or its search's aggregations'
+  fields where siteConfig answered an error object (Fiserv's search page). A
+  page stating one of them in no measured shape fails the read before
+  anything is POSTed - never its size or its name, which the gate and the
+  probe still take (`api_error`).
+- **The POST is asked as a page is** (`ats._ph_post`, through `ats._ph_take`,
+  one request a hop by `ats._ph_send`): robots.txt first at every hop
+  (`ats.follow`; the stock file closes */px-widgets, never /widgets), the
+  crawler's own name at the host gate, no redirect followed (a hop to itself
+  included), the answer read as a stream refused past `PHENOM_PAGE_MAX` bytes
+  as it arrives (the largest measured, 435 rows, 1.36 MB). NEVER
+  `ats._post_json`, which asks robots.txt nothing, lets the library follow
+  redirects and takes a body whole. A page is read the same way
+  (`ats._ph_read`).
+- **An answer is read only whole** (`ats.phenom_answer`): status 200 (an
+  integer), hits its rows, totalHits its rows and its distinct postings by
+  jobSeqNo, eid.query the term sent (the API echoes no data.keywords;
+  eid.query stated the term on every answer measured), and totalHits within
+  `PHENOM_SEARCH_MAX` - a search counting more raises, never read in part, and
+  the next search is not asked. Another status, a short answer, another
+  search's answer, no eid, a row with no jobSeqNo, jobId or title, non-JSON,
+  a redirect, robots.txt refusing, a 429 (honoured at the gate) or a 5xx
+  raises, kept Unknown. One answer is one snapshot, so the offset drift a
+  walk could not see (a posting closing mid-walk shifting the offsets) is
+  gone with the walk.
+- **A posting is its jobSeqNo, not its jobId** (2026-11-28): Snowflake counts
+  postings, and 8 of its jobIds in 'account executive' carried two postings
+  each (one in Madrid and one in Milano; 'Senior Solution Engineer -
+  Acquisition' and '- Expansion'), so the walk's distinct-jobId check could
+  never pass there and keying on jobId dropped real postings. Rows are keyed,
+  and the two searches deduplicated, by jobSeqNo. **The address names that one
+  posting** (`ats.phenom_address_id`): where a jobSeqNo is its jobId's own and
+  nothing more - the site's refNum, the jobId's letters and digits, its
+  siteType and its locale, as every row in the saved answers of Conduent,
+  Qualtrics, Fiserv and WEX is - the jobId names one posting, and the address
+  is `baseUrl + 'job/' + jobId + '/' + the slug`: the form the board already
+  holds (Conduent's and Adobe's rows), the canonical and og:url of Conduent's
+  and Qualtrics' postings and what Conduent's sitemap lists; on Fiserv the
+  form its own siteConfig urlMap names, and its page answered as that very
+  posting (2026-11-28), though Fiserv's canonical writes the jobSeqNo. Where
+  the jobSeqNo carries more (Snowflake's every row: a posting's own suffix),
+  a jobId can be two postings, and the address is `baseUrl + 'job/' +
+  jobSeqNo + '/' + the slug`: Snowflake's canonical and og:url (2026-11-28),
+  and the only address naming the posting. The slug is the title with every
+  run of non-alphanumerics a '-' (`ats.phenom_posting_url`). The page's own
+  `phApp.urlMap` says job/:jobSeqNo/:title on every site and is no guide;
+  never the row's applyUrl (a myworkdayjobs.com address, Ashby's,
+  ?gh_jid=), which is never read or followed.
 - **Part of the board by design**, as the Workday reader: its rows say nothing
-  of the board's size. `ats.phenom_total` is the unfiltered page's totalHits
-  (the whole locale board), and the door asks it first
-  (`wire_found.PARTIAL`; `add_company.board_total`).
-- **The one zero** is the measured shape of a search with nothing in it
-  (WEX, 2026-11-27): status 200, hits 0, totalHits 0, jobs [], the keyword
-  echoed. Anything else - no phApp, a phApp naming another site, no
-  eagerLoadRefineSearch, another status, rows that do not make up hits, a
-  challenge page, a redirect, a 404 - raises, kept Unknown.
-- **A row**: the title; url `baseUrl + 'job/' + jobId + '/' + the title with
-  every run of non-alphanumerics a '-'` (`ats.phenom_posting_url`: each of 60
-  Conduent rows read is an address its sitemap lists, and it is the canonical
-  and og:url on Conduent's and Qualtrics' postings; Snowflake's canonical
-  writes its jobSeqNo where this writes the jobId, and the jobId address
-  answers the same posting) - never the row's applyUrl (a myworkdayjobs.com
-  address, Ashby's, ?gh_jid=), which is never read or followed; posted =
-  dateCreated, or the earlier of it and postedDate - never postedDate alone (a
-  mass refresh: every Qualtrics row read 2026-11-20T18:08:59) and never a
+  of the board's size. `ats.phenom_total` is the unfiltered page's totalHits,
+  the whole locale board's POSTINGS - the unit the rows are keyed on
+  (Snowflake's board: 385 postings under 376 jobIds) - the identity probe's n
+  is the same number from the same read, and the door asks it first
+  (`wire_found.PARTIAL`; `add_company.board_total`; 500 and over is a giant,
+  skipped unread, its API never asked).
+- **The one zero** is a search with nothing in it: status 200, hits 0,
+  totalHits 0, jobs [] and the term stated (WEX's page, 2026-11-27, and the
+  API's shape for every count). Anything else raises, kept Unknown.
+- **A row**: the title; the url above; posted = dateCreated, or the earlier of
+  it and postedDate - never postedDate alone (a mass refresh: every Qualtrics
+  row read 2026-11-20T18:08:59, 127 of 148 on 2026-11-28) and never a
   posting's JSON-LD datePosted (rewritten daily); the place the one the site's
   own card shows (`ats.phenom_place`, blind review of 2026-11-27): WEX's every
-  row reads location 'Remote, Maine, United States of America', city 'Remote',
-  state 'Maine', address 'Remote Address, Remote, ME 99999' - a placeholder
-  under roles it places in Portland, ME - and its own places are in
-  locationName ('US - Remote', 'Portland, ME | Boston, MA'), the field its
-  page's `jobwidgetsettings` names for its cards (`ats._ph_shows`). So where a
-  page's cards show locationName, or a page naming no card fields carries one
-  on the row, the place is locationName's ' | ' parts, each once, and nothing
-  else; otherwise the row's location (else cityStateCountry) and each of its
-  multi_location[] once (Fiserv's cards name location and multi_location; the
-  other four name none). The office hint is the row's city, state and country
-  with a part that names no place ('Not Applicable', 'Remote', 'United States
-  (Remote)') left out, a state beside a city naming no place or in a
-  placeholder address ('Remote Address', 99999) left out too, and never a
-  country it does not state.
+  row reads location 'Remote, Maine, United States of America', city
+  'Remote', state 'Maine', address 'Remote Address, Remote, ME 99999' - a
+  placeholder under roles it places in Portland, ME - and its own places are
+  in locationName ('US - Remote', 'Portland, ME | Boston, MA'), the field its
+  page's `jobwidgetsettings` names for its cards (`ats._ph_shows`, read off
+  the unfiltered page). So where a page's cards show locationName, or a page
+  naming no card fields carries one on the row, the place is locationName's
+  ' | ' parts, each once, and nothing else; otherwise the row's location
+  (else cityStateCountry) and each of its multi_location[] once (Fiserv's
+  cards name location and multi_location; the other four name none). The
+  office hint is the row's city, state and country with a part that names no
+  place ('Not Applicable', 'Remote', 'United States (Remote)') left out, a
+  state beside a city naming no place or in a placeholder address ('Remote
+  Address', 99999) left out too, and never a country it does not state.
 - **The teaser is never the ad.** descriptionTeaser is ML-written: a row's jd
   is "" (nothing for the pay parser or the classifier to take as the
   employer's words) until FETCH_DETAILS reads the posting's own
-  `ddo.jobDetail.data.job.description`, one request a posting
-  (`ats.phenom_ad`). The two ads measured state their pay as text, and
-  `salary.parse` read none from either (2026-11-27): the parser's to weigh.
+  `ddo.jobDetail.data.job.description` at the row's address, one request a
+  posting, only where that page answers as that very posting - its jobId, and
+  its jobSeqNo wherever it states one and always where the address carries it
+  (`ats.phenom_ad`; two Snowflake postings share one jobId). The two ads
+  measured state their pay as text, and `salary.parse` read none from either
+  (2026-11-27): the parser's to weigh.
 - **People**: Snowflake's rows carry hiringManagerName, Qualtrics' postings
   recruiterNames, coordinatorDetails and sourcerDetails. None is read, and
-  no Phenom page is written to the HTTP cache (`ats._ph_read` asks by
-  `ats._one`, which keeps nothing: the hosts are each employer's own, which
-  NEVER_CACHED cannot list).
+  no Phenom page or answer is written to the HTTP cache (`ats._ph_take` asks
+  by `ats._one` or `ats._ph_send`, which keep nothing: the hosts are each
+  employer's own, which NEVER_CACHED cannot list).
 - **The employer** (`verify_boards._phenom`): one read of the UNFILTERED search
   page - its og:site_name, agreeing with its <title> where that is in a shape
   measured (`_PHENOM_TITLES`: Phenom's 'Search results | Find available job
@@ -5687,8 +5742,9 @@ session runs the door.
   row's or posting's `client` (Conduent's name end clients), a posting's
   companyName (a subsidiary's legal name), refNum, the host or twitter:site
   (WEX's reads '@Lychee shadow'). `n` is the page's totalHits, the whole
-  board, never partial. Inside the door's plan the size gate's answer is the
-  probe's (`ats.phenom_kept`): one request a board for both.
+  board's postings, never partial. Inside the door's plan the size gate's
+  answer is the read's and the probe's (`ats.phenom_kept`): one request of
+  the page a board for all three.
 - **Check 1 is also the host** (`ats.phenom_on_site`, in the door's plan
   and again in its apply, `wire_found.wire_problem`, against the record as it
   reads then): the baseUrl's host is the company's website's domain or a host
@@ -5715,52 +5771,75 @@ session runs the door.
   `phenom-other` (its CareerConnectResources scripts), a form of a platform we
   read naming no board. discover_js and discover_ats name no Phenom board: its
   address names no vendor.
-- **A company moving from html keeps its postings' days and opening ids**:
-  the html rows on file are the site's own posting addresses, most with no
-  place and some with the tail of a title the html reader cut as their place
-  (Adobe's 'Sr. Full Stack Engineer' in '(Back-end), Agentic Governance', three
-  on the board of 2026-11-27; Conduent's 'Medical Services Specialist with
-  Czech and English Language (100%' in 'Remote)', in the snapshots since
+- **A posting the board holds keeps its address, its id, its day and its
+  opening id.** Conduent was wired 2026-11-27 under the walking reader, whose
+  rows are `baseUrl/job/<jobId>/<slug>` with the row's place; a Conduent
+  jobSeqNo is its jobId's own, so the API read writes the same address and
+  place - the same posting id - for every posting the walking reader wrote.
+  Of the 9 Conduent rows on the board of 2026-11-27 (the html reader's, no
+  place), the 4 its two searches hold were read live at exactly those
+  addresses (2026-11-28). **A
+  company moving from html keeps its postings' days and opening ids**: the
+  html rows on file are the site's own posting addresses, most with no place
+  and some with the tail of a title the html reader cut as their place
+  (Adobe's 'Sr. Full Stack Engineer' in '(Back-end), Agentic Governance',
+  three on the board of 2026-11-27; Conduent's 'Medical Services Specialist
+  with Czech and English Language (100%' in 'Remote)', in the snapshots since
   2026-08-26), the reader's the same addresses with the posting's own place.
   So `build_board.posting_key` matches a posting on `ats.phenom_posting_key`
-  (its baseUrl and jobId, the slug left out); an earlier night's snapshot is
-  looked up under the address with no place or the reader's own
-  (`ats.phenom_posting_forms`), and under each cut of the reader's own title at
-  a space as that night's exact id - the head as the title, the tail as the
-  place (`ats.phenom_title_cuts`; blind review of 2026-11-27: Conduent's 24898,
-  open still, would have been dated the night of the switch). The opening id
-  moves only where the html reader cut a title: the reader's title is the
-  posting's own.
-- **THE REQUESTS A NIGHT** are the pages of the two walks, ten rows a page, 95
-  to 240 KB each, no ETag: ceil(account-executive hits / 10) + ceil(sales hits
-  / 10), and one more a posting under FETCH_DETAILS. Measured 2026-11-27:
-  WEX 7 + 2 to 9 (65 'account executive' hits; 'sales' not measured, at most 9
-  pages of 86), Qualtrics 15 + 11 = 26 (149 and 102), Conduent ? + 4 (33
-  'sales'; 'account executive' not measured, at most 43 pages of 430). Fiserv,
-  Adobe and Snowflake not measured: at most 2 x ceil(board / 10) - 84, 52 and
-  78 pages. 'account executive' is no phrase search (WEX answered 65 of 86 to
-  it). Fiserv's robots.txt closes 22 named aggregator agents and leaves the *
-  group, which this crawler falls under; that it does not want aggregators is
-  the owner's call.
-- **Read**: the build read the research's saved pages and four more search
-  pages (seven requests in all, robots.txt included, through `ats._page`).
+  (its baseUrl and the id its address carries, the slug left out); an earlier
+  night's snapshot is looked up under the address with no place or the
+  reader's own (`ats.phenom_posting_forms`), and under each cut of the
+  reader's own title at a space as that night's exact id - the head as the
+  title, the tail as the place (`ats.phenom_title_cuts`; blind review of
+  2026-11-27: Conduent's 24898, open still, would have been dated the night
+  of the switch). The opening id moves only where the html reader cut a
+  title: the reader's title is the posting's own. No Snowflake, Qualtrics or
+  Fiserv posting is on the board or in any snapshot, so the jobSeqNo address
+  moves none.
+- **THE REQUESTS A NIGHT** are three a site: the unfiltered page (95 to 240
+  KB) and one POST a search (0.3 to 1.4 MB an answer), and one more a posting
+  under FETCH_DETAILS - where the walk took ceil(hits / 10) pages a search
+  (Snowflake 34 + 19, Qualtrics 15 + 11, Fiserv 20 + 18, Conduent 5 + 4).
+  'account executive' is no phrase search (WEX answered 65 of 86 to it;
+  Conduent's two searches came to 62 postings). Fiserv's robots.txt closes 22
+  named aggregator agents and leaves the * group, which this crawler falls
+  under; that it does not want aggregators is the owner's call.
+- **Read**: the walk's build read the research's saved pages and four more
+  search pages (seven requests, robots.txt included, through `ats._page`). The
+  API's build (2026-11-28) read the measurement's saved answers (sixteen
+  requests that night: three robots.txt, four search pages, nine POSTs) and eight requests
+  of its own through the repo's helpers: robots.txt and one posting page each
+  on careers.fiserv.com and careers.snowflake.com (each page's canonical and
+  og:url, its siteConfig urlMap, and its jobDetail's jobId and jobSeqNo), and
+  Conduent read whole by `ats.fetch_phenom` itself (robots.txt, its page, two
+  POSTs; 62 postings).
 - Ranks 'none' (`build_board.ats_tier`): Job Hunter's parsers do not list it.
 - Guard: `check_phenom_reads_two_searches_and_states_its_name_once` (the read
-  and its requests, the rows, the dates, the place each site's card shows and
-  the placeholder office, the teaser, the people, the cache, the stream and its
-  cap, every way a walk is not whole each in its own words, a 600-row search
-  read whole and not logged as cut, the zero, the ad behind FETCH_DETAILS and
-  only that posting's on this site, the probe and its shapes, its empty hosts
-  and judge()'s 'unknown' for a site naming nobody, the finder's forms in the
-  shapes measured and the row cut, the public link, the rank, the host rule
-  clause by clause and its words, the first-seen carry from the previous
-  board, an earlier night and a cut title's night, and the door: WIRE, HOLD on
-  another name or each host shape, SKIP a giant unread, and apply leaving a row
-  alone when the website moved since the plan), beside a row in
+  and its requests - the page once and one POST a search, robots.txt at each,
+  the gate, the crawler's name, no redirect, the stream - the body's every
+  site value the page's own and each way a page states one in no measured
+  shape, before anything is POSTed; the POST's redirect, hop to itself, 500,
+  429, non-JSON, non-object, cap and robots refusal; every way an answer is
+  not whole each in its own words; a search of 600 read whole, one past it
+  never read and the next not asked; the zero; the rows keyed by jobSeqNo and
+  each address naming its one posting; the dates, the place each site's card
+  shows and the placeholder office, the teaser, the people, the cache; the ad
+  behind FETCH_DETAILS and only that very posting's; the probe and its shapes,
+  its empty hosts, judge()'s 'unknown' for a site naming nobody, and the count
+  of postings for the probe and the gate alike; the finder's forms and the
+  row cut; the public link, the rank, the host rule clause by clause and its
+  words; a posting the board holds from the walking reader at the same
+  address, id, day and opening id; the first-seen carry from the previous
+  board, an earlier night and a cut title's night; and the door: WIRE, HOLD on
+  another name or each host shape, SKIP a giant unread with its API unasked,
+  the page asked once for the size, the read and the name, and apply leaving
+  a row alone when the website moved since the plan), beside a row in
   `check_a_board_is_proven_only_by_its_own_stated_name`'s BOARDS, the type in
-  `check_a_stated_name_does_not_loosen_the_older_doors`, `ats._ph_read` among
-  the streamed readers of `check_the_crawler_honours_robots_txt`, the public link
-  in `check_what_the_second_review_of_the_new_readers_found_stays_fixed`, and
+  `check_a_stated_name_does_not_loosen_the_older_doors`, `ats._ph_take`,
+  `ats._ph_read`, `ats._ph_post` and `ats._ph_send` among the streamed readers
+  of `check_the_crawler_honours_robots_txt`, the public link in
+  `check_what_the_second_review_of_the_new_readers_found_stays_fixed`, and
   the desk card's link in `check_the_boards_found_card_opens_what_it_names`.
 
 ## Eightfold: the reader (2026-11-27)

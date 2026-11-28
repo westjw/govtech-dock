@@ -6803,18 +6803,26 @@ _ID_EF_FIRST = _ef_search([_ef_pos(1, "Account Executive, State and Local")])
 # the shapes measured on Gainwell's board (2026-11-22): the row's title link is
 # written twice, once for a desk and once for a phone
 # A Phenom career site, in the shapes measured on six sites (2026-11-23,
-# 2026-11-27) and every company, host, id, title and place in it made up: the
-# page's inline phApp object (its baseUrl), and phApp.ddo's
-# eagerLoadRefineSearch {status, hits, totalHits, data: {jobs, keywords}}. A
-# row's applyUrl is the system behind the site, its client an end client, its
-# companyName a subsidiary's, its hiringManagerName a person's: none is read.
+# 2026-11-27, 2026-11-28) and every company, host, id, title and place in it
+# made up: the page's inline phApp object (its baseUrl, refNum, locale,
+# country, deviceType, siteType, pageName, pageId and widgetApiEndpoint, and
+# the pageId it is given again inline), phApp.ddo's eagerLoadRefineSearch
+# {status, hits, totalHits, data: {jobs, keywords, aggregations}} and its
+# siteConfig (enabledFacets, or the error Fiserv's answered); and the site's
+# own API's answer to one refineSearch POST, {refineSearch: {status, hits,
+# totalHits, data: {jobs}, eid: {query}}}. A row's jobSeqNo is its jobId's own
+# (refNum, jobId, siteType, locale) unless a test gives it more; its applyUrl
+# is the system behind the site, its client an end client, its companyName a
+# subsidiary's, its hiringManagerName a person's: none is read.
 _ID_PH = "https://careers.acmegov.example/us/en/"
 _ID_PH_SEARCH = _ID_PH + "search-results"
+_ID_PH_API = "https://careers.acmegov.example/widgets"
 _PH_PERSON = "PERSON-NAME-NEVER-READ"
 
 
 def _ph_job(n, title, **over):
-    j = {"jobId": f"AG{n:04d}", "title": title, "location": "Austin, Texas, United States",
+    j = {"jobId": f"AG{n:04d}", "jobSeqNo": f"ACMEUSAG{n:04d}EXTERNALENUS", "title": title,
+         "location": "Austin, Texas, United States",
          "cityStateCountry": "Austin, Texas, United States", "city": "Austin", "state": "Texas",
          "country": "United States", "multi_location": ["Austin, Texas, United States"],
          "dateCreated": "2026-10-01T12:00:00.000+0000", "postedDate": "2026-11-20T18:08:59.000+0000",
@@ -6829,21 +6837,45 @@ def _ph_job(n, title, **over):
 
 def _ph_page(jobs=(), total=None, keywords="", base=_ID_PH, site="Acme Gov Systems",
              title="Search results  | Find available job openings at Acme Gov Systems",
-             hits=None, status=200, app=None, ddo=None, head="", cards=None):
-    app = {"baseUrl": base, "refNum": "ACMEUS", "locale": "en_us", "country": "us",
-           "cdnUrl": "https://cdn.phenompeople.com/CareerConnectResources"} if app is None else app
+             hits=None, status=200, app=None, ddo=None, head="", cards=None,
+             facets=("category", "state", "city"), aggs=(), page_ids=("page11-ds",), app_over=None):
+    if app is None:
+        app = {"baseUrl": base, "refNum": "ACMEUS", "locale": "en_us", "country": "us",
+               "deviceType": "desktop", "pageName": "search-results", "siteType": "external",
+               "pageId": "page11", "widgetApiEndpoint": base.rsplit("/", 3)[0] + "/widgets",
+               "cdnUrl": "https://cdn.phenompeople.com/CareerConnectResources"}
+        app.update(app_over or {})
+        app = {k: v for k, v in app.items() if v is not None}
     block = {"status": status, "hits": len(jobs) if hits is None else hits,
              "totalHits": len(jobs) if total is None else total, "eid": {"banditId": "TEST_0"},
-             "data": {"jobs": list(jobs), "keywords": keywords, "aggregations": []}}
-    ddo = {"eagerLoadRefineSearch": block, "siteConfig": {}} if ddo is None else ddo
+             "data": {"jobs": list(jobs), "keywords": keywords,
+                      "aggregations": [{"field": f, "value": []} for f in aggs]}}
+    config = ({"status": "success", "data": {"siteSettings": {"refineSearch": {
+        "enabledFacets": list(facets)}}}} if facets is not None
+        else {"status": 500, "error": "Error in WS call"})
+    ddo = {"eagerLoadRefineSearch": block, "siteConfig": config} if ddo is None else ddo
     if cards is not None:            # the fields the site's own job cards show (jobwidgetsettings)
         ddo = dict(ddo, jobwidgetsettings={"status": "success", "data": {
             "fields": [{"name": f, "checked": True} for f in cards]}})
     og = f'<meta property="og:site_name" content="{site}" />' if site is not None else ""
+    given = "".join(f'<script id="ph_app_page_id" type="text/javascript">phApp.pageId = "{p}";</script>'
+                    for p in page_ids)
     return (f'<!DOCTYPE html><html><head><title>{title}</title>{og}'
-            f'<meta name="twitter:site" content="@SomebodyElse" />{head}</head><body>'
+            f'<meta name="twitter:site" content="@SomebodyElse" />{head}{given}</head><body>'
             f'<script type="text/javascript">var phApp = phApp || {json.dumps(app)};\n'
             f'phApp.ddo = {json.dumps(ddo)};</script><div id="ph-root"></div></body></html>')
+
+
+def _ph_answer(jobs=(), total=None, query="", hits=None, status=200, eid=None):
+    """The site's own API's answer to one refineSearch POST, as its JSON
+    (eid "absent": an answer with none)."""
+    block = {"status": status, "hits": len(jobs) if hits is None else hits,
+             "totalHits": len(jobs) if total is None else total,
+             "data": {"jobs": list(jobs), "aggregations": [], "suggestions": {}}}
+    if eid != "absent":
+        block["eid"] = {"searchType": "keyword" if query else "allJobs", "query": query,
+                        "variant": 0, "banditId": ""} if eid is None else eid
+    return json.dumps({"refineSearch": block})
 
 
 _ID_SF = "https://jobs.gainwelltechnologies.com"
@@ -16246,15 +16278,34 @@ def check_the_crawler_honours_robots_txt() -> int:
     # ...and the feeds read as a stream, capped as they arrive (_get takes a
     # body whole to fix its charset), walk every hop through follow(), which
     # asks robots.txt at each, one request a hop by _one (a JobScore feed:
-    # blind review of 2026-11-24; a Jobvite account's feed) - and so does a
-    # Phenom site's page, 95 to 240 KB, capped as it arrives (blind review of
-    # 2026-11-27)
-    for name in ("_jobscore_read", "_jvx_body", "_ph_read"):
+    # blind review of 2026-11-24; a Jobvite account's feed)
+    for name in ("_jobscore_read", "_jvx_body"):
         src = inspect.getsource(getattr(ats, name))
         if re.search(r"(?<![\w.])_(?:get|page)\(", src) or not re.search(
                 r"(?<![\w.])follow\(url, lambda u: _one\(u, stream=True\)", src):
             errors += fail(f"ats.{name} reads a feed without asking robots.txt at every hop, or reads it "
                            f"whole before its cap")
+    # ...and so does a Phenom site's page, 95 to 240 KB, capped as it arrives
+    # (blind review of 2026-11-27) - and its own API's answer to a POST, up to
+    # 1.4 MB, asked the same way: robots.txt first, the crawler's own name at
+    # the host gate, no redirect, the stream cap (2026-11-28), never through
+    # _post_json, which asks none of that
+    take = inspect.getsource(ats._ph_take)
+    if re.search(r"(?<![\w.])_(?:get|page|post_json)\(", take) \
+            or "follow(url, one, may=stay)" not in take or "iter_content(" not in take \
+            or "PHENOM_PAGE_MAX" not in take:
+        errors += fail("ats._ph_take reads a Phenom page or answer without asking robots.txt at every "
+                       "hop, or reads it whole before its cap")
+    for name, call in (("_ph_read", "_ph_take(url, lambda u: _one(u, stream=True))"),
+                       ("_ph_post", "_ph_take(url, lambda u: _ph_send(u, body))")):
+        src = inspect.getsource(getattr(ats, name))
+        if call not in src or re.search(r"(?<![\w.])_(?:get|page|post_json)\(|requests\.", src):
+            errors += fail(f"ats.{name} reads a Phenom site without asking robots.txt at every hop")
+    send = inspect.getsource(ats._ph_send)
+    if any(k not in send for k in ("_host_gate(url)", "headers={**UA", "allow_redirects=False",
+                                   "stream=True")):
+        errors += fail("ats._ph_send POSTs to a Phenom site's API past the host gate, under another "
+                       "name, following redirects or taking the answer whole")
     # and so do the scripts a person runs by hand: a sweep is a crawl whoever
     # starts it. Every request they make directly must be one hop of
     # ats.follow, never a library following redirects for it. Exempt, and not
@@ -25190,55 +25241,65 @@ def check_clearcompany_reads_its_site_whole_and_names_it_twice() -> int:
 
 
 def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
-    """A Phenom career site on the employer's own host (2026-11-27), driven
-    through ats.requests with pages written here by hand - every company, host,
-    id, title and place made up - and nothing that can reach a real host.
+    """A Phenom career site on the employer's own host (2026-11-27; read
+    through its own API since 2026-11-28), driven through ats.requests with
+    pages and answers written here by hand - every company, host, id, title
+    and place made up - and nothing that can reach a real host.
 
-    THE READ: fetch_workday's two searches, each a keyword walk
-    <baseUrl>search-results?keywords=<term>[&from=<n>], never s=1 and never the
-    unfiltered list, paged by ten through ats._paged and ats._page (robots.txt
-    asked at every hop, the crawler's own name, the host gate), nothing asked
-    past a search's totalHits, no redirect followed, nothing written to the
-    HTTP cache. Rows deduplicated by jobId across the searches.
-    THE ROWS: url baseUrl/job/<jobId>/<the title, each run of
-    non-alphanumerics a '-'>, never the applyUrl; posted dateCreated or the
-    earlier of it and postedDate, never postedDate alone; the place the row's
-    own, a role in several places each once, the office hint its city, state
-    and country with what names no place left out and never a country
-    invented; jd "" - the ML teaser is never the ad and never parsed for pay -
-    until FETCH_DETAILS reads the posting's own description; no client,
-    companyName or person anywhere.
-    WHOLE OR NOT AT ALL: a search whose rows fall short of its totalHits, a
-    total that moves, a keyword dropped (s=1's trap), a page that is not this
-    site's, another status, rows that do not make up hits, a row with no
-    jobId or title, a redirect, a 404, a search past the ceiling - each
-    raises; the one zero is the measured shape (hits 0, totalHits 0, jobs []).
-    THE PROBE: the unfiltered page once; og:site_name, agreeing with a <title>
-    in a measured shape; the title alone with no og:site_name; nothing with
-    neither, or where they disagree; n its totalHits, the whole board.
+    THE READ: the site's unfiltered search page once, then fetch_workday's two
+    searches, each ONE POST to the page's own widgetApiEndpoint with Phenom's
+    refineSearch body: the term, from 0, size PHENOM_SEARCH_MAX, sortBy '',
+    and every site value the page's own - its refNum, the pageId it is last
+    given inline (else its phApp's), its facets (enabledFacets, else its
+    aggregations' fields where siteConfig answered an error), its locale,
+    country, deviceType and siteType, under a prefix the prefix's own API.
+    Never a keyword page, never s=1, never ats._post_json. Each request
+    through the helpers: robots.txt asked at every hop, the crawler's own
+    name, the host gate, no redirect followed, read as a stream capped as it
+    arrives, nothing written to the HTTP cache.
+    NEVER GUESSED: a page stating no API, another host's or another prefix's,
+    no refNum or one in no measured form, another locale or country, another
+    pageName, no deviceType or siteType, no pageId, no facets - each raises in
+    its own words, and nothing is POSTed.
+    THE POST: a redirect (to itself included: asked once), a 500, a 429, a
+    page where JSON was asked, JSON that is no object, an answer past the cap
+    (refused as it arrives) and robots.txt refusing the API each raise.
+    WHOLE OR NOT AT ALL: another status (True too), a totalHits of True, rows
+    short of the count, hits short of it, hits that are not the rows, rows
+    fewer postings by jobSeqNo than counted, another search's answer
+    (eid.query), no eid, a row with no jobSeqNo (or one with a '/'), no jobId
+    (or one with a '/'), no title, a search past PHENOM_SEARCH_MAX (and the
+    next search then never asked) - each raises in its own words; a search of
+    PHENOM_SEARCH_MAX reads whole; the one zero is hits 0, totalHits 0, jobs [].
+    THE ROWS: one a posting by jobSeqNo across the two searches - two postings
+    under one jobId are two rows; url baseUrl/job/<jobId>/<slug> where the
+    jobSeqNo is the jobId's own, and baseUrl/job/<jobSeqNo>/<slug> where it
+    carries more, never the applyUrl; posted dateCreated or the earlier of it
+    and postedDate, never postedDate alone; the place the site's own card
+    shows, a role in several places each once, the office hint with what
+    names no place left out and never a country invented; jd "" - the ML
+    teaser is never the ad and never parsed for pay - until FETCH_DETAILS
+    reads that very posting's description at the row's address (its jobId,
+    and its jobSeqNo where it states one and always where the address carries
+    it); no client, companyName or person anywhere.
+    THE PROBE AND THE SIZE: the unfiltered page once; og:site_name, agreeing
+    with a <title> in a measured shape; the title alone with no og:site_name;
+    nothing with neither, or where they disagree; n and phenom_total its
+    totalHits, the whole board's postings (two under one jobId counted two).
     THE FINDER: a page carrying phApp is its own board at its baseUrl, and its
     rows' applyUrls (a Workday, an Ashby address) are no board; a link to a
     search or posting on the company's own domain is the board, on anybody
     else's nothing; a phenompeople.com asset alone names no board.
-    THE BOARD: the public link is the search page; an html row moved to this
-    reader keeps its first-seen day and opening id, from the previous board
-    or an earlier night's snapshot; the type ranks 'none'.
-    THE DOOR: wired on two checks, the unfiltered page asked once for the size
-    and the name; held when the site names somebody else, or sits on another
-    domain than their website; a giant skipped unread.
-    THE BLIND REVIEW OF 2026-11-27, each finding pinned so it fails without its
-    fix: the place a site's own card shows (WEX's locationName over its
-    placeholder location), no office from a state beside a city naming no
-    place or in a placeholder address; a cut title's earlier night; every
-    reader rule in its own words (two phApp objects, two ddo blocks, a
-    totalHits of True, more rows than the total, an empty page inside it, a
-    keyword that is no text, a jobId with a '/', a page past the cap - read as
-    a stream and refused as it arrives - a redirect to itself, the ad of
-    another posting or another site, a name in a <head>'s script or comment);
-    600 rows read whole and not logged as cut; the host rule clause by clause
-    and in words that say which half failed, at the plan and again at the
-    write; the finder's link forms in the shapes measured only; and a site
-    naming nobody judged 'unknown', its hosts empty.
+    THE BOARD: the public link is the search page; a posting the board holds
+    from the walking reader (Conduent's, wired 2026-11-27) is read at the same
+    address with the same id, day and opening id; an html row moved to this
+    reader keeps its first-seen day and opening id, from the previous board,
+    an earlier night's snapshot or a cut title's night; the type ranks 'none'.
+    THE DOOR: wired on two checks, the unfiltered page asked once for the
+    size, the read and the name; held when the site names somebody else, or
+    sits on another domain than their website; a giant skipped unread, its
+    API never asked. The host rule clause by clause and in words that say
+    which half failed, at the plan and again at the write.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import ats
@@ -25247,22 +25308,32 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
     import find_site_boards as fsb
     import verify_boards as vb
     errors = 0
-    B, S = _ID_PH, _ID_PH_SEARCH
-    AE, SA = (S + "?keywords=account%20executive", S + "?keywords=sales")
+    B, S, W = _ID_PH, _ID_PH_SEARCH, _ID_PH_API
+    AE_T, SA_T = "account executive", "sales"
+    PA, PS = f"POST {W} {AE_T}", f"POST {W} {SA_T}"
     AE_JOBS = [_ph_job(i, f"Account Executive {i}") for i in range(1, 11)]
-    AE2 = [_ph_job(11, "Account Executive - State & Local (Gov't)", dateCreated="2026-09-01T00:00:00.000+0000",
-                   postedDate="2026-08-15T00:00:00.000+0000", location="Remote, Maine, United States",
-                   city="Remote", state="Maine", country="United States",
-                   multi_location=["Remote, Maine, United States", "Austin, Texas, United States"])]
+    AE_JOBS.append(_ph_job(11, "Account Executive - State & Local (Gov't)",
+                           dateCreated="2026-09-01T00:00:00.000+0000", postedDate="2026-08-15T00:00:00.000+0000",
+                           location="Remote, Maine, United States", city="Remote", state="Maine",
+                           country="United States",
+                           multi_location=["Remote, Maine, United States", "Austin, Texas, United States"]))
     SA_JOBS = [_ph_job(1, "Account Executive 1"),
                _ph_job(12, "Sales Manager", location="United States (Remote)", cityStateCountry="",
                        city="United States (Remote)", state="", country="", multi_location=[],
                        postedDate=None),
                _ph_job(13, "Sales Engineer", dateCreated=None)]
-    MAIN = {AE: _ph_page(AE_JOBS, 11, "account executive"),
-            AE + "&from=10": _ph_page(AE2, 11, "account executive"),
-            SA: _ph_page(SA_JOBS, 3, "sales")}
-    sent, asked, gated, web, drained, sipped = [], [], [], {}, [], []
+    # the unfiltered page: its own ten rows (never read as rows), the board's count, and the
+    # pageId given inline twice (the last is the one)
+    PAGE = _ph_page([_ph_job(90 + i, f"Program Lead {i}") for i in range(10)], 40,
+                    page_ids=("page11", "page11-ds"))
+    MAIN = {S: PAGE, PA: _ph_answer(AE_JOBS, 11, AE_T), PS: _ph_answer(SA_JOBS, 3, SA_T)}
+    BODY = {"lang": "en_us", "deviceType": "desktop", "country": "us", "pageName": "search-results",
+            "ddoKey": "refineSearch", "sortBy": "", "subsearch": "", "from": 0, "jobs": True,
+            "counts": True, "all_fields": ["category", "state", "city"], "size": ats.PHENOM_SEARCH_MAX,
+            "clearAll": False, "jdsource": "facets", "isSliderEnable": False, "pageId": "page11-ds",
+            "siteType": "external", "global": True, "selected_fields": {}, "locationData": {},
+            "refNum": "ACMEUS"}
+    sent, bodies, asked, gated, web, drained, sipped, refused = [], [], [], [], {}, [], [], set()
 
     class Resp:
         def __init__(self, code, text="", headers=None, url=""):
@@ -25270,7 +25341,7 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
             self._body, self.content, self.encoding = text, text.encode("utf-8"), "utf-8"
 
         @property
-        def text(self):                  # a page taken whole, not read as a stream
+        def text(self):                  # a page or an answer taken whole, not read as a stream
             drained.append(self.url)
             return self._body
 
@@ -25280,47 +25351,71 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
                 yield self.content[i:i + chunk_size]
 
         def json(self):
+            drained.append(self.url)
             return json.loads(self._body)
 
         def close(self):
             pass
 
-    def get(url, **kw):
-        sent.append((url, kw))
-        v = web.get(url)
+    def answer(label, url, ctype):
+        v = web.get(label)
         if isinstance(v, Resp):
             v.url = v.url or url
             return v
-        return Resp(404, url=url) if v is None else Resp(
-            200, v, {"content-type": "text/html; charset=UTF-8", "ETag": '"e1"'}, url)
+        return Resp(404, url=url) if v is None else Resp(200, v, {"content-type": ctype, "ETag": '"e1"'}, url)
 
-    def serve(routes):
-        sent.clear(), asked.clear(), gated.clear(), web.clear(), drained.clear(), sipped.clear()
-        web.update(routes)
+    def get(url, **kw):
+        sent.append((url, kw))
+        return answer(url, url, "text/html; charset=UTF-8")
 
-    def read(routes, ref=B):
-        serve(routes)
+    def post(url, **kw):
+        body = kw.get("json") if isinstance(kw.get("json"), dict) else {}
+        label = f"POST {url} {body.get('keywords')}"
+        sent.append((label, kw))
+        bodies.append(body)
+        return answer(label, url, "application/json")
+
+    def robots_says(url):
+        asked.append(url)
+        if url in refused:
+            raise ats.RobotsRefused(f"robots.txt asks crawlers not to read {url}")
+
+    def serve(routes, refusing=()):
+        for x in (sent, bodies, asked, gated, drained, sipped):
+            x.clear()
+        web.clear(), refused.clear()
+        web.update(routes), refused.update(refusing)
+
+    def read(routes, ref=B, refusing=()):
+        serve(routes, refusing)
         try:
             return ats.plain_rows(ats.fetch_phenom(ref)), None
         except Exception as exc:                            # noqa: BLE001 - said by the pin
             return None, exc
 
-    held = (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, ats.FETCH_DETAILS,
-            dict(ats._HOST_NOT_BEFORE))
+    def labels():
+        return [u for u, _ in sent]
+
+    held = (ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+            ats.FETCH_DETAILS, dict(ats._HOST_NOT_BEFORE))
     pause = ats.DETAIL_PAUSE
     cache = pathlib.Path(tempfile.mkdtemp(prefix="phenom-cache-"))
+    main_rows = []
     try:
-        ats.requests.get, ats.ask_robots, ats._host_gate = get, asked.append, gated.append
+        ats.requests.get, ats.requests.post, ats.ask_robots = get, post, robots_says
+        ats._host_gate = gated.append
         ats.HTTP_CACHE, ats.FETCH_DETAILS, ats.DETAIL_PAUSE = cache, False, 0
 
-        # ---- the read: two keyword walks, deduplicated, through the helpers ----------
+        # ---- the read: the page once, then one POST a search to its own API -----------
         rows, exc = read(MAIN)
+        main_rows = rows or []
         want = [(f"Account Executive {i}", f"{B}job/AG{i:04d}/Account-Executive-{i}") for i in range(1, 11)]
         want += [("Account Executive - State & Local (Gov't)", f"{B}job/AG0011/Account-Executive-State-Local-Gov-t"),
                  ("Sales Manager", f"{B}job/AG0012/Sales-Manager"), ("Sales Engineer", f"{B}job/AG0013/Sales-Engineer")]
         if exc or [(r["title"], r["url"]) for r in rows] != want:
-            errors += fail(f"phenom: the two searches did not read as one row a posting by jobId, each "
-                           f"url the site's own job/<jobId>/<slug>: {exc or [(r['title'], r['url']) for r in rows]}")
+            errors += fail(f"phenom: the two searches did not read as one row a posting, each url the "
+                           f"site's own job/<jobId>/<slug> where the jobSeqNo is the jobId's own: "
+                           f"{exc or [(r['title'], r['url']) for r in rows]}")
         else:
             by = {r["title"]: r for r in rows}
             if (by["Account Executive 1"]["posted"], by["Account Executive - State & Local (Gov't)"]["posted"],
@@ -25339,111 +25434,196 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
                                f"{gov['location']!r} {gov['office_hint']} / {by['Sales Manager']['office_hint']}")
             if any(r["jd"] or r["comp"] for r in rows):
                 errors += fail("phenom: the ML-written teaser was read as the ad, or parsed for pay")
-            if any(x in json.dumps(rows) for x in ("myworkday", "End Client", "Subsidiary", _PH_PERSON)):
-                errors += fail("phenom: a row carries the applyUrl, the client, the companyName or a person")
-        urls = [u for u, _ in sent]
-        if urls != [AE, AE + "&from=10", SA] or asked != urls or gated != urls \
+            if any(x in json.dumps(rows) for x in ("myworkday", "End Client", "Subsidiary", _PH_PERSON,
+                                                   "_ph_ids", "ACMEUSAG")):
+                errors += fail("phenom: a row carries the applyUrl, the client, the companyName, a person, "
+                               "or the reader's own ids")
+        if labels() != [S, PA, PS] or asked != [S, W, W] or gated != [S, W, W] \
                 or any((kw.get("headers") or {}).get("User-Agent") != ats.UA["User-Agent"]
-                       or kw.get("allow_redirects") is not False for _u, kw in sent):
-            errors += fail(f"phenom: one read asked {urls} (robots.txt of {asked}, the gate {len(gated)} "
-                           f"times): each search's pages to its own total and no further, never s=1 or the "
-                           f"unfiltered list, robots.txt at each, at the gate, under the crawler's own name")
+                       or kw.get("allow_redirects") is not False or kw.get("stream") is not True
+                       for _u, kw in sent):
+            errors += fail(f"phenom: one read asked {labels()} (robots.txt of {asked}, the gate {gated}): "
+                           f"the site's unfiltered page once and one POST a search to its own API, "
+                           f"robots.txt at each, at the gate, under the crawler's own name, no redirect "
+                           f"followed, each read as a stream")
+        if bodies != [dict(BODY, keywords=AE_T), dict(BODY, keywords=SA_T)]:
+            errors += fail(f"phenom: the refineSearch bodies are not the term read whole with the page's "
+                           f"own values (refNum, the pageId last given inline, its facets): {bodies}")
         if list(cache.iterdir()):
-            errors += fail("phenom: a page (which can name a person) was written to the HTTP cache")
+            errors += fail("phenom: a page or an answer (which can name a person) was written to the HTTP cache")
+        # ...and every value is THAT site's: a prefix and its own API under it, a siteConfig
+        # that answered an error (the facets its search's aggregations), no pageId given inline
+        B2 = "https://www.betagov.example/careers/us/en/"
+        W2 = "https://www.betagov.example/careers/widgets"
+        rows, exc = read({B2 + "search-results": _ph_page([], 0, base=B2, site="Beta Gov", facets=None,
+                                                           aggs=("country", "city"), page_ids=(),
+                                                           app_over={"refNum": "BETAUS"}),
+                          f"POST {W2} {AE_T}": _ph_answer([_ph_job(41, "Account Executive",
+                                                                   jobSeqNo="BETAUSAG0041EXTERNALENUS")], 1, AE_T),
+                          f"POST {W2} {SA_T}": _ph_answer([], 0, SA_T)}, ref=B2)
+        if exc or labels() != [B2 + "search-results", f"POST {W2} {AE_T}", f"POST {W2} {SA_T}"] \
+                or [(b.get("refNum"), b.get("pageId"), b.get("all_fields")) for b in bodies] != [
+                    ("BETAUS", "page11", ["country", "city"])] * 2 \
+                or [r["url"] for r in rows or []] != [f"{B2}job/AG0041/Account-Executive"]:
+            errors += fail(f"phenom: a site under a prefix, whose siteConfig answered an error and which "
+                           f"gives no pageId inline, was not asked with its own values at its own API: "
+                           f"{exc or labels()} {bodies}")
 
-        # ---- whole or not at all ----------------------------------------------------------
+        # ---- never guessed, never another site's: nothing is POSTed ------------------------
+        Q = "https://www.acmegov.example/careers/us/en/"
+        for routes, ref, words, why in (
+                ({**MAIN, S: _ph_page([], 40, app_over={"widgetApiEndpoint": None})}, B,
+                 "not this site's own", "a page stating no API"),
+                ({**MAIN, S: _ph_page([], 40, app_over={"widgetApiEndpoint": "https://api.other.example/widgets"})},
+                 B, "not this site's own", "an API on another host"),
+                ({**MAIN, S: _ph_page([], 40, app_over={"widgetApiEndpoint": B.rsplit("/", 3)[0] + "/jobs/widgets"})},
+                 B, "not this site's own", "an API under a prefix the site does not have"),
+                ({Q + "search-results": _ph_page([], 40, base=Q, app_over={
+                    "widgetApiEndpoint": "https://www.acmegov.example/widgets"})}, Q,
+                 "not this site's own", "the host root's API for a site under a prefix"),
+                ({**MAIN, S: _ph_page([], 40, app_over={"refNum": None})}, B, "states no refNum", "no refNum"),
+                ({**MAIN, S: _ph_page([], 40, app_over={"refNum": "ACME/US"})}, B, "states no refNum",
+                 "a refNum in no measured form"),
+                ({**MAIN, S: _ph_page([], 40, app_over={"locale": "fr_fr"})}, B, "not this board's",
+                 "another locale"),
+                ({**MAIN, S: _ph_page([], 40, app_over={"country": "gb"})}, B, "not this board's",
+                 "another country"),
+                ({**MAIN, S: _ph_page([], 40, app_over={"pageName": "job"})}, B, "pageName",
+                 "a page that is not the search page"),
+                ({**MAIN, S: _ph_page([], 40, app_over={"deviceType": None})}, B, "no deviceType",
+                 "no deviceType"),
+                ({**MAIN, S: _ph_page([], 40, app_over={"siteType": "Ext ernal"})}, B, "no siteType",
+                 "a siteType in no measured form"),
+                ({**MAIN, S: _ph_page([], 40, page_ids=(), app_over={"pageId": None})}, B, "no pageId",
+                 "no pageId, inline or in phApp"),
+                ({**MAIN, S: _ph_page([], 40, page_ids=(), app_over={"pageId": 'page"11'})}, B, "no pageId",
+                 "a pageId in no measured form"),
+                ({**MAIN, S: _ph_page([], 40, facets=None)}, B, "no search facets",
+                 "no facets, in siteConfig or the aggregations")):
+            rows, exc = read(routes, ref=ref)
+            if not isinstance(exc, ats.AtsError) or words not in str(exc) or any(u.startswith("POST ")
+                                                                                 for u in labels()):
+                errors += fail(f"phenom: {why} did not raise saying {words!r} before anything was POSTed: "
+                               f"{exc or len(rows or [])} {labels()}")
+
+        # ---- the POST is asked as a page is ------------------------------------------------
+        for routes, refusing, words, why in (
+                ({**MAIN, PA: Resp(307, headers={"Location": "https://elsewhere.example/widgets"})}, (),
+                 "leads off", "a redirect"),
+                ({**MAIN, PA: Resp(307, headers={"Location": W})}, (), "leads off", "a redirect to itself"),
+                ({**MAIN, PA: Resp(500)}, (), "HTTP 500", "a 500"),
+                ({**MAIN, PA: Resp(429, headers={"Retry-After": "1"})}, (), "429", "a 429"),
+                ({**MAIN, PA: "<html><body>Access denied</body></html>"}, (), "did not answer JSON",
+                 "a page where JSON was asked"),
+                ({**MAIN, PA: "[]"}, (), "not an object", "JSON that is no object"),
+                ({**MAIN, PA: _ph_answer(AE_JOBS, 11, AE_T) + " " * ats.PHENOM_PAGE_MAX}, (),
+                 "this reader's cap", "an answer past PHENOM_PAGE_MAX bytes"),
+                ({**MAIN, S: PAGE + " " * ats.PHENOM_PAGE_MAX}, (), "this reader's cap",
+                 "an unfiltered page past PHENOM_PAGE_MAX bytes"),
+                (MAIN, (W,), "robots.txt asks", "robots.txt refusing the API")):
+            rows, exc = read(routes, refusing=refusing)
+            if not isinstance(exc, ats.AtsError) or words not in str(exc):
+                errors += fail(f"phenom: {why} did not raise saying {words!r}: {exc or len(rows or [])}")
+            if why == "a redirect" and ("https://elsewhere.example/widgets" in asked
+                                        or any("elsewhere" in u for u in labels())):
+                errors += fail("phenom: a redirect's target was asked")
+            if why == "a redirect to itself" and labels().count(PA) != 1:
+                errors += fail(f"phenom: an API answer redirecting to itself was asked {labels().count(PA)} times")
+            if why == "a 429" and not isinstance(exc, ats.RateLimited):
+                errors += fail(f"phenom: a 429 from the API was not honoured as one: {exc!r}")
+            if why == "robots.txt refusing the API" and labels() != [S]:
+                errors += fail(f"phenom: the API was POSTed with robots.txt refusing it: {labels()}")
+            if "past PHENOM_PAGE_MAX" in why and (sum(sipped) > ats.PHENOM_PAGE_MAX + 2 * 65536 or drained):
+                errors += fail(f"phenom: {why} was read whole before it was refused "
+                               f"({sum(sipped):,} bytes taken, {len(drained)} taken whole)")
+            if why.startswith("an unfiltered page") and any(u.startswith("POST ") for u in labels()):
+                errors += fail(f"phenom: {why} was refused, and its API asked all the same: {labels()}")
+        ats._HOST_NOT_BEFORE.clear()
+        ats._HOST_NOT_BEFORE.update(held[6])
+
+        # ---- whole or not at all, each rule in its own words ----------------------------------
+        twice = [_ph_job(12, "Sales Manager"), _ph_job(13, "Sales Engineer", jobSeqNo="ACMEUSAG0012EXTERNALENUS"),
+                 _ph_job(14, "Sales Rep")]
         for routes, words, why in (
-                ({**MAIN, AE + "&from=10": _ph_page(AE_JOBS[:1], 11, "account executive")},
-                 "comes up short", "a search whose pages give fewer rows than its totalHits"),
-                ({**MAIN, AE + "&from=10": _ph_page(AE2, 12, "account executive")},
-                 "counted 11 and then 12", "a total that moves between two pages"),
-                ({**MAIN, SA: _ph_page(SA_JOBS, 3, "")}, "dropped its keyword", "a keyword dropped (s=1)"),
-                ({**MAIN, SA: _ph_page(SA_JOBS, 3, "sales", base="https://careers.other.example/us/en/")},
-                 "not this Phenom site", "a page naming another site"),
-                ({**MAIN, SA: _ph_page(SA_JOBS, 3, "sales", app={})}, "not this Phenom site", "no phApp"),
-                ({**MAIN, SA: _ph_page(SA_JOBS, 3, "sales", status=500)}, "shape measured", "another status"),
-                ({**MAIN, SA: _ph_page(SA_JOBS, 3, "sales", hits=10)}, "shape measured",
-                 "rows that do not make up hits"),
-                ({**MAIN, SA: _ph_page(SA_JOBS + [_ph_job(14, "Sales Rep", jobId=None)], 4, "sales")},
+                ({**MAIN, PS: _ph_answer(SA_JOBS, 3, SA_T, status=500)}, "shape measured", "another status"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS, 3, SA_T, status=True)}, "shape measured", "a status of True"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS, 3, SA_T, status=200.0)}, "shape measured",
+                 "a status that is no integer"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS, True, SA_T)}, "shape measured", "a totalHits of True"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS, 4, SA_T, hits=4)}, "answered 3 rows (4 by its own hits)",
+                 "rows short of the count"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS, 4, SA_T, hits=3)}, "answered 3 rows (3 by its own hits)",
+                 "hits and rows short of the count"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS, 3, SA_T, hits=2)}, "answered 3 rows (2 by its own hits)",
+                 "hits that are not its rows"),
+                ({**MAIN, PS: _ph_answer(twice, 3, SA_T)}, "2 by jobSeqNo", "rows fewer postings than counted"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS, 3, "")}, "answered the search", "another search's answer"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS, 3, SA_T, eid="absent")}, "shape measured", "no eid"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS + [_ph_job(14, "Sales Rep", jobSeqNo=None)], 4, SA_T)},
+                 "no jobSeqNo", "a row with no jobSeqNo"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS + [_ph_job(14, "Sales Rep", jobSeqNo="ACMEUS/14")], 4, SA_T)},
+                 "no jobSeqNo in the site's own form", "a jobSeqNo with a '/' in it"),
+                ({**MAIN, PS: _ph_answer(SA_JOBS + [_ph_job(14, "Sales Rep", jobId=None)], 4, SA_T)},
                  "no jobId", "a row with no jobId"),
-                ({**MAIN, SA: _ph_page(SA_JOBS + [_ph_job(14, " ")], 4, "sales")}, "no title",
-                 "a row with no title"),
-                ({**MAIN, SA: Resp(302, headers={"Location": B + "search-results"})}, "leads off",
-                 "a redirect"),
-                ({k: v for k, v in MAIN.items() if k != SA}, "HTTP 404", "a gone search"),
-                ({**MAIN, AE: _ph_page(AE_JOBS, 601, "account executive")}, "never read in part",
-                 "a search past the ceiling"),
-                # EACH RULE IN ITS OWN WORDS (blind review of 2026-11-27: these
-                # passed with the rule removed, some backed by another rule's
-                # words and some by nothing)
-                ({**MAIN, SA: _ph_page(SA_JOBS, 3, "sales", head=(
-                    f'<script>var phApp = phApp || {json.dumps({"baseUrl": B})};</script>'))},
-                 "not this Phenom site", "a page carrying two phApp objects"),
-                ({**MAIN, SA: _ph_page(SA_JOBS, 3, "sales", head=(
-                    "<script>phApp.ddo = " + json.dumps({"eagerLoadRefineSearch": {
-                        "status": 200, "hits": 3, "totalHits": 3,
-                        "data": {"jobs": SA_JOBS, "keywords": "sales"}}}) + ";</script>"))},
-                 "block(s), not one", "a page carrying two phApp.ddo blocks"),
-                ({**MAIN, SA: _ph_page(SA_JOBS[:1], True, "sales")}, "shape measured",
-                 "a totalHits of True"),
-                ({**MAIN, SA: _ph_page(SA_JOBS, 2, "sales")}, "shape measured",
-                 "a page carrying more rows than its own totalHits"),
-                ({**MAIN, AE + "&from=10": _ph_page([], 11, "account executive")}, "carried no row",
-                 "an empty page inside the search's own total"),
-                ({**MAIN, SA: _ph_page(SA_JOBS, 3, None)}, "shape measured", "a keyword that is no text"),
-                ({**MAIN, SA: _ph_page(SA_JOBS + [_ph_job(14, "Sales Rep", jobId="AG/0014")], 4, "sales")},
+                ({**MAIN, PS: _ph_answer(SA_JOBS + [_ph_job(14, "Sales Rep", jobId="AG/0014")], 4, SA_T)},
                  "no jobId in the site's own form", "a jobId with a '/' in it"),
-                ({**MAIN, SA: _ph_page(SA_JOBS, 3, "sales") + " " * ats.PHENOM_PAGE_MAX},
-                 "this reader's cap", "a page past PHENOM_PAGE_MAX bytes")):
+                ({**MAIN, PS: _ph_answer(SA_JOBS + [_ph_job(14, " ")], 4, SA_T)}, "no title", "a row with no title"),
+                ({**MAIN, PA: _ph_answer([], ats.PHENOM_SEARCH_MAX + 1, AE_T, hits=0)}, "one answer is read to",
+                 "a search past PHENOM_SEARCH_MAX")):
             rows, exc = read(routes)
             if not isinstance(exc, ats.AtsError) or words not in str(exc):
                 errors += fail(f"phenom: {why} did not raise saying {words!r}: {exc or len(rows or [])}")
-        # ...the cap as the page arrives, never the page pulled down whole first
-        rows, exc = read({**MAIN, SA: _ph_page(SA_JOBS, 3, "sales") + " " * ats.PHENOM_PAGE_MAX})
-        if sum(sipped) > ats.PHENOM_PAGE_MAX + 2 * 65536 or drained:
-            errors += fail(f"phenom: a page past the cap was read whole before it was refused "
-                           f"({sum(sipped):,} bytes taken, {len(drained)} page(s) taken whole)")
-        rows, exc = read({**MAIN, SA: Resp(302, headers={"Location": B + "search-results"})})
-        if B + "search-results" in [u for u, _ in sent]:
-            errors += fail("phenom: a redirect's target was asked")
-        # ...nor a hop back to the very page (follow() asks up to ten of those)
-        rows, exc = read({**MAIN, SA: Resp(302, headers={"Location": SA})})
-        if not isinstance(exc, ats.AtsError) or "leads off" not in str(exc) \
-                or [u for u, _ in sent].count(SA) != 1:
-            errors += fail(f"phenom: a page redirecting to itself was asked "
-                           f"{[u for u, _ in sent].count(SA)} times ({exc})")
-        rows, exc = read({**MAIN, AE: _ph_page(AE_JOBS, 601, "account executive")})
-        if [u for u, _ in sent] != [AE]:
-            errors += fail(f"phenom: a search past the ceiling was walked: {[u for u, _ in sent]}")
-        rows, exc = read({AE: _ph_page([], 0, "account executive"), SA: _ph_page([], 0, "sales")})
+        rows, exc = read({**MAIN, PA: _ph_answer([], ats.PHENOM_SEARCH_MAX + 1, AE_T, hits=0)})
+        if labels() != [S, PA]:
+            errors += fail(f"phenom: after a search past the ceiling raised, more was asked: {labels()}")
+        # A SEARCH OF PHENOM_SEARCH_MAX READS WHOLE, in its one answer
+        big = [_ph_job(100 + i, f"Sales Rep {i}") for i in range(ats.PHENOM_SEARCH_MAX)]
+        rows, exc = read({S: PAGE, PA: _ph_answer([], 0, AE_T),
+                          PS: _ph_answer(big, ats.PHENOM_SEARCH_MAX, SA_T)})
+        if exc or len(rows or []) != ats.PHENOM_SEARCH_MAX or len(sent) != 3:
+            errors += fail(f"phenom: a search of {ats.PHENOM_SEARCH_MAX} did not read whole in one answer: "
+                           f"{exc or len(rows or [])} rows, {len(sent)} requests")
+        rows, exc = read({S: PAGE, PA: _ph_answer([], 0, AE_T), PS: _ph_answer([], 0, SA_T)})
         if exc or rows != []:
-            errors += fail(f"phenom: the measured zero (hits 0, totalHits 0, jobs []) is not a board with "
-                           f"nothing open in it: {exc or rows}")
-        if ats.PHENOM_TERMS != ("account executive", "sales"):
+            errors += fail(f"phenom: the zero (hits 0, totalHits 0, jobs []) is not a board with nothing open "
+                           f"in it: {exc or rows}")
+        if ats.PHENOM_TERMS != (AE_T, SA_T):
             errors += fail("phenom: the searches are not fetch_workday's two")
         if drained:
-            errors += fail(f"phenom: {len(drained)} page(s) were taken whole, not read as a stream "
-                           f"capped as it arrives: {drained[:2]}")
-        # A SEARCH OF 600 READS WHOLE AND SAYS SO (blind review of 2026-11-27: 591 to
-        # 600 rows were read whole and logged 'this result is TRUNCATED')
-        big = [_ph_job(100 + i, f"Sales Rep {i}") for i in range(600)]
-        routes = {AE: _ph_page([], 0, "account executive")}
-        for k in range(60):
-            routes[SA + (f"&from={10 * k}" if k else "")] = _ph_page(big[10 * k:10 * k + 10], 600, "sales")
-        said_err = io.StringIO()
-        with contextlib.redirect_stderr(said_err):
-            rows, exc = read(routes)
-        if exc or len(rows or []) != 600 or len(sent) != 61 or "TRUNCATED" in said_err.getvalue():
-            errors += fail(f"phenom: a search of 600 did not read whole in its 60 pages, or was logged as "
-                           f"cut: {exc or len(rows or [])} rows, {len(sent)} requests, "
-                           f"{said_err.getvalue().strip()[:160]!r}")
+            errors += fail(f"phenom: {len(drained)} page(s) or answer(s) were taken whole, not read as a "
+                           f"stream capped as it arrives: {drained[:2]}")
+
+        # ---- a posting is its jobSeqNo, and its address names that one posting ---------------
+        # (Snowflake's every jobSeqNo carries a posting's own suffix, and a jobId can be two
+        # postings: two titles under one, or one title in two places)
+        def seq(n, tail):
+            return f"ACMEUSAG{n:04d}EXTERNALENUS{tail}"
+        where = dict(multi_location=[], cityStateCountry="")
+        pair = [_ph_job(51, "Solution Engineer - Acquisition", jobSeqNo=seq(51, "A1B2"), **where),
+                _ph_job(51, "Solution Engineer - Expansion", jobSeqNo=seq(51, "C3D4"), **where),
+                _ph_job(52, "Regional Director", jobSeqNo=seq(52, "E5F6"), location="Madrid, Spain", **where),
+                _ph_job(52, "Regional Director", jobSeqNo=seq(52, "A7B8"), location="Milano, Italy", **where),
+                _ph_job(53, "Account Executive", **where)]
+        rows, exc = read({S: PAGE, PA: _ph_answer(pair, 5, AE_T), PS: _ph_answer(pair[1:2], 1, SA_T)})
+        got = [(r["title"], r["location"], r["url"]) for r in rows or []]
+        if exc or got != [
+                ("Solution Engineer - Acquisition", "Austin, Texas, United States",
+                 f"{B}job/{seq(51, 'A1B2')}/Solution-Engineer-Acquisition"),
+                ("Solution Engineer - Expansion", "Austin, Texas, United States",
+                 f"{B}job/{seq(51, 'C3D4')}/Solution-Engineer-Expansion"),
+                ("Regional Director", "Madrid, Spain", f"{B}job/{seq(52, 'E5F6')}/Regional-Director"),
+                ("Regional Director", "Milano, Italy", f"{B}job/{seq(52, 'A7B8')}/Regional-Director"),
+                ("Account Executive", "Austin, Texas, United States", f"{B}job/AG0053/Account-Executive")]:
+            errors += fail(f"phenom: two postings under one jobId are not two rows, each at the address "
+                           f"carrying its own jobSeqNo, or a posting in both searches is not one row, or a "
+                           f"jobSeqNo that is its jobId's own did not keep the jobId's address: {exc or got}")
 
         # ---- the place the site's own card shows (blind review of 2026-11-27) --------------
         # WEX's every row: a placeholder location, city 'Remote', state 'Maine' and a
         # 'Remote Address ... 99999' address, its own places in locationName, which its
         # page's cards show. Fiserv's cards show location; a page naming no card fields
         # shows what a row carries. A state beside a city naming no place, or in a
-        # placeholder address, is no office's.
+        # placeholder address, is no office's. The cards are read off the unfiltered page.
         import roles
 
         def office(r):                     # build_board's reading: the place's, else the hint's
@@ -25453,9 +25633,9 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
                 {"city": h.get("city"), "state": h.get("state")} if h.get("city") or h.get("state") else None)
 
         def placed(jobs, cards):
-            got, why_not = read({AE: _ph_page(jobs, len(jobs), "account executive", cards=cards),
-                                 SA: _ph_page([], 0, "sales")})
-            return {r["title"]: r for r in got or []}, why_not
+            got_, why_not = read({S: _ph_page([], 40, cards=cards), PA: _ph_answer(jobs, len(jobs), AE_T),
+                                  PS: _ph_answer([], 0, SA_T)})
+            return {r["title"]: r for r in got_ or []}, why_not
         stand_in = dict(location="Remote, Maine, United States of America", city="Remote", state="Maine",
                         country="United States of America",
                         address="Remote Address, Remote, ME 99999, United States of America",
@@ -25497,44 +25677,64 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
                            f"a state beside a city naming no place (or in a placeholder address) made an "
                            f"office, or 'Not Applicable' was a city: {exc or hints}")
 
-        # ---- the ad, only behind FETCH_DETAILS, one request a posting -------------------------
-        post = {"jobDetail": {"status": 200, "data": {"job": {
-            "jobId": "AG0012", "title": "Sales Manager", "companyName": "Acme Gov Subsidiary, LLC",
-            "client": "Some End Client Co", "recruiterNames": [_PH_PERSON],
-            "description": "<p>Sell to cities.</p><p>The salary range is $90,000 - $110,000 a year.</p>"}}}}
-        detail = {**MAIN, f"{B}job/AG0012/Sales-Manager": _ph_page(ddo=post)}
-        ats.FETCH_DETAILS = True
-        rows, exc = read(detail)
-        ats.FETCH_DETAILS = False
-        sm = next((r for r in rows or [] if r["title"] == "Sales Manager"), {})
+        # ---- the ad, only behind FETCH_DETAILS, one request a posting, only that posting's ----
+        def job_page(**job):
+            return _ph_page(ddo={"jobDetail": {"status": 200, "data": {"job": dict({
+                "jobId": "AG0012", "jobSeqNo": "ACMEUSAG0012EXTERNALENUS", "title": "Sales Manager",
+                "companyName": "Acme Gov Subsidiary, LLC", "client": "Some End Client Co",
+                "recruiterNames": [_PH_PERSON],
+                "description": "<p>Sell to cities.</p><p>The salary range is $90,000 - $110,000 a year.</p>"},
+                **job)}}})
+
+        def ad_of(routes, title):
+            ats.FETCH_DETAILS = True
+            try:
+                rows_, exc_ = read(routes)
+            finally:
+                ats.FETCH_DETAILS = False
+            return next((r for r in rows_ or [] if r["title"] == title), {}), rows_, exc_
+        sm, rows, exc = ad_of({**MAIN, f"{B}job/AG0012/Sales-Manager": job_page()}, "Sales Manager")
         if exc or "Sell to cities." not in (sm.get("jd") or "") or (sm.get("comp") or {}).get("source") != "text" \
                 or _PH_PERSON in json.dumps(rows) or len(sent) != 3 + len(rows):
             errors += fail(f"phenom: under FETCH_DETAILS the posting's own description is not the ad, its "
                            f"pay not read by the text parser, or more than one request a posting was made: "
                            f"{exc or sm} ({len(sent)} requests)")
-        # ...and only that posting's, on this site (blind review of 2026-11-27): a page
-        # answering as another posting, or naming another site, gives no ad
-        another = {"jobDetail": {"status": 200, "data": {"job": dict(
-            post["jobDetail"]["data"]["job"], jobId="AG0099", description="<p>Sell to counties.</p>")}}}
-        for page, why in ((_ph_page(ddo=another), "a posting page answering as another posting"),
-                          (_ph_page(ddo=post, base="https://careers.other.example/us/en/"),
+        for page, why in ((job_page(jobId="AG0099", description="<p>Sell to counties.</p>"),
+                           "a posting page answering as another posting"),
+                          (job_page(jobSeqNo="ACMEUSAG0012EXTERNALENUSFFFF", description="<p>Sell to counties.</p>"),
+                           "a posting page stating another posting's jobSeqNo"),
+                          (_ph_page(base="https://careers.other.example/us/en/", ddo={"jobDetail": {
+                              "status": 200, "data": {"job": {"jobId": "AG0012", "jobSeqNo": "ACMEUSAG0012EXTERNALENUS",
+                                                              "description": "<p>Sell to counties.</p>"}}}}),
                            "a posting page whose phApp names another site")):
-            ats.FETCH_DETAILS = True
-            rows, exc = read({**MAIN, f"{B}job/AG0012/Sales-Manager": page})
-            ats.FETCH_DETAILS = False
-            sm = next((r for r in rows or [] if r["title"] == "Sales Manager"), {})
+            sm, rows, exc = ad_of({**MAIN, f"{B}job/AG0012/Sales-Manager": page}, "Sales Manager")
             if exc or not sm or sm.get("jd") or sm.get("comp"):
                 errors += fail(f"phenom: {why} gave the row an ad: {exc or sm.get('jd')!r}")
+        # ...at an address carrying the jobSeqNo, the page must state that very jobSeqNo: the
+        # pair's other posting shares the jobId
+        one = [_ph_job(54, "Solution Engineer - Expansion", jobSeqNo=seq(54, "C3D4"))]
+        at = f"{B}job/{seq(54, 'C3D4')}/Solution-Engineer-Expansion"
+        for job, has, why in (({"jobSeqNo": seq(54, "C3D4")}, True, "the posting's own page"),
+                              ({"jobSeqNo": seq(54, "A1B2")}, False, "the page of the posting sharing its jobId"),
+                              ({"jobSeqNo": None}, False, "a page stating no jobSeqNo")):
+            page = job_page(jobId="AG0054", title="Solution Engineer - Expansion", **job)
+            r, rows, exc = ad_of({S: PAGE, PA: _ph_answer(one, 1, AE_T), PS: _ph_answer([], 0, SA_T), at: page},
+                                 "Solution Engineer - Expansion")
+            if exc or bool(r.get("jd")) != has or at not in labels():
+                errors += fail(f"phenom: under FETCH_DETAILS {why}, at the address carrying the jobSeqNo, "
+                               f"{'gave no' if has else 'gave the row an'} ad: {exc or r.get('jd')!r} {labels()}")
         serve({})
-        try:
-            ats.phenom_ad("https://careers.other.example/us/en/job/AG0012/Sales-Manager", B)
-            exc = None
-        except ats.AtsError as e:
-            exc = e
-        if exc is None or sent:
-            errors += fail(f"phenom: another site's posting was asked as this site's: {exc} {sent[:1]}")
+        for url_, why in (("https://careers.other.example/us/en/job/AG0012/Sales-Manager", "another site's posting"),
+                          (f"{B}job/AG0099/Sales-Manager", "an address naming another posting")):
+            try:
+                ats.phenom_ad(url_, B, "AG0012", "ACMEUSAG0012EXTERNALENUS")
+                exc = None
+            except ats.AtsError as e:
+                exc = e
+            if exc is None or sent:
+                errors += fail(f"phenom: {why} was asked as this posting: {exc} {sent[:1]}")
 
-        # ---- the probe: one unfiltered page, its own name, its whole count -------------------
+        # ---- the probe and the size: one unfiltered page, its name, its postings ------------
         def says(page):
             serve({S: page})
             return vb.board_says("phenom", B)
@@ -25547,10 +25747,21 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
                 (_ph_page([], 0, site=None, title="Jobs at Acme", head="<title>Job Openings at Beta</title>"),
                  [], "two titles naming two")):
             got = says(page)
-            if got["names"] != names or got["stated"] != bool(names) or [u for u, _ in sent] != [S] \
+            if got["names"] != names or got["stated"] != bool(names) or labels() != [S] \
                     or (names and (got["n"] != (256 if "stock" in why else 0) or got["n_is_partial"])):
                 errors += fail(f"phenom probe: {why} gave {got['names']} stated={got['stated']} n={got['n']} "
-                               f"({got['how']!r}), asking {[u for u, _ in sent]}")
+                               f"({got['how']!r}), asking {labels()}")
+        # the count is of POSTINGS, the reader's unit: two under one jobId are two (Snowflake's
+        # board, 385 postings under 376 jobIds), for the probe and the size gate alike
+        two = _ph_page([_ph_job(61, "Sales Rep", jobSeqNo=seq(61, "AA")),
+                        _ph_job(61, "Sales Rep", jobSeqNo=seq(61, "BB"), location="Elsewhere"),
+                        _ph_job(62, "Sales Lead")], 3)
+        n_said = says(two)["n"]
+        serve({S: two})
+        n_total = ats.phenom_total(B)
+        if (n_said, n_total) != (3, 3) or labels() != [S]:
+            errors += fail(f"phenom: the board's count is not its postings for the probe ({n_said}) and the "
+                           f"size gate ({n_total}) alike, or was asked otherwise than once: {labels()}")
         got = says(_ph_page([_ph_job(1, "x", client="Acme Gov Systems")], 3, site="Beta Gov",
                             title="Job Openings at Beta Gov"))
         if got["names"] != ["Beta Gov"]:
@@ -25570,6 +25781,10 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
         if got["hosts"] != set() or verdict["verdict"] != "unknown":
             errors += fail(f"phenom probe: a site that names nobody gave hosts {got['hosts']} and was judged "
                            f"{verdict['verdict']!r} ({verdict['why']!r})")
+        # a page stating no API still states its name and its size: the read is what fails
+        got = says(_ph_page([], 7, app_over={"widgetApiEndpoint": None}))
+        if got["names"] != ["Acme Gov Systems"] or got["n"] != 7:
+            errors += fail(f"phenom probe: a page stating no API lost its name or its size: {got['names']} {got['n']}")
 
         # ---- the finder: the forms a company's own page names the site in --------------------
         here, home = "https://www.acmegov.example/careers", "https://www.acmegov.example"
@@ -25633,11 +25848,36 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
                 errors += fail(f"phenom: {ref_} on {site_!r} is held without saying {words!r}: "
                                f"{ats.phenom_off_site(ref_, site_)!r}")
     finally:
-        ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, ats.FETCH_DETAILS = held[:5]
+        ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, \
+            ats.FETCH_DETAILS = held[:6]
         ats.DETAIL_PAUSE = pause
         ats._HOST_NOT_BEFORE.clear()
-        ats._HOST_NOT_BEFORE.update(held[5])
+        ats._HOST_NOT_BEFORE.update(held[6])
         shutil.rmtree(cache, ignore_errors=True)
+
+    # ---- a posting the board holds keeps its address, its id, its day and its opening id -----
+    # Conduent was wired on 2026-11-27 under the walking reader, which wrote baseUrl/job/<jobId>/
+    # <slug> with the row's place: read by this one the same posting is at the same address, so
+    # its id, its first-seen day and its opening id are what the board holds.
+    walked_title = "Account Executive - State & Local (Gov't)"
+    walked = {"company_id": "acme-gov", "title": walked_title,
+              "location": "Remote, Maine, United States; Austin, Texas, United States",
+              "url": f"{B}job/AG0011/Account-Executive-State-Local-Gov-t", "first_seen": "2026-11-27"}
+    walked["id"] = bb.posting_id("acme-gov", walked_title, walked["url"], walked["location"])
+    walked["opening_id"] = bb.opening_id("acme-gov", walked_title)
+    mine = next((r for r in main_rows if r["title"] == walked_title), None)
+    if mine is None:
+        errors += fail("phenom: the read gave no row for the posting the board holds")
+    else:
+        again = {"id": bb.posting_id("acme-gov", mine["title"], mine["url"], mine["location"]),
+                 "opening_id": bb.opening_id("acme-gov", mine["title"]), "company_id": "acme-gov",
+                 "title": mine["title"], "url": mine["url"], "location": mine["location"],
+                 "first_seen": "2026-11-28", "source": "ats"}
+        bb.carry_first_seen([again], [walked], {})
+        if (again["url"], again["id"], again["opening_id"], again["first_seen"]) != (
+                walked["url"], walked["id"], walked["opening_id"], "2026-11-27"):
+            errors += fail(f"phenom: a posting the board holds from the walking reader moved address, id, "
+                           f"day or opening id when read through the API: {again}")
 
     # ---- an html row moved to this reader keeps its day and its opening id ------------------
     title, url = "Account Executive", f"{B}job/AG0001/Account-Executive"
@@ -25674,17 +25914,17 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
         return {"id": bb.posting_id(cid, whole, at, "Austin, Texas, United States"),
                 "opening_id": bb.opening_id(cid, whole), "company_id": cid, "title": whole, "url": at,
                 "location": "Austin, Texas, United States", "first_seen": "2026-11-27", "source": "ats"}
-    mine, theirs = whole_row("acme-gov"), whole_row("beta-gov")
-    bb.carry_first_seen([mine, theirs], [], cut_night)
-    if mine["first_seen"] != "2026-09-15" or theirs["first_seen"] != "2026-11-27":
+    mine_, theirs = whole_row("acme-gov"), whole_row("beta-gov")
+    bb.carry_first_seen([mine_, theirs], [], cut_night)
+    if mine_["first_seen"] != "2026-09-15" or theirs["first_seen"] != "2026-11-27":
         errors += fail(f"phenom: a posting the html reader wrote with a cut title (its tail as the place), "
-                       f"known only by an earlier night, was dated {mine['first_seen']}, or another "
+                       f"known only by an earlier night, was dated {mine_['first_seen']}, or another "
                        f"company's took its day ({theirs['first_seen']})")
 
     # ---- the door: two checks, one ask of the unfiltered page, the giants -------------------
     import admin
     import wire_found as wf
-    A_B, B_B, G_B, O_B = (f"https://careers.{c}.test/us/en/" for c in ("acmegov", "betagov", "gammagov", "acmegov"))
+    A_B, B_B, G_B = (f"https://careers.{c}.test/us/en/" for c in ("acmegov", "betagov", "gammagov"))
     O_B = "https://careers.otherco.test/us/en/"
     # one company on each shape the host rule holds (blind review of 2026-11-27): a
     # host that only ends in their domain, a website on file naming a page on their
@@ -25695,17 +25935,19 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
     for base, name, total in ((A_B, "Acme Gov Systems", 3), (B_B, "Gamma Holdings LLC", 3),
                               (G_B, "Gamma Gov", 900), (O_B, "Delta Gov", 3), (E_B, "Eta Gov", 3),
                               (T_B, "Theta Gov", 3), (I_B, "Iota Gov", 3)):
+        api = base.rsplit("/", 3)[0] + "/widgets"
         routes[base + "search-results"] = _ph_page([_ph_job(1, "x")], total, base=base, site=name,
                                                    title=f"Job Openings at {name}")
-        routes[base + "search-results?keywords=account%20executive"] = _ph_page(
-            [_ph_job(1, "Account Executive"), _ph_job(2, "Sales Director")], 2, "account executive", base=base)
-        routes[base + "search-results?keywords=sales"] = _ph_page([_ph_job(2, "Sales Director")], 1, "sales",
-                                                                  base=base)
+        routes[f"POST {api} {AE_T}"] = _ph_answer([_ph_job(1, "Account Executive"), _ph_job(2, "Sales Director")],
+                                                  2, AE_T)
+        routes[f"POST {api} {SA_T}"] = _ph_answer([_ph_job(2, "Sales Director")], 1, SA_T)
     real = (add_company.read_board, add_company.board_total, vb.board_says, vb.proven, ats.follow, ats._one,
             ats.fetch, ats._get, ats._page)
-    held = (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, dict(ats._HOST_NOT_BEFORE))
+    held = (ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+            dict(ats._HOST_NOT_BEFORE))
     try:
-        ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = get, asked.append, gated.append, None
+        ats.requests.get, ats.requests.post, ats.ask_robots = get, post, robots_says
+        ats._host_gate, ats.HTTP_CACHE = gated.append, None
         serve(routes)
         with _WiringBox([_wb_co("acme-gov", "Acme Gov Systems"), _wb_co("beta-gov", "Beta Gov"),
                          _wb_co("gamma-gov", "Gamma Gov"), _wb_co("delta-gov", "Delta Gov"),
@@ -25735,16 +25977,17 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
             errors += fail(f"phenom door: a site naming somebody else was not held with both names: "
                            f"{b.get('action')} ({_wb_words(b)[:240]!r})")
         if g.get("action") != "SKIP" or g.get("kind") != "giant" \
-                or any(u.startswith(G_B) and "keywords=" in u for u, _ in sent):
-            errors += fail(f"phenom door: a site over the giants line was not skipped unread: "
-                           f"{g.get('action')} {g.get('kind')} ({_wb_words(g)[:200]!r})")
+                or any(u.startswith("POST https://careers.gammagov.test/") for u, _ in sent):
+            errors += fail(f"phenom door: a site over the giants line was not skipped unread, its API "
+                           f"unasked: {g.get('action')} {g.get('kind')} ({_wb_words(g)[:200]!r})")
         if d.get("action") != "HOLD" or "neither their website's host" not in _wb_words(d):
             errors += fail(f"phenom door: a site on another domain than their website was not held: "
                            f"{d.get('action')} ({_wb_words(d)[:240]!r})")
         once = [u for u, _ in sent if u.endswith("search-results")]
-        if sorted(once) != sorted({u for u in once}) or A_B + "search-results" not in once:
-            errors += fail(f"phenom door: a site's unfiltered page was asked {once}, not once for the size "
-                           f"and the name together")
+        if sorted(once) != sorted({u for u in once}) or A_B + "search-results" not in once \
+                or f"POST https://careers.acmegov.test/widgets {AE_T}" not in [u for u, _ in sent]:
+            errors += fail(f"phenom door: a site's unfiltered page was asked {once}, not once for the size, "
+                           f"the read and the name together")
         # APPLY ASKS THE HOST RULE AGAIN, of the record as it reads now (blind review
         # of 2026-11-27): a website edited between the plan and the write - given a
         # path, or moved to a sibling host - is no domain to hold the site to
@@ -25772,9 +26015,9 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
     finally:
         (add_company.read_board, add_company.board_total, vb.board_says, vb.proven, ats.follow, ats._one,
          ats.fetch, ats._get, ats._page) = real
-        ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = held[:4]
+        ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = held[:5]
         ats._HOST_NOT_BEFORE.clear()
-        ats._HOST_NOT_BEFORE.update(held[4])
+        ats._HOST_NOT_BEFORE.update(held[5])
     return errors
 
 

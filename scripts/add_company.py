@@ -331,8 +331,8 @@ def board_total(ats_block: dict) -> tuple[int | None, str]:
     """
     kind, ref = ats_block.get("type"), ats_block.get("ref")
     if kind == "phenom":
-        # (the reader walks two keyword searches; the unfiltered search page
-        # states the whole locale board's count: 2026-11-27)
+        # (the reader reads two keyword searches; the unfiltered search page
+        # states the whole locale board's count of postings: 2026-11-27)
         try:
             return ats.phenom_total(ref), "the Phenom site's own totalHits for its unfiltered search"
         except Exception as exc:

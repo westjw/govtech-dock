@@ -137,9 +137,10 @@ GIANT_WHY = "giant - skipped this round on the owner's ruling of 2026-11-18"
 # to decide, and a giant in the owner's queue is what his ruling ruled out.
 PARTIAL = {"workday": "the Workday reader asks only two sales searches",
            "oracle": "the Oracle reader takes one reply and never pages",
-           # (its two keyword searches; the size is the unfiltered search
-           # page's totalHits, ats.phenom_total: 2026-11-27)
-           "phenom": "the Phenom reader walks only two sales searches"}
+           # (its two keyword searches, each read whole through the site's
+           # own API since 2026-11-28; the size is the unfiltered search
+           # page's totalHits, its postings, ats.phenom_total: 2026-11-27)
+           "phenom": "the Phenom reader reads only two sales searches"}
 # A READER THAT READS THE WHOLE BOARD BUT IS TOLD ITS SIZE FIRST is asked that
 # total before the read too, so a giant is skipped as a giant without being
 # walked: an Eightfold board's list states its count on its first page, ten
