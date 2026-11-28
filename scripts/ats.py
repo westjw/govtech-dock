@@ -148,6 +148,55 @@ WORKDAY_SNAPSHOT_MAX_AGE = dt.timedelta(hours=48)
 _WD_SNAP: dict | None = None
 _WD_SNAP_LOCK = threading.Lock()
 
+# THE MAC'S OWN WORKDAY READ HOLDS A LOCK FOR AS LONG AS IT RUNS (review of
+# 2026-11-28). Workday's limit is on the caller, and the Mac is one caller,
+# so the wiring door asks no Workday host while workday_snapshot.py reads
+# (verify_boards.workday_quiet). Clock windows alone missed it: its morning
+# read ran past 07:50 on 6 of the 10 mornings from 11-18 to 11-28 (its
+# commit landing 07:59 to 08:51), and launchd starts a missed run whenever
+# the Mac wakes. One file outside every checkout, so the job's worktree
+# (~/govtech-dock-workday) and a door in any other checkout name the same
+# one; an exclusive flock, so the kernel lets it go when the job ends,
+# however it ends.
+WORKDAY_JOB_LOCK = pathlib.Path.home() / "Library" / "Caches" / "com.sledjobs.workday.lock"
+
+
+@contextlib.contextmanager
+def workday_job_lock():
+    """Held by scripts/workday_snapshot.py from the top of its run to its
+    exit (exclusive, waiting its turn): while it is held, the wiring door
+    asks no Workday host."""
+    import fcntl
+    path = pathlib.Path(WORKDAY_JOB_LOCK)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o644)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        os.close(fd)                    # (closing it lets the lock go)
+
+
+def workday_job_reading() -> bool:
+    """True while the Mac's own Workday job holds WORKDAY_JOB_LOCK. False
+    where it does not, or where no job ever made the file. Raises OSError
+    where the file is there and cannot be asked: the caller then asks no
+    Workday host, never guesses that the job is idle."""
+    import fcntl
+    try:
+        fd = os.open(pathlib.Path(WORKDAY_JOB_LOCK), os.O_RDONLY)
+    except FileNotFoundError:
+        return False
+    try:
+        try:
+            fcntl.flock(fd, fcntl.LOCK_SH | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(fd, fcntl.LOCK_UN)
+        return False
+    finally:
+        os.close(fd)
+
 
 def _utcnow() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
@@ -570,6 +619,16 @@ RATE_LIMIT_PAUSE = float(os.environ.get("GOVTECH_DOCK_429_PAUSE", "15"))
 # fetch_jobvitefeed's one request a board, and its identity probe's.
 JOBVITE_FEED_PAUSE = 30.0
 _GATE_PAUSES = {"app.jobvite.com": JOBVITE_FEED_PAUSE}
+# WHO MAY STILL SEND, ASKED AT THE GATE AFTER ITS WAIT (review of 2026-11-28).
+# A gate key's callable is asked once a request has waited its turn - a
+# held 429 sleeps here up to 300 s - and raises to keep that request unsent.
+# The wiring door's plan installs one for "workday" (verify_boards.
+# workday_sampled): asked before the wait, its clock let requests out up to
+# a few minutes into the window around the Mac's own Workday read.
+_GATE_MAY: dict = {}
+# The last 429 each gate was answered, (monotonic, the wall clock): what a
+# caller that must stop on one - the door's plan, on Workday - reads.
+_LAST_429: dict[str, tuple[float, dt.datetime]] = {}
 
 
 def _gate_key(url: str) -> str:
@@ -593,8 +652,14 @@ def _host_gate(url: str) -> None:
     pause = max(HOST_PAUSE, _GATE_PAUSES.get(host, 0.0))
     with _HOST_TABLE:                       # only guards the dicts, never a sleep
         if pause <= 0 and _HOST_NOT_BEFORE.get(host, 0.0) <= time.monotonic():
-            return
-        lock = _HOST_LOCKS.setdefault(host, threading.Lock())
+            lock = None
+        else:
+            lock = _HOST_LOCKS.setdefault(host, threading.Lock())
+    may = _GATE_MAY.get(host)
+    if lock is None:
+        if may is not None:
+            may(url)
+        return
     with lock:
         now = time.monotonic()
         last = _HOST_LAST.get(host)
@@ -610,20 +675,34 @@ def _host_gate(url: str) -> None:
         wait = max(wait, hold)
         if wait > 0:
             time.sleep(wait)
+        # (after the wait, right before the send: a request that waited past
+        # what its caller allows is never sent)
+        if may is not None:
+            may(url)
         _HOST_LAST[host] = time.monotonic()
+
+
+def _held(url: str, resp) -> float | None:
+    """A 429 is an instruction: recorded where the gate reads it, and as the
+    gate's last 429 (_LAST_429). The Retry-After in seconds, where it named
+    one. robots.py records a robots.txt 429 here too (review of 2026-11-28:
+    filed as "no robots.txt", it held nothing and the requests it governed
+    went out half a second later)."""
+    wait = _retry_after((getattr(resp, "headers", None) or {}).get("Retry-After"))
+    hold = wait or RATE_LIMIT_PAUSE
+    host = _gate_key(url)
+    with _HOST_TABLE:
+        _LAST_429[host] = (time.monotonic(), dt.datetime.now().astimezone())
+        if hold:
+            _HOST_LOCKS.setdefault(host, threading.Lock())
+            _HOST_NOT_BEFORE[host] = max(_HOST_NOT_BEFORE.get(host, 0.0),
+                                         time.monotonic() + min(hold, 300))
+    return wait
 
 
 def _back_off(url: str, resp) -> None:
     """A 429 is an instruction. Record it where the gate will read it."""
-    wait = _retry_after(resp.headers.get("Retry-After"))
-    hold = wait or RATE_LIMIT_PAUSE
-    if hold:
-        host = _gate_key(url)
-        with _HOST_TABLE:
-            _HOST_LOCKS.setdefault(host, threading.Lock())
-            _HOST_NOT_BEFORE[host] = max(_HOST_NOT_BEFORE.get(host, 0.0),
-                                         time.monotonic() + min(hold, 300))
-    raise RateLimited(url, wait)
+    raise RateLimited(url, _held(url, resp))
 
 
 def _retry_after(raw: str | None) -> float | None:
@@ -661,6 +740,10 @@ def ask_robots(url: str) -> None:
     v = robots.verdict(url)
     if v.ok:
         return
+    if v.kind == "network" and isinstance(v.error, AtsError):
+        # nothing was asked: the gate kept the robots.txt request unsent
+        # (_GATE_MAY), and that is said in its own words, not as the network
+        raise v.error
     if v.kind == "network":
         raise AtsError(v.why) from v.error        # "network error: ..." - retried
     raise RobotsRefused(v.why, v.kind, v.error)
@@ -1813,11 +1896,16 @@ def fetch_workday(ref: list) -> list[dict]:
     out, seen = [], set()
     # Two targeted queries beat crawling everything; _paged then takes ALL of
     # each query rather than its first 20.
+    def page(off, t):
+        got = _post_json(api, {"limit": WD_PAGE, "offset": off, "searchText": t})
+        if off == 0 and t == WD_NAME_TERM and _WD_KEPT is not None and isinstance(got, dict):
+            # the identity probe's search, already answered (workday_kept)
+            _WD_KEPT[api] = json.loads(json.dumps({"total": got.get("total"),
+                                                   "jobPostings": got.get("jobPostings")}))
+        return got.get("jobPostings", [])
     for term in ("account executive", "sales"):
         rows = _paged(
-            lambda off, t=term: _post_json(
-                api, {"limit": WD_PAGE, "offset": off, "searchText": t}
-            ).get("jobPostings", []),
+            lambda off, t=term: page(off, t),
             lambda j: j.get("externalPath", j.get("title", "")),
             page=WD_PAGE, max_pages=WD_MAX_PAGES, label=f"{tenant}/{term}")
         for j in rows:
@@ -1912,6 +2000,28 @@ def workday_total(ref: list) -> int:
 WD_NAME_TERM = "sales"
 WD_ANSWER_MAX = 2_000_000           # bytes of one answer (the largest measured: 13 KB)
 _WD_POSTING_PATH = re.compile(r"/job/[^\s?#\\]+")
+# ONE PLAN ASKS A BOARD ITS 'sales' SEARCH ONCE (review of 2026-11-28): inside
+# workday_kept() - the wiring door's plan, through verify_boards.
+# workday_sampled, and nothing else - the reader's first 'sales' reply (its
+# total and its rows, fetch_workday) is kept under the search's address, and
+# the probe's sample is its first rows, as the other readers' *_kept answers
+# are kept. Asked again, the same search went out twice a board a plan, on
+# the one Workday gate. robots.txt is still asked of the search's address
+# before a kept reply is read: the probe reads no search robots.txt closes.
+_WD_KEPT: dict | None = None
+
+
+@contextlib.contextmanager
+def workday_kept():
+    """The reader's first 'sales' reply is the probe's search in the block
+    (see ONE PLAN ASKS A BOARD ITS 'sales' SEARCH ONCE above)."""
+    global _WD_KEPT
+    outer = _WD_KEPT
+    _WD_KEPT = {} if outer is None else outer
+    try:
+        yield
+    finally:
+        _WD_KEPT = outer
 
 
 def _wd_send(url: str, body: dict):
@@ -1977,10 +2087,18 @@ def workday_sample(ref, limit: int) -> tuple[str, int, list[dict]]:
     the search's own count on its first reply, the only reply it is true on.
     An answer in another shape - no total, no list of postings, a posting
     with no title or with an externalPath that is not a posting's own
-    (/job/...), postings counted fewer than listed - raises: never a guess."""
+    (/job/...), one posting listed twice, postings counted fewer than
+    listed - raises: never a guess. Inside workday_kept(), where the reader
+    asked the same search this plan, its reply is taken instead (no request
+    but robots.txt's, which the details ask anyway)."""
     _tenant, api, _board = workday_board(ref)
-    got = _wd_take(api, lambda u: _wd_send(u, {"limit": limit, "offset": 0,
-                                               "searchText": WD_NAME_TERM}))
+    kept = _WD_KEPT.get(api) if _WD_KEPT is not None else None
+    if kept is not None:
+        ask_robots(api)
+        got = json.loads(json.dumps(kept))
+    else:
+        got = _wd_take(api, lambda u: _wd_send(u, {"limit": limit, "offset": 0,
+                                                   "searchText": WD_NAME_TERM}))
     total, rows = got.get("total"), got.get("jobPostings")
     shaped = (type(total) is int and total >= 0 and isinstance(rows, list)
               and all(isinstance(r, dict) for r in rows))
@@ -1994,6 +2112,10 @@ def workday_sample(ref, limit: int) -> tuple[str, int, list[dict]]:
                 or not _WD_POSTING_PATH.fullmatch(path):
             raise AtsError(f"the Workday search listed a posting with no title or no address of "
                            f"its own (/job/...): {str(path)[:80]!r} ({api})")
+        if any(o["path"] == path for o in out):
+            # (one job listed twice is one job: asked twice, it was counted
+            # as the two postings the rule asks for - review of 2026-11-28)
+            raise AtsError(f"the Workday search listed one posting twice: {path[:80]!r} ({api})")
         out.append({"title": title.strip(), "path": path})
     return api, total, out
 

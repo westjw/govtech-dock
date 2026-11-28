@@ -81,7 +81,6 @@ import re
 import sys
 import time
 import urllib.parse
-import zoneinfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ats  # noqa: E402
@@ -744,9 +743,10 @@ class PostingGone(ats.AtsError):
 
 
 class WorkdayQuiet(ats.AtsError):
-    """No Workday host was asked: the time in New York is inside one of
-    WORKDAY_QUIET's windows, around the owner's Mac's own Workday runs. A
-    failure of the day (transient): the next plan asks again."""
+    """No Workday host was asked (workday_quiet): the Mac's own Workday job is
+    reading, the Mac's clock is inside one of WORKDAY_QUIET's windows around
+    that job's starts, or Workday asked this plan to slow down. A failure of
+    the day (transient): the next plan asks again."""
 
 
 def transient(exc) -> bool:
@@ -2072,11 +2072,17 @@ def _successfactors_unify(origin: str, out: dict) -> None:
 # ONLY THE DOOR ASKS (workday_sampled, which wire_found.plan opens): every
 # other caller of board_says - the desk's accept, the page belt, a ruling, the
 # embedded finder - gets the answer it always had, "nothing was asked". And
-# never in WORKDAY_QUIET's windows, around the Mac's own Workday read
-# (deploy/launchd/com.sledjobs.workday.plist, 23:40 and 07:10 New York time):
-# there the probe asks nothing and the door skips the board, to be asked again.
+# NEVER WHILE THE MAC'S OWN WORKDAY JOB READS (workday_quiet, asked at the
+# Workday gate right before every request the plan sends - the size, the
+# read, robots.txt and the probe): not while that job holds its lock
+# (ats.WORKDAY_JOB_LOCK, held by scripts/workday_snapshot.py for as long as
+# it runs), not in WORKDAY_QUIET's windows around its starts on the Mac's own
+# clock (deploy/launchd/com.sledjobs.workday.plist: 23:40 and 07:10, launchd
+# firing on the Mac's local time), and not after Workday answered this plan
+# a 429. There the probe asks nothing and the door skips the board, to be
+# asked again (review of 2026-11-28: the windows alone, on New York's clock,
+# missed the morning read on 6 of 10 mornings, and any zone west of it).
 WORKDAY_SAMPLED = 5         # job details asked of one board, at most
-NEW_YORK = "America/New_York"
 WORKDAY_QUIET = ((dt.time(23, 20), dt.time(0, 20)), (dt.time(6, 50), dt.time(7, 50)))
 WORKDAY_RUNS = "23:40 and 07:10"
 # Workday's internal code in front of a company label, in the one shape
@@ -2085,6 +2091,7 @@ WORKDAY_RUNS = "23:40 and 07:10"
 # is kept as written, and then simply fails the name test.
 _WD_CODE = re.compile(r"[A-Z]+-[0-9]+ (?=\S)")
 _WD_DOOR = 0
+_WD_SINCE: float | None = None      # when the door's plan opened (time.monotonic)
 
 
 def workday_name(label) -> str:
@@ -2097,33 +2104,68 @@ def workday_name(label) -> str:
     return text[code.end():] if code else text
 
 
-def _new_york_now() -> dt.datetime:
-    """The time now, in New York. The selftest freezes it here."""
-    return dt.datetime.now(zoneinfo.ZoneInfo(NEW_YORK))
+def _mac_now() -> dt.datetime:
+    """The Mac's own wall clock, in its own zone: the clock launchd starts
+    the Workday job on. The selftest freezes it here."""
+    return dt.datetime.now().astimezone()
 
 
 def workday_quiet(now: dt.datetime | None = None) -> str | None:
-    """None when a Workday host may be asked now; otherwise why not, in words.
+    """None when the wiring door may ask a Workday host now; otherwise why
+    not, in words. In this order:
 
-    The windows are New York's wall clock, whatever zone `now` is given in
-    (a naive `now` is read as New York's own): 23:20 to 00:20 and 06:50 to
-    07:50, each from its first minute up to, not including, its last. A clock
-    that cannot be read in New York asks no Workday host at all."""
+      - Workday answered this plan a 429 (ats._LAST_429, inside the door's
+        plan only): its limit is on the caller, so no Workday host is asked
+        again in the plan, whatever the gate's capped hold says;
+      - the Mac's own Workday job is reading (ats.workday_job_reading: its
+        lock is held), whatever the time - its morning read has run past
+        08:50, and launchd starts a missed run when the Mac wakes. A lock
+        that cannot be asked asks no Workday host;
+      - the Mac's clock is inside a window around the job's starts (a
+        backstop): 23:20 to 00:20 and 06:50 to 07:50 on the Mac's local
+        wall clock, the one launchd fires on, each from its first minute up
+        to, not including, its last. An aware `now` is read on the Mac's
+        clock, a naive one as that clock's own. A clock that cannot be read
+        asks no Workday host at all."""
+    if _WD_DOOR and _WD_SINCE is not None:
+        last = ats._LAST_429.get("workday")
+        if last is not None and last[0] >= _WD_SINCE:
+            return (f"Workday asked us to slow down at {last[1]:%H:%M} (HTTP 429), and its limit "
+                    f"is on the caller, so no Workday host is asked again in this plan")
     try:
-        when = _new_york_now() if now is None else now
+        if ats.workday_job_reading():
+            return ("the Mac's own Workday read is running (scripts/workday_snapshot.py holds "
+                    f"{ats.WORKDAY_JOB_LOCK.name}), and no other Workday host is asked while it "
+                    f"reads")
+    except Exception as exc:                            # noqa: BLE001
+        return (f"whether the Mac's own Workday read is running could not be told "
+                f"({type(exc).__name__}), so no Workday host is asked")
+    try:
+        when = _mac_now() if now is None else now
         if when.tzinfo is not None:
-            when = when.astimezone(zoneinfo.ZoneInfo(NEW_YORK))
+            when = when.astimezone()
         t = when.time()
     except Exception as exc:                            # noqa: BLE001
-        return (f"the time in New York could not be read ({type(exc).__name__}), so no Workday "
+        return (f"the Mac's clock could not be read ({type(exc).__name__}), so no Workday "
                 f"host is asked")
     for start, end in WORKDAY_QUIET:
         inside = start <= t < end if start < end else (t >= start or t < end)
         if inside:
-            return (f"it is {t:%H:%M} in New York, inside {start:%H:%M}-{end:%H:%M}, around the "
-                    f"owner's Mac's own Workday read ({WORKDAY_RUNS} New York time), when no "
+            return (f"it is {t:%H:%M} on the Mac's clock, inside {start:%H:%M}-{end:%H:%M}, around "
+                    f"its own Workday read ({WORKDAY_RUNS}, the Mac's local time), when no "
                     f"Workday host is asked")
     return None
+
+
+def _workday_may(url: str) -> None:
+    """Asked by the Workday gate right before each request the door's plan
+    sends, after any wait (ats._GATE_MAY): raises WorkdayQuiet to keep it
+    unsent. The size question, the read, robots.txt and the probe alike."""
+    quiet = workday_quiet()
+    if quiet:
+        # (the reason first: a caller that keeps 70 characters of it - the
+        # size question's - keeps why, not the address)
+        raise WorkdayQuiet(f"not asked: {quiet} ({str(url)[:160]})")
 
 
 @contextlib.contextmanager
@@ -2131,13 +2173,25 @@ def workday_sampled():
     """Inside it, board_says('workday', ...) asks a board's postings whose they
     are (_workday); outside it nothing is asked. The wiring door's plan
     opens it (wire_found.plan), and nothing else: "only when the door runs"
-    (the owner, 2026-11-27). Also a decorator."""
-    global _WD_DOOR
+    (the owner, 2026-11-27). Inside it too: every Workday request is asked of
+    workday_quiet at the gate, after its wait (ats._GATE_MAY); a 429 from any
+    Workday host stops Workday for the rest of the plan; and the reader's
+    first 'sales' reply is the probe's search (ats.workday_kept). Also a
+    decorator."""
+    global _WD_DOOR, _WD_SINCE
+    outer = _WD_DOOR == 0
+    if outer:
+        _WD_SINCE = time.monotonic()
+        ats._GATE_MAY["workday"] = _workday_may
     _WD_DOOR += 1
     try:
-        yield
+        with ats.workday_kept():
+            yield
     finally:
         _WD_DOOR -= 1
+        if outer:
+            ats._GATE_MAY.pop("workday", None)
+            _WD_SINCE = None
 
 
 def _sample_words(s: dict) -> str:
@@ -2165,9 +2219,10 @@ def _sampled(out: dict, labels: list, *, total: int, listed: int, asked: int,
 
 
 def _workday(ref, out: dict) -> None:
-    # ONLY INSIDE THE DOOR'S PLAN, AND NEVER AROUND THE MAC'S OWN RUNS. The
-    # clock is asked before each request, so a window that opens mid-sample
-    # stops it there: what was read is withdrawn (a failure of the day).
+    # ONLY INSIDE THE DOOR'S PLAN, AND NEVER WHILE THE MAC'S OWN JOB READS.
+    # workday_quiet is asked before each request here, and again by the gate
+    # after its wait, so a window, the job's lock or a 429 that comes
+    # mid-sample stops it there: what was read is withdrawn (of the day).
     if not _WD_DOOR:
         out["how"] = ("workday: its identity probe reads a sample of the board's postings and is "
                       "asked only inside the wiring door's plan (wire_found.py; the owner's ruling "
@@ -2215,7 +2270,7 @@ def _workday_sample(said) -> dict | None:
     counts = [s.get(k) for k in ("of", "listed", "asked", "named")]
     labels, unread = s.get("labels"), s.get("unread")
     if not all(type(n) is int and n >= 0 for n in counts) \
-            or not isinstance(s.get("term"), str) or not s["term"].strip() \
+            or s.get("term") != ats.WD_NAME_TERM \
             or not isinstance(labels, list) \
             or not all(isinstance(x, str) and x and _clean(x) == x and len(x) <= NAME_MAX
                        for x in labels) \
@@ -2225,6 +2280,14 @@ def _workday_sample(said) -> dict | None:
     of, listed, asked, named = counts
     if not (len(labels) <= named <= asked <= listed <= min(of, WORKDAY_SAMPLED)) \
             or (named > 0) != bool(labels):
+        return None
+    # ONLY THE TWO SHAPES THE PROBE WRITES (review of 2026-11-28): every
+    # posting listed asked and named, or the sample stopped at the one detail
+    # nobody could read. A worklist's sample with a gap in its own counts and
+    # its `unread` blanked - 2 named of 3 asked, 2 asked of 5 listed - is no
+    # sample, and its row is not wired.
+    if not ((unread is None and named == asked == listed)
+            or (unread is not None and asked >= 1 and named == asked - 1)):
         return None
     if said.get("names") != sorted({workday_name(x) for x in labels}):
         return None
@@ -2485,10 +2548,13 @@ def judge(company: dict, said: dict) -> dict:
         near = bool(theirs) and (theirs == ours or theirs in aliases
                                  or theirs in ours or ours in theirs)
         kind = said.get("kind")
-        # (a Workday SAMPLE is no older answer: the substring test never read
-        # one, and a name on part of a board is held to the strict test like
-        # every name read since 2026-11-18 - it is the wiring door's alone)
-        loosely = ((said.get("stated") is not True and _workday_sample(said) is None)
+        # (a WORKDAY ANSWER is no older answer, whatever its sample says: the
+        # substring test never read one, and a name on part of a board is held
+        # to the strict test like every name read since 2026-11-18 - it is the
+        # wiring door's alone. By its type, never by its sample's shape: a
+        # sample the stricter shape rule refused was read loosely - review of
+        # 2026-11-28)
+        loosely = ((said.get("stated") is not True and kind != "workday")
                    or (isinstance(kind, str) and kind in _ALWAYS_NAMED))
         if not near:
             verdict = "MISMATCH"

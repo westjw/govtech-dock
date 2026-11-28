@@ -51,6 +51,14 @@ DATA = ROOT / "data"
 STATUSES = {"Yes", "Sales (non-AE)", "None found", "Unknown"}
 import ats  # noqa: E402
 
+# NO CHECK ASKS WHETHER THE OWNER'S MAC IS READING WORKDAY (review of
+# 2026-11-28). The wiring door asks no Workday host while
+# scripts/workday_snapshot.py holds ats.WORKDAY_JOB_LOCK, so a check run while
+# the real job read would fail for that alone. Every check here sees no job
+# unless it makes one, with a lock file of its own.
+ats.WORKDAY_JOB_LOCK = (pathlib.Path(tempfile.gettempdir()) / f"gtd-selftest-{os.getpid()}"
+                        / "no-workday-job.lock")
+
 # Derived from the fetchers that exist, never hand-listed. The two drifted:
 # ats.py grew paylocity and oracle fetchers while this set kept the old
 # fourteen, so discovery could find a board the validator then refused. A
@@ -7291,7 +7299,7 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
     keep = (ats.requests.get, ats.requests.post, ats.HTTP_CACHE, ats.HOST_PAUSE,
             ats.ask_robots, ats._host_gate)
     held = dict(ats._HOST_NOT_BEFORE)       # a 429 below backs its host off
-    clock = vb._new_york_now                # (frozen below for Workday's probe)
+    clock = vb._mac_now                     # (frozen below for Workday's probe)
     try:
         ats.HTTP_CACHE, ats.HOST_PAUSE, ats.ask_robots = None, 0, asker
         ats._host_gate = seen["gate"].append
@@ -7344,19 +7352,19 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
         # WORKDAY STATES ITS EMPLOYER PER POSTING, so it is read on a SAMPLE (the
         # owner's ruling of 2026-11-27): never `stated`, judged by a rule of its
         # own, asked only inside the wiring door's plan and never around the
-        # Mac's own Workday runs (the clock frozen at 14:00 New York time here).
+        # Mac's own Workday runs (the Mac's clock frozen at 14:00 here).
         # The rule itself is check_workday_is_named_by_a_sample_of_its_postings';
         # this is the manners and the gate on the one shape measured.
         wd_ref, wd_api = ["acmegov", "wd5", "Careers"], _WD_ID_API
         wd_rows = _wd_rows(3)
         wd_routes = {wd_api + r["externalPath"]: _wd_detail("LE-1000 Acme Gov Systems, Inc.")
                      for r in wd_rows}
-        vb._new_york_now = lambda: dt.datetime(2026, 11, 28, 14, 0)
+        vb._mac_now = lambda: dt.datetime(2026, 11, 28, 14, 0)
         try:
             with vb.workday_sampled():
                 got = says("workday", wd_ref, wd_routes, _wd_search(wd_rows, 12))
         finally:
-            vb._new_york_now = clock
+            vb._mac_now = clock
         probed.add("workday")
         v, wrong = gate({"name": "Acme Gov Systems"}, got), gate({"name": "Somebody Else"}, got)
         asked_wd = [wd_api + "/jobs"] + [wd_api + r["externalPath"] for r in wd_rows]
@@ -7981,8 +7989,8 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
                 "HTTPSConnectionPool(host='x', port=443): <urllib3.connection."
                 "HTTPSConnection object at 0x10f3a2b10>: no route to host")
         ats.requests.get = ats.requests.post = raises
-        # (Workday's probe: inside the door, at 14:00 New York time)
-        vb._new_york_now = lambda: dt.datetime(2026, 11, 28, 14, 0)
+        # (Workday's probe: inside the door, at 14:00 on the Mac's clock)
+        vb._mac_now = lambda: dt.datetime(2026, 11, 28, 14, 0)
         for kind in sorted(ats.FETCHERS):
             try:
                 with (vb.workday_sampled() if kind == "workday" else contextlib.nullcontext()):
@@ -8019,7 +8027,7 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
          ats.ask_robots, ats._host_gate) = keep
         ats._HOST_NOT_BEFORE.clear()
         ats._HOST_NOT_BEFORE.update(held)
-        vb._new_york_now = clock
+        vb._mac_now = clock
 
     # -- 8. proven(): the strict gate, case by case -----------------------------
     # WHAT MAY BE SET ASIDE IS A LIST, AND THE LIST IS THE RULE. One word
@@ -8387,20 +8395,31 @@ def check_a_stated_name_does_not_loosen_the_older_doors() -> int:
     # (a jibe site's first page): read so, "Jacobs" on two sampled postings is
     # "matches" for StreetLight Data (Jacobs), and the page belt wires on it.
     # A sample is the wiring door's alone, by its own rule.
-    def sampled(*labels):
-        return {"kind": "workday", "names": sorted({vb.workday_name(x) for x in labels}),
+    def sampled(*labels, listed=None, sample=True):
+        said = {"kind": "workday", "names": sorted({vb.workday_name(x) for x in labels}),
                 "name": sorted({vb.workday_name(x) for x in labels})[0], "stated": False,
                 "how": "workday test sample", "hosts": set(), "n": 9, "site": None,
-                "sample": {"term": "sales", "of": 9, "listed": 5, "asked": len(labels),
-                           "named": len(labels), "labels": list(dict.fromkeys(labels)),
-                           "unread": None}}
+                "sample": {"term": "sales", "of": 9,
+                           "listed": len(labels) if listed is None else listed,
+                           "asked": len(labels), "named": len(labels),
+                           "labels": list(dict.fromkeys(labels)), "unread": None}}
+        if not sample:
+            said.pop("sample")
+        return said
+    # (by its type, whatever its sample: one the shape rule refuses - 2 asked of
+    # 5 listed with nothing unread - and none at all are read no looser: review
+    # of 2026-11-28)
     for company, labels in ((streetlight, ("Jacobs", "Jacobs")),
                             ({"name": "Tyler Technologies"}, ("LE-1000 Tyler", "LE-1000 Tyler")),
                             ({"name": "Xplor Recreation"}, ("Xplor", "Xplor"))):
-        got = vb.judge(company, sampled(*labels))
-        if got["verdict"] == "matches":
-            errors += fail(f"judge() calls a Workday sample naming {labels[0]!r} 'matches' for "
-                           f"{company['name']!r}: a sample of postings is never read loosely")
+        for shape, said in (("a sample", sampled(*labels)),
+                            ("a sample in no shape the probe writes", sampled(*labels, listed=5)),
+                            ("no sample", sampled(*labels, sample=False))):
+            got = vb.judge(company, said)
+            if got["verdict"] == "matches":
+                errors += fail(f"judge() calls a Workday answer ({shape}) naming {labels[0]!r} "
+                               f"'matches' for {company['name']!r}: a sample of postings is never "
+                               f"read loosely")
     if vb.proven({"name": "Tyler Technologies"}, sampled("LE-1000 Tyler", "LE-1000 Tyler"))["ok"]:
         errors += fail("proven() passed a Workday sample naming \"Tyler\" for Tyler Technologies")
     # a website the board gives as its own never makes another name theirs:
@@ -44960,8 +44979,8 @@ class _WiringBox:
         import board_proposals as bp
         self.boards = boards
         # the door asks no Workday host around the Mac's own Workday runs
-        # (verify_boards.workday_quiet): its clock is a seam like the network,
-        # frozen at 14:00 New York time unless a check says otherwise
+        # (verify_boards.workday_quiet): the Mac's clock is a seam like the
+        # network, frozen at 14:00 unless a check says otherwise
         self.clock = clock or dt.datetime(2026, 11, 28, 14, 0)
         self.urls = urls or {}          # each posting's own address, where it matters
         self.lands = lands or {}        # where a posting's short address ends up
@@ -45047,8 +45066,8 @@ class _WiringBox:
         # (a fourth seam, added with the slug of a numbered Workable board: where
         # one address lands. The three ways ats.py walks a redirect are shut too.)
         self._keep_walk = (add_company.lands_at, ats.resolve, ats.follow, ats._one)
-        self._keep_clock = verify_boards._new_york_now
-        verify_boards._new_york_now = lambda: self.clock
+        self._keep_clock = verify_boards._mac_now
+        verify_boards._mac_now = lambda: self.clock
         self._sandbox = _sandbox_admin(self.files)
         self.tmp = self._sandbox.__enter__()
         self.scratch = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-wiring-"))
@@ -45070,7 +45089,7 @@ class _WiringBox:
          was_proven, ats.fetch, ats._get, ats._post_json, ats._page,
          acquisitions.DATA, acquisitions.RULED, acquisitions.ROOT) = self._keep
         add_company.lands_at, ats.resolve, ats.follow, ats._one = self._keep_walk
-        verify_boards._new_york_now = self._keep_clock
+        verify_boards._mac_now = self._keep_clock
         if was_proven is self:
             if hasattr(verify_boards, "proven"):
                 del verify_boards.proven
@@ -56964,19 +56983,30 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         refusal quotes every label and the counts. A brand's site naming its
         parent (Cayenta-shaped) is held. A sample that does not add up is no
         sample. The rule reaches no other type.
-      THE CLOCK. No Workday host is asked from 23:20 to 00:20 or from 06:50
-        to 07:50 New York time, in summer and in winter, whatever zone the
-        clock is given in; a window opening mid-sample stops it there; a
-        clock that cannot be read asks nothing.
+      WHEN THE DOOR MAY ASK (review of 2026-11-28). Never while the Mac's
+        own Workday job holds its lock (workday_snapshot.py takes it for its
+        whole run; the lock is let go however the job ends; one that cannot
+        be asked asks nothing) - at 08:48 too, the 11-28 morning read's last
+        minutes; never from 23:20 to 00:20 or 06:50 to 07:50 on the Mac's
+        own local clock, the one launchd fires on, whatever its zone; never
+        after Workday answered the plan a 429 - on robots.txt too, which is
+        held at the gate and never read as "no robots.txt"; and each asked
+        at the gate right before the send, so a request that waited out a
+        hold into a window is never sent. A window opening mid-sample stops
+        it there; a clock that cannot be read asks nothing. And one plan
+        asks a board its 'sales' search once: the probe takes the reader's
+        first reply.
       THE DOOR. Only wire_found.plan opens the probe (outside it nothing is
         asked); a Workday board passes check 2 only by the Workday rule,
         never by a `stated` it cannot have; its row carries the sample, a
         HOLD quotes the labels and counts, the look and the record's note
         say what was read; a giant is still skipped first, unprobed; inside
-        a window its row is skipped before any Workday request, to be asked
-        again, and never filed; and the write asks check 2 again by the
-        Workday rule over the row's own sample, leaving a row alone whose
-        sample no longer passes it.
+        a window, while the Mac's own job reads, or after a 429 in the plan,
+        its row is skipped before any Workday request, to be asked again,
+        and never filed; the write asks check 2 again by the Workday rule
+        over the row's own sample, leaving a row alone whose sample no
+        longer passes it - counts with a gap, a term not the probe's; and
+        no row's own sample words reach a record's note.
     """
     sys.path.insert(0, str(ROOT / "scripts"))
     import socket
@@ -57017,6 +57047,9 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         def iter_content(self, chunk_size=1):
             for i in range(0, len(self._raw), chunk_size):
                 yield self._raw[i:i + chunk_size]
+
+        def json(self):
+            return json.loads(self._raw)
 
         def close(self):
             pass
@@ -57070,8 +57103,9 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
     def refuse(*_a, **_k):
         raise OSError("selftest refuses the network: no test may ask Workday anything")
     keep = (ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
-            ats.HOST_PAUSE, vb._new_york_now)
-    held = dict(ats._HOST_NOT_BEFORE)
+            ats.HOST_PAUSE, vb._mac_now, robots._rules, ats.WORKDAY_JOB_LOCK, ats.RATE_LIMIT_PAUSE)
+    held, last_429, robots_cache = dict(ats._HOST_NOT_BEFORE), dict(ats._LAST_429), dict(robots._CACHE)
+    lock_dir = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-wd-lock-"))
     shut = [(socket.socket, "connect"), (socket.socket, "connect_ex"),
             (socket, "create_connection"), (socket, "getaddrinfo")]
     kept = [(o, n, getattr(o, n)) for o, n in shut]
@@ -57081,7 +57115,7 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         ats.requests.get, ats.requests.post = send("GET"), send("POST")
         ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, ats.HOST_PAUSE = \
             robots_says, gated.append, None, 0
-        vb._new_york_now = lambda: NOON
+        vb._mac_now = lambda: NOON
 
         # its own board: three postings, each naming its own company
         if vb.WORKDAY_SAMPLED != 5:
@@ -57229,6 +57263,9 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                 ("an address that is no posting's", _wd_search([dict(one_row, externalPath="/x")], 1)),
                 ("an address with a query", _wd_search([dict(one_row, externalPath="/job/a?b=c")], 1)),
                 ("a posting with no title", _wd_search([dict(one_row, title=" ")], 1)),
+                # (one job listed twice: asked twice and counted as the two
+                # postings the rule asks for - review of 2026-11-28)
+                ("one posting listed twice", _wd_search([one_row, dict(one_row)], 2)),
                 ("an answer that is not JSON", (200, "<html></html>", None))):
             board(OWN, OWN)
             routes[("POST", API + "/jobs")] = answer
@@ -57243,42 +57280,63 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                 or "no sampled posting names an employer" not in vb.proven(ACME, got)["why"]:
             errors += fail(f"an empty Workday search was not a sample naming nobody: {got}")
 
-        # -- 3. the clock -----------------------------------------------------------
-        if vb.WORKDAY_QUIET != ((dt.time(23, 20), dt.time(0, 20)), (dt.time(6, 50), dt.time(7, 50))) \
-                or vb.NEW_YORK != "America/New_York":
-            errors += fail(f"the Workday windows are {vb.WORKDAY_QUIET} in {vb.NEW_YORK}: the "
-                           f"owner's Mac reads Workday at 23:40 and 07:10 New York time, and no "
-                           f"host is asked from 23:20 to 00:20 or 06:50 to 07:50")
+        # -- 3. when the door may ask -------------------------------------------------
+        # THE WINDOWS, ON THE MAC'S OWN LOCAL CLOCK (a backstop: the job's lock,
+        # below, is what follows its runs)
+        if vb.WORKDAY_QUIET != ((dt.time(23, 20), dt.time(0, 20)), (dt.time(6, 50), dt.time(7, 50))):
+            errors += fail(f"the Workday windows are {vb.WORKDAY_QUIET}: the owner's Mac reads "
+                           f"Workday at 23:40 and 07:10 its own time, and no host is asked from "
+                           f"23:20 to 00:20 or 06:50 to 07:50")
         for (h, m, sec), quiet in (((23, 19, 59), False), ((23, 20, 0), True), ((23, 59, 59), True),
                                    ((0, 0, 0), True), ((0, 19, 59), True), ((0, 20, 0), False),
                                    ((6, 49, 59), False), ((6, 50, 0), True), ((7, 10, 0), True),
                                    ((7, 49, 59), True), ((7, 50, 0), False), ((14, 0, 0), False)):
             said = vb.workday_quiet(dt.datetime(2026, 11, 28, h, m, sec))
             if bool(said) != quiet or (quiet and (f"{h:02d}:{m:02d}" not in said
-                                                  or "New York" not in said)):
-                errors += fail(f"at {h:02d}:{m:02d}:{sec:02d} New York time workday_quiet says "
+                                                  or "the Mac's clock" not in said)):
+                errors += fail(f"at {h:02d}:{m:02d}:{sec:02d} on the Mac's clock workday_quiet says "
                                f"{said!r}; a Workday host is {'not ' if quiet else ''}asked then")
-        utc = dt.timezone.utc
-        for when, quiet in ((dt.datetime(2026, 7, 16, 3, 30, tzinfo=utc), True),      # 23:30 EDT
-                            (dt.datetime(2026, 12, 16, 3, 30, tzinfo=utc), False),     # 22:30 EST
-                            (dt.datetime(2026, 12, 16, 4, 30, tzinfo=utc), True),      # 23:30 EST
-                            (dt.datetime(2026, 7, 16, 11, 30, tzinfo=utc), True),      # 07:30 EDT
-                            (dt.datetime(2026, 12, 16, 11, 30, tzinfo=utc), False)):   # 06:30 EST
-            if bool(vb.workday_quiet(when)) != quiet:
-                errors += fail(f"at {when.isoformat()} workday_quiet says "
-                               f"{vb.workday_quiet(when)!r}: the windows are New York's wall clock, "
-                               f"in summer and in winter")
+        # launchd fires the job on the Mac's LOCAL clock, whatever zone it is in:
+        # one zone west of New York both windows missed both runs (review of
+        # 2026-11-28). An aware time is read on the Mac's clock, and _mac_now is it.
+        tz_was = os.environ.get("TZ")
+        try:
+            for zone in ("America/Los_Angeles", "America/Chicago", "America/New_York",
+                         "Europe/London", "Asia/Tokyo"):
+                os.environ["TZ"] = zone
+                time.tzset()
+                for day in (dt.date(2026, 7, 16), dt.date(2026, 12, 2)):     # summer and winter
+                    for h, m, quiet in ((23, 40, True), (0, 10, True), (7, 10, True), (7, 49, True),
+                                        (22, 0, False), (8, 0, False), (14, 0, False)):
+                        local = dt.datetime.combine(day, dt.time(h, m)).astimezone()
+                        for when in (local, local.astimezone(dt.timezone.utc)):
+                            if bool(vb.workday_quiet(when)) != quiet:
+                                errors += fail(f"with the Mac in {zone}, at {h:02d}:{m:02d} its own "
+                                               f"time ({when.isoformat()}) workday_quiet says "
+                                               f"{vb.workday_quiet(when)!r}: the windows are the "
+                                               f"Mac's local clock, the one launchd fires on")
+                mine = keep[6]()
+                if mine.tzinfo is None \
+                        or mine.utcoffset() != dt.datetime.now().astimezone().utcoffset():
+                    errors += fail(f"verify_boards._mac_now() is {mine!r} with the Mac in {zone}: "
+                                   f"not the Mac's own local clock")
+        finally:
+            if tz_was is None:
+                os.environ.pop("TZ", None)
+            else:
+                os.environ["TZ"] = tz_was
+            time.tzset()
         # inside a window the probe asks nothing, and says it is of the day
         board(OWN, OWN)
-        vb._new_york_now = lambda: dt.datetime(2026, 11, 28, 23, 41)
+        vb._mac_now = lambda: dt.datetime(2026, 11, 28, 23, 41)
         got = probe()
         if sent or robots_asked or got["transient"] is not True or got["failed"] != "unreadable" \
                 or got["names"] or "23:41" not in (got["how"] or ""):
-            errors += fail(f"the Workday probe asked {[s['url'] for s in sent]} at 23:41 New York "
-                           f"time, or did not say it was not asked: {got}")
+            errors += fail(f"the Workday probe asked {[s['url'] for s in sent]} at 23:41 on the "
+                           f"Mac's clock, or did not say it was not asked: {got}")
         # a window opening mid-sample stops it, and what was read is withdrawn
         ticks = iter([NOON, NOON] + [dt.datetime(2026, 11, 28, 6, 50)] * 9)
-        vb._new_york_now = lambda: next(ticks)
+        vb._mac_now = lambda: next(ticks)
         details = board(OWN, OWN, OWN)
         got = probe()
         if gets() != details[:1] or got["transient"] is not True or got["names"]:
@@ -57287,13 +57345,160 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
 
         def broken():
             raise RuntimeError("no time zone data")
-        vb._new_york_now = broken
+        vb._mac_now = broken
         board(OWN, OWN)
         got = probe()
         if sent or got["transient"] is not True or not vb.workday_quiet():
-            errors += fail(f"a clock that could not be read in New York let the Workday probe ask "
+            errors += fail(f"a clock that could not be read let the Workday probe ask "
                            f"{[s['url'] for s in sent]}")
-        vb._new_york_now = lambda: NOON
+        vb._mac_now = lambda: NOON
+
+        # THE MAC'S OWN WORKDAY JOB, FOLLOWED RATHER THAN GUESSED FROM A CLOCK (review
+        # of 2026-11-28: its morning read ran past 07:50 on 6 of the 10 mornings
+        # from 11-18, 07:12 to 08:51 on 11-28). While it holds its lock no Workday
+        # host is asked at any hour; the lock is let go however the job ends; a
+        # lock that cannot be asked asks nothing; workday_snapshot.py holds it
+        # while it runs.
+        ats.WORKDAY_JOB_LOCK = lock_dir / "com.sledjobs.workday.lock"
+        vb._mac_now = lambda: dt.datetime(2026, 11, 28, 8, 48)
+        board(OWN, OWN)
+        if vb.workday_quiet() is not None or ats.workday_job_reading():
+            errors += fail(f"with no Workday job reading, 08:48 on the Mac's clock is closed: "
+                           f"{vb.workday_quiet()!r}")
+        with ats.workday_job_lock():
+            said = vb.workday_quiet()
+            got = probe()
+        if not said or "workday_snapshot.py" not in said or sent or robots_asked \
+                or got["transient"] is not True or got["names"] \
+                or "workday_snapshot.py" not in (got["how"] or ""):
+            errors += fail(f"at 08:48, while the Mac's own Workday read held its lock, the door "
+                           f"was told {said!r} and the probe asked {[s['url'] for s in sent]}: "
+                           f"{got.get('how')!r}")
+        if vb.workday_quiet() is not None:
+            errors += fail(f"the Workday job's lock was not let go when it ended: {vb.workday_quiet()!r}")
+        holder = subprocess.Popen(
+            [sys.executable, "-c", "import fcntl, os, sys, time\n"
+             "fd = os.open(sys.argv[1], os.O_RDWR | os.O_CREAT)\n"
+             "fcntl.flock(fd, fcntl.LOCK_EX)\nprint('held', flush=True)\ntime.sleep(60)",
+             str(ats.WORKDAY_JOB_LOCK)], stdout=subprocess.PIPE, text=True)
+        try:
+            ready = holder.stdout.readline().strip() == "held"
+            if not ready or not ats.workday_job_reading() or not vb.workday_quiet():
+                errors += fail("a Workday job holding its lock in a process of its own was not seen")
+        finally:
+            holder.kill()
+            holder.wait()
+        if ats.workday_job_reading():
+            errors += fail("a Workday job that was killed still holds its lock: the door would "
+                           "never ask Workday again")
+        (lock_dir / "a-file").write_text("")
+        ats.WORKDAY_JOB_LOCK = lock_dir / "a-file" / "com.sledjobs.workday.lock"
+        said = vb.workday_quiet()
+        if not said or "could not be told" not in said:
+            errors += fail(f"a Workday job's lock that could not be asked let the door ask: {said!r}")
+        ats.WORKDAY_JOB_LOCK = lock_dir / "com.sledjobs.workday.lock"
+        import workday_snapshot as ws
+        under = []
+        run_was, argv_was = ws.run, sys.argv
+        try:
+            ws.run = lambda a: under.append(ats.workday_job_reading()) or 0
+            sys.argv = ["workday_snapshot.py"]
+            ws.main()
+        finally:
+            ws.run, sys.argv = run_was, argv_was
+        if under != [True] or ats.workday_job_reading():
+            errors += fail(f"workday_snapshot.py did not hold the Workday job's lock while it ran "
+                           f"({under}), or kept it after")
+        vb._mac_now = lambda: NOON
+
+        # ASKED AT THE GATE, AFTER ITS WAIT, RIGHT BEFORE THE SEND (review of
+        # 2026-11-28): asked before the wait, a request that slept out an earlier
+        # 429's hold went out up to minutes into a window
+        ats._host_gate = keep[3]
+        try:
+            ats._HOST_NOT_BEFORE.clear()
+            release = time.monotonic() + 0.3
+            ats._HOST_NOT_BEFORE["workday"] = release
+            vb._mac_now = lambda: dt.datetime(2026, 11, 28, 23, 20 if time.monotonic() >= release else 19)
+            board(OWN, OWN)
+            got = probe()
+            if sent or got["transient"] is not True or got["names"]:
+                errors += fail(f"a Workday request the gate held into 23:20 on the Mac's clock was "
+                               f"sent: {[s['url'] for s in sent]}")
+        finally:
+            ats._host_gate = gated.append
+            ats._HOST_NOT_BEFORE.clear()
+            vb._mac_now = lambda: NOON
+
+        # A robots.txt 429 IS "SLOW DOWN", NEVER "NO robots.txt" (review of
+        # 2026-11-28: cached a day as allow-all, it held nothing, and the search
+        # and the details went out half a second later). Through the real
+        # robots.verdict: nothing more is asked, the Workday gate is held, and the
+        # sample is withdrawn, of the day.
+        ats.ask_robots, robots._rules = keep[2], _ROBOTS_RULES     # (the real one: no 404 stand-in)
+        try:
+            robots._CACHE.clear()
+            ats._HOST_NOT_BEFORE.clear()
+            board(OWN, OWN)
+            host = up.urlsplit(API).netloc
+            routes[("GET", f"https://{host}/robots.txt")] = (429, "", {"Retry-After": "120"})
+            got = probe()
+            cached = (robots._CACHE.get(f"https://{host}") or (0, None))[1]
+            if [s["url"] for s in sent] != [f"https://{host}/robots.txt"] \
+                    or got["transient"] is not True or got["names"] \
+                    or ats._HOST_NOT_BEFORE.get("workday", 0.0) <= time.monotonic() + 60 \
+                    or cached is None or cached.rules is not None or cached.ttl > robots.TTL_SERVER:
+                errors += fail(f"a 429 on a Workday host's robots.txt was read as no robots.txt: "
+                               f"sent {[s['url'] for s in sent]}, cached {cached}, {got.get('how')!r}")
+        finally:
+            ats.ask_robots, robots._rules = robots_says, keep[7]
+            robots._CACHE.clear()
+            ats._HOST_NOT_BEFORE.clear()
+            ats._LAST_429.clear()
+
+        # A 429 FROM ANY WORKDAY HOST STOPS WORKDAY FOR THE REST OF THE PLAN
+        # (review of 2026-11-28): its limit is on the caller, so the next board -
+        # on another tenant - is asked nothing, whatever the gate's capped hold
+        # says; and a 429 before this plan opened stops nothing
+        b_api = "https://brandline.wd1.myworkdayjobs.com/wday/cxs/brandline/External"
+        board(OWN, OWN)
+        routes[("POST", API + "/jobs")] = (429, "", {"Retry-After": "3600"})
+        b_rows = _wd_rows(2)
+        routes[("POST", b_api + "/jobs")] = _wd_search(b_rows, 2)
+        for r in b_rows:
+            routes[("GET", b_api + r["externalPath"])] = _wd_detail("Brandline LLC")
+        del sent[:]
+        with vb.workday_sampled():
+            a_said = vb.board_says("workday", REF)
+            b_said = vb.board_says("workday", ["brandline", "wd1", "External"])
+        if [s["url"] for s in sent] != [API + "/jobs"] or a_said["transient"] is not True \
+                or b_said["transient"] is not True or b_said["names"] \
+                or "slow down" not in (b_said["how"] or ""):
+            errors += fail(f"after a 429 the door's plan asked Workday again: "
+                           f"{[s['url'] for s in sent]}; {b_said.get('how')!r}")
+        ats._HOST_NOT_BEFORE.clear()
+        del sent[:]
+        with vb.workday_sampled():
+            fresh = vb.board_says("workday", ["brandline", "wd1", "External"])
+        if fresh["names"] != ["Brandline LLC"]:
+            errors += fail(f"a 429 before the plan opened stopped it: {fresh.get('how')!r}")
+        ats._LAST_429.clear()
+
+        # ONE PLAN ASKS A BOARD ITS 'sales' SEARCH ONCE (review of 2026-11-28): the
+        # probe's sample is the reader's first 'sales' reply, its total and rows
+        details = board(OWN, OWN, OWN, total=3)
+        del sent[:]
+        with vb.workday_sampled():
+            read = ats.fetch_workday(REF)
+            got = vb.board_says("workday", REF)
+        sales = [s for s in sent if s["method"] == "POST" and (s["json"] or {}).get("offset") == 0
+                 and (s["json"] or {}).get("searchText") == "sales"]
+        if len(read) != 3 or len(sales) != 1 or got["names"] != [OWN_NAME] \
+                or (got.get("sample") or {}).get("of") != 3 or gets() != details:
+            errors += fail(f"one plan asked a Workday board its 'sales' search {len(sales)} times, "
+                           f"or the probe did not take the reader's reply: {got.get('sample')}")
+        if ats._WD_KEPT is not None:
+            errors += fail("a Workday reply was kept outside the door's plan")
 
         # -- 4. only the door asks ------------------------------------------------
         board(OWN, OWN)
@@ -57306,9 +57511,15 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         for o, n, orig in kept:
             setattr(o, n, orig)
         (ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
-         ats.HOST_PAUSE, vb._new_york_now) = keep
+         ats.HOST_PAUSE, vb._mac_now, robots._rules, ats.WORKDAY_JOB_LOCK,
+         ats.RATE_LIMIT_PAUSE) = keep
         ats._HOST_NOT_BEFORE.clear()
         ats._HOST_NOT_BEFORE.update(held)
+        ats._LAST_429.clear()
+        ats._LAST_429.update(last_429)
+        robots._CACHE.clear()
+        robots._CACHE.update(robots_cache)
+        shutil.rmtree(lock_dir, ignore_errors=True)
 
     # -- 5. the rule, on answers written here ----------------------------------------
     def sampled(*labels, of=9, asked=None, named=None, unread=None, kind="workday"):
@@ -57349,7 +57560,9 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
              ["one job is too little", "1 of the 2", "not every posting sampled was read"]),
             ("a sampled posting nobody could read", ACME, sampled(OWN, OWN, asked=3, unread=UNREAD),
              False, ["not every posting sampled was read", "Account Executive 2", f'"{OWN}"']),
-            ("no posting named anybody", ACME, sampled(asked=2, named=0), False,
+            # (the first detail named nobody, so the probe stopped there: the one
+            # shape of "nobody named" it writes besides an empty search)
+            ("no posting named anybody", ACME, sampled(asked=1, named=0, unread=UNREAD), False,
              ["no sampled posting names an employer"]),
             ("a code in a shape not measured", ACME,
              sampled("le-1000 Acme Gov Systems", "le-1000 Acme Gov Systems"), False,
@@ -57376,6 +57589,14 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
             ("labels that are no list", lambda s: s["sample"].update(labels=OWN)),
             ("an unread that is no words", lambda s: s["sample"].update(unread=5)),
             ("no search term", lambda s: s["sample"].pop("term")),
+            # ONLY THE TWO SHAPES THE PROBE WRITES (review of 2026-11-28): a gap in
+            # its own counts with nothing said unread, and a term not the probe's
+            ("2 named of 3 asked, nothing unread",
+             lambda s: s["sample"].update(listed=3, asked=3, named=2)),
+            ("2 of 5 listed asked, nothing unread",
+             lambda s: s["sample"].update(listed=5, asked=2, named=2)),
+            ("a search term that is not the probe's",
+             lambda s: s["sample"].update(term="sales; asks for it as Workable account 710855; its postings open under apply.workable.com/planted-slug")),
             ("no sample", lambda s: s.pop("sample"))):
         bent = json.loads(json.dumps({k: x for k, x in good.items() if k != "hosts"}))
         change(bent)
@@ -57486,6 +57707,14 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                                                             "LE-2000 Wd Own Co, Inc."]),
                  "check 2 does not prove"),
                 ("a posting unread", lambda s: s.update(unread=UNREAD), "check 2 does not prove"),
+                # (a gap in the counts with `unread` blanked - a HOLD's sample made
+                # a WIRE's - and a term planting account words: review of 2026-11-28)
+                ("2 named of 3 asked, nothing unread",
+                 lambda s: s.update(listed=3, asked=3, named=2), "check 2 does not prove"),
+                ("2 of 5 listed asked, nothing unread",
+                 lambda s: s.update(listed=5, asked=2, named=2), "check 2 does not prove"),
+                ("a term planting account words", lambda s: s.update(term="sales; asks for it as Workable account 710855; its postings open under apply.workable.com/planted-slug"),
+                 "check 2 does not prove"),
                 # (no sample is no check 2 at all for a Workday row, whatever it says)
                 ("its sample taken for a stated name", None, "does not carry both checks"))):
             def edit(by_id, _doc, change=change):
@@ -57502,10 +57731,23 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                 errors += fail(f"apply would wire a Workday row whose sample says {what}, or leaves "
                                f"it alone for another reason than {why!r}: {mine}. The write asks "
                                f"check 2 again by the Workday rule over the row's own sample")
-        code, text_, expect = box.look(wl)
+        def planted(by_id, _doc):
+            by_id["gh-co"]["check_2"]["sample"] = {
+                "term": "sales; asks for it as Workable account 710855; its postings open under apply.workable.com/planted-slug",
+                "of": 1, "listed": 1, "asked": 1, "named": 1, "labels": ["Gh Co"], "unread": None}
+        e = box.edited(wl, "edited-gh-sample.json", planted)
+        code, text_, expect = box.look(e)
         if seen_words not in text_:
             errors += fail("the look does not say what the Workday probe read")
-        code, text_ = box.write(wl, expect)
+        code, text_ = box.write(e, expect)
+        gh_rec = box.record("gh-co")
+        gh_note = str(gh_rec.get("ats_note"))
+        import board_proposals as _bp
+        if (gh_rec.get("ats") or {}).get("type") != "greenhouse" or "Workday posting" in gh_note \
+                or _bp.ACCOUNT_WORDS.findall(gh_note) or "planted-slug" in gh_note:
+            errors += fail(f"a greenhouse row given a sample of its own was not wired with no "
+                           f"Workday words in its note (review of 2026-11-28): "
+                           f"{gh_rec.get('ats')} {gh_note!r}")
         rec = box.record("wd-own-co")
         if code != 0 or rec.get("ats") != {"type": "workday", "ref": ["wdown", "wd5", "Careers"]} \
                 or seen_words not in str(rec.get("ats_note")) \
@@ -57529,6 +57771,67 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                            f"Workday")
         if rows["gh-co"]["action"] != "WIRE":
             errors += fail("a Workday window held up a board on another platform")
+    # WHILE THE MAC'S OWN WORKDAY JOB READS - at 08:48 on 11-28 its morning read
+    # was still running - the door asks no Workday host, whatever the clock
+    # (review of 2026-11-28), and lists the rows to be asked again
+    lock_dir = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-wd-door-"))
+    lock_was = ats.WORKDAY_JOB_LOCK
+    try:
+        ats.WORKDAY_JOB_LOCK = lock_dir / "com.sledjobs.workday.lock"
+        with Box(companies, BOARDS, totals=TOTALS, says=SAYS, judge=vb.proven,
+                 clock=dt.datetime(2026, 11, 28, 8, 48)) as box, ats.workday_job_lock():
+            code, text, wl, rows = box.plan(results)
+            wd = [cid for cid in rows if cid.startswith("wd-")]
+            if any(rows[cid]["action"] != "SKIP" or rows[cid].get("kind") != "unreadable"
+                   or "workday_snapshot.py" not in rows[cid]["why"]
+                   or "queue_row" in rows[cid] for cid in wd) \
+                    or any(k.startswith("workday/") for k in box.sized + box.asked + box.probed):
+                errors += fail(f"at 08:48, while the Mac's own Workday read held its lock, the door "
+                               f"asked {box.sized + box.asked} or did not skip each Workday row: "
+                               f"{[(c, rows[c]['action'], rows[c].get('why', '')[:90]) for c in wd]}")
+            if rows["gh-co"]["action"] != "WIRE":
+                errors += fail("the Mac's Workday job held up a board on another platform")
+    finally:
+        ats.WORKDAY_JOB_LOCK = lock_was
+        shutil.rmtree(lock_dir, ignore_errors=True)
+
+    # A 429 FROM ANY WORKDAY HOST STOPS WORKDAY FOR THE REST OF THE PLAN (review
+    # of 2026-11-28): the next Workday row is not sized, read or probed. (The
+    # plan takes companies in order: wd-giant-co's is the first Workday board
+    # asked, and its size question is answered 429, as Workday would.)
+    first = "workday/wdgiant/wd5/Careers"
+
+    class SlowBox(Box):
+        def _board_total(self, block):
+            import wire_found as wf
+            if wf.show(block["type"], block["ref"]) == first:
+                self.sized.append(first)
+                try:
+                    ats._back_off("https://wdgiant.wd5.myworkdayjobs.com/wday/cxs/wdgiant/Careers/jobs",
+                                  _Resp(429, {"Retry-After": "3600"}))
+                except ats.RateLimited as exc:
+                    return None, str(exc)[:70]
+            return super()._board_total(block)
+    held_wd, last_wd = ats._HOST_NOT_BEFORE.get("workday"), ats._LAST_429.get("workday")
+    try:
+        with SlowBox(companies, BOARDS, totals=TOTALS, says=SAYS, judge=vb.proven) as box:
+            code, text, wl, rows = box.plan(results)
+            after = [k for k in box.sized + box.asked + box.probed
+                     if k.startswith("workday/") and k != first]
+            later = [cid for cid in ("wd-own-co", "wd-stated-co", "wd-parent-co")
+                     if rows[cid]["action"] != "SKIP" or "queue_row" in rows[cid]
+                     or "slow down" not in (rows[cid].get("why") or "")]
+            if first not in box.sized or after or later or rows["wd-giant-co"]["action"] != "SKIP":
+                errors += fail(f"after a 429 on one Workday board the door asked Workday {after} for "
+                               f"the next, or did not skip {later} saying why")
+            if rows["gh-co"]["action"] != "WIRE":
+                errors += fail("a 429 from Workday held up a board on another platform")
+    finally:
+        for d, v in ((ats._HOST_NOT_BEFORE, held_wd), (ats._LAST_429, last_wd)):
+            if v is None:
+                d.pop("workday", None)
+            else:
+                d["workday"] = v
     return errors
 
 

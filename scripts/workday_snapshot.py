@@ -206,6 +206,18 @@ def main() -> int:
     ap.add_argument("--push", action="store_true", help="the nightly job: update, read, commit, push")
     ap.add_argument("--updated", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args()
+    # HELD FROM THE TOP OF THE RUN TO ITS EXIT (review of 2026-11-28): while
+    # this lock is held the wiring door asks no Workday host
+    # (verify_boards.workday_quiet). Its morning read ran past 07:50 on 6 of
+    # the 10 mornings from 11-18, and launchd starts a missed run whenever
+    # the Mac wakes, so the door follows the run, not the clock. The re-exec
+    # below lets it go for a moment, and the new process takes it again
+    # before it reads anything.
+    with ats.workday_job_lock():
+        return run(a)
+
+
+def run(a) -> int:
     if a.push and not a.updated:
         # Move to origin/main, then start again: this process imported
         # yesterday's ats.py, and tonight's read should be main's.

@@ -13,6 +13,11 @@
   It runs in its own worktree, never a checkout anyone edits in: --push refuses
   a checkout with any change besides the snapshot, then stands on origin/main.
 
+  While it runs it holds ~/Library/Caches/com.sledjobs.workday.lock
+  (ats.WORKDAY_JOB_LOCK), and the wiring door asks no Workday host while that
+  lock is held, nor from 23:20 to 00:20 or 06:50 to 07:50 on this Mac's own
+  clock (verify_boards.workday_quiet; review of 2026-11-28).
+
   Install (replace __HOME__ with your home directory, __PYTHON__ with the
   python3 that has `requests`):
     git -C ~/govtech-dock fetch origin

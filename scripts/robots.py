@@ -25,7 +25,11 @@ the blind review of the first version, 2026-10-09.
 WHAT EACH ANSWER MEANS:
   - 200: the file's rules, for our product token or else `*`;
   - 4xx (none, or refused): no rules, so reading is allowed;
-  - 5xx: keep out, and ask again within the hour;
+  - 5xx, and a 429: keep out, and ask again within the hour. A 429 is "slow
+    down", never "no robots.txt" (review of 2026-11-28: filed with the other
+    4xx it was cached for a day as allow-all, held nothing, and the requests
+    it governed went out half a second later); its hold is recorded at the
+    host's gate as any 429 is (ats._held);
   - no answer at all: keep out for THIS request only. It is a network
     failure, not a refusal, and is reported as one ("network error: ..."), so
     the board crawl's one transient retry applies and a site that was down
@@ -294,7 +298,7 @@ def _rules(base: str, fetch=None) -> _Answer:
         return _Answer(None, "network", type(exc).__name__, exc, TTL_NETWORK)
     if status == 200:
         return _Answer(rules_for(parse(text or "")))
-    if 400 <= status < 500:
+    if 400 <= status < 500 and status != 429:
         return _Answer([])                              # unavailable: no rules
     return _Answer(None, "server", f"HTTP {status}", None, TTL_SERVER)
 
@@ -309,6 +313,12 @@ def _ask(url: str) -> tuple[int, str]:
     except ImportError:                                 # pragma: no cover
         pass
     r = requests.get(url, headers=UA, timeout=TIMEOUT, stream=True)
+    if r.status_code == 429:
+        try:
+            import ats
+            ats._held(url, r)                           # held at the gate, as any 429
+        except ImportError:                             # pragma: no cover
+            pass
     try:
         raw = b""
         for chunk in r.iter_content(chunk_size=65536):

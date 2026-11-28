@@ -387,15 +387,23 @@ def many(n: int, word: str = "posting") -> str:
     return f"{n} {word}" if n == 1 else f"{n} {word}s"
 
 
-def sampled_words(check_2: dict) -> str:
+def sampled_words(check_2: dict, kind) -> str:
     """' on 3 of the 3 Workday postings asked (the first 3 of the 12 its
     "sales" search lists)' - what a Workday board's check 2 read, for the
-    look, a HOLD's lead and the record's note - or "" for any other row."""
+    look, a HOLD's lead and the record's note - or "" for any other row.
+
+    ONLY COUNTS AND THE PROBE'S OWN TERM, ON A WORKDAY ROW ALONE (review of
+    2026-11-28). The row's own `term`, printed as written, put "asks for it
+    as Workable account N" into a wired record's note from an edited
+    worklist, on any type with a sample, past note_apart - and every later
+    door reads those words back as a pair on file."""
     s = check_2.get("sample") if isinstance(check_2, dict) else None
-    if not isinstance(s, dict):
+    counts = [s.get(k) for k in ("named", "asked", "listed", "of")] if isinstance(s, dict) else []
+    if kind != "workday" or not counts or not all(type(n) is int for n in counts):
         return ""
-    return (f' on {s.get("named")} of the {s.get("asked")} Workday posting(s) asked (the first '
-            f'{s.get("listed")} of the {s.get("of")} its "{s.get("term")}" search lists)')
+    named, asked, listed, of = counts
+    return (f' on {named} of the {asked} Workday posting(s) asked (the first {listed} of the '
+            f'{of} its "{ats.WD_NAME_TERM}" search lists)')
 
 
 def pointer(seen: dict, full: bool = True) -> str:
@@ -3629,7 +3637,7 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     mismatch = not passed and stated and bool(names)
     if not passed:
         doubts.insert(0, why_2)
-    lead = (f'the board names "{calls}"{sampled_words(base["check_2"])}, which is this '
+    lead = (f'the board names "{calls}"{sampled_words(base["check_2"], kind)}, which is this '
             f'company, but ' if passed else "")
     asks = account_words(base)
     identity_why = (f"{lead}{'; '.join(doubts)}; {pointer(seen)}"
@@ -3917,7 +3925,7 @@ def _line(row: dict, name: str | None = None) -> str:
         asks = (f"; {row['posting_asks']}, and each one whose page named a board named this one"
                 if row.get("posting_asks") else "")
         return (f"{head} {many(row['postings'])}; board names "
-                f"\"{row['check_2']['name']}\"{sampled_words(row['check_2'])}; "
+                f"\"{row['check_2']['name']}\"{sampled_words(row['check_2'], row.get('type'))}; "
                 f"{pointer(row['check_1'], full=False)}{asks}{note}")
     asks = f"; {row['posting_asks']}" if row.get("posting_asks") else ""
     if row["action"] == "HOLD":
@@ -5268,7 +5276,8 @@ def note_for(row: dict, today: str, noted: bool = False) -> str:
     asks = account_words(row) if noted else ""
     return (f"wired {today}: {pointer(c1, full=False)}"
             + (f", and {asks}" if asks else "")
-            + f"; the board names \"{c2['name']}\"{sampled_words(c2)}; {many(row['postings'])} read"
+            + f"; the board names \"{c2['name']}\"{sampled_words(c2, row.get('type'))}; "
+            + f"{many(row['postings'])} read"
             + (f" {read_on}" if read_on and read_on != today else ""))
 
 
@@ -5278,9 +5287,11 @@ def note_apart(row: dict, noted: bool) -> bool:
     as a pair or an address on file (board_proposals.ACCOUNT_WORDS,
     PAGE_WORDS) beyond what the door's own part of the note says? The note
     as it will be written, against the same note with those two quoted as
-    nothing (review 10, 2026-11-23)."""
+    nothing (review 10, 2026-11-23) - and with no Workday sample, whose
+    words are the row's too (review of 2026-11-28)."""
     bare = dict(row, check_1=dict(row["check_1"], page="their site"),
-                check_2=dict(row["check_2"], name="-"))
+                check_2=dict({k: v for k, v in row["check_2"].items() if k != "sample"},
+                             name="-"))
     real, own = note_for(row, "0000-00-00", noted), note_for(bare, "0000-00-00", noted)
     return any(rx.findall(real) != rx.findall(own)
                for rx in (board_proposals.ACCOUNT_WORDS, board_proposals.PAGE_WORDS))
