@@ -84866,8 +84866,8 @@
     "category": "Suppliers & Services",
     "description": "Survey and experience management software - exhibited at ICMA 2025",
     "ats": {
-      "type": "html",
-      "ref": "https://www.qualtrics.com/careers/us/en"
+      "type": "phenom",
+      "ref": "https://www.qualtrics.com/careers/us/en/"
     },
     "hiring": {
       "status": "Unknown",
@@ -84973,7 +84973,8 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "ats_note": "wired 2026-11-28: qualtrics.com/careers/us/en loads the board; the board names \"Qualtrics\"; 162 postings read"
   },
   {
     "id": "quorum",
@@ -228022,8 +228023,8 @@
     "category": "Procurement & Payments",
     "description": "Sells payment, bill pay, tax payment and benefits disbursement systems to government agencies, schools and utilities, alongside banking technology - exhibited at NASWA 2025",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.fiserv.com/us/en"
+      "type": "phenom",
+      "ref": "https://careers.fiserv.com/us/en/"
     },
     "hiring": {
       "status": "Unknown",
@@ -228070,7 +228071,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "wired 2026-11-28: careers.fiserv.com/us/en loads the board; the board names \"Fiserv\"; 219 postings read"
   },
   {
     "id": "gigamon",
@@ -231339,8 +231341,8 @@
     "category": "IT & AI Platforms",
     "description": "Sells a cloud data and AI platform to federal, state and local government agencies and education institutions - exhibited at NASWA 2025, MESC 2026, DISTRIBUTECH 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.snowflake.com/us/en"
+      "type": "phenom",
+      "ref": "https://careers.snowflake.com/us/en/"
     },
     "hiring": {
       "status": "Unknown",
@@ -231367,7 +231369,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "wired 2026-11-28: careers.snowflake.com/us/en loads the board; the board names \"Snowflake\"; 347 postings read"
   },
   {
     "id": "socure",

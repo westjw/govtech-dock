@@ -5351,5 +5351,38 @@
    "read_at": "2026-11-28T02:24:13-05:00",
    "page": "https://app.eightfold.ai/careers/search"
   }
+ },
+ {
+  "id": "adobe",
+  "name": "Adobe",
+  "was": "html",
+  "found": {
+   "type": "phenom",
+   "ref": "https://careers.adobe.com/us/en/"
+  },
+  "saw": "var phApp = phApp || {baseUrl: https://careers.adobe.com/us/en/}",
+  "times": 1,
+  "verified": "210 posting(s) readable - the Phenom reader reads only two sales searches, and the whole board holds 263",
+  "board_calls_itself": "Adobe",
+  "identity": "unknown",
+  "identity_why": "the board names \"Adobe\", which is this company, but their own site also names other:semrush.com, a job platform the crawl cannot read, so which board they hire through today is not settled; a note about its board is already on file, and wiring would replace it: \"confirmed by hand in admin 2026-08-24\"; https://careers.adobe.com/us/en/search-results/careers loads the board",
+  "postings": 210,
+  "titles": [
+   "2027 MBA University Graduate - ACS Account Executive",
+   "Executive Assistant, Adobe Creative",
+   "Customer Success Account Manager",
+   "Sr. Technical Account Manager",
+   "Professional Services Account Executive-Spanish",
+   "Customer Success Account Manager",
+   "Enterprise Sales Account Director - DHS/DOJ",
+   "Enterprise Sales Account Manager - Creativity & Productivity (C&P)"
+  ],
+  "filed": {
+   "by": "agent:coverage-phenom-api-2026-11-28",
+   "on": "2026-11-28",
+   "at": "2026-11-28T12:21:43-05:00",
+   "read_at": "2026-11-28T12:08:40-05:00",
+   "page": "https://careers.adobe.com/us/en/search-results/careers"
+  }
  }
 ]
