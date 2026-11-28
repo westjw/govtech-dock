@@ -2638,11 +2638,12 @@ _ADP_FIGURE = re.compile(r"[0-9][0-9,]*(?:\.[0-9]+)?")
 # labels its rows carry exactly), and Comtech's 'Calgary, Calgary, CA'. Each
 # read as a US state, or as nowhere. So a label ending in another country's
 # code is ADP's own - its last part the country - where it is "City, Region,
-# CC" with the region a code, as above, where it ends in the row's own
-# address block (cityName, then countrySubdivisionLevel1, the empty ones left
-# out) followed by the code, as every one of the 70 places read on 2026-11-27
-# does, or where it is a code alone that no US state goes by ('GB' is the
-# United Kingdom).
+# CC" with the region a code, as above, where it is the row's own address
+# block (cityName, then countrySubdivisionLevel1, the empty ones left out)
+# followed by the code, as every one of the 70 places read on 2026-11-27 is,
+# or those after a site's name and a comma ('Calgary - Remote, Calgary, CA',
+# a Comtech site), or where it is a code alone that no US state goes by,
+# with no address block ('GB' is the United Kingdom).
 #
 # NOTHING IN A PLACE ABROAD READS AS THE US (second repair pass, 2026-11-28).
 # Written with the country's name, ADP's own label keeps every part but one
@@ -2664,6 +2665,22 @@ _ADP_FIGURE = re.compile(r"[0-9][0-9,]*(?:\.[0-9]+)?")
 # code no US state goes by stays as written where it is more than the code
 # ('QATAR, QA'; 'Adelaide, SA' with no address of its own - a client's South
 # Australia - is not made Saudi Arabia).
+#
+# WHAT A "<SITE> - " CUT LEAVES IS THE CLIENT'S (third repair pass,
+# 2026-11-28). Zenner types its sites 'Minol - Addison, TX', and what the
+# reader leaves once it cuts the '<site> - ' label is the client's text even
+# where it reads exactly as the row's address and a code: with the address
+# Wilmington and no region, 'Minol - Wilmington, DE' was Wilmington, Germany,
+# 'Zenner - Banning, CA' Banning, Canada, and 'Minol - Indianapolis, IN'
+# Indianapolis, India, each off the US board. So there it reads as ADP's own
+# only in the "City, Region, CC" shape or as the address after a site's name
+# and a comma, and otherwise as a label that is not ADP's own, above: no
+# place where it ends in a code a US state goes by too, unless it says which,
+# and kept as written where it ends in another code. And a code alone no
+# US state goes by is a country only where nothing was cut from in front of
+# it and the row has no address, as ADP's own country-only label comes:
+# 'Remote - SE' (a Southeast territory) and 'SE' beside the address Atlanta,
+# GA stay as written, never Sweden.
 #
 # A ROW IN THE US AND ABROAD (second repair pass, 2026-11-28). A row lists
 # several places - Comtech's 'Sales Director' four US sites - and a country's
@@ -2753,14 +2770,15 @@ def _adp_us_part(part: str) -> bool:
     return bool(_roles._codes_in(part)) or _roles.is_us(part) is True
 
 
-def _adp_where(s: str, city: str = "", region: str = "") -> tuple[str, str | None]:
+def _adp_where(s: str, city: str = "", region: str = "", typed: bool = False) -> tuple[str, str | None]:
     """(an ADP place label as the board reads it, the code of the country
-    abroad it names - or None), given the row's own address: see A PLACE
-    ABROAD and what follows it. ADP's own label ending in another country's
-    code is written with the country's name, no part of it reading as the
-    US; a label ending in a code a US state goes by too that is not ADP's own
-    is no place ("") unless it says which; anything else exactly as
-    written."""
+    abroad it names - or None), given the row's own address and whether the
+    label is what was left once the reader cut a "<site> - " label from in
+    front of it (`typed`): see A PLACE ABROAD and what follows it. ADP's own
+    label ending in another country's code is written with the country's
+    name, no part of it reading as the US; a label ending in a code a US
+    state goes by too that is not ADP's own is no place ("") unless it says
+    which; anything else exactly as written."""
     import roles as _roles
     parts = [p.strip() for p in s.split(",")]
     code = parts[-1]
@@ -2768,13 +2786,14 @@ def _adp_where(s: str, city: str = "", region: str = "") -> tuple[str, str | Non
     if country is None:
         return s, None
     tail = ", ".join([x for x in (city, region) if x] + [code])
-    own = bool(_ADP_PLACE.fullmatch(s)) or bool((city or region) and (s == tail or s.endswith(", " + tail)))
+    own = bool(_ADP_PLACE.fullmatch(s)) or bool((city or region) and ((s == tail and not typed)
+                                                                      or s.endswith(", " + tail)))
     if code in _roles.STATE_CODES:
         if (not own and region == code) or (len(parts) == 2 and _roles.US_CITY.fullmatch(parts[0])):
             return s, None                  # the state's: its own region, or a US city
         if not own:
             return "", None                 # cannot be told: no place, never a US state
-    elif not own and len(parts) > 1:
+    elif not own and (len(parts) > 1 or typed or city or region):
         return s, None                      # the client's words, ending in no US state's code
     return ", ".join([p for p in parts[:-1] if p and not _adp_us_part(p)] + [country]), code
 
@@ -3017,7 +3036,7 @@ def adp_rows(reqs: list[dict], cid: str, cc: str, lang: str) -> list[dict]:
         for L in r.get("requisitionLocations") or []:
             s = (((L.get("nameCode") or {}).get("shortName") or "") if isinstance(L, dict) else "").strip()
             place, code = _adp_where(s.split(" - ", 1)[-1] if " - " in s else s,
-                                     *_adp_address(L)) if s else ("", None)
+                                     *_adp_address(L), typed=" - " in s) if s else ("", None)
             if place:
                 (abroad if code else locs).append((place, code))
         # A ROW IN THE US AND ABROAD (above): its places abroad only where it

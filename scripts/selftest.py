@@ -8436,7 +8436,9 @@ def check_the_adp_reader_reads_its_whole_board() -> int:
     # them; no part of a place abroad that reads as a US state, by its code or
     # its name; a bare code no US state goes by is that country; a client's
     # 'City, ST' kept where its address or a US city says it is the state; and
-    # a row in the US and abroad listed at its places in the US.)
+    # a row in the US and abroad listed at its places in the US. Third repair
+    # pass, 2026-11-28: what a '<site> - ' cut leaves is the client's text,
+    # and a bare code is a country only with nothing cut and no address.)
     import roles
 
     def board_us(row):
@@ -8469,6 +8471,12 @@ def check_the_adp_reader_reads_its_whole_board() -> int:
         (" GB", ("", ""), "United Kingdom", False),
         (" FR", ("", ""), "France", False),
         (" AE", ("", ""), "United Arab Emirates", False),
+        # ...where it is ADP's own: nothing cut from in front of it, and no
+        # address block (third repair pass: 'Remote - SE', a Southeast
+        # territory, was Sweden, and so was 'SE' beside the address Atlanta, GA)
+        ("Remote - SE", ("", ""), "SE", None),
+        ("Field - MW", ("Chicago", "IL"), "MW", None),
+        ("SE", ("Atlanta", "GA"), "SE", None),
         # no region, as ADP leaves an empty part out (Hidden Level's ' Remote, US');
         # Comtech's sites 'Calgary, Calgary, CA' and 'Calgary - Remote, Calgary, CA'
         (" Remote, CA", ("Remote", ""), "Remote, Canada", False),
@@ -8501,6 +8509,15 @@ def check_the_adp_reader_reads_its_whole_board() -> int:
         (" Quebec, CA", ("Springfield", "IL"), "", None),
         ("Dublin - CA", ("", ""), "", None),
         ("Minol - Wilmington, DE", ("", ""), "", None),
+        # ...and so is what is left of a '<site> - ' label once it is cut, even
+        # where it reads as the row's address and a code (third repair pass:
+        # with the address Wilmington and no region, 'Minol - Wilmington, DE'
+        # was Wilmington, Germany, and 'Zenner - Banning, CA' Banning, Canada);
+        # one ending in a code no US state goes by is kept as written
+        ("Minol - Wilmington, DE", ("Wilmington", ""), "", None),
+        ("Zenner - Banning, CA", ("Banning", ""), "", None),
+        ("Minol - Indianapolis, IN", ("Indianapolis", ""), "", None),
+        ("Field - Chicago, MW", ("Chicago", ""), "Chicago, MW", True),   # was Malawi
         # ...unless it says which: its last part is the row's own region, or it
         # is 'City, ST' with a city the board knows as American (second repair
         # pass: 'Minol - Atlanta, GA' had lost its place; 'Atlanta, GA' with
