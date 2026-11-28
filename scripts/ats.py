@@ -2580,11 +2580,12 @@ def fetch_html(url: str) -> list[dict]:
 # in the board's own language (en_US for every board on file); the day
 # posted, from customFieldGroup's PostingDate - never postDate (_adp_posted);
 # and pay, from the row's own pay fields where the list carries them
-# (_adp_pay). NEVER READ: ApplicantCount (customFieldGroup.numberFields; 0.0 on
-# every list row, 73 in a posting's detail answer), a count of the people who
-# applied - the employer's internal data - and InternalPostingFlag; no row
-# carries anything but the five fields named here. The detail answer (one
-# request a posting) is not asked.
+# (_adp_pay); and, on a row whose every place is abroad, that country in
+# office_hint (A ROW IN THE US AND ABROAD below). NEVER READ: ApplicantCount
+# (customFieldGroup.numberFields; 0.0 on every list row, 73 in a posting's
+# detail answer), a count of the people who applied - the employer's
+# internal data - and InternalPostingFlag; no row carries anything but the
+# fields named here. The detail answer (one request a posting) is not asked.
 #
 # EVERY REQUEST IS ASKED IN PLACE (_adp_api): robots.txt asked at the hop
 # (_page; the host's robots.txt is an HTML sign-in page with no rule in it,
@@ -2614,46 +2615,120 @@ _ADP_FIGURE = re.compile(r"[0-9][0-9,]*(?:\.[0-9]+)?")
 # roles.is_us) takes a last two-letter part for a US state: Calgary was
 # California, US, and 'KA, IN' would be Indiana. Such a label is written with
 # its country's name ('Calgary, AB, Canada'), which reads as abroad. Every
-# label ending in US and every code not below is kept exactly as written, so
-# no posting on file moves (its place is half of its id; every ADP place on
-# file ends in US, in TX - no country's code - or in no code at all): the
-# table holds each ISO code that is also a US state's, and the countries a
-# US-sold company most often hires in.
+# label ending in US, in a US territory's code (AS, GU, MP, PR, UM, VI) or in
+# anything that is no country's code ('Addison, TX', 'Bay Area') is kept
+# exactly as written, so no posting on file moves (its place is half of its
+# id; every ADP place on file ends in US, in TX or in no code at all).
+#
+# EVERY COUNTRY'S CODE (second repair pass, 2026-11-28). The table held the 26
+# codes a US state goes by too and 30 more, so ' Muscat, MA, OM', ' Al Wakrah,
+# WA, QA' and ' Managua, MN, NI' stayed as written and were US postings, and
+# ' Abu Dhabi, AZ, AE' and ' Lagos, LA, NG' had US offices (Arizona,
+# Louisiana): Comtech's own career centre lists sites in Qatar, Pakistan, the
+# UAE, Kuwait, Lebanon and Cameroon. It holds every ISO 3166-1 code now but
+# the US's and its territories', and Kosovo's XK.
 #
 # ADP'S OWN LABEL IS ITS ADDRESS AND ITS COUNTRY (repair pass, 2026-11-28).
 # The label leaves an empty part out - ' Remote, US' (cityName Remote, no
 # region), ' US' (no address at all) - and a client may type the region in
 # full: Userful's own career centre lists 'Quebec, CA', 'Victoria, British
 # Columbia, CA', 'Toronto, Ontario, CA', 'Buenos Aires, Buenos Aires City,
-# AR', 'Bangalore, Karnataka, IN' and bare 'CA', 'IN', 'IL', 'DE' among its
-# places (its LOCATION facet, 2026-11-27, whose labels its rows carry
-# exactly), and Comtech's 'Calgary, Calgary, CA'. Each read as a US state.
-# So a label ending in a code below is ADP's own - its last part the country
-# - where it is "City, Region, CC" with the region a code, as above, or
-# where it ends in the row's own address block (cityName, then
-# countrySubdivisionLevel1, the empty ones left out) followed by the code,
-# as every one of the 70 places read on 2026-11-27 does. Written with the
-# country's name, it keeps every part but a region that is a US state's
-# code, which the board would read as the office: 'Madrid, MD, ES' (a
-# Comtech site) is 'Madrid, Spain', never Maryland. A label that ends in a
-# code a US state goes by too and that is not ADP's own cannot be told -
-# Comtech's sites 'OK' and 'Dublin - CA' are typed by the client, as are
-# Zenner's 'Minol - Addison, TX'; a bare 'CA' with no address is a country
-# with no city or a site named CA - and no place is written for it, never a
-# US state; any other code's label stays as written (it reads as abroad).
+# AR', 'Bangalore, Karnataka, IN' and bare 'CA', 'IN', 'IL', 'DE', 'GB', 'JO',
+# 'SA' and 'FR' among its places (its LOCATION facet, 2026-11-27, whose
+# labels its rows carry exactly), and Comtech's 'Calgary, Calgary, CA'. Each
+# read as a US state, or as nowhere. So a label ending in another country's
+# code is ADP's own - its last part the country - where it is "City, Region,
+# CC" with the region a code, as above, where it ends in the row's own
+# address block (cityName, then countrySubdivisionLevel1, the empty ones left
+# out) followed by the code, as every one of the 70 places read on 2026-11-27
+# does, or where it is a code alone that no US state goes by ('GB' is the
+# United Kingdom).
+#
+# NOTHING IN A PLACE ABROAD READS AS THE US (second repair pass, 2026-11-28).
+# Written with the country's name, ADP's own label keeps every part but one
+# the board would read as somewhere in the US (_adp_us_part): a state by its
+# code ('Madrid, MD, ES', a Comtech site, is 'Madrid, Spain', never Maryland)
+# or by its name ('Tijuana, Baja California, MX' is 'Tijuana, Mexico', never
+# a California office; 'Delaware, ON, CA' is 'ON, Canada'), or a place
+# roles.is_us reads as American (a US city, 'USA').
+#
+# A LABEL THAT IS NOT ADP'S OWN. One ending in a code a US state goes by too
+# cannot be told - Comtech's sites 'OK' and 'Dublin - CA' are typed by the
+# client, as are Zenner's 'Minol - Addison, TX'; a bare 'CA' with no address
+# is a country with no city or a site named CA - and no place is written for
+# it, never a US state, unless the label says which: its last part is the
+# row's own region (the address 'Atlanta, GA' under the label 'Minol -
+# Atlanta, GA' is the state of Georgia), or it is "City, ST" with a city the
+# board knows as American (roles.US_CITY: 'Atlanta, GA' is never Gabon) -
+# kept exactly as written, as the reader always kept them. One ending in a
+# code no US state goes by stays as written where it is more than the code
+# ('QATAR, QA'; 'Adelaide, SA' with no address of its own - a client's South
+# Australia - is not made Saudi Arabia).
+#
+# A ROW IN THE US AND ABROAD (second repair pass, 2026-11-28). A row lists
+# several places - Comtech's 'Sales Director' four US sites - and a country's
+# name anywhere in a location reads as abroad to roles.is_us, so a role open
+# in Gatineau and in Stoughton, written 'Gatineau, QC, Canada, Stoughton, MA,
+# US', left the front page and the US board. So a row lists its places abroad
+# only where it lists no other place: beside one kept as written they are
+# left out, and the row is listed at its other places exactly as before. A
+# row whose every place is abroad carries the first one's country in
+# office_hint - no office - which settles is_us where the place's words do
+# not ('Muscat, Oman' names nothing roles.NON_US knows).
 _ADP_ABROAD = {
-    "AL": "Albania", "AR": "Argentina", "AZ": "Azerbaijan", "CA": "Canada", "CO": "Colombia",
-    "DE": "Germany", "GA": "Gabon", "ID": "Indonesia", "IL": "Israel", "IN": "India",
-    "KY": "Cayman Islands", "LA": "Laos", "MA": "Morocco", "MD": "Moldova", "ME": "Montenegro",
-    "MN": "Mongolia", "MO": "Macao", "MS": "Montserrat", "MT": "Malta", "NC": "New Caledonia",
-    "NE": "Niger", "PA": "Panama", "SC": "Seychelles", "SD": "Sudan", "TN": "Tunisia",
-    "VA": "Vatican City",
-    "MX": "Mexico", "GB": "United Kingdom", "IE": "Ireland", "FR": "France", "NL": "Netherlands",
-    "BE": "Belgium", "ES": "Spain", "IT": "Italy", "PT": "Portugal", "CH": "Switzerland",
-    "AT": "Austria", "SE": "Sweden", "NO": "Norway", "DK": "Denmark", "FI": "Finland",
-    "PL": "Poland", "AU": "Australia", "NZ": "New Zealand", "JP": "Japan", "KR": "Korea",
-    "CN": "China", "SG": "Singapore", "PH": "Philippines", "BR": "Brazil", "CL": "Chile",
-    "PE": "Peru", "CR": "Costa Rica", "ZA": "South Africa"}
+    "AD": "Andorra", "AE": "United Arab Emirates", "AF": "Afghanistan",
+    "AG": "Antigua and Barbuda", "AI": "Anguilla", "AL": "Albania", "AM": "Armenia", "AO": "Angola",
+    "AQ": "Antarctica", "AR": "Argentina", "AT": "Austria", "AU": "Australia", "AW": "Aruba",
+    "AX": "Aland Islands", "AZ": "Azerbaijan", "BA": "Bosnia and Herzegovina", "BB": "Barbados",
+    "BD": "Bangladesh", "BE": "Belgium", "BF": "Burkina Faso", "BG": "Bulgaria", "BH": "Bahrain",
+    "BI": "Burundi", "BJ": "Benin", "BL": "Saint Barthelemy", "BM": "Bermuda", "BN": "Brunei",
+    "BO": "Bolivia", "BQ": "Caribbean Netherlands", "BR": "Brazil", "BS": "Bahamas", "BT": "Bhutan",
+    "BV": "Bouvet Island", "BW": "Botswana", "BY": "Belarus", "BZ": "Belize", "CA": "Canada",
+    "CC": "Cocos Islands", "CD": "Democratic Republic of the Congo", "CF": "Central African Republic",
+    "CG": "Republic of the Congo", "CH": "Switzerland", "CI": "Ivory Coast", "CK": "Cook Islands",
+    "CL": "Chile", "CM": "Cameroon", "CN": "China", "CO": "Colombia", "CR": "Costa Rica", "CU": "Cuba",
+    "CV": "Cape Verde", "CW": "Curacao", "CX": "Christmas Island", "CY": "Cyprus", "CZ": "Czechia",
+    "DE": "Germany", "DJ": "Djibouti", "DK": "Denmark", "DM": "Dominica", "DO": "Dominican Republic",
+    "DZ": "Algeria", "EC": "Ecuador", "EE": "Estonia", "EG": "Egypt", "EH": "Western Sahara",
+    "ER": "Eritrea", "ES": "Spain", "ET": "Ethiopia", "FI": "Finland", "FJ": "Fiji",
+    "FK": "Falkland Islands", "FM": "Micronesia", "FO": "Faroe Islands", "FR": "France", "GA": "Gabon",
+    "GB": "United Kingdom", "GD": "Grenada", "GE": "Georgia", "GF": "French Guiana", "GG": "Guernsey",
+    "GH": "Ghana", "GI": "Gibraltar", "GL": "Greenland", "GM": "Gambia", "GN": "Guinea",
+    "GP": "Guadeloupe", "GQ": "Equatorial Guinea", "GR": "Greece",
+    "GS": "South Georgia and the South Sandwich Islands", "GT": "Guatemala", "GW": "Guinea-Bissau",
+    "GY": "Guyana", "HK": "Hong Kong", "HM": "Heard Island and McDonald Islands", "HN": "Honduras",
+    "HR": "Croatia", "HT": "Haiti", "HU": "Hungary", "ID": "Indonesia", "IE": "Ireland", "IL": "Israel",
+    "IM": "Isle of Man", "IN": "India", "IO": "British Indian Ocean Territory", "IQ": "Iraq",
+    "IR": "Iran", "IS": "Iceland", "IT": "Italy", "JE": "Jersey", "JM": "Jamaica", "JO": "Jordan",
+    "JP": "Japan", "KE": "Kenya", "KG": "Kyrgyzstan", "KH": "Cambodia", "KI": "Kiribati",
+    "KM": "Comoros", "KN": "Saint Kitts and Nevis", "KP": "North Korea", "KR": "South Korea",
+    "KW": "Kuwait", "KY": "Cayman Islands", "KZ": "Kazakhstan", "LA": "Laos", "LB": "Lebanon",
+    "LC": "Saint Lucia", "LI": "Liechtenstein", "LK": "Sri Lanka", "LR": "Liberia", "LS": "Lesotho",
+    "LT": "Lithuania", "LU": "Luxembourg", "LV": "Latvia", "LY": "Libya", "MA": "Morocco",
+    "MC": "Monaco", "MD": "Moldova", "ME": "Montenegro", "MF": "Saint Martin", "MG": "Madagascar",
+    "MH": "Marshall Islands", "MK": "North Macedonia", "ML": "Mali", "MM": "Myanmar",
+    "MN": "Mongolia", "MO": "Macao", "MQ": "Martinique", "MR": "Mauritania", "MS": "Montserrat",
+    "MT": "Malta", "MU": "Mauritius", "MV": "Maldives", "MW": "Malawi", "MX": "Mexico",
+    "MY": "Malaysia", "MZ": "Mozambique", "NA": "Namibia", "NC": "New Caledonia", "NE": "Niger",
+    "NF": "Norfolk Island", "NG": "Nigeria", "NI": "Nicaragua", "NL": "Netherlands", "NO": "Norway",
+    "NP": "Nepal", "NR": "Nauru", "NU": "Niue", "NZ": "New Zealand", "OM": "Oman", "PA": "Panama",
+    "PE": "Peru", "PF": "French Polynesia", "PG": "Papua New Guinea", "PH": "Philippines",
+    "PK": "Pakistan", "PL": "Poland", "PM": "Saint Pierre and Miquelon", "PN": "Pitcairn Islands",
+    "PS": "Palestine", "PT": "Portugal", "PW": "Palau", "PY": "Paraguay", "QA": "Qatar",
+    "RE": "Reunion", "RO": "Romania", "RS": "Serbia", "RU": "Russia", "RW": "Rwanda",
+    "SA": "Saudi Arabia", "SB": "Solomon Islands", "SC": "Seychelles", "SD": "Sudan", "SE": "Sweden",
+    "SG": "Singapore", "SH": "Saint Helena", "SI": "Slovenia", "SJ": "Svalbard and Jan Mayen",
+    "SK": "Slovakia", "SL": "Sierra Leone", "SM": "San Marino", "SN": "Senegal", "SO": "Somalia",
+    "SR": "Suriname", "SS": "South Sudan", "ST": "Sao Tome and Principe", "SV": "El Salvador",
+    "SX": "Sint Maarten", "SY": "Syria", "SZ": "Eswatini", "TC": "Turks and Caicos Islands",
+    "TD": "Chad", "TF": "French Southern Territories", "TG": "Togo", "TH": "Thailand",
+    "TJ": "Tajikistan", "TK": "Tokelau", "TL": "Timor-Leste", "TM": "Turkmenistan", "TN": "Tunisia",
+    "TO": "Tonga", "TR": "Turkey", "TT": "Trinidad and Tobago", "TV": "Tuvalu", "TW": "Taiwan",
+    "TZ": "Tanzania", "UA": "Ukraine", "UG": "Uganda", "UY": "Uruguay", "UZ": "Uzbekistan",
+    "VA": "Vatican City", "VC": "Saint Vincent and the Grenadines", "VE": "Venezuela",
+    "VG": "British Virgin Islands", "VN": "Vietnam", "VU": "Vanuatu", "WF": "Wallis and Futuna",
+    "WS": "Samoa", "XK": "Kosovo", "YE": "Yemen", "YT": "Mayotte", "ZA": "South Africa",
+    "ZM": "Zambia", "ZW": "Zimbabwe"}
 _ADP_PLACE = re.compile(r"(.+?),\s*([A-Z0-9]{1,3}),\s*([A-Z]{2})")
 
 
@@ -2669,23 +2744,45 @@ def _adp_address(loc) -> tuple[str, str]:
             sub.strip() if isinstance(sub, str) else "")
 
 
-def _adp_place(s: str, city: str = "", region: str = "") -> str:
-    """An ADP place label as the board reads it, given the row's own address
-    (see A PLACE ABROAD and ADP'S OWN LABEL above): ADP's own label ending in
-    a country code in _ADP_ABROAD is written with the country's name, a US
-    state's code among its other parts left out; a label ending in a code a
-    US state goes by too that is not ADP's own is no place (""); anything
-    else exactly as written."""
+def _adp_us_part(part: str) -> bool:
+    """Would the board's place reader read this part of a label as somewhere
+    in the US: a state by its code or by its name (roles._codes_in, the
+    reader roles.geography counts states with), or a place roles.is_us reads
+    as American (a US city, 'USA')?"""
     import roles as _roles
-    code = s.rsplit(",", 1)[-1].strip()
+    return bool(_roles._codes_in(part)) or _roles.is_us(part) is True
+
+
+def _adp_where(s: str, city: str = "", region: str = "") -> tuple[str, str | None]:
+    """(an ADP place label as the board reads it, the code of the country
+    abroad it names - or None), given the row's own address: see A PLACE
+    ABROAD and what follows it. ADP's own label ending in another country's
+    code is written with the country's name, no part of it reading as the
+    US; a label ending in a code a US state goes by too that is not ADP's own
+    is no place ("") unless it says which; anything else exactly as
+    written."""
+    import roles as _roles
+    parts = [p.strip() for p in s.split(",")]
+    code = parts[-1]
     country = _ADP_ABROAD.get(code)
     if country is None:
-        return s
-    parts = [p.strip() for p in s.split(",")][:-1]
-    own = ", ".join([x for x in (city, region) if x] + [code])
-    if not _ADP_PLACE.fullmatch(s) and not ((city or region) and (s == own or s.endswith(", " + own))):
-        return "" if code in _roles.STATE_CODES else s
-    return ", ".join([p for p in parts if p and p not in _roles.STATE_CODES] + [country])
+        return s, None
+    tail = ", ".join([x for x in (city, region) if x] + [code])
+    own = bool(_ADP_PLACE.fullmatch(s)) or bool((city or region) and (s == tail or s.endswith(", " + tail)))
+    if code in _roles.STATE_CODES:
+        if (not own and region == code) or (len(parts) == 2 and _roles.US_CITY.fullmatch(parts[0])):
+            return s, None                  # the state's: its own region, or a US city
+        if not own:
+            return "", None                 # cannot be told: no place, never a US state
+    elif not own and len(parts) > 1:
+        return s, None                      # the client's words, ending in no US state's code
+    return ", ".join([p for p in parts[:-1] if p and not _adp_us_part(p)] + [country]), code
+
+
+def _adp_place(s: str, city: str = "", region: str = "") -> str:
+    """An ADP place label as the board reads it, given the row's own address
+    (_adp_where's place)."""
+    return _adp_where(s, city, region)[0]
 
 
 def adp_ref(ref) -> tuple[str, str, str]:
@@ -2916,15 +3013,21 @@ def adp_rows(reqs: list[dict], cid: str, cc: str, lang: str) -> list[dict]:
         # 63 of 70 places. It is read only to tell whether a label ending in a
         # country's code is ADP's own - A PLACE ABROAD - and no place on file
         # ends in one, so no id moves.)
-        locs = []
+        locs, abroad = [], []
         for L in r.get("requisitionLocations") or []:
             s = (((L.get("nameCode") or {}).get("shortName") or "") if isinstance(L, dict) else "").strip()
-            place = _adp_place(s.split(" - ", 1)[-1] if " - " in s else s, *_adp_address(L)) if s else ""
+            place, code = _adp_where(s.split(" - ", 1)[-1] if " - " in s else s,
+                                     *_adp_address(L)) if s else ("", None)
             if place:
-                locs.append(place)
-        out.append({"title": title, "location": ", ".join(dict.fromkeys(locs)),
-                    "url": adp_posting_url(cid, cc, lang, r["itemID"]),
-                    "posted": _adp_posted(r), "comp": _adp_pay(r)})
+                (abroad if code else locs).append((place, code))
+        # A ROW IN THE US AND ABROAD (above): its places abroad only where it
+        # lists no other place, and then the first one's country as office_hint
+        row = {"title": title, "location": ", ".join(dict.fromkeys(p for p, _ in locs or abroad)),
+               "url": adp_posting_url(cid, cc, lang, r["itemID"]),
+               "posted": _adp_posted(r), "comp": _adp_pay(r)}
+        if abroad and not locs:
+            row["office_hint"] = office_hint(country=abroad[0][1])
+        out.append(row)
     return out
 
 

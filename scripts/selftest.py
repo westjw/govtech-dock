@@ -8254,7 +8254,10 @@ def check_the_adp_reader_reads_its_whole_board() -> int:
     A ROW keeps every posting's url, place and id as the old reader made
     them; takes the day from PostingDate, never postDate (a day late on 21
     of 34 rows); carries the list's own pay with its period and invents none;
-    and never reads ApplicantCount (internal: who applied).
+    and never reads ApplicantCount (internal: who applied). A PLACE ABROAD,
+    in ADP's own label, is written with its country's name and nothing in it
+    that reads as a US state; a label that cannot be told is no place; and a
+    row in the US and abroad is listed at its US places.
     """
     import build_board as bb
     errors = 0
@@ -8426,12 +8429,25 @@ def check_the_adp_reader_reads_its_whole_board() -> int:
     # ADP writes - a region in full, no region, no city - as Userful's and
     # Comtech's own career centres list them, and a region that is a US
     # state's code was the office. ADP's own label is the row's address and
-    # its country; a label ending in US, or in a code no US state goes by, is
-    # kept exactly as written, so no posting on file moves; and a label ending
-    # in a code a US state goes by too that is not ADP's own is no place,
-    # never a US state.)
+    # its country; a label ending in US, or in no country's code, is kept
+    # exactly as written, so no posting on file moves; and a label ending in a
+    # code a US state goes by too that is not ADP's own is no place, never a
+    # US state. Second repair pass, 2026-11-28: every country's code, not 56 of
+    # them; no part of a place abroad that reads as a US state, by its code or
+    # its name; a bare code no US state goes by is that country; a client's
+    # 'City, ST' kept where its address or a US city says it is the state; and
+    # a row in the US and abroad listed at its places in the US.)
     import roles
-    places = [  # (label, the address block's (cityName, region), the place, is_us)
+
+    def board_us(row):
+        # is_us as build_board reads a fetched row: roles.is_us of its place
+        # and title, and where they settle nothing, office_hint's country
+        us = roles.is_us(row["location"], row["title"])
+        k = str(((row.get("office_hint") or {}).get("country")) or "").strip().lower().replace(".", "")
+        if us is None and k:
+            us = True if k in ats._US_COUNTRY else (False if len(k) <= 24 else None)
+        return us
+    places = [  # (label, the address block's (cityName, region), the place, is_us on the board)
         (" Calgary, AB, CA", ("Calgary", "AB"), "Calgary, AB, Canada", False),     # Userful's row
         (" US", ("", ""), "US", True),                                              # Userful's row
         (" Hidden Site - Gatineau, QC, CA", ("Gatineau", "QC"), "Gatineau, QC, Canada", False),
@@ -8448,41 +8464,103 @@ def check_the_adp_reader_reads_its_whole_board() -> int:
         (" IN", ("", ""), "", None),
         (" IL", ("", ""), "", None),
         (" DE", ("", ""), "", None),
+        # ...and a bare code no US state goes by is that country (Userful's
+        # 'GB', 'FR', 'AE'; second repair pass)
+        (" GB", ("", ""), "United Kingdom", False),
+        (" FR", ("", ""), "France", False),
+        (" AE", ("", ""), "United Arab Emirates", False),
         # no region, as ADP leaves an empty part out (Hidden Level's ' Remote, US');
         # Comtech's sites 'Calgary, Calgary, CA' and 'Calgary - Remote, Calgary, CA'
         (" Remote, CA", ("Remote", ""), "Remote, Canada", False),
         (" Calgary, CA", ("Calgary", ""), "Calgary, Canada", False),
         ("Calgary, Calgary, CA", ("Calgary", ""), "Calgary, Calgary, Canada", False),
         ("Calgary - Remote, Calgary, CA", ("Calgary", ""), "Remote, Calgary, Canada", False),
+        (" Dubai, AE", ("Dubai", ""), "Dubai, United Arab Emirates", False),
         # a region that is a US state's code is never the office (Comtech's
         # 'Spain T&W, Madrid, MD, ES' would be Maryland)
         (" Madrid, MD, ES", ("Madrid", "MD"), "Madrid, Spain", False),
         (" Bogotá, D.C., Bogota, D.C., CO", ("Bogotá, D.C.", "Bogota, D.C."),
          "Bogotá, D.C., Bogota, D.C., Colombia", False),
+        # EVERY COUNTRY'S CODE (second repair pass): OM, QA, NI, AE and NG were
+        # not in the table, and each place was a US posting or had a US office
+        (" Muscat, MA, OM", ("Muscat", "MA"), "Muscat, Oman", False),
+        (" Al Wakrah, WA, QA", ("Al Wakrah", "WA"), "Al Wakrah, Qatar", False),
+        (" Managua, MN, NI", ("Managua", "MN"), "Managua, Nicaragua", False),
+        (" Abu Dhabi, AZ, AE", ("Abu Dhabi", "AZ"), "Abu Dhabi, United Arab Emirates", False),
+        (" Lagos, LA, NG", ("Lagos", "LA"), "Lagos, Nigeria", False),
+        # NOTHING IN A PLACE ABROAD READS AS THE US: a region or a city that is a
+        # US state's name (second repair pass: Baja California was a California
+        # office, Delaware, Ontario a Delaware one)
+        (" Mexicali, Baja California, MX", ("Mexicali", "Baja California"), "Mexicali, Mexico", False),
+        (" La Paz, Baja California Sur, MX", ("La Paz", "Baja California Sur"), "La Paz, Mexico", False),
+        (" Delaware, ON, CA", ("Delaware", "ON"), "ON, Canada", False),
+        (" Washington, Tyne and Wear, GB", ("Washington", "Tyne and Wear"),
+         "Tyne and Wear, United Kingdom", False),
         # not ADP's own label: the client's text, ending in a code a US state
         # goes by too - no place (Comtech's site 'Dublin - CA')
         (" Quebec, CA", ("Springfield", "IL"), "", None),
         ("Dublin - CA", ("", ""), "", None),
-        (" Corporate Office, Chicago, IL", ("Springfield", "IL"), "", None),
-        # as written: a label ending in US, in TX (no country's code) or in a
-        # code no US state goes by
+        ("Minol - Wilmington, DE", ("", ""), "", None),
+        # ...unless it says which: its last part is the row's own region, or it
+        # is 'City, ST' with a city the board knows as American (second repair
+        # pass: 'Minol - Atlanta, GA' had lost its place; 'Atlanta, GA' with
+        # the address Atlanta was Atlanta, Gabon) - kept as written
+        (" Corporate Office, Chicago, IL", ("Springfield", "IL"), "Corporate Office, Chicago, IL", True),
+        ("Minol - Wilmington, DE", ("Wilmington", "DE"), "Wilmington, DE", True),
+        ("Minol - Atlanta, GA", ("", ""), "Atlanta, GA", True),
+        ("Atlanta, GA", ("Atlanta", ""), "Atlanta, GA", True),
+        # as written: a label ending in US, in TX (no country's code), or the
+        # client's words ending in a code no US state goes by
         (" Springfield, IL, US", ("Springfield", "IL"), "Springfield, IL, US", True),
         ("Minol - Addison, TX", ("", ""), "Addison, TX", True),
         (" Remote, US", ("Remote", ""), "Remote, US", True),
-        (" Dubai, AE", ("Dubai", ""), "Dubai, AE", False)]
+        ("Qatar Site, QA", ("", ""), "Qatar Site, QA", False)]
     at, at_why, _seen = read(C, boards={(C, D, "en_US"): {"rows": [
         _adp_row(i + 1, place=p, address=a) for i, (p, a, _w, _us) in enumerate(places)]}})
     for row, (p, a, want, us) in zip(at or [], places):
         office = roles.geography(row["location"], row["title"])["office"]
-        if row["location"] != want or roles.is_us(row["location"], row["title"]) is not us \
+        if row["location"] != want or board_us(row) is not us \
                 or (us is not True and office is not None):
             errors += fail(f"the adp reader made {p!r} (address {a}) the place {row['location']!r} "
-                           f"(office {office}, US {roles.is_us(row['location'], row['title'])}), not "
-                           f"{want!r}: ADP's own label abroad is written with the country's name and "
-                           f"no US state's code, and a label it cannot tell is no place - never a US "
-                           f"state")
+                           f"(office {office}, US {board_us(row)}), not {want!r}: ADP's own label "
+                           f"abroad is written with the country's name and no part of it reads as a "
+                           f"US state, and a label it cannot tell is no place - never a US state")
+        code = p.rsplit(",", 1)[-1].strip()
+        rewritten = us is False and row["location"] != p.strip()     # written with its country's name
+        if row.get("office_hint") != ({"city": None, "state": None, "country": code} if rewritten else None):
+            errors += fail(f"the adp row at {p!r} carries office_hint {row.get('office_hint')}: a row "
+                           f"whose every place is abroad carries that country and no office, and no "
+                           f"other row any")
     if at is None or len(at) != len(places):
         errors += fail(f"the adp reader did not read the board of places: {at_why}")
+    # A ROW IN THE US AND ABROAD is listed at its places in the US, exactly as
+    # the reader before wrote them (second repair pass: Gatineau and Stoughton
+    # read as abroad, and the US role left the board); a row whose every place
+    # is abroad lists them all, with the first one's country
+    def two(n, *locs):
+        r = _adp_row(n)
+        r["requisitionLocations"] = [{"address": {"cityName": a[0], "countrySubdivisionLevel1":
+                                                  {"codeValue": a[1]}, "postalCode": ""},
+                                      "nameCode": {"shortName": p}} for p, a in locs]
+        return r
+    mixed = [two(1, (" Calgary, AB, CA", ("Calgary", "AB")), (" Austin, TX, US", ("Austin", "TX"))),
+             two(2, (" Stoughton, MA, US", ("Stoughton", "MA")), (" Gatineau, QC, CA", ("Gatineau", "QC")),
+                 (" Muscat, MA, OM", ("Muscat", "MA"))),
+             two(3, ("Minol - Addison, TX", ("", "")), (" Toronto, ON, CA", ("Toronto", "ON"))),
+             two(4, (" Calgary, AB, CA", ("Calgary", "AB")), (" Muscat, MA, OM", ("Muscat", "MA")),
+                 (" CA", ("", "")))]
+    want = [("Austin, TX, US", True, None), ("Stoughton, MA, US", True, None),
+            ("Addison, TX", True, None),
+            ("Calgary, AB, Canada, Muscat, Oman", False, {"city": None, "state": None, "country": "CA"})]
+    multi, why, _seen = read(C, boards={(C, D, "en_US"): {"rows": mixed}})
+    for r, (loc, us, hint), row in zip(mixed, want, multi or []):
+        if (row["location"], board_us(row), row.get("office_hint")) != (loc, us, hint):
+            errors += fail(f"the adp row at {[L['nameCode']['shortName'] for L in r['requisitionLocations']]} "
+                           f"reads {row['location']!r} (US {board_us(row)}, office_hint "
+                           f"{row.get('office_hint')}), not {loc!r} (US {us}, {hint}): a row in the US "
+                           f"and abroad is listed at its places in the US, and stays on the US board")
+    if multi is None or len(multi) != len(mixed):
+        errors += fail(f"the adp reader did not read the rows of several places: {why}")
     # every ADP place on file stays exactly as written, whatever its address
     for p in ("Syracuse, NY, US", "East Syracuse, NY, US", "Remote, US", "US", "Huntsville, TX",
               "Addison, TX", "Addison, TX, US", "Bay Area", "Overland Park, KS, US",
@@ -8675,7 +8753,18 @@ def check_an_adp_board_is_proven_by_its_own_website_only() -> int:
                        ("Parentco Systems", "https://www.parentco.example"),
                        ("Parentco Software Solutions, Inc.", "https://www.parentco.example"),
                        ("Parentco Group", "https://www.parentco.example"),
-                       ("Parentco Technologies", "https://www.parentcotech.example")):
+                       ("Parentco Technologies", "https://www.parentcotech.example"),
+                       # second repair pass, 2026-11-28: furniture joined to the
+                       # name; a name that is its host spelt whole (GovStream.ai,
+                       # Abnormal AI on abnormal.ai, medici.tv on edu.medici.tv);
+                       # the US site's locale written country first (IBM's /us-en)
+                       ("ParentcoSystems", "https://www.parentco.example"),
+                       ("Parentco SoftwareSolutions", "https://www.parentco.example"),
+                       ("Acmegov.example", "https://www.acmegov.example"),
+                       ("Acmegov Example", "https://acmegov.example"),
+                       ("Acmegov.example", "https://edu.acmegov.example"),
+                       ("Acme Gov Systems", "https://www.acmegov.example/us-en"),
+                       ("Acme Gov Systems", "https://www.acmegov.example/en/")):
         v = vb.proven({"name": name, "website": site}, said(site))
         if not v.get("ok"):
             errors += fail(f"proven() held {name!r} on {site!r}, its own website, which its board "
@@ -8765,7 +8854,47 @@ def check_an_adp_board_is_proven_by_its_own_website_only() -> int:
         ("a unit past a site's name that ends inside a word",
          {"name": "Parentco Technologies Public Safety", "website": "https://www.parentcotech.example"},
          said("https://parentcotech.example/"), ('("Public Safety")',)),
-        # A LINK TO A PAGE ON THE SITE is a unit's statement, the page quoted
+        # A UNIT IN ONE WORD WITH ITS PARENT (second repair pass, 2026-11-28):
+        # the rest of the word the site's name ends in is weighed too, split
+        # at its capitals and its closed-up marks
+        ("a unit joined to its parent's name (UnitparentSignal)",
+         {"name": "ParentcoSignal", "website": "https://www.parentco.example"},
+         said("https://parentco.example/"), ('"ParentcoSignal"', '("Signal")', "(parentco)")),
+        ("a unit joined to its parent's name by a full stop",
+         {"name": "Parentco.Signal", "website": "https://www.parentco.example"},
+         said("https://parentco.example/"), ('("Signal")',)),
+        ("a unit joined to its parent's name by an apostrophe",
+         {"name": "Parentco'Signal", "website": "https://www.parentco.example"},
+         said("https://parentco.example/"), ('("Signal")',)),
+        ("a unit joined to its parent's name by a full stop, in lower case",
+         {"name": "parentco.signal", "website": "https://www.parentco.example"},
+         said("https://parentco.example/"), ('("signal")',)),
+        ("a unit of two words joined to its parent's name",
+         {"name": "ParentcoPublicSafety", "website": "https://www.parentco.example"},
+         said("https://parentco.example/"), ('("PublicSafety")',)),
+        ("a unit joined to furniture, after its parent's name",
+         {"name": "Parentco SignalSystems", "website": "https://www.parentco.example"},
+         said("https://parentco.example/"), ('("SignalSystems")',)),
+        # A WEBSITE IN BRACKETS names no unit, and the name outside them is held
+        # to the site's name all the same (second repair pass, 2026-11-28)
+        ("a brand naming its maker's website in brackets",
+         {"name": "Parkspace (bookflowgo.example)", "website": "https://www.bookflowgo.example"},
+         said("https://bookflowgo.example/"), ('"Parkspace (bookflowgo.example)"', "bookflowgo")),
+        ("a unit naming its parent's root website in brackets",
+         {"name": "Parentco Signal (parentco.example)", "website": "https://www.parentco.example"},
+         said("https://parentco.example/"), ('("Signal")',)),
+        # A LINK TO A PAGE ON THE SITE is a unit's statement, the page quoted -
+        # a country's page or a unit's two letters too, never the site in one
+        # language (second repair pass, 2026-11-28)
+        ("a board linking a country arm's page", ours, said("https://www.acmegov.example/ca/"),
+         ("/ca/", "a page")),
+        ("a board linking a country arm's locale", ours, said("https://www.acmegov.example/en-ca/"),
+         ("/en-ca/", "a page")),
+        ("a board linking a unit's two-letter page", ours, said("https://www.acmegov.example/hr/"),
+         ("/hr/", "a page")),
+        ("a website on file that is a country arm's page",
+         {"name": "Acme Gov Systems", "website": "https://www.acmegov.example/ca/"},
+         said("https://acmegov.example/"), ("is a page on acmegov.example",)),
         ("a board linking a unit's page on the site on file", ours,
          said("https://www.acmegov.example/brands/other-unit/"), ("/brands/other-unit/", "a page")),
         ("a board linking a page with a query", ours,
@@ -43948,6 +44077,10 @@ def check_an_adp_board_is_wired_on_its_website_by_the_door() -> int:
         or on a site that is not the one on file     -> held (BOTH LOCKS)
       - the record's website changes after the plan  -> left alone at apply:
         check 2 is asked again of the record as it reads then
+      - a WIRE row's check 2 hand-edited to say the board stated a name, or
+        named somebody                                -> left alone
+      - a judge that passes at apply on a site that is not the one on file
+                                                      -> left alone
       - a held adp row hand-flipped to WIRE          -> left alone
     """
     import wire_found as wf
@@ -44033,6 +44166,33 @@ def check_an_adp_board_is_wired_on_its_website_by_the_door() -> int:
         def back(by_id, cs):
             by_id["adp-site-co"]["website"] = _wb_site("adp-site-co")
         box.by_hand(back, why="selftest: the website put back")
+        # CHECK 2 STANDS ON THE WEBSITE ONLY WHERE THE BOARD STATED NO NAME
+        # (second repair pass, 2026-11-28): a WIRE row whose check 2 is
+        # hand-edited to say the board stated a name, or named somebody, is
+        # left alone - never wired on the website it also gives
+        for what, edit in (("stated a name", {"stated": True}),
+                           ("named somebody", {"names": ["Somebody Else"]})):
+            def hand(by_id, doc, edit=edit):
+                by_id["adp-site-co"]["check_2"].update(edit)
+            code, text, _ = box.look(box.edited(wl, f"worklist-c2-{what.split()[0]}.json", hand))
+            if "would wire 0" not in text or "does not carry both checks" not in text:
+                errors += fail(f"an adp WIRE row whose check 2 was hand-edited to say the board "
+                               f"{what} was not left alone: {text[-300:]}")
+        # THE SECOND LOCK AT APPLY: a judge that passes there on a site that is
+        # not the one on file now is not believed (the liar judges above meet
+        # the lock in the plan)
+        import verify_boards as vb
+        keep = vb.proven
+        vb.proven = lambda company, said: {"ok": True, "why": "close enough", "name": None,
+                                           "site": "elsewhere.test"}
+        try:
+            code, text, _ = box.look(wl)
+        finally:
+            vb.proven = keep
+        if "would wire 0" not in text or "check 2 does not prove" not in text \
+                or "not the one on file now" not in text:
+            errors += fail(f"apply believed a judge that passed an adp board on a site that is not "
+                           f"the one on file: {text[-400:]}")
         # a held adp row hand-flipped to WIRE, with no website behind it
         def flip(by_id, doc):
             by_id["adp-silent-co"]["action"] = "WIRE"
@@ -44086,9 +44246,13 @@ def check_the_adp_door_holds_what_the_website_cannot_tell() -> int:
 
       - a brand 'by' its maker, or a product, on the maker's root website ->
         held, the record named; the record on its own site -> wired
-      - a unit named after its parent ('Unitparent Signal') on the parent's
-        root website -> held, the words past the site's name said; a name
-        whose rest is corporate furniture ('Ownsys Systems') -> wired
+      - a unit named after its parent ('Unitparent Signal', or in one word,
+        'CamelparentSignal') on the parent's root website -> held, the words
+        past the site's name said; a name whose rest is corporate furniture
+        ('Ownsys Systems') -> wired
+      - a record naming its parent's website in brackets ('Signal
+        (bracketparent.test)'), or a board linking a country arm's page
+        ('/ca/') -> held
       - a WIRE row whose adp ref is hand-respelled ('<cid> | <ccId>', which
         the reader reads as the same career centre) -> left alone
       - one career centre linked in two languages -> held, saying languages,
@@ -44112,13 +44276,22 @@ def check_the_adp_door_holds_what_the_website_cannot_tell() -> int:
             # a unit named after its parent, on the parent's root website: the
             # Comtech/Solacom shape without the brackets (repair pass, 2026-11-28)
             "unit-of-co": "1a2b3c4d-5e6f-4a7b-8c9d-0e1f2a3b4c5d",
-            "own-systems-co": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e"}
+            "own-systems-co": "2b3c4d5e-6f7a-4b8c-9d0e-1f2a3b4c5d6e",
+            # ...in one word, naming the parent's website in brackets, and a
+            # board linking a country arm's page (second repair pass, 2026-11-28)
+            "camel-unit-co": "3c4d5e6f-7a8b-4c9d-8e0f-1a2b3c4d5e6f",
+            "bracket-site-co": "4d5e6f7a-8b9c-4d0e-9f1a-2b3c4d5e6f7a",
+            "arm-page-co": "5e6f7a8b-9c0d-4e1f-8a2b-3c4d5e6f7a8b"}
     sites = {"adp-own-co": _wb_site("adp-own-co"), "signal-by-co": "https://www.parentgroup.test",
              "beacon-alerts-co": "https://www.beaconmaker.test", "two-lang-co": _wb_site("two-lang-co"),
-             "unit-of-co": "https://www.unitparent.test", "own-systems-co": "https://www.ownsys.test"}
+             "unit-of-co": "https://www.unitparent.test", "own-systems-co": "https://www.ownsys.test",
+             "camel-unit-co": "https://www.camelparent.test", "bracket-site-co": "https://www.bracketparent.test",
+             "arm-page-co": "https://www.armgroup.test"}
     names = {"adp-own-co": "Adp Own Co", "signal-by-co": "Signal by Parent Group",
              "beacon-alerts-co": "Beacon Alerts", "two-lang-co": "Two Lang Co",
-             "unit-of-co": "Unitparent Signal", "own-systems-co": "Ownsys Systems"}
+             "unit-of-co": "Unitparent Signal", "own-systems-co": "Ownsys Systems",
+             "camel-unit-co": "CamelparentSignal", "bracket-site-co": "Signal (bracketparent.test)",
+             "arm-page-co": "Armgroup"}
     companies = [co(cid, names[cid], website=sites[cid]) for cid in refs]
     for c in companies:
         c["ats"] = {"type": "html", "ref": f"{sites[c['id']]}/careers"}
@@ -44132,6 +44305,8 @@ def check_the_adp_door_holds_what_the_website_cannot_tell() -> int:
                      "employer name"}
         says[f"adp/{r}"] = st
         says[f"adp/{r}|{D}|en_CA"] = st
+    says[f"adp/{refs['arm-page-co']}"] = dict(says[f"adp/{refs['arm-page-co']}"],
+                                             site="https://armgroup.test/ca/")
 
     def entry(cid, *spellings):
         page = f"{sites[cid]}/careers"
@@ -44151,13 +44326,18 @@ def check_the_adp_door_holds_what_the_website_cannot_tell() -> int:
             if act[cid] != "WIRE":
                 errors += fail(f"the adp board linking {names[cid]!r}'s own website was not wired "
                                f"with the real proven(): {act} {_wb_words(rows.get(cid) or {})[:300]!r}")
-        for cid in ("signal-by-co", "beacon-alerts-co", "unit-of-co"):
+        for cid in ("signal-by-co", "beacon-alerts-co", "unit-of-co", "camel-unit-co", "bracket-site-co"):
             said = _wb_words(rows.get(cid) or {})
             if act[cid] != "HOLD" or f'"{names[cid]}"' not in said \
-                    or (cid == "unit-of-co" and '("Signal")' not in said):
+                    or (cid in ("unit-of-co", "camel-unit-co") and '("Signal")' not in said):
                 errors += fail(f"{names[cid]!r} on its maker's website was planned {act[cid]} on the "
                                f"maker's board, saying {said[:300]!r}: a brand, a product or a unit "
                                f"named after its parent there is held, the record named")
+        said = _wb_words(rows.get("arm-page-co") or {})
+        if act["arm-page-co"] != "HOLD" or "armgroup.test/ca/" not in said:
+            errors += fail(f"an ADP board linking a country arm's page ('/ca/') on the website on file "
+                           f"was planned {act['arm-page-co']}, saying {said[:300]!r}: held, the page "
+                           f"quoted - two letters are not the site in one language")
         said = _wb_words(rows.get("two-lang-co") or {})
         if act["two-lang-co"] != "HOLD" or "in more than one language" not in said \
                 or "where case matters" in said:

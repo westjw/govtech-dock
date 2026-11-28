@@ -164,22 +164,32 @@ def strict(name: str) -> tuple[str, str | None]:
     "Join Us". "U.S." closes up to "US" first and so still counts.
     """
     words, place = _strict_words(name)
-    return "".join(w for w, _ in words), place
+    return "".join(w for w, *_ in words), place
 
 
-def _strict_words(name: str) -> tuple[list[tuple[str, str]], str | None]:
-    """strict()'s name word by word - (folded, as written) pairs - and its
-    country tag: the very words strict() joins."""
+_CLOSE_UP = "[.'`" + chr(0x2019) + "]"
+
+
+def _strict_words(name: str) -> tuple[list[tuple[str, str, str]], str | None]:
+    """strict()'s name word by word - (folded, as written, as written with
+    the marks it closed up) - and its country tag: the very words strict()
+    joins."""
     # Full stops and apostrophes close up ("Inc." is Inc, "S.A." is SA,
     # "Moody's" is Moodys); every other mark is a space. Letters of any
     # alphabet are kept, so two names in another script cannot both squash
     # to nothing and so to each other.
-    text = re.sub("[.'`" + chr(0x2019) + "]", "", str(name or ""))
+    raw = str(name or "")
+    text = re.sub(_CLOSE_UP, "", raw)
     folded = re.findall(r"[^\W_]+", text.casefold())
     written = re.findall(r"[^\W_]+", text)
     if len(written) != len(folded):       # a script that folds into more words
         written = folded                  # has no capital "US" to be asked about
-    words = list(zip(folded, written))
+    # each word as written with the marks that closed it up ("Unitparent.Signal"),
+    # where the two spellings agree word for word, else as written
+    marked = [m for m in re.findall(r"(?:[^\W_]|" + _CLOSE_UP + r")+", raw) if re.sub(_CLOSE_UP, "", m)]
+    if [re.sub(_CLOSE_UP, "", m) for m in marked] != written:
+        marked = written
+    words = list(zip(folded, written, marked))
     if len(words) > 1 and words[0][0] == "the":
         words = words[1:]
 
@@ -190,7 +200,7 @@ def _strict_words(name: str) -> tuple[list[tuple[str, str]], str | None]:
     place = None
     shed_legal_form()                     # "Acme USA, Inc." -> Acme USA
     for tag, means in GEOGRAPHY:
-        if len(words) > len(tag) and tuple(w for w, _ in words[-len(tag):]) == tag:
+        if len(words) > len(tag) and tuple(w for w, *_ in words[-len(tag):]) == tag:
             if tag == ("us",) and words[-1][1] != "US":
                 continue                  # "Unite Us": a pronoun, not a place
             del words[-len(tag):]
@@ -391,10 +401,14 @@ ADP_RULING = "2026-11-27"
 # is the name's own acronym or its own website ("LiveView Technologies (LVT)",
 # "ROC (Rank One Computing)", "With (bewith.io)") names no unit, and the
 # site's name may name either. A website on file, or a link the board gives,
-# that is only the site in one language or its home page ('/en-us/', '/us/',
-# '/index.html') is the site; any other page - the board's logo linking
-# '/brands/other-unit/' - is a unit's or a brand's statement, held with the
-# page quoted.
+# that is only the site's home page, or the site in English or for the US
+# ('/en/', '/en-us/', '/us/', IBM's '/us-en', '/index.html'), is the site;
+# any other page - a country's ('/ca/', '/en-ca/'), a unit's ('/hr/', the
+# board's logo linking '/brands/other-unit/') - is that arm's, unit's or
+# brand's statement, held with the page quoted (second repair pass,
+# 2026-11-28: any two letters, and any two-and-two locale, read as the site
+# in one language, so a Canadian arm's career centre linking the group's
+# '/ca/' page passed for the group).
 #
 # A UNIT NAMED AFTER ITS PARENT, ON THE PARENT'S ROOT SITE (repair pass,
 # 2026-11-28). "Comtech Solacom" with www.comtech.com on file - the owner's
@@ -415,9 +429,28 @@ ADP_RULING = "2026-11-27"
 # Data Systems ("Data"), Millerbernd Manufacturing and Tiger Correctional
 # Services - the site alone cannot tell a word that describes the company
 # from a unit's name, and the owner rules those.
+#
+# A UNIT IN ONE WORD, AND A WEBSITE IN BRACKETS (second repair pass,
+# 2026-11-28). The reach walked whole words, so a unit whose name joins its
+# parent's - 'UnitparentSignal', 'Unitparent.Signal', "Unitparent'Signal",
+# the way SolusGuard, Active911 and FlashVote are written - passed on the
+# parent's root site with the rest of the word never weighed. The word the
+# site's name ends in is now split where its capitals, digits and closed-up
+# marks are (_pieces, as _initials counts them), and what runs past the
+# site's name inside it must be furniture too ('RekorSystems' on rekor.ai
+# passes, 'UnitparentSignal' on unitparent.example is held), as must every
+# piece of a word after it that is not furniture whole ('Rekor
+# SoftwareSolutions' passes, 'Rekor SignalSystems' is held); a name that is
+# its host spelt whole, suffix and all ('GovStream.ai' on govstream.ai,
+# 'medici.tv' on edu.medici.tv, 'Abnormal AI' on abnormal.ai), names it. And a record naming its own website in brackets ('With
+# (bewith.io)') skipped the site-name rule altogether, so 'Parkspace
+# (bookflowgo.example)' - a brand naming its maker's site - and 'Unitparent
+# Signal (unitparent.example)' passed: the name outside the brackets is held
+# to the site's name now like any other, which may also end in it (bewith,
+# With), since the record itself says that website is its own.
 _SITE_FURNITURE = frozenset((NOISE | LEGAL_FORMS) - {"the", "a"})
 _SUFFIX_2 = re.compile(r"(?:co|com|org|net|gov|ac|edu|ltd|plc|gob|nic|or|ne)\.[a-z]{2}")
-_HOME_PATH = re.compile(r"/?(?:(?:[a-z]{2}(?:[-_][a-z]{2})?|index|home|default)"
+_HOME_PATH = re.compile(r"/?(?:(?:en(?:[-_]us)?|us(?:[-_]en)?|index|home|default)"
                         r"(?:\.(?:html?|php|aspx?))?/?)?", re.I)
 _BRAND_MARK = re.compile(r"\s(?:by|powered\s+by)\s|\s[/|–—-]\s|[\[\]{}<>"
                          r"（）【】「」]", re.I)
@@ -428,7 +461,7 @@ _TAG_SPELT = {"US": ("usa", "us", "unitedstates"), "North America": ("northameri
 def _adp_page(url) -> str | None:
     """The page an address names beyond its site - its path and query as
     written - or "" where it names the site itself, its home page or the site
-    in one language, or None where it is no address."""
+    in English or for the US, or None where it is no address."""
     u = url.strip() if isinstance(url, str) else ""
     try:
         parts = urllib.parse.urlsplit(u if "//" in u else "//" + u)
@@ -460,43 +493,83 @@ def _initials(name: str) -> str:
     return "".join(w[0] for w in words).casefold()
 
 
-def _site_reach(site: str, name: str) -> tuple[bool, list[str]]:
+def _pieces(word: str) -> list[str]:
+    """A word as written split where its closed-up marks were and at its
+    capitals and digits, as _initials counts them, every letter kept:
+    'UnitparentSignal', 'Unitparent.Signal' and "Unitparent'Signal" are
+    Unitparent and Signal, 'ACMESignal' ACME and Signal, 'Active911' Active
+    and 911."""
+    out = []
+    for seg in re.split(_CLOSE_UP, word):
+        cut = 0
+        for i in range(1, len(seg)):
+            a, b, c = seg[i - 1], seg[i], seg[i + 1:i + 2]
+            if (b.isupper() and (a.islower() or a.isdigit())) \
+                    or (b.isupper() and a.isupper() and c.islower()) \
+                    or (b.isdigit() != a.isdigit() and (a.isalpha() or b.isalpha())):
+                out.append(seg[cut:i])
+                cut = i
+        if seg[cut:]:
+            out.append(seg[cut:])
+    return out
+
+
+def _word_pieces(folded: str, written: str, marked: str) -> list[tuple[str, str]]:
+    """A strict word's pieces (_pieces), each (folded, as written) - or the
+    word whole where its pieces do not fold back into it."""
+    ps = [(p.casefold(), p) for p in _pieces(marked)]
+    return ps if "".join(p for p, _ in ps) == folded else [(folded, written)]
+
+
+def _site_reach(site: str, name: str, tail: bool = False) -> tuple[bool, list[str]]:
     """(does the site's own name name this name, the words of the name past
-    it): see AND THE SITE MUST BE THE RECORD'S OWN BY ITS NAME and A UNIT
-    NAMED AFTER ITS PARENT above. The words, as written, are the ones that
-    run past a site's name naming only the start of the name, where they are
-    not all corporate furniture - the reason it does not name it - else []."""
+    it): see AND THE SITE MUST BE THE RECORD'S OWN BY ITS NAME, A UNIT NAMED
+    AFTER ITS PARENT and A UNIT IN ONE WORD above. The words, as written, are
+    the ones that run past a site's name naming only the start of the name,
+    where they are not all corporate furniture - the reason it does not name
+    it - else []. `tail`: the site's name may end in the name too (a record
+    naming that website in brackets as its own)."""
     words, tag = _strict_words(name)
-    n = "".join(w for w, _ in words)
+    n = "".join(w for w, *_ in words)
     ini = _initials(name)
     past: list[str] = []
+    labels = [x for x in site.split(".") if x]
+    if n and any(n == squash("".join(labels[i:])) for i in range(len(labels) - 1)):
+        return True, []                               # its host spelt whole ('govstreamai')
     for label in _site_labels(site):
         if tag is not None:
             if any(n and label.startswith(n + w) for w in _TAG_SPELT.get(tag, ())):
                 return True, []
             continue
         if n and min(len(n), len(label)) >= 3:
-            if label.startswith(n):
+            if label.startswith(n) or (tail and label.endswith(n)):
                 return True, []
             if n.startswith(label):
-                reach, beyond = 0, []
-                for i, (w, _) in enumerate(words):
-                    reach += len(w)
-                    if reach >= len(label):           # the word the site's name ends in
-                        beyond = words[i + 1:]
-                        break
-                if all(w in _SITE_FURNITURE for w, _ in beyond):
+                reach, rest, beyond = 0, [], []
+                for i, (w, x, m) in enumerate(words):
+                    if reach + len(w) < len(label):
+                        reach += len(w)
+                        continue
+                    # the word the site's name ends in, piece by piece
+                    ps = _word_pieces(w, x, m)
+                    for j, (p, _) in enumerate(ps):
+                        reach += len(p)
+                        if reach >= len(label):
+                            rest = ps[j + 1:]
+                            break
+                    beyond = words[i + 1:]
+                    break
+                if all(p in _SITE_FURNITURE for p, _ in rest) \
+                        and all(w in _SITE_FURNITURE or all(p in _SITE_FURNITURE for p, _ in
+                                                            _word_pieces(w, x, m))
+                                for w, x, m in beyond):
                     return True, []
-                past = past or [x for _, x in beyond]
+                past = past or ([("".join(x for _, x in rest))] if rest else []) \
+                    + [x for _, x, _ in beyond]
         if len(ini) >= 3 and label.startswith(ini) and (label[len(ini):] == ""
                                                         or label[len(ini):].isdigit()):
             return True, []
     return False, past
-
-
-def _site_names(site: str, name: str) -> bool:
-    """Does the site's own name name this name (see _site_reach)?"""
-    return _site_reach(site, name)[0]
 
 
 def _adp_site_proven(company: dict, said: dict) -> dict:
@@ -554,18 +627,20 @@ def _adp_site_proven(company: dict, said: dict) -> dict:
                       f'be the group\'s: Comtech\'s corporate board links comtech.com, the website '
                       f'on file for "Comtech (Solacom)", and the owner holds that board '
                       f'(2026-11-27). The website alone does not say the board is this record\'s own')
-        if _site(inside[0]) == ours:
-            names = []                      # the record names its own website
-        else:
-            names = [_clean(outside), inside[0]]
+        # a website in brackets names no unit, and the name outside them is
+        # held to the site's name all the same (A WEBSITE IN BRACKETS above)
+        tail = _site(inside[0]) == ours
+        names = [_clean(outside)] + ([] if tail else [inside[0]])
+    else:
+        tail = False
     tag = strict(ours_name)[1]
-    if names and not any(_site_names(ours, n) for n in names):
+    if not any(_site_reach(ours, n, tail)[0] for n in names):
         if tag is not None:
             return no(f'{lead}, which is the website on file, but "{ours_name}" is one country\'s '
                       f'arm ({tag}) of a group, and {ours} does not name that country: the group\'s '
                       f'own site links the group\'s board, which the name rule holds for a country\'s '
                       f'arm too, so the website alone does not say the board is this record\'s own')
-        past = next((p for p in (_site_reach(ours, n)[1] for n in names) if p), [])
+        past = next((p for p in (_site_reach(ours, n, tail)[1] for n in names) if p), [])
         if past:
             return no(f'{lead}, which is the website on file, but the site\'s own name '
                       f'({", ".join(_site_labels(ours))}) names only the start of "{ours_name}", and '
