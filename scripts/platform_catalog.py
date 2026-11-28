@@ -89,9 +89,11 @@ def load(path: pathlib.Path = CATALOGUE) -> dict:
 
 def probe_for(kind: str) -> str | None:
     """The identity probe verify_boards asks for a type, by function name: a
-    probe of its own, board_says itself for the types it reads inline, or
-    None where it has no probe (and a board can never be proven)."""
-    fn = verify_boards._PROBES.get(kind)
+    probe of its own (one that reads a name, or adp's, which reads the
+    employer's website: verify_boards._SITE_PROBES), board_says itself for
+    the types it reads inline, or None where it has no probe (and a board
+    can never be proven)."""
+    fn = verify_boards._PROBES.get(kind) or verify_boards._SITE_PROBES.get(kind)
     if fn is not None:
         return fn.__name__
     return "board_says" if kind in verify_boards.NAMES_ITS_EMPLOYER else None

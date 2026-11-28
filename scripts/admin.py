@@ -1877,6 +1877,27 @@ def act_board_proposal(body: dict) -> dict:
                          f"its postings, see where it lands "
                          f"(apply.workable.com/<slug>/j/...), and put the board on file "
                          f"by that slug. Nothing was written."}
+    if block.get("type") == "adp":
+        # AN ADP BOARD IS ACCEPTED AS ITS OWN LINK NAMES IT (reader review,
+        # 2026-11-28). A row filed before 2026-11-27 lost the link's language:
+        # Userful's was filed as cid|ccId, read in en_US, which answers
+        # nothing, while its link names en_CA, which lists 2 - and accepting
+        # it wrote the false zero onto the record. The address the row was
+        # found at is read again, and where it names this career centre in one
+        # spelling of its own, that spelling is the one read and written (an
+        # address cut short names no other career centre: board_key keeps it
+        # apart, and the row's own ref stands).
+        import find_site_boards
+        mine = board_proposals.board_key("adp", block.get("ref"))
+        spelt = sorted({h[3] for h in find_site_boards.refs_in_address(str(found.get("saw") or ""))[0]
+                        if h[2] == "adp" and board_proposals.board_key("adp", h[3]) == mine})
+        if len(spelt) > 1:
+            return {"error": f"the address this board was found at names it in more than one "
+                             f"language ({', '.join(spelt)}), and ADP lists a career centre's "
+                             f"postings in each apart: put the board on file in the language "
+                             f"they hire in. Nothing was written."}
+        if spelt and spelt[0] != block.get("ref"):
+            block = dict(block, ref=spelt[0])
     # (read, then asked whose it is: one request for the readers that keep
     # what they read whole - a Jobvite feed, a TriNet Hire list, a JobScore
     # feed - ats.one_ask_a_board; blind review of 2026-11-24)

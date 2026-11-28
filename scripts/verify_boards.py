@@ -67,6 +67,12 @@ name, the group's bare name where the record is one country's arm of it, a
 board that gives another website as its own, a board that names nobody: each
 is a refusal that says why, and a refusal is the owner's queue, not a wiring.
 
+ADP IS THE ONE EXCEPTION (the owner, 2026-11-27: "Yes, the website counts").
+An ADP board names nobody to the public; what it shows is the employer's own
+website. On adp, and only there, the website the board links is the second
+check when it is the website on file - and a board that is clearly a
+parent's stays held (proven, _adp_site_proven).
+
   python scripts/verify_boards.py [--limit 40] [--type greenhouse] [--all]
 """
 from __future__ import annotations
@@ -157,16 +163,33 @@ def strict(name: str) -> tuple[str, str | None]:
     was the same company as a board calling itself "Unite" - as "Join" was
     "Join Us". "U.S." closes up to "US" first and so still counts.
     """
+    words, place = _strict_words(name)
+    return "".join(w for w, *_ in words), place
+
+
+_CLOSE_UP = "[.'`" + chr(0x2019) + "]"
+
+
+def _strict_words(name: str) -> tuple[list[tuple[str, str, str]], str | None]:
+    """strict()'s name word by word - (folded, as written, as written with
+    the marks it closed up) - and its country tag: the very words strict()
+    joins."""
     # Full stops and apostrophes close up ("Inc." is Inc, "S.A." is SA,
     # "Moody's" is Moodys); every other mark is a space. Letters of any
     # alphabet are kept, so two names in another script cannot both squash
     # to nothing and so to each other.
-    text = re.sub("[.'`" + chr(0x2019) + "]", "", str(name or ""))
+    raw = str(name or "")
+    text = re.sub(_CLOSE_UP, "", raw)
     folded = re.findall(r"[^\W_]+", text.casefold())
     written = re.findall(r"[^\W_]+", text)
     if len(written) != len(folded):       # a script that folds into more words
         written = folded                  # has no capital "US" to be asked about
-    words = list(zip(folded, written))
+    # each word as written with the marks that closed it up ("Unitparent.Signal"),
+    # where the two spellings agree word for word, else as written
+    marked = [m for m in re.findall(r"(?:[^\W_]|" + _CLOSE_UP + r")+", raw) if re.sub(_CLOSE_UP, "", m)]
+    if [re.sub(_CLOSE_UP, "", m) for m in marked] != written:
+        marked = written
+    words = list(zip(folded, written, marked))
     if len(words) > 1 and words[0][0] == "the":
         words = words[1:]
 
@@ -177,14 +200,14 @@ def strict(name: str) -> tuple[str, str | None]:
     place = None
     shed_legal_form()                     # "Acme USA, Inc." -> Acme USA
     for tag, means in GEOGRAPHY:
-        if len(words) > len(tag) and tuple(w for w, _ in words[-len(tag):]) == tag:
+        if len(words) > len(tag) and tuple(w for w, *_ in words[-len(tag):]) == tag:
             if tag == ("us",) and words[-1][1] != "US":
                 continue                  # "Unite Us": a pronoun, not a place
             del words[-len(tag):]
             place = means
             break
     shed_legal_form()                     # "Acme Inc. USA" -> Acme
-    return "".join(w for w, _ in words), place
+    return words, place
 
 
 def _same(board: tuple, ours: tuple) -> bool:
@@ -333,6 +356,310 @@ def _named(company: dict, said: dict) -> dict:
     return {"ok": True, "why": why, "name": first}
 
 
+# THE OWNER'S RULING FOR ADP (2026-11-27). His words, on a question card:
+# "Yes, the website counts (Recommended)", answering "ADP boards never state
+# the employer's name to the public ... What an ADP board does show is the
+# employer's own website ... May a matching website count as the second check
+# for ADP boards only?", whose option read: "For ADP only: their own site
+# links the board, and the board links their website on file. A board that is
+# clearly a parent's (Comtech's corporate board for Solacom) stays held."
+#
+# So on an adp board, and on no other type, proven() passes the website the
+# board states (board_says' `site`, where `site_stated` - the adp probe alone
+# sets it) when it is the site on file: the same host once "www." is set
+# aside (_site), and nothing looser - not a host under the other, not a
+# namesake domain. On every other type the website still only refuses, and
+# the same statement on one proves nothing.
+#
+# THE PARENT'S BOARD STAYS HELD, and here is how it is told. The board names
+# nobody, so the website on file is all it is held to - and Comtech's
+# corporate board, whose logo links comtech.com, links exactly the website on
+# file for the record "Comtech (Solacom)" (2026-11-27: www.comtech.com). Two
+# things on a record say its website may be somebody else's than the unit's
+# own, and either holds the board for a person: a name in brackets ("Comtech
+# (Solacom)": a unit inside a group, or a brand beside its company), and a
+# website on file that is a page on a site rather than the site
+# (www.hydropoint.com/baseline/ for Baseline, HydroPoint's own board being
+# its parent's). A board linking ANOTHER website - a parent's - holds with
+# both named.
+ADP_RULING = "2026-11-27"
+#
+# AND THE SITE MUST BE THE RECORD'S OWN BY ITS NAME (identity review,
+# 2026-11-28). Brackets were the only sign of a parent's site, so a brand or a
+# product on its maker's root website passed on the maker's board: "Parkspace
+# by BookFlowGo" (bookflowgo.com), "iStrike Alerts" (anythingweather.com),
+# "CityView" (municipalsoftware.com) - the Comtech/Solacom shape without the
+# brackets. So a pass also needs the site's own name - a label of its host,
+# its public suffix set aside - to name the record: one begins the other's
+# strict name ("rekor" and "Rekor Systems", "ufainc" and "UFA, Inc."), or it
+# is the name's initials ("tft", Task Force Tips; "tma1", Tax Management
+# Associates). And as brackets are, so are the other ways a name sets a brand
+# beside its maker (" by ", " / ", " - ", square and wide brackets); and a
+# name that is one country's arm of a group ("HUB Parking Technology USA")
+# passes only on a site whose name says that country too ("zennerusa"), as
+# the name rule (_same) refuses the group's bare name for it. A bracket that
+# is the name's own acronym or its own website ("LiveView Technologies (LVT)",
+# "ROC (Rank One Computing)", "With (bewith.io)") names no unit, and the
+# site's name may name either. A website on file, or a link the board gives,
+# that is only the site's home page, or the site in English or for the US
+# ('/en/', '/en-us/', '/us/', IBM's '/us-en', '/index.html'), is the site;
+# any other page - a country's ('/ca/', '/en-ca/'), a unit's ('/hr/', the
+# board's logo linking '/brands/other-unit/') - is that arm's, unit's or
+# brand's statement, held with the page quoted (second repair pass,
+# 2026-11-28: any two letters, and any two-and-two locale, read as the site
+# in one language, so a Canadian arm's career centre linking the group's
+# '/ca/' page passed for the group).
+#
+# A UNIT NAMED AFTER ITS PARENT, ON THE PARENT'S ROOT SITE (repair pass,
+# 2026-11-28). "Comtech Solacom" with www.comtech.com on file - the owner's
+# own example without its brackets - passed: the site's name, "comtech",
+# begins the strict name, and Comtech's corporate board links comtech.com.
+# Six records on file have that shape, each on its parent's root website
+# (Cubic Transportation Systems, Jenoptik Smart Mobility, Leidos Security
+# Detection & Automation, Bruker Detection, Maxar Intelligence, Intrado Life
+# & Safety), and the parent's ADP board linked from that root would have
+# been wired to the unit. So where the site's name is only the START of the
+# record's strict name, every word of the name past it must be corporate
+# furniture (_SITE_FURNITURE: judge()'s NOISE words and the legal forms):
+# "Rekor Systems" on rekor.ai and "Aeries Software" on aeries.com pass;
+# "Comtech Solacom" and "Cubic Transportation Systems" are held, the words
+# past the site's name quoted. A site's name that ends inside a word
+# reaches that word ("tylertech", Tyler Technologies). What it holds that a
+# person would pass, of the 29 ADP boards queued on 2026-11-27: HydroPoint
+# Data Systems ("Data"), Millerbernd Manufacturing and Tiger Correctional
+# Services - the site alone cannot tell a word that describes the company
+# from a unit's name, and the owner rules those.
+#
+# A UNIT IN ONE WORD, AND A WEBSITE IN BRACKETS (second repair pass,
+# 2026-11-28). The reach walked whole words, so a unit whose name joins its
+# parent's - 'UnitparentSignal', 'Unitparent.Signal', "Unitparent'Signal",
+# the way SolusGuard, Active911 and FlashVote are written - passed on the
+# parent's root site with the rest of the word never weighed. The word the
+# site's name ends in is now split where its capitals, digits and closed-up
+# marks are (_pieces, as _initials counts them), and what runs past the
+# site's name inside it must be furniture too ('RekorSystems' on rekor.ai
+# passes, 'UnitparentSignal' on unitparent.example is held), as must every
+# piece of a word after it that is not furniture whole ('Rekor
+# SoftwareSolutions' passes, 'Rekor SignalSystems' is held); a name that is
+# its host spelt whole, suffix and all ('GovStream.ai' on govstream.ai,
+# 'medici.tv' on edu.medici.tv, 'Abnormal AI' on abnormal.ai), names it. And a record naming its own website in brackets ('With
+# (bewith.io)') skipped the site-name rule altogether, so 'Parkspace
+# (bookflowgo.example)' - a brand naming its maker's site - and 'Unitparent
+# Signal (unitparent.example)' passed: the name outside the brackets is held
+# to the site's name now like any other, which may also end in it (bewith,
+# With), since the record itself says that website is its own.
+_SITE_FURNITURE = frozenset((NOISE | LEGAL_FORMS) - {"the", "a"})
+_SUFFIX_2 = re.compile(r"(?:co|com|org|net|gov|ac|edu|ltd|plc|gob|nic|or|ne)\.[a-z]{2}")
+_HOME_PATH = re.compile(r"/?(?:(?:en(?:[-_]us)?|us(?:[-_]en)?|index|home|default)"
+                        r"(?:\.(?:html?|php|aspx?))?/?)?", re.I)
+_BRAND_MARK = re.compile(r"\s(?:by|powered\s+by)\s|\s[/|–—-]\s|[\[\]{}<>"
+                         r"（）【】「」]", re.I)
+_TAG_SPELT = {"US": ("usa", "us", "unitedstates"), "North America": ("northamerica",),
+              "Canada": ("canada",), "UK": ("uk",), "Americas": ("americas",)}
+
+
+def _adp_page(url) -> str | None:
+    """The page an address names beyond its site - its path and query as
+    written - or "" where it names the site itself, its home page or the site
+    in English or for the US, or None where it is no address."""
+    u = url.strip() if isinstance(url, str) else ""
+    try:
+        parts = urllib.parse.urlsplit(u if "//" in u else "//" + u)
+    except ValueError:
+        return None
+    if not parts.query and _HOME_PATH.fullmatch(parts.path or ""):
+        return ""
+    return (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+
+
+def _site_labels(site: str) -> list[str]:
+    """The labels of a site's host that are its own name, its public suffix
+    set aside ('www.acme-gov.co.uk' -> ['acmegov']), squashed."""
+    labels = [x for x in site.split(".") if x]
+    cut = 2 if len(labels) > 2 and _SUFFIX_2.fullmatch(".".join(labels[-2:])) else 1
+    return [squash(x) for x in labels[:-cut] if squash(x)]
+
+
+def _initials(name: str) -> str:
+    """The first letter of each word of a name, its words' capitals counted
+    as words ('LiveView Technologies' -> 'lvt'), its legal form left off."""
+    words = []
+    for w in re.findall(r"[^\W_]+", re.sub("[.'`" + chr(0x2019) + "]", "", name or "")):
+        words += re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+", w) or [w]
+    while len(words) > 1 and words[-1].casefold() in LEGAL_FORMS:
+        words.pop()
+    if len(words) > 1 and words[0].casefold() == "the":
+        words = words[1:]
+    return "".join(w[0] for w in words).casefold()
+
+
+def _pieces(word: str) -> list[str]:
+    """A word as written split where its closed-up marks were and at its
+    capitals and digits, as _initials counts them, every letter kept:
+    'UnitparentSignal', 'Unitparent.Signal' and "Unitparent'Signal" are
+    Unitparent and Signal, 'ACMESignal' ACME and Signal, 'Active911' Active
+    and 911."""
+    out = []
+    for seg in re.split(_CLOSE_UP, word):
+        cut = 0
+        for i in range(1, len(seg)):
+            a, b, c = seg[i - 1], seg[i], seg[i + 1:i + 2]
+            if (b.isupper() and (a.islower() or a.isdigit())) \
+                    or (b.isupper() and a.isupper() and c.islower()) \
+                    or (b.isdigit() != a.isdigit() and (a.isalpha() or b.isalpha())):
+                out.append(seg[cut:i])
+                cut = i
+        if seg[cut:]:
+            out.append(seg[cut:])
+    return out
+
+
+def _word_pieces(folded: str, written: str, marked: str) -> list[tuple[str, str]]:
+    """A strict word's pieces (_pieces), each (folded, as written) - or the
+    word whole where its pieces do not fold back into it."""
+    ps = [(p.casefold(), p) for p in _pieces(marked)]
+    return ps if "".join(p for p, _ in ps) == folded else [(folded, written)]
+
+
+def _site_reach(site: str, name: str, tail: bool = False) -> tuple[bool, list[str]]:
+    """(does the site's own name name this name, the words of the name past
+    it): see AND THE SITE MUST BE THE RECORD'S OWN BY ITS NAME, A UNIT NAMED
+    AFTER ITS PARENT and A UNIT IN ONE WORD above. The words, as written, are
+    the ones that run past a site's name naming only the start of the name,
+    where they are not all corporate furniture - the reason it does not name
+    it - else []. `tail`: the site's name may end in the name too (a record
+    naming that website in brackets as its own)."""
+    words, tag = _strict_words(name)
+    n = "".join(w for w, *_ in words)
+    ini = _initials(name)
+    past: list[str] = []
+    labels = [x for x in site.split(".") if x]
+    if n and any(n == squash("".join(labels[i:])) for i in range(len(labels) - 1)):
+        return True, []                               # its host spelt whole ('govstreamai')
+    for label in _site_labels(site):
+        if tag is not None:
+            if any(n and label.startswith(n + w) for w in _TAG_SPELT.get(tag, ())):
+                return True, []
+            continue
+        if n and min(len(n), len(label)) >= 3:
+            if label.startswith(n) or (tail and label.endswith(n)):
+                return True, []
+            if n.startswith(label):
+                reach, rest, beyond = 0, [], []
+                for i, (w, x, m) in enumerate(words):
+                    if reach + len(w) < len(label):
+                        reach += len(w)
+                        continue
+                    # the word the site's name ends in, piece by piece
+                    ps = _word_pieces(w, x, m)
+                    for j, (p, _) in enumerate(ps):
+                        reach += len(p)
+                        if reach >= len(label):
+                            rest = ps[j + 1:]
+                            break
+                    beyond = words[i + 1:]
+                    break
+                if all(p in _SITE_FURNITURE for p, _ in rest) \
+                        and all(w in _SITE_FURNITURE or all(p in _SITE_FURNITURE for p, _ in
+                                                            _word_pieces(w, x, m))
+                                for w, x, m in beyond):
+                    return True, []
+                past = past or ([("".join(x for _, x in rest))] if rest else []) \
+                    + [x for _, x, _ in beyond]
+        if len(ini) >= 3 and label.startswith(ini) and (label[len(ini):] == ""
+                                                        or label[len(ini):].isdigit()):
+            return True, []
+    return False, past
+
+
+def _adp_site_proven(company: dict, said: dict) -> dict:
+    """proven() for an adp board that states its website and no name (see
+    THE OWNER'S RULING FOR ADP above). {"ok", "why", "name": None, "site":
+    the board's site or None}."""
+    ours_name = _clean(company.get("name"))
+    raw = company.get("website") if isinstance(company.get("website"), str) else ""
+    theirs, ours = _adp_website(said.get("site")), _site(raw)
+    lead = (f"the board states no employer name (ADP gives none to the public) and links "
+            f"{theirs or 'no website it reads as one'} as its website")
+
+    def no(why: str) -> dict:
+        return {"ok": False, "why": why, "name": None, "site": theirs or None}
+
+    if not strict(ours_name)[0]:
+        return no(f'{lead}, and there is no company name on file to hold the board to '
+                  f'(the record says "{ours_name}")')
+    if not theirs:
+        return no(f'{lead}, so nothing on it says it is "{ours_name}"\'s')
+    if not ours:
+        return no(f'{lead}, and there is no website on file for "{ours_name}" to hold it to')
+    if theirs != ours:
+        return no(f'{lead}, and the website on file for "{ours_name}" is {ours}: a board that '
+                  f'links another company\'s website - a parent\'s, as Comtech\'s corporate board '
+                  f'links comtech.com for Solacom - is held for a person')
+    page = _adp_page(raw)
+    if page is None or page:
+        return no(f'{lead}, but the website on file for "{ours_name}" is a page on {ours} '
+                  f'({_clean(raw)[:120]}), not a site of its own, so the board linking {ours} may '
+                  f'be the site\'s owner\'s - a parent\'s - and the website alone does not say it '
+                  f'is this record\'s own')
+    linked = _adp_page(said.get("site"))
+    if linked is None or linked:
+        return no(f'{lead}, but what it links is a page on that site ({_clean(said.get("site"))[:120]}), '
+                  f'not the site: a career centre linking a unit\'s or a brand\'s page on a site is '
+                  f'that unit\'s statement, and it does not say the board is "{ours_name}"\'s own')
+    if _BRAND_MARK.search(ours_name):
+        return no(f'{lead}, which is the website on file, but "{ours_name}" sets a brand or a unit '
+                  f'beside another name, and the website on file can then be the maker\'s or the '
+                  f'group\'s: Comtech\'s corporate board links comtech.com, the website on file for '
+                  f'"Comtech (Solacom)", and the owner holds that board (2026-11-27). The website '
+                  f'alone does not say the board is this record\'s own')
+    outside = re.sub(r"\([^()]*\)", " ", ours_name)
+    inside = [x.strip() for x in re.findall(r"\(([^()]*)\)", ours_name)]
+    names = [ours_name]
+    if "(" in ours_name or ")" in ours_name:
+        own = (len(inside) == 1 and "(" not in outside and ")" not in outside and inside[0]
+               and (_site(inside[0]) == ours and "." in inside[0] and " " not in inside[0]
+                    or squash(inside[0]) == _initials(outside)
+                    or squash(outside) == _initials(inside[0])))
+        if not own:
+            return no(f'{lead}, which is the website on file, but "{ours_name}" names a unit or a '
+                      f'brand beside another name (in brackets), and the website on file can then '
+                      f'be the group\'s: Comtech\'s corporate board links comtech.com, the website '
+                      f'on file for "Comtech (Solacom)", and the owner holds that board '
+                      f'(2026-11-27). The website alone does not say the board is this record\'s own')
+        # a website in brackets names no unit, and the name outside them is
+        # held to the site's name all the same (A WEBSITE IN BRACKETS above)
+        tail = _site(inside[0]) == ours
+        names = [_clean(outside)] + ([] if tail else [inside[0]])
+    else:
+        tail = False
+    tag = strict(ours_name)[1]
+    if not any(_site_reach(ours, n, tail)[0] for n in names):
+        if tag is not None:
+            return no(f'{lead}, which is the website on file, but "{ours_name}" is one country\'s '
+                      f'arm ({tag}) of a group, and {ours} does not name that country: the group\'s '
+                      f'own site links the group\'s board, which the name rule holds for a country\'s '
+                      f'arm too, so the website alone does not say the board is this record\'s own')
+        past = next((p for p in (_site_reach(ours, n, tail)[1] for n in names) if p), [])
+        if past:
+            return no(f'{lead}, which is the website on file, but the site\'s own name '
+                      f'({", ".join(_site_labels(ours))}) names only the start of "{ours_name}", and '
+                      f'what runs past it ("{" ".join(past)}") is not corporate furniture such as '
+                      f'Systems or Inc.: a unit named after its parent, on the parent\'s own website, '
+                      f'links the parent\'s board - Comtech\'s corporate board links comtech.com, the '
+                      f'website "Comtech Solacom" would have on file - and the website alone does not '
+                      f'say the board is this record\'s own')
+        return no(f'{lead}, which is the website on file, but the site\'s own name '
+                  f'({", ".join(_site_labels(ours)) or ours}) does not name "{ours_name}": a brand '
+                  f'or a product on its maker\'s website - as "Parkspace by BookFlowGo" is on '
+                  f'bookflowgo.com - links the maker\'s board, and the website alone does not say '
+                  f'the board is this record\'s own')
+    return {"ok": True, "name": None, "site": theirs,
+            "why": (f'{lead}, which is the website on file for "{ours_name}": on an ADP board, and '
+                    f'only there, the owner\'s ruling of {ADP_RULING} lets the website the board '
+                    f'links count as the second check')}
+
+
 def proven(company: dict, said: dict) -> dict:
     """THE STRICT GATE: has this board, in its own words, named this company?
 
@@ -381,11 +708,22 @@ def proven(company: dict, said: dict) -> dict:
     a company whose record says its parent is Axon is not thereby entitled
     to Axon's board.
 
+    ONE EXCEPTION, ADP'S, BY THE OWNER'S RULING OF 2026-11-27 (see THE
+    OWNER'S RULING FOR ADP above): an adp board states no name at all, and
+    where it states its website (`site_stated`, which only the adp probe
+    sets) and states no name, that website is held to the one on file
+    instead, and a match passes - with `name` None and `site` the site it
+    turned on - unless the record's own name or website says the board may
+    be a group's (_adp_site_proven). On every other type the website still
+    only refuses: the same statement there proves nothing.
+
     A refusal is not a verdict that the board is wrong. It is "a person has
     to look", and the caller sends it to the owner's queue with `why`.
     """
     company = company if isinstance(company, dict) else {}
     said = said if isinstance(said, dict) else {}
+    if said.get("kind") == "adp" and said.get("site_stated") is True and not said.get("names"):
+        return _adp_site_proven(company, said)
     v = _named(company, said)
     where, theirs, ours_site = _website(company, said)
     if where == "other" and v["ok"]:
@@ -468,9 +806,15 @@ def proven(company: dict, said: dict) -> dict:
 #   ashby, jazzhr and clearcompany also state the employer's website, which
 #   proven() holds to the one on file)
 #
-#   nowhere, so no probe and no pass
+#   no name, and the employer's own website instead (_adp, STATES_ITS_WEBSITE)
 #     adp              the cid is opaque and every name-shaped field comes back
-#                      blank to a public caller
+#                      blank to a public caller (CLIENT_NAME ""); the career
+#                      centre's branding answer links the website - the logo's
+#                      link or AdditionalContentPageURL - and on adp alone that
+#                      website is the second check (the owner's ruling of
+#                      2026-11-27, proven)
+#
+#   nowhere, so no probe and no pass
 #     workday          a name exists per POSTING (hiringOrganization), not per
 #                      board, and one tenant states several ("Veritone, Inc."
 #                      and "Broadbean Technology Limited" on one site). A
@@ -739,6 +1083,7 @@ def _fell_short(out: dict, exc: BaseException, lead: str) -> None:
     `transient` whether it was one of the day, and `how` says it in words."""
     kind, words = _failure(exc)
     out["names"], out["name"], out["stated"], out["site"] = [], None, False, None
+    out["site_stated"] = False
     out["failed"], out["how"] = kind, f"{lead}: {words}"
     out["transient"] = transient(exc)
 
@@ -1994,6 +2339,69 @@ def _successfactors_unify(origin: str, out: dict) -> None:
                        "as their hiringOrganization)")
 
 
+# ADP's own hosts: a link there is the vendor's, never an employer's website
+ADP_OWN_SITES = ("adp.com",)
+
+
+def _adp_website(href) -> str:
+    """The site a link an ADP career centre gives names, as _site reads it
+    ('www.rekor.ai' and '//x/' name one too) - or "" for a link that names no
+    website: another scheme (javascript:, mailto:), an '@' anywhere, no host,
+    or ADP's own host."""
+    h = _clean(href) if isinstance(href, str) else ""
+    if not h or "@" in h:
+        return ""
+    try:
+        scheme = urllib.parse.urlsplit(h).scheme.lower()
+    except ValueError:
+        return ""
+    site = _site(h) if scheme in ("", "http", "https") else ""
+    return "" if any(site == d or site.endswith("." + d) for d in ADP_OWN_SITES) else site
+
+
+def _adp(ref, out: dict) -> None:
+    # ADP STATES NO EMPLOYER NAME, so this probe states none: client-features'
+    # CLIENT_NAME and CLIENT_ID are "" to a public caller, organizationalUnits
+    # is [] on every row read, and recruitment.html is one static shell for
+    # every cid (measured 2026-11-27, four boards). What a career centre DOES
+    # state is the employer's own website, in its branding answer - the logo's
+    # link, or AdditionalContentPageURL (ats.adp_links; Hidden Level, Rekor,
+    # Comtech and Baron Weather, each the website on file) - and that is all
+    # this states: `site`, as the career centre wrote it, and `site_stated`,
+    # only where every such link names ONE website and it is not ADP's own.
+    # Two websites are none, and so is a link naming no host. Never the
+    # welcome text or a location label: prose and site labels are not a board
+    # naming itself ('120 Water, Inc.' is a site label, Zenner's names a
+    # sister company), and the welcome text is never read at all. On adp, and
+    # only there, proven() lets that website be the second check (the owner's
+    # ruling of 2026-11-27; see THE OWNER'S RULING FOR ADP above proven). One
+    # request, the reader's own helper (robots.txt asked, no redirect
+    # followed); `n` is not counted here - the reader pages the board - so it
+    # is marked partial, and no posting opens anywhere but ADP's own host.
+    _url, links = ats.adp_links(ref)
+    out["n_is_partial"] = True
+    sites: dict = {}
+    for where, href in links:
+        site = _adp_website(href)
+        if site:
+            sites.setdefault(site, []).append((where, href))
+    nobody = ("ADP states no employer name to the public (CLIENT_NAME is blank), so the board "
+              "names nobody")
+    if len(sites) == 1:
+        site, said = next(iter(sites.items()))
+        out["site"], out["site_stated"] = said[0][1], True
+        wheres = " and ".join(dict.fromkeys(w for w, _h in said))
+        out["how"] = (f"adp career centre's own branding answer (content-links/career-center) "
+                      f"gives {site} as the employer's website ({wheres}); {nobody}")
+    elif sites:
+        out["how"] = (f"adp career centre links {len(sites)} websites ({', '.join(sorted(sites))}), "
+                      f"so it states no one website as its own; {nobody}")
+    else:
+        out["how"] = ("adp career centre links no website of the employer's (no logo link and no "
+                      "AdditionalContentPageURL naming one" + (", or only ADP's own" if links else "")
+                      + f"); {nobody}")
+
+
 _PROBES = {"breezy": _breezy, "recruitee": _recruitee,
            "smartrecruiters": _smartrecruiters, "bamboohr": _bamboohr,
            "rippling": _rippling, "jazzhr": _jazzhr, "gem": _gem,
@@ -2009,13 +2417,19 @@ _PROBES = {"breezy": _breezy, "recruitee": _recruitee,
 # this ATS" without making a request to find out.
 NAMES_ITS_EMPLOYER = frozenset(_PROBES) | {"greenhouse", "workable", "jibe",
                                            "ashby", "lever"}
+# The types whose board states no employer name at all and does state the
+# employer's website, with a probe that reads it: adp alone (the owner's
+# ruling of 2026-11-27). NOT in NAMES_ITS_EMPLOYER: nothing here names an
+# employer, and every door that reads that set reads names.
+_SITE_PROBES = {"adp": _adp}
+STATES_ITS_WEBSITE = frozenset(_SITE_PROBES)
 
 
 def board_says(kind: str, ref) -> dict:
     """Ask the board who it belongs to.
 
-    Returns {name, hosts, n, how, names, stated, site, kind, failed,
-    transient, n_is_partial}:
+    Returns {name, hosts, n, how, names, stated, site, site_stated, kind,
+    failed, transient, n_is_partial}:
 
       name    the employer name the board states, or None. Where it states
               several, the alphabetically first - kept for the callers that
@@ -2033,7 +2447,14 @@ def board_says(kind: str, ref) -> dict:
               were read still listed, when only part of the board was read
               (the first page of a jibe site longer than a page).
       site    the employer's own website where the board states one (ashby,
-              jazzhr), else None. proven() holds it to the website on file.
+              jazzhr, clearcompany, adp), else None. proven() holds it to
+              the website on file: on every type but adp only ever to
+              refuse.
+      site_stated
+              True only where the board stated ONE website itself, over the
+              whole board, and states no name - the adp probe, and nothing
+              else, sets it (_adp). On adp, and nowhere else, that website
+              is the second check (the owner's ruling of 2026-11-27, proven).
       kind    the type that was asked, as given.
       failed  None when the board was read; otherwise why it was not, for a
               caller that must act on it: "refused" (robots.txt, 401, 403,
@@ -2055,7 +2476,7 @@ def board_says(kind: str, ref) -> dict:
     never a pass.
     """
     out = {"name": None, "hosts": set(), "n": 0, "how": None,
-           "names": [], "stated": False, "site": None,
+           "names": [], "stated": False, "site": None, "site_stated": False,
            "kind": kind, "failed": None, "transient": False, "n_is_partial": False}
     try:
         if kind == "greenhouse":
@@ -2149,6 +2570,8 @@ def board_says(kind: str, ref) -> dict:
                    "workable account name, stated by the employer")
         elif kind in _PROBES:
             _PROBES[kind](ref, out)
+        elif kind in _SITE_PROBES:
+            _SITE_PROBES[kind](ref, out)
         else:
             out["how"] = f"no identity probe written for {kind}"
     except Exception as exc:                            # noqa: BLE001

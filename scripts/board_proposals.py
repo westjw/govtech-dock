@@ -404,6 +404,13 @@ _TRINETHIRE = re.compile(r"(?:app\.trinethire\.com/companies/)?0*([0-9]{1,12})(?
 # of the identity, 2026-11-27)
 _EIGHTFOLD = re.compile(r"[^/?#]+/careers\?domain=([a-z0-9][a-z0-9.-]{0,252})")
 EIGHTFOLD_SHARED_HOST = "app.eightfold.ai"
+# an ADP board is its career centre - the cid and the ccId, the default
+# ccId when the ref names none - in whatever language: "cid",
+# "cid|19000101_000001" and "cid|19000101_000001|en_CA" are one board
+# (ats.adp_ref, whose default this is: ats.ADP_CCID; 2026-11-27)
+_ADP = re.compile(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+                  r"(?:\|([0-9]{0,20}(?:_[0-9]{1,20})?))?(?:\|[a-z]{2}_[a-z]{2})?")
+ADP_DEFAULT_CC = "19000101_000001"
 # the platforms whose board is a whole host: any address on it is the board
 HOST_BOARDS = ("jibe", "oracle", "applicantpro", "teamtailor", "successfactors")
 # the words wire_found.py writes on a wired record's note and a held row's
@@ -434,7 +441,8 @@ def board_key(kind, ref) -> str:
     uid, whether the ref is "<UID>|<TOKEN>" or the hosted board's address;
     a TriNet Hire board is its company number, whatever slug follows it; an
     Eightfold board is its group, on the employer's own host or the shared
-    one (2026-11-27).
+    one (2026-11-27); an ADP board is its career centre (its cid and ccId,
+    the default where the ref names none) in any language (2026-11-27).
     (The last four were read since 2026-11-19 and keyed on the whole ref, so
     a hold or a refusal written in one spelling missed the other: test
     review of the door, 2026-11-21. Hirebridge's number and Pinpoint's slug
@@ -470,6 +478,12 @@ def board_key(kind, ref) -> str:
     elif kind == "eightfold":
         m = _EIGHTFOLD.fullmatch(r)
         r = m.group(1) if m else r
+    elif kind == "adp":
+        # each part stripped, as ats.adp_ref reads them: '<cid> | <ccId>' is
+        # read as the same career centre, and keyed apart it walked past every
+        # hold kept by board (identity review, 2026-11-28)
+        m = _ADP.fullmatch("|".join(p.strip() for p in r.split("|")))
+        r = f"{m.group(1)}|{m.group(2) or ADP_DEFAULT_CC}" if m else r
     return f"{kind}:{json.dumps(r)}"
 
 
