@@ -72,6 +72,8 @@ is a refusal that says why, and a refusal is the owner's queue, not a wiring.
 from __future__ import annotations
 
 import argparse
+import contextlib
+import datetime as dt
 import html as html_lib
 import json
 import pathlib
@@ -79,6 +81,7 @@ import re
 import sys
 import time
 import urllib.parse
+import zoneinfo
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ats  # noqa: E402
@@ -348,7 +351,11 @@ def proven(company: dict, said: dict) -> dict:
          the board's own feed or hosted page, and over the whole board. A
          name worked out from a slug, a tenant id, the tail of an address or
          a host is somebody's guess, and the names on the first page of a
-         longer board are not every name it states.
+         longer board are not every name it states. ONE EXCEPTION, BY THE
+         OWNER'S RULING OF 2026-11-27, FOR ONE TYPE: a Workday board states
+         no name for the whole board, and its probe's sample of postings is
+         judged by a rule of its own (_workday_proven). No other type's
+         sample, partial page or first postings ever counts.
       2. the board states at least one name.
       3. EVERY name it states is this company's name or one of its
          also_known_as, compared with strict() and nothing looser. A country
@@ -386,6 +393,22 @@ def proven(company: dict, said: dict) -> dict:
     """
     company = company if isinstance(company, dict) else {}
     said = said if isinstance(said, dict) else {}
+    # A WORKDAY BOARD'S SAMPLE OF POSTINGS, and nothing else, is judged by the
+    # owner's rule of 2026-11-27 (_workday_proven): an exception to rule 1
+    # above for that one type, which states no name for the whole board. On
+    # every other type a name read off part of a board is still no statement.
+    sample = _workday_sample(said)
+    if sample is not None:
+        return _workday_proven(company, said, sample)
+    if said.get("kind") == "workday":
+        # ...and a Workday answer with no sample passes nothing, whatever it
+        # says: no Workday board states a name for the whole board, so a
+        # `stated` one is nobody's reading of it
+        names = said.get("names") if isinstance(said.get("names"), list) else []
+        return {"ok": False, "name": (_clean(names[0]) or None) if names else None, "why": (
+            f'a Workday board states no name for the whole board: only a sample of its '
+            f'postings, judged by the Workday rule, can show it is "{_clean(company.get("name"))}"\'s, '
+            f'and this answer carries none ({said.get("how") or "it says nothing of how it was read"})')}
     v = _named(company, said)
     where, theirs, ours_site = _website(company, said)
     if where == "other" and v["ok"]:
@@ -468,13 +491,25 @@ def proven(company: dict, said: dict) -> dict:
 #   ashby, jazzhr and clearcompany also state the employer's website, which
 #   proven() holds to the one on file)
 #
+#   on a SAMPLE of postings, never the whole board - one type, by the owner's
+#   ruling of 2026-11-27, and judged by its own rule (_workday_proven), never
+#   `stated`
+#     workday          each posting's CXS job detail, hiringOrganization.name:
+#                                                the tenant's company label, a
+#                                                leading internal code in the
+#                                                one shape measured ('LE-1000 ')
+#                                                set aside (workday_name). One
+#                                                search for 'sales', the details
+#                                                of at most WORKDAY_SAMPLED of
+#                                                its postings (`n` the search's
+#                                                total); asked only inside the
+#                                                wiring door's plan, and never
+#                                                in the windows around the
+#                                                owner's Mac's own Workday runs
+#
 #   nowhere, so no probe and no pass
 #     adp              the cid is opaque and every name-shaped field comes back
 #                      blank to a public caller
-#     workday          a name exists per POSTING (hiringOrganization), not per
-#                      board, and one tenant states several ("Veritone, Inc."
-#                      and "Broadbean Technology Limited" on one site). A
-#                      sample of postings cannot say "every name"; not built.
 #     oracle, html     no company on file / a page is not a board
 #
 # WHAT IS NEVER READ AS A NAME, because each of these sits right beside the
@@ -708,6 +743,12 @@ class PostingGone(ats.AtsError):
     next plan asks again (transient). Never "gone": the board is there."""
 
 
+class WorkdayQuiet(ats.AtsError):
+    """No Workday host was asked: the time in New York is inside one of
+    WORKDAY_QUIET's windows, around the owner's Mac's own Workday runs. A
+    failure of the day (transient): the next plan asks again."""
+
+
 def transient(exc) -> bool:
     """WAS THIS A FAILURE OF THE DAY? True only for a network error, a
     timeout, an HTTP 5xx, an HTTP 429, or a robots.txt that did not answer
@@ -723,7 +764,7 @@ def transient(exc) -> bool:
     """
     if isinstance(exc, ats.RobotsRefused):
         return getattr(exc, "kind", "disallowed") != "disallowed"
-    if isinstance(exc, (ats.RateLimited, PostingGone)):
+    if isinstance(exc, (ats.RateLimited, PostingGone, WorkdayQuiet)):
         return True
     if isinstance(exc, ats.AtsError):
         return said_transient(str(exc))
@@ -739,6 +780,7 @@ def _fell_short(out: dict, exc: BaseException, lead: str) -> None:
     `transient` whether it was one of the day, and `how` says it in words."""
     kind, words = _failure(exc)
     out["names"], out["name"], out["stated"], out["site"] = [], None, False, None
+    out.pop("sample", None)                 # (a Workday sample is a name too)
     out["failed"], out["how"] = kind, f"{lead}: {words}"
     out["transient"] = transient(exc)
 
@@ -1994,6 +2036,240 @@ def _successfactors_unify(origin: str, out: dict) -> None:
                        "as their hiringOrganization)")
 
 
+# ------------------------------------------- Workday: a sample of its postings
+#
+# THE OWNER'S RULING OF 2026-11-27. Asked "Build a Workday name check that
+# strips the internal code and wires a board only when every job it samples
+# names this company (legal forms like Inc. allowed, as today)?", he chose
+# "Build the name check (Recommended)": "Own Workdays naming only the company
+# get wired. Boards naming a parent or several entities stay in your queue
+# with the names quoted. A few job reads per board from your Mac, only when
+# the door runs, away from its 11:40 pm and 7:10 am Workday runs."
+#
+# WHAT A WORKDAY BOARD STATES, measured that evening (11 requests, three
+# tenants): nothing for the whole board - the search names nobody and has no
+# brand facet - and, on each POSTING's CXS job detail, hiringOrganization.name:
+# the tenant's own company label. "LE-1000 Blackbaud, Inc." and "LE-6065
+# Blackbaud Pacific Pty Ltd" on Blackbaud's own site (an internal legal-entity
+# code in front, one entity per country); "N. Harris Computer Corporation -
+# USA" on Cayenta's site inside Harris's tenant (the PARENT, never Cayenta);
+# "ES Heil" and "AEV" on Terex's general site (short brand codes, never
+# Terex). So a board is judged on a sample, by a rule of its own
+# (_workday_proven), and on no other type does a sample count for anything.
+#
+# THE PROBE (_workday) asks ONE search for 'sales' with a small limit and the
+# details of at most WORKDAY_SAMPLED of the postings it lists, reading only
+# each detail's hiringOrganization.name (ats.workday_sample,
+# ats.workday_hired_by: robots.txt at every hop, the one Workday gate, a 429
+# honoured and never asked again, no redirect, no cache). A refusal - robots.txt
+# closing it, a 401 or 403 - a 404 (what a closed posting answers is not
+# measured), a redirect, and any answer in a shape not measured is an
+# UNREADABLE DETAIL: no more is asked of that board, the names read so far are
+# kept, and the board is held with them quoted. A failure of the day - a 429, a
+# 5xx, the network, robots.txt not answering - withdraws them all and the door
+# asks again on its next plan.
+#
+# ONLY THE DOOR ASKS (workday_sampled, which wire_found.plan opens): every
+# other caller of board_says - the desk's accept, the page belt, a ruling, the
+# embedded finder - gets the answer it always had, "nothing was asked". And
+# never in WORKDAY_QUIET's windows, around the Mac's own Workday read
+# (deploy/launchd/com.sledjobs.workday.plist, 23:40 and 07:10 New York time):
+# there the probe asks nothing and the door skips the board, to be asked again.
+WORKDAY_SAMPLED = 5         # job details asked of one board, at most
+NEW_YORK = "America/New_York"
+WORKDAY_QUIET = ((dt.time(23, 20), dt.time(0, 20)), (dt.time(6, 50), dt.time(7, 50)))
+WORKDAY_RUNS = "23:40 and 07:10"
+# Workday's internal code in front of a company label, in the one shape
+# measured: capital letters, a dash, digits and one space ("LE-1000 ",
+# "LE-6065 "). Nothing else is ever taken off a label: one in any other shape
+# is kept as written, and then simply fails the name test.
+_WD_CODE = re.compile(r"[A-Z]+-[0-9]+ (?=\S)")
+_WD_DOOR = 0
+
+
+def workday_name(label) -> str:
+    """A Workday company label as a name: the label as a person reads it
+    (_clean), with its leading internal code taken off where it is in the
+    shape measured ("LE-1000 Blackbaud, Inc." is "Blackbaud, Inc."), and
+    nothing else taken off anything."""
+    text = _clean(label)
+    code = _WD_CODE.match(text)
+    return text[code.end():] if code else text
+
+
+def _new_york_now() -> dt.datetime:
+    """The time now, in New York. The selftest freezes it here."""
+    return dt.datetime.now(zoneinfo.ZoneInfo(NEW_YORK))
+
+
+def workday_quiet(now: dt.datetime | None = None) -> str | None:
+    """None when a Workday host may be asked now; otherwise why not, in words.
+
+    The windows are New York's wall clock, whatever zone `now` is given in
+    (a naive `now` is read as New York's own): 23:20 to 00:20 and 06:50 to
+    07:50, each from its first minute up to, not including, its last. A clock
+    that cannot be read in New York asks no Workday host at all."""
+    try:
+        when = _new_york_now() if now is None else now
+        if when.tzinfo is not None:
+            when = when.astimezone(zoneinfo.ZoneInfo(NEW_YORK))
+        t = when.time()
+    except Exception as exc:                            # noqa: BLE001
+        return (f"the time in New York could not be read ({type(exc).__name__}), so no Workday "
+                f"host is asked")
+    for start, end in WORKDAY_QUIET:
+        inside = start <= t < end if start < end else (t >= start or t < end)
+        if inside:
+            return (f"it is {t:%H:%M} in New York, inside {start:%H:%M}-{end:%H:%M}, around the "
+                    f"owner's Mac's own Workday read ({WORKDAY_RUNS} New York time), when no "
+                    f"Workday host is asked")
+    return None
+
+
+@contextlib.contextmanager
+def workday_sampled():
+    """Inside it, board_says('workday', ...) asks a board's postings whose they
+    are (_workday); outside it nothing is asked. The wiring door's plan
+    opens it (wire_found.plan), and nothing else: "only when the door runs"
+    (the owner, 2026-11-27). Also a decorator."""
+    global _WD_DOOR
+    _WD_DOOR += 1
+    try:
+        yield
+    finally:
+        _WD_DOOR -= 1
+
+
+def _sample_words(s: dict) -> str:
+    """What a Workday sample read, for `how` and for every verdict on it: how
+    many postings named an employer, of how many asked, of how many the
+    search lists, and every label quoted as the tenant wrote it."""
+    said = (f'naming {_quoted(s["labels"])}' if s["labels"] else "naming nobody")
+    gone = f'; {s["unread"]}' if s.get("unread") else ""
+    return (f'workday hiringOrganization of a sample of the board\'s postings, never the whole '
+            f'board: {s["named"]} of the {s["asked"]} posting(s) asked - the first {s["listed"]} '
+            f'of the {s["of"]} its "{s["term"]}" search lists - {said}{gone}')
+
+
+def _sampled(out: dict, labels: list, *, total: int, listed: int, asked: int,
+             unread: str | None) -> None:
+    """Record what a SAMPLE of a Workday board's postings named. The only
+    place `sample` is ever set. Never `stated`: a sample is not the whole
+    board's statement, and proven() takes it only by the Workday rule."""
+    distinct = list(dict.fromkeys(labels))
+    names = sorted({workday_name(x) for x in distinct})
+    out["names"], out["name"], out["stated"] = names, (names[0] if names else None), False
+    out["sample"] = {"term": ats.WD_NAME_TERM, "of": total, "listed": listed, "asked": asked,
+                     "named": len(labels), "labels": distinct, "unread": unread}
+    out["how"] = _sample_words(out["sample"])
+
+
+def _workday(ref, out: dict) -> None:
+    # ONLY INSIDE THE DOOR'S PLAN, AND NEVER AROUND THE MAC'S OWN RUNS. The
+    # clock is asked before each request, so a window that opens mid-sample
+    # stops it there: what was read is withdrawn (a failure of the day).
+    if not _WD_DOOR:
+        out["how"] = ("workday: its identity probe reads a sample of the board's postings and is "
+                      "asked only inside the wiring door's plan (wire_found.py; the owner's ruling "
+                      "of 2026-11-27), so nothing was asked")
+        return
+
+    def may(what: str) -> None:
+        quiet = workday_quiet()
+        if quiet:
+            raise WorkdayQuiet(f"{what} was not asked: {quiet}")
+    may("the Workday board's search")
+    api, total, rows = ats.workday_sample(ref, WORKDAY_SAMPLED)
+    out["n"] = total
+    rows = rows[:WORKDAY_SAMPLED]
+    labels, unread, asked = [], None, 0
+    for row in rows:
+        title = row["title"][:80]
+        may(f"the Workday posting {title!r}")
+        asked += 1
+        try:
+            label = _clean(ats.workday_hired_by(api, row["path"]))
+        except ats.AtsError as exc:
+            if transient(exc):
+                raise                      # of the day: the whole sample is withdrawn
+            # a refusal or a shape not measured: nothing more is asked of the
+            # board, and it is held with what was read
+            unread = f"the detail of {title!r} could not be read ({_failure(exc)[1]})"
+            break
+        if not label or len(label) > NAME_MAX:
+            unread = f"the detail of {title!r} names no employer a person could read"
+            break
+        labels.append(label)
+    _sampled(out, labels, total=total, listed=len(rows), asked=asked, unread=unread)
+
+
+def _workday_sample(said) -> dict | None:
+    """The sample a Workday answer carries, where it is in the shape _sampled
+    writes - counts that add up, labels as a person reads them, each once,
+    and `names` exactly the labels' names - or None. Never for another type."""
+    if not isinstance(said, dict) or said.get("kind") != "workday":
+        return None
+    s = said.get("sample")
+    if not isinstance(s, dict):
+        return None
+    counts = [s.get(k) for k in ("of", "listed", "asked", "named")]
+    labels, unread = s.get("labels"), s.get("unread")
+    if not all(type(n) is int and n >= 0 for n in counts) \
+            or not isinstance(s.get("term"), str) or not s["term"].strip() \
+            or not isinstance(labels, list) \
+            or not all(isinstance(x, str) and x and _clean(x) == x and len(x) <= NAME_MAX
+                       for x in labels) \
+            or len(set(labels)) != len(labels) \
+            or not (unread is None or (isinstance(unread, str) and unread.strip())):
+        return None
+    of, listed, asked, named = counts
+    if not (len(labels) <= named <= asked <= listed <= min(of, WORKDAY_SAMPLED)) \
+            or (named > 0) != bool(labels):
+        return None
+    if said.get("names") != sorted({workday_name(x) for x in labels}):
+        return None
+    return s
+
+
+def _workday_proven(company: dict, said: dict, s: dict) -> dict:
+    """THE WORKDAY RULE (the owner's ruling of 2026-11-27): a board is this
+    company's only when EVERY posting sampled names it - each name, its
+    internal code set aside, equal to the record's name or an also_known_as
+    by the strict test (_named: legal forms allowed, as today) - all of them
+    ONE Workday company (two labels are two entities, even under one name),
+    at least two postings named (one job is too little to call a board's
+    employer), and no sampled posting's detail unreadable. Anything else is
+    refused with every label quoted and the counts said: a parent's name, a
+    brand code, another entity, too few, a detail nobody could read.
+    `sampled` says which rule judged it; the door wires a Workday board on
+    this rule alone."""
+    ours = _clean(company.get("name"))
+    labels = s["labels"]
+    lead = _sample_words(s)
+
+    def no(why: str, name=None) -> dict:
+        return {"ok": False, "sampled": True, "name": name, "why": f"{lead}: {why}"}
+    if not labels:
+        return no(f'no sampled posting names an employer, so nothing on the board says it is '
+                  f'"{ours}"')
+    v = _named(company, {"names": said["names"], "stated": True, "how": lead})
+    reasons = [] if v["ok"] else [v["why"]]
+    if v["ok"] and len(labels) > 1:
+        reasons.append(f'the sampled postings name {len(labels)} different Workday companies '
+                       f'({_quoted(labels)}), every one a name of "{ours}"\'s: a board hiring for '
+                       f'several entities is a person\'s call')
+    if s["named"] < 2:
+        few = (f'its "{s["term"]}" search lists {s["of"]} posting(s)' if s["of"] < 2 else
+               f'{s["named"]} of the {s["asked"]} posting(s) asked named one')
+        reasons.append(f"one job is too little to call a board's employer ({few})")
+    if s.get("unread"):
+        reasons.append("not every posting sampled was read, and a posting nobody could read may "
+                       "name anybody")
+    if reasons:
+        return no("; ".join(reasons), v["name"])
+    return {"ok": True, "sampled": True, "name": v["name"], "why": f"{lead}: {v['why']}"}
+
+
 _PROBES = {"breezy": _breezy, "recruitee": _recruitee,
            "smartrecruiters": _smartrecruiters, "bamboohr": _bamboohr,
            "rippling": _rippling, "jazzhr": _jazzhr, "gem": _gem,
@@ -2003,7 +2279,10 @@ _PROBES = {"breezy": _breezy, "recruitee": _recruitee,
            "zohorecruit": _zohorecruit, "comeet": _comeet, "jobvite": _jobvite,
            "jobvitefeed": _jobvitefeed, "trinethire": _trinethire,
            "jobscore": _jobscore, "clearcompany": _clearcompany,
-           "phenom": _phenom, "eightfold": _eightfold, "successfactors": _successfactors}
+           "phenom": _phenom, "eightfold": _eightfold, "successfactors": _successfactors,
+           # (on a sample of its postings, inside the wiring door only, and
+           # judged by its own rule: the owner's ruling of 2026-11-27)
+           "workday": _workday}
 # Every type whose board can state its employer at all - the only types a
 # found board can be proven on. For a caller that wants to say "no probe for
 # this ATS" without making a request to find out.
@@ -2049,6 +2328,13 @@ def board_says(kind: str, ref) -> dict:
               True when `n` counts only part of the board: on icims it is
               the first page. Take a board's size from the reader
               (add_company.verify), which pages to the end.
+      sample  workday only, and only where its probe read postings (inside
+              the wiring door's plan): {term, of, listed, asked, named,
+              labels, unread} - the search asked, its total, the postings it
+              listed and asked, how many named an employer, every label as
+              the tenant wrote it, and the first detail nobody could read.
+              `names` are the labels' names (workday_name). Never `stated`;
+              proven() judges it by the Workday rule alone.
 
     NEVER RAISES. A board that cannot be read, or answers in a shape nobody
     recognises, comes back with no name and `how` saying so - and no name is
@@ -2199,7 +2485,10 @@ def judge(company: dict, said: dict) -> dict:
         near = bool(theirs) and (theirs == ours or theirs in aliases
                                  or theirs in ours or ours in theirs)
         kind = said.get("kind")
-        loosely = (said.get("stated") is not True
+        # (a Workday SAMPLE is no older answer: the substring test never read
+        # one, and a name on part of a board is held to the strict test like
+        # every name read since 2026-11-18 - it is the wiring door's alone)
+        loosely = ((said.get("stated") is not True and _workday_sample(said) is None)
                    or (isinstance(kind, str) and kind in _ALWAYS_NAMED))
         if not near:
             verdict = "MISMATCH"

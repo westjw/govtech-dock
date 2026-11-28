@@ -387,6 +387,17 @@ def many(n: int, word: str = "posting") -> str:
     return f"{n} {word}" if n == 1 else f"{n} {word}s"
 
 
+def sampled_words(check_2: dict) -> str:
+    """' on 3 of the 3 Workday postings asked (the first 3 of the 12 its
+    "sales" search lists)' - what a Workday board's check 2 read, for the
+    look, a HOLD's lead and the record's note - or "" for any other row."""
+    s = check_2.get("sample") if isinstance(check_2, dict) else None
+    if not isinstance(s, dict):
+        return ""
+    return (f' on {s.get("named")} of the {s.get("asked")} Workday posting(s) asked (the first '
+            f'{s.get("listed")} of the {s.get("of")} its "{s.get("term")}" search lists)')
+
+
 def pointer(seen: dict, full: bool = True) -> str:
     """'https://acme.com/careers embeds the board (seen 3 times)'.
 
@@ -3426,6 +3437,17 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                          f"on the day is not a doubt to file", error=how, **_carry(doubts))
     block = {"type": kind, "ref": ref}
     exact = spelling(kind, ref)
+    # NO WORKDAY HOST AROUND THE MAC'S OWN WORKDAY RUNS (the owner's ruling of
+    # 2026-11-27: "away from its 11:40 pm and 7:10 am Workday runs"). Workday's
+    # limit is on the caller, and the Mac is one caller: the size question
+    # and the read below would ask it as the probe would. Listed, and asked
+    # again by the next plan - a failure of the day, never a doubt to file.
+    quiet = verify_boards.workday_quiet() if kind == "workday" else None
+    if quiet:
+        return _skip(base, "unreadable",
+                     f"no Workday host is asked now ({quiet}); it is asked again on the next "
+                     f"plan, and a failure on the day is not a doubt to file", error=quiet,
+                     **_carry(doubts))
     # HOW BIG, BEFORE ANYTHING ELSE, where the read cannot say. One request
     # instead of the hundred and twenty a full Workday read of a giant took
     # before it was skipped anyway.
@@ -3516,18 +3538,32 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     verdict = verify_boards.proven(c, said)
     names = [str(n).strip() for n in (said.get("names") or []) if str(n).strip()]
     stated = said.get("stated") is True
+    # A WORKDAY BOARD'S SAMPLE OF POSTINGS (the owner's ruling of 2026-11-27):
+    # the only answer on any type that is not `stated` and may still pass -
+    # and only by proven()'s Workday rule, which says so (`sampled`)
+    sample = said.get("sample") if kind == "workday" and isinstance(said.get("sample"), dict) \
+        else None
     # BOTH LOCKS, NOT ONE. proven() is asked, and its answer is held to its
     # own contract here: a pass on a board that stated no name itself is a
-    # name-shaped guess wearing a verdict, which is how Concourse got in.
-    passed = bool(verdict.get("ok")) and stated and bool(names)
+    # name-shaped guess wearing a verdict, which is how Concourse got in. A
+    # Workday board passes on the Workday rule's verdict over its sample and
+    # on nothing else - never on a `stated` it cannot have.
+    if kind == "workday":
+        passed = (bool(verdict.get("ok")) and verdict.get("sampled") is True
+                  and sample is not None and bool(names))
+    else:
+        passed = bool(verdict.get("ok")) and stated and bool(names)
     why_2 = str(verdict.get("why") or "").strip()
     if verdict.get("ok") and not passed:
         why_2 = ("the identity check passed a board that states no employer name "
-                 "of its own, and a name read off a slug or an address is not proof")
+                 "of its own, and a name read off a slug or an address is not proof"
+                 if kind != "workday" else
+                 "the identity check passed a Workday board on something other than the "
+                 "Workday rule over a sample of its postings, which is the only way one passes")
     if not why_2:
-        why_2 = ("the board states no employer name" if not (stated and names)
+        why_2 = ("the board states no employer name" if not ((stated or sample) and names)
                  else "the board's stated name was not shown to be this company's")
-    calls = (None if not (stated and names) else names[0] if len(names) == 1
+    calls = (None if not ((stated or sample) and names) else names[0] if len(names) == 1
              else " / ".join(names[:4]) + (f" and {len(names) - 4} more" if len(names) > 4 else ""))
     # THE NAME KEPT IS ONE THE BOARD STATED, in the board's own spelling: it
     # goes on the record as what the board calls itself, and "Acme, Inc." is
@@ -3539,6 +3575,11 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                        "name": judged or (names[0] if names else None),
                        "names": names, "stated": stated,
                        "how": said.get("how"), "why": why_2}
+    if sample is not None:
+        # what the Workday probe read - the search, its total, the postings
+        # asked and named, every label as written - which the look, the note
+        # and the write's second asking of check 2 all go by
+        base["check_2"]["sample"] = json.loads(json.dumps(sample))
     if extra:
         base["also_seen"] = extra
     # A WORKABLE ACCOUNT HELD UNDER A NUMBER THIS RUN DID NOT FOLLOW - a
@@ -3588,7 +3629,8 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     mismatch = not passed and stated and bool(names)
     if not passed:
         doubts.insert(0, why_2)
-    lead = f'the board names "{calls}", which is this company, but ' if passed else ""
+    lead = (f'the board names "{calls}"{sampled_words(base["check_2"])}, which is this '
+            f'company, but ' if passed else "")
     asks = account_words(base)
     identity_why = (f"{lead}{'; '.join(doubts)}; {pointer(seen)}"
                     + (f"; their site {asks}" if asks else ""))
@@ -3613,12 +3655,16 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
 # ClearCompany site's three answers - ats.clearcompany_kept, 2026-11-24 - a
 # Phenom site's unfiltered page, asked for its size and its name - ats.phenom_kept -
 # and an Eightfold career site's page and list - ats.eightfold_kept, 2026-11-27)
+# (and a Workday board's postings are asked whose they are, on a sample, here
+# and nowhere else: verify_boards.workday_sampled, the owner's ruling of
+# 2026-11-27 - "only when the door runs")
 @ats.jobvitefeed_kept()
 @ats.trinethire_kept()
 @ats.jobscore_kept()
 @ats.clearcompany_kept()
 @ats.phenom_kept()
 @ats.eightfold_kept()
+@verify_boards.workday_sampled()
 def plan(results: dict, companies: list, board: dict, say=print, reviewed=None,
          stores: dict | None = None, numbers: dict | None = None, fresh=(),
          pages: dict | None = None, postings: dict | None = None,
@@ -3871,7 +3917,8 @@ def _line(row: dict, name: str | None = None) -> str:
         asks = (f"; {row['posting_asks']}, and each one whose page named a board named this one"
                 if row.get("posting_asks") else "")
         return (f"{head} {many(row['postings'])}; board names "
-                f"\"{row['check_2']['name']}\"; {pointer(row['check_1'], full=False)}{asks}{note}")
+                f"\"{row['check_2']['name']}\"{sampled_words(row['check_2'])}; "
+                f"{pointer(row['check_1'], full=False)}{asks}{note}")
     asks = f"; {row['posting_asks']}" if row.get("posting_asks") else ""
     if row["action"] == "HOLD":
         return f"{head} {many(row['postings'])}; {'; '.join(row['doubts'])}{asks}"
@@ -4570,9 +4617,13 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     c1, c2 = row.get("check_1") or {}, row.get("check_2") or {}
     judged = row.get("judged") if isinstance(row.get("judged"), dict) else {}
     n = _count(row.get("postings"))
+    # (check 2 of a Workday board is a sample of its postings, never `stated`:
+    # the owner's ruling of 2026-11-27)
+    shown_2 = (isinstance(c2.get("sample"), dict) if kind == "workday"
+               else bool(c2.get("stated")))
     if ref_problem(kind, ref) or not c1.get("page") or c1.get("on_their_site") is not True \
             or STRENGTH.get(c1.get("element"), 2) >= 2 \
-            or c2.get("ok") is not True or not c2.get("names") or not c2.get("stated") \
+            or c2.get("ok") is not True or not c2.get("names") or not shown_2 \
             or not n or not row.get("read_at") \
             or not isinstance(row.get("titles"), list) \
             or not isinstance(judged.get("name"), str) \
@@ -4784,9 +4835,16 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
                             f'is not a name it says the board states: check 2 is not shown '
                             f'for this row - plan again')
     judge = getattr(verify_boards, "proven", None)
-    again = judge(c, {"names": [str(x) for x in said_names], "stated": True,
-                      "how": c2.get("how")}) if callable(judge) else None
-    if not (isinstance(again, dict) and again.get("ok") is True):
+    # A WORKDAY ROW IS ASKED AGAIN BY THE WORKDAY RULE, over the sample the row
+    # says was read - never as `stated`, which would pass its names by the
+    # whole-board rule past the sample's own conditions (one entity, two
+    # postings at least, nothing unread)
+    asked_2 = ({"kind": "workday", "names": [str(x) for x in said_names], "stated": False,
+                "how": c2.get("how"), "sample": c2.get("sample")} if kind == "workday" else
+               {"names": [str(x) for x in said_names], "stated": True, "how": c2.get("how")})
+    again = judge(c, asked_2) if callable(judge) else None
+    if not (isinstance(again, dict) and again.get("ok") is True
+            and (kind != "workday" or again.get("sampled") is True)):
         return "evidence", ("check 2 does not prove the board is this company's as the record "
                             "reads now: "
                             + (str(again.get("why") or "the strict judge said no")[:240]
@@ -5210,7 +5268,7 @@ def note_for(row: dict, today: str, noted: bool = False) -> str:
     asks = account_words(row) if noted else ""
     return (f"wired {today}: {pointer(c1, full=False)}"
             + (f", and {asks}" if asks else "")
-            + f"; the board names \"{c2['name']}\"; {many(row['postings'])} read"
+            + f"; the board names \"{c2['name']}\"{sampled_words(c2)}; {many(row['postings'])} read"
             + (f" {read_on}" if read_on and read_on != today else ""))
 
 

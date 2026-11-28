@@ -6799,6 +6799,32 @@ def _ef_search_url(start, host=_ID_EF_HOST, group=_ID_EF_GROUP):
 
 
 _ID_EF_FIRST = _ef_search([_ef_pos(1, "Account Executive, State and Local")])
+# A Workday board for its identity probe, made up (tenant acmegov, pod wd5,
+# site Careers): its search answer and a posting's CXS job detail, in the
+# shapes measured on three tenants (2026-11-27) - every name, title, place and
+# requisition id in them made up. Only the detail's hiringOrganization.name
+# is ever read.
+_WD_ID_API = "https://acmegov.wd5.myworkdayjobs.com/wday/cxs/acmegov/Careers"
+
+
+def _wd_rows(n, start=0):
+    return [{"title": f"Account Executive {i}", "locationsText": "Austin, TX",
+             "externalPath": f"/job/Austin-TX/Account-Executive_R{9000 + i}",
+             "bulletFields": [f"R{9000 + i}"]} for i in range(start, start + n)]
+
+
+def _wd_search(rows, total):
+    return json.dumps({"total": total, "jobPostings": rows, "userAuthenticated": False,
+                       "facets": [{"facetParameter": "jobFamilyGroup", "values": []}]})
+
+
+def _wd_detail(label, org=None):
+    return json.dumps({"hiringOrganization": {"name": label, "url": ""} if org is None else org,
+                       "jobPostingInfo": {"title": "Account Executive", "jobPostingSiteId": "Careers",
+                                          "jobDescription": "<p>Sells to cities.</p>"},
+                       "similarJobs": [], "userAuthenticated": False})
+
+
 # A SuccessFactors Career Site Builder search page and one of its postings, in
 # the shapes measured on Gainwell's board (2026-11-22): the row's title link is
 # written twice, once for a desk and once for a phone
@@ -7265,6 +7291,7 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
     keep = (ats.requests.get, ats.requests.post, ats.HTTP_CACHE, ats.HOST_PAUSE,
             ats.ask_robots, ats._host_gate)
     held = dict(ats._HOST_NOT_BEFORE)       # a 429 below backs its host off
+    clock = vb._new_york_now                # (frozen below for Workday's probe)
     try:
         ats.HTTP_CACHE, ats.HOST_PAUSE, ats.ask_robots = None, 0, asker
         ats._host_gate = seen["gate"].append
@@ -7314,6 +7341,44 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
             if vb.judge({"name": ours, "website": ""}, got)["verdict"] != "matches":
                 errors += fail(f"judge() no longer reads a {kind} answer: "
                                f"{vb.judge({'name': ours}, got)}")
+        # WORKDAY STATES ITS EMPLOYER PER POSTING, so it is read on a SAMPLE (the
+        # owner's ruling of 2026-11-27): never `stated`, judged by a rule of its
+        # own, asked only inside the wiring door's plan and never around the
+        # Mac's own Workday runs (the clock frozen at 14:00 New York time here).
+        # The rule itself is check_workday_is_named_by_a_sample_of_its_postings';
+        # this is the manners and the gate on the one shape measured.
+        wd_ref, wd_api = ["acmegov", "wd5", "Careers"], _WD_ID_API
+        wd_rows = _wd_rows(3)
+        wd_routes = {wd_api + r["externalPath"]: _wd_detail("LE-1000 Acme Gov Systems, Inc.")
+                     for r in wd_rows}
+        vb._new_york_now = lambda: dt.datetime(2026, 11, 28, 14, 0)
+        try:
+            with vb.workday_sampled():
+                got = says("workday", wd_ref, wd_routes, _wd_search(wd_rows, 12))
+        finally:
+            vb._new_york_now = clock
+        probed.add("workday")
+        v, wrong = gate({"name": "Acme Gov Systems"}, got), gate({"name": "Somebody Else"}, got)
+        asked_wd = [wd_api + "/jobs"] + [wd_api + r["externalPath"] for r in wd_rows]
+        if got["names"] != ["Acme Gov Systems, Inc."] or got["stated"] or got["n"] != 12 \
+                or (got.get("sample") or {}).get("labels") != ["LE-1000 Acme Gov Systems, Inc."] \
+                or "workday" not in (got["how"] or "") or got["failed"] is not None:
+            errors += fail(f"the workday probe did not read the employer its sampled postings "
+                           f"name, as a sample and never stated: {got}")
+        elif not v["ok"] or v.get("sampled") is not True or v["name"] != "Acme Gov Systems, Inc.":
+            errors += fail(f"a Workday board whose three sampled postings name \"LE-1000 Acme Gov "
+                           f"Systems, Inc.\" was not proven Acme Gov Systems' by the Workday rule: {v}")
+        elif wrong["ok"] or '"Somebody Else"' not in wrong["why"] \
+                or '"Acme Gov Systems, Inc."' not in wrong["why"]:
+            errors += fail(f"a Workday sample was not refused for another company, or the "
+                           f"refusal does not quote both names: {wrong}")
+        elif sorted(seen["robots"]) != sorted(asked_wd) or seen["post"] != [wd_api + "/jobs"]:
+            errors += fail(f"the workday probe asked {seen['post'] + seen['get']} and robots.txt of "
+                           f"{seen['robots']}: one search and each sampled posting's detail, every "
+                           f"one asked of robots.txt first")
+        elif vb.judge({"name": "Acme Gov Systems"}, got)["verdict"] == "matches":
+            errors += fail("the desk's judge() passed a Workday sample: a sample is the wiring "
+                           "door's to wire on, by its own rule, and no older door's")
         if probed != vb.NAMES_ITS_EMPLOYER - {"greenhouse", "workable", "jibe"}:
             errors += fail(f"NAMES_ITS_EMPLOYER and the probes pinned here have drifted: "
                            f"{sorted(probed ^ (vb.NAMES_ITS_EMPLOYER - {'greenhouse', 'workable', 'jibe'}))}. "
@@ -7916,21 +7981,25 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
                 "HTTPSConnectionPool(host='x', port=443): <urllib3.connection."
                 "HTTPSConnection object at 0x10f3a2b10>: no route to host")
         ats.requests.get = ats.requests.post = raises
+        # (Workday's probe: inside the door, at 14:00 New York time)
+        vb._new_york_now = lambda: dt.datetime(2026, 11, 28, 14, 0)
         for kind in sorted(ats.FETCHERS):
             try:
-                got = vb.board_says(kind, PAY if kind == "paylocity" else
-                                    GUSTO if kind == "gusto" else "7724" if kind == "hirebridge"
-                                    else AP_HOST if kind == "applicantpro"
-                                    else TT if kind == "teamtailor"
-                                    else "clearview" if kind == "pinpoint"
-                                    else ZR if kind == "zohorecruit"
-                                    else CM if kind == "comeet"
-                                    else _ID_SF if kind == "successfactors"
-                                    else _ID_EF if kind == "eightfold"
-                                    else "gigamon" if kind == "jobvite"
-                                    else "q6NaVfwI" if kind == "jobvitefeed"
-                                    else "41234-acme" if kind == "trinethire"
-                                    else _ID_PH if kind == "phenom" else "acme")
+                with (vb.workday_sampled() if kind == "workday" else contextlib.nullcontext()):
+                    got = vb.board_says(kind, PAY if kind == "paylocity" else
+                                        GUSTO if kind == "gusto" else "7724" if kind == "hirebridge"
+                                        else AP_HOST if kind == "applicantpro"
+                                        else TT if kind == "teamtailor"
+                                        else "clearview" if kind == "pinpoint"
+                                        else ZR if kind == "zohorecruit"
+                                        else CM if kind == "comeet"
+                                        else _ID_SF if kind == "successfactors"
+                                        else _ID_EF if kind == "eightfold"
+                                        else "gigamon" if kind == "jobvite"
+                                        else "q6NaVfwI" if kind == "jobvitefeed"
+                                        else "41234-acme" if kind == "trinethire"
+                                        else ["acmegov", "wd5", "Careers"] if kind == "workday"
+                                        else _ID_PH if kind == "phenom" else "acme")
                 if got["stated"]:
                     errors += fail(f"{kind}: a board that did not answer stated a name")
                 # a blip is "unreadable" - asked again another day - and is
@@ -7950,6 +8019,7 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
          ats.ask_robots, ats._host_gate) = keep
         ats._HOST_NOT_BEFORE.clear()
         ats._HOST_NOT_BEFORE.update(held)
+        vb._new_york_now = clock
 
     # -- 8. proven(): the strict gate, case by case -----------------------------
     # WHAT MAY BE SET ASIDE IS A LIST, AND THE LIST IS THE RULE. One word
@@ -8279,7 +8349,8 @@ def check_a_stated_name_does_not_loosen_the_older_doors() -> int:
                    "successfactors",                                             # 2026-11-22
                    "jobvitefeed",                                                # 2026-11-23
                    "trinethire", "jobscore", "clearcompany",                     # 2026-11-24
-                   "phenom", "eightfold"}                                                     # 2026-11-27
+                   "phenom", "eightfold",                                                     # 2026-11-27
+                   "workday"}                          # 2026-11-27: on a sample, the door's alone
     if vb._ALWAYS_NAMED != {"greenhouse", "workable", "jibe"} or set(new) != named_since:
         errors += fail(f"the types judge() is forgiving on have changed: "
                        f"{sorted(vb._ALWAYS_NAMED)}, and the ones it is strict on are "
@@ -8311,6 +8382,27 @@ def check_a_stated_name_does_not_loosen_the_older_doors() -> int:
         if vb.judge({"name": "Acme"}, answer(kind, "Acme", "Beta Corp"))["verdict"] == "matches":
             errors += fail(f"judge() matched a {kind} board that states two employers "
                            f"on the strength of the first")
+    # A WORKDAY SAMPLE NEVER LOOSENS AN OLDER DOOR (2026-11-27). It is not
+    # `stated`, and an unstated answer is what judge() has always read loosely
+    # (a jibe site's first page): read so, "Jacobs" on two sampled postings is
+    # "matches" for StreetLight Data (Jacobs), and the page belt wires on it.
+    # A sample is the wiring door's alone, by its own rule.
+    def sampled(*labels):
+        return {"kind": "workday", "names": sorted({vb.workday_name(x) for x in labels}),
+                "name": sorted({vb.workday_name(x) for x in labels})[0], "stated": False,
+                "how": "workday test sample", "hosts": set(), "n": 9, "site": None,
+                "sample": {"term": "sales", "of": 9, "listed": 5, "asked": len(labels),
+                           "named": len(labels), "labels": list(dict.fromkeys(labels)),
+                           "unread": None}}
+    for company, labels in ((streetlight, ("Jacobs", "Jacobs")),
+                            ({"name": "Tyler Technologies"}, ("LE-1000 Tyler", "LE-1000 Tyler")),
+                            ({"name": "Xplor Recreation"}, ("Xplor", "Xplor"))):
+        got = vb.judge(company, sampled(*labels))
+        if got["verdict"] == "matches":
+            errors += fail(f"judge() calls a Workday sample naming {labels[0]!r} 'matches' for "
+                           f"{company['name']!r}: a sample of postings is never read loosely")
+    if vb.proven({"name": "Tyler Technologies"}, sampled("LE-1000 Tyler", "LE-1000 Tyler"))["ok"]:
+        errors += fail("proven() passed a Workday sample naming \"Tyler\" for Tyler Technologies")
     # a website the board gives as its own never makes another name theirs:
     # it is reported beside the refusal, and the answer is still "unknown"
     flock = {"name": "Flock Safety", "website": "https://www.flocksafety.example"}
@@ -16309,6 +16401,27 @@ def check_the_crawler_honours_robots_txt() -> int:
                                    "stream=True")):
         errors += fail("ats._ph_send POSTs to a Phenom site's API past the host gate, under another "
                        "name, following redirects or taking the answer whole")
+    # ...and so does the Workday identity probe (the owner's ruling of
+    # 2026-11-27): its one search POST and each sampled posting's detail,
+    # robots.txt first at every hop, the crawler's own name at the one Workday
+    # gate, no redirect, the stream cap - never ats._post_json, which asks
+    # robots.txt nothing (the reader's searches still go that way), never _get
+    take = inspect.getsource(ats._wd_take)
+    if re.search(r"(?<![\w.])_(?:get|page|post_json)\(", take) \
+            or "follow(url, one, may=stay)" not in take or "iter_content(" not in take \
+            or "WD_ANSWER_MAX" not in take:
+        errors += fail("ats._wd_take reads a Workday answer without asking robots.txt at every hop, "
+                       "or reads it whole before its cap")
+    for name, call in (("workday_sample", "_wd_take(api, lambda u: _wd_send(u, "),
+                       ("workday_hired_by", "_wd_take(url, lambda u: _one(u, stream=True))")):
+        src = inspect.getsource(getattr(ats, name))
+        if call not in src or re.search(r"(?<![\w.])_(?:get|page|post_json)\(|requests\.", src):
+            errors += fail(f"ats.{name} asks Workday without asking robots.txt at every hop")
+    send = inspect.getsource(ats._wd_send)
+    if any(k not in send for k in ("_host_gate(url)", "headers={**UA", "allow_redirects=False",
+                                   "stream=True")):
+        errors += fail("ats._wd_send POSTs to Workday past the host gate, under another name, "
+                       "following redirects or taking the answer whole")
     # and so do the scripts a person runs by hand: a sweep is a crawl whoever
     # starts it. Every request they make directly must be one hop of
     # ats.follow, never a library following redirects for it. Exempt, and not
@@ -44799,10 +44912,25 @@ def _wb_proven(company, said):
     and one trailing geography tag removed, and nothing looser.
     """
     names = said.get("names") or []
-    if said.get("stated") is not True or not names:
-        return {"ok": False, "why": "the board states no employer name", "name": None}
     ours = {_wb_strict(company.get("name"))} | {
         _wb_strict(a) for a in company.get("also_known_as") or []}
+    sample = said.get("sample") if said.get("kind") == "workday" else None
+    if isinstance(sample, dict):
+        # AND FOR ONE TYPE, THE OWNER'S RULING OF 2026-11-27: a Workday board's
+        # sample of postings is this company's only when every posting sampled
+        # names it (its leading internal code 'LE-1000 ' set aside, compared
+        # strictly), all of them ONE Workday company, at least two of them, and
+        # none unread - and the verdict says it was judged so (`sampled`)
+        labels = sample.get("labels") or []
+        theirs = [re.sub(r"^[A-Z]+-[0-9]+ (?=\S)", "", str(x)) for x in labels]
+        ok = (len(labels) == 1 and (sample.get("named") or 0) >= 2 and not sample.get("unread")
+              and all(_wb_strict(n) in ours for n in theirs))
+        return {"ok": ok, "sampled": True, "name": theirs[0] if theirs else None,
+                "why": f'the sampled postings name {", ".join(map(repr, labels)) or "nobody"} '
+                       f'({sample.get("named")} of {sample.get("asked")} asked), and this company '
+                       f'is on file as "{company.get("name")}"'}
+    if said.get("stated") is not True or not names:
+        return {"ok": False, "why": "the board states no employer name", "name": None}
     other = [n for n in names if _wb_strict(n) not in ours]
     if other:
         return {"ok": False, "name": other[0],
@@ -44828,9 +44956,13 @@ class _WiringBox:
     LABEL = "agent:selftest-wiring"
 
     def __init__(self, companies, boards, files=None, totals=None, states=None,
-                 says=None, titles=None, judge=None, urls=None, lands=None):
+                 says=None, titles=None, judge=None, urls=None, lands=None, clock=None):
         import board_proposals as bp
         self.boards = boards
+        # the door asks no Workday host around the Mac's own Workday runs
+        # (verify_boards.workday_quiet): its clock is a seam like the network,
+        # frozen at 14:00 New York time unless a check says otherwise
+        self.clock = clock or dt.datetime(2026, 11, 28, 14, 0)
         self.urls = urls or {}          # each posting's own address, where it matters
         self.lands = lands or {}        # where a posting's short address ends up
         self.followed = []
@@ -44915,6 +45047,8 @@ class _WiringBox:
         # (a fourth seam, added with the slug of a numbered Workable board: where
         # one address lands. The three ways ats.py walks a redirect are shut too.)
         self._keep_walk = (add_company.lands_at, ats.resolve, ats.follow, ats._one)
+        self._keep_clock = verify_boards._new_york_now
+        verify_boards._new_york_now = lambda: self.clock
         self._sandbox = _sandbox_admin(self.files)
         self.tmp = self._sandbox.__enter__()
         self.scratch = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-wiring-"))
@@ -44936,6 +45070,7 @@ class _WiringBox:
          was_proven, ats.fetch, ats._get, ats._post_json, ats._page,
          acquisitions.DATA, acquisitions.RULED, acquisitions.ROOT) = self._keep
         add_company.lands_at, ats.resolve, ats.follow, ats._one = self._keep_walk
+        verify_boards._new_york_now = self._keep_clock
         if was_proven is self:
             if hasattr(verify_boards, "proven"):
                 del verify_boards.proven
@@ -45887,7 +46022,12 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
               # 20 here must never be read as "a small board"
               "workday/wdunknown/wd5/External": 20}
     # a board whose `stated` is a word and not True: truthy is not stated
-    SAYS = {"ashby/liartwoco": {"stated": "yes"}}
+    SAYS = {"ashby/liartwoco": {"stated": "yes"},
+            # a Workday board names its employer on a SAMPLE of its postings and is
+            # never `stated` (the owner's ruling of 2026-11-27)
+            "workday/wdsmall/wd5/Careers": {"stated": False, "kind": "workday", "sample": {
+                "term": "sales", "of": 9, "listed": 5, "asked": 5, "named": 5,
+                "labels": ["LE-1000 Wd Small Co"], "unread": None}}}
     TITLES = {
         "greenhouse/redactwireco": ["Account Executive", f"Send your CV to {someone}",
                                     "Sales Lead"],
@@ -53859,6 +53999,11 @@ def check_a_found_board_is_not_wired_past_what_moved() -> int:
     BOARDS.update({wf.show("workday", ref): (7, [name_of(cid)]) for cid, ref in workday.items()})
     BOARDS.update({"ashby/holdstaleco": (4, None), "ashby/holdfreshco": (4, None)})
     TOTALS = {wf.show("workday", ref): 120 for ref in workday.values()}
+    # a Workday board names its employer on a sample of its postings, never
+    # `stated` (the owner's ruling of 2026-11-27): two postings, each its own
+    SAYS = {wf.show("workday", ref): {"stated": False, "kind": "workday", "sample": {
+        "term": "sales", "of": 7, "listed": 2, "asked": 2, "named": 2,
+        "labels": [name_of(cid)], "unread": None}} for cid, ref in workday.items()}
     found = {cid: one(cid, "greenhouse", slug(cid), element="iframe")
              for cid in moved + edits + steady}
     found.update({cid: one(cid, "workday", ref, element="iframe")
@@ -53868,7 +54013,7 @@ def check_a_found_board_is_not_wired_past_what_moved() -> int:
     files = {"board.json": {"generated": "2026-11-18T15:23:00+00:00", "postings": [],
                             "organizations": [{"id": "move-shown-co", "open_postings": 2}]}}
 
-    with _WiringBox(companies, BOARDS, files=files, totals=TOTALS) as box:
+    with _WiringBox(companies, BOARDS, files=files, totals=TOTALS, says=SAYS) as box:
         tmp, on_disk = box.tmp, box.on_disk
         code, text, wl, rows = box.plan(_wb_results(found))
         if code != 0 or rows is None:
@@ -56776,6 +56921,614 @@ def check_a_workday_board_is_asked_at_its_own_host() -> int:
     if not wire_found.ref_problem("workday", ["misordered", "Careers", "wd5"]):
         errors += fail("wire_found.ref_problem takes [tenant, site, pod], whose pod is "
                        "in neither place a Workday ref keeps it")
+    return errors
+
+
+def check_workday_is_named_by_a_sample_of_its_postings() -> int:
+    """A Workday board names its employer per POSTING, and is wired on a
+    sample of them: the owner's ruling of 2026-11-27, for that type only.
+
+    His words, choosing "Build the name check (Recommended)": "Own Workdays
+    naming only the company get wired. Boards naming a parent or several
+    entities stay in your queue with the names quoted. A few job reads per
+    board from your Mac, only when the door runs, away from its 11:40 pm and
+    7:10 am Workday runs." Measured that evening on three tenants: each
+    posting's CXS job detail states hiringOrganization.name, the tenant's own
+    company label - an internal code in front on a company's own tenant
+    ('LE-1000 ...'), the parent's entity on a brand's site inside the
+    parent's tenant (Cayenta's), short brand codes on a group's general site
+    (Terex's) - and the search names nobody.
+
+    Driven through ats.requests with every answer written here by hand (every
+    tenant, title, place, id and name made up) and every socket refused: no
+    test may ask Workday anything. Each rule is pinned where it can fail:
+
+      THE CODE. Only a leading code in the one shape measured (capital
+        letters, a dash, digits, one space) is taken off a label, and once;
+        any other shape is kept as written.
+      THE PROBE. One search for 'sales', limit WORKDAY_SAMPLED (5), at the
+        board's own host, on both of Workday's hosts; the details of at most
+        five of the postings it lists - each asked of robots.txt first, at
+        the gate, under the crawler's own name, no redirect followed, read as
+        a stream; only each detail's hiringOrganization.name read; never
+        `stated`; n the search's total. An unreadable detail - a 403, a 404,
+        robots.txt closing it, a redirect, an answer in no shape measured, a
+        name nobody could read - asks no more and keeps what was read; a
+        failure of the day - a 429 (held at the Workday gate), a 503, the
+        network, robots.txt not answering - withdraws it all, transient, and
+        nothing is asked twice. A search in no shape measured asks no detail.
+      THE RULE (proven). Every sampled posting's name this company's by the
+        strict test, legal forms allowed; ONE Workday company (two labels
+        are two entities, even under one name); two postings at least, the
+        hold saying so where the board lists fewer; nothing unread. Each
+        refusal quotes every label and the counts. A brand's site naming its
+        parent (Cayenta-shaped) is held. A sample that does not add up is no
+        sample. The rule reaches no other type.
+      THE CLOCK. No Workday host is asked from 23:20 to 00:20 or from 06:50
+        to 07:50 New York time, in summer and in winter, whatever zone the
+        clock is given in; a window opening mid-sample stops it there; a
+        clock that cannot be read asks nothing.
+      THE DOOR. Only wire_found.plan opens the probe (outside it nothing is
+        asked); a Workday board passes check 2 only by the Workday rule,
+        never by a `stated` it cannot have; its row carries the sample, a
+        HOLD quotes the labels and counts, the look and the record's note
+        say what was read; a giant is still skipped first, unprobed; inside
+        a window its row is skipped before any Workday request, to be asked
+        again, and never filed; and the write asks check 2 again by the
+        Workday rule over the row's own sample, leaving a row alone whose
+        sample no longer passes it.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import socket
+    import verify_boards as vb
+    errors = 0
+    REF, API = ["acmegov", "wd5", "Careers"], _WD_ID_API
+    OWN, OWN_NAME = "LE-1000 Acme Gov Systems, Inc.", "Acme Gov Systems, Inc."
+    ACME = {"name": "Acme Gov Systems"}
+    NOON = dt.datetime(2026, 11, 28, 14, 0)
+
+    # -- 1. the internal code: the one shape measured, once, and nothing else ----
+    for label, want in (("LE-1000 Blackbaud, Inc.", "Blackbaud, Inc."),
+                        ("LE-6065 Blackbaud Pacific Pty Ltd", "Blackbaud Pacific Pty Ltd"),
+                        ("  LE-1000   Acme Gov Systems ", "Acme Gov Systems"),
+                        ("LE-1000 LE-2000 Acme", "LE-2000 Acme"),
+                        ("ES Heil", "ES Heil"), ("AEV", "AEV"),
+                        ("N. Harris Computer Corporation - USA", "N. Harris Computer Corporation - USA"),
+                        ("le-1000 Acme", "le-1000 Acme"), ("Le-1000 Acme", "Le-1000 Acme"),
+                        ("LE1000 Acme", "LE1000 Acme"), ("LE-1000Acme", "LE-1000Acme"),
+                        ("LE - 1000 Acme", "LE - 1000 Acme"), ("LE-10a0 Acme", "LE-10a0 Acme"),
+                        ("LE-1000-2 Acme", "LE-1000-2 Acme"), ("1000-LE Acme", "1000-LE Acme"),
+                        ("Acme LE-1000", "Acme LE-1000"), ("LE-1000", "LE-1000"),
+                        ("LE-1000 ", "LE-1000"), ("(LE-1000) Acme", "(LE-1000) Acme")):
+        if vb.workday_name(label) != want:
+            errors += fail(f"verify_boards.workday_name({label!r}) is {vb.workday_name(label)!r}, "
+                           f"not {want!r}: only a leading code in the shape measured ('LE-1000 ': "
+                           f"capital letters, a dash, digits, a space) is taken off, once")
+
+    # -- 2. the probe, driven through ats.requests ----------------------------------
+    class Answer:
+        """Enough of a requests.Response for ats._wd_take: a status, headers,
+        a body read as a stream, close()."""
+
+        def __init__(self, url, code=200, body=b"", headers=None):
+            self.url, self.status_code, self.headers = url, code, headers or {}
+            self._raw = body.encode("utf-8") if isinstance(body, str) else body
+
+        def iter_content(self, chunk_size=1):
+            for i in range(0, len(self._raw), chunk_size):
+                yield self._raw[i:i + chunk_size]
+
+        def close(self):
+            pass
+
+    routes, sent, robots_asked, gated, closed, mute = {}, [], [], [], set(), set()
+
+    def send(method):
+        def one(url, **kw):
+            sent.append({"method": method, "url": url, "json": kw.get("json"),
+                         "redirects": kw.get("allow_redirects"), "stream": kw.get("stream"),
+                         "ua": (kw.get("headers") or {}).get("User-Agent")})
+            got = routes.get((method, url))
+            if isinstance(got, Exception):
+                raise got
+            if got is None:
+                return Answer(url, 404)
+            code, body, headers = got if isinstance(got, tuple) else (200, got, None)
+            return Answer(url, code, body, headers)
+        return one
+
+    def robots_says(url):
+        robots_asked.append(url)
+        if url in closed:
+            raise ats.RobotsRefused(f"robots.txt asks crawlers not to read {url}")
+        if url in mute:
+            raise ats.AtsError(f"network error: robots.txt on {up.urlsplit(url).netloc} did not "
+                               f"answer (ConnectTimeout)")
+
+    def board(*labels, total=None, rows=None, api=API):
+        """A board whose 'sales' search lists one posting per label, each one's
+        detail naming that label, or answering as given ((status, body,
+        headers), or an exception raised). The detail addresses, in order."""
+        routes.clear()
+        closed.clear()
+        mute.clear()
+        rows = _wd_rows(len(labels)) if rows is None else rows
+        routes[("POST", api + "/jobs")] = _wd_search(rows, len(rows) if total is None else total)
+        for r, label in zip(rows, labels):
+            routes[("GET", api + r["externalPath"])] = (_wd_detail(label) if isinstance(label, str)
+                                                        else label)
+        return [api + r["externalPath"] for r in rows]
+
+    def probe(ref=REF, door=True):
+        del sent[:], robots_asked[:], gated[:]
+        with (vb.workday_sampled() if door else contextlib.nullcontext()):
+            return vb.board_says("workday", ref)
+
+    def gets():
+        return [s["url"] for s in sent if s["method"] == "GET"]
+
+    def refuse(*_a, **_k):
+        raise OSError("selftest refuses the network: no test may ask Workday anything")
+    keep = (ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+            ats.HOST_PAUSE, vb._new_york_now)
+    held = dict(ats._HOST_NOT_BEFORE)
+    shut = [(socket.socket, "connect"), (socket.socket, "connect_ex"),
+            (socket, "create_connection"), (socket, "getaddrinfo")]
+    kept = [(o, n, getattr(o, n)) for o, n in shut]
+    try:
+        for o, n, _ in kept:
+            setattr(o, n, refuse)
+        ats.requests.get, ats.requests.post = send("GET"), send("POST")
+        ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, ats.HOST_PAUSE = \
+            robots_says, gated.append, None, 0
+        vb._new_york_now = lambda: NOON
+
+        # its own board: three postings, each naming its own company
+        if vb.WORKDAY_SAMPLED != 5:
+            errors += fail(f"verify_boards.WORKDAY_SAMPLED is {vb.WORKDAY_SAMPLED}: the owner's "
+                           f"word was a few job reads a board, five at most")
+        details = board(OWN, OWN, OWN, total=12)
+        got = probe()
+        v = vb.proven(ACME, got)
+        want = {"term": "sales", "of": 12, "listed": 3, "asked": 3, "named": 3, "labels": [OWN],
+                "unread": None}
+        if got["names"] != [OWN_NAME] or got["name"] != OWN_NAME or got["stated"] is not False \
+                or got["n"] != 12 or got.get("sample") != want or got["failed"] is not None \
+                or got["transient"] or "workday" not in (got["how"] or ""):
+            errors += fail(f"the Workday probe did not read its three sampled postings' employer "
+                           f"as a sample of 3 of the 12 its search lists, never stated: {got}")
+        if not v["ok"] or v.get("sampled") is not True or v["name"] != OWN_NAME \
+                or f'"{OWN}"' not in v["why"] or "3 of the 3" not in v["why"] \
+                or "of the 12" not in v["why"]:
+            errors += fail(f"a Workday board whose three sampled postings name {OWN!r} was not "
+                           f"proven Acme Gov Systems' by the Workday rule, saying what it read: {v}")
+        posts = [s for s in sent if s["method"] == "POST"]
+        if [s["url"] for s in posts] != [API + "/jobs"] \
+                or posts[0]["json"] != {"limit": 5, "offset": 0, "searchText": "sales"}:
+            errors += fail(f"the Workday probe searched {[(s['url'], s['json']) for s in posts]}: "
+                           f"ONE search for 'sales' with a limit of five, at the board's own host")
+        if gets() != details:
+            errors += fail(f"the Workday probe read {gets()}, not each sampled posting's detail "
+                           f"once at the address the search answers on")
+        if any(s["redirects"] is not False or s["stream"] is not True
+               or s["ua"] != ats.UA["User-Agent"] for s in sent):
+            errors += fail("a Workday request followed redirects, was taken whole or went out "
+                           "under another name than the crawler's own")
+        if robots_asked != [s["url"] for s in sent] or gated != [s["url"] for s in sent]:
+            errors += fail(f"the Workday probe's requests were not each asked of robots.txt and "
+                           f"queued at the gate first: sent {[s['url'] for s in sent]}, robots "
+                           f"{robots_asked}, gate {gated}")
+
+        # never more than five details, whatever the search lists
+        details = board(*[OWN] * 8, total=30)
+        got = probe()
+        if gets() != details[:5] or (got.get("sample") or {}).get("asked") != 5 \
+                or (got.get("sample") or {}).get("listed") != 5:
+            errors += fail(f"a search listing 8 postings had {len(gets())} details asked: at most "
+                           f"five a board")
+        # only hiringOrganization.name: not its url, not the site id, not the ad
+        noisy = _wd_detail(OWN, org={"name": OWN, "url": "https://www.somebody-else.example/"})
+        noisy = json.loads(noisy)
+        noisy["jobPostingInfo"].update(jobPostingSiteId="Somebody Else", company="Somebody Else",
+                                       jobDescription="<p>Somebody Else is hiring.</p>")
+        noisy["similarJobs"] = [{"hiringOrganization": {"name": "Somebody Else"}}]
+        board((200, json.dumps(noisy), None), (200, json.dumps(noisy), None))
+        got = probe()
+        if got["names"] != [OWN_NAME] or got["site"] is not None \
+                or "Somebody Else" in json.dumps(got.get("sample")):
+            errors += fail(f"the Workday probe read more of a detail than hiringOrganization's "
+                           f"name: {got}")
+        # both of Workday's hosts, each at its own
+        for ref, api in ((["wd3", "acmegov", "Careers"],
+                          "https://wd3.myworkdaysite.com/wday/cxs/acmegov/Careers"),
+                         (["acmegov", "wd12", "External"],
+                          "https://acmegov.wd12.myworkdayjobs.com/wday/cxs/acmegov/External")):
+            details = board(OWN, OWN, api=api)
+            got = probe(ref)
+            if [s["url"] for s in sent] != [api + "/jobs"] + details or got["names"] != [OWN_NAME]:
+                errors += fail(f"the Workday board {ref} was asked at {[s['url'] for s in sent]}, "
+                               f"not at its own host {api}")
+
+        # AN UNREADABLE DETAIL: the third of four. What was read is kept, nothing
+        # more is asked, and the board is held with every label quoted.
+        for what, odd in (("a detail naming nobody", (200, _wd_detail(""), None)),
+                          ("a detail whose hiringOrganization is no object",
+                           (200, _wd_detail(OWN, org=""), None)),
+                          ("a hiringOrganization with no name",
+                           (200, _wd_detail(OWN, org={"url": ""}), None)),
+                          ("a name that is not text", (200, _wd_detail(OWN, org={"name": None}), None)),
+                          ("a name past NAME_MAX", "A" * (vb.NAME_MAX + 1)),
+                          ("an answer that is not JSON", (200, "<html>Not found</html>", None)),
+                          ("JSON that is no object", (200, "[1, 2]", None)),
+                          ("an answer past the cap", (200, _wd_detail(OWN).replace(
+                              "Sells to cities.", "x" * ats.WD_ANSWER_MAX), None)),
+                          ("a 403", (403, "", None)), ("a 404", (404, "", None)),
+                          ("a redirect", (302, "", {"Location": "https://www.elsewhere.example/x"})),
+                          ("robots.txt closing it", "robots")):
+            details = board(OWN, OWN, OWN if odd == "robots" else odd, OWN)
+            if odd == "robots":
+                closed.add(details[2])
+            got = probe()
+            v = vb.proven(ACME, got)
+            s = got.get("sample") or {}
+            if got["failed"] is not None or got["transient"] or got["names"] != [OWN_NAME] \
+                    or s.get("asked") != 3 or s.get("named") != 2 \
+                    or "Account Executive 2" not in str(s.get("unread")):
+                errors += fail(f"{what}: the Workday probe did not keep what it read and say "
+                               f"which detail could not be read: {got}")
+            elif details[3] in gets() or "https://www.elsewhere.example/x" in robots_asked + gets():
+                errors += fail(f"{what}: the Workday probe asked on past an unreadable detail, or "
+                               f"followed a redirect")
+            elif v["ok"] or f'"{OWN}"' not in v["why"] \
+                    or "not every posting sampled was read" not in v["why"]:
+                errors += fail(f"{what}: a Workday board with a sampled posting nobody could read "
+                               f"was not held with its labels quoted: {v}")
+
+        # A FAILURE OF THE DAY withdraws everything, is transient, and asks
+        # nothing more - a 429 held at the one Workday gate
+        for what, where, odd in (
+                ("a 429 on the search", "search", (429, "", {"Retry-After": "7"})),
+                ("a 429 on a posting", 1, (429, "", {"Retry-After": "7"})),
+                ("a 503 on a posting", 1, (503, "", None)),
+                ("the network failing on a posting", 1,
+                 ats.requests.ConnectionError("no route to host")),
+                ("robots.txt not answering for a posting", 1, "mute")):
+            ats._HOST_NOT_BEFORE.clear()
+            details = board(OWN, OWN, OWN)
+            if where == "search":
+                routes[("POST", API + "/jobs")] = odd
+            elif odd == "mute":
+                mute.add(details[where])
+            else:
+                routes[("GET", details[where])] = odd
+            got = probe()
+            urls = [s["url"] for s in sent]
+            after = details if where == "search" else details[where + 1:]
+            if got["transient"] is not True or got["failed"] is None or got["names"] \
+                    or got["name"] is not None or "sample" in got:
+                errors += fail(f"{what}: a failure of the day did not withdraw what the Workday "
+                               f"probe read and say it was of the day: {got}")
+            if len(urls) != len(set(urls)) or len(robots_asked) != len(set(robots_asked)) \
+                    or any(d in urls for d in after):
+                errors += fail(f"{what}: the Workday probe asked again, or on, after a failure: "
+                               f"{urls}")
+            if "429" in what and ats._HOST_NOT_BEFORE.get("workday", 0.0) <= time.monotonic():
+                errors += fail(f"{what}: the 429 was not held at the Workday gate")
+        ats._HOST_NOT_BEFORE.clear()
+
+        # A SEARCH IN NO SHAPE MEASURED asks no detail, and states nothing
+        one_row = _wd_rows(1)[0]
+        for what, answer in (
+                ("no total", json.dumps({"jobPostings": _wd_rows(2)})),
+                ("a total that is True", json.dumps({"total": True, "jobPostings": _wd_rows(1)})),
+                ("a total below zero", json.dumps({"total": -1, "jobPostings": []})),
+                ("postings that are no list", json.dumps({"total": 2, "jobPostings": {"a": 1}})),
+                ("a posting that is no object", json.dumps({"total": 2, "jobPostings": ["x"]})),
+                ("more postings than its total", _wd_search(_wd_rows(3), 2)),
+                ("a posting with no address", _wd_search([{"title": "Account Executive"}], 1)),
+                ("an address that is no posting's", _wd_search([dict(one_row, externalPath="/x")], 1)),
+                ("an address with a query", _wd_search([dict(one_row, externalPath="/job/a?b=c")], 1)),
+                ("a posting with no title", _wd_search([dict(one_row, title=" ")], 1)),
+                ("an answer that is not JSON", (200, "<html></html>", None))):
+            board(OWN, OWN)
+            routes[("POST", API + "/jobs")] = answer
+            got = probe()
+            if got["failed"] != "unreadable" or got["transient"] or got["names"] or gets():
+                errors += fail(f"a Workday search with {what} was read: failed={got['failed']!r}, "
+                               f"details asked {gets()}")
+        # ...and an empty search is a sample naming nobody: held, never wired
+        board(total=0)
+        got = probe()
+        if got["n"] != 0 or got["names"] or gets() or vb.proven(ACME, got)["ok"] \
+                or "no sampled posting names an employer" not in vb.proven(ACME, got)["why"]:
+            errors += fail(f"an empty Workday search was not a sample naming nobody: {got}")
+
+        # -- 3. the clock -----------------------------------------------------------
+        if vb.WORKDAY_QUIET != ((dt.time(23, 20), dt.time(0, 20)), (dt.time(6, 50), dt.time(7, 50))) \
+                or vb.NEW_YORK != "America/New_York":
+            errors += fail(f"the Workday windows are {vb.WORKDAY_QUIET} in {vb.NEW_YORK}: the "
+                           f"owner's Mac reads Workday at 23:40 and 07:10 New York time, and no "
+                           f"host is asked from 23:20 to 00:20 or 06:50 to 07:50")
+        for (h, m, sec), quiet in (((23, 19, 59), False), ((23, 20, 0), True), ((23, 59, 59), True),
+                                   ((0, 0, 0), True), ((0, 19, 59), True), ((0, 20, 0), False),
+                                   ((6, 49, 59), False), ((6, 50, 0), True), ((7, 10, 0), True),
+                                   ((7, 49, 59), True), ((7, 50, 0), False), ((14, 0, 0), False)):
+            said = vb.workday_quiet(dt.datetime(2026, 11, 28, h, m, sec))
+            if bool(said) != quiet or (quiet and (f"{h:02d}:{m:02d}" not in said
+                                                  or "New York" not in said)):
+                errors += fail(f"at {h:02d}:{m:02d}:{sec:02d} New York time workday_quiet says "
+                               f"{said!r}; a Workday host is {'not ' if quiet else ''}asked then")
+        utc = dt.timezone.utc
+        for when, quiet in ((dt.datetime(2026, 7, 16, 3, 30, tzinfo=utc), True),      # 23:30 EDT
+                            (dt.datetime(2026, 12, 16, 3, 30, tzinfo=utc), False),     # 22:30 EST
+                            (dt.datetime(2026, 12, 16, 4, 30, tzinfo=utc), True),      # 23:30 EST
+                            (dt.datetime(2026, 7, 16, 11, 30, tzinfo=utc), True),      # 07:30 EDT
+                            (dt.datetime(2026, 12, 16, 11, 30, tzinfo=utc), False)):   # 06:30 EST
+            if bool(vb.workday_quiet(when)) != quiet:
+                errors += fail(f"at {when.isoformat()} workday_quiet says "
+                               f"{vb.workday_quiet(when)!r}: the windows are New York's wall clock, "
+                               f"in summer and in winter")
+        # inside a window the probe asks nothing, and says it is of the day
+        board(OWN, OWN)
+        vb._new_york_now = lambda: dt.datetime(2026, 11, 28, 23, 41)
+        got = probe()
+        if sent or robots_asked or got["transient"] is not True or got["failed"] != "unreadable" \
+                or got["names"] or "23:41" not in (got["how"] or ""):
+            errors += fail(f"the Workday probe asked {[s['url'] for s in sent]} at 23:41 New York "
+                           f"time, or did not say it was not asked: {got}")
+        # a window opening mid-sample stops it, and what was read is withdrawn
+        ticks = iter([NOON, NOON] + [dt.datetime(2026, 11, 28, 6, 50)] * 9)
+        vb._new_york_now = lambda: next(ticks)
+        details = board(OWN, OWN, OWN)
+        got = probe()
+        if gets() != details[:1] or got["transient"] is not True or got["names"]:
+            errors += fail(f"a window that opened mid-sample did not stop the Workday probe there "
+                           f"({gets()}) and withdraw what it read: {got}")
+
+        def broken():
+            raise RuntimeError("no time zone data")
+        vb._new_york_now = broken
+        board(OWN, OWN)
+        got = probe()
+        if sent or got["transient"] is not True or not vb.workday_quiet():
+            errors += fail(f"a clock that could not be read in New York let the Workday probe ask "
+                           f"{[s['url'] for s in sent]}")
+        vb._new_york_now = lambda: NOON
+
+        # -- 4. only the door asks ------------------------------------------------
+        board(OWN, OWN)
+        got = probe(door=False)
+        if sent or robots_asked or got["names"] or got["stated"] or got["failed"] is not None \
+                or "only inside the wiring door" not in (got["how"] or ""):
+            errors += fail(f"board_says('workday') asked {[s['url'] for s in sent]} outside the "
+                           f"wiring door's plan: the owner's word was 'only when the door runs'")
+    finally:
+        for o, n, orig in kept:
+            setattr(o, n, orig)
+        (ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+         ats.HOST_PAUSE, vb._new_york_now) = keep
+        ats._HOST_NOT_BEFORE.clear()
+        ats._HOST_NOT_BEFORE.update(held)
+
+    # -- 5. the rule, on answers written here ----------------------------------------
+    def sampled(*labels, of=9, asked=None, named=None, unread=None, kind="workday"):
+        distinct = list(dict.fromkeys(labels))
+        names = sorted({vb.workday_name(x) for x in distinct})
+        named = len(labels) if named is None else named
+        asked = named if asked is None else asked
+        return {"kind": kind, "names": names, "name": names[0] if names else None,
+                "stated": False, "how": "a test sample", "hosts": set(), "n": of, "site": None,
+                "failed": None, "transient": False, "n_is_partial": False,
+                "sample": {"term": "sales", "of": of, "listed": asked, "asked": asked,
+                           "named": named, "labels": distinct, "unread": unread}}
+    PARENT = "N. Parentco Computer Corporation - USA"
+    UNREAD = "the detail of 'Account Executive 2' could not be read (HTTP 403 for x)"
+    for what, company, said, ok, says in (
+            ("its own label on two postings", ACME, sampled(OWN, OWN), True, [f'"{OWN}"']),
+            ("its name, legal form and all, with no code", ACME,
+             sampled("Acme Gov Systems LLC", "Acme Gov Systems LLC"), True, []),
+            ("another name on file for it", {"name": "Acme Gov Systems", "also_known_as": ["AGS Public"]},
+             sampled("LE-7 AGS Public", "LE-7 AGS Public"), True, []),
+            ("two entities under one name", ACME, sampled(OWN, "LE-2000 Acme Gov Systems, Inc."), False,
+             ["2 different Workday companies", f'"{OWN}"', '"LE-2000 Acme Gov Systems, Inc."']),
+            ("two entities, no codes", ACME, sampled("Acme Gov Systems, Inc.", "Acme Gov Systems LLC"),
+             False, ["2 different Workday companies"]),
+            ("its own entity and a country's arm (Blackbaud-shaped)", ACME,
+             sampled(OWN, "LE-6065 Acme Gov Systems Pacific Pty Ltd"), False,
+             [f'"{OWN}"', '"LE-6065 Acme Gov Systems Pacific Pty Ltd"', '"Acme Gov Systems"']),
+            ("a brand's own site naming its parent (Cayenta-shaped)", {"name": "Brandline"},
+             sampled(PARENT, of=1), False,
+             [f'"{PARENT}"', '"Brandline"', "one job is too little", "lists 1 posting"]),
+            ("a brand's own site naming its parent on every posting", {"name": "Brandline"},
+             sampled(PARENT, PARENT, PARENT), False, [f'"{PARENT}"', '"Brandline"']),
+            ("a group's site's brand codes (Terex-shaped)", {"name": "Brandline Environmental"},
+             sampled("ES Brandline", "AEV"), False, ['"ES Brandline"', '"AEV"']),
+            ("its own name on the one posting the board lists", ACME, sampled(OWN, of=1), False,
+             ["one job is too little", "lists 1 posting", f'"{OWN}"']),
+            ("one posting named of the two asked", ACME, sampled(OWN, asked=2, unread=UNREAD), False,
+             ["one job is too little", "1 of the 2", "not every posting sampled was read"]),
+            ("a sampled posting nobody could read", ACME, sampled(OWN, OWN, asked=3, unread=UNREAD),
+             False, ["not every posting sampled was read", "Account Executive 2", f'"{OWN}"']),
+            ("no posting named anybody", ACME, sampled(asked=2, named=0), False,
+             ["no sampled posting names an employer"]),
+            ("a code in a shape not measured", ACME,
+             sampled("le-1000 Acme Gov Systems", "le-1000 Acme Gov Systems"), False,
+             ['"le-1000 Acme Gov Systems"'])):
+        v = vb.proven(company, said)
+        if v["ok"] is not ok or v.get("sampled") is not True \
+                or any(w not in v["why"] for w in says) or "workday" not in v["why"]:
+            errors += fail(f"proven() on a Workday sample of {what}: ok={v['ok']} "
+                           f"sampled={v.get('sampled')!r} why={v['why']!r}; wanted ok={ok}, "
+                           f"by the Workday rule, saying {says}")
+    # A SAMPLE THAT DOES NOT ADD UP IS NO SAMPLE, and never passes - least of all
+    # where its names are not its labels' (a worklist edited to say "Acme" over
+    # another company's label)
+    good = sampled(OWN, OWN)
+    for what, change in (
+            ("names that are not its labels'",
+             lambda s: s.update(names=["Acme Gov Systems"], name="Acme Gov Systems",
+                                sample=dict(s["sample"], labels=["LE-1000 Somebody Else Inc."]))),
+            ("more named than asked", lambda s: s["sample"].update(named=3)),
+            ("more listed than five", lambda s: s["sample"].update(listed=6, asked=6, named=6)),
+            ("more listed than the search's total", lambda s: s["sample"].update(of=1)),
+            ("a count that is True", lambda s: s["sample"].update(named=True)),
+            ("a label as nobody reads it", lambda s: s["sample"].update(labels=[" " + OWN])),
+            ("labels that are no list", lambda s: s["sample"].update(labels=OWN)),
+            ("an unread that is no words", lambda s: s["sample"].update(unread=5)),
+            ("no search term", lambda s: s["sample"].pop("term")),
+            ("no sample", lambda s: s.pop("sample"))):
+        bent = json.loads(json.dumps({k: x for k, x in good.items() if k != "hosts"}))
+        change(bent)
+        if vb.proven(ACME, bent)["ok"]:
+            errors += fail(f"proven() passed a Workday sample with {what}")
+    # THE RULE REACHES NO OTHER TYPE: a name read off part of any other board -
+    # a jibe site's first page, a SuccessFactors board's first postings - is
+    # still no statement, sample or no sample
+    for kind in ("jibe", "successfactors", "jobvite", "phenom", "greenhouse", None, "", "Workday",
+                 "workday ", ["workday"]):
+        v = vb.proven(ACME, dict(good, kind=kind))
+        if v["ok"] or v.get("sampled"):
+            errors += fail(f"proven() passed a {kind!r} answer on a sample of its postings: the "
+                           f"sample rule is Workday's alone ({v})")
+    if vb.proven(ACME, {k: x for k, x in good.items() if k != "kind"})["ok"]:
+        errors += fail("proven() passed a sample that does not say which type it was read on")
+    # ...and a Workday answer passes on its sample or not at all: one `stated`
+    # for the whole board is nobody's reading of a Workday board
+    if vb.proven(ACME, {"kind": "workday", "names": [OWN_NAME], "name": OWN_NAME, "stated": True,
+                        "how": "a caller's own answer"})["ok"]:
+        errors += fail("proven() passed a Workday answer stated for the whole board, with no sample: "
+                       "a Workday board passes only by the Workday rule over a sample of its postings")
+    if "sampled" in vb.proven(ACME, dict(good, kind="greenhouse", stated=True)):
+        errors += fail("proven() said a greenhouse board's stated names were judged as a sample")
+
+    # -- 6. the door ------------------------------------------------------------
+    site, co, one = _wb_site, _wb_co, _wb_one
+
+    class Box(_WiringBox):
+        """The wiring sandbox, noting whether the door had opened the Workday
+        probe each time it asked a board whose it is."""
+
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            self.door = []
+
+        def _board_says(self, kind, ref):
+            self.door.append((kind, vb._WD_DOOR > 0))
+            return super()._board_says(kind, ref)
+
+    def wd_says(*labels, of=9):
+        return {"stated": False, "kind": "workday", "sample": {
+            "term": "sales", "of": of, "listed": len(labels), "asked": len(labels),
+            "named": len(labels), "labels": list(dict.fromkeys(labels)), "unread": None}}
+    companies = [co("wd-own-co", "Wd Own Co"), co("wd-stated-co", "Wd Stated Co"),
+                 co("wd-parent-co", "Brandline"), co("wd-giant-co", "Wd Giant Co"),
+                 co("gh-co", "Gh Co")]
+    BOARDS = {"workday/wdown/wd5/Careers": (6, ["Wd Own Co, Inc."]),
+              "workday/wdstated/wd5/Careers": (6, ["Wd Stated Co"]),
+              "workday/wdparent/wd3/Brandline": (1, [PARENT]),
+              "workday/wdgiant/wd5/Careers": (40, ["Wd Giant Co"]),
+              "greenhouse/ghco": (4, ["Gh Co"])}
+    TOTALS = {"workday/wdown/wd5/Careers": 30, "workday/wdstated/wd5/Careers": 30,
+              "workday/wdparent/wd3/Brandline": 4, "workday/wdgiant/wd5/Careers": 900}
+    # wdstated: the box's own answer, `stated` with a name and no sample - which
+    # no Workday probe can give, and which passes no Workday board
+    SAYS = {"workday/wdown/wd5/Careers": wd_says("LE-1000 Wd Own Co, Inc.", "LE-1000 Wd Own Co, Inc."),
+            "workday/wdparent/wd3/Brandline": wd_says(PARENT, of=1)}
+    results = _wb_results({
+        "wd-own-co": one("wd-own-co", "workday", ["wdown", "wd5", "Careers"]),
+        "wd-stated-co": one("wd-stated-co", "workday", ["wdstated", "wd5", "Careers"]),
+        "wd-parent-co": one("wd-parent-co", "workday", ["wdparent", "wd3", "Brandline"]),
+        "wd-giant-co": one("wd-giant-co", "workday", ["wdgiant", "wd5", "Careers"]),
+        "gh-co": one("gh-co", "greenhouse", "ghco")})
+    seen_words = '"Wd Own Co, Inc." on 2 of the 2 Workday posting(s) asked (the first 2 of the 9 ' \
+                 'its "sales" search lists)'
+    with Box(companies, BOARDS, totals=TOTALS, says=SAYS, judge=vb.proven) as box:
+        code, text, wl, rows = box.plan(results)
+        if code != 0 or rows is None:
+            return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+        act = {cid: (r["action"], r.get("kind")) for cid, r in rows.items()}
+        own, stated_, parent = rows["wd-own-co"], rows["wd-stated-co"], rows["wd-parent-co"]
+        c2 = own.get("check_2") or {}
+        if act["wd-own-co"][0] != "WIRE" or c2.get("stated") is not False \
+                or (c2.get("sample") or {}).get("labels") != ["LE-1000 Wd Own Co, Inc."] \
+                or c2.get("name") != "Wd Own Co, Inc." or c2.get("names") != ["Wd Own Co, Inc."]:
+            errors += fail(f"a Workday board whose sampled postings all name the company was not "
+                           f"planned WIRE with its sample on the row: {act['wd-own-co']} {c2}")
+        if not any(k == "workday" for k, _ in box.door) \
+                or not all(opened for k, opened in box.door if k == "workday"):
+            errors += fail(f"the door asked a Workday board whose it is without opening the "
+                           f"Workday probe (verify_boards.workday_sampled): {box.door}")
+        if act["wd-stated-co"][0] != "HOLD" \
+                or "something other than the Workday rule" not in _wb_words(stated_):
+            errors += fail(f"a Workday board was let through check 2 on a `stated` name and no "
+                           f"sample: {act['wd-stated-co']} {_wb_words(stated_)[:200]!r}")
+        q = parent.get("queue_row") or {}
+        if act["wd-parent-co"][0] != "HOLD" or q.get("board_calls_itself") != PARENT \
+                or f'"{PARENT}"' not in q.get("identity_why", "") \
+                or "1 of the 1" not in q.get("identity_why", "") \
+                or "one job is too little" not in q.get("identity_why", "") \
+                or q.get("identity") != "unknown":
+            errors += fail(f"a brand's Workday site naming its parent was not held with the "
+                           f"parent's label and the counts quoted: {act['wd-parent-co']} {q}")
+        if act["wd-giant-co"] != ("SKIP", "giant") \
+                or "workday/wdgiant/wd5/Careers" in box.asked + box.probed \
+                or "workday/wdgiant/wd5/Careers" not in box.sized:
+            errors += fail(f"a giant Workday board was read or asked whose it is before it was "
+                           f"skipped: {act['wd-giant-co']}")
+        if seen_words not in text:
+            errors += fail(f"the plan does not say what the Workday probe read ({seen_words!r})")
+        # THE WRITE ASKS CHECK 2 AGAIN, BY THE WORKDAY RULE, over the row's own
+        # sample: a worklist whose sample no longer passes it is left alone
+        for i, (what, change, why) in enumerate((
+                ("one posting named", lambda s: s.update(named=1, asked=1, listed=1),
+                 "check 2 does not prove"),
+                ("two entities", lambda s: s.update(labels=["LE-1000 Wd Own Co, Inc.",
+                                                            "LE-2000 Wd Own Co, Inc."]),
+                 "check 2 does not prove"),
+                ("a posting unread", lambda s: s.update(unread=UNREAD), "check 2 does not prove"),
+                # (no sample is no check 2 at all for a Workday row, whatever it says)
+                ("its sample taken for a stated name", None, "does not carry both checks"))):
+            def edit(by_id, _doc, change=change):
+                c = by_id["wd-own-co"]["check_2"]
+                if change is None:
+                    c.pop("sample")
+                    c["stated"] = True
+                else:
+                    change(c["sample"])
+            code, text_, _ = box.look(box.edited(wl, f"edited-wd-{i}.json", edit))
+            left = re.search(r"LEFT ALONE \d+[^\n]*\n((?:  .*\n?)*)", text_)
+            mine = [ln for ln in (left.group(1).splitlines() if left else []) if "Wd Own Co" in ln]
+            if not mine or why not in mine[0]:
+                errors += fail(f"apply would wire a Workday row whose sample says {what}, or leaves "
+                               f"it alone for another reason than {why!r}: {mine}. The write asks "
+                               f"check 2 again by the Workday rule over the row's own sample")
+        code, text_, expect = box.look(wl)
+        if seen_words not in text_:
+            errors += fail("the look does not say what the Workday probe read")
+        code, text_ = box.write(wl, expect)
+        rec = box.record("wd-own-co")
+        if code != 0 or rec.get("ats") != {"type": "workday", "ref": ["wdown", "wd5", "Careers"]} \
+                or seen_words not in str(rec.get("ats_note")) \
+                or rec.get("board_owner") != "Wd Own Co, Inc.":
+            errors += fail(f"the Workday board was not wired with a note saying what was read "
+                           f"(code {code}): {rec.get('ats')} {rec.get('ats_note')!r}")
+    # INSIDE A WINDOW the door asks no Workday host - not its size, not its read -
+    # and lists the rows to be asked again, never filed; other boards go on
+    with Box(companies, BOARDS, totals=TOTALS, says=SAYS, judge=vb.proven,
+             clock=dt.datetime(2026, 11, 28, 7, 12)) as box:
+        code, text, wl, rows = box.plan(results)
+        wd = [cid for cid in rows if cid.startswith("wd-")]
+        if any(rows[cid]["action"] != "SKIP" or rows[cid].get("kind") != "unreadable"
+               or "no Workday host is asked now" not in rows[cid]["why"]
+               or "asked again on the next plan" not in rows[cid]["why"]
+               or "queue_row" in rows[cid] for cid in wd):
+            errors += fail(f"inside a Workday window the door did not skip each Workday row to be "
+                           f"asked again: {[(c, rows[c]['action'], rows[c].get('why')) for c in wd]}")
+        if any(k.startswith("workday/") for k in box.sized + box.asked + box.probed):
+            errors += fail(f"inside a Workday window the door asked {box.sized + box.asked} of "
+                           f"Workday")
+        if rows["gh-co"]["action"] != "WIRE":
+            errors += fail("a Workday window held up a board on another platform")
     return errors
 
 
@@ -73783,6 +74536,7 @@ def main() -> int:
     errors += check_identify_catches_a_namesake()
     errors += check_fetchers_page_through_their_callers()
     errors += check_a_workday_board_is_asked_at_its_own_host()
+    errors += check_workday_is_named_by_a_sample_of_its_postings()
     errors += check_the_gate_is_where_the_requests_are()
     errors += check_mail_is_built_from_the_shell()
     errors += check_capture_keeps_two_reqs_with_one_title()

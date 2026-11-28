@@ -55,7 +55,7 @@ measured_on lists the days the code or the research records a live measurement; 
 | [Teamtailor](#teamtailor) | `teamtailor` | read | `fetch_teamtailor` | `_teamtailor` | 2026-11-19, 2026-11-21, 2026-11-22 |
 | [TriNet Hire](#trinet-hire) | `trinethire` | read | `fetch_trinethire` | `_trinethire` | 2026-11-23, 2026-11-24 |
 | [Workable](#workable) | `workable` | read | `fetch_workable` | `board_says` | 2026-08-23, 2026-11-01, 2026-11-19 |
-| [Workday](#workday) | `workday` | read | `fetch_workday` | - | 2026-08-23, 2026-09-01, 2026-11-16, 2026-11-18 |
+| [Workday](#workday) | `workday` | read | `fetch_workday` | `_workday` | 2026-08-23, 2026-09-01, 2026-11-16, 2026-11-18, 2026-11-27 |
 | [Zoho Recruit](#zoho-recruit) | `zohorecruit` | read | `fetch_zohorecruit` | `_zohorecruit` | 2026-11-19, 2026-11-21 |
 | [Trakstar Hire (formerly Recruiterbox)](#trakstar-hire-formerly-recruiterbox) | `trakstar` | build | - | - | 2026-11-19..2026-11-21 |
 | [Paycom](#paycom) | `paycom` | skip | - | - | 2026-11-19..2026-11-21 |
@@ -1116,7 +1116,7 @@ On file today: 34 companies, 13 of them with roles. The last sweep (2026-11-22):
 
 ### Workday
 
-`workday` · **read** · reader `ats.fetch_workday` · no identity probe · measured 2026-08-23, 2026-09-01, 2026-11-16, 2026-11-18
+`workday` · **read** · reader `ats.fetch_workday` · identity probe `verify_boards._workday` · measured 2026-08-23, 2026-09-01, 2026-11-16, 2026-11-18, 2026-11-27
 
 **How to spot it.** \<tenant>.\<wdN>.myworkdayjobs.com/[\<locale>/]\<site>, and the API address a rendered page calls, \<tenant>.\<wdN>.myworkdayjobs.com/wday/cxs/\<tenant>/\<site>/jobs, where the site is the fourth path segment and 'wday' is not a site (find_site_boards' own patterns; discovery's marker skips only en-US and is not borrowed). The ref is the list [tenant, pod, site]: the pod ('wd5', 'wd12') is never guessable and comes out of the address found. Hint: myworkdayjobs.com.
 
@@ -1129,9 +1129,9 @@ On file today: 34 companies, 13 of them with roles. The last sweep (2026-11-22):
 
 **Public link** (`build_board.board_url`). None of its own: the ref is a list, so board_url links the company's website.
 
-**robots.txt.** Not asked: JSON requests by POST (ats.\_post_json). Not measured.
+**robots.txt.** The reader does not ask: its searches are JSON requests by POST (ats.\_post_json). The identity probe asks robots.txt at every hop, its one search POST included (ats.\_wd_take). Measured 2026-11-27 on three tenants' hosts (blackbaud.wd1, harriscomputer.wd3 and terex.wd1.myworkdayjobs.com): each file allows its sites' own paths and closes /refreshFacet/, and no rule names /wday/, so the search and every posting's detail are allowed. A site path a file closes (one tenant's lists /gtechna/) does not close that site's /wday/cxs/ address: robots.txt is read as written, never mapped from one address to another.
 
-**Where it names its employer.** No identity probe: verify_boards.board_says answers 'no identity probe written for workday', so no Workday board can pass proven().
+**Where it names its employer.** Per POSTING, never per board: each posting's CXS job detail states hiringOrganization {name, url: ''}, the tenant's own company label, and the search names nobody and has no brand facet (measured 2026-11-27 on three tenants: 'LE-1000 Blackbaud, Inc.' and 'LE-6065 Blackbaud Pacific Pty Ltd' on Blackbaud's own site, the parent's 'N. Harris Computer Corporation - USA' on Cayenta's site inside Harris's tenant, 'ES Heil' and 'AEV' on Terex's general site). verify_boards.\_workday reads a SAMPLE, by the owner's ruling of 2026-11-27, inside the wiring door's plan only: one search for 'sales' with a limit of five, then each of at most five listed postings' detail, hiringOrganization.name alone, a leading internal code in the one shape measured ('LE-1000 ') set aside; n is the search's total. Never stated: proven() passes a sample only by the Workday rule - every sampled posting names the company (legal forms allowed), all of them one Workday company, at least two, none unread - so a brand's site naming its parent, a group's site of brand codes and a site naming several entities are held for the owner with every label quoted. No Workday host is asked from 23:20 to 00:20 or from 06:50 to 07:50 New York time, around the Mac's own Workday runs.
 
 **Quirks.**
 
@@ -1139,6 +1139,7 @@ On file today: 34 companies, 13 of them with roles. The last sweep (2026-11-22):
 - The reader filters, so its rows say nothing about a board's size: Motorola Solutions' board held 868 postings by its own count on a day the reader returned 385 rows (2026-11-18). The wiring door asks workday_total first and skips a giant unread (wire_found.PARTIAL).
 - One gate for every tenant: Workday's limit is on the caller, not the tenant, so all its hosts share one host gate and one backoff (2026-11-16: 39 of 42 tenants answered 429 to GitHub's runners in both crawls of the day).
 - Read from the owner's Mac (his ruling of 2026-11-17): scripts/workday_snapshot.py runs there and commits data/workday_snapshot.json, and the nightly crawl (GOVTECH_DOCK_WORKDAY_SNAPSHOT=1) takes a board from it; a board the Mac has not read in 48 hours is asked live, and a failure names the snapshot's age.
+- One site, several labels: Blackbaud's states a legal entity per country, Terex's a brand code per plant, and a brand's own site inside its parent's tenant states the parent (Cayenta's, 2026-11-27). So no sample is the whole board's statement, and the Workday rule holds a sample naming two entities, even under one name.
 
 **Notes.**
 

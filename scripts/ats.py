@@ -1888,6 +1888,133 @@ def workday_total(ref: list) -> int:
     return total
 
 
+# --- Workday: whose postings these are (the wiring door's identity probe) ----
+#
+# MEASURED 2026-11-27 (11 requests, three tenants): a posting's CXS job detail,
+# the address _workday_detail_url builds, carries a top-level hiringOrganization
+# {"name": <the tenant's own company label>, "url": ""} - "LE-1000 Blackbaud,
+# Inc." and "LE-6065 Blackbaud Pacific Pty Ltd" on Blackbaud's own site, the
+# parent's "N. Harris Computer Corporation - USA" on Cayenta's site inside
+# Harris's tenant, "ES Heil" and "AEV" on Terex's general site. The search
+# answer names nobody and has no brand facet. robots.txt allowed /wday/cxs/ on
+# all three hosts. So the name is per POSTING, and verify_boards._workday reads
+# it on a sample (the owner's ruling of 2026-11-27): ONE search for WD_NAME_TERM
+# with a small limit, then the detail of each of the first few postings it
+# lists, keeping hiringOrganization.name and nothing else of either answer.
+#
+# ASKED AS A PAGE IS, the POST included (unlike fetch_workday's _post_json):
+# robots.txt first at every hop (follow), the crawler's own name and the one
+# Workday gate (_one, _wd_send), no redirect followed - a hop is refused before
+# anything is asked of where it points - a 429 honoured at the gate and raised,
+# never asked again, and the answer read as a stream refused past
+# WD_ANSWER_MAX bytes as it arrives. Never the HTTP cache: an ad's prose can
+# name a person or a mailbox, and neither helper keeps anything.
+WD_NAME_TERM = "sales"
+WD_ANSWER_MAX = 2_000_000           # bytes of one answer (the largest measured: 13 KB)
+_WD_POSTING_PATH = re.compile(r"/job/[^\s?#\\]+")
+
+
+def _wd_send(url: str, body: dict):
+    """One POST of `body`, as JSON, to a Workday host: paced at the host gate
+    and named as _one names a request, no redirect followed, the answer left
+    to be read as a stream (_wd_take)."""
+    _host_gate(url)
+    try:
+        return requests.post(url, json=body, headers={**UA, "Content-Type": "application/json"},
+                             timeout=TIMEOUT, allow_redirects=False, stream=True)
+    except requests.RequestException as exc:
+        raise AtsError(f"network error: {exc}") from exc
+
+
+def _wd_take(url: str, one) -> dict:
+    """The JSON object ONE request to a Workday host answered, `one(u)`
+    making it with no redirect followed: robots.txt asked first (follow), a
+    redirect refused before anything is asked of where it points, a 429
+    honoured at the gate and raised, any other answer but a 200 an error, the
+    body refused past WD_ANSWER_MAX bytes as it arrives, and anything but a
+    JSON object an error. Nothing is written to the HTTP cache."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"a redirect, not followed: {url} leads to {str(u)[:160]} - a "
+                           f"Workday answer is read where it was asked")
+    resp = follow(url, one, may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        try:
+            for chunk in resp.iter_content(chunk_size=65536):
+                raw += chunk
+                if len(raw) > WD_ANSWER_MAX:
+                    raise AtsError(f"more than {WD_ANSWER_MAX:,} bytes, this reader's cap: it is "
+                                   f"not read, and never read in part ({url})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    try:
+        got = json.loads(bytes(raw).decode("utf-8"))
+    except ValueError as exc:                      # (UnicodeDecodeError is one)
+        raise AtsError(f"Workday did not answer JSON ({str(exc)[:80]}) ({url})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"Workday answered JSON that is not an object ({url})")
+    return got
+
+
+def workday_sample(ref, limit: int) -> tuple[str, int, list[dict]]:
+    """(the search address, the search's total, its first `limit` rows as
+    {title, path}) - ONE POST of {limit, offset 0, searchText WD_NAME_TERM} at
+    the board's own host (workday_board), asked through _wd_take. `total` is
+    the search's own count on its first reply, the only reply it is true on.
+    An answer in another shape - no total, no list of postings, a posting
+    with no title or with an externalPath that is not a posting's own
+    (/job/...), postings counted fewer than listed - raises: never a guess."""
+    _tenant, api, _board = workday_board(ref)
+    got = _wd_take(api, lambda u: _wd_send(u, {"limit": limit, "offset": 0,
+                                               "searchText": WD_NAME_TERM}))
+    total, rows = got.get("total"), got.get("jobPostings")
+    shaped = (type(total) is int and total >= 0 and isinstance(rows, list)
+              and all(isinstance(r, dict) for r in rows))
+    if not shaped or len(rows) > total:
+        raise AtsError(f"the Workday search answered no total and list of postings in the shape "
+                       f"measured ({api})")
+    out = []
+    for r in rows[:limit]:
+        title, path = r.get("title"), r.get("externalPath")
+        if not isinstance(title, str) or not title.strip() or not isinstance(path, str) \
+                or not _WD_POSTING_PATH.fullmatch(path):
+            raise AtsError(f"the Workday search listed a posting with no title or no address of "
+                           f"its own (/job/...): {str(path)[:80]!r} ({api})")
+        out.append({"title": title.strip(), "path": path})
+    return api, total, out
+
+
+def workday_hired_by(api: str, path: str) -> str:
+    """The hiringOrganization.name of ONE posting's CXS job detail, as the
+    tenant wrote it ("" where it names nobody) - one GET at
+    _workday_detail_url(api, path), asked through _wd_take. Nothing else of
+    the answer is read: not the ad, not the site id (jobPostingSiteId echoes
+    the ref), not the place. An answer whose hiringOrganization is no object,
+    or whose name is no string, raises."""
+    url = _workday_detail_url(api, path)
+    got = _wd_take(url, lambda u: _one(u, stream=True))
+    org = got.get("hiringOrganization")
+    name = org.get("name") if isinstance(org, dict) else None
+    if not isinstance(name, str):
+        raise AtsError(f"the Workday posting's detail states no hiringOrganization name in the "
+                       f"shape measured ({url})")
+    return name
+
+
 def fetch_paylocity(ref: str) -> list[dict]:
     """Paylocity publishes no JSON API; the board ships its data in the page.
 
