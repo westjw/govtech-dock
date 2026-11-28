@@ -2614,10 +2614,33 @@ _ADP_FIGURE = re.compile(r"[0-9][0-9,]*(?:\.[0-9]+)?")
 # roles.is_us) takes a last two-letter part for a US state: Calgary was
 # California, US, and 'KA, IN' would be Indiana. Such a label is written with
 # its country's name ('Calgary, AB, Canada'), which reads as abroad. Every
-# label ending in US, every two-part label (Zenner's 'Addison, TX') and every
-# code not below is kept exactly as written, so no posting on file moves (its
-# place is half of its id): the table holds each ISO code that is also a US
-# state's, and the countries a US-sold company most often hires in.
+# label ending in US and every code not below is kept exactly as written, so
+# no posting on file moves (its place is half of its id; every ADP place on
+# file ends in US, in TX - no country's code - or in no code at all): the
+# table holds each ISO code that is also a US state's, and the countries a
+# US-sold company most often hires in.
+#
+# ADP'S OWN LABEL IS ITS ADDRESS AND ITS COUNTRY (repair pass, 2026-11-28).
+# The label leaves an empty part out - ' Remote, US' (cityName Remote, no
+# region), ' US' (no address at all) - and a client may type the region in
+# full: Userful's own career centre lists 'Quebec, CA', 'Victoria, British
+# Columbia, CA', 'Toronto, Ontario, CA', 'Buenos Aires, Buenos Aires City,
+# AR', 'Bangalore, Karnataka, IN' and bare 'CA', 'IN', 'IL', 'DE' among its
+# places (its LOCATION facet, 2026-11-27, whose labels its rows carry
+# exactly), and Comtech's 'Calgary, Calgary, CA'. Each read as a US state.
+# So a label ending in a code below is ADP's own - its last part the country
+# - where it is "City, Region, CC" with the region a code, as above, or
+# where it ends in the row's own address block (cityName, then
+# countrySubdivisionLevel1, the empty ones left out) followed by the code,
+# as every one of the 70 places read on 2026-11-27 does. Written with the
+# country's name, it keeps every part but a region that is a US state's
+# code, which the board would read as the office: 'Madrid, MD, ES' (a
+# Comtech site) is 'Madrid, Spain', never Maryland. A label that ends in a
+# code a US state goes by too and that is not ADP's own cannot be told -
+# Comtech's sites 'OK' and 'Dublin - CA' are typed by the client, as are
+# Zenner's 'Minol - Addison, TX'; a bare 'CA' with no address is a country
+# with no city or a site named CA - and no place is written for it, never a
+# US state; any other code's label stays as written (it reads as abroad).
 _ADP_ABROAD = {
     "AL": "Albania", "AR": "Argentina", "AZ": "Azerbaijan", "CA": "Canada", "CO": "Colombia",
     "DE": "Germany", "GA": "Gabon", "ID": "Indonesia", "IL": "Israel", "IN": "India",
@@ -2634,14 +2657,35 @@ _ADP_ABROAD = {
 _ADP_PLACE = re.compile(r"(.+?),\s*([A-Z0-9]{1,3}),\s*([A-Z]{2})")
 
 
-def _adp_place(s: str) -> str:
-    """An ADP place label as the board reads it: 'City, Region, CC' with a
-    country code in _ADP_ABROAD written with the country's name; anything
-    else exactly as written (see A PLACE ABROAD)."""
-    m = _ADP_PLACE.fullmatch(s)
-    if not m or m.group(3) not in _ADP_ABROAD:
+def _adp_address(loc) -> tuple[str, str]:
+    """(cityName, countrySubdivisionLevel1.codeValue) of a requisition
+    location's address block, each trimmed, "" where it is not there."""
+    a = loc.get("address") if isinstance(loc, dict) else None
+    a = a if isinstance(a, dict) else {}
+    sub = a.get("countrySubdivisionLevel1")
+    sub = sub.get("codeValue") if isinstance(sub, dict) else None
+    city = a.get("cityName")
+    return (city.strip() if isinstance(city, str) else "",
+            sub.strip() if isinstance(sub, str) else "")
+
+
+def _adp_place(s: str, city: str = "", region: str = "") -> str:
+    """An ADP place label as the board reads it, given the row's own address
+    (see A PLACE ABROAD and ADP'S OWN LABEL above): ADP's own label ending in
+    a country code in _ADP_ABROAD is written with the country's name, a US
+    state's code among its other parts left out; a label ending in a code a
+    US state goes by too that is not ADP's own is no place (""); anything
+    else exactly as written."""
+    import roles as _roles
+    code = s.rsplit(",", 1)[-1].strip()
+    country = _ADP_ABROAD.get(code)
+    if country is None:
         return s
-    return f"{m.group(1)}, {m.group(2)}, {_ADP_ABROAD[m.group(3)]}"
+    parts = [p.strip() for p in s.split(",")][:-1]
+    own = ", ".join([x for x in (city, region) if x] + [code])
+    if not _ADP_PLACE.fullmatch(s) and not ((city or region) and (s == own or s.endswith(", " + own))):
+        return "" if code in _roles.STATE_CODES else s
+    return ", ".join([p for p in parts if p and p not in _roles.STATE_CODES] + [country])
 
 
 def adp_ref(ref) -> tuple[str, str, str]:
@@ -2869,12 +2913,15 @@ def adp_rows(reqs: list[dict], cid: str, cc: str, lang: str) -> list[dict]:
         # kept, exactly as the reader has made it since 2026-09-02: the place
         # is half of a posting's id. (The address block beside it was empty on
         # Zenner's rows; on the four boards read 2026-11-27 it was filled on
-        # 63 of 70 places, and is not read, so no id moves.)
+        # 63 of 70 places. It is read only to tell whether a label ending in a
+        # country's code is ADP's own - A PLACE ABROAD - and no place on file
+        # ends in one, so no id moves.)
         locs = []
         for L in r.get("requisitionLocations") or []:
             s = (((L.get("nameCode") or {}).get("shortName") or "") if isinstance(L, dict) else "").strip()
-            if s:
-                locs.append(_adp_place(s.split(" - ", 1)[-1] if " - " in s else s))
+            place = _adp_place(s.split(" - ", 1)[-1] if " - " in s else s, *_adp_address(L)) if s else ""
+            if place:
+                locs.append(place)
         out.append({"title": title, "location": ", ".join(dict.fromkeys(locs)),
                     "url": adp_posting_url(cid, cc, lang, r["itemID"]),
                     "posted": _adp_posted(r), "comp": _adp_pay(r)})

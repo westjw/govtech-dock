@@ -163,6 +163,13 @@ def strict(name: str) -> tuple[str, str | None]:
     was the same company as a board calling itself "Unite" - as "Join" was
     "Join Us". "U.S." closes up to "US" first and so still counts.
     """
+    words, place = _strict_words(name)
+    return "".join(w for w, _ in words), place
+
+
+def _strict_words(name: str) -> tuple[list[tuple[str, str]], str | None]:
+    """strict()'s name word by word - (folded, as written) pairs - and its
+    country tag: the very words strict() joins."""
     # Full stops and apostrophes close up ("Inc." is Inc, "S.A." is SA,
     # "Moody's" is Moodys); every other mark is a space. Letters of any
     # alphabet are kept, so two names in another script cannot both squash
@@ -190,7 +197,7 @@ def strict(name: str) -> tuple[str, str | None]:
             place = means
             break
     shed_legal_form()                     # "Acme Inc. USA" -> Acme
-    return "".join(w for w, _ in words), place
+    return words, place
 
 
 def _same(board: tuple, ours: tuple) -> bool:
@@ -388,6 +395,27 @@ ADP_RULING = "2026-11-27"
 # '/index.html') is the site; any other page - the board's logo linking
 # '/brands/other-unit/' - is a unit's or a brand's statement, held with the
 # page quoted.
+#
+# A UNIT NAMED AFTER ITS PARENT, ON THE PARENT'S ROOT SITE (repair pass,
+# 2026-11-28). "Comtech Solacom" with www.comtech.com on file - the owner's
+# own example without its brackets - passed: the site's name, "comtech",
+# begins the strict name, and Comtech's corporate board links comtech.com.
+# Six records on file have that shape, each on its parent's root website
+# (Cubic Transportation Systems, Jenoptik Smart Mobility, Leidos Security
+# Detection & Automation, Bruker Detection, Maxar Intelligence, Intrado Life
+# & Safety), and the parent's ADP board linked from that root would have
+# been wired to the unit. So where the site's name is only the START of the
+# record's strict name, every word of the name past it must be corporate
+# furniture (_SITE_FURNITURE: judge()'s NOISE words and the legal forms):
+# "Rekor Systems" on rekor.ai and "Aeries Software" on aeries.com pass;
+# "Comtech Solacom" and "Cubic Transportation Systems" are held, the words
+# past the site's name quoted. A site's name that ends inside a word
+# reaches that word ("tylertech", Tyler Technologies). What it holds that a
+# person would pass, of the 29 ADP boards queued on 2026-11-27: HydroPoint
+# Data Systems ("Data"), Millerbernd Manufacturing and Tiger Correctional
+# Services - the site alone cannot tell a word that describes the company
+# from a unit's name, and the owner rules those.
+_SITE_FURNITURE = frozenset((NOISE | LEGAL_FORMS) - {"the", "a"})
 _SUFFIX_2 = re.compile(r"(?:co|com|org|net|gov|ac|edu|ltd|plc|gob|nic|or|ne)\.[a-z]{2}")
 _HOME_PATH = re.compile(r"/?(?:(?:[a-z]{2}(?:[-_][a-z]{2})?|index|home|default)"
                         r"(?:\.(?:html?|php|aspx?))?/?)?", re.I)
@@ -432,22 +460,43 @@ def _initials(name: str) -> str:
     return "".join(w[0] for w in words).casefold()
 
 
-def _site_names(site: str, name: str) -> bool:
-    """Does the site's own name name this name (see AND THE SITE MUST BE THE
-    RECORD'S OWN BY ITS NAME above)?"""
-    n, tag = strict(name)
+def _site_reach(site: str, name: str) -> tuple[bool, list[str]]:
+    """(does the site's own name name this name, the words of the name past
+    it): see AND THE SITE MUST BE THE RECORD'S OWN BY ITS NAME and A UNIT
+    NAMED AFTER ITS PARENT above. The words, as written, are the ones that
+    run past a site's name naming only the start of the name, where they are
+    not all corporate furniture - the reason it does not name it - else []."""
+    words, tag = _strict_words(name)
+    n = "".join(w for w, _ in words)
     ini = _initials(name)
+    past: list[str] = []
     for label in _site_labels(site):
         if tag is not None:
             if any(n and label.startswith(n + w) for w in _TAG_SPELT.get(tag, ())):
-                return True
+                return True, []
             continue
-        if n and min(len(n), len(label)) >= 3 and (n.startswith(label) or label.startswith(n)):
-            return True
+        if n and min(len(n), len(label)) >= 3:
+            if label.startswith(n):
+                return True, []
+            if n.startswith(label):
+                reach, beyond = 0, []
+                for i, (w, _) in enumerate(words):
+                    reach += len(w)
+                    if reach >= len(label):           # the word the site's name ends in
+                        beyond = words[i + 1:]
+                        break
+                if all(w in _SITE_FURNITURE for w, _ in beyond):
+                    return True, []
+                past = past or [x for _, x in beyond]
         if len(ini) >= 3 and label.startswith(ini) and (label[len(ini):] == ""
                                                         or label[len(ini):].isdigit()):
-            return True
-    return False
+            return True, []
+    return False, past
+
+
+def _site_names(site: str, name: str) -> bool:
+    """Does the site's own name name this name (see _site_reach)?"""
+    return _site_reach(site, name)[0]
 
 
 def _adp_site_proven(company: dict, said: dict) -> dict:
@@ -516,6 +565,15 @@ def _adp_site_proven(company: dict, said: dict) -> dict:
                       f'arm ({tag}) of a group, and {ours} does not name that country: the group\'s '
                       f'own site links the group\'s board, which the name rule holds for a country\'s '
                       f'arm too, so the website alone does not say the board is this record\'s own')
+        past = next((p for p in (_site_reach(ours, n)[1] for n in names) if p), [])
+        if past:
+            return no(f'{lead}, which is the website on file, but the site\'s own name '
+                      f'({", ".join(_site_labels(ours))}) names only the start of "{ours_name}", and '
+                      f'what runs past it ("{" ".join(past)}") is not corporate furniture such as '
+                      f'Systems or Inc.: a unit named after its parent, on the parent\'s own website, '
+                      f'links the parent\'s board - Comtech\'s corporate board links comtech.com, the '
+                      f'website "Comtech Solacom" would have on file - and the website alone does not '
+                      f'say the board is this record\'s own')
         return no(f'{lead}, which is the website on file, but the site\'s own name '
                   f'({", ".join(_site_labels(ours)) or ours}) does not name "{ours_name}": a brand '
                   f'or a product on its maker\'s website - as "Parkspace by BookFlowGo" is on '
