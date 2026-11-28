@@ -5879,10 +5879,14 @@ def fetch_clearcompany(ref) -> list[dict]:
 # another site's: the endpoint held to the site's own host and prefix,
 # https://<host>[/<prefix>]/widgets (www.qualtrics.com/careers/widgets, under
 # /careers/, never the host root); the locale and country to the baseUrl's;
-# pageId as last assigned inline ('page11' becomes 'page11-ds'); the facets its
-# siteConfig's enabledFacets, or its search's aggregations' fields where
-# siteConfig answered an error (Fiserv's search page). A page stating one of
-# them in no measured shape fails the read, and nothing is POSTed. No cookie
+# pageId as last assigned inline ('page11' becomes 'page11-ds'; Fiserv's
+# 'page23' is given inline as 'page23'), every assignment found whatever its
+# shape and the last held to the one measured, phApp.pageId = "<id>" - and
+# phApp's own only where none is given; the facets its siteConfig's
+# enabledFacets where siteConfig answered, and only where it answered an
+# error instead (Fiserv's search page) its search's aggregations' fields. A
+# page stating one of them in no measured shape fails the read, nothing falls
+# back to another, and nothing is POSTed (blind review of 2026-11-28). No cookie
 # or CSRF token is sent (none was needed on the eleven POSTs measured on
 # 2026-11-28: nine on Snowflake, Qualtrics and Fiserv, two on Conduent).
 #
@@ -5896,12 +5900,18 @@ def fetch_clearcompany(ref) -> list[dict]:
 # IS READ ONLY WHOLE (phenom_answer): status 200, its hits its rows, its
 # totalHits its distinct postings by jobSeqNo, its eid.query the term sent
 # (the API echoes no data.keywords; eid.query stated the term on all nine
-# answers), and its totalHits within PHENOM_SEARCH_MAX - a search counting
-# more raises, never read in part. Anything else - another status, a short
-# answer, a search it did not ask, a row with no jobSeqNo, jobId or title, a
-# redirect, a refusal - raises: never a zero and never a short board. One
-# answer is one snapshot, so the drift an offset walk could not see (a
-# posting closing mid-walk shifting the offsets) is gone with the walk.
+# answers), its totalHits within PHENOM_SEARCH_MAX - a search counting more
+# raises, never read in part - and EVERY ROW THIS SITE'S TENANT'S: the answer
+# names no baseUrl, so what ties its rows to the site whose page named the
+# employer is the refNum that page states, which begins every jobSeqNo (all
+# 2,308 rows of the nine answers, and Conduent's 62 postings; blind review of
+# 2026-11-28). Anything else - another status, a short answer, a search it
+# did not ask, a row with no jobSeqNo, jobId or title, a row of another
+# tenant, a redirect, a refusal - raises: never a zero and never a short
+# board. Each refusal says why first and where last (the door keeps a read's
+# first 70 characters). One answer is one snapshot, so the drift an offset
+# walk could not see (a posting closing mid-walk shifting the offsets) is
+# gone with the walk.
 #
 # A POSTING IS ITS jobSeqNo, NOT ITS jobId. Snowflake counts postings: 8 of its
 # jobIds in 'account executive' carried two postings each on 2026-11-28 (one
@@ -5929,7 +5939,13 @@ def fetch_clearcompany(ref) -> list[dict]:
 # wiring door asks it first (wire_found.PARTIAL). That totalHits counts
 # POSTINGS, the unit the rows are keyed on (Snowflake's board: 385 postings
 # under 376 jobIds), and the identity probe's n is the same number from the
-# same page.
+# same page. SO THAT COUNT MUST HOLD WHAT IS READ OF THE BOARD (blind review of
+# 2026-11-28): the two searches are part of the board (on 2026-11-28
+# Snowflake's read 347 postings of 385 and Fiserv's 219 of 435; Qualtrics'
+# 162, of 177 the night before), and postings read past it - a page in the
+# zero shape, or counting fewer - say it is not the board's size:
+# fetch_phenom raises, and the door skips the board unreadable rather than
+# wire it on a size its own read disproves.
 #
 # A SEARCH WITH NOTHING IN IT IS ONE SHAPE: status 200, hits 0, totalHits 0,
 # jobs [] and the term stated (WEX's page, 2026-11-27, and the API's shape for
@@ -5989,8 +6005,14 @@ _PH_RUN = re.compile(r"[^A-Za-z0-9]+")
 _PH_META = re.compile(r"<meta\b[^<>]{0,4000}>", re.I)
 _PH_ATTR = re.compile(r"""([\w:-]{1,60})\s{0,8}=\s{0,8}(?:"([^"]*)"|'([^']*)')""")
 _PH_TITLE = re.compile(r"<title\b[^<>]{0,400}>([^<]{0,400})</title\s*>", re.I)
-# the API's site values, each in the shape measured on five sites
-_PH_PAGE_ID = re.compile(r"\bphApp\.pageId\s*=\s*\"([A-Za-z0-9_-]{1,40})\"")
+# the API's site values, each in the shape measured on five sites. The pageId:
+# every inline assignment of it is found, in any shape (an operator before its
+# '=', phApp['pageId'], a variable, single quotes), never a comparison - and
+# the last must be the one measured, phApp.pageId = "<id>" (blind review of
+# 2026-11-28: a later assignment in another shape was passed over unseen)
+_PH_PAGE_ID_SET = re.compile(r"\bphApp\s*(\.\s*pageId\b|\[\s*[\"']pageId[\"']\s*\])\s*"
+                             r"([-+*/%&|^?]{0,3})=(?!=)\s*([^;<\n]{0,80})")
+_PH_PAGE_ID = re.compile(r"\"([A-Za-z0-9_-]{1,40})\"\s*")
 _PH_PAGE_ID_FORM = re.compile(r"[A-Za-z0-9_-]{1,40}")
 _PH_REF_NUM = re.compile(r"[A-Za-z0-9]{2,40}")
 _PH_WORD = re.compile(r"[a-z]{1,20}")
@@ -6147,9 +6169,9 @@ def _ph_take(url: str, one) -> tuple[bytes, str, str | None]:
     def stay(u: str):
         hops.append(u)
         if u != url or len(hops) > 1:
-            raise AtsError(f"{url} leads off to {str(u)[:160]}: a Phenom site answers where it is "
-                           f"asked, so a redirect is not followed, and it is not read as a board "
-                           f"with nothing open")
+            raise AtsError(f"a redirect, not followed: {url} leads off to {str(u)[:160]} - a Phenom "
+                           f"site answers where it is asked, and it is not read as a board with "
+                           f"nothing open")
     resp = follow(url, one, may=stay)
     try:
         status = getattr(resp, "status_code", None)
@@ -6162,8 +6184,8 @@ def _ph_take(url: str, one) -> tuple[bytes, str, str | None]:
             for chunk in resp.iter_content(chunk_size=65536):
                 raw += chunk
                 if len(raw) > PHENOM_PAGE_MAX:
-                    raise AtsError(f"{url} is more than {PHENOM_PAGE_MAX:,} bytes, this reader's "
-                                   f"cap: it is not read, and never read in part")
+                    raise AtsError(f"more than {PHENOM_PAGE_MAX:,} bytes, this reader's cap: it "
+                                   f"is not read, and never read in part ({url})")
         except requests.RequestException as exc:
             raise AtsError(f"network error: {exc}") from exc
         ctype = str((getattr(resp, "headers", None) or {}).get("content-type") or "")
@@ -6209,10 +6231,11 @@ def _ph_post(url: str, body: dict) -> dict:
     try:
         got = json.loads(raw.decode("utf-8"))
     except ValueError as exc:                      # (UnicodeDecodeError is one)
-        raise AtsError(f"{url} did not answer JSON ({str(exc)[:80]}), so the search is not "
-                       f"read") from exc
+        raise AtsError(f"the API did not answer JSON ({str(exc)[:80]}), so the search is not "
+                       f"read ({url})") from exc
     if not isinstance(got, dict):
-        raise AtsError(f"{url} answered JSON that is not an object, so the search is not read")
+        raise AtsError(f"the API answered JSON that is not an object, so the search is not read "
+                       f"({url})")
     return got
 
 
@@ -6220,14 +6243,15 @@ def _ph_ddo(page: str, url: str) -> dict:
     """The page's own phApp.ddo object, where it carries exactly one, or AtsError."""
     marks = list(_PH_DDO.finditer(page))
     if len(marks) != 1:
-        raise AtsError(f"{url} carries {len(marks) or 'no'} phApp.ddo block(s), not one: not a "
-                       f"Phenom page in the shape measured, so it is not read")
+        raise AtsError(f"not a Phenom page in the shape measured: it carries {len(marks) or 'no'} "
+                       f"phApp.ddo block(s), not one, so it is not read ({url})")
     try:
         got = json.JSONDecoder().raw_decode(page, marks[0].end())[0]
     except ValueError as exc:
-        raise AtsError(f"{url}: its phApp.ddo block is not JSON ({exc})") from exc
+        raise AtsError(f"its phApp.ddo block is not JSON ({str(exc)[:80]}), so it is not read "
+                       f"({url})") from exc
     if not isinstance(got, dict):
-        raise AtsError(f"{url}: its phApp.ddo block is not an object")
+        raise AtsError(f"its phApp.ddo block is not an object, so it is not read ({url})")
     return got
 
 
@@ -6261,8 +6285,8 @@ def phenom_search(page: str, url: str, base: str,
     hits 0, totalHits 0, jobs []."""
     app = phenom_app(page)
     if app is None or app.get("baseUrl") != base:
-        raise AtsError(f"{url} is not this Phenom site's page: its phApp object is missing or names "
-                       f"{str((app or {}).get('baseUrl'))[:120]!r}, not {base}")
+        raise AtsError(f"not this Phenom site's page: its phApp object is missing or names "
+                       f"{str((app or {}).get('baseUrl'))[:120]!r}, not {base} ({url})")
     ddo = _ph_ddo(page, url)
     block = ddo.get("eagerLoadRefineSearch")
     data = block.get("data") if isinstance(block, dict) else None
@@ -6274,34 +6298,47 @@ def phenom_search(page: str, url: str, base: str,
             or block.get("status") != 200 or not _ph_count(hits) or not _ph_count(total)
             or not isinstance(jobs, list) or not all(isinstance(j, dict) for j in jobs)
             or len(jobs) != hits or len(jobs) > total or not isinstance(said, str)):
-        raise AtsError(f"{url} is not a Phenom search answer in the shape measured (status 200, "
-                       f"hits the rows it carries, totalHits, jobs, keywords), so it is not read")
+        raise AtsError(f"not a Phenom search answer in the shape measured (status 200, hits the rows "
+                       f"it carries, totalHits, jobs, keywords), so it is not read ({url})")
     if _text(said).casefold() != _text(term or "").casefold():
-        raise AtsError(f"{url} answered the search {said[:80]!r}, not {term or ''!r}: a search that "
-                       f"dropped its keyword (as s=1 does) is not read as that search")
+        raise AtsError(f"another search's answer: it answered the search {said[:80]!r}, not "
+                       f"{term or ''!r} - a search that dropped its keyword (as s=1 does) is not read "
+                       f"as that search ({url})")
     return jobs, total, _ph_shows(ddo)
 
 
-def _ph_facets(ddo: dict) -> list[str]:
-    """The fields the site's own search counts by: its siteConfig's
-    refineSearch enabledFacets, or - where siteConfig answered an error
-    (Fiserv's search page) - its search's aggregations' fields; [] where it
-    states neither in the shape measured."""
-    def named(said) -> list[str]:
-        ok = isinstance(said, list) and said and all(isinstance(f, str) and _PH_FIELD.fullmatch(f)
-                                                       for f in said)
-        return list(dict.fromkeys(said)) if ok else []
+def _ph_facets(ddo: dict, url: str) -> list[str]:
+    """The fields the site's own search counts by, or AtsError: its
+    siteConfig's refineSearch enabledFacets where siteConfig answered
+    (status 'success': Snowflake's, Qualtrics'), and only where it answered an
+    error instead (an HTTP status and its error, as Fiserv's search page's
+    500 'Error in WS call') its search's aggregations' fields. Either one in
+    no shape measured - none, an empty list, a field in no measured form, an
+    aggregation that is no object - or a siteConfig that is neither fails
+    the read, and nothing falls back (blind review of 2026-11-28)."""
+    def named(said, what: str) -> list[str]:
+        if not (isinstance(said, list) and said
+                and all(isinstance(f, str) and _PH_FIELD.fullmatch(f) for f in said)):
+            raise AtsError(f"the page names no search facets in the shape measured ({what}), so its "
+                           f"API is not asked ({url})")
+        return list(dict.fromkeys(said))
     sc = ddo.get("siteConfig")
-    data = sc.get("data") if isinstance(sc, dict) else None
-    settings = data.get("siteSettings") if isinstance(data, dict) else None
-    refine = settings.get("refineSearch") if isinstance(settings, dict) else None
-    facets = named(refine.get("enabledFacets") if isinstance(refine, dict) else None)
-    if facets:
-        return facets
-    block = ddo.get("eagerLoadRefineSearch")
-    found = block.get("data") if isinstance(block, dict) else None
-    agg = found.get("aggregations") if isinstance(found, dict) else None
-    return named([a.get("field") for a in agg if isinstance(a, dict)] if isinstance(agg, list) else None)
+    status = sc.get("status") if isinstance(sc, dict) else None
+    if status == "success":
+        data = sc.get("data")
+        settings = data.get("siteSettings") if isinstance(data, dict) else None
+        refine = settings.get("refineSearch") if isinstance(settings, dict) else None
+        return named(refine.get("enabledFacets") if isinstance(refine, dict) else None,
+                     "its siteConfig answered, and its enabledFacets are not a list of fields")
+    if type(status) is int and status >= 400 and isinstance(sc.get("error"), str):
+        block = ddo.get("eagerLoadRefineSearch")
+        found = block.get("data") if isinstance(block, dict) else None
+        agg = found.get("aggregations") if isinstance(found, dict) else None
+        return named([a.get("field") if isinstance(a, dict) else None for a in agg]
+                     if isinstance(agg, list) else None,
+                     "its siteConfig answered an error, and its search's aggregations name no fields")
+    raise AtsError(f"the page names no search facets in the shape measured (its siteConfig answered "
+                   f"neither its facets nor an error), so its API is not asked ({url})")
 
 
 def phenom_api(page: str, url: str, base: str) -> dict:
@@ -6309,10 +6346,13 @@ def phenom_api(page: str, url: str, base: str) -> dict:
     search page (see EACH SEARCH IS READ WHOLE above) - {endpoint, refNum,
     locale, country, deviceType, siteType, pageName, pageId, fields} - or
     AtsError naming the first value the page does not state in the shape
-    measured, or states as another site's."""
+    measured, or states as another site's. Each refusal says why first and
+    where last: the door keeps a read's first 70 characters (blind review of
+    2026-11-28)."""
     app = phenom_app(page)
     if app is None or app.get("baseUrl") != base:
-        raise AtsError(f"{url} is not this Phenom site's page, so nothing is asked of its API")
+        raise AtsError(f"not this Phenom site's page by its own phApp, so nothing is asked of its "
+                       f"API ({url})")
     m = _PH_BASE.fullmatch(base)
     if m is None:
         raise AtsError(f"not a phenom board: {base!r}")
@@ -6320,30 +6360,36 @@ def phenom_api(page: str, url: str, base: str) -> dict:
     want = f"https://{host}{prefix}/widgets"
     said = app.get("widgetApiEndpoint")
     if said != want:
-        raise AtsError(f"{url} states its API at {str(said)[:120]!r}, not this site's own {want}: an "
-                       f"address the page does not state, or another site's, is never asked")
+        raise AtsError(f"its API is not this site's own: the page states widgetApiEndpoint "
+                       f"{str(said)[:120]!r}, not {want}, and an address the page does not state, "
+                       f"or another site's, is never asked ({url})")
     ref_num = app.get("refNum")
     if not isinstance(ref_num, str) or not _PH_REF_NUM.fullmatch(ref_num):
-        raise AtsError(f"{url} states no refNum in the site's own form, so its API is not asked")
+        raise AtsError(f"the page states no refNum in the site's own form, so its API is not asked "
+                       f"({url})")
     if app.get("locale") != f"{lang}_{cc}" or app.get("country") != cc:
-        raise AtsError(f"{url} states the locale {str(app.get('locale'))[:20]!r} and the country "
-                       f"{str(app.get('country'))[:20]!r}, not this board's {lang}_{cc}: its API is "
-                       f"not asked for another locale's board")
+        raise AtsError(f"not this board's locale: the page states the locale "
+                       f"{str(app.get('locale'))[:20]!r} and the country {str(app.get('country'))[:20]!r}, "
+                       f"not {lang}_{cc}, and its API is not asked for another locale's board ({url})")
     if app.get("pageName") != "search-results":
-        raise AtsError(f"{url} is not the site's search page by its own pageName, so its API is not "
-                       f"asked as one")
+        raise AtsError(f"not the site's search page by its own pageName, so its API is not asked as "
+                       f"one ({url})")
     words = {k: app.get(k) for k in ("deviceType", "siteType")}
     for k, v in words.items():
         if not isinstance(v, str) or not _PH_WORD.fullmatch(v):
-            raise AtsError(f"{url} states no {k} in the shape measured, so its API is not asked")
-    inline = _PH_PAGE_ID.findall(page)
-    page_id = inline[-1] if inline else app.get("pageId")
+            raise AtsError(f"the page states no {k} in the shape measured, so its API is not asked "
+                           f"({url})")
+    given = _PH_PAGE_ID_SET.findall(page)
+    if given:                          # the last assignment is the one, in the one shape measured
+        how, op, value = given[-1]
+        took = _PH_PAGE_ID.fullmatch(value) if how == ".pageId" and not op else None
+        page_id = took.group(1) if took else None
+    else:
+        page_id = app.get("pageId")
     if not isinstance(page_id, str) or not _PH_PAGE_ID_FORM.fullmatch(page_id):
-        raise AtsError(f"{url} states no pageId in the shape measured, so its API is not asked")
-    fields = _ph_facets(_ph_ddo(page, url))
-    if not fields:
-        raise AtsError(f"{url} names no search facets (its siteConfig's enabledFacets, or its "
-                       f"search's aggregations' fields), so its API is not asked")
+        raise AtsError(f"the page states no pageId in the shape measured (its last inline "
+                       f"assignment, else its phApp's), so its API is not asked ({url})")
+    fields = _ph_facets(_ph_ddo(page, url), url)
     return {"endpoint": said, "refNum": ref_num, "locale": app["locale"], "country": cc,
             "deviceType": words["deviceType"], "siteType": words["siteType"],
             "pageName": "search-results", "pageId": page_id, "fields": fields}
@@ -6365,25 +6411,29 @@ def phenom_body(api: dict, term: str) -> dict:
 def _ph_jid(j: dict, url: str) -> str:
     jid = j.get("jobId")
     if not isinstance(jid, str) or not _PH_JOB_ID.fullmatch(jid):
-        raise AtsError(f"{url}: a row has no jobId in the site's own form, so the search is not "
-                       f"read in part")
+        raise AtsError(f"a row has no jobId in the site's own form, so the search is not read in "
+                       f"part ({url})")
     return jid
 
 
 def _ph_seq(j: dict, url: str) -> str:
     seq = j.get("jobSeqNo")
     if not isinstance(seq, str) or not _PH_SEQ.fullmatch(seq):
-        raise AtsError(f"{url}: a row has no jobSeqNo in the site's own form (letters and digits), "
-                       f"so the search is not read in part")
+        raise AtsError(f"a row has no jobSeqNo in the site's own form (letters and digits), so the "
+                       f"search is not read in part ({url})")
     return seq
 
 
-def phenom_answer(got: dict, url: str, term: str) -> list[dict]:
+def phenom_answer(got: dict, url: str, term: str, ref_num: str) -> list[dict]:
     """Every row of one search, from its API's one answer, or AtsError for an
     answer that is not that search read whole (see AN ANSWER IS READ ONLY
     WHOLE above): status 200, eid.query the term sent, a totalHits within
-    PHENOM_SEARCH_MAX, hits and the rows both that totalHits, and the rows
-    that many postings by jobSeqNo."""
+    PHENOM_SEARCH_MAX, hits and the rows both that totalHits, the rows that
+    many postings by jobSeqNo - and every jobSeqNo this site's tenant's, the
+    refNum its page states first in it (every row of the nine answers
+    measured, and of Conduent's: the answer names no baseUrl, so this is what
+    ties its rows to the site whose page named the employer; blind review of
+    2026-11-28). Each refusal says why first and where last."""
     block = got.get("refineSearch") if isinstance(got, dict) else None
     data = block.get("data") if isinstance(block, dict) else None
     jobs = data.get("jobs") if isinstance(data, dict) else None
@@ -6395,21 +6445,27 @@ def phenom_answer(got: dict, url: str, term: str) -> list[dict]:
     if (type(status) is not int or status != 200 or not _ph_count(hits) or not _ph_count(total)
             or not isinstance(jobs, list) or not all(isinstance(j, dict) for j in jobs)
             or not isinstance(query, str)):
-        raise AtsError(f"{url} did not answer the search {term!r} in the shape measured (status "
-                       f"200, hits, totalHits, jobs, eid.query), so it is not read")
+        raise AtsError(f"the search {term!r} was not answered in the shape measured (status 200, "
+                       f"hits, totalHits, jobs, eid.query), so it is not read ({url})")
     if _text(query).casefold() != _text(term).casefold():
-        raise AtsError(f"{url} answered the search {query[:80]!r}, not {term!r}: an answer to another "
-                       f"search is not read as this one")
+        raise AtsError(f"another search's answer: it answered the search {query[:80]!r}, not "
+                       f"{term!r}, and is not read as this one ({url})")
     if total > PHENOM_SEARCH_MAX:
-        raise AtsError(f"the Phenom search {term!r} at {url} counts {total} postings, more than the "
-                       f"{PHENOM_SEARCH_MAX} one answer is read to: not read, and never read in part")
+        raise AtsError(f"the Phenom search {term!r} counts {total} postings, more than the "
+                       f"{PHENOM_SEARCH_MAX} one answer is read to: not read, and never read in part "
+                       f"({url})")
     if hits != total or len(jobs) != total:
-        raise AtsError(f"the Phenom search {term!r} at {url} counts {total} postings and answered "
-                       f"{len(jobs)} rows ({hits} by its own hits): never read in part")
+        raise AtsError(f"the Phenom search {term!r} counts {total} postings and answered {len(jobs)} "
+                       f"rows ({hits} by its own hits): never read in part ({url})")
     postings = {_ph_seq(j, url) for j in jobs}
     if len(postings) != total:
-        raise AtsError(f"the Phenom search {term!r} at {url} counts {total} postings and its rows are "
-                       f"{len(postings)} by jobSeqNo: never read in part")
+        raise AtsError(f"the Phenom search {term!r} counts {total} postings and its rows are "
+                       f"{len(postings)} by jobSeqNo: never read in part ({url})")
+    other = sorted(s for s in postings if not s.upper().startswith(ref_num.upper()))
+    if other:
+        raise AtsError(f"another tenant's rows: {len(other)} of {total} jobSeqNo in the search "
+                       f"{term!r} do not begin with this site's refNum {ref_num} ({other[0][:40]}), so "
+                       f"the answer is not this site's board and is not read ({url})")
     return jobs
 
 
@@ -6479,7 +6535,7 @@ def phenom_row(j: dict, base: str, api: dict, url: str = "the search",
     title = _text(j.get("title")) if isinstance(j.get("title"), str) else ""
     ids = (_ph_jid(j, url), _ph_seq(j, url))
     if not title:
-        raise AtsError(f"{url}: a row has no title, so the search is not read in part")
+        raise AtsError(f"a row has no title, so the search is not read in part ({url})")
     place, hint = phenom_place(j, shows)
     address = phenom_posting_url(base, phenom_address_id(j, api, url), title)
     return {"title": title, "location": place, "url": address, "posted": phenom_posted(j),
@@ -6521,12 +6577,23 @@ def fetch_phenom(ref) -> list[dict]:
     rows, seen = [], set()
     for term in PHENOM_TERMS:
         said = f"{api['endpoint']} ({term!r})"
-        for j in phenom_answer(_ph_post(api["endpoint"], phenom_body(api, term)), api["endpoint"], term):
+        got = _ph_post(api["endpoint"], phenom_body(api, term))
+        for j in phenom_answer(got, api["endpoint"], term, api["refNum"]):
             seq = _ph_seq(j, said)
             if seq in seen:                    # the two searches overlap heavily
                 continue
             seen.add(seq)
             rows.append(phenom_row(j, base, api, said, site["shows"]))
+        # THE BOARD'S OWN COUNT HOLDS WHAT IS READ OF IT (blind review of
+        # 2026-11-28): two searches of one board are part of it, so postings
+        # past the unfiltered page's count (a page in the zero shape, eager
+        # loading off) say that count is not the board's size - and the size
+        # gate and the probe both took it. Unreadable, never wired on it;
+        # after the first search past it, the second is not asked.
+        if len(seen) > site["total"]:
+            raise AtsError(f"the board's own count is not its size: its unfiltered search page counts "
+                           f"{site['total']} postings and its searches read {len(seen)} of them, so it "
+                           f"is not read ({site['url']})")
     if FETCH_DETAILS:
         _details(rows, lambda r: (phenom_ad(r["_detail_url"], base, *r["_ph_ids"]), None))
     for r in rows:

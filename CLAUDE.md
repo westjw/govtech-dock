@@ -5636,12 +5636,19 @@ it carries, and none of a page's ten titles is in its markup.
   (www.qualtrics.com/careers/widgets, under /careers/, never the host root);
   refNum in its own form; the locale and country the baseUrl's; pageName
   'search-results'; deviceType and siteType as words; pageId as last given
-  inline (`phApp.pageId = "page11-ds"`, else phApp's own: Fiserv's 'page23');
-  the facets its siteConfig's enabledFacets, or its search's aggregations'
-  fields where siteConfig answered an error object (Fiserv's search page). A
-  page stating one of them in no measured shape fails the read before
-  anything is POSTed - never its size or its name, which the gate and the
-  probe still take (`api_error`).
+  inline (`phApp.pageId = "page11-ds"`; Fiserv's search page gives its
+  'page23' inline too), every inline assignment found whatever its shape (an
+  operator before its '=', `phApp['pageId']`, a variable, single quotes;
+  never a comparison) and the last held to the one measured - phApp's own
+  only where none is given; the facets its siteConfig's enabledFacets where
+  siteConfig answered ('success'), and only where it answered an error
+  object instead (Fiserv's search page: 500, 'Error in WS call') its
+  search's aggregations' fields. A page stating one of them in no measured
+  shape - a last pageId in another shape, an enabledFacets odd, empty or
+  missing, a field in no measured form, a siteConfig that is neither - fails
+  the read before anything is POSTed, and nothing falls back to another
+  (blind review of 2026-11-28); never its size or its name, which the gate
+  and the probe still take (`api_error`).
 - **The POST is asked as a page is** (`ats._ph_post`, through `ats._ph_take`,
   one request a hop by `ats._ph_send`): robots.txt first at every hop
   (`ats.follow`; the stock file closes */px-widgets, never /widgets), the
@@ -5656,12 +5663,18 @@ it carries, and none of a page's ten titles is in its markup.
   jobSeqNo, eid.query the term sent (the API echoes no data.keywords;
   eid.query stated the term on every answer measured), and totalHits within
   `PHENOM_SEARCH_MAX` - a search counting more raises, never read in part, and
-  the next search is not asked. Another status, a short answer, another
-  search's answer, no eid, a row with no jobSeqNo, jobId or title, non-JSON,
-  a redirect, robots.txt refusing, a 429 (honoured at the gate) or a 5xx
-  raises, kept Unknown. One answer is one snapshot, so the offset drift a
-  walk could not see (a posting closing mid-walk shifting the offsets) is
-  gone with the walk.
+  the next search is not asked - and every row this site's tenant's: the
+  answer names no baseUrl, so what ties its rows to the site whose page named
+  the employer is the refNum that page states, which begins every jobSeqNo
+  (all 2,308 rows of the nine answers measured, and Conduent's 62 postings;
+  blind review of 2026-11-28). Another status, a short answer, another
+  search's answer, no eid, a row with no jobSeqNo, jobId or title, a row of
+  another tenant, non-JSON, a redirect, robots.txt refusing, a 429 (honoured
+  at the gate) or a 5xx raises, kept Unknown, its words the reason first and
+  the address last (the door keeps a read's first 70 characters, and the
+  size's 300). One answer is one snapshot, so the offset drift a walk could
+  not see (a posting closing mid-walk shifting the offsets) is gone with the
+  walk.
 - **A posting is its jobSeqNo, not its jobId** (2026-11-28): Snowflake counts
   postings, and 8 of its jobIds in 'account executive' carried two postings
   each (one in Madrid and one in Milano; 'Senior Solution Engineer -
@@ -5691,7 +5704,13 @@ it carries, and none of a page's ten titles is in its markup.
   (Snowflake's board: 385 postings under 376 jobIds) - the identity probe's n
   is the same number from the same read, and the door asks it first
   (`wire_found.PARTIAL`; `add_company.board_total`; 500 and over is a giant,
-  skipped unread, its API never asked).
+  skipped unread, its API never asked). **That count must hold what is read
+  of the board** (blind review of 2026-11-28): the two searches are part of
+  it (on 2026-11-28 Snowflake's read 347 postings of 385 and Fiserv's 219 of
+  435; Qualtrics' 162, of 177 the night before), so postings read past it - a
+  page in the zero shape, or counting fewer - say it is not the board's size,
+  and `fetch_phenom` raises: the door skips the board unreadable rather than
+  wire it on a size its own read disproves.
 - **The one zero** is a search with nothing in it: status 200, hits 0,
   totalHits 0, jobs [] and the term stated (WEX's page, 2026-11-27, and the
   API's shape for every count). Anything else raises, kept Unknown.

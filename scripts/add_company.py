@@ -332,11 +332,13 @@ def board_total(ats_block: dict) -> tuple[int | None, str]:
     kind, ref = ats_block.get("type"), ats_block.get("ref")
     if kind == "phenom":
         # (the reader reads two keyword searches; the unfiltered search page
-        # states the whole locale board's count of postings: 2026-11-27)
+        # states the whole locale board's count of postings: 2026-11-27). Its
+        # words whole, as Eightfold's: they are the door's, and a cut at 70
+        # left the page's address and no reason (blind review of 2026-11-28)
         try:
             return ats.phenom_total(ref), "the Phenom site's own totalHits for its unfiltered search"
         except Exception as exc:
-            return None, str(exc)[:70]
+            return None, str(exc)[:300]
     if kind == "eightfold":
         # AN EIGHTFOLD BOARD STATES ITS COUNT ON ITS LIST'S FIRST PAGE, after its
         # careers page answered as the ref's own group (ats.eightfold_total):
