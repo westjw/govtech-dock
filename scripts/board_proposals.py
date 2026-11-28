@@ -465,7 +465,10 @@ def board_key(kind, ref) -> str:
         m = _TRINETHIRE.match(r)
         r = (m.group(1) or "0") if m else r
     elif kind == "adp":
-        m = _ADP.fullmatch(r)
+        # each part stripped, as ats.adp_ref reads them: '<cid> | <ccId>' is
+        # read as the same career centre, and keyed apart it walked past every
+        # hold kept by board (identity review, 2026-11-28)
+        m = _ADP.fullmatch("|".join(p.strip() for p in r.split("|")))
         r = f"{m.group(1)}|{m.group(2) or ADP_DEFAULT_CC}" if m else r
     return f"{kind}:{json.dumps(r)}"
 

@@ -346,6 +346,19 @@ def ref_problem(kind, ref) -> str | None:
         return None
     if not isinstance(ref, str) or not ref.strip():
         return "the board has no ref"
+    if kind == "adp":
+        # AN ADP BOARD IS WRITTEN AS THE FINDER WRITES IT (ats.adp_canonical;
+        # identity review, 2026-11-28): '<cid> | <ccId>', hand-edited into a
+        # worklist, was read by the reader as the same career centre and keyed
+        # by the door as another board, so it walked past the holder check,
+        # the owner's holds and the waiting rows, and was written so
+        try:
+            canon = ats.adp_canonical(*ats.adp_ref(ref))
+        except ats.AtsError as exc:
+            return str(exc)
+        if canon != ref:
+            return (f"an ADP board is written as its career centre's own link names it, "
+                    f"{canon!r}, not {ref[:120]!r}")
     if board_proposals.paylocity_posting(kind, ref):
         # one job's address written as a board (an older finder's file, or one
         # made by hand): its reader would read the posting's page as a board
@@ -2981,7 +2994,17 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                       f"({ref}), and its slug was not looked for{not_why}: "
                       f"apply.workable.com/{_number(ref)} is Workable's error page, so the "
                       f"board is wired by its slug or not at all")
-    if first.get("spellings"):
+    if first.get("spellings") and kind == "adp":
+        # ONE CAREER CENTRE IN TWO LANGUAGES IS NOT A CASE DIFFERENCE
+        # (identity review, 2026-11-28): ADP lists a career centre's postings
+        # per language - Userful's answered nothing in en_US and 2 in en_CA -
+        # so which language they hire in is the question, and only the one
+        # read is known
+        doubts.append(f"their site links this ADP career centre in more than one language "
+                      f"({' and '.join(first['spellings'][:4])}); ADP lists a career centre's "
+                      f"postings in each language apart (one measured board listed none in "
+                      f"en_US and 2 in en_CA), and only {show(kind, ref)} was read")
+    elif first.get("spellings"):
         doubts.append(f"their site spells this board more than one way "
                       f"({' and '.join(first['spellings'][:4])}); where case matters those "
                       f"are different boards, and only {show(kind, ref)} was read")
@@ -3263,11 +3286,24 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
             # WIRE. A row an older finder left, with no doubt recorded by a
             # door, may still be answered by the checks.
             f = r["filed"]
+            # FILED BEFORE THE OWNER'S RULING FOR ADP (reader review,
+            # 2026-11-28): the 29 ADP rows of 2026-11-19 were filed on "no
+            # identity probe written for adp", which is no longer so. The row
+            # stays his - a doubt filed there is his to settle - and the hold
+            # says what is true now and how the ruling reaches the row
+            before = (kind in verify_boards.STATES_ITS_WEBSITE
+                      and f"no identity probe written for {kind}" in str(r.get("why") or "")
+                      and str(f.get("on") or "") < verify_boards.ADP_RULING)
             doubts.append(f"this board{other_spelling} is already in the owner's queue "
                           f"({r['store']}), filed "
                           f"{f.get('on') or '?'} by {f.get('by')} with its doubt: "
                           f"\"{(r.get('why') or 'none recorded')[:240]}\"; a doubt filed "
-                          f"there is his to settle")
+                          f"there is his to settle"
+                          + (f" - it was filed before his ruling of {verify_boards.ADP_RULING} "
+                             f"that on an ADP board the website it links counts as the second "
+                             f"check, and that board's identity is read since (this plan's "
+                             f"check 2 is given here too); the ruling reaches the row when he "
+                             f"rules it in {r['store']}" if before else ""))
         elif q:
             # A BOARD QUESTION PENDING IN AGENT PROPOSALS IS HIS TOO, whatever
             # board it is about (blind review, 2026-11-21). The same board,

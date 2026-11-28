@@ -366,6 +366,88 @@ def _named(company: dict, said: dict) -> dict:
 # its parent's). A board linking ANOTHER website - a parent's - holds with
 # both named.
 ADP_RULING = "2026-11-27"
+#
+# AND THE SITE MUST BE THE RECORD'S OWN BY ITS NAME (identity review,
+# 2026-11-28). Brackets were the only sign of a parent's site, so a brand or a
+# product on its maker's root website passed on the maker's board: "Parkspace
+# by BookFlowGo" (bookflowgo.com), "iStrike Alerts" (anythingweather.com),
+# "CityView" (municipalsoftware.com) - the Comtech/Solacom shape without the
+# brackets. So a pass also needs the site's own name - a label of its host,
+# its public suffix set aside - to name the record: one begins the other's
+# strict name ("rekor" and "Rekor Systems", "ufainc" and "UFA, Inc."), or it
+# is the name's initials ("tft", Task Force Tips; "tma1", Tax Management
+# Associates). And as brackets are, so are the other ways a name sets a brand
+# beside its maker (" by ", " / ", " - ", square and wide brackets); and a
+# name that is one country's arm of a group ("HUB Parking Technology USA")
+# passes only on a site whose name says that country too ("zennerusa"), as
+# the name rule (_same) refuses the group's bare name for it. A bracket that
+# is the name's own acronym or its own website ("LiveView Technologies (LVT)",
+# "ROC (Rank One Computing)", "With (bewith.io)") names no unit, and the
+# site's name may name either. A website on file, or a link the board gives,
+# that is only the site in one language or its home page ('/en-us/', '/us/',
+# '/index.html') is the site; any other page - the board's logo linking
+# '/brands/other-unit/' - is a unit's or a brand's statement, held with the
+# page quoted.
+_SUFFIX_2 = re.compile(r"(?:co|com|org|net|gov|ac|edu|ltd|plc|gob|nic|or|ne)\.[a-z]{2}")
+_HOME_PATH = re.compile(r"/?(?:(?:[a-z]{2}(?:[-_][a-z]{2})?|index|home|default)"
+                        r"(?:\.(?:html?|php|aspx?))?/?)?", re.I)
+_BRAND_MARK = re.compile(r"\s(?:by|powered\s+by)\s|\s[/|–—-]\s|[\[\]{}<>"
+                         r"（）【】「」]", re.I)
+_TAG_SPELT = {"US": ("usa", "us", "unitedstates"), "North America": ("northamerica",),
+              "Canada": ("canada",), "UK": ("uk",), "Americas": ("americas",)}
+
+
+def _adp_page(url) -> str | None:
+    """The page an address names beyond its site - its path and query as
+    written - or "" where it names the site itself, its home page or the site
+    in one language, or None where it is no address."""
+    u = url.strip() if isinstance(url, str) else ""
+    try:
+        parts = urllib.parse.urlsplit(u if "//" in u else "//" + u)
+    except ValueError:
+        return None
+    if not parts.query and _HOME_PATH.fullmatch(parts.path or ""):
+        return ""
+    return (parts.path or "/") + (f"?{parts.query}" if parts.query else "")
+
+
+def _site_labels(site: str) -> list[str]:
+    """The labels of a site's host that are its own name, its public suffix
+    set aside ('www.acme-gov.co.uk' -> ['acmegov']), squashed."""
+    labels = [x for x in site.split(".") if x]
+    cut = 2 if len(labels) > 2 and _SUFFIX_2.fullmatch(".".join(labels[-2:])) else 1
+    return [squash(x) for x in labels[:-cut] if squash(x)]
+
+
+def _initials(name: str) -> str:
+    """The first letter of each word of a name, its words' capitals counted
+    as words ('LiveView Technologies' -> 'lvt'), its legal form left off."""
+    words = []
+    for w in re.findall(r"[^\W_]+", re.sub("[.'`" + chr(0x2019) + "]", "", name or "")):
+        words += re.findall(r"[A-Z]+(?![a-z])|[A-Z]?[a-z]+|[0-9]+", w) or [w]
+    while len(words) > 1 and words[-1].casefold() in LEGAL_FORMS:
+        words.pop()
+    if len(words) > 1 and words[0].casefold() == "the":
+        words = words[1:]
+    return "".join(w[0] for w in words).casefold()
+
+
+def _site_names(site: str, name: str) -> bool:
+    """Does the site's own name name this name (see AND THE SITE MUST BE THE
+    RECORD'S OWN BY ITS NAME above)?"""
+    n, tag = strict(name)
+    ini = _initials(name)
+    for label in _site_labels(site):
+        if tag is not None:
+            if any(n and label.startswith(n + w) for w in _TAG_SPELT.get(tag, ())):
+                return True
+            continue
+        if n and min(len(n), len(label)) >= 3 and (n.startswith(label) or label.startswith(n)):
+            return True
+        if len(ini) >= 3 and label.startswith(ini) and (label[len(ini):] == ""
+                                                        or label[len(ini):].isdigit()):
+            return True
+    return False
 
 
 def _adp_site_proven(company: dict, said: dict) -> dict:
@@ -392,22 +474,53 @@ def _adp_site_proven(company: dict, said: dict) -> dict:
         return no(f'{lead}, and the website on file for "{ours_name}" is {ours}: a board that '
                   f'links another company\'s website - a parent\'s, as Comtech\'s corporate board '
                   f'links comtech.com for Solacom - is held for a person')
-    if "(" in ours_name or ")" in ours_name:
-        return no(f'{lead}, which is the website on file, but "{ours_name}" names a unit or a '
-                  f'brand beside another name (in brackets), and the website on file can then be '
-                  f'the group\'s: Comtech\'s corporate board links comtech.com, the website on '
-                  f'file for "Comtech (Solacom)", and the owner holds that board (2026-11-27). The '
-                  f'website alone does not say the board is this record\'s own')
-    try:
-        parts = urllib.parse.urlsplit(raw.strip() if "//" in raw else "//" + raw.strip())
-        page = (parts.path or "/") != "/" or bool(parts.query)
-    except ValueError:
-        page = True
-    if page:
+    page = _adp_page(raw)
+    if page is None or page:
         return no(f'{lead}, but the website on file for "{ours_name}" is a page on {ours} '
                   f'({_clean(raw)[:120]}), not a site of its own, so the board linking {ours} may '
                   f'be the site\'s owner\'s - a parent\'s - and the website alone does not say it '
                   f'is this record\'s own')
+    linked = _adp_page(said.get("site"))
+    if linked is None or linked:
+        return no(f'{lead}, but what it links is a page on that site ({_clean(said.get("site"))[:120]}), '
+                  f'not the site: a career centre linking a unit\'s or a brand\'s page on a site is '
+                  f'that unit\'s statement, and it does not say the board is "{ours_name}"\'s own')
+    if _BRAND_MARK.search(ours_name):
+        return no(f'{lead}, which is the website on file, but "{ours_name}" sets a brand or a unit '
+                  f'beside another name, and the website on file can then be the maker\'s or the '
+                  f'group\'s: Comtech\'s corporate board links comtech.com, the website on file for '
+                  f'"Comtech (Solacom)", and the owner holds that board (2026-11-27). The website '
+                  f'alone does not say the board is this record\'s own')
+    outside = re.sub(r"\([^()]*\)", " ", ours_name)
+    inside = [x.strip() for x in re.findall(r"\(([^()]*)\)", ours_name)]
+    names = [ours_name]
+    if "(" in ours_name or ")" in ours_name:
+        own = (len(inside) == 1 and "(" not in outside and ")" not in outside and inside[0]
+               and (_site(inside[0]) == ours and "." in inside[0] and " " not in inside[0]
+                    or squash(inside[0]) == _initials(outside)
+                    or squash(outside) == _initials(inside[0])))
+        if not own:
+            return no(f'{lead}, which is the website on file, but "{ours_name}" names a unit or a '
+                      f'brand beside another name (in brackets), and the website on file can then '
+                      f'be the group\'s: Comtech\'s corporate board links comtech.com, the website '
+                      f'on file for "Comtech (Solacom)", and the owner holds that board '
+                      f'(2026-11-27). The website alone does not say the board is this record\'s own')
+        if _site(inside[0]) == ours:
+            names = []                      # the record names its own website
+        else:
+            names = [_clean(outside), inside[0]]
+    tag = strict(ours_name)[1]
+    if names and not any(_site_names(ours, n) for n in names):
+        if tag is not None:
+            return no(f'{lead}, which is the website on file, but "{ours_name}" is one country\'s '
+                      f'arm ({tag}) of a group, and {ours} does not name that country: the group\'s '
+                      f'own site links the group\'s board, which the name rule holds for a country\'s '
+                      f'arm too, so the website alone does not say the board is this record\'s own')
+        return no(f'{lead}, which is the website on file, but the site\'s own name '
+                  f'({", ".join(_site_labels(ours)) or ours}) does not name "{ours_name}": a brand '
+                  f'or a product on its maker\'s website - as "Parkspace by BookFlowGo" is on '
+                  f'bookflowgo.com - links the maker\'s board, and the website alone does not say '
+                  f'the board is this record\'s own')
     return {"ok": True, "name": None, "site": theirs,
             "why": (f'{lead}, which is the website on file for "{ours_name}": on an ADP board, and '
                     f'only there, the owner\'s ruling of {ADP_RULING} lets the website the board '

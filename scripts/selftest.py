@@ -8310,6 +8310,20 @@ def check_the_adp_reader_reads_its_whole_board() -> int:
                            f"whole, and an error is never a zero")
         if "signin" in " ".join(seen["asked"]):
             errors += fail("the adp reader followed a redirect off the address it asked")
+        if what == "a list that ignores $skip" and len(seen["asked"]) != 2:
+            # the second page adds no row it had not, and the walk stops there:
+            # not 50 requests to raise the same error (reader review, 2026-11-28)
+            errors += fail(f"the adp reader asked {len(seen['asked'])} pages of a list that ignores "
+                           f"$skip: the page that adds nothing new ends the walk, after 2")
+    # A REDIRECT BACK TO THE VERY ADDRESS ASKED is a redirect too: refused
+    # before it is asked, never the address asked eleven times (2026-11-28)
+    got, why, seen = read(C, boards={(C, D, "en_US"): {"rows": rows45}},
+                          hop=ats.adp_list_url(C, D, "en_US", 0))
+    if got is not None or "in place" not in why or len(seen["asked"]) != 1 \
+            or len(seen["robots"]) != 1:
+        errors += fail(f"the adp reader followed a redirect to the address it asked: "
+                       f"{len(seen['asked'])} request(s), robots.txt asked {len(seen['robots'])} "
+                       f"time(s) ({why!r}); one request, and the redirect refused")
     got, why, seen = read(C, boards={(C, D, "en_US"): {"rows": [], "total": 0}})
     if got != [] or len(seen["asked"]) != 1:
         errors += fail(f"an empty career centre (totalNumber 0) was not read as nothing open in one "
@@ -8403,6 +8417,30 @@ def check_the_adp_reader_reads_its_whole_board() -> int:
     if ats._adp_pay(mixed) is not None:
         errors += fail("the adp reader published pay whose two rates name two currencies")
 
+    # -- a place abroad: 'City, Region, CC' is read with the country's name -------
+    # (reader review, 2026-11-28: 'Calgary, AB, CA' was California, US, to the
+    # board's place reader; every label ending in US, and a two-part one, is
+    # kept exactly as written, so no posting on file moves)
+    import roles
+    places = [(" Calgary, AB, CA", "Calgary, AB, Canada", False),
+              (" Hidden Site - Gatineau, QC, CA", "Gatineau, QC, Canada", False),
+              (" Bengaluru, KA, IN", "Bengaluru, KA, India", False),
+              (" Springfield, IL, US", "Springfield, IL, US", True),
+              ("Minol - Addison, TX", "Addison, TX", True),
+              (" Corporate Office, Chicago, IL", "Corporate Office, Chicago, IL", True),
+              (" Remote, US", "Remote, US", True)]
+    at, at_why, _seen = read(C, boards={(C, D, "en_US"): {"rows": [
+        _adp_row(i + 1, place=p) for i, (p, _w, _us) in enumerate(places)]}})
+    for row, (p, want, us) in zip(at or [], places):
+        office = roles.geography(row["location"], row["title"])["office"]
+        if row["location"] != want or roles.is_us(row["location"], row["title"]) is not us \
+                or (not us and office is not None):
+            errors += fail(f"the adp reader made {p!r} the place {row['location']!r} (office {office}, "
+                           f"US {roles.is_us(row['location'], row['title'])}): 'City, Region, CC' "
+                           f"abroad is written with the country's name, never read as a US state")
+    if at is None or len(at) != len(places):
+        errors += fail(f"the adp reader did not read the board of places: {at_why}")
+
     # -- the switch keeps every posting on file where it is --------------------------
     def old_row(r):
         # the reader as it was until 2026-11-27, url and place, for this board
@@ -8465,7 +8503,14 @@ def check_an_adp_link_keeps_its_career_centre_and_language() -> int:
             (f'<a href="{P}?sid={sid}&amp;cid=1">', [C], "the sid form, sid first"),
             (f'<a href="{P}?cid=1&sid=%{ord(sid[0]):02X}{sid[1:]}">', [C], "a sid percent-escaped"),
             (f'<a href="{P}?cid={C}&ccId={CC2}">A</a> <a href="{P}?cid={C}&ccId=9200111222333_3">B</a>',
-             [f"{C}|{CC2}", f"{C}|9200111222333_3"], "two career centres of one client")):
+             [f"{C}|{CC2}", f"{C}|9200111222333_3"], "two career centres of one client"),
+            # a sentence's last mark is not part of the address (2026-11-28)
+            (f'<p>Apply at {P}?cid={C}&ccId={CC2}&lang=en_CA.</p>', [f"{C}|{CC2}|en_CA"],
+             "an address that ends a sentence"),
+            (f'<p>(see {P}?cid={C}&ccId={CC2})</p>', [f"{C}|{CC2}"], "an address in brackets"),
+            # another site's address in the query is not this one's
+            (f'<a href="{P}?cid={C}&ccId={CC2}&returnUrl=https://www.acmegov.example/careers">',
+             [f"{C}|{CC2}"], "a return address to their own site")):
         found, _rest = fsb.sightings(markup, here, home)
         if sorted(f["ref"] for f in found if f["type"] == "adp") != sorted(want):
             errors += fail(f"find_site_boards reads {[f['ref'] for f in found]} out of {what} "
@@ -8481,7 +8526,13 @@ def check_an_adp_link_keeps_its_career_centre_and_language() -> int:
              "a sid that decodes to no GUID"),
             (f'<a href="{P}?cid=1&sid={base64.b64encode(C.encode()).decode()}&sid=QUJD">', "two sids"),
             (f'<a href="{P}?cid=2&sid={sid}">', "a sid beside a cid that is not 1"),
-            (f'<a href="{P}?cid=1">', "cid=1 with no sid")):
+            (f'<a href="{P}?cid=1">', "cid=1 with no sid"),
+            # AN ADP ADDRESS CARRIED IN ANOTHER'S QUERY lends it nothing: whose
+            # career centre and language follow it cannot be told (2026-11-28)
+            (f'<a href="{P}?cid={C}&returnUrl={P}?cid=1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e'
+             f'%26ccId=9200999888777_2%26lang=fr_CA">', "an ADP address inside the query"),
+            (f'<a href="{P}?cid={C}&next=https://www.acmegov.example/?lang=fr_CA">',
+             "another address in the query naming a language")):
         found, rest = fsb.sightings(markup, here, home)
         if any(f["type"] == "adp" for f in found) or "adp-other" not in {r["vendor"] for r in rest}:
             errors += fail(f"find_site_boards read {what} as {[f['ref'] for f in found]} "
@@ -8495,10 +8546,23 @@ def check_an_adp_link_keeps_its_career_centre_and_language() -> int:
         errors += fail(f"one career centre linked in two languages read as {[f['ref'] for f in found]}")
     for a, b, same in ((C, f"{C}|{D}", True), (C, f"{C}|{D}|en_CA", True), (f"{C}|{CC2}", f"{C}|{CC2}|fr_CA", True),
                        (f"{C}||en_CA", C, True), (C, f"{C}|{CC2}", False),
-                       (C, "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e", False)):
+                       (C, "1b2c3d4e-5f6a-4b7c-8d9e-0f1a2b3c4d5e", False),
+                       # spaces round a '|': the reader reads one career centre
+                       (C, f"{C} | {D}", True), (f"{C}|{CC2}|en_CA", f" {C}| {CC2} |en_CA", True),
+                       (f"{C} | {CC2}", C, False)):
         if (bp.board_key("adp", a) == bp.board_key("adp", b)) != same:
             errors += fail(f"board_key says adp {a!r} and {b!r} are {'two boards' if same else 'one'}: "
                            f"an ADP board is its career centre, in any language")
+    # AND THE DOOR TAKES AN ADP BOARD ONLY AS THE FINDER WRITES IT (2026-11-28):
+    # '<cid> | <ccId>' read as one career centre and keyed as another walked
+    # past every hold kept by board
+    import wire_found as wf
+    for ref, ok in ((C, True), (f"{C}|{CC2}", True), (f"{C}|{CC2}|en_CA", True), (f"{C}|{D}|fr_CA", True),
+                    (f"{C} | {D}", False), (f"{C}|{D}", False), (C.upper(), False), (f" {C}", False),
+                    (f"{C}| {CC2}", False), (f"{C}|{CC2}|en_US", False), ("acme", False)):
+        if (wf.ref_problem("adp", ref) is None) is not ok:
+            errors += fail(f"wire_found.ref_problem says adp {ref!r} is "
+                           f"{'not ' if ok else ''}a board it may wire: {wf.ref_problem('adp', ref)!r}")
     if bp.ADP_DEFAULT_CC != ats.ADP_CCID:
         errors += fail("board_proposals.ADP_DEFAULT_CC is not ats.ADP_CCID")
     return errors
@@ -8532,13 +8596,33 @@ def check_an_adp_board_is_proven_by_its_own_website_only() -> int:
                 "how": "adp career centre's own branding answer (fixture)"}
 
     ours = {"name": "Acme Gov Systems", "website": "https://www.acmegov.example"}
-    for site in ("https://acmegov.example/", "www.acmegov.example", "http://www.acmegov.example/about",
-                 "//acmegov.example/", "HTTPS://WWW.ACMEGOV.EXAMPLE"):
+    for site in ("https://acmegov.example/", "www.acmegov.example", "http://www.acmegov.example/en-us/",
+                 "//acmegov.example/", "HTTPS://WWW.ACMEGOV.EXAMPLE", "https://acmegov.example/index.html"):
         v = vb.proven(ours, said(site))
         if not v.get("ok") or v.get("name") is not None or v.get("site") != "acmegov.example" \
                 or "2026-11-27" not in v.get("why", "") or '"Acme Gov Systems"' not in v.get("why", ""):
             errors += fail(f"proven() refused an adp board linking {site!r}, the website on file, or "
                            f"passed it without saying the site and the ruling it turned on: {v}")
+    # THE SITE'S OWN NAME NAMES THE RECORD (identity review, 2026-11-28): one
+    # begins the other's strict name, or it is the name's initials; a country's
+    # arm passes on a site naming that country; a bracket that is the name's
+    # own acronym or its own website names no unit; and a website on file that
+    # is only the site in one language or its home page is the site
+    for name, site in (("Rekor Gov Systems", "https://www.rekorgov.example"),
+                       ("Ufa, Inc.", "https://www.ufainc.example"),
+                       ("Task Force Tips", "https://www.tft.example"),
+                       ("Tax Management Associates", "https://www.tma1.example"),
+                       ("Zennor USA", "https://zennorusa.example"),
+                       ("LiveView Technologies (LVT)", "https://www.lvt.example"),
+                       ("ROC (Rank One Computing)", "https://roc.example"),
+                       ("With (bewith.example)", "https://bewith.example"),
+                       ("Acme Gov Systems", "https://www.acmegov.co.uk"),
+                       ("Acme Gov Systems", "https://www.acmegov.example/en-us/"),
+                       ("Acme Gov Systems", "https://acmegov.example/us/")):
+        v = vb.proven({"name": name, "website": site}, said(site))
+        if not v.get("ok"):
+            errors += fail(f"proven() held {name!r} on {site!r}, its own website, which its board "
+                           f"links: {v.get('why')}")
     HELD = [
         ("a board linking another website (a parent's)",
          {"name": "Acme Signal", "website": "https://www.acmesignal.example"},
@@ -8573,6 +8657,36 @@ def check_an_adp_board_is_proven_by_its_own_website_only() -> int:
         ("an address with a person's mailbox in it", ours,
          said("https://acmegov.example" + "@" + "elsewhere.example/"), ()),
         ("no address at all", ours, said(5), ()),
+        # A BRAND OR A PRODUCT ON ITS MAKER'S ROOT SITE gets the maker's board
+        # (identity review, 2026-11-28): the Comtech/Solacom shape without the
+        # brackets - held, the record and the site's name both said
+        ("a brand 'by' its maker, on the maker's site",
+         {"name": "Signal by Parent Group", "website": "https://www.parentgroup.example"},
+         said("https://parentgroup.example/"), ("Signal by Parent Group",)),
+        ("a product on its maker's site", {"name": "Signal Alerts", "website": "https://www.parentgroup.example"},
+         said("https://parentgroup.example/"), ('"Signal Alerts"', "parentgroup")),
+        ("a brand after a dash", {"name": "Parent Group - Signal", "website": "https://www.parentgroup.example"},
+         said("https://parentgroup.example/"), ("Parent Group - Signal",)),
+        ("a brand after a slash", {"name": "Parent Group / Signal", "website": "https://www.parentgroup.example"},
+         said("https://parentgroup.example/"), ("Parent Group / Signal",)),
+        ("a brand in square brackets", {"name": "Parent Group [Signal]", "website": "https://www.parentgroup.example"},
+         said("https://parentgroup.example/"), ("Parent Group [Signal]",)),
+        ("a brand in wide brackets",
+         {"name": "Parent Group（Signal）", "website": "https://www.parentgroup.example"},
+         said("https://parentgroup.example/"), ("Signal",)),
+        ("a country's arm on the group's root site",
+         {"name": "Parent Group USA, Inc.", "website": "https://www.parentgroup.example"},
+         said("https://parentgroup.example/"), ("country", "parentgroup.example")),
+        ("a bracket naming another website",
+         {"name": "Signal (othersite.example)", "website": "https://www.signal.example"},
+         said("https://signal.example/"), ("brackets",)),
+        # A LINK TO A PAGE ON THE SITE is a unit's statement, the page quoted
+        ("a board linking a unit's page on the site on file", ours,
+         said("https://www.acmegov.example/brands/other-unit/"), ("/brands/other-unit/", "a page")),
+        ("a board linking a page with a query", ours,
+         said("https://acmegov.example/?brand=signal"), ("?brand=signal",)),
+        ("a board linking the site's about page", ours, said("http://www.acmegov.example/about"),
+         ("/about",)),
     ]
     for what, company, answer, words in HELD:
         v = vb.proven(company, answer)
@@ -43822,7 +43936,9 @@ def check_an_adp_board_is_wired_on_its_website_by_the_door() -> int:
         # the record's website moves after the plan: check 2 is asked again of
         # the record as it reads now, and the row is left alone
         def moved(by_id, cs):
-            by_id["adp-site-co"]["website"] = "https://www.adpsiteco.test/en"
+            # (a page on the site: the site in one language, /en, is the site
+            # itself since 2026-11-28)
+            by_id["adp-site-co"]["website"] = "https://www.adpsiteco.test/brands/unit/"
         box.by_hand(moved, why="selftest: a person corrected the website")
         code, text, _ = box.look(wl)
         if "would wire 0" not in text or "check 2 does not prove" not in text:
@@ -43874,6 +43990,132 @@ def check_an_adp_board_is_wired_on_its_website_by_the_door() -> int:
             errors += fail(f"wire_found.site_proof({kind!r}, ...) is "
                            f"{wf.site_proof(kind, company, answer, verdict)!r} for {answer} / {verdict}, "
                            f"not {want!r}")
+    return errors
+
+
+def check_the_adp_door_holds_what_the_website_cannot_tell() -> int:
+    """What the website ruling for ADP (2026-11-27) cannot tell is held, and a
+    queued ADP row is taken as its own link names it (blind reviews of the
+    ADP change, 2026-11-28). Driven in the wiring sandbox with the REAL
+    verify_boards.proven:
+
+      - a brand 'by' its maker, or a product, on the maker's root website ->
+        held, the record named; the record on its own site -> wired
+      - a WIRE row whose adp ref is hand-respelled ('<cid> | <ccId>', which
+        the reader reads as the same career centre) -> left alone
+      - one career centre linked in two languages -> held, saying languages,
+        never 'where case matters'
+      - a board queued 2026-11-19 on 'no identity probe written for adp' ->
+        held as his to rule, saying the ruling came after it
+      - the desk accepting a queued row filed without its link's language
+        (Userful's: en_US lists nothing, en_CA lists 2) -> written in the
+        language the address it was found at names
+    """
+    import admin
+    import board_proposals as bp
+    import verify_boards as vb
+    errors = 0
+    co, D = _wb_co, ats.ADP_CCID
+    real = vb.proven
+    refs = {"adp-own-co": "7b8c9d0e-1f2a-4b3c-8d4e-5f6a7b8c9d0e",
+            "signal-by-co": "8c9d0e1f-2a3b-4c4d-9e5f-6a7b8c9d0e1f",
+            "beacon-alerts-co": "9d0e1f2a-3b4c-4d5e-8f6a-7b8c9d0e1f2a",
+            "two-lang-co": "0e1f2a3b-4c5d-4e6f-9a7b-8c9d0e1f2a3b"}
+    sites = {"adp-own-co": _wb_site("adp-own-co"), "signal-by-co": "https://www.parentgroup.test",
+             "beacon-alerts-co": "https://www.beaconmaker.test", "two-lang-co": _wb_site("two-lang-co")}
+    names = {"adp-own-co": "Adp Own Co", "signal-by-co": "Signal by Parent Group",
+             "beacon-alerts-co": "Beacon Alerts", "two-lang-co": "Two Lang Co"}
+    companies = [co(cid, names[cid], website=sites[cid]) for cid in refs]
+    for c in companies:
+        c["ats"] = {"type": "html", "ref": f"{sites[c['id']]}/careers"}
+    BOARDS = {f"adp/{r}": (5, None) for r in refs.values()}
+    BOARDS[f"adp/{refs['two-lang-co']}|{D}|en_CA"] = (2, None)
+    says = {}
+    for cid, r in refs.items():
+        st = {"kind": "adp", "site": sites[cid].replace("www.", "") + "/", "site_stated": True,
+              "names": [], "stated": False,
+              "how": "adp career centre's own branding answer gives a website; ADP states no "
+                     "employer name"}
+        says[f"adp/{r}"] = st
+        says[f"adp/{r}|{D}|en_CA"] = st
+
+    def entry(cid, *spellings):
+        page = f"{sites[cid]}/careers"
+        return _wb_entry(cid, [_wb_cand("adp", s, page) for s in spellings], website=sites[cid],
+                         pages=[{"asked": page, "final": page, "same_site": True, "status": "read",
+                                 "note": ""}])
+
+    results = _wb_results({cid: entry(cid, r) for cid, r in refs.items() if cid != "two-lang-co"}
+                          | {"two-lang-co": entry("two-lang-co", refs["two-lang-co"],
+                                                  f"{refs['two-lang-co']}|{D}|en_CA")})
+    with _WiringBox(companies, BOARDS, says=says, judge=real) as box:
+        code, text, wl, rows = box.plan(results)
+        if code != 0 or rows is None:
+            return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+        act = {cid: (rows.get(cid) or {}).get("action") for cid in refs}
+        if act["adp-own-co"] != "WIRE":
+            errors += fail(f"the adp board linking its record's own website was not wired with the "
+                           f"real proven(): {act} {_wb_words(rows.get('adp-own-co') or {})[:300]!r}")
+        for cid in ("signal-by-co", "beacon-alerts-co"):
+            said = _wb_words(rows.get(cid) or {})
+            if act[cid] != "HOLD" or f'"{names[cid]}"' not in said:
+                errors += fail(f"{names[cid]!r} on its maker's website was planned {act[cid]} on the "
+                               f"maker's board, saying {said[:300]!r}: a brand or a product there is "
+                               f"held, the record named")
+        said = _wb_words(rows.get("two-lang-co") or {})
+        if act["two-lang-co"] != "HOLD" or "in more than one language" not in said \
+                or "where case matters" in said:
+            errors += fail(f"one ADP career centre linked in two languages was planned "
+                           f"{act['two-lang-co']}, saying {said[:400]!r}: held, saying it is two "
+                           f"languages, not a case difference")
+        # a WIRE row hand-respelled is left alone, never wired under the spelling
+        def respell(by_id, doc):
+            by_id["adp-own-co"]["ref"] = f"{refs['adp-own-co']} | {D}"
+        code, text, _ = box.look(box.edited(wl, "worklist-respelled.json", respell))
+        if "would wire 0" not in text:
+            errors += fail(f"a WIRE row whose adp ref was respelled by hand was not left alone: "
+                           f"{text[-400:]}")
+    # A BOARD QUEUED ON 2026-11-19 FOR WANT OF A PROBE is his to rule, and the
+    # hold says what is true now (reader review, 2026-11-28)
+    r = refs["adp-own-co"]
+    queued = [{"id": "adp-own-co", "name": "Adp Own Co", "was": "html", "found": {"type": "adp", "ref": r},
+               "saw": f"https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid={r}",
+               "times": 1, "verified": "5 posting(s) readable", "board_calls_itself": None,
+               "identity": "unknown",
+               "identity_why": "the board states no employer name (no identity probe written for adp), "
+                               "so nothing on it says it is \"Adp Own Co\"", "postings": 5, "titles": [],
+               "filed": {"by": "agent:board-wiring", "on": "2026-11-19", "at": "2026-11-19T14:55:42-05:00",
+                         "read_at": "2026-11-19T14:13:38-05:00", "page": f"{sites['adp-own-co']}/careers"}}]
+    with _WiringBox(companies[:1], {f"adp/{r}": (5, None)}, files={bp.FOUND.name: queued},
+                    says=says, judge=real) as box:
+        code, text, wl, rows = box.plan(_wb_results({"adp-own-co": entry("adp-own-co", r)}))
+        said = _wb_words((rows or {}).get("adp-own-co") or {})
+        if ((rows or {}).get("adp-own-co") or {}).get("action") != "HOLD" \
+                or "filed before his ruling of 2026-11-27" not in said \
+                or "the ruling reaches the row when he rules it" not in said:
+            errors += fail(f"a board queued 2026-11-19 on 'no identity probe written for adp' was "
+                           f"planned {((rows or {}).get('adp-own-co') or {}).get('action')}, saying "
+                           f"{said[:500]!r}: held as his, saying the ruling came after it")
+    # THE DESK ACCEPTS A QUEUED ADP ROW AS ITS OWN LINK NAMES IT
+    U, CC = "1f2a3b4c-5d6e-4f7a-8b8c-9d0e1f2a3b4c", "9200111222333_2"
+    link = ("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html"
+            f"?cid={U}&ccId={CC}&source=CC2&lang=en_CA")
+    for cid, saw, want in (("lang-lost-co", link, f"{U}|{CC}|en_CA"),
+                           ("cut-short-co", link[:link.index("&ccId=") + 12], f"{U}|{CC}"),
+                           ("two-langs-co", f"{link} {link.replace('en_CA', 'fr_CA')}", None)):
+        row = dict(queued[0], id=cid, name=cid, found={"type": "adp", "ref": f"{U}|{CC}"}, saw=saw)
+        with _WiringBox([co(cid, cid)], {f"adp/{U}|{CC}": (0, None), f"adp/{U}|{CC}|en_CA": (2, None)},
+                        files={bp.FOUND.name: [row]}, says=says, judge=real) as box:
+            got = admin.act_board_proposal({"id": cid, "accept": True, "by": "owner", "why": "selftest"})
+            rec = box.record(cid)["ats"]
+            if want is None:
+                if not got.get("error") or "more than one language" not in got["error"] \
+                        or rec.get("type") == "adp":
+                    errors += fail(f"the desk accepted an ADP row whose address names its career "
+                                   f"centre in two languages: {got} {rec}")
+            elif got.get("error") or rec != {"type": "adp", "ref": want}:
+                errors += fail(f"the desk wrote {rec} for a queued ADP row found at {saw[-40:]!r} "
+                               f"({got}): the ref its own link names is {want!r}")
     return errors
 
 
@@ -72936,6 +73178,7 @@ def main() -> int:
     errors += check_an_adp_link_keeps_its_career_centre_and_language()
     errors += check_an_adp_board_is_proven_by_its_own_website_only()
     errors += check_an_adp_board_is_wired_on_its_website_by_the_door()
+    errors += check_the_adp_door_holds_what_the_website_cannot_tell()
     errors += check_a_workable_job_in_two_countries_is_two_postings()
     errors += check_merge_repoints_competitor_edges()
     errors += check_claiming_holds_the_domain_line()

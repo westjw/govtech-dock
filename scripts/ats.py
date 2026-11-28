@@ -2608,6 +2608,40 @@ _ADP_ITEM = re.compile(r"[0-9]{1,24}_[0-9]{1,12}")
 # HR 'Hourly' on 2); any other code is no period, and no pay is published
 _ADP_PERIODS = {"AN": "year", "HR": "hour"}
 _ADP_FIGURE = re.compile(r"[0-9][0-9,]*(?:\.[0-9]+)?")
+# A PLACE ABROAD (reader review, 2026-11-28). ADP writes a place "City,
+# Region, CC", CC an ISO country code ('Calgary, AB, CA' and 'Gatineau, QC,
+# CA', measured 2026-11-27), and the board's place reader (roles.geography,
+# roles.is_us) takes a last two-letter part for a US state: Calgary was
+# California, US, and 'KA, IN' would be Indiana. Such a label is written with
+# its country's name ('Calgary, AB, Canada'), which reads as abroad. Every
+# label ending in US, every two-part label (Zenner's 'Addison, TX') and every
+# code not below is kept exactly as written, so no posting on file moves (its
+# place is half of its id): the table holds each ISO code that is also a US
+# state's, and the countries a US-sold company most often hires in.
+_ADP_ABROAD = {
+    "AL": "Albania", "AR": "Argentina", "AZ": "Azerbaijan", "CA": "Canada", "CO": "Colombia",
+    "DE": "Germany", "GA": "Gabon", "ID": "Indonesia", "IL": "Israel", "IN": "India",
+    "KY": "Cayman Islands", "LA": "Laos", "MA": "Morocco", "MD": "Moldova", "ME": "Montenegro",
+    "MN": "Mongolia", "MO": "Macao", "MS": "Montserrat", "MT": "Malta", "NC": "New Caledonia",
+    "NE": "Niger", "PA": "Panama", "SC": "Seychelles", "SD": "Sudan", "TN": "Tunisia",
+    "VA": "Vatican City",
+    "MX": "Mexico", "GB": "United Kingdom", "IE": "Ireland", "FR": "France", "NL": "Netherlands",
+    "BE": "Belgium", "ES": "Spain", "IT": "Italy", "PT": "Portugal", "CH": "Switzerland",
+    "AT": "Austria", "SE": "Sweden", "NO": "Norway", "DK": "Denmark", "FI": "Finland",
+    "PL": "Poland", "AU": "Australia", "NZ": "New Zealand", "JP": "Japan", "KR": "Korea",
+    "CN": "China", "SG": "Singapore", "PH": "Philippines", "BR": "Brazil", "CL": "Chile",
+    "PE": "Peru", "CR": "Costa Rica", "ZA": "South Africa"}
+_ADP_PLACE = re.compile(r"(.+?),\s*([A-Z0-9]{1,3}),\s*([A-Z]{2})")
+
+
+def _adp_place(s: str) -> str:
+    """An ADP place label as the board reads it: 'City, Region, CC' with a
+    country code in _ADP_ABROAD written with the country's name; anything
+    else exactly as written (see A PLACE ABROAD)."""
+    m = _ADP_PLACE.fullmatch(s)
+    if not m or m.group(3) not in _ADP_ABROAD:
+        return s
+    return f"{m.group(1)}, {m.group(2)}, {_ADP_ABROAD[m.group(3)]}"
 
 
 def adp_ref(ref) -> tuple[str, str, str]:
@@ -2664,8 +2698,15 @@ def _adp_api(url: str) -> dict:
     REQUEST IS ASKED IN PLACE above), or AtsError: anything but a 200 (a
     made-up cid is a 404), a redirect, or an answer that is not a JSON
     object."""
+    hops = []
+
     def stay(u: str):
-        if u != url:
+        # THE FIRST HOP IS THE ADDRESS ASKED AND EVERY LATER ONE IS A REDIRECT,
+        # whatever address it names: one back to the very address asked (a
+        # bounce) was followed, and the address asked eleven times before
+        # 'more than 10 redirects' (reader review, 2026-11-28)
+        hops.append(u)
+        if len(hops) > 1 or u != url:
             raise AtsError(f"{url} leads off to {str(u)[:160]}: ADP's API answers in place, so a "
                            f"redirect is never followed, and it is not read as a board with "
                            f"nothing open")
@@ -2833,7 +2874,7 @@ def adp_rows(reqs: list[dict], cid: str, cc: str, lang: str) -> list[dict]:
         for L in r.get("requisitionLocations") or []:
             s = (((L.get("nameCode") or {}).get("shortName") or "") if isinstance(L, dict) else "").strip()
             if s:
-                locs.append(s.split(" - ", 1)[-1] if " - " in s else s)
+                locs.append(_adp_place(s.split(" - ", 1)[-1] if " - " in s else s))
         out.append({"title": title, "location": ", ".join(dict.fromkeys(locs)),
                     "url": adp_posting_url(cid, cc, lang, r["itemID"]),
                     "posted": _adp_posted(r), "comp": _adp_pay(r)})

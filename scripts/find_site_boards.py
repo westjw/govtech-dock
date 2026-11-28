@@ -553,12 +553,36 @@ def _paylocity(m):
     return (f"{ref}/{tail}" if tail else ref), ident
 
 
-def _adp_query(address: str) -> dict:
+_ADP_NESTED = re.compile(r"\?|://")
+_ADP_OWN_KEYS = re.compile(r"(?:^|[?&])(?:cid|ccid|lang|locale|sid)=", re.I)
+# what ends a sentence an address is written in: no cid, ccId, language or
+# sid ends in one ('... &lang=en_CA.' in prose)
+_ADP_TRAIL = ".,;:!?)]}"
+
+
+def _adp_query(address: str) -> dict | None:
     """{key lowered: [each value]} of an ADP address's query, read as ADP's
     own app reads it: split at '&' and at the first '=', each value
-    percent-decoded and a '+' left a '+' (a base64 sid carries them)."""
-    query = address.split("?", 1)[1] if "?" in address else ""
+    percent-decoded and a '+' left a '+' (a base64 sid carries them) - or
+    None for an address whose query cannot be told from another's.
+
+    ITS OWN QUERY ONLY (reader review, 2026-11-28): an address carried inside
+    the query ('...?cid=C&returnUrl=<ADP address>?cid=C2%26ccId=...%26
+    lang=fr_CA', once soften has undone the %26) lent the first cid the
+    second's career centre and language. The query ends where another
+    address begins (a second '?', or '://'), and where what follows names a
+    cid, a ccId, a language, a locale or a sid of its own, which address
+    they belong to is not known: None, counted as adp-other, never a board
+    read in a career centre or a language its own link did not name. And a
+    sentence's last mark after the address ('...&lang=en_CA.') is not part
+    of its last value."""
+    query = address.rstrip(_ADP_TRAIL).split("?", 1)[1] if "?" in address else ""
     query = query.split("#", 1)[0]
+    nested = _ADP_NESTED.search(query)
+    if nested:
+        if _ADP_OWN_KEYS.search(query[nested.start():]):
+            return None
+        query = query[:nested.start()]
     out: dict = {}
     for part in query.split("&"):
         if part:
@@ -592,6 +616,12 @@ def _adp_board(cid: str, q: dict, api: bool):
         return None
     cc = ccs[0] if ccs else ats.ADP_CCID
     said = [v for v in (q.get("locale", []) if api and q.get("locale") else q.get("lang", [])) if v]
+    # (A LANGUAGE IN ANOTHER SHAPE - 'en_us', 'en-US' - IS HELD, NOT READ AS
+    # en_US: ADP's own app opens a link whose lang is none of its own in the
+    # client's default locale, which only a request states, and en_US in its
+    # place is how Userful's board read as empty - a false zero, published
+    # as nothing open. Held, the address is counted as adp-other; reader
+    # review, 2026-11-28.)
     if len(set(said)) > 1 or any(not ats.ADP_LANG_RX.fullmatch(v) for v in said):
         return None
     lang = said[0] if said else ats.ADP_LANG
@@ -601,7 +631,8 @@ def _adp_board(cid: str, q: dict, api: bool):
 def _adp(m):
     # THE cid IS THE REF, with the career centre and the language the link
     # names after it (_adp_board).
-    return _adp_board(m.group(1).lower(), _adp_query(m.group(0)), "job-requisitions" in m.group(0))
+    q = _adp_query(m.group(0))
+    return _adp_board(m.group(1).lower(), q, "job-requisitions" in m.group(0)) if q is not None else None
 
 
 def _adp_sid(m):
@@ -617,8 +648,8 @@ def _adp_sid(m):
     # that is no cid answers 404 when read, an error, never a board with
     # nothing open.
     q = _adp_query(m.group(0))
-    sids = [v for v in q.get("sid", []) if v]
-    if q.get("cid") != ["1"] or len(set(sids)) != 1:
+    sids = [v for v in q.get("sid", []) if v] if q is not None else []
+    if q is None or q.get("cid") != ["1"] or len(set(sids)) != 1:
         return None
     raw = sids[0]
     try:
