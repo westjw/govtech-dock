@@ -1,27 +1,279 @@
 {
-  "date": "2026-11-27",
-  "previous": "2026-11-26",
+  "date": "2026-11-28",
+  "previous": "2026-11-27",
   "changes": [
     {
-      "company": "Octave",
-      "id": "octave",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://careers.octave.com/"
+      "company": "First Due",
+      "id": "first-due",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (Remote - US Only)"
+    },
+    {
+      "company": "SoundThinking (ShotSpotter)",
+      "id": "soundthinking",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Regional Sales Director - Southeas (Atlanta, GA - Remo)"
+    },
+    {
+      "company": "LiveView Technologies (LVT)",
+      "id": "liveview-technologies",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Principal, Revenue Strategy & Spec only"
+    },
+    {
+      "company": "Quarterhill",
+      "id": "quarterhill",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Conduent",
+      "id": "conduent",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Sales Executive - State & L (Remote US, United )"
+    },
+    {
+      "company": "UKG",
+      "id": "ukg",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "HCM Specialty Sales Executive (Ent (United States)"
+    },
+    {
+      "company": "Deckard Technologies",
+      "id": "deckard-technologies",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Director \u2013 Texas & Colorado (Texas, United Stat)"
+    },
+    {
+      "company": "RollKall",
+      "id": "rollkall",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive"
+    },
+    {
+      "company": "Imagry",
+      "id": "imagry",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "EU Sales Manager only"
+    },
+    {
+      "company": "GET Group North America",
+      "id": "get-group-north-america",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
     },
     {
       "company": "Saltus Technologies",
       "id": "saltus-technologies",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "robots.txt on saltustechnologies.com ans"
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
     },
     {
-      "company": "Myriota",
-      "id": "myriota",
+      "company": "EarthDaily",
+      "id": "earthdaily",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Director, Revenue Operations only"
+    },
+    {
+      "company": "Babel Street",
+      "id": "babel-street",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Commercial Account Executive (United States)"
+    },
+    {
+      "company": "Landis+Gyr",
+      "id": "landis-gyr",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Area Sales Manager (United States (Rem)"
+    },
+    {
+      "company": "JustFOIA",
+      "id": "justfoia",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, Education East"
+    },
+    {
+      "company": "Springbrook Software",
+      "id": "springbrook-software",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Account Executive (American Fork, UT,)"
+    },
+    {
+      "company": "Aristotle International",
+      "id": "aristotle-international",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "GoodVision",
+      "id": "goodvision",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "PURVIS Systems",
+      "id": "purvis-systems",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "SpotHero",
+      "id": "spothero",
       "from": "Yes",
-      "to": "Unknown",
-      "note": "page scan found no listings"
+      "to": "Sales (non-AE)",
+      "note": "Growth Manager II (Account Manager only"
+    },
+    {
+      "company": "UVeye",
+      "id": "uveye",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Customer Success Manager PA/VA/MD only"
+    },
+    {
+      "company": "MSA Safety",
+      "id": "msa-safety",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "FGFD Account Manager (Beijing, China; Ti)"
+    },
+    {
+      "company": "Nearmap",
+      "id": "nearmap",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Strategic Account Executive, Roof  (Lehi, UT)"
+    },
+    {
+      "company": "Vaisala",
+      "id": "vaisala",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Business Development Manager, Data (Boston, US)"
+    },
+    {
+      "company": "Clearfield",
+      "id": "clearfield",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Vitruvi Software",
+      "id": "vitruvi-software",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Account Executive"
+    },
+    {
+      "company": "Ellucian",
+      "id": "ellucian",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive II, Mid-Atlantic (Pennsylvania, Unit)"
+    },
+    {
+      "company": "Allocore",
+      "id": "allocore",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "OverDrive",
+      "id": "overdrive",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Manager (Garfield Heights, )"
+    },
+    {
+      "company": "Docusign Inc.",
+      "id": "docusign-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, Commercial (Fut (Sao Paulo, Brazil)"
+    },
+    {
+      "company": "Kahoot!",
+      "id": "kahoot",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (UK) (Copenhagen)"
+    },
+    {
+      "company": "Pantheon",
+      "id": "pantheon",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Account Executive (United States (Rem)"
+    },
+    {
+      "company": "Precisely",
+      "id": "precisely",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (United States)"
+    },
+    {
+      "company": "SysAid",
+      "id": "sysaid",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Business Development Representativ only"
+    },
+    {
+      "company": "Agate Software",
+      "id": "agate-software",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive \u2013 Public Sector  (Okemos, MI)"
+    },
+    {
+      "company": "Green River",
+      "id": "green-river",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "4M Analytics",
+      "id": "4m-analytics",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Customer Success Manager, Public S only"
+    },
+    {
+      "company": "Boomi",
+      "id": "boomi",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive Commercial Franc (Spain)"
+    },
+    {
+      "company": "Checkr",
+      "id": "checkr",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Commercial Account Executive (Denver, Colorado, )"
     }
   ]
 }

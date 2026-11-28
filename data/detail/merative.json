@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-27",
+   "headline": "Merge partners with CathVision to expand cardiology imaging solutions into electrophysiology with ECGenius",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.merative.com/newsroom/merge-partners-cathvision-cardiology-ecgenius"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.merative.com/newsroom/truven-launches-marketscan-snapshot-an-ai-powered-tool-to-evaluate-fit-for-purpose-real-world-data-in-minutes"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "AI-powered MarketScan Snapshot speeds real-world data feasibility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.merative.com/blog/ai-powered-marketscan-snapshot-speeds-real-world-data-feasibility"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-27",
+   "headline": "GPS and Time Stamped Photos for Solar Installers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/gps-and-time-stamped-photos-for-solar-installers"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
@@ -17,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/whats-the-best-ai-enabled-remote-video-inspection-for-roofers"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-27",
+   "headline": "Why Remote Video Inspection Is Important for HVAC Companies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/why-remote-video-inspection-is-important-for-hvac-companies"
   },
   {
    "date": "2026-11-24",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/blitzzcam-crm-integration-for-job-photos-a-setup-guide-for-contractors"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Cut Truck Rolls for Property Damage Surveys and Triage Repairs Before Sending a Surveyor",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/cut-truck-rolls-for-property-damage-surveys-and-triage-repairs-before-sending-a-surveyor"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Inspection reports that keep working offline",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/inspection-reports-offline-mode"
   }
  ]
 }

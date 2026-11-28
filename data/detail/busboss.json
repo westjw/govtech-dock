@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-27",
+   "headline": "Best School Routing Software for IT-Heavy Districts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-school-routing-software-for-it-heavy-districts"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-dispatch-software-for-special-ed-routes"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Understanding School Bus Dispatch Data Bottlenecks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/understanding-school-bus-dispatch-data-bottlenecks"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "From Ports to Bus Corridors: Catching Vehicle Movement Problems Before They\u2019re Built",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transoftsolutions.com/civil-and-transportation/resources/blog/from-ports-to-bus-corridors-catching-vehicle-movement-problems-before-theyre-built/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "now available",
    "url": "https://www.transoftsolutions.com/fr-ca/news/guidesign-2026-is-now-available/"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "GuideSIGN 2026 is now available",
-   "kind": "product",
-   "kind_rule": "now available",
-   "url": "https://www.transoftsolutions.com/pt-br/news/guidesign-2026-is-now-available/"
   }
  ],
  "profile": {
