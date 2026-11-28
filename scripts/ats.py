@@ -418,9 +418,12 @@ HTTP_CACHE = pathlib.Path(__file__).resolve().parent.parent / "data" / "http_cac
 # are, and www.jobscore.com, which serves the same feed as its self link.
 # So is ClearCompany's career-site API (fetch_clearcompany): an e-mail-to-apply
 # posting's applyLink there is an e-mail address, often a person's, and the
-# same host serves each posting's hiring team, names and photos.
+# same host serves each posting's hiring team, names and photos. So is ADP
+# Workforce Now's host (fetch_adp, verify_boards._adp): its career centre's
+# content-links answer carries the employer's welcome text, and one measured
+# on 2026-11-27 put an HR mailbox in it; its JSON sends no ETag today.
 NEVER_CACHED = frozenset({"hirebridge.com", "app.jobvite.com", "jobscore.com",
-                          "careers-api.clearcompany.com"})
+                          "careers-api.clearcompany.com", "workforcenow.adp.com"})
 
 
 def never_cached(url: str) -> bool:
@@ -2534,37 +2537,359 @@ def fetch_html(url: str) -> list[dict]:
 # The API is public and answers JSON, verified 2026-09-02 against Zenner USA
 # (11 requisitions) with a cid read off the company's own careers page.
 #
-# ref is the portal's `cid` - a UUID - optionally followed by "|<ccId>". Most
-# portals answer on the default ccId; the few that need another carry it.
 # Nothing here guesses a cid: it comes from a link the company published.
+#
+# MEASURED AGAIN 2026-11-27 (Hidden Level, Comtech, 120Water, Userful, a
+# made-up cid), and the reader rebuilt on it:
+#
+# THE LIST IS PAGED, 20 A PAGE, BY $skip. One request without $skip answers
+# rows 1-20 and nothing more: Hidden Level states meta.totalNumber 34 and the
+# board showed 20, Comtech 49. $top above 20 is ignored (50 and 100 both gave
+# 19 or 20 rows). The window is [$skip, $skip+19], counted from 1, so $skip=0
+# gives rows 1-19 and $skip=20 rows 20-39 - and the page asked WITHOUT $skip is
+# rows 1-20, whose last row $skip=20 asks again. So $skip is sent on EVERY
+# request, 0, 20, 40, ..., with $top=20 (what ADP's own app sends), rows are
+# kept once each by itemID (Comtech lists two "Senior Network Engineer" under
+# two ids), and the walk stops when the rows number meta.totalNumber. A walk
+# that ends short of it, an answer with no totalNumber that lists rows, a count
+# that moves between two pages, more rows than the count: each raises. A
+# partial board is never published as whole (adp_requisitions).
+#
+# THE REF IS cid[|ccId[|lang]] - the career centre and its language, as the
+# company's own link names them. Two silent losses made the language and the
+# career centre part of the ref: Userful's board answered totalNumber 0 in
+# en_US (the old reader's fixed language) and 2 postings in en_CA, the
+# language its own link names - a false zero, byte for byte an empty board's
+# answer; and 120Water's cid lists 6 postings under the ccId its link names
+# and 3 under the default, the missing three including "Strategic Account
+# Executive - State Government". A REF ON FILE BEFORE 2026-11-27 READS AS IT
+# DID: "cid" is the default career centre (ADP_CCID) in en_US, "cid|ccId"
+# that career centre in en_US; the third part, a language in ADP's own ll_CC
+# form ("en_CA"), is written only where it is not en_US, and then the ccId is
+# written in full before it, the default included ("cid|19000101_000001|
+# en_CA"; an empty middle part reads as the default). A ccId or a language
+# in any other shape raises: the default is never put in place of one the
+# link named (adp_ref). The finder writes refs the same way (adp_canonical).
+#
+# A ROW. The title (trimmed: titles come with trailing spaces); the place,
+# from each requisitionLocations[].nameCode.shortName with any "<site> - "
+# label in front of it dropped, as the reader always made it - a row's id is
+# its url and its place (build_board.posting_id), so both are made exactly
+# as before and every posting on file keeps its url, its first-seen day and
+# its opening id; the url, recruitment.html?cid=&ccId=&jobId=<itemID>&lang=,
+# in the board's own language (en_US for every board on file); the day
+# posted, from customFieldGroup's PostingDate - never postDate (_adp_posted);
+# and pay, from the row's own pay fields where the list carries them
+# (_adp_pay). NEVER READ: ApplicantCount (customFieldGroup.numberFields; 0.0 on
+# every list row, 73 in a posting's detail answer), a count of the people who
+# applied - the employer's internal data - and InternalPostingFlag; no row
+# carries anything but the five fields named here. The detail answer (one
+# request a posting) is not asked.
+#
+# EVERY REQUEST IS ASKED IN PLACE (_adp_api): robots.txt asked at the hop
+# (_page; the host's robots.txt is an HTML sign-in page with no rule in it,
+# measured), the crawler's own name and the host gate, and any redirect
+# refused before it is asked. A made-up cid answers HTTP 404 (measured): an
+# error, gone, never a board with nothing open. The host is in NEVER_CACHED.
+ADP_HOST = "workforcenow.adp.com"
 ADP_CCID = "19000101_000001"
+ADP_LANG = "en_US"
+ADP_PAGE = 20                # the most the list answers at once ($top above it is ignored)
+ADP_MAX_PAGES = 50           # 1,000 postings, twice the owner's giants: a ceiling, never a cut
+_ADP_API = f"https://{ADP_HOST}/mascsr/default/careercenter/public/events/staffing/v1/"
+ADP_LIST = _ADP_API + "job-requisitions"
+ADP_CONTENT = _ADP_API + "content-links/career-center"
+ADP_POSTING = f"https://{ADP_HOST}/mascsr/default/mdf/recruitment/recruitment.html"
+ADP_CID_RX = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
+ADP_CC_RX = re.compile(r"[0-9]{1,20}_[0-9]{1,20}")
+ADP_LANG_RX = re.compile(r"[a-z]{2}_[A-Z]{2}")
+_ADP_ITEM = re.compile(r"[0-9]{1,24}_[0-9]{1,12}")
+# SalaryType's code, as the list states it (measured: AN 'Annually' on 7 rows,
+# HR 'Hourly' on 2); any other code is no period, and no pay is published
+_ADP_PERIODS = {"AN": "year", "HR": "hour"}
+_ADP_FIGURE = re.compile(r"[0-9][0-9,]*(?:\.[0-9]+)?")
 
 
-def fetch_adp(ref: str) -> list[dict]:
-    cid, _, cc = str(ref).partition("|")
-    cc = cc or ADP_CCID
-    api = ("https://workforcenow.adp.com/mascsr/default/careercenter/public/events/"
-           f"staffing/v1/job-requisitions?cid={cid}&ccId={cc}&lang=en_US&locale=en_US")
-    data = _json(_get(api))
+def adp_ref(ref) -> tuple[str, str, str]:
+    """(cid, ccId, language) the ref names, or AtsError. See THE REF above:
+    "cid" and "cid|ccId" read as they always did (the default career centre,
+    en_US), "cid|ccId|ll_CC" names the language too. The cid is a GUID
+    (lowered); a ccId or a language in another shape raises, never the
+    default in its place."""
+    parts = [p.strip() for p in ref.split("|")] if isinstance(ref, str) else []
+    cid = parts[0].lower() if parts else ""
+    cc = (parts[1] if len(parts) > 1 else "") or ADP_CCID
+    lang = (parts[2] if len(parts) > 2 else "") or ADP_LANG
+    if not (1 <= len(parts) <= 3 and ADP_CID_RX.fullmatch(cid) and ADP_CC_RX.fullmatch(cc)
+            and ADP_LANG_RX.fullmatch(lang)):
+        raise AtsError(f"not an adp board: {str(ref)[:120]!r} (an ADP board is its career centre's "
+                       f"cid, a GUID, then '|<ccId>' and '|<language>' where the company's own link "
+                       f"names them: 'cid|9200123456789_2|en_CA')")
+    return cid, cc, lang
+
+
+def adp_canonical(cid: str, cc: str = ADP_CCID, lang: str = ADP_LANG) -> str:
+    """The ref as it is written: "cid" for the default career centre in
+    en_US, "cid|ccId" for another career centre in en_US, and
+    "cid|ccId|lang" for any other language, the ccId in full. Every ref on
+    file before 2026-11-27 is spelt this way already."""
+    cc, lang = cc or ADP_CCID, lang or ADP_LANG
+    if lang != ADP_LANG:
+        return f"{cid}|{cc}|{lang}"
+    return f"{cid}|{cc}" if cc != ADP_CCID else cid
+
+
+def adp_list_url(cid: str, cc: str, lang: str, skip: int) -> str:
+    """One page of the list. $skip is ALWAYS sent (see THE LIST IS PAGED);
+    lang and locale both carry the board's language, as ADP's app sends
+    them."""
+    return (f"{ADP_LIST}?cid={cid}&ccId={cc}&lang={lang}&locale={lang}"
+            f"&$skip={skip}&$top={ADP_PAGE}")
+
+
+def adp_posting_url(cid: str, cc: str, lang: str, item: str) -> str:
+    """A posting as the career centre opens it - the form every ADP posting
+    on file was written in, in the board's own language."""
+    return f"{ADP_POSTING}?cid={cid}&ccId={cc}&jobId={item}&lang={lang}"
+
+
+def adp_content_url(cid: str, cc: str, lang: str) -> str:
+    """The career centre's branding - its logo's link and its settings - which
+    the identity probe reads for the employer's website (verify_boards._adp)."""
+    return f"{ADP_CONTENT}?cid={cid}&ccId={cc}&locale={lang}&lang={lang}"
+
+
+def _adp_api(url: str) -> dict:
+    """One answer of the career centre's public API, read in place (see EVERY
+    REQUEST IS ASKED IN PLACE above), or AtsError: anything but a 200 (a
+    made-up cid is a 404), a redirect, or an answer that is not a JSON
+    object."""
+    def stay(u: str):
+        if u != url:
+            raise AtsError(f"{url} leads off to {str(u)[:160]}: ADP's API answers in place, so a "
+                           f"redirect is never followed, and it is not read as a board with "
+                           f"nothing open")
+    d = _json(_page(url, same_host=True, may=stay))
+    if not isinstance(d, dict):
+        raise AtsError(f"{url} answered something other than an ADP answer (a JSON object)")
+    return d
+
+
+def adp_requisitions(cid: str, cc: str, lang: str) -> list[dict]:
+    """Every requisition of one career centre, once each, in the list's own
+    order - or AtsError. Pages of ADP_PAGE at $skip 0, 20, 40, ...; a row
+    is known by its itemID; the walk stops when the rows number the list's
+    own meta.totalNumber and raises when it cannot get there (see THE LIST IS
+    PAGED). An answer listing nothing whose count is 0 is the board's own
+    word that nothing is open (measured: a live empty career centre, and a
+    language its link does not name - which is why the language is in the
+    ref)."""
+    by_id: dict = {}
+    total = None
+    for page in range(ADP_MAX_PAGES):
+        url = adp_list_url(cid, cc, lang, page * ADP_PAGE)
+        d = _adp_api(url)
+        rows = d.get("jobRequisitions")
+        meta = d.get("meta")
+        count = meta.get("totalNumber") if isinstance(meta, dict) else None
+        if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+            raise AtsError(f"{url} is not an ADP job list (jobRequisitions), so it is not read")
+        if not isinstance(count, int) or isinstance(count, bool) or count < 0:
+            raise AtsError(f"{url} states no meta.totalNumber, so whether its "
+                           f"{len(rows)} row(s) are the whole board is not known: a partial board "
+                           f"is never published as whole, and an empty list without a count is "
+                           f"never read as nothing open")
+        if total is None:
+            total = count
+        elif count != total:
+            raise AtsError(f"ADP career centre {cid}|{cc} counted {total} postings and then {count} "
+                           f"between two pages, so it is not read in part")
+        fresh = 0
+        for r in rows:
+            item = r.get("itemID")
+            if not isinstance(item, str) or not _ADP_ITEM.fullmatch(item):
+                raise AtsError(f"{url}: a row does not read as a requisition (its itemID), so the "
+                               f"board is not read in part")
+            if item not in by_id:
+                by_id[item] = r
+                fresh += 1
+        if len(by_id) >= total or not rows or not fresh:
+            break
+    n, asked = len(by_id), page + 1
+    if n > total:
+        raise AtsError(f"ADP career centre {cid}|{cc} counts {total} postings and its {asked} "
+                       f"page(s) listed {n} distinct ones, more than its own count, so what it "
+                       f"lists is not the board it counts")
+    if n < total:
+        raise AtsError(f"ADP career centre {cid}|{cc} counts {total} postings and its {asked} "
+                       f"page(s) of {ADP_PAGE} listed {n} distinct ones: a partial board is never "
+                       f"published as whole")
+    return list(by_id.values())
+
+
+def _adp_fields(r: dict, group: str) -> list[dict]:
+    """customFieldGroup[group] of a row: the dicts in it, or none."""
+    cfg = r.get("customFieldGroup")
+    got = cfg.get(group) if isinstance(cfg, dict) else None
+    return [f for f in got if isinstance(f, dict)] if isinstance(got, list) else []
+
+
+def _adp_code(f: dict) -> str:
+    """The name a custom field goes by (nameCode.codeValue)."""
+    name = f.get("nameCode")
+    return _text(name.get("codeValue")) if isinstance(name, dict) else ""
+
+
+def _adp_posted(r: dict) -> str | None:
+    """The day the career centre shows a candidate for this posting: the date
+    part of customFieldGroup.dateFields' PostingDate, as written
+    ('2026-11-12T10:34Z' is 2026-11-12) - the field ADP's own app reads for
+    the day it prints. NEVER postDate: it is the same moment 9h30 or 10h30
+    later (the step follows US daylight saving), and on 21 of Hidden Level's
+    34 rows a day later (measured 2026-11-27). A row with no PostingDate, or
+    with two that name different days, states none: None, never postDate."""
+    days = set()
+    for f in _adp_fields(r, "dateFields"):
+        if _adp_code(f) == "PostingDate":
+            m = re.match(r"([0-9]{4}-[0-9]{2}-[0-9]{2})(?:T|$)", _text(f.get("dateValue")))
+            days.add(posted_date(m.group(1)) if m else None)
+    return days.pop() if len(days) == 1 else None
+
+
+def _adp_figure(v) -> int | float | None:
+    """A rate as the list stated it - a JSON number above zero, whole units
+    kept whole and a cents figure kept (27.74 stays 27.74: _money rounds) -
+    or None."""
+    if isinstance(v, bool) or not isinstance(v, (int, float)) or not v > 0 or v != v:
+        return None
+    return int(v) if float(v).is_integer() else round(float(v), 2)
+
+
+def _adp_pay(r: dict) -> dict | None:
+    """The contract's comp block from the row's own pay fields, source "ats",
+    or None. Measured 2026-11-27 on 9 of 61 rows (Hidden Level 2, Comtech 7),
+    every one in this shape: payGradeRange {minimumRate, maximumRate}, each
+    {amountValue, currencyCode}; customFieldGroup.codeFields SalaryType (AN
+    'Annually' or HR 'Hourly') and SalaryRangeType RANGE; and stringFields
+    SalaryRange, '70000.00 to 85000.00 (USD) Annually', kept as raw.
+
+    PUBLISHED ONLY WHERE THE FIELDS AGREE, as JobScore's pay is: both rates
+    (half a range is no floor and no ceiling the row stated), one currency
+    code on both, a SalaryType this reader knows (_ADP_PERIODS) whose
+    shortName, where given, says the same period, a SalaryRangeType of
+    RANGE, and a SalaryRange line that prints exactly those two figures,
+    names that code and no other, and names no other period. A row with none
+    of these fields states no pay, and none is made up for it."""
+    pg = r.get("payGradeRange")
+    if not isinstance(pg, dict):
+        return None
+    lo_rate, hi_rate = pg.get("minimumRate"), pg.get("maximumRate")
+    if not isinstance(lo_rate, dict) or not isinstance(hi_rate, dict):
+        return None
+    lo, hi = _adp_figure(lo_rate.get("amountValue")), _adp_figure(hi_rate.get("amountValue"))
+    codes = {_text(lo_rate.get("currencyCode")).upper(), _text(hi_rate.get("currencyCode")).upper()}
+    if lo is None or hi is None or len(codes) != 1 or not re.fullmatch(r"[A-Z]{3}", next(iter(codes))):
+        return None
+    currency = codes.pop()
+    if lo > hi:
+        lo, hi = hi, lo
+    said = {}
+    for f in _adp_fields(r, "codeFields"):
+        said.setdefault(_adp_code(f), []).append(f)
+    kinds, ranges = said.get("SalaryType") or [], said.get("SalaryRangeType") or []
+    if len(kinds) != 1 or len(ranges) != 1 or _text(ranges[0].get("codeValue")) != "RANGE":
+        return None
+    period = _ADP_PERIODS.get(_text(kinds[0].get("codeValue")))
+    shown = _text(kinds[0].get("shortName"))
+    if period is None or (shown and _period(shown) != period):
+        return None
+    lines = [_text(f.get("stringValue")) for f in _adp_fields(r, "stringFields")
+             if _adp_code(f) == "SalaryRange"]
+    raw = lines[0] if len(lines) == 1 else ""
+    printed = {round(float(x.replace(",", "")), 2) for x in _ADP_FIGURE.findall(raw)}
+    named = set(re.findall(r"(?<![A-Za-z])[A-Z]{3}(?![A-Za-z])", raw))
+    if not raw or printed != {round(float(lo), 2), round(float(hi), 2)} or named != {currency} \
+            or _period(raw) != period:
+        return None
+    return {"min": lo, "max": hi, "currency": currency, "period": period,
+            "source": "ats", "raw": raw}
+
+
+def adp_rows(reqs: list[dict], cid: str, cc: str, lang: str) -> list[dict]:
+    """One row a requisition (see A ROW above). A requisition with no title
+    is no posting, and is left out, as it always was."""
     out = []
-    for r in data.get("jobRequisitions") or []:
+    for r in reqs:
         title = plain(r.get("requisitionTitle") or "")
         if not title:
             continue
         # requisitionLocations[].nameCode.shortName reads "Minol - Addison, TX"
-        # - an ADP location label, a site name then a place. The address block
-        # beside it was empty on every row seen, so the label is what there is.
+        # - an ADP location label, a site name then a place - and the place is
+        # kept, exactly as the reader has made it since 2026-09-02: the place
+        # is half of a posting's id. (The address block beside it was empty on
+        # Zenner's rows; on the four boards read 2026-11-27 it was filled on
+        # 63 of 70 places, and is not read, so no id moves.)
         locs = []
         for L in r.get("requisitionLocations") or []:
-            s = ((L.get("nameCode") or {}).get("shortName") or "").strip()
+            s = (((L.get("nameCode") or {}).get("shortName") or "") if isinstance(L, dict) else "").strip()
             if s:
                 locs.append(s.split(" - ", 1)[-1] if " - " in s else s)
-        item = r.get("itemID") or ""
-        url = ("https://workforcenow.adp.com/mascsr/default/mdf/recruitment/"
-               f"recruitment.html?cid={cid}&ccId={cc}&jobId={item}&lang=en_US")
         out.append({"title": title, "location": ", ".join(dict.fromkeys(locs)),
-                    "url": url, "posted": posted_date(r.get("postDate"))})
+                    "url": adp_posting_url(cid, cc, lang, r["itemID"]),
+                    "posted": _adp_posted(r), "comp": _adp_pay(r)})
     return out
+
+
+def fetch_adp(ref) -> list[dict]:
+    cid, cc, lang = adp_ref(ref)
+    return adp_rows(adp_requisitions(cid, cc, lang), cid, cc, lang)
+
+
+def adp_links(ref) -> tuple[str, list[tuple[str, str]]]:
+    """(the address asked, [(where it was read, the link as written), ...]):
+    the employer's own website as its career centre's branding answer
+    (content-links/career-center, one request, _adp_api) links it, for the
+    identity probe (verify_boards._adp) to weigh. ADP states no employer
+    name to a public caller - client-features' CLIENT_NAME and CLIENT_ID come
+    back "", organizationalUnits is [] on every row, recruitment.html is one
+    static shell titled 'Recruitment' for every cid (measured 2026-11-27) -
+    and what the career centre does state is the website, in two settings
+    each client types for itself:
+
+      the logo's link   contentLinks[] IMG_LOGO, contentBody.links[].href
+                        (Hidden Level 'https://hiddenlevel.com/', Rekor
+                        'www.rekor.ai', Comtech 'http://www.comtech.com')
+      AdditionalContentPageURL
+                        meta.customFieldGroup.stringFields (Baron Weather,
+                        whose career centre has no content links at all)
+
+    NOTHING ELSE IS READ: not the welcome text (the employer's prose, an HR
+    mailbox in one), the social links, the brand links, the pictures' links,
+    a document's path, the account code beside the logo, or the list of
+    languages every career centre answers with; and never the static page,
+    which is every tenant's."""
+    cid, cc, lang = adp_ref(ref)
+    url = adp_content_url(cid, cc, lang)
+    d = _adp_api(url)
+    out = []
+    items = d.get("contentLinks")
+    for item in items if isinstance(items, list) else ():
+        kind = item.get("linkTypeCode") if isinstance(item, dict) else None
+        if not isinstance(kind, dict) or _text(kind.get("codeValue")) != "IMG_LOGO":
+            continue
+        body = item.get("contentBody")
+        links = body.get("links") if isinstance(body, dict) else None
+        for link in links if isinstance(links, list) else ():
+            href = link.get("href") if isinstance(link, dict) else None
+            if isinstance(href, str) and _text(href):
+                out.append(("the logo's link", _text(href)))
+    meta = d.get("meta")
+    cfg = meta.get("customFieldGroup") if isinstance(meta, dict) else None
+    for f in (cfg.get("stringFields") if isinstance(cfg, dict) else None) or ():
+        if isinstance(f, dict) and _adp_code(f) == "AdditionalContentPageURL" \
+                and isinstance(f.get("stringValue"), str) and _text(f["stringValue"]):
+            out.append(("AdditionalContentPageURL", _text(f["stringValue"])))
+    return url, out
 
 # ------------------------------------------------------------------ Gusto
 #

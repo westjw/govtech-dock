@@ -25,7 +25,7 @@ measured_on lists the days the code or the research records a live measurement; 
 | Platform | Id | Status | Reader (`ats.py`) | Identity probe (`verify_boards.py`) | Measured |
 |---|---|---|---|---|---|
 | [A careers page (html)](#a-careers-page-html) | `html` | read | `fetch_html` | - | 2026-08-23, 2026-11-18 |
-| [ADP Workforce Now](#adp-workforce-now) | `adp` | read | `fetch_adp` | - | 2026-09-02 |
+| [ADP Workforce Now](#adp-workforce-now) | `adp` | read | `fetch_adp` | `_adp` | 2026-09-02, 2026-11-27 |
 | [ApplicantPro (isolved)](#applicantpro-isolved) | `applicantpro` | read | `fetch_applicantpro` | `_applicantpro` | 2026-11-19, 2026-11-21 |
 | [Ashby](#ashby) | `ashby` | read | `fetch_ashby` | `board_says` | 2026-08-23 |
 | [BambooHR](#bamboohr) | `bamboohr` | read | `fetch_bamboohr` | `_bamboohr` | 2026-08-23 |
@@ -79,21 +79,21 @@ measured_on lists the days the code or the research records a live measurement; 
 
 <!-- live -->
 
-From data/companies.json as last refreshed 2026-11-24. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
+From data/companies.json as last refreshed 2026-11-27. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
 
 | Type | On file | With roles |
 |---|---:|---:|
-| [`html`](#a-careers-page-html) | 955 | 128 |
+| [`html`](#a-careers-page-html) | 952 | 128 |
 | `unknown` (no board on file) | 932 | 0 |
 | [`greenhouse`](#greenhouse) | 116 | 65 |
-| [`ashby`](#ashby) | 91 | 50 |
+| [`ashby`](#ashby) | 91 | 49 |
 | [`bamboohr`](#bamboohr) | 53 | 19 |
 | [`paylocity`](#paylocity) | 45 | 11 |
-| [`lever`](#lever) | 42 | 21 |
+| [`lever`](#lever) | 42 | 22 |
 | [`workday`](#workday) | 42 | 32 |
 | [`rippling`](#rippling) | 38 | 17 |
 | [`workable`](#workable) | 31 | 13 |
-| [`jazzhr`](#jazzhr) | 21 | 4 |
+| [`jazzhr`](#jazzhr) | 21 | 3 |
 | [`breezy`](#breezy-hr) | 13 | 2 |
 | [`icims`](#icims) | 12 | 5 |
 | [`adp`](#adp-workforce-now) | 7 | 0 |
@@ -101,14 +101,16 @@ From data/companies.json as last refreshed 2026-11-24. **On file** is how many c
 | [`teamtailor`](#teamtailor) | 6 | 5 |
 | [`comeet`](#comeet-spark-hire-recruit) | 5 | 3 |
 | [`recruitee`](#recruitee) | 5 | 4 |
-| [`pinpoint`](#pinpoint) | 4 | 2 |
+| [`pinpoint`](#pinpoint) | 4 | 3 |
 | [`smartrecruiters`](#smartrecruiters) | 4 | 1 |
-| [`successfactors`](#sap-successfactors-career-site-builder) | 4 | 4 |
+| [`successfactors`](#sap-successfactors-career-site-builder) | 4 | 3 |
 | [`gem`](#gem) | 3 | 1 |
 | [`hirebridge`](#hirebridge) | 3 | 3 |
 | [`jobvite`](#jobvite) | 3 | 2 |
 | [`zohorecruit`](#zoho-recruit) | 3 | 0 |
 | [`applicantpro`](#applicantpro-isolved) | 2 | 2 |
+| [`jobscore`](#jobscore) | 2 | 1 |
+| [`clearcompany`](#clearcompany) | 1 | 1 |
 | [`jobvitefeed`](#jobvite-an-accounts-xml-feed) | 1 | 1 |
 | [`trinethire`](#trinet-hire) | 1 | 0 |
 
@@ -147,33 +149,36 @@ From data/companies.json as last refreshed 2026-11-24. **On file** is how many c
 
 <!-- live -->
 
-On file today: 955 companies, 128 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 952 companies, 128 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
 ### ADP Workforce Now
 
-`adp` · **read** · reader `ats.fetch_adp` · no identity probe · measured 2026-09-02
+`adp` · **read** · reader `ats.fetch_adp` · identity probe `verify_boards._adp` · measured 2026-09-02, 2026-11-27
 
-**How to spot it.** The careers page a person opens, workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=\<uuid>[&ccId=\<n>\_\<n>], or the API address that page calls (find_site_boards' own patterns). The cid is the ref, followed by '|\<ccId>' only when the link names a career centre other than ADP's default. Hint: workforcenow.adp.com. Nothing guesses a cid: it comes from a link the company published.
+**How to spot it.** The careers page a person opens, workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=\<uuid>[&ccId=\<n>\_\<n>][&lang=\<ll_CC>], the same page linked as ?cid=1&sid=\<base64 of the cid> (the sid decoded; only a GUID is a board), or the API address that page calls (find_site_boards' own patterns). The ref is the cid, then '|\<ccId>' when the link names a career centre other than ADP's default, then '|\<language>' when the link names one other than en_US (a page link's lang; on an API address its locale, which decides the list): 'cid', 'cid|\<ccId>', 'cid|\<ccId>|en_CA'. A ccId or a language in another shape is no board, never the default in its place. Hint: workforcenow.adp.com. Nothing guesses a cid: it comes from a link the company published.
 
 **Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
 
-- `adp-other`: An address on workforcenow, myjobs or recruiting.adp.com that names no cid.
+- `adp-other`: An address on workforcenow, myjobs or recruiting.adp.com that names no cid it can read: none, a sid that does not decode to a GUID, or a ccId or language in another shape.
 
-**How it publishes.** A public JSON API, one GET: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=\<cid>&ccId=\<ccId>&lang=en_US&locale=en_US -> jobRequisitions[] with requisitionTitle, requisitionLocations[].nameCode.shortName, itemID and postDate. The careers page itself is a \~5 KB shell that draws nothing until its script asks that API. The reader makes one request and does not page.
+**How it publishes.** A public JSON API, paged: https://workforcenow.adp.com/mascsr/default/careercenter/public/events/staffing/v1/job-requisitions?cid=\<cid>&ccId=\<ccId>&lang=\<ll_CC>&locale=\<ll_CC>&$skip=\<0, 20, 40, ...>&$top=20 -> {jobRequisitions[], meta: {startSequence, totalNumber}}. 20 rows a page at most ($top above 20 is ignored); the window is [$skip, $skip+19] counted from 1, so $skip is sent on every request (a page asked without it is rows 1-20, whose last row $skip=20 asks again); rows are kept once each by itemID, and a walk that ends short of totalNumber, or a non-empty answer with no count, raises. A row: requisitionTitle, requisitionLocations[].nameCode.shortName, itemID, customFieldGroup PostingDate (the day the career centre shows; postDate is the same moment 9h30 or 10h30 later, a day late on 21 of 34 rows measured) and, on some rows, pay: payGradeRange with SalaryType (AN, HR) and SalaryRange. The careers page itself is a static shell that draws nothing until its script asks the API.
 
 **Public link** (`build_board.board_url`). None of its own: board_url links the company's website.
 
-**robots.txt.** Not asked by the reader: it reads ADP's JSON API through ats.\_get, which the owner's ruling of 2026-10-09 exempts as an interface published for programs. Not measured.
+**robots.txt.** Asked at every hop (ats.\_page), every request held to the very address asked, with no redirect followed. Measured 2026-11-27: workforcenow.adp.com/robots.txt answers 200 with an HTML sign-in page ('Federation Redirector') and no rule in it, so every path reads as allowed; re-check if ADP ever serves a real file. The host is in ats.NEVER_CACHED: the career centre's branding answer carries the employer's welcome text.
 
-**Where it names its employer.** No identity probe: verify_boards.board_says answers 'no identity probe written for adp', so no ADP board can pass proven().
+**Where it names its employer.** No name: client-features' CLIENT_NAME and CLIENT_ID are blank to a public caller, organizationalUnits is empty on every row, and recruitment.html is one static shell for every cid. What the career centre states is the employer's own website, in its branding answer (content-links/career-center): the logo's link (IMG_LOGO) or AdditionalContentPageURL (verify_boards.\_adp; ats.adp_links), never the welcome text, the social or brand links, a location label or ADP's own host; one website, or none is stated. By the owner's ruling of 2026-11-27, on adp alone that website is the second check when it is the website on file (verify_boards.proven, \_adp_site_proven; wire_found.site_proof); a board linking another website holds, and so does one whose record names a unit in brackets or has a page on a site as its website (Comtech's corporate board links comtech.com, the website on file for 'Comtech (Solacom)').
 
 **Quirks.**
 
-- Verified 2026-09-02 against Zenner USA (11 requisitions), with a cid read off the company's own careers page.
-- Most portals answer on ADP's default ccId (19000101_000001); the few that need another carry it in the ref.
-- The location is ADP's label, a site name then a place ('Minol - Addison, TX'), and the reader keeps the place. The address block beside it was empty on every row seen.
+- Verified 2026-09-02 against Zenner USA (11 requisitions), with a cid read off the company's own careers page; measured again 2026-11-27 on Hidden Level (34), Comtech (49, 3 pages), 120Water, Userful and a made-up cid.
+- A made-up cid answers HTTP 404: gone, never a board with nothing open.
+- The career centre matters: 120Water's cid lists 6 postings under the ccId its link names and 3 under the default (19000101_000001).
+- The language matters, and locale decides it: Userful's career centre lists 2 postings with locale en_CA and none with en_US (lang alone changes nothing). An answer listing nothing with totalNumber 0 is the board's own empty answer, and also what a language it does not use gives.
+- The location is ADP's label, a site name then a place ('Minol - Addison, TX'), and the reader keeps the place exactly as it always made it: a posting's id is its url and its place. The address block beside it was empty on Zenner's rows and filled on 63 of 70 places in 2026-11-27's reads; it is not read.
+- ApplicantCount (customFieldGroup.numberFields; 0 on every list row, 73 in one posting's detail answer) is the employer's internal data and is never read.
 - discover_ats.MARKERS still files the recruitment.html address as type html, which reads as a JavaScript shell ('page too small'); ten companies sat in the discovery log that way when the reader was written.
 
 <!-- live -->
@@ -238,7 +243,7 @@ On file today: 2 companies (Caselle, LYT), 2 of them with roles. The last sweep 
 
 <!-- live -->
 
-On file today: 91 companies, 50 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 91 companies, 49 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -328,7 +333,7 @@ On file today: 13 companies, 2 of them with roles. The last sweep (2026-11-22): 
 
 <!-- live -->
 
-On file today: no company. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 1 company (Rehrig Pacific), 1 with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -539,7 +544,7 @@ On file today: 12 companies (BigBear.ai (Pangiam), Bruker Detection, Cotiviti, E
 
 <!-- live -->
 
-On file today: 21 companies, 4 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 21 companies, 3 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -601,7 +606,7 @@ On file today: no company. The last sweep (2026-11-22): 0 companies' own sites p
 
 <!-- live -->
 
-On file today: no company. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 2 companies (Finalsite, ImageTrend), 1 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -709,7 +714,7 @@ On file today: 1 company (Tyler Technologies), 1 with roles. The last sweep (202
 
 <!-- live -->
 
-On file today: 42 companies, 21 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 42 companies, 22 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -804,7 +809,7 @@ On file today: 45 companies, 11 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 4 companies (CARTO, Clearview AI, Eptura, Pathify), 2 of them with roles. The last sweep (2026-11-22): 6 companies' own sites pointed to a board on it.
+On file today: 4 companies (CARTO, Clearview AI, Eptura, Pathify), 3 of them with roles. The last sweep (2026-11-22): 6 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -896,7 +901,7 @@ On file today: 38 companies, 17 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 4 companies (Aurigo Software, Esri Canada, Gainwell Technologies, Octave), 4 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 4 companies (Aurigo Software, Esri Canada, Gainwell Technologies, Octave), 3 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 

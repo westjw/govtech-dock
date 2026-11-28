@@ -3431,10 +3431,10 @@ and never said where in a page a reference sat.
 
 The owner's rule for wiring a found board without him has two checks, and both must agree: the company's own website points to the board, and the board itself names that company as the employer. `scripts/verify_boards.py` is the second check and only the second. It wires nothing and writes nothing. (Its `main()` is the older audit and still writes `data/board_identity.json`; never run it for this.)
 
-**`board_says(kind, ref)` asks the board whose it is.** Twenty-seven types state their employer (`NAMES_ITS_EMPLOYER`). Fifteen from 2026-11-18: greenhouse, workable, jibe, breezy, recruitee, smartrecruiters and gem in the feed the reader already reads; ashby, lever, bamboohr, rippling, jazzhr, gusto, paylocity and icims on the board's own hosted page. Twelve more since: hirebridge, applicantpro, teamtailor, pinpoint, zohorecruit, comeet and jobvite (2026-11-21), successfactors (2026-11-22: the site's own title and description, and its postings' hiringOrganization; on a Unify site, since 2026-11-23, its postings' own titles; see "SAP SuccessFactors career sites" below), jobvitefeed (2026-11-23: a name the account's feed states on every row; see "A Jobvite account's XML feed" below), trinethire (2026-11-24: the list's own <title>, 'Open Jobs | {Company}'; see "TriNet Hire: the reader" below), jobscore (2026-11-24: the feed's own <subtitle>, agreeing with its <title> 'Careers at ...'; see "JobScore: the reader" below), and clearcompany (2026-11-24: brandFullName, where the hosted page's <title> agrees; see "ClearCompany: the reader" below). adp, workday, oracle and html have no probe, answer "no identity probe written for <kind>", and can never pass. It never raises. Beside `name`, `hosts`, `n` and `how` it returns:
+**`board_says(kind, ref)` asks the board whose it is.** Twenty-seven types state their employer (`NAMES_ITS_EMPLOYER`). Fifteen from 2026-11-18: greenhouse, workable, jibe, breezy, recruitee, smartrecruiters and gem in the feed the reader already reads; ashby, lever, bamboohr, rippling, jazzhr, gusto, paylocity and icims on the board's own hosted page. Twelve more since: hirebridge, applicantpro, teamtailor, pinpoint, zohorecruit, comeet and jobvite (2026-11-21), successfactors (2026-11-22: the site's own title and description, and its postings' hiringOrganization; on a Unify site, since 2026-11-23, its postings' own titles; see "SAP SuccessFactors career sites" below), jobvitefeed (2026-11-23: a name the account's feed states on every row; see "A Jobvite account's XML feed" below), trinethire (2026-11-24: the list's own <title>, 'Open Jobs | {Company}'; see "TriNet Hire: the reader" below), jobscore (2026-11-24: the feed's own <subtitle>, agreeing with its <title> 'Careers at ...'; see "JobScore: the reader" below), and clearcompany (2026-11-24: brandFullName, where the hosted page's <title> agrees; see "ClearCompany: the reader" below). adp states no name and has a probe of its own for the employer's WEBSITE (`STATES_ITS_WEBSITE`, 2026-11-27; see "ADP: the website is the second check" below). workday, oracle and html have no probe, answer "no identity probe written for <kind>", and can never pass. It never raises. Beside `name`, `hosts`, `n` and `how` it returns:
 
 - `names`: every distinct employer name the board states. `stated`: True only when the employer said it through the board itself AND over the whole board. A jibe site longer than the one page read keeps its names and is not `stated`.
-- `site`: the employer's website where the board gives one (ashby, jazzhr, clearcompany).
+- `site`: the employer's website where the board gives one (ashby, jazzhr, clearcompany, adp). `site_stated`: True only where the board stated ONE website itself and no name - set by the adp probe and nothing else.
 - `failed`: None, or why the board was not read. `refused` (robots.txt, 401, 403, 429) is never asked again in the same run. `gone` is 404 or 410. `unreadable` is anything else, and `how` says what. `how` gives the status and the address in words.
 - `n_is_partial`: True on icims, where `n` is the first page only. Size a board from the reader (`add_company.verify`), never from `n`.
 - `kind`: the type that was asked.
@@ -3450,6 +3450,15 @@ Never read as a name, because each sits beside the name and is something else: t
 - Where the board gives a website and one is on file, they must be the same site (the same host, or one under the other). Two companies are called Concourse; the name cannot tell them apart and the website can. A refusal only: a matching website never passes a name that is not theirs.
 
 A refusal means "a person has to look", and `why` quotes both names (and both websites where it turned on them). When the owner says a refused name is theirs, it goes in `also_known_as` and passes from then on. Expect roughly a fifth of right boards to be refused on the name alone: Flock Safety's board says "Flock", Circuit's says "Circuit Transit".
+
+**ADP: the website is the second check (owner, 2026-11-27).** His words, on a question card: "Yes, the website counts (Recommended)", answering: "ADP boards never state the employer's name to the public ... What an ADP board does show is the employer's own website ... May a matching website count as the second check for ADP boards only?", whose option read "For ADP only: their own site links the board, and the board links their website on file. A board that is clearly a parent's (Comtech's corporate board for Solacom) stays held." Built exactly so:
+
+- `verify_boards._adp` states the WEBSITE the career centre's own branding answer links (content-links/career-center: the logo's link, or AdditionalContentPageURL; `ats.adp_links`), as written, with `how` saying where - one website or none; never the welcome text, a social or brand link, a picture's link, a location label or ADP's own host (adp.com). It states NO name: ADP gives none (client-features' CLIENT_NAME is ""). One request.
+- `proven()` passes it, for type `adp` ONLY, when `site_stated` is True, no name is stated, and the site (`_site`: lower case, no "www.") EQUALS the site of the website on file - equality, not one host under the other (`_adp_site_proven`; `name` is None and `site` the site it turned on). Every other type keeps the name rule exactly: the same website statement on any other type never proves (pinned for every type in `ats.FETCHERS`).
+- A board that is clearly a parent's stays held. A board linking ANOTHER website (a parent's) holds, quoting both. And because the record "Comtech (Solacom)" has www.comtech.com on file - the very site Comtech's corporate board links - two things on the record hold a board whose website matches: a name in brackets (a unit or brand beside another name), and a website on file that is a page on a site rather than the site (www.hydropoint.com/baseline/). A board linking no website holds as before.
+- The door (`wire_found.site_proof`) holds proven's answer to that contract again, in the plan and in apply (asked of the record as it reads then); the record's note says "the board links <site>, the website on file (ADP states no employer name)"; no `board_owner` is written. `judge()` and the older doors are unchanged: an adp board is `unknown` there.
+
+Pinned both ways in `check_a_board_is_proven_only_by_its_own_stated_name`, `check_an_adp_board_is_proven_by_its_own_website_only` and `check_an_adp_board_is_wired_on_its_website_by_the_door`.
 
 **`judge()` is the desk's older test and is not the gate.** On greenhouse, workable and jibe it is as forgiving as it always was: one name inside the other, no floor. On the twelve types it could not read a name on until 2026-11-18 it says `matches` only when the strict test passes, `CHECK` when the name is theirs and the board gives another website, `unknown` when the names only share ground, and MISMATCH when they share nothing. So the page belt's Add board, `find_embedded_ats` and `wire_embedded.triage` are no looser than they were. The first version let the substring test loose on the new names, and the belt wired a Lever board calling itself "Jacobs" to "StreetLight Data (Jacobs)".
 
@@ -5558,6 +5567,53 @@ type `clearcompany`. No record is rewired by this; the session runs the door.
   ask's key, the brand and tenant forms, each on-the-day rule, the notes, the
   door's words and skips, the home link's forms, the count's words, the
   posting id), each caught; tenant and brand rows also in SITE_BOARD_NOT_ONE.
+
+## ADP Workforce Now: the reader (2026-11-27)
+
+`ats.fetch_adp` reads type `adp`, ADP's public career-centre API on
+workforcenow.adp.com (measured 2026-11-27 on Hidden Level, Comtech, 120Water,
+Userful and a made-up cid). No record is rewired by this; the session runs the
+door.
+
+- **Paged, 20 a page, $skip sent on every request** (0, 20, 40, ...; $top=20):
+  one request without $skip answers rows 1-20 (Hidden Level states 34,
+  Comtech 49), $top above 20 is ignored, and the page asked without $skip
+  shares its last row with $skip=20. Rows are kept once each by itemID; the
+  walk stops at meta.totalNumber and raises when it ends short of it, when a
+  non-empty answer has no count, when the count moves, when it lists more
+  than it counts, or on a row in no requisition's form (`ats.adp_requisitions`).
+  A made-up cid answers HTTP 404: gone, never a zero.
+- **The ref is `cid[|ccId[|lang]]`** (`ats.adp_ref`, `ats.adp_canonical`):
+  a ref on file before reads as it did ("cid" is the default career centre in
+  en_US, "cid|ccId" that one in en_US); the language, ADP's ll_CC form, is
+  written only where it is not en_US, with the ccId in full before it. The
+  default is never put in place of a ccId or a language the link named: one
+  in another shape raises. Userful's board answered nothing in en_US and 2
+  postings in en_CA - and it is `locale` that decides (lang=en_US&locale=en_CA
+  listed both; lang=en_CA&locale=en_US none) - and 120Water's cid lists 6
+  under its own ccId and 3 under the default.
+- **A row**: title, place and url made exactly as before (every posting on
+  file keeps its url, first-seen day and opening id; the url is
+  recruitment.html?cid=&ccId=&jobId=<itemID>&lang=<the board's language>);
+  the day from customFieldGroup's PostingDate, never postDate (9h30-10h30
+  later, a day late on 21 of 34 rows); and the list's own pay with its
+  period, only where payGradeRange, SalaryType and the SalaryRange line agree
+  (`ats._adp_pay`; 9 of 61 rows measured, two hourly). ApplicantCount (who
+  applied) is never read. The detail answer is not asked.
+- **Every request through `ats._page`, held to the address asked** (robots.txt
+  is an HTML sign-in page with no rule in it); the host is in NEVER_CACHED.
+- **The finder** (`find_site_boards._adp`, `_adp_sid`) keeps the ccId and the
+  language of every ADP link (a page link's lang; an API address's locale),
+  reads `recruitment.html?cid=1&sid=<base64>` as ADP's app does (atob; only a
+  GUID is a board - unconfirmed live: cid=1 with sid=<base64 of a known cid>
+  and no client parameter answered 404), and keys one career centre in two
+  languages as two spellings the door holds. `board_proposals.board_key` reads
+  one career centre in any spelling as one board.
+- **Whose it is**: see "ADP: the website is the second check" above.
+
+Selftests: `check_the_adp_reader_reads_its_whole_board`,
+`check_an_adp_link_keeps_its_career_centre_and_language`, and the ADP rows of
+SITE_BOARD_FORMS.
 
 ## Build order (owner, 2026-08-23)
 

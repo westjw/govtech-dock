@@ -31,7 +31,12 @@ separate checks agree:
   CHECK 2  the board itself names that company as the employer
            (verify_boards.board_says, then verify_boards.proven). A slug, a
            tenant id or a host that looks like the name is not the board
-           naming anybody.
+           naming anybody. ON ADP ALONE, by the owner's ruling of
+           2026-11-27 ("Yes, the website counts"): an ADP board names
+           nobody to the public, and the website its career centre links
+           as its own, where it is the website on file, is check 2 - and a
+           board that is clearly a parent's stays held (site_proof,
+           verify_boards._adp_site_proven).
 
 A parent's board, a name mismatch and anything doubtful go to his "Boards we
 found" queue instead. Each verified batch is written without waiting for him
@@ -349,6 +354,49 @@ def ref_problem(kind, ref) -> str | None:
         return ("a Paylocity posting's address is one job, not a board: it is asked for its "
                 "board only as a posting (paylocity-posting)")
     return None
+
+
+def site_proof(kind, c: dict, said: dict, verdict: dict) -> str | None:
+    """THE OWNER'S RULING FOR ADP, HELD TO ITS OWN CONTRACT (2026-11-27). His
+    words: "Yes, the website counts (Recommended)", to "May a matching
+    website count as the second check for ADP boards only?", whose option
+    read "For ADP only: their own site links the board, and the board links
+    their website on file. A board that is clearly a parent's (Comtech's
+    corporate board for Solacom) stays held."
+
+    The site check 2 turned on - or None, and check 2 then stands on a name
+    as it always has. Only where ALL of these hold: the board is adp
+    (verify_boards.STATES_ITS_WEBSITE); proven() passed it on a website
+    (`site` in its answer); the board stated that website itself
+    (`site_stated`, which only the adp probe sets) and stated no name; and
+    that site is the one on file for the record, compared here again. A
+    judge that passes an adp board on anything less is not believed, as a
+    pass on a name the board never stated is not (BOTH LOCKS, in plan)."""
+    if kind not in verify_boards.STATES_ITS_WEBSITE or not isinstance(verdict, dict) \
+            or verdict.get("ok") is not True or not isinstance(said, dict) \
+            or said.get("site_stated") is not True or said.get("names") or said.get("stated"):
+        return None
+    theirs = verify_boards._adp_website(said.get("site"))
+    ours = verify_boards._site((c or {}).get("website"))
+    return theirs if theirs and theirs == ours and verdict.get("site") == theirs else None
+
+
+def by_website(row: dict) -> bool:
+    """Does this row's check 2 stand on the website the board stated (an adp
+    board, by the owner's ruling of 2026-11-27) rather than on a name?"""
+    c2 = row.get("check_2") if isinstance(row.get("check_2"), dict) else {}
+    return row.get("type") in verify_boards.STATES_ITS_WEBSITE and c2.get("by") == "website"
+
+
+def check_2_words(row: dict, the: str = "the ") -> str:
+    """Check 2 in the words the look ('board names ...') and the record's
+    note ('the board names ...') say it: the name the board states, or - on
+    an adp board passed on its website - the site it links."""
+    c2 = row["check_2"]
+    if by_website(row):
+        return (f"{the}board links {verify_boards._adp_website(c2.get('site')) or '-'}, the website "
+                f"on file (ADP states no employer name)")
+    return f"{the}board names \"{c2['name']}\""
 
 
 def short(url: str) -> str:
@@ -3418,11 +3466,17 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     # BOTH LOCKS, NOT ONE. proven() is asked, and its answer is held to its
     # own contract here: a pass on a board that stated no name itself is a
     # name-shaped guess wearing a verdict, which is how Concourse got in.
-    passed = bool(verdict.get("ok")) and stated and bool(names)
+    # ON ADP ALONE the contract is the website (the owner's ruling of
+    # 2026-11-27, site_proof): a pass there must turn on a website the board
+    # stated itself, and it must be the one on file.
+    site = site_proof(kind, c, said, verdict)
+    passed = bool(verdict.get("ok")) and ((stated and bool(names)) or site is not None)
     why_2 = str(verdict.get("why") or "").strip()
     if verdict.get("ok") and not passed:
         why_2 = ("the identity check passed a board that states no employer name "
-                 "of its own, and a name read off a slug or an address is not proof")
+                 "of its own, and a name read off a slug or an address is not proof"
+                 + (", nor is a website the board did not state as its own, or one that is not "
+                    "the website on file" if kind in verify_boards.STATES_ITS_WEBSITE else ""))
     if not why_2:
         why_2 = ("the board states no employer name" if not (stated and names)
                  else "the board's stated name was not shown to be this company's")
@@ -3431,13 +3485,22 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     # THE NAME KEPT IS ONE THE BOARD STATED, in the board's own spelling: it
     # goes on the record as what the board calls itself, and "Acme, Inc." is
     # only worth recording because it is not how we wrote it.
+    # (an adp board passed on its website states no name, and none is kept)
     judged = str(verdict.get("name") or "").strip()
-    if passed and judged not in names:
+    if passed and names and judged not in names:
         judged = names[0]
+    elif passed and not names:
+        judged = ""
     base["check_2"] = {"ok": passed,
                        "name": judged or (names[0] if names else None),
                        "names": names, "stated": stated,
                        "how": said.get("how"), "why": why_2}
+    if kind in verify_boards.STATES_ITS_WEBSITE:
+        # (what the board stated, as it wrote it, and whether that was the
+        # pass: apply asks proven() again with it, of the record as it reads
+        # then, and the record's note quotes the site)
+        base["check_2"].update(site=said.get("site") if said.get("site_stated") is True else None,
+                               by="website" if (passed and site is not None) else None)
     if extra:
         base["also_seen"] = extra
     # A WORKABLE ACCOUNT HELD UNDER A NUMBER THIS RUN DID NOT FOLLOW - a
@@ -3487,7 +3550,9 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     mismatch = not passed and stated and bool(names)
     if not passed:
         doubts.insert(0, why_2)
-    lead = f'the board names "{calls}", which is this company, but ' if passed else ""
+    lead = ("" if not passed else
+            f'the board names "{calls}", which is this company, but ' if calls else
+            f"the board links {site}, the website on file (ADP states no name), but ")
     asks = account_words(base)
     identity_why = (f"{lead}{'; '.join(doubts)}; {pointer(seen)}"
                     + (f"; their site {asks}" if asks else ""))
@@ -3765,8 +3830,8 @@ def _line(row: dict, name: str | None = None) -> str:
         # how many of the postings their site links were asked (posting_asks)
         asks = (f"; {row['posting_asks']}, and each one whose page named a board named this one"
                 if row.get("posting_asks") else "")
-        return (f"{head} {many(row['postings'])}; board names "
-                f"\"{row['check_2']['name']}\"; {pointer(row['check_1'], full=False)}{asks}{note}")
+        return (f"{head} {many(row['postings'])}; {check_2_words(row, the='')}; "
+                f"{pointer(row['check_1'], full=False)}{asks}{note}")
     asks = f"; {row['posting_asks']}" if row.get("posting_asks") else ""
     if row["action"] == "HOLD":
         return f"{head} {many(row['postings'])}; {'; '.join(row['doubts'])}{asks}"
@@ -4465,9 +4530,15 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     c1, c2 = row.get("check_1") or {}, row.get("check_2") or {}
     judged = row.get("judged") if isinstance(row.get("judged"), dict) else {}
     n = _count(row.get("postings"))
+    # check 2 stands on a name the board stated - or, on an adp board alone, on
+    # a website it stated and no name (the owner's ruling of 2026-11-27)
+    on_site = by_website(row) and isinstance(c2.get("site"), str) \
+        and bool(verify_boards._adp_website(c2.get("site"))) \
+        and not c2.get("names") and c2.get("stated") is False
     if ref_problem(kind, ref) or not c1.get("page") or c1.get("on_their_site") is not True \
             or STRENGTH.get(c1.get("element"), 2) >= 2 \
-            or c2.get("ok") is not True or not c2.get("names") or not c2.get("stated") \
+            or c2.get("ok") is not True \
+            or not ((c2.get("names") and c2.get("stated")) or on_site) \
             or not n or not row.get("read_at") \
             or not isinstance(row.get("titles"), list) \
             or not isinstance(judged.get("name"), str) \
@@ -4673,14 +4744,28 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     # board_owner said "X Co" on T Co's record. The strict judge (no request)
     # is asked again with the names the row says the board states, and the
     # name the note and board_owner quote must be one of them.
-    said_names = c2["names"] if isinstance(c2["names"], list) else []
-    if not said_names or c2.get("name") not in said_names:
-        return "evidence", (f'the row says the board names "{str(c2.get("name"))[:80]}", which '
-                            f'is not a name it says the board states: check 2 is not shown '
-                            f'for this row - plan again')
+    # ON AN ADP BOARD PASSED ON ITS WEBSITE (the owner's ruling of 2026-11-27)
+    # it is the website that is asked again: the site the row says the board
+    # stated, held to the website on file NOW, by the same judge and the same
+    # second lock as the plan (site_proof) - a record whose website or name
+    # changed since, or a row moved to another company, is not wired on it.
     judge = getattr(verify_boards, "proven", None)
-    again = judge(c, {"names": [str(x) for x in said_names], "stated": True,
-                      "how": c2.get("how")}) if callable(judge) else None
+    if on_site:
+        said = {"kind": kind, "names": [], "stated": False, "site": c2["site"],
+                "site_stated": True, "how": c2.get("how")}
+        again = judge(c, said) if callable(judge) else None
+        if isinstance(again, dict) and again.get("ok") is True \
+                and site_proof(kind, c, said, again) is None:
+            again = {"ok": False, "why": (f"the judge passed it on a website that is not the one on "
+                                          f"file now ({c.get('website') or 'none'})")}
+    else:
+        said_names = c2["names"] if isinstance(c2["names"], list) else []
+        if not said_names or c2.get("name") not in said_names:
+            return "evidence", (f'the row says the board names "{str(c2.get("name"))[:80]}", which '
+                                f'is not a name it says the board states: check 2 is not shown '
+                                f'for this row - plan again')
+        again = judge(c, {"names": [str(x) for x in said_names], "stated": True,
+                          "how": c2.get("how")}) if callable(judge) else None
     if not (isinstance(again, dict) and again.get("ok") is True):
         return "evidence", ("check 2 does not prove the board is this company's as the record "
                             "reads now: "
@@ -5092,12 +5177,14 @@ def note_for(row: dict, today: str, noted: bool = False) -> str:
     very board found for a second company as "apart" and wired it. A record
     at a bare /List/ address is compared by asking its own page, in the plan
     that needs it (records_by_page; seventh blind review, 2026-11-22)."""
-    c1, c2 = row["check_1"], row["check_2"]
+    c1 = row["check_1"]
     read_on = str(row.get("read_at") or "")[:10]
     asks = account_words(row) if noted else ""
+    # (an adp board passed on its website says the site it links, the
+    # owner's ruling of 2026-11-27: check_2_words)
     return (f"wired {today}: {pointer(c1, full=False)}"
             + (f", and {asks}" if asks else "")
-            + f"; the board names \"{c2['name']}\"; {many(row['postings'])} read"
+            + f"; {check_2_words(row)}; {many(row['postings'])} read"
             + (f" {read_on}" if read_on and read_on != today else ""))
 
 
@@ -5109,7 +5196,7 @@ def note_apart(row: dict, noted: bool) -> bool:
     as it will be written, against the same note with those two quoted as
     nothing (review 10, 2026-11-23)."""
     bare = dict(row, check_1=dict(row["check_1"], page="their site"),
-                check_2=dict(row["check_2"], name="-"))
+                check_2=dict(row["check_2"], name="-", site="-"))
     real, own = note_for(row, "0000-00-00", noted), note_for(bare, "0000-00-00", noted)
     return any(rx.findall(real) != rx.findall(own)
                for rx in (board_proposals.ACCOUNT_WORDS, board_proposals.PAGE_WORDS))

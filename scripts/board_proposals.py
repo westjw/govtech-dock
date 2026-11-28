@@ -394,6 +394,13 @@ _COMEET = re.compile(r"(?:^|comeet\.com/jobs/[^/?#]+/)([0-9a-f]{2}\.[0-9a-f]{3})
 # a TriNet Hire board is its company number, which alone selects it: one
 # board is found as 5502-fraudscope and as 5502-codoxo (2026-11-23)
 _TRINETHIRE = re.compile(r"(?:app\.trinethire\.com/companies/)?0*([0-9]{1,12})(?=$|[-/?#])")
+# an ADP board is its career centre - the cid and the ccId, the default
+# ccId when the ref names none - in whatever language: "cid",
+# "cid|19000101_000001" and "cid|19000101_000001|en_CA" are one board
+# (ats.adp_ref, whose default this is: ats.ADP_CCID; 2026-11-27)
+_ADP = re.compile(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
+                  r"(?:\|([0-9]{0,20}(?:_[0-9]{1,20})?))?(?:\|[a-z]{2}_[a-z]{2})?")
+ADP_DEFAULT_CC = "19000101_000001"
 # the platforms whose board is a whole host: any address on it is the board
 HOST_BOARDS = ("jibe", "oracle", "applicantpro", "teamtailor", "successfactors")
 # the words wire_found.py writes on a wired record's note and a held row's
@@ -422,7 +429,9 @@ def board_key(kind, ref) -> str:
     SuccessFactors board is its host; a Zoho Recruit career site is its host and its page's
     name (a posting's address is under it); a Comeet board is its company
     uid, whether the ref is "<UID>|<TOKEN>" or the hosted board's address;
-    a TriNet Hire board is its company number, whatever slug follows it.
+    a TriNet Hire board is its company number, whatever slug follows it; an
+    ADP board is its career centre (its cid and ccId, the default where the
+    ref names none) in any language (2026-11-27).
     (The last four were read since 2026-11-19 and keyed on the whole ref, so
     a hold or a refusal written in one spelling missed the other: test
     review of the door, 2026-11-21. Hirebridge's number and Pinpoint's slug
@@ -455,6 +464,9 @@ def board_key(kind, ref) -> str:
     elif kind == "trinethire":
         m = _TRINETHIRE.match(r)
         r = (m.group(1) or "0") if m else r
+    elif kind == "adp":
+        m = _ADP.fullmatch(r)
+        r = f"{m.group(1)}|{m.group(2) or ADP_DEFAULT_CC}" if m else r
     return f"{kind}:{json.dumps(r)}"
 
 
