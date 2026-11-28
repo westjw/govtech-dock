@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-27",
+   "headline": "Two Wheel Walkers: When They Are The Right Choice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/two-wheel-walkers-they-are-right-choice/"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/nose-cups-who-help-and-how-choose-one/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Long Handled Sponges And Other Bathing Aids For Limited Reach",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/long-handled-sponge-and-bathing-aids/"
   }
  ]
 }

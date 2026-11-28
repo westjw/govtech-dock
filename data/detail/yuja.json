@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "index-text",
+   "first_seen": "2026-11-27",
+   "headline": "University of Southern Mississippi Adopts YuJa Panorama to Strengthen Accessibility Across Campuses and Online Programs November 27, 2026 | < 1 min read",
+   "kind": "contract",
+   "kind_rule": "Adopts",
+   "url": "https://www.yuja.com/blog/news/university-of-southern-mississippi-yuja-panorama/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "index-text",
    "first_seen": "2026-11-25",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "YuJa Lumina v26.8.0 Release \u2013 A New Interactive Live Video Player, Advanced Replay Capabilities, Streamlined Software Capture Setup, and More",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "YuJa EqualGround v26.8.0 Release \u2013 Expanded LiveFix Capabilities, A New Office Add-In, and More\u2026",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "Why Continuous Monitoring Needs To Replace One-Time Accessibility Audits",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.yuja.com/blog/why-continuous-monitoring-needs-to-replace-one-time-accessibility-audits/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Walla Walla Community College Adopts YuJa EqualGround to Enhance Website Accessibility November 9, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Adopts",
-   "url": "https://www.yuja.com/blog/news/walla-walla-community-college-yuja-equalground/"
   }
  ],
  "profile": {

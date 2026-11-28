@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-26",
+   "date_source": "time",
+   "first_seen": "2026-11-27",
+   "headline": "Measure What Matters: 7 Police Performance Measures Local Governments Use to Track Public Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://envisio.com/blog/examples-of-police-department-performance-measures/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "time",
    "first_seen": "2026-11-22",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://envisio.com/blog/5-ways-to-get-multiple-local-government-plans-under-control/"
-  },
-  {
-   "date": "2026-05-22",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "4 Strategic Planning Implementation Best Practices to Engage Employees",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://envisio.com/blog/4-strategic-plan-implementation-best-practices/"
   }
  ],
  "profile": {

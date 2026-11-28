@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-27",
+   "headline": "Supplier Performance Management Solutions: 2027 Guide to Trends, Scorecards and AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/supplier-performance-management-solutions"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jaggaer.com/blog/streamlining-guided-contracts-process"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "Strengthening Your Supplier Management Strategy: From Fragmented Data to Strategic Advantage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/strengthening-supplier-management-strategy"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-27",
+   "headline": "Source Selection November 2026 \u00b7 10 min read",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/source-selection-protest-lessons-2026"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-27",
+   "headline": "Product November 2026 \u00b7 7 min read",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aframesolutions.com/blog/contract-writing-system"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -89,24 +107,6 @@
    "kind": "contract",
    "kind_rule": "Awarded State of Montana Contract",
    "url": "https://www.aframesolutions.com/news/montana-ai-contract"
-  },
-  {
-   "date": "2026-08-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "A-Frame Solutions Releases A-Frame One Perform, a Free Builder for the PWS, PRS and QASP",
-   "kind": "product",
-   "kind_rule": "Releases",
-   "url": "https://www.aframesolutions.com/news/arcperform-free-pws-qasp-builder"
-  },
-  {
-   "date": "2026-08-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Requirements August 2026 \u00b7 7 min read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aframesolutions.com/blog/acceptable-quality-level-examples"
   }
  ],
  "profile": {

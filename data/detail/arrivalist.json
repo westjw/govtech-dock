@@ -29,7 +29,7 @@
   },
   {
    "date": "2025-06-16",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Jacob Pewitt Yancey Joins Arrivalist",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2025-06-02",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Switching from Average to Median",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2025-05-26",
-   "date_source": "time",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Arrivalist is new again.",
    "kind": "press",
