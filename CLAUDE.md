@@ -7573,13 +7573,16 @@ produced nothing", which the board counts as not read.
   addresses joined to where the page ended, the crawler's name, an error page
   refused, robots.txt asked of the landed address). Each rule above was taken
   out of the production code in place and the check seen to fail (125
-  breakages, 2026-11-29; and 126 more in the fix pass after a blind review
-  of the first build, which found a rule at a time that the first round's
-  tests did not pin: a sentence as a title, a paragraph-length line as a unit,
-  a place that is a bullet, a link whose address is not one). Two of the first
-  125 were not caught because a second guard does the same work: `build_board`
-  asks `not shared` and `not jobs` again where it USES a page read, after
-  already leaving those companies out of what it hands the reader.
+  breakages, 2026-11-29; and 104 more in the fix pass after a blind review of
+  the first build). Eight of those 104 SURVIVED the first set of cases - a
+  sentence as a title, a paragraph-length line as a unit, the word limit on a
+  title, the window around a title for its place, a place that is a bullet or
+  one letter, a place that is a sentence, a link whose address is not one, and
+  `ask()`'s own net for a reply `llm.ask` cannot read (the trial has no other)
+  - and each got a case that kills it. Two of the first 125 were not caught
+  because a second guard does the same work: `build_board` asks `not shared`
+  and `not jobs` again where it USES a page read, after already leaving those
+  companies out of what it hands the reader.
 
 **Workday is one service, paced as one** (2026-11-16). Each Workday tenant is
 a host of its own, so the per-host gate (`ats._host_gate`) never paced
