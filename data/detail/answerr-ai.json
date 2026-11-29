@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-11-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "Best AI skills assessment tools in 2026: an honest comparison by use case",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/best-ai-skills-assessment-tools"
+  },
+  {
+   "date": "2026-11-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "What is AI transformation, and how do you measure whether it is working?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/what-is-ai-transformation"
+  },
+  {
+   "date": "2026-11-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "AI capability vs AI literacy vs AI fluency: what each means and how to measure it",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-capability-vs-ai-literacy-vs-ai-fluency"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "AI fluency frameworks compared: Zapier, Anthropic's 4Ds and capability-based assessment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-fluency-frameworks-compared"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "AI skills assessment vs cognitive aptitude test: what each tells you",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-assessment-vs-cognitive-aptitude-test"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "How AI hiring assessments work: what the candidate does and what you get",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-ai-hiring-assessments-work"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "index-text",
    "first_seen": "2026-11-23",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-in-hiring"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "AI Capability Assessment: What It Is and How to Measure It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-capability-assessment"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "AI at Work: Key Statistics on How People Use AI (2026)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-at-work-statistics"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "The AI Capability Framework: The Five Dimensions of Working Well With AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-capability-framework"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "AI capability assessment: how to measure how well your team works with AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-capability-assessment-how-to-measure"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "AI readiness assessment: how to tell if your team is actually ready to work with AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-readiness-assessment-is-your-team-ready"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "How to prove your AI capability to employers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/prove-ai-capability-to-employers"
   }
  ]
 }

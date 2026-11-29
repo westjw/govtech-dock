@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "The Importance of a Weapon Detection System\u2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://xtractone.com/blog/the-importance-of-a-weapon-detection-system-in-facility-entry-screening/"
+  },
+  {
    "date": "2026-11-09",
    "date_source": "json-ld",
    "first_seen": "2026-11-14",

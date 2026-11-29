@@ -137,6 +137,7 @@ from __future__ import annotations
 
 import argparse
 import asyncio
+import base64
 import collections
 import datetime as dt
 import hashlib
@@ -553,13 +554,112 @@ def _paylocity(m):
     return (f"{ref}/{tail}" if tail else ref), ident
 
 
+_ADP_NESTED = re.compile(r"\?|://")
+_ADP_OWN_KEYS = re.compile(r"(?:^|[?&])(?:cid|ccid|lang|locale|sid)=", re.I)
+# what ends a sentence an address is written in: no cid, ccId, language or
+# sid ends in one ('... &lang=en_CA.' in prose)
+_ADP_TRAIL = ".,;:!?)]}"
+
+
+def _adp_query(address: str) -> dict | None:
+    """{key lowered: [each value]} of an ADP address's query, read as ADP's
+    own app reads it: split at '&' and at the first '=', each value
+    percent-decoded and a '+' left a '+' (a base64 sid carries them) - or
+    None for an address whose query cannot be told from another's.
+
+    ITS OWN QUERY ONLY (reader review, 2026-11-28): an address carried inside
+    the query ('...?cid=C&returnUrl=<ADP address>?cid=C2%26ccId=...%26
+    lang=fr_CA', once soften has undone the %26) lent the first cid the
+    second's career centre and language. The query ends where another
+    address begins (a second '?', or '://'), and where what follows names a
+    cid, a ccId, a language, a locale or a sid of its own, which address
+    they belong to is not known: None, counted as adp-other, never a board
+    read in a career centre or a language its own link did not name. And a
+    sentence's last mark after the address ('...&lang=en_CA.') is not part
+    of its last value."""
+    query = address.rstrip(_ADP_TRAIL).split("?", 1)[1] if "?" in address else ""
+    query = query.split("#", 1)[0]
+    nested = _ADP_NESTED.search(query)
+    if nested:
+        if _ADP_OWN_KEYS.search(query[nested.start():]):
+            return None
+        query = query[:nested.start()]
+    out: dict = {}
+    for part in query.split("&"):
+        if part:
+            k, _, v = part.partition("=")
+            out.setdefault(k.strip().lower(), []).append(urllib.parse.unquote(v).strip())
+    return out
+
+
+def _adp_board(cid: str, q: dict, api: bool):
+    """(ref, key) for career centre `cid` as the address `q` names it, or None.
+
+    THE REF KEEPS THE CAREER CENTRE AND ITS LANGUAGE (ats.fetch_adp, THE REF;
+    2026-11-27): a ref that lost its ccId read 120Water's 3 postings of 6, and
+    one that lost its language read Userful's board as empty. The ccId is
+    the link's own (an empty one is ADP's default); the language is what
+    ADP reads it from - a careers page link's `lang` (ADP's app takes the
+    language from the address's lang), and on an address of the API itself
+    its `locale`, which decides the list (measured 2026-11-27 on Userful:
+    lang=en_US&locale=en_CA listed its 2 postings, lang=en_CA&locale=en_US
+    none), else its `lang`. A ccId or a language in another shape, or two
+    of either, is not read as a board: the default is never put in place of
+    one the link named. Written as ats.adp_canonical writes it ("cid" for
+    the default career centre in en_US), so every ref found before reads
+    the same. The key is the career centre in its language: two of one
+    client's career centres on one page are two boards, and one career
+    centre linked in two languages is two spellings of one board
+    (board_proposals.board_key), which the wiring door holds for a person
+    rather than read in whichever language a page used more."""
+    ccs = [v for v in q.get("ccid", []) if v]
+    if len(set(ccs)) > 1 or any(not ats.ADP_CC_RX.fullmatch(v) for v in ccs):
+        return None
+    cc = ccs[0] if ccs else ats.ADP_CCID
+    said = [v for v in (q.get("locale", []) if api and q.get("locale") else q.get("lang", [])) if v]
+    # (A LANGUAGE IN ANOTHER SHAPE - 'en_us', 'en-US' - IS HELD, NOT READ AS
+    # en_US: ADP's own app opens a link whose lang is none of its own in the
+    # client's default locale, which only a request states, and en_US in its
+    # place is how Userful's board read as empty - a false zero, published
+    # as nothing open. Held, the address is counted as adp-other; reader
+    # review, 2026-11-28.)
+    if len(set(said)) > 1 or any(not ats.ADP_LANG_RX.fullmatch(v) for v in said):
+        return None
+    lang = said[0] if said else ats.ADP_LANG
+    return ats.adp_canonical(cid, cc, lang), f"{cid}|{cc}|{lang}"
+
+
 def _adp(m):
-    # THE cid IS THE REF, with "|<ccId>" only when the link names a career
-    # centre other than ADP's default (ats.fetch_adp reads both forms).
-    cid = m.group(1).lower()
-    cc = re.search(r"\bccId=([0-9]+_[0-9]+)", m.group(0), re.I)
-    cc = cc.group(1) if cc else ""
-    return (f"{cid}|{cc}" if cc and cc != ats.ADP_CCID else cid), cid
+    # THE cid IS THE REF, with the career centre and the language the link
+    # names after it (_adp_board).
+    q = _adp_query(m.group(0))
+    return _adp_board(m.group(1).lower(), q, "job-requisitions" in m.group(0)) if q is not None else None
+
+
+def _adp_sid(m):
+    # A CAREER CENTRE LINKED BY ITS sid (2026-11-27): recruitment.html?cid=1&
+    # sid=<base64>. ADP's app reads such a link's client as
+    # atob(decodeURIComponent(sid)), and sends sid to its API only where cid
+    # is "1". The sid is decoded here, and only a GUID - a cid - is a board:
+    # a sid that does not decode, or decodes to anything else, is not (and
+    # the address is then counted as adp-other). Seen on no careers page yet;
+    # asked of ADP on 2026-11-27, cid=1 with sid=<base64 of a known cid> and
+    # no other client parameter answered 404, so that a published sid
+    # decodes to its board's cid is not measured either - a decoded GUID
+    # that is no cid answers 404 when read, an error, never a board with
+    # nothing open.
+    q = _adp_query(m.group(0))
+    sids = [v for v in q.get("sid", []) if v] if q is not None else []
+    if q is None or q.get("cid") != ["1"] or len(set(sids)) != 1:
+        return None
+    raw = sids[0]
+    try:
+        cid = base64.b64decode(raw + "=" * (-len(raw) % 4), validate=True).decode("ascii").strip().lower()
+    except (ValueError, UnicodeDecodeError):
+        return None
+    if not ats.ADP_CID_RX.fullmatch(cid):
+        return None
+    return _adp_board(cid, q, "job-requisitions" in m.group(0))
 
 
 def _gusto(m):
@@ -804,10 +904,14 @@ BOARDS: list[_Pat] = (
         _here("jazzhr", r"app\.jazz\.co/widgets/basic/create/([a-z0-9-]{2,60})"),
         _here("paylocity", rf"recruiting\.paylocity\.com/recruiting/jobs/(All|List)/"
                            rf"({UUID}|\d{{1,9}})(?:/([A-Za-z0-9_.-]+))?", _paylocity),
-        # ADP: the careers page a person opens, and the API that page calls.
+        # ADP: the careers page a person opens, and the API that page calls;
+        # and the same page linked by the client's sid with cid=1 (_adp_sid)
         _here("adp", r"workforcenow\.adp\.com/mascsr/default/(?:mdf/recruitment/recruitment\.html"
                      r"|careercenter/public/events/staffing/v1/job-requisitions)"
                      rf"\?[^\s\"'<>]*?\bcid=({UUID})[^\s\"'<>]*", _adp),
+        _here("adp", r"workforcenow\.adp\.com/mascsr/default/(?:mdf/recruitment/recruitment\.html"
+                     r"|careercenter/public/events/staffing/v1/job-requisitions)"
+                     r"\?[^\s\"'<>]*?\bcid=1(?![0-9A-Za-z_-])[^\s\"'<>]*", _adp_sid),
         _here("gusto", rf"jobs\.gusto\.com/boards/([a-z0-9][a-z0-9-]*-{UUID})", _gusto),
         _here("gem", r"jobs\.gem\.com/([a-z0-9][a-z0-9._-]{0,80})"),
         _here("hirebridge", r"(?<![a-z0-9-])(?:recruit|hbapi|alerts)\.hirebridge\.com/"
