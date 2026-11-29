@@ -26,6 +26,7 @@ import subprocess
 import tempfile
 import threading
 import time
+import types
 import pathlib
 import sys
 import urllib.parse as up
@@ -77227,6 +77228,176 @@ def check_page_read_trial_is_inert_and_holds_no_text() -> int:
     return errors
 
 
+class _SyncPage:
+    """The part of Playwright's SYNC page that render_fetch._drawn uses, over
+    one canned page (`spec`). innerText and textContent answer differently
+    on purpose: a drawn view that asks for the wrong one reads text a person
+    cannot see."""
+
+    def __init__(self, spec, log):
+        self.spec, self.log = spec, log
+
+    @property
+    def url(self):
+        return self.spec["landed"]
+
+    def route(self, pattern, handler):
+        self.log.append(("route", pattern))
+
+    def goto(self, url, wait_until=None, timeout=None):
+        self.log.append(("goto", url))
+        if self.spec.get("status") is None:
+            return None
+        return types.SimpleNamespace(status=self.spec["status"])
+
+    def wait_for_load_state(self, state, timeout=None):
+        pass
+
+    def wait_for_timeout(self, ms):
+        pass
+
+    def eval_on_selector_all(self, selector, script):
+        return self.spec["links"] if selector == "a[href]" else self.spec["frames"]
+
+    def evaluate(self, script):
+        return self.spec["text"] if "innerText" in script else self.spec["text_content"]
+
+
+@contextlib.contextmanager
+def _fake_sync_playwright(spec, log):
+    """`from playwright.sync_api import sync_playwright` gets a browser that
+    draws `spec`, whether or not the real one is installed; ats.resolve (the
+    redirect walk, which asks the network) is told the address is its own."""
+    keep = {k: sys.modules.get(k) for k in ("playwright", "playwright.sync_api")}
+    resolve = ats.resolve
+
+    class Ctx:
+        def __init__(self, **kw):
+            log.append(("context", kw))
+
+        def new_page(self):
+            return _SyncPage(spec, log)
+
+    class Browser:
+        def new_context(self, **kw):
+            return Ctx(**kw)
+
+        def close(self):
+            log.append(("closed", None))
+
+    class Playwright:
+        chromium = types.SimpleNamespace(launch=lambda: Browser())
+
+        def __enter__(self):
+            return self
+
+        def __exit__(self, *exc):
+            return False
+
+    pkg, api = types.ModuleType("playwright"), types.ModuleType("playwright.sync_api")
+    api.sync_playwright, pkg.sync_api = Playwright, api
+    sys.modules.update({"playwright": pkg, "playwright.sync_api": api})
+    ats.resolve = lambda u: u
+    try:
+        yield
+    finally:
+        ats.resolve = resolve
+        for name, was in keep.items():
+            if was is None:
+                sys.modules.pop(name, None)
+            else:
+                sys.modules[name] = was
+
+
+def check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word() -> int:
+    """render_fetch.fetch_page hands the page reader the page a PERSON sees,
+    with its addresses made whole, and nothing it may not read.
+
+    The page reader grounds every word a model says in what this returns, so
+    four things about it are rules and not details. Its text is the browser's
+    innerText, which leaves out whatever the page hides (textContent is the
+    markup's, hidden rows and all, and a hidden row is a role nobody can
+    apply to). Its links and frames are joined to the address the page ENDED
+    on, or a relative job link fails the reader's own "is it an http address"
+    test and every board that links its jobs by a path reads as listing none.
+    A page that answered an error (a bot wall's 403, a 404) raises: its text
+    is the error's, and "no roles listed" off it would be a zero made of a
+    refusal. And robots.txt is asked once more of the address the browser
+    LANDED on, because the first two layers cannot see a redirect the server
+    makes inside the browser (_drawn's own comment).
+    """
+    import render_fetch
+    errors = 0
+    base = "https://acmegov.example.invalid/careers/"
+    spec = {"landed": base, "status": 200,
+            "text": "Careers\nAnalytics Engineer\n",
+            "text_content": "Careers Analytics Engineer Hidden Regional Director (closed)",
+            "links": [["ae", "  Analytics \n Engineer "], ["/jobs/2", "Grants Analyst"],
+                      ["https://other.example.invalid/x", "Elsewhere"], ["", "no address"],
+                      ["http://[broken", "a malformed address"]],
+            "frames": ["/embed/jobs", "", "https://widgets.example.invalid/board"]}
+    log = []
+    with _fake_sync_playwright(spec, log):
+        got = render_fetch.fetch_page("https://acmegov.example.invalid/open")
+    if got.get("text") != spec["text"]:
+        errors += fail(f"fetch_page's text is {got.get('text')!r}, not the browser's innerText: "
+                       f"textContent carries what the page hides")
+    if got.get("links") != [("Analytics Engineer", base + "ae"),
+                            ("Grants Analyst", "https://acmegov.example.invalid/jobs/2"),
+                            ("Elsewhere", "https://other.example.invalid/x")]:
+        errors += fail(f"fetch_page's links are {got.get('links')}: each joined to the address "
+                       f"the page ENDED on (not the one it was asked for), its text on one "
+                       f"line, and a link with no address or an address that cannot be joined "
+                       f"left out - one bad href must not make the whole page unreadable")
+    if got.get("frames") != ["https://acmegov.example.invalid/embed/jobs",
+                             "https://widgets.example.invalid/board"] or got.get("url") != base:
+        errors += fail(f"fetch_page's frames are {got.get('frames')} at {got.get('url')}: each "
+                       f"joined to where the page ended, and the page's own address is where "
+                       f"it ended")
+    ctx = next((v for k, v in log if k == "context"), {})
+    if "govtech-dock" not in str(ctx.get("user_agent")) or ("closed", None) not in log:
+        errors += fail(f"the browser said it is {ctx.get('user_agent')!r} or was left open: it "
+                       f"carries the crawler's own name, and is closed when the page is drawn")
+
+    # ---- a page that answered an error is not a page --------------------------
+    for status in (403, 404, 429, 503):
+        with _fake_sync_playwright(dict(spec, status=status), []):
+            try:
+                render_fetch.fetch_page("https://acmegov.example.invalid/open")
+                errors += fail(f"a page that answered HTTP {status} was read: its drawn text is "
+                               f"the error's own, and 'no roles listed' off it is a zero made "
+                               f"of a refusal")
+            except ValueError as exc:
+                if str(status) not in str(exc):
+                    errors += fail(f"the refusal of an HTTP {status} page does not say so: {exc}")
+    for status in (200, 301, None):             # (None: the browser gave no response object)
+        with _fake_sync_playwright(dict(spec, status=status), []):
+            try:
+                render_fetch.fetch_page("https://acmegov.example.invalid/open")
+            except ValueError as exc:
+                errors += fail(f"a page whose status is {status} was refused as an error: {exc}")
+
+    # ---- robots.txt, asked of the address the browser LANDED on ---------------
+    refuses = lambda base, fetch=None: _ROBOTS_RULES(
+        base, lambda url: (200, "User-agent: *\nDisallow: /\n"))
+    went, kept_rules = "https://moved.robots-fixture", robots._rules
+    try:
+        robots._rules = refuses
+        robots._CACHE.pop(went, None)
+        with _fake_sync_playwright(dict(spec, landed=went + "/careers"), []):
+            try:
+                render_fetch.fetch_page("https://acmegov.example.invalid/open")
+                errors += fail("a page the browser LANDED on, which robots.txt closes, was read: "
+                               "the first two layers cannot see a redirect inside the browser, "
+                               "so the page it ends on is asked about before anything is kept")
+            except robots.Refused:
+                pass
+    finally:
+        robots._rules = kept_rules
+        robots._CACHE.pop(went, None)
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -77829,6 +78000,7 @@ def main() -> int:
     errors += check_page_reader_is_off_until_turned_on_and_counts_as_read()
     errors += check_every_coverage_reader_knows_page_read()
     errors += check_page_read_trial_is_inert_and_holds_no_text()
+    errors += check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()
