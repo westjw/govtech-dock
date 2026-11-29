@@ -26,6 +26,8 @@ import { themed } from "./_signin_page.js";
 import { SWITCH_MARK } from "./_card.js";
 import { signedIn } from "./_identity.js";
 import { ownerTag } from "./api/saved.js";
+import { json } from "./_mail.js";
+import { readsSaved, withCors } from "./_cors.js";
 
 /* WHOSE SAVED LIST THIS BROWSER SHOULD HOLD, told to the page before it draws
  * one (2026-11-18). The board keeps a copy of the signed-in person's saved
@@ -446,7 +448,10 @@ export function disguisedPath(request) {
   return /^\/admin(\/|$)/.test(canon) && !/^\/admin(\/|$)/.test(raw);
 }
 
-export async function onRequest(context) {
+/* THE CHAIN: the gate, the /admin spellings, the route, the frame and policy
+ * headers, the cache rules, the owner's tag, the head rewrite - in that order,
+ * for every request. onRequest below wraps it. */
+async function serve(context) {
   const { request, next } = context;
   // FIRST, before anything is served or rewritten: while the site is
   // signed-in only, nothing below this line runs for a visitor without a
@@ -493,4 +498,31 @@ export async function onRequest(context) {
     .on("head", new Head(meta));
   if (meta.ld) rw = rw.on("head", new Ld(meta.ld));
   return rw.transform(res);
+}
+
+/* THE OUTERMOST LAYER. Everything above is the chain; this is what the browser
+ * gets. For ONE request it says what the chain cannot say for itself: a GET of
+ * /api/saved is the Job Hunter page's to read (functions/_cors.js). The
+ * permission is put on the answer HERE and not in the route, because the gate
+ * runs before the route and answers a signed-out, expired or unreadable sign-in
+ * itself - a 403 or 503 the route never sees, and the one answer the page has
+ * to be able to read to say "sign in on SLED JOBS". An answer with no
+ * permission reaches the page as a failed fetch, the same as being offline.
+ * So the gate's refusal, the route's 200, 403, 501 and 503, and the 503 below
+ * all pass through withCors, and nothing that adds a header on the way out can
+ * get past it (it removes every Access-Control-* header before it says its own).
+ *
+ * A THROW IS AN ANSWER TOO. Anything in the chain that throws for this request
+ * would be the platform's own error page, with no permission on it, and the
+ * page would read it as the Mac being offline. It becomes the route's own
+ * "unavailable" 503, with the permission. Every other request is untouched: a
+ * throw there is still the platform's to answer, and no header is added. */
+export async function onRequest(context) {
+  const { request } = context;
+  if (!readsSaved(request)) return serve(context);
+  try {
+    return withCors(await serve(context), request);
+  } catch (e) {
+    return withCors(json({ error: "unavailable" }, 503), request);
+  }
 }

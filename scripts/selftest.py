@@ -3856,10 +3856,17 @@ def check_the_site_is_signed_in_only_until_launch() -> int:
     mw = "\n".join(ln.split("//")[0] for ln in mw.splitlines())
     if 'from "./_gate.js"' not in mw:
         errors += fail("the root middleware no longer imports the gate")
-    on = mw[mw.find("export async function onRequest"):]
+    # The chain is `serve`; the exported onRequest wraps it, so that the CORS
+    # answer for GET /api/saved is decided outside the gate (functions/_cors.js,
+    # check_saved_roles_reach_only_the_hunter_origin)
+    chain_at, wrap_at = mw.find("async function serve("), mw.find("export async function onRequest(")
+    on = mw[chain_at:wrap_at] if 0 <= chain_at < wrap_at else ""
     if "gate(" not in on or on.find("gate(") > on.find("next()"):
         errors += fail("the root middleware serves the page before asking the "
                        "gate, so the gate decides nothing")
+    if wrap_at < 0 or "serve(context)" not in mw[wrap_at:]:
+        errors += fail("the exported onRequest no longer runs the chain (serve), "
+                       "so the gate is not wired")
     for routes in (ROOT / "_routes.json", ROOT / "functions" / "_routes.json"):
         if routes.exists():
             errors += fail(f"{routes.relative_to(ROOT)} exists; a route list that "
@@ -5305,12 +5312,33 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
     sign-in cookie and hides the answer unless GET /api/saved says, for
     exactly that origin, that the page may read it.
 
-    Run through scripts/saved_cors_harness.mjs: the real module and a D1
-    stand-in. Each rule is a way this goes wrong: a wildcard or a near-miss
-    origin (www, http, a suffix or a prefix of the host, a port, another
-    case) that reads a person's list; the permission missing from the 403
-    that tells the page to ask for a sign-in; a missing Vary that lets a cache
-    hand one origin's permission to another; a POST that gets any of it.
+    THE CONTRACT, held here in its own words and not read back from the code:
+    a GET of exactly /api/saved, from exactly https://hunter.sledjobs.com,
+    gets Access-Control-Allow-Origin (that origin) and -Allow-Credentials
+    (true) and NO OTHER Access-Control-* header; every answer to that request,
+    to any origin or none, carries Origin among the tokens of Vary. A POST, a
+    preflight, any other method and any other path get no Access-Control-*
+    header at all, even from the hunter origin, and nothing answers OPTIONS.
+
+    THE ANSWER THAT MATTERS IS NOT THE ROUTE'S. The site's gate runs first and
+    refuses a signed-out, expired or bad sign-in itself (403 not_signed_in, or
+    503 when Access's keys cannot be read): the route never runs, and the
+    first version of this check drove only the route, so it passed while that
+    refusal reached the browser with no permission - a failed fetch, not the
+    "sign in on SLED JOBS" the page was to say (the review of 2026-11-28).
+    scripts/saved_cors_harness.mjs therefore drives it three ways: the route
+    on its own, the REAL root middleware (gate, frame and policy headers, cache
+    rules, owner tag, and the outermost CORS layer) with next() dispatching to
+    the route as Pages does, and functions/_cors.js on awkward responses. A
+    layer that adds a header after the route answers, a route that throws and a
+    spelling of the path Pages might route to the same function are each in
+    it. Each rule is a way this goes wrong: a wildcard, a reflected origin or a
+    near-miss origin (www, http, a suffix or prefix of the host, a port,
+    another case) that reads a person's list; the permission missing from the
+    gate's refusal that tells the page to ask for a sign-in; an extra header
+    (Allow-Headers, Max-Age); an OPTIONS handler; a Vary that is overwritten,
+    or missing, so a cache hands one origin's permission to another; CORS on
+    a POST or another path.
     """
     import shutil, subprocess, json as _json
     if not shutil.which("node"):
@@ -5324,28 +5352,189 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
         d = _json.loads(r.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError) as exc:
         return fail(f"saved_cors_harness.mjs printed no JSON ({exc}): {r.stderr[-300:]}")
-    errors = 0
+
     hunter = "https://hunter.sledjobs.com"
-    for name, status in (("list", 200), ("not_signed_in", 403), ("not_configured", 501), ("unavailable", 503)):
-        got = d.get(name) or {}
-        want = {"status": status, "acao": hunter, "acac": "true", "vary": "Origin"}
-        if got != want:
-            errors += fail(f"/api/saved GET {name}: the hunter origin must be told it may read the answer "
-                           f"(every status, so the page can say why there is no list): got {got}, want {want}")
-    for origin, got in sorted((d.get("strangers") or {}).items()) + [("(no Origin header)", d.get("no_origin") or {})]:
-        if got.get("acao") is not None or got.get("acac") is not None:
-            errors += fail(f"/api/saved GET: origin {origin!r} was given permission to read a person's saved list: {got}")
-        if got.get("vary") != "Origin":
-            errors += fail(f"/api/saved GET: the answer to origin {origin!r} carries no 'Vary: Origin', so a cache "
-                           f"could hand the hunter origin's permission to it: {got}")
-    if len(d.get("strangers") or {}) < 10:
-        errors += fail(f"the harness no longer tries the look-alike origins: {sorted(d.get('strangers') or {})}")
-    for name, status in (("post_hunter", 403), ("post_own", 200)):
-        got = d.get(name) or {}
-        if got.get("status") != status or got.get("acao") is not None or got.get("acac") is not None:
-            errors += fail(f"/api/saved POST {name}: a POST must get no CORS at all, and the hunter origin's must "
-                           f"still be refused by fromOurPage (want status {status}): {got}")
-    return errors
+    both = ["access-control-allow-credentials", "access-control-allow-origin"]
+    gated = bool(d.get("gated"))
+    errors = [0, 0]                         # [printed, counted]
+
+    def bad(msg: str) -> int:
+        # a break that spoils every answer would print a hundred lines; the
+        # first fifteen say what is wrong, the count says how much
+        errors[1] += 1
+        if errors[0] < 15:
+            errors[0] += 1
+            return fail(msg)
+        return 0
+
+    tokens = lambda v: [t.strip().lower() for t in (v or "").split(",") if t.strip()]
+
+    # ---- the modules and what they export (Pages reads these names) -------------
+    ex = d.get("exports") or {}
+    handlers = lambda k: sorted(n for n in (ex.get(k) or []) if n.startswith("onRequest"))
+    if ex.get("cors") is None or d.get("unit") is None:
+        bad("functions/_cors.js is missing or will not load: the answer is not decided in one place, "
+            "so nothing below can be said for the module itself")
+    if handlers("saved") != ["onRequestGet", "onRequestPost"]:
+        bad(f"functions/api/saved.js exports {handlers('saved')}: it answers GET and POST only - an "
+            f"OPTIONS handler (or a bare onRequest) would answer a preflight")
+    if handlers("cors"):
+        bad(f"functions/_cors.js exports {handlers('cors')}: a helper module is not a route")
+    if handlers("middleware") != ["onRequest"]:
+        bad(f"functions/_middleware.js exports {handlers('middleware')}: one onRequest, for every method")
+    if d.get("hunter_origin") != hunter or d.get("saved_path") != "/api/saved":
+        bad(f"functions/_cors.js names {d.get('hunter_origin')!r} and {d.get('saved_path')!r}: "
+            f"it must be exactly {hunter!r} and '/api/saved'")
+
+    # ---- every recorded answer against the contract ---------------------------
+    answers = d.get("answers") or []
+    if len(answers) < 300:
+        bad(f"the harness recorded {len(answers)} answers; the contract is judged on many more than that")
+    sign_in_refusal = (403, "not_signed_in", not gated)
+    want_chain = {
+        "signed_in": (200, None, True),
+        "session_with_access_down": (200, None, True),
+        "signed_out": sign_in_refusal, "expired": sign_in_refusal,
+        "bad_cookie": sign_in_refusal, "foreign_secret": sign_in_refusal,
+        "access_down": (503, "sign_in_unverifiable", False) if gated else (403, "not_signed_in", True),
+        "not_configured": (501, "not_configured", True),
+        "db_down": (503, "unavailable", True),
+        "route_throws": (503, "unavailable", True),
+        "next_throws": (503, "unavailable", True),
+        "query_string": (200, None, True),
+        "query_string_signed_out": sign_in_refusal,
+        "after_star": (200, None, True), "after_reflect": (200, None, True),
+        "after_extras": (200, None, True), "after_vary_cookie": (200, None, True),
+        "post_hunter": (403, "not_from_this_site", True),
+        "post_own": (200, None, True),
+    }
+    want_direct = {"signed_in": (200, None), "signed_out": (403, "not_signed_in"),
+                   "not_configured": (501, "not_configured"), "db_down": (503, "unavailable"),
+                   "post_hunter": (403, "not_from_this_site"), "post_own": (200, None)}
+    seen_states: set = set()
+    seen_origins: set = set()
+    for a in answers:
+        who = (f"{a.get('via')} {a.get('label')}: {a.get('method')} {a.get('path')} "
+               f"from origin {a.get('origin')!r}")
+        if a.get("label") in ("other_path_throws", "other_method_throws"):
+            if not a.get("threw"):
+                bad(f"{who}: a throw on another path or by another method was turned into an answer; only a GET "
+                    f"of /api/saved is the middleware's to answer - everything else must be as it was")
+            continue
+        if a.get("threw"):
+            bad(f"{who}: the request threw instead of being answered - the page would be given the "
+                f"platform's own error page, with no permission on it")
+            continue
+        asks = a.get("method") == "GET" and a.get("pathname") == "/api/saved"
+        want_acx = (both if a.get("origin") == hunter else []) if asks else []
+        if a.get("acx") != want_acx:
+            bad(f"{who} (status {a.get('status')}): the Access-Control-* headers are {a.get('acx')}, "
+                f"want exactly {want_acx}"
+                + (" - the hunter origin must be told it may read the answer, on every status, so the page "
+                   "can say why there is no list" if want_acx else
+                   " - no permission, and no other Access-Control header, for anything else"))
+        if want_acx and (a.get("acao") != hunter or a.get("acac") != "true"):
+            bad(f"{who}: Allow-Origin {a.get('acao')!r} / Allow-Credentials {a.get('acac')!r}, want {hunter!r} / 'true'")
+        if not want_acx and (a.get("acao") is not None or a.get("acac") is not None):
+            bad(f"{who}: the answer carries permission to read ({a.get('acao')!r}, {a.get('acac')!r})")
+        vary = tokens(a.get("vary"))
+        if asks and vary.count("origin") != 1:
+            bad(f"{who}: Vary is {a.get('vary')!r}; 'Origin' must be one of its tokens, once, or a cache "
+                f"could hand the hunter origin's permission to another origin")
+        if not asks and "origin" in vary:
+            bad(f"{who}: Vary is {a.get('vary')!r}; only a GET of /api/saved varies on Origin")
+        if a.get("label") == "after_vary_cookie" and asks and sorted(vary) != ["cookie", "origin"]:
+            bad(f"{who}: a Vary another layer set ('Cookie') must be merged with Origin, not replaced: "
+                f"got {a.get('vary')!r}")
+        if asks and "no-store" not in (a.get("cache") or ""):
+            bad(f"{who}: Cache-Control is {a.get('cache')!r}; every answer to GET /api/saved is one person's list "
+                f"(or the reason there is none) and must be no-store")
+        if asks:
+            seen_origins.add(a.get("origin"))
+        if a.get("via") == "chain" and a.get("label") in want_chain:
+            seen_states.add(a["label"])
+            got = (a.get("status"), a.get("error"), a.get("reached"))
+            if got != want_chain[a["label"]]:
+                bad(f"{who}: status/error/route-reached is {got}, want {want_chain[a['label']]} - the "
+                    f"harness is not driving the case it says it is")
+        if a.get("via") == "direct" and a.get("label") in want_direct:
+            got = (a.get("status"), a.get("error"))
+            if got != want_direct[a["label"]]:
+                bad(f"{who}: status/error is {got}, want {want_direct[a['label']]}")
+    for state in want_chain:
+        if state not in seen_states and not state.startswith(("post_", "query_", "after_")):
+            bad(f"the harness never drove {state!r} through the chain")
+    for label in ("after_star", "after_reflect", "after_extras", "after_vary_cookie", "preflight",
+                  "preflight_signed_in", "method_OPTIONS", "method_POST", "other_path", "routed_elsewhere",
+                  "other_path_throws", "other_method_throws", "query_string", "post_hunter"):
+        if not any(a.get("label") == label for a in answers):
+            bad(f"the harness never drove {label!r}")
+    if len({o for o in seen_origins if o not in (hunter, None)}) < 12:
+        bad(f"the harness no longer tries the look-alike origins: {sorted(o for o in seen_origins if o)}")
+    if None not in seen_origins:
+        bad("the harness never asks without an Origin header")
+    if not any(a.get("via") == "chain" and a.get("label") == "signed_out" and a.get("reached") is False
+               for a in answers) and gated:
+        bad("the site is gated and the signed-out answer did not come from the gate: the case that matters "
+            "(the gate's refusal) is not being driven")
+
+    # ---- functions/_cors.js on its own ---------------------------------------
+    u = d.get("unit") or {}
+    aw = u.get("awkward") or {}
+    for who_ in ("hunter", "stranger", "none") if u else ():
+        got = aw.get(who_) or {}
+        want_a = both if who_ == "hunter" else []
+        if got.get("acx") != want_a or got.get("acao") != (hunter if who_ == "hunter" else None) \
+                or got.get("acac") != ("true" if who_ == "hunter" else None):
+            bad(f"_cors.js withCors on an answer that already carried Access-Control-* headers ({who_}): got "
+                f"{got.get('acx')} / {got.get('acao')!r} / {got.get('acac')!r}, want exactly {want_a} - every header "
+                f"another layer left must go before it says its own")
+        if sorted(tokens(got.get("vary"))) != ["cookie", "origin"]:
+            bad(f"_cors.js withCors ({who_}): Vary is {got.get('vary')!r}, want 'Cookie' kept and 'Origin' added")
+        if (got.get("status"), got.get("text"), got.get("keep"), got.get("type")) != \
+                (403, "kept body", "1", "application/json"):
+            bad(f"_cors.js withCors ({who_}) changed the answer it was given: {got}")
+    if u and u.get("twice") != aw.get("hunter"):
+        bad(f"_cors.js withCors twice (the route's and the middleware's) is not the same as once: {u.get('twice')}")
+    fz = u.get("frozen") or {}
+    if u and (fz.get("status"), fz.get("location"), fz.get("acao")) != (302, "https://sledjobs.com/elsewhere", hunter):
+        bad(f"_cors.js withCors on an answer whose headers cannot be changed (a redirect): {fz}")
+    nb = u.get("no_body") or {}
+    if u and nb != {str(s_): {"status": s_, "acao": hunter} for s_ in (204, 205, 304)}:
+        bad(f"_cors.js withCors on an answer whose status has no body (204, 205, 304): {nb}")
+    for k, v in (u.get("other_request_untouched") or {}).items():
+        if v != {"status": 202, "acao": "*", "vary": None, "acac": None}:
+            bad(f"_cors.js withCors changed an answer to a request that is not a GET of /api/saved ({k}): {v}")
+    if u and len(u.get("other_request_untouched") or {}) != 3:
+        bad("the harness no longer asks _cors.js about the requests that must be left alone")
+    if u and u.get("reads") != {"GET /api/saved": True, "GET /api/saved?x=1": True, "POST /api/saved": False,
+                          "HEAD /api/saved": False, "OPTIONS /api/saved": False, "GET /api/saved/": False,
+                          "GET /API/saved": False, "GET /api/savedx": False, "GET /api/saved/x": False,
+                          "GET /x/api/saved": False, "GET /": False}:
+        bad(f"_cors.js readsSaved is not 'a GET of exactly /api/saved': {u.get('reads')}")
+    if u and ({k for k, v in (u.get("hunter") or {}).items() if v} != {hunter} or len(u.get("hunter") or {}) < 15):
+        bad(f"_cors.js isHunter accepts {sorted(k for k, v in (u.get('hunter') or {}).items() if v)}: "
+            f"only {hunter!r}, compared whole")
+
+    # ---- nothing else in the Functions says Access-Control-* --------------------
+    # The chain is driven with stand-ins for the other routes, so this is the
+    # reach for them: a header named anywhere but functions/_cors.js is a path
+    # that is not /api/saved handing out permission to read.
+    for f in sorted((ROOT / "functions").rglob("*.js")):
+        rel = f.relative_to(ROOT).as_posix()
+        if rel == "functions/_cors.js":
+            continue
+        code = re.sub(r"/\*[\s\S]*?\*/", "", f.read_text())
+        code = "\n".join(re.sub(r"(^|\s)//.*$", "", ln) for ln in code.splitlines())
+        if re.search(r"access-control-", code, re.I):
+            bad(f"{rel} names an Access-Control-* header: the only place that may is functions/_cors.js, "
+                f"for GET /api/saved from the hunter origin")
+    mwtext = (ROOT / "functions" / "_middleware.js").read_text()
+    if 'from "./_cors.js"' not in mwtext or 'from "../_cors.js"' not in (ROOT / "functions" / "api" / "saved.js").read_text():
+        bad("the middleware or the route no longer imports functions/_cors.js: the answer must be decided in one place")
+    if errors[1] > errors[0]:
+        fail(f"... and {errors[1] - errors[0]} more")
+    return errors[1]
 
 
 def check_an_alert_signup_keeps_its_promises() -> int:

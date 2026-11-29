@@ -81,8 +81,8 @@
 import { signedIn } from "../_identity.js";
 import { fromOurPage, sha256u } from "../_session.js";
 import { json } from "../_mail.js";
-import { DOMAIN } from "../_brand.js";
 import { cleanSaved, cleanRemoved, MAX_SAVED, TOMBSTONE_DAYS } from "../_saved.js";
+import { withCors } from "../_cors.js";
 
 export const MAX_BODY = 600_000;
 export const WRITES_PER_DAY = 3000;
@@ -180,33 +180,23 @@ async function who(request, env) {
  * jobhunter"). Job Hunter is a page at hunter.<DOMAIN>, which is the same SITE
  * as this one (one registrable domain) and a different ORIGIN, so the browser
  * sends the sign-in cookie (SameSite=Lax allows same-site requests) but will
- * not let that page read the answer unless this answers with CORS for exactly
- * that origin. Nothing else changes: it is still the signed-in person's own
- * list, still by the hash, and Job Hunter keeps what it is handed as
- * bookmarks, never as a reason to spend (its CLAUDE.md, "Saved on SLED JOBS").
+ * not let that page read the answer unless the answer says so. Nothing else
+ * changes: it is still the signed-in person's own list, still by the hash, and
+ * Job Hunter keeps what it is handed as bookmarks, never as a reason to spend
+ * (its CLAUDE.md, "Saved on SLED JOBS").
  *
- *   - EXACTLY ONE ORIGIN, compared whole: https://hunter.<DOMAIN>. Not www, not
- *     http, not a suffix or a prefix of it, not "null", not a wildcard; the
- *     answer for any other origin carries no Allow-Origin at all.
- *   - EVERY GET ANSWER carries it for that origin - 403 not_signed_in, 501 and
- *     503 as well as the list - so the page can read why there is no list and
- *     say "sign in on SLED JOBS" instead of showing a blank.
- *   - Vary: Origin ALWAYS, on answers to other origins too, so a cache can
- *     never hand one origin's permission to another.
- *   - GET ONLY. A POST gets no CORS and stays refused from any other site by
- *     fromOurPage; there is no OPTIONS handler because a GET with no custom
- *     header is a simple request and needs no preflight. Job Hunter's own
- *     answer reads nothing here: the page sends the list to its own server. */
-const HUNTER_ORIGIN = `https://hunter.${DOMAIN}`;
-function withCors(res, request) {
-  res.headers.set("Vary", "Origin");
-  if (request.headers.get("Origin") === HUNTER_ORIGIN) {
-    res.headers.set("Access-Control-Allow-Origin", HUNTER_ORIGIN);
-    res.headers.set("Access-Control-Allow-Credentials", "true");
-  }
-  return res;
-}
-
+ * WHAT IS SAID, AND WHERE, is functions/_cors.js: for a GET of exactly
+ * /api/saved, from exactly https://hunter.<DOMAIN>, Allow-Origin and
+ * Allow-Credentials, and Vary: Origin on every answer to that request. A POST
+ * and every other path get nothing, and there is no OPTIONS handler (a GET with
+ * no header of its own is a simple request and is not preflighted).
+ *
+ * THIS FILE SAYS IT FOR ITS OWN ANSWERS, so it is right when called on its own;
+ * it is NOT the place the promise is kept. The site's gate answers a signed-out,
+ * expired or unreadable sign-in before this route runs, so the 403 that tells
+ * the page "sign in on SLED JOBS" never came from here. functions/_middleware.js
+ * says it again around the whole chain, outermost, and that is the answer the
+ * browser sees. */
 async function readList(request, env) {
   if (!env.DB) return json({ error: "not_configured" }, 501);
   const me = await who(request, env);
@@ -220,6 +210,8 @@ async function readList(request, env) {
 }
 
 export async function onRequestGet({ request, env }) {
+  // withCors says something only for a GET of exactly /api/saved: a spelling
+  // Pages might route here too gets nothing, as it does at the outer layer
   return withCors(await readList(request, env), request);
 }
 

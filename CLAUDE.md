@@ -1372,6 +1372,11 @@ as the `/admin` door, and the verifier both doors share lives in
 `functions/_access.js`.
 - Launch is `GATED = false` in `_gate.js`, plus narrowing the Access
   application back to `/admin` (DEPLOY.md §3).
+- The one thing decided OUTSIDE the gate: the CORS answer for `GET /api/saved`
+  (below, "Job Hunter may read the list") is put on whatever the chain answers,
+  the gate's own refusal included, by the exported `onRequest` that wraps the
+  chain (`serve`). A refusal the gate makes first is the very answer that page
+  has to be able to read.
 - Both doors hold only while the Function runs. On the Free plan the Pages
   project must be set to **Fail closed**, or a spent daily allowance serves
   every static file with no gate.
@@ -3247,24 +3252,92 @@ Rules that hold here:
   able to see them and select to score them on jobhunter").** The Job
   Hunter page is at `hunter.<DOMAIN>`: the same SITE as this one, so the
   browser sends the sign-in cookie (`__Host-sj_session` is SameSite=Lax), and
-  a different ORIGIN, so it hides the answer unless `GET /api/saved` says
-  that page may read it. `withCors` in `functions/api/saved.js` does exactly
-  that and nothing else: `Access-Control-Allow-Origin` and
-  `Access-Control-Allow-Credentials` for the ONE origin `https://hunter.<DOMAIN>`
-  compared whole (not www, not http, not a suffix, prefix, port or other case
-  of it, not `null`, never `*`), on EVERY GET answer (403 `not_signed_in`,
-  501 and 503 too, so the page can tell the person to sign in here instead of
-  showing a blank), and `Vary: Origin` on every one so a cache cannot hand one
-  origin's permission to another. A POST gets no CORS and is still refused from
-  any other site by `fromOurPage`; there is no OPTIONS handler, because a GET
-  with no custom header is a simple request. No service token, no secret and
-  no dashboard step: the person's own sign-in is the whole of the identity,
-  and Job Hunter's own server only ever sees the list the page hands it (its
-  CLAUDE.md, "Saved on SLED JOBS"). `check_saved_roles_reach_only_the_hunter_origin`
-  runs `scripts/saved_cors_harness.mjs` (the real module, a D1 stand-in); 9 of
-  9 deliberate breakages caught (any origin allowed; a prefix, a substring and
-  a case-blind match; no credentials header; no Vary, or Vary only when
-  allowed; CORS on the 200 alone; CORS on the POST).
+  a different ORIGIN, so it hides the answer unless the answer says that page
+  may read it. A page that may not read an answer sees a failed fetch, the
+  same as the Mac being offline, and not the `403 not_signed_in` it needs in
+  order to say "sign in on SLED JOBS".
+  - **What is said, and nothing more** (`functions/_cors.js`): for a GET of
+    exactly `/api/saved` from exactly `https://hunter.<DOMAIN>`, compared
+    whole (not www, not http, not a suffix, prefix, port, trailing dot or
+    other case of it, not `null`, never `*`), `Access-Control-Allow-Origin`
+    (that origin) and `Access-Control-Allow-Credentials: true`, and NO other
+    `Access-Control-*` header (no Allow-Headers, Allow-Methods, Max-Age or
+    Expose-Headers); and `Vary: Origin` on EVERY answer to that request, to
+    other origins and to none as well, merged with a Vary already there and
+    never replacing it, so a cache cannot hand one origin's permission to
+    another. A POST, any other method and any other path get nothing at all,
+    even from the hunter origin. The path is exact: a query string is the
+    same path, while `/api/saved/`, another case and `/api/savedx` are other
+    paths and get nothing, at both layers below.
+  - **It is decided at the OUTERMOST layer, because the gate answers first.**
+    `functions/_gate.js` refuses a signed-out, expired or bad sign-in itself
+    (403 `not_signed_in`, or 503 `sign_in_unverifiable` when Access's keys
+    cannot be read) and `saved.js` never runs, so a permission given only in
+    `saved.js` left out the answer the page most needs. `withCors` (one
+    function) is therefore called twice: by `functions/api/saved.js`, so the
+    route is right when called on its own, and by the exported `onRequest` of
+    `functions/_middleware.js`, which wraps the whole chain (`serve`: gate,
+    frame and policy headers, cache rules, owner tag, route) for exactly that
+    request and puts it on whatever comes out: the gate's refusal, the route's
+    200, 403, 501 and 503, and the 503 `{error: "unavailable"}` it makes
+    itself when something in the chain throws (otherwise the platform's own
+    error page, with no permission on it). A throw for any other request is
+    still the platform's, untouched. `withCors` also REMOVES every
+    `Access-Control-*` header an answer already carries before it says its
+    own, so no layer between the route and the browser (a wildcard, a
+    reflected origin, Allow-Headers) can get past it. Every answer is
+    `no-store`. (The first version said it in `saved.js` only, this paragraph
+    and its commit said every GET answer carried it, and its check drove only
+    the route, so it passed while the gate's 403 `not_signed_in` carried none:
+    a blind review reproduced it in a real browser, 2026-11-28.)
+  - **There is no OPTIONS handler, and there must not be one.** The page's
+    request has to be a plain GET with `credentials: "include"` and no header
+    beyond the ones a browser sends itself (`Accept` is fine; `Content-Type`
+    and `X-Requested-With` are not): anything else makes the browser send a
+    preflight first, which carries no cookie, so the gate refuses it with no
+    permission and the fetch fails. A GET like that is a "simple request" and
+    needs none.
+  - **What this cannot reach:** an answer that never meets our code
+    (Cloudflare's own refusals; the free plan's day of Functions requests
+    spent with the project on "Fail open") carries no permission from
+    anywhere. The page treats a failed fetch as "could not read the list" and
+    says to sign in on SLED JOBS and reload, which is also what it says for
+    `not_signed_in`.
+  - No service token, no secret and no dashboard step: the person's own
+    sign-in is the whole of the identity, and Job Hunter's own server only
+    ever sees the list the page hands it (its CLAUDE.md, "Saved on SLED
+    JOBS").
+  - **The check:** `check_saved_roles_reach_only_the_hunter_origin` runs
+    `scripts/saved_cors_harness.mjs` three ways, each with no network: the
+    route on its own; the REAL root middleware with `next()` dispatching to
+    the route as Pages does (signed in, signed out, expired, bad and
+    foreign-secret cookies, Access's keys unreadable, no database, a database
+    that is down, a route that throws, a layer that adds a header after the
+    route answers, every look-alike origin and none, every other method, a
+    preflight, a POST from the hunter origin, other paths and the spellings of
+    this one); and `_cors.js` on awkward responses (a Vary already there,
+    foreign Access-Control headers, a redirect whose headers cannot be
+    changed, a status with no body). The verdicts are written in Python from
+    the contract above, not read back from the code: the FULL set of
+    `Access-Control-*` headers on every answer must equal the expected set,
+    `Origin` must be one Vary token exactly once, no module exports
+    `onRequestOptions` or a bare `onRequest` (but the middleware's one), and
+    no other file under `functions/` names an `Access-Control-` header.
+    Deliberate breakages of the production code, each run against the check
+    in a private copy: 90 tried, 90 caught. They include the reflected origin
+    in `_cors.js` and in the middleware, the middleware deleting
+    Allow-Origin, CORS dropped from the gate's refusal or from its 503 alone
+    or from every answer that is not 2xx, no outer layer at all, a throw left
+    unanswered or answered without CORS or cacheable or with a hand-made
+    Allow-Origin and no Vary, an extra Allow-Headers or Max-Age or
+    Allow-Methods or Expose-Headers (in `_cors.js`, at the outermost layer, or
+    added by a layer in between), an OPTIONS handler or a bare `onRequest`
+    anywhere, Vary overwritten or deleted or missing for strangers or for a
+    request with no Origin, the hunter match loosened to a prefix, suffix,
+    substring, www, http, any case, a port or a trailing dot, CORS on a POST,
+    a HEAD, another path or `/api/saved/`, a cacheable answer. Three more runs
+    must pass: the site launched (`GATED` false), a route that adds its own
+    `Vary: Cookie`, and no change.
 - **Before the sign-in carried them, saved roles stayed local by default.**
   The alert sync below still carries them where no `DB` is bound. It is off
   until someone turns it on
