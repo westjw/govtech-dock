@@ -114,7 +114,7 @@ def available() -> bool:
 
 
 def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
-           want_text: bool = False) -> tuple[str, str, list, str, list, int]:
+           want_text: bool = False, may=None) -> tuple[str, str, list, str, list, int]:
     """Open `url` in the browser and hand back (the address its redirects
     end on, the address the drawn page says it is, its links as [href, text]
     pairs, and - only when asked - its visible text and the addresses of
@@ -140,7 +140,11 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
         sys.path.insert(0, here)
     import ats
     import robots
-    url = ats.resolve(url)
+    # `may(u)` is a caller's own rule for where the walk may go (the page
+    # reader's: still on the company's own site). It is asked of every
+    # redirect hop before the browser opens, and of the address the drawn
+    # page ends on, before anything is read off it.
+    url = ats.resolve(url, may=may)
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as exc:                    # pragma: no cover
@@ -169,6 +173,8 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
                 pass                              # some boards never go idle
             page.wait_for_timeout(settle_ms)
             robots.check(page.url)
+            if may is not None:
+                may(page.url)                     # a script can send a browser on
             links = page.eval_on_selector_all(
                 "a[href]",
                 "els => els.map(e => [e.getAttribute('href') || '', "
@@ -199,7 +205,7 @@ def _join(base: str, ref: str) -> str:
 
 
 def fetch_page(url: str, *, timeout_ms: int = 25000,
-               settle_ms: int = 2200) -> dict:
+               settle_ms: int = 2200, may=None) -> dict:
     """{url, text, links, frames}: the drawn page's own address, its visible
     text, its links as (text, absolute address) pairs and its frames'
     addresses. For scripts/page_reader.py, which reads a page that lists its
@@ -208,9 +214,12 @@ def fetch_page(url: str, *, timeout_ms: int = 25000,
     A PAGE THAT ANSWERED AN ERROR IS NOT A PAGE (HTTP 400 and up: a bot wall's
     403, a 404, a 503). It raises, so the reader never sends it to a model and
     never records a read off it: what the browser drew there is the error's
-    own text, and "no roles listed" would be a zero made of a refusal."""
+    own text, and "no roles listed" would be a zero made of a refusal.
+
+    `may(u)` raises to refuse an address: asked of every redirect hop and of
+    the address the drawn page ends on (_drawn)."""
     _, landed, links, text, frames, status = _drawn(
-        url, timeout_ms=timeout_ms, settle_ms=settle_ms, want_text=True)
+        url, timeout_ms=timeout_ms, settle_ms=settle_ms, want_text=True, may=may)
     if status >= 400:
         raise ValueError(f"the page answered HTTP {status}")
     pairs = [(re.sub(r"\s+", " ", raw or "").strip(), _join(landed, href))

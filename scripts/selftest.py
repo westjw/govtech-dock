@@ -78114,7 +78114,7 @@ def _fake_sync_playwright(spec, log):
     pkg, api = types.ModuleType("playwright"), types.ModuleType("playwright.sync_api")
     api.sync_playwright, pkg.sync_api = Playwright, api
     sys.modules.update({"playwright": pkg, "playwright.sync_api": api})
-    ats.resolve = lambda u: u
+    ats.resolve = lambda u, may=None: u
     try:
         yield
     finally:
