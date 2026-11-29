@@ -46755,6 +46755,13 @@ def check_an_empty_list_counts_only_where_it_is_confirmed() -> int:
             errors += fail(f"an empty WIRE row without its confirmation was not left alone: "
                            f"{text[-300:]}")
 
+        def titled(by_id, doc):
+            by_id["empty-ok-co"]["titles"] = ["Account Executive"]
+        code, text, _ = box.look(box.edited(wl, "wl-empty-titled.json", titled))
+        if "would wire 0" not in text or "does not carry both checks" not in text:
+            errors += fail(f"a confirmed-empty WIRE row that carries a title (no empty row at "
+                           f"all) was not left alone: {text[-300:]}")
+
         def flip(by_id, doc):
             by_id["empty-mute-co"].update(action="WIRE", empty_list={"ruling": "2026-11-29"})
         code, text, _ = box.look(box.edited(wl, "wl-empty-flipped.json", flip))
