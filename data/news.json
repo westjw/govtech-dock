@@ -1,6 +1,6 @@
 {
  "10-8-systems": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-16",
@@ -2018,7 +2018,7 @@
   "state": "none_found"
  },
  "a-m-simpkins-and-associates": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-11",
@@ -2093,7 +2093,7 @@
   "state": "unread"
  },
  "ablespace": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -2234,7 +2234,7 @@
   "state": "items"
  },
  "abnormal-ai": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-05",
@@ -2258,7 +2258,7 @@
   "state": "none_found"
  },
  "absolute-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-13",
@@ -3092,7 +3092,7 @@
   "state": "items"
  },
  "account-tree": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-17",
@@ -3815,7 +3815,7 @@
     "url": "https://www.achieveit.com/resources/2025-state-of-strategy-execution/"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "aci-worldwide": {
   "checked_on": "2026-11-29",
@@ -4054,12 +4054,12 @@
   "state": "unread"
  },
  "aclima": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "action1": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-26",
@@ -4902,7 +4902,7 @@
   "state": "items"
  },
  "adsystech": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -5848,7 +5848,7 @@
   "state": "none_found"
  },
  "aidfinder": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -7349,7 +7349,7 @@
   "state": "none_found"
  },
  "alteryx-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-10",
@@ -7454,12 +7454,12 @@
   "state": "none_found"
  },
  "altumint-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
  "am": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -7690,7 +7690,7 @@
   "state": "unread"
  },
  "am-quartex": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -8727,7 +8727,7 @@
   "state": "items"
  },
  "amsimpkins-associates": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-11",
@@ -9259,11 +9259,11 @@
   "state": "items"
  },
  "answerr-ai": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-28",
     "headline": "Best AI skills assessment tools in 2026: an honest comparison by use case",
     "kind": "press",
@@ -9272,7 +9272,7 @@
    },
    {
     "date": "2026-11-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-28",
     "headline": "What is AI transformation, and how do you measure whether it is working?",
     "kind": "press",
@@ -9281,7 +9281,7 @@
    },
    {
     "date": "2026-11-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-28",
     "headline": "AI capability vs AI literacy vs AI fluency: what each means and how to measure it",
     "kind": "press",
@@ -9290,7 +9290,7 @@
    },
    {
     "date": "2026-11-26",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-28",
     "headline": "AI fluency frameworks compared: Zapier, Anthropic's 4Ds and capability-based assessment",
     "kind": "press",
@@ -9299,7 +9299,7 @@
    },
    {
     "date": "2026-11-26",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-28",
     "headline": "AI skills assessment vs cognitive aptitude test: what each tells you",
     "kind": "press",
@@ -9308,7 +9308,7 @@
    },
    {
     "date": "2026-11-26",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-28",
     "headline": "How AI hiring assessments work: what the candidate does and what you get",
     "kind": "press",
@@ -9726,7 +9726,7 @@
   "state": "items"
  },
  "appian": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -9736,7 +9736,7 @@
   "state": "none_found"
  },
  "apply-government-solutions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-08-05",
@@ -10354,7 +10354,7 @@
   "state": "items"
  },
  "argyle": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-05",
@@ -10645,7 +10645,7 @@
   "state": "items"
  },
  "aristotlek12": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-13",
@@ -10981,7 +10981,7 @@
   "state": "none_found"
  },
  "armis": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -11051,7 +11051,7 @@
   "state": "none_found"
  },
  "ascend-analytics": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-12",
@@ -11788,7 +11788,7 @@
   "state": "none_found"
  },
  "atlassian": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-16",
@@ -11808,7 +11808,7 @@
   "state": "none_found"
  },
  "atomic-jolt": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-03-24",
@@ -13001,7 +13001,7 @@
   "state": "items"
  },
  "awe-learning": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -13793,7 +13793,7 @@
   "state": "none_found"
  },
  "ballotda": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-01",
@@ -14508,7 +14508,7 @@
   "state": "items"
  },
  "baseform": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -15105,11 +15105,11 @@
   "state": "unread"
  },
  "beanstack": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-12",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-11-12",
     "headline": "Student Reading Snapshot: Turning Reading Data Into Action",
     "kind": "press",
@@ -15118,7 +15118,7 @@
    },
    {
     "date": "2026-10-30",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-30",
     "headline": "Meet Book Talks with Benny",
     "kind": "press",
@@ -15127,7 +15127,7 @@
    },
    {
     "date": "2026-10-29",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-10-29",
     "headline": "for Native American and Indigenous Heritage Month",
     "kind": "press",
@@ -15136,7 +15136,7 @@
    },
    {
     "date": "2026-10-20",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-10-20",
     "headline": "7 Questions That Reveal Whether Your Reading Program Is Working",
     "kind": "press",
@@ -15145,7 +15145,7 @@
    },
    {
     "date": "2026-10-16",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-10-16",
     "headline": "Reading Challenges to Build Schoolwide Reading Culture",
     "kind": "press",
@@ -15154,7 +15154,7 @@
    },
    {
     "date": "2026-10-13",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-10-13",
     "headline": "Why Independent Reading Practice Matters",
     "kind": "press",
@@ -15567,7 +15567,7 @@
   "state": "items"
  },
  "bell-data-systems": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -16224,7 +16224,7 @@
   "state": "items"
  },
  "bibliocommons": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-03",
@@ -16455,7 +16455,7 @@
   "state": "items"
  },
  "bibliotheca": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -16691,7 +16691,7 @@
   "state": "items"
  },
  "biddle-consulting-group": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -17515,7 +17515,7 @@
   "state": "items"
  },
  "bk-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -17756,7 +17756,7 @@
   "state": "none_found"
  },
  "blackbaud": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-17",
@@ -17906,7 +17906,7 @@
   "state": "items"
  },
  "blackberry": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -18073,7 +18073,7 @@
   "state": "items"
  },
  "blitzz-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-28",
@@ -18301,7 +18301,7 @@
     "url": "https://blitzz.co/blog/7-questions-to-ask-before-buying-field-photo-documentation-software"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "blocksi": {
   "checked_on": "2026-11-29",
@@ -18309,7 +18309,7 @@
   "state": "none_found"
  },
  "blr": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -18319,7 +18319,7 @@
   "state": "none_found"
  },
  "bludot": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-26",
@@ -18729,7 +18729,7 @@
   "state": "items"
  },
  "boardbook": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -20199,7 +20199,7 @@
   "state": "unread"
  },
  "botcopy": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -20435,7 +20435,7 @@
   "state": "none_found"
  },
  "brandt-information-services": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-05",
@@ -20567,7 +20567,7 @@
   "state": "none_found"
  },
  "brickfield-education-labs": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -21618,7 +21618,7 @@
   "state": "items"
  },
  "businessolver": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -21942,7 +21942,7 @@
   "state": "items"
  },
  "busplanner": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -23451,7 +23451,7 @@
   "state": "none_found"
  },
  "campusmind": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-12",
@@ -23535,7 +23535,7 @@
   "state": "items"
  },
  "can-am-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -23712,7 +23712,7 @@
   "state": "items"
  },
  "canibuild": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-19",
@@ -23943,7 +23943,7 @@
   "state": "items"
  },
  "cantata-health-solutions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -24294,7 +24294,7 @@
   "state": "items"
  },
  "care-predictor": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -25065,7 +25065,7 @@
   "state": "none_found"
  },
  "ccs-health": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -26516,7 +26516,7 @@
   "state": "items"
  },
  "champ-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -26929,7 +26929,7 @@
   "state": "items"
  },
  "chmura-economics-analytics": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -27920,7 +27920,7 @@
   "state": "none_found"
  },
  "citiz3n": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-03",
@@ -28618,7 +28618,7 @@
   "state": "items"
  },
  "civic-roundtable": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -29223,7 +29223,7 @@
   "state": "none_found"
  },
  "clarity-movement": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -30244,7 +30244,7 @@
   "state": "items"
  },
  "clearspeed": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-16",
@@ -31298,7 +31298,7 @@
   "state": "items"
  },
  "cloudera": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-18",
@@ -31340,12 +31340,12 @@
   "state": "items"
  },
  "cloudflare": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "cloudlabs-by-spektra-systems": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-09",
@@ -31837,7 +31837,7 @@
   "state": "items"
  },
  "codio": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-02",
@@ -32068,7 +32068,7 @@
   "state": "items"
  },
  "codoxo": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -32610,7 +32610,7 @@
   "state": "items"
  },
  "collabrios-health": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-17",
@@ -33264,7 +33264,7 @@
   "state": "items"
  },
  "collegevine": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -33588,7 +33588,7 @@
   "state": "items"
  },
  "commvault": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-10",
@@ -34151,7 +34151,7 @@
   "state": "items"
  },
  "confidentialmind": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -34774,7 +34774,7 @@
   "state": "unread"
  },
  "constituo-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2025-05-06",
@@ -34803,7 +34803,7 @@
   "state": "unread"
  },
  "continuumcloud": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-05-05",
@@ -34932,7 +34932,7 @@
   "state": "items"
  },
  "convey911-llc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-05-14",
@@ -36003,7 +36003,7 @@
   "state": "items"
  },
  "coreview": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -36234,7 +36234,7 @@
   "state": "items"
  },
  "cornerstone-ondemand": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-19",
@@ -36390,7 +36390,7 @@
   "state": "items"
  },
  "correctek-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -36724,22 +36724,22 @@
   "state": "items"
  },
  "cotiviti": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "courbanize": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "coursedog": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "courseleaf": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -36985,7 +36985,7 @@
   "state": "items"
  },
  "crashplan": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -37688,7 +37688,7 @@
   "state": "items"
  },
  "crowdbrite-solutions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -37924,7 +37924,7 @@
   "state": "items"
  },
  "crowdstrike": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -38275,7 +38275,7 @@
   "state": "none_found"
  },
  "curam": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-20",
@@ -38634,7 +38634,7 @@
   "state": "none_found"
  },
  "curriculum-associates-llc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -39083,7 +39083,7 @@
   "state": "none_found"
  },
  "cvent-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-30",
@@ -39095,10 +39095,10 @@
     "url": "https://www.cvent.com/en/blog/insights/cvent-transient-insider-2027-rfp-season-insights"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "cyberfox": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2025-07-07",
@@ -39145,7 +39145,7 @@
   "state": "none_found"
  },
  "cybernut": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-04",
@@ -40878,7 +40878,7 @@
   "state": "items"
  },
  "dareesoft-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-04-07",
@@ -41037,12 +41037,12 @@
   "state": "items"
  },
  "darwin-ai": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "data-axle-reference-solutions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2020-07-22",
@@ -41075,11 +41075,11 @@
   "state": "items"
  },
  "databricks": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-26",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-26",
     "headline": "Rethinking read replicas for the lakebase architecture",
     "kind": "press",
@@ -41088,7 +41088,7 @@
    },
    {
     "date": "2026-11-24",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-24",
     "headline": "Data Modeling Best Practices for an Agentic CDP, Part 1: The Data Foundation",
     "kind": "press",
@@ -41097,7 +41097,7 @@
    },
    {
     "date": "2026-11-24",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-24",
     "headline": "Sharing catalog metadata across data platforms, engines, and agents",
     "kind": "press",
@@ -41106,7 +41106,7 @@
    },
    {
     "date": "2026-11-23",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-23",
     "headline": "Announcing General Availability of native Lakebase Postgres sink for Spark Structured Streaming",
     "kind": "press",
@@ -41115,7 +41115,7 @@
    },
    {
     "date": "2026-11-23",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-24",
     "headline": "What 5,400 Malicious npm Packages Reveal about Software Supply Chain Risk in 2026",
     "kind": "press",
@@ -41124,7 +41124,7 @@
    },
    {
     "date": "2026-11-20",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-21",
     "headline": "Interactive Databricks Reference Architectures Across 70 Industries",
     "kind": "press",
@@ -41142,7 +41142,7 @@
    },
    {
     "date": "2026-11-19",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-19",
     "headline": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
     "kind": "press",
@@ -41205,7 +41205,7 @@
    },
    {
     "date": "2026-11-19",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-21",
     "headline": "Why PostgreSQL 19 shipped late",
     "kind": "press",
@@ -41223,7 +41223,7 @@
    },
    {
     "date": "2026-11-18",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-18",
     "headline": "Introducing Unity Gateway Insights",
     "kind": "product",
@@ -41306,7 +41306,7 @@
   "state": "items"
  },
  "datadog": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-15",
@@ -41729,7 +41729,7 @@
   "state": "items"
  },
  "datatech911": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -42221,7 +42221,7 @@
   "state": "none_found"
  },
  "deccan-international": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-29",
@@ -43292,7 +43292,7 @@
   "state": "none_found"
  },
  "delinea": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -44023,7 +44023,7 @@
   "state": "none_found"
  },
  "den-systems": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -44240,7 +44240,7 @@
   "state": "none_found"
  },
  "diligent": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-27",
@@ -44675,7 +44675,7 @@
   "state": "items"
  },
  "dims": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -44902,7 +44902,7 @@
   "state": "items"
  },
  "divdat-powered-by-meridian": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -45081,7 +45081,7 @@
   "state": "items"
  },
  "divot-assets": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2024-02-27",
@@ -45096,7 +45096,7 @@
   "state": "unread"
  },
  "docusign-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-16",
@@ -45342,7 +45342,7 @@
   "state": "items"
  },
  "doorman": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -45380,7 +45380,7 @@
   "state": "none_found"
  },
  "doxy-me": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -45952,7 +45952,7 @@
   "state": "items"
  },
  "druid-ai": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-11",
@@ -46497,11 +46497,11 @@
   "state": "items"
  },
  "duress": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
-    "date": "2026-09-28",
-    "date_source": "json-ld",
+    "date": "2026-09-16",
+    "date_source": "time",
     "first_seen": "2026-10-21",
     "headline": "WA Mining Conference 2026 panel: The Human-Machine Partnership , Read the story",
     "kind": "press",
@@ -47602,8 +47602,26 @@
   "state": "items"
  },
  "ease-health": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
+   {
+    "date": "2026-11-29",
+    "date_source": "json-ld",
+    "first_seen": "2026-11-29",
+    "headline": "Behavioral Health EHR API Integration Checklist",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://easehealth.com/blog/behavioral-health-ehr-api-integration-checklist"
+   },
+   {
+    "date": "2026-11-29",
+    "date_source": "json-ld",
+    "first_seen": "2026-11-29",
+    "headline": "Behavioral Health Billing: Software vs Service",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://easehealth.com/blog/behavioral-health-billing-software-vs-billing-service"
+   },
    {
     "date": "2026-11-25",
     "date_source": "near-h1",
@@ -47810,24 +47828,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://easehealth.com/blog/ehr-migration-signed-notes-attachments-validation"
-   },
-   {
-    "date": "2026-10-29",
-    "date_source": "json-ld",
-    "first_seen": "2026-10-29",
-    "headline": "EHR Migration Reconciliation: Design the Review",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://easehealth.com/blog/ehr-migration-reconciliation-sample-design"
-   },
-   {
-    "date": "2026-10-29",
-    "date_source": "json-ld",
-    "first_seen": "2026-11-17",
-    "headline": "Tennessee SUD Treatment Facility License: Rehab and Detox",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://easehealth.com/blog/tennessee-substance-use-treatment-facility-license"
    }
   ],
   "state": "items"
@@ -47848,7 +47848,7 @@
   "state": "items"
  },
  "ebsco-information-services": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-08",
@@ -47877,7 +47877,7 @@
   "state": "none_found"
  },
  "echo360": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2025-12-02",
@@ -50019,12 +50019,12 @@
   "state": "items"
  },
  "edutrak-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "efficientip": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -50491,7 +50491,7 @@
   "state": "none_found"
  },
  "efunds-for-schools": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -50727,7 +50727,7 @@
   "state": "items"
  },
  "elastic": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -52543,12 +52543,12 @@
   "state": "none_found"
  },
  "emphasys-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "empyrean": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-11",
@@ -52947,7 +52947,7 @@
   "state": "items"
  },
  "encodeplus": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2024-04-11",
@@ -53543,7 +53543,7 @@
   "state": "items"
  },
  "entrinsik-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-21",
@@ -54010,12 +54010,12 @@
   "state": "items"
  },
  "envision-technology-partners-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "envisionware": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -54030,7 +54030,7 @@
   "state": "unread"
  },
  "epoch-solutions-group": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-08",
@@ -54660,7 +54660,7 @@
   "state": "items"
  },
  "equifax": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-20",
@@ -54770,7 +54770,7 @@
   "state": "none_found"
  },
  "eratesync": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-12",
@@ -55237,7 +55237,7 @@
   "state": "unread"
  },
  "eset-llc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-20",
@@ -56352,7 +56352,7 @@
   "state": "items"
  },
  "everdwell": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -56948,7 +56948,7 @@
   "state": "items"
  },
  "evisions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -57410,7 +57410,7 @@
   "state": "items"
  },
  "exacom-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-04-14",
@@ -57602,7 +57602,7 @@
   "state": "items"
  },
  "executivepulse": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -59175,7 +59175,7 @@
   "state": "items"
  },
  "fieldman": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-06-09",
@@ -59751,7 +59751,7 @@
   "state": "items"
  },
  "filevine": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-01",
@@ -59979,7 +59979,7 @@
   "state": "none_found"
  },
  "finquery": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-20",
@@ -60456,7 +60456,7 @@
   "state": "items"
  },
  "firstech": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2025-03-26",
@@ -60738,7 +60738,7 @@
   "state": "items"
  },
  "fiserv": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -62920,7 +62920,7 @@
   "state": "items"
  },
  "forward": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2025-07-04",
@@ -63677,7 +63677,7 @@
   "state": "items"
  },
  "futurefit-ai": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-05",
@@ -64916,7 +64916,7 @@
   "state": "none_found"
  },
  "genesys": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-20",
@@ -65769,7 +65769,7 @@
   "state": "unread"
  },
  "gigamon": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -66010,12 +66010,12 @@
   "state": "items"
  },
  "gis-webtech": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "gitlab": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -66246,7 +66246,7 @@
   "state": "items"
  },
  "giv": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-04-14",
@@ -66333,7 +66333,7 @@
   "state": "items"
  },
  "givebacks": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-02",
@@ -66892,7 +66892,7 @@
   "state": "none_found"
  },
  "global-public-safety": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -67519,7 +67519,7 @@
   "state": "items"
  },
  "gomeddo": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-06",
@@ -67552,7 +67552,7 @@
   "state": "items"
  },
  "google-cloud": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -67839,7 +67839,7 @@
   "state": "items"
  },
  "govhost": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-05-19",
@@ -68104,7 +68104,7 @@
   "state": "items"
  },
  "govsense": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-17",
@@ -70085,7 +70085,7 @@
   "state": "none_found"
  },
  "gray-decision-intelligence": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -70095,7 +70095,7 @@
   "state": "none_found"
  },
  "green-river": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -70105,7 +70105,7 @@
   "state": "unread"
  },
  "greenspace-health": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -71142,7 +71142,7 @@
   "state": "none_found"
  },
  "hackerone": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -71238,7 +71238,7 @@
   "state": "items"
  },
  "haloitsm": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-08-21",
@@ -71430,7 +71430,7 @@
   "state": "items"
  },
  "hansen-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-03",
@@ -71535,7 +71535,7 @@
   "state": "unread"
  },
  "hapara": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-09",
@@ -72233,7 +72233,7 @@
   "state": "items"
  },
  "harris": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-07",
@@ -72715,7 +72715,7 @@
   "state": "items"
  },
  "hdata": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-15",
@@ -73257,7 +73257,7 @@
   "state": "items"
  },
  "helios-ed": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -73430,7 +73430,7 @@
   "state": "items"
  },
  "helpseeker-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2025-12-17",
@@ -73445,7 +73445,7 @@
   "state": "items"
  },
  "heron-power": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -73681,11 +73681,11 @@
   "state": "items"
  },
  "hiboop": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-26",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-07",
     "headline": "Hi. Meet our new advisory board",
     "kind": "press",
@@ -73694,7 +73694,7 @@
    },
    {
     "date": "2026-09-01",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "DSM-6 Release Date: None Set Yet, and What the APA's Roadmap Says",
     "kind": "press",
@@ -73730,7 +73730,7 @@
    },
    {
     "date": "2026-05-05",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Inside the UVic research: how peer-reviewed comorbidity data reshaped HiBoop's recommendation logic",
     "kind": "press",
@@ -73766,7 +73766,7 @@
    },
    {
     "date": "2026-03-09",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "AuDHD: What Happens When ADHD and Autism Coexist",
     "kind": "press",
@@ -73820,7 +73820,7 @@
    },
    {
     "date": "2025-01-14",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "Fighting Question Fatigue: How Adaptive Assessments Improve Mental Health Diagnoses",
     "kind": "press",
@@ -73829,7 +73829,7 @@
    },
    {
     "date": "2025-01-14",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-09-05",
     "headline": "The Ethics of Machine Learning in Mental Health",
     "kind": "press",
@@ -74080,12 +74080,12 @@
   "state": "items"
  },
  "hieba-system-solutions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "higherground-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -74095,7 +74095,7 @@
   "state": "none_found"
  },
  "hiplink-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-01-28",
@@ -74146,9 +74146,9 @@
     "date": "2019-07-08",
     "date_source": "json-ld",
     "first_seen": "2026-10-27",
-    "headline": "AT&T\u2019s Global Supplier Diversity Program Selects HipLink",
-    "kind": "contract",
-    "kind_rule": "Selects",
+    "headline": "AT&T's Global Supplier Diversity Program selected HipLink: From the company archive",
+    "kind": "press",
+    "kind_rule": null,
     "url": "https://www.hiplink.com/resources/blog/at-t-s-global-supplier-diversity-program-selects-hiplink"
    },
    {
@@ -74874,7 +74874,7 @@
   "state": "none_found"
  },
  "hotb-software-solutions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -75110,7 +75110,7 @@
   "state": "unread"
  },
  "huntress": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -75596,12 +75596,12 @@
   "state": "items"
  },
  "hyfi": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "hyland": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-05-29",
@@ -76093,7 +76093,7 @@
   "state": "none_found"
  },
  "icev": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -76723,7 +76723,7 @@
   "state": "items"
  },
  "identity-automation": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -77205,7 +77205,7 @@
   "state": "items"
  },
  "iep-assure-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-30",
@@ -77238,7 +77238,7 @@
   "state": "none_found"
  },
  "igel": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-17",
@@ -77597,7 +77597,7 @@
   "state": "items"
  },
  "iloq": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -78290,7 +78290,7 @@
   "state": "items"
  },
  "implan": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -78940,7 +78940,7 @@
   "state": "items"
  },
  "incode-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -79171,7 +79171,7 @@
   "state": "items"
  },
  "inctrl-solutions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -79181,7 +79181,7 @@
   "state": "none_found"
  },
  "infinitii-ai": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-27",
@@ -79667,7 +79667,7 @@
   "state": "items"
  },
  "infoready": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-28",
@@ -80327,11 +80327,11 @@
   "state": "none_found"
  },
  "innovaccer": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
-    "date": "2026-11-16",
-    "date_source": "json-ld",
+    "date": "2026-11-17",
+    "date_source": "index-text",
     "first_seen": "2026-11-13",
     "headline": "By 2030, Health Systems That Moved First on AI Will Do Three Times the Work With the Same People, New Innovaccer-CHIME Survey Finds",
     "kind": "press",
@@ -80432,7 +80432,7 @@
   "state": "items"
  },
  "innovative": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-17",
@@ -81503,7 +81503,7 @@
   "state": "none_found"
  },
  "intellipay": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -81744,7 +81744,7 @@
   "state": "items"
  },
  "intersystems": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2023-05-04",
@@ -81777,7 +81777,7 @@
   "state": "items"
  },
  "intertalk": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-03",
@@ -82893,7 +82893,7 @@
   "state": "none_found"
  },
  "island": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -83325,11 +83325,11 @@
   "state": "items"
  },
  "ito-health": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-01",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-10-13",
     "headline": "ITO Health Launches HealthEligible, a Free Tool to Help Rhode Islanders Find and Keep Benefits",
     "kind": "product",
@@ -83403,7 +83403,7 @@
   "state": "items"
  },
  "itopia": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -84194,7 +84194,7 @@
   "state": "none_found"
  },
  "jamf": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -84671,7 +84671,7 @@
   "state": "none_found"
  },
  "jenzabar": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -85133,7 +85133,7 @@
   "state": "items"
  },
  "job-machine": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-01",
@@ -85312,7 +85312,7 @@
   "state": "items"
  },
  "journify-learning-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -85757,7 +85757,7 @@
   "state": "items"
  },
  "juno-health": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-16",
@@ -86967,7 +86967,7 @@
   "state": "items"
  },
  "kahoot": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -87358,7 +87358,7 @@
   "state": "none_found"
  },
  "kaltura-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-05",
@@ -88279,7 +88279,7 @@
   "state": "items"
  },
  "keenious": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -88678,7 +88678,7 @@
   "state": "items"
  },
  "kev-group": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -89140,7 +89140,7 @@
   "state": "none_found"
  },
  "kiddom": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -89381,7 +89381,7 @@
   "state": "none_found"
  },
  "kl-a": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -89617,7 +89617,7 @@
   "state": "items"
  },
  "kloudgin": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -90258,7 +90258,7 @@
   "state": "items"
  },
  "kuali": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-06-23",
@@ -90720,7 +90720,7 @@
   "state": "none_found"
  },
  "kynd": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-17",
@@ -90861,7 +90861,7 @@
   "state": "items"
  },
  "kyriba": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -91188,7 +91188,7 @@
   "state": "unread"
  },
  "labware-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-26",
@@ -92009,7 +92009,7 @@
   "state": "items"
  },
  "lawvu": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-13",
@@ -92186,7 +92186,7 @@
     "url": "https://lcptracker.com/resources/state-prevailing-wage-map"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "leagueapps": {
   "checked_on": "2026-11-29",
@@ -92402,12 +92402,12 @@
   "state": "items"
  },
  "leakzon": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "learning-ally": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -93353,7 +93353,7 @@
   "state": "items"
  },
  "let-s-go-learn": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2020-11-18",
@@ -93781,7 +93781,7 @@
   "state": "items"
  },
  "liblime": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -94308,7 +94308,7 @@
   "state": "items"
  },
  "lightcast": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -95418,7 +95418,7 @@
   "state": "items"
  },
  "linewize": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-28",
@@ -96100,7 +96100,7 @@
   "state": "unread"
  },
  "locus-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -96331,12 +96331,12 @@
   "state": "items"
  },
  "locususa": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "logicmonitor": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-03-11",
@@ -96351,7 +96351,7 @@
   "state": "items"
  },
  "logikcull": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -96977,7 +96977,7 @@
   "state": "items"
  },
  "lumu-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-16",
@@ -97696,7 +97696,7 @@
   "state": "items"
  },
  "magicschool": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -98625,12 +98625,12 @@
   "state": "unread"
  },
  "mango-languages": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "maptionnaire": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-09",
@@ -100007,7 +100007,7 @@
   "state": "items"
  },
  "maxxcontent": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -100911,7 +100911,7 @@
   "state": "items"
  },
  "medicalistics": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -100926,7 +100926,7 @@
   "state": "none_found"
  },
  "mentimeter": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2023-11-09",
@@ -101453,7 +101453,7 @@
   "state": "items"
  },
  "merit": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-06-30",
@@ -101504,7 +101504,7 @@
   "state": "items"
  },
  "metopio": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-20",
@@ -101777,7 +101777,7 @@
   "state": "items"
  },
  "metrc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-29",
@@ -101891,7 +101891,7 @@
   "state": "items"
  },
  "metrix-learning": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -102693,7 +102693,7 @@
   "state": "none_found"
  },
  "mitchell-humphrey-co": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -102934,7 +102934,7 @@
   "state": "none_found"
  },
  "modern-campus": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-02",
@@ -103243,7 +103243,7 @@
   "state": "items"
  },
  "modo-labs": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -104355,7 +104355,7 @@
   "state": "items"
  },
  "mri-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -106037,7 +106037,7 @@
   "state": "items"
  },
  "myriota": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -106351,7 +106351,7 @@
   "state": "unread"
  },
  "myworkdrive": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -108260,7 +108260,7 @@
   "state": "items"
  },
  "netdocuments": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-16",
@@ -108632,7 +108632,7 @@
   "state": "none_found"
  },
  "netskope": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -110244,7 +110244,7 @@
   "state": "items"
  },
  "niche-academy": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-17",
@@ -111417,7 +111417,7 @@
   "state": "items"
  },
  "noteactive": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -111682,12 +111682,12 @@
   "state": "items"
  },
  "nutri-link-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "nutrislice": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -112378,7 +112378,7 @@
   "state": "none_found"
  },
  "okta": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -112719,7 +112719,7 @@
   "state": "items"
  },
  "omnissa": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -113109,7 +113109,7 @@
   "state": "items"
  },
  "omnitronics-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -113255,7 +113255,7 @@
   "state": "items"
  },
  "oneplan": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-02-24",
@@ -113369,7 +113369,7 @@
   "state": "none_found"
  },
  "onestream": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-21",
@@ -113447,12 +113447,12 @@
   "state": "items"
  },
  "oneworldsis": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "onflo": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-19",
@@ -113683,7 +113683,7 @@
   "state": "items"
  },
  "onit": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -113919,7 +113919,7 @@
   "state": "none_found"
  },
  "onspring-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2025-07-02",
@@ -114738,7 +114738,7 @@
   "state": "items"
  },
  "opexus": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -114753,12 +114753,12 @@
   "state": "none_found"
  },
  "orchestry": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "orlo": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -114989,7 +114989,7 @@
   "state": "items"
  },
  "oscilloquartz": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-17",
@@ -115561,7 +115561,7 @@
   "state": "items"
  },
  "outsystems": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -116216,7 +116216,7 @@
   "state": "items"
  },
  "padmission": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-01",
@@ -116708,7 +116708,7 @@
   "state": "none_found"
  },
  "panopto": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -116939,7 +116939,7 @@
   "state": "items"
  },
  "panorama-education": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-20",
@@ -117170,7 +117170,7 @@
   "state": "none_found"
  },
  "pantheon": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-20",
@@ -118151,7 +118151,7 @@
   "state": "items"
  },
  "patagonia-health": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-17",
@@ -118355,7 +118355,7 @@
   "state": "items"
  },
  "pathify": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -119100,12 +119100,12 @@
   "state": "items"
  },
  "paylock": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "paymentvision": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -119344,7 +119344,7 @@
   "state": "none_found"
  },
  "pear-suite": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -120094,7 +120094,7 @@
   "state": "unread"
  },
  "permitium": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -120453,7 +120453,7 @@
   "state": "items"
  },
  "persimmony": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-03-20",
@@ -121225,7 +121225,7 @@
   "state": "unread"
  },
  "playon": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-05",
@@ -121585,7 +121585,7 @@
   "state": "items"
  },
  "pluralsight": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -121967,7 +121967,7 @@
   "state": "none_found"
  },
  "policymap": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -123099,7 +123099,7 @@
   "state": "unread"
  },
  "powerfront": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2024-04-23",
@@ -123345,7 +123345,7 @@
   "state": "items"
  },
  "precisely": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -123519,7 +123519,7 @@
   "state": "none_found"
  },
  "pressreader": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-02",
@@ -123880,7 +123880,7 @@
   "state": "none_found"
  },
  "prolink-solutions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -124352,7 +124352,7 @@
   "state": "none_found"
  },
  "property-inspect": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-04-15",
@@ -124743,7 +124743,7 @@
   "state": "none_found"
  },
  "proven-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-18",
@@ -125004,7 +125004,7 @@
   "state": "items"
  },
  "psych-hub": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2025-10-15",
@@ -125204,7 +125204,7 @@
   "state": "none_found"
  },
  "pulpstream": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-15",
@@ -125330,7 +125330,7 @@
   "state": "none_found"
  },
  "pulsepoint": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-15",
@@ -125531,7 +125531,7 @@
   "state": "unread"
  },
  "qlik": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-28",
@@ -126041,12 +126041,12 @@
   "state": "none_found"
  },
  "quicket-solutions": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "quicklaunch": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-11",
@@ -126856,7 +126856,7 @@
   "state": "none_found"
  },
  "rapid7": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -127032,7 +127032,7 @@
     "url": "https://rapidsos.com/blog/google-rapidsos-text-911-with-rcs/"
    }
   ],
-  "state": "unread"
+  "state": "items"
  },
  "raptor-technologies": {
   "checked_on": "2026-11-29",
@@ -127271,7 +127271,7 @@
   "state": "none_found"
  },
  "razormetrics": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -127507,7 +127507,7 @@
   "state": "items"
  },
  "reader-zone": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-14",
@@ -127738,7 +127738,7 @@
   "state": "items"
  },
  "readspeaker": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-04",
@@ -128997,7 +128997,7 @@
   "state": "items"
  },
  "redbeam": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-09",
@@ -129233,7 +129233,7 @@
   "state": "none_found"
  },
  "reframe": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -129715,7 +129715,7 @@
   "state": "items"
  },
  "relias": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -129946,7 +129946,7 @@
   "state": "items"
  },
  "remi": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-08-28",
@@ -130065,7 +130065,7 @@
   "state": "none_found"
  },
  "repay": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-08-28",
@@ -130213,12 +130213,12 @@
   "state": "items"
  },
  "revcord": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "revenue-solutions-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -131916,7 +131916,7 @@
   "state": "items"
  },
  "sage": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-27",
@@ -132501,7 +132501,7 @@
   "state": "items"
  },
  "sailpoint": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -133037,7 +133037,7 @@
   "state": "items"
  },
  "saltycloud": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-26",
@@ -133268,7 +133268,7 @@
   "state": "items"
  },
  "samegoal-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-20",
@@ -133765,7 +133765,7 @@
   "state": "none_found"
  },
  "schoolai": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-20",
@@ -134267,7 +134267,7 @@
   "state": "none_found"
  },
  "screencomply": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-06",
@@ -134413,7 +134413,7 @@
   "state": "none_found"
  },
  "scrible": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -134596,7 +134596,7 @@
   "state": "none_found"
  },
  "secto-io": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-31",
@@ -134710,7 +134710,7 @@
   "state": "items"
  },
  "sectri": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -134977,7 +134977,7 @@
   "state": "none_found"
  },
  "sensource-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-04-17",
@@ -135669,7 +135669,7 @@
   "state": "unread"
  },
  "senturo": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -136068,7 +136068,7 @@
   "state": "items"
  },
  "servicelink": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-06-17",
@@ -136617,7 +136617,7 @@
   "state": "items"
  },
  "sharecare": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-16",
@@ -136972,7 +136972,7 @@
   "state": "unread"
  },
  "sigmund-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-23",
@@ -137287,7 +137287,7 @@
   "state": "unread"
  },
  "simcare": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-29",
@@ -137329,7 +137329,7 @@
   "state": "items"
  },
  "simple-higher-ed": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -137339,7 +137339,7 @@
   "state": "none_found"
  },
  "simpliscada": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -137600,7 +137600,7 @@
   "state": "none_found"
  },
  "siteimprove": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -137836,7 +137836,7 @@
   "state": "none_found"
  },
  "sizeup": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -138319,7 +138319,7 @@
   "state": "none_found"
  },
  "skymira": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-28",
@@ -138670,7 +138670,7 @@
   "state": "items"
  },
  "smartcop-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -138680,7 +138680,7 @@
   "state": "none_found"
  },
  "smartsheet": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-10",
@@ -138781,7 +138781,7 @@
   "state": "none_found"
  },
  "smarty": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -139012,7 +139012,7 @@
   "state": "items"
  },
  "snowflake": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-03",
@@ -139593,7 +139593,7 @@
   "state": "unread"
  },
  "socure": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-10",
@@ -139758,7 +139758,7 @@
   "state": "items"
  },
  "softrax": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-08-26",
@@ -140076,12 +140076,12 @@
   "state": "items"
  },
  "solus": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
  "solusguard": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2022-04-06",
@@ -140096,7 +140096,7 @@
   "state": "none_found"
  },
  "sophos-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -141511,7 +141511,7 @@
   "state": "items"
  },
  "speridian": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-08-12",
@@ -142387,7 +142387,7 @@
   "state": "items"
  },
  "stackai": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-09",
@@ -142623,7 +142623,7 @@
   "state": "none_found"
  },
  "stackmap": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -142961,7 +142961,7 @@
   "state": "none_found"
  },
  "starrez": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2023-08-26",
@@ -143081,7 +143081,7 @@
   "state": "none_found"
  },
  "stationwise": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-09",
@@ -143359,17 +143359,17 @@
   "state": "items"
  },
  "steelcloud": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "stellarware-corporation": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "stellic": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -143896,7 +143896,7 @@
   "state": "items"
  },
  "strategic-solutions-group": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2025-08-28",
@@ -144834,7 +144834,7 @@
   "state": "items"
  },
  "superhuman": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -144849,7 +144849,7 @@
   "state": "none_found"
  },
  "swiftcomply": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -145077,7 +145077,7 @@
     "url": "https://www.swiftcomply.com/blog/swiftcomply-acquires-cloudcompli-npdespro/"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "swiftgov": {
   "checked_on": "2026-11-29",
@@ -145326,7 +145326,7 @@
   "state": "unread"
  },
  "swissphone-llc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -145365,7 +145365,7 @@
   "state": "none_found"
  },
  "syniverse": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -145601,7 +145601,7 @@
   "state": "items"
  },
  "sysaid": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-24",
@@ -145639,7 +145639,7 @@
   "state": "none_found"
  },
  "systems-definition-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -145649,7 +145649,7 @@
   "state": "none_found"
  },
  "systems-software": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-08-15",
@@ -145689,7 +145689,7 @@
    },
    {
     "date": "2026-05-05",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "What Utility CIS Buyers Actually Want from a 2026 RFP",
     "kind": "press",
@@ -145698,7 +145698,7 @@
    },
    {
     "date": "2025-09-16",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Streamlining the Meter to Cash Process with enQuesta CIS",
     "kind": "press",
@@ -145707,7 +145707,7 @@
    },
    {
     "date": "2025-08-12",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Simplifying Utility Workflows with enQuesta CIS + MDM",
     "kind": "press",
@@ -145725,7 +145725,7 @@
    },
    {
     "date": "2025-08-05",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "City of Wilmington Goes Live on enQuesta CIS",
     "kind": "contract",
@@ -145734,7 +145734,7 @@
    },
    {
     "date": "2025-07-24",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Why Utilities and Municipalities Are Upgrading Their Utility Billing Software",
     "kind": "press",
@@ -145743,7 +145743,7 @@
    },
    {
     "date": "2025-07-23",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Practice What You Preach: Why Your CIS Utility Billing Software Vendor Should Deliver White Glove Service",
     "kind": "press",
@@ -145752,7 +145752,7 @@
    },
    {
     "date": "2025-07-14",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Meeting Customers Where They Are: Why Today\u2019s Utility Customers Expect More Than Just a Bill",
     "kind": "press",
@@ -145770,7 +145770,7 @@
    },
    {
     "date": "2025-06-03",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Is AI Ready to Handle Customer Service in Utilities? LinkedIn Poll Results and Insights",
     "kind": "press",
@@ -146332,7 +146332,7 @@
   "state": "items"
  },
  "talkdesk": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -146372,7 +146372,7 @@
    },
    {
     "date": "2026-11-16",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-11-17",
     "headline": "The prescription starts the journey: Introducing Life Sciences Experience Cloud",
     "kind": "product",
@@ -147481,7 +147481,7 @@
   "state": "unread"
  },
  "tellabs": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -147713,7 +147713,7 @@
   "state": "none_found"
  },
  "the-mortgage-office": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -148361,7 +148361,7 @@
   "state": "items"
  },
  "thirdline": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-01",
@@ -148672,7 +148672,7 @@
   "state": "none_found"
  },
  "threatlocker": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -148908,7 +148908,7 @@
   "state": "none_found"
  },
  "tikler": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -149084,7 +149084,7 @@
   "state": "none_found"
  },
  "totara": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-20",
@@ -149748,12 +149748,12 @@
   "state": "items"
  },
  "traf-sys-inc": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
  "trafera": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-26",
@@ -150062,7 +150062,7 @@
   "state": "none_found"
  },
  "transitfare": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-12",
@@ -150245,7 +150245,7 @@
     "url": "https://transitfare.com/blog/smart-bus-controller-basics-whitepaper"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "transloc": {
   "checked_on": "2026-11-29",
@@ -150710,7 +150710,7 @@
   "state": "unread"
  },
  "transparent-language": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -150980,7 +150980,7 @@
   "state": "none_found"
  },
  "tricentis": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -152211,7 +152211,7 @@
   "state": "items"
  },
  "trueroll": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-02-09",
@@ -152304,7 +152304,7 @@
   "state": "none_found"
  },
  "truv": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-19",
@@ -152631,7 +152631,7 @@
   "state": "items"
  },
  "tuapath": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "unread"
  },
@@ -152651,7 +152651,7 @@
   "state": "none_found"
  },
  "typing-com": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -154040,7 +154040,7 @@
   "state": "items"
  },
  "urbansim": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -154219,7 +154219,7 @@
   "state": "none_found"
  },
  "vanishid": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -155720,7 +155720,7 @@
   "state": "items"
  },
  "verato": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-10-14",
@@ -155852,7 +155852,7 @@
   "state": "items"
  },
  "verint-systems": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-23",
@@ -157276,7 +157276,7 @@
    },
    {
     "date": "2026-09-18",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "What paratransit leaders need to know about change management",
     "kind": "press",
@@ -157303,7 +157303,7 @@
    },
    {
     "date": "2026-08-28",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "3 things we learned about how AI can improve call center performance",
     "kind": "press",
@@ -157332,7 +157332,7 @@
   "state": "items"
  },
  "via-science": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -159194,7 +159194,7 @@
   "state": "none_found"
  },
  "wasabi-technologies": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-07-21",
@@ -160111,7 +160111,7 @@
   "state": "items"
  },
  "wex": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -160692,7 +160692,7 @@
   "state": "unread"
  },
  "wi-plat-co-ltd": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-23",
@@ -160923,7 +160923,7 @@
   "state": "items"
  },
  "willetts-technology": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -161405,7 +161405,7 @@
   "state": "none_found"
  },
  "workiva": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-09-14",
@@ -161732,7 +161732,7 @@
   "state": "items"
  },
  "xakia": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
@@ -162343,7 +162343,7 @@
   "state": "items"
  },
  "zaristai": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-18",
@@ -162805,7 +162805,7 @@
   "state": "items"
  },
  "zed-digital": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [],
   "state": "none_found"
  },
@@ -163156,7 +163156,7 @@
   "state": "none_found"
  },
  "zoobook-systems": {
-  "checked_on": "2026-11-28",
+  "checked_on": "2026-11-29",
   "items": [
    {
     "date": "2026-11-25",
