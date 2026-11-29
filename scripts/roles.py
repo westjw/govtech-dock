@@ -40,10 +40,10 @@ LABEL = {
 # his ruling of 2026-11-18). On 2026-11-29 he LIFTED that skip for the giants
 # that sell to state and local government - these ten, by their id in
 # data/companies.json - on one condition: such a board is kept SALES-FAMILY
-# ROLES ONLY. Only a posting whose role family (family(), the board's own
-# classification) is a sales family reaches the company's postings; the rest
-# is dropped where the board is read, counted and said in the nightly's
-# output, and the role review then judges what is left as it always does.
+# ROLES ONLY. Only a posting that is a SELLER'S (giant_keeps, below) reaches
+# the company's postings; the rest is dropped where the board is read,
+# counted and said in the nightly's output, and the role review then judges
+# what is left as it always does.
 #
 # THE LIST AND THE RULE LIVE HERE AND NOWHERE ELSE. The door asks
 # sled_giant() before each giants skip, and the crawl asks giant_drops() of
@@ -68,6 +68,22 @@ SLED_GIANTS = {
 # files a sales role under. Customer success, operations and the rest are
 # not sales families, and a giant's are not carried.
 SALES_FAMILIES = ("gtm",)
+# BUT THE FAMILY ALONE IS NOT A SELLER, AT A GIANT. family() is a keyword
+# classifier whose broad gtm rule sits BEFORE engineering, finance and people,
+# so "Senior Software Engineer, Sales Cloud", "Sales Tax Analyst", "Recruiter,
+# Sales Organization", "Data Scientist, Growth", "Principal Product Manager,
+# Revenue Cloud" and "Event Coordinator" are all "gtm" - and a giant lists
+# thousands of titles with Sales, Revenue or Marketing as a product or a team
+# (blind review, 2026-11-29). So a listed giant's board is kept to SELLERS:
+# a title in a sales family that CARRIES A NUMBER (is_quota_carrying:
+# account executive, account manager, sales executive / representative /
+# manager / director, territory manager, regional or enterprise sales, named
+# account, seller). The stricter rule is the simpler one: no list of words to
+# keep growing, and the one definition of "a seller" the board already uses.
+# WHAT IT DOES NOT KEEP, AT A GIANT: pre-sales (sales engineer, solutions
+# architect), business development, partner and marketing roles, "sales
+# specialist". Whether he wants those is the owner's call; widening it is this
+# one function.
 
 
 def sled_giant(company_id) -> bool:
@@ -76,11 +92,18 @@ def sled_giant(company_id) -> bool:
     return isinstance(company_id, str) and company_id in SLED_GIANTS
 
 
+def giant_keeps(title) -> bool:
+    """Is this title a SELLER'S, which a listed giant's board is kept to: a
+    title in a sales family that carries a number (is_quota_carrying)? See
+    BUT THE FAMILY ALONE IS NOT A SELLER, AT A GIANT above."""
+    return family(title) in SALES_FAMILIES and is_quota_carrying(title)
+
+
 def giant_drops(company_id, title) -> bool:
     """Must this posting be dropped because its company is a listed giant,
-    kept sales-family roles only, and the title's family is not a sales
-    family? False for every company that is not listed."""
-    return sled_giant(company_id) and family(title) not in SALES_FAMILIES
+    kept sales-family roles only, and the title is not a seller's
+    (giant_keeps)? False for every company that is not listed."""
+    return sled_giant(company_id) and not giant_keeps(title)
 
 
 # Extraction artifacts. Some careers pages yield image filenames and stray markup;

@@ -673,14 +673,19 @@ def form_proof(kind, cid: str, c: dict, said: dict, by_id: dict) -> dict | None:
     return got
 
 
-def empty_list(kind, check_2: dict, shown) -> dict | None:
+def empty_list(kind, check_2: dict, shown, read=0) -> dict | None:
     """The evidence for a CONFIRMED EMPTY LIST (EMPTY_LIST_COUNTS, the reading
     condition of the ruling of 2026-11-29) - or None, and a board that read
-    nothing is held as it always was. Asked only after the reader answered."""
+    nothing is held as it always was. Asked only after the reader answered.
+
+    `read`: the postings the reader returned BEFORE a listed giant's cut
+    (roles.giant_keeps) took its rows. A board that lists 600 roles and has
+    no seller's among them is not an empty list - the reader did not answer
+    "nothing" - and is held, not recorded as "an empty list, confirmed"."""
     c2 = check_2 if isinstance(check_2, dict) else {}
     if EMPTY_LIST_COUNTS is not True or kind not in verify_boards.WEBSITE_COUNTS \
             or c2.get("ok") is not True or c2.get("stated") is not True \
-            or not c2.get("names") or shown:
+            or not c2.get("names") or shown or read:
         return None
     return {"ruling": WEBSITE_RULING, "confirmed": "the reader answered an empty list, and the "
             "board itself states the company's name, so the account exists and is theirs",
@@ -3909,7 +3914,7 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         detail = (f"{detail}; {roles.SLED_GIANTS.get(cid)} is a giant that sells to state and "
                   f"local government, not skipped as a giant and kept sales-family roles only "
                   f"(owner, {roles.SLED_GIANTS_RULING}): {many(len(titles), 'opening')} of the "
-                  f"{every} read are in a sales family")
+                  f"{every} read are a seller's")
     shown = ctx["shown"].get(cid, 0)
     base.update({"postings": len(titles), "verified": detail, "titles": titles[:SAMPLE],
                  "shown_before": shown})
@@ -4068,12 +4073,20 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     # company that may have eleven on a page nothing reads. A board that
     # reads fewer than the public board already shows for them takes roles
     # off it. Neither is this door's to decide.
-    confirmed = empty_list(kind, base["check_2"], shown) if not titles else None
+    cut = (base.get("giant") or {}).get("read") or 0
+    confirmed = empty_list(kind, base["check_2"], shown, cut) if not titles else None
     if confirmed:
         # A CONFIRMED EMPTY LIST IS A READ (the ruling of 2026-11-29's own
         # reading condition, empty_list): kept on the row, quoted in the look
         # and the note, and asked again by apply
         base["empty_list"] = dict(confirmed, read=detail)
+    elif not titles and cut:
+        # A LISTED GIANT READ DOWN TO NOTHING BY THE CUT is no empty list (the
+        # reader returned `cut` postings): held, in words that say what was read
+        doubts.append(f"the board lists {many(cut)} and none is a seller's title, which a "
+                      f"listed giant is kept to (owner, {roles.SLED_GIANTS_RULING}), so "
+                      f"nothing shows it is where they hire sellers today; a board cut to "
+                      f"nothing is not an empty list")
     elif not titles:
         doubts.append("the board read no postings, so nothing shows it is the board they "
                       "hire through today"
@@ -5169,9 +5182,10 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     # names nobody; and a confirmed empty list is a read (the owner's rulings
     # of 2026-11-29: by_own_website, empty_list - each asked again below)
     on_own = by_own_website(row)
+    giant = row.get("giant") if isinstance(row.get("giant"), dict) else {}
     empty_ok = (n == 0 and isinstance(row.get("empty_list"), dict)
                 and row.get("titles") == []
-                and empty_list(kind, c2, shown.get(cid, 0)) is not None)
+                and empty_list(kind, c2, shown.get(cid, 0), giant.get("read") or 0) is not None)
     if ref_problem(kind, ref) or not c1.get("page") or c1.get("on_their_site") is not True \
             or STRENGTH.get(c1.get("element"), 2) >= 2 \
             or c2.get("ok") is not True \
@@ -5294,7 +5308,7 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
             roles.giant_drops(cid, t) for t in row.get("titles") or [] if isinstance(t, str))):
         return "evidence", (f"{roles.SLED_GIANTS.get(cid)} is kept sales-family roles only "
                             f"(owner, {roles.SLED_GIANTS_RULING}), and the row does not say so "
-                            f"or carries an opening outside the sales families - plan again")
+                            f"or carries an opening that is no seller's - plan again")
     if kind in PARTIAL and total is None:
         return "size", (f"{PARTIAL[kind]}, and the row carries no total for the board, so "
                         f"it was never shown to be under {GIANT} postings")

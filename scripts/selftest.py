@@ -47077,6 +47077,163 @@ def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
     return errors
 
 
+def _giants_crawl(bb, roles, on_file) -> int:
+    """build_board.main(), OFFLINE, over two listed giants and an ordinary
+    company: what the crawl does with the owner's ruling of 2026-11-29 (a
+    listed giant is kept to sellers' titles), driven and not read as text.
+
+    Salesforce lists a seller's title, three that are no seller's (an
+    engineer, an event coordinator, a recruiter - each "gtm" by family), a
+    federal seller's title and a federal title that is no seller's. IBM lists
+    three and no seller's among them. An ordinary company lists an engineer
+    and a seller. Asserted: the rows on the board, what each organization says
+    it dropped (the title filters' count, which the public card reads: a giant
+    cut to nothing must not say "empty right now"), the federal count (the
+    cut comes AFTER the federal rule, so a federal title that is no seller's
+    is federal), and the nightly's own lines."""
+    import build_site as bs
+    errors = 0
+    tmpl = on_file["salesforce"]
+
+    def co(cid, name, ref):
+        return dict(json.loads(json.dumps(tmpl)), id=cid, name=name,
+                    ats={"type": "greenhouse", "ref": ref})
+    cos = [co("salesforce", "Salesforce", "sfx"), co("ibm", "IBM", "ibmx"),
+           co("plain-co", "Plain Co", "plainx")]
+    asked = {"salesforce": ["Account Executive, State and Local Government",
+                            "Senior Software Engineer, Sales Cloud", "Event Coordinator",
+                            "Recruiter, Sales Organization", "Account Manager, Federal",
+                            "Federal Software Engineer"],
+             "ibm": ["Software Engineer", "Data Scientist, Growth", "Finance Manager"],
+             "plain-co": ["Software Engineer", "Account Executive"]}
+    source = {"organizations": [], "postings": [
+        {"company_id": cid, "title": t, "location": "Austin, TX", "source": "ats",
+         "url": f"https://boards.example/{cid}/{i}"}
+        for cid, titles in asked.items() for i, t in enumerate(titles)]}
+    files = {"companies.json": cos, "board.json": {"generated": "2026-11-18T15:23:00+00:00",
+                                                    "organizations": [], "postings": []},
+             "scope_decisions.json": {}, "manual.json": {"postings": []}, "news.json": None,
+             "claims.json": None, "discovery_log.json": None, "cities.json": None,
+             "conferences.json": None, "schema.json": None}
+    with _board_sandbox(files) as tmp:
+        out = _offline_crawl(source)
+        board = json.loads((tmp / "board.json").read_text())
+    orgs = {o["id"]: o for o in board["organizations"]}
+    kept: dict = {}
+    for r in board["postings"]:
+        kept.setdefault(r["company_id"], []).append(r["title"])
+    if kept != {"salesforce": ["Account Executive, State and Local Government"],
+                "plain-co": ["Software Engineer", "Account Executive"]}:
+        errors += fail(f"the crawl published {kept}: a listed giant must keep its seller's title "
+                       f"alone, and an ordinary company everything")
+    got = {cid: (orgs[cid].get("offtopic_dropped"), orgs[cid].get("federal_dropped"),
+                 orgs[cid].get("open_postings")) for cid in orgs}
+    if got != {"salesforce": (3, 2, 1), "ibm": (3, None, 0), "plain-co": (None, None, 2)}:
+        errors += fail(f"what each organization says it dropped (off-topic, federal) and keeps is "
+                       f"{got}: a giant's cut rows are counted with the title filters', or the "
+                       f"public card says 'empty right now' over a board full of jobs, and the "
+                       f"federal rule must still come first")
+    if "empty right now" in str(bs.scope_note(orgs["ibm"])) or "leaves out 3 postings" not in \
+            bs.scope_note(orgs["ibm"]):
+        errors += fail(f"a giant cut to nothing says {bs.scope_note(orgs['ibm'])!r} on its card, "
+                       f"which does not say its board lists roles this board does not show")
+    for want in ("6 posting(s) that are no seller's title dropped from 2 giant(s)",
+                 "IBM                        kept    0, dropped 3   <- EVERY ROW DROPPED",
+                 "Salesforce                 kept    1, dropped 3",
+                 "2 federal posting(s) dropped from 1 compan(y/ies)"):
+        if want not in out:
+            errors += fail(f"the nightly does not say {want!r}; it printed:\n{out[-900:]}")
+    if "horizontal vendor" in out or "Plain Co" in out:
+        errors += fail("the nightly lists a listed giant under the sled_only vendors, or an "
+                       "ordinary company anywhere in its giants' lines")
+    return errors
+
+
+def _giants_captures(bb) -> int:
+    """A posting captured BY HAND at a listed giant answers to the cut too:
+    the cut follows the company's id however its board is read, and a capture
+    off a page no fetcher can read was the way round it. Asked with and
+    without scope rulings (the cut is no scope ruling)."""
+    errors = 0
+    man = {"postings": [
+        {"company_id": "ibm", "company": "IBM", "title": "Senior Software Engineer",
+         "url": "https://x.example/1", "location": "Austin, TX"},
+        {"company_id": "ibm", "company": "IBM", "title": "Account Executive, State and Local",
+         "url": "https://x.example/2", "location": "Austin, TX"},
+        {"company_id": "big-co", "company": "Big Co", "title": "Senior Software Engineer",
+         "url": "https://x.example/3", "location": "Austin, TX"}]}
+    orgs = [{"id": "ibm", "name": "IBM", "ats": "html", "enumerable": False},
+            {"id": "big-co", "name": "Big Co", "ats": "html", "enumerable": False}]
+    for scope in ({}, None):
+        rows: list = []
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            added, _dupes = bb.merge_manual(rows, man, orgs, scope)
+        got = sorted((r["company_id"], r["title"]) for r in rows)
+        if got != [("big-co", "Senior Software Engineer"),
+                   ("ibm", "Account Executive, State and Local")] or added != 2 \
+                or "1 captured posting(s) left off: a listed giant is kept to sellers" \
+                not in out.getvalue():
+            errors += fail(f"build_board.merge_manual (scope {scope!r}) published {got} and said "
+                           f"{out.getvalue()!r}: a capture at a listed giant is kept to sellers' "
+                           f"titles, and any other company's is untouched")
+    return errors
+
+
+def _giants_cut_to_nothing() -> int:
+    """A LISTED GIANT READ DOWN TO NOTHING BY THE CUT IS NO EMPTY LIST (blind
+    review, 2026-11-29). The reader returned its postings; the cut took every
+    one. Recorded as "an empty list, confirmed ... lists nothing" it was false
+    in the record's note and put a board that carries nothing among the
+    boards we read. Held instead, in words that say what was read, with all
+    three rulings on (the empty list counts only on a listed family, with the
+    website ruling's families)."""
+    import roles
+    import verify_boards as vb
+    import wire_found as wf
+    errors = 0
+    co, one = _wb_co, _wb_one
+    companies = [co("ibm", "IBM"), co("axon", "Axon")]
+    BOARDS = {"greenhouse/ibm": (6, ["IBM"]), "greenhouse/axon": (6, ["Axon"])}
+    titles = {"greenhouse/ibm": ["Software Engineer", "Security Engineer", "Technical Program Manager",
+                                 "Finance Manager", "Data Scientist", "Product Designer"],
+              "greenhouse/axon": ["Account Executive, Region 1", "Software Engineer",
+                                  "Account Executive, Region 2", "Finance Manager",
+                                  "Account Manager, Region 3", "Product Designer"]}
+    found = {"ibm": one("ibm", "greenhouse", "ibm"), "axon": one("axon", "greenhouse", "axon")}
+    with _WiringBox(companies, BOARDS, titles=titles,
+                    rulings=("giants", "empty", "website")) as box:
+        code, text, wl, rows = box.plan(_wb_results(found))
+        if code != 0 or rows is None:
+            return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+        i, a = rows.get("ibm") or {}, rows.get("axon") or {}
+        if a.get("action") != "WIRE" or a.get("postings") != 3:
+            errors += fail(f"the control giant (three sellers' titles of six) was planned "
+                           f"{a.get('action')} on {a.get('postings')}: {_wb_words(a)[:200]}")
+        said = _wb_words(i)
+        if i.get("action") != "HOLD" or i.get("empty_list") or "none is a seller's title" not in said \
+                or "not an empty list" not in said or (i.get("giant") or {}).get("read") != 6:
+            errors += fail(f"a listed giant whose six postings are all cut was planned "
+                           f"{i.get('action')} (empty_list {i.get('empty_list')}) saying {said[:300]!r}: "
+                           f"it is held, in words that say what was read, and never 'an empty list'")
+
+        def flip(by_id, doc):
+            by_id["ibm"].update(action="WIRE", empty_list={
+                "ruling": "2026-11-29", "confirmed": "the reader answered an empty list",
+                "shown_before": 0})
+        code, text, _ = box.look(box.edited(wl, "wl-giant-empty.json", flip))
+        if "would wire 1" not in text or "does not carry both checks" not in text:
+            errors += fail(f"a giant cut to nothing, hand-flipped to a confirmed-empty WIRE, was "
+                           f"not left alone: {text[-300:]}")
+    named = {"ok": True, "stated": True, "names": ["IBM"]}
+    if wf.empty_list("greenhouse", named, 0, 6) is not None \
+            or wf.empty_list("greenhouse", named, 0, 0) is None \
+            or wf.empty_list("greenhouse", named, 0) is None:
+        errors += fail("wire_found.empty_list does not tell a board that listed postings the cut "
+                       "took (read > 0) from one that listed none")
+    return errors
+
+
 def check_a_listed_giant_is_read_sales_roles_only() -> int:
     """THE OWNER'S RULING OF 2026-11-29 ON GIANTS: the door's giants skip
     (wire_found.GIANT, his ruling of 2026-11-18) is lifted for the giants
@@ -47109,6 +47266,40 @@ def check_a_listed_giant_is_read_sales_roles_only() -> int:
                              (None, "Senior Software Engineer", False)):
         if roles.giant_drops(cid, title) != want:
             errors += fail(f"roles.giant_drops({cid!r}, {title!r}) is not {want}")
+    # THE FAMILY ALONE IS NOT A SELLER, AT A GIANT (blind review, 2026-11-29): family() files
+    # these under "gtm" because Sales, Revenue, Marketing or Growth stands in the title as a
+    # product or a team, ahead of the engineering, finance and people rules - and a giant lists
+    # thousands of them. A listed giant's board is kept to titles that carry a number.
+    leaks = ("Senior Software Engineer, Sales Cloud", "Software Development Engineer, Sales Tools",
+             "Member of Technical Staff - Marketing Cloud", "Data Scientist, Growth",
+             "Principal Product Manager, Revenue Cloud", "Senior Accountant, Revenue Accounting",
+             "Sales Tax Analyst", "Recruiter, Sales Organization", "Event Coordinator",
+             "Communications Manager", "Brand Designer", "Web Developer, Website Platform")
+    sellers = ("Account Executive, State and Local Government", "Account Manager, Public Sector",
+               "Enterprise Sales Representative", "Sales Director, State and Local",
+               "Territory Manager", "Strategic Account Executive, Software")
+    for title in leaks:
+        if roles.family(title) != "gtm":
+            note(f"{title!r} is no longer filed under gtm by roles.family: the giants' cut pins "
+                 f"a title that no longer tests it")
+        if not roles.giant_drops("salesforce", title) or roles.giant_keeps(title):
+            errors += fail(f"a title that is no seller's ({title!r}, family {roles.family(title)}) "
+                           f"is kept at a listed giant: the cut is the family alone")
+    for title in sellers:
+        if roles.giant_drops("salesforce", title) or not roles.giant_keeps(title):
+            errors += fail(f"a seller's title ({title!r}) is dropped at a listed giant")
+    # "THOSE TEN AND NOBODY ELSE": an id that merely STARTS with a listed one is another company
+    # (four are on file), never lifted, never cut, never read whole at the door
+    lookalikes = ("oracle-utilities", "oracle-netsuite-for-government", "esri-canada", "axon-vibe",
+                  "dedrone-by-axon")
+    for cid in lookalikes:
+        if cid not in on_file:
+            errors += fail(f"{cid!r} is no longer on file: the look-alike pin tests nothing")
+        if roles.sled_giant(cid) or wf.giant_lifted(cid) \
+                or roles.giant_drops(cid, "Senior Software Engineer") \
+                or bb.giant_cut({"id": cid, "name": cid}, "Senior Software Engineer", {}):
+            errors += fail(f"{cid!r} is treated as one of the owner's ten giants because its id "
+                           f"starts with a listed id: those ten and nobody else")
     tally = {}
     cut = [bb.giant_cut({"id": "axon", "name": "Axon"}, t, tally)
            for t in ("Account Executive, State and Local", "Senior Software Engineer",
@@ -47116,41 +47307,40 @@ def check_a_listed_giant_is_read_sales_roles_only() -> int:
     untouched = bb.giant_cut({"id": "big-co", "name": "Big Co"}, "Senior Software Engineer", tally)
     lines = bb.giants_cut_lines(tally)
     if cut != [False, True, True] or untouched or tally != {"axon": ["Axon", 1, 2]} \
-            or not lines or "2 posting(s) outside the sales families dropped from 1 giant" \
+            or not lines or "2 posting(s) that are no seller's title dropped from 1 giant" \
             not in lines[0] or "kept    1, dropped 2" not in lines[1] \
             or bb.giants_cut_lines({}) != []:
         errors += fail(f"build_board.giant_cut / giants_cut_lines do not drop and count a listed "
                        f"giant's rows outside the sales families: {cut} {untouched} {tally} {lines}")
     if "EVERY ROW DROPPED" not in "\n".join(bb.giants_cut_lines({"ibm": ["IBM", 0, 40]})):
         errors += fail("a giant whose every row was dropped is not said out loud")
-    body = (ROOT / "scripts" / "build_board.py").read_text()
-    loop = body[body.index("        for j in jobs:"):body.index("            postings.append({")]
-    if not re.search(r"if giant_cut\(c, title, giants_cut\):\s*\n\s*continue", loop) \
-            or loop.index("giant_cut(") > loop.index("fam = roles.family(title)") \
-            or loop.index("giant_cut(") < loop.index("out_of_scope(") \
-            or "for line in giants_cut_lines(giants_cut):" not in body:
-        errors += fail("build_board.main does not drop a listed giant's rows where the board is "
-                       "read (after the scope rulings, before a posting is built), or does not "
-                       "print the count")
+    errors += _giants_crawl(bb, roles, on_file)
+    errors += _giants_captures(bb)
+
+    errors += _giants_cut_to_nothing()
 
     # the door: a listed giant is read and kept sales-family only; another is skipped
     co, one = _wb_co, _wb_one
     companies = [co("axon", "Axon"), co("big-co", "Big Co"), co("trimble", "Trimble"),
-                 co("big-wd-co", "Big Wd Co"), co("salesforce", "Salesforce")]
+                 co("big-wd-co", "Big Wd Co"), co("salesforce", "Salesforce"),
+                 co("axon-vibe", "Axon Vibe")]
     sales = [f"Account Executive, Region {i + 1}" for i in range(40)]
     rest = [f"Software Engineer {i + 1}" for i in range(560)]
     wd, wd_big = ["trimble", "wd1", "Careers"], ["bigwdco", "wd5", "Careers"]
     many_sales = [f"Account Executive, Territory {i + 1}" for i in range(520)]
     BOARDS = {"greenhouse/axon": (600, ["Axon"]), "greenhouse/bigco": (600, ["Big Co"]),
+              "greenhouse/axonvibe": (600, ["Axon Vibe"]),
               "greenhouse/salesforce": (520, ["Salesforce"]),
               "workday/trimble/wd1/Careers": (12, None), "workday/bigwdco/wd5/Careers": (12, None)}
     wd_says = {"kind": "workday", "names": ["Trimble Inc."], "stated": False,
                "sample": {"term": "sales", "of": 12, "listed": 5, "asked": 5, "named": 5,
                           "labels": ["Trimble Inc."], "unread": []}}
     titles = {"greenhouse/axon": sales[:20] + rest + sales[20:],
-              "greenhouse/bigco": sales + rest, "greenhouse/salesforce": many_sales,
+              "greenhouse/bigco": sales + rest, "greenhouse/axonvibe": sales + rest,
+              "greenhouse/salesforce": many_sales,
               "workday/trimble/wd1/Careers": sales[:12]}
     found = {"axon": one("axon", "greenhouse", "axon"), "big-co": one("big-co", "greenhouse", "bigco"),
+             "axon-vibe": one("axon-vibe", "greenhouse", "axonvibe"),
              "salesforce": one("salesforce", "greenhouse", "salesforce"),
              "trimble": one("trimble", "workday", wd), "big-wd-co": one("big-wd-co", "workday", wd_big)}
     totals = {"workday/trimble/wd1/Careers": 900, "workday/bigwdco/wd5/Careers": 900}
@@ -47173,7 +47363,7 @@ def check_a_listed_giant_is_read_sales_roles_only() -> int:
         if sf.get("action") != "WIRE" or sf.get("postings") != 520:
             errors += fail(f"a listed giant with 520 sales-family openings was not planned WIRE on "
                            f"all of them: {sf.get('action')} {sf.get('postings')} {sf.get('why')}")
-        for cid in ("big-co", "big-wd-co"):
+        for cid in ("big-co", "big-wd-co", "axon-vibe"):
             r = rows.get(cid) or {}
             if r.get("action") != "SKIP" or r.get("skip") != "giant" and "giant" not in str(r.get("why")):
                 errors += fail(f"{cid}, a giant that is not on the owner's list, was "
