@@ -40625,7 +40625,7 @@ def check_boards_read_agrees_with_coverage() -> int:
     # AND THE INCREMENT MUST BE CONDITIONAL. A counter bumped once per company
     # regardless of outcome is len(companies) wearing a loop.
     # (page_read_ok, since 2026-11-29: the page reader opened the page on
-    # THIS run and read what it lists. check_page_reader_counts_as_read
+    # THIS run and read what it lists. check_page_reader_is_off_until_turned_on_and_counts_as_read
     # drives it; this line holds the shape.)
     want_cond = ("ifnotno_boardandnotsharedand(notfetch_errorrendered_ok"
                  "orpage_read_ok):boards_read+=1")

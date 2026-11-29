@@ -24,7 +24,7 @@ data/detail/ split: all of it is build_board's own code, called from here.
 WHAT IS CARRIED FROM THE CRAWL, never re-derived:
   - the postings it read, and build_board.CRAWL_FIELDS on every organization
     (unreadable, roles_from_storage, enumerable, offtopic_dropped,
-    federal_dropped, scan_lead) - they are what the board answered;
+    federal_dropped, scan_lead, page_read) - they are what the board answered;
   - `generated`, which is the crawl date the site ages every posting by. A
     redraw that moved it would make week-old postings read as fresh;
   - the crawl's own counts: boards_read, unreadable, rendered.
