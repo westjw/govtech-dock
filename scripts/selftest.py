@@ -66310,9 +66310,11 @@ def check_a_careers_page_is_never_a_parents_a_products_or_a_loop() -> int:
                               ("terse /jobs", "/jobs", terse)):
         r, _ = _cf_probe("terse", {"": _cf_home(f'<nav><a href="{path}">Careers</a></nav>'),
                                    path: html})
-        if (r.get("found") or {}).get("ref") != "https://www.terse.example" + path:
+        if (r.get("found") or {}).get("ref") != "https://www.terse.example" + path \
+                or (html is terse and "says it has no openings" not in r.get("note", "")):
             errors += fail(f"discovery turned away a plain careers page ({label}) that says "
-                           f"careers in its own words and always was filed: {r}")
+                           f"careers in its own words and always was filed (with the note that "
+                           f"it says it has no openings, where it does): {r}")
 
     # a careers page at /careers needs no careers phrase: the gate is for "jobs" alone (a
     # phrase gate asked of every page matched 3 careers pages in 29)
