@@ -734,5 +734,61 @@
   },
   "note": "greenhouse:bestpass reads (11 posting(s)), but does not match 'Drivewyze, Inc.'; likely a parent or another company",
   "on": "2026-11-15"
+ },
+ "elovate": {
+  "ats": {
+   "type": "workday",
+   "ref": [
+    "wd3",
+    "modaxo",
+    "Elovate"
+   ]
+  },
+  "note": "workday:modaxo reads (5 posting(s)), but does not match 'Elovate'; likely a parent or another company",
+  "on": "2026-11-29"
+ },
+ "vontas": {
+  "ats": {
+   "type": "workday",
+   "ref": [
+    "wd3",
+    "modaxo",
+    "Vontas"
+   ]
+  },
+  "note": "workday:modaxo reads (2 posting(s)), but does not match 'Vontas'; likely a parent or another company",
+  "on": "2026-11-29"
+ },
+ "trapeze-group": {
+  "ats": {
+   "type": "workday",
+   "ref": [
+    "wd3",
+    "modaxo",
+    "Trapeze"
+   ]
+  },
+  "note": "workday:modaxo reads (6 posting(s)), but does not match 'Trapeze Group'; likely a parent or another company",
+  "on": "2026-11-29"
+ },
+ "brainfreeze": {
+  "ats": {
+   "type": "greenhouse",
+   "ref": "airia"
+  },
+  "note": "greenhouse:airia reads (4 posting(s)), but does not match 'BrainFreeze'; likely a parent or another company",
+  "on": "2026-11-29"
+ },
+ "tadera": {
+  "ats": {
+   "type": "workday",
+   "ref": [
+    "wd3",
+    "modaxo",
+    "Tadera"
+   ]
+  },
+  "note": "workday:modaxo reads (0 posting(s)), but does not match 'Tadera'; likely a parent or another company",
+  "on": "2026-11-29"
  }
 }
