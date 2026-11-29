@@ -76145,11 +76145,13 @@ def check_page_reader_holds_every_role_to_the_page() -> int:
     the page's prose implies, or return the menu. Each of those is a posting
     on a public board that the company never advertised, under its name, with
     a link. So page_reader.judge holds the answer to the page in plain code:
-    a title must be in the page's text or be one of its links' text, an
-    address must be one of the page's own links (or the page), a place the
-    page does not say is blanked, and three shapes refuse the whole answer -
-    over MAX_ROLES roles, a title that is a button or a menu word, and more
-    than half the roles failing.
+    a title must be a LINE of the page (or one segment of a line between
+    separators, or a link's text) and is published as the page spells it, an
+    address must be a link of the page that is a job's (it says the title, or
+    its address looks like a job's) or the page itself, a place must be a
+    line or segment beside the title's own line, and three shapes refuse the
+    whole answer - over MAX_ROLES roles, a title that is a button or a menu
+    word, and more than half the roles failing.
     """
     import page_reader as pr
     errors = 0
@@ -76176,9 +76178,11 @@ def check_page_reader_holds_every_role_to_the_page() -> int:
         errors += fail(f"a title the page does not carry was not dropped and counted, or a "
                        f"title was not published as the page writes it: {got}")
     got = pr.judge(roles({"title": "Account Executive"}, {"title": "Analytics Engineer"}), page)
-    if got.get("kind") != "listings" or len(got["roles"]) != 2:
-        errors += fail(f"'Account Executive' is on the page inside a longer title and was "
-                       f"refused: {got}")
+    if got.get("kind") != "listings" or [r["title"] for r in got["roles"]] != ["Analytics Engineer"]:
+        errors += fail(f"'Account Executive' is a part of the page's 'Senior Account Executive, "
+                       f"Public Sector' and was published as a title: {got}. A title is what a "
+                       f"line of the page says: shortened, it is another job's, and a "
+                       f"posting on a public board")
     got = pr.judge(roles({"title": "Analytics Engineer"}, {"title": "Analytic"}), page)
     if [r["title"] for r in got.get("roles", [])] != ["Analytics Engineer"]:
         errors += fail(f"half a word of the page ('Analytic') grounded a title: {got}")
@@ -76187,6 +76191,93 @@ def check_page_reader_holds_every_role_to_the_page() -> int:
     got = pr.judge(roles({"title": "Grants Program Manager", "url": _PR_HOME + "/gpm"}), linked)
     if got.get("kind") != "listings" or got["roles"][0]["url"] != _PR_HOME + "/gpm":
         errors += fail(f"a title that is the text of one of the page's links was refused: {got}")
+
+    # ---- a title is a line, not a mention ------------------------------------
+    # Any run of words anywhere in the text, with the lines run together, was
+    # enough. So a title could be built across two lines, lifted out of a
+    # sentence about a person, a footer or a cookie notice, or be a shortened
+    # form of a line, and the model's spelling was published when only the
+    # dash, the quote or the capitals differed from the page's.
+    lines = ("Careers\nOur headquarters: Boston, MA\n"
+             "We use cookies to improve your experience on this site and to show you ads.\n"
+             "Sales\nAccount Executive\nAustin, TX\nSolutions Architect\nDenver, CO\n"
+             "Senior Account\nExecutive Assistant\nApply Now\n"
+             "Meet our Sales Manager, who has been with us for five years.\n"
+             "Contact our Data Protection Officer at the address below.\n"
+             "Sales - Account Executive\nDirector's Assistant\n"
+             "Implementation Manager | Remote (U.S.) | Full time")
+    grounded = pr.prepare(_pr_view(lines, (("Privacy", "https://acmegov.example.invalid/privacy"),
+                                           ("X", "https://twitter.com/acme"),
+                                           ("Apply", _PR_HOME + "/careers/ae"),
+                                           ("Solutions Architect", "https://acmegov.example.invalid/x/9"))))
+    good = {"title": "Solutions Architect", "location": "Denver, CO"}
+
+    def published(*rows):
+        got_ = pr.judge(roles(*rows, good), grounded)
+        return [(r["title"], r["location"]) for r in got_.get("roles", [])
+                if r["title"] != good["title"]], got_
+
+    for what, title in (
+            ("built across two lines ('Sales' over 'Account Executive')", "Sales Account Executive"),
+            ("built from the end of one line and the start of the next", "Senior Account Executive"),
+            ("a line and the button under it", "Account Executive Apply Now"),
+            ("lifted out of a sentence about a person", "Sales Manager"),
+            ("lifted out of a footer sentence", "Data Protection Officer"),
+            ("lifted out of a cookie notice", "Mention Cookie Officer"),
+            ("shortened: only the end of a line", "Assistant")):
+        got_rows, whole = published({"title": title})
+        if got_rows or whole.get("dropped") != 1:
+            errors += fail(f"the title {title!r}, {what}, was published: {got_rows} {whole}")
+    for what, title, want in (
+            ("another case", "account   executive", "Account Executive"),
+            ("a dash the page spells another way", "Sales – Account Executive", "Sales - Account Executive"),
+            ("a quote the page spells another way", "Director’s Assistant", "Director's Assistant"),
+            ("a segment of a row between separators", "Implementation Manager", "Implementation Manager")):
+        got_rows, whole = published({"title": title})
+        if [t for t, _ in got_rows] != [want]:
+            errors += fail(f"the title {title!r} ({what}) was published as {got_rows}: as the "
+                           f"page spells it, {want!r}")
+
+    # ---- the place is beside the title ---------------------------------------
+    for what, loc, want in (
+            ("the next line", "Austin, TX", "Austin, TX"),
+            ("the next line, other capitals", "austin, tx", "Austin, TX"),
+            ("a segment of the title's own row", "Remote (U.S.)", "Remote (U.S.)"),
+            ("the headquarters' line, far above (a place on the page, and not this job's)",
+             "Boston, MA", ""),
+            ("one letter that is somewhere on the page", "a", ""),
+            ("a sentence of the page", "We use cookies to improve your experience on this site "
+                                      "and to show you ads", ""),
+            ("a place the page does not say", "Paris, France", "")):
+        title = {"Remote (U.S.)": "Implementation Manager"}.get(loc, "Account Executive")
+        got_rows, _ = published({"title": title, "location": loc})
+        if [l for _, l in got_rows] != [want]:
+            errors += fail(f"the place {loc!r} ({what}) was published as {got_rows}, want {want!r}")
+
+    # ---- the address is a job's ----------------------------------------------
+    for what, url, want in (
+            ("a link that says the title", "https://acmegov.example.invalid/x/9", True),
+            ("a link whose address is a job's", _PR_HOME + "/careers/ae", True),
+            ("the Privacy link", "https://acmegov.example.invalid/privacy", False),
+            ("a social link", "https://twitter.com/acme", False)):
+        title = "Solutions Architect" if "x/9" in url else "Account Executive"
+        got_ = pr.judge(roles({"title": title, "url": url}, {"title": "Director's Assistant"}),
+                        grounded)
+        has = any(r["url"] == url for r in got_.get("roles", []))
+        if has is not want:
+            errors += fail(f"a role's address that is {what} was {'published' if has else 'refused'}: "
+                           f"a page's links include its Privacy page and its social icons, and "
+                           f"none of them is a job's address")
+
+    # ---- the checks never raise on what a model can write --------------------
+    for bad in ("http://[x", "https://[::1", "//[", "http://\u2100.example"):
+        try:
+            got_ = pr.judge(roles({"title": "Account Executive", "url": bad}, good), grounded)
+            if any(r["url"] == bad for r in got_.get("roles", [])):
+                errors += fail(f"an address that is not one ({bad!r}) was published")
+        except ValueError as exc:
+            errors += fail(f"the address {bad!r} made judge() raise {exc!r}: an answer the "
+                           f"checks cannot read is refused, and never ends a night's work")
 
     # ---- the address ---------------------------------------------------------
     got = pr.judge(roles({"title": "Analytics Engineer", "url": ""},
@@ -76215,9 +76306,14 @@ def check_page_reader_holds_every_role_to_the_page() -> int:
     got = pr.judge(roles(*[{"title": t} for t in many[:pr.MAX_ROLES]]), big)
     if got.get("kind") != "listings" or len(got["roles"]) != pr.MAX_ROLES:
         errors += fail(f"exactly {pr.MAX_ROLES} grounded roles were refused: {got.get('why')}")
+    # (the last three are caught by the rules furniture() takes from ats.py - the
+    # filter and department menus, and LinkedIn's "Engineer jobs 555,845 open
+    # jobs" rail - which are not page_reader's own words)
     menu = pr.prepare(_pr_view(_PR_LISTING + "\nJoin our team\nLearn more\nCareers\n"
-                               "1 Open Position"))
-    for junk in ("Join our team", "Learn more", "Careers", "1 Open Position", "Apply now"):
+                               "1 Open Position\nFilter\nAll Departments\n"
+                               "Engineer jobs 555,845 open jobs"))
+    for junk in ("Join our team", "Learn more", "Careers", "1 Open Position", "Apply now",
+                 "Filter", "All Departments", "Engineer jobs 555,845 open jobs"):
         got = pr.judge(roles({"title": "Analytics Engineer"},
                              {"title": "Senior Account Executive, Public Sector"},
                              {"title": junk}), menu)

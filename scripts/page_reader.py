@@ -436,19 +436,42 @@ def _norm(s: str) -> str:
     return re.sub(r"\s+", " ", s).strip().casefold()
 
 
-def _has(hay: str, needle: str) -> bool:
-    """`needle` in `hay` as whole words (both already _norm'd): "Manager" is
-    not on a page that only says "Managers"."""
-    if not needle:
-        return False
-    return re.search(r"(?<![^\W_])" + re.escape(needle) + r"(?![^\W_])", hay) is not None
+# what separates a title from its place, department and kind on one line:
+# " | ", " • ", " · " and a spaced dash (a hyphen inside a word is not one)
+_SEP = re.compile(r"\s+[-\u2013\u2014]\s+|\s*[|\u2022\u00b7]\s*")
 
 
-def _as_written(title: str, text: str) -> str:
-    """The title in the page's own capitals where the page has it: what is
-    published is what they wrote, not how a model cased it."""
-    m = re.search(r"\s+".join(re.escape(w) for w in title.split()), text, re.I)
-    return re.sub(r"\s+", " ", m.group(0)).strip() if m else title
+def _units(text: str) -> tuple[dict, dict]:
+    """What the page's lines can ground: (index, at).
+
+    index: normalised unit -> [(line number, the page's own spelling)], where
+    a unit is a whole line of the text or one segment of it between separators.
+    at: line number -> {normalised unit: spelling}.
+
+    A TITLE IS WHAT A LINE SAYS, NOT WHAT A PAGE MENTIONS. It used to be any
+    run of words anywhere in the text with the lines run together, so a title
+    could be built from the end of one line and the start of the next
+    ("Sales" over "Account Executive"), or lifted out of a sentence ("Meet our
+    Sales Manager, who ...") or a footer or a cookie notice. A unit must be a
+    line or a segment of one; a sentence (more than six words ending in a
+    full stop) is no title and none of its pieces is; a line of a paragraph's
+    length is neither."""
+    index: dict = {}
+    at: dict = {}
+    for i, ln in enumerate(text.splitlines()):
+        ln = ln.strip()
+        if not ln or len(ln) > 300:
+            continue
+        if ln[-1] in ".!?" and len(ln.split()) > 6:
+            continue
+        keys = at.setdefault(i, {})
+        for piece in [ln] + _SEP.split(ln):
+            piece = piece.strip(" .:;,")
+            k = _norm(piece)
+            if k:
+                keys.setdefault(k, piece)
+                index.setdefault(k, []).append((i, piece))
+    return index, at
 
 
 def _url_key(u: str) -> str:
@@ -599,6 +622,13 @@ def _job_href(u: str) -> bool:
     return bool(rx.search(u or ""))
 
 
+def _is_job_address(title: str, address: str, texts: list) -> bool:
+    """A page's link that a role may carry as ITS address: the link says the
+    role's title, or its address is a job's (render_fetch.JOB_HREF). The
+    Privacy link and a social icon are on the page, and no role's."""
+    return any(title in t for t in texts) or _job_href(address)
+
+
 def job_links(page: dict) -> int:
     """Links the two structural readers would have taken for jobs."""
     title_ok = render_fetch.TITLEISH.search if render_fetch is not None \
@@ -723,12 +753,15 @@ def judge(answer, page: dict) -> dict:
         return rejected("listings without a list of roles")
     if len(rows) > MAX_ROLES:
         return rejected(f"more than {MAX_ROLES} roles")
-    hay = _norm(page["text"])
-    link_text = {_norm(t) for t, _ in page["links"]} \
-        | {_norm(ats.strip_cta(t)) for t, _ in page["links"]}
-    by_key = {}
-    for _, u in page["links"]:
-        by_key.setdefault(_url_key(u), u)
+    index, at = _units(page["text"])
+    link_spell: dict = {}
+    for t, _ in page["links"]:
+        for x in (t, ats.strip_cta(t)):
+            if _norm(x):
+                link_spell.setdefault(_norm(x), x)
+    by_key: dict = {}
+    for t, u in page["links"]:
+        by_key.setdefault(_url_key(u), (u, []))[1].append(_norm(t))
     here = _url_key(page["url"])
     kept, seen, dropped = [], set(), 0
     for r in rows:
@@ -739,33 +772,41 @@ def judge(answer, page: dict) -> dict:
         if furniture(title):
             return rejected("a title is a button, a menu word or a count")
         t = _norm(title)
+        hit = index.get(t) or []
+        spelled = hit[0][1] if hit else link_spell.get(t, "")
+        # published as the PAGE spells it: its capitals, its dashes, its quotes
         if not (3 <= len(title) <= 120) or not re.search(r"[^\W\d_]", title) \
-                or not (_has(hay, t) or t in link_text):
-            dropped += 1                          # not on the page
+                or len(title.split()) > 14 or not spelled or len(spelled) > 120:
+            dropped += 1                          # not a line of the page
             continue
         url = r.get("url")
         url = url.strip() if isinstance(url, str) else ""
         if url:
-            key = _url_key(urllib.parse.urljoin(page["url"], url))
-            if key == here:
+            key = _url_key(_join(page["url"], url))
+            if key and key == here:
                 url = page["url"]
-            elif key in by_key:
-                url = by_key[key]                 # the page's own spelling
+            elif key in by_key and _is_job_address(t, *by_key[key]):
+                url = by_key[key][0]              # the page's own spelling
             else:
                 dropped += 1                      # an address the page does not hold
-                continue
+                continue                          # for a job: any other link on it
         else:
             url = page["url"]                     # listed on the page itself
+        # THE PLACE IS BESIDE THE TITLE: a line of its own or a segment of
+        # its line, on the title's line or just around it - not the
+        # headquarters' line, a sentence of the page or a word that is
+        # somewhere on it
         loc = r.get("location")
         loc = re.sub(r"\s+", " ", loc).strip() if isinstance(loc, str) else ""
-        if loc and (len(loc) > 120 or _norm(loc) not in hay):
-            loc = ""                              # a place the page does not say
-        mark = (t, _url_key(url), _norm(loc))
+        lk, where = _norm(loc), ""
+        if len(lk) >= 2 and len(loc) <= 80 and len(loc.split()) <= 10 and lk != t:
+            where = next((at[j][lk] for i, _ in hit for j in range(max(0, i - 1), i + 3)
+                          if lk in at.get(j, {})), "")
+        mark = (t, _url_key(url), _norm(where))
         if mark in seen:
             continue                              # the same row twice is one row
         seen.add(mark)
-        kept.append({"title": _as_written(title, page["text"]),
-                     "location": loc, "url": url})
+        kept.append({"title": spelled, "location": where, "url": url})
     if dropped * 2 > len(rows):
         return rejected("more than half the roles are not on the page", dropped)
     if not kept:
