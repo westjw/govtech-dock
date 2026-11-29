@@ -3447,6 +3447,89 @@ and never said where in a page a reference sat.
   posting's own Apply link, from the page to the door's write:
   `check_a_postings_own_apply_link_is_no_other_form`.
 
+## Where a company's careers page is: the finders' shared rules (2026-11-29)
+
+Owner, 2026-11-29, on coverage: "we neeed to buuuuuuump that". 914 companies
+had no board on file. A random 48 had their home page opened in a browser
+under the crawler's own name: 33 link no careers page (a real absence), 7 are
+closed by robots.txt (a fact, left alone), one failed to load, and 7 had a
+careers page or a board the finders missed. None was missed for want of a
+cleverer guess; each was a rule that was wrong. `scripts/careers_rules.py`
+holds the rules, `discover_ats.probe` and `find_site_boards.look` both follow
+them, and `selftest::check_the_finders_find_the_careers_page_a_site_points_to`
+and `check_the_board_sweep_follows_a_site_to_its_careers_page` hold one
+synthetic site per measured case.
+
+- **A label is the whole link; a path says careers by a whole segment.**
+  "Careers", "Jobs at Acme", "Join our team", "Work at Acme", "Open
+  positions", "Employment"; /careers, /jobs.htm, /careers/job-openings,
+  /company/careers-1, /join-our-team. NOT "opportunities": `opportunit` in
+  `discover_ats.CAREER_HREF` is what followed
+  /project/white-paper-grant-opportunities-for-... as a careers link. An
+  allow-list of labels and segments, never a deny-list of bad words. Bare
+  /join is left out on purpose (a newsletter as often as a careers page).
+- **A careers link to another registered domain is never the company's
+  careers page.** To a job platform's host (`discover_ats.platform_host`) it
+  is where a board may be named, and the board is still held to the name
+  test and the two checks. To any other domain - a parent's careers site
+  (hoopla digital's goes to its parent's, Global Traffic Technologies' to
+  Miovision's), a separate jobs site (DebrisTech's) - it is written down and
+  NOT followed: discovery's log note reads "no board found here; their
+  careers link goes to <domain>: another site ..." with the domains under
+  `careers_link_to`, and the sweep files `other:<domain>` under `elsewhere`
+  as it always did. Discovery used to follow any such link, and a careers
+  page on the parent's site was one `_is_careers` away from being written
+  as this company's `html` board. The same holds for an address of theirs
+  that LANDS on another site. LinkedIn, Indeed and their like are neither
+  followed nor written down.
+- **A careers page says so itself** (`careers_rules.page_says_careers`:
+  three different careers terms in the page's own first words). The link and
+  the address are somebody's label; /jobs on a print-queue product is not a
+  careers page.
+- **A refusal takes back nothing already read, and a dead board link does
+  not end the look.** Caliper links /jobs.htm; discovery read it, then asked
+  a guessed /jobs, got 403 and filed the company as blocked. Camus Energy's
+  home page still linked a Greenhouse board that answers 404; the look ended
+  there, one page short of the careers page framing its live Rippling board.
+  Only 404 and 410 are passed over: any other failure may be the board
+  having a bad day, and stays the day's answer. (A Rippling embed address,
+  ats.rippling.com/embed/<slug>/jobs, read as the slug "embed" in
+  `discover_ats.MARKERS` and not at all in `find_embedded_ats.SIGS`; both
+  now read it.)
+- **Guesses are few, and only of a site that offered nothing.**
+  `careers_rules.guesses`: ten paths at most in discovery, five in the sweep
+  (`find_site_boards.GUESS_ASKS`; it was two), /careers.htm and /jobs.htm
+  only of a site whose own links end that way. The control request stays:
+  discovery asks no guess of a host that answers 200 to anything, the sweep
+  believes a guess only when it is neither the home page nor the page the
+  site gives a nonsense address. In the sweep a guess that comes to nothing
+  is one plain request and not one of the pages a company may have read. A
+  company has at most three careers-looking links opened
+  (`careers_rules.MAX_CANDIDATES`; discovery opened up to eight).
+- **The sitemap before any guess.** `robots.sitemaps(url)` hands back the
+  Sitemap lines of a robots.txt this process has ALREADY read (it asks
+  nothing); a careers address listed there, on the company's own registered
+  domain, is followed as a link of the site's own. One sitemap, and one
+  child of an index, each read through robots.txt like any page.
+- **A careers page with no board behind it is the company's html board.**
+  The sweep marks such a page (`pages[].careers: true`: their own, not the
+  home page, path or title saying careers, its own words too).
+  `scripts/file_careers_pages.py --results <files>` is a look;
+  `--by agent:<label> --write --expect <count>` files them in one journalled
+  write with discovery's own note ("careers page, no ATS behind it
+  (<path>)"). Only for a record still `unknown`, not held, not ruled out,
+  whose site named no board and no platform (those are the wiring door's),
+  and whose website is the one the finder read. It asks nothing and wires
+  nothing.
+- **The board sweep's shape is unchanged** (`board-sweep.yml`: no new input,
+  no new step). The measured cost of the wider look is at most five plain
+  requests more of a site that offered no careers link, behind the host gate.
+- **Not built:** a careers address on a parent's site becoming anything but
+  a note; replacing a stale careers address already on file (an `html`
+  record is left alone by the new door); a place in the admin that lists
+  the "careers link goes to" notes apart from the no-board queue, where they
+  show today as the probe's note.
+
 ## A found board is proven by its own stated name (owner, 2026-11-18)
 
 The owner's rule for wiring a found board without him has two checks, and both must agree: the company's own website points to the board, and the board itself names that company as the employer. `scripts/verify_boards.py` is the second check and only the second. It wires nothing and writes nothing. (Its `main()` is the older audit and still writes `data/board_identity.json`; never run it for this.)
