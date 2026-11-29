@@ -3351,7 +3351,10 @@ Rules that hold here:
     spellings a loose comparison accepts (scheme or host in another case,
     userinfo, an empty port, a path, a query, a longer domain), and the check
     names the ones that must have been asked, so taking one out of the harness
-    fails too. What else it holds now: the WHOLE BODY of every answer (a
+    fails too. (The spelling with the hunter host in front of an `@` is built
+    at run time in the harness and in the check: to `check_no_person_in_the_repo`
+    it reads as a mailbox, and written out it failed the whole suite while the
+    named checks passed. Do not tidy it into a literal.) What else it holds now: the WHOLE BODY of every answer (a
     refusal is exactly its error word, so a message, a stack or a saved list
     in a second field is a leak; the list answer has its own five fields; both
     are JSON); `Vary: Origin` on a 204, 205 and 304 too; the path as sent
