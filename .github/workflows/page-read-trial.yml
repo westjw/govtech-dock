@@ -56,7 +56,13 @@ jobs:
         run: python scripts/selftest.py
 
       - name: What this run may spend
-        run: python scripts/llm.py --check
+        # THIS run's model, calls and dollars, from the code that enforces
+        # them. (llm.py --check would say another run's defaults and "no key
+        # anywhere": this step is handed no key, on purpose.) The box's value
+        # comes in as environment, like the trial step's.
+        env:
+          PAGE_READER_MAX_USD: ${{ inputs.max_usd }}
+        run: python scripts/page_reader.py --limits --max-calls 150
 
       - name: Read the sampled pages
         env:

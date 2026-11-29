@@ -3,6 +3,7 @@
 
     python3 scripts/page_reader.py --trial          # the 120-page trial, real pages, real model
     python3 scripts/page_reader.py --show           # what the cache holds, by kind
+    python3 scripts/page_reader.py --limits         # what a run of this may spend, and on what
 
 WHY. 901 companies' boards are "page only" (ats.type html), and for most of
 them the two readers this repository has produce nothing: ats.fetch_html_titles
@@ -98,6 +99,7 @@ DATA = ROOT / "data"
 CACHE = DATA / "page_reads.json"
 TRIAL = DATA / "page_read_trial.json"
 TRIAL_OUT = ROOT / "trial-results.json"
+COMPANIES = DATA / "companies.json"
 
 # THE CHEAPEST MODEL IN llm.PRICES, and the right one for the job: the task is
 # copying strings that are already on the page into a fixed JSON shape, which
@@ -367,6 +369,39 @@ def _barred(url: str) -> bool:
     """robots.txt says NO to this address - not "it did not answer": an
     answer on file is only dropped for a refusal, never for a bad minute."""
     return robots.verdict(url).kind == "disallowed"
+
+
+def _host(url: str) -> str:
+    u = url or ""
+    try:
+        h = urllib.parse.urlparse(u if "//" in u else "https://" + u).netloc
+    except ValueError:              # "http://[not-an-address": a page can write anything
+        return ""
+    return h.lower().split(":")[0].removeprefix("www.")
+
+
+def own_site(page: str, website: str) -> bool:
+    """The page's host is the company's website's host, or one sits under the
+    other (careers.acme.com and acme.com).
+
+    THE SAME RULE AS find_site_boards.own_site, word for word, and selftest
+    holds the two together (it is written out here because that file imports
+    the finders and a browser, and a reader that runs on a bare CI machine
+    should not need them to know what a host is).
+
+    WHY THE READER ASKS IT: the page a company's record names is read, its
+    roles grounded and published under the company's name - and for 88 of the
+    901 html boards that page is not on the company's own site (measured
+    2026-11-29): a parent's (Fortive's for Accruent and eMaint, Solera's for
+    Omnitracs, Tyler's for US eDirect and ResourceX, Motorola's for IPVideo and
+    Noggin), a sister's, an acquirer's, a recruiting vendor's, a LinkedIn
+    search. Grounding proves a role is ON THE PAGE, never that the page is
+    THIS company's, and the owner's rule for a board is that two checks agree:
+    the company's own site points at it (this) and the board names the company
+    as the employer. A page off the company's own site passes neither on its
+    own, and what is not read is as it was."""
+    a, b = _host(page), _host(website)
+    return bool(a and b) and (a == b or a.endswith("." + b) or b.endswith("." + a))
 
 
 def _lines(text: str) -> str:
@@ -1130,8 +1165,18 @@ def read_boards(companies: list, *, today: str | None = None,
     cache = load_cache(cache_path)
     rd = Reader(cache, today=today, budget=budget or caps_from(),
                 draw_seconds=draw_seconds)
-    todo = [c for c in order(companies, cache)
-            if isinstance((c.get("ats") or {}).get("ref"), str)]
+    todo = []
+    for c in order(companies, cache):
+        ref = (c.get("ats") or {}).get("ref")
+        if not isinstance(ref, str):
+            continue
+        if not own_site(ref, c.get("website") or ""):
+            # not the company's own page (see own_site): never fetched, never
+            # sent, and an answer read off it earlier is not this company's
+            cache.pop(c["id"], None)
+            rd._count("not on the company's own site")
+            continue
+        todo.append(c)
     for c in todo:
         rd.entry(c["id"], c["ats"]["ref"])         # a moved board's old answer goes
 
@@ -1187,10 +1232,39 @@ def enabled(flag: bool) -> bool:
 
 # -------------------------------------------------------------- the trial
 
+# THE THREE KINDS OF PAGE A TRIAL ROW CAN BE, which must not be added together:
+# 72 of the 120 sampled rows (2026-11-29) are a company's html board, and the
+# other 48 are the home page of a company with NO board on file, a page the
+# nightly never hands the reader. "Read N of 120" blended the two, and a home
+# page with "Careers" in its menu was read with the rest.
+POPULATIONS = ("html board on the company's own site",
+               "html board on another site's page",
+               "no board on file (the company's home page)")
+
+
+def population(company: dict | None, url: str) -> str:
+    """Which kind of page this trial row is. The first is the only one the
+    nightly reads (read_boards asks own_site of the page and the website)."""
+    board = (company or {}).get("ats") or {}
+    if board.get("type") == "html" and isinstance(board.get("ref"), str):
+        return POPULATIONS[0] if own_site(url, (company or {}).get("website") or "") \
+            else POPULATIONS[1]
+    return POPULATIONS[2]
+
+
+def _companies() -> dict:
+    try:
+        return {c["id"]: c for c in json.loads(COMPANIES.read_text())
+                if isinstance(c, dict) and "id" in c}
+    except (OSError, ValueError, TypeError):
+        return {}
+
+
 def trial(a) -> int:
     """The sampled pages, drawn in a real browser and read by the real
-    model. Writes TRIAL_OUT (verdicts and grounded roles; no page text) and
-    never the cache: a trial changes nothing the board reads."""
+    model. Writes TRIAL_OUT (verdicts, grounded roles, and for each page its
+    kind, its length and a short hash of its text - never the text) and never
+    the cache: a trial changes nothing the board reads."""
     try:
         rows = json.loads(TRIAL.read_text())
     except (OSError, ValueError) as exc:
@@ -1207,12 +1281,14 @@ def trial(a) -> int:
               file=sys.stderr)
         return 1
     budget = caps_from(a.max_calls, a.max_usd)
+    known = _companies()
     results = []
     print(f"{'company':34} {'kind':22} {'roles':>5} {'dropped':>7} {'cost':>8}")
     for row in rows:
         cid, url = row["id"], row["url"]
         rec = {"id": cid, "url": url, "kind": "", "roles": [], "dropped": 0,
-               "usd": 0.0, "why": ""}
+               "usd": 0.0, "why": "", "population": population(known.get(cid), url),
+               "chars": 0, "hash": ""}
         page = None
         if budget.full():
             rec["kind"] = "not asked (cap)"       # and its page is not opened either
@@ -1226,6 +1302,10 @@ def trial(a) -> int:
             except Exception:                      # noqa: BLE001 - a page that failed
                 rec["kind"] = "could not be reached"
         if page is not None:
+            # so that a verdict can be audited without keeping the page
+            rec["chars"] = len(page["text"])
+            rec["hash"] = hashlib.sha256(page["text"].encode("utf-8", "surrogatepass")
+                                         ).hexdigest()[:12]
             res = ask(page, budget, model=a.model)
             if res is None:
                 rec["kind"] = "no answer"
@@ -1240,10 +1320,16 @@ def trial(a) -> int:
     for r in results:
         by[r["kind"]] = by.get(r["kind"], 0) + 1
     asked = [r for r in results if r["kind"] in KINDS + ("rejected",)]
-    read = sum(by.get(k, 0) for k in READ)
     print(f"\n{len(results)} page(s): " + ", ".join(f"{n} {k}" for k, n in sorted(by.items())))
-    print(f"read (listings or none_posted): {read} of {len(results)}"
-          + (f" = {100 * read / len(results):.0f}%" if results else ""))
+    by_pop: dict = {}
+    for pop in POPULATIONS:
+        mine = [r for r in results if r["population"] == pop]
+        got = sum(1 for r in mine if r["kind"] in READ)
+        by_pop[pop] = {"pages": len(mine), "read": got}
+        if mine:
+            print(f"  read (listings or none_posted), {pop}: {got} of {len(mine)} = "
+                  f"{100 * got / len(mine):.0f}%")
+    print("  (the nightly hands the reader the first kind only; the others are not its work)")
     print(f"roles found: {sum(len(r['roles']) for r in results)}; "
           f"dropped as not on the page: {sum(r['dropped'] for r in results)}")
     print(f"{budget.calls} call(s), ${budget.usd:.2f} with {a.model}"
@@ -1251,13 +1337,32 @@ def trial(a) -> int:
     TRIAL_OUT.write_text(json.dumps(
         {"model": a.model, "on": dt.date.today().isoformat(),
          "calls": budget.calls, "usd": round(budget.usd, 4), "by_kind": by,
+         "by_population": by_pop,
          "results": [{"id": r["id"], "url": r["url"], "kind": r["kind"],
+                      "population": r["population"], "chars": r["chars"], "hash": r["hash"],
                       "roles": [{k: str(x.get(k) or "") for k in ROLE_KEYS}
                                 for x in r["roles"]],
                       "dropped": r["dropped"], "usd": r["usd"], "why": r["why"]}
                      for r in results]},
         indent=1, sort_keys=True, ensure_ascii=False) + "\n")
     print(f"wrote {TRIAL_OUT}")
+    return 0
+
+
+def limits(a) -> int:
+    """What a run of the reader may spend, from the code that enforces it: the
+    model and its price, the calls and dollars this run's flags and
+    environment make of it, and llm.py's own ceilings. page-read-trial.yml
+    prints this before it spends. (llm.py --check says another run's model and
+    caps, and "no key anywhere" for a step that was handed none.)"""
+    budget = caps_from(a.max_calls, a.max_usd)
+    tin, tout = llm.PRICES[a.model]
+    print(f"model             : {a.model}  (${tin:.2f} / ${tout:.2f} a million tokens in / out)")
+    print(f"calls this run    : {budget.max_calls}  (llm.py allows {llm.MAX_CALLS} a process)")
+    print(f"dollars this run  : ${budget.max_usd:.2f}  (llm.py allows ${llm.MAX_SPEND:.2f} a process)")
+    print(f"sent for a page   : at most {TEXT_CAP:,} characters of text and {LINKS_CAP} links; "
+          f"at most {MAX_TOKENS:,} tokens come back")
+    print("the caps are checked before each call, so a run can pass one by the last call's cost")
     return 0
 
 
@@ -1279,6 +1384,9 @@ def main(argv: list | None = None) -> int:
                          f"browser and the real model; writes {TRIAL_OUT.name}")
     ap.add_argument("--show", action="store_true",
                     help="what the cache holds, by kind")
+    ap.add_argument("--limits", action="store_true",
+                    help="the model, calls and dollars a run of this may spend "
+                         "(reads --max-calls, --max-usd and the environment)")
     ap.add_argument("--limit", type=int, help="trial: only the first N pages")
     ap.add_argument("--max-calls", dest="max_calls", type=int,
                     help=f"calls this run may make (env PAGE_READER_MAX_CALLS; "
@@ -1291,6 +1399,8 @@ def main(argv: list | None = None) -> int:
     a = ap.parse_args(argv)
     if a.trial:
         return trial(a)
+    if a.limits:
+        return limits(a)
     if a.show:
         return show()
     ap.print_help()

@@ -76127,10 +76127,11 @@ def _pr_world(pages: dict, answer, *, key: str = "k", browser: bool = True,
         return got
 
     keep = (pr.plain_view, pr.drawn_view, pr.can_draw, pr._allowed, pr._barred, pr.CACHE,
-            pr.TRIAL_OUT, pr.TRIAL, llm.ask, llm.key, llm.spent)
+            pr.TRIAL_OUT, pr.TRIAL, pr.COMPANIES, llm.ask, llm.key, llm.spent)
     pr.plain_view, pr.drawn_view = get("plain"), get("drawn")
     pr.can_draw, pr._allowed, pr._barred = (lambda: browser), allowed, (lambda u: not allowed(u))
     pr.CACHE, pr.TRIAL_OUT = rec.tmp / "page_reads.json", rec.tmp / "trial-results.json"
+    pr.COMPANIES = rec.tmp / "companies.json"
     llm.ask, llm.key = ask, (lambda: key)
     llm.spent = lambda: (len(rec.asks), rec.spent)
     try:
@@ -76139,7 +76140,7 @@ def _pr_world(pages: dict, answer, *, key: str = "k", browser: bool = True,
             yield rec
     finally:
         (pr.plain_view, pr.drawn_view, pr.can_draw, pr._allowed, pr._barred, pr.CACHE,
-         pr.TRIAL_OUT, pr.TRIAL, llm.ask, llm.key, llm.spent) = keep
+         pr.TRIAL_OUT, pr.TRIAL, pr.COMPANIES, llm.ask, llm.key, llm.spent) = keep
         shutil.rmtree(rec.tmp, ignore_errors=True)
 
 
@@ -76796,8 +76797,10 @@ def check_page_reader_cache_and_caps() -> int:
     errors = 0
     listing = _pr_view(_PR_LISTING, _PR_LISTING_LINKS)
 
-    def co(i):
-        return {"id": f"selftest-pr-{i}", "ats": {"type": "html", "ref": f"https://{i}.example.invalid/careers"}}
+    def co(i, website=None):
+        return {"id": f"selftest-pr-{i}",
+                "website": f"https://{i}.example.invalid" if website is None else website,
+                "ats": {"type": "html", "ref": f"https://{i}.example.invalid/careers"}}
 
     def site(i, view):
         url = f"https://{i}.example.invalid/careers"
@@ -77060,6 +77063,50 @@ def check_page_reader_cache_and_caps() -> int:
     if got:
         errors += fail(f"a company whose careers address changed kept the answer read off "
                        f"the old address: {got}")
+
+    # ---- a page off the company's own site is not read -----------------------
+    # The reader publishes the roles of whatever page a record names, and for 88
+    # of 901 html boards that is a parent's, a sister's, an acquirer's or a
+    # vendor's page: grounding proves a role is ON THE PAGE, not that the page is
+    # THIS company's. Never fetched, never sent, and an old answer goes.
+    away = {"selftest-pr-a": co("a", "https://other.example.invalid"),
+            "selftest-pr-b": co("b", "https://careers.b.example.invalid"),   # a sub-domain of the page's host
+            "selftest-pr-c": co("c", "https://www.c.example.invalid/"),     # (www. is not a part of a host)
+            "selftest-pr-d": co("d", ""), "selftest-pr-e": co("e", "https://acme.example.invalid"),
+            "selftest-pr-f": co("f", "https://parent.example.invalid")}
+    sites = dict(site(i, {"plain": listing}) for i in "abcdef")
+    with _pr_world(sites, lambda user: _PR_LISTING_ANSWER) as w:
+        pr.save_cache({"selftest-pr-a": {"url": site("a", {"plain": listing})[0], "via": "plain",
+                                         "hash": "0" * 64, "kind": "listings", "roles": [],
+                                         "dropped": 0, "asked": "2026-11-28", "checked": "2026-11-28"}})
+        got = pr.read_boards(list(away.values()), today="2026-11-29", budget=pr.Budget())
+        touched = sorted({u.split("/")[2][0] for _, u in w.fetched})
+        wrote = json.loads(w.tmp.joinpath("page_reads.json").read_text())
+    if sorted(got) != ["selftest-pr-b", "selftest-pr-c"] or touched != ["b", "c"] \
+            or sorted(wrote) != ["selftest-pr-b", "selftest-pr-c"] or len(w.asks) != 2:
+        errors += fail(f"six companies, four of whose careers pages are not on their own site "
+                       f"(another host, no website on file, a parent's): read {sorted(got)}, "
+                       f"fetched {touched}, cache {sorted(wrote)}, {len(w.asks)} call(s). Only a "
+                       f"page on the company's own host or under it is read; the others are "
+                       f"neither fetched nor sent, and an answer read off one earlier goes")
+    import find_site_boards as fsb
+    for page_, site_, want in (("https://acme.example.invalid/jobs", "https://acme.example.invalid", True),
+                               ("https://careers.acme.example.invalid", "https://www.acme.example.invalid", True),
+                               ("https://acme.example.invalid", "https://shop.acme.example.invalid/x", True),
+                               ("https://acme.example.invalid:8443/jobs", "https://acme.example.invalid", True),
+                               ("https://acme.example.invalid", "acme.example.invalid", True),
+                               ("https://notacme.example.invalid", "https://acme.example.invalid", False),
+                               ("https://acme.example.invalid.evil.example", "https://acme.example.invalid", False),
+                               ("https://careers.fortive.example", "https://accruent.example", False),
+                               ("http://[broken", "https://acme.example.invalid", False),
+                               ("https://acme.example.invalid", "", False),
+                               ("", "https://acme.example.invalid", False)):
+        if pr.own_site(page_, site_) is not want:
+            errors += fail(f"page_reader.own_site({page_!r}, {site_!r}) is {not want}")
+        if pr.own_site(page_, site_) != fsb.own_site(page_, site_):
+            errors += fail(f"page_reader.own_site and find_site_boards.own_site disagree about "
+                           f"{page_!r} and {site_!r}: it is the SAME rule, written out twice so "
+                           f"that a reader on a bare machine need not import the finders")
 
     # ---- a verdict that says nothing about a page keeps what read it ----------
     # The page changed by a line, the model said "unclear" (or its answer held
@@ -77623,6 +77670,65 @@ def check_every_coverage_reader_knows_page_read() -> int:
     return errors
 
 
+def _mini_yaml(text: str):
+    """The part of YAML this repository's workflows use, read into dicts, lists
+    and strings: maps, lists of maps, scalars, block scalars (| and >) and
+    comments on a line of their own. Not a YAML parser (no anchors, no flow
+    style, no second document: PyYAML is not a dependency of this repository),
+    so a guard that needs one of those is a guard for a person to read."""
+    raw = text.splitlines()
+    rows = [(len(ln) - len(ln.lstrip(" ")), ln.strip(), n) for n, ln in enumerate(raw)
+            if ln.strip() and not ln.lstrip().startswith("#")]
+    at = [0]
+
+    def scalar(v: str):
+        v = v.strip()
+        if len(v) > 1 and v[0] == v[-1] and v[0] in "\"'":
+            return v[1:-1]
+        return v
+
+    def block_scalar(indent: int, n: int) -> str:
+        out, i = [], n + 1
+        while i < len(raw) and (not raw[i].strip() or len(raw[i]) - len(raw[i].lstrip(" ")) > indent):
+            out.append(raw[i].strip())
+            i += 1
+        while at[0] < len(rows) and rows[at[0]][2] < i:
+            at[0] += 1
+        return "\n".join(out).strip()
+
+    def node(indent: int):
+        if rows[at[0]][1].startswith("- "):
+            items = []
+            while at[0] < len(rows) and rows[at[0]][0] == indent and rows[at[0]][1].startswith("- "):
+                _, content, n = rows[at[0]]
+                rest = content[2:].strip()
+                if re.match(r"^[A-Za-z0-9_.-]+:(\s|$)", rest):
+                    rows[at[0]] = (indent + 2, rest, n)       # a map whose first key is on the dash's line
+                    items.append(node(indent + 2))
+                else:
+                    items.append(scalar(rest))
+                    at[0] += 1
+            return items
+        out = {}
+        while at[0] < len(rows) and rows[at[0]][0] == indent and not rows[at[0]][1].startswith("- "):
+            _, content, n = rows[at[0]]
+            key, _, rest = content.partition(":")
+            rest = rest.strip()
+            at[0] += 1
+            if rest[:1] in ("|", ">"):
+                out[key.strip()] = block_scalar(indent, n)
+            elif rest:
+                out[key.strip()] = scalar(rest)
+            elif at[0] < len(rows) and (rows[at[0]][0] > indent
+                                        or (rows[at[0]][0] == indent and rows[at[0]][1].startswith("- "))):
+                out[key.strip()] = node(rows[at[0]][0])
+            else:
+                out[key.strip()] = None
+        return out
+
+    return node(rows[0][0]) if rows else {}
+
+
 def check_page_read_trial_is_inert_and_holds_no_text() -> int:
     """The trial spends only when somebody presses the button, commits
     nothing, and neither its input nor its output holds a page's text.
@@ -77643,28 +77749,66 @@ def check_page_read_trial_is_inert_and_holds_no_text() -> int:
         errors += fail("data/page_read_trial.json is not 120 rows of {id, url} and nothing "
                        "else: the repository is public, and the sample's page text stays out")
 
+    # ---- the workflow, read as the structure it is ---------------------------
+    # (regexes over its text were satisfied by a trigger spelled another way, a key
+    # moved one step down, a write permission of another name, and an input pasted
+    # into a multi-line command: eight ways in, 2026-11-29)
     yml = (ROOT / ".github" / "workflows" / "page-read-trial.yml").read_text()
-    code = "\n".join(ln for ln in yml.splitlines() if not ln.strip().startswith("#"))
-    on = code[code.find("\non:"):code.find("\npermissions:")]
-    if "workflow_dispatch:" not in on or re.search(r"\b(schedule|push|pull_request|workflow_run)\b", on):
-        errors += fail("page-read-trial.yml runs on something other than a person's "
-                       "dispatch: every run spends the owner's API balance")
-    if "contents: read" not in code or re.search(r"contents:\s*write|git\s+(add|commit|push)", code):
-        errors += fail("page-read-trial.yml can write to the repository: the trial commits "
-                       "nothing")
-    order = [code.find(s) for s in ("python scripts/selftest.py", "python scripts/llm.py --check",
-                                    "python scripts/page_reader.py --trial",
-                                    "python scripts/llm.py --spend", "actions/upload-artifact")]
-    if -1 in order or order != sorted(order) or "path: trial-results.json" not in code \
-            or "playwright install" not in code[:order[0]]:
-        errors += fail("page-read-trial.yml is not: install the browser, self-test, say what "
-                       "may be spent, run the trial, say what it cost, upload "
-                       "trial-results.json")
-    if code.count("secrets.ANTHROPIC_API_KEY") != 1 \
-            or code.find("secrets.ANTHROPIC_API_KEY") < order[1] \
-            or re.search(r"run:[^\n]*\$\{\{\s*inputs\.", code):
-        errors += fail("page-read-trial.yml hands the key to a step other than the trial, or "
-                       "pastes a typed input into a command line")
+    wf = _mini_yaml(yml)
+    job = ((wf.get("jobs") or {}).get("trial") or {})
+    steps = job.get("steps") or []
+    if set(wf) != {"name", "on", "permissions", "jobs"} or set(wf.get("on") or {}) != {"workflow_dispatch"} \
+            or list(wf.get("jobs") or {}) != ["trial"]:
+        errors += fail(f"page-read-trial.yml is not one job that runs on a person's dispatch and "
+                       f"nothing else (its top level is {sorted(wf)}, it runs on "
+                       f"{sorted(wf.get('on') or {})}): every run spends the owner's API balance, "
+                       f"so no schedule, push, pull_request_target, repository_dispatch, "
+                       f"issue_comment, workflow_run or any other trigger")
+    if wf.get("permissions") != {"contents": "read"} or "permissions" in job \
+            or any("permissions" in st for st in steps):
+        errors += fail(f"page-read-trial.yml's permissions are {wf.get('permissions')} (job: "
+                       f"{job.get('permissions')}): read the repository and nothing else, at the top "
+                       f"and with none of its own below - the trial commits nothing, opens "
+                       f"nothing and changes nothing")
+    keyed = [st for st in steps if "ANTHROPIC_API_KEY" in (st.get("env") or {})]
+    if len(keyed) != 1 or keyed[0].get("name") != "Read the sampled pages" \
+            or "page_reader.py --trial" not in (keyed[0].get("run") or "") \
+            or yml.count("secrets.") != 1 or "secrets.ANTHROPIC_API_KEY" not in str(keyed[0]["env"]):
+        errors += fail(f"page-read-trial.yml hands the key to {[k.get('name') for k in keyed]}, or "
+                       f"names another secret: the one step that runs the trial, and no other "
+                       f"(not the step that prints the cost, not an upload action)")
+    if any("${{" in (st.get("run") or "") for st in steps) \
+            or any(re.search(r"\bgit\s+(add|commit|push|tag|config)\b|\bgh\s|\bcurl\b|\bwget\b",
+                             st.get("run") or "") for st in steps):
+        errors += fail("a page-read-trial.yml command has a typed input pasted into it (every "
+                       "`${{ }}` belongs in env, where what somebody types in a box is data), "
+                       "or writes to the repository, or calls out to somewhere")
+    uses = [st["uses"] for st in steps if "uses" in st]
+    if uses != ["actions/checkout@v5", "actions/setup-python@v6", "actions/upload-artifact@v4"] \
+            or any("env" in st for st in steps if "uses" in st):
+        errors += fail(f"page-read-trial.yml uses {uses}: the three first-party actions it needs, "
+                       f"and none of them is handed an environment (the upload step is the one a "
+                       f"key must never reach)")
+    if not 0 < int(job.get("timeout-minutes") or 0) <= 180:
+        errors += fail("page-read-trial.yml has no timeout: a hung browser would hold a runner "
+                       "that is paid for")
+    order = [next((i for i, st in enumerate(steps) if want in (st.get("run") or "")
+                   or want in (st.get("uses") or "")), -1)
+             for want in ("playwright install", "python scripts/selftest.py",
+                          "page_reader.py --limits", "page_reader.py --trial",
+                          "python scripts/llm.py --spend", "actions/upload-artifact")]
+    upload = next((st for st in steps if "actions/upload-artifact" in (st.get("uses") or "")), {})
+    if -1 in order or order != sorted(order) or (upload.get("with") or {}).get("path") != "trial-results.json" \
+            or upload.get("if") != "always()":
+        errors += fail("page-read-trial.yml is not: install the browser, self-test, say what may "
+                       "be spent, run the trial, say what it cost, upload trial-results.json "
+                       "(even when the trial fails)")
+    limits_step = next((st for st in steps if "page_reader.py --limits" in (st.get("run") or "")), {})
+    if "ANTHROPIC_API_KEY" in (limits_step.get("env") or {}) \
+            or "inputs.max_usd" not in str((limits_step.get("env") or {}).get("PAGE_READER_MAX_USD")):
+        errors += fail("the step that says what this run may spend does not read the dollar box "
+                       "the trial reads (llm.py --check printed another run's model and caps, "
+                       "and 'no key anywhere' for a step that has none)")
     ignore = (ROOT / ".gitignore").read_text().splitlines()
     if "/trial-results.json" not in ignore:
         errors += fail("trial-results.json is not gitignored: the nightly's `git add -A` "
@@ -77684,10 +77828,20 @@ def check_page_read_trial_is_inert_and_holds_no_text() -> int:
                                        {"title": "Senior Account Executive, Public Sector",
                                         "url": ""}, {"title": "Invented Role"}])
 
+    # (a: a board on its own site; b: a board that is another site's page; c: no
+    # board on file, so the page is the company's home page)
+    companies = [{"id": "selftest-pr-a", "website": "https://a.example.invalid",
+                  "ats": {"type": "html", "ref": "https://a.example.invalid/careers"}},
+                 {"id": "selftest-pr-b", "website": "https://parent.example.invalid",
+                  "ats": {"type": "html", "ref": "https://b.example.invalid/careers"}},
+                 {"id": "selftest-pr-c", "website": "https://c.example.invalid",
+                  "ats": {"type": "unknown", "ref": None}}]
+
     def run(argv, **world):
         with _pr_world(pages, model, **world) as w:
             pr.TRIAL = w.tmp / "trial.json"
             pr.TRIAL.write_text(json.dumps(sample))
+            pr.COMPANIES.write_text(json.dumps(companies))
             with contextlib.redirect_stderr(io.StringIO()):
                 rc = pr.main(["--trial"] + argv)
             out = w.tmp / "trial-results.json"
@@ -77710,9 +77864,78 @@ def check_page_read_trial_is_inert_and_holds_no_text() -> int:
                        f"company the kind, the grounded roles, the number dropped, the cost")
     if _PR_CANARY in text or "city halls" in text or "no open positions" in text.lower():
         errors += fail("trial-results.json holds page text beyond grounded job titles")
+    # the same, tested against every line and link of the pages (a canary is three
+    # needles; the tail of a page, or its link texts, put in `why` pass them all)
+    grounded = {x for r in doc.get("results", []) for role in r["roles"] for x in role.values()}
+    leaked = []
+    for page_ in (_PR_LISTING, _PR_NONE):
+        for ln in {l.strip() for l in page_.splitlines() if len(l.strip()) >= 12} - grounded:
+            for i in range(0, max(1, len(ln) - 19), 5):
+                if len(ln[i:i + 20]) >= 12 and ln[i:i + 20] in text:
+                    leaked.append(ln[i:i + 20])
+                    break
+    leaked += [t for t, _ in _PR_LISTING_LINKS if len(t) >= 8 and t in text]
+    if leaked:
+        errors += fail(f"trial-results.json holds text of a page that is not a grounded role: "
+                       f"{leaked[:3]}")
     for word in ("selftest-pr-a", "listings", "none_posted", "dropped", "call(s), $"):
         if word not in said:
             errors += fail(f"the trial's printed summary does not show {word!r}")
+    # ---- three kinds of page, and never one blended rate ----------------------
+    # 48 of the 120 sampled rows are the home page of a company with NO board on
+    # file, which the nightly never reads: "read N of 120" blended them with the
+    # html boards that are the work, and a home page with Careers in its menu
+    # counted as read.
+    if [res.get(i, {}).get("population") for i in "abc"] != list(pr.POPULATIONS) \
+            or doc.get("by_population") != {pr.POPULATIONS[0]: {"pages": 1, "read": 1},
+                                            pr.POPULATIONS[1]: {"pages": 1, "read": 1},
+                                            pr.POPULATIONS[2]: {"pages": 1, "read": 0}}:
+        errors += fail(f"the trial's rows are {[res.get(i, {}).get('population') for i in 'abc']} "
+                       f"and its counts {doc.get('by_population')}: an html board on its own "
+                       f"site (the nightly's work), an html board that is another site's page, "
+                       f"and a company with no board on file, each counted apart")
+    for pop in pr.POPULATIONS:
+        if f"{pop}: " not in said:
+            errors += fail(f"the trial's printed summary does not give the rate for {pop!r}")
+    if re.search(r"^read \(listings or none_posted\): \d+ of \d+", said, re.M):
+        errors += fail("the trial prints one blended 'read N of M' over pages that are not the "
+                       "same work")
+    # ---- a verdict can be audited without keeping the page --------------------
+    want_chars = len(pr.prepare(_pr_view(_PR_LISTING, _PR_LISTING_LINKS))["text"])
+    if res.get("a", {}).get("chars") != want_chars or not re.fullmatch(r"[0-9a-f]{12}", res.get("a", {}).get("hash", "")) \
+            or res.get("c", {}).get("chars") != 0 or res.get("c", {}).get("hash") \
+            or res.get("a", {}).get("hash") == res.get("b", {}).get("hash"):
+        errors += fail(f"the trial's audit fields are {[(r.get('chars'), r.get('hash')) for r in res.values()]}: "
+                       f"the length ({want_chars}) and a short hash of the text of each page it "
+                       f"opened, so a verdict can be told from another page's, and nothing for a "
+                       f"page it did not open")
+    # ---- what a run may spend, from the code that enforces it -----------------
+    import llm
+    keep_usd = os.environ.get("PAGE_READER_MAX_USD")
+    try:
+        for env_usd, flag_usd, want_usd in (("", "0.5", "$0.50"), ("nan", None, f"${pr.MAX_USD:.2f}"),
+                                            ("2", None, "$2.00")):
+            os.environ["PAGE_READER_MAX_USD"] = env_usd
+            with contextlib.redirect_stdout(io.StringIO()) as out_:
+                rc_ = pr.main(["--limits", "--max-calls", "7"] + (["--max-usd", flag_usd] if flag_usd else []))
+            for want in (pr.MODEL, "calls this run    : 7", f"dollars this run  : {want_usd}",
+                         str(llm.MAX_CALLS), f"{llm.MAX_SPEND:.2f}"):
+                if want not in out_.getvalue():
+                    errors += fail(f"`page_reader.py --limits` (box {env_usd!r}, flag {flag_usd}) "
+                                   f"does not say {want!r}: {out_.getvalue()[:300]!r}")
+            if rc_ != 0 or "nan" in out_.getvalue():
+                errors += fail("`page_reader.py --limits` failed or printed 'nan' as a cap")
+    finally:
+        if keep_usd is None:
+            os.environ.pop("PAGE_READER_MAX_USD", None)
+        else:
+            os.environ["PAGE_READER_MAX_USD"] = keep_usd
+    calls = {re.search(r"--max-calls\s+(\d+)", st.get("run") or "").group(1) for st in steps
+             if re.search(r"page_reader\.py --(limits|trial)", st.get("run") or "")
+             and re.search(r"--max-calls\s+(\d+)", st.get("run") or "")}
+    if len(calls) != 1:
+        errors += fail(f"the step that says what the run may spend and the step that spends it "
+                       f"name different call caps ({sorted(calls)}) or none")
     rc, asks, fetched, text, said, _ = run([], key="")
     if rc != 0 or asks or fetched or text:
         errors += fail(f"a trial with no API key: rc {rc}, {asks} call(s), {len(fetched)} "
