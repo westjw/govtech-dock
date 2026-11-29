@@ -3652,14 +3652,16 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
             base["leans_on"] = leans    # the boards on file it was compared by
         return {"action": "WIRE", **base}
 
-    # A WORKDAY SAMPLE THAT NAMES SOMEBODY ELSE ALONE IS MISMATCH TOO (repair
-    # R4, 2026-11-28): `stated` is never true of a Workday board, so the old
-    # line filed a brand's site naming its parent on every posting (the shape
-    # the ruling named) as `unknown`, and the desk's red parent warning never
+    # A WORKDAY SAMPLE THAT NAMES NOBODY OF OURS IS MISMATCH TOO (repair R4,
+    # 2026-11-28): `stated` is never true of a Workday board, so the old line
+    # filed a brand's site naming its parent on every posting (the shape the
+    # ruling named) as `unknown`, and the desk's red parent warning never
     # showed. proven() says it (`elsewhere`: a posting named an employer and
-    # not one name read is this company's); two entities under their own name,
-    # a country's arm of it, its name beside a parent's and too few postings
-    # are the board naming them, and stay `unknown`.
+    # not one name read is this company's, or even holds its name as whole
+    # words); two entities under their own name, a country's arm of it - alone
+    # ("Acme Pacific Pty Ltd" on every posting: an arm is not a parent) or
+    # beside it - its name beside a parent's and too few postings are the
+    # board naming something of ours, and stay `unknown`.
     elsewhere = (kind == "workday" and verdict.get("sampled") is True
                  and verdict.get("elsewhere") is True and bool(names))
     mismatch = not passed and ((stated and bool(names)) or elsewhere)

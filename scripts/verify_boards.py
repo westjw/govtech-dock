@@ -2297,6 +2297,30 @@ def _workday_sample(said) -> dict | None:
     return s
 
 
+def _holds_name(company: dict, names: list) -> bool:
+    """Does any of these names HOLD this company's own name - the record's, or
+    an also_known_as - as whole words of it? The strict test (strict, _same)
+    read over every run of a name's own words: "Acme Pacific Pty Ltd" holds
+    "Acme", where "Pacme" and "Acmeco" do not. Not a name of theirs (that is
+    _named); a name with theirs inside it, which is a country's arm of the
+    company, a holding company, a longer way of writing it - the board naming
+    something of ours, whose it is a person says. A country on OUR name is
+    still held to (_same): "Esri" does not hold "Esri Canada", the group's bare
+    name being the parent."""
+    aka = company.get("also_known_as")
+    keys = [strict(k) for k in [_clean(company.get("name"))]
+            + ([_clean(a) for a in aka] if isinstance(aka, (list, tuple)) else [])]
+    keys = [k for k in keys if k[0]]
+    for name in names if isinstance(names, list) else []:
+        words = re.findall(r"[^\W_]+", re.sub("[.'`" + chr(0x2019) + "]", "", _clean(name)))
+        for i in range(len(words)):
+            for j in range(i + 1, len(words) + 1):
+                run = strict(" ".join(words[i:j]))
+                if any(_same(run, k) for k in keys):
+                    return True
+    return False
+
+
 def _workday_proven(company: dict, said: dict, s: dict) -> dict:
     """THE WORKDAY RULE (the owner's ruling of 2026-11-27): a board is this
     company's only when EVERY posting sampled names it - each name, its
@@ -2312,20 +2336,27 @@ def _workday_proven(company: dict, said: dict, s: dict) -> dict:
     ours = _clean(company.get("name"))
     labels = s["labels"]
     lead = _sample_words(s)
-    # WHETHER THE SAMPLE NAMES SOMEBODY ELSE ALONE (repair R4, 2026-11-28): at
-    # least one posting named an employer and not one name read is this
-    # company's, each by the strict test (_named, name by name). A parent's name
-    # on a brand's site (Cayenta-shaped) and a group's brand codes (Terex-shaped)
-    # are that; two entities under this company's own name, a country's arm of
-    # it, its name beside a parent's, and too few postings are not - the board
-    # names them. The door files the first as MISMATCH, as a stated name that is
-    # nobody's of ours is on every other type, and the rest as `unknown`.
+    # WHETHER THE SAMPLE NAMES NOBODY OF OURS (repair R4, 2026-11-28, and the
+    # arm follow-up of the second blind verifier, the same night): at least one
+    # posting named an employer, and not one name read is this company's - each
+    # by the strict test (_named, name by name) - nor even HOLDS this company's
+    # name (_holds_name: the record's name or an also_known_as, as whole words
+    # of the label). That is a parent's name on a brand's site (Cayenta-shaped)
+    # and a group's brand codes (Terex-shaped), and the door files it MISMATCH,
+    # as a stated name that is nobody's of ours is on every other type. Two
+    # entities under this company's own name, its name beside a parent's, too
+    # few postings - and a country's arm of it ALONE ("Acme Pacific Pty Ltd" on
+    # every posting, for Acme), or any longer name with theirs inside it - are
+    # the board naming something of ours. An arm of the company is not its
+    # parent, and the red parent warning on it would be false: they stay
+    # `unknown`, and a person says whether the board is theirs. Never a pass.
     mine = [n for n in said["names"]
             if _named(company, {"names": [n], "stated": True, "how": lead})["ok"]]
 
     def no(why: str, name=None) -> dict:
         return {"ok": False, "sampled": True, "name": name, "why": f"{lead}: {why}",
-                "elsewhere": bool(labels) and not mine}
+                "elsewhere": bool(labels) and not mine
+                and not _holds_name(company, said["names"])}
     if not labels:
         return no(f'no sampled posting names an employer, so nothing on the board says it is '
                   f'"{ours}"')

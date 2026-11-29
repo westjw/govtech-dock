@@ -212,7 +212,9 @@ def main() -> int:
     # the 10 mornings from 11-18, and launchd starts a missed run whenever
     # the Mac wakes, so the door follows the run, not the clock. The re-exec
     # below lets it go for a moment, and the new process takes it again
-    # before it reads anything.
+    # before it reads anything. A lock this job cannot make never stops it
+    # (the second blind verifier, 2026-11-28): workday_job_lock prints one
+    # warning line to stderr - the log - and the read runs without it.
     with ats.workday_job_lock():
         return run(a)
 

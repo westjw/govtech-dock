@@ -16,7 +16,10 @@
   While it runs it holds ~/Library/Caches/com.sledjobs.workday.lock
   (ats.WORKDAY_JOB_LOCK), and the wiring door asks no Workday host while that
   lock is held, nor from 23:20 to 00:20 or 06:50 to 07:50 on this Mac's own
-  clock (verify_boards.workday_quiet; review of 2026-11-28).
+  clock (verify_boards.workday_quiet; review of 2026-11-28). If the lock
+  cannot be made (a read-only or full disk, a parent that is a file) the job
+  does NOT stop: it prints one warning line to its log and reads without it,
+  and the door then has only those windows to go by.
 
   Install (replace __HOME__ with your home directory, __PYTHON__ with the
   python3 that has `requests`):

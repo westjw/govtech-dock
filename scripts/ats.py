@@ -157,7 +157,8 @@ _WD_SNAP_LOCK = threading.Lock()
 # the Mac wakes. One file outside every checkout, so the job's worktree
 # (~/govtech-dock-workday) and a door in any other checkout name the same
 # one; an exclusive flock, so the kernel lets it go when the job ends,
-# however it ends.
+# however it ends. The door is closed on a lock it cannot ask; the job is not
+# stopped by a lock it cannot make (workday_job_lock warns, and reads).
 WORKDAY_JOB_LOCK = pathlib.Path.home() / "Library" / "Caches" / "com.sledjobs.workday.lock"
 
 
@@ -165,16 +166,40 @@ WORKDAY_JOB_LOCK = pathlib.Path.home() / "Library" / "Caches" / "com.sledjobs.wo
 def workday_job_lock():
     """Held by scripts/workday_snapshot.py from the top of its run to its
     exit (exclusive, waiting its turn): while it is held, the wiring door
-    asks no Workday host."""
+    asks no Workday host.
+
+    FAILS OPEN FOR THE JOB (second blind verifier, 2026-11-28). The door is
+    closed on a lock it cannot ask (workday_job_reading); the job the lock
+    serves is not stopped by a lock it cannot make. On an OSError from the
+    mkdir, the open or the flock (a parent that is a file, a read-only home,
+    a full disk, a filesystem with no flock) this prints ONE warning line to
+    stderr - the path, the error, and that the job reads without the lock -
+    and runs: a nightly read that dies before it starts leaves the snapshot
+    to age toward the 36 h watchdog, and the door still has its clock windows
+    and its refusal to ask where the lock file cannot be read. Only the
+    TAKING is forgiven: an error the job raises inside the block is the
+    job's, and passes through."""
     import fcntl
     path = pathlib.Path(WORKDAY_JOB_LOCK)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o644)
+    fd = None
     try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        fd = os.open(path, os.O_RDWR | os.O_CREAT, 0o644)
         fcntl.flock(fd, fcntl.LOCK_EX)
+    except OSError as exc:
+        if fd is not None:              # (opened, and then not lockable)
+            with contextlib.suppress(OSError):
+                os.close(fd)
+            fd = None
+        print(f"warning: the Workday job could not take its lock {path} "
+              f"({type(exc).__name__}: {' '.join(str(exc).split())[:160]}) and reads without "
+              f"it; the wiring door has only its clock windows, and its refusal to ask where "
+              f"this file cannot be read, to keep away from the read", file=sys.stderr)
+    try:
         yield
     finally:
-        os.close(fd)                    # (closing it lets the lock go)
+        if fd is not None:
+            os.close(fd)                # (closing it lets the lock go)
 
 
 def workday_job_reading() -> bool:

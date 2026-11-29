@@ -57044,7 +57044,8 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
 
       THE CODE. Only a leading code in the one shape measured (capital
         letters, a dash, digits, one space) is taken off a label, and once;
-        any other shape is kept as written.
+        any other shape is kept as written - one in the middle of a name, or
+        with no digits, included.
       THE PROBE. One search for 'sales', limit WORKDAY_SAMPLED (5), at the
         board's own host, on both of Workday's hosts; the details of at most
         five of the postings it lists - each asked of robots.txt first, at
@@ -57079,15 +57080,22 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         first reply. A request the gate keeps unsent AFTER the door asked (a
         window opening on the size question, the read or a posting's detail)
         is said in the door's own words, the reason whole - never a size
-        unknown or a failure (repair R3).
+        unknown or a failure (repair R3); robots.txt too, and the gate asks
+        the door where it holds no lock (HOST_PAUSE 0). The probe's kept
+        reply is the reader's FIRST page, still asked of robots.txt; the
+        plan's hook on the gate is gone when it ends. A lock the job cannot
+        make never stops the job (one warning line, and it reads); the
+        door's side stays closed on a lock it cannot ask.
       THE DOOR. Only wire_found.plan opens the probe (outside it nothing is
         asked); a Workday board passes check 2 only by the Workday rule,
         never by a `stated` it cannot have; its row carries the sample, a
         HOLD quotes the labels and counts and is filed MISMATCH where not one
-        name read is the company's (a parent's, a group's brand codes) and
-        `unknown` where one is (repair R4), the look and the record's note
-        say what was read; a giant is still skipped first, unprobed; inside
-        a window, while the Mac's own job reads, or after a 429 in the plan,
+        name read is the company's or even holds its name as whole words (a
+        parent's, a group's brand codes) and `unknown` where one is or does -
+        a country's arm of the company, alone too: an arm is no parent (repair
+        R4; the second blind verifier's finding 1) - the look and the
+        record's note say what was read; a giant is still skipped first,
+        unprobed; inside a window, while the Mac's own job reads, or after a 429 in the plan,
         its row is skipped before any Workday request, to be asked again,
         and never filed; the write asks check 2 again by the Workday rule
         over the row's own sample, leaving a row alone whose sample no
@@ -57115,7 +57123,13 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                         ("LE - 1000 Acme", "LE - 1000 Acme"), ("LE-10a0 Acme", "LE-10a0 Acme"),
                         ("LE-1000-2 Acme", "LE-1000-2 Acme"), ("1000-LE Acme", "1000-LE Acme"),
                         ("Acme LE-1000", "Acme LE-1000"), ("LE-1000", "LE-1000"),
-                        ("LE-1000 ", "LE-1000"), ("(LE-1000) Acme", "(LE-1000) Acme")):
+                        ("LE-1000 ", "LE-1000"), ("(LE-1000) Acme", "(LE-1000) Acme"),
+                        # (the code is LEADING and whole: one in the middle of a name is part
+                        # of that name - another company's, as "Parentco LE-1000 Acme" is - and
+                        # one with no digits is no code: the second blind verifier,
+                        # 2026-11-28, finding 7)
+                        ("Parentco LE-1000 Acme", "Parentco LE-1000 Acme"),
+                        ("Acme LE-1000 Gov", "Acme LE-1000 Gov"), ("LE- Acme", "LE- Acme")):
         if vb.workday_name(label) != want:
             errors += fail(f"verify_boards.workday_name({label!r}) is {vb.workday_name(label)!r}, "
                            f"not {want!r}: only a leading code in the shape measured ('LE-1000 ': "
@@ -57148,6 +57162,8 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                          "redirects": kw.get("allow_redirects"), "stream": kw.get("stream"),
                          "ua": (kw.get("headers") or {}).get("User-Agent")})
             got = routes.get((method, url))
+            if callable(got):               # (a route that answers by what was asked: a walk)
+                got = got(kw)
             if isinstance(got, Exception):
                 raise got
             if got is None:
@@ -57258,6 +57274,16 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                 or "Somebody Else" in json.dumps(got.get("sample")):
             errors += fail(f"the Workday probe read more of a detail than hiringOrganization's "
                            f"name: {got}")
+        # a label as the tenant padded it is read as a person reads it, one line and no
+        # stray spaces (the second blind verifier, 2026-11-28, finding 7, the smaller
+        # ones): the sample holds it clean, or no sample is a sample (_workday_sample)
+        padded = " " + OWN.replace(" ", "   ") + "\t"
+        board(padded, padded)
+        got = probe()
+        if (got.get("sample") or {}).get("labels") != [OWN] or got["names"] != [OWN_NAME] \
+                or not vb.proven(ACME, got)["ok"]:
+            errors += fail(f"a Workday label padded with spaces and a tab was not read as "
+                           f"{OWN!r}, and proven on that: {got.get('sample')}")
         # both of Workday's hosts, each at its own
         for ref, api in ((["wd3", "acmegov", "Careers"],
                           "https://wd3.myworkdaysite.com/wday/cxs/acmegov/Careers"),
@@ -57279,6 +57305,10 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                           ("a name that is not text", (200, _wd_detail(OWN, org={"name": None}), None)),
                           ("a name past NAME_MAX", "A" * (vb.NAME_MAX + 1)),
                           ("an answer that is not JSON", (200, "<html>Not found</html>", None)),
+                          # (a byte that is no UTF-8 inside a name or an ad is no answer in a
+                          # shape measured: never read with the byte replaced)
+                          ("a body that is not UTF-8",
+                           (200, _wd_detail(OWN).encode().replace(b"Sells", b"S\xffells"), None)),
                           ("JSON that is no object", (200, "[1, 2]", None)),
                           ("an answer past the cap", (200, _wd_detail(OWN).replace(
                               "Sells to cities.", "x" * ats.WD_ANSWER_MAX), None)),
@@ -57516,6 +57546,69 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         if under != [True] or ats.workday_job_reading():
             errors += fail(f"workday_snapshot.py did not hold the Workday job's lock while it ran "
                            f"({under}), or kept it after")
+        # A LOCK THE JOB CANNOT MAKE NEVER STOPS THE JOB (the second blind verifier,
+        # 2026-11-28, finding 8). The door is closed on a lock it cannot ask (above);
+        # the job the lock serves reads without one it cannot make, and says so once:
+        # ONE warning line on stderr - the job's log - naming the lock's path and the
+        # error and that it reads without it. Each way the taking can fail: the mkdir
+        # (the lock's parent is a file), the open (its own address is a directory) and
+        # the flock. A lock it can make is held while the job reads and warns of
+        # nothing, and an error the job itself raises inside the lock is the job's.
+        import fcntl
+        (lock_dir / "a-file").write_text("")
+        (lock_dir / "a-dir").mkdir()
+        flock_was = fcntl.flock
+
+        def no_flock(*_a, **_k):
+            raise OSError("selftest: flock refused")
+        for what, where, warns, flock_fails in (
+                ("a lock it can make", lock_dir / "job.lock", False, False),
+                ("a lock whose parent is a file", lock_dir / "a-file" / "job.lock", True, False),
+                ("a lock whose own address is a directory", lock_dir / "a-dir", True, False),
+                ("a lock that cannot be locked", lock_dir / "unlockable.lock", True, True)):
+            ats.WORKDAY_JOB_LOCK = where
+            ran, said_ = [], io.StringIO()
+            # (what the job's read sees of its lock - asked only where the lock can be asked)
+            ws.run = lambda a, ask=not warns: ran.append(ats.workday_job_reading() if ask else None) or 0
+            sys.argv = ["workday_snapshot.py"]
+            fcntl.flock = no_flock if flock_fails else flock_was
+            try:
+                with contextlib.redirect_stderr(said_):
+                    code = ws.main()
+            except Exception as exc:        # (the job stopped before it read: the defect)
+                code = f"{type(exc).__name__}: {str(exc)[:80]}"
+            finally:
+                fcntl.flock, ws.run, sys.argv = flock_was, run_was, argv_was
+            lines = said_.getvalue().splitlines()
+            if code != 0 or len(ran) != 1 or (not warns and ran != [True]):
+                errors += fail(f"workday_snapshot.main with {what}: exit {code!r}, reads {ran}: "
+                               f"a lock the job cannot make must not stop the job before it reads, "
+                               f"and one it can make is held while it reads")
+            elif len(lines) != (1 if warns else 0) or (warns and (
+                    str(where) not in lines[0] or "Error" not in lines[0]
+                    or "without it" not in lines[0])):
+                errors += fail(f"workday_snapshot.main with {what} wrote {lines} to stderr: one "
+                               f"warning line naming the lock's path and the error and that the "
+                               f"job reads without it, and nothing where the lock was made")
+        for what, where in (("a lock it can make", lock_dir / "job.lock"),
+                            ("a lock it cannot make", lock_dir / "a-file" / "job.lock")):
+            ats.WORKDAY_JOB_LOCK = where
+            try:
+                with contextlib.redirect_stderr(io.StringIO()), ats.workday_job_lock():
+                    raise OSError("selftest: the read itself failed")
+            except OSError as exc:
+                passed = "the read itself failed" in str(exc)
+            except Exception as exc:
+                passed = False
+                what += f" ({type(exc).__name__}: {str(exc)[:60]})"
+            else:
+                passed = False
+            if not passed or (where.name == "job.lock" and where.parent == lock_dir
+                              and ats.workday_job_reading()):
+                errors += fail(f"an error the Workday job raised inside {what} did not come out "
+                               f"as itself, or the lock was kept after it: the lock forgives only "
+                               f"its own taking")
+        ats.WORKDAY_JOB_LOCK = lock_dir / "com.sledjobs.workday.lock"
         vb._mac_now = lambda: NOON
 
         # ASKED AT THE GATE, AFTER ITS WAIT, RIGHT BEFORE THE SEND (review of
@@ -57607,6 +57700,113 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         if ats._WD_KEPT is not None:
             errors += fail("a Workday reply was kept outside the door's plan")
 
+        # ...THE KEPT REPLY IS THE READER'S FIRST PAGE (the second blind verifier,
+        # 2026-11-28, finding 3). Workday's total is true only on the first reply of a
+        # walk - 0 on every later page, and the walk wraps - so on a board of more
+        # than a page of 'sales' results the probe takes the total and the rows of
+        # offset 0, never the last page it was handed: a board over one page, the
+        # common case, was refused 'no total' and nothing was asked of it.
+        everything = _wd_rows(45)
+        details = board(*[OWN] * 45, rows=everything, total=45)
+
+        def sales_walk(kw):
+            body = kw["json"]
+            if body.get("searchText") != "sales":
+                return (200, _wd_search([], 0), None)
+            off, size = body["offset"], body["limit"]
+            page = everything[off:off + size] or everything[:size]           # (Workday wraps)
+            return (200, _wd_search(page, 45 if off == 0 else 0), None)
+        routes[("POST", API + "/jobs")] = sales_walk
+        del sent[:]
+        with vb.workday_sampled():
+            read = ats.fetch_workday(REF)
+            got = vb.board_says("workday", REF)
+        walk = [s["json"]["offset"] for s in sent if s["method"] == "POST"
+                and (s["json"] or {}).get("searchText") == "sales"]
+        said_ = got.get("sample") or {}
+        if len(read) != 45 or len(walk) < 3 or walk[0] != 0:
+            errors += fail(f"the multi-page Workday walk of this pin was not read as one "
+                           f"({len(read)} of 45 postings, 'sales' asked at {walk}): the pin "
+                           f"proves nothing about the first page")
+        elif got["failed"] is not None or got["names"] != [OWN_NAME] or said_.get("of") != 45 \
+                or said_.get("listed") != 5 or said_.get("asked") != 5 or gets() != details[:5]:
+            errors += fail(f"on a board of 45 'sales' postings over three pages the probe did not "
+                           f"take the reader's FIRST reply (its total 45, its first five rows): "
+                           f"failed={got['failed']!r} {got.get('how')!r}, details asked "
+                           f"{len(gets())}")
+
+        # ...AND THE KEPT REPLY IS STILL ASKED OF robots.txt (finding 2). The reader's
+        # own search is a JSON POST that asks none, and the probe reads no search
+        # robots.txt closes: a board whose robots.txt closes the search's address and
+        # leaves its postings' open is refused there, and no detail is asked.
+        ats.ask_robots, robots._rules = keep[2], _ROBOTS_RULES
+        try:
+            robots._CACHE.clear()
+            ats._HOST_NOT_BEFORE.clear()
+            details = board(OWN, OWN, OWN, total=3)
+            host = up.urlsplit(API).netloc
+            routes[("GET", f"https://{host}/robots.txt")] = (
+                200, "User-agent: *\nDisallow: /wday/cxs/acmegov/Careers/jobs\n", None)
+            del sent[:]
+            with vb.workday_sampled():
+                read = ats.fetch_workday(REF)
+                got = vb.board_says("workday", REF)
+            if len(read) != 3:
+                errors += fail(f"the reader did not read the board of this pin ({len(read)} of 3): "
+                               f"the pin proves nothing about the kept reply")
+            elif got["failed"] != "refused" or got["names"] or "sample" in got \
+                    or [u for u in gets() if "/job/" in u]:
+                errors += fail(f"the probe took the reader's kept 'sales' reply past a robots.txt "
+                               f"that closes the search's address: failed={got['failed']!r} "
+                               f"names {got['names']}, details asked "
+                               f"{[u for u in gets() if '/job/' in u]}")
+        finally:
+            ats.ask_robots, robots._rules = robots_says, keep[7]
+            robots._CACHE.clear()
+
+        # ...THE GATE KEEPS robots.txt UNSENT IN ITS OWN WORDS (finding 4) AND ASKS WHERE
+        # IT HOLDS NOTHING (finding 5). Inside a window, ask_robots on a Workday address
+        # raises the gate's own WorkdayQuiet - the reason whole, nothing sent - not a
+        # 'network error' that drops the reason and says something was asked. And with
+        # HOST_PAUSE 0 (the documented setting) and no 429 held, the gate takes no lock
+        # and must still ask the door's `may` right before the send: a Workday request
+        # went out at 07:12, inside the Mac's own read, otherwise.
+        ats._host_gate, ats.ask_robots, robots._rules = keep[3], keep[2], _ROBOTS_RULES
+        try:
+            robots._CACHE.clear()
+            ats._HOST_NOT_BEFORE.clear()
+            inside = dt.datetime(2026, 11, 28, 7, 12)
+            why = vb.workday_quiet(inside)
+            board(OWN, OWN)
+            for stage, ask in (("robots.txt", lambda: ats.ask_robots(API + "/jobs")),
+                               ("the gate, holding no lock", lambda: ats._host_gate(API + "/jobs"))):
+                for when, closed_ in ((inside, True), (NOON, False)):
+                    vb._mac_now = lambda when=when: when
+                    del sent[:]
+                    with vb.workday_sampled():
+                        try:
+                            ask()
+                            said_ = None
+                        except Exception as exc:        # noqa: BLE001
+                            said_ = exc
+                    text_ = str(said_)
+                    if closed_ and (not isinstance(said_, vb.WorkdayQuiet) or not why
+                                    or why not in text_ or text_.startswith("network error")
+                                    or sent):
+                        errors += fail(f"at 07:12 on the Mac's clock, inside its own Workday read, "
+                                       f"{stage} was not kept unsent in the gate's own words "
+                                       f"(WorkdayQuiet saying {why!r}): "
+                                       f"{type(said_).__name__}: {text_[:160]!r}, sent "
+                                       f"{[s['url'] for s in sent]}")
+                    elif not closed_ and said_ is not None:
+                        errors += fail(f"at 14:00 on the Mac's clock {stage} stopped a Workday "
+                                       f"request: {type(said_).__name__}: {text_[:160]!r}")
+        finally:
+            ats._host_gate, ats.ask_robots, robots._rules = gated.append, robots_says, keep[7]
+            robots._CACHE.clear()
+            ats._HOST_NOT_BEFORE.clear()
+            vb._mac_now = lambda: NOON
+
         # -- 4. only the door asks ------------------------------------------------
         board(OWN, OWN)
         got = probe(door=False)
@@ -57614,6 +57814,34 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                 or "only inside the wiring door" not in (got["how"] or ""):
             errors += fail(f"board_says('workday') asked {[s['url'] for s in sent]} outside the "
                            f"wiring door's plan: the owner's word was 'only when the door runs'")
+        # ...and what the plan installs on the gate is gone when it ends, however it
+        # ends (the second blind verifier, 2026-11-28, finding 6): the admin server
+        # runs for days, and a hook left behind judges every later Workday request in
+        # that process - a non-door caller then fails WorkdayQuiet inside a window.
+        # (An inner plan leaves the outer one's hook, as the outer's own end takes it.)
+        gone = lambda: (ats._GATE_MAY, vb._WD_DOOR, vb._WD_SINCE, ats._WD_KEPT) == ({}, 0, None, None)
+        with vb.workday_sampled():
+            hooked = "workday" in ats._GATE_MAY and vb._WD_DOOR == 1
+        ended = gone()
+        try:
+            with vb.workday_sampled():
+                raise RuntimeError("selftest: a plan that failed")
+        except RuntimeError:
+            pass
+        failed_ = gone()
+        with vb.workday_sampled():
+            with vb.workday_sampled():
+                pass
+            nested = "workday" in ats._GATE_MAY and vb._WD_DOOR == 1
+        if not hooked or not nested:
+            errors += fail(f"the door's plan did not hold its hook on the Workday gate while it "
+                           f"was open ({ats._GATE_MAY}, depth {vb._WD_DOOR}): the pin proves "
+                           f"nothing about its removal")
+        if not ended or not failed_ or not gone():
+            errors += fail(f"the door's plan left its state behind when it ended (after a plan "
+                           f"{ended}, after one that failed {failed_}, after a nested one "
+                           f"{gone()}): the gate's hook {ats._GATE_MAY}, depth {vb._WD_DOOR}, "
+                           f"since {vb._WD_SINCE}, kept reply {ats._WD_KEPT}")
     finally:
         for o, n, orig in kept:
             setattr(o, n, orig)
@@ -57875,10 +58103,13 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
     # WHAT A WORKDAY BOARD THAT DOES NOT PASS IS FILED AS (REPAIR R4, 2026-11-28).
     # `stated` is never true of a Workday board, so the door filed every one
     # `unknown` and the desk's red parent warning never showed. MISMATCH where not
-    # one name the sample read is this company's: a parent's (Cayenta-shaped,
-    # above) or a group's brand codes (Terex-shaped). `unknown` where the board
-    # names them and something else holds it: two entities under their own name, a
-    # country's arm of it, its name beside a parent's, one posting.
+    # one name the sample read is this company's or even holds this company's name
+    # as whole words: a parent's (Cayenta-shaped, above) or a group's brand codes
+    # (Terex-shaped). `unknown` where the board names something of theirs and
+    # something else holds it: two entities under their own name, a country's arm
+    # of it - beside its own entity or ALONE (the second blind verifier, 2026-11-28,
+    # finding 1: an arm of the company is no parent, and the red parent warning on
+    # it would be false) - its name beside a parent's, one posting.
     r4 = (("wd-r4-codes-co", "Brandline Environmental", ["ES Brandline", "AEV"], 9, "MISMATCH"),
           ("wd-r4-parent-co", "Brandline", [PARENT, PARENT, PARENT], 9, "MISMATCH"),
           ("wd-r4-arm-co", "Wd R4 Arm Co",
@@ -57888,10 +58119,24 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
            ["LE-1000 Wd R4 Entities Co, Inc.", "LE-2000 Wd R4 Entities Co, Inc."], 9, "unknown"),
           ("wd-r4-few-co", "Wd R4 Few Co", ["LE-1000 Wd R4 Few Co, Inc."], 1, "unknown"),
           # (another name on file for it is theirs: one posting naming it is too few,
-          # and no mismatch; a name that only CONTAINS theirs is somebody else's)
+          # and no mismatch)
           ("wd-r4-alias-co", "Wd R4 Alias Co", ["LE-7 Wd R4 Alias Public"], 1, "unknown"),
+          # (THE ARM FOLLOW-UP. A name with theirs inside it as whole words - a country's
+          # arm of the company on every posting, an arm of another name on file for it, a
+          # longer name - is the board naming something of ours: `unknown`, a person
+          # says whether it is theirs. It was MISMATCH here for the "Holdings Group"
+          # shape, which the rule "MISMATCH only where no name read even holds theirs"
+          # now files `unknown`. A name that has theirs only INSIDE a word, and the group's
+          # bare name where the record carries a country, are nobody of ours: MISMATCH)
+          ("wd-r4-armalone-co", "Wd R4 Armalone Co",
+           ["LE-6065 Wd R4 Armalone Co Pacific Pty Ltd"] * 3, 9, "unknown"),
+          ("wd-r4-aliasarm-co", "Wd R4 Aliasarm Co",
+           ["LE-7 Wd R4 Ags Public Pacific Pty Ltd"] * 3, 9, "unknown"),
           ("wd-r4-inside-co", "Wd R4 Inside Co", ["LE-1 Wd R4 Inside Co Holdings Group"] * 3, 9,
+           "unknown"),
+          ("wd-r4-word-co", "Wd R4 Word Co", ["LE-1 Wd R4 Wordsmith Holdings Group"] * 3, 9,
            "MISMATCH"),
+          ("wd-r4-group-co", "Wd R4 Group Canada", ["LE-1 Wd R4 Group"] * 3, 9, "MISMATCH"),
           # (the door takes MISMATCH only from proven()'s own word for a Workday
           # sample: a judge that does not say `elsewhere`, and a verdict that is
           # not the Workday rule's, leave the parent-shaped row `unknown`)
@@ -57923,8 +58168,9 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
     r4_boards["greenhouse/ghr4"] = (4, ["Gh R4 Co"])
     r4_says["greenhouse/ghr4"] = {"stated": False}
     r4_found["gh-r4-co"] = one("gh-r4-co", "greenhouse", "ghr4")
-    r4_cos = [co(cid, name, **({"also_known_as": ["Wd R4 Alias Public"]}
-                               if cid == "wd-r4-alias-co" else {})) for cid, name, *_ in r4]
+    r4_aka = {"wd-r4-alias-co": ["Wd R4 Alias Public"], "wd-r4-aliasarm-co": ["Wd R4 Ags Public"]}
+    r4_cos = [co(cid, name, **({"also_known_as": r4_aka[cid]} if cid in r4_aka else {}))
+              for cid, name, *_ in r4]
     with Box(r4_cos + [co("gh-r4-co", "Gh R4 Co")], r4_boards,
              totals=r4_totals, says=r4_says, judge=r4_judge) as box:
         code, text, wl, rows = box.plan(_wb_results(r4_found))
@@ -57944,6 +58190,23 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                                f"{row['action']} as {q.get('identity')!r}, not HOLD as {want!r} "
                                f"(the desk's red parent warning is MISMATCH, and only where not one "
                                f"name read is theirs): {q.get('identity_why', '')[:240]!r}")
+        # ...and the owner's queue takes each row as the badge it was filed with, an
+        # arm alone as `unknown` (the second blind verifier's e1, end to end: plan,
+        # look, write - it was queued MISMATCH, board_calls_itself 'Wd R4 Armalone Co
+        # Pacific Pty Ltd')
+        import board_proposals as _bp4
+        code, text, expect = box.look(wl)
+        code_w, text_w = box.write(wl, expect)
+        queued4 = {r["id"]: r for r in json.loads((box.tmp / _bp4.FOUND.name).read_text())}
+        for cid, name, labels, of, want in r4:
+            got4 = queued4.get(cid) or {}
+            if code_w != 0 or got4.get("identity") != want \
+                    or vb.workday_name(labels[0]) not in str(got4.get("board_calls_itself")):
+                errors += fail(f"the owner's queue was given the Workday board of {name!r} "
+                               f"(its sample read {labels[:1]}) as {got4.get('identity')!r} "
+                               f"calling itself {got4.get('board_calls_itself')!r}, not as "
+                               f"{want!r} calling itself {vb.workday_name(labels[0])!r} "
+                               f"(write code {code_w}): {text_w[-300:]!r}")
 
     # WHEN THE GATE KEEPS A REQUEST UNSENT AFTER THE DOOR HAS ASKED (REPAIR R3,
     # 2026-11-28). The door asked workday_quiet and was told it may; a window then
