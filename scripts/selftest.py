@@ -66842,6 +66842,13 @@ def check_the_finders_find_no_less_than_they_did() -> int:
         errors += fail(f"discovery, a linked careers page that answers HTTP 500: it is 'could "
                        f"not fetch', asked again in {d.RETRY_SOON_DAYS} days, and nothing is "
                        f"guessed of a failing site: {r}, asked {asked}")
+    r, asked = _cf_probe("shut", {"": home(NAV), "/jobs": careers("Jobs at Acme Gov")},
+                         closed=("/careers",))
+    if r.get("found") or not r["note"].startswith("could not fetch /careers: robots.txt") \
+            or r.get("retry_soon") or guessed(asked, ("/careers",)):
+        errors += fail(f"discovery, a linked careers page robots.txt closes: it guessed its way "
+                       f"round a page it was asked not to read, or asks again in a week a site "
+                       f"whose answer is standing: {r}, asked {asked}")
     r, asked = _cf_probe("guesserr", {"": home(ABOUT)}, broken=("/jobs",))
     if not r["note"].startswith("could not fetch /jobs") or not r.get("retry_soon") \
             or "/company/careers" in asked:
@@ -66890,6 +66897,7 @@ def check_the_finders_find_no_less_than_they_did() -> int:
              f"<title>Jobs at Acme Gov</title><ul>{rows}</ul>{copy}", True),
             ("a bare title over three links that read like roles, under the page's own path",
              f"<title>Jobs</title><ul>{rows}</ul>{copy}".replace(" Apply now.", ""), True),
+            ("a title 'Jobs at Acme Gov' alone", f"<title>Jobs at Acme Gov</title>{copy}", True),
             ("a product page with the bare word 'career'", f"<title>Jobs</title>{product}", False),
             ("the bare word 'career' beside one weak term",
              f"<title>Jobs</title>{product} Apply now for financing.", False),
@@ -66901,6 +66909,12 @@ def check_the_finders_find_no_less_than_they_did() -> int:
             ("an h1 inside the page's header", "<title>Jobs</title><header><h1>Open roles</h1>"
                                                f"</header>{product}", True),
             ("one weak term", f"<title>Jobs</title>{copy} Apply now for financing.", False),
+            ("a bare 'apply' beside one weak term",
+             f"<title>Jobs</title>{copy[:200]} Apply a profile to each job. Full-time support "
+             f"is included.", False),
+            ("ONE link that reads like a role, under the page's own path",
+             f"<title>Jobs</title><a href='/jobs/1'>Assign a manager to each job</a>{product}",
+             False),
             ("two different weak terms", f"<title>Jobs</title>{product[:300]} Apply now. All "
                                          f"roles are full-time.", True),
             ("an Internships heading", f"<title>Jobs</title><h2>Internships</h2>{product}", True),
@@ -66916,6 +66930,13 @@ def check_the_finders_find_no_less_than_they_did() -> int:
         errors += fail("careers_rules.page_says_careers: a link to a job platform in the page's "
                        "own content is one careers term where the caller knows the platforms, "
                        "and none where it does not")
+    onplat = (f"<html><head><title>Jobs</title></head><body>{copy[:300]} Apply now. "
+              f"<a href='https://jobs.gusto.com/x'>See them</a>{copy}</body></html>")
+    r, asked = _cf_probe("platterm", {"": home('<nav><a href="/jobs">Jobs</a></nav>'),
+                                      "/jobs": onplat})
+    if ref(r) != "https://www.platterm.example/jobs":
+        errors += fail(f"discovery does not tell the /jobs gate which hosts are job platforms: "
+                       f"a page saying 'Apply now' beside a link to one was turned away: {r}")
     r, asked = _cf_probe("rolelist", {"": home('<nav><a href="/jobs">Jobs</a></nav>'),
                                       "/jobs": f"<html><head><title>Jobs at Acme Gov</title></head>"
                                                f"<body><ul>{rows}</ul>{copy}</body></html>"})
@@ -66951,8 +66972,14 @@ def check_the_finders_find_no_less_than_they_did() -> int:
         "on file": op.check(html("twin", "https://www.twin.example/careers")),
         "board": op.check({"id": "sister", "found": {"type": "lever", "ref": "sister"},
                            "note": "lever:sister, 3 posting(s) readable"})}
+    B = "https://www.bigco.example"
+    big = d.OnePage([co("bigco", B), co("line", B + "/line")])
+    got["inside"] = big.check(html("bigco", B + "/line/careers"))
+    got["address board"] = op.check({"id": "sister", "found": {"type": "jibe", "ref": P + "/careers"},
+                                     "note": "jibe, 3 posting(s) readable"})
     filed = sorted(k for k, v in got.items() if v.get("found"))
-    if filed != ["board", "own part", "solo"] \
+    if filed != ["address board", "board", "own part", "solo"] \
+            or "line" not in got["inside"]["note"] \
             or "sister" not in got["shared"]["note"] or "milo" not in got["part"]["note"] \
             or "paged" not in got["on file"]["note"] or got["shared"].get("weak") \
             or any(v["note"].startswith("no board found") for v in got.values()):
@@ -67108,6 +67135,11 @@ def check_the_finders_find_no_less_than_they_did() -> int:
     if marked(rec) != [s + "/jobs"]:
         errors += fail(f"the sweep, a careers link the site sends back to its home page (a dead "
                        f"link) and the live page at /jobs: {marked(rec)}, read {reads}")
+    rec, reads = look("sweepplat", {"": page("Acme Gov", '<nav><a href="/jobs">Jobs</a></nav>'),
+                                    "/jobs": (200, onplat)})
+    if marked(rec) != [_wb_site("sweepplat") + "/jobs"]:
+        errors += fail(f"the sweep does not tell the /jobs gate which hosts are job platforms: "
+                       f"{marked(rec)}, {rec['pages']}")
     weak = "".join(f'<a href="/products/job-{w}">Job {w}</a>' for w in ("costing", "qa", "safety"))
     rec, reads = look("sweepweak", {"": page("Acme Gov", f"<nav>{weak}</nav>"),
                                     **{f"/products/job-{w}": page(f"Job {w}", "")

@@ -573,7 +573,10 @@ _ROLE = re.compile(
     r"intern|designer|associate|scientist|strategist|officer|counsel|writer|lead|"
     r"vice president|vp|head of [a-z]+)\b", re.I)
 ROLE_LINKS = 3                  # this many role-like links are a list of roles
-_HEADING = re.compile(r"<(title|h[1-3])\b[^<>]{0,500}>(.{0,300}?)</\1\s*>", re.I | re.S)
+# (the page's name, and the headings inside it: each opener is read once and
+# its closer looked for in the next 300 characters, never to the page's end)
+_HEADING_OWN = re.compile(r"<(title|h1)\b[^<>]{0,500}>(.{0,300}?)</\1\s*>", re.I | re.S)
+_HEADING_IN = re.compile(r"<(h[23])\b[^<>]{0,500}>(.{0,300}?)</\1\s*>", re.I | re.S)
 _CHROME = ("script", "style", "noscript", "nav", "header", "footer")
 _OWN_WORDS = 3000               # how far into a page's own words the terms are read
 
@@ -614,10 +617,8 @@ def _headings(page: str, own: str) -> str:
     """The title and the h1 (the page's own name, wherever it sits) and the
     h2-h3 of its own content - a footer's "Careers" column heading is the
     site's, not the page's."""
-    heads = [m.group(2) for m in _HEADING.finditer(page[:200_000])
-             if m.group(1).lower() in ("title", "h1")]
-    heads += [m.group(2) for m in _HEADING.finditer(own[:200_000])
-              if m.group(1).lower() in ("h2", "h3")]
+    heads = [m.group(2) for m in _HEADING_OWN.finditer(page[:200_000])]
+    heads += [m.group(2) for m in _HEADING_IN.finditer(own[:200_000])]
     return html_lib.unescape(" | ".join(re.sub(r"<[^<>]*>", " ", h) for h in heads))
 
 
@@ -671,7 +672,8 @@ def page_says_careers(page: str, url: str = "", is_platform=None) -> bool:
     has them."""
     page = (page or "")[:1_500_000]
     own = _own_content(page)
-    if _HEAD_SAYS.search(_headings(page, own)) or _STRONG.search(_headings(page, own)):
+    heads = _headings(page, own)
+    if _HEAD_SAYS.search(heads) or _STRONG.search(heads):
         return True
     if role_links(own, url, is_platform) >= ROLE_LINKS:
         return True

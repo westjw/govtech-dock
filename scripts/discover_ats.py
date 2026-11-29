@@ -874,7 +874,7 @@ def probe(company: dict) -> dict:
     # Never of a host that answers 200 to anything: there a 200 says nothing
     # at all. A site that offered a link is asked the head of the list only.
     if wanting():
-        for target in fresh(sitemap_links(site, started), careers_rules.MAX_CANDIDATES):
+        for target in fresh(sitemap_links(site, started)):   # (at most MAX_CANDIDATES)
             out = read(target, "listed")
             if out is not None:
                 return out
