@@ -46000,9 +46000,18 @@ class _WiringBox:
     LABEL = "agent:selftest-wiring"
 
     def __init__(self, companies, boards, files=None, totals=None, states=None,
-                 says=None, titles=None, judge=None, urls=None, lands=None, clock=None):
+                 says=None, titles=None, judge=None, urls=None, lands=None, clock=None,
+                 rulings=()):
         import board_proposals as bp
         self.boards = boards
+        # THE OWNER'S RULINGS OF 2026-11-29 ARE OFF UNLESS A CHECK ASKS FOR
+        # THEM ("website", "empty", "name-form", "giants"). Every check written
+        # before them pins the door as the rulings of 2026-11-18..28 word it -
+        # a board that names nobody is held, a name inside another name is
+        # held, a giant is skipped - and each ruling is one rule a person can
+        # delete: with the rule deleted those pins must hold exactly, which is
+        # what running them this way shows on every scenario they carry.
+        self.rulings = frozenset(rulings)
         # the door asks no Workday host around the Mac's own Workday runs
         # (verify_boards.workday_quiet): the Mac's clock is a seam like the
         # network, frozen at 14:00 unless a check says otherwise
@@ -46093,6 +46102,18 @@ class _WiringBox:
         self._keep_walk = (add_company.lands_at, ats.resolve, ats.follow, ats._one)
         self._keep_clock = verify_boards._mac_now
         verify_boards._mac_now = lambda: self.clock
+        import roles as _roles
+        import wire_found as _wf
+        self._keep_rulings = (verify_boards.WEBSITE_COUNTS, verify_boards.NAME_FORMS,
+                              _wf.EMPTY_LIST_COUNTS, _roles.SLED_GIANTS)
+        if "website" not in self.rulings:
+            verify_boards.WEBSITE_COUNTS = frozenset()
+        if "name-form" not in self.rulings:
+            verify_boards.NAME_FORMS = ()
+        if "empty" not in self.rulings:
+            _wf.EMPTY_LIST_COUNTS = False
+        if "giants" not in self.rulings:
+            _roles.SLED_GIANTS = {}
         self._sandbox = _sandbox_admin(self.files)
         self.tmp = self._sandbox.__enter__()
         self.scratch = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-wiring-"))
@@ -46115,6 +46136,10 @@ class _WiringBox:
          acquisitions.DATA, acquisitions.RULED, acquisitions.ROOT) = self._keep
         add_company.lands_at, ats.resolve, ats.follow, ats._one = self._keep_walk
         verify_boards._mac_now = self._keep_clock
+        import roles as _roles
+        import wire_found as _wf
+        (verify_boards.WEBSITE_COUNTS, verify_boards.NAME_FORMS,
+         _wf.EMPTY_LIST_COUNTS, _roles.SLED_GIANTS) = self._keep_rulings
         if was_proven is self:
             if hasattr(verify_boards, "proven"):
                 del verify_boards.proven
@@ -46181,6 +46206,15 @@ class _WiringBox:
     def record(self, cid):
         return next(c for c in json.loads((self.tmp / "companies.json").read_text())
                     if c["id"] == cid)
+
+    def wired_why(self):
+        """The `why` of the journal entry the wiring write made to companies.json
+        ("" where it made none)."""
+        log = self.tmp / "admin_journal.jsonl"
+        entries = [json.loads(x) for x in log.read_text().splitlines() if x.strip()] \
+            if log.exists() else []
+        return next((str(e.get("why") or "") for e in reversed(entries)
+                     if e.get("file") == "companies.json" and e.get("action") == "wire-found"), "")
 
     def by_hand(self, change, why="selftest: a person corrected the record"):
         """A person's own write to companies.json, through the journal."""
@@ -46370,6 +46404,1081 @@ def check_an_adp_board_is_wired_on_its_website_by_the_door() -> int:
             errors += fail(f"wire_found.site_proof({kind!r}, ...) is "
                            f"{wf.site_proof(kind, company, answer, verdict)!r} for {answer} / {verdict}, "
                            f"not {want!r}")
+    return errors
+
+
+def check_the_website_counts_for_a_board_that_names_nobody() -> int:
+    """THE OWNER'S RULING OF 2026-11-29, "the website counts" extended: on a
+    listed family (verify_boards.WEBSITE_COUNTS - never Workday, never ADP) a
+    board that names NOBODY is wired on the company's own website pointing
+    at it, and held with the ONE condition that failed otherwise.
+
+    Driven end to end in the wiring sandbox with the ruling on:
+
+      - their own site links a greenhouse board that names nobody and lists
+        4 openings                         -> wired, both checks quoted
+      - the same on a family not listed (recruitee)       -> held, as before
+      - the board lists nothing                           -> held (`reads`)
+      - another record on file is on the same domain      -> held (`shared-site`)
+      - the same board found for two companies            -> both held
+      - discovery doubted a board for the company         -> held
+      - asking the board whose it is did not answer       -> held (`probe`)
+      - a board that names somebody else                  -> held, MISMATCH:
+        the ruling never reaches a board that gave a name
+      - the record's website moves, or a second record takes its domain,
+        after the plan                                    -> left alone
+      - a WIRE row's quoted site hand-edited, or a held row flipped to WIRE
+                                                          -> left alone
+      - the family removed from the list, or the list emptied -> held: the
+        ruling is one rule a person can delete
+    And each condition of wire_found.website_counts alone.
+    """
+    import verify_boards as vb
+    import wire_found as wf
+    errors = 0
+    co, one = _wb_co, _wb_one
+    twin_site = "https://www.webtwins.test"
+    companies = [co("web-ok-co", "Web Ok Co"), co("web-rec-co", "Web Rec Co"),
+                 co("web-empty-co", "Web Empty Co"),
+                 co("web-twin-a", "Web Twin A", website=twin_site),
+                 co("web-twin-b", "Web Twin B", website=twin_site + "/b"),
+                 co("web-share-a", "Web Share A"), co("web-share-b", "Web Share B"),
+                 co("web-sus-co", "Web Sus Co"), co("web-deaf-co", "Web Deaf Co"),
+                 co("web-other-co", "Web Other Co"),
+                 # (a brand set beside its maker, a website that is a page on a site, a
+                 # country's arm, and a board that states another website: the four ways
+                 # the ADP rule holds a board that a board naming nobody must be held to)
+                 co("web-brand-co", "Web Brand (Webbrand Maker)"),
+                 co("web-page-co", "Web Page Co", website="https://www.webpageco.test/products/page"),
+                 co("web-arm-co", "Web Arm Canada"), co("web-stated-co", "Web Stated Co")]
+    BOARDS = {"greenhouse/webokco": (4, None), "recruitee/webrecco": (4, None),
+              "greenhouse/webemptyco": (0, None), "greenhouse/webtwina": (3, None),
+              "greenhouse/webshared": (5, None), "greenhouse/websusco": (4, None),
+              "greenhouse/webdeafco": (4, None), "greenhouse/webotherco": (4, ["Somebody Else"]),
+              "lever/webbrandco": (5, None), "ashby/webpageco": (5, None),
+              "workable/webarmco": (5, None), "ashby/webstatedco": (5, None)}
+    says = {"greenhouse/webdeafco": {"failed": "unreadable",
+                                     "how": "the board's page led off to another host"},
+            "ashby/webstatedco": {"site": "https://www.webparentgroup.test", "site_stated": True}}
+    twin_entry = _wb_entry("web-twin-a", [_wb_cand("greenhouse", "webtwina",
+                                                   f"{twin_site}/careers")],
+                           pages=[{"asked": f"{twin_site}/careers", "final": f"{twin_site}/careers",
+                                   "same_site": True, "status": "read", "note": ""}],
+                           website=twin_site)
+    found = {"web-ok-co": one("web-ok-co", "greenhouse", "webokco", times=3),
+             "web-rec-co": one("web-rec-co", "recruitee", "webrecco"),
+             "web-empty-co": one("web-empty-co", "greenhouse", "webemptyco"),
+             "web-twin-a": twin_entry,
+             "web-share-a": one("web-share-a", "greenhouse", "webshared"),
+             "web-share-b": one("web-share-b", "greenhouse", "webshared"),
+             "web-sus-co": one("web-sus-co", "greenhouse", "websusco"),
+             "web-deaf-co": one("web-deaf-co", "greenhouse", "webdeafco"),
+             "web-other-co": one("web-other-co", "greenhouse", "webotherco"),
+             "web-brand-co": one("web-brand-co", "lever", "webbrandco"),
+             "web-page-co": one("web-page-co", "ashby", "webpageco"),
+             "web-arm-co": one("web-arm-co", "workable", "webarmco"),
+             "web-stated-co": one("web-stated-co", "ashby", "webstatedco")}
+    files = {"ats_suspects.json": {"web-sus-co": {
+        "note": "greenhouse:websusco reads, but does not match 'Web Sus Co'"}}}
+    want_holds = (("web-rec-co", "unknown", ("states no employer name",), None),
+                  ("web-empty-co", "unknown", ("lists no opening",), "reads"),
+                  ("web-twin-a", "unknown", ("is also the website of Web Twin B",), "shared-site"),
+                  ("web-share-a", "unknown", ("the same board was found for",), None),
+                  ("web-share-b", "unknown", ("the same board was found for",), None),
+                  ("web-sus-co", "unknown", ("discovery already doubted",), None),
+                  ("web-deaf-co", "unknown", ("did not answer",), "probe"),
+                  ("web-other-co", "MISMATCH", ("Somebody Else",), None),
+                  ("web-brand-co", "unknown", ("names a unit or a brand",), "own-site"),
+                  ("web-page-co", "unknown", ("is a page on webpageco.test",), "own-site"),
+                  ("web-arm-co", "unknown", ("one country's arm (Canada)",), "own-site"),
+                  ("web-stated-co", "unknown", ("webparentgroup.test",), "stated-site"))
+    with _WiringBox(companies, BOARDS, says=says, files=files, rulings=("website",)) as box:
+        code, text, wl, rows = box.plan(_wb_results(found))
+        if code != 0 or rows is None:
+            return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+        got = sorted(i for i, r in rows.items() if r["action"] == "WIRE")
+        if got != ["web-ok-co"]:
+            errors += fail(f"the plan would wire {got}: only the board that names nobody on the "
+                           f"company's own site, alone on its domain and read live, may be wired "
+                           f"on the website")
+        w = rows.get("web-ok-co") or {}
+        c2 = w.get("check_2") or {}
+        ev = c2.get("website") or {}
+        if c2.get("by") != "own-website" or c2.get("ok") is not True or c2.get("names") \
+                or c2.get("stated") is not False or ev.get("site") != "webokco.test" \
+                or ev.get("times") != 3 or ev.get("records_compared") != len(companies) - 1 \
+                or ev.get("same_domain") != [] or ev.get("holders") != [] \
+                or ev.get("found_for") != [] or ev.get("other_boards") != []:
+            errors += fail(f"the WIRE row does not quote both checks - the site, the sightings, "
+                           f"what the board was compared with: {c2}")
+        for cid, identity, words, failed in want_holds:
+            r = rows.get(cid) or {}
+            said = _wb_words(r)
+            if r.get("action") != "HOLD" or any(x not in said for x in words) \
+                    or (r.get("queue_row") or {}).get("identity") != identity \
+                    or (failed and (r.get("check_2") or {}).get("website_failed") != failed) \
+                    or (failed and "does not count as the second check here" not in said):
+                errors += fail(f"{cid}: planned {r.get('action')} "
+                               f"({(r.get('check_2') or {}).get('website_failed')}) saying "
+                               f"{said[:260]!r}; wanted HOLD as {identity} saying {words}"
+                               + (f", the failed condition {failed}" if failed else ""))
+        if "does not count as the second check" in _wb_words(rows.get("web-other-co") or {}):
+            errors += fail("a board that names somebody else was judged by the website ruling: "
+                           "a name is judged as a name, always")
+        code, text, look_code = box.look(wl)
+        if code != 0 or "would wire 1" not in text or "THE WEBSITE COUNTS" not in text \
+                or "their own domain webokco.test points at it" not in text:
+            errors += fail(f"the look does not quote the website check for the row it wires: "
+                           f"{text[-500:]}")
+
+        # the file moves under the plan: a second record on the domain, then
+        # the website itself - each asked again by apply
+        def twin(by_id, cs):
+            by_id["web-rec-co"]["website"] = "https://careers.webokco.test"
+        box.by_hand(twin, why="selftest: a second record took the domain")
+        code, text, _ = box.look(wl)
+        if "would wire 0" not in text or "is also the website of Web Rec Co" not in text:
+            errors += fail(f"a row passed on the website was not left alone after a second record "
+                           f"took its domain: {text[-400:]}")
+
+        def untwin(by_id, cs):
+            by_id["web-rec-co"]["website"] = _wb_site("web-rec-co")
+        box.by_hand(untwin, why="selftest: put back")
+        for what, edit, must in (
+                ("its quoted site edited", lambda r: r["check_2"]["website"].update(site="other.test"),
+                 "does not stand on their own website"),
+                ("its evidence dropped", lambda r: r["check_2"].pop("website"),
+                 "does not carry both checks"),
+                ("a name planted in it", lambda r: r["check_2"].update(names=["Web Ok Co"]),
+                 "does not carry both checks")):
+            def hand(by_id, doc, edit=edit):
+                edit(by_id["web-ok-co"])
+            code, text, _ = box.look(box.edited(wl, f"wl-web-{what.split()[1]}.json", hand))
+            if "would wire 0" not in text or must not in text:
+                errors += fail(f"a WIRE row with {what} was not left alone ({must!r}): {text[-300:]}")
+
+        def flip(by_id, doc):
+            by_id["web-empty-co"]["action"] = "WIRE"
+        code, text, _ = box.look(box.edited(wl, "wl-web-flipped.json", flip))
+        if "would wire 1" not in text or "does not carry both checks" not in text:
+            errors += fail(f"a held row flipped to WIRE was not left alone: {text[-300:]}")
+        # ...and a held row of a board that states ANOTHER website, made to carry both checks as
+        # a WIRE row does, is left alone by apply's own asking of the website lock: the plan
+        # keeps the website the board stated on the row for it
+        if (rows.get("web-stated-co") or {}).get("check_2", {}).get("site") \
+                != "https://www.webparentgroup.test":
+            errors += fail("the held row of a board that states a website does not carry it, so "
+                           "apply cannot ask the website lock again")
+
+        def flip_stated(by_id, doc):
+            r = by_id["web-stated-co"]
+            r.update(action="WIRE")
+            r["check_2"].update(ok=True, by="own-website", names=[], stated=False,
+                                website=dict(by_id["web-ok-co"]["check_2"]["website"],
+                                             site="webstatedco.test"))
+        code, text, _ = box.look(box.edited(wl, "wl-web-stated.json", flip_stated))
+        if "would wire 1" not in text or "does not stand on their own website" not in text:
+            errors += fail(f"a held row of a board that states ANOTHER website, hand-flipped to a "
+                           f"website WIRE, was not left alone: {text[-300:]}")
+        # THE RULING IS ONE RULE A PERSON CAN DELETE: the family off the list,
+        # then the list empty - at the plan and at apply of the earlier plan
+        keep = vb.WEBSITE_COUNTS
+        try:
+            for label, value in (("greenhouse removed", keep - {"greenhouse"}),
+                                 ("the list emptied", frozenset())):
+                vb.WEBSITE_COUNTS = value
+                code, text, _wl2, rows2 = box.plan(_wb_results(found),
+                                                   name=f"wl-off-{len(value)}.json")
+                r = (rows2 or {}).get("web-ok-co") or {}
+                if r.get("action") != "HOLD" or "states no employer name" not in _wb_words(r) \
+                        or "does not count as the second check" in _wb_words(r):
+                    errors += fail(f"with {label} the board that names nobody was "
+                                   f"{r.get('action')}, not held as before the ruling: "
+                                   f"{_wb_words(r)[:200]!r}")
+                code, text, _ = box.look(wl)
+                if "would wire 0" not in text:
+                    errors += fail(f"with {label}, apply still wired a row planned on the "
+                                   f"website: {text[-300:]}")
+        finally:
+            vb.WEBSITE_COUNTS = keep
+        code, text, look_code = box.look(wl)
+        code, text = box.write(wl, look_code)
+        rec = box.record("web-ok-co")
+        note = rec.get("ats_note") or ""
+        if code != 0 or rec["ats"] != {"type": "greenhouse", "ref": "webokco"} \
+                or "names no employer" not in note or "the website counts" not in note \
+                or "2026-11-29" not in note or "board_owner" in rec:
+            errors += fail(f"the board was not wired on the website with a note saying so and no "
+                           f"board_owner: {text[-200:]} / {rec.get('ats')} / {note!r}")
+        for cid in found:
+            if cid != "web-ok-co" and box.record(cid)["ats"]["type"] != "html":
+                errors += fail(f"{cid} was wired")
+        # THE JOURNAL SAYS WHICH RULING LET THE BOARD THROUGH: it said, of every batch, that the
+        # board itself names the company as the employer, and cited 2026-11-18 alone
+        why = box.wired_why()
+        if "naming nobody" not in why or "the website counts" not in why or "2026-11-29" not in why \
+                or "itself states for its employer" in why:
+            errors += fail(f"the journal's why for a board wired on the website with no name says "
+                           f"{why!r}: it must say the board names nobody and cite the ruling of "
+                           f"2026-11-29, not that the board names the company")
+
+    # each condition alone, and where the ruling does not reach at all
+    by_id = {"a": {"id": "a", "name": "Aco Co", "website": "https://www.aco.example"},
+             "b": {"id": "b", "name": "Bco Co", "website": "https://www.bco.example"}}
+    c1 = {"page": "https://careers.aco.example/jobs", "element": "iframe", "saw": "x",
+          "times": 2, "on_their_site": True}
+    nobody = {"names": [], "stated": False}
+    ok = wf.website_counts("lever", "a", by_id["a"], c1, nobody, 3, by_id)
+    if not (ok and ok["ok"] and ok["failed"] is None and ok["evidence"]["site"] == "aco.example"):
+        errors += fail(f"a lever board naming nobody, embedded on their own domain, alone on it, "
+                       f"with 3 openings, is not passed on the website: {ok}")
+    for label, kind, c, check_1, said, n, file, want in (
+            ("workday", "workday", by_id["a"], c1, nobody, 3, by_id, None),
+            ("adp", "adp", by_id["a"], c1, nobody, 3, by_id, None),
+            ("a family not listed", "jobvite", by_id["a"], c1, nobody, 3, by_id, None),
+            ("a board that gave a name", "lever", by_id["a"], c1,
+             {"names": ["A Co"], "stated": False}, 3, by_id, None),
+            ("a board that stated a name", "lever", by_id["a"], c1,
+             {"names": [], "stated": True}, 3, by_id, None),
+            ("a probe that failed", "lever", by_id["a"], c1,
+             dict(nobody, failed="unreadable", how="HTTP 400"), 3, by_id, "probe"),
+            ("a plain-text sighting", "lever", by_id["a"], dict(c1, element="text"), nobody, 3,
+             by_id, "sighting"),
+            ("a sighting off their site", "lever", by_id["a"], dict(c1, on_their_site=False),
+             nobody, 3, by_id, "sighting"),
+            ("no page", "lever", by_id["a"], dict(c1, page=""), nobody, 3, by_id, "sighting"),
+            ("a page on another domain", "lever", by_id["a"],
+             dict(c1, page="https://news.example/aco"), nobody, 3, by_id, "domain"),
+            ("a directory's address on file", "lever",
+             dict(by_id["a"], website="https://www.linkedin.com/company/aco"),
+             dict(c1, page="https://www.linkedin.com/company/aco/jobs"), nobody, 3, by_id,
+             "domain"),
+            ("no website on file", "lever", dict(by_id["a"], website=None), c1, nobody, 3, by_id,
+             "domain"),
+            ("a second record on the domain", "lever", by_id["a"], c1, nobody, 3,
+             dict(by_id, c={"id": "c", "name": "C Co", "website": "https://shop.aco.example/x"}),
+             "shared-site"),
+            ("no opening", "lever", by_id["a"], c1, nobody, 0, by_id, "reads"),
+            ("a count that is no count", "lever", by_id["a"], c1, nobody, True, by_id, "reads"),
+            # THE BOARD STATES ANOTHER WEBSITE (a parent's): held; the same one, or one under it, is
+            # no argument
+            ("a board stating another website", "lever", by_id["a"], c1,
+             dict(nobody, site="https://www.parentco.example", site_stated=True), 3, by_id,
+             "stated-site"),
+            ("a board stating the website on file", "lever", by_id["a"], c1,
+             dict(nobody, site="https://www.aco.example", site_stated=True), 3, by_id, "ok"),
+            ("a board stating a site under it", "lever", by_id["a"], c1,
+             dict(nobody, site="https://careers.aco.example"), 3, by_id, "ok"),
+            # THE WEBSITE ON FILE MUST BE THE RECORD'S OWN, as the ADP rule holds it: a page on a
+            # site, a unit or a brand beside another name, a site whose name is not the record's,
+            # a country's arm, a unit named after its parent - whether or not the parent is on file
+            ("a website that is a page on a site", "lever",
+             dict(by_id["a"], website="https://www.maker.example/products/aco"),
+             dict(c1, page="https://www.maker.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a name in brackets", "lever",
+             dict(by_id["a"], name="Solacom (Comtech)", website="https://www.comtech.example"),
+             dict(c1, page="https://www.comtech.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a brand set beside its maker", "lever",
+             dict(by_id["a"], name="Parkspace by BookFlowGo", website="https://www.bookflowgo.example"),
+             dict(c1, page="https://www.bookflowgo.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a unit set beside its maker's name by a dash (the site's name would name it)", "lever",
+             dict(by_id["a"], name="Aco - Systems"), c1, nobody, 3, by_id, "own-site"),
+            ("a brand on its maker's site", "lever",
+             dict(by_id["a"], name="Parkspace", website="https://www.bookflowgo.example"),
+             dict(c1, page="https://www.bookflowgo.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a country's arm on the group's site", "lever",
+             dict(by_id["a"], name="Aco Canada"), c1, nobody, 3, by_id, "own-site"),
+            ("a unit named after its parent", "lever",
+             dict(by_id["a"], name="Comtechish Solacom", website="https://www.comtechish.example"),
+             dict(c1, page="https://www.comtechish.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a country's arm on a site that names the country", "lever",
+             dict(by_id["a"], name="Aco Canada", website="https://www.acocanada.example"),
+             dict(c1, page="https://www.acocanada.example/careers"), nobody, 3, by_id, "ok")):
+        got = wf.website_counts(kind, "a", c, check_1, said, n, file)
+        if want == "ok":
+            if not (got and got["ok"]):
+                errors += fail(f"wire_found.website_counts on {label} is not passed: {got}")
+            continue
+        if (got is None) != (want is None) or (got and (got["ok"] or got["failed"] != want)):
+            errors += fail(f"wire_found.website_counts on {label}: {got}; wanted "
+                           f"{'no reach (None)' if want is None else 'a refusal on ' + want}")
+    # THE REGISTERED DOMAIN, where the public suffix has two labels (co.uk, com.au): two
+    # unrelated companies on .co.uk are not on one site, or every UK company would be held as
+    # "shared" with every other
+    for url, want in (("https://careers.acme.co.uk/x", "acme.co.uk"), ("www.acme.com/jobs", "acme.com"),
+                      ("https://shop.acme.com.au", "acme.com.au"), ("https://acme.io", "acme.io"),
+                      ("", ""), (None, ""), ("https://localhost", "")):
+        if vb.registered_domain(url) != want:
+            errors += fail(f"verify_boards.registered_domain({url!r}) is {vb.registered_domain(url)!r}, "
+                           f"not {want!r}")
+    uk = {"a": {"id": "a", "name": "Acme", "website": "https://www.acme.co.uk"},
+          "b": {"id": "b", "name": "Other", "website": "https://www.other.co.uk"},
+          "c": {"id": "c", "name": "Acme Careers", "website": "https://careers.acme.co.uk/jobs"}}
+    if [o["id"] for o in wf.same_domain("a", uk["a"], uk)] != ["c"]:
+        errors += fail(f"wire_found.same_domain: an unrelated .co.uk company is on the site, or the "
+                       f"record on a subdomain of it is not: {wf.same_domain('a', uk['a'], uk)}")
+    if {"workday", "adp", "html", "oracle"} & vb.WEBSITE_COUNTS \
+            or not vb.WEBSITE_COUNTS <= (set(ats.FETCHERS) & vb.NAMES_ITS_EMPLOYER) \
+            or len(vb.WEBSITE_COUNTS) != 22:
+        errors += fail(f"verify_boards.WEBSITE_COUNTS is not the owner's 22 families, each one a "
+                       f"board the crawl reads and asks whose it is, with no Workday and no ADP: "
+                       f"{sorted(vb.WEBSITE_COUNTS)}")
+    return errors
+
+
+def check_an_empty_list_counts_only_where_it_is_confirmed() -> int:
+    """The ruling of 2026-11-29's reading condition: "at least one posting, or
+    a confirmed empty list from a reader that answered". An empty list is a
+    read only where the board itself states the company's name (so the
+    account exists and is theirs), on a listed family, and the public board
+    shows nothing for the company - wire_found.empty_list. Every other
+    board that read nothing is held as it has been since 2026-11-18.
+    """
+    import wire_found as wf
+    errors = 0
+    co, one = _wb_co, _wb_one
+    companies = [co("empty-ok-co", "Empty Ok Co"), co("empty-mute-co", "Empty Mute Co"),
+                 co("empty-rec-co", "Empty Rec Co"), co("empty-shown-co", "Empty Shown Co")]
+    BOARDS = {"bamboohr/emptyokco": (0, ["Empty Ok Co"]), "bamboohr/emptymuteco": (0, None),
+              "recruitee/emptyrecco": (0, ["Empty Rec Co"]),
+              "bamboohr/emptyshownco": (0, ["Empty Shown Co"])}
+    found = {"empty-ok-co": one("empty-ok-co", "bamboohr", "emptyokco", element="script"),
+             "empty-mute-co": one("empty-mute-co", "bamboohr", "emptymuteco"),
+             "empty-rec-co": one("empty-rec-co", "recruitee", "emptyrecco"),
+             "empty-shown-co": one("empty-shown-co", "bamboohr", "emptyshownco")}
+    files = {"board.json": {"generated": "2026-11-18T15:23:00+00:00", "postings": [],
+                            "organizations": [{"id": "empty-shown-co", "open_postings": 3}]}}
+    with _WiringBox(companies, BOARDS, files=files, rulings=("website", "empty")) as box:
+        code, text, wl, rows = box.plan(_wb_results(found))
+        if code != 0 or rows is None:
+            return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+        got = sorted(i for i, r in rows.items() if r["action"] == "WIRE")
+        w = rows.get("empty-ok-co") or {}
+        if got != ["empty-ok-co"] or w.get("postings") != 0 or w.get("titles") != [] \
+                or not isinstance(w.get("empty_list"), dict):
+            errors += fail(f"the plan would wire {got} (empty-ok-co: {w.get('postings')} postings, "
+                           f"empty_list {w.get('empty_list')}): only the empty board that states "
+                           f"the company's name, with nothing shown for it, is a confirmed empty list")
+        for cid, words in (("empty-mute-co", ("lists no opening",)),
+                           ("empty-rec-co", ("the board read no postings",)),
+                           ("empty-shown-co", ("the board read no postings",))):
+            r = rows.get(cid) or {}
+            if r.get("action") != "HOLD" or any(x not in _wb_words(r) for x in words):
+                errors += fail(f"{cid}: planned {r.get('action')} saying {_wb_words(r)[:200]!r}; "
+                               f"wanted HOLD saying {words}")
+
+        def strip(by_id, doc):
+            by_id["empty-ok-co"].pop("empty_list")
+        code, text, _ = box.look(box.edited(wl, "wl-empty-stripped.json", strip))
+        if "would wire 0" not in text or "does not carry both checks" not in text:
+            errors += fail(f"an empty WIRE row without its confirmation was not left alone: "
+                           f"{text[-300:]}")
+
+        def titled(by_id, doc):
+            by_id["empty-ok-co"]["titles"] = ["Account Executive"]
+        code, text, _ = box.look(box.edited(wl, "wl-empty-titled.json", titled))
+        if "would wire 0" not in text or "does not carry both checks" not in text:
+            errors += fail(f"a confirmed-empty WIRE row that carries a title (no empty row at "
+                           f"all) was not left alone: {text[-300:]}")
+
+        def flip(by_id, doc):
+            by_id["empty-mute-co"].update(action="WIRE", empty_list={"ruling": "2026-11-29"})
+        code, text, _ = box.look(box.edited(wl, "wl-empty-flipped.json", flip))
+        if "would wire 1" not in text or "does not carry both checks" not in text:
+            errors += fail(f"an empty board that names nobody, flipped to WIRE with a confirmation "
+                           f"written in, was not left alone: {text[-300:]}")
+        keep = wf.EMPTY_LIST_COUNTS
+        wf.EMPTY_LIST_COUNTS = False
+        try:
+            code, text, _wl2, rows2 = box.plan(_wb_results(found), name="wl-empty-off.json")
+            r = (rows2 or {}).get("empty-ok-co") or {}
+            if r.get("action") != "HOLD" or "the board read no postings" not in _wb_words(r):
+                errors += fail(f"with EMPTY_LIST_COUNTS off, the empty board was {r.get('action')}: "
+                               f"the rule is not one a person can delete")
+            code, text, _ = box.look(wl)
+            if "would wire 0" not in text:
+                errors += fail(f"with EMPTY_LIST_COUNTS off, apply still wired an empty board: "
+                               f"{text[-300:]}")
+        finally:
+            wf.EMPTY_LIST_COUNTS = keep
+        code, text, look_code = box.look(wl)
+        if "would wire 1" not in text or "AN EMPTY LIST, CONFIRMED" not in text:
+            errors += fail(f"the look does not say the row is a confirmed empty list: {text[-300:]}")
+        code, text = box.write(wl, look_code)
+        rec = box.record("empty-ok-co")
+        if code != 0 or rec["ats"] != {"type": "bamboohr", "ref": "emptyokco"} \
+                or "an empty list, confirmed" not in (rec.get("ats_note") or ""):
+            errors += fail(f"the confirmed empty board was not wired with a note saying so: "
+                           f"{text[-200:]} / {rec.get('ats_note')!r}")
+        if "a confirmed empty list" not in box.wired_why():
+            errors += fail(f"the journal's why for a confirmed empty list does not say so: "
+                           f"{box.wired_why()!r}")
+    named = {"ok": True, "stated": True, "names": ["Acme"]}
+    for label, kind, c2, shown, want in (
+            ("a named empty board, nothing shown", "bamboohr", named, 0, True),
+            ("postings shown for them", "bamboohr", named, 2, False),
+            ("a family not listed", "jobvite", named, 0, False),
+            ("workday", "workday", named, 0, False), ("adp", "adp", named, 0, False),
+            ("check 2 not passed", "bamboohr", dict(named, ok=False), 0, False),
+            ("a name not stated", "bamboohr", dict(named, stated=False), 0, False),
+            ("no name", "bamboohr", dict(named, names=[]), 0, False)):
+        if (wf.empty_list(kind, c2, shown) is not None) != want:
+            errors += fail(f"wire_found.empty_list on {label} is "
+                           f"{wf.empty_list(kind, c2, shown)}; wanted {'evidence' if want else None}")
+    return errors
+
+
+def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
+    """THE OWNER'S NAME-FORM RULING (2026-11-27 for 19 boards, a rule since
+    2026-11-29): where the board's own name and the company's differ ONLY IN
+    FORM the board is wired and the board's name is recorded in
+    also_known_as. "Only in form" is five shapes (verify_boards.NAME_FORMS),
+    pinned here by the names the ruling was given on, and everything else -
+    a parent, an acquirer, a sibling, a list of brands, a name made of the
+    other's words - stays held.
+    """
+    import verify_boards as vb
+    import wire_found as wf
+    errors = 0
+    FORMS = (("Eightfold AI", [], "Eightfold", "furniture"),
+             ("Verint Systems", [], "Verint", "furniture"),
+             ("Aventiv Technologies", [], "Aventiv", "furniture"),
+             ("Acme", [], "Acme Software", "furniture"),
+             ("MS2", [], 'Midwestern Software Solutions, LLC ("MS2")', "short-form"),
+             ("TFT", [], "Task Force Tips (TFT)", "short-form"),
+             ("Regrid", [], "Regrid - bringing the actionable unit of geography to everyone.",
+              "tagline"),
+             ("LeoTech", ["Leo Technologies"], "LeoTech Engineering Career Page", "careers-page"),
+             ("Acme", [], "Acme Careers", "careers-page"),
+             ("Acme", [], "Acme Engineering Jobs", "careers-page"),
+             ("ModivCare", [], "ModivCare Solutions, LLC", "furniture"),
+             ("Canibuild", [], "Canibuild Au Pty Ltd", "legal-form"),
+             ("Orijin", [], "Orijin, a public benefit corporation", "legal-form"),
+             ("Orijin", [], "Orijin PBC", "legal-form"),
+             ("Other", ["Acme Systems"], "Acme", "furniture"))
+    NOT = (("Prepared", "Axon"), ("Adashi Systems", "Versaterm"),
+           ("Camino Technologies", "Clariti Cloud Inc."), ("QuickLaunch", "ElevenX Capital"),
+           ("GovPath", "TruePoint Solutions"), ("Edulog", "Education Logistics"),
+           ("FMX", "Facilities Management Express"), ("BLR", "BLR | Leadership Platforms | CCMI"),
+           ("Black Mountain Software", "Black Mountain Software / Caselle"),
+           ("Xplor Recreation", "Xplor"), ("Jenoptik Smart Mobility", "JENOPTIK AG"),
+           ("Esri Canada", "Esri"), ("StreetLight Data (Jacobs)", "Jacobs"),
+           ("StreetLight Data", "Jacobs (StreetLight Data)"),
+           ("CloudLabs by Spektra Systems", "Spektra Systems LLC"),
+           ("Springbrook Software", "Springbrook Holdings"), ("Acme", "Acme Group"),
+           ("Acme", "Acme Holdings"), ("Acme", "Acme - a Tyler Technologies company"),
+           ("Acme", "Acme - Bravo Charlie Delta"), ("Acme", "Acme Smart Mobility Jobs"),
+           ("Acme", "Data Acme"), ("Acme", "Software Acme"), ("Acme Data", "Acme Analytics"),
+           ("Task Force Tips", "TFT (Task Force Tips)"),
+           # CAREERS-PAGE: ONE department word from a closed list and nothing else (a
+           # country's board, a holding company's, a group's, a second company's)
+           ("Acme", "Acme Canada Careers"), ("Acme", "Acme Holdings Careers"),
+           ("Springbrook", "Springbrook Holdings Careers"), ("Acme", "Acme Group Jobs"),
+           ("Acme", "Acme Parent Careers"), ("Acme", "Acme Global Careers"),
+           ("Acme", "Acme Europe Careers"), ("Acme", "Acme Engineering Support Careers"),
+           # ...and OUR name is what stands before the careers words
+           ("Acme", "Beta Careers"),
+           # SHORT-FORM: never an umbrella's registered name, never OUR name with other
+           # words on it (the furniture shape's call, which a short form does not launder)
+           ("Springbrook", 'Springbrook Holdings, Inc. ("Springbrook")'),
+           ("Acme", 'Acme Canada Inc. ("Acme")'), ("Acme", 'Acme Data Inc. ("Acme")'),
+           ("Acme", 'Beta Holdings, LLC ("Acme")'),
+           # ...and the name in the brackets is OURS
+           ("Acme", 'Beta Software, LLC ("Beta")'),
+           # TAGLINE: a participle phrase of three words or more, with no capitalised word
+           # and no word that names an owner or a deal
+           ("Nuthatch", "Nuthatch - now Tyler Technologies"),
+           ("Plover", "Plover - merged with Beta Corp"), ("Acme", "Acme - a Beta business"),
+           ("Acme", "Acme - a Beta unit"), ("Acme", "Acme - rebranded as Beta Software"),
+           ("Acme", "Acme - an Oracle affiliate"),
+           ("Acme", "Acme - an affiliate of Tyler Technologies"),
+           ("Acme", "Acme - a Tyler Technologies solution"), ("Acme", "Acme - now called Beta"),
+           ("Acme", "Acme - software for local government"),        # no participle
+           ("Acme", "Acme - bringing Beta Corp to everyone"),       # a capitalised word
+           ("Acme", "Acme - joining the beta group"),               # an owner's word
+           ("Acme", "Acme - building things"),                      # fewer than three words
+           ("Acme", "Acme-building tools for local government"),    # a dash with no spaces is no cut
+           # ...and OUR name is what stands before the dash
+           ("Acme", "Beta - bringing tools to everyone"))
+    for ours, aka, board, shape in FORMS:
+        got = vb.name_form({"name": ours, "also_known_as": aka}, [board])
+        if not got["ok"] or [v[0] for v in got["forms"].values()] != [shape] \
+                or got["alias"] != [board]:
+            errors += fail(f'"{board}" for "{ours}" is not a name form of shape {shape}: {got}')
+        # ...and each shape is one name a person can delete
+        keep = vb.NAME_FORMS
+        vb.NAME_FORMS = tuple(f for f in keep if f != shape)
+        try:
+            off = vb.name_form({"name": ours, "also_known_as": aka}, [board])
+        finally:
+            vb.NAME_FORMS = keep
+        if off["ok"]:
+            errors += fail(f'with "{shape}" deleted from NAME_FORMS, "{board}" still passes for '
+                           f'"{ours}" ({off["forms"]}): the shape cannot be switched off')
+    for ours, board in NOT:
+        got = vb.name_form({"name": ours}, [board])
+        if got["ok"] or "an alias the owner must see" not in got["why"]:
+            errors += fail(f'"{board}" passed as a form of "{ours}", or its refusal does not say '
+                           f"it is an alias the owner must see: {got}")
+    both = vb.name_form({"name": "Verint Systems"}, ["Verint", "Verint Systems, Inc.", "Axon"])
+    one_form = vb.name_form({"name": "Verint Systems"}, ["Verint", "Verint Systems, Inc."])
+    strict_only = vb.name_form({"name": "Verint Systems"}, ["Verint Systems, Inc."])
+    if both["ok"] or not one_form["ok"] or one_form["alias"] != ["Verint"] or strict_only["ok"]:
+        errors += fail(f"name_form over several names: every name must be theirs or a form, and "
+                       f"one at least a form: {both} / {one_form} / {strict_only}")
+    for ours, board, want in (("Edulog", "Education Logistics", True),
+                              ("FMX", "Facilities Management Express", True),
+                              ("Prepared", "Axon", False), ("GovPath", "TruePoint Solutions", False),
+                              ("MS2", "Midwestern Software Solutions", False)):
+        if vb.made_of(ours, board) != want:
+            errors += fail(f'verify_boards.made_of("{ours}", "{board}") is not {want}')
+    if set(vb.NAME_FORMS) != {"legal-form", "furniture", "short-form", "careers-page", "tagline"} \
+            or {"group", "holdings", "the", "company"} & vb.NAME_FORM_FURNITURE:
+        errors += fail("NAME_FORMS is not the five shapes, or a group's or a holding company's "
+                       "word became furniture: an umbrella's board would pass as a form")
+    if vb.proven({"name": "Verint Systems"}, {"names": ["Verint"], "stated": True}).get("ok"):
+        errors += fail("proven() passes a name form: the strict gate every other door asks must "
+                       "not be loosened by the ruling")
+
+    # the door, end to end
+    co, one = _wb_co, _wb_one
+    # (Form Ok already goes by a name: the write adds the board's to it and wipes
+    # nothing. Form Dept Engineering and Form Aka Holder are other records on file,
+    # one by its name and one by an alias.)
+    companies = [co("form-ok-co", "Form Ok", also_known_as=["Prior Name"]),
+                 co("form-parent-co", "Form Parent"),
+                 co("formlog", "Formlog"), co("form-twin-co", "Form Twin"),
+                 co("form-twin-systems", "Form Twin Systems"), co("form-site-co", "Form Site"),
+                 co("form-wd-co", "Form Wd"), co("form-dept-co", "Form Dept"),
+                 co("form-dept-eng", "Form Dept Engineering"), co("form-kestrel-co", "Form Kestrel"),
+                 co("form-alias-co", "Form Alias"),
+                 co("form-aka-holder", "Form Aka Holder", also_known_as=["Form Alias Systems"])]
+    BOARDS = {"lever/formokco": (3, ["Form Ok Systems"]),
+              "lever/formparentco": (3, ["Other Holdings"]),
+              "lever/formlog": (3, ["Formation Logistics"]),
+              "lever/formtwinco": (3, ["Form Twin Systems"]),
+              "ashby/formsiteco": (3, ["Form Site Systems"]),
+              "lever/formdeptco": (3, ["Form Dept Engineering Careers"]),
+              "lever/formkestrelco": (3, ["Form Kestrel Canada Careers"]),
+              "lever/formaliasco": (3, ["Form Alias Systems"])}
+    says = {"ashby/formsiteco": {"site": "https://www.somebodyelse.test"}}
+    found = {"form-ok-co": one("form-ok-co", "lever", "formokco"),
+             "form-parent-co": one("form-parent-co", "lever", "formparentco"),
+             "formlog": one("formlog", "lever", "formlog"),
+             "form-twin-co": one("form-twin-co", "lever", "formtwinco"),
+             "form-site-co": one("form-site-co", "ashby", "formsiteco"),
+             "form-dept-co": one("form-dept-co", "lever", "formdeptco"),
+             "form-kestrel-co": one("form-kestrel-co", "lever", "formkestrelco"),
+             "form-alias-co": one("form-alias-co", "lever", "formaliasco")}
+    with _WiringBox(companies, BOARDS, says=says, rulings=("name-form",)) as box:
+        code, text, wl, rows = box.plan(_wb_results(found))
+        if code != 0 or rows is None:
+            return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+        got = sorted(i for i, r in rows.items() if r["action"] == "WIRE")
+        c2 = (rows.get("form-ok-co") or {}).get("check_2") or {}
+        if got != ["form-ok-co"] or c2.get("by") != "name-form" \
+                or c2.get("alias") != ["Form Ok Systems"] or c2.get("name") != "Form Ok Systems" \
+                or (c2.get("forms") or {}).get("Form Ok Systems") != ["furniture", "Form Ok"]:
+            errors += fail(f"the plan would wire {got}; form-ok-co's check 2 is {c2}: only the "
+                           f"board whose name is the company's in another form is wired, the "
+                           f"shape and the name to record on the row")
+        for cid, words in (("form-parent-co", ("Other Holdings",)),
+                           ("formlog", ("an alias the owner must see", "could be made of")),
+                           ("form-twin-co", ("another record's name (Form Twin Systems)",)),
+                           ("form-site-co", ("somebodyelse.test",)),
+                           # a careers page whose name without its careers words is another
+                           # record's ("Form Dept Engineering"), one for a country's arm, and a
+                           # name another record goes by as an ALIAS
+                           ("form-dept-co", ("another record's name (Form Dept Engineering)",)),
+                           ("form-kestrel-co", ("Form Kestrel Canada Careers",)),
+                           ("form-alias-co", ("another record's name (Form Aka Holder)",))):
+            r = rows.get(cid) or {}
+            if r.get("action") != "HOLD" or any(x not in _wb_words(r) for x in words) \
+                    or (r.get("queue_row") or {}).get("identity") != "MISMATCH":
+                errors += fail(f"{cid}: planned {r.get('action')} saying {_wb_words(r)[:260]!r}; "
+                               f"wanted HOLD as MISMATCH saying {words}")
+        if "alias the owner must see" in _wb_words(rows.get("form-parent-co") or {}):
+            errors += fail("a parent's name was called an alias the owner must see")
+
+        # THE WEBSITE A BOARD STATES IS KEPT ON ITS ROW, WIN OR HOLD, because apply asks
+        # the name form again with it: a board giving another website is not wired on a name
+        if (rows.get("form-site-co") or {}).get("check_2", {}).get("site") \
+                != "https://www.somebodyelse.test":
+            errors += fail("the held row of a board that states a website does not carry it, so "
+                           "apply cannot ask the name form's website lock again")
+
+        def site_flip(by_id, doc):
+            by_id["form-site-co"].update(action="WIRE")
+            by_id["form-site-co"]["check_2"].update(
+                ok=True, by="name-form", alias=["Form Site Systems"],
+                forms={"Form Site Systems": ["furniture", "Form Site"]})
+        code, text, _ = box.look(box.edited(wl, "wl-form-site.json", site_flip))
+        if "would wire 1" not in text or "in another form as the record reads now" not in text:
+            errors += fail(f"a held row of a board that states ANOTHER website, hand-flipped to a "
+                           f"name-form WIRE, was not left alone: {text[-300:]}")
+
+        def other(by_id, doc):
+            by_id["form-ok-co"]["check_2"]["alias"] = ["Somebody Else"]
+        code, text, _ = box.look(box.edited(wl, "wl-form-alias.json", other))
+        if "would wire 0" not in text or "in another form as the record reads now" not in text:
+            errors += fail(f"a name-form row whose names to record were edited was not left "
+                           f"alone: {text[-300:]}")
+
+        def parent(by_id, doc):
+            by_id["form-parent-co"].update(action="WIRE")
+            by_id["form-parent-co"]["check_2"].update(
+                ok=True, by="name-form", alias=["Other Holdings"],
+                forms={"Other Holdings": ["furniture", "Form Parent"]})
+        code, text, _ = box.look(box.edited(wl, "wl-form-parent.json", parent))
+        if "would wire 1" not in text or "in another form as the record reads now" not in text:
+            errors += fail(f"a parent's board hand-flipped to a name-form WIRE was not left "
+                           f"alone: {text[-300:]}")
+        # the name goes on file between the plan and the write (a person's own edit): the
+        # board is then the company's by the strict test, the plan is stale, and nothing is
+        # wired - so the alias is never written twice
+        def taken(by_id, cs):
+            by_id["form-ok-co"]["also_known_as"] = ["Prior Name", "Form Ok Systems"]
+        box.by_hand(taken, why="selftest: a person put the board's name on file")
+        code, text, _ = box.look(wl)
+        if "would wire 0" not in text or box.record("form-ok-co")["also_known_as"] != [
+                "Prior Name", "Form Ok Systems"]:
+            errors += fail(f"a name-form row whose name a person put on file since the plan was "
+                           f"wired or changed the aliases: {text[-300:]}")
+
+        def untaken(by_id, cs):
+            by_id["form-ok-co"]["also_known_as"] = ["Prior Name"]
+        box.by_hand(untaken, why="selftest: put back")
+        # a row that SAYS it is a name form and carries no shapes and no names to record
+        # (a held row hand-flipped, the first lines of the hand-edit only) is refused for what it
+        # lacks, not left to the strict judge to refuse on the name
+        def bare_form(by_id, doc):
+            by_id["form-parent-co"].update(action="WIRE")
+            by_id["form-parent-co"]["check_2"].update(ok=True, by="name-form")
+        code, text, _ = box.look(box.edited(wl, "wl-form-bare.json", bare_form))
+        if "would wire 1" not in text or "does not carry both checks" not in text:
+            errors += fail(f"a row that says it is a name form and carries no shapes and no names "
+                           f"to record was not refused as one that does not carry both checks: "
+                           f"{text[-300:]}")
+        keep = vb.NAME_FORMS
+        vb.NAME_FORMS = ()
+        try:
+            code, text, _wl2, rows2 = box.plan(_wb_results(found), name="wl-form-off.json")
+            r = (rows2 or {}).get("form-ok-co") or {}
+            if r.get("action") != "HOLD" or (r.get("queue_row") or {}).get("identity") != "MISMATCH":
+                errors += fail(f"with NAME_FORMS emptied, the name-form board was "
+                               f"{r.get('action')}: the ruling is not one a person can delete")
+            code, text, _ = box.look(wl)
+            if "would wire 0" not in text:
+                errors += fail(f"with NAME_FORMS emptied, apply still wired a name-form row: "
+                               f"{text[-300:]}")
+        finally:
+            vb.NAME_FORMS = keep
+        code, text, look_code = box.look(wl)
+        if "would wire 1" not in text or "the company's name in another form (furniture" not in text:
+            errors += fail(f"the look does not say the board's name is a form of theirs: "
+                           f"{text[-300:]}")
+        code, text = box.write(wl, look_code)
+        rec = box.record("form-ok-co")
+        if code != 0 or rec["ats"] != {"type": "lever", "ref": "formokco"} \
+                or rec.get("also_known_as") != ["Prior Name", "Form Ok Systems"] \
+                or rec.get("board_owner") != "Form Ok Systems" \
+                or "another of its names" not in (rec.get("ats_note") or ""):
+            errors += fail(f"the name-form board was not wired with its name recorded in "
+                           f"also_known_as: {text[-200:]} / {rec.get('ats')} / "
+                           f"{rec.get('also_known_as')} / {rec.get('ats_note')!r}")
+        if box.record("form-parent-co").get("also_known_as"):
+            errors += fail("a held board's name was recorded as an alias")
+        if "in another form, recorded in also_known_as" not in box.wired_why() \
+                or "2026-11-29" not in box.wired_why():
+            errors += fail(f"the journal's why for a name-form board does not say it was wired on "
+                           f"a name in another form (ruling of 2026-11-29): {box.wired_why()!r}")
+    for kind, said in (("workday", {"names": ["Form Wd Systems"], "stated": True}),
+                       ("adp", {"names": ["Form Wd Systems"], "stated": True}),
+                       ("lever", {"names": ["Form Wd Systems"], "stated": False}),
+                       ("lever", {"names": [], "stated": True})):
+        if wf.form_proof(kind, "form-wd-co", {"name": "Form Wd"}, said, {}) is not None:
+            errors += fail(f"wire_found.form_proof reaches a {kind} board saying {said}: Workday "
+                           f"and ADP have rules of their own, and only a name the board stated "
+                           f"over the whole of itself is a name")
+    return errors
+
+
+def _giants_crawl(bb, roles, on_file) -> int:
+    """build_board.main(), OFFLINE, over two listed giants and an ordinary
+    company: what the crawl does with the owner's ruling of 2026-11-29 (a
+    listed giant is kept to sellers' titles), driven and not read as text.
+
+    Salesforce lists a seller's title, three that are no seller's (an
+    engineer, an event coordinator, a recruiter - each "gtm" by family), a
+    federal seller's title and a federal title that is no seller's. IBM lists
+    three and no seller's among them. An ordinary company lists an engineer
+    and a seller. Asserted: the rows on the board, what each organization says
+    it dropped (the title filters' count, which the public card reads: a giant
+    cut to nothing must not say "empty right now"), the federal count (the
+    cut comes AFTER the federal rule, so a federal title that is no seller's
+    is federal), and the nightly's own lines."""
+    import build_site as bs
+    errors = 0
+    tmpl = on_file["salesforce"]
+
+    def co(cid, name, ref):
+        return dict(json.loads(json.dumps(tmpl)), id=cid, name=name,
+                    ats={"type": "greenhouse", "ref": ref})
+    cos = [co("salesforce", "Salesforce", "sfx"), co("ibm", "IBM", "ibmx"),
+           co("plain-co", "Plain Co", "plainx")]
+    asked = {"salesforce": ["Account Executive, State and Local Government",
+                            "Senior Software Engineer, Sales Cloud", "Event Coordinator",
+                            "Recruiter, Sales Organization", "Account Manager, Federal",
+                            "Federal Software Engineer"],
+             "ibm": ["Software Engineer", "Data Scientist, Growth", "Finance Manager"],
+             "plain-co": ["Software Engineer", "Account Executive"]}
+    source = {"organizations": [], "postings": [
+        {"company_id": cid, "title": t, "location": "Austin, TX", "source": "ats",
+         "url": f"https://boards.example/{cid}/{i}"}
+        for cid, titles in asked.items() for i, t in enumerate(titles)]}
+    files = {"companies.json": cos, "board.json": {"generated": "2026-11-18T15:23:00+00:00",
+                                                    "organizations": [], "postings": []},
+             "scope_decisions.json": {}, "manual.json": {"postings": []}, "news.json": None,
+             "claims.json": None, "discovery_log.json": None, "cities.json": None,
+             "conferences.json": None, "schema.json": None}
+    with _board_sandbox(files) as tmp:
+        out = _offline_crawl(source)
+        board = json.loads((tmp / "board.json").read_text())
+    orgs = {o["id"]: o for o in board["organizations"]}
+    kept: dict = {}
+    for r in board["postings"]:
+        kept.setdefault(r["company_id"], []).append(r["title"])
+    if kept != {"salesforce": ["Account Executive, State and Local Government"],
+                "plain-co": ["Software Engineer", "Account Executive"]}:
+        errors += fail(f"the crawl published {kept}: a listed giant must keep its seller's title "
+                       f"alone, and an ordinary company everything")
+    got = {cid: (orgs[cid].get("offtopic_dropped"), orgs[cid].get("federal_dropped"),
+                 orgs[cid].get("open_postings")) for cid in orgs}
+    if got != {"salesforce": (3, 2, 1), "ibm": (3, None, 0), "plain-co": (None, None, 2)}:
+        errors += fail(f"what each organization says it dropped (off-topic, federal) and keeps is "
+                       f"{got}: a giant's cut rows are counted with the title filters', or the "
+                       f"public card says 'empty right now' over a board full of jobs, and the "
+                       f"federal rule must still come first")
+    if "empty right now" in str(bs.scope_note(orgs["ibm"])) or "leaves out 3 postings" not in \
+            bs.scope_note(orgs["ibm"]):
+        errors += fail(f"a giant cut to nothing says {bs.scope_note(orgs['ibm'])!r} on its card, "
+                       f"which does not say its board lists roles this board does not show")
+    for want in ("6 posting(s) that are no seller's title dropped from 2 giant(s)",
+                 "IBM                        kept    0, dropped 3   <- EVERY ROW DROPPED",
+                 "Salesforce                 kept    1, dropped 3",
+                 "2 federal posting(s) dropped from 1 compan(y/ies)"):
+        if want not in out:
+            errors += fail(f"the nightly does not say {want!r}; it printed:\n{out[-900:]}")
+    if "horizontal vendor" in out or "Plain Co" in out:
+        errors += fail("the nightly lists a listed giant under the sled_only vendors, or an "
+                       "ordinary company anywhere in its giants' lines")
+    return errors
+
+
+def _giants_captures(bb) -> int:
+    """A posting captured BY HAND at a listed giant answers to the cut too:
+    the cut follows the company's id however its board is read, and a capture
+    off a page no fetcher can read was the way round it. Asked with and
+    without scope rulings (the cut is no scope ruling)."""
+    errors = 0
+    man = {"postings": [
+        {"company_id": "ibm", "company": "IBM", "title": "Senior Software Engineer",
+         "url": "https://x.example/1", "location": "Austin, TX"},
+        {"company_id": "ibm", "company": "IBM", "title": "Account Executive, State and Local",
+         "url": "https://x.example/2", "location": "Austin, TX"},
+        {"company_id": "big-co", "company": "Big Co", "title": "Senior Software Engineer",
+         "url": "https://x.example/3", "location": "Austin, TX"}]}
+    orgs = [{"id": "ibm", "name": "IBM", "ats": "html", "enumerable": False},
+            {"id": "big-co", "name": "Big Co", "ats": "html", "enumerable": False}]
+    for scope in ({}, None):
+        rows: list = []
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            added, _dupes = bb.merge_manual(rows, man, orgs, scope)
+        got = sorted((r["company_id"], r["title"]) for r in rows)
+        if got != [("big-co", "Senior Software Engineer"),
+                   ("ibm", "Account Executive, State and Local")] or added != 2 \
+                or "1 captured posting(s) left off: a listed giant is kept to sellers" \
+                not in out.getvalue():
+            errors += fail(f"build_board.merge_manual (scope {scope!r}) published {got} and said "
+                           f"{out.getvalue()!r}: a capture at a listed giant is kept to sellers' "
+                           f"titles, and any other company's is untouched")
+    return errors
+
+
+def _giants_cut_to_nothing() -> int:
+    """A LISTED GIANT READ DOWN TO NOTHING BY THE CUT IS NO EMPTY LIST (blind
+    review, 2026-11-29). The reader returned its postings; the cut took every
+    one. Recorded as "an empty list, confirmed ... lists nothing" it was false
+    in the record's note and put a board that carries nothing among the
+    boards we read. Held instead, in words that say what was read, with all
+    three rulings on (the empty list counts only on a listed family, with the
+    website ruling's families)."""
+    import roles
+    import verify_boards as vb
+    import wire_found as wf
+    errors = 0
+    co, one = _wb_co, _wb_one
+    companies = [co("ibm", "IBM"), co("axon", "Axon")]
+    BOARDS = {"greenhouse/ibm": (6, ["IBM"]), "greenhouse/axon": (6, ["Axon"])}
+    titles = {"greenhouse/ibm": ["Software Engineer", "Security Engineer", "Technical Program Manager",
+                                 "Finance Manager", "Data Scientist", "Product Designer"],
+              "greenhouse/axon": ["Account Executive, Region 1", "Software Engineer",
+                                  "Account Executive, Region 2", "Finance Manager",
+                                  "Account Manager, Region 3", "Product Designer"]}
+    found = {"ibm": one("ibm", "greenhouse", "ibm"), "axon": one("axon", "greenhouse", "axon")}
+    with _WiringBox(companies, BOARDS, titles=titles,
+                    rulings=("giants", "empty", "website")) as box:
+        code, text, wl, rows = box.plan(_wb_results(found))
+        if code != 0 or rows is None:
+            return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+        i, a = rows.get("ibm") or {}, rows.get("axon") or {}
+        if a.get("action") != "WIRE" or a.get("postings") != 3:
+            errors += fail(f"the control giant (three sellers' titles of six) was planned "
+                           f"{a.get('action')} on {a.get('postings')}: {_wb_words(a)[:200]}")
+        said = _wb_words(i)
+        if i.get("action") != "HOLD" or i.get("empty_list") or "none is a seller's title" not in said \
+                or "not an empty list" not in said or (i.get("giant") or {}).get("read") != 6:
+            errors += fail(f"a listed giant whose six postings are all cut was planned "
+                           f"{i.get('action')} (empty_list {i.get('empty_list')}) saying {said[:300]!r}: "
+                           f"it is held, in words that say what was read, and never 'an empty list'")
+
+        def flip(by_id, doc):
+            by_id["ibm"].update(action="WIRE", empty_list={
+                "ruling": "2026-11-29", "confirmed": "the reader answered an empty list",
+                "shown_before": 0})
+        code, text, _ = box.look(box.edited(wl, "wl-giant-empty.json", flip))
+        if "would wire 1" not in text or "does not carry both checks" not in text:
+            errors += fail(f"a giant cut to nothing, hand-flipped to a confirmed-empty WIRE, was "
+                           f"not left alone: {text[-300:]}")
+    named = {"ok": True, "stated": True, "names": ["IBM"]}
+    if wf.empty_list("greenhouse", named, 0, 6) is not None \
+            or wf.empty_list("greenhouse", named, 0, 0) is None \
+            or wf.empty_list("greenhouse", named, 0) is None:
+        errors += fail("wire_found.empty_list does not tell a board that listed postings the cut "
+                       "took (read > 0) from one that listed none")
+    return errors
+
+
+def check_a_listed_giant_is_read_sales_roles_only() -> int:
+    """THE OWNER'S RULING OF 2026-11-29 ON GIANTS: the door's giants skip
+    (wire_found.GIANT, his ruling of 2026-11-18) is lifted for the giants
+    that sell to state and local government - roles.SLED_GIANTS, ten
+    companies by id - and such a board is kept SALES-FAMILY ROLES ONLY, in
+    the door and where the crawl reads it. Every other giant is skipped as
+    before.
+    """
+    import build_board as bb
+    import roles
+    import wire_found as wf
+    errors = 0
+    on_file = {c["id"]: c for c in json.loads((DATA / "companies.json").read_text())}
+    names = {"amazon-web-services", "salesforce", "ibm", "oracle", "esri", "trimble", "axon",
+             "palo-alto-networks", "thomson-reuters", "jacobs"}
+    if set(roles.SLED_GIANTS) != names:
+        errors += fail(f"roles.SLED_GIANTS is not the owner's ten: {sorted(roles.SLED_GIANTS)}")
+    for cid in roles.SLED_GIANTS:
+        if cid not in on_file:
+            errors += fail(f"roles.SLED_GIANTS lists {cid!r}, and no company with that id is in "
+                           f"data/companies.json: the lift would reach nobody")
+    if not set(roles.SALES_FAMILIES) <= set(roles.FAMILIES) or roles.SALES_FAMILIES != ("gtm",) \
+            or "sales" not in roles.LABEL["gtm"]:
+        errors += fail(f"roles.SALES_FAMILIES is not the board's own sales family: "
+                       f"{roles.SALES_FAMILIES}")
+    for cid, title, want in (("axon", "Account Executive, State and Local", False),
+                             ("axon", "Senior Software Engineer", True),
+                             ("axon", "Customer Success Manager", True),
+                             ("big-co", "Senior Software Engineer", False),
+                             (None, "Senior Software Engineer", False)):
+        if roles.giant_drops(cid, title) != want:
+            errors += fail(f"roles.giant_drops({cid!r}, {title!r}) is not {want}")
+    # THE FAMILY ALONE IS NOT A SELLER, AT A GIANT (blind review, 2026-11-29): family() files
+    # these under "gtm" because Sales, Revenue, Marketing or Growth stands in the title as a
+    # product or a team, ahead of the engineering, finance and people rules - and a giant lists
+    # thousands of them. A listed giant's board is kept to titles that carry a number.
+    leaks = ("Senior Software Engineer, Sales Cloud", "Software Development Engineer, Sales Tools",
+             "Member of Technical Staff - Marketing Cloud", "Data Scientist, Growth",
+             "Principal Product Manager, Revenue Cloud", "Senior Accountant, Revenue Accounting",
+             "Sales Tax Analyst", "Recruiter, Sales Organization", "Event Coordinator",
+             "Communications Manager", "Brand Designer", "Web Developer, Website Platform")
+    sellers = ("Account Executive, State and Local Government", "Account Manager, Public Sector",
+               "Enterprise Sales Representative", "Sales Director, State and Local",
+               "Territory Manager", "Strategic Account Executive, Software")
+    for title in leaks:
+        if roles.family(title) != "gtm":
+            note(f"{title!r} is no longer filed under gtm by roles.family: the giants' cut pins "
+                 f"a title that no longer tests it")
+        if not roles.giant_drops("salesforce", title) or roles.giant_keeps(title):
+            errors += fail(f"a title that is no seller's ({title!r}, family {roles.family(title)}) "
+                           f"is kept at a listed giant: the cut is the family alone")
+    for title in sellers:
+        if roles.giant_drops("salesforce", title) or not roles.giant_keeps(title):
+            errors += fail(f"a seller's title ({title!r}) is dropped at a listed giant")
+    # "THOSE TEN AND NOBODY ELSE": an id that merely STARTS with a listed one is another company
+    # (four are on file), never lifted, never cut, never read whole at the door
+    lookalikes = ("oracle-utilities", "oracle-netsuite-for-government", "esri-canada", "axon-vibe",
+                  "dedrone-by-axon")
+    for cid in lookalikes:
+        if cid not in on_file:
+            errors += fail(f"{cid!r} is no longer on file: the look-alike pin tests nothing")
+        if roles.sled_giant(cid) or wf.giant_lifted(cid) \
+                or roles.giant_drops(cid, "Senior Software Engineer") \
+                or bb.giant_cut({"id": cid, "name": cid}, "Senior Software Engineer", {}):
+            errors += fail(f"{cid!r} is treated as one of the owner's ten giants because its id "
+                           f"starts with a listed id: those ten and nobody else")
+    tally = {}
+    cut = [bb.giant_cut({"id": "axon", "name": "Axon"}, t, tally)
+           for t in ("Account Executive, State and Local", "Senior Software Engineer",
+                     "Staff Accountant")]
+    untouched = bb.giant_cut({"id": "big-co", "name": "Big Co"}, "Senior Software Engineer", tally)
+    lines = bb.giants_cut_lines(tally)
+    if cut != [False, True, True] or untouched or tally != {"axon": ["Axon", 1, 2]} \
+            or not lines or "2 posting(s) that are no seller's title dropped from 1 giant" \
+            not in lines[0] or "kept    1, dropped 2" not in lines[1] \
+            or bb.giants_cut_lines({}) != []:
+        errors += fail(f"build_board.giant_cut / giants_cut_lines do not drop and count a listed "
+                       f"giant's rows outside the sales families: {cut} {untouched} {tally} {lines}")
+    if "EVERY ROW DROPPED" not in "\n".join(bb.giants_cut_lines({"ibm": ["IBM", 0, 40]})):
+        errors += fail("a giant whose every row was dropped is not said out loud")
+    errors += _giants_crawl(bb, roles, on_file)
+    errors += _giants_captures(bb)
+
+    errors += _giants_cut_to_nothing()
+
+    # the door: a listed giant is read and kept sales-family only; another is skipped
+    co, one = _wb_co, _wb_one
+    companies = [co("axon", "Axon"), co("big-co", "Big Co"), co("trimble", "Trimble"),
+                 co("big-wd-co", "Big Wd Co"), co("salesforce", "Salesforce"),
+                 co("axon-vibe", "Axon Vibe")]
+    sales = [f"Account Executive, Region {i + 1}" for i in range(40)]
+    rest = [f"Software Engineer {i + 1}" for i in range(560)]
+    wd, wd_big = ["trimble", "wd1", "Careers"], ["bigwdco", "wd5", "Careers"]
+    many_sales = [f"Account Executive, Territory {i + 1}" for i in range(520)]
+    BOARDS = {"greenhouse/axon": (600, ["Axon"]), "greenhouse/bigco": (600, ["Big Co"]),
+              "greenhouse/axonvibe": (600, ["Axon Vibe"]),
+              "greenhouse/salesforce": (520, ["Salesforce"]),
+              "workday/trimble/wd1/Careers": (12, None), "workday/bigwdco/wd5/Careers": (12, None)}
+    wd_says = {"kind": "workday", "names": ["Trimble Inc."], "stated": False,
+               "sample": {"term": "sales", "of": 12, "listed": 5, "asked": 5, "named": 5,
+                          "labels": ["Trimble Inc."], "unread": []}}
+    titles = {"greenhouse/axon": sales[:20] + rest + sales[20:],
+              "greenhouse/bigco": sales + rest, "greenhouse/axonvibe": sales + rest,
+              "greenhouse/salesforce": many_sales,
+              "workday/trimble/wd1/Careers": sales[:12]}
+    found = {"axon": one("axon", "greenhouse", "axon"), "big-co": one("big-co", "greenhouse", "bigco"),
+             "axon-vibe": one("axon-vibe", "greenhouse", "axonvibe"),
+             "salesforce": one("salesforce", "greenhouse", "salesforce"),
+             "trimble": one("trimble", "workday", wd), "big-wd-co": one("big-wd-co", "workday", wd_big)}
+    totals = {"workday/trimble/wd1/Careers": 900, "workday/bigwdco/wd5/Careers": 900}
+    with _WiringBox(companies, BOARDS, titles=titles, totals=totals, rulings=("giants",),
+                    says={"workday/trimble/wd1/Careers": wd_says}) as box:
+        code, text, wl, rows = box.plan(_wb_results(found))
+        if code != 0 or rows is None:
+            return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+        a, t = rows.get("axon") or {}, rows.get("trimble") or {}
+        if a.get("action") != "WIRE" or a.get("postings") != 40 \
+                or (a.get("giant") or {}).get("read") != 600 or (a.get("giant") or {}).get("kept") != 40 \
+                or any(roles.family(x) not in roles.SALES_FAMILIES for x in a.get("titles") or ["x"]):
+            errors += fail(f"the listed giant was not planned WIRE on its 40 sales-family openings "
+                           f"of 600: {a.get('action')} {a.get('postings')} {a.get('giant')} "
+                           f"{a.get('why')}")
+        if t.get("action") != "WIRE" or t.get("board_total") != 900 or not t.get("giant"):
+            errors += fail(f"the listed giant on Workday, whose board holds 900, was not planned "
+                           f"WIRE: {t.get('action')} {t.get('why') or _wb_words(t)[:200]}")
+        sf = rows.get("salesforce") or {}
+        if sf.get("action") != "WIRE" or sf.get("postings") != 520:
+            errors += fail(f"a listed giant with 520 sales-family openings was not planned WIRE on "
+                           f"all of them: {sf.get('action')} {sf.get('postings')} {sf.get('why')}")
+        for cid in ("big-co", "big-wd-co", "axon-vibe"):
+            r = rows.get(cid) or {}
+            if r.get("action") != "SKIP" or r.get("skip") != "giant" and "giant" not in str(r.get("why")):
+                errors += fail(f"{cid}, a giant that is not on the owner's list, was "
+                               f"{r.get('action')} ({r.get('why')}): only the listed giants are lifted")
+
+        def engineer(by_id, doc):
+            by_id["axon"]["titles"][0] = "Software Engineer 1"
+        code, text, _ = box.look(box.edited(wl, "wl-giant-title.json", engineer))
+        if "would wire 2" not in text or "kept sales-family roles only" not in text:
+            errors += fail(f"a listed giant's row carrying an opening outside the sales families "
+                           f"was not left alone: {text[-300:]}")
+
+        def unsaid(by_id, doc):
+            by_id["axon"].pop("giant")
+        code, text, _ = box.look(box.edited(wl, "wl-giant-unsaid.json", unsaid))
+        if "would wire 2" not in text or "kept sales-family roles only" not in text:
+            errors += fail(f"a listed giant's row that does not say it is kept sales-family only "
+                           f"was not left alone: {text[-300:]}")
+
+        def lifted(by_id, doc):
+            by_id["big-co"].update(dict(by_id["axon"], id="big-co", name="Big Co", ref="bigco",
+                                        was=by_id["big-co"]["was"],
+                                        judged=dict(by_id["axon"]["judged"], name="Big Co",
+                                                    website=_wb_site("big-co")),
+                                        check_1=dict(by_id["axon"]["check_1"],
+                                                     page=f"{_wb_site('big-co')}/careers"),
+                                        check_2=dict(by_id["axon"]["check_2"], name="Big Co",
+                                                     names=["Big Co"])))
+            by_id["big-co"].pop("why", None)
+        code, text, _ = box.look(box.edited(wl, "wl-giant-claimed.json", lifted))
+        if "would wire 3" not in text or not any(
+                "Big Co" in ln and "not on the owner's list" in ln for ln in text.splitlines()):
+            errors += fail(f"a giant that is not listed, its row hand-made to say the skip is "
+                           f"lifted, was not left alone as a giant: {text[-400:]}")
+
+        def plain(by_id, doc):
+            # ...and one of 520 openings that says nothing of the list at all
+            src = by_id["salesforce"]
+            by_id["big-co"].update(dict(src, id="big-co", name="Big Co", ref="bigco",
+                                        was=by_id["big-co"]["was"],
+                                        judged=dict(src["judged"], name="Big Co",
+                                                    website=_wb_site("big-co")),
+                                        check_1=dict(src["check_1"],
+                                                     page=f"{_wb_site('big-co')}/careers"),
+                                        check_2=dict(src["check_2"], name="Big Co",
+                                                     names=["Big Co"])))
+            by_id["big-co"].pop("why", None)
+            by_id["big-co"].pop("giant", None)
+        code, text, _ = box.look(box.edited(wl, "wl-giant-plain.json", plain))
+        if "would wire 3" not in text or not any(
+                "Big Co" in ln and "giant - skipped" in ln for ln in text.splitlines()):
+            errors += fail(f"a board of 520 openings for a company that is not listed, its row "
+                           f"hand-flipped to WIRE, was not left alone as a giant: {text[-400:]}")
+        # THE RULING IS ONE RULE A PERSON CAN DELETE: an id off the list, and
+        # that company is a giant like any other - at the plan and at apply
+        keep = roles.SLED_GIANTS
+        roles.SLED_GIANTS = {k: v for k, v in keep.items() if k != "axon"}
+        try:
+            code, text, _wl2, rows2 = box.plan(_wb_results(found), name="wl-giant-off.json")
+            r = (rows2 or {}).get("axon") or {}
+            if r.get("action") != "SKIP" or "giant" not in str(r.get("why")):
+                errors += fail(f"with axon off roles.SLED_GIANTS its board was {r.get('action')}, "
+                               f"not skipped as a giant")
+            if ((rows2 or {}).get("trimble") or {}).get("action") != "WIRE":
+                errors += fail("taking one id off the list changed another listed giant's row")
+            code, text, _ = box.look(wl)
+            if "would wire 2" not in text or "giant - skipped" not in text:
+                errors += fail(f"with axon off the list, apply still wired its planned row: "
+                               f"{text[-300:]}")
+            if bb.giant_cut({"id": "axon", "name": "Axon"}, "Senior Software Engineer", {}):
+                errors += fail("with axon off the list, the crawl still cuts its rows")
+        finally:
+            roles.SLED_GIANTS = keep
+        code, text, look_code = box.look(wl)
+        if "would wire 3" not in text or "A GIANT KEPT SALES-FAMILY ROLES ONLY" not in text:
+            errors += fail(f"the look does not say the giants are kept sales-family only: "
+                           f"{text[-400:]}")
+        code, text = box.write(wl, look_code)
+        rec = box.record("axon")
+        if code != 0 or rec["ats"] != {"type": "greenhouse", "ref": "axon"} \
+                or "a giant kept sales-family roles only" not in (rec.get("ats_note") or ""):
+            errors += fail(f"the listed giant was not wired with a note saying it is kept "
+                           f"sales-family only: {text[-200:]} / {rec.get('ats_note')!r}")
+        if box.record("big-co")["ats"]["type"] != "html":
+            errors += fail("a giant that is not listed was wired")
+        if "giants kept to sellers' titles" not in box.wired_why() \
+                and "giant kept to sellers' titles" not in box.wired_why():
+            errors += fail(f"the journal's why for a listed giant does not say it was kept to "
+                           f"sellers' titles: {box.wired_why()!r}")
     return errors
 
 
@@ -47024,6 +48133,12 @@ def check_a_found_board_is_wired_only_on_two_checks() -> int:
             errors += fail(f"the wiring is not one entry by {LABEL} holding exactly the "
                            f"three boards: by {comp[0].get('by')!r}, "
                            f"{sorted(comp[0].get('changes') or {})}")
+        elif "3 boards wired on two checks each" not in str(comp[0].get("why")) \
+                or "3 boards on the name the board itself states for its employer, which is the " \
+                   "company's (owner's ruling of 2026-11-18)" not in str(comp[0].get("why")):
+            errors += fail(f"the journal's why for three boards wired on their names does not say "
+                           f"how check 2 stood (the name the board states, ruling of 2026-11-18): "
+                           f"{comp[0].get('why')!r}")
         filed = json.loads((tmp / bp.FOUND.name).read_text())
         new = filed[len(waiting):]
         want = sorted(set(got["HOLD"]) - {"queued-co", "old-row-co"})
@@ -79263,6 +80378,10 @@ def main() -> int:
     errors += check_an_adp_board_is_proven_by_its_own_website_only()
     errors += check_an_adp_board_is_wired_on_its_website_by_the_door()
     errors += check_the_adp_door_holds_what_the_website_cannot_tell()
+    errors += check_the_website_counts_for_a_board_that_names_nobody()
+    errors += check_an_empty_list_counts_only_where_it_is_confirmed()
+    errors += check_a_name_form_board_is_wired_and_its_name_recorded()
+    errors += check_a_listed_giant_is_read_sales_roles_only()
     errors += check_a_workable_job_in_two_countries_is_two_postings()
     errors += check_merge_repoints_competitor_edges()
     errors += check_claiming_holds_the_domain_line()
