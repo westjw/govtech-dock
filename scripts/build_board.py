@@ -2484,6 +2484,47 @@ def strip_details(orgs: list[dict]) -> None:
         o.pop("profile", None)
 
 
+def giant_cut(c: dict, title: str, tally: dict) -> bool:
+    """Is this row dropped because its company is a giant kept sales-family
+    roles only? Counted in `tally` either way, for a listed giant alone.
+
+    THE OWNER'S RULING OF 2026-11-29: the giants skip is lifted for the giants
+    that sell to state and local government (roles.SLED_GIANTS, by id), and
+    such a board is kept sales-family roles only - a posting whose family
+    (roles.family, the board's own classification) is not a sales family
+    (roles.SALES_FAMILIES) never reaches the company's postings. Dropped
+    HERE, where the board is read, so the role review, the board and the
+    counts downstream only ever see the survivors; and counted, because a
+    drop nobody counts is the "wrong out of scope" this crawl cannot see: a
+    giant that lists 900 roles and keeps none says so every night
+    (giants_cut_lines). A company that is not listed is never touched."""
+    cid = c.get("id")
+    if not roles.sled_giant(cid):
+        return False
+    row = tally.setdefault(cid, [c.get("name") or cid, 0, 0])
+    drop = roles.giant_drops(cid, title)
+    row[2 if drop else 1] += 1
+    return drop
+
+
+def giants_cut_lines(tally: dict) -> list:
+    """The nightly's words for what "sales-family roles only" took off the
+    listed giants' boards: one total and a line a company, or nothing where
+    no listed giant's board was read."""
+    if not tally:
+        return []
+    kept = sum(k for _n, k, _d in tally.values())
+    dropped = sum(d for _n, _k, d in tally.values())
+    lines = [f"{dropped} posting(s) outside the sales families dropped from {len(tally)} "
+             f"giant(s) kept sales-family roles only (owner, {roles.SLED_GIANTS_RULING}); "
+             f"{kept} kept for the role review:"]
+    for name, k, d in sorted(tally.values(), key=lambda x: (-x[2], str(x[0]))):
+        lines.append(f"   {str(name)[:26]:<26} kept {k:>4}, dropped {d}"
+                     + ("   <- EVERY ROW DROPPED: no sales-family title was read"
+                        if d and not k else ""))
+    return lines
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
@@ -2657,6 +2698,9 @@ def main() -> int:
             _save_render_attempts(attempts)
 
     boards_read = 0
+    # what each listed giant's board lost to "sales-family roles only"
+    # (giant_cut): {company id: [name, rows kept, rows dropped]}, said below
+    giants_cut = {}
     for c, jobs, err, enumerable, may_render in fetched:
         # THE ANSWER OFF THE WIRE, taken before anything below can rewrite it.
         # Three separate lines in this loop set `err = None`, and only one of
@@ -2774,6 +2818,10 @@ def main() -> int:
                 continue
             if why:
                 dropped_offtopic += 1
+                continue
+            # A LISTED GIANT IS KEPT SALES-FAMILY ROLES ONLY (giant_cut; the
+            # owner's ruling of 2026-11-29), counted and said below
+            if giant_cut(c, title, giants_cut):
                 continue
             fam = roles.family(title)
             geo = roles.geography(loc, title)
@@ -2934,6 +2982,9 @@ def main() -> int:
             # so the kept side has to be postings too or the pair reads wrong.
             print(f"   {o['name'][:26]:<26} kept {o['open_postings']:>3}, "
                   f"dropped {o['offtopic_dropped']}")
+
+    for line in giants_cut_lines(giants_cut):
+        print(line)
 
     # FEDERAL, SAID OUT LOUD EVERY BUILD. The owner ruled federal out of scope
     # on 2026-09-12 and these roles are removed silently otherwise - which is

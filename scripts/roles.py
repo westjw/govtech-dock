@@ -35,6 +35,54 @@ LABEL = {
     "other": "Unclassified",
 }
 
+# THE GIANTS THAT SELL TO STATE AND LOCAL GOVERNMENT (owner, 2026-11-29).
+# The wiring door skips a board of about 500+ open roles (wire_found.GIANT,
+# his ruling of 2026-11-18). On 2026-11-29 he LIFTED that skip for the giants
+# that sell to state and local government - these ten, by their id in
+# data/companies.json - on one condition: such a board is kept SALES-FAMILY
+# ROLES ONLY. Only a posting whose role family (family(), the board's own
+# classification) is a sales family reaches the company's postings; the rest
+# is dropped where the board is read, counted and said in the nightly's
+# output, and the role review then judges what is left as it always does.
+#
+# THE LIST AND THE RULE LIVE HERE AND NOWHERE ELSE. The door asks
+# sled_giant() before each giants skip, and the crawl asks giant_drops() of
+# every row it read: delete an id and that company is a giant like any other
+# (skipped by the door, and read whole where a person wired it); empty the
+# dict and the ruling is off. A company not listed here is never lifted,
+# whatever it sells: the list is the owner's, by name, not a size or a sector.
+SLED_GIANTS_RULING = "2026-11-29"
+SLED_GIANTS = {
+    "amazon-web-services": "AWS (Amazon Web Services)",
+    "salesforce": "Salesforce",
+    "ibm": "IBM",
+    "oracle": "Oracle",
+    "esri": "Esri",
+    "trimble": "Trimble",
+    "axon": "Axon",
+    "palo-alto-networks": "Palo Alto Networks",
+    "thomson-reuters": "Thomson Reuters",
+    "jacobs": "Jacobs",
+}
+# "gtm" is LABEL's "GTM (sales, marketing, BD)": the one family the board
+# files a sales role under. Customer success, operations and the rest are
+# not sales families, and a giant's are not carried.
+SALES_FAMILIES = ("gtm",)
+
+
+def sled_giant(company_id) -> bool:
+    """Is this company one of the giants the owner lifted the giants skip
+    for (2026-11-29)? By its id on file, exactly."""
+    return isinstance(company_id, str) and company_id in SLED_GIANTS
+
+
+def giant_drops(company_id, title) -> bool:
+    """Must this posting be dropped because its company is a listed giant,
+    kept sales-family roles only, and the title's family is not a sales
+    family? False for every company that is not listed."""
+    return sled_giant(company_id) and family(title) not in SALES_FAMILIES
+
+
 # Extraction artifacts. Some careers pages yield image filenames and stray markup;
 # "Xplor_Logo_withTag_Color.png" is not an opening and must never reach the board.
 JUNK = re.compile(r"\.(png|jpe?g|svg|gif|webp|pdf|css|js)\b|^\s*[\W_]+\s*$|"

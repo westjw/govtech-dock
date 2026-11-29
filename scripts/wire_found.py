@@ -46,6 +46,16 @@ A parent's board, a name mismatch and anything doubtful go to his "Boards we
 found" queue instead. Each verified batch is written without waiting for him
 and he is told after. Giants (about 500+ open roles) are skipped this round.
 
+THREE RULINGS OF 2026-11-29, each one rule a person can delete (see "the
+owner's rulings of 2026-11-29" below, and CLAUDE.md). On a listed family
+(verify_boards.WEBSITE_COUNTS; never Workday, never ADP) a board that names
+NOBODY passes check 2 on the company's own website pointing at it
+(website_counts), and a confirmed empty list is a read (empty_list). A board
+whose stated name is the company's ONLY IN ANOTHER FORM is wired and the
+name recorded in also_known_as (form_proof). And the giants that sell to
+state and local government (roles.SLED_GIANTS) are not skipped as giants:
+their boards are kept sales-family roles only.
+
 THREE OUTCOMES, AND NONE OF THEM IS SILENCE.
   WIRE  both checks pass, the board was read live a moment ago and has
         postings on it - at least as many as the public board already shows
@@ -428,14 +438,251 @@ def by_website(row: dict) -> bool:
     return row.get("type") in verify_boards.STATES_ITS_WEBSITE and c2.get("by") == "website"
 
 
+# ------------------------------------------- the owner's rulings of 2026-11-29
+#
+# THREE RULINGS, EACH SWITCHED OFF BY DELETING ITS RULE, and none of them
+# loosens a hold the door already had: every doubt gathered in consider()
+# still holds a row these pass.
+#
+#   A  "the website counts", extended (verify_boards.WEBSITE_COUNTS): a board
+#      on a listed family that NAMES NOBODY is passed on the company's own
+#      website pointing at it - website_counts(), every condition below.
+#      And its reading condition, "at least one posting, or a confirmed empty
+#      list from a reader that answered" (EMPTY_LIST_COUNTS, empty_list()).
+#   B  name-form boards (verify_boards.NAME_FORMS): a board whose stated name
+#      differs from the company's only in form is wired and the board's name
+#      recorded in also_known_as - form_proof().
+#   C  the giants that sell to state and local government (roles.SLED_GIANTS):
+#      not skipped as giants, kept sales-family roles only - giant_lifted().
+#
+# WHY EACH CONDITION OF A. The board names nobody, so the website is the only
+# identity it has, and each condition is one way a website points at somebody
+# else's board: a sighting that is a sentence or sits on another site (an old
+# slug, a directory, a news page, a partner's page); a "website on file" that
+# is a directory's or a social network's address and no domain of theirs; a
+# domain two records on file share (a parent's or an umbrella's site, whose
+# careers link is the group's board: Springbrook and Xpress Bill Pay); a
+# board that lists nothing (an account id nobody holds answers the same
+# way). The board being shared with another record, found for two companies,
+# held by the owner, or argued with by discovery or a reader are the door's
+# own doubts and hold the row as they always did.
+WEBSITE_RULING = verify_boards.WEBSITE_RULING
+# hosts that are never a company's own registered domain: a record whose
+# website on file sits on one has no site of its own to point at a board
+NOT_A_COMPANY_SITE = frozenset({
+    "linkedin.com", "facebook.com", "twitter.com", "x.com", "instagram.com", "youtube.com",
+    "indeed.com", "glassdoor.com", "wellfound.com", "ycombinator.com", "crunchbase.com",
+    "zoominfo.com", "bloomberg.com", "g2.com", "capterra.com", "github.com", "medium.com",
+    "wikipedia.org", "prnewswire.com", "businesswire.com", "globenewswire.com",
+    "google.com", "apple.com", "wordpress.com", "wixsite.com", "squarespace.com",
+    "notion.site", "linktr.ee"})
+# AN EMPTY LIST COUNTS AS A READ ONLY WHERE IT IS CONFIRMED (the ruling's own
+# condition). Since 2026-11-18 a board that read nothing was always held:
+# "an account left behind answers empty and still states the right name".
+# Confirmed here means all of: a listed family; the reader answered; the
+# board STATED the company's name over the whole of itself (so the account
+# exists and is theirs - a board that names nobody and lists nothing is no
+# account at all); and the public board shows nothing for the company now,
+# so wiring takes no role off it. False switches it off, and every empty
+# board is held again.
+EMPTY_LIST_COUNTS = True
+
+
+def same_domain(cid: str, c: dict, by_id: dict) -> list:
+    """The other records on file whose website is on this company's
+    registered domain: [{id, name}]. A site two records share is not one
+    record's own."""
+    mine = verify_boards.registered_domain((c or {}).get("website"))
+    if not mine:
+        return []
+    return [{"id": i, "name": o.get("name") or i} for i, o in sorted((by_id or {}).items())
+            if i != cid and isinstance(o, dict)
+            and verify_boards.registered_domain(o.get("website")) == mine]
+
+
+def website_counts(kind, cid: str, c: dict, check_1: dict, said: dict, openings,
+                   by_id: dict) -> dict | None:
+    """THE OWNER'S RULING OF 2026-11-29, "THE WEBSITE COUNTS" EXTENDED: may the
+    company's own website stand as check 2 for this board?
+
+    None where the ruling does not reach the board at all - a family that is
+    not listed (verify_boards.WEBSITE_COUNTS: never Workday, never ADP), or a
+    board that gave any name (a name is judged as a name, always). Else
+    {"ok", "failed": the one condition that failed or None, "why": words for
+    the look, the note and the owner's queue, "evidence": what was checked}.
+
+    ok only when ALL of these hold, asked in this order so a HOLD says ONE
+    reason: the board was asked whose it is and answered (`probe`); the
+    sighting is a link, embed, script, request or redirect on a page of their
+    own site (`sighting`); the website on file is a registered domain of
+    their own - not a directory's, a network's or a news site's - and the
+    page is on it (`domain`); no other record on file is on that domain
+    (`shared-site`); and the live read has an opening on it (`reads`)."""
+    said = said if isinstance(said, dict) else {}
+    if kind not in verify_boards.WEBSITE_COUNTS or said.get("names") or said.get("name") \
+            or said.get("stated") is True:
+        return None
+    c1 = check_1 if isinstance(check_1, dict) else {}
+    site = verify_boards.registered_domain((c or {}).get("website"))
+    page = verify_boards.registered_domain(c1.get("page"))
+    others = same_domain(cid, c, by_id)
+    evidence = {"site": site or None, "page": c1.get("page"), "element": c1.get("element"),
+                "saw": c1.get("saw"), "times": c1.get("times"),
+                "records_compared": max(0, len(by_id or {}) - 1),
+                "same_domain": [o["id"] for o in others]}
+
+    def no(code: str, why: str) -> dict:
+        return {"ok": False, "failed": code, "evidence": evidence,
+                "why": (f"their own website does not count as the second check here "
+                        f"(owner's ruling of {WEBSITE_RULING}: every condition must hold): {why}")}
+
+    if said.get("failed"):
+        return no("probe", f"asking the board whose it is did not answer "
+                           f"({str(said.get('how') or said.get('failed'))[:160]}), and a board "
+                           f"nobody could ask is not shown to name nobody")
+    if c1.get("on_their_site") is not True or not c1.get("page") \
+            or STRENGTH.get(c1.get("element"), 2) >= 2:
+        return no("sighting", "the sighting is not a link, embed, script, request or redirect "
+                              "on a page of their own site")
+    if not site or site in NOT_A_COMPANY_SITE or page != site:
+        return no("domain", f"the sighting ({short(c1.get('page'))}) is not on a registered "
+                            f"domain of their own (the website on file is "
+                            f"{short((c or {}).get('website')) or 'none'}"
+                            + (", a directory's, a network's or a news site's address"
+                               if site in NOT_A_COMPANY_SITE else "") + ")")
+    if others:
+        return no("shared-site", f"{site} is also the website of "
+                                 + " and ".join(o["name"] for o in others[:4])
+                                 + (f" and {len(others) - 4} more" if len(others) > 4 else "")
+                                 + " on file: a site two records share is what a parent's or an "
+                                   "umbrella's looks like, and its careers link is the group's "
+                                   "board")
+    if not isinstance(openings, int) or isinstance(openings, bool) or openings < 1:
+        return no("reads", "the board lists no opening, and a board that names nobody and "
+                           "lists nothing shows no account at all (an account id nobody holds "
+                           "answers the same way)")
+    seen = (f"{c1.get('page')} {POINTS.get(c1.get('element'), 'points at the board')}"
+            + (f" (seen {many(c1['times'], 'time')})"
+               if isinstance(c1.get("times"), int) and c1["times"] > 1 else ""))
+    return {"ok": True, "failed": None, "evidence": evidence,
+            "why": (f"their own site points at the board ({seen}), on their own domain "
+                    f"{site}, which no other of the {evidence['records_compared']} records on "
+                    f"file is on; the board names no employer, and "
+                    f"{many(openings, 'opening')} read")}
+
+
+def by_own_website(row: dict) -> bool:
+    """Does this row's check 2 stand on the company's own website (the
+    owner's ruling of 2026-11-29), the board naming nobody?"""
+    c2 = row.get("check_2") if isinstance(row.get("check_2"), dict) else {}
+    return (row.get("type") in verify_boards.WEBSITE_COUNTS and c2.get("by") == "own-website"
+            and not c2.get("names") and c2.get("stated") is False
+            and isinstance(c2.get("website"), dict))
+
+
+def by_name_form(row: dict) -> bool:
+    """Does this row's check 2 stand on a name that is the company's in
+    another form (the owner's ruling of 2026-11-29)?"""
+    c2 = row.get("check_2") if isinstance(row.get("check_2"), dict) else {}
+    return (bool(verify_boards.NAME_FORMS) and c2.get("by") == "name-form"
+            and isinstance(c2.get("forms"), dict) and bool(c2.get("forms"))
+            and isinstance(c2.get("alias"), list) and bool(c2.get("alias")))
+
+
+def names_on_file(names: list, cid: str, by_id: dict) -> list:
+    """The OTHER records on file that go by one of these names (their name or
+    an also_known_as, by the strict test): [(the name, the record's name)]. A
+    board calling itself by another record's name is that record's board."""
+    keys = {verify_boards.strict(n)[0]: n for n in names if verify_boards.strict(n)[0]}
+    hits = []
+    for i, o in sorted((by_id or {}).items()):
+        if i == cid or not isinstance(o, dict):
+            continue
+        for k in [o.get("name")] + _akas(o):
+            if verify_boards.strict(k)[0] in keys:
+                hits.append((keys[verify_boards.strict(k)[0]], o.get("name") or i))
+                break
+    return hits
+
+
+def form_proof(kind, cid: str, c: dict, said: dict, by_id: dict) -> dict | None:
+    """THE OWNER'S NAME-FORM RULING (2026-11-29), HELD TO THE DOOR'S OWN
+    CONDITIONS: may check 2 stand on a name that is the company's in another
+    form? None where the ruling does not reach the board: switched off, a
+    Workday or an adp board (each has a rule of its own), or a board that did
+    not state its names over the whole of itself. Else verify_boards.
+    name_form()'s answer, refused too where the board gives another website
+    than the one on file (two companies are called Concourse: the name cannot
+    tell them apart and the website can), or where a name it states is
+    another record's on file (a sibling's or a parent's board)."""
+    said = said if isinstance(said, dict) else {}
+    if not verify_boards.NAME_FORMS or kind == "workday" \
+            or kind in verify_boards.STATES_ITS_WEBSITE \
+            or said.get("stated") is not True or not said.get("names"):
+        return None
+    names = [str(n).strip() for n in said["names"] if str(n).strip()]
+    got = verify_boards.name_form(c, names)
+    if not got["ok"]:
+        ours = str((c or {}).get("name") or "")
+        maybe = [n for n in names if verify_boards.made_of(ours, n)]
+        return dict(got, alias_hint=(
+            f'"{ours}" could be made of the words of "{maybe[0]}", which would make it '
+            f"{verify_boards.ALIAS_WHY} (name-form ruling of {verify_boards.NAME_FORM_RULING})"
+            if maybe else None))
+    where, theirs, ours_site = verify_boards._website(c, said)
+    if where == "other":
+        return dict(got, ok=False, why=(f"{got['why']} - but the board gives its website as "
+                                        f"{theirs}, where the one on file is {ours_site}, so the "
+                                        f"name's form does not settle whose it is"))
+    taken = names_on_file(got["alias"], cid, by_id)
+    if taken:
+        return dict(got, ok=False, why=(f'{got["why"]} - but "{taken[0][0]}" is on file as '
+                                        f'another record\'s name ({taken[0][1]}), so the board '
+                                        f"may be that record's"))
+    return got
+
+
+def empty_list(kind, check_2: dict, shown) -> dict | None:
+    """The evidence for a CONFIRMED EMPTY LIST (EMPTY_LIST_COUNTS, the reading
+    condition of the ruling of 2026-11-29) - or None, and a board that read
+    nothing is held as it always was. Asked only after the reader answered."""
+    c2 = check_2 if isinstance(check_2, dict) else {}
+    if EMPTY_LIST_COUNTS is not True or kind not in verify_boards.WEBSITE_COUNTS \
+            or c2.get("ok") is not True or c2.get("stated") is not True \
+            or not c2.get("names") or shown:
+        return None
+    return {"ruling": WEBSITE_RULING, "confirmed": "the reader answered an empty list, and the "
+            "board itself states the company's name, so the account exists and is theirs",
+            "shown_before": 0}
+
+
+def giant_lifted(cid: str) -> bool:
+    """Is the giants skip lifted for this company (roles.SLED_GIANTS, the
+    owner's ruling of 2026-11-29)? Its board is then kept sales-family roles
+    only, here as in the crawl (roles.giant_drops)."""
+    return roles.sled_giant(cid)
+
+
 def check_2_words(row: dict, the: str = "the ") -> str:
     """Check 2 in the words the look ('board names ...') and the record's
     note ('the board names ...') say it: the name the board states, or - on
-    an adp board passed on its website - the site it links."""
+    an adp board passed on its website - the site it links; a name in
+    another form, or the company's own website where the board names nobody
+    (the owner's rulings of 2026-11-29)."""
     c2 = row["check_2"]
     if by_website(row):
         return (f"{the}board links {verify_boards._adp_website(c2.get('site')) or '-'}, the website "
                 f"on file (ADP states no employer name)")
+    if by_own_website(row):
+        return (f"{the}board names no employer, and their own domain "
+                f"{c2['website'].get('site') or '-'} points at it (the website counts: owner, "
+                f"{WEBSITE_RULING})")
+    if by_name_form(row):
+        shapes = ", ".join(dict.fromkeys(str(v[0]) for v in c2["forms"].values()
+                                         if isinstance(v, list) and v))
+        return (f"{the}board names \"{c2['name']}\", the company's name in another form "
+                f"({shapes}; recorded as another of its names: owner, "
+                f"{verify_boards.NAME_FORM_RULING})")
     return f"{the}board names \"{c2['name']}\""
 
 
@@ -3533,6 +3780,11 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                          f"on the day is not a doubt to file", error=how, **_carry(doubts))
     block = {"type": kind, "ref": ref}
     exact = spelling(kind, ref)
+    # THE GIANTS THAT SELL TO STATE AND LOCAL GOVERNMENT ARE NOT SKIPPED AS
+    # GIANTS (the owner's ruling of 2026-11-29, roles.SLED_GIANTS): a listed
+    # company's board is read whatever its size, and kept sales-family roles
+    # only below. Every other giant is skipped exactly as before.
+    lifted = giant_lifted(cid)
     # NO WORKDAY HOST AROUND THE MAC'S OWN WORKDAY RUNS (the owner's ruling of
     # 2026-11-27: "away from its 11:40 pm and 7:10 am Workday runs"). Workday's
     # limit is on the caller, and the Mac is one caller: the size question
@@ -3576,7 +3828,7 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
                 f"{GIANT} postings is skipped with the giants", **_carry(doubts))
         if total is not None:
             base["board_total"] = total
-            if total >= GIANT:
+            if total >= GIANT and not lifted:
                 return _skip(base, "giant", f"{GIANT_WHY} (the board holds {total} postings)",
                              **_carry(doubts))
 
@@ -3590,7 +3842,7 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         # today, and a board that will not read is not a board that is wrong
         return held_off() or _skip(base, "unreadable", f"the board did not read: {detail}",
                                    error=detail, **_carry(doubts))
-    if seen.get("too_big"):
+    if seen.get("too_big") and not lifted:
         # read once, under the number, and found to be a giant before any
         # posting was followed: it is not asked whose it is either
         return _skip(base, "giant", f"{GIANT_WHY} ({seen['too_big']})", **_carry(doubts))
@@ -3613,10 +3865,24 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         # filters is not the size of the board, and whoever rules on the row
         # should not have to know which readers those are
         detail = f"{detail} - {PARTIAL[kind]}, and the whole board holds {total}"
+    if lifted:
+        # A LISTED GIANT'S BOARD IS KEPT SALES-FAMILY ROLES ONLY, here as in
+        # the crawl (roles.giant_drops): the row's postings are the openings
+        # the board will carry, and everything it is judged by below - the
+        # public board's count, an empty read - is judged on those
+        every = len(titles)
+        titles = [t for t in titles if not roles.giant_drops(cid, t)]
+        base["giant"] = {"listed": roles.SLED_GIANTS.get(cid), "ruling": roles.SLED_GIANTS_RULING,
+                         "read": every, "kept": len(titles),
+                         "families": list(roles.SALES_FAMILIES)}
+        detail = (f"{detail}; {roles.SLED_GIANTS.get(cid)} is a giant that sells to state and "
+                  f"local government, not skipped as a giant and kept sales-family roles only "
+                  f"(owner, {roles.SLED_GIANTS_RULING}): {many(len(titles), 'opening')} of the "
+                  f"{every} read are in a sales family")
     shown = ctx["shown"].get(cid, 0)
     base.update({"postings": len(titles), "verified": detail, "titles": titles[:SAMPLE],
                  "shown_before": shown})
-    if len(titles) >= GIANT:
+    if len(titles) >= GIANT and not lifted:
         return _skip(base, "giant", f"{GIANT_WHY} ({len(titles)} postings read)",
                      **_carry(doubts))
 
@@ -3624,7 +3890,7 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         ctx["said"][exact] = verify_boards.board_says(kind, ref)
     said = ctx["said"][exact]
     stated_n = _count(said.get("n"))
-    if stated_n is not None and stated_n >= GIANT:
+    if stated_n is not None and stated_n >= GIANT and not lifted:
         # whatever a probe counts, it does not count more than is there: a
         # board that states 500 holds 500. (It may hold more than it states,
         # which is why a SMALL count from a probe is never read as small.)
@@ -3685,6 +3951,27 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     if not why_2:
         why_2 = ("the board states no employer name" if not ((stated or sample) and names)
                  else "the board's stated name was not shown to be this company's")
+    # THE OWNER'S RULINGS OF 2026-11-29, asked only of a board check 2 did NOT
+    # pass, and each by its own contract. (B) a board that stated its names
+    # and whose names are the company's in another form (form_proof); (A) a
+    # board on a listed family that names nobody, on the company's own website
+    # (website_counts). A refusal of either says the one condition that
+    # failed, in the hold's own words.
+    form = counted = None
+    if not passed:
+        form = form_proof(kind, cid, c, said, ctx["by_id"])
+        if form and form["ok"]:
+            passed, why_2 = True, form["why"]
+        elif form and form.get("alias_hint"):
+            why_2 = f"{why_2}; {form['alias_hint']}"
+        elif form and form.get("forms"):
+            why_2 = f"{why_2}; {form['why']}"       # a form, refused on its website or a namesake
+    if not passed:
+        counted = website_counts(kind, cid, c, check_1, said, len(titles), ctx["by_id"])
+        if counted and counted["ok"]:
+            passed, why_2 = True, counted["why"]
+        elif counted:
+            why_2 = f"{why_2}; {counted['why']}"
     calls = (None if not ((stated or sample) and names) else names[0] if len(names) == 1
              else " / ".join(names[:4]) + (f" and {len(names) - 4} more" if len(names) > 4 else ""))
     # THE NAME KEPT IS ONE THE BOARD STATED, in the board's own spelling: it
@@ -3711,6 +3998,17 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         # then, and the record's note quotes the site)
         base["check_2"].update(site=said.get("site") if said.get("site_stated") is True else None,
                                by="website" if (passed and site is not None) else None)
+    if form and form["ok"]:
+        # (the shapes, and the names apply records in also_known_as; apply
+        # asks name_form() again of the record as it reads then)
+        base["check_2"].update(by="name-form", forms=form["forms"], alias=form["alias"])
+    elif counted and counted["ok"]:
+        # (BOTH CHECKS QUOTED: the site, the sighting, how many times, and
+        # what the board was compared with - filled in below, once the
+        # door's own comparisons are known)
+        base["check_2"].update(by="own-website", website=dict(counted["evidence"]))
+    elif counted:
+        base["check_2"]["website_failed"] = counted["failed"]
     if extra:
         base["also_seen"] = extra
     # A WORKABLE ACCOUNT HELD UNDER A NUMBER THIS RUN DID NOT FOLLOW - a
@@ -3733,9 +4031,20 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     # company that may have eleven on a page nothing reads. A board that
     # reads fewer than the public board already shows for them takes roles
     # off it. Neither is this door's to decide.
-    if not titles:
+    confirmed = empty_list(kind, base["check_2"], shown) if not titles else None
+    if confirmed:
+        # A CONFIRMED EMPTY LIST IS A READ (the ruling of 2026-11-29's own
+        # reading condition, empty_list): kept on the row, quoted in the look
+        # and the note, and asked again by apply
+        base["empty_list"] = dict(confirmed, read=detail)
+    elif not titles:
         doubts.append("the board read no postings, so nothing shows it is the board they "
-                      "hire through today")
+                      "hire through today"
+                      + (" (an empty list counts as a read only where the board itself "
+                         "states the company's name and the public board shows nothing for "
+                         f"them: ruling of {WEBSITE_RULING})"
+                         if EMPTY_LIST_COUNTS is True and kind in verify_boards.WEBSITE_COUNTS
+                         else ""))
     elif len(titles) < shown:
         doubts.append(f"the public board already shows {many(shown)} for this company "
                       f"(crawl of {ctx['crawled'] or 'an unknown date'}) and this board read "
@@ -3745,6 +4054,30 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         doubts.append(f"asking the board whose it is failed in a way that does not pass "
                       f"by itself ({how}), so a person has to look")
 
+    if base["check_2"].get("by") == "own-website":
+        # what the board was compared with, for the readers and the look: the
+        # records holding it, the companies it was found for in this run, the
+        # owner's holds, and every other board their site named
+        base["check_2"]["website"].update(
+            holders=list(holding), found_for=list(twin_ids),
+            owner_holds=len(hits) + len(loose),
+            other_boards=[show(b["type"], b["seen"][0]["ref"]) for b in boards[1:5]])
+    ruled_now = ([f"name-form boards ({verify_boards.NAME_FORM_RULING})"]
+                 if base["check_2"].get("by") == "name-form" else []) \
+        + ([f"the website counts ({WEBSITE_RULING})"]
+           if base["check_2"].get("by") == "own-website" else []) \
+        + ([f"a confirmed empty list ({WEBSITE_RULING})"] if confirmed else []) \
+        + ([f"the giants that sell to state and local government ({roles.SLED_GIANTS_RULING})"]
+           if lifted else [])
+    if passed and ruled_now:
+        # A ROW ALREADY IN HIS QUEUE STAYS HIS (below: "a doubt filed there is
+        # his to settle"), and the hold says what his rulings of 2026-11-29
+        # make of it now, so the row he rules reads as this plan read it
+        tail = (f" - by his ruling on {' and '.join(ruled_now)} this plan's checks now pass "
+                f"the board; the ruling reaches the row when he rules it in "
+                f"{board_proposals.FOUND.name}")
+        doubts = [d + tail if "a doubt filed there is his to settle" in d else d
+                  for d in doubts]
     if passed and not doubts:
         # what was already waiting on a person for this company when it was
         # planned (only the same board, from a row no door filed, lets a
@@ -3774,7 +4107,11 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         doubts.insert(0, why_2)
     lead = ("" if not passed else
             f'the board names "{calls}"{sampled_words(base["check_2"], kind)}, which is this '
-            f'company, but ' if calls else
+            f'company' + (" in another form" if base["check_2"].get("by") == "name-form" else "")
+            + ', but ' if calls else
+            f"their own domain {counted['evidence']['site']} points at the board, which names "
+            f"no employer (the website counts: owner, {WEBSITE_RULING}), but "
+            if base["check_2"].get("by") == "own-website" else
             f"the board links {site}, the website on file (ADP states no name), but ")
     asks = account_words(base)
     identity_why = (f"{lead}{'; '.join(doubts)}; {pointer(seen)}"
@@ -4061,6 +4398,22 @@ def _line(row: dict, name: str | None = None) -> str:
         # how many of the postings their site links were asked (posting_asks)
         asks = (f"; {row['posting_asks']}, and each one whose page named a board named this one"
                 if row.get("posting_asks") else "")
+        if by_own_website(row):
+            # BOTH CHECKS QUOTED (the owner's ruling of 2026-11-29): what the
+            # board and the site were compared with, for whoever reads the look
+            w = row["check_2"]["website"]
+            note += (f"; THE WEBSITE COUNTS: {w.get('records_compared')} other records compared, "
+                     f"{len(w.get('same_domain') or [])} on {w.get('site')}; the board is held "
+                     f"by {len(w.get('holders') or [])} other record(s), was found for "
+                     f"{len(w.get('found_for') or [])} other company(ies) in this run and meets "
+                     f"{w.get('owner_holds') or 0} of the owner's holds; other boards on their "
+                     f"site: {', '.join(w.get('other_boards') or []) or 'none'}")
+        if isinstance(row.get("giant"), dict):
+            g = row["giant"]
+            note += (f"; A GIANT KEPT SALES-FAMILY ROLES ONLY (owner, {g.get('ruling')}): "
+                     f"{g.get('kept')} of the {g.get('read')} read")
+        if isinstance(row.get("empty_list"), dict):
+            note += "; AN EMPTY LIST, CONFIRMED: the board states their name and lists nothing"
         # (check 2 in its words - the name, or an adp board's website - and a
         # Workday board's sample, which sampled_words says for a Workday row
         # alone)
@@ -4775,11 +5128,20 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     on_site = by_website(row) and isinstance(c2.get("site"), str) \
         and bool(verify_boards._adp_website(c2.get("site"))) \
         and not c2.get("names") and c2.get("stated") is False
+    # ...or, on a listed family, on the company's own website where the board
+    # names nobody; and a confirmed empty list is a read (the owner's rulings
+    # of 2026-11-29: by_own_website, empty_list - each asked again below)
+    on_own = by_own_website(row)
+    empty_ok = (n == 0 and isinstance(row.get("empty_list"), dict)
+                and row.get("titles") == []
+                and empty_list(kind, c2, shown.get(cid, 0)) is not None)
     if ref_problem(kind, ref) or not c1.get("page") or c1.get("on_their_site") is not True \
             or STRENGTH.get(c1.get("element"), 2) >= 2 \
             or c2.get("ok") is not True \
-            or not ((c2.get("names") and shown_2) or on_site) \
-            or not n or not row.get("read_at") \
+            or not ((c2.get("names") and shown_2) or on_site or on_own) \
+            or (c2.get("by") == "own-website" and not on_own) \
+            or (c2.get("by") == "name-form" and not by_name_form(row)) \
+            or not (n or empty_ok) or not row.get("read_at") \
             or not isinstance(row.get("titles"), list) \
             or not isinstance(judged.get("name"), str) \
             or not isinstance(judged.get("also_known_as"), list):
@@ -4881,8 +5243,21 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
                             f"plan asks no such board's page, so an address only the worklist "
                             f"says is never leaned on - plan again")
     total = _count(row.get("board_total"))
-    if n >= GIANT or (total or 0) >= GIANT:
+    # (the giants skip is lifted only for a company on the owner's list of
+    # 2026-11-29, roles.SLED_GIANTS - by the row's own id, asked of the list
+    # as it reads now - and its row must say so and carry sales-family
+    # openings only)
+    lifted = giant_lifted(cid) and isinstance(row.get("giant"), dict)
+    if (n >= GIANT or (total or 0) >= GIANT) and not lifted:
         return "giant", GIANT_WHY
+    if isinstance(row.get("giant"), dict) and not giant_lifted(cid):
+        return "giant", (f"{GIANT_WHY} (the row says the giants skip is lifted for it, and it "
+                         f"is not on the owner's list of {roles.SLED_GIANTS_RULING})")
+    if giant_lifted(cid) and (not lifted or any(
+            roles.giant_drops(cid, t) for t in row.get("titles") or [] if isinstance(t, str))):
+        return "evidence", (f"{roles.SLED_GIANTS.get(cid)} is kept sales-family roles only "
+                            f"(owner, {roles.SLED_GIANTS_RULING}), and the row does not say so "
+                            f"or carries an opening outside the sales families - plan again")
     if kind in PARTIAL and total is None:
         return "size", (f"{PARTIAL[kind]}, and the row carries no total for the board, so "
                         f"it was never shown to be under {GIANT} postings")
@@ -4990,7 +5365,39 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     # second lock as the plan (site_proof) - a record whose website or name
     # changed since, or a row moved to another company, is not wired on it.
     judge = getattr(verify_boards, "proven", None)
-    if on_site:
+    if on_own:
+        # ON THE COMPANY'S OWN WEBSITE (the owner's ruling of 2026-11-29): every
+        # condition is asked again of the record and the file as they read
+        # now - its website, the records sharing its domain - and the site it
+        # turns on must be the one the plan quoted
+        now_2 = website_counts(kind, cid, c, c1, {"names": [], "stated": False}, n, by_id)
+        if not (now_2 and now_2["ok"]
+                and now_2["evidence"]["site"] == c2["website"].get("site")):
+            return "evidence", ("check 2 does not stand on their own website as the record "
+                                "and the file read now: "
+                                + (str(now_2["why"])[:240] if now_2 else
+                                   "the ruling does not reach this board") + " - plan again")
+        again = {"ok": True}
+    elif by_name_form(row):
+        # A NAME IN ANOTHER FORM (the owner's ruling of 2026-11-29) is asked
+        # again by name_form() itself, of the names the row says the board
+        # states and the record as it reads now; the names to record must be
+        # the ones it says, and the door's own conditions hold again
+        said_names = c2["names"] if isinstance(c2.get("names"), list) else []
+        if not said_names or c2.get("name") not in said_names:
+            return "evidence", ("the row does not say which names the board states: check 2 "
+                                "is not shown for this row - plan again")
+        now_2 = form_proof(kind, cid, c, {"names": [str(x) for x in said_names],
+                                           "stated": True, "site": c2.get("site")}, by_id)
+        if not (now_2 and now_2["ok"] and sorted(now_2["alias"]) == sorted(
+                str(x) for x in c2["alias"])):
+            return "evidence", ("check 2 does not show the board's name is this company's in "
+                                "another form as the record reads now: "
+                                + (str(now_2["why"])[:240] if now_2 else
+                                   "the name-form ruling does not reach this board")
+                                + " - plan again")
+        again = {"ok": True}
+    elif on_site:
         said = {"kind": kind, "names": [], "stated": False, "site": c2["site"],
                 "site_stated": True, "how": c2.get("how")}
         again = judge(c, said) if callable(judge) else None
@@ -5442,7 +5849,12 @@ def note_for(row: dict, today: str, noted: bool = False) -> str:
             + (f", and {asks}" if asks else "")
             + f"; {check_2_words(row)}{sampled_words(row['check_2'], row.get('type'))}; "
             + f"{many(row['postings'])} read"
-            + (f" {read_on}" if read_on and read_on != today else ""))
+            + (f" {read_on}" if read_on and read_on != today else "")
+            # (the owner's rulings of 2026-11-29, said where they shaped the row)
+            + (f" (an empty list, confirmed: the board states their name; ruling of "
+               f"{WEBSITE_RULING})" if isinstance(row.get("empty_list"), dict) else "")
+            + (f" (a giant kept sales-family roles only: owner, {roles.SLED_GIANTS_RULING})"
+               if isinstance(row.get("giant"), dict) else ""))
 
 
 def note_apart(row: dict, noted: bool) -> bool:
@@ -5844,6 +6256,12 @@ def cmd_apply(a) -> int:
             stated = str(row["check_2"].get("name") or "").strip()
             if stated and stated.lower() != str(c.get("name") or "").lower():
                 c["board_owner"] = stated
+            if by_name_form(row):
+                # THE BOARD'S NAME IS RECORDED AS ONE OF THE COMPANY'S NAMES
+                # (the owner's name-form ruling, 2026-11-29): the alias every
+                # door already reads, so the name is never doubted again
+                c["also_known_as"] = _akas(c) + [a for a in row["check_2"]["alias"]
+                                                 if a not in _akas(c)]
         force = n_wire > journal.BLAST
         stop = None
         if n_wire:

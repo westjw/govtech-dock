@@ -671,6 +671,235 @@ def _adp_site_proven(company: dict, said: dict) -> dict:
                     f'links count as the second check')}
 
 
+# ------------------------------------------- the owner's rulings of 2026-11-29
+#
+# TWO RULINGS OF HIS, AND EACH IS ONE CONSTANT A PERSON CAN DELETE.
+#
+# (A) "THE WEBSITE COUNTS", EXTENDED. On ADP the website has been check 2
+# since 2026-11-27 (ADP_RULING, above). On 2026-11-29 he extended it to a
+# board that NAMES NOBODY on the families in WEBSITE_COUNTS - never Workday,
+# whose name check is its own rule (_workday_proven), and never ADP, whose
+# rule is above: where such a board states no employer name at all, the
+# company's own website pointing at it is the second check, on the door's
+# conditions (wire_found.website_counts: the sighting on the company's own
+# registered domain, a site that is this record's alone, a board nobody else
+# holds, a live read with openings on it, nothing on file arguing). This
+# module only says WHICH families; the door holds the conditions. Remove a
+# family and its boards are held as before; empty the set and the ruling is
+# off.
+WEBSITE_RULING = "2026-11-29"
+WEBSITE_COUNTS = frozenset({
+    "ashby", "greenhouse", "lever", "workable", "paylocity", "teamtailor", "breezy",
+    "rippling", "bamboohr", "zohorecruit", "jazzhr", "applicantpro", "hirebridge", "icims",
+    "smartrecruiters", "pinpoint", "comeet", "gusto", "successfactors", "phenom",
+    "eightfold", "jibe"})
+
+# (B) NAME-FORM BOARDS. His ruling of 2026-11-27 for 19 boards, made a rule on
+# 2026-11-29: where the board's own name and the company's differ ONLY IN FORM
+# the board is wired, and the board's name is recorded as one of the
+# company's names (also_known_as, the alias proven() already reads). proven()
+# is untouched and still refuses every one of these: name_form() is asked
+# only by the wiring door, of a name proven() refused, and every pass is a
+# row two blind readers re-check before it is written.
+#
+# "ONLY IN FORM" IS THESE FIVE SHAPES AND NOTHING ELSE, each one name in
+# NAME_FORMS (delete a name and that shape is held again; empty the tuple and
+# the ruling is off):
+#
+#   legal-form    the same name once the legal furniture strict() does not
+#                 know is also set aside: PBC, ", a public benefit
+#                 corporation", and a trailing "Au" (the Australian entity:
+#                 "Canibuild Au Pty Ltd" for Canibuild).
+#   furniture     one name is the START of the other, whole words, and every
+#                 word past it is corporate furniture (NAME_FORM_FURNITURE:
+#                 "Verint" for Verint Systems, "Aventiv" for Aventiv
+#                 Technologies, "Eightfold" for Eightfold AI). NEVER "group"
+#                 or "holdings": a group's or a holding company's board is the
+#                 umbrella's (Springbrook's holding company, 2026-11-27).
+#                 Never a word that could tell two companies apart ("Xplor"
+#                 is not Xplor Recreation, "Jenoptik" is not Jenoptik Smart
+#                 Mobility), and never a name merely INSIDE the other.
+#   short-form    the board's name carries the company's name in brackets,
+#                 as a registered name carries its short form: in quotation
+#                 marks ('Midwestern Software Solutions, LLC ("MS2")'), or
+#                 where it is the initials of the words outside them. The
+#                 BOARD's brackets only: a record called "StreetLight Data
+#                 (Jacobs)" is not named by a board calling itself Jacobs.
+#   careers-page  the company's name, at most one word (a department), and a
+#                 careers page's own words ("LeoTech Engineering Career
+#                 Page").
+#   tagline       the company's name, a dash or a colon, and a sentence: at
+#                 least three words, the first in lower case, none of them a
+#                 word that names an owner ("Regrid - bringing the actionable
+#                 unit of geography to everyone."). A list of names ("BLR |
+#                 Leadership Platforms | CCMI", "Black Mountain Software /
+#                 Caselle") is not a tagline, and "Acme - a Tyler company" is
+#                 not either.
+#
+# AND WHAT IS NOT A FORM STAYS HELD: a parent, an acquirer, a rebrand, a
+# sibling ("Axon" for Prepared, "Versaterm" for Adashi Systems, "Clariti Cloud
+# Inc." for Camino Technologies); and a name made of another's words that no
+# shape above covers - "Education Logistics" for Edulog, "Facilities
+# Management Express" for FMX - which is an ALIAS THE OWNER MUST SEE: nothing
+# in a name says a company calls itself that, so it is held in those words
+# and passes only once he puts it in also_known_as. A country on OUR name is
+# still held to (_same): "Esri" is no form of Esri Canada.
+NAME_FORM_RULING = "2026-11-29"
+NAME_FORMS = ("legal-form", "furniture", "short-form", "careers-page", "tagline")
+NAME_FORM_FURNITURE = frozenset({"technologies", "technology", "tech", "software",
+                                 "solutions", "systems", "labs", "ai"})
+NAME_FORM_LEGAL = frozenset({"pbc"})
+_FORM_PHRASE = re.compile(r"[\s,]+a\s+public\s+benefit\s+corporation[\s.]*$", re.I)
+_FORM_COUNTRY = {"au": "Australia"}
+_CAREERS_TAILS = (("career", "page"), ("careers", "page"), ("career", "site"),
+                  ("careers", "site"), ("careers",), ("jobs",), ("job", "board"))
+_TAGLINE_CUT = re.compile(r"\s+[-" + chr(0x2013) + chr(0x2014) + r"]\s+|:\s+")
+_TAGLINE_OWNER = frozenset({"company", "subsidiary", "division", "brand", "part", "by",
+                            "group", "holdings", "formerly"})
+_BRACKETED = re.compile(r"^(?P<outer>[^()]*?)\s*\(\s*(?P<inner>[^()]+?)\s*\)\s*$")
+_QUOTES = "\"'" + chr(0x201c) + chr(0x201d) + chr(0x2018) + chr(0x2019)
+ALIAS_WHY = ("an alias the owner must see: nothing in the two names says the company calls "
+             "itself that, so it is his to put in also_known_as")
+
+
+def _form_words(name: str) -> tuple[list[str], str | None]:
+    """A name's strict words with the legal furniture of name_form() set
+    aside too, and its country tag (strict()'s, or Australia for a trailing
+    'Au')."""
+    words, place = _strict_words(_FORM_PHRASE.sub("", str(name or "")))
+    words = [w for w, *_ in words]
+    while len(words) > 1 and words[-1] in NAME_FORM_LEGAL | LEGAL_FORMS:
+        words.pop()
+    if place is None and len(words) > 1 and words[-1] in _FORM_COUNTRY:
+        place = _FORM_COUNTRY[words.pop()]
+        while len(words) > 1 and words[-1] in NAME_FORM_LEGAL | LEGAL_FORMS:
+            words.pop()
+    return words, place
+
+
+def _form_of(board: str, ours: str) -> str | None:
+    """Which shape in NAME_FORMS makes the board's name a form of this one
+    name of the company's - or None. The first that fits."""
+    b, b_place = _form_words(board)
+    o, o_place = _form_words(ours)
+    if not b or not o or (o_place is not None and o_place != b_place):
+        return None                       # a country on OUR name is held to (_same)
+    for form in NAME_FORMS:
+        if form == "legal-form" and b == o:
+            return form
+        if form == "furniture" and len(b) != len(o):
+            short, long_ = (b, o) if len(b) < len(o) else (o, b)
+            if long_[:len(short)] == short and all(w in NAME_FORM_FURNITURE
+                                                   for w in long_[len(short):]):
+                return form
+        if form == "short-form":
+            m = _BRACKETED.match(str(board or "").strip())
+            if m:
+                inner = m.group("inner").strip()
+                quoted = len(inner) > 2 and inner[0] in _QUOTES and inner[-1] in _QUOTES
+                bare, _p = _form_words(inner.strip(_QUOTES))
+                outer = m.group("outer").strip()
+                if bare == o and outer and (quoted or _initials(outer) == "".join(o)):
+                    return form
+        if form == "careers-page" and len(b) > len(o) and b[:len(o)] == o:
+            rest = tuple(b[len(o):])
+            if any(rest[-len(t):] == t and len(rest) - len(t) <= 1 for t in _CAREERS_TAILS):
+                return form
+        if form == "tagline":
+            parts = _TAGLINE_CUT.split(str(board or "").strip(), maxsplit=1)
+            if len(parts) == 2:
+                head, _hp = _form_words(parts[0])
+                tail = re.findall(r"[^\W_]+", parts[1])
+                if head == o and len(tail) >= 3 and tail[0][:1].islower() \
+                        and not any(w.casefold() in _TAGLINE_OWNER for w in tail):
+                    return form
+    return None
+
+
+def name_form(company: dict, names) -> dict:
+    """THE OWNER'S NAME-FORM RULING (2026-11-29): do the names a board states
+    differ from this company's ONLY IN FORM?
+
+    {"ok", "why", "forms": {board's name: [shape, the name on file it is a
+    form of]}, "alias": [the board's names to record in also_known_as]}. ok
+    only when every name the board states is the company's by the strict test
+    (strict, _same) or a form of its name or of an also_known_as by one shape
+    in NAME_FORMS - and at least one is a form (a board proven() passes has
+    no need of this). Asked by the wiring door alone, of names the board
+    STATED over the whole of itself; it reads no slug, host or address, and
+    it never raises. A refusal's `why` says which name is no form, and that
+    such a name is an alias the owner must see."""
+    ours = _clean((company or {}).get("name"))
+    aka = (company or {}).get("also_known_as")
+    mine = [ours] + ([_clean(a) for a in aka if _clean(a)] if isinstance(aka, (list, tuple))
+                     else [])
+    stated = [_clean(n) for n in names if _clean(n)] if isinstance(names, (list, tuple)) else []
+    if not NAME_FORMS or not strict(ours)[0] or not stated:
+        return {"ok": False, "why": "no name to compare", "forms": {}, "alias": []}
+    forms = {}
+    for n in stated:
+        if any(_same(strict(n), strict(k)) for k in mine):
+            continue
+        hit = next(((f, k) for k in mine if (f := _form_of(n, k))), None)
+        if hit is None:
+            return {"ok": False, "forms": {}, "alias": [],
+                    "why": f'"{n}" is no form of "{ours}"'
+                           + (" or of any other name on file for them" if len(mine) > 1 else "")
+                           + f": {ALIAS_WHY}"}
+        forms[n] = [hit[0], hit[1]]
+    if not forms:
+        return {"ok": False, "why": "every name is the company's by the strict test",
+                "forms": {}, "alias": []}
+    said = "; ".join(f'"{n}" is "{k}" in another form ({f})' for n, (f, k) in forms.items())
+    return {"ok": True, "forms": forms, "alias": list(forms),
+            "why": f"the board's name and the company's differ only in form: {said}"}
+
+
+def made_of(ours: str, board: str) -> bool:
+    """Could the company's one-word name be MADE OF the board's words, in
+    order - a piece of each ("Edulog" of Education Logistics, "FMX" of
+    Facilities Management Express)? Each word gives at least one letter, the
+    first its own first letter, the letters in the word's order.
+
+    NEVER A PASS, ONLY THE WORDS OF A HOLD. Such a name is an alias the owner
+    must see (ALIAS_WHY): the wiring door says so on the row it holds, so he
+    reads "may be their own name, yours to say" and not "a parent's board"."""
+    o, _p = _form_words(ours)
+    b, _q = _form_words(board)
+    if len(o) != 1 or len(b) < 2:
+        return False
+    want = o[0]
+
+    def fits(i: int, at: int) -> bool:
+        if i == len(b):
+            return at == len(want)
+        word, pos, took = b[i], 0, 0
+        ends = []
+        for j in range(at, len(want)):
+            k = word.find(want[j], pos)
+            if k < 0 or (i == 0 and j == at and k != 0):
+                break
+            pos, took = k + 1, took + 1
+            ends.append(at + took)
+        return any(fits(i + 1, e) for e in reversed(ends))
+    return fits(0, 0)
+
+
+_DOMAIN_2 = _SUFFIX_2
+
+
+def registered_domain(url) -> str:
+    """The registered domain an address is on - 'careers.acme.co.uk' ->
+    'acme.co.uk', 'www.acme.com/jobs' -> 'acme.com' - or "" for none. The
+    public suffix by the same short list _site_labels sets aside."""
+    host = _site(url)
+    labels = host.split(".") if host else []
+    if len(labels) < 2:
+        return ""
+    cut = 3 if len(labels) > 2 and _DOMAIN_2.fullmatch(".".join(labels[-2:])) else 2
+    return ".".join(labels[-cut:])
+
+
 def proven(company: dict, said: dict) -> dict:
     """THE STRICT GATE: has this board, in its own words, named this company?
 
