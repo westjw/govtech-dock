@@ -40,7 +40,8 @@ checked here, in code, against the page it was sent (judge()):
     its text), with nothing on it that hides a list: no frame, no board, no
     job-shaped link or line, no link about jobs that leads elsewhere. Then
     the page's own whole sentence saying nothing is open, quoted and found
-    on the page - or, with no sentence, a page of real length that is about
+    on the page - or, with no sentence and only when the owner has turned
+    that arm on (PAGE_READER_UNQUOTED=1), a page of real length that is about
     working there and mentions no openings at all.
 
 A refused answer changes nothing: the company stays exactly as unread as it
@@ -720,6 +721,40 @@ def hidden_list(page: dict) -> str:
     return ""
 
 
+# what a page says when it will not show itself until the reader has agreed
+# to something: the lines of a cookie or consent dialog are not the page's own
+CONSENT = re.compile(r"cookies?|consent|privacy|personal data|your device|gdpr|ccpa", re.I)
+# why the unquoted arm did not read a page that passed all its tests
+UNQUOTED_OFF = ("no sentence says nothing is open, and reading a page as empty without one "
+                "is off (PAGE_READER_UNQUOTED=1 turns it on)")
+
+
+def unquoted_allowed() -> bool:
+    """THE UNQUOTED ARM IS OFF UNLESS PAGE_READER_UNQUOTED=1 (see none_rule).
+    Only "1" turns it on, as with PAGE_READER: a stray word on a runner is not
+    a decision."""
+    return os.environ.get("PAGE_READER_UNQUOTED", "").strip() == "1"
+
+
+def _unquoted(page: dict) -> str:
+    """Why this page is not one a browser drew that lists nothing, by the
+    unquoted arm's tests, or "" when it passes every one."""
+    text = page["text"]
+    # a consent dialog's lines are not the page: a wall that is nothing but a
+    # long dialog and a menu is not "a careers page of real length"
+    own = "\n".join(ln for ln in text.splitlines() if not CONSENT.search(ln))
+    if len(own) < THIN or WALL.search(text):
+        return "too little text, or an error, wall or loading screen"
+    if NONE_SHAPE.search(text):
+        return "the page says in words that nothing is open, and not in a sentence quoted whole"
+    path = urllib.parse.urlsplit(page["url"]).path.replace("-", " ").replace("_", " ")
+    if not (CAREERS_SHAPE.search(text) and CAREERS_SHAPE.search(path)):
+        return "not recognisably a careers page"
+    if any(LISTISH.search(ln) for ln in text.splitlines()):
+        return "a line of the page names a list or a control for one"
+    return ""
+
+
 def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
     """May this page be recorded as "no roles listed on the page"?
 
@@ -736,19 +771,24 @@ def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
         (NONE_SHAPE). The page said it; we repeat what it lists, never that
         the company is not hiring. A quote that is NOT on the page is an
         invention, and refuses the answer outright;
-      - or UNQUOTED: a page of real length (THIN), about working there in its
-        words AND its address, that is no error, wall or loading screen, says
-        in no sentence that nothing is open (that is the quoted arm's, whole)
-        and names no list or list control in any line (LISTISH).
+      - or UNQUOTED, and only when PAGE_READER_UNQUOTED=1: a page of real
+        length (THIN) of its own words (not a consent dialog's), about working
+        there in its words AND its address, that is no error, wall or loading
+        screen, says in no sentence that nothing is open (that is the quoted
+        arm's, whole) and names no list or list control in any line (LISTISH).
 
-    WHY THE SECOND ARM EXISTS: 40% of the measured html boards are a careers
-    page that lists nothing ("Join our team", "send us your resume"). That
-    the page lists no role is true and useful; that they are not hiring is
-    not ours to say, and the label never says it. WHY IT IS SO NARROW: the
-    arm is the absence of signs, and an empty page, a bot wall, a 404, a
-    login and a collapsed list all have none. Every sign a blind review
-    found is a clause above, and where a page is doubtful it is refused:
-    unread is what it was."""
+    THE SECOND ARM IS OFF, AND THE OWNER TURNS IT ON. It exists because 40% of
+    the measured html boards are a careers page that lists nothing ("Join our
+    team", "send us your resume"): that the page lists no role is true and
+    useful, and the label never says they are not hiring. But it is the
+    ABSENCE OF SIGNS, and an empty page, a bot wall, a 404, a login, a consent
+    dialog and a collapsed list all have none. A blind review found 22 such
+    pages it accepted, and a realistic one (a long consent dialog, a menu with
+    Careers in it, a careers address) was found after every clause below was
+    written: each sign is another clause, and a page wrongly called empty says
+    so about a company that is hiring, under its name. A page that passes every
+    test and is refused only because the arm is off is counted (UNQUOTED_OFF),
+    so the trial shows what turning it on would read, and he decides."""
     if job_links(page):
         return False, "the page has a job-shaped link"
     hay = _norm(page["text"])
@@ -764,15 +804,11 @@ def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
     if q and 8 <= len(q) <= 400 and NONE_SHAPE.search(q) and _whole(q, page["text"]):
         return True, "quoted"
     # on the page, and not a whole sentence about openings: judged as unquoted
-    if len(page["text"]) < THIN or WALL.search(page["text"]):
-        return False, "too little text, or an error, wall or loading screen"
-    if NONE_SHAPE.search(page["text"]):
-        return False, "the page says in words that nothing is open, and not in a sentence quoted whole"
-    path = urllib.parse.urlsplit(page["url"]).path.replace("-", " ").replace("_", " ")
-    if not (CAREERS_SHAPE.search(page["text"]) and CAREERS_SHAPE.search(path)):
-        return False, "not recognisably a careers page"
-    if any(LISTISH.search(ln) for ln in page["text"].splitlines()):
-        return False, "a line of the page names a list or a control for one"
+    why = _unquoted(page)
+    if why:
+        return False, why
+    if not unquoted_allowed():
+        return False, UNQUOTED_OFF
     return True, "unquoted"
 
 
@@ -1074,6 +1110,8 @@ class Reader:
              "asked": self.today, "checked": self.today}
         self.cache[cid] = e
         self._count(res["kind"])
+        if res.get("why") == UNQUOTED_OFF:
+            self._count("would be read as empty if the unquoted arm were on")
         return e
 
     def _view(self, cid: str, fn, url: str):
@@ -1340,6 +1378,10 @@ def trial(a) -> int:
             print(f"  read (listings or none_posted), {pop}: {got} of {len(mine)} = "
                   f"{100 * got / len(mine):.0f}%")
     print("  (the nightly hands the reader the first kind only; the others are not its work)")
+    would = sum(1 for r in results if r["why"] == UNQUOTED_OFF)
+    print(f"  {would} page(s) passed every test of the unquoted arm, which is "
+          f"{'on' if unquoted_allowed() else 'off'}: "
+          f"{'read as listing nothing' if unquoted_allowed() else 'unread, and read as listing nothing if it were on'}")
     print(f"roles found: {sum(len(r['roles']) for r in results)}; "
           f"dropped as not on the page: {sum(r['dropped'] for r in results)}")
     print(f"{budget.calls} call(s), ${budget.usd:.2f} with {a.model}"
@@ -1347,7 +1389,8 @@ def trial(a) -> int:
     TRIAL_OUT.write_text(json.dumps(
         {"model": a.model, "on": dt.date.today().isoformat(),
          "calls": budget.calls, "usd": round(budget.usd, 4), "by_kind": by,
-         "by_population": by_pop,
+         "by_population": by_pop, "unquoted_arm": unquoted_allowed(),
+         "unquoted_arm_would_read": sum(1 for r in results if r["why"] == UNQUOTED_OFF),
          "results": [{"id": r["id"], "url": r["url"], "kind": r["kind"],
                       "population": r["population"], "chars": r["chars"], "hash": r["hash"],
                       "roles": [{k: str(x.get(k) or "") for k in ROLE_KEYS}
@@ -1372,6 +1415,8 @@ def limits(a) -> int:
     print(f"dollars this run  : ${budget.max_usd:.2f}  (llm.py allows ${llm.MAX_SPEND:.2f} a process)")
     print(f"sent for a page   : at most {TEXT_CAP:,} characters of text and {LINKS_CAP} links; "
           f"at most {MAX_TOKENS:,} tokens come back")
+    print(f"unquoted none     : {'ON' if unquoted_allowed() else 'off'}  (a page read as listing "
+          f"nothing with no sentence saying so; PAGE_READER_UNQUOTED=1 turns it on)")
     print("the caps are checked before each call, so a run can pass one by the last call's cost")
     return 0
 

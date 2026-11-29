@@ -76089,6 +76089,22 @@ _PR_MARKETING_ANSWER = {"page_kind": "none_posted", "roles": [], "none_quote": "
 
 
 @contextlib.contextmanager
+def _pr_unquoted(on: bool):
+    """The unquoted arm of page_reader.none_rule (a page read as listing nothing
+    with no sentence saying so) is the owner's switch, PAGE_READER_UNQUOTED=1,
+    and OFF by default. A flow that is about something else runs with it on."""
+    keep = os.environ.get("PAGE_READER_UNQUOTED")
+    os.environ["PAGE_READER_UNQUOTED"] = "1" if on else ""
+    try:
+        yield
+    finally:
+        if keep is None:
+            os.environ.pop("PAGE_READER_UNQUOTED", None)
+        else:
+            os.environ["PAGE_READER_UNQUOTED"] = keep
+
+
+@contextlib.contextmanager
 def _pr_world(pages: dict, answer, *, key: str = "k", browser: bool = True,
               usd: float = 0.01, allowed=lambda u: True):
     """page_reader with its page fetch, its browser, robots.txt and the model
@@ -76488,6 +76504,14 @@ def check_page_reader_none_posted_is_what_the_page_says() -> int:
               ("a consent wall", "We value your privacy. Accept all cookies"),
               ("a long interstitial", "Careers\n" + "Please wait while we verify that you "
                                       "are human before we show this page. " * 12))],
+        ("no sentence, a long consent dialog under a menu that has Careers in it",
+         silent, dr("Home\nProducts\nCareers\n" + "We value your privacy. We and our partners store "
+                    "and access information on your device, such as cookies, and process personal "
+                    "data for the purposes described below. Accept all. Reject all. Manage "
+                    "preferences.\n" * 4), rej(SHORT)),
+        ("no sentence, a careers page of real length under a one-line cookie banner",
+         silent, dr("We use cookies to give you the best experience. Accept all cookies\n" + base),
+         UNQUOTED),
         ("no sentence, and a job board on another host is linked",
          silent, dr(base, (("Apply", "https://boards.greenhouse.io/acmegov"),)), rej(BOARD)),
         ("no sentence, and a job board is framed",
@@ -76515,10 +76539,25 @@ def check_page_reader_none_posted_is_what_the_page_says() -> int:
                        "Government Programs, Remote (United States) - Full time",
                        "Senior Account Executive | Austin, TX | Sales | Full time")],
     ]
-    for what, answer, view, want in cases:
-        got = verdict(answer, view)
-        if got != want:
-            errors += fail(f"none_posted, {what}: read as {got}, want {want}")
+    # THE SECOND ARM IS THE OWNER'S SWITCH (PAGE_READER_UNQUOTED=1), OFF BY DEFAULT:
+    # every page it would read is refused with its own reason, which the trial counts;
+    # every other verdict is the same with the arm on or off
+    for on in (True, False):
+        with _pr_unquoted(on):
+            for what, answer, view, want in cases:
+                expected = rej(pr.UNQUOTED_OFF) if (want == UNQUOTED and not on) else want
+                got = verdict(answer, view)
+                label = "unquoted arm on" if on else "unquoted arm off, the default"
+                if got != expected:
+                    errors += fail(f"none_posted ({label}), {what}: read as {got}, want {expected}")
+    for raw, want in (("", False), ("0", False), ("true", False), ("yes", False), ("on", False),
+                      ("1", True), (" 1 ", True)):
+        with _pr_unquoted(False):
+            os.environ["PAGE_READER_UNQUOTED"] = raw
+            if pr.unquoted_allowed() is not want:
+                errors += fail(f"PAGE_READER_UNQUOTED={raw!r} turned the unquoted arm "
+                               f"{'off' if want else 'on'}: only '1' is a decision, as with "
+                               f"PAGE_READER")
 
     # ---- what counts as the page saying nothing is open ----------------------
     # (a negator that governs the noun for an opening, four words at most; and
@@ -76779,6 +76818,15 @@ def check_page_reader_treats_the_page_as_data() -> int:
 
 
 def check_page_reader_cache_and_caps() -> int:
+    """(Its flows read pages as listing nothing with no sentence saying so, which
+    is the owner's switch and off by default: they run with it ON, and the
+    default is tested at the end of _cache_and_caps and in
+    check_page_reader_none_posted_is_what_the_page_says.)"""
+    with _pr_unquoted(True):
+        return _cache_and_caps()
+
+
+def _cache_and_caps() -> int:
     """An unchanged page is not asked twice, a run cannot overspend, and the
     cache holds none of anybody's page.
 
@@ -77009,6 +77057,18 @@ def check_page_reader_cache_and_caps() -> int:
                        f"script fills) was handled as {shell}, {got}: it is drawn, and only "
                        f"the drawn page is asked about - a call about a shell buys "
                        f"'unclear' every night")
+    # the switch, off (the default): the same page, asked the same way, is not read
+    with _pr_unquoted(False):
+        with _pr_world({murl: mentry}, lambda user: _PR_MARKETING_ANSWER) as w:
+            got = pr.read_boards([co("m")], today="2026-11-29", budget=pr.Budget())
+            e = json.loads(w.tmp.joinpath("page_reads.json").read_text()).get("selftest-pr-m") or {}
+            told = w.said.getvalue()
+    if (got.get("selftest-pr-m") or {}).get("kind") != "rejected" or e.get("why") != pr.UNQUOTED_OFF \
+            or "1 would be read as empty if the unquoted arm were on" not in told:
+        errors += fail(f"a careers page that lists nothing and says nothing about it, with the "
+                       f"unquoted arm OFF (its default), was read as {got} and is on file as "
+                       f"{e.get('kind')}/{e.get('why')}, and the run said {told[-200:]!r}: it is "
+                       f"unread, and counted as what the arm would have read")
     # a "no open positions" only the plain markup carries: a template the page's
     # own script hides when it draws the list. The plain read cannot settle
     # "lists nothing" - it is drawn, and the drawn page is what is read.
@@ -77911,6 +77971,31 @@ def check_page_read_trial_is_inert_and_holds_no_text() -> int:
                        f"the length ({want_chars}) and a short hash of the text of each page it "
                        f"opened, so a verdict can be told from another page's, and nothing for a "
                        f"page it did not open")
+    # ---- what the unquoted arm, if it were on, would have read ----------------
+    mpages = {"https://d.example.invalid/careers":
+              {"drawn": _pr_view(_PR_MARKETING, url="https://d.example.invalid/careers")}}
+    for on in (False, True):
+        with _pr_unquoted(on), _pr_world(mpages, lambda user: _PR_MARKETING_ANSWER) as w:
+            pr.TRIAL = w.tmp / "trial.json"
+            pr.TRIAL.write_text(json.dumps([{"id": "selftest-pr-d",
+                                             "url": "https://d.example.invalid/careers"}]))
+            pr.COMPANIES.write_text(json.dumps([{"id": "selftest-pr-d",
+                                                 "website": "https://d.example.invalid",
+                                                 "ats": {"type": "html",
+                                                         "ref": "https://d.example.invalid/careers"}}]))
+            pr.main(["--trial"])
+            doc_ = json.loads((w.tmp / "trial-results.json").read_text())
+            told = w.said.getvalue()
+        row = doc_["results"][0]
+        n = 0 if on else 1
+        if row["kind"] != ("none_posted" if on else "rejected") or doc_.get("unquoted_arm") is not on \
+                or doc_.get("unquoted_arm_would_read") != n \
+                or f"{n} page(s) passed every test of the unquoted arm" not in told:
+            errors += fail(f"a trial over a careers page that lists nothing, the unquoted arm "
+                           f"{'ON' if on else 'off'}: the row is {row['kind']}, the file says "
+                           f"{doc_.get('unquoted_arm')}/{doc_.get('unquoted_arm_would_read')} and "
+                           f"the summary {told[-260:]!r}: the owner reads off this how many more "
+                           f"pages turning the arm on would read")
     # ---- what a run may spend, from the code that enforces it -----------------
     import llm
     keep_usd = os.environ.get("PAGE_READER_MAX_USD")
@@ -77927,6 +78012,12 @@ def check_page_read_trial_is_inert_and_holds_no_text() -> int:
                                    f"does not say {want!r}: {out_.getvalue()[:300]!r}")
             if rc_ != 0 or "nan" in out_.getvalue():
                 errors += fail("`page_reader.py --limits` failed or printed 'nan' as a cap")
+        for on in (False, True):
+            with _pr_unquoted(on), contextlib.redirect_stdout(io.StringIO()) as out_:
+                pr.main(["--limits"])
+            if f"unquoted none     : {'ON' if on else 'off'}" not in out_.getvalue():
+                errors += fail(f"`page_reader.py --limits` does not say the unquoted arm is "
+                               f"{'ON' if on else 'off'}: {out_.getvalue()[:300]!r}")
     finally:
         if keep_usd is None:
             os.environ.pop("PAGE_READER_MAX_USD", None)

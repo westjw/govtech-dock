@@ -7449,25 +7449,35 @@ produced nothing", which the board counts as not read.
   a file, no link about jobs that leads elsewhere, no link or line that names
   a list or a control for one, no job-shaped link - one is a role listed - and
   no line that reads as a job's title, by the structural reader's own words,
-  with a closing full stop and up to 16 words). Then **either** the page's own
-  WHOLE sentence or line, quoted, found on the page, saying nothing is open
+  with a closing full stop and up to 16 words). Then the page's own WHOLE
+  sentence or line, quoted, found on the page, saying nothing is open
   (`NONE_SHAPE`: a negator that governs the noun for an opening within four
   words, or "not hiring" - never bare "hiring" or "available": "we do not
-  discriminate in hiring" is not it), **or**, with no such sentence, a page of
-  at least 400 characters that is about working there in its words AND in its
-  address, is no error, wall or loading screen (`WALL`), says in no sentence
-  that nothing is open and names no list or list control in any line
-  (`LISTISH`). A page that answered HTTP 400 or up is never read at all
-  (`render_fetch.fetch_page` raises). **The second arm is the absence of
-  signs, and an empty page has none, so every sign is a clause and anything
-  doubtful is refused (unread is what it was). A list behind tabs on a long
-  page with nothing else on it still gets through; the owner may drop the
-  arm by deleting its tail, and the trial's rate is what tells him whether it
-  is worth keeping.** The company page says "No roles listed on their careers
-  page (read <date>)" (`build_site.none_listed`, index.html `noneListed`); a
-  role on file from an earlier read still stands over it. Browser time: a
-  `none_posted` is now always a drawn answer, and a drawn answer is drawn
-  again each night, so the reader's browser budget is spent faster.
+  discriminate in hiring" is not it). A page that answered HTTP 400 or up is
+  never read at all (`render_fetch.fetch_page` raises). **The second arm - a
+  page read as listing nothing with NO sentence saying so - is OFF unless
+  `PAGE_READER_UNQUOTED=1`, and the owner turns it on.** It is the absence of
+  signs, and an empty page, a bot wall, a 404, a login, a consent dialog and a
+  collapsed list all have none: a blind review found 22 pages it accepted, and
+  a realistic one (a long consent dialog under a menu with Careers in it, on a
+  careers address) turned up after every clause was written. Each sign is
+  another clause, and a page wrongly called empty says "No roles listed on
+  their careers page" about a company that is hiring, under its name. When it
+  is on, the tests are `_unquoted`: at least 400 characters of the page's OWN
+  words (the lines of a cookie or consent dialog, `CONSENT`, do not count),
+  about working there in its words AND its address, no error, wall or loading
+  screen (`WALL`), no sentence that says nothing is open (that is the quoted
+  arm's, whole), and no list or list control in any line (`LISTISH`). **A list
+  behind tabs on a long page with nothing else on it still gets through.** A
+  page that passes every test and is refused only because the arm is off is
+  counted (`UNQUOTED_OFF`: in the run's summary line, and in the trial, which
+  prints and writes how many pages the arm would have read), so the owner
+  decides to turn it on from a number, with the addresses to open himself.
+  The company page says "No roles listed on their careers page (read <date>)"
+  (`build_site.none_listed`, index.html `noneListed`); a role on file from an
+  earlier read still stands over it. Browser time: a `none_posted` is now
+  always a drawn answer, and a drawn answer is drawn again each night, so the
+  reader's browser budget is spent faster.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
@@ -7573,13 +7583,15 @@ produced nothing", which the board counts as not read.
   addresses joined to where the page ended, the crawler's name, an error page
   refused, robots.txt asked of the landed address). Each rule above was taken
   out of the production code in place and the check seen to fail (125
-  breakages, 2026-11-29; and 104 more in the fix pass after a blind review of
-  the first build). Eight of those 104 SURVIVED the first set of cases - a
+  breakages, 2026-11-29; and 119 more in the fix pass after a blind review of
+  the first build). Eight of those 119 SURVIVED the first set of cases - a
   sentence as a title, a paragraph-length line as a unit, the word limit on a
   title, the window around a title for its place, a place that is a bullet or
   one letter, a place that is a sentence, a link whose address is not one, and
   `ask()`'s own net for a reply `llm.ask` cannot read (the trial has no other)
-  - and each got a case that kills it. Two of the first 125 were not caught
+  - and each got a case that kills it. The unquoted arm's switch has its own:
+  the arm on and off over every case, the switch's spelling, the count in the
+  run and in the trial. Two of the first 125 were not caught
   because a second guard does the same work: `build_board` asks `not shared`
   and `not jobs` again where it USES a page read, after already leaving those
   companies out of what it hands the reader.
