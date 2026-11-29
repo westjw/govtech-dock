@@ -77192,6 +77192,16 @@ def check_page_reader_cache_and_caps() -> int:
         errors += fail(f"a page that raised ended the run: {type(exc).__name__}: {exc}")
     finally:
         pr.judge, pr.Reader.read = real_judge, real_read
+    # (the trial has no per-page net of its own: it asks through the same door)
+    with _pr_world(three, model_crashes) as w:
+        try:
+            raised = pr.ask(pr.prepare(dict(listing, url="https://b.example.invalid/careers")),
+                            pr.Budget())
+        except Exception as exc:                       # noqa: BLE001
+            raised = exc
+    if raised is not None:
+        errors += fail(f"page_reader.ask answered {raised!r} when llm.ask raised on a reply it "
+                       f"could not read: no answer, and the caller (the trial among them) goes on")
     # ...and what the pages before it paid for is on disk even when the run itself is stopped
     def read_interrupted(self, cid, url, plain=None):
         if cid.endswith("b"):
