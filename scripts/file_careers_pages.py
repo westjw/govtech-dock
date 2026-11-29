@@ -32,7 +32,7 @@ never replaces a board or a page already on file. It files no address that
 is not a web page, no page that is already another record's board (or that
 two records in this run would both be given), and nothing from a results
 file older than MAX_AGE_DAYS (a sweep's findings go stale: the page may be
-gone). A company it skips is listed with the reason; none is silence.
+gone) or dated in the future. A company it skips is listed with the reason; none is silence.
 
 ONE JOURNALLED WRITE, under the agent's own label: admin.read_companies(),
 validate(), save_companies(by=...). `--expect` must repeat the count the look
@@ -177,7 +177,8 @@ def plan(results: dict, companies: list, held: dict, boards_held: dict | None = 
 
 def stale_why(paths, now=None) -> str | None:
     """Why these results files are too old to file from, or None. A file's
-    `generated` is the date of its OLDEST record; an undated file is stale."""
+    `generated` is the date of its OLDEST record; an undated file is stale,
+    and so is one dated more than an hour ahead of the clock."""
     now = now or dt.datetime.now(dt.timezone.utc)
     for p in paths:
         try:
@@ -187,6 +188,12 @@ def stale_why(paths, now=None) -> str | None:
         when = board_proposals.when(stamp)
         if when is None:
             return f"{p} carries no date for its findings"
+        if when - now > dt.timedelta(hours=1):
+            # (board_proposals.stale_read refuses the same: a stamp ahead of
+            # the clock is never "over 14 days ago", so a file dated 2099
+            # was fresh for ever and --write filed from findings of any age)
+            return (f"{p} is dated {str(stamp)[:10]}, in the future: its findings cannot "
+                    f"be dated. Sweep again")
         if now - when > dt.timedelta(days=MAX_AGE_DAYS):
             return (f"{p} is dated {str(stamp)[:10]}, over {MAX_AGE_DAYS} days ago: a page it "
                     f"names may be gone. Sweep again")
