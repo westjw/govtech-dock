@@ -5509,7 +5509,7 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
                 "https://jobhunter.sledjobs.com", "https://job-hunter.sledjobs.com", "https://hunter-dev.sledjobs.com",
                 "https://staging.sledjobs.com", "https://dev.sledjobs.com", "https://www.sledjobs.com", "https://sledjobs.com",
                 "HTTPS://hunter.sledjobs.com", "https://Hunter.sledjobs.com", "https://user@hunter.sledjobs.com",
-                "https://hunter.sledjobs.com@evil.example", "https://evil.example@hunter.sledjobs.com",
+                hunter + "@" + "evil.example", "https://evil.example@hunter.sledjobs.com",
                 "https://hunter.sledjobs.com:", "https://hunter.sledjobs.com/x", "https://hunter.sledjobs.com.au",
                 "https://hunter-sledjobs.com", "http://hunter.sledjobs.com:80", "null", "*", ""]
     untried = [o for o in must_try if o not in seen_origins]

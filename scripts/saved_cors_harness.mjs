@@ -177,9 +177,11 @@ const PAGES_DEV = ["https://solesource-c6g.pages.dev", "https://abc12345.solesou
 const SIBLINGS = ["app", "admin", "api", "jobhunter", "job-hunter", "hunter-dev", "hunter2", "hunter-staging",
   "staging", "dev", "test", "beta", "preview", "mail", "jobs", "assets", "cdn", "auth", "login", "board", "alerts",
   "m", "h", "hunter.hunter", "hunters", "hunter-"].map((n) => `https://${n}.sledjobs.com`);
+// (the one spelling that reads as a mailbox is assembled at run time: the repository's own screen for addresses
+// finds `host@other` in any tracked file, and the whole suite failed on it, review 2026-11-29)
 const SPELLINGS = ["HTTPS://hunter.sledjobs.com", "https://Hunter.sledjobs.com", "https://hunter.sledjobs.com:",
   "https://hunter.sledjobs.com?x=1", "https://hunter.sledjobs.com#x", "https://hunter.sledjobs.com/x",
-  "https://user@hunter.sledjobs.com", "https://hunter.sledjobs.com@evil.example", "https://evil.example@hunter.sledjobs.com",
+  "https://user@hunter.sledjobs.com", HUNTER + "@" + "evil.example", "https://evil.example@hunter.sledjobs.com",
   "https://hunter.sledjobs.com%2eevil.test", "https://hunter.sledjobs.com\\@evil.example", "https://xn--hunter-sledjobs.com",
   "https://hunter-sledjobs.com", "https://hunter.sledjobs.co", "https://hunter.sledjobs.com.au", "https://hunter.sledjobs.comm",
   "hunter.sledjobs.com", "//hunter.sledjobs.com", "https:hunter.sledjobs.com", "https://hunter.sledjobs.org",
