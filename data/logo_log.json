@@ -9552,5 +9552,88 @@
   "via": "apple-touch-icon",
   "url": "https://www.dnb.com/etc.clientlibs/dnb-marketing-website/clientlibs/clientlib-react/resources/logo192.png",
   "sha256": "84711bfed5e5640e82a1f1f38f51eb2b7f92be38339ea611c990ed63b0f18dc0"
+ },
+ "docusign-inc": {
+  "ok": true,
+  "note": "https://www.docusign.com/assets/images/android-chrome-192x192.png",
+  "site": "https://www.docusign.com",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://www.docusign.com/assets/images/android-chrome-192x192.png",
+  "sha256": "dbb45b8f18b37478c5e7c995d21cfb0966b2cec870771055e60bc3883ae43b41"
+ },
+ "checkr": {
+  "ok": true,
+  "note": "https://checkr.com/apple-icon.png",
+  "site": "https://checkr.com/",
+  "on": "2026-11-29",
+  "via": "apple-touch-icon",
+  "url": "https://checkr.com/apple-icon.png",
+  "sha256": "8bc5799144c041ccaf62b5c26a8eb23996019a6b4a4f51dc6fd453c936c54ee7"
+ },
+ "boomi": {
+  "ok": true,
+  "note": "https://boomi.com/wp-content/uploads/2024/08/cropped-Boomi_Logo_Icon_Navy.png",
+  "site": "https://boomi.com/",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://boomi.com/wp-content/uploads/2024/08/cropped-Boomi_Logo_Icon_Navy.png",
+  "sha256": "f932773be7901cfb2745baa2c27ffdf37e41dc0f6ffe67b50124a3d35b72e311"
+ },
+ "precisely": {
+  "ok": true,
+  "note": "https://www.precisely.com/wp-content/uploads/2021/07/favicon.webp",
+  "site": "https://www.precisely.com/",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://www.precisely.com/wp-content/uploads/2021/07/favicon.webp",
+  "sha256": "cc89538ade01731a1513966ecdc17e457c984b9a6ee7a76344fea305da90d881"
+ },
+ "kahoot": {
+  "ok": true,
+  "note": "https://kahoot.com/wp-content/themes/kahoot2017/assets/img/go-bar/kahoot-go-stacked-logo.svg",
+  "site": "https://kahoot.com/",
+  "on": "2026-11-29",
+  "via": "markup-logo",
+  "url": "https://kahoot.com/wp-content/themes/kahoot2017/assets/img/go-bar/kahoot-go-stacked-logo.svg",
+  "sha256": "371f7042055ad1e9b07c68a5dc916c9394086ba3be3d3631c0ba75660630e907",
+  "review": true
+ },
+ "pantheon": {
+  "ok": true,
+  "note": "https://pantheon.io/themes/custom/pagoda/pantheon-logo.svg",
+  "site": "https://pantheon.io/",
+  "on": "2026-11-29",
+  "via": "markup-logo",
+  "url": "https://pantheon.io/themes/custom/pagoda/pantheon-logo.svg",
+  "sha256": "a1e89c4b2b462c3f4e6202ca8b23f73134ded76e4d3a490218297c682c801d50",
+  "review": true
+ },
+ "agate-software": {
+  "ok": true,
+  "note": "https://agatesoftware.com/wp-content/uploads/2022/06/cropped-logo-192x192.png",
+  "site": "https://agatesoftware.com",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://agatesoftware.com/wp-content/uploads/2022/06/cropped-logo-192x192.png",
+  "sha256": "905f3f948b4a88011afe21994215c5023d96cac9f99005be96fe294caf83f536"
+ },
+ "4m-analytics": {
+  "ok": true,
+  "note": "https://cdn.prod.website-files.com/67d5dab5ed5716afa710d2ba/6aff33e65d91d525739f3cd3_IMG_5300.png",
+  "site": "https://www.4manalytics.com/",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://cdn.prod.website-files.com/67d5dab5ed5716afa710d2ba/6aff33e65d91d525739f3cd3_IMG_5300.png",
+  "sha256": "e556c54cb2a31ce650043bf6467ecfa9f8d4db2e3c1a4a45eea3520e9139c885"
+ },
+ "green-river": {
+  "ok": true,
+  "note": "https://greenriver.com/wp-content/uploads/2023/03/cropped-gr-logo-square-small-300x300.webp",
+  "site": "https://greenriver.com",
+  "on": "2026-11-29",
+  "via": "declared-icon",
+  "url": "https://greenriver.com/wp-content/uploads/2023/03/cropped-gr-logo-square-small-300x300.webp",
+  "sha256": "619be4c0804b1efd68ff39efc7e8898877feca871b7bb2212b70155298c43830"
  }
 }
