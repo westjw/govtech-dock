@@ -3242,6 +3242,29 @@ Rules that hold here:
   2026-11-18); every finding fixed and given the reviewer's own scenario as
   a case; mutations 16/16, 16/17 (a duplicate guard) and 8/8. Setup:
   DEPLOY.md §3e.
+- **Job Hunter may read the list (owner, 2026-11-28: "it should take saved
+  jobs and if you dont score them on the popout on sledjobs, you should be
+  able to see them and select to score them on jobhunter").** The Job
+  Hunter page is at `hunter.<DOMAIN>`: the same SITE as this one, so the
+  browser sends the sign-in cookie (`__Host-sj_session` is SameSite=Lax), and
+  a different ORIGIN, so it hides the answer unless `GET /api/saved` says
+  that page may read it. `withCors` in `functions/api/saved.js` does exactly
+  that and nothing else: `Access-Control-Allow-Origin` and
+  `Access-Control-Allow-Credentials` for the ONE origin `https://hunter.<DOMAIN>`
+  compared whole (not www, not http, not a suffix, prefix, port or other case
+  of it, not `null`, never `*`), on EVERY GET answer (403 `not_signed_in`,
+  501 and 503 too, so the page can tell the person to sign in here instead of
+  showing a blank), and `Vary: Origin` on every one so a cache cannot hand one
+  origin's permission to another. A POST gets no CORS and is still refused from
+  any other site by `fromOurPage`; there is no OPTIONS handler, because a GET
+  with no custom header is a simple request. No service token, no secret and
+  no dashboard step: the person's own sign-in is the whole of the identity,
+  and Job Hunter's own server only ever sees the list the page hands it (its
+  CLAUDE.md, "Saved on SLED JOBS"). `check_saved_roles_reach_only_the_hunter_origin`
+  runs `scripts/saved_cors_harness.mjs` (the real module, a D1 stand-in); 9 of
+  9 deliberate breakages caught (any origin allowed; a prefix, a substring and
+  a case-blind match; no credentials header; no Vary, or Vary only when
+  allowed; CORS on the 200 alone; CORS on the POST).
 - **Before the sign-in carried them, saved roles stayed local by default.**
   The alert sync below still carries them where no `DB` is bound. It is off
   until someone turns it on

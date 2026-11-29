@@ -81,6 +81,7 @@
 import { signedIn } from "../_identity.js";
 import { fromOurPage, sha256u } from "../_session.js";
 import { json } from "../_mail.js";
+import { DOMAIN } from "../_brand.js";
 import { cleanSaved, cleanRemoved, MAX_SAVED, TOMBSTONE_DAYS } from "../_saved.js";
 
 export const MAX_BODY = 600_000;
@@ -173,7 +174,40 @@ async function who(request, env) {
   return me && me.email ? { key: await ownerKey(me.email), tag: await ownerTag(me.email) } : null;
 }
 
-export async function onRequestGet({ request, env }) {
+/* THE JOB HUNTER PAGE MAY READ THIS LIST (owner, 2026-11-28, on Job Hunter:
+ * "it should take saved jobs and if you dont score them on the popout on
+ * sledjobs, you should be able to see them and select to score them on
+ * jobhunter"). Job Hunter is a page at hunter.<DOMAIN>, which is the same SITE
+ * as this one (one registrable domain) and a different ORIGIN, so the browser
+ * sends the sign-in cookie (SameSite=Lax allows same-site requests) but will
+ * not let that page read the answer unless this answers with CORS for exactly
+ * that origin. Nothing else changes: it is still the signed-in person's own
+ * list, still by the hash, and Job Hunter keeps what it is handed as
+ * bookmarks, never as a reason to spend (its CLAUDE.md, "Saved on SLED JOBS").
+ *
+ *   - EXACTLY ONE ORIGIN, compared whole: https://hunter.<DOMAIN>. Not www, not
+ *     http, not a suffix or a prefix of it, not "null", not a wildcard; the
+ *     answer for any other origin carries no Allow-Origin at all.
+ *   - EVERY GET ANSWER carries it for that origin - 403 not_signed_in, 501 and
+ *     503 as well as the list - so the page can read why there is no list and
+ *     say "sign in on SLED JOBS" instead of showing a blank.
+ *   - Vary: Origin ALWAYS, on answers to other origins too, so a cache can
+ *     never hand one origin's permission to another.
+ *   - GET ONLY. A POST gets no CORS and stays refused from any other site by
+ *     fromOurPage; there is no OPTIONS handler because a GET with no custom
+ *     header is a simple request and needs no preflight. Job Hunter's own
+ *     answer reads nothing here: the page sends the list to its own server. */
+const HUNTER_ORIGIN = `https://hunter.${DOMAIN}`;
+function withCors(res, request) {
+  res.headers.set("Vary", "Origin");
+  if (request.headers.get("Origin") === HUNTER_ORIGIN) {
+    res.headers.set("Access-Control-Allow-Origin", HUNTER_ORIGIN);
+    res.headers.set("Access-Control-Allow-Credentials", "true");
+  }
+  return res;
+}
+
+async function readList(request, env) {
   if (!env.DB) return json({ error: "not_configured" }, 501);
   const me = await who(request, env);
   if (!me) return json({ error: "not_signed_in" }, 403);
@@ -183,6 +217,10 @@ export async function onRequestGet({ request, env }) {
   } catch (e) {
     return json({ error: "unavailable" }, 503);
   }
+}
+
+export async function onRequestGet({ request, env }) {
+  return withCors(await readList(request, env), request);
 }
 
 /* The merge, decided on one read of the list. Returns what to write, or null

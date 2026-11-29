@@ -5295,6 +5295,59 @@ def check_saved_roles_follow_the_sign_in() -> int:
     return errors
 
 
+def check_saved_roles_reach_only_the_hunter_origin() -> int:
+    """The Job Hunter page may read the signed-in person's saved list; nothing else may.
+
+    Owner, 2026-11-28, on Job Hunter: "it should take saved jobs and if you
+    dont score them on the popout on sledjobs, you should be able to see them
+    and select to score them on jobhunter". The page at hunter.<DOMAIN> is the
+    same site as this one and a different origin, so the browser sends the
+    sign-in cookie and hides the answer unless GET /api/saved says, for
+    exactly that origin, that the page may read it.
+
+    Run through scripts/saved_cors_harness.mjs: the real module and a D1
+    stand-in. Each rule is a way this goes wrong: a wildcard or a near-miss
+    origin (www, http, a suffix or a prefix of the host, a port, another
+    case) that reads a person's list; the permission missing from the 403
+    that tells the page to ask for a sign-in; a missing Vary that lets a cache
+    hand one origin's permission to another; a POST that gets any of it.
+    """
+    import shutil, subprocess, json as _json
+    if not shutil.which("node"):
+        print("  SKIP: node is not installed here, so the CORS answer was not run")
+        return 0
+    r = subprocess.run(["node", str(ROOT / "scripts" / "saved_cors_harness.mjs")],
+                       capture_output=True, text=True, timeout=120, cwd=str(ROOT))
+    if r.returncode:
+        return fail(f"saved_cors_harness.mjs would not run: {r.stderr.strip()[-300:]}")
+    try:
+        d = _json.loads(r.stdout.strip().splitlines()[-1])
+    except (ValueError, IndexError) as exc:
+        return fail(f"saved_cors_harness.mjs printed no JSON ({exc}): {r.stderr[-300:]}")
+    errors = 0
+    hunter = "https://hunter.sledjobs.com"
+    for name, status in (("list", 200), ("not_signed_in", 403), ("not_configured", 501), ("unavailable", 503)):
+        got = d.get(name) or {}
+        want = {"status": status, "acao": hunter, "acac": "true", "vary": "Origin"}
+        if got != want:
+            errors += fail(f"/api/saved GET {name}: the hunter origin must be told it may read the answer "
+                           f"(every status, so the page can say why there is no list): got {got}, want {want}")
+    for origin, got in sorted((d.get("strangers") or {}).items()) + [("(no Origin header)", d.get("no_origin") or {})]:
+        if got.get("acao") is not None or got.get("acac") is not None:
+            errors += fail(f"/api/saved GET: origin {origin!r} was given permission to read a person's saved list: {got}")
+        if got.get("vary") != "Origin":
+            errors += fail(f"/api/saved GET: the answer to origin {origin!r} carries no 'Vary: Origin', so a cache "
+                           f"could hand the hunter origin's permission to it: {got}")
+    if len(d.get("strangers") or {}) < 10:
+        errors += fail(f"the harness no longer tries the look-alike origins: {sorted(d.get('strangers') or {})}")
+    for name, status in (("post_hunter", 403), ("post_own", 200)):
+        got = d.get(name) or {}
+        if got.get("status") != status or got.get("acao") is not None or got.get("acac") is not None:
+            errors += fail(f"/api/saved POST {name}: a POST must get no CORS at all, and the hunter origin's must "
+                           f"still be refused by fromOurPage (want status {status}): {got}")
+    return errors
+
+
 def check_an_alert_signup_keeps_its_promises() -> int:
     """The alerts endpoint does what its own emails say it does.
 
@@ -87299,6 +87352,7 @@ def main() -> int:
     errors += check_one_subscriber_never_silences_the_rest()
     errors += check_an_alert_signup_keeps_its_promises()
     errors += check_saved_roles_follow_the_sign_in()
+    errors += check_saved_roles_reach_only_the_hunter_origin()
     errors += check_ratings_cannot_spend_the_shared_store()
     errors += check_a_submission_cannot_flood_the_public_repo()
     errors += check_an_emailed_link_waits_for_a_person()
