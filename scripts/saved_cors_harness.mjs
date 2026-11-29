@@ -186,7 +186,24 @@ const SPELLINGS = ["HTTPS://hunter.sledjobs.com", "https://Hunter.sledjobs.com",
   "https://hunter-sledjobs.com", "https://hunter.sledjobs.co", "https://hunter.sledjobs.com.au", "https://hunter.sledjobs.comm",
   "hunter.sledjobs.com", "//hunter.sledjobs.com", "https:hunter.sledjobs.com", "https://hunter.sledjobs.org",
   "https://hunter.sledjobs.com:80", "http://hunter.sledjobs.com:80"];
-const STRANGERS = [...new Set([...LOOKALIKES, ...LOOPBACK, ...PAGES_DEV, ...SIBLINGS, ...SPELLINGS])].filter((o) => o !== HUNTER);
+/* ONE MORE LITERAL (third review, 2026-11-29). With 86 origins asked, an edit that let in ONE more by name and
+ * echoed it back still passed, five times of five: the usual port of a local dev server (5173, 8080, 3001) on
+ * localhost or 127.0.0.1, and a pages.dev preview of the hunter page. So the whole families are asked, through
+ * every state: each loopback host, http and https, bare and on each port a dev server or a preview commonly
+ * takes; the pages.dev names a preview of either project would have; and the site's own apex and www in both
+ * schemes. No list can be every origin, so two more things stand behind this one: the sweep in unitTests (every
+ * port there is, on every loopback host) and the check's reading of functions/_cors.js itself. */
+const DEV_PORTS = [3000, 3001, 4173, 5173, 5174, 8000, 8080, 8787, 8788, 8888, 9000];
+const DEV_HOSTS = ["localhost", "127.0.0.1", "[::1]"];
+const DEV = ["http", "https"].flatMap((s) => DEV_HOSTS.flatMap((host) =>
+  [`${s}://${host}`, ...DEV_PORTS.map((port) => `${s}://${host}:${port}`)]));
+const PREVIEWS = ["hunter-preview", "hunter", "job-hunter", "jobhunter", "hunter-sledjobs", "sledjobs-hunter", "sledjobs",
+  "preview", "abc12345.hunter", "abc12345.job-hunter", "jh-saved-cors.solesource-c6g", "main.solesource-c6g",
+  "hunter.solesource-c6g"].flatMap((n) => [`https://${n}.pages.dev`, `http://${n}.pages.dev`]);
+const SITE = ["http", "https"].flatMap((s) => ["sledjobs.com", "www.sledjobs.com", "sledjobs.com:8787", "www.sledjobs.com:8787"]
+  .map((host) => `${s}://${host}`));
+const STRANGERS = [...new Set([...LOOKALIKES, ...LOOPBACK, ...PAGES_DEV, ...SIBLINGS, ...SPELLINGS, ...DEV, ...PREVIEWS, ...SITE])]
+  .filter((o) => o !== HUNTER);
 const ORIGINS = [HUNTER, ...STRANGERS, null];
 
 // ---- 1. THE ROUTE ON ITS OWN -------------------------------------------------
@@ -318,6 +335,25 @@ async function unitTests(corsMod) {
   }
   unit.hunter = {};
   for (const o of ORIGINS) unit.hunter[o === null ? "(none)" : o || "(empty)"] = corsMod.isHunter(reqFor(o));
+  /* THE SWEEP: every port there is (1 to 65535) on each loopback host, http and https, through withCors and
+   * isHunter. A page on the person's own machine is the origin an edit is most likely to let in "for now", and a
+   * list of common ports cannot name the port it will pick; all of them can be asked in about a second. Only the
+   * counts and the first few that got anything are kept. */
+  const reads = (o) => {
+    const r = reqFor(o), out = corsMod.withCors(new Response(null, { status: 200 }), r);
+    return [out.headers.get("access-control-allow-origin") !== null || out.headers.get("access-control-allow-credentials") !== null,
+      corsMod.isHunter(r)];
+  };
+  // the same reading says yes for the one origin: a sweep that could not see a permission would find none
+  const sweep = { asked: 0, let_in: 0, matched: 0, first: [], sees_the_hunter: reads(HUNTER) };
+  for (const s of ["http", "https"]) for (const host of DEV_HOSTS) for (let port = 1; port <= 65535; port++) {
+    const o = `${s}://${host}:${port}`, [given, matched] = reads(o);
+    sweep.asked++;
+    if (given) sweep.let_in++;
+    if (matched) sweep.matched++;
+    if ((given || matched) && sweep.first.length < 12) sweep.first.push(o);
+  }
+  unit.sweep = sweep;
   return unit;
 }
 

@@ -5512,10 +5512,37 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
                 hunter + "@" + "evil.example", "https://evil.example@hunter.sledjobs.com",
                 "https://hunter.sledjobs.com:", "https://hunter.sledjobs.com/x", "https://hunter.sledjobs.com.au",
                 "https://hunter-sledjobs.com", "http://hunter.sledjobs.com:80", "null", "*", ""]
+    # ONE MORE LITERAL (third review, 2026-11-29): with those asked, an edit that let in ONE origin more by name and
+    # echoed it back still passed, five times of five (localhost on 5173, 8080 and 3001, 127.0.0.1 on 5173, a
+    # pages.dev preview of the hunter page). The families are written out here, by the rule and not from the harness:
+    # every loopback host in both schemes, bare and on each port a dev server or a preview commonly takes; the
+    # pages.dev names a preview of either project would have; the site's apex and www in both schemes.
+    dev_ports = (3000, 3001, 4173, 5173, 5174, 8000, 8080, 8787, 8788, 8888, 9000)
+    must_try += [f"{s}://{h}{port}" for s in ("http", "https") for h in ("localhost", "127.0.0.1", "[::1]")
+                 for port in ("",) + tuple(f":{n}" for n in dev_ports)]
+    must_try += [f"{s}://{n}.pages.dev" for s in ("http", "https")
+                 for n in ("hunter-preview", "hunter", "job-hunter", "jobhunter", "hunter-sledjobs", "sledjobs",
+                           "abc12345.hunter", "jh-saved-cors.solesource-c6g", "hunter.solesource-c6g")]
+    must_try += [f"{s}://{h}" for s in ("http", "https") for h in ("sledjobs.com", "www.sledjobs.com")]
     untried = [o for o in must_try if o not in seen_origins]
     if untried:
-        bad(f"the harness never asked from origins an edit could let in: {untried}")
-    if len({o for o in seen_origins if o not in (hunter, None)}) < 60:
+        bad(f"the harness never asked from origins an edit could let in: {untried[:12]}"
+            + (f" and {len(untried) - 12} more" if len(untried) > 12 else ""))
+    # NEVER ANYTHING BUT THE ONE ORIGIN, on any answer at all (whatever the method, the path, the state or the layer):
+    # Allow-Origin is the hunter origin or absent, and Allow-Credentials is given to the hunter origin or to nobody.
+    # Said once more and flatly, apart from the per-answer rules above, so that no later edit of those rules (a new
+    # label, a case that 'continue's early) can leave an answer unread.
+    for a in answers:
+        if a.get("threw"):
+            continue
+        if a.get("acao") not in (None, hunter):
+            bad(f"{a.get('via')} {a.get('label')}: {a.get('method')} {a.get('path')} from origin {a.get('origin')!r} was "
+                f"answered Access-Control-Allow-Origin {a.get('acao')!r}: it is {hunter!r} or it is not there, always")
+        if a.get("acac") is not None and (a.get("origin") != hunter or a.get("acac") != "true" or a.get("acao") != hunter):
+            bad(f"{a.get('via')} {a.get('label')}: {a.get('method')} {a.get('path')} from origin {a.get('origin')!r} was "
+                f"answered Access-Control-Allow-Credentials {a.get('acac')!r} (Allow-Origin {a.get('acao')!r}): only the "
+                f"hunter origin is ever told the sign-in cookie's answer may be read")
+    if len({o for o in seen_origins if o not in (hunter, None)}) < 170:
         bad(f"the harness no longer tries the other origins: {len({o for o in seen_origins if o})} of them")
     if None not in seen_origins:
         bad("the harness never asks without an Origin header")
@@ -5566,6 +5593,42 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
     if u and ({k for k, v in (u.get("hunter") or {}).items() if v} != {hunter} or len(u.get("hunter") or {}) < 60):
         bad(f"_cors.js isHunter accepts {sorted(k for k, v in (u.get('hunter') or {}).items() if v)}: "
             f"only {hunter!r}, compared whole")
+
+    # ---- every port there is, on every loopback host ---------------------------
+    sw = u.get("sweep") or {}
+    if u and sw != {"asked": 2 * 3 * 65535, "let_in": 0, "matched": 0, "first": [], "sees_the_hunter": [True, True]}:
+        bad(f"_cors.js withCors gives permission to a page on the person's own machine, or the sweep of every port on "
+            f"localhost, 127.0.0.1 and [::1] (http and https, {2 * 3 * 65535} origins) was not run or cannot see a permission "
+            f"(it must see the hunter origin's): {sw}")
+
+    # ---- the module itself: ONE place writes the permission, and it writes the constant ---------
+    # Asking origins cannot prove "exactly one": whatever is asked, an edit can name the origin that was not. So the
+    # source of functions/_cors.js is held to its shape as well (comments taken out first): Allow-Origin is named
+    # once, in the one call that sets it to HUNTER_ORIGIN; Allow-Credentials once, set to "true"; the module makes
+    # three header writes in all (Vary and those two) and appends none; the request's Origin is read once, by
+    # isHunter; HUNTER_ORIGIN is defined once, from the brand's DOMAIN; and no other address is written in it. An
+    # edit that lets a second origin in has to break one of these whatever the origin is.
+    cors_src = (ROOT / "functions" / "_cors.js").read_text()
+    cors_code = re.sub(r"/\*[\s\S]*?\*/", "", cors_src)
+    cors_code = "\n".join(re.sub(r"(^|\s)//.*$", "", ln) for ln in cors_code.splitlines())
+    shape = {
+        "names Allow-Origin once": len(re.findall(r"allow-origin", cors_code, re.I)) == 1,
+        "sets Allow-Origin to the constant": cors_code.count('out.headers.set("Access-Control-Allow-Origin", HUNTER_ORIGIN);') == 1,
+        "names Allow-Credentials once": len(re.findall(r"allow-credentials", cors_code, re.I)) == 1,
+        "sets Allow-Credentials to true": cors_code.count('out.headers.set("Access-Control-Allow-Credentials", "true");') == 1,
+        "writes three headers and appends none": len(re.findall(r"\.set\s*\(", cors_code)) == 3 and not re.search(r"\.append\s*\(", cors_code),
+        "reads the request's Origin once": len(re.findall(r"""get\s*\(\s*["'`]origin["'`]\s*\)""", cors_code, re.I)) == 1
+                                           and len(re.findall(r"request\s*\.\s*headers\b", cors_code)) == 1,
+        "compares the Origin whole, to the constant, in isHunter": re.search(
+            r"export function isHunter\(request\) \{\s*return request\.headers\.get\(\"Origin\"\) === HUNTER_ORIGIN;\s*\}", cors_code) is not None,
+        "defines HUNTER_ORIGIN once, from DOMAIN": len(re.findall(r"\bHUNTER_ORIGIN\s*=[^=]", cors_code)) == 1
+                                                   and "export const HUNTER_ORIGIN = `https://hunter.${DOMAIN}`;" in cors_code,
+        "writes no other address": cors_code.count("://") == 1 and not re.search(r"localhost|127\.0|::1|pages\.dev|atob|fromCharCode", cors_code),
+    }
+    for rule, holds in shape.items():
+        if not holds:
+            bad(f"functions/_cors.js no longer {rule}: the permission to read a person's saved list is written in ONE place, "
+                f"as the HUNTER_ORIGIN constant and nothing else, so that no second origin can be let in by any name")
 
     # ---- nothing else in the Functions says Access-Control-* --------------------
     # The chain is driven with stand-ins for the other routes, so this is the
