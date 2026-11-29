@@ -65148,7 +65148,7 @@ def check_the_finders_find_the_careers_page_a_site_points_to() -> int:
             '<a href="https://careers.parentco.example/">Join our team</a>'
             '<a href="https://acme.bamboohr.com/careers">Open positions</a>'
             '<a href="https://www.linkedin.com/company/acme/jobs">Jobs</a>'
-            '<a href="/blog/jobs-report">Our jobs report</a>'
+            '<a href="/news/jobs">Our jobs report</a>'
             '<script>var a = \'<a href="/careers-in-a-script">Careers</a>\';</script></main>')
     got = cr.sort_links(cr.anchors(page, "https://www.acme.example/"), "https://www.acme.example",
                         d.platform_host)
@@ -65159,6 +65159,15 @@ def check_the_finders_find_the_careers_page_a_site_points_to() -> int:
                        f"that says jobs, are the company's own; a link to a job platform is "
                        f"apart; a careers link to another registered domain is written down; "
                        f"LinkedIn, a product page, a blog post and a script's text are none: {got}")
+    zoned = cr.sort_links(cr.anchors(
+        '<main><a href="/jobs">Jobs</a></main><footer><a href="/company/join-us">Careers</a>'
+        '</footer><a href="/x/careers">Careers</a>', "https://www.acme.example/"),
+        "https://www.acme.example")["own"]
+    if zoned != ["https://www.acme.example/company/join-us", "https://www.acme.example/jobs",
+                 "https://www.acme.example/x/careers"]:
+        errors += fail(f"careers_rules: the careers link in a site's footer or nav comes before "
+                       f"one in its body, and a link after the footer closed is in the body: "
+                       f"{zoned}")
     if cr.page_says_careers(_CF_PLAIN_WORDS + " Apply for a grant. ") \
             or not cr.page_says_careers(_CF_CAREERS_WORDS):
         errors += fail("careers_rules.page_says_careers takes one 'apply' on a product page for "
@@ -65250,11 +65259,14 @@ def check_the_finders_find_the_careers_page_a_site_points_to() -> int:
 
     # 1. the home page links /jobs.htm; the site refuses a /jobs nobody linked
     r, asked = run("caliperlike", {
-        "": home('<nav><a href="/maps.htm">Maps</a><a href="/jobs.htm">Employment</a></nav>'),
-        "/jobs.htm": careers("Acme Gov Employment Opportunities")}, blocked=("/jobs", "/careers"))
-    if (r.get("found") or {}) != {"type": "html", "ref": site_of("caliperlike") + "/jobs.htm"} \
-            or r.get("note") != "careers page, no ATS behind it (/jobs.htm)" \
-            or set(asked) & (guess_paths - {"/jobs.htm"}):
+        "": home('<nav><a href="/maps.htm">Maps</a><a href="/company/jobs.htm">Employment</a>'
+                 '</nav>'),
+        "/company/jobs.htm": careers("Acme Gov Employment Opportunities")},
+        blocked=("/jobs", "/careers"))
+    if (r.get("found") or {}) != {"type": "html",
+                                  "ref": site_of("caliperlike") + "/company/jobs.htm"} \
+            or r.get("note") != "careers page, no ATS behind it (/company/jobs.htm)" \
+            or set(asked) & guess_paths:
         errors += fail(f"discovery, a home page linking /jobs.htm: the page is not filed as the "
                        f"company's careers page in the words on file, or a path nobody linked "
                        f"was asked of a site that had offered its own: {r}, asked {asked}")
@@ -65349,6 +65361,18 @@ def check_the_finders_find_the_careers_page_a_site_points_to() -> int:
         errors += fail(f"discovery, a careers address of theirs that lands on the parent's site: "
                        f"the page it landed on was read as this company's: {r}")
 
+    # ...and so is one that lands on a job platform's host with no board named:
+    # whose page that is, nothing here can say
+    r, asked = run("platformlike", {
+        "": home('<nav><a href="/careers">Careers</a></nav>'),
+        "/careers": (careers("Careers"), "https://careers.ukg.example/parentco")})
+    r2, _ = run("platformlike2", {
+        "": home('<nav><a href="/careers">Careers</a></nav>'),
+        "/careers": (careers("Careers"), "https://recruiting.ukg.com/parentco")})
+    if r.get("found") or r2.get("found"):
+        errors += fail(f"discovery filed a careers page that is not on the company's own site "
+                       f"as its careers page: {r} / {r2}")
+
     # 7. "grant opportunities" is not a careers link, and the page is no careers page
     paper = "/project/white-paper-grant-opportunities-for-problem-solving-courts/"
     grant = ("<html><head><title>White Paper: Grant Opportunities</title></head><body>"
@@ -65403,7 +65427,7 @@ def check_the_finders_find_the_careers_page_a_site_points_to() -> int:
     keep_maps = dict(robots._SITEMAPS)
     try:
         s = site_of("mapped")
-        robots._SITEMAPS[s] = [s + "/sitemap.xml", "https://elsewhere.example/sitemap.xml"]
+        robots._SITEMAPS[s] = ["https://elsewhere.example/sitemap.xml", s + "/sitemap.xml"]
         r, asked = run("mapped", {
             "": home('<a href="/about">About</a>'),
             "/sitemap.xml": f"<urlset><url><loc>{s}/about</loc></url><url><loc>{s}/company/"
@@ -65461,9 +65485,9 @@ def check_the_board_sweep_follows_a_site_to_its_careers_page() -> int:
 
     # --- /jobs.htm, behind a product link that merely holds the word "job" ----
     rec_jobs, reads = look("jobshtm", {
-        "": page("Acme Gov", '<nav><a href="/job-costing">Job Costing</a>'
-                             '<a href="/jobs.htm">Employment</a></nav>'),
-        "/job-costing": page("Job Costing", ""),
+        "": page("Acme Gov", '<nav><a href="/job-qa">Job QA</a>'
+                             '<a href="/jobs.htm">Staff</a></nav>'),
+        "/job-qa": page("Job QA", ""),
         "/jobs.htm": page("Acme Gov Employment Opportunities", "", _CF_CAREERS_WORDS)})
     if marked(rec_jobs) != [_wb_site("jobshtm") + "/jobs.htm"] or reads[:2] != ["", "/jobs.htm"]:
         errors += fail(f"the sweep, a home page linking /jobs.htm beside a product page with "
@@ -65523,6 +65547,32 @@ def check_the_board_sweep_follows_a_site_to_its_careers_page() -> int:
         errors += fail(f"the sweep, a site whose pages end .htm with its careers page at "
                        f"/careers.htm: not found by a guess, or the guessing went on: {reads}, "
                        f"{rec_guess['pages']}")
+
+    # ...in a browser run too, where a company may have three pages read: a
+    # guess that came to nothing is not one of them
+    async def as_browser(url, website, deadline=None, landed=None):
+        return await fsb.read_plain(url, website, deadline)
+    site = _wb_site("guessedr")
+    with _SiteBoardsWeb(fsb, {site: page("Acme Gov", '<a href="/maps.htm">Maps</a>'),
+                              site + "/careers.htm": page("Careers", "", _CF_CAREERS_WORDS)}):
+        rec_r = asyncio.run(fsb.look(_site_boards_co("guessedr", "Acme Gov", site), "render",
+                                     as_browser))
+    if marked(rec_r) != [site + "/careers.htm"]:
+        errors += fail(f"the sweep in a browser gave up guessing before /careers.htm: two "
+                       f"guesses that came to nothing were counted as pages of theirs: "
+                       f"{rec_r['pages']}")
+
+    # --- a page is a careers page by its own words, and never the home page ----
+    rec_print, _ = look("printjobs", {
+        "": page("Acme Gov", '<nav><a href="/jobs">Jobs</a></nav>'),
+        "/jobs": page("Jobs", "", "Queue print jobs to any plotter on the network. " * 20)})
+    rec_home, _ = look("homeonly", {
+        "": page("Careers at Acme Gov", '<a href="/about">About</a>', _CF_CAREERS_WORDS),
+        "/about": page("About", "")})
+    if marked(rec_print) or marked(rec_home):
+        errors += fail(f"the sweep marked a careers page on its address alone (a page about "
+                       f"print jobs), or marked a company's home page as its careers page: "
+                       f"{marked(rec_print)}, {marked(rec_home)}")
 
     # --- the sitemap its robots.txt lists, before any guess ---------------------
     keep_maps = dict(robots._SITEMAPS)
