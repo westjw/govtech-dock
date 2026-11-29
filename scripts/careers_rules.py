@@ -46,16 +46,23 @@ So the rules, each with the failure it prevents:
 
   A PAGE WHOSE ADDRESS SAYS ONLY "JOBS" SAYS CAREERS ITSELF (page_vouches,
   page_says_careers). "Jobs" is the one careers word a print queue also has.
-  Where it is the only careers word in the address, the page's own title,
-  heading or content (not its navigation) must carry a careers phrase before
-  it is filed as a careers page: one phrase, never the bare "jobs" or "apply"
-  of a product. Nowhere else is the gate asked.
+  Where it is the only careers word in the address, the page must show it is
+  a careers page by its STRUCTURE before it is filed as one: a title or a
+  heading of its own that is a careers heading ("Jobs at Acme", "Open
+  positions"), a list of links that read like roles, an employer's own
+  phrase ("we're hiring", "no open positions") in its own words, or two
+  different careers terms there. Never the bare "jobs", "apply" or "career"
+  of a product, and never the site's navigation. Nowhere else is the gate
+  asked.
 
-  A GUESS IS ASKED ONLY OF A SITE THAT OFFERED NOTHING, AND THE LIST IS
-  SHORT (guesses). The finders' callers keep the control request: one host in
-  five answers 200 to an address that cannot exist, and there a guess says
-  nothing. A file-ending guess (/jobs.htm, /careers.php) is asked only of a
-  site whose own links end that way.
+  A GUESS IS ASKED ONLY OF A SITE THAT OFFERED NO WORKING CAREERS PAGE, AND
+  THE LIST IS SHORT (guesses). "Offered" is not "linked": a careers link
+  that answers 404, or opens a page that is not a careers page, has offered
+  nothing, and the real page at /careers is one guess away. The finders'
+  callers keep the control request: one host in five answers 200 to an
+  address that cannot exist, and there a guess says nothing. A file-ending
+  guess (/jobs.htm, /careers.php) is asked only of a site whose own links
+  end that way.
 
   A SITEMAP THE SITE'S OWN robots.txt LISTS IS THE SITE SPEAKING
   (robots.sitemaps, sitemap_candidates): an address in it whose path ENDS in
@@ -249,6 +256,47 @@ def theirs(url: str, website: str) -> bool:
     outside it is the PARENT's, whatever the registered domain says."""
     g = ground(website)
     return g is not None and own_site(url, website) and _within(url, g)
+
+
+def site_index(companies: list) -> dict:
+    """Every website on file by host: {host: [(Ground, company id), ...]}.
+
+    FROM EVERY RECORD, wired or not and in scope or not. A record that
+    already reads its own board still owns its site, and the product line on
+    file inside that site must not be handed the board it already holds.
+    """
+    out: dict = {}
+    for c in companies:
+        if not isinstance(c, dict) or not c.get("id"):
+            continue
+        g = ground(str(c.get("website") or "").strip())
+        if g:
+            out.setdefault(g.host, []).append((g, c["id"]))
+    return out
+
+
+def claimants(url: str, mine: Ground, cid, on_file: dict) -> tuple[list, list]:
+    """(better, equal): the ids of the OTHER records on file (site_index)
+    whose website names this address as closely as `mine` does, or more
+    closely. A page inside the part of a site that is another record's
+    website is that record's (better); a website two records share reaches
+    one page for both, and the page cannot say whose it is (equal).
+
+    The sweep's Whose and discovery's --write both ask this, so the two
+    finders cannot disagree about whose page a page is."""
+    rank = (mine.host.count("."), mine.base.count("/"))
+    better, equal = [], []
+    labels = _bare(_host(url)).split(".")
+    for i in range(max(1, len(labels) - 1)):
+        for g, other in (on_file or {}).get(".".join(labels[i:]), ()):
+            if other == cid or not _within(url, g):
+                continue
+            theirs_rank = (g.host.count("."), g.base.count("/"))
+            if theirs_rank > rank:
+                better.append(other)
+            elif theirs_rank == rank:
+                equal.append(other)
+    return sorted(set(better)), sorted(set(equal))
 
 
 # ---- what a link says ------------------------------------------------------
@@ -460,35 +508,90 @@ def landed_words(host: str) -> str:
 # product words, and the site's own navigation counted, so a field-service
 # product's /jobs page passed on "jobs", "job" and "apply"; and a plain
 # "Careers. There are no open positions at this time." carried two terms and
-# was turned away, though discovery had always filed it. This module's own
-# measurement says why a phrase gate must not be asked of every page: the one
-# discovery used to have matched 3 careers pages in 29.
+# was turned away, though discovery had always filed it.
 #
-# page_says_careers: ONE careers PHRASE, in the title, a heading or the start
-# of the page's own content (navigation, header and footer cut). The phrases
-# are the ones that mean an employer talking: careers, join our team, work
-# with us, we're hiring, open positions, current openings, no openings,
-# employment opportunities, internships, "equal opportunity employer". Never
-# the bare "job"/"jobs", "apply", "benefits" or "resume", which every product
-# page has: they are what this rule exists to see past. A veto for the page
-# that has none of them, not a score.
+# THE SECOND FORM ("one careers phrase in the title, a heading or the start
+# of the page") failed both ways too (second review, 2026-11-29). A page
+# titled "Jobs at Acme Gov" over twelve "Account Executive ... Apply now"
+# rows carried none of its phrases and was turned away: the plainest careers
+# page there is. And a product's /jobs page saying "technicians can grow a
+# career with us" passed on the bare word.
+#
+# SO THE GATE READS STRUCTURE, and any ONE of these is a careers page:
+#
+#   a careers HEADING   the title or the h1 (the page's name), or an h2-h3 of
+#                       the page's own content (not its navigation, header
+#                       or footer): "Careers", "Jobs at Acme", "Open
+#                       positions", "Join our team". Never the bare "Jobs" a
+#                       print queue is titled.
+#   a LIST OF ROLES     three or more links in the page's own content whose
+#                       words read like a job title and whose address is
+#                       under the page's own path or on a job platform.
+#   an EMPLOYER'S PHRASE in the page's own words: "we're hiring", "join our
+#                       team", "open positions", "no openings", "equal
+#                       opportunity employer". One is enough: a terse "Jobs.
+#                       We have no open positions right now." is a careers
+#                       page, and discovery has always filed it.
+#   TWO DIFFERENT TERMS of the weaker careers vocabulary in the page's own
+#                       words ("careers", "apply now", "send your resume",
+#                       "full-time", a link to a job platform): each is a product's word
+#                       alone, two different ones together are an employer.
+#
+# The bare "job"/"jobs", "apply", "benefits" and the singular "career" count
+# for nothing anywhere: they are what this rule exists to see past. It is a
+# veto for the page that shows none of it, and the finder that turns a page
+# away says so in a note for a person: never "no board found".
 
-_PHRASE = re.compile(
-    r"\b(?:careers?|join (?:us|our team|the team)|work (?:with|for) us|"
-    r"we(?:'|\u2019)?re hiring|we are hiring|now hiring|"
+_STRONG = re.compile(
+    r"\b(?:join (?:us|our team|the team)|work (?:with|for) us|"
+    r"we(?:'|’)?re hiring|we are hiring|now hiring|"
     r"(?:open|current|available|job|no) (?:positions?|openings?|roles?|vacanc(?:y|ies))|"
     r"employment opportunities|equal opportunity employer|internships?)\b", re.I)
+# What a heading says that a sentence may not: "Careers" as a title is the
+# page's name; in a sentence it is a product talking about its customers'.
+_HEAD_SAYS = re.compile(
+    r"\b(?:careers|career (?:opportunities|openings|cent(?:er|re)|page|site)|"
+    r"jobs? (?:at|@|with|openings?|opportunities|board|listings?) ?|"
+    r"current openings|vacancies|employment)\b", re.I)
+# The weaker vocabulary: (name, pattern), each name counted once.
+_TERMS = (
+    ("careers", re.compile(r"\bcareers\b|\bcareer (?:opportunities|openings|page|site)\b", re.I)),
+    ("apply", re.compile(r"\bapply (?:now|today|here|online|below)\b|\bto apply\b|"
+                         r"\bapply for th(?:is|e) (?:job|position|role)\b", re.I)),
+    # ("resume" bare is a verb, and "resume tips" a product: only the ask)
+    ("resume", re.compile(r"\b(?:send|submit|attach|upload|email) (?:us )?(?:your |a )?"
+                          r"(?:r[eé]sum[eé]|cv|cover letter)\b", re.I)),
+    ("hours", re.compile(r"\b(?:full|part)[- ]time\b", re.I)),
+    ("hiring", re.compile(r"\bhiring\b|\brecruit(?:ing|er|ment)\b", re.I)),
+    ("applicant", re.compile(r"\b(?:applicants?|candidates?)\b", re.I)),
+    ("posting", re.compile(r"\bjob (?:descriptions?|postings?|listings?|titles?)\b", re.I)),
+)
+# A link's words that read like a job title: the noun a role is named by.
+_ROLE = re.compile(
+    r"\b(?:executive|engineer|developer|manager|director|specialist|analyst|coordinator|"
+    r"consultant|representative|administrator|architect|technician|recruiter|accountant|"
+    r"intern|designer|associate|scientist|strategist|officer|counsel|writer|lead|"
+    r"vice president|vp|head of [a-z]+)\b", re.I)
+ROLE_LINKS = 3                  # this many role-like links are a list of roles
 _HEADING = re.compile(r"<(title|h[1-3])\b[^<>]{0,500}>(.{0,300}?)</\1\s*>", re.I | re.S)
 _CHROME = ("script", "style", "noscript", "nav", "header", "footer")
+_OWN_WORDS = 3000               # how far into a page's own words the terms are read
+
+
+def _own_content(page: str) -> str:
+    """The page's markup with its scripts and styles and its navigation,
+    header and footer cut: the page itself, not the site around it."""
+    page = (page or "")[:1_500_000]
+    for tag in _CHROME:
+        page = _without(page, tag)
+    return page
 
 
 def main_text(page: str) -> str:
     """A page's visible words with its scripts and styles and its navigation,
     header and footer cut: what the page itself says, not the site around it."""
-    page = (page or "")[:1_500_000]
-    for tag in _CHROME:
-        page = _without(page, tag)
-    return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^<>]*>", " ", page))).strip()
+    return re.sub(r"\s+", " ", html_lib.unescape(
+        re.sub(r"<[^<>]*>", " ", _own_content(page)))).strip()
 
 
 def path_is_only_jobs(path: str) -> bool:
@@ -500,20 +603,82 @@ def path_is_only_jobs(path: str) -> bool:
     return bool(hits) and all(re.fullmatch(r"jobs?(?:-\d{1,2})?", h, re.I) for h in hits)
 
 
-def page_vouches(url: str, page: str) -> bool:
+def page_vouches(url: str, page: str, is_platform=None) -> bool:
     """May a page at this address be taken for a careers page? Yes, unless
     the address says only "jobs" - then the page must say careers itself."""
-    return (not path_is_only_jobs(urllib.parse.urlsplit(url).path)) or page_says_careers(page)
+    return ((not path_is_only_jobs(urllib.parse.urlsplit(url).path))
+            or page_says_careers(page, url, is_platform))
 
 
-def page_says_careers(page: str) -> bool:
-    """Does the page itself say it is a careers page: a careers phrase in its
-    title, a heading (h1-h3), or the first 3,000 characters of its own
-    content? `page` is its html (or its text)."""
+def _headings(page: str, own: str) -> str:
+    """The title and the h1 (the page's own name, wherever it sits) and the
+    h2-h3 of its own content - a footer's "Careers" column heading is the
+    site's, not the page's."""
+    heads = [m.group(2) for m in _HEADING.finditer(page[:200_000])
+             if m.group(1).lower() in ("title", "h1")]
+    heads += [m.group(2) for m in _HEADING.finditer(own[:200_000])
+              if m.group(1).lower() in ("h2", "h3")]
+    return html_lib.unescape(" | ".join(re.sub(r"<[^<>]*>", " ", h) for h in heads))
+
+
+def role_links(own: str, url: str = "", is_platform=None) -> int:
+    """How many links in a page's own content read like a job title and go
+    where a posting would: under the page's own path, or to a job platform.
+    `own` is the page with its chrome cut; with no address to hold a link to,
+    only the words are asked."""
+    try:
+        here = urllib.parse.urlsplit(url or "")
+    except ValueError:
+        here = urllib.parse.urlsplit("")
+    under = (here.path or "/").rstrip("/") + "/"
+    seen = set()
+    for link, words, _zone in anchors(own, url or "https://page.invalid/"):
+        if not (6 <= len(words) <= 120) or not _ROLE.search(words):
+            continue
+        if url:
+            try:
+                to = urllib.parse.urlsplit(link)
+            except ValueError:
+                continue
+            mine = (to.hostname == here.hostname and (to.path or "/").startswith(under)
+                    and (to.path or "/").rstrip("/") + "/" != under)
+            if not mine and not (is_platform is not None and is_platform(link)):
+                continue
+        seen.add(words.lower())
+        if len(seen) >= ROLE_LINKS:
+            break
+    return len(seen)
+
+
+def careers_terms(page: str, url: str = "", is_platform=None) -> list[str]:
+    """The different careers terms in a page's OWN words (its chrome cut; the
+    first _OWN_WORDS characters), each named once, plus "platform" where its
+    own content links a job platform. Never "job", "apply" or "career" bare."""
+    own = _own_content(page)
+    text = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^<>]*>", " ", own)))[:_OWN_WORDS]
+    out = [name for name, pat in _TERMS if pat.search(text)]
+    if is_platform is not None and any(is_platform(link) for link, _w, _z in
+                                       anchors(own, url or "https://page.invalid/")):
+        out.append("platform")
+    return out
+
+
+def page_says_careers(page: str, url: str = "", is_platform=None) -> bool:
+    """Does the page itself show it is a careers page: a careers heading, a
+    list of roles, an employer's phrase in its own words, or two different
+    careers terms there? `page` is its html (or its text); `url` its address
+    and `is_platform(address)` the caller's list of job platforms, when it
+    has them."""
     page = (page or "")[:1_500_000]
-    heads = " ".join(re.sub(r"<[^<>]*>", " ", m.group(2))
-                     for m in _HEADING.finditer(page[:200_000]))
-    return bool(_PHRASE.search(html_lib.unescape(heads) + " " + main_text(page)[:3000]))
+    own = _own_content(page)
+    if _HEAD_SAYS.search(_headings(page, own)) or _STRONG.search(_headings(page, own)):
+        return True
+    if role_links(own, url, is_platform) >= ROLE_LINKS:
+        return True
+    text = re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^<>]*>", " ", own)))[:_OWN_WORDS]
+    if _STRONG.search(text):
+        return True
+    return len(careers_terms(page, url, is_platform)) >= 2
 
 
 # ---- guessed paths ---------------------------------------------------------
