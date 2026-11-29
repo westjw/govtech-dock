@@ -32,17 +32,24 @@ So the rules, each with the failure it prevents:
   /project/white-paper-grant-opportunities-for-courts is not one, and bare
   "opportunities" is no careers word at all.
 
-  A LINK TO ANOTHER REGISTERED DOMAIN IS NEVER THE COMPANY'S CAREERS PAGE
-  (sort_links). Where that domain is a job platform's it is where a board may
-  be named, and the board is still held to both of the owner's checks. Where
-  it is anybody else's (a parent's careers site, a sister company's jobs
-  site) it is written down as "careers link goes to <domain>" for the owner
-  and nothing there is read as this company's. Prepared's page links Axon's
-  board; hoopla's links its parent's; a program cannot tell which.
+  A LINK TO ANYWHERE BUT THE COMPANY'S OWN GROUND IS NEVER ITS CAREERS PAGE
+  (sort_links, theirs). The ground is what the website on file names: its
+  host and the sub-domains under it, and only its path or its host when the
+  website is a page inside a larger site (www.parentco.com/milo,
+  assetlife.parentco.com): the parent's /careers is the parent's. Where the
+  link goes to a job platform's host it is where a board may be named, and the
+  board is still held to both of the owner's checks. Where it is anybody
+  else's (a parent's careers site, a sister company's jobs site) it is
+  written down as "careers link goes to <domain>" for the owner and nothing
+  there is read as this company's. Prepared's page links Axon's board;
+  hoopla's links its parent's; a program cannot tell which.
 
-  A CAREERS PAGE SAYS SO ITSELF (page_says_careers). The link that led to a
-  page is somebody's label for it. The page's own words must carry careers
-  vocabulary before it is filed as a careers page.
+  A PAGE WHOSE ADDRESS SAYS ONLY "JOBS" SAYS CAREERS ITSELF (page_vouches,
+  page_says_careers). "Jobs" is the one careers word a print queue also has.
+  Where it is the only careers word in the address, the page's own title,
+  heading or content (not its navigation) must carry a careers phrase before
+  it is filed as a careers page: one phrase, never the bare "jobs" or "apply"
+  of a product. Nowhere else is the gate asked.
 
   A GUESS IS ASKED ONLY OF A SITE THAT OFFERED NOTHING, AND THE LIST IS
   SHORT (guesses). The finders' callers keep the control request: one host in
@@ -51,8 +58,9 @@ So the rules, each with the failure it prevents:
   site whose own links end that way.
 
   A SITEMAP THE SITE'S OWN robots.txt LISTS IS THE SITE SPEAKING
-  (robots.sitemaps, sitemap_candidates): an address in it whose path says
-  careers is a candidate, on the company's own registered domain only.
+  (robots.sitemaps, sitemap_candidates): an address in it whose path ENDS in
+  a careers word is a candidate (never a posting under /careers/), inside the
+  company's own ground only.
 
 Nothing here makes a request, and nothing here decides whose board a board
 is. Standard library only.
@@ -61,6 +69,7 @@ from __future__ import annotations
 
 import html as html_lib
 import re
+import typing
 import urllib.parse
 
 # How many careers-looking addresses one company may have opened beyond its
@@ -72,6 +81,20 @@ MAX_GUESSES = 10
 MAX_SITEMAP_READS = 2           # the sitemap, and one sitemap it names (an index)
 
 _TWO_PART_TLD = {"co", "com", "org", "net", "gov", "ac", "edu"}
+# Hosts where unrelated organisations each hold ONE label under a shared name:
+# acme.github.io and parentco.github.io are two sites, and the last two labels
+# alone would call them one (and file the one's careers page as the other's).
+# A short list of the common shared hosts, not the public suffix list.
+_SHARED_SUFFIX = frozenset({
+    "github.io", "gitlab.io", "vercel.app", "netlify.app", "herokuapp.com", "wixsite.com",
+    "pages.dev", "workers.dev", "web.app", "firebaseapp.com", "azurewebsites.net",
+    "appspot.com", "blogspot.com", "wordpress.com", "weebly.com", "squarespace.com",
+    "myshopify.com", "webflow.io", "onrender.com", "fly.dev", "notion.site", "carrd.co",
+    "glitch.me", "repl.co", "surge.sh", "cloudfront.net"})
+# The US locality names (austin.tx.us, ci.austin.tx.us, dallas.k12.tx.us) are
+# one label under a state's own: tx.us is nobody's site.
+_US_SUB = frozenset({"k12", "ci", "co", "cc", "lib", "tec", "pvt", "gen", "state", "dst",
+                     "isa", "nsn", "fed", "kids"})
 
 
 def host_of(url: str) -> str:
@@ -82,18 +105,150 @@ def host_of(url: str) -> str:
 
 
 def registered(host: str) -> str:
-    """acme.co.uk from careers.acme.co.uk: the name somebody registered. By
-    rule of thumb, the same one find_site_boards._site_of uses (the selftest
-    holds the two together)."""
+    """acme.co.uk from careers.acme.co.uk: the name somebody registered, by
+    rule of thumb and not the public suffix list: the last two labels, three
+    under a two-part country name (co.uk), one label more under a shared host
+    (acme.github.io) and under a US locality's state (austin.tx.us,
+    dallas.k12.tx.us). find_site_boards._site_of IS this function."""
     labels = (host or "").lower().rstrip(".").split(".")
     n = 3 if (len(labels) >= 3 and len(labels[-1]) == 2 and labels[-2] in _TWO_PART_TLD) else 2
+    if ".".join(labels[-2:]) in _SHARED_SUFFIX:
+        n = 3
+    elif len(labels) >= 3 and labels[-1] == "us" and len(labels[-2]) == 2:
+        n = 4 if len(labels) >= 4 and labels[-3] in _US_SUB else 3
     return ".".join(labels[-n:])
 
 
-def same_site(url: str, website: str) -> bool:
-    """Is `url` on the registered domain the website on file is on?"""
-    a, b = host_of(url), host_of(website)
-    return bool(a) and bool(b) and registered(a) == registered(b)
+# ---- whose address is it: the ground a website on file names -----------------
+#
+# MOVED HERE FROM find_site_boards (2026-11-29), where the sweep's Whose and
+# site_index still use it. Discovery asked "is this address on the company's
+# registered domain?", and a record whose website is a PAGE INSIDE a larger
+# site (www.parentco.example/openblue) or a sub-domain of one
+# (assetlife.parentco.example) read the parent's /careers as its own, and
+# --write filed it as the product line's board with no one to say no: 26
+# records of the 916 with no board were in that shape. One definition, so the
+# two finders cannot disagree about whose page a page is.
+
+def _host(url: str) -> str:
+    u = url or ""
+    try:
+        h = urllib.parse.urlparse(u if "//" in u else "https://" + u).netloc
+    except ValueError:              # "http://[not-an-address": a page can write anything
+        return ""
+    return h.lower().split(":")[0].removeprefix("www.")
+
+
+def own_site(page: str, website: str) -> bool:
+    """The page's host is the website's host, or one sits under the other
+    (careers.acme.com and acme.com).
+
+    THE SAME RULE AS page_belt._same_site, word for word, and selftest holds
+    the two together. It is written out here because page_belt imports the
+    whole admin server, and a finder that runs on a bare CI machine should
+    not need the admin to know what a host is.
+
+    IT IS THE FIRST HALF OF WHOSE PAGE AN ADDRESS IS, AND NOT ENOUGH ALONE
+    (`theirs` is both halves, for one website; the sweep's Whose adds the other
+    records on file). It decides which links may be followed and which
+    addresses may be asked.
+    """
+    a, b = _host(page), _host(website)
+    return bool(a and b) and (a == b or a.endswith("." + b) or b.endswith("." + a))
+
+
+# A locale in an address is not a part of a site: acme.com/en-us is acme.com,
+# and so is us.acme.com. THE LIST IS SHORT ON PURPOSE. A word left off it
+# costs a company whose site lives under /fi its automatic answer (its
+# careers page files under off_site, and a person looks). A word wrongly on
+# it turns a product line's path into "the whole host" and hands that
+# product the parent's board, which is the mistake this section exists to
+# stop. "it" is Italian and it is also somebody's IT division: not here.
+_LOCALE_WORDS = frozenset({"en", "us", "uk", "gb", "ca", "au", "de", "fr", "es", "eu",
+                           "usa", "eng", "intl", "global"})
+# "en-US", "fr_ca": the one shape that is a locale whatever its letters.
+_LOCALE_ONLY = re.compile(r"^[a-z]{2}[-_][a-z]{2}$", re.I)
+# The page a site's front door answers at is not a part of the site either.
+_FRONT_DOOR = frozenset({"home", "index", "default", "main", "welcome"})
+_FILE_NAME = re.compile(r"\.[a-z0-9]{2,5}$", re.I)
+
+
+def _locale(word: str) -> bool:
+    w = word.lower()
+    if w in _LOCALE_WORDS or _LOCALE_ONLY.match(w):
+        return True
+    a, sep, b = w.replace("_", "-").partition("-")
+    return bool(sep) and a in _LOCALE_WORDS and b in _LOCALE_WORDS      # usa_en
+
+
+def _bare(host: str) -> str:
+    """A host with a locale label in front taken off: us.acme.com is acme.com."""
+    labels = host.split(".")
+    floor = len(registered(host).split("."))
+    while len(labels) > floor and _locale(labels[0]):
+        labels.pop(0)
+    return ".".join(labels)
+
+
+def _segments(url: str) -> list[str]:
+    """An address's path, lower case, with any locale in front of it taken
+    off: /us/en/surveillance/x is surveillance, x."""
+    try:
+        path = urllib.parse.urlsplit(url if "//" in url else "https://" + url).path
+    except ValueError:
+        return []
+    segs = [s for s in path.lower().split("/") if s]
+    while segs and _locale(segs[0]):
+        segs.pop(0)
+    return segs
+
+
+class Ground(typing.NamedTuple):
+    """The part of the web a website on file names: a host and, when the
+    website is a page inside a larger site, the path it lives under ("" is
+    the whole host)."""
+    host: str
+    base: str
+
+
+def ground(website: str) -> "Ground | None":
+    """What a website on file claims, and no more than it claims.
+
+      www.faac.com/milo/            faac.com, under /milo only
+      security.gallagher.com        that host, and not gallagher.com above it
+      www.sage.com/en-us/           all of sage.com: a locale is not a part
+      lexisnexis.com/en-us/x.page   all of lexisnexis.com: a file in the root
+    """
+    host = _host(website or "")
+    if not host:
+        return None
+    segs = _segments(website)
+    if segs and _FILE_NAME.search(segs[-1]):
+        segs.pop()
+    if segs and segs[-1] in _FRONT_DOOR:
+        segs.pop()
+    return Ground(_bare(host), "/" + "/".join(segs) if segs else "")
+
+
+def _within(page: str, g: Ground) -> bool:
+    """Is this address in that part of the web: on the host or under it, and
+    under the path when there is one."""
+    h = _bare(_host(page))
+    if not h or not (h == g.host or h.endswith("." + g.host)):
+        return False
+    if not g.base:
+        return True
+    rel = "/" + "/".join(_segments(page))
+    return h == g.host and (rel == g.base or rel.startswith(g.base + "/"))
+
+
+def theirs(url: str, website: str) -> bool:
+    """Is this address inside what the website on file names - the host (and
+    the sub-domains under it) and, for a website that is a page inside a
+    larger site, only the path it lives under? A page on the parent's host
+    outside it is the PARENT's, whatever the registered domain says."""
+    g = ground(website)
+    return g is not None and own_site(url, website) and _within(url, g)
 
 
 # ---- what a link says ------------------------------------------------------
@@ -142,7 +297,7 @@ def path_says_careers(path: str) -> bool:
 
 _NOT_A_PAGE = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?|zip|png|jpe?g|gif|svg|webp|mp4|mov|ics|"
                          r"xml|rss|json|css|js)$|/(?:feed|rss|wp-json)(?:/|$)", re.I)
-_ARTICLE = re.compile(r"/(?:blog|news|press|resources?|insights?|articles?|stories|posts?|"
+ARTICLE_PATH = re.compile(r"/(?:blog|news|press|resources?|insights?|articles?|stories|posts?|"
                       r"events?|webinars?|projects?|case-stud\w+|white-?papers?)(?:/|$)", re.I)
 
 
@@ -218,17 +373,20 @@ _POSTS_ON = frozenset({"linkedin", "indeed", "glassdoor", "facebook", "twitter",
 def sort_links(links, website: str, is_platform=None) -> dict:
     """A page's links sorted into what a finder may do with each.
 
-      own       addresses on the company's own registered domain that read as
-                careers, best first (a label in the nav beats a label in the
-                body beats an address alone; shorter paths first)
+      own       addresses inside what the company's website names (`theirs`:
+                its host and sub-domains, and only its path when the website is
+                a page inside a larger site) that read as careers, best first
+                (a label in the nav beats a label in the body beats an address
+                alone; shorter paths first)
       platform  careers-looking links to a job platform's host: where a board
                 may be named, never this company's page
-      leaves    [(address, registered domain)] careers-looking links to any
-                other registered domain: written down, never followed
+      leaves    [(address, registered domain)] careers-looking links to
+                anywhere else - another registered domain, or the parent's
+                part of the company's own: written down, never followed
 
     `links` is anchors()' rows, or (address, words) pairs. `is_platform(url)`
     says whether an address is on a job platform the caller knows."""
-    own: dict[str, tuple] = {}
+    mine: dict[str, tuple] = {}
     platform, leaves, gone = [], [], set()
     for n, row in enumerate(links or ()):
         url, words = row[0], row[1]
@@ -245,13 +403,13 @@ def sort_links(links, website: str, is_platform=None) -> dict:
         sub = (parts.hostname or "").lower().split(".")[0] in ("careers", "jobs")
         if not (label or named or sub):
             continue
-        if _ARTICLE.search(path) and not label:
+        if ARTICLE_PATH.search(path) and not label:
             continue                    # a post called /blog/jobs-report
-        if same_site(url, website):
+        if theirs(url, website):
             rank = (0 if label and zone == "nav" else 1 if label else 2, len(path), n)
             key = (parts.hostname or "").lower() + path.rstrip("/")
-            if key not in own or rank < own[key][0]:
-                own[key] = (rank, url)
+            if key not in mine or rank < mine[key][0]:
+                mine[key] = (rank, url)
         elif is_platform is not None and is_platform(url):
             if url not in platform:
                 platform.append(url)
@@ -262,34 +420,100 @@ def sort_links(links, website: str, is_platform=None) -> dict:
             if domain and domain not in gone:
                 gone.add(domain)
                 leaves.append((url, domain))
-    return {"own": [u for _r, u in sorted(own.values())], "platform": platform,
+    return {"own": [u for _r, u in sorted(mine.values())], "platform": platform,
             "leaves": leaves}
 
 
 def leaves_words(domains) -> str:
-    """The sentence a finder files for a careers link that leaves the site."""
+    """The sentence a finder files for a careers link that leaves the site.
+    It does not begin "no board found": coverage.state files that as ABSENT,
+    a finished state that leaves the company out of "those with a board to
+    find", and a link nobody followed says the opposite of boardless."""
     names = list(dict.fromkeys(d for d in domains if d))[:3]
     return ("careers link goes to " + ", ".join(names) + ": another site (a parent's or a "
             "sister company's?), for the owner to say whose; nothing there is read as "
             "this company's")
 
 
+def landed_words(host: str) -> str:
+    """The sentence a finder files when the WEBSITE ON FILE lands on somebody
+    else's site (an acquired company's old address answering from its
+    buyer's). Not "no board found", for the reason leaves_words gives."""
+    return (f"website on file lands on {host}: another site (the buyer's, or a new name "
+            f"for this one?), for the owner to say which; the address is the thing to "
+            f"correct, and nothing there is read as this company's")
+
+
 # ---- does the page itself say it is a careers page --------------------------
+#
+# The link that led to a page, and the address, are somebody's label for it.
+# Almost every careers word is the employer talking (careers, employment,
+# join us, open positions, openings), and a page at /careers is one. THE ONE
+# AMBIGUOUS WORD IS "jobs": a print queue, a work-order system and a job
+# board all have a /jobs. So where the only careers word in a page's address
+# is the bare "job"/"jobs" (path_is_only_jobs), the page must say careers
+# ITSELF (page_vouches -> page_says_careers), and nowhere else is it asked.
+#
+# THE FIRST FORM OF THIS GATE ("three DIFFERENT terms of careers vocabulary,
+# anywhere on the page", asked of every page) did neither job (reviewed
+# 2026-11-29): "job" and "jobs" counted twice, "apply" and "benefits" are
+# product words, and the site's own navigation counted, so a field-service
+# product's /jobs page passed on "jobs", "job" and "apply"; and a plain
+# "Careers. There are no open positions at this time." carried two terms and
+# was turned away, though discovery had always filed it. This module's own
+# measurement says why a phrase gate must not be asked of every page: the one
+# discovery used to have matched 3 careers pages in 29.
+#
+# page_says_careers: ONE careers PHRASE, in the title, a heading or the start
+# of the page's own content (navigation, header and footer cut). The phrases
+# are the ones that mean an employer talking: careers, join our team, work
+# with us, we're hiring, open positions, current openings, no openings,
+# employment opportunities, internships, "equal opportunity employer". Never
+# the bare "job"/"jobs", "apply", "benefits" or "resume", which every product
+# page has: they are what this rule exists to see past. A veto for the page
+# that has none of them, not a score.
 
-_VOCABULARY = re.compile(
-    r"\b(?:careers?|jobs?|join (?:us|our team|the team)|work (?:with|for) us|"
-    r"positions?|openings?|appl(?:y|ications?)|hiring|employment|"
-    r"vacanc(?:y|ies)|resum[e\u00e9]|cv|equal opportunity|benefits|"
-    r"recruit\w*|internships?)\b", re.I)
+_PHRASE = re.compile(
+    r"\b(?:careers?|join (?:us|our team|the team)|work (?:with|for) us|"
+    r"we(?:'|\u2019)?re hiring|we are hiring|now hiring|"
+    r"(?:open|current|available|job|no) (?:positions?|openings?|roles?|vacanc(?:y|ies))|"
+    r"employment opportunities|equal opportunity employer|internships?)\b", re.I)
+_HEADING = re.compile(r"<(title|h[1-3])\b[^<>]{0,500}>(.{0,300}?)</\1\s*>", re.I | re.S)
+_CHROME = ("script", "style", "noscript", "nav", "header", "footer")
 
 
-def page_says_careers(words: str) -> bool:
-    """Do the page's own visible words carry careers vocabulary - three
-    different terms of it, in its first screens? One "apply" is a grant
-    form and one "jobs" is a print queue; "careers" beside "apply" and
-    "positions" is a careers page."""
-    found = {m.group(0).lower()[:4] for m in _VOCABULARY.finditer((words or "")[:6000])}
-    return len(found) >= 3
+def main_text(page: str) -> str:
+    """A page's visible words with its scripts and styles and its navigation,
+    header and footer cut: what the page itself says, not the site around it."""
+    page = (page or "")[:1_500_000]
+    for tag in _CHROME:
+        page = _without(page, tag)
+    return re.sub(r"\s+", " ", html_lib.unescape(re.sub(r"<[^<>]*>", " ", page))).strip()
+
+
+def path_is_only_jobs(path: str) -> bool:
+    """Is "job"/"jobs" the ONLY careers word in this path (/jobs,
+    /company/jobs.htm)? /careers/jobs and /jobs/careers are not: they say
+    careers."""
+    hits = [_EXT.sub("", seg) for seg in (path or "").split("/")
+            if seg and _SEGMENT.fullmatch(_EXT.sub("", seg))]
+    return bool(hits) and all(re.fullmatch(r"jobs?(?:-\d{1,2})?", h, re.I) for h in hits)
+
+
+def page_vouches(url: str, page: str) -> bool:
+    """May a page at this address be taken for a careers page? Yes, unless
+    the address says only "jobs" - then the page must say careers itself."""
+    return (not path_is_only_jobs(urllib.parse.urlsplit(url).path)) or page_says_careers(page)
+
+
+def page_says_careers(page: str) -> bool:
+    """Does the page itself say it is a careers page: a careers phrase in its
+    title, a heading (h1-h3), or the first 3,000 characters of its own
+    content? `page` is its html (or its text)."""
+    page = (page or "")[:1_500_000]
+    heads = " ".join(re.sub(r"<[^<>]*>", " ", m.group(2))
+                     for m in _HEADING.finditer(page[:200_000]))
+    return bool(_PHRASE.search(html_lib.unescape(heads) + " " + main_text(page)[:3000]))
 
 
 # ---- guessed paths ---------------------------------------------------------
@@ -308,7 +532,7 @@ def site_ending(links, website: str) -> str:
     seen: dict[str, int] = {}
     for row in links or ():
         url = row[0]
-        if not same_site(url, website):
+        if not theirs(url, website):
             continue
         path = urllib.parse.urlsplit(url).path.lower()
         for e in _ENDINGS:
@@ -342,24 +566,29 @@ _LOC = re.compile(r"<loc>\s*(?:<!\[CDATA\[\s*)?(https?://[^<\]\s]{1,2000})", re.
 def sitemap_candidates(xml: str, website: str) -> tuple[list[str], list[str]]:
     """(careers addresses a sitemap lists, sitemaps it names instead).
 
-    Only addresses on the company's own registered domain, and only paths
-    that say careers (path_says_careers): a sitemap of 40,000 product pages
-    gives none. Best first, the shortest path. The second list is a sitemap
-    index's children on the same domain, the ones a page (not a post or a
+    Only addresses inside what the company's website names (`theirs`), and
+    only paths that END in a careers word (path_ends_careers): a sitemap of
+    40,000 product pages gives none, and neither does a sitemap of postings
+    (/careers/account-executive-state-and-local says careers in its first
+    segment and is one role, gone when it closes: reviewed 2026-11-29).
+    Best first, the shortest path. The second list is a sitemap index's
+    children on the same host family, the ones a page (not a post or a
     product) would be in first."""
     xml = (xml or "")[:3_000_000]
     locs = [html_lib.unescape(m.group(1)) for m in _LOC.finditer(xml)]
     index = "<sitemapindex" in xml[:4000].lower()
-    mine = [u for u in dict.fromkeys(locs) if same_site(u, website)]
+    uniq = list(dict.fromkeys(locs))
     if index:
-        kids = sorted(mine, key=lambda u: (0 if re.search(r"page", u, re.I) else
-                                           2 if re.search(r"post|product|tag|categor|author", u, re.I)
-                                           else 1))
+        kids = sorted((u for u in uniq if own_site(u, website)),
+                      key=lambda u: (0 if re.search(r"page", u, re.I) else
+                                     2 if re.search(r"post|product|tag|categor|author", u, re.I)
+                                     else 1))
         return [], kids
     found = []
-    for u in mine:
+    for u in uniq:
         path = urllib.parse.urlsplit(u).path
-        if path_says_careers(path) and not _NOT_A_PAGE.search(path) and not _ARTICLE.search(path):
+        if (theirs(u, website) and path_ends_careers(path) and not _NOT_A_PAGE.search(path)
+                and not ARTICLE_PATH.search(path)):
             found.append(u)
     found.sort(key=lambda u: len(urllib.parse.urlsplit(u).path))
     return found[:MAX_CANDIDATES], []
