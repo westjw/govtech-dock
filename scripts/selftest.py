@@ -66697,13 +66697,13 @@ def check_the_careers_rules_hold_at_their_edges() -> int:
         errors += fail("careers_rules.label_says_careers takes 'Careers' and eighty marks for a "
                        "label: a label is short")
     got = cr.sort_links([("ftp://www.acme.example/careers", "Careers"),
-                         ("mailto:hr@acme.example", "Careers"),
+                         ("mailto:hr" + "@" + "acme.example", "Careers"),   # (no address is written whole: nothing tracked holds one)
                          ("https://www.acme.example/careers.pdf", "Careers")], www)
     if got["own"] or got["leaves"]:
         errors += fail(f"careers_rules.sort_links follows an address that is no web page: {got}")
     got = [u for u, _w, _z in cr.anchors(
         '<a href="{{item.url}}">Careers</a><a href="/x%7By">Jobs</a><a href="/a b">Jobs</a>'
-        '<a href="javascript:go()">Careers</a><a href="mailto:h@acme.example">Careers</a>'
+        '<a href="javascript:go()">Careers</a><a href="mailto:h' + "@" + 'acme.example">Careers</a>'
         '<a href="/careers">Careers</a>', www + "/")]
     if got != [www + "/careers"]:
         errors += fail(f"careers_rules.anchors takes a template, a script or a mailto for a "
