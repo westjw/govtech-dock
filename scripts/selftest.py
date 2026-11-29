@@ -65689,13 +65689,14 @@ def _cf_careers(title="Careers", body=""):
 
 
 def _cf_probe(name, pages, boards=None, blocked=(), sitemap=None, website=None, fetched=None,
-              closed=()):
+              closed=(), broken=(), control=None, budget=None):
     """discover_ats.probe of one synthetic site, no network: (result, addresses
     asked). `pages` maps a path (or a whole address) to its html, or to
     (html, where it landed); any other address is a 404. `sitemap` is what the
     site's robots.txt listed (robots._SITEMAPS). `fetched` collects the boards
     the probe asked. `closed` the paths its robots.txt asks crawlers not to
-    read."""
+    read; `broken` the paths that answer HTTP 500; `control` what the address
+    that cannot exist answers when it is not a 404 ("error")."""
     import ats as ats_mod
     import discover_ats as d
     site = website or f"https://www.{name}.example"
@@ -65712,6 +65713,9 @@ def _cf_probe(name, pages, boards=None, blocked=(), sitemap=None, website=None, 
         if any(u.rstrip("/") == site + c for c in closed):
             return d.Fetch(url=u, outcome="robots", status=0,
                            text="robots.txt asks crawlers not to read " + u)
+        if any(u.rstrip("/") == site + c for c in broken) \
+                or (control == "error" and u.endswith("/zz-no-such-page-8471")):
+            return d.Fetch(url=u, outcome="error", status=500)
         return table.get(u.rstrip("/"), d.Fetch(url=u, outcome="notfound", status=404))
 
     def fetch(block):
@@ -65723,14 +65727,16 @@ def _cf_probe(name, pages, boards=None, blocked=(), sitemap=None, website=None, 
         if n is None:
             raise ats_mod.AtsError("HTTP 503 for the board")
         return [{"title": "Account Executive"}] * n
-    keep, maps = (d.get, d.ats.fetch), dict(robots._SITEMAPS)
+    keep, maps = (d.get, d.ats.fetch, d.COMPANY_BUDGET), dict(robots._SITEMAPS)
     d.get, d.ats.fetch = get, fetch
+    if budget is not None:
+        d.COMPANY_BUDGET = budget       # (seconds a company may take)
     if sitemap:
         robots._SITEMAPS[site] = list(sitemap)
     try:
         r = d.probe({"id": name, "name": "Acme Gov", "website": site})
     finally:
-        d.get, d.ats.fetch = keep
+        d.get, d.ats.fetch, d.COMPANY_BUDGET = keep
         robots._SITEMAPS.clear()
         robots._SITEMAPS.update(maps)
     return r, [u[len(site):] if u.startswith(site) else u for u in asked]
@@ -65932,10 +65938,17 @@ def check_the_careers_rules_hold_where_the_first_two_checks_did_not_reach() -> i
     if [u for u in asked if u.startswith("/products/job-costing-")]:
         errors += fail(f"discovery opened a link that merely holds the word job, found one hop "
                        f"from the home page: {asked}")
-    r, asked = _cf_probe("nohop", {"": home(NAV), "/careers": _cf_careers()})
+    # (the hop IS made after a careers page with no ATS was read, for the board
+    # a hop page may name: check_the_finders_find_no_less_than_they_did. What
+    # it must not do there is open another page of theirs.)
+    r, asked = _cf_probe("nohop", {
+        "": home(NAV), "/careers": _cf_careers(),
+        "/about": home('<a href="/join-our-team">Join our team</a>'),
+        "/join-our-team": _cf_careers("Join our team")})
     if (r.get("found") or {}).get("ref") != "https://www.nohop.example/careers" \
-            or set(asked) & hop_paths:
-        errors += fail(f"discovery went on to the hop pages after it had read a careers page: "
+            or "/join-our-team" in asked or len(asked) > 3 + len(hop_paths):
+        errors += fail(f"discovery, with a careers page in hand, opened another page of theirs "
+                       f"found one hop on, or asked more than the five hop pages: "
                        f"{r}, asked {asked}")
     weak = "".join(f'<a href="/products/job-costing-{i}">Costing {i}</a>' for i in range(4))
     r, asked = _cf_probe("weakones", {"": home(weak)})
@@ -66657,8 +66670,8 @@ def check_a_read_that_found_nothing_is_never_filed_as_absent() -> int:
     cases.append(("a linked careers page robots.txt closes", r, "blocked"))
     r, asked = _cf_probe("guessco", {"": _cf_home('<a href="/about">About</a>'),
                                      "/jobs": _cf_careers()}, closed=("/jobs",))
-    cases.append(("a GUESSED path robots.txt closes (nobody linked it: nothing is said of it)",
-                  r, "absent"))
+    cases.append(("a GUESSED path robots.txt closes (nobody linked it, and it was not read)",
+                  r, "blocked"))
     r, _ = _cf_probe("leaveco", {"": _cf_home(
         '<nav><a href="https://careers.parentco.example/">Careers</a></nav>')})
     cases.append(("a careers link that leaves for another site", r, "unchecked"))
@@ -66675,6 +66688,448 @@ def check_a_read_that_found_nothing_is_never_filed_as_absent() -> int:
     for label, res, want in cases:
         if res.get("found") or bucket(res) != want:
             errors += fail(f"coverage.state files {label} as {bucket(res)!r}, not {want!r}: {res}")
+    return errors
+
+
+def check_the_finders_find_no_less_than_they_did() -> int:
+    """The careers finders after a second blind review (2026-11-29).
+
+    The first rebuild made the finders SAFE (a parent's page is never a
+    product line's) and, measured on 47 real sites, no better than the ones
+    they replaced; a reviewer then found eight places where they found LESS.
+    Each rule below failed a breakage before it was written, and each is one
+    synthetic site (no network):
+
+      a. A careers link that answers 404, or opens a page that is no careers
+         page, does not switch the guesses off: the site OFFERED NO WORKING
+         careers page. A site that offered a working one is asked no guess
+         and no sitemap; a site whose link came to nothing is asked the
+         sitemap first and then the head of the guess list.
+      b. A careers page with no ATS in it does not end the look: the one hop
+         is still made, and a board that reads and is theirs is taken over
+         the page. A board that is somebody else's sits beside the page for
+         review; one that does not read takes nothing back.
+      c. A read that produced nothing is never "no board found": an error
+         is "could not fetch", asked again in RETRY_SOON_DAYS; a dead link, a
+         shell, a job platform's page and a guess robots.txt closes each say
+         what they are.
+      d. The /jobs gate reads structure: a list of roles passes, the bare
+         word "career" does not, and a footer's heading is not the page's.
+      e. discovery --write files one careers page for ONE record.
+      f. _careers_shaped is linear (the timing is in the hostile-file check).
+      g. The caps and the whose-page edges a reviewer's breakages got past.
+    """
+    import careers_rules as cr
+    import coverage as cov
+    import discover_ats as d
+    import file_careers_pages as fcp
+    import find_site_boards as fsb
+    errors = 0
+    home, careers = _cf_home, _cf_careers
+    NAV = '<nav><a href="/careers">Careers</a></nav>'
+    ABOUT = '<a href="/about">About</a>'
+    CTL = "/zz-no-such-page-8471"
+    hops = set(d.HOP_PATHS)
+    unknown = {"id": "x", "ats": {"type": "unknown"}}
+    queue = ("<html><head><title>Jobs</title></head><body>"
+             + "Queue print jobs to any plotter on the network. " * 20 + "</body></html>")
+
+    def bucket(r):
+        return cov.state(unknown, {"note": r.get("note", ""), "retry_soon": r.get("retry_soon")},
+                         None)
+
+    def ref(r):
+        return (r.get("found") or {}).get("ref")
+
+    def guessed(asked, also=()):
+        return [u for u in asked if u not in ("", CTL) and u not in hops and u not in also]
+
+    # ---- a. a link that came to nothing switches no guess off ------------------
+    r, asked = _cf_probe("deadlink", {"": home(NAV), "/jobs": careers("Jobs at Acme Gov")})
+    if ref(r) != "https://www.deadlink.example/jobs":
+        errors += fail(f"discovery, a home page linking a /careers that answers 404 with the "
+                       f"live page at /jobs: the page was not found (a dead link switched the "
+                       f"guesses off): {r}, asked {asked}")
+    r, asked = _cf_probe("wrongpage", {"": home('<nav><a href="/jobs">Jobs</a></nav>'),
+                                       "/jobs": queue, "/careers": careers()})
+    if ref(r) != "https://www.wrongpage.example/careers":
+        errors += fail(f"discovery, a /jobs link that opens a print queue and the real page at "
+                       f"/careers: {r}, asked {asked}")
+    life = '<nav><a href="/company/life">Careers</a></nav>'
+    r, asked = _cf_probe("lifepage", {"": home(life), "/company/life": home("Life here. "),
+                                      "/careers": careers()})
+    if ref(r) != "https://www.lifepage.example/careers":
+        errors += fail(f"discovery, a Careers link that opens a page that is no careers page, "
+                       f"and the real one at /careers: {r}, asked {asked}")
+    r, asked = _cf_probe("deadend", {"": home(NAV)})
+    n = len(guessed(asked, ("/careers",)))
+    if not (2 <= n <= d.GUESSES_AFTER_A_LINK < cr.MAX_GUESSES) or r.get("found") \
+            or r["note"].startswith("no board found") or bucket(r) != "unchecked" \
+            or "/careers" not in r["note"]:
+        errors += fail(f"discovery, a dead careers link and nothing else: it is asked the head "
+                       f"of the guess list ({d.GUESSES_AFTER_A_LINK}) and filed as a dead link "
+                       f"for a person, never 'no board found': asked {asked}, {r}")
+    r, asked = _cf_probe("nolink", {"": home(ABOUT)})
+    if len(guessed(asked)) != cr.MAX_GUESSES or r["note"] != "no board found":
+        errors += fail(f"discovery, a site that links no careers page: it is asked "
+                       f"{cr.MAX_GUESSES} guesses and is 'no board found': {asked}, {r}")
+    smap = "https://www.{0}.example/sitemap.xml"
+    r, asked = _cf_probe("works", {"": home(NAV), "/careers": careers()},
+                         sitemap=[smap.format("works")])
+    if ref(r) != "https://www.works.example/careers" or "/sitemap.xml" in asked \
+            or guessed(asked, ("/careers",)):
+        errors += fail(f"discovery asked a sitemap or a guess of a site whose own careers link "
+                       f"WORKED: {asked}")
+    listed = ("<urlset><url><loc>https://www.deadmap.example/company/work-with-us</loc></url>"
+              "</urlset>")
+    r, asked = _cf_probe("deadmap", {"": home(NAV), "/sitemap.xml": listed,
+                                     "/company/work-with-us": careers("Work with us")},
+                         sitemap=[smap.format("deadmap")])
+    if ref(r) != "https://www.deadmap.example/company/work-with-us" \
+            or asked[2:4] != ["/careers", "/sitemap.xml"] or "/jobs" in asked:
+        errors += fail(f"discovery, a dead careers link on a site whose sitemap lists the real "
+                       f"page: the sitemap is read before any guess, and a page it lists ends "
+                       f"the guessing: {r}, asked {asked}")
+    r, asked = _cf_probe("homeboard", {"": home('<footer><a href="https://jobs.lever.co/acmegov">'
+                                                'Apply</a></footer>')},
+                         boards={"lever:acmegov": 3}, sitemap=[smap.format("homeboard")])
+    if (r.get("found") or {}).get("type") != "lever" or "/sitemap.xml" in asked:
+        errors += fail(f"discovery read the sitemap of a site whose home page names its board: "
+                       f"{asked}, {r}")
+    s = "https://www.mapchain.example"
+    index = "<sitemapindex><sitemap><loc>{0}</loc></sitemap></sitemapindex>"
+    r, asked = _cf_probe("mapchain", {
+        "": home(ABOUT), "/sitemap.xml": index.format(s + "/s2.xml"),
+        "/s2.xml": index.format(s + "/s3.xml"), "/s3.xml": index.format(s + "/s4.xml")},
+        sitemap=[s + "/sitemap.xml"])
+    if [u for u in asked if u.endswith(".xml")] != ["/sitemap.xml", "/s2.xml"] \
+            or cr.MAX_SITEMAP_READS != 2:
+        errors += fail(f"discovery followed a chain of sitemap indexes past "
+                       f"{cr.MAX_SITEMAP_READS} reads: {asked}")
+
+    # ---- b. the hop is made with a careers page in hand ------------------------
+    lever = '<a href="https://jobs.lever.co/acmegov">Our openings</a>'
+    site = {"": home(NAV + ABOUT), "/careers": careers(), "/about": home(lever)}
+    r, asked = _cf_probe("hopboard", site, boards={"lever:acmegov": 3})
+    if r.get("found") != {"type": "lever", "ref": "acmegov"}:
+        errors += fail(f"discovery, a careers page with no ATS and a Lever board named on "
+                       f"/about: the structured board was not preferred over the page: {r}")
+    r, asked = _cf_probe("hopdown", site)          # (the board answers 503)
+    if ref(r) != "https://www.hopdown.example/careers" or r.get("retry_soon"):
+        errors += fail(f"discovery, a board named one hop on that does not read: it took back "
+                       f"the careers page already read: {r}")
+    other = home('<a href="https://jobs.ashbyhq.com/parentco">Our openings</a>')
+    r, asked = _cf_probe("hopother", {**site, "/about": other}, boards={"ashby:parentco": 9})
+    if ref(r) != "https://www.hopother.example/careers" \
+            or r.get("suspect") != {"type": "ashby", "ref": "parentco"} \
+            or "parentco" not in (r.get("suspect_note") or ""):
+        errors += fail(f"discovery, a careers page of theirs and somebody else's board named "
+                       f"one hop on: the page is theirs, and the board goes beside it for "
+                       f"review, never in its place: {r}")
+    gusto = "https://jobs.gusto.com/boards/acme-gov"
+    r, asked = _cf_probe("hopplat", {
+        **site, "/about": home(f'<a href="{gusto}">Open positions</a>'),
+        gusto: careers("Acme Gov", lever)}, boards={"lever:acmegov": 3})
+    if r.get("found") != {"type": "lever", "ref": "acmegov"} or gusto not in asked:
+        errors += fail(f"discovery, with a careers page in hand, did not open the link to a job "
+                       f"platform found one hop on: {r}, asked {asked}")
+
+    # ---- c. a read that produced nothing is said, and asked again --------------
+    r, asked = _cf_probe("broke", {"": home(NAV)}, broken=("/careers",))
+    if not r["note"].startswith("could not fetch /careers") or not r.get("retry_soon") \
+            or f"{d.RETRY_SOON_DAYS} days" not in r["note"] or bucket(r) != "blocked" \
+            or guessed(asked, ("/careers",)) or d.RETRY_SOON_DAYS != 7:
+        errors += fail(f"discovery, a linked careers page that answers HTTP 500: it is 'could "
+                       f"not fetch', asked again in {d.RETRY_SOON_DAYS} days, and nothing is "
+                       f"guessed of a failing site: {r}, asked {asked}")
+    r, asked = _cf_probe("guesserr", {"": home(ABOUT)}, broken=("/jobs",))
+    if not r["note"].startswith("could not fetch /jobs") or not r.get("retry_soon") \
+            or "/company/careers" in asked:
+        errors += fail(f"discovery, a guessed /jobs that answers HTTP 500 on a site whose "
+                       f"missing pages answer 404: it was not read, is asked again soon, and "
+                       f"ends the guessing: {r}, asked {asked}")
+    r, asked = _cf_probe("allerr", {"": home(ABOUT)}, broken=("/jobs",), control="error")
+    if r["note"] != "no board found" or len(guessed(asked)) != cr.MAX_GUESSES:
+        errors += fail(f"discovery, a host that answers every missing page with an error: an "
+                       f"error at a guess says nothing there: {r}, asked {asked}")
+    tenant = "https://acmegov.hrmdirect.com/employment/job-openings.php"
+    r, asked = _cf_probe("platonly", {"": home(f'<nav><a href="{tenant}">Careers</a></nav>'),
+                                      tenant: careers()})
+    if r.get("found") or not r["note"].startswith("careers link goes to acmegov.hrmdirect.com") \
+            or bucket(r) != "unchecked" or tenant not in asked:
+        errors += fail(f"discovery, a careers link to a job platform's page that names no board "
+                       f"it reads: the platform's page is never filed as theirs, and the note "
+                       f"is not 'no board found': {r}")
+    same = home(NAV)
+    r, asked = _cf_probe("shell", {"": same, "/careers": same})
+    if r.get("found") or r["note"].startswith("no board found") or bucket(r) != "unchecked":
+        errors += fail(f"discovery, a careers link that answers with the home page again (a "
+                       f"dead link, or a site only a browser reads): {r}")
+    thin = "<html><head><title>Careers</title></head><body><div id='app'></div></body></html>"
+    r, asked = _cf_probe("thin", {"": home(NAV), "/careers": thin})
+    if r.get("found") or r["note"].startswith("no board found") or d.CAREERS_FLOOR != 400 \
+            or "/careers" not in r["note"]:
+        errors += fail(f"discovery filed an empty shell at /careers as a careers page, or "
+                       f"called a site that links one 'no board found': {r}")
+    r, asked = _cf_probe("lifeonly", {"": home(life), "/company/life": home("Life here. ")})
+    if r.get("found") or not r["note"].startswith("their site's careers link opens /company/life"):
+        errors += fail(f"discovery, a Careers link to a page it cannot take for a careers page: "
+                       f"{r}")
+
+    # ---- d. the /jobs gate reads structure -------------------------------------
+    copy = "Acme Gov builds permitting software for cities and counties. " * 8
+    rows = "".join(f"<li><a href='/jobs/{i}'>Account Executive {i} - State and Local</a> "
+                   f"Austin, TX. Apply now.</li>" for i in range(12))
+    here = "https://www.acme.example/jobs"
+    product = ("Schedule jobs, dispatch crews and track job costs. Technicians can grow a "
+               "career with our certification program. ") * 6
+    tools = "".join(f"<a href='/products/{w}'>Field Service {w.title()}</a>"
+                    for w in ("manager", "technician", "director", "engineer"))
+    for label, text, want in (
+            ("a title 'Jobs at Acme Gov' over a list of roles",
+             f"<title>Jobs at Acme Gov</title><ul>{rows}</ul>{copy}", True),
+            ("a bare title over three links that read like roles, under the page's own path",
+             f"<title>Jobs</title><ul>{rows}</ul>{copy}".replace(" Apply now.", ""), True),
+            ("a product page with the bare word 'career'", f"<title>Jobs</title>{product}", False),
+            ("the bare word 'career' beside one weak term",
+             f"<title>Jobs</title>{product} Apply now for financing.", False),
+            ("links that read like roles and go to product pages",
+             f"<title>Jobs</title>{tools}{product}", False),
+            ("a footer's Careers heading and a nav's We're hiring",
+             f"<title>Jobs</title><nav>We're hiring</nav>{product}<footer><h3>Careers</h3>"
+             f"Join our team</footer>", False),
+            ("an h1 inside the page's header", "<title>Jobs</title><header><h1>Open roles</h1>"
+                                               f"</header>{product}", True),
+            ("one weak term", f"<title>Jobs</title>{copy} Apply now for financing.", False),
+            ("two different weak terms", f"<title>Jobs</title>{product[:300]} Apply now. All "
+                                         f"roles are full-time.", True),
+            ("an Internships heading", f"<title>Jobs</title><h2>Internships</h2>{product}", True),
+            ("a careers title past the first 200,000 characters",
+             " " * 200_001 + f"<title>Careers</title>{product}", False)):
+        if cr.page_says_careers(text, here) != want:
+            errors += fail(f"careers_rules.page_says_careers, {label}: is {not want}")
+    if cr.page_says_careers(f"<title>Jobs</title>{product[:300]} Apply now. "
+                            f"<a href='https://jobs.gusto.com/x'>See them</a>", here) \
+            or not cr.page_says_careers(f"<title>Jobs</title>{product[:300]} Apply now. "
+                                        f"<a href='https://jobs.gusto.com/x'>See them</a>",
+                                        here, d.platform_host):
+        errors += fail("careers_rules.page_says_careers: a link to a job platform in the page's "
+                       "own content is one careers term where the caller knows the platforms, "
+                       "and none where it does not")
+    r, asked = _cf_probe("rolelist", {"": home('<nav><a href="/jobs">Jobs</a></nav>'),
+                                      "/jobs": f"<html><head><title>Jobs at Acme Gov</title></head>"
+                                               f"<body><ul>{rows}</ul>{copy}</body></html>"})
+    if ref(r) != "https://www.rolelist.example/jobs":
+        errors += fail(f"discovery turned away a /jobs page that is a plain list of roles: {r}")
+    r, asked = _cf_probe("career1", {"": home('<nav><a href="/jobs">Jobs</a></nav>'),
+                                     "/jobs": f"<html><head><title>Jobs</title></head><body>"
+                                              f"{product}</body></html>"})
+    if r.get("found") or "says nothing of careers" not in r["note"]:
+        errors += fail(f"discovery filed a product's /jobs page on the bare word 'career': {r}")
+
+    # ---- e. one careers page, one record ---------------------------------------
+    def co(cid, web, kind="unknown", at=None):
+        return {"id": cid, "name": cid.title(), "website": web,
+                "ats": {"type": kind, **({"ref": at} if at else {})},
+                "hiring": {"status": "Unknown", "note": "", "roles": []}}
+
+    def html(cid, at):
+        return {"id": cid, "found": {"type": "html", "ref": at}, "postings": 0, "weak": True,
+                "note": "careers page, no ATS behind it (/careers)"}
+    P = "https://www.parentco.example"
+    cos = [co("parentco", P), co("sister", P + "/"), co("milo", P + "/milo"),
+           co("solo", "https://www.solo.example"),
+           co("paged", "https://www.paged.example", "html", "https://www.twin.example/careers/"),
+           co("twin", "https://www.twin.example")]
+    op = d.OnePage(cos)
+    got = {
+        "shared": op.check(html("parentco", P + "/careers")),
+        "shared2": op.check(html("sister", P + "/careers")),
+        "part": op.check(html("parentco", P + "/milo/careers")),
+        "own part": op.check(html("milo", P + "/milo/careers")),
+        "solo": op.check(html("solo", "https://www.solo.example/careers")),
+        "on file": op.check(html("twin", "https://www.twin.example/careers")),
+        "board": op.check({"id": "sister", "found": {"type": "lever", "ref": "sister"},
+                           "note": "lever:sister, 3 posting(s) readable"})}
+    filed = sorted(k for k, v in got.items() if v.get("found"))
+    if filed != ["board", "own part", "solo"] \
+            or "sister" not in got["shared"]["note"] or "milo" not in got["part"]["note"] \
+            or "paged" not in got["on file"]["note"] or got["shared"].get("weak") \
+            or any(v["note"].startswith("no board found") for v in got.values()):
+        errors += fail(f"discover_ats.OnePage: a careers page is filed for one record only - "
+                       f"never where two records share the website, where the page is inside "
+                       f"another record's part of the site, or where it is already another "
+                       f"record's html board; and a structured board is not its business: "
+                       f"filed {filed}, {got}")
+    import board_proposals as bp
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    (tmp / "companies.json").write_text(json.dumps([co("parentco", P), co("sister", P),
+                                                    co("solo", "https://www.solo.example")]))
+    keep = (d.DATA, d.LOG, d.SUSPECTS, d.probe, sys.argv, bp.held_for_the_owner,
+            bp.held_boards_for_the_owner)
+    try:
+        d.DATA, d.LOG, d.SUSPECTS = tmp, tmp / "log.json", tmp / "sus.json"
+        d.probe = lambda c: html(c["id"], c["website"].rstrip("/") + "/careers")
+        bp.held_for_the_owner = lambda data=None: {}
+        bp.held_boards_for_the_owner = lambda data=None, cos=None: []
+        sys.argv = ["discover_ats.py", "--write", "--workers", "1"]
+        with contextlib.redirect_stdout(io.StringIO()) as said:
+            d.main()
+        now = {c["id"]: c["ats"] for c in json.loads((tmp / "companies.json").read_text())}
+        log = json.loads((tmp / "log.json").read_text())
+        if now["parentco"]["type"] != "unknown" or now["sister"]["type"] != "unknown" \
+                or now["solo"] != {"type": "html", "ref": "https://www.solo.example/careers"} \
+                or log["sister"].get("found") or "not filed" not in log["sister"]["note"] \
+                or "2 careers page(s) read and not filed" not in said.getvalue():
+            errors += fail(f"discover_ats --write gave one careers page to two records that "
+                           f"share a website, or did not say it had left them alone: {now}, "
+                           f"{log}, {said.getvalue()[-300:]}")
+    finally:
+        d.DATA, d.LOG, d.SUSPECTS, d.probe, sys.argv, bp.held_for_the_owner, \
+            bp.held_boards_for_the_owner = keep
+
+    # ---- f. the title and the headings are found, not searched for -------------
+    words = "word " * 200
+    for label, page, want in (
+            ("an upper-case TITLE", f"<TITLE>Careers at Acme</TITLE>{words}", True),
+            ("the second h1", f"<title>Acme</title><h1>x</h1><h1 class='q'>Join our team</h1>"
+                              f"{words}", True),
+            ("the THIRD h1 (two are read)", f"<title>Acme</title><h1>x</h1><h1>y</h1>"
+                                            f"<h1>Join our team</h1>{words}", False),
+            ("a title nobody closed", f"<title>Careers {words}", True),
+            ("careers words 700 characters into a title (its closer is looked for nearby)",
+             f"<title>{'x' * 700} Careers</title>{words}", False)):
+        if d._careers_shaped("https://www.acme.example/x", page) != want:
+            errors += fail(f"discover_ats._careers_shaped, {label}: is {not want}")
+
+    # ---- g. the edges a reviewer's breakages got past ---------------------------
+    if cr.theirs("https://other.parentco.example/milo/careers", P + "/milo") \
+            or not cr.theirs(P + "/milo/careers", P + "/milo"):
+        errors += fail("careers_rules.theirs: another sub-domain of the parent's with the same "
+                       "path is the product line's own, or its own path is not")
+    r, asked = _cf_probe("milo", {"": (home(NAV), P + "/"), "/careers": careers()},
+                         website=P + "/milo")
+    if not r["note"].startswith("website on file lands on") or len(asked) != 1:
+        errors += fail(f"discovery, a website inside a parent's site that lands on the parent's "
+                       f"front page: the parent's site was read as theirs: {r}, asked {asked}")
+    A = "https://www.acme.example"
+    got = cr.sort_links([(A + "/white-paper/careers", "Read the paper", "body"),
+                         (A + "/white-papers/jobs", "Download", "body"),
+                         (A + "/careers/roles.json", "Feed", "body"),
+                         (A + "/x/careers", "Careers", "nav"),
+                         (A + "/jobs", "Jobs", "body"),
+                         (A + "/x/careers", "click here", "body")], A)["own"]
+    if got != [A + "/x/careers", A + "/jobs"]:
+        errors += fail(f"careers_rules.sort_links: a white paper and a .json feed are no careers "
+                       f"page, and an address linked twice keeps its best place: {got}")
+    if cr.leaves_words(["a.example", "b.example", "c.example", "d.example"]).count(".example") != 3:
+        errors += fail("careers_rules.leaves_words names more than three sites")
+    if cr.anchors("x" * 1_500_001 + '<a href="/careers">Careers</a>', A):
+        errors += fail("careers_rules.anchors reads a page past 1,500,000 characters")
+    listed = robots._rules("https://r404.example", lambda u: (
+        404, "Sitemap: https://r404.example/sitemap.xml\n"))
+    if robots.sitemaps("https://r404.example/"):
+        errors += fail(f"robots: a robots.txt that answered 404 gave the finders a sitemap "
+                       f"({robots.sitemaps('https://r404.example/')}): an error page is not the "
+                       f"site speaking ({listed})")
+    with tempfile.TemporaryDirectory() as td:
+        paths = []
+        for i, flag in enumerate((True, False)):
+            paths.append(pathlib.Path(td) / f"r{i}.json")
+            paths[-1].write_text(json.dumps({"companies": {"acme": {
+                "website": A, "pages": [], "says_no_openings": flag}}}))
+        if not fcp.load(paths)["acme"]["says_no_openings"] \
+                or not fcp.load(paths[::-1])["acme"]["says_no_openings"]:
+            errors += fail("file_careers_pages.load: 'says it has no openings' in one results "
+                           "file is lost when a second file names the company")
+        now = dt.datetime(2026, 11, 29, 12, 0, tzinfo=dt.timezone.utc)
+        for stamp, want in (("2026-11-29T11:00:00+00:00", None), ("2026-11-29T12:30:00+00:00", None),
+                            ("2026-11-29T14:00:00+00:00", "future"), ("2099-01-01T00:00:00+00:00", "future"),
+                            ("9999-12-31", "future"), ("2026-11-01T00:00:00+00:00", "days ago")):
+            paths[0].write_text(json.dumps({"generated": stamp, "companies": {}}))
+            why = fcp.stale_why([paths[0]], now)
+            if (why is None) != (want is None) or (want and want not in why):
+                errors += fail(f"file_careers_pages.stale_why: a results file dated {stamp} "
+                               f"(now {now.isoformat()[:16]}) reads {why!r}; a file dated in "
+                               f"the future is as undatable as one with no date")
+    # (the clock: a company's time is spent, and the hop is not begun late)
+    r, asked = _cf_probe("spent", {"": home(NAV), "/careers": careers()}, budget=-1)
+    if not r["note"].startswith("gave up after") or not r.get("retry_soon") or "/careers" in asked:
+        errors += fail(f"discovery went on asking a company whose time was spent: {r}, {asked}")
+    r, asked = _cf_probe("latehop", {"": home(NAV), "/careers": careers()}, budget=5)
+    if ref(r) != "https://www.latehop.example/careers" or set(asked) & hops:
+        errors += fail(f"discovery began the hop with under six seconds of the company's time "
+                       f"left: {asked}")
+
+    # ---- the sweep: the same rules through find_site_boards.look ---------------
+    def page(title, body, words=_CF_PLAIN_WORDS):
+        return (200, f"<html><head><title>{title}</title></head><body>{body}{words}</body></html>")
+
+    def look(cid, web):
+        site = _wb_site(cid)
+        with _SiteBoardsWeb(fsb, {(site + k if not k.startswith("http") else k): v
+                                  for k, v in web.items()}) as net:
+            rec = asyncio.run(fsb.look(_site_boards_co(cid, "Acme Gov", site), "static",
+                                       fsb.read_plain))
+        return rec, [u[len(site):] if u.startswith(site) else u for u in net.reads]
+
+    def marked(rec):
+        return [p["final"] for p in rec["pages"] if p.get("careers")]
+    nav = '<nav><a href="/careers">Careers</a></nav>'
+    rec, reads = look("sweepdead", {"": page("Acme Gov", nav),
+                                    "/jobs": page("Jobs at Acme Gov", "", _CF_CAREERS_WORDS)})
+    if marked(rec) != [_wb_site("sweepdead") + "/jobs"]:
+        errors += fail(f"the sweep, a careers link that answers 404 and the live page at /jobs: "
+                       f"a dead link switched the guesses off: read {reads}")
+    rec, reads = look("sweeplife", {
+        "": page("Acme Gov", '<nav><a href="/company/life">Careers</a></nav>'),
+        "/company/life": page("Life at Acme Gov", "", _CF_CAREERS_WORDS),
+        "/careers": page("Careers", "", _CF_CAREERS_WORDS)})
+    if marked(rec) != [_wb_site("sweeplife") + "/careers"]:
+        errors += fail(f"the sweep, a Careers link to a page whose address and title say "
+                       f"nothing of careers: that page is marked a careers page, or the real "
+                       f"one at /careers was never asked: {marked(rec)}, read {reads}")
+    rec, reads = look("sweepworks", {"": page("Acme Gov", nav),
+                                     "/careers": page("Careers", "", _CF_CAREERS_WORDS)})
+    if marked(rec) != [_wb_site("sweepworks") + "/careers"] or fsb.CONTROL_PATH in reads:
+        errors += fail(f"the sweep guessed at a site whose own careers link worked: {reads}")
+    s = _wb_site("sweeproot")
+    rec, reads = look("sweeproot", {
+        "": page("Acme Gov", ABOUT),
+        "/careers": (302, s + "/?from=careers"),
+        "/?from=careers": page("Welcome", "A different front page for a returning visitor. " * 9),
+        "/jobs": page("Jobs at Acme Gov", "", _CF_CAREERS_WORDS)})
+    if marked(rec) != [s + "/jobs"]:
+        errors += fail(f"the sweep took a guessed /careers that the site sent back to its front "
+                       f"door for a page, and stopped guessing: {marked(rec)}, read {reads}")
+    s = _wb_site("sweepback")
+    rec, reads = look("sweepback", {"": page("Acme Gov", nav), "/careers": (302, s + "/"),
+                                    "/jobs": page("Jobs at Acme Gov", "", _CF_CAREERS_WORDS)})
+    if marked(rec) != [s + "/jobs"]:
+        errors += fail(f"the sweep, a careers link the site sends back to its home page (a dead "
+                       f"link) and the live page at /jobs: {marked(rec)}, read {reads}")
+    weak = "".join(f'<a href="/products/job-{w}">Job {w}</a>' for w in ("costing", "qa", "safety"))
+    rec, reads = look("sweepweak", {"": page("Acme Gov", f"<nav>{weak}</nav>"),
+                                    **{f"/products/job-{w}": page(f"Job {w}", "")
+                                       for w in ("costing", "qa", "safety")}})
+    if len([u for u in reads if u.startswith("/products/job-")]) != 1 or marked(rec):
+        errors += fail(f"the sweep read more than ONE link that merely holds a careers word, or "
+                       f"marked a product page: {reads}")
+    s = _wb_site("sweepchain")
+    keep_maps = dict(robots._SITEMAPS)
+    try:
+        robots._SITEMAPS[s] = [s + "/sitemap.xml"]
+        rec, reads = look("sweepchain", {
+            "": page("Acme Gov", ABOUT),
+            "/sitemap.xml": (200, index.format(s + "/s2.xml")),
+            "/s2.xml": (200, index.format(s + "/s3.xml")),
+            "/s3.xml": (200, index.format(s + "/s4.xml"))})
+        if [u for u in reads if u.endswith(".xml")] != ["/sitemap.xml", "/s2.xml"]:
+            errors += fail(f"the sweep followed a chain of sitemap indexes past "
+                           f"{cr.MAX_SITEMAP_READS} reads: {reads}")
+    finally:
+        robots._SITEMAPS.clear()
+        robots._SITEMAPS.update(keep_maps)
     return errors
 
 
@@ -66860,12 +67315,19 @@ def check_a_hostile_robots_txt_or_sitemap_cannot_stall_a_worker() -> int:
     (A review of 2026-11-29 measured both; the 2026-10-19 stall again.) Run in
     a child process with a deadline, because a regressed pattern hangs rather
     than fails; and the lines a real file lists are still read.
+
+    AND ANY PAGE REACHES _careers_shaped (second review, 2026-11-29). Its
+    `<title[^>]*>(.*?)</title>` and the same for h1 rescanned to the end of
+    the page from every opener nobody closed: 20,000 unclosed <title> tags
+    took 11 s, and a body at discovery's 600,000-byte cap holds 85,000. The
+    title and the headings are now found with str.find, and the careers gate
+    beside it is asked the same hostile page.
     """
     import subprocess
     code = (
         "import sys,time\n"
         "sys.path.insert(0,'scripts')\n"
-        "import careers_rules as cr, robots\n"
+        "import careers_rules as cr, discover_ats as d, robots\n"
         "def took(fn):\n"
         "    t=time.perf_counter(); fn(); return round(time.perf_counter()-t, 3)\n"
         "n=200000\n"
@@ -66877,24 +67339,33 @@ def check_a_hostile_robots_txt_or_sitemap_cannot_stall_a_worker() -> int:
         "</urlset>', 'https://www.acme.example')))\n"
         "print(took(lambda: cr.sitemap_candidates('<urlset>' + '<loc> '*20000 + ' '*n, "
         "'https://www.acme.example')))\n"
+        "print(took(lambda: d._careers_shaped('https://www.acme.example/x', '<title>'*85000)))\n"
+        "print(took(lambda: d._careers_shaped('https://www.acme.example/x', '<h1>'*150000)))\n"
+        "print(took(lambda: cr.page_says_careers('<h1>'*150000 + '<a href=x>'*50000, "
+        "'https://www.acme.example/jobs')))\n"
         "print(robots.sitemaps('https://hostile.example/'))\n")
     try:
         r = subprocess.run([sys.executable, "-c", code], cwd=str(ROOT), capture_output=True,
                            text=True, timeout=40)
     except subprocess.TimeoutExpired:
-        return fail("a robots.txt of 200,000 blank lines, or a sitemap of 200,000 spaces, held "
-                    "a worker for over 40s: a pattern lets \\s run across lines or runs two "
-                    "\\s* together again")
+        return fail("a robots.txt of 200,000 blank lines, a sitemap of 200,000 spaces or a "
+                    "page of unclosed <title> tags held a worker for over 40s: a pattern lets "
+                    "\\s run across lines, runs two \\s* together, or searches lazily from "
+                    "every opener again")
     lines = r.stdout.strip().split("\n")
-    if r.returncode != 0 or len(lines) != 5:
+    if r.returncode != 0 or len(lines) != 8:
         return fail(f"the hostile-file timing run failed: {r.stderr[-300:]} {r.stdout[-200:]}")
     errors = 0
     for what, t in zip(("a robots.txt of blank lines", "a robots.txt of lines of spaces",
-                        "a sitemap of <loc> and spaces", "a sitemap of 20,000 <loc>s"), lines):
+                        "a sitemap of <loc> and spaces", "a sitemap of 20,000 <loc>s",
+                        "a page of 85,000 <title> tags nobody closed (discover_ats._careers_shaped)",
+                        "a page of 150,000 <h1> tags nobody closed (discover_ats._careers_shaped)",
+                        "a page of unclosed headings and links (careers_rules.page_says_careers)"),
+                       lines):
         if float(t) > 2.0:
             errors += fail(f"{what} took {t}s to read: it must be linear in the file")
-    if lines[4] != "['https://hostile.example/s.xml']":
-        errors += fail(f"the Sitemap line before 200,000 blank lines was not read: {lines[4]}")
+    if lines[-1] != "['https://hostile.example/s.xml']":
+        errors += fail(f"the Sitemap line before 200,000 blank lines was not read: {lines[-1]}")
     return errors
 
 
@@ -78594,6 +79065,7 @@ def main() -> int:
     errors += check_file_careers_pages_holds_every_decision_a_person_made()
     errors += check_a_read_that_found_nothing_is_never_filed_as_absent()
     errors += check_the_careers_rules_hold_at_their_edges()
+    errors += check_the_finders_find_no_less_than_they_did()
     errors += check_the_news_sweep_stops_before_the_job_does()
     errors += check_a_slow_site_cannot_outlast_the_sweep()
     errors += check_sled_hq_jobs_reach_the_board()
