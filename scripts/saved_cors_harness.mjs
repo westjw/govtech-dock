@@ -138,10 +138,13 @@ async function ask(label, via, { method = "GET", path = "/api/saved", origin = n
   }
   let text = "";
   try { text = await res.text(); } catch { text = ""; }
-  let error = null;
-  if (/json/.test(res.headers.get("content-type") || "")) { try { error = JSON.parse(text).error ?? null; } catch { error = null; } }
+  // THE WHOLE BODY, parsed, and its type: a refusal that carries a stack, a message or a list in a second field
+  // is a leak, and the first version of the check read only the error word (review, 2026-11-29)
+  let parsed = null;
+  try { parsed = JSON.parse(text); } catch { parsed = null; }
+  const error = parsed && typeof parsed === "object" && !Array.isArray(parsed) ? (parsed.error ?? null) : null;
   Object.assign(rec, {
-    status: res.status, error,
+    status: res.status, error, body: parsed, type: res.headers.get("content-type"),
     acao: res.headers.get("access-control-allow-origin"),
     acac: res.headers.get("access-control-allow-credentials"),
     acx: [...res.headers.keys()].filter((k) => k.startsWith("access-control-")).sort(),
@@ -153,12 +156,35 @@ async function ask(label, via, { method = "GET", path = "/api/saved", origin = n
 }
 
 const HUNTER = "https://hunter.sledjobs.com";
-// the origins that must get nothing: look-alikes of every kind, and the odd
-const STRANGERS = ["https://sledjobs.com", "https://www.sledjobs.com", "http://hunter.sledjobs.com",
+/* THE ORIGINS THAT MUST GET NOTHING, in families. The first list was seventeen look-alikes of the one origin, and
+ * a plausible edit does not make a look-alike: it adds a SECOND origin that somebody has a reason for (a local page
+ * to try the feature, a preview of this project, a sibling site) and echoes it back. Nine such edits passed the
+ * check with no error (review, 2026-11-29), and with a loopback one a page on the person's own machine read the
+ * list. So the families an edit would reach for are here too: the loopback hosts with and without ports, this
+ * project's own pages.dev names, every sibling name a site of this domain might have, and the spellings of the one
+ * origin that a loose comparison accepts (scheme or host in another case, userinfo, an empty port, a path, a query,
+ * another domain that starts or ends alike). Header values are bytes, so every one of these can be sent. */
+const LOOKALIKES = ["https://sledjobs.com", "https://www.sledjobs.com", "http://hunter.sledjobs.com",
   "https://hunter.sledjobs.com.evil.test", "https://evilhunter.sledjobs.com", "https://hunter.sledjobs.com:8443",
   "https://hunter.sledjobs.com:443", "https://HUNTER.sledjobs.com", "https://hunter.sledjobs.com/",
   "https://hunter.solesourcejobs.com", "https://x.hunter.sledjobs.com", "https://hunter.sledjobs.com.",
   "https://evil.example", "null", "*", "", `${HUNTER}, https://evil.example`];
+const LOOPBACK = ["http://localhost", "http://localhost:8787", "http://localhost:3000", "http://localhost:8788",
+  "http://127.0.0.1", "http://127.0.0.1:8787", "http://[::1]", "http://[::1]:8787", "https://localhost",
+  "https://localhost:8787", "https://127.0.0.1:8787", "http://0.0.0.0:8787", "http://localhost.localdomain"];
+const PAGES_DEV = ["https://solesource-c6g.pages.dev", "https://abc12345.solesource-c6g.pages.dev",
+  "https://preview.solesource-c6g.pages.dev", "https://sledjobs.pages.dev", "https://hunter.pages.dev", "https://pages.dev"];
+const SIBLINGS = ["app", "admin", "api", "jobhunter", "job-hunter", "hunter-dev", "hunter2", "hunter-staging",
+  "staging", "dev", "test", "beta", "preview", "mail", "jobs", "assets", "cdn", "auth", "login", "board", "alerts",
+  "m", "h", "hunter.hunter", "hunters", "hunter-"].map((n) => `https://${n}.sledjobs.com`);
+const SPELLINGS = ["HTTPS://hunter.sledjobs.com", "https://Hunter.sledjobs.com", "https://hunter.sledjobs.com:",
+  "https://hunter.sledjobs.com?x=1", "https://hunter.sledjobs.com#x", "https://hunter.sledjobs.com/x",
+  "https://user@hunter.sledjobs.com", "https://hunter.sledjobs.com@evil.example", "https://evil.example@hunter.sledjobs.com",
+  "https://hunter.sledjobs.com%2eevil.test", "https://hunter.sledjobs.com\\@evil.example", "https://xn--hunter-sledjobs.com",
+  "https://hunter-sledjobs.com", "https://hunter.sledjobs.co", "https://hunter.sledjobs.com.au", "https://hunter.sledjobs.comm",
+  "hunter.sledjobs.com", "//hunter.sledjobs.com", "https:hunter.sledjobs.com", "https://hunter.sledjobs.org",
+  "https://hunter.sledjobs.com:80", "http://hunter.sledjobs.com:80"];
+const STRANGERS = [...new Set([...LOOKALIKES, ...LOOPBACK, ...PAGES_DEV, ...SIBLINGS, ...SPELLINGS])].filter((o) => o !== HUNTER);
 const ORIGINS = [HUNTER, ...STRANGERS, null];
 
 // ---- 1. THE ROUTE ON ITS OWN -------------------------------------------------
@@ -214,15 +240,17 @@ await ask("post_hunter", "chain", { method: "POST", origin: HUNTER, cookie: good
 await ask("post_own", "chain", { method: "POST", origin: "https://sledjobs.com", cookie: good });
 
 // every other PATH: nothing at all, even for the hunter origin
+const ENCODED = ["/api/sav%65d", "/%61pi/saved", "/api/%73aved", "/api/saved%2f", "/api/saved%00", "/api/saved%20",
+  "/api/saved%2e", "/api/saved;x=1", "/api%2fsaved", "/api/Saved%2F"];
 const OTHERS = ["/api/me", "/api/alerts", "/api/whoami", "/api/savedx", "/api/saved/x", "/x/api/saved",
-  "/api/saved%2F", "//api/saved", "/", "/data/board.json"];
+  "/api/saved%2F", "//api/saved", "/", "/data/board.json", ...ENCODED];
 for (const p of OTHERS) {
   await ask("other_path", "chain", { path: p, origin: HUNTER, cookie: good });
   await ask("other_path_signed_out", "chain", { path: p, origin: HUNTER });
   await ask("other_path_no_origin", "chain", { path: p, cookie: good });
 }
 // ... and where Pages might send such a spelling to this very route: still nothing
-for (const p of ["/api/saved/", "/API/saved", "/api/savedx", "/api/saved/x", "/api/Saved"]) {
+for (const p of ["/api/saved/", "/API/saved", "/api/savedx", "/api/saved/x", "/api/Saved", ...ENCODED]) {
   await ask("routed_elsewhere", "chain", { path: p, origin: HUNTER, cookie: good, everywhere: true });
   await ask("routed_elsewhere_signed_out", "chain", { path: p, origin: HUNTER, everywhere: true });
 }
@@ -269,7 +297,7 @@ async function unitTests(corsMod) {
     const made = { status, statusText: "", headers: new Headers(), body: new ReadableStream({ start(c) { c.close(); } }) };
     try {
       const r = corsMod.withCors(made, reqFor(HUNTER));
-      unit.no_body[status] = { status: r.status, acao: r.headers.get("access-control-allow-origin") };
+      unit.no_body[status] = { status: r.status, acao: r.headers.get("access-control-allow-origin"), vary: r.headers.get("vary") };
     } catch (e) { unit.no_body[status] = { threw: String(e && e.message) }; }
   }
   // for any other request the answer comes back as it is: nothing added, nothing taken off
@@ -283,7 +311,7 @@ async function unitTests(corsMod) {
   unit.reads = {};
   for (const [m, p] of [["GET", "/api/saved"], ["GET", "/api/saved?x=1"], ["POST", "/api/saved"], ["HEAD", "/api/saved"],
     ["OPTIONS", "/api/saved"], ["GET", "/api/saved/"], ["GET", "/API/saved"], ["GET", "/api/savedx"], ["GET", "/api/saved/x"],
-    ["GET", "/x/api/saved"], ["GET", "/"]]) {
+    ["GET", "/x/api/saved"], ["GET", "/"], ...ENCODED.map((e) => ["GET", e])]) {
     unit.reads[`${m} ${p}`] = corsMod.readsSaved(reqFor(null, { method: m, path: p }));
   }
   unit.hunter = {};

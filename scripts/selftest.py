@@ -5341,9 +5341,13 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
     a POST or another path.
     """
     import shutil, subprocess, json as _json
+    # THIS PROOF CANNOT PASS BY NOT RUNNING (review, 2026-11-29). Most checks here print a SKIP and pass when node is
+    # not installed, and for them that is a fair trade; this one is the only thing that says who may read a person's
+    # saved list, so a machine with no node (the owner's own pre-push run, a CI image that dropped it) is a failure
+    # that names what was not proven, never a silent green.
     if not shutil.which("node"):
-        print("  SKIP: node is not installed here, so the CORS answer was not run")
-        return 0
+        return fail("node is not installed here, so WHO MAY READ THE SAVED LIST WAS NOT PROVEN: this check runs "
+                    "scripts/saved_cors_harness.mjs and cannot pass without it")
     r = subprocess.run(["node", str(ROOT / "scripts" / "saved_cors_harness.mjs")],
                        capture_output=True, text=True, timeout=120, cwd=str(ROOT))
     if r.returncode:
@@ -5449,6 +5453,20 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
         if asks and "no-store" not in (a.get("cache") or ""):
             bad(f"{who}: Cache-Control is {a.get('cache')!r}; every answer to GET /api/saved is one person's list "
                 f"(or the reason there is none) and must be no-store")
+        # THE BODY, WHOLE (review, 2026-11-29): a refusal is exactly its error word and nothing else, so no layer can
+        # hand a stack, a message or a saved role to somebody the gate turned away; the list itself has its own shape
+        if asks and not str(a.get("type") or "").startswith("application/json"):
+            bad(f"{who}: the answer is {a.get('type')!r}, not application/json: a platform page or a stack as text "
+                f"is not an answer the Job Hunter page can read")
+        if asks and a.get("status") != 200 and a.get("body") != {"error": a.get("error")}:
+            bad(f"{who} (status {a.get('status')}): the body is {a.get('body')!r}; a refusal is exactly "
+                f"{{'error': {a.get('error')!r}}} and nothing else (no message, no stack, no list)")
+        if asks and a.get("status") == 200:
+            body = a.get("body") if isinstance(a.get("body"), dict) else {}
+            if sorted(body) != ["now", "ok", "owner", "removed", "saved"] or body.get("ok") is not True \
+                    or body.get("saved") != [] or body.get("removed") != {}:
+                bad(f"{who}: the list answer is {a.get('body')!r}; it is exactly ok, owner, now, saved and removed "
+                    f"(and the stand-in database holds no roles)")
         if asks:
             seen_origins.add(a.get("origin"))
         if a.get("via") == "chain" and a.get("label") in want_chain:
@@ -5469,8 +5487,28 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
                   "other_path_throws", "other_method_throws", "query_string", "post_hunter"):
         if not any(a.get("label") == label for a in answers):
             bad(f"the harness never drove {label!r}")
-    if len({o for o in seen_origins if o not in (hunter, None)}) < 12:
-        bad(f"the harness no longer tries the look-alike origins: {sorted(o for o in seen_origins if o)}")
+    for spelled in ("/api/sav%65d", "/%61pi/saved", "/api/saved%2f"):
+        for label in ("other_path", "routed_elsewhere"):
+            if not any(a.get("label") == label and a.get("path") == spelled for a in answers):
+                bad(f"the harness never asked {label!r} for the encoded spelling {spelled!r}")
+    # THE ORIGINS AN EDIT WOULD REACH FOR, written here and not read back from the harness: a local page, this
+    # project's own pages.dev names, the sibling sites of this domain, and the spellings a loose comparison accepts.
+    # An edit that lets a second origin in and echoes it back is caught only if that origin was ASKED (review,
+    # 2026-11-29: nine such edits passed when only look-alikes of the one origin were).
+    must_try = ["http://localhost", "http://localhost:8787", "http://127.0.0.1", "http://127.0.0.1:8787", "http://[::1]:8787",
+                "https://solesource-c6g.pages.dev", "https://abc12345.solesource-c6g.pages.dev",
+                "https://app.sledjobs.com", "https://admin.sledjobs.com", "https://api.sledjobs.com",
+                "https://jobhunter.sledjobs.com", "https://job-hunter.sledjobs.com", "https://hunter-dev.sledjobs.com",
+                "https://staging.sledjobs.com", "https://dev.sledjobs.com", "https://www.sledjobs.com", "https://sledjobs.com",
+                "HTTPS://hunter.sledjobs.com", "https://Hunter.sledjobs.com", "https://user@hunter.sledjobs.com",
+                "https://hunter.sledjobs.com@evil.example", "https://evil.example@hunter.sledjobs.com",
+                "https://hunter.sledjobs.com:", "https://hunter.sledjobs.com/x", "https://hunter.sledjobs.com.au",
+                "https://hunter-sledjobs.com", "http://hunter.sledjobs.com:80", "null", "*", ""]
+    untried = [o for o in must_try if o not in seen_origins]
+    if untried:
+        bad(f"the harness never asked from origins an edit could let in: {untried}")
+    if len({o for o in seen_origins if o not in (hunter, None)}) < 60:
+        bad(f"the harness no longer tries the other origins: {len({o for o in seen_origins if o})} of them")
     if None not in seen_origins:
         bad("the harness never asks without an Origin header")
     if not any(a.get("via") == "chain" and a.get("label") == "signed_out" and a.get("reached") is False
@@ -5500,19 +5538,24 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
     if u and (fz.get("status"), fz.get("location"), fz.get("acao")) != (302, "https://sledjobs.com/elsewhere", hunter):
         bad(f"_cors.js withCors on an answer whose headers cannot be changed (a redirect): {fz}")
     nb = u.get("no_body") or {}
-    if u and nb != {str(s_): {"status": s_, "acao": hunter} for s_ in (204, 205, 304)}:
-        bad(f"_cors.js withCors on an answer whose status has no body (204, 205, 304): {nb}")
+    if u and (sorted(nb) != ["204", "205", "304"]
+              or any((v.get("status"), v.get("acao"), tokens(v.get("vary"))) != (int(k), hunter, ["origin"]) for k, v in nb.items())):
+        bad(f"_cors.js withCors on an answer whose status has no body (204, 205, 304) does not say the permission AND "
+            f"Vary: Origin (a cache could hand the permission to another origin): {nb}")
     for k, v in (u.get("other_request_untouched") or {}).items():
         if v != {"status": 202, "acao": "*", "vary": None, "acac": None}:
             bad(f"_cors.js withCors changed an answer to a request that is not a GET of /api/saved ({k}): {v}")
     if u and len(u.get("other_request_untouched") or {}) != 3:
         bad("the harness no longer asks _cors.js about the requests that must be left alone")
+    # the encoded spellings too: a path is compared as sent, never decoded back onto this one
+    encoded = ["/api/sav%65d", "/%61pi/saved", "/api/%73aved", "/api/saved%2f", "/api/saved%00", "/api/saved%20",
+               "/api/saved%2e", "/api/saved;x=1", "/api%2fsaved", "/api/Saved%2F"]
     if u and u.get("reads") != {"GET /api/saved": True, "GET /api/saved?x=1": True, "POST /api/saved": False,
                           "HEAD /api/saved": False, "OPTIONS /api/saved": False, "GET /api/saved/": False,
                           "GET /API/saved": False, "GET /api/savedx": False, "GET /api/saved/x": False,
-                          "GET /x/api/saved": False, "GET /": False}:
+                          "GET /x/api/saved": False, "GET /": False, **{f"GET {e}": False for e in encoded}}:
         bad(f"_cors.js readsSaved is not 'a GET of exactly /api/saved': {u.get('reads')}")
-    if u and ({k for k, v in (u.get("hunter") or {}).items() if v} != {hunter} or len(u.get("hunter") or {}) < 15):
+    if u and ({k for k, v in (u.get("hunter") or {}).items() if v} != {hunter} or len(u.get("hunter") or {}) < 60):
         bad(f"_cors.js isHunter accepts {sorted(k for k, v in (u.get('hunter') or {}).items() if v)}: "
             f"only {hunter!r}, compared whole")
 
@@ -5535,6 +5578,36 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
     if errors[1] > errors[0]:
         fail(f"... and {errors[1] - errors[0]} more")
     return errors[1]
+
+
+def check_the_cors_proof_cannot_pass_by_not_running() -> int:
+    """With no node on the PATH, the CORS check FAILS and says what it did not prove; it never prints a SKIP and passes.
+
+    Review, 2026-11-29: check_saved_roles_reach_only_the_hunter_origin printed "SKIP" and returned 0 when node was
+    not installed, so the one proof of who may read a person's saved list vanished silently on a machine without
+    it (the owner's own pre-push run, a CI image that dropped it). Driven: PATH is pointed at an empty folder, the
+    check is run with its output held, and it must report an error that names the proof.
+    """
+    import contextlib, io, os, shutil, tempfile
+    empty = tempfile.mkdtemp()
+    keep = os.environ.get("PATH")
+    os.environ["PATH"] = empty
+    out = io.StringIO()
+    try:
+        if shutil.which("node"):
+            return fail("the PATH did not hide node, so this check proves nothing")
+        with contextlib.redirect_stdout(out):
+            n = check_saved_roles_reach_only_the_hunter_origin()
+    finally:
+        if keep is None:
+            os.environ.pop("PATH", None)
+        else:
+            os.environ["PATH"] = keep
+        shutil.rmtree(empty, ignore_errors=True)
+    said = out.getvalue()
+    if n < 1 or "NOT PROVEN" not in said or "SKIP" in said:
+        return fail(f"with no node the CORS check did not fail and name what it did not prove: {n} error(s), said {said.strip()[:200]!r}")
+    return 0
 
 
 def check_an_alert_signup_keeps_its_promises() -> int:
@@ -87542,6 +87615,7 @@ def main() -> int:
     errors += check_an_alert_signup_keeps_its_promises()
     errors += check_saved_roles_follow_the_sign_in()
     errors += check_saved_roles_reach_only_the_hunter_origin()
+    errors += check_the_cors_proof_cannot_pass_by_not_running()
     errors += check_ratings_cannot_spend_the_shared_store()
     errors += check_a_submission_cannot_flood_the_public_repo()
     errors += check_an_emailed_link_waits_for_a_person()
