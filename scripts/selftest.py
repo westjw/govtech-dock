@@ -76252,12 +76252,17 @@ def check_page_reader_none_posted_is_what_the_page_says() -> int:
     THE OWNER'S RULING: a read that produced nothing is never recorded as
     "not hiring". This is the one verdict that turns a company into a read
     board with a zero on it, so it is the one a wrong answer costs most on.
-    The pinned rule (page_reader.none_rule): a quoted sentence that is on the
-    page and reads as "nothing is open"; or, with no such sentence, a page a
-    BROWSER drew (a plain read cannot see a list a script loads) that is
-    about working there, names or frames no job board on another host, has no
-    link saying the openings are elsewhere and no line that reads as a job's
-    title. Two job-shaped links refuse either arm.
+    The pinned rule (page_reader.none_rule), after a blind review found 28
+    ways a page that lists jobs, or lists nothing because it never loaded,
+    was called empty: only a page a BROWSER drew (a plain read cannot see a
+    list a script loads, and a hidden "no jobs" template is in its text), with
+    no job-shaped link, no frame, no board, no link about jobs that leads
+    elsewhere or to a file and no line that reads as a job's title; then the
+    page's own WHOLE sentence that nothing is open, or - no sentence - a page
+    of real length that is about working there in its words and its address,
+    is no error, wall or loading screen, and names no list or control for one.
+    Each refusal is a row below, on a page long enough that nothing else
+    refuses it first.
     """
     import build_site
     import page_reader as pr
@@ -76270,50 +76275,136 @@ def check_page_reader_none_posted_is_what_the_page_says() -> int:
         got = pr.judge(answer, pr.prepare(view))
         return got.get("kind"), got.get("why")
 
+    PLAIN = "a plain read cannot see a list a script loads"
+    INVENTED = "the quoted sentence is not on the page"
+    JOB_LINK = "the page has a job-shaped link"
+    FRAME = "the page has a frame, which is where a board is embedded"
+    BOARD = "a job board is linked on the page"
+    DOC = "a link leads to a document"
+    LINK = "a link is about jobs and leads somewhere else"
+    ROLES = "the page has lines that read as job titles"
+    SHORT = "too little text, or an error, wall or loading screen"
+    IN_WORDS = "the page says in words that nothing is open, and not in a sentence quoted whole"
+    NOT_CAREERS = "not recognisably a careers page"
+    LISTED = "a line of the page names a list or a control for one"
+    QUOTED, UNQUOTED = ("none_posted", "quoted"), ("none_posted", "unquoted")
+    base = _PR_MARKETING                    # a careers page of real length that lists nothing
+    ats_ = "https://recruiting.ultipro.example.invalid/ACM1000/JobBoard/abc"
+
+    def dr(text, links=(), frames=(), url=_PR_HOME):
+        return _pr_view(text, links, drawn=True, url=url, frames=frames)
+
+    def rej(why):
+        return ("rejected", why)
+
     cases = [
-        ("the page's own sentence, quoted, on a plain read",
-         said, _pr_view(_PR_NONE), ("none_posted", "quoted")),
+        # ---- the page's own sentence: a page a browser drew, a WHOLE sentence ----
+        ("the page's own sentence, quoted, on a plain read: a plain read settles nothing",
+         said, _pr_view(_PR_NONE), rej(PLAIN)),
+        ("the page's own sentence, quoted, on a page a browser drew",
+         said, dr(_PR_NONE), QUOTED),
         ("the page's own sentence in other capitals and spacing",
          dict(said, none_quote="we have NO open  positions at this time."),
-         _pr_view(_PR_NONE), ("none_posted", "quoted")),
+         dr(_PR_NONE), QUOTED),
         ("a sentence the page does not carry",
          dict(said, none_quote="There are no vacancies right now."),
-         _pr_view(_PR_NONE, drawn=True), ("rejected", "the quoted sentence is not on the page")),
+         dr(_PR_NONE), rej(INVENTED)),
+        ("the sentence is only a clause of a longer one: 'No jobs available in Boston; 12 in Austin'",
+         dict(said, none_quote="No jobs available in Boston"),
+         dr(base + "\nNo jobs available in Boston; 12 in Austin."), rej(IN_WORDS)),
+        ("the sentence is the end of a line that starts with a team's name",
+         dict(said, none_quote="We are not hiring right now for marketing."),
+         dr(base + "\nMarketing: We are not hiring right now for marketing."), rej(IN_WORDS)),
         ("a quoted phrase that is on the page and says nothing about openings, plain read",
-         dict(said, none_quote="Join our team"), _pr_view(_PR_MARKETING),
-         ("rejected", "no quoted sentence, and the page was not drawn")),
-        ("no sentence, a careers page a browser drew that lists nothing",
-         silent, _pr_view(_PR_MARKETING, drawn=True), ("none_posted", "unquoted")),
-        ("no sentence, and the page was not drawn",
-         silent, _pr_view(_PR_MARKETING), ("rejected", "no quoted sentence, and the page was not drawn")),
-        ("no sentence, a drawn page that is not about working there",
-         silent, _pr_view("Products\nPermitting software for city halls.\nPricing\nContact",
-                          drawn=True, url="https://acmegov.example.invalid/"),
-         ("rejected", "not recognisably a careers page")),
-        ("no sentence, and a job board on another host is linked",
-         silent, _pr_view(_PR_MARKETING, (("Apply", "https://boards.greenhouse.io/acmegov"),),
-                          drawn=True),
-         ("rejected", "a job board is linked or framed on the page")),
-        ("no sentence, and a job board is framed",
-         silent, _pr_view(_PR_MARKETING, drawn=True,
-                          frames=("https://acmegov.bamboohr.com/careers",)),
-         ("rejected", "a job board is linked or framed on the page")),
-        ("no sentence, and a link says the openings are on another page",
-         silent, _pr_view(_PR_MARKETING, (("View open positions", _PR_HOME + "/openings"),),
-                          drawn=True),
-         ("rejected", "a link says the openings are on another page")),
-        ("no sentence, and a line of the page reads as a job's title",
-         silent, _pr_view(_PR_MARKETING + "\nSenior Account Executive", drawn=True),
-         ("rejected", "the page has lines that read as job titles")),
+         dict(said, none_quote="Join our team"), _pr_view(base), rej(PLAIN)),
+        ("a quoted phrase that is on the page and says nothing about openings: the page is judged on its own",
+         dict(said, none_quote="Join our team"), dr(base), UNQUOTED),
         ("the page's own sentence, beside two job-shaped links",
-         said, _pr_view(_PR_NONE, (("Account Manager", _PR_HOME + "/jobs/1"),
-                                   ("Sales Engineer", _PR_HOME + "/jobs/2")), drawn=True),
-         ("rejected", "the page has job-shaped links")),
+         said, dr(_PR_NONE, (("Account Manager", _PR_HOME + "/jobs/1"),
+                             ("Sales Engineer", _PR_HOME + "/jobs/2"))), rej(JOB_LINK)),
+        ("the page's own sentence, beside ONE job-shaped link: one role listed is a role listed",
+         said, dr(_PR_NONE, (("Account Manager", _PR_HOME + "/jobs/1"),)), rej(JOB_LINK)),
+        ("the page's own sentence, and lines that read as job titles",
+         said, dr(_PR_NONE + "\nAccount Executive\nSolutions Architect"), rej(ROLES)),
+        ("the page's own sentence, and a frame",
+         said, dr(_PR_NONE, frames=("https://acmegov.example.invalid/embed/jobs",)), rej(FRAME)),
+        ("the page's own sentence, and a board linked",
+         said, dr(_PR_NONE, (("Apply", "https://boards.greenhouse.io/acmegov"),)), rej(BOARD)),
+        ("the page's own sentence, and a list kept in a file",
+         said, dr(_PR_NONE, (("Archive", _PR_HOME + "/files/openings.pdf"),)), rej(DOC)),
+        ("the page's own sentence, and a link to the openings elsewhere",
+         said, dr(_PR_NONE, (("View all jobs", _PR_HOME + "/all"),)), rej(LINK)),
+        # ---- no sentence: a page of real length that is about working there ------
+        ("no sentence, a careers page a browser drew that lists nothing",
+         silent, dr(base), UNQUOTED),
+        ("no sentence, and the page was not drawn", silent, _pr_view(base), rej(PLAIN)),
+        ("no sentence, a drawn page of real length that is not about working there",
+         silent, dr("Products\n" + "Permitting software for city halls. " * 20,
+                    url="https://acmegov.example.invalid/"), rej(NOT_CAREERS)),
+        ("no sentence, a careers page by its words but not by its address (a home page)",
+         silent, dr(base, url="https://acmegov.example.invalid/"), rej(NOT_CAREERS)),
+        ("no sentence, a careers address whose page says nothing about working there",
+         silent, dr("Products\n" + "Permitting software for city halls. " * 20), rej(NOT_CAREERS)),
+        # what a wall, an error, a blank page, a login and a loading screen draw
+        *[(f"no sentence, a drawn page that is {what}", silent, dr(text), rej(SHORT))
+          for what, text in (
+              ("blank", ""), ("a bot wall", "Access Denied\nReference #18.4f2d1c02"),
+              ("a 404", "404 Not Found"), ("a loading screen", "Careers\nLoading..."),
+              ("a script wall", "Please enable JavaScript to view our open positions"),
+              ("a login", "Sign in to view and apply for jobs"),
+              ("a consent wall", "We value your privacy. Accept all cookies"),
+              ("a long interstitial", "Careers\n" + "Please wait while we verify that you "
+                                      "are human before we show this page. " * 12))],
+        ("no sentence, and a job board on another host is linked",
+         silent, dr(base, (("Apply", "https://boards.greenhouse.io/acmegov"),)), rej(BOARD)),
+        ("no sentence, and a job board is framed",
+         silent, dr(base, frames=("https://acmegov.bamboohr.com/careers",)), rej(FRAME)),
+        ("no sentence, and a frame of the page's own or of a host no list knows",
+         silent, dr(base, frames=("https://widgets.example.invalid/acme",)), rej(FRAME)),
+        ("no sentence, and a link to a list kept in a file",
+         silent, dr(base, (("Vacancy list", "https://acmegov.example.invalid/files/v.pdf"),)),
+         rej(DOC)),
+        *[(f"no sentence, and a link reading {text!r} to {where}", silent,
+           dr(base, ((text, href),)), rej(LINK))
+          for text, where, href in (
+              ("View open positions", "another page", _PR_HOME + "/openings"),
+              ("Job Openings", "another page", "https://acmegov.example.invalid/job-openings"),
+              ("Employment Opportunities", "another page", "https://acmegov.example.invalid/employment"),
+              ("Apply online", "a host no list knows", ats_),
+              ("Show all positions", "this page itself", _PR_HOME + "#all"))],
+        *[(f"no sentence, and a line reading {line!r}", silent, dr(base + "\n" + line), rej(LISTED))
+          for line in ("Open positions", "Current openings", "View open positions",
+                       "Show all positions", "Load more jobs", "Scroll to see more openings")],
+        *[(f"no sentence, and a line that reads as a job's title: {line!r}", silent,
+           dr(base + "\n" + line), rej(ROLES))
+          for line in ("Senior Account Executive", "Sales Lead", "Customer Success Associate",
+                       "Account Executive.", "Senior Customer Success Manager, State and Local "
+                       "Government Programs, Remote (United States) - Full time",
+                       "Senior Account Executive | Austin, TX | Sales | Full time")],
     ]
     for what, answer, view, want in cases:
         got = verdict(answer, view)
         if got != want:
             errors += fail(f"none_posted, {what}: read as {got}, want {want}")
+
+    # ---- what counts as the page saying nothing is open ----------------------
+    # (a negator that governs the noun for an opening, four words at most; and
+    # "not hiring". Never bare "hiring", "available" or "open".)
+    for sentence, want in (
+            ("We have no open positions at this time.", True),
+            ("There are currently no open positions.", True),
+            ("We do not currently have any open positions", True),
+            ("We don't have any openings right now.", True),
+            ("There are no jobs posted.", True), ("No current vacancies", True),
+            ("We are not hiring at the moment.", True),
+            ("We do not discriminate in hiring on any basis.", False),
+            ("No relocation assistance is available for these positions.", False),
+            ("Hiring is open to everybody.", False),
+            ("The office is not open on weekends.", False),
+            ("Join our team", False)):
+        if bool(pr.NONE_SHAPE.search(sentence)) is not want:
+            errors += fail(f"page_reader.NONE_SHAPE {'misses' if want else 'reads'} {sentence!r} "
+                           f"as a sentence saying nothing is open")
 
     # ---- what the company page says, in both renderers ----------------------
     org = {"page_read": {"kind": "none_posted", "on": "2026-11-29"}}
@@ -76762,6 +76853,19 @@ def check_page_reader_cache_and_caps() -> int:
                        f"script fills) was handled as {shell}, {got}: it is drawn, and only "
                        f"the drawn page is asked about - a call about a shell buys "
                        f"'unclear' every night")
+    # a "no open positions" only the plain markup carries: a template the page's
+    # own script hides when it draws the list. The plain read cannot settle
+    # "lists nothing" - it is drawn, and the drawn page is what is read.
+    hurl, hentry = site("h", {"plain": _pr_view(_PR_NONE), "drawn": listing})
+    with _pr_world({hurl: hentry}, lambda user: _PR_LISTING_ANSWER
+                   if "Analytics Engineer" in user else _PR_NONE_ANSWER) as w:
+        got = pr.read_boards([co("h")], today="2026-11-29", budget=pr.Budget())
+        flow = (len(w.asks), [h for h, _ in w.fetched])
+    if flow != (2, ["plain", "drawn"]) or (got.get("selftest-pr-h") or {}).get("kind") != "listings":
+        errors += fail(f"a page whose plain markup says nothing is open and whose drawn page "
+                       f"lists roles was read as {got}, {flow}: a plain read cannot see a list "
+                       f"a script loads, so it settles no 'lists nothing' - the drawn page is "
+                       f"asked, and what it lists is what is read")
     with _pr_world({murl: mentry}, lambda user: _PR_MARKETING_ANSWER, browser=False) as w:
         got = pr.read_boards([co("m")], today="2026-11-29", budget=pr.Budget())
         e = json.loads(w.tmp.joinpath("page_reads.json").read_text()).get("selftest-pr-m") or {}
@@ -76951,21 +77055,24 @@ def check_page_reader_is_off_until_turned_on_and_counts_as_read() -> int:
                 on, said = _pr_crawl(tmp, ["--page-reader"])
                 calls = len(w.asks)
                 cache = json.loads((tmp / "page_reads.json").read_text())
-                b_reads = sum(1 for _, u in w.fetched if u == "https://b.example.invalid/careers")
+                b_reads = sum(1 for how, u in w.fetched
+                              if how == "plain" and u == "https://b.example.invalid/careers")
             orgs = {o["id"][-1]: o for o in on["organizations"]}
             rows = [p for p in on["postings"] if p["company_id"] == "selftest-pr-a"]
             shared = [i for i in "bf" if orgs[i].get("shares_board_with")]
             if shared != ["f"] or b_reads != 1 or orgs["f"].get("page_read") \
                     or sorted(cache) != [f"selftest-pr-{i}" for i in "abce"]:
                 errors += fail(f"two companies filed under one careers page: {shared} share "
-                               f"it, the page was fetched {b_reads} time(s), and the cache "
+                               f"it, the page was read plain {b_reads} time(s), and the cache "
                                f"holds {sorted(cache)}. A shared board is one board: the "
                                f"reader reads it once, for the company that holds it")
-            if calls != 6:
+            if calls != 8:
                 errors += fail(f"five html boards nothing else could read got {calls} "
-                               f"model call(s): one each, and one more for the page the "
-                               f"plain read called not a careers page, which is drawn and "
-                               f"asked again\n{said[-300:]}")
+                               f"model call(s): one for the page that lists roles and one "
+                               f"for the page whose call failed, and TWO each for the three "
+                               f"the plain read could not settle (a plain read settles no "
+                               f"'lists nothing'; a page it calls not a careers page is "
+                               f"drawn and asked again too)\n{said[-300:]}")
             if sorted(p["title"] for p in rows) != ["Analytics Engineer",
                                                     "Senior Account Executive, Public Sector"] \
                     or any(p.get("read_by") != "page-reader" for p in rows):

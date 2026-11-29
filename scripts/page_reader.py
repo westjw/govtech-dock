@@ -29,9 +29,13 @@ checked here, in code, against the page it was sent (judge()):
   - a place that is not on the page is blanked, never published;
   - over MAX_ROLES roles, a title that is a button or a menu word, or more
     than half the roles failing: the whole answer is refused;
-  - "none_posted" needs the page's own sentence saying so, quoted and found
-    on the page, or - on a DRAWN page only - a careers page with no role-like
-    line, no board on it and no "see our openings" link leading elsewhere.
+  - "none_posted" is settled only off a page a BROWSER drew (a plain read
+    cannot see a list a script loads, and a hidden "no jobs" template is in
+    its text), with nothing on it that hides a list: no frame, no board, no
+    job-shaped link or line, no link about jobs that leads elsewhere. Then
+    the page's own whole sentence saying nothing is open, quoted and found
+    on the page - or, with no sentence, a page of real length that is about
+    working there and mentions no openings at all.
 
 A refused answer changes nothing: the company stays exactly as unread as it
 was. The label for "none_posted" is "No roles listed on their careers page
@@ -115,7 +119,7 @@ MAX_USD = 1.00
 THIN = 400                      # under this the plain page is a shell: draw it
 # bump when PROMPT changes meaning: an answer to the old question is not an
 # answer to the new one, and the hash is how a page is asked again
-PROMPT_VERSION = "1"
+PROMPT_VERSION = "2"
 
 KINDS = ("listings", "none_posted", "not_a_careers_page", "unclear")
 # the two verdicts that mean "we read this page and know what it lists"
@@ -145,8 +149,8 @@ page_kind:
 - "listings": the page itself names at least one specific job that is open.
 - "none_posted": the page is about working at this company and names no \
 specific open job. If it says so in words (for example that there are no \
-open positions), copy that sentence or phrase EXACTLY into none_quote; \
-otherwise none_quote is "".
+open positions), copy that WHOLE sentence EXACTLY into none_quote, not a \
+part of it; otherwise none_quote is "".
 - "not_a_careers_page": the page is not about working at this company.
 - "unclear": you cannot tell; or the jobs are listed somewhere else (a button \
 or a link to a job board, an embedded board that did not load); or the page \
@@ -368,7 +372,10 @@ def _lines(text: str) -> str:
 
 
 def _http(u: str) -> bool:
-    return urllib.parse.urlsplit(u or "").scheme in ("http", "https")
+    try:
+        return urllib.parse.urlsplit(u or "").scheme in ("http", "https")
+    except ValueError:                     # 'http://[x': an address that is not one
+        return False
 
 
 def prepare(view: dict) -> dict:
@@ -445,7 +452,10 @@ def _as_written(title: str, text: str) -> str:
 
 
 def _url_key(u: str) -> str:
-    p = urllib.parse.urlsplit((u or "").strip())
+    try:
+        p = urllib.parse.urlsplit((u or "").strip())
+    except ValueError:                     # an address that is not one has no key
+        return ""
     return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(),
                                     p.path.rstrip("/"), p.query, ""))
 
@@ -483,24 +493,52 @@ def furniture(title: str) -> bool:
                 or ats._JOB_COUNT.search(t))
 
 
-# the page's own words for "nothing is open"
+# the page's own words for "nothing is open": a negator that governs the noun
+# for an opening (four words between them at most), or "not hiring". NOT bare
+# "hiring" or "available" or "open": "we do not discriminate in hiring", "no
+# relocation assistance is available" and "closed on weekends, not open to the
+# public" are sentences about something else.
 NONE_SHAPE = re.compile(
-    r"\b(no|not|none|aren'?t|isn'?t|don'?t|do not|are not|is not|without|zero|0)\b"
-    r".{0,40}\b(open(ing)?s?|positions?|vacanc(y|ies)|roles?|jobs?|hiring|"
-    r"opportunit(y|ies)|listings?|available)\b", re.I | re.S)
+    r"\b(?:no|not|none|aren'?t|isn'?t|don'?t|doesn'?t|do not|are not|is not|without|zero|0)\b"
+    r"(?:\W+\w+){0,4}?\W+(?:openings?|positions?|vacanc(?:y|ies)|jobs?|roles?|"
+    r"opportunit(?:y|ies)|listings?)\b"
+    r"|\b(?:not|aren'?t|isn'?t)\s+(?:currently\s+|actively\s+)?hiring\b", re.I)
 # a page about working here
 CAREERS_SHAPE = re.compile(
     r"\b(careers?|jobs?|join (our|the) team|join us|work (with|for|at) |"
     r"open (positions|roles)|openings|we'?re hiring|employment|"
     r"opportunities)\b", re.I)
-# a link that says the list is somewhere else
-ELSEWHERE = re.compile(
-    r"\b(view|see|browse|explore|search|find|all|current|open|our|available)\b"
-    r".{0,24}\b(open(ing)?s|positions|jobs|roles|opportunities|vacancies|careers)\b",
-    re.I)
-# a short line that reads as a job's title. Narrower than render_fetch.TITLEISH
-# on purpose: "Sales", "Support" and "Partner" are menu words on a company's
-# own site, and a marketing page full of them is not a list of jobs.
+_OPENING = (r"openings?|positions?|jobs?|roles?|vacanc(?:y|ies)|"
+            r"opportunit(?:y|ies)|postings?|listings?")
+# A LIST'S HEADING OR ITS CONTROL, as a line of text or a link's words: "Open
+# positions", "View all jobs", "Show more", "Load more jobs", "Scroll for more
+# openings". A page that names its list and shows none has a list we cannot
+# see (collapsed, behind a tab, loaded on a scroll), or says there is none in a
+# sentence - and that is the quoted arm's.
+LISTISH = re.compile(
+    r"\b(?:open|current|available|all|latest|new|employment|job)\s+(?:" + _OPENING + r")\b"
+    r"|\b(?:view|see|browse|explore|search|find|show|load|scroll)\b.{0,24}"
+    r"\b(?:" + _OPENING + r"|all|more)\b|\bscroll\b", re.I)
+# a link that is ABOUT jobs: where it leads is where the openings are
+JOBWORD = re.compile(r"\b(?:openings?|positions?|jobs?|roles?|vacanc(?:y|ies)|"
+                     r"opportunit(?:y|ies)|careers?|employment|apply|hiring|"
+                     r"recruit\w*|postings?|listings?)\b", re.I)
+# a list kept in a file
+DOC_LINK = re.compile(r"\.(?:pdf|docx?|xlsx?|pptx?|csv)$", re.I)
+# a page that is an error, a wall, a login or a loading screen says so in
+# words, and none of them is a careers page that lists nothing
+WALL = re.compile(
+    r"access denied|forbidden|not found|captcha|are you (?:a )?human|"
+    r"verify (?:that )?you are|unusual traffic|checking your browser|just a moment|"
+    r"enable javascript|javascript (?:is )?(?:required|disabled)|please wait|loading|"
+    r"temporarily unavailable|service unavailable|too many requests|request blocked|"
+    r"(?:sign|log) ?in (?:is )?(?:required|to (?:view|see|apply))|must be logged in|"
+    r"\b(?:error|http)\s*[45]\d\d\b|\b[45]\d\d\s+(?:error|forbidden|not found)", re.I)
+# a short line that reads as a job's title: ROLE_LINE's words or the
+# structural reader's own (render_fetch.TITLEISH: "Sales Lead", "Customer
+# Success Associate"). A marketing page that says "Support" in its menu is
+# refused with it: a page that is not read is as it was, and a page wrongly
+# called empty says so about a company that is hiring.
 ROLE_LINE = re.compile(
     r"\b(engineer|developer|manager|director|analyst|specialist|executive|"
     r"representative|coordinator|architect|designer|scientist|consultant|"
@@ -531,75 +569,130 @@ def board_on_page(page: dict) -> str:
     return ""
 
 
+def _title_word(ln: str) -> bool:
+    if ROLE_LINE.search(ln):
+        return True
+    rx = render_fetch.TITLEISH if render_fetch is not None else ats._TITLEISH
+    return bool(rx.search(ln))
+
+
 def role_lines(page: dict) -> list[str]:
-    """Lines of the page that read as a job's title: short, no sentence, a
-    job word in them, and not the page's furniture."""
+    """Lines of the page that read as a job's title: short, a job word in
+    them, and not the page's furniture. A closing full stop does not make a
+    line a sentence ("Account Executive."), and a row that carries its place
+    and kind beside the title ("Title | Austin, TX | Sales | Full time") is
+    still short."""
     out = []
     for ln in page["text"].splitlines():
         ln = ln.strip()
-        if not (6 <= len(ln) <= 90) or len(ln.split()) > 10:
+        body = ln.rstrip(".!?:;, ")
+        if not (6 <= len(body) <= 160) or len(body.split()) > 16:
             continue
-        if ln[-1:] in ".!?" or furniture(ln) or not ROLE_LINE.search(ln):
+        if furniture(body) or not _title_word(body):
             continue
         out.append(ln)
     return out
 
 
+def _job_href(u: str) -> bool:
+    rx = render_fetch.JOB_HREF if render_fetch is not None else ats._JOB_HREF
+    return bool(rx.search(u or ""))
+
+
 def job_links(page: dict) -> int:
     """Links the two structural readers would have taken for jobs."""
-    if render_fetch is not None:
-        href_ok, title_ok = render_fetch.JOB_HREF.search, render_fetch.TITLEISH.search
-    else:                                          # pragma: no cover
-        href_ok, title_ok = ats._JOB_HREF.search, ats._TITLEISH.search
+    title_ok = render_fetch.TITLEISH.search if render_fetch is not None \
+        else ats._TITLEISH.search                  # pragma: no cover
     return sum(1 for t, u in page["links"]
                if 6 <= len(t) <= 160 and not furniture(t)
-               and href_ok(u) and title_ok(t))
+               and _job_href(u) and title_ok(t))
+
+
+def _whole(quote: str, text: str) -> bool:
+    """`quote` (already _norm'd) is a whole line of the page, or a whole
+    sentence of one - not a clause cut out of a longer sentence ("No jobs
+    available in Boston" is not "No jobs available in Boston; 12 in
+    Austin")."""
+    quote = quote.rstrip(" .!?:;")
+    for ln in text.splitlines():
+        for piece in [ln] + re.split(r"(?<=[.!?])\s+", ln):
+            if _norm(piece).rstrip(" .!?:;") == quote:
+                return True
+    return False
+
+
+def hidden_list(page: dict) -> str:
+    """Why this page may have a list we cannot see, or "". The page's own
+    sentence that nothing is open does not outweigh any of these, because
+    each one is the page saying "the openings are over there"."""
+    if page["frames"]:
+        return "the page has a frame, which is where a board is embedded"
+    if board_on_page(page):
+        return "a job board is linked on the page"
+    here = _url_key(page["url"])
+    for t, u in page["links"]:
+        if DOC_LINK.search(urllib.parse.urlsplit(u).path):
+            return "a link leads to a document"
+        if LISTISH.search(t) or (JOBWORD.search(t) and _url_key(u) != here):
+            return "a link is about jobs and leads somewhere else"
+    if role_lines(page):
+        return "the page has lines that read as job titles"
+    return ""
 
 
 def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
     """May this page be recorded as "no roles listed on the page"?
 
-    PINNED (2026-11-29). Either way, a page with two job-shaped links is
-    refused: the model says nothing and the page says otherwise. Then:
+    A PAGE A BROWSER DREW, WITH NOTHING ON IT THAT HIDES A LIST. A plain read
+    never settles it: a page's script loads its list after the markup, and
+    the markup of a page that does can carry a "no jobs" template the page
+    never shows. Then, on the page a person sees:
 
-      QUOTED - the answer's none_quote is on the page word for word and
-      reads as "nothing is open" (NONE_SHAPE). The page said it; we repeat
-      what it lists, never that the company is not hiring. A quote that is
-      NOT on the page is an invention, and refuses the answer outright.
-
-      UNQUOTED - only on a page a browser DREW (a plain read cannot see a
-      list a script loads), which is about working there (CAREERS_SHAPE),
-      names or frames no job board on another host, has no link saying the
-      openings are elsewhere, and has no line that reads as a job's title.
+      - no job-shaped link (one is a role that is listed), no frame, no board
+        on another host, no link about jobs that leads somewhere else or to a
+        document, no line that reads as a job's title (hidden_list);
+      - QUOTED: the answer's none_quote is on the page word for word, is a
+        WHOLE sentence or line of it and reads as "nothing is open"
+        (NONE_SHAPE). The page said it; we repeat what it lists, never that
+        the company is not hiring. A quote that is NOT on the page is an
+        invention, and refuses the answer outright;
+      - or UNQUOTED: a page of real length (THIN), about working there in its
+        words AND its address, that is no error, wall or loading screen, says
+        in no sentence that nothing is open (that is the quoted arm's, whole)
+        and names no list or list control in any line (LISTISH).
 
     WHY THE SECOND ARM EXISTS: 40% of the measured html boards are a careers
     page that lists nothing ("Join our team", "send us your resume"). That
     the page lists no role is true and useful; that they are not hiring is
-    not ours to say, and the label never says it."""
-    if job_links(page) >= 2:
-        return False, "the page has job-shaped links"
+    not ours to say, and the label never says it. WHY IT IS SO NARROW: the
+    arm is the absence of signs, and an empty page, a bot wall, a 404, a
+    login and a collapsed list all have none. Every sign a blind review
+    found is a clause above, and where a page is doubtful it is refused:
+    unread is what it was."""
+    if job_links(page):
+        return False, "the page has a job-shaped link"
     hay = _norm(page["text"])
     quote = answer.get("none_quote")
     q = _norm(quote) if isinstance(quote, str) else ""
-    if q:
-        if q not in hay:
-            return False, "the quoted sentence is not on the page"
-        if 8 <= len(q) <= 400 and NONE_SHAPE.search(q):
-            return True, "quoted"
-        # on the page, and not a sentence about openings: judged as unquoted
+    if q and q not in hay:
+        return False, "the quoted sentence is not on the page"
     if not page["drawn"]:
-        return False, "no quoted sentence, and the page was not drawn"
-    if not (CAREERS_SHAPE.search(page["text"])
-            or CAREERS_SHAPE.search(urllib.parse.urlsplit(page["url"]).path.replace("-", " "))):
+        return False, "a plain read cannot see a list a script loads"
+    why = hidden_list(page)
+    if why:
+        return False, why
+    if q and 8 <= len(q) <= 400 and NONE_SHAPE.search(q) and _whole(q, page["text"]):
+        return True, "quoted"
+    # on the page, and not a whole sentence about openings: judged as unquoted
+    if len(page["text"]) < THIN or WALL.search(page["text"]):
+        return False, "too little text, or an error, wall or loading screen"
+    if NONE_SHAPE.search(page["text"]):
+        return False, "the page says in words that nothing is open, and not in a sentence quoted whole"
+    path = urllib.parse.urlsplit(page["url"]).path.replace("-", " ").replace("_", " ")
+    if not (CAREERS_SHAPE.search(page["text"]) and CAREERS_SHAPE.search(path)):
         return False, "not recognisably a careers page"
-    if board_on_page(page):
-        return False, "a job board is linked or framed on the page"
-    here = _url_key(page["url"])
-    for t, u in page["links"]:
-        if ELSEWHERE.search(t) and _url_key(u) != here:
-            return False, "a link says the openings are on another page"
-    if role_lines(page):
-        return False, "the page has lines that read as job titles"
+    if any(LISTISH.search(ln) for ln in page["text"].splitlines()):
+        return False, "a line of the page names a list or a control for one"
     return True, "unquoted"
 
 
