@@ -76042,6 +76042,9 @@ def check_the_batch_screen_runs_right_under_its_own_script() -> int:
 
 _PR_HOME = "https://acmegov.example.invalid/careers"
 _PR_CANARY = "zebra-quartz-lantern is our internal motto"
+# what a stubbed model "says" when the call was PAID FOR and its answer was not
+# JSON (cut off at max_tokens): the call costs, and llm.ask returns None
+_PR_PAID_NOTHING = object()
 
 
 def _pr_view(text: str, links=(), *, drawn: bool = False, url: str = _PR_HOME,
@@ -76116,14 +76119,17 @@ def _pr_world(pages: dict, answer, *, key: str = "k", browser: bool = True,
         rec.asks.append((system, user, kind, {"thinking": thinking, "model": model,
                                               "max_tokens": max_tokens}))
         got = answer(user)
+        if got is _PR_PAID_NOTHING:
+            rec.spent += usd
+            return None
         if got is not None:
             rec.spent += usd
         return got
 
-    keep = (pr.plain_view, pr.drawn_view, pr.can_draw, pr._allowed, pr.CACHE,
+    keep = (pr.plain_view, pr.drawn_view, pr.can_draw, pr._allowed, pr._barred, pr.CACHE,
             pr.TRIAL_OUT, pr.TRIAL, llm.ask, llm.key, llm.spent)
     pr.plain_view, pr.drawn_view = get("plain"), get("drawn")
-    pr.can_draw, pr._allowed = (lambda: browser), allowed
+    pr.can_draw, pr._allowed, pr._barred = (lambda: browser), allowed, (lambda u: not allowed(u))
     pr.CACHE, pr.TRIAL_OUT = rec.tmp / "page_reads.json", rec.tmp / "trial-results.json"
     llm.ask, llm.key = ask, (lambda: key)
     llm.spent = lambda: (len(rec.asks), rec.spent)
@@ -76132,7 +76138,7 @@ def _pr_world(pages: dict, answer, *, key: str = "k", browser: bool = True,
             rec.said = said
             yield rec
     finally:
-        (pr.plain_view, pr.drawn_view, pr.can_draw, pr._allowed, pr.CACHE,
+        (pr.plain_view, pr.drawn_view, pr.can_draw, pr._allowed, pr._barred, pr.CACHE,
          pr.TRIAL_OUT, pr.TRIAL, llm.ask, llm.key, llm.spent) = keep
         shutil.rmtree(rec.tmp, ignore_errors=True)
 
@@ -76928,6 +76934,25 @@ def check_page_reader_cache_and_caps() -> int:
         if (b.max_calls, b.max_usd, c.max_calls, c.max_usd) != (7, 0.25, 3, 0.5):
             errors += fail("page_reader.caps_from does not read the env, or a flag does not "
                            "beat it")
+        # A CAP THAT IS NOT A REAL NUMBER IS THE DEFAULT, and none passes llm.py's own:
+        # "nan" and "inf" compare false against everything, so a cap of nan never bites
+        for raw, want in (("nan", pr.MAX_USD), ("inf", pr.MAX_USD), ("-inf", pr.MAX_USD),
+                          ("1e9", llm.MAX_SPEND), ("1,00", pr.MAX_USD), ("$1", pr.MAX_USD),
+                          ("0.5", 0.5)):
+            os.environ["PAGE_READER_MAX_USD"] = raw
+            b = pr.caps_from()
+            b.usd = 5000.0
+            if b.max_usd != want or not b.full():
+                errors += fail(f"PAGE_READER_MAX_USD={raw!r} made a dollar cap of {b.max_usd} "
+                               f"(want {want}), and a run that spent $5,000 was "
+                               f"{'told to stop' if b.full() else 'NOT told to stop'}: a cap "
+                               f"that is not a real number is the default, and none is past "
+                               f"llm.py's own")
+        os.environ["PAGE_READER_MAX_USD"] = "0.25"
+        for flag in (float("nan"), float("inf")):
+            if pr.caps_from(3, flag).max_usd != pr.MAX_USD:
+                errors += fail(f"--max-usd {flag} (a flag) made a dollar cap of "
+                               f"{pr.caps_from(3, flag).max_usd}, not the default")
     finally:
         for k, v in keep_env.items():
             os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
@@ -77035,6 +77060,177 @@ def check_page_reader_cache_and_caps() -> int:
     if got:
         errors += fail(f"a company whose careers address changed kept the answer read off "
                        f"the old address: {got}")
+
+    # ---- a verdict that says nothing about a page keeps what read it ----------
+    # The page changed by a line, the model said "unclear" (or its answer held
+    # a menu word), and the company's two published roles were gone: the cache
+    # entry was overwritten by a call that read nothing.
+    furniture_row = dict(_PR_LISTING_ANSWER, roles=_PR_LISTING_ANSWER["roles"][:1]
+                         + [{"title": "Learn more", "location": "", "url": ""}])
+    for what, bad in (("a furniture row in the answer (refused)", furniture_row),
+                      ("unclear", {"page_kind": "unclear", "roles": [], "none_quote": ""}),
+                      ("not a careers page", {"page_kind": "not_a_careers_page", "roles": [],
+                                              "none_quote": ""})):
+        for drawing in (False, True):
+            aurl, aentry = site("a", {"plain": listing, "drawn": listing})
+            said_ = {"ans": _PR_LISTING_ANSWER}
+            with _pr_world({aurl: aentry}, lambda user: said_["ans"], browser=drawing) as w:
+                pr.read_boards([co("a")], today="2026-11-29", budget=pr.Budget())
+                moved = dict(aentry["plain"], text=_PR_LISTING + "\nNew this week.")
+                aentry["plain"], aentry["drawn"] = moved, moved
+                said_["ans"] = bad
+                kept_ = pr.read_boards([co("a")], today="2026-11-30", budget=pr.Budget())
+                on_file = json.loads(w.tmp.joinpath("page_reads.json").read_text()).get("selftest-pr-a") or {}
+                late_ = pr.read_boards([co("a")], today="2026-12-14", budget=pr.Budget())
+            k = kept_.get("selftest-pr-a") or {}
+            if k.get("kind") != "listings" or k.get("fetched") is not False or len(k.get("roles") or []) != 2 \
+                    or on_file.get("kind") != "listings" or on_file.get("checked") != "2026-11-29":
+                errors += fail(f"a call that said {what} about a page that listed two roles "
+                               f"yesterday ({'drawn' if drawing else 'no browser'}) left {k}, "
+                               f"and the file {on_file.get('kind')} checked "
+                               f"{on_file.get('checked')}: a verdict that says nothing about "
+                               f"the page does not replace an answer that read it, and the answer "
+                               f"on file is carried, marked not read tonight")
+            if (late_.get("selftest-pr-a") or {}).get("kind") == "listings":
+                errors += fail(f"the answer on file was still carried {pr.FRESH_DAYS}+ days after "
+                               f"it was read, past a call that said {what}")
+
+    # ---- a call that was paid for and gave nothing usable is remembered -------
+    # (cut off at max_tokens, or not JSON). It was forgotten, so the same page
+    # was asked and billed every night and sat first in the order.
+    purl, pentry = site("a", {"plain": listing})
+    with _pr_world({purl: pentry}, lambda user: _PR_PAID_NOTHING, browser=False) as w:
+        runs = []
+        for day in ("2026-11-29", "2026-11-30", "2026-12-01"):
+            got = pr.read_boards([co("a")], today=day, budget=pr.Budget())
+            runs.append((len(w.asks), (got.get("selftest-pr-a") or {}).get("kind")))
+        pentry["plain"] = dict(pentry["plain"], text=_PR_LISTING + "\nChanged.")
+        pr.read_boards([co("a")], today="2026-12-02", budget=pr.Budget())
+        after_change = len(w.asks)
+        e = json.loads(w.tmp.joinpath("page_reads.json").read_text()).get("selftest-pr-a") or {}
+    if [r[0] for r in runs] != [1, 1, 1] or runs[0][1] != "rejected" or after_change != 2 \
+            or e.get("kind") != "rejected" or "JSON" not in (e.get("why") or ""):
+        errors += fail(f"a page whose answers come back cut off or not JSON was asked "
+                       f"{[r[0] for r in runs]} times over three nights and {after_change} once "
+                       f"it changed (want 1, 1, 1 and 2), and is on file as {e}: a paid answer "
+                       f"that says nothing is a refused answer, remembered with the page's hash")
+
+    # ---- a carried answer is not repeated for a page that has closed itself ---
+    # A drawn entry is carried when the browser has no turn. robots.txt is asked
+    # of its address first: what we may not read we stop saying we read.
+    drawn_entry = {"url": _PR_HOME, "via": "drawn", "hash": "0" * 64, "kind": "listings",
+                   "roles": [{"title": "Analytics Engineer", "location": "", "url": _PR_HOME}],
+                   "dropped": 0, "asked": "2026-11-27", "checked": "2026-11-27"}
+    for closed in (False, True):
+        held = {"selftest-pr-a": dict(drawn_entry)}
+        with _pr_world({_PR_HOME: {"plain": listing}}, lambda user: None, browser=False,
+                       allowed=lambda u: not closed) as w:
+            got = pr.Reader(held, today="2026-11-29", budget=pr.Budget()).read(
+                "selftest-pr-a", _PR_HOME)
+        if closed and (got is not None or held):
+            errors += fail(f"a drawn answer carried for want of a browser was repeated for a "
+                           f"page robots.txt now closes: {got}, cache {sorted(held)}")
+        if not closed and ((got or {}).get("kind") != "listings" or (got or {}).get("fetched") is not False):
+            errors += fail(f"a drawn answer carried for want of a browser on an open page came "
+                           f"back as {got}")
+    nurl = site("a", {"plain": listing})[0]
+    with _pr_world({nurl: {"plain": pr.ats.AtsError("network error")}},
+                   lambda user: None, allowed=lambda u: False) as w:
+        pr.save_cache({"selftest-pr-a": dict(drawn_entry, url=nurl, via="plain")})
+        got = pr.read_boards([co("a")], today="2026-11-29", budget=pr.Budget())
+        left = json.loads(w.tmp.joinpath("page_reads.json").read_text())
+    if got or left:
+        errors += fail(f"a page that could not be fetched tonight and that robots.txt closes "
+                       f"was carried: {got} {sorted(left)}")
+
+    # ---- one page cannot end the night ---------------------------------------
+    # A model can write an address Python cannot parse ('https://[x'), an API
+    # can answer 200 with something that is not JSON: either made an exception
+    # that threw away what the pages before it had paid for.
+    three = dict(site(i, {"plain": listing}) for i in "abc")
+    real_judge, real_read = pr.judge, pr.Reader.read
+
+    def judge_crashes(answer, page):
+        if "b.example.invalid" in page["url"]:
+            raise ValueError("Invalid IPv6 URL")
+        return real_judge(answer, page)
+
+    def read_crashes(self, cid, url, plain=None):
+        if cid.endswith("b"):
+            raise RuntimeError("a bug nobody has met")
+        return real_read(self, cid, url, plain)
+
+    def model_crashes(user):
+        if "b.example.invalid" in user:
+            raise ValueError("Expecting value: line 1 column 1 (char 0)")
+        return _PR_LISTING_ANSWER
+    try:
+        for what, patch, model, want_b in (
+                ("the checks raise on a model's answer", lambda: setattr(pr, "judge", judge_crashes),
+                 lambda user: _PR_LISTING_ANSWER, "rejected"),
+                ("the whole of one page's read raises", lambda: setattr(pr.Reader, "read", read_crashes),
+                 lambda user: _PR_LISTING_ANSWER, None),
+                ("llm.ask raises on a reply it cannot read", lambda: None, model_crashes, None)):
+            patch()
+            with _pr_world(three, model) as w:
+                got = pr.read_boards([co(i) for i in "abc"], today="2026-11-29", budget=pr.Budget())
+                wrote = json.loads(w.tmp.joinpath("page_reads.json").read_text()) \
+                    if w.tmp.joinpath("page_reads.json").exists() else None
+            pr.judge, pr.Reader.read = real_judge, real_read
+            wrote = wrote or {}
+            if [k for k in sorted(got) if k != "selftest-pr-b"] != ["selftest-pr-a", "selftest-pr-c"] \
+                    or (got.get("selftest-pr-b") or {}).get("kind") != want_b \
+                    or not {"selftest-pr-a", "selftest-pr-c"} <= set(wrote) \
+                    or (wrote.get("selftest-pr-b") or {}).get("kind") != want_b:
+                errors += fail(f"{what} on one of three pages: the three came back as "
+                               f"{ {k: v.get('kind') for k, v in got.items()} } and the cache "
+                               f"holds {sorted(wrote)}: one page does not end the night's work "
+                               f"or throw away what the pages around it paid for - an answer "
+                               f"the checks cannot read is a refused answer (remembered), and a "
+                               f"page that raised is as unread as it was")
+    except Exception as exc:                           # noqa: BLE001
+        errors += fail(f"a page that raised ended the run: {type(exc).__name__}: {exc}")
+    finally:
+        pr.judge, pr.Reader.read = real_judge, real_read
+    # ...and what the pages before it paid for is on disk even when the run itself is stopped
+    def read_interrupted(self, cid, url, plain=None):
+        if cid.endswith("b"):
+            raise KeyboardInterrupt
+        return real_read(self, cid, url, plain)
+    pr.Reader.read = read_interrupted
+    try:
+        with _pr_world(three, lambda user: _PR_LISTING_ANSWER) as w:
+            try:
+                pr.read_boards([co(i) for i in "abc"], today="2026-11-29", budget=pr.Budget())
+            except KeyboardInterrupt:
+                pass
+            wrote = json.loads(w.tmp.joinpath("page_reads.json").read_text()) \
+                if w.tmp.joinpath("page_reads.json").exists() else {}
+    finally:
+        pr.Reader.read = real_read
+    if "selftest-pr-a" not in wrote:
+        errors += fail("a run stopped half way left no cache: the answers the pages before it "
+                       "had paid for are on disk whenever the run ends (page_reader.read_boards "
+                       "saves in a finally)")
+    # robots.txt that is unreachable is not robots.txt saying no: an answer on file is
+    # dropped for a refusal only, never for a bad minute
+    keep_verdict = robots.verdict
+    try:
+        for verdict_, want in ((robots.Verdict(False, "closed", "disallowed"), True),
+                               (robots.Verdict(False, "HTTP 503", "server"), False),
+                               (robots.Verdict(False, "no answer", "network"), False),
+                               (robots.ALLOWED, False)):
+            robots.verdict = lambda url, fetch=None, v=verdict_: v
+            if pr._barred(_PR_HOME) is not want:
+                errors += fail(f"page_reader._barred says {not want} for a robots.txt verdict of "
+                               f"{verdict_.kind!r}: an answer on file is dropped when robots.txt "
+                               f"says no, and never because it did not answer")
+    finally:
+        robots.verdict = keep_verdict
+    if pr.MAX_TOKENS < pr.MAX_ROLES * 45 or pr.MAX_TOKENS > llm.MAX_OUTPUT:
+        errors += fail(f"the answer's room is {pr.MAX_TOKENS} tokens for up to {pr.MAX_ROLES} "
+                       f"roles at about 45 each: an answer cut off at the limit is paid for, "
+                       f"unusable, and was asked again every night")
     return errors
 
 

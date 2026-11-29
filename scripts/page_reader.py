@@ -72,6 +72,7 @@ import datetime as dt
 import hashlib
 import html as html_lib
 import json
+import math
 import os
 import pathlib
 import re
@@ -112,7 +113,8 @@ LINKS_CAP = 150                 # links sent, per page
 LINK_TEXT_CAP = 120
 LINKS_CHARS_CAP = 12_000        # and their lines together
 MAX_ROLES = 150                 # more than this is a search rail, not a board
-MAX_TOKENS = 6_000              # the answer's room; under llm.MAX_OUTPUT
+MAX_TOKENS = 8_000              # the answer's room: 150 roles are ~6,800 tokens, and a
+                                # cut-off answer is paid for and unusable (llm.MAX_OUTPUT)
 FRESH_DAYS = 14                 # an unchanged page is not asked again sooner
 MAX_CALLS = 150                 # per run, unless a flag or the env says less/more
 MAX_USD = 1.00
@@ -359,6 +361,12 @@ def _allowed(url: str) -> bool:
     so a view handed in from anywhere else is held to the same rule before a
     character of it is sent to a model."""
     return bool(robots.allowed(url))
+
+
+def _barred(url: str) -> bool:
+    """robots.txt says NO to this address - not "it did not answer": an
+    answer on file is only dropped for a refusal, never for a bad minute."""
+    return robots.verdict(url).kind == "disallowed"
 
 
 def _lines(text: str) -> str:
@@ -831,23 +839,30 @@ class Budget:
 
 
 def caps_from(calls=None, usd=None) -> Budget:
-    """Flags first, then the environment, then the small defaults."""
+    """Flags first, then the environment, then the small defaults.
+
+    A CAP THAT IS NOT A REAL NUMBER IS THE DEFAULT, and a dollar cap is never
+    past llm.py's own. "nan" and "inf" parse as floats and compare false
+    against everything, so `spent >= cap` is never true: the box on the
+    trial's workflow that takes the dollar cap would have switched it off."""
     def pick(flag, env, default, cast):
-        if flag is not None:
-            return cast(flag)
-        raw = os.environ.get(env, "").strip()
+        raw = flag if flag is not None else os.environ.get(env, "").strip()
         try:
-            return cast(raw) if raw else default
-        except ValueError:
+            got = cast(raw) if raw not in (None, "") else default
+        except (TypeError, ValueError):
             return default
+        return default if isinstance(got, float) and not math.isfinite(got) else got
     return Budget(pick(calls, "PAGE_READER_MAX_CALLS", MAX_CALLS, int),
-                  pick(usd, "PAGE_READER_MAX_USD", MAX_USD, float))
+                  min(pick(usd, "PAGE_READER_MAX_USD", MAX_USD, float), llm.MAX_SPEND))
 
 
 def ask(page: dict, budget: Budget, *, model: str = MODEL) -> dict | None:
-    """One call for one page, judged. None when nothing was asked or nothing
-    usable came back (no key, a cap, a failed or cut-off call): the caller
-    keeps whatever it had. Otherwise judge()'s dict, with `usd` added."""
+    """One call for one page, judged. None when nothing was asked or no call
+    came back (no key, a cap, a request that failed): the caller keeps whatever
+    it had. A call that was PAID FOR and gave nothing usable (cut off, or not
+    JSON) is a "rejected" verdict, so it is remembered like any other and the
+    page is not asked, and billed, again every night. Otherwise judge()'s
+    dict, with `usd` added."""
     if model not in llm.PRICES:
         # an unpriced model costs "$0.00" here and the dollar cap never bites
         raise ValueError(f"{model} is not in llm.PRICES, so its cost cannot be capped")
@@ -871,11 +886,24 @@ def ask(page: dict, budget: Budget, *, model: str = MODEL) -> dict | None:
         print(f"  page reader: {exc}", flush=True)
         budget.max_calls = budget.calls
         return None
+    except Exception as exc:                       # noqa: BLE001 - a reply llm.py could not read
+        print(f"  page reader: the call failed ({type(exc).__name__})", flush=True)
+        return None
     usd = max(0.0, llm.spent()[1] - before)
     budget.usd += usd
     if answer is None:
-        return None
-    out = judge(answer, page)
+        if not usd:
+            return None
+        return {"kind": "rejected", "roles": [], "dropped": 0, "usd": usd,
+                "why": "the answer was cut off or was not JSON"}
+    try:
+        out = judge(answer, page)
+    except Exception:                              # noqa: BLE001
+        # A MODEL'S ANSWER IS UNTRUSTED INPUT. One the checks cannot read is
+        # refused, and never ends the night's work (or throws away what the
+        # pages before it paid for).
+        out = {"kind": "rejected", "roles": [], "dropped": 0,
+               "why": "the answer could not be checked"}
     out["usd"] = usd
     return out
 
@@ -965,12 +993,34 @@ class Reader:
             return None
         return e
 
-    def _carry(self, cid: str):
+    def _carry(self, cid: str, url: str):
+        """The answer on file while it is younger than FRESH_DAYS, marked not
+        read tonight. It is the claim "we read this page" made again, so
+        robots.txt is asked of its address first: a page that has closed
+        itself to us since is dropped, not repeated for two more weeks."""
         e = self.cache.get(cid)
         if e and fresh(e.get("checked"), self.today):
+            if _barred(url):
+                self.cache.pop(cid, None)
+                self._count("kept out by robots.txt")
+                return None
             self._count("carried")
             return outcome(e, False)
         return None
+
+    def _record(self, cid: str, url: str, page: dict, res: dict, h: str) -> dict:
+        """The outcome for a page that was just asked about. A verdict that
+        says nothing about the page (rejected, unclear, not a careers page)
+        never replaces an answer that READ it and is still inside FRESH_DAYS:
+        that one stands, marked not read tonight. Otherwise one flaky call
+        deletes a company's published roles - the page changed by a line,
+        the model said "unclear", and two roles were gone."""
+        prior = self.cache.get(cid)
+        if (res["kind"] not in READ and prior and prior.get("kind") in READ
+                and fresh(prior.get("checked"), self.today)):
+            self._count("kept the answer on file")
+            return outcome(prior, False)
+        return outcome(self._keep(cid, url, page, res, h), True)
 
     def _keep(self, cid: str, url: str, page: dict, res: dict, h: str) -> dict:
         e = {"url": url, "via": "drawn" if page["drawn"] else "plain", "hash": h,
@@ -1004,7 +1054,7 @@ class Reader:
             return self._draw(cid, url, e, None)
         page = prepare(plain) if plain is not None else self._view(cid, plain_view, url)
         if page is None:
-            return self._carry(cid)
+            return self._carry(cid, url)
         if len(page["text"]) < THIN:
             return self._draw(cid, url, e, None)
         h = digest(page)
@@ -1017,9 +1067,9 @@ class Reader:
         res = ask(page, self.budget, model=self.model)
         if res is None:
             self._count("not asked")
-            return self._carry(cid)
+            return self._carry(cid, url)
         if res["kind"] in READ:
-            return outcome(self._keep(cid, url, page, res, h), True)
+            return self._record(cid, url, page, res, h)
         return self._draw(cid, url, e, (page, res, h))
 
     def _draw(self, cid: str, url: str, e, fallback):
@@ -1028,10 +1078,10 @@ class Reader:
         made ((page, res, hash)), or None."""
         def settle():
             if isinstance(fallback, tuple):
-                return outcome(self._keep(cid, url, *fallback), True)
+                return self._record(cid, url, *fallback)
             if isinstance(fallback, dict):
                 return outcome(fallback, True)
-            return self._carry(cid)
+            return self._carry(cid, url)
 
         if not can_draw() or self.drawing >= self.draw_seconds:
             self._count("waiting for a browser turn")
@@ -1051,7 +1101,7 @@ class Reader:
         if res is None:
             self._count("not asked")
             return settle()
-        return outcome(self._keep(cid, url, page, res, h), True)
+        return self._record(cid, url, page, res, h)
 
 
 def order(companies: list, cache: dict) -> list:
@@ -1096,21 +1146,30 @@ def read_boards(companies: list, *, today: str | None = None,
     with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
         views = list(ex.map(plain, todo))
     out = {}
-    for c, v in zip(todo, views):
-        url = c["ats"]["ref"]
-        if isinstance(v, robots.Refused) and getattr(v, "kind", "disallowed") == "disallowed":
-            cache.pop(c["id"], None)
-            rd._count("kept out by robots.txt")
-            continue
-        if isinstance(v, Exception):
-            rd._count("could not be reached")
-            got = rd._carry(c["id"])
-        else:
-            got = rd.read(c["id"], url, plain=v)
-        if got is not None:
-            out[c["id"]] = got
-    if write:
-        save_cache(cache, cache_path)
+    try:
+        for c, v in zip(todo, views):
+            url = c["ats"]["ref"]
+            try:
+                if isinstance(v, robots.Refused) and getattr(v, "kind", "disallowed") == "disallowed":
+                    cache.pop(c["id"], None)
+                    rd._count("kept out by robots.txt")
+                    continue
+                if isinstance(v, Exception):
+                    rd._count("could not be reached")
+                    got = rd._carry(c["id"], url)
+                else:
+                    got = rd.read(c["id"], url, plain=v)
+            except Exception:                       # noqa: BLE001
+                # ONE PAGE DOES NOT END THE NIGHT. What the pages before it
+                # paid for is in the cache, and what is on file for this one
+                # is carried.
+                rd._count("failed")
+                got = rd._carry(c["id"], url)
+            if got is not None:
+                out[c["id"]] = got
+    finally:
+        if write:
+            save_cache(cache, cache_path)
     said = ", ".join(f"{n} {k}" for k, n in sorted(rd.stats.items()))
     print(f"  page reader: {len(todo)} page(s); {said or 'nothing to do'}; "
           f"{rd.budget.calls} call(s), ${rd.budget.usd:.2f}", flush=True)
