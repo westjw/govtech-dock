@@ -3450,12 +3450,28 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     # limit is on the caller, and the Mac is one caller: the size question
     # and the read below would ask it as the probe would. Listed, and asked
     # again by the next plan - a failure of the day, never a doubt to file.
-    quiet = verify_boards.workday_quiet() if kind == "workday" else None
-    if quiet:
+    #
+    # ASKED AGAIN WHENEVER A WORKDAY QUESTION COMES BACK UNANSWERED (repair R3,
+    # 2026-11-28). The Workday gate asks workday_quiet again right before each
+    # request it sends, so a window that opens after this question, the Mac's
+    # job taking its lock, a wait that runs into a window or a 429 keeps the
+    # size question, the read or a posting's detail unsent - and the seams
+    # (add_company.board_total and read_board keep 70 characters of the reason,
+    # _failure 200) answered as a failure: 'size unknown ... skipped with the
+    # giants', 'the board did not read', 'failed on the day', each cutting the
+    # reason mid-word. Nothing failed and nothing is a giant. Where the door
+    # may not ask Workday now, the row says that, in these words and whole.
+    def held_off():
+        quiet = verify_boards.workday_quiet() if kind == "workday" else None
+        if not quiet:
+            return None
         return _skip(base, "unreadable",
                      f"no Workday host is asked now ({quiet}); it is asked again on the next "
                      f"plan, and a failure on the day is not a doubt to file", error=quiet,
                      **_carry(doubts))
+    held = held_off()
+    if held:
+        return held
     # HOW BIG, BEFORE ANYTHING ELSE, where the read cannot say. One request
     # instead of the hundred and twenty a full Workday read of a giant took
     # before it was skipped anyway.
@@ -3465,10 +3481,11 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         total, how = ctx["total"][exact]
         total = _count(total)
         if total is None and kind in PARTIAL:
-            return _skip(base, "size-unknown",
-                         f"size unknown - {PARTIAL[kind]}, and the board's own total could "
-                         f"not be had ({how}). A board nobody can show to hold fewer than "
-                         f"{GIANT} postings is skipped with the giants", **_carry(doubts))
+            return held_off() or _skip(
+                base, "size-unknown",
+                f"size unknown - {PARTIAL[kind]}, and the board's own total could "
+                f"not be had ({how}). A board nobody can show to hold fewer than "
+                f"{GIANT} postings is skipped with the giants", **_carry(doubts))
         if total is not None:
             base["board_total"] = total
             if total >= GIANT:
@@ -3483,8 +3500,8 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
     if not ok:
         # kept with its error and never retried: a refusal is an answer for
         # today, and a board that will not read is not a board that is wrong
-        return _skip(base, "unreadable", f"the board did not read: {detail}", error=detail,
-                     **_carry(doubts))
+        return held_off() or _skip(base, "unreadable", f"the board did not read: {detail}",
+                                   error=detail, **_carry(doubts))
     if seen.get("too_big"):
         # read once, under the number, and found to be a giant before any
         # posting was followed: it is not asked whose it is either
@@ -3539,10 +3556,11 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         # every day - skipped on that label, they never reached a person.
         # They, a page that refused and a page that is gone are held below
         # like any other board that names nobody, with the reason.
-        return _skip(base, "unreadable",
-                     f"the board read, and asking it whose it is failed on the day "
-                     f"({how}); it is asked again on the next plan, and a failure on the "
-                     f"day is not a doubt to file", error=how, **_carry(doubts))
+        return held_off() or _skip(
+            base, "unreadable",
+            f"the board read, and asking it whose it is failed on the day "
+            f"({how}); it is asked again on the next plan, and a failure on the "
+            f"day is not a doubt to file", error=how, **_carry(doubts))
     verdict = verify_boards.proven(c, said)
     names = [str(n).strip() for n in (said.get("names") or []) if str(n).strip()]
     stated = said.get("stated") is True
@@ -3634,7 +3652,17 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
             base["leans_on"] = leans    # the boards on file it was compared by
         return {"action": "WIRE", **base}
 
-    mismatch = not passed and stated and bool(names)
+    # A WORKDAY SAMPLE THAT NAMES SOMEBODY ELSE ALONE IS MISMATCH TOO (repair
+    # R4, 2026-11-28): `stated` is never true of a Workday board, so the old
+    # line filed a brand's site naming its parent on every posting (the shape
+    # the ruling named) as `unknown`, and the desk's red parent warning never
+    # showed. proven() says it (`elsewhere`: a posting named an employer and
+    # not one name read is this company's); two entities under their own name,
+    # a country's arm of it, its name beside a parent's and too few postings
+    # are the board naming them, and stay `unknown`.
+    elsewhere = (kind == "workday" and verdict.get("sampled") is True
+                 and verdict.get("elsewhere") is True and bool(names))
+    mismatch = not passed and ((stated and bool(names)) or elsewhere)
     if not passed:
         doubts.insert(0, why_2)
     lead = (f'the board names "{calls}"{sampled_words(base["check_2"], kind)}, which is this '

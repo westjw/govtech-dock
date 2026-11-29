@@ -2232,7 +2232,10 @@ def _workday(ref, out: dict) -> None:
     def may(what: str) -> None:
         quiet = workday_quiet()
         if quiet:
-            raise WorkdayQuiet(f"{what} was not asked: {quiet}")
+            # (the reason first, as the gate's own words put it: _failure keeps
+            # 200 characters, and with the posting's title before it the
+            # reason was cut mid-word - repair R3, 2026-11-28)
+            raise WorkdayQuiet(f"not asked: {quiet} ({what})")
     may("the Workday board's search")
     api, total, rows = ats.workday_sample(ref, WORKDAY_SAMPLED)
     out["n"] = total
@@ -2309,9 +2312,20 @@ def _workday_proven(company: dict, said: dict, s: dict) -> dict:
     ours = _clean(company.get("name"))
     labels = s["labels"]
     lead = _sample_words(s)
+    # WHETHER THE SAMPLE NAMES SOMEBODY ELSE ALONE (repair R4, 2026-11-28): at
+    # least one posting named an employer and not one name read is this
+    # company's, each by the strict test (_named, name by name). A parent's name
+    # on a brand's site (Cayenta-shaped) and a group's brand codes (Terex-shaped)
+    # are that; two entities under this company's own name, a country's arm of
+    # it, its name beside a parent's, and too few postings are not - the board
+    # names them. The door files the first as MISMATCH, as a stated name that is
+    # nobody's of ours is on every other type, and the rest as `unknown`.
+    mine = [n for n in said["names"]
+            if _named(company, {"names": [n], "stated": True, "how": lead})["ok"]]
 
     def no(why: str, name=None) -> dict:
-        return {"ok": False, "sampled": True, "name": name, "why": f"{lead}: {why}"}
+        return {"ok": False, "sampled": True, "name": name, "why": f"{lead}: {why}",
+                "elsewhere": bool(labels) and not mine}
     if not labels:
         return no(f'no sampled posting names an employer, so nothing on the board says it is '
                   f'"{ours}"')

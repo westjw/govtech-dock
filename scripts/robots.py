@@ -24,12 +24,21 @@ the blind review of the first version, 2026-10-09.
 
 WHAT EACH ANSWER MEANS:
   - 200: the file's rules, for our product token or else `*`;
-  - 4xx (none, or refused): no rules, so reading is allowed;
-  - 5xx, and a 429: keep out, and ask again within the hour. A 429 is "slow
-    down", never "no robots.txt" (review of 2026-11-28: filed with the other
-    4xx it was cached for a day as allow-all, held nothing, and the requests
-    it governed went out half a second later); its hold is recorded at the
-    host's gate as any 429 is (ats._held);
+  - 4xx (none, or refused): no rules, so reading is allowed. A 429 too, on
+    every host but Workday's (the next point);
+  - 5xx: keep out, and ask again within the hour;
+  - a 429 FROM A WORKDAY HOST (ats._gate_key 'workday'), the same as a 5xx:
+    kept out, asked again within the hour, and held at the Workday gate as
+    any 429 is (ats._held). It is "slow down", never "no robots.txt": filed
+    with the 4xx it was cached for a day as allow-all, held nothing, and the
+    search and the details of the wiring door's probe went out half a second
+    later (review of 2026-11-28). Workday's limit is on the caller, and one
+    gate serves every tenant. NOT ANY OTHER HOST'S: the first repair made a
+    429 "slow down" for every host, and one 429 then kept a shared board
+    host out for an hour (48 Paylocity boards on one) that the nightly does
+    not retry, where before it read them all (repair R1, 2026-11-28). RFC
+    9309 files a 429 with the 4xx; whether it should mean more everywhere
+    is the owner's to rule;
   - no answer at all: keep out for THIS request only. It is a network
     failure, not a refusal, and is reported as one ("network error: ..."), so
     the board crawl's one transient retry applies and a site that was down
@@ -286,6 +295,18 @@ def served(path: str, params: bool = True) -> str:
 
 # ---- asking -----------------------------------------------------------------
 
+def _workday_host(url: str) -> bool:
+    """Is `url` on a Workday host (ats._gate_key names the service 'workday')?
+    The one place a robots.txt that answers 429 means "slow down" instead of
+    "no robots.txt" (see WHAT EACH ANSWER MEANS). False where ats cannot be
+    loaded: this module loads without the fetcher it serves."""
+    try:
+        import ats
+    except ImportError:                                 # pragma: no cover
+        return False
+    return ats._gate_key(url) == "workday"
+
+
 def _rules(base: str, fetch=None) -> _Answer:
     """What one host's robots.txt says to us. `fetch(url) -> (status, text)`
     stands in for the network in tests."""
@@ -298,7 +319,7 @@ def _rules(base: str, fetch=None) -> _Answer:
         return _Answer(None, "network", type(exc).__name__, exc, TTL_NETWORK)
     if status == 200:
         return _Answer(rules_for(parse(text or "")))
-    if 400 <= status < 500 and status != 429:
+    if 400 <= status < 500 and not (status == 429 and _workday_host(base)):
         return _Answer([])                              # unavailable: no rules
     return _Answer(None, "server", f"HTTP {status}", None, TTL_SERVER)
 
@@ -313,10 +334,10 @@ def _ask(url: str) -> tuple[int, str]:
     except ImportError:                                 # pragma: no cover
         pass
     r = requests.get(url, headers=UA, timeout=TIMEOUT, stream=True)
-    if r.status_code == 429:
+    if r.status_code == 429 and _workday_host(url):
         try:
             import ats
-            ats._held(url, r)                           # held at the gate, as any 429
+            ats._held(url, r)                           # held at the Workday gate, as any 429
         except ImportError:                             # pragma: no cover
             pass
     try:

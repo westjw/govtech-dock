@@ -15910,7 +15910,9 @@ def check_the_crawler_honours_robots_txt() -> int:
     crawler, while one of its two fetchers passed as plain Chrome. The rules
     are RFC 9309's, read by robots.py itself: the stdlib parser took the first
     matching rule, ignored * and $, and lost a group at a blank line. A 4xx
-    means no rules, a 5xx keeps out, and no answer is a network error, not a
+    means no rules (a 429 too, on every host but Workday's: there it is slow
+    down, kept out like a 5xx and held at the Workday gate; repair R1,
+    2026-11-28), a 5xx keeps out, and no answer is a network error, not a
     refusal. The boards' documented JSON feeds are interfaces for programs and
     are not asked; every PAGE reader is, at every redirect hop.
     """
@@ -15944,6 +15946,13 @@ def check_the_crawler_honours_robots_txt() -> int:
         "m.robots-fixture": (200, "User-agent: *\nDisallow: /caf%C3%A9\nDisallow: /%7Ejoe\n"),
         # the path a server serves, asked as well as the path written
         "n.robots-fixture": (200, "User-agent: *\nDisallow: /private/\n"),
+        # A 429 IS "NO RULES" LIKE ANY 4xx, ON EVERY HOST BUT WORKDAY'S (repair
+        # R1, 2026-11-28: the first repair kept every host out for an hour on
+        # one 429, and the nightly does not retry a refusal); on a Workday
+        # host it is "slow down", kept out like a 5xx
+        "q.robots-fixture": (429, ""),
+        "acmegov.wd5.myworkdayjobs.com": (429, ""),
+        "wd3.myworkdaysite.com": (429, ""),
     }
     asked = []
     def fetch(url):
@@ -16002,6 +16011,12 @@ def check_the_crawler_honours_robots_txt() -> int:
                 ("https://n.robots-fixture/private;jsessionid=1/roster", False,
                  "a path parameter a Java server cuts off a closed path's segment"),
                 ("https://n.robots-fixture/jobs;v=1/roster", True, "a path parameter on an open path"),
+                ("https://q.robots-fixture/careers", True,
+                 "a site whose robots.txt answers 429, the 4xx rule: no rules (repair R1)"),
+                ("https://acmegov.wd5.myworkdayjobs.com/en-US/Careers", False,
+                 "a Workday host whose robots.txt answers 429: slow down, kept out like a 5xx"),
+                ("https://wd3.myworkdaysite.com/recruiting/acmegov/Careers", False,
+                 "Workday's other host, whose robots.txt answers 429: the same one service"),
                 ("https://acme.test/careers", True, "a reserved test domain"),
                 ("https://jobs.example.com/x", True, "a reserved example domain")):
             got = robots.allowed(url, fetch=fetch)
@@ -16021,6 +16036,71 @@ def check_the_crawler_honours_robots_txt() -> int:
         if asked.count("d.robots-fixture") != 1 or "asks crawlers" in robots.verdict(
                 "https://d.robots-fixture/x", fetch=fetch).why:
             errors += fail("a robots.txt answering 503 is asked every time, or reads as a refusal")
+        # A 429 ON robots.txt (repair R1, 2026-11-28): "no rules" for a day on
+        # every host but Workday's - the 4xx rule every board was read under
+        # until the first repair made it "slow down" for all of them, one 429
+        # keeping a shared board host (48 Paylocity boards on one) out for an
+        # hour, which the nightly does not retry. On a Workday host it is kept
+        # out like a 5xx.
+        other, wd = (robots._CACHE["https://q.robots-fixture"][1],
+                     robots._CACHE["https://acmegov.wd5.myworkdayjobs.com"][1])
+        if other.rules != [] or other.ttl != robots.TTL_RULES:
+            errors += fail(f"a robots.txt answering 429 on a host that is not Workday's is cached as "
+                           f"{other}: it is the 4xx rule, no rules, held a day")
+        if wd.rules is not None or wd.kind != "server" or wd.ttl != robots.TTL_SERVER:
+            errors += fail(f"a robots.txt answering 429 on a Workday host is cached as {wd}: it is "
+                           f"slow down, kept out like a 5xx and asked again within the hour")
+        # ...and through the real request, the gate: a 429 from Workday's
+        # robots.txt is held at the Workday gate, and a page there is not read;
+        # from any other host it touches no gate, and the page is read
+        import requests as _rq
+
+        class SlowDown:
+            status_code, headers = 429, {"Retry-After": "120"}
+
+            def iter_content(self, chunk_size=1):
+                return iter(())
+
+            def close(self):
+                pass
+
+        class OpenPage(SlowDown):
+            status_code, headers = 200, {}
+        held_was, last_was = dict(ats._HOST_NOT_BEFORE), dict(ats._LAST_429)
+        rules_was, get_was, gate_was = robots._rules, _rq.get, ats._host_gate
+        try:
+            robots._rules, _rq.get, ats._host_gate = _ROBOTS_RULES, (lambda u, **kw: SlowDown()), \
+                (lambda u: None)
+            for url, gate in (("https://q.robots-fixture/careers", "q.robots-fixture"),
+                              ("https://acmegov.wd5.myworkdayjobs.com/en-US/Careers", "workday")):
+                robots._CACHE.pop("https://" + url.split("/")[2], None)
+                ats._HOST_NOT_BEFORE.clear()
+                ats._LAST_429.clear()
+                page = OpenPage()
+                try:
+                    got = ats.follow(url, lambda u: page)
+                except ats.RobotsRefused as exc:
+                    got = exc
+                held = ats._HOST_NOT_BEFORE.get(gate, 0.0) > _time.monotonic() + 60
+                if gate == "workday":
+                    if not isinstance(got, ats.RobotsRefused) or got.kind != "server" or not held \
+                            or "workday" not in ats._LAST_429:
+                        errors += fail(f"a Workday host's robots.txt answering 429 did not keep the page "
+                                       f"out and hold the Workday gate: {got!r}, held {held}, "
+                                       f"{sorted(ats._LAST_429)}")
+                elif got is not page or ats._HOST_NOT_BEFORE or ats._LAST_429:
+                    errors += fail(f"a robots.txt answering 429 on a host that is not Workday's kept "
+                                   f"its page out or held a gate ({got!r}, "
+                                   f"{sorted(ats._HOST_NOT_BEFORE)}, {sorted(ats._LAST_429)}): every "
+                                   f"other board is read as before")
+        finally:
+            robots._rules, _rq.get, ats._host_gate = rules_was, get_was, gate_was
+            ats._HOST_NOT_BEFORE.clear()
+            ats._HOST_NOT_BEFORE.update(held_was)
+            ats._LAST_429.clear()
+            ats._LAST_429.update(last_was)
+            for gone in ("https://q.robots-fixture", "https://acmegov.wd5.myworkdayjobs.com"):
+                robots._CACHE.pop(gone, None)
         # an answer expires: the admin server runs for days
         base = "https://f.robots-fixture"
         robots._CACHE[base] = (0.0, robots._CACHE[base][1])
@@ -56971,7 +57051,8 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         the gate, under the crawler's own name, no redirect followed, read as
         a stream; only each detail's hiringOrganization.name read; never
         `stated`; n the search's total. An unreadable detail - a 403, a 404,
-        robots.txt closing it, a redirect, an answer in no shape measured, a
+        robots.txt closing it, a redirect (to its own address too: asked once,
+        never followed - repair R2), an answer in no shape measured, a
         name nobody could read - asks no more and keeps what was read; a
         failure of the day - a 429 (held at the Workday gate), a 503, the
         network, robots.txt not answering - withdraws it all, transient, and
@@ -56995,11 +57076,16 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         hold into a window is never sent. A window opening mid-sample stops
         it there; a clock that cannot be read asks nothing. And one plan
         asks a board its 'sales' search once: the probe takes the reader's
-        first reply.
+        first reply. A request the gate keeps unsent AFTER the door asked (a
+        window opening on the size question, the read or a posting's detail)
+        is said in the door's own words, the reason whole - never a size
+        unknown or a failure (repair R3).
       THE DOOR. Only wire_found.plan opens the probe (outside it nothing is
         asked); a Workday board passes check 2 only by the Workday rule,
         never by a `stated` it cannot have; its row carries the sample, a
-        HOLD quotes the labels and counts, the look and the record's note
+        HOLD quotes the labels and counts and is filed MISMATCH where not one
+        name read is the company's (a parent's, a group's brand codes) and
+        `unknown` where one is (repair R4), the look and the record's note
         say what was read; a giant is still skipped first, unprobed; inside
         a window, while the Mac's own job reads, or after a 429 in the plan,
         its row is skipped before any Workday request, to be asked again,
@@ -57198,6 +57284,13 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
                               "Sells to cities.", "x" * ats.WD_ANSWER_MAX), None)),
                           ("a 403", (403, "", None)), ("a 404", (404, "", None)),
                           ("a redirect", (302, "", {"Location": "https://www.elsewhere.example/x"})),
+                          # (REPAIR R2, 2026-11-28: a posting that answers 302 with its OWN
+                          # address was followed again and again, ten more times asked
+                          # of Workday than the sample allows, before "more than 10
+                          # redirects" made it unreadable: _wd_take reads a redirect to
+                          # anywhere, itself included, as that one detail unreadable)
+                          ("a redirect to itself",
+                           (302, "", {"Location": API + _wd_rows(4)[2]["externalPath"]})),
                           ("robots.txt closing it", "robots")):
             details = board(OWN, OWN, OWN if odd == "robots" else odd, OWN)
             if odd == "robots":
@@ -57213,6 +57306,14 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
             elif details[3] in gets() or "https://www.elsewhere.example/x" in robots_asked + gets():
                 errors += fail(f"{what}: the Workday probe asked on past an unreadable detail, or "
                                f"followed a redirect")
+            elif gets() != (details[:2] if odd == "robots" else details[:3]) \
+                    or robots_asked.count(details[2]) != 1:
+                # each posting once, the unreadable one too (robots.txt closing it
+                # is asked, and it is never sent): a redirect, itself included, is
+                # never asked again
+                errors += fail(f"{what}: the Workday probe asked {gets()}, not each posting's "
+                               f"detail up to the unreadable one once (robots.txt asked of the "
+                               f"third {robots_asked.count(details[2])} times)")
             elif v["ok"] or f'"{OWN}"' not in v["why"] \
                     or "not every posting sampled was read" not in v["why"]:
                 errors += fail(f"{what}: a Workday board with a sampled posting nobody could read "
@@ -57342,6 +57443,12 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
         if gets() != details[:1] or got["transient"] is not True or got["names"]:
             errors += fail(f"a window that opened mid-sample did not stop the Workday probe there "
                            f"({gets()}) and withdraw what it read: {got}")
+        # ...and says why, the reason whole and first (REPAIR R3, 2026-11-28: with
+        # the posting's title before it, 200 characters cut it mid-word, and the
+        # row went out as a failure)
+        if vb.workday_quiet(dt.datetime(2026, 11, 28, 6, 50)) not in (got["how"] or ""):
+            errors += fail(f"the Workday probe a window stopped mid-sample did not say the reason "
+                           f"whole: {got['how']!r}")
 
         def broken():
             raise RuntimeError("no time zone data")
@@ -57684,13 +57791,17 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
             errors += fail(f"a Workday board was let through check 2 on a `stated` name and no "
                            f"sample: {act['wd-stated-co']} {_wb_words(stated_)[:200]!r}")
         q = parent.get("queue_row") or {}
+        # (REPAIR R4, 2026-11-28: filed `unknown`, the desk's red parent warning
+        # never showed for the one Workday shape the ruling named. A brand's site
+        # naming its parent, and not one name of theirs, is MISMATCH as the same
+        # parent name read on any other type is.)
         if act["wd-parent-co"][0] != "HOLD" or q.get("board_calls_itself") != PARENT \
                 or f'"{PARENT}"' not in q.get("identity_why", "") \
                 or "1 of the 1" not in q.get("identity_why", "") \
                 or "one job is too little" not in q.get("identity_why", "") \
-                or q.get("identity") != "unknown":
-            errors += fail(f"a brand's Workday site naming its parent was not held with the "
-                           f"parent's label and the counts quoted: {act['wd-parent-co']} {q}")
+                or q.get("identity") != "MISMATCH":
+            errors += fail(f"a brand's Workday site naming its parent was not held as a MISMATCH "
+                           f"with the parent's label and the counts quoted: {act['wd-parent-co']} {q}")
         if act["wd-giant-co"] != ("SKIP", "giant") \
                 or "workday/wdgiant/wd5/Careers" in box.asked + box.probed \
                 or "workday/wdgiant/wd5/Careers" not in box.sized:
@@ -57748,12 +57859,190 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
             errors += fail(f"a greenhouse row given a sample of its own was not wired with no "
                            f"Workday words in its note (review of 2026-11-28): "
                            f"{gh_rec.get('ats')} {gh_note!r}")
+        # ...and the queue takes the parent-shaped row as the MISMATCH it is filed as
+        # (a MISMATCH must quote the name the board states: repair R4, 2026-11-28)
+        queued = {r["id"]: r for r in json.loads((box.tmp / _bp.FOUND.name).read_text())}
+        if (queued.get("wd-parent-co") or {}).get("identity") != "MISMATCH" \
+                or (queued.get("wd-parent-co") or {}).get("board_calls_itself") != PARENT:
+            errors += fail(f"the owner's queue was not given the brand's Workday site naming its "
+                           f"parent as a MISMATCH quoting the parent's name: {queued.get('wd-parent-co')}")
         rec = box.record("wd-own-co")
         if code != 0 or rec.get("ats") != {"type": "workday", "ref": ["wdown", "wd5", "Careers"]} \
                 or seen_words not in str(rec.get("ats_note")) \
                 or rec.get("board_owner") != "Wd Own Co, Inc.":
             errors += fail(f"the Workday board was not wired with a note saying what was read "
                            f"(code {code}): {rec.get('ats')} {rec.get('ats_note')!r}")
+    # WHAT A WORKDAY BOARD THAT DOES NOT PASS IS FILED AS (REPAIR R4, 2026-11-28).
+    # `stated` is never true of a Workday board, so the door filed every one
+    # `unknown` and the desk's red parent warning never showed. MISMATCH where not
+    # one name the sample read is this company's: a parent's (Cayenta-shaped,
+    # above) or a group's brand codes (Terex-shaped). `unknown` where the board
+    # names them and something else holds it: two entities under their own name, a
+    # country's arm of it, its name beside a parent's, one posting.
+    r4 = (("wd-r4-codes-co", "Brandline Environmental", ["ES Brandline", "AEV"], 9, "MISMATCH"),
+          ("wd-r4-parent-co", "Brandline", [PARENT, PARENT, PARENT], 9, "MISMATCH"),
+          ("wd-r4-arm-co", "Wd R4 Arm Co",
+           ["LE-1000 Wd R4 Arm Co, Inc.", "LE-6065 Wd R4 Arm Co Pacific Pty Ltd"], 9, "unknown"),
+          ("wd-r4-mixed-co", "Wd R4 Mixed Co", ["LE-1000 Wd R4 Mixed Co, Inc.", PARENT], 9, "unknown"),
+          ("wd-r4-entities-co", "Wd R4 Entities Co",
+           ["LE-1000 Wd R4 Entities Co, Inc.", "LE-2000 Wd R4 Entities Co, Inc."], 9, "unknown"),
+          ("wd-r4-few-co", "Wd R4 Few Co", ["LE-1000 Wd R4 Few Co, Inc."], 1, "unknown"),
+          # (another name on file for it is theirs: one posting naming it is too few,
+          # and no mismatch; a name that only CONTAINS theirs is somebody else's)
+          ("wd-r4-alias-co", "Wd R4 Alias Co", ["LE-7 Wd R4 Alias Public"], 1, "unknown"),
+          ("wd-r4-inside-co", "Wd R4 Inside Co", ["LE-1 Wd R4 Inside Co Holdings Group"] * 3, 9,
+           "MISMATCH"),
+          # (the door takes MISMATCH only from proven()'s own word for a Workday
+          # sample: a judge that does not say `elsewhere`, and a verdict that is
+          # not the Workday rule's, leave the parent-shaped row `unknown`)
+          ("wd-r4-nokey-co", "Brandline Two", [PARENT, PARENT, PARENT], 9, "unknown"),
+          ("wd-r4-unsampled-co", "Brandline Three", [PARENT, PARENT, PARENT], 9, "unknown"))
+    r4_boards, r4_says, r4_found = {}, {}, {}
+
+    real_proven = vb.proven             # (the box lays its judge over verify_boards.proven)
+
+    def r4_judge(company, said):
+        v = real_proven(company, said)
+        if company["id"] == "wd-r4-nokey-co":
+            v.pop("elsewhere", None)
+        if company["id"] == "wd-r4-unsampled-co":
+            v["sampled"] = False
+        if company["id"] == "gh-r4-co":     # (a verdict of the Workday rule's shape, on another type)
+            v = {"ok": False, "sampled": True, "elsewhere": True, "name": "Somebody Else",
+                 "why": "a judge that says what only the Workday rule says"}
+        return v
+    for cid, name, labels, of, _want in r4:
+        tenant = cid.replace("-", "")
+        key = f"workday/{tenant}/wd5/Careers"
+        r4_boards[key] = (len(labels), sorted({vb.workday_name(x) for x in labels}))
+        r4_says[key] = wd_says(*labels, of=of)
+        r4_found[cid] = one(cid, "workday", [tenant, "wd5", "Careers"])
+    r4_totals = {key: 30 for key in r4_boards}
+    # ...and the flag is the Workday rule's alone: another type's row, named but
+    # not stated, stays `unknown` whatever its judge's verdict says
+    r4_boards["greenhouse/ghr4"] = (4, ["Gh R4 Co"])
+    r4_says["greenhouse/ghr4"] = {"stated": False}
+    r4_found["gh-r4-co"] = one("gh-r4-co", "greenhouse", "ghr4")
+    r4_cos = [co(cid, name, **({"also_known_as": ["Wd R4 Alias Public"]}
+                               if cid == "wd-r4-alias-co" else {})) for cid, name, *_ in r4]
+    with Box(r4_cos + [co("gh-r4-co", "Gh R4 Co")], r4_boards,
+             totals=r4_totals, says=r4_says, judge=r4_judge) as box:
+        code, text, wl, rows = box.plan(_wb_results(r4_found))
+        if code != 0 or rows is None:
+            return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+        gh = rows["gh-r4-co"]
+        if gh["action"] != "HOLD" or (gh.get("queue_row") or {}).get("identity") != "unknown":
+            errors += fail(f"a board of another type, named and not stated, was filed {gh['action']} "
+                           f"as {(gh.get('queue_row') or {}).get('identity')!r} on a verdict that "
+                           f"says what only the Workday rule says: not `unknown`")
+        for cid, name, labels, of, want in r4:
+            row = rows[cid]
+            q = row.get("queue_row") or {}
+            if row["action"] != "HOLD" or q.get("identity") != want \
+                    or not q.get("board_calls_itself") or labels[0] not in q.get("identity_why", ""):
+                errors += fail(f"a Workday board whose sample read {labels} for {name!r} was filed "
+                               f"{row['action']} as {q.get('identity')!r}, not HOLD as {want!r} "
+                               f"(the desk's red parent warning is MISMATCH, and only where not one "
+                               f"name read is theirs): {q.get('identity_why', '')[:240]!r}")
+
+    # WHEN THE GATE KEEPS A REQUEST UNSENT AFTER THE DOOR HAS ASKED (REPAIR R3,
+    # 2026-11-28). The door asked workday_quiet and was told it may; a window then
+    # opens (the Mac's job taking its lock, or the gate's own wait running into
+    # one, is the same), and the REAL gate keeps the size question, the read or a
+    # posting's detail unsent. The row is SKIP `unreadable` in the door's own
+    # words - 'no Workday host is asked now (the reason, whole)' - and never a
+    # size unknown 'skipped with the giants', a board that did not read or a
+    # failure on the day, each with the reason cut at 70 or 200 characters.
+    # Each stage drives the real seam under the real gate: only the network is shut.
+    gate_api = "https://wdgate.wd5.myworkdayjobs.com/wday/cxs/wdgate/Careers"
+    window = dt.datetime(2026, 11, 28, 6, 50)
+    gate_title = ("Senior Account Executive, State and Local Government, Public Safety and Courts "
+                  "Solutions, Southeast Region")
+
+    class GateBox(Box):
+        def __init__(self, *a, stage, **k):
+            super().__init__(*a, **k)
+            self.stage = stage
+
+        @contextlib.contextmanager
+        def _gate(self):
+            """The real fetcher, walk and POST under the real gate, with every
+            request routed to the answers above."""
+            now = (ats.fetch, ats._post_json, ats.follow, ats._one, ats.requests.get,
+                   ats.requests.post, ats.HTTP_CACHE, ats.HOST_PAUSE)
+            held_now = dict(ats._HOST_NOT_BEFORE)       # (no hold left by another check is slept out)
+            ats._HOST_NOT_BEFORE.clear()
+            ats.fetch, ats._post_json = self._keep[4], self._keep[6]
+            ats.follow, ats._one = self._keep_walk[2], self._keep_walk[3]
+            ats.requests.get, ats.requests.post = send("GET"), send("POST")
+            ats.HTTP_CACHE, ats.HOST_PAUSE = None, 0
+            try:
+                yield
+            finally:
+                (ats.fetch, ats._post_json, ats.follow, ats._one, ats.requests.get,
+                 ats.requests.post, ats.HTTP_CACHE, ats.HOST_PAUSE) = now
+                ats._HOST_NOT_BEFORE.clear()
+                ats._HOST_NOT_BEFORE.update(held_now)
+
+        def _board_total(self, block):
+            if self.stage != "size" or block["type"] != "workday":
+                return super()._board_total(block)
+            self.sized.append("workday")
+            self.clock = window                 # (the window opens after the door's own question)
+            with self._gate():
+                return self._keep[1](block)
+
+        def _read_board(self, block):
+            if self.stage != "read" or block["type"] != "workday":
+                return super()._read_board(block)
+            self.asked.append("workday")
+            self.clock = window
+            with self._gate():
+                return self._keep[0](block)
+
+        def _board_says(self, kind, ref):
+            if self.stage != "probe" or kind != "workday":
+                return super()._board_says(kind, ref)
+            self.probed.append("workday")
+            rows = [dict(r, title=f"{gate_title} {i}") for i, r in enumerate(_wd_rows(3))]
+            board(*["LE-1000 Wd Gate Co, Inc."] * 3, rows=rows, api=gate_api)
+            ticks = iter([NOON, NOON])          # (the search goes out; the window opens before the first detail)
+            was = vb._mac_now
+            vb._mac_now = lambda: next(ticks, window)
+            try:
+                with self._gate():
+                    return self._keep[2](kind, ref)
+            finally:
+                vb._mac_now = was
+                self.clock = window
+
+    gate_found = _wb_results({"wd-gate-co": one("wd-gate-co", "workday", ["wdgate", "wd5", "Careers"]),
+                              "gh-co": one("gh-co", "greenhouse", "ghco")})
+    why_not = vb.workday_quiet(window)
+    for stage in ("size", "read", "probe"):
+        with GateBox([co("wd-gate-co", "Wd Gate Co"), co("gh-co", "Gh Co")],
+                     {"workday/wdgate/wd5/Careers": (6, ["Wd Gate Co, Inc."]),
+                      "greenhouse/ghco": (4, ["Gh Co"])},
+                     totals={"workday/wdgate/wd5/Careers": 30}, judge=vb.proven, stage=stage) as box:
+            code, text, wl, rows = box.plan(gate_found)
+            if code != 0 or rows is None:
+                return errors + fail(f"wire_found plan did not run: {text[-300:]}")
+            row, said_why = rows["wd-gate-co"], rows["wd-gate-co"].get("why") or ""
+            wrong = [w for w in ("size unknown", "giants", "did not read", "failed on the day")
+                     if w in said_why]
+            if row["action"] != "SKIP" or row.get("kind") != "unreadable" \
+                    or f"no Workday host is asked now ({why_not})" not in said_why \
+                    or "asked again on the next plan" not in said_why or wrong \
+                    or "queue_row" in row or row.get("error") != why_not:
+                errors += fail(f"when the gate kept the Workday {stage} unsent after the door asked, "
+                               f"the row is {row['action']} {row.get('kind')!r}, not SKIP "
+                               f"'unreadable' saying 'no Workday host is asked now' with the "
+                               f"reason whole ({why_not!r}) and none of {wrong or 'its old words'}: "
+                               f"{said_why!r}")
+            if rows["gh-co"]["action"] != "WIRE":
+                errors += fail(f"a Workday window held up a board on another platform ({stage})")
+    robots._CACHE.pop("https://wdgate.wd5.myworkdayjobs.com", None)     # (the probe stage asked it)
+
     # INSIDE A WINDOW the door asks no Workday host - not its size, not its read -
     # and lists the rows to be asked again, never filed; other boards go on
     with Box(companies, BOARDS, totals=TOTALS, says=SAYS, judge=vb.proven,
