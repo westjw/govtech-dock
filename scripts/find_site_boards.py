@@ -158,6 +158,7 @@ import requests
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ats            # noqa: E402
+import careers_rules  # noqa: E402
 import discover_ats   # noqa: E402
 import find_boards    # noqa: E402
 import privacy        # noqa: E402
@@ -3074,7 +3075,12 @@ def pick_links(links: list[tuple[str, str]], website: str) -> tuple[list[dict], 
             continue
         if _LISTING.search(words) or _LISTING_PATH.search(path):
             rank = 0
-        elif _CAREERS_PAGE.search(path) or sub or _CAREERS.search(words):
+        elif (_CAREERS_PAGE.search(path) or sub or _CAREERS.search(words)
+              or careers_rules.label_says_careers(words)
+              or careers_rules.path_ends_careers(path)):
+            # (careers_rules, 2026-11-29: "Work at Acme", /jobs.htm,
+            # /join-our-team. They were weak links - one read a company, and
+            # whichever came first - behind any address with "job" in it.)
             rank = 1
         elif (discover_ats.CAREER_PATH.search(path)
               or discover_ats.CAREER_HREF.search(path + "?" + parts.query)):
@@ -3119,7 +3125,7 @@ def careers_page(url: str, page: str, words: str) -> bool:
     patterns: the path says so, or the title or first heading does and the
     path is not an article's; and there is a page's worth of words on it."""
     path = urllib.parse.urlsplit(url).path
-    if not discover_ats.CAREER_PATH.search(path):
+    if not (discover_ats.CAREER_PATH.search(path) or careers_rules.path_ends_careers(path)):
         head = _inside(page, "title") + " " + _inside(page, "h1")
         if not discover_ats.CAREER_TITLE.search(head) or discover_ats.ARTICLE_PATH.search(path):
             return False
@@ -3349,6 +3355,16 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
                     and discover_ats.NO_OPENINGS.search(pr.get("words") or "")):
                 rec["says_no_openings"] = True
             page["note"] = f"{len(boards)} board reference(s)"
+            # A CAREERS PAGE OF THEIR OWN, SAYING SO ITSELF (2026-11-29): the
+            # site linked it, listed it or answered a guess with it; its path
+            # or its title says careers; and its own words carry careers
+            # vocabulary (careers_rules.page_says_careers). Marked, so a
+            # page with no board behind it can be filed as what it is. Never
+            # the home page, and never a page two records share.
+            if (own and (hop > 0 or guessed)
+                    and careers_page(final, pr["html"], pr.get("words") or "")
+                    and careers_rules.page_says_careers(pr.get("words") or "")):
+                page["careers"] = True
             if kind == "shared":
                 page["note"] += f", filed under off_site: {why}"
             if inside:
@@ -3385,7 +3401,35 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
 # guessed /careers says nothing at all (it once wrote ~127 records pointing
 # at home pages).
 CONTROL_PATH = "/zz-no-such-page-8471"
-GUESSES = ("/careers", "/jobs")
+# How many guessed paths one site may be asked, from careers_rules.guesses
+# (most likely first; /careers.htm and /jobs.htm only of a site whose own
+# pages end that way). It was two, /careers and /jobs. Each is one plain
+# request of a site that offered no careers link, and the sweep is ~1,900
+# sites, so the list stays short.
+GUESS_ASKS = 5
+GUESSES = careers_rules.GUESS_PATHS[:2]
+
+
+async def sitemap_careers(root: str, site: str, plain, deadline: float | None) -> list[str]:
+    """Careers addresses the site's own sitemap lists, where its robots.txt
+    named one (robots.sitemaps: the file was read before the home page was,
+    and nothing is asked for it again). The sitemap, and at most one sitemap
+    it names, each read as any address is - robots.txt at every hop - and
+    only on the company's own site. A sitemap is the site saying where its
+    pages are, which a guessed path is not."""
+    todo = [u for u in robots.sitemaps(root) if own_site(u, site)][:1]
+    reads = 0
+    while todo and reads < careers_rules.MAX_SITEMAP_READS:
+        reads += 1
+        got = await plain(todo.pop(0), site, deadline)
+        if got["status"] != "ok" or not own_site(got["final"], site):
+            break
+        found, kids = careers_rules.sitemap_candidates(got["html"], site)
+        found = [u for u in found if own_site(u, site)]
+        if found:
+            return found
+        todo = [k for k in kids if own_site(k, site)][:1] if reads == 1 else []
+    return []
 
 
 def same_page(a: str, b: str) -> bool:
@@ -3454,6 +3498,8 @@ async def look(company: dict, mode: str, read, plain=read_plain,
     answered = False            # a careers link the site itself offered has been asked
     guessed = False
     weak = looks = 0
+    mapped = False              # the site's sitemap has been asked for a careers page
+    from_map: set[str] = set()
     strays: list[tuple[str, str, str]] = []
     while pages < PAGES[mode]:
         if time.monotonic() > deadline:
@@ -3481,18 +3527,30 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                     or rec["candidates"] or rec["off_site"]
                     or any(e.get("element") == "href" for e in rec["elsewhere"])):
                 break
-            guessed = True
             root = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(home["final"]))
+            if not mapped:
+                # THE SITEMAP BEFORE ANY GUESS: an address the site lists is
+                # followed as a link of its own is, and a site that listed
+                # one is asked for nothing we typed.
+                mapped = True
+                for u in await sitemap_careers(root, site, plain, deadline):
+                    from_map.add(_key(u))
+                    push(u, 1, 1, len(urllib.parse.urlsplit(u).path), via=home["final"])
+                if queue:
+                    continue
+            guessed = True
             ctl = await plain(root + CONTROL_PATH, site, deadline)
             if ctl["status"] == "blocked":
                 break                   # the site has said no; nothing is guessed at it
             fakes = [home["html"]] + ([ctl["html"]] if ctl["status"] == "ok" else [])
-            for g in GUESSES:
+            # (a guess that comes to nothing is one plain request and no page
+            # of theirs: only a real page counts against the pages a company
+            # may have read)
+            for g in careers_rules.guesses(home.get("links") or [], site, GUESS_ASKS):
                 if pages >= PAGES[mode] or time.monotonic() > deadline:
                     break
                 if _key(root + g) in done:
                     continue
-                pages += 1
                 got = await plain(root + g, site, deadline)
                 got["note"] = ((got.get("note") or "") + " (a guessed path)").strip()
                 turned_away = None
@@ -3531,6 +3589,7 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                     absorb(rec, turned_away, 1, who, guessed=True)
                 refused = "blocked" in (got["status"], (turned_away or {}).get("status"))
                 if found:
+                    pages += 1
                     careers_read = True
                     if not refused:
                         offer(got, 1)
@@ -3583,6 +3642,9 @@ async def look(company: dict, mode: str, read, plain=read_plain,
         done.add(key)
         readable = absorb(rec, pr, item["hop"], who, via=item["via"])
         landed[key] = rec["pages"][-1]
+        if _key(item["url"]) in from_map:
+            rec["pages"][-1]["note"] = (rec["pages"][-1]["note"]
+                                        + " (listed in the site's sitemap)").strip()
         if pr["status"] == "blocked":
             # A REFUSAL IS NOT ASKED TWICE. The site said no to this crawler;
             # its other pages are not tried to see whether they agree.
