@@ -3194,6 +3194,16 @@ often no ATS behind them to find. Do not add the two together in a status
 report. And `blocked` is not a zero: those probes learned nothing and requeue
 in 7 days.
 
+**A sixth state, `page read`, once the page reader is on (2026-11-29).** An
+html board whose careers page the page reader read - it lists roles, or it
+lists none - is `page read`, not `page only`, in `coverage.state` and so in
+board.json's `coverage`, the desk's box and the public table
+(`coverage.ORDER` is the one list; `check_every_coverage_reader_knows_page_read`
+names every place). It is a page we READ, so it is not the worklist; it is
+still not a structured API, and it is not added to `structured` either. With
+the reader off no organization carries `page_read` and the split is the five
+states above. See "The page reader" under build_board.py below.
+
 ## Which board a company's own site points to: check one of two (owner, 2026-11-18)
 
 Owner, 2026-11-18: a program may wire a found board only when TWO separate
@@ -7388,6 +7398,93 @@ everything else as the rotation always ran. A page that stops yielding
 leaves the front by itself after 21 nights. The cost is a slower turn for
 the ~870 pages that have not yielded, where 95% of renders return nothing.
 `check_render_rotation` holds the order, the window and the wiring.
+
+**The page reader: a careers page read with a model, every word held to the
+page (2026-11-29; `scripts/page_reader.py`). OFF until the owner turns it
+on.** Measured that day on a random 120 unread companies (72 html boards,
+drawn with the crawler's own name, robots.txt honoured): about 20% of the
+html boards list their jobs in plain text neither structural reader can see
+(both want two links whose address looks like a job's), about 8% say in
+words that nothing is open, about 40% are a careers page that lists nothing,
+about 13% carry a board on the page (the Boards-we-found door's, not this
+reader's), about 7% robots.txt keeps us out of. All of them were "a read that
+produced nothing", which the board counts as not read.
+- **One call per page, through `llm.py`** (the one model door; its caps and
+  its no-key-is-not-an-error rule), the cheapest model in `llm.PRICES`
+  (`MODEL`, haiku: copying strings that are on the page into a fixed shape is
+  extraction, and nothing it says is believed unchecked), thinking off. It
+  answers `listings` / `none_posted` / `not_a_careers_page` / `unclear`.
+- **The model is believed about nothing it cannot show** (`judge`, plain
+  code, never the prompt). A title must be in the page's text (whole words)
+  or be a link's text; a role's address must be one of the page's own links,
+  or it is the page; a place the page does not say is blanked. Over 150
+  roles, a title that is a button, a menu word or a count ("Join our team",
+  "1 Open Position"), or more than half the roles failing refuses the WHOLE
+  answer. WHY: a tidied title, the role the prose implies, or the menu is a
+  posting on a public board the company never advertised. A refused answer
+  changes nothing: the company is exactly as unread as it was.
+- **`none_posted` is "no roles listed on the page", NEVER "not hiring"**
+  (owner's ruling: a read that produced nothing is never "not hiring").
+  Pinned in `none_rule`: the page's own sentence, quoted, found on the page
+  and reading as "nothing is open"; or, with no sentence, a page a BROWSER
+  drew (a plain read cannot see a list a script loads) that is about working
+  there, links or frames no job board on another host, has no "see our
+  openings" link leading elsewhere and no line that reads as a job's title.
+  Two job-shaped links refuse either arm. The company page says "No roles
+  listed on their careers page (read <date>)" (`build_site.none_listed`,
+  index.html `noneListed`); a role on file from an earlier read still stands
+  over it.
+- **The page is untrusted data and stays out of the repository.** Its text
+  goes in the user message only, inside a fence it cannot close; "ignore the
+  above" on a page changes nothing because the checks do not read prompts.
+  `data/page_reads.json` holds a hash of what was sent, the verdict and the
+  grounded roles (`ENTRY_KEYS`; `save_cache` writes no other field): the repo
+  is public, the same reason `site_pages/` is gitignored.
+- **Robots.txt as every page**: the views are `ats._page` and
+  `render_fetch.fetch_page` (which shares `_drawn` with `fetch_rendered`). A
+  refused page is never fetched, so never sent, and its cache entry goes.
+- **It cannot spend the month**: `--page-reader-calls` / `--page-reader-usd`
+  (env `PAGE_READER_MAX_CALLS` / `PAGE_READER_MAX_USD`; 150 calls and $1.00 by
+  default), asked BEFORE each call; 12,000 characters and 150 links a page;
+  an unpriced model is refused (its calls would cost "$0.00" and never hit
+  the cap). An unchanged page is not asked again for 14 days (`FRESH_DAYS`);
+  a changed one is. A call that did not happen carries the answer on file
+  while it is under 14 days old, marked not read tonight.
+- **Plain first, then the browser.** Every candidate's plain page is fetched
+  each night (cheap; the hash is of tonight's page). A plain page that
+  settles it is the answer; a shell (under 400 characters), "unclear", "not
+  a careers page" or a refused answer is drawn and asked once more, inside
+  `--page-reader-budget` seconds (900). An answer read off a drawn page is
+  re-checked by drawing it. Pages that listed roles go first, then never-read
+  pages, then the longest unread (`order`).
+- **The switch**: `build_board.py --page-reader` AND `PAGE_READER=1` AND a
+  key (`page_reader.enabled`), never on `--dry-run`. With any one missing the
+  board is byte for byte the board it was (no `page_read` key, no "page
+  read" state, no `read_by`). The nightly does not pass the flag.
+- **What moves the number**: a company whose page was read as `listings` or
+  `none_posted` carries `page_read {kind, on}` (a crawl field, so a redraw
+  keeps it), counts in `boards_read` when its page was opened on THIS run,
+  and is **`page read`** in the coverage split where it was `page only`. Its
+  postings go through the same title, scope and family rules as every other
+  row and carry `read_by: "page-reader"`, which the role review can read.
+- **The trial**: `python3 scripts/page_reader.py --trial` reads
+  `data/page_read_trial.json` (the 120 sampled companies: id and address,
+  nothing else) with a real browser and the real model, prints one row per
+  company (kind, grounded roles, dropped, cost) and writes
+  `trial-results.json` (gitignored; no page text). `page-read-trial.yml` runs
+  it by hand only, self-test first, and commits nothing.
+- Seven checks, synthetic pages and a stubbed model: `check_page_reader_`
+  `holds_every_role_to_the_page`, `none_posted_is_what_the_page_says`,
+  `treats_the_page_as_data`, `cache_and_caps`,
+  `is_off_until_turned_on_and_counts_as_read`, then
+  `check_every_coverage_reader_knows_page_read` (the six places that sort
+  companies into coverage states, by name) and
+  `check_page_read_trial_is_inert_and_holds_no_text`. Each rule above was
+  taken out of the production code in place and the check seen to fail (125
+  breakages, 2026-11-29). Two were not caught because a second guard does the
+  same work: `build_board` asks `not shared` and `not jobs` again where it
+  USES a page read, after already leaving those companies out of what it
+  hands the reader.
 
 **Workday is one service, paced as one** (2026-11-16). Each Workday tenant is
 a host of its own, so the per-host gate (`ats._host_gate`) never paced

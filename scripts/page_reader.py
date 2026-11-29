@@ -187,9 +187,10 @@ def plain_view(url: str) -> dict:
                       urllib.parse.urljoin(landed, html_lib.unescape(m.group(1)))))
     frames = [urllib.parse.urljoin(landed, html_lib.unescape(src)) for src in
               re.findall(r'<iframe\b[^>]*\bsrc=["\']([^"\']+)["\']', body, re.I)]
-    # a block's end is a line's end, so a title and the sentence after it do
-    # not run together; everything else is a space
-    text = re.sub(r"</(p|div|li|tr|h[1-6]|section|article|td|th)\s*>|<br\s*/?>",
+    # a block's edge is a line's edge, so a title and the sentence after it
+    # do not run together; everything else is a space
+    text = re.sub(r"</?(p|div|li|tr|h[1-6]|section|article|td|th|title|ul|ol|"
+                  r"table|header|footer|nav|main|dd|dt|form|button)\b[^>]*>|<br\s*/?>",
                   "\n", body, flags=re.I)
     text = html_lib.unescape(ats._ANYTAG.sub(" ", text))
     return {"url": landed, "text": text, "links": links, "frames": frames,
@@ -685,6 +686,16 @@ class Reader:
     def _count(self, what: str) -> None:
         self.stats[what] = self.stats.get(what, 0) + 1
 
+    def entry(self, cid: str, url: str):
+        """The entry on file for this company's page, or None. An answer read
+        off another address is not this page's: when the board on file
+        moves, the old entry goes."""
+        e = self.cache.get(cid)
+        if e and e.get("url") != url:
+            self.cache.pop(cid, None)
+            return None
+        return e
+
     def _carry(self, cid: str):
         e = self.cache.get(cid)
         if e and fresh(e.get("checked"), self.today):
@@ -719,10 +730,7 @@ class Reader:
 
     def read(self, cid: str, url: str, plain: dict | None = None):
         """One company. Returns outcome() or None (nothing known)."""
-        e = self.cache.get(cid)
-        if e and e.get("url") != url:
-            self.cache.pop(cid, None)              # the board on file moved
-            e = None
+        e = self.entry(cid, url)
         if e and e.get("via") == "drawn":
             return self._draw(cid, url, e, None)
         page = prepare(plain) if plain is not None else self._view(cid, plain_view, url)
@@ -805,6 +813,8 @@ def read_boards(companies: list, *, today: str | None = None,
                 draw_seconds=draw_seconds)
     todo = [c for c in order(companies, cache)
             if isinstance((c.get("ats") or {}).get("ref"), str)]
+    for c in todo:
+        rd.entry(c["id"], c["ats"]["ref"])         # a moved board's old answer goes
 
     def plain(c):
         if (cache.get(c["id"]) or {}).get("via") == "drawn":

@@ -76445,6 +76445,32 @@ def check_page_reader_treats_the_page_as_data() -> int:
     if asked or got is not None:
         errors += fail("page_reader.ask sent a page whose address robots.txt refuses: the "
                        "reader's own gate (page_reader._allowed) is gone")
+    # ---- what the plain view takes off a page: what a person can see ---------
+    raw = ("<html><head><title>Careers</title><style>.x{color:red}</style>"
+           "<script>var jobs=['Hidden Script Engineer'];</script></head><body>"
+           "<h1>Careers at Acme Gov</h1>"
+           "<!-- <li><a href='/careers/old'>Retired Program Manager</a></li> -->"
+           "<ul><li>Grants Analyst</li><li>Field Technician &amp; Installer</li></ul>"
+           "<a href='/careers/ga?x=1&amp;y=2'>View <b>Position</b></a>"
+           "<a href='mailto:jobs@acmegov.example.invalid'>Write to us</a>"
+           "<iframe src='https://acmegov.bamboohr.com/jobs/embed'></iframe></body></html>")
+    keep = pr.ats._page
+    try:
+        import types
+        pr.ats._page = lambda url, **kw: types.SimpleNamespace(
+            text=raw, url="https://acmegov.example.invalid/careers/")
+        view = pr.plain_view(_PR_HOME)
+    finally:
+        pr.ats._page = keep
+    page = pr.prepare(view)
+    if page["text"].splitlines() != ["Careers", "Careers at Acme Gov", "Grants Analyst",
+                                     "Field Technician & Installer", "View Position Write to us"] \
+            or page["links"] != [("View Position", "https://acmegov.example.invalid/careers/ga?x=1&y=2")] \
+            or page["frames"] != ["https://acmegov.bamboohr.com/jobs/embed"] \
+            or page["url"] != "https://acmegov.example.invalid/careers/" or page["drawn"]:
+        errors += fail(f"the plain view of a page is {page}: its visible text line by line "
+                       f"(no script, no style, no commented-out job), its http links joined "
+                       f"to where the page ended, and its frames")
     # ...and the two views are the repository's own page fetchers
     code = _code_only(ROOT / "scripts" / "page_reader.py")
     if "ats._page(url)" not in code or "render_fetch.fetch_page(url)" not in code \
@@ -76661,6 +76687,18 @@ def check_page_reader_cache_and_caps() -> int:
                        f"{second[1]} with {second[0] - 2} new call(s): it is drawn again (its "
                        f"plain text says nothing about a list a script loads) and, "
                        f"unchanged, not asked")
+    # a shell: the server sends next to nothing, and the browser draws the list
+    surl, sentry = site("s", {"plain": _pr_view("Careers\nLoading..."), "drawn": listing})
+    with _pr_world({surl: sentry}, lambda user: _PR_LISTING_ANSWER) as w:
+        got = pr.read_boards([co("s")], today="2026-11-29", budget=pr.Budget())
+        shell = (len(w.asks), [h for h, _ in w.fetched],
+                 "Loading..." in "".join(a[1] for a in w.asks))
+    if shell != (1, ["plain", "drawn"], False) \
+            or (got.get("selftest-pr-s") or {}).get("kind") != "listings":
+        errors += fail(f"a page whose plain text is under {pr.THIN} characters (a shell a "
+                       f"script fills) was handled as {shell}, {got}: it is drawn, and only "
+                       f"the drawn page is asked about - a call about a shell buys "
+                       f"'unclear' every night")
     with _pr_world({murl: mentry}, lambda user: _PR_MARKETING_ANSWER, browser=False) as w:
         got = pr.read_boards([co("m")], today="2026-11-29", budget=pr.Budget())
         e = json.loads(w.tmp.joinpath("page_reads.json").read_text()).get("selftest-pr-m") or {}
@@ -76677,29 +76715,68 @@ def check_page_reader_cache_and_caps() -> int:
         errors += fail(f"a drawn page's answer, on a night with no browser turn: {c} then "
                        f"{gone}. It is carried with the day it was read, marked not read "
                        f"tonight, and dropped after {pr.FRESH_DAYS} days")
+    # ---- the browser's clock, and whose turn it is ---------------------------
+    with _pr_world({murl: mentry}, lambda user: _PR_MARKETING_ANSWER) as w:
+        got = pr.read_boards([co("m")], today="2026-11-29", budget=pr.Budget(), draw_seconds=0)
+        drew = [h for h, _ in w.fetched]
+    if drew != ["plain"] or (got.get("selftest-pr-m") or {}).get("kind") in pr.READ:
+        errors += fail(f"with no seconds left for the browser the reader fetched {drew} and "
+                       f"read {got}: the drawn pages stop at --page-reader-budget")
+    cache = {"selftest-pr-old": {"kind": "none_posted", "checked": "2026-11-01"},
+             "selftest-pr-new": {"kind": "unclear", "checked": "2026-11-20"},
+             "selftest-pr-lst": {"kind": "listings", "checked": "2026-11-28"}}
+    turn = [c_["id"][-3:] for c_ in pr.order(
+        [{"id": f"selftest-pr-{i}"} for i in ("new", "nvr", "old", "lst")], cache)]
+    if turn != ["lst", "nvr", "old", "new"]:
+        errors += fail(f"the reader's order is {turn}: a page that listed roles last time "
+                       f"goes first (a posting on the board is re-read every night), then "
+                       f"a page never read, then the longest unread - or a cap cuts off "
+                       f"the same pages every night")
+    # ---- the board on file moved: the old page's answer is not the new page's
+    with _pr_world(pages, lambda user: _PR_LISTING_ANSWER) as w:
+        pr.read_boards([co("a")], today="2026-11-29", budget=pr.Budget())
+        moved = {"id": "selftest-pr-a", "ats": {"type": "html",
+                                               "ref": "https://a.example.invalid/jobs"}}
+        llm.ask = lambda *a, **k: None
+        got = pr.read_boards([moved], today="2026-11-30", budget=pr.Budget())
+    if got:
+        errors += fail(f"a company whose careers address changed kept the answer read off "
+                       f"the old address: {got}")
     return errors
 
 
-def _pr_crawl(tmp: pathlib.Path, argv: list) -> tuple[dict, str]:
+def _pr_crawl(tmp: pathlib.Path, argv: list, drawn: dict | None = None) -> tuple[dict, str]:
     """build_board.main() offline over the sandbox's companies, every plain
     read answering "no enumerable job links" (what an html board the reader
-    is for answers). Returns (board.json, what the run printed)."""
+    is for answers). `drawn`: {careers address: rows} the browser fallback
+    finds, for a run with the render pre-pass on. Returns (board.json, what
+    the run printed)."""
     import build_board as bb
     import quick_rebuild as qr
+    import types
     out = io.StringIO()
-    keep = bb.ats.fetch_html_titles
+    keep = (bb.ats.fetch_html_titles, bb.render_fetch)
 
     def nothing(ref):
         raise bb.ats.AtsError("no enumerable job links on the page")
 
+    def draw(ref):
+        if ref not in drawn:
+            raise ValueError("no enumerable job links in the rendered page")
+        return [dict(r) for r in drawn[ref]]
+
     try:
         with qr.no_network():
             bb.ats.fetch_html_titles = nothing
-            sys.argv = ["build_board.py", "--no-render", "--workers", "2"] + list(argv)
+            if drawn is not None:
+                bb.render_fetch = types.SimpleNamespace(available=lambda: True,
+                                                        fetch_rendered=draw)
+            sys.argv = (["build_board.py", "--workers", "2"]
+                        + ([] if drawn is not None else ["--no-render"]) + list(argv))
             with contextlib.redirect_stdout(out):
                 bb.main()
     finally:
-        bb.ats.fetch_html_titles = keep
+        bb.ats.fetch_html_titles, bb.render_fetch = keep
     return json.loads((tmp / "board.json").read_text()), out.getvalue()
 
 
@@ -76749,7 +76826,9 @@ def check_page_reader_is_off_until_turned_on_and_counts_as_read() -> int:
     stored = {"status": "Yes", "checked": "2026-11-28", "note": "selftest",
               "roles": [{"title": "Implementation Consultant",
                          "url": "https://e.example.invalid/careers/ic"}]}
-    companies = [co("a"), co("b"), co("c"), co("d"), co("e", hiring=stored)]
+    # f is filed under b's board: one board is one read (and one call)
+    companies = [co("a"), co("b"), co("c"), co("d"), co("e", hiring=stored),
+                 co("f", ats={"type": "html", "ref": "https://b.example.invalid/careers"})]
     pages = dict([at("a", listing), at("b", _pr_view(_PR_NONE)),
                   at("c", _pr_view("Products\n" + "Permitting software for city halls. " * 20)),
                   at("d", _pr_view(_PR_NONE)), at("e", _pr_view(_PR_NONE))])
@@ -76809,8 +76888,16 @@ def check_page_reader_is_off_until_turned_on_and_counts_as_read() -> int:
                 on, said = _pr_crawl(tmp, ["--page-reader"])
                 calls = len(w.asks)
                 cache = json.loads((tmp / "page_reads.json").read_text())
+                b_reads = sum(1 for _, u in w.fetched if u == "https://b.example.invalid/careers")
             orgs = {o["id"][-1]: o for o in on["organizations"]}
             rows = [p for p in on["postings"] if p["company_id"] == "selftest-pr-a"]
+            shared = [i for i in "bf" if orgs[i].get("shares_board_with")]
+            if shared != ["f"] or b_reads != 1 or orgs["f"].get("page_read") \
+                    or sorted(cache) != [f"selftest-pr-{i}" for i in "abce"]:
+                errors += fail(f"two companies filed under one careers page: {shared} share "
+                               f"it, the page was fetched {b_reads} time(s), and the cache "
+                               f"holds {sorted(cache)}. A shared board is one board: the "
+                               f"reader reads it once, for the company that holds it")
             if calls != 6:
                 errors += fail(f"five html boards nothing else could read got {calls} "
                                f"model call(s): one each, and one more for the page the "
@@ -76832,7 +76919,7 @@ def check_page_reader_is_off_until_turned_on_and_counts_as_read() -> int:
                 errors += fail("a posting no page reader read is marked read_by")
             want = {"a": ({"kind": "listings"}, True),
                     "b": ({"kind": "none_posted"}, True), "c": (None, False),
-                    "d": (None, False), "e": (None, None)}
+                    "d": (None, False), "e": (None, None), "f": (None, None)}
             today = dt.date.today().isoformat()
             for i, o in sorted(orgs.items()):
                 read = o.get("page_read")
@@ -76846,7 +76933,7 @@ def check_page_reader_is_off_until_turned_on_and_counts_as_read() -> int:
                     errors += fail(f"company {i} carries an empty page_read key: the key is "
                                    f"there only where the reader read the page")
             import build_site
-            states = {i: build_site.board_state(o) for i, o in orgs.items()}
+            states = {i: build_site.board_state(o) for i, o in orgs.items() if i != "f"}
             if orgs["b"].get("open_roles") != 0 or states != {"a": "read", "b": "read",
                                                               "c": "unread", "d": "unread",
                                                               "e": "read"}:
@@ -76901,14 +76988,31 @@ def check_page_reader_is_off_until_turned_on_and_counts_as_read() -> int:
                                f"boards_read {carried.get('boards_read')} (want "
                                f"{on.get('boards_read') - 1}: its answer is carried with its "
                                f"date, and it is not one of TONIGHT's reads)")
+            # ---- a page the browser fallback read is not the reader's ----------
+            g = "https://c.example.invalid/careers"
+            found = {g: [{"title": "Account Manager", "location": "", "url": g + "/jobs/1"},
+                         {"title": "Sales Engineer", "location": "", "url": g + "/jobs/2"}]}
+            with _pr_world(pages, model) as w:
+                pr.CACHE = tmp / "none_yet.json"       # an empty cache: every page is new
+                both, _ = _pr_crawl(tmp, ["--page-reader"], drawn=found)
+                asked_c = sum(1 for a_ in w.asks if "c.example.invalid" in a_[1])
+                got_c = sum(1 for _, u in w.fetched if u == g)
+            rows_c = [p for p in both["postings"] if p["company_id"] == "selftest-pr-c"]
+            if asked_c or got_c or len(rows_c) != 2 or any(p.get("read_by") for p in rows_c):
+                errors += fail(f"a careers page the browser fallback read two roles off was "
+                               f"handed to the page reader anyway ({got_c} fetch(es), "
+                               f"{asked_c} call(s)): it reads only what the plain read and "
+                               f"the browser both got nothing from")
             # ---- a redraw carries what the crawl read -------------------------
             rc, text = _redraw_quietly(["--write"])
             redrawn = json.loads((tmp / "board.json").read_text())
             ro = {o["id"][-1]: o.get("page_read") for o in redrawn["organizations"]}
-            co_ = {o["id"][-1]: o.get("page_read") for o in carried["organizations"]}
-            if rc != 0 or ro != co_ or redrawn.get("coverage") != carried.get("coverage") \
+            co_ = {o["id"][-1]: o.get("page_read") for o in both["organizations"]}
+            if len([v for v in co_.values() if v]) != 2:
+                errors += fail(f"the crawl before the redraw read {co_}, not two pages")
+            if rc != 0 or ro != co_ or redrawn.get("coverage") != both.get("coverage") \
                     or [p.get("read_by") for p in redrawn["postings"]] \
-                    != [p.get("read_by") for p in carried["postings"]]:
+                    != [p.get("read_by") for p in both["postings"]]:
                 errors += fail(f"a redraw (quick_rebuild) lost what the page reader read: "
                                f"rc {rc}, {ro} against {co_}\n{text[-300:]}")
     finally:
