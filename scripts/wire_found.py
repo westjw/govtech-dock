@@ -634,7 +634,11 @@ def form_proof(kind, cid: str, c: dict, said: dict, by_id: dict) -> dict | None:
         return dict(got, ok=False, why=(f"{got['why']} - but the board gives its website as "
                                         f"{theirs}, where the one on file is {ours_site}, so the "
                                         f"name's form does not settle whose it is"))
-    taken = names_on_file(got["alias"], cid, by_id)
+    # (a careers page's name WITHOUT its own words is compared too: "Acme
+    # Engineering Careers" is that record's board where "Acme Engineering" is
+    # on file as another record)
+    taken = names_on_file(got["alias"] + [verify_boards.careers_head(n) for n in got["alias"]],
+                          cid, by_id)
     if taken:
         return dict(got, ok=False, why=(f'{got["why"]} - but "{taken[0][0]}" is on file as '
                                         f'another record\'s name ({taken[0][1]}), so the board '

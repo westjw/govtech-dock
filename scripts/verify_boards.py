@@ -725,16 +725,37 @@ WEBSITE_COUNTS = frozenset({
 #                 where it is the initials of the words outside them. The
 #                 BOARD's brackets only: a record called "StreetLight Data
 #                 (Jacobs)" is not named by a board calling itself Jacobs.
-#   careers-page  the company's name, at most one word (a department), and a
-#                 careers page's own words ("LeoTech Engineering Career
-#                 Page").
-#   tagline       the company's name, a dash or a colon, and a sentence: at
-#                 least three words, the first in lower case, none of them a
-#                 word that names an owner ("Regrid - bringing the actionable
-#                 unit of geography to everyone."). A list of names ("BLR |
-#                 Leadership Platforms | CCMI", "Black Mountain Software /
-#                 Caselle") is not a tagline, and "Acme - a Tyler company" is
-#                 not either.
+#                 The registered name outside the brackets is never an
+#                 umbrella's (NAME_FORM_UMBRELLA: 'Springbrook Holdings, Inc.
+#                 ("Springbrook")' is the holding company's board) and never
+#                 OUR name with other words on it ('Acme Canada Inc.
+#                 ("Acme")' is a country's arm): where it starts with our
+#                 name, the furniture shape alone says whether the rest is a
+#                 form, and a short form does not launder what it refuses.
+#   careers-page  the company's name, at most ONE department word from a
+#                 closed list (NAME_FORM_DEPARTMENTS), and a careers page's
+#                 own words ("LeoTech Engineering Career Page"). Any other
+#                 word is somebody else's board ("Acme Canada Careers" is a
+#                 country's, "Acme Holdings Careers" the parent's), and the
+#                 name without the careers words ("Acme Engineering") is
+#                 still compared with every other record on file
+#                 (wire_found.form_proof, careers_head).
+#   tagline       the company's name, a dash or a colon, and a phrase that
+#                 says what the company does: at least three words, the
+#                 first a present participle ("bringing"), none capitalised
+#                 (a capital is a proper noun, and a proper noun after a dash
+#                 is an owner: "Acme - now Tyler Technologies", "Acme -
+#                 merged with Beta Corp", "Acme - a Beta unit"), none a word
+#                 that names an owner or a deal (_TAGLINE_OWNER) ("Regrid -
+#                 bringing the actionable unit of geography to everyone.").
+#                 A list of names ("BLR | Leadership Platforms | CCMI",
+#                 "Black Mountain Software / Caselle") is not a tagline, and
+#                 neither is "Acme - a Tyler company" or "Acme - software for
+#                 local government": the stricter rule holds a slogan that is
+#                 no participle phrase for the owner, which costs one queue
+#                 row and never a wrong wiring (the blind reviews of
+#                 2026-11-29 wired 'now', 'merged with', 'rebranded as' and
+#                 'a Beta unit' through a list of nine owner words).
 #
 # AND WHAT IS NOT A FORM STAYS HELD: a parent, an acquirer, a rebrand, a
 # sibling ("Axon" for Prepared, "Versaterm" for Adashi Systems, "Clariti Cloud
@@ -753,9 +774,24 @@ _FORM_PHRASE = re.compile(r"[\s,]+a\s+public\s+benefit\s+corporation[\s.]*$", re
 _FORM_COUNTRY = {"au": "Australia"}
 _CAREERS_TAILS = (("career", "page"), ("careers", "page"), ("career", "site"),
                   ("careers", "site"), ("careers",), ("jobs",), ("job", "board"))
+# THE ONE WORD A CAREERS PAGE MAY PUT BETWEEN THE NAME AND ITS OWN WORDS, from
+# a closed list: any other word names another entity or an owner ("Acme Canada
+# Careers", "Acme Holdings Careers", "Acme Group Jobs", "Acme Capital
+# Careers"). A word is added only for a department a careers page is really
+# for; a country, a group word or a second company's name never is.
+NAME_FORM_DEPARTMENTS = frozenset({"engineering", "product", "design", "sales", "marketing",
+                                   "operations", "support", "people"})
+# THE WORDS THAT MAKE A NAME AN UMBRELLA'S, A HOLDING COMPANY'S OR ANOTHER
+# ARM'S, never a form of ours: refused outside our own name in a short form's
+# registered name and in a tagline.
+NAME_FORM_UMBRELLA = frozenset({"group", "holdings", "holding", "parent", "global",
+                                "international", "worldwide", "capital", "ventures",
+                                "partners", "foundation", "enterprises", "subsidiary",
+                                "division", "affiliate"})
 _TAGLINE_CUT = re.compile(r"\s+[-" + chr(0x2013) + chr(0x2014) + r"]\s+|:\s+")
-_TAGLINE_OWNER = frozenset({"company", "subsidiary", "division", "brand", "part", "by",
-                            "group", "holdings", "formerly"})
+_TAGLINE_OWNER = NAME_FORM_UMBRELLA | frozenset({
+    "company", "brand", "part", "by", "formerly", "now", "merged", "rebranded", "acquired",
+    "owned"})
 _BRACKETED = re.compile(r"^(?P<outer>[^()]*?)\s*\(\s*(?P<inner>[^()]+?)\s*\)\s*$")
 _QUOTES = "\"'" + chr(0x201c) + chr(0x201d) + chr(0x2018) + chr(0x2019)
 ALIAS_WHY = ("an alias the owner must see: nothing in the two names says the company calls "
@@ -800,20 +836,44 @@ def _form_of(board: str, ours: str) -> str | None:
                 bare, _p = _form_words(inner.strip(_QUOTES))
                 outer = m.group("outer").strip()
                 if bare == o and outer and (quoted or _initials(outer) == "".join(o)):
-                    return form
+                    # the registered name: no umbrella's word on it, and not OUR
+                    # name with something on the end (the furniture shape's call)
+                    reg, _rp = _form_words(outer)
+                    if reg[:len(o)] != o and not NAME_FORM_UMBRELLA & set(reg):
+                        return form
         if form == "careers-page" and len(b) > len(o) and b[:len(o)] == o:
             rest = tuple(b[len(o):])
-            if any(rest[-len(t):] == t and len(rest) - len(t) <= 1 for t in _CAREERS_TAILS):
-                return form
+            for t in _CAREERS_TAILS:
+                if rest[len(rest) - len(t):] == t:
+                    mid = rest[:len(rest) - len(t)]
+                    if not mid or (len(mid) == 1 and mid[0] in NAME_FORM_DEPARTMENTS):
+                        return form
         if form == "tagline":
             parts = _TAGLINE_CUT.split(str(board or "").strip(), maxsplit=1)
             if len(parts) == 2:
                 head, _hp = _form_words(parts[0])
                 tail = re.findall(r"[^\W_]+", parts[1])
-                if head == o and len(tail) >= 3 and tail[0][:1].islower() \
-                        and not any(w.casefold() in _TAGLINE_OWNER for w in tail):
+                # a phrase that says what the company does: three words at
+                # least, the first a present participle, none capitalised and
+                # none an owner's or a deal's word (see the comment above)
+                if head == o and len(tail) >= 3 and tail[0].endswith("ing") \
+                        and not any(w[:1].isupper() or w.casefold() in _TAGLINE_OWNER
+                                    for w in tail):
                     return form
     return None
+
+
+def careers_head(name: str) -> str:
+    """A name with a careers page's own words taken off - "LeoTech Engineering
+    Career Page" is "LeoTech Engineering" - or the name as given where it has
+    none. What the door compares with the other records on file besides the
+    whole name (wire_found.form_proof): the head of a careers page can be
+    another record's name ("Acme Engineering")."""
+    words, _p = _form_words(name)
+    for t in _CAREERS_TAILS:
+        if len(words) > len(t) and tuple(words[len(words) - len(t):]) == t:
+            return " ".join(words[:len(words) - len(t)])
+    return str(name or "")
 
 
 def name_form(company: dict, names) -> dict:

@@ -46733,6 +46733,8 @@ def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
               "tagline"),
              ("LeoTech", ["Leo Technologies"], "LeoTech Engineering Career Page", "careers-page"),
              ("Acme", [], "Acme Careers", "careers-page"),
+             ("Acme", [], "Acme Engineering Jobs", "careers-page"),
+             ("ModivCare", [], "ModivCare Solutions, LLC", "furniture"),
              ("Canibuild", [], "Canibuild Au Pty Ltd", "legal-form"),
              ("Orijin", [], "Orijin, a public benefit corporation", "legal-form"),
              ("Orijin", [], "Orijin PBC", "legal-form"),
@@ -46750,7 +46752,37 @@ def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
            ("Acme", "Acme Holdings"), ("Acme", "Acme - a Tyler Technologies company"),
            ("Acme", "Acme - Bravo Charlie Delta"), ("Acme", "Acme Smart Mobility Jobs"),
            ("Acme", "Data Acme"), ("Acme", "Software Acme"), ("Acme Data", "Acme Analytics"),
-           ("Task Force Tips", "TFT (Task Force Tips)"))
+           ("Task Force Tips", "TFT (Task Force Tips)"),
+           # CAREERS-PAGE: ONE department word from a closed list and nothing else (a
+           # country's board, a holding company's, a group's, a second company's)
+           ("Acme", "Acme Canada Careers"), ("Acme", "Acme Holdings Careers"),
+           ("Springbrook", "Springbrook Holdings Careers"), ("Acme", "Acme Group Jobs"),
+           ("Acme", "Acme Parent Careers"), ("Acme", "Acme Global Careers"),
+           ("Acme", "Acme Europe Careers"), ("Acme", "Acme Engineering Support Careers"),
+           # ...and OUR name is what stands before the careers words
+           ("Acme", "Beta Careers"),
+           # SHORT-FORM: never an umbrella's registered name, never OUR name with other
+           # words on it (the furniture shape's call, which a short form does not launder)
+           ("Springbrook", 'Springbrook Holdings, Inc. ("Springbrook")'),
+           ("Acme", 'Acme Canada Inc. ("Acme")'), ("Acme", 'Acme Data Inc. ("Acme")'),
+           ("Acme", 'Beta Holdings, LLC ("Acme")'),
+           # ...and the name in the brackets is OURS
+           ("Acme", 'Beta Software, LLC ("Beta")'),
+           # TAGLINE: a participle phrase of three words or more, with no capitalised word
+           # and no word that names an owner or a deal
+           ("Nuthatch", "Nuthatch - now Tyler Technologies"),
+           ("Plover", "Plover - merged with Beta Corp"), ("Acme", "Acme - a Beta business"),
+           ("Acme", "Acme - a Beta unit"), ("Acme", "Acme - rebranded as Beta Software"),
+           ("Acme", "Acme - an Oracle affiliate"),
+           ("Acme", "Acme - an affiliate of Tyler Technologies"),
+           ("Acme", "Acme - a Tyler Technologies solution"), ("Acme", "Acme - now called Beta"),
+           ("Acme", "Acme - software for local government"),        # no participle
+           ("Acme", "Acme - bringing Beta Corp to everyone"),       # a capitalised word
+           ("Acme", "Acme - joining the beta group"),               # an owner's word
+           ("Acme", "Acme - building things"),                      # fewer than three words
+           ("Acme", "Acme-building tools for local government"),    # a dash with no spaces is no cut
+           # ...and OUR name is what stands before the dash
+           ("Acme", "Beta - bringing tools to everyone"))
     for ours, aka, board, shape in FORMS:
         got = vb.name_form({"name": ours, "also_known_as": aka}, [board])
         if not got["ok"] or [v[0] for v in got["forms"].values()] != [shape] \
@@ -46793,21 +46825,34 @@ def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
 
     # the door, end to end
     co, one = _wb_co, _wb_one
-    companies = [co("form-ok-co", "Form Ok"), co("form-parent-co", "Form Parent"),
+    # (Form Ok already goes by a name: the write adds the board's to it and wipes
+    # nothing. Form Dept Engineering and Form Aka Holder are other records on file,
+    # one by its name and one by an alias.)
+    companies = [co("form-ok-co", "Form Ok", also_known_as=["Prior Name"]),
+                 co("form-parent-co", "Form Parent"),
                  co("formlog", "Formlog"), co("form-twin-co", "Form Twin"),
                  co("form-twin-systems", "Form Twin Systems"), co("form-site-co", "Form Site"),
-                 co("form-wd-co", "Form Wd")]
+                 co("form-wd-co", "Form Wd"), co("form-dept-co", "Form Dept"),
+                 co("form-dept-eng", "Form Dept Engineering"), co("form-kestrel-co", "Form Kestrel"),
+                 co("form-alias-co", "Form Alias"),
+                 co("form-aka-holder", "Form Aka Holder", also_known_as=["Form Alias Systems"])]
     BOARDS = {"lever/formokco": (3, ["Form Ok Systems"]),
               "lever/formparentco": (3, ["Other Holdings"]),
               "lever/formlog": (3, ["Formation Logistics"]),
               "lever/formtwinco": (3, ["Form Twin Systems"]),
-              "ashby/formsiteco": (3, ["Form Site Systems"])}
+              "ashby/formsiteco": (3, ["Form Site Systems"]),
+              "lever/formdeptco": (3, ["Form Dept Engineering Careers"]),
+              "lever/formkestrelco": (3, ["Form Kestrel Canada Careers"]),
+              "lever/formaliasco": (3, ["Form Alias Systems"])}
     says = {"ashby/formsiteco": {"site": "https://www.somebodyelse.test"}}
     found = {"form-ok-co": one("form-ok-co", "lever", "formokco"),
              "form-parent-co": one("form-parent-co", "lever", "formparentco"),
              "formlog": one("formlog", "lever", "formlog"),
              "form-twin-co": one("form-twin-co", "lever", "formtwinco"),
-             "form-site-co": one("form-site-co", "ashby", "formsiteco")}
+             "form-site-co": one("form-site-co", "ashby", "formsiteco"),
+             "form-dept-co": one("form-dept-co", "lever", "formdeptco"),
+             "form-kestrel-co": one("form-kestrel-co", "lever", "formkestrelco"),
+             "form-alias-co": one("form-alias-co", "lever", "formaliasco")}
     with _WiringBox(companies, BOARDS, says=says, rulings=("name-form",)) as box:
         code, text, wl, rows = box.plan(_wb_results(found))
         if code != 0 or rows is None:
@@ -46823,7 +46868,13 @@ def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
         for cid, words in (("form-parent-co", ("Other Holdings",)),
                            ("formlog", ("an alias the owner must see", "could be made of")),
                            ("form-twin-co", ("another record's name (Form Twin Systems)",)),
-                           ("form-site-co", ("somebodyelse.test",))):
+                           ("form-site-co", ("somebodyelse.test",)),
+                           # a careers page whose name without its careers words is another
+                           # record's ("Form Dept Engineering"), one for a country's arm, and a
+                           # name another record goes by as an ALIAS
+                           ("form-dept-co", ("another record's name (Form Dept Engineering)",)),
+                           ("form-kestrel-co", ("Form Kestrel Canada Careers",)),
+                           ("form-alias-co", ("another record's name (Form Aka Holder)",))):
             r = rows.get(cid) or {}
             if r.get("action") != "HOLD" or any(x not in _wb_words(r) for x in words) \
                     or (r.get("queue_row") or {}).get("identity") != "MISMATCH":
@@ -46848,6 +46899,32 @@ def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
         if "would wire 1" not in text or "in another form as the record reads now" not in text:
             errors += fail(f"a parent's board hand-flipped to a name-form WIRE was not left "
                            f"alone: {text[-300:]}")
+        # the name goes on file between the plan and the write (a person's own edit): the
+        # board is then the company's by the strict test, the plan is stale, and nothing is
+        # wired - so the alias is never written twice
+        def taken(by_id, cs):
+            by_id["form-ok-co"]["also_known_as"] = ["Prior Name", "Form Ok Systems"]
+        box.by_hand(taken, why="selftest: a person put the board's name on file")
+        code, text, _ = box.look(wl)
+        if "would wire 0" not in text or box.record("form-ok-co")["also_known_as"] != [
+                "Prior Name", "Form Ok Systems"]:
+            errors += fail(f"a name-form row whose name a person put on file since the plan was "
+                           f"wired or changed the aliases: {text[-300:]}")
+
+        def untaken(by_id, cs):
+            by_id["form-ok-co"]["also_known_as"] = ["Prior Name"]
+        box.by_hand(untaken, why="selftest: put back")
+        # a row that SAYS it is a name form and carries no shapes and no names to record
+        # (a held row hand-flipped, the first lines of the hand-edit only) is refused for what it
+        # lacks, not left to the strict judge to refuse on the name
+        def bare_form(by_id, doc):
+            by_id["form-parent-co"].update(action="WIRE")
+            by_id["form-parent-co"]["check_2"].update(ok=True, by="name-form")
+        code, text, _ = box.look(box.edited(wl, "wl-form-bare.json", bare_form))
+        if "would wire 1" not in text or "does not carry both checks" not in text:
+            errors += fail(f"a row that says it is a name form and carries no shapes and no names "
+                           f"to record was not refused as one that does not carry both checks: "
+                           f"{text[-300:]}")
         keep = vb.NAME_FORMS
         vb.NAME_FORMS = ()
         try:
@@ -46869,7 +46946,7 @@ def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
         code, text = box.write(wl, look_code)
         rec = box.record("form-ok-co")
         if code != 0 or rec["ats"] != {"type": "lever", "ref": "formokco"} \
-                or rec.get("also_known_as") != ["Form Ok Systems"] \
+                or rec.get("also_known_as") != ["Prior Name", "Form Ok Systems"] \
                 or rec.get("board_owner") != "Form Ok Systems" \
                 or "another of its names" not in (rec.get("ats_note") or ""):
             errors += fail(f"the name-form board was not wired with its name recorded in "
