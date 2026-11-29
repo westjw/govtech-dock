@@ -214,21 +214,7 @@ _within = careers_rules._within
 _LOCALE_ONLY = careers_rules._LOCALE_ONLY       # (a Rippling board's locale reads below)
 
 
-def site_index(companies: list) -> dict:
-    """Every website on file by host: {host: [(Ground, company id), ...]}.
-
-    FROM EVERY RECORD, wired or not and in scope or not. A record that
-    already reads its own board still owns its site, and the product line on
-    file inside that site must not be handed the board it already holds.
-    """
-    out: dict = {}
-    for c in companies:
-        if not isinstance(c, dict) or not c.get("id"):
-            continue
-        g = ground(str(c.get("website") or "").strip())
-        if g:
-            out.setdefault(g.host, []).append((g, c["id"]))
-    return out
+site_index = careers_rules.site_index
 
 
 class Whose:
@@ -289,24 +275,13 @@ class Whose:
                                 f"site the website on file names")
             return "part", (f"on {h}, and the website on file ({_host(self.site)}) is "
                             f"only a part of that site")
-        mine = (me.host.count("."), me.base.count("/"))
-        better, equal = [], []
-        labels = _bare(h).split(".")
-        for i in range(max(1, len(labels) - 1)):
-            for g, cid in self.on_file.get(".".join(labels[i:]), ()):
-                if cid == self.id or not _within(url, g):
-                    continue
-                theirs = (g.host.count("."), g.base.count("/"))
-                if theirs > mine:
-                    better.append(cid)
-                elif theirs == mine:
-                    equal.append(cid)
+        better, equal = careers_rules.claimants(url, me, self.id, self.on_file)
         if better:
             return "part", (f"inside the part of this site that is on file as another "
-                            f"record's website ({', '.join(sorted(set(better))[:3])})")
+                            f"record's website ({', '.join(better[:3])})")
         if equal:
             return "shared", (f"this website is also on file for "
-                              f"{', '.join(sorted(set(equal))[:3])}, and a site cannot say "
+                              f"{', '.join(equal[:3])}, and a site cannot say "
                               f"which record a board belongs to")
         return "own", ""
 
@@ -3020,7 +2995,7 @@ def _inside(page: str, tag: str) -> str:
 
 
 def careers_page(url: str, page: str, words: str) -> bool:
-    """Is this a careers page? discover_ats._is_careers' rule, with its own
+    """Is this a careers page? discover_ats._careers_shaped's rule, with its own
     patterns: the path says so, or the title or first heading does and the
     path is not an article's; and there is a page's worth of words on it."""
     path = urllib.parse.urlsplit(url).path
@@ -3265,7 +3240,8 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
             # the home page, and never a page two records share.
             if (own and (hop > 0 or guessed) and not weak
                     and careers_page(final, pr["html"], pr.get("words") or "")
-                    and careers_rules.page_vouches(final, pr["html"])):
+                    and careers_rules.page_vouches(final, pr["html"],
+                                                   discover_ats.platform_host)):
                 page["careers"] = True
             if kind == "shared":
                 page["note"] += f", filed under off_site: {why}"
@@ -3312,6 +3288,20 @@ GUESS_ASKS = 5
 GUESSES = careers_rules.GUESS_PATHS[:2]
 
 
+_DEAD = re.compile(r"HTTP (?:404|410)\b")
+
+
+def _answers(pr: dict, readable: bool, page: dict) -> bool:
+    """Has a careers link the site offered come to something - so that
+    nothing is guessed? Not when it is dead (404 or 410), and not when it
+    opened a page of theirs that is no careers page (not marked `careers`
+    by absorb). Everything else has: a pointer to a board, a page on another
+    site, a refusal, robots.txt, an error that may be gone tomorrow."""
+    if pr.get("status") == "error" and _DEAD.match(pr.get("note") or ""):
+        return False
+    return not (readable and not page.get("careers"))
+
+
 async def sitemap_careers(root: str, site: str, plain, deadline: float | None) -> list[str]:
     """Careers addresses the site's own sitemap lists, where its robots.txt
     named one (robots.sitemaps: the file was read before the home page was,
@@ -3330,7 +3320,8 @@ async def sitemap_careers(root: str, site: str, plain, deadline: float | None) -
         found = [u for u in found if own_site(u, site)]
         if found:
             return found
-        todo = [k for k in kids if own_site(k, site)][:1] if reads == 1 else []
+        # (an index's one child; MAX_SITEMAP_READS ends a chain of indexes)
+        todo = [k for k in kids if own_site(k, site)][:1]
     return []
 
 
@@ -3417,10 +3408,14 @@ async def look(company: dict, mode: str, read, plain=read_plain,
             # page it gives an address that cannot exist.
             #
             # "OFFERED NOTHING" IS MEANT. A site whose own careers link was
-            # followed has answered, whatever the link came to: a redirect
-            # to its board, a page on its parent's site, a dead address. So
-            # has one whose careers link plainly leaves for another host, or
-            # links the platform it posts on. The first version went on to
+            # followed has answered when the link came to something: a
+            # redirect to its board, a page on its parent's site, a refusal,
+            # a careers page of its own. So has one whose careers link
+            # plainly leaves for another host, or links the platform it
+            # posts on. NOT one whose careers link is dead (404, 410) or
+            # opens a page of theirs that is no careers page (second review,
+            # 2026-11-29: `_answers`): that site offered no WORKING careers
+            # page, and the real one at /careers is a guess away. The first version went on to
             # ask such a site for an address that cannot exist and for
             # /careers besides - two requests, one of them nonsense on
             # purpose, of every company whose careers link goes straight to
@@ -3517,8 +3512,7 @@ async def look(company: dict, mode: str, read, plain=read_plain,
             if rec["candidates"] or (weak if item["rank"] == 2 else looks):
                 continue
             weak, looks = weak + (item["rank"] == 2), looks + (item["rank"] >= 3)
-        if item["hop"] > 0 and item["rank"] % 3 <= 1:
-            answered = True             # (a link that reads as careers, on a platform or not)
+        led = item["hop"] > 0 and item["rank"] % 3 <= 1   # a link that reads as careers
         done.add(_key(item["url"]))
         pages += 1
         pr = await read(item["url"], site, deadline)
@@ -3540,10 +3534,16 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                 "note": ("the same page as an address already read" if status == "read"
                          else "lands on the same page, not on their own site, as an "
                               "address already asked")})
+            # (a careers link that lands on a page of theirs already read is
+            # a dead link; one that leaves for the site an earlier address
+            # left for has answered)
+            answered = answered or (led and status == "left-site")
             continue
         done.add(key)
         readable = absorb(rec, pr, item["hop"], who, via=item["via"], weak=item["rank"] >= 2)
         landed[key] = rec["pages"][-1]
+        if led and _answers(pr, readable, rec["pages"][-1]):
+            answered = True
         if _key(item["url"]) in from_map:
             rec["pages"][-1]["note"] = (rec["pages"][-1]["note"]
                                         + " (listed in the site's sitemap)").strip()
@@ -3555,7 +3555,8 @@ async def look(company: dict, mode: str, read, plain=read_plain,
             continue
         if item["hop"] == 0 and home is None and _key(item["url"]) == _key(site):
             home = pr
-        if item["hop"] > 0 or (on_record and _key(item["url"]) == _key(ref)):
+        if ((item["hop"] > 0 and rec["pages"][-1].get("careers"))
+                or (on_record and _key(item["url"]) == _key(ref))):
             careers_read = True
         offer(pr, item["hop"])
     # Careers-looking links that leave for a host nothing here knows: a
