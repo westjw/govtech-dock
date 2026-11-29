@@ -307,6 +307,27 @@ def _workday_host(url: str) -> bool:
     return ats._gate_key(url) == "workday"
 
 
+# THE SITEMAPS A robots.txt LISTS, kept when the file is read (2026-11-29).
+# The finders ask where a site's careers page is, and a site that lists a
+# sitemap has said where its pages are. Kept here because this is the one
+# place the file is read: a finder fetching robots.txt again to read one
+# line would be a second request for a file already in hand.
+_SITEMAPS: dict[str, list[str]] = {}
+_SITEMAP = re.compile(r"^\s*sitemap\s*:\s*(https?://\S+)\s*$", re.I | re.M)
+
+
+def sitemaps(url: str) -> list[str]:
+    """The sitemap addresses the robots.txt of `url`'s host listed when it
+    was last read - none when it listed none or has not been read. IT ASKS
+    NOTHING: a host's robots.txt is read before the first page on it is, so
+    by the time a finder wonders where the careers page is, the answer is
+    here or there is none. (Reading a sitemap is a request like any other,
+    and asks robots.txt like any other.)"""
+    p = urllib.parse.urlsplit(url or "")
+    with _TABLE:
+        return list(_SITEMAPS.get(f"{p.scheme}://{p.netloc.lower()}", ()))
+
+
 def _rules(base: str, fetch=None) -> _Answer:
     """What one host's robots.txt says to us. `fetch(url) -> (status, text)`
     stands in for the network in tests."""
@@ -318,6 +339,9 @@ def _rules(base: str, fetch=None) -> _Answer:
     except Exception as exc:                            # noqa: BLE001 - no answer
         return _Answer(None, "network", type(exc).__name__, exc, TTL_NETWORK)
     if status == 200:
+        # (the sitemaps the file lists are kept beside its rules: sitemaps())
+        with _TABLE:
+            _SITEMAPS[base] = [m.group(1) for m in _SITEMAP.finditer(text or "")][:10]
         return _Answer(rules_for(parse(text or "")))
     if 400 <= status < 500 and not (status == 429 and _workday_host(base)):
         return _Answer([])                              # unavailable: no rules
