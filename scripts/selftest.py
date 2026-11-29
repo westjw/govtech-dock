@@ -76205,7 +76205,13 @@ def check_page_reader_holds_every_role_to_the_page() -> int:
              "Meet our Sales Manager, who has been with us for five years.\n"
              "Contact our Data Protection Officer at the address below.\n"
              "Sales - Account Executive\nDirector's Assistant\n"
-             "Implementation Manager | Remote (U.S.) | Full time")
+             "Implementation Manager | Remote (U.S.) | Full time\n"
+             "Our newest hire - Senior Account Executive - joined us last week from the "
+             "Austin office.\n"
+             + "We are a team that likes its work " * 9 + " | Customer Success Manager | "
+             + "and says so " * 5 + "\n"
+             "Senior Account Executive for State and Local Government Public Sector "
+             "Programs in Austin and Denver Colorado")
     grounded = pr.prepare(_pr_view(lines, (("Privacy", "https://acmegov.example.invalid/privacy"),
                                            ("X", "https://twitter.com/acme"),
                                            ("Apply", _PR_HOME + "/careers/ae"),
@@ -76224,7 +76230,14 @@ def check_page_reader_holds_every_role_to_the_page() -> int:
             ("lifted out of a sentence about a person", "Sales Manager"),
             ("lifted out of a footer sentence", "Data Protection Officer"),
             ("lifted out of a cookie notice", "Mention Cookie Officer"),
-            ("shortened: only the end of a line", "Assistant")):
+            ("shortened: only the end of a line", "Assistant"),
+            ("a whole sentence of the page", "Meet our Sales Manager, who has been with us "
+                                             "for five years"),
+            ("a segment of a sentence", "Senior Account Executive"),
+            ("a segment of a paragraph-length line", "Customer Success Manager"),
+            ("a line of more than fourteen words, though no sentence",
+             "Senior Account Executive for State and Local Government Public Sector "
+             "Programs in Austin and Denver Colorado")):
         got_rows, whole = published({"title": title})
         if got_rows or whole.get("dropped") != 1:
             errors += fail(f"the title {title!r}, {what}, was published: {got_rows} {whole}")
@@ -76248,11 +76261,21 @@ def check_page_reader_holds_every_role_to_the_page() -> int:
             ("one letter that is somewhere on the page", "a", ""),
             ("a sentence of the page", "We use cookies to improve your experience on this site "
                                       "and to show you ads", ""),
-            ("a place the page does not say", "Paris, France", "")):
+            ("a place the page does not say", "Paris, France", ""),
+            ("a real place, on the page, that is the NEXT job's", "Denver, CO", "")):
         title = {"Remote (U.S.)": "Implementation Manager"}.get(loc, "Account Executive")
         got_rows, _ = published({"title": title, "location": loc})
         if [l for _, l in got_rows] != [want]:
             errors += fail(f"the place {loc!r} ({what}) was published as {got_rows}, want {want!r}")
+    for what, loc in (("a bullet", "\u2022"), ("one letter", "A"),
+                      ("a tagline of fourteen words", "We hire people in many places all across "
+                                                      "the United States and Canada")):
+        beside = pr.prepare(_pr_view(f"Careers\nAccount Executive\n{loc}\nSolutions Architect\n"
+                                     f"Denver, CO"))
+        got_ = pr.judge(roles({"title": "Account Executive", "location": loc},
+                              {"title": "Solutions Architect", "location": "Denver, CO"}), beside)
+        if [r["location"] for r in got_.get("roles", [])] != ["", "Denver, CO"]:
+            errors += fail(f"{what} beside the title was published as its place: {got_}")
 
     # ---- the address is a job's ----------------------------------------------
     for what, url, want in (
@@ -76268,6 +76291,13 @@ def check_page_reader_holds_every_role_to_the_page() -> int:
             errors += fail(f"a role's address that is {what} was {'published' if has else 'refused'}: "
                            f"a page's links include its Privacy page and its social icons, and "
                            f"none of them is a job's address")
+
+    # a link a view hands in with an address that is not one is left out of what is
+    # sent and checked against, and does not raise
+    odd = pr.prepare(_pr_view("Careers", (("Broken", "http://[x"), ("Ok", _PR_HOME + "/a"))))
+    if odd["links"] != [("Ok", _PR_HOME + "/a")]:
+        errors += fail(f"a link whose address is not one reached the page the model is sent: "
+                       f"{odd['links']}")
 
     # ---- the checks never raise on what a model can write --------------------
     for bad in ("http://[x", "https://[::1", "//[", "http://\u2100.example"):

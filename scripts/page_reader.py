@@ -475,10 +475,7 @@ def _units(text: str) -> tuple[dict, dict]:
 
 
 def _url_key(u: str) -> str:
-    try:
-        p = urllib.parse.urlsplit((u or "").strip())
-    except ValueError:                     # an address that is not one has no key
-        return ""
+    p = urllib.parse.urlsplit((u or "").strip())
     return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(),
                                     p.path.rstrip("/"), p.query, ""))
 
@@ -799,7 +796,8 @@ def judge(answer, page: dict) -> dict:
         loc = r.get("location")
         loc = re.sub(r"\s+", " ", loc).strip() if isinstance(loc, str) else ""
         lk, where = _norm(loc), ""
-        if len(lk) >= 2 and len(loc) <= 80 and len(loc.split()) <= 10 and lk != t:
+        if re.search(r"[^\W\d_]{2}", loc) and len(loc) <= 80 and len(loc.split()) <= 10 \
+                and lk != t:
             where = next((at[j][lk] for i, _ in hit for j in range(max(0, i - 1), i + 3)
                           if lk in at.get(j, {})), "")
         mark = (t, _url_key(url), _norm(where))
