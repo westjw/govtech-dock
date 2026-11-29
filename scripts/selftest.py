@@ -78597,6 +78597,114 @@ def check_page_reader_gives_every_page_its_turn() -> int:
     return errors
 
 
+def check_page_reader_none_posted_needs_the_whole_page_and_a_plain_sentence() -> int:
+    """"No roles listed on their careers page" is a claim about the WHOLE
+    page, in the page's own plain sentence.
+
+    Two ways a page that lists roles, or says roles are open, was recorded as
+    listing none (blind review, 2026-11-29). (1) Only TEXT_CAP characters and
+    LINKS_CAP links of a page are sent, and every test for a hidden list read
+    the capped copy: a long page with "no open positions" near the top and its
+    job titles after the cut, or its board linked from the 151st link, passed
+    them all. A page that was cut is never read as listing nothing. (2) The
+    test of the quoted sentence reached across a full stop and took any "no
+    ... position": "No experience necessary. Positions available at all
+    levels" was the page saying nothing is open. The quote is now held one
+    sentence at a time, by an allow-list of the words between "no" and the
+    noun (page_reader.says_none).
+    """
+    import page_reader as pr
+    errors = 0
+    filler = "\n".join(f"We have built software for city halls since {1900 + i}, with care."
+                       for i in range(260))
+    assert len(filler) > pr.TEXT_CAP
+    said = dict(_PR_NONE_ANSWER)
+
+    def drawn(text, links=()):
+        return pr.prepare(_pr_view(text, links, drawn=True))
+
+    base = pr.judge(said, drawn(_PR_NONE))
+    if base.get("kind") != "none_posted" or base.get("why") != "quoted":
+        errors += fail(f"the fixture this check stands on is not read as none_posted: {base}")
+    # ---- the text was cut ------------------------------------------------------
+    long_page = drawn(_PR_NONE + "\n" + filler + "\nAccount Executive, Public Sector\nSales Manager")
+    got = pr.judge(said, long_page)
+    if not long_page["cut"] or len(long_page["text"]) != pr.TEXT_CAP or got.get("kind") != "rejected" \
+            or got.get("why") != pr.CUT:
+        errors += fail(f"a {len(_PR_NONE) + len(filler):,}-character page with 'no open "
+                       f"positions' at its top and two job titles after character "
+                       f"{pr.TEXT_CAP:,}: sent {len(long_page['text']):,} characters, cut="
+                       f"{long_page['cut']}, read as {got}. What was cut was not read, so the "
+                       f"page is never recorded as listing nothing")
+    # ---- the links were cut ----------------------------------------------------
+    many = [(f"Story {i}", f"https://acmegov.example.invalid/news/{i}") for i in range(pr.LINKS_CAP)]
+    board = ("Our team", "https://boards.greenhouse.io/acmegov")
+    first, last = drawn(_PR_NONE, [board] + many), drawn(_PR_NONE, many + [board])
+    exact = drawn(_PR_NONE, many)
+    if len(last["links"]) != pr.LINKS_CAP or not last["cut"] or exact["cut"] \
+            or pr.judge(said, last).get("why") != pr.CUT \
+            or pr.judge(said, first).get("kind") != "rejected" \
+            or pr.judge(said, exact).get("kind") != "none_posted":
+        errors += fail(f"a page with {pr.LINKS_CAP + 1} links, its job board the last: "
+                       f"{len(last['links'])} sent, cut={last['cut']}, read as "
+                       f"{pr.judge(said, last)}; with exactly {pr.LINKS_CAP} links cut="
+                       f"{exact['cut']} and {pr.judge(said, exact).get('kind')}. A link that was "
+                       f"not sent may be the board: the page is not read as listing nothing")
+    fat = [(f"Story {i} " + "x" * 100, f"https://acmegov.example.invalid/news/{i}/" + "y" * 100)
+           for i in range(80)]
+    long_href = [("Our team", "https://acmegov.example.invalid/r?" + "u=" * 250)]
+    for what, page in (("links whose lines together pass LINKS_CHARS_CAP", drawn(_PR_NONE, fat)),
+                       ("a link whose address is too long to send", drawn(_PR_NONE, long_href))):
+        if not page["cut"] or pr.judge(said, page).get("why") != pr.CUT \
+                or sum(len(t) + len(u) + 4 for t, u in page["links"]) > pr.LINKS_CHARS_CAP \
+                or any(len(u) > 400 for _, u in page["links"]):
+            errors += fail(f"{what}: {len(page['links'])} link(s) sent, cut={page['cut']}, "
+                           f"read as {pr.judge(said, page)}")
+    # (not a link of the page at all: a mail address, or the same link twice)
+    if drawn(_PR_NONE, [("Write", "mailto:jobs@acmegov.example.invalid"),
+                        ("Home", "https://acmegov.example.invalid/"),
+                        ("Home", "https://acmegov.example.invalid/")])["cut"]:
+        errors += fail("a mailto link or a repeated link marked the page as cut")
+    # ...and a cut page that LISTS roles is still read: each role is on the page
+    listing = pr.prepare(_pr_view(_PR_LISTING + "\n" + filler, _PR_LISTING_LINKS))
+    if not listing["cut"] or pr.judge(_PR_LISTING_ANSWER, listing).get("kind") != "listings":
+        errors += fail("a long page whose roles are in the part that was sent was refused: "
+                       "the cut only bars 'no roles listed'")
+
+    # ---- the quoted sentence ---------------------------------------------------
+    def quoted(sentence):
+        page = drawn("Careers\n" + sentence + "\n" + _PR_NONE.split("\n", 2)[2].replace(
+            "We have no open positions at this time. Check back soon.\n", ""))
+        return pr.judge({"page_kind": "none_posted", "roles": [], "none_quote": sentence}, page)
+
+    for sentence, want in (
+            ("We have no open positions at this time.", True),
+            ("There are currently no openings.", True),
+            ("We do not currently have any open positions.", True),
+            ("We don't have any openings right now, but check back soon!", True),
+            ("No positions are currently available.", True),
+            ("We are not currently hiring.", True),
+            ("No vacancies", True),
+            ("There are no jobs available at this time. Please check back later.", True),
+            ("No experience necessary. Positions available at all levels.", False),
+            ("No matter what position you hold, you belong here.", False),
+            ("No role is too small.", False),
+            ("No matter what position is open, we would like to hear from you.", False),
+            ("We have no problem with remote positions.", False),
+            ("We have no open positions in Sales. Positions available in Engineering.", False),
+            ("There are no open positions listed here. We are hiring, apply now on our board.", False)):
+        got = quoted(sentence)
+        if (got.get("kind") == "none_posted") is not want:
+            errors += fail(f"the quoted sentence {sentence!r} was read as {got}: "
+                           + ("the page says in a plain sentence that nothing is open"
+                              if want else
+                              "it does not say nothing is open (the words between the "
+                              "negator and the noun are an allow-list, one sentence at a "
+                              "time, a bare 'position' needs a word of availability, and no "
+                              "other sentence of the quote may say something IS open)"))
+    return errors
+
+
 class _SyncPage:
     """The part of Playwright's SYNC page that render_fetch._drawn uses, over
     one canned page (`spec`). innerText and textContent answer differently
@@ -79372,6 +79480,7 @@ def main() -> int:
     errors += check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word()
     errors += check_page_reader_reads_only_the_companys_own_page()
     errors += check_page_reader_gives_every_page_its_turn()
+    errors += check_page_reader_none_posted_needs_the_whole_page_and_a_plain_sentence()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()

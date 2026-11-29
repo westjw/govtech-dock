@@ -37,10 +37,12 @@ checked here, in code, against the page it was sent (judge()):
     than half the roles failing: the whole answer is refused;
   - "none_posted" is settled only off a page a BROWSER drew (a plain read
     cannot see a list a script loads, and a hidden "no jobs" template is in
-    its text), with nothing on it that hides a list: no frame, no board, no
-    job-shaped link or line, no link about jobs that leads elsewhere. Then
-    the page's own whole sentence saying nothing is open, quoted and found
-    on the page - or, with no sentence and only when the owner has turned
+    its text), sent WHOLE (a page cut at TEXT_CAP or LINKS_CAP may list its
+    roles after the cut), with nothing on it that hides a list: no frame, no
+    board, no job-shaped link or line, no link about jobs that leads
+    elsewhere. Then the page's own whole sentence saying nothing is open
+    (says_none: one sentence, an allow-list of words), quoted and found on
+    the page - or, with no sentence and only when the owner has turned
     that arm on (PAGE_READER_UNQUOTED=1), a page of real length that is about
     working there and mentions no openings at all.
 
@@ -624,23 +626,37 @@ def prepare(view: dict) -> dict:
     same two things, so nothing the model saw escapes the check and nothing
     it did not see can ground an answer.
 
-    {url, text (capped), links [(text, url)] (capped), frames, drawn}."""
-    text = _lines(view.get("text") or "")[:TEXT_CAP]
+    {url, text (capped), links [(text, url)] (capped), frames, drawn, cut}.
+
+    `cut`: the page had more text or more links than were sent (TEXT_CAP,
+    LINKS_CAP, LINKS_CHARS_CAP, a link too long to send). WHAT WAS CUT WAS
+    NOT READ, and "no roles listed" is a claim about the whole page: a long
+    page with "no open positions" near its top and its job titles after
+    character 12,000, or its board linked from the 151st link, passed every
+    test for a hidden list, because the tests read the capped copy (blind
+    review, 2026-11-29). none_rule refuses a cut page; roles that ARE in the
+    part sent are still grounded and published, since each is on the page."""
+    whole = _lines(view.get("text") or "")
+    text = whole[:TEXT_CAP]
+    cut = len(whole) > TEXT_CAP
     links, seen, room = [], set(), LINKS_CHARS_CAP
     for label, href in view.get("links") or []:
         label = _squash(label or "").strip()[:LINK_TEXT_CAP]
         href = (href or "").strip()
-        if not _http(href) or len(href) > 400 or (label, href) in seen:
+        if not _http(href) or (label, href) in seen:
             continue
         cost = len(label) + len(href) + 4
-        if len(links) >= LINKS_CAP or cost > room:
+        if len(href) > 400 or len(links) >= LINKS_CAP or cost > room:
+            cut = True                  # a link of the page that was not sent
+            if len(href) > 400:
+                continue
             break
         seen.add((label, href))
         links.append((label, href))
         room -= cost
     return {"url": view.get("url") or "", "text": text, "links": links,
             "frames": [f for f in view.get("frames") or [] if _http(f)],
-            "drawn": bool(view.get("drawn"))}
+            "drawn": bool(view.get("drawn")), "cut": cut}
 
 
 def _fence(s: str) -> str:
@@ -764,6 +780,61 @@ NONE_SHAPE = re.compile(
     r"(?:\W+\w+){0,4}?\W+(?:openings?|positions?|vacanc(?:y|ies)|jobs?|roles?|"
     r"opportunit(?:y|ies)|listings?)\b"
     r"|\b(?:not|aren'?t|isn'?t)\s+(?:currently\s+|actively\s+)?hiring\b", re.I)
+# THE QUOTED SENTENCE IS HELD TIGHTER THAN THAT. NONE_SHAPE is a wide net (it
+# is also what keeps the unquoted arm off a page that mentions "no openings"
+# anywhere), and as the test of a quote it took "No experience necessary.
+# Positions available at all levels", "No matter what position you hold, you
+# belong here.", "No role is too small." and "We have no problem with remote
+# positions." for the page saying nothing is open (blind review, 2026-11-29):
+# it reaches across a full stop, and "no <anything> position" is not "no
+# position". So, of ONE sentence at a time (says_none):
+#   - the words between the negator and the noun are an ALLOW-LIST (open,
+#     current, available, any, have, at this time ...), never whatever is there;
+#   - "position", "role", "job", "opportunity", "listing" mean an opening only
+#     with a word of availability in the sentence (open, available, currently,
+#     at this time, posted, hiring ...): "no role is too small" has none;
+#   - and no OTHER sentence of the quote may say that something IS open.
+_NONE_GAP = (r"(?:\W+(?:open|current|currently|available|active|new|job|jobs|career|"
+             r"employment|vacant|any|have|has|having|are|is|there|we|posted|listed|"
+             r"listing|offering|advertising|immediate|at|this|the|time|moment|right|"
+             r"now|presently|of|our|other|further)){0,6}?")
+_NONE_STRICT = re.compile(
+    r"\b(?:no|not|none|aren'?t|isn'?t|don'?t|doesn'?t|do not|does not|are not|is not|"
+    r"without|zero|0)\b" + _NONE_GAP +
+    r"\W+(?P<noun>openings?|vacanc(?:y|ies)|positions?|jobs?|roles?|"
+    r"opportunit(?:y|ies)|listings?|postings?)\b"
+    r"|\b(?:not|aren'?t|isn'?t)\s+(?:currently\s+|actively\s+|presently\s+)?"
+    r"(?P<hiring>hiring|recruiting)\b", re.I)
+_AVAILABILITY = re.compile(
+    r"\b(?:open|available|current|currently|presently|at this time|at the moment|"
+    r"right now|posted|listed|vacant|hiring|openings?|vacanc(?:y|ies))\b", re.I)
+# a sentence that says something IS open
+_SOME_OPEN = re.compile(
+    r"\b(?:openings?|vacanc(?:y|ies)|positions?|jobs?|roles?|opportunit(?:y|ies))\s+"
+    r"(?:are\s+|is\s+)?(?:now\s+|currently\s+)?(?:available|open)\b"
+    r"|\b(?:we(?:'| a)?re|we are|now|currently|actively)\s+hiring\b"
+    r"|\bapply (?:now|today|here|below)\b"
+    r"|\b(?:view|see|browse|explore)\b.{0,24}\b(?:openings|positions|jobs|roles)\b", re.I)
+_NEGATED = re.compile(r"\b(?:no|not|none|aren'?t|isn'?t|don'?t|doesn'?t|without|zero|"
+                      r"0|never)\b", re.I)
+
+
+def says_none(quote: str) -> bool:
+    """Does this quoted line of a page say, in one of its sentences, that
+    nothing is open - and in none of them that something is?"""
+    said = False
+    for s in re.split(r"(?<=[.!?;])\s+", quote or ""):
+        m = _NONE_STRICT.search(s)
+        if m and (m.group("hiring") or not re.match(r"(?i)(?:positions?|jobs?|roles?|"
+                                                    r"opportunit|listings?|postings?)",
+                                                    m.group("noun"))
+                  or _AVAILABILITY.search(s)):
+            said = True
+        elif _SOME_OPEN.search(s) and not _NEGATED.search(s):
+            return False
+    return said
+
+
 # a page about working here
 CAREERS_SHAPE = re.compile(
     r"\b(careers?|jobs?|join (our|the) team|join us|work (with|for|at) |"
@@ -911,6 +982,9 @@ def hidden_list(page: dict) -> str:
 # what a page says when it will not show itself until the reader has agreed
 # to something: the lines of a cookie or consent dialog are not the page's own
 CONSENT = re.compile(r"cookies?|consent|privacy|personal data|your device|gdpr|ccpa", re.I)
+# why a page longer than what was sent is never read as listing nothing
+CUT = ("the page is longer than what was read (its text or its links were cut), and a "
+       "list may follow the cut")
 # why the unquoted arm did not read a page that passed all its tests
 UNQUOTED_OFF = ("no sentence says nothing is open, and reading a page as empty without one "
                 "is off (PAGE_READER_UNQUOTED=1 turns it on)")
@@ -985,10 +1059,12 @@ def none_rule(answer: dict, page: dict) -> tuple[bool, str]:
         return False, "the quoted sentence is not on the page"
     if not page["drawn"]:
         return False, "a plain read cannot see a list a script loads"
+    if page.get("cut"):
+        return False, CUT
     why = hidden_list(page)
     if why:
         return False, why
-    if q and 8 <= len(q) <= 400 and NONE_SHAPE.search(q) and _whole(q, page["text"]):
+    if q and 8 <= len(q) <= 400 and says_none(q) and _whole(q, page["text"]):
         return True, "quoted"
     # on the page, and not a whole sentence about openings: judged as unquoted
     why = _unquoted(page)
