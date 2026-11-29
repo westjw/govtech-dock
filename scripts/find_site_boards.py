@@ -76,6 +76,9 @@ THE RESULTS FILE (the wiring door reads exactly this):
          another type only for a company named with --only --include-wired),
      "pages": [{"asked", "final", "same_site", "status", "note"}],
          status: read | robots | blocked | error | left-site
+         and, on a page of THEIR OWN that reads as a careers page, "careers":
+         true (absorb; file_careers_pages.py files it when no board is behind
+         it). The key is absent from every other row.
      "candidates": [{"type", "ref", "element", "saw", "times", "page", "hop"}],
          element: href | iframe | script | text | request | frame | redirect
      "off_site":   [the same shape, seen on a page that is not their own site],
@@ -158,6 +161,7 @@ import requests
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import ats            # noqa: E402
+import careers_rules  # noqa: E402
 import discover_ats   # noqa: E402
 import find_boards    # noqa: E402
 import privacy        # noqa: E402
@@ -192,143 +196,25 @@ RENDER_AT_ONCE = 2
 
 # ------------------------------------------------------------- whose page
 
-def _host(url: str) -> str:
-    u = url or ""
-    try:
-        h = urllib.parse.urlparse(u if "//" in u else "https://" + u).netloc
-    except ValueError:              # "http://[not-an-address": a page can write anything
-        return ""
-    return h.lower().split(":")[0].removeprefix("www.")
+# THE GROUND A WEBSITE NAMES, AND WHOSE PAGE AN ADDRESS IS, LIVE IN
+# careers_rules (moved 2026-11-29: discovery asked only "the same registered
+# domain" and filed a parent's careers page for a product line whose website
+# is a page inside the parent's site; the two finders now share one definition
+# and cannot disagree). Kept here under their old names: Whose, site_index and
+# the walk below read them as they always did.
+_host = careers_rules._host
+own_site = careers_rules.own_site
+_site_of = careers_rules.registered
+_locale = careers_rules._locale
+_bare = careers_rules._bare
+_segments = careers_rules._segments
+Ground = careers_rules.Ground
+ground = careers_rules.ground
+_within = careers_rules._within
+_LOCALE_ONLY = careers_rules._LOCALE_ONLY       # (a Rippling board's locale reads below)
 
 
-def own_site(page: str, website: str) -> bool:
-    """The page's host is the website's host, or one sits under the other
-    (careers.acme.com and acme.com).
-
-    THE SAME RULE AS page_belt._same_site, word for word, and selftest holds
-    the two together. It is written out here because page_belt imports the
-    whole admin server, and a finder that runs on a bare CI machine should
-    not need the admin to know what a host is.
-
-    IT IS THE FIRST HALF OF WHOSE PAGE AN ADDRESS IS, AND NOT ENOUGH ALONE.
-    It decides which links the walk may follow and which addresses it may
-    ask. Whether what a page says is the COMPANY'S pointer is `Whose.of`.
-    """
-    a, b = _host(page), _host(website)
-    return bool(a and b) and (a == b or a.endswith("." + b) or b.endswith("." + a))
-
-
-# A locale in an address is not a part of a site: acme.com/en-us is acme.com,
-# and so is us.acme.com. THE LIST IS SHORT ON PURPOSE. A word left off it
-# costs a company whose site lives under /fi its automatic answer (its
-# careers page files under off_site, and a person looks). A word wrongly on
-# it turns a product line's path into "the whole host" and hands that
-# product the parent's board, which is the mistake this section exists to
-# stop. "it" is Italian and it is also somebody's IT division: not here.
-_LOCALE_WORDS = frozenset({"en", "us", "uk", "gb", "ca", "au", "de", "fr", "es", "eu",
-                           "usa", "eng", "intl", "global"})
-# "en-US", "fr_ca": the one shape that is a locale whatever its letters.
-_LOCALE_ONLY = re.compile(r"^[a-z]{2}[-_][a-z]{2}$", re.I)
-# The page a site's front door answers at is not a part of the site either.
-_FRONT_DOOR = frozenset({"home", "index", "default", "main", "welcome"})
-_FILE_NAME = re.compile(r"\.[a-z0-9]{2,5}$", re.I)
-_TWO_PART_TLD = {"co", "com", "org", "net", "gov", "ac", "edu"}
-
-
-def _site_of(host: str) -> str:
-    """acme.co.uk from careers.acme.co.uk. By rule of thumb, not by the public
-    suffix list: near enough to name a platform in a tally, to say which
-    label of a host could be a locale, and to keep two records of one site
-    on one machine."""
-    labels = host.lower().split(".")
-    n = 3 if (len(labels) >= 3 and len(labels[-1]) == 2 and labels[-2] in _TWO_PART_TLD) else 2
-    return ".".join(labels[-n:])
-
-
-def _locale(word: str) -> bool:
-    w = word.lower()
-    if w in _LOCALE_WORDS or _LOCALE_ONLY.match(w):
-        return True
-    a, sep, b = w.replace("_", "-").partition("-")
-    return bool(sep) and a in _LOCALE_WORDS and b in _LOCALE_WORDS      # usa_en
-
-
-def _bare(host: str) -> str:
-    """A host with a locale label in front taken off: us.acme.com is acme.com."""
-    labels = host.split(".")
-    floor = len(_site_of(host).split("."))
-    while len(labels) > floor and _locale(labels[0]):
-        labels.pop(0)
-    return ".".join(labels)
-
-
-def _segments(url: str) -> list[str]:
-    """An address's path, lower case, with any locale in front of it taken
-    off: /us/en/surveillance/x is surveillance, x."""
-    try:
-        path = urllib.parse.urlsplit(url if "//" in url else "https://" + url).path
-    except ValueError:
-        return []
-    segs = [s for s in path.lower().split("/") if s]
-    while segs and _locale(segs[0]):
-        segs.pop(0)
-    return segs
-
-
-class Ground(typing.NamedTuple):
-    """The part of the web a website on file names: a host and, when the
-    website is a page inside a larger site, the path it lives under ("" is
-    the whole host)."""
-    host: str
-    base: str
-
-
-def ground(website: str) -> "Ground | None":
-    """What a website on file claims, and no more than it claims.
-
-      www.faac.com/milo/            faac.com, under /milo only
-      security.gallagher.com        that host, and not gallagher.com above it
-      www.sage.com/en-us/           all of sage.com: a locale is not a part
-      lexisnexis.com/en-us/x.page   all of lexisnexis.com: a file in the root
-    """
-    host = _host(website or "")
-    if not host:
-        return None
-    segs = _segments(website)
-    if segs and _FILE_NAME.search(segs[-1]):
-        segs.pop()
-    if segs and segs[-1] in _FRONT_DOOR:
-        segs.pop()
-    return Ground(_bare(host), "/" + "/".join(segs) if segs else "")
-
-
-def _within(page: str, g: Ground) -> bool:
-    """Is this address in that part of the web: on the host or under it, and
-    under the path when there is one."""
-    h = _bare(_host(page))
-    if not h or not (h == g.host or h.endswith("." + g.host)):
-        return False
-    if not g.base:
-        return True
-    rel = "/" + "/".join(_segments(page))
-    return h == g.host and (rel == g.base or rel.startswith(g.base + "/"))
-
-
-def site_index(companies: list) -> dict:
-    """Every website on file by host: {host: [(Ground, company id), ...]}.
-
-    FROM EVERY RECORD, wired or not and in scope or not. A record that
-    already reads its own board still owns its site, and the product line on
-    file inside that site must not be handed the board it already holds.
-    """
-    out: dict = {}
-    for c in companies:
-        if not isinstance(c, dict) or not c.get("id"):
-            continue
-        g = ground(str(c.get("website") or "").strip())
-        if g:
-            out.setdefault(g.host, []).append((g, c["id"]))
-    return out
+site_index = careers_rules.site_index
 
 
 class Whose:
@@ -389,24 +275,13 @@ class Whose:
                                 f"site the website on file names")
             return "part", (f"on {h}, and the website on file ({_host(self.site)}) is "
                             f"only a part of that site")
-        mine = (me.host.count("."), me.base.count("/"))
-        better, equal = [], []
-        labels = _bare(h).split(".")
-        for i in range(max(1, len(labels) - 1)):
-            for g, cid in self.on_file.get(".".join(labels[i:]), ()):
-                if cid == self.id or not _within(url, g):
-                    continue
-                theirs = (g.host.count("."), g.base.count("/"))
-                if theirs > mine:
-                    better.append(cid)
-                elif theirs == mine:
-                    equal.append(cid)
+        better, equal = careers_rules.claimants(url, me, self.id, self.on_file)
         if better:
             return "part", (f"inside the part of this site that is on file as another "
-                            f"record's website ({', '.join(sorted(set(better))[:3])})")
+                            f"record's website ({', '.join(better[:3])})")
         if equal:
             return "shared", (f"this website is also on file for "
-                              f"{', '.join(sorted(set(equal))[:3])}, and a site cannot say "
+                              f"{', '.join(equal[:3])}, and a site cannot say "
                               f"which record a board belongs to")
         return "own", ""
 
@@ -3074,7 +2949,12 @@ def pick_links(links: list[tuple[str, str]], website: str) -> tuple[list[dict], 
             continue
         if _LISTING.search(words) or _LISTING_PATH.search(path):
             rank = 0
-        elif _CAREERS_PAGE.search(path) or sub or _CAREERS.search(words):
+        elif (_CAREERS_PAGE.search(path) or sub or _CAREERS.search(words)
+              or careers_rules.label_says_careers(words)
+              or careers_rules.path_ends_careers(path)):
+            # (careers_rules, 2026-11-29: "Work at Acme", /jobs.htm,
+            # /join-our-team. They were weak links - one read a company, and
+            # whichever came first - behind any address with "job" in it.)
             rank = 1
         elif (discover_ats.CAREER_PATH.search(path)
               or discover_ats.CAREER_HREF.search(path + "?" + parts.query)):
@@ -3115,13 +2995,13 @@ def _inside(page: str, tag: str) -> str:
 
 
 def careers_page(url: str, page: str, words: str) -> bool:
-    """Is this a careers page? discover_ats._is_careers' rule, with its own
+    """Is this a careers page? discover_ats._careers_shaped's rule, with its own
     patterns: the path says so, or the title or first heading does and the
     path is not an article's; and there is a page's worth of words on it."""
     path = urllib.parse.urlsplit(url).path
-    if not discover_ats.CAREER_PATH.search(path):
+    if not (discover_ats.CAREER_PATH.search(path) or careers_rules.path_ends_careers(path)):
         head = _inside(page, "title") + " " + _inside(page, "h1")
-        if not discover_ats.CAREER_TITLE.search(head) or discover_ats.ARTICLE_PATH.search(path):
+        if not discover_ats.CAREER_TITLE.search(head) or careers_rules.ARTICLE_PATH.search(path):
             return False
     return len(words or "") >= 400
 
@@ -3228,9 +3108,11 @@ def _flat(items) -> list[str]:
 
 
 def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = False,
-           via: str | None = None) -> bool:
+           via: str | None = None, weak: bool = False) -> bool:
     """File one page's reading into the company's record. True when it was a
-    page of their own site that could be read.
+    page of their own site that could be read. `weak` is a page reached by a
+    link that merely holds a careers word (pick_links rank 2 and below): read
+    for the boards it names, never marked as a careers page.
 
     THE WHOLE RULE IS IN WHICH LIST A REFERENCE LANDS IN. `candidates` only
     from a page that is the company's own and nobody else's (`Whose.of` says
@@ -3349,6 +3231,18 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
                     and discover_ats.NO_OPENINGS.search(pr.get("words") or "")):
                 rec["says_no_openings"] = True
             page["note"] = f"{len(boards)} board reference(s)"
+            # A CAREERS PAGE OF THEIR OWN (2026-11-29): the site linked it,
+            # listed it or answered a guess with it (never a link that merely
+            # held a careers word: `weak`); its path or its title says
+            # careers; and where its address says only "jobs", its own words
+            # say careers too (careers_rules.page_vouches). Marked, so a
+            # page with no board behind it can be filed as what it is. Never
+            # the home page, and never a page two records share.
+            if (own and (hop > 0 or guessed) and not weak
+                    and careers_page(final, pr["html"], pr.get("words") or "")
+                    and careers_rules.page_vouches(final, pr["html"],
+                                                   discover_ats.platform_host)):
+                page["careers"] = True
             if kind == "shared":
                 page["note"] += f", filed under off_site: {why}"
             if inside:
@@ -3385,7 +3279,50 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
 # guessed /careers says nothing at all (it once wrote ~127 records pointing
 # at home pages).
 CONTROL_PATH = "/zz-no-such-page-8471"
-GUESSES = ("/careers", "/jobs")
+# How many guessed paths one site may be asked, from careers_rules.guesses
+# (most likely first; /careers.htm and /jobs.htm only of a site whose own
+# pages end that way). It was two, /careers and /jobs. Each is one plain
+# request of a site that offered no careers link, and the sweep is ~1,900
+# sites, so the list stays short.
+GUESS_ASKS = 5
+GUESSES = careers_rules.GUESS_PATHS[:2]
+
+
+_DEAD = re.compile(r"HTTP (?:404|410)\b")
+
+
+def _answers(pr: dict, readable: bool, page: dict) -> bool:
+    """Has a careers link the site offered come to something - so that
+    nothing is guessed? Not when it is dead (404 or 410), and not when it
+    opened a page of theirs that is no careers page (not marked `careers`
+    by absorb). Everything else has: a pointer to a board, a page on another
+    site, a refusal, robots.txt, an error that may be gone tomorrow."""
+    if pr.get("status") == "error" and _DEAD.match(pr.get("note") or ""):
+        return False
+    return not (readable and not page.get("careers"))
+
+
+async def sitemap_careers(root: str, site: str, plain, deadline: float | None) -> list[str]:
+    """Careers addresses the site's own sitemap lists, where its robots.txt
+    named one (robots.sitemaps: the file was read before the home page was,
+    and nothing is asked for it again). The sitemap, and at most one sitemap
+    it names, each read as any address is - robots.txt at every hop - and
+    only on the company's own site. A sitemap is the site saying where its
+    pages are, which a guessed path is not."""
+    todo = [u for u in robots.sitemaps(root) if own_site(u, site)][:1]
+    reads = 0
+    while todo and reads < careers_rules.MAX_SITEMAP_READS:
+        reads += 1
+        got = await plain(todo.pop(0), site, deadline)
+        if got["status"] != "ok" or not own_site(got["final"], site):
+            break
+        found, kids = careers_rules.sitemap_candidates(got["html"], site)
+        found = [u for u in found if own_site(u, site)]
+        if found:
+            return found
+        # (an index's one child; MAX_SITEMAP_READS ends a chain of indexes)
+        todo = [k for k in kids if own_site(k, site)][:1]
+    return []
 
 
 def same_page(a: str, b: str) -> bool:
@@ -3454,6 +3391,8 @@ async def look(company: dict, mode: str, read, plain=read_plain,
     answered = False            # a careers link the site itself offered has been asked
     guessed = False
     weak = looks = 0
+    mapped = False              # the site's sitemap has been asked for a careers page
+    from_map: set[str] = set()
     strays: list[tuple[str, str, str]] = []
     while pages < PAGES[mode]:
         if time.monotonic() > deadline:
@@ -3469,10 +3408,14 @@ async def look(company: dict, mode: str, read, plain=read_plain,
             # page it gives an address that cannot exist.
             #
             # "OFFERED NOTHING" IS MEANT. A site whose own careers link was
-            # followed has answered, whatever the link came to: a redirect
-            # to its board, a page on its parent's site, a dead address. So
-            # has one whose careers link plainly leaves for another host, or
-            # links the platform it posts on. The first version went on to
+            # followed has answered when the link came to something: a
+            # redirect to its board, a page on its parent's site, a refusal,
+            # a careers page of its own. So has one whose careers link
+            # plainly leaves for another host, or links the platform it
+            # posts on. NOT one whose careers link is dead (404, 410) or
+            # opens a page of theirs that is no careers page (second review,
+            # 2026-11-29: `_answers`): that site offered no WORKING careers
+            # page, and the real one at /careers is a guess away. The first version went on to
             # ask such a site for an address that cannot exist and for
             # /careers besides - two requests, one of them nonsense on
             # purpose, of every company whose careers link goes straight to
@@ -3481,18 +3424,30 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                     or rec["candidates"] or rec["off_site"]
                     or any(e.get("element") == "href" for e in rec["elsewhere"])):
                 break
-            guessed = True
             root = "{0.scheme}://{0.netloc}".format(urllib.parse.urlsplit(home["final"]))
+            if not mapped:
+                # THE SITEMAP BEFORE ANY GUESS: an address the site lists is
+                # followed as a link of its own is, and a site that listed
+                # one is asked for nothing we typed.
+                mapped = True
+                for u in await sitemap_careers(root, site, plain, deadline):
+                    from_map.add(_key(u))
+                    push(u, 1, 1, len(urllib.parse.urlsplit(u).path), via=home["final"])
+                if queue:
+                    continue
+            guessed = True
             ctl = await plain(root + CONTROL_PATH, site, deadline)
             if ctl["status"] == "blocked":
                 break                   # the site has said no; nothing is guessed at it
             fakes = [home["html"]] + ([ctl["html"]] if ctl["status"] == "ok" else [])
-            for g in GUESSES:
+            # (a guess that comes to nothing is one plain request and no page
+            # of theirs: only a real page counts against the pages a company
+            # may have read)
+            for g in careers_rules.guesses(home.get("links") or [], site, GUESS_ASKS):
                 if pages >= PAGES[mode] or time.monotonic() > deadline:
                     break
                 if _key(root + g) in done:
                     continue
-                pages += 1
                 got = await plain(root + g, site, deadline)
                 got["note"] = ((got.get("note") or "") + " (a guessed path)").strip()
                 turned_away = None
@@ -3531,6 +3486,7 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                     absorb(rec, turned_away, 1, who, guessed=True)
                 refused = "blocked" in (got["status"], (turned_away or {}).get("status"))
                 if found:
+                    pages += 1
                     careers_read = True
                     if not refused:
                         offer(got, 1)
@@ -3556,8 +3512,7 @@ async def look(company: dict, mode: str, read, plain=read_plain,
             if rec["candidates"] or (weak if item["rank"] == 2 else looks):
                 continue
             weak, looks = weak + (item["rank"] == 2), looks + (item["rank"] >= 3)
-        if item["hop"] > 0 and item["rank"] % 3 <= 1:
-            answered = True             # (a link that reads as careers, on a platform or not)
+        led = item["hop"] > 0 and item["rank"] % 3 <= 1   # a link that reads as careers
         done.add(_key(item["url"]))
         pages += 1
         pr = await read(item["url"], site, deadline)
@@ -3579,10 +3534,19 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                 "note": ("the same page as an address already read" if status == "read"
                          else "lands on the same page, not on their own site, as an "
                               "address already asked")})
+            # (a careers link that lands on a page of theirs already read is
+            # a dead link; one that leaves for the site an earlier address
+            # left for has answered)
+            answered = answered or (led and status == "left-site")
             continue
         done.add(key)
-        readable = absorb(rec, pr, item["hop"], who, via=item["via"])
+        readable = absorb(rec, pr, item["hop"], who, via=item["via"], weak=item["rank"] >= 2)
         landed[key] = rec["pages"][-1]
+        if led and _answers(pr, readable, rec["pages"][-1]):
+            answered = True
+        if _key(item["url"]) in from_map:
+            rec["pages"][-1]["note"] = (rec["pages"][-1]["note"]
+                                        + " (listed in the site's sitemap)").strip()
         if pr["status"] == "blocked":
             # A REFUSAL IS NOT ASKED TWICE. The site said no to this crawler;
             # its other pages are not tried to see whether they agree.
@@ -3591,7 +3555,8 @@ async def look(company: dict, mode: str, read, plain=read_plain,
             continue
         if item["hop"] == 0 and home is None and _key(item["url"]) == _key(site):
             home = pr
-        if item["hop"] > 0 or (on_record and _key(item["url"]) == _key(ref)):
+        if ((item["hop"] > 0 and rec["pages"][-1].get("careers"))
+                or (on_record and _key(item["url"]) == _key(ref))):
             careers_read = True
         offer(pr, item["hop"])
     # Careers-looking links that leave for a host nothing here knows: a

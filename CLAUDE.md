@@ -3447,6 +3447,292 @@ and never said where in a page a reference sat.
   posting's own Apply link, from the page to the door's write:
   `check_a_postings_own_apply_link_is_no_other_form`.
 
+## Where a company's careers page is: the finders' shared rules (2026-11-29)
+
+Owner, 2026-11-29, on coverage: "we neeed to buuuuuuump that". 914 companies
+had no board on file. A random 48 had their home page opened in a browser
+under the crawler's own name: 33 link no careers page (a real absence), 7 are
+closed by robots.txt (a fact, left alone), one failed to load, and 7 had a
+careers page or a board the finders missed. None was missed for want of a
+cleverer guess; each was a rule that was wrong. `scripts/careers_rules.py`
+holds the rules, `discover_ats.probe` and `find_site_boards.look` both follow
+them, and `selftest::check_the_finders_find_the_careers_page_a_site_points_to`
+and `check_the_board_sweep_follows_a_site_to_its_careers_page` hold one
+synthetic site per measured case. A blind review then broke each rule on
+purpose (102 breakages, 46 survived) and reproduced eleven defects; the
+checks `check_the_careers_rules_hold_where_the_first_two_checks_did_not_reach`,
+`check_the_careers_rules_hold_at_their_edges`,
+`check_a_careers_page_is_never_a_parents_a_products_or_a_loop`,
+`check_file_careers_pages_holds_every_decision_a_person_made`,
+`check_a_read_that_found_nothing_is_never_filed_as_absent` and
+`check_a_hostile_robots_txt_or_sitemap_cannot_stall_a_worker` hold what it
+found, and the rules below are the ones that review changed.
+
+- **A label is the whole link; a path says careers by a whole segment.**
+  "Careers", "Jobs at Acme", "Join our team", "Work at Acme", "Open
+  positions", "Employment"; /careers, /jobs.htm, /careers/job-openings,
+  /company/careers-1, /join-our-team. NOT "opportunities": `opportunit` in
+  `discover_ats.CAREER_HREF` is what followed
+  /project/white-paper-grant-opportunities-for-... as a careers link. An
+  allow-list of labels and segments, never a deny-list of bad words. Bare
+  /join is left out on purpose (a newsletter as often as a careers page).
+- **A careers link to anywhere but the company's own ground is never its
+  careers page; the ground is what its website names.** `careers_rules.ground`
+  and `theirs` (moved out of `find_site_boards`, which reads them by their old
+  names: one definition, so the sweep and discovery cannot disagree about
+  whose page a page is): the website's host and the sub-domains under it, and,
+  when the website is a page inside a larger site (`www.parentco.com/milo`,
+  `assetlife.parentco.com`), only that path or that host. Discovery used to
+  ask "the same registered domain", and a product line's website inside its
+  parent's site read the parent's /careers as its own: `--write` filed it
+  (26 of the 916 records with no board are in that shape; reviewed
+  2026-11-29). To a job platform's host (`discover_ats.platform_host`) a
+  careers link is where a board may be named, and the board is still held to
+  the name test and the two checks. To anywhere else - a parent's careers
+  site (hoopla digital's goes to its parent's, Global Traffic Technologies'
+  to Miovision's), a separate jobs site (DebrisTech's), the parent's part of
+  the same site - it is written down and NOT followed: the note reads
+  "careers link goes to <domain>: another site ..." with the domains under
+  `careers_link_to`, and the sweep files `other:<domain>` under `elsewhere`
+  as it always did. LinkedIn, Indeed and their like are neither followed nor
+  written down. Tenants of a shared host (`acme.github.io`, `acme.vercel.app`,
+  `dallas.k12.tx.us`) are two sites: `careers_rules.registered` knows a short
+  list of them, and `find_site_boards._site_of` IS that function.
+- **A website that itself LANDS on another site has nothing read from where
+  it landed.** An acquired company's old address answering from its buyer's
+  site (or a new name for the same company: a program cannot tell which)
+  used to make the buyer's whole site "theirs", and the buyer's /careers was
+  filed as the company's html board. Now the look stops at the home page and
+  writes "website on file lands on <host>: another site ..." (under
+  `careers_link_to`): the address is the thing to correct, through the
+  websites queue. A www. or https move on its own domain is theirs as ever,
+  and a website that lands on a JOB PLATFORM's host is read for the board it
+  names (the strongest way a site points at its board). **For the owner to
+  rule:** if a landing on another domain should be followed (a rebrand), say
+  so; today it is never, and it writes nothing.
+- **A page whose address says only "jobs" shows it is a careers page by its
+  STRUCTURE.** "Jobs" is the one careers word a print queue and a work-order
+  system also have, so where it is the only careers word in a page's address
+  (`careers_rules.path_is_only_jobs`) the page must show ONE of these
+  (`page_says_careers`, `page_vouches`): a careers HEADING (its title or h1,
+  or an h2-h3 of its own content: "Careers", "Jobs at Acme", "Open
+  positions"; never the bare "Jobs"); a LIST OF ROLES (three links in its own
+  content whose words read like a job title and that go under the page's own
+  path or to a job platform); an EMPLOYER'S PHRASE in its own words (we're
+  hiring, join our team, open positions, no openings, employment
+  opportunities, equal opportunity employer, internships); or TWO DIFFERENT
+  weaker terms there (careers, "apply now", "send your resume", full-time,
+  hiring, applicants, job postings, a link to a job platform). "Its own
+  content" is the page with navigation, header and footer cut, and the terms
+  are read in its first 3,000 characters. The bare "job"/"jobs", "apply",
+  "benefits", "resume" and the SINGULAR "career" count for nothing. Nowhere
+  else is the gate asked: a plain "Careers. There are no open positions at
+  this time." at /careers is a careers page (a phrase gate asked of every
+  page once matched 3 of 29 careers pages found by hand). **This is the
+  gate's third form, and each earlier one failed both ways.** "Three
+  different terms anywhere" counted "job" and "jobs" twice and the site's
+  navigation, and turned the plain page above away. "One careers phrase"
+  turned away a page titled "Jobs at Acme Gov" over twelve "Account
+  Executive ... Apply now" rows (the plainest careers page there is: no
+  phrase on its list) and passed a product's /jobs page on "technicians can
+  grow a career with us". A page turned away is not "no board found": the
+  note says "a page at /jobs is a careers page by its address alone (jobs)
+  and says nothing of careers; for a person to look at", which is how the
+  gate's cost is counted.
+- **No link is followed for CONTAINING a careers word, and one list says what
+  an article's address is.** The older reading (`career_links`, any address
+  with "career" or "job" in it, one of them followed) is gone from
+  discovery: /project/white-paper-careers-for-problem-solving-courts/ was
+  followed, read as the careers page by its title, and filed. A link says
+  careers by its whole label or one whole segment of its address, and
+  `careers_rules.ARTICLE_PATH` (blog, news, press, resources, insights,
+  articles, stories, posts, events, webinars, projects, case studies, white
+  papers) is the one list `discover_ats` and the sweep both use. The sweep
+  still reads one link that merely holds a careers word (`pick_links` rank 2),
+  for the boards it names, as it always did; the page it reaches is never
+  MARKED a careers page (`absorb(..., weak=True)`), so the door cannot file a
+  guide called "Careers in Public Safety" as the company's careers page.
+- **A page naming boards is asked of at most `MAX_BOARDS_JUDGED` (3) of them,
+  and none once the company's time is spent.** A board that answers 404 or
+  410 is passed over for the next one a page names; with no cap, one page of
+  eighty gone boards was eighty requests and no clock.
+- **A read that found nothing is never filed as absent, and only an error is
+  asked again soon.** `coverage.state` files a note that starts "no board
+  found" as ABSENT, a finished state that leaves the company out of "those
+  with a board to find", asked again in `RETRY_DAYS` (45). `discover_ats.probe`
+  says it only when every address the site named was read; `read()` inside it
+  remembers every outcome that was not a page read, and the last lines choose
+  the note:
+  - an ERROR (5xx, a timeout, a name that did not resolve) at an address the
+    site named: "could not fetch /careers (...)", `retry_soon`, asked again
+    in `RETRY_SOON_DAYS` (**7 days**: that is what "again soon" means), filed
+    blocked. At a GUESSED address too, where the site answers a missing page
+    with a plain 404 (the control request); a host that errors on every
+    missing page says nothing by erroring on /careers. Nothing more is
+    guessed of a site whose careers address errored;
+  - an address robots.txt closes (the owner's ruling of 2026-10-09: a fact
+    to report): "could not fetch /careers: robots.txt asks crawlers not to
+    read it", filed blocked, asked again in 45 days and NOT 7, because it is
+    the site's standing answer and asking weekly is no manners. A guessed
+    address robots.txt closes is said the same way, marked as a guess;
+  - a careers link that answers 404, or with the home page again (a dead
+    link, or a site only a browser can read): "their site's careers link
+    (/careers) answers 404 or ...", for the sweep's browser or a person;
+  - a careers link that opens a page this cannot take for one (an empty
+    shell under `CAREERS_FLOOR` = 400 characters, or neither address nor
+    title saying careers): "their site's careers link opens ...";
+  - a careers link to a job platform's page that names no board this reads:
+    "careers link goes to <host>: a job platform's page ..." (the platform's
+    page is never filed as the company's html board);
+  - a link that leaves the site, a website that lands elsewhere, a page
+    turned away by the /jobs gate: their own words, as before.
+  All but the first two file as unchecked and wait the 45 days.
+- **Anything read off a site is read in linear time.** Sitemap lines of a
+  robots.txt are read one line at a time, never `\s` across a newline, and
+  before the lock every worker takes (20,000 blank lines took 2.2 s; the
+  file's cap would have held every worker for twenty minutes); `<loc>` has
+  one `\s*`, not two. `discover_ats._careers_shaped` finds the title and the
+  first two h1s with `str.find` (`_inside_first`): its lazy
+  `<title[^>]*>(.*?)</title>` rescanned to the end of the page from every
+  opener nobody closed (20,000 unclosed tags took 11 s; a body at the
+  600,000-byte cap holds 85,000), the same code as before this work, in a
+  function it edited. `check_a_hostile_robots_txt_or_sitemap_cannot_stall_a_worker`
+  feeds each shape in a child process with a deadline.
+- **A refusal takes back nothing already read, and a dead board link does
+  not end the look.** Caliper links /jobs.htm; discovery read it, then asked
+  a guessed /jobs, got 403 and filed the company as blocked. Camus Energy's
+  home page still linked a Greenhouse board that answers 404; the look ended
+  there, one page short of the careers page framing its live Rippling board.
+  Only 404 and 410 are passed over: any other failure may be the board
+  having a bad day, and stays the day's answer. (A Rippling embed address,
+  ats.rippling.com/embed/<slug>/jobs, read as the slug "embed" in
+  `discover_ats.MARKERS` and not at all in `find_embedded_ats.SIGS`; both
+  now read it.)
+- **Guesses are few, and asked whenever the site offered no WORKING careers
+  page.** "Offered" is not "linked": a home page linking a /careers that
+  answers 404, with the live page at /jobs, was "no board found" for 45 days,
+  because one stale link switched every guess off (the finder before this
+  work guessed beside it and found the page). So discovery guesses while no
+  careers page has been read, unless the site refused, its own careers
+  address is closed by robots.txt (never worked around) or it errored.
+  `careers_rules.guesses`: ten paths at most of a site that linked no careers
+  address, the first five (`discover_ats.GUESSES_AFTER_A_LINK`) of one whose
+  link came to nothing, five in the sweep (`find_site_boards.GUESS_ASKS`),
+  /careers.htm and /jobs.htm only of a site whose own links end that way.
+  The sweep's form of the rule is `_answers`: a careers link that is dead
+  (404, 410, or sent back to a page already read) or that opens a page of
+  theirs not marked `careers` has not answered, and the guesses go on. The
+  control request stays: discovery asks no guess of a host that answers 200
+  to anything, the sweep believes a guess only when it is neither the home
+  page, the site's front door (`not path`), nor the page the site gives a
+  nonsense address. In the sweep a guess that comes to nothing is one plain
+  request and not one of the pages a company may have read. A company has at
+  most three careers-looking links opened per stage
+  (`careers_rules.MAX_CANDIDATES`; discovery opened up to eight).
+- **The sitemap before any guess, and only where no careers page worked.**
+  `robots.sitemaps(url)` hands back the Sitemap lines of a robots.txt this
+  process has ALREADY read (it asks nothing, keeps none from a file that now
+  answers no file, and none from a robots.txt that did not answer 200); a
+  careers address listed there, inside the company's own ground, whose path
+  ENDS in a careers word, is followed as a link of the site's own. It is not
+  read at all of a site whose home page names its board or whose careers
+  link worked (it was read before the home page's own board was judged: one
+  request more on the commonest success). A sitemap of postings gives none:
+  /careers/account-executive-state-and-local says careers in its first
+  segment and is one role, gone when it closes. `MAX_SITEMAP_READS` (2) is
+  the only bound: the sitemap and one child of an index, a chain of indexes
+  ending there, each read through robots.txt like any page.
+- **A careers page with no ATS in it does not end the look.** Discovery
+  stopped as soon as it had a careers page, and a site whose /about links
+  its Lever board was filed as an html page: "page only", the structured
+  board lost. The one hop (/about, /about-us, /company, /team, /our-team) is
+  made as the older finder made it. With a careers page in hand the hop is
+  for a BOARD only: hop pages are read for the boards they name and for
+  links to a job platform, never for another page of theirs, and only a
+  board that reads AND passes the name test replaces the page
+  (`board()` in `probe`). One that read and was somebody else's goes to the
+  review queue BESIDE the page (`suspect`, `suspect_note`); one that did not
+  read takes nothing back.
+- **Discovery files one careers page for ONE record** (`discover_ats.OnePage`).
+  `probe` asks one company at a time, and two records on file with the same
+  website were both given the one html board on `--write`. The sweep's door
+  has always refused that; discovery had no check. A careers PAGE found is
+  written only when no other record on file names it as closely or more
+  closely (`careers_rules.claimants`, which the sweep's `Whose` now asks too:
+  a shared website, or a page inside the part of a site that is another
+  record's website) and it is not already another record's html board.
+  Turned away, the log says "careers page read (...) and not filed: another
+  record on file (...) has as good a claim to it", and the run prints the
+  count. A structured board is not its business: that is held to the name
+  test.
+- **A careers page with no board behind it is the company's html board.**
+  The sweep marks such a page (`pages[].careers: true`: their own, not the
+  home page, path or title saying careers, and its own words too where its
+  address says only "jobs"). `scripts/file_careers_pages.py --results <files>`
+  is a look; `--by agent:<label> --write --expect <count>` files them in one
+  journalled write with discovery's own note ("careers page, no ATS behind it
+  (<path>)"). Only for a record still `unknown`, not held, not ruled out,
+  whose site named no board and no platform (those are the wiring door's),
+  and whose website is the one the finder read. **It asks what every other
+  door asks:** the owner's holds under the company's id AND under the board
+  (a refusal of this page under an id since merged away holds it), the "No
+  board found" dismissal, a note about the board on file (an unwiring, a
+  cleared website), a page inside the company's own ground
+  (`careers_rules.theirs`, not merely its registered domain), an address that
+  is a web page, a page that is not already another record's board, and a
+  page two records in the same run would not both be given (a website two
+  records share). A results file older than `MAX_AGE_DAYS` (14; its
+  `generated` is the date of its OLDEST record), with no date, or dated more
+  than an hour in the future (never "over 14 days ago", so it was fresh for
+  ever) is refused on `--write`. It asks nothing and wires nothing.
+- **The board sweep's shape is unchanged** (`board-sweep.yml`: no new input,
+  no new step). The measured cost of the wider look is at most five plain
+  requests more of a site that offered no careers link, behind the host gate.
+- **What discovery costs a company now** (requests, counted on the synthetic
+  sites; the finder before this work asked up to 8 links, 8 guesses and 5
+  hop pages): the home page names its board, 2; a working careers link with
+  no ATS, 3 and the 5 hop pages (the hop is the price of finding the board
+  behind /about); a dead careers link, 3, the sitemap where one is listed,
+  5 guesses and the hop; no careers link at all, 2, the sitemap, 10 guesses
+  and the hop, as before.
+- **A second blind review found the rebuild SAFE and no better** (a
+  before-and-after run on 47 real no-board sites: one careers page more),
+  and eight places where it found LESS than the finder it replaced.
+  `check_the_finders_find_no_less_than_they_did` holds each: the guess, the
+  hop, the notes above, the gate, `OnePage`, the linear title, and the caps
+  and whose-page edges its breakages got past (86 breakages of the new code
+  tried, 84 caught, none hung; the two left are a sitemap read that did not
+  answer being parsed anyway, which changes nothing because such a read
+  carries no body, and a second cap on sitemap-listed pages that was taken
+  out as redundant). Two older pins were REVERSED by it and say so: "discovery makes no hop after a careers page" and "a
+  guessed path robots.txt closes is filed absent".
+- **Where the review and the owner's rulings disagreed, the rulings stand.**
+  The review asked that a careers link to ANOTHER registered domain be
+  opened for the boards its page names (the older finder found a matching
+  Workday board that way). It is not: a board named only on another
+  company's page has ONE of the owner's two checks (a slug that matches),
+  and "never wire on a name or a slug alone" is the rule Prepared->Axon
+  wrote. It stays a note, "careers link goes to <domain>", for him. What
+  was taken from that finding: a tenant's page on a job platform nobody had
+  listed (hrmdirect, applicantstack and seven more in
+  `discover_ats._PLATFORM_EXTRA`) is read as a platform's page, for the
+  board it names, and is never filed as the company's own page.
+- **Not built:** a careers address on a parent's site becoming anything but
+  a note; replacing a stale careers address already on file (an `html`
+  record is left alone by the new door); a place in the admin that lists the
+  "careers link goes to" and "website on file lands on" notes apart from the
+  no-board queue, where they show today as the probe's note; **the gate's
+  recall, measured**: the page gate is asked only where the address says
+  "jobs", and its cost on the careers pages already on file (901 `html`
+  boards) has not been measured, because the passes that built it had no
+  network. The "careers-looking page whose own words say nothing" note counts
+  it in the next discovery log; fetch a sample by hand before widening it.
+  Also not built: the bare "Opportunities" link and the /careers/open-positions
+  guess the older finder followed (the first is the white-paper case; the
+  second waits for room in the ten); a robots.txt closure asked again sooner
+  than 45 days; a company-specific page on a job platform filed as the
+  company's html board (it is another registered domain: the owner's call).
+
 ## A found board is proven by its own stated name (owner, 2026-11-18)
 
 The owner's rule for wiring a found board without him has two checks, and both must agree: the company's own website points to the board, and the board itself names that company as the employer. `scripts/verify_boards.py` is the second check and only the second. It wires nothing and writes nothing. (Its `main()` is the older audit and still writes `data/board_identity.json`; never run it for this.)

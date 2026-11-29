@@ -77,7 +77,8 @@ SIGS: list[tuple[str, str, str]] = [
     # paylocity stores the WHOLE board url as its ref, because the fetcher
     # GETs it directly - there is no JSON API to build a url from a slug
     ("paylocity",  r"(https://recruiting\.paylocity\.com/recruiting/jobs/All/[0-9a-f-]{36}/[A-Za-z0-9_-]+)", "url"),
-    ("rippling",   r"ats\.rippling\.com/([a-z0-9-]{2,60})/jobs", "slug"),
+    # (and the embed a careers page frames: ats.rippling.com/embed/<slug>/jobs)
+    ("rippling",   r"ats\.rippling\.com/(?:embed/)?([a-z0-9-]{2,60})/jobs", "slug"),
     # the address a page's own script asks: /wday/cxs/<tenant>/<site>/jobs.
     # FIRST, so the form below does not read "wday" as the site
     ("workday",    r"([a-z0-9-]+)\.(wd\d+)\.myworkdayjobs\.com/wday/cxs/[A-Za-z0-9_-]+/([A-Za-z0-9_-]+)", "workday"),
