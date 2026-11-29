@@ -65678,6 +65678,616 @@ def check_the_board_sweep_follows_a_site_to_its_careers_page() -> int:
     return errors
 
 
+def _cf_home(body):
+    return (f"<html><head><title>Acme Gov</title></head><body>{body}{_CF_PLAIN_WORDS}</body></html>")
+
+
+def _cf_careers(title="Careers", body=""):
+    return (f"<html><head><title>{title}</title></head><body><h1>{title}</h1>{body}"
+            f"{_CF_CAREERS_WORDS}</body></html>")
+
+
+def _cf_probe(name, pages, boards=None, blocked=(), sitemap=None, website=None, fetched=None):
+    """discover_ats.probe of one synthetic site, no network: (result, addresses
+    asked). `pages` maps a path (or a whole address) to its html, or to
+    (html, where it landed); any other address is a 404. `sitemap` is what the
+    site's robots.txt listed (robots._SITEMAPS). `fetched` collects the boards
+    the probe asked."""
+    import ats as ats_mod
+    import discover_ats as d
+    site = website or f"https://www.{name}.example"
+    asked, table = [], {}
+    for path, val in pages.items():
+        url = path if path.startswith("http") else site + path
+        text, landed = val if isinstance(val, tuple) else (val, url)
+        table[url.rstrip("/")] = d.Fetch(text=text, status=200, url=landed, outcome="ok")
+
+    def get(u):
+        asked.append(u)
+        if any(u.rstrip("/") == site + b for b in blocked):
+            return d.Fetch(status=403, url=u, outcome="blocked")
+        return table.get(u.rstrip("/"), d.Fetch(url=u, outcome="notfound", status=404))
+
+    def fetch(block):
+        if fetched is not None:
+            fetched.append(block)
+        n = (boards or {}).get(f"{block['type']}:{block['ref']}")
+        if isinstance(n, Exception):
+            raise n
+        if n is None:
+            raise ats_mod.AtsError("HTTP 503 for the board")
+        return [{"title": "Account Executive"}] * n
+    keep, maps = (d.get, d.ats.fetch), dict(robots._SITEMAPS)
+    d.get, d.ats.fetch = get, fetch
+    if sitemap:
+        robots._SITEMAPS[site] = list(sitemap)
+    try:
+        r = d.probe({"id": name, "name": "Acme Gov", "website": site})
+    finally:
+        d.get, d.ats.fetch = keep
+        robots._SITEMAPS.clear()
+        robots._SITEMAPS.update(maps)
+    return r, [u[len(site):] if u.startswith(site) else u for u in asked]
+
+
+def check_the_careers_rules_hold_where_the_first_two_checks_did_not_reach() -> int:
+    """A reviewer broke each careers rule on purpose (2026-11-29); 75 breakages
+    survived `check_the_finders_find_the_careers_page_a_site_points_to` and
+    `check_the_board_sweep_follows_a_site_to_its_careers_page`. Each one is held
+    here, where the first two did not reach: a fixture whose site never gave
+    the rule anything to decide.
+
+    Discovery (through discover_ats.probe): a careers link on a sub-domain of
+    the company's own registered domain; a refusal that stops the look; a
+    careers address that lands on the company's own platform board; the hop
+    past the home page (what it writes down, what it will not read, how many
+    it opens, and that it is not made after a careers page was read); a weak
+    link opened once; no sitemap asked of a site that offered a link; a
+    sitemap INDEX and its one child; a dead board and a live one on one page.
+    The sweep (find_site_boards.look): a link labelled "Work at Acme", a page
+    at /openings, a sitemap that names another site, a sitemap that leaves,
+    a sibling host in a sitemap, a website two records share, a page that is
+    not a careers page by its address or title. The door: every reason it
+    leaves a company alone, and the writes it refuses. discover_ats.main:
+    the "goes to another site" note reaches the log.
+    """
+    import careers_rules as cr
+    import discover_ats as d
+    import file_careers_pages as fcp
+    import find_site_boards as fsb
+    errors = 0
+    home, careers = _cf_home, _cf_careers
+    NAV = '<nav><a href="/careers">Careers</a></nav>'
+    guess_paths = set(cr.GUESS_PATHS)
+    hop_paths = set(d.HOP_PATHS)
+
+    # ---- careers_rules, by themselves ---------------------------------------
+    www = "https://www.acme.example"
+    if not cr.same_site("https://careers.acme.example/x", www) \
+            or not cr.same_site("https://acme.example/", www) \
+            or cr.same_site("https://acme.example.evil.example/", www):
+        errors += fail("careers_rules.same_site: a sub-domain of the company's own registered "
+                       "domain (careers.acme.com for www.acme.com) is theirs, and a look-alike "
+                       "is not")
+    own = cr.sort_links([("https://jobs.acme.example/", "Browse"),
+                         ("https://www.acme.example/resources/careers", "Careers"),
+                         ("https://www.acme.example/careers.pdf", "Careers"),
+                         ("https://www.indeed.com/cmp/acme/jobs", "Jobs"),
+                         ("https://www.glassdoor.com/Jobs/acme.htm", "Jobs"),
+                         ("https://www.usajobs.gov/x", "Jobs"),
+                         ("https://careers.parentco.example/a", "Careers"),
+                         ("https://careers.parentco.example/b", "Careers")], www, d.platform_host)
+    if own["own"] != ["https://www.acme.example/resources/careers", "https://jobs.acme.example/"] \
+            or own["leaves"] != [("https://careers.parentco.example/a", "parentco.example")]:
+        errors += fail(f"careers_rules.sort_links: a jobs. sub-domain says careers by its host "
+                       f"alone; a link labelled Careers inside /resources/ is one; a .pdf is "
+                       f"not; LinkedIn, Indeed, Glassdoor and USAJobs are neither followed nor "
+                       f"written down; one domain is written down once: {own}")
+    if cr.page_says_careers("Careers. Apply now. " * 40):
+        errors += fail("careers_rules.page_says_careers takes two different careers terms for "
+                       "the three the rule asks")
+    if cr.page_says_careers(_CF_PLAIN_WORDS * 8 + _CF_CAREERS_WORDS):
+        errors += fail("careers_rules.page_says_careers reads past the page's first screens")
+    plain = cr.guesses([("https://www.acme.example/about", "About")], www)
+    htm = cr.guesses([("https://www.acme.example/a.htm", "a"), ("https://other.example/x.php", "x"),
+                      ("https://other.example/y.php", "y")], www)
+    if len(set(plain)) != len(plain) or "/jobs.htm" not in htm[:4] \
+            or any(g.endswith(".php") for g in htm) or len(cr.guesses((), "", 50)) > cr.MAX_GUESSES             or len(cr.guesses([("https://www.acme.example/a.htm", "a")], www, 50)) > cr.MAX_GUESSES:
+        errors += fail(f"careers_rules.guesses: no path is asked twice; the file ending is the "
+                       f"site's OWN links' ending, never another site's; the cap holds however "
+                       f"large it is asked for: {plain} / {htm}")
+    xml = ("<urlset><url><loc>https://www.acme.example/blog/careers</loc></url>"
+           "<url><loc>https://www.acme.example/a/b/c/d/jobs</loc></url>"
+           "<url><loc>https://www.acme.example/jobs?a=1&amp;b=2</loc></url>"
+           "<url><loc><![CDATA[https://www.acme.example/join-us]]></loc></url>"
+           "<url><loc>https://www.acme.example/employment</loc></url>"
+           "<url><loc>https://www.acme.example/openings</loc></url></urlset>")
+    found, _ = cr.sitemap_candidates(xml, www)
+    if found != ["https://www.acme.example/jobs?a=1&b=2", "https://www.acme.example/join-us",
+                 "https://www.acme.example/openings"] or len(found) > cr.MAX_CANDIDATES:
+        errors += fail(f"careers_rules.sitemap_candidates: an article's address is no careers "
+                       f"page, the shortest path comes first, at most {cr.MAX_CANDIDATES} are "
+                       f"given, an escaped address is unescaped and a CDATA one is read: {found}")
+    if cr.sitemap_candidates("<urlset><url><loc>https://www.acme.example/blog/careers</loc></url>"
+                             "</urlset>", www)[0]:
+        errors += fail("careers_rules.sitemap_candidates takes an article's address "
+                       "(/blog/careers) for a careers page")
+    idx = ("<sitemapindex><sitemap><loc>https://parentco.example/page-sitemap.xml</loc></sitemap>"
+           "<sitemap><loc>https://www.acme.example/page-sitemap.xml</loc></sitemap></sitemapindex>")
+    if cr.sitemap_candidates(idx, www)[1] != ["https://www.acme.example/page-sitemap.xml"]:
+        errors += fail("careers_rules.sitemap_candidates: an index's children on another "
+                       "registered domain are never read")
+    if cr.sitemap_lines("Sitemap: https://a.example/s.xml\nsitemap : https://a.example/s.xml\n"
+                        "Disallow: /x") != ["https://a.example/s.xml"]:
+        errors += fail("careers_rules.sitemap_lines does not read a robots.txt's Sitemap lines")
+    keep_maps = dict(robots._SITEMAPS)
+    try:
+        robots._rules("https://many.example", lambda u: (
+            200, "".join(f"Sitemap: https://many.example/s{i}.xml\n" for i in range(14))))
+        if len(robots.sitemaps("https://many.example/")) != 10:
+            errors += fail("robots.sitemaps keeps more than ten of a robots.txt's Sitemap lines")
+        # the whole chain, as a finder meets it: a page is asked of a host, so robots.txt is
+        # read through verdict(), and the sitemap is then handed back with nothing asked
+        robots._CACHE.pop("https://sitemapped.com", None)
+        robots.verdict("https://sitemapped.com/careers",
+                       lambda u: (200, "Sitemap: https://sitemapped.com/s.xml\n"))
+        robots._CACHE.pop("https://sitemapped.com", None)
+        if robots.sitemaps("https://sitemapped.com") != ["https://sitemapped.com/s.xml"]:
+            errors += fail("robots.verdict, reading a host's robots.txt before its first page, "
+                           "does not leave its Sitemap lines for robots.sitemaps")
+        robots._rules("https://norobots.example", lambda u: (404, ""))
+        if robots.sitemaps("https://norobots.example/"):
+            errors += fail("robots.sitemaps hands back a sitemap for a host whose robots.txt "
+                           "answered 404")
+    finally:
+        robots._SITEMAPS.clear()
+        robots._SITEMAPS.update(keep_maps)
+    if not d.platform_host("https://jobs.gusto.com/boards/x") \
+            or d.platform_host("https://careers.parentco.example/"):
+        errors += fail("discover_ats.platform_host: Gusto's host is a job platform's, a parent's "
+                       "careers site is not")
+
+    # the company's clock: no sitemap is asked when the budget is all but spent
+    import time
+    late = []
+    keep_get = d.get
+    d.get = lambda u: late.append(u) or d.Fetch(url=u, outcome="notfound", status=404)
+    robots._SITEMAPS[www] = [www + "/sitemap.xml"]
+    try:
+        d.sitemap_links(www, time.monotonic() - d.COMPANY_BUDGET)
+    finally:
+        d.get = keep_get
+        robots._SITEMAPS.pop(www, None)
+    if late:
+        errors += fail(f"discovery asked a sitemap after the company's time was spent: {late}")
+
+    # ---- discovery ---------------------------------------------------------------
+    # a careers link on a sub-domain of their own domain, and one that only its host says
+    r, _ = _cf_probe("subco", {"": home('<nav><a href="https://careers.subco.example/">Careers'
+                                        '</a></nav>'),
+                               "https://careers.subco.example": careers("Careers")})
+    r2, _ = _cf_probe("subco2", {"": home('<a href="https://jobs.subco2.example/">Browse</a>'),
+                                 "https://jobs.subco2.example": careers("Careers")})
+    if (r.get("found") or {}).get("ref") != "https://careers.subco.example" \
+            or (r2.get("found") or {}).get("ref") != "https://jobs.subco2.example":
+        errors += fail(f"discovery, a careers page on careers.<their domain> / jobs.<their "
+                       f"domain>: not found (the commonest place a careers page is): {r} / {r2}")
+    # a refusal stops the look: no hop past it, no guess
+    r, asked = _cf_probe("refused2", {"": home(NAV)}, blocked=("/careers",))
+    if set(asked) & (hop_paths | (guess_paths - {"/careers"})) or not r.get("retry_soon"):
+        errors += fail(f"discovery asked for more of a site that refused its careers page: "
+                       f"{asked}, {r}")
+    # a careers address that lands on their own platform board is read
+    r, _ = _cf_probe("leverco", {
+        "": home(NAV),
+        "/careers": ('<html><body><a href="https://jobs.lever.co/acmegov/abc-1">Account Executive'
+                     '</a></body></html>', "https://jobs.lever.co/acmegov")},
+        boards={"lever:acmegov": 4})
+    if r.get("found") != {"type": "lever", "ref": "acmegov"}:
+        errors += fail(f"discovery, a careers address that lands on the company's own job-platform "
+                       f"board: the page it landed on was not read for the board it names: {r}")
+    # a board that is gone (HTTP 410 too) and a live one named on the same page
+    gone410 = ats.AtsError("HTTP 410 for https://boards-api.greenhouse.io/v1/boards/oldacme/jobs")
+    r, _ = _cf_probe("twoboards", {"": home(
+        '<a href="https://boards.greenhouse.io/oldacme">x</a>'
+        '<a href="https://boards.greenhouse.io/acmegov">y</a>')},
+        boards={"greenhouse:oldacme": gone410, "greenhouse:acmegov": 3})
+    if (r.get("found") or {}).get("ref") != "acmegov":
+        errors += fail(f"discovery, a gone board (410) and a live one on one home page: the live "
+                       f"board was never read: {r}")
+    # the hop past the home page: what it writes down, will not read, caps, and when it is made
+    r, asked = _cf_probe("hopleaves", {
+        "": home('<a href="/about">About</a>'),
+        "/about": home('<a href="https://careers.parentco.example/">Careers</a>')})
+    if r.get("careers_link_to") != ["parentco.example"]:
+        errors += fail(f"discovery: a careers link that leaves for another site, seen on the "
+                       f"page one hop from home, is not written down: {r}")
+    fetched = []
+    r, asked = _cf_probe("hopmoved", {
+        "": home('<a href="/about">About</a>'),
+        "/about": (home('<a href="https://jobs.ashbyhq.com/parentco">x</a>'),
+                   "https://parentco.example/about")},
+        boards={"ashby:parentco": 9}, fetched=fetched)
+    if fetched or r.get("suspect") or r.get("found"):
+        errors += fail(f"discovery read a page it was sent to on another site (their /about "
+                       f"landed on the parent's) and asked the board it names: {r}, {fetched}")
+    many = "".join(f'<a href="/careers/team-{i}/jobs">Jobs</a>' for i in range(7))
+    r, asked = _cf_probe("hopmany", {"": home('<a href="/about">About</a>'),
+                                     "/about": home(f"<nav>{many}</nav>")})
+    if len([u for u in asked if u.startswith("/careers/team-")]) > cr.MAX_CANDIDATES:
+        errors += fail(f"discovery opened more than {cr.MAX_CANDIDATES} careers links found one "
+                       f"hop from the home page: {asked}")
+    r, asked = _cf_probe("hopweak", {
+        "": home('<a href="/about">About</a>'),
+        "/about": home("".join(f'<a href="/products/job-costing-{i}">Costing {i}</a>'
+                               for i in range(4)))})
+    if len([u for u in asked if u.startswith("/products/job-costing-")]) > 1:
+        errors += fail(f"discovery opened more than one link that merely holds the word job, "
+                       f"found one hop from the home page: {asked}")
+    r, asked = _cf_probe("nohop", {"": home(NAV), "/careers": _cf_careers()})
+    if (r.get("found") or {}).get("ref") != "https://www.nohop.example/careers" \
+            or set(asked) & hop_paths:
+        errors += fail(f"discovery went on to the hop pages after it had read a careers page: "
+                       f"{r}, asked {asked}")
+    weak = "".join(f'<a href="/products/job-costing-{i}">Costing {i}</a>' for i in range(4))
+    r, asked = _cf_probe("weakones", {"": home(weak)})
+    if len([u for u in asked if u.startswith("/products/job-costing-")]) > 1:
+        errors += fail(f"discovery opened more than one link that merely holds the word job: "
+                       f"{asked}")
+    # the sitemap: not asked of a site that offered a link; an index and its one child
+    s = "https://www.mapped2.example"
+    r, asked = _cf_probe("mapped2", {
+        "": home(NAV), "/careers": _cf_careers(),
+        "/sitemap.xml": f"<urlset><url><loc>{s}/company/work-with-us</loc></url></urlset>"},
+        sitemap=[s + "/sitemap.xml"])
+    if "/sitemap.xml" in asked:
+        errors += fail(f"discovery asked for a sitemap of a site that had offered its careers "
+                       f"link: {asked}")
+    s = "https://www.mapped3.example"
+    r, asked = _cf_probe("mapped3", {
+        "": home('<a href="/about">About</a>'),
+        "/sitemap_index.xml": (f"<sitemapindex><sitemap><loc>https://parentco.example/"
+                               f"page-sitemap.xml</loc></sitemap><sitemap><loc>{s}/post-"
+                               f"sitemap.xml</loc></sitemap><sitemap><loc>{s}/page-sitemap.xml"
+                               f"</loc></sitemap></sitemapindex>"),
+        "/page-sitemap.xml": f"<urlset><url><loc>{s}/company/work-with-us</loc></url></urlset>",
+        "/post-sitemap.xml": f"<urlset><url><loc>{s}/company/other-jobs</loc></url></urlset>",
+        "/company/work-with-us": _cf_careers("Work with us")}, sitemap=[s + "/sitemap_index.xml"])
+    if (r.get("found") or {}).get("ref") != s + "/company/work-with-us" \
+            or any("parentco" in u or "post-sitemap" in u for u in asked) \
+            or set(asked) & guess_paths:
+        errors += fail(f"discovery, a careers page listed in the child of a sitemap INDEX: not "
+                       f"found, or another site's child, or a second child, was read: {r}, {asked}")
+    # a careers page found by its path alone: /openings
+    r, asked = _cf_probe("openings", {
+        "": home('<a href="/openings">Open positions</a>'),
+        "/openings": _cf_careers("Acme Gov")})
+    if (r.get("found") or {}).get("ref") != "https://www.openings.example/openings":
+        errors += fail(f"discovery, a careers page whose ADDRESS alone says careers (/openings): "
+                       f"not found: {r}")
+
+    # ---- discover_ats.main: the note for the owner reaches the log ---------------
+    import types
+    import board_proposals as bp
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+    (tmp / "companies.json").write_text(json.dumps([
+        {"id": "leaver", "name": "Leaver", "website": "https://leaver.example",
+         "ats": {"type": "unknown"}, "hiring": {"status": "Unknown", "note": "", "roles": []}}]))
+    keep = (d.DATA, d.LOG, d.SUSPECTS, d.probe, sys.argv, bp.held_for_the_owner,
+            bp.held_boards_for_the_owner)
+    try:
+        d.DATA, d.LOG, d.SUSPECTS = tmp, tmp / "log.json", tmp / "sus.json"
+        d.probe = lambda c: {"id": c["id"], "found": None, "careers_link_to": ["parentco.example"],
+                             "note": "no board found here; their careers link goes to "
+                                     "parentco.example: another site"}
+        bp.held_for_the_owner = lambda data=None: {}
+        bp.held_boards_for_the_owner = lambda data=None, cos=None: []
+        for flags in (["--workers", "1"], ["--write", "--workers", "1"]):
+            (tmp / "log.json").unlink(missing_ok=True)      # (a probed company waits 45 days)
+            sys.argv = ["discover_ats.py"] + flags
+            with contextlib.redirect_stdout(io.StringIO()) as said:
+                d.main()
+            logged = json.loads((tmp / "log.json").read_text()).get("leaver", {})
+            if logged.get("careers_link_to") != ["parentco.example"]:
+                errors += fail(f"discover_ats.main {' '.join(flags)}: the owner's note (their "
+                               f"careers link goes to another site) did not reach the log: "
+                               f"{logged}")
+            if "another site" not in said.getvalue():
+                errors += fail(f"discover_ats.main {' '.join(flags)} printed no count of the "
+                               f"companies whose careers link goes to another site")
+    finally:
+        d.DATA, d.LOG, d.SUSPECTS, d.probe, sys.argv, bp.held_for_the_owner, \
+            bp.held_boards_for_the_owner = keep
+
+    # ---- the sweep ---------------------------------------------------------------
+    def page(title, body, words=_CF_PLAIN_WORDS):
+        return (200, f"<html><head><title>{title}</title></head><body>{body}{words}</body></html>")
+
+    def look(cid, web, site=None, on_file=None):
+        site = site or _wb_site(cid)
+        with _SiteBoardsWeb(fsb, {(site + k if not k.startswith("http") else k): v
+                                  for k, v in web.items()}) as net:
+            rec = asyncio.run(fsb.look(_site_boards_co(cid, "Acme Gov", site), "static",
+                                       fsb.read_plain, on_file=on_file))
+        return rec, [u[len(site):] if u.startswith(site) else u for u in net.reads]
+
+    def marked(rec):
+        return [p["final"] for p in rec["pages"] if p.get("careers")]
+    # a link labelled "Work at Acme Gov" to an address that says nothing
+    rec, reads = look("worklabel", {
+        "": page("Acme Gov", '<a href="/company/life">Work at Acme Gov</a>'),
+        "/company/life": page("Life at Acme", "", _CF_CAREERS_WORDS)})
+    if "/company/life" not in reads:
+        errors += fail(f"the sweep did not follow a link labelled 'Work at Acme Gov': {reads}")
+    # a page at /openings whose title says nothing, and one whose address and title say nothing
+    rec, reads = look("openings", {
+        "": page("Acme Gov", '<a href="/openings">Open positions</a>'),
+        "/openings": page("Acme Gov", "", _CF_CAREERS_WORDS)})
+    if marked(rec) != [_wb_site("openings") + "/openings"]:
+        errors += fail(f"the sweep, a careers page whose address alone says so (/openings): not "
+                       f"marked: {rec['pages']}")
+    rec, reads = look("jobqa", {
+        "": page("Acme Gov", '<a href="/job-qa">Staff</a>'),
+        "/job-qa": page("Job QA", "", _CF_CAREERS_WORDS)})
+    if marked(rec):
+        errors += fail(f"the sweep marked a page as a careers page though neither its address "
+                       f"nor its title says so (only its words do): {marked(rec)}")
+    # a careers page found by a guess counts as one of the pages a company may have read
+    five = "".join(f'<a href="/careers/team-{i}/jobs">Jobs</a>' for i in range(5))
+    web = {"": page("Acme Gov", ""), "/careers": page("Careers", five, _CF_CAREERS_WORDS)}
+    web.update({f"/careers/team-{i}/jobs": page("Jobs", "", _CF_CAREERS_WORDS) for i in range(5)})
+    rec, reads = look("capped", web)
+    if len([u for u in reads if u != fsb.CONTROL_PATH]) > fsb.PAGES["static"]:
+        errors += fail(f"the sweep read more than {fsb.PAGES['static']} pages of one company's "
+                       f"site, the guess that found a real page not being counted: {reads}")
+    # a website two records share is read, and its careers page is NOT marked
+    a, b = _site_boards_co("sharedone", "Shared One", _wb_site("sharedone")), \
+        _site_boards_co("sharedtwo", "Shared Two", _wb_site("sharedone"))
+    with _SiteBoardsWeb(fsb, {_wb_site("sharedone"): page("Acme Gov", '<a href="/jobs.htm">'
+                                                          'Jobs</a>'),
+                              _wb_site("sharedone") + "/jobs.htm": page("Jobs", "",
+                                                                         _CF_CAREERS_WORDS)}):
+        rec = asyncio.run(fsb.look(a, "static", fsb.read_plain, on_file=fsb.site_index([a, b])))
+    if marked(rec) or not any(p["status"] == "read" for p in rec["pages"]):
+        errors += fail(f"the sweep marked a careers page on a website that two records share (a "
+                       f"site cannot say which record it is), or never read it: {rec['pages']}")
+    # the sitemap: a robots.txt that names another site's first; a sitemap that leaves for
+    # another site and lists the company's own careers address; a sibling host; an index
+    s = _wb_site("mapfar")
+    keep_maps = dict(robots._SITEMAPS)
+    try:
+        robots._SITEMAPS[s] = ["https://other-site.test/sitemap.xml", s + "/sitemap.xml"]
+        rec, reads = look("mapfar", {
+            "": page("Acme Gov", '<a href="/about">About</a>'),
+            s + "/sitemap.xml": (200, f"<urlset><url><loc>{s}/company/work-with-us</loc></url>"
+                                      f"</urlset>"),
+            "/company/work-with-us": page("Work with us", "", _CF_CAREERS_WORDS)})
+        if marked(rec) != [s + "/company/work-with-us"] or any("other-site" in u for u in reads):
+            errors += fail(f"the sweep, a robots.txt that lists another site's sitemap first: the "
+                           f"company's own was not the one read, or the other was asked: {reads}")
+        s = _wb_site("mapleave")
+        robots._SITEMAPS[s] = [s + "/sitemap.xml"]
+        rec, reads = look("mapleave", {
+            "": page("Acme Gov", '<a href="/about">About</a>'),
+            s + "/sitemap.xml": (301, "https://other-site.test/sitemap.xml"),
+            "https://other-site.test/sitemap.xml": (200, f"<urlset><url><loc>{s}/company/work-"
+                                                         f"with-us</loc></url></urlset>"),
+            "/company/work-with-us": page("Work with us", "", _CF_CAREERS_WORDS)})
+        if marked(rec) or "/company/work-with-us" in reads:
+            errors += fail(f"the sweep believed a sitemap that LEFT the company's site (the "
+                           f"address its robots.txt listed redirected to another site's): {reads}")
+    finally:
+        robots._SITEMAPS.clear()
+        robots._SITEMAPS.update(keep_maps)
+    s = "https://dept.subco.test"
+    keep_maps = dict(robots._SITEMAPS)
+    try:
+        robots._SITEMAPS[s] = [s + "/sitemap.xml"]
+        rec, reads = look("subco", {
+            s: page("Acme Gov", '<a href="/about">About</a>'),
+            s + "/sitemap.xml": (200, "<urlset><url><loc>https://other.subco.test/careers</loc>"
+                                      "</url></urlset>"),
+            "https://other.subco.test/careers": page("Careers", "", _CF_CAREERS_WORDS)}, site=s)
+        if "https://other.subco.test/careers" in reads or marked(rec):
+            errors += fail(f"the sweep read a careers address a sitemap lists on a SIBLING host "
+                           f"(other.subco.test for dept.subco.test): {reads}")
+    finally:
+        robots._SITEMAPS.clear()
+        robots._SITEMAPS.update(keep_maps)
+    s = "https://dept.subco.test"
+    keep_maps = dict(robots._SITEMAPS)
+    try:
+        robots._SITEMAPS[s] = [s + "/sitemap_index.xml"]
+        rec, reads = look("subidx", {
+            s: page("Acme Gov", '<a href="/about">About</a>'),
+            s + "/sitemap_index.xml": (200, "<sitemapindex><sitemap><loc>https://other.subco.test/"
+                                            "page-sitemap.xml</loc></sitemap><sitemap><loc>https://"
+                                            "dept.subco.test/page-sitemap.xml</loc></sitemap>"
+                                            "</sitemapindex>"),
+            "https://other.subco.test/page-sitemap.xml": (200, "<urlset></urlset>"),
+            s + "/page-sitemap.xml": (200, "<urlset></urlset>")}, site=s)
+        if "https://other.subco.test/page-sitemap.xml" in reads:
+            errors += fail(f"the sweep read the child of a sitemap index that sits on a SIBLING "
+                           f"host (other.subco.test for dept.subco.test): {reads}")
+    finally:
+        robots._SITEMAPS.clear()
+        robots._SITEMAPS.update(keep_maps)
+    s = _wb_site("mapidx")
+    keep_maps = dict(robots._SITEMAPS)
+    try:
+        robots._SITEMAPS[s] = [s + "/sitemap_index.xml"]
+        rec, reads = look("mapidx", {
+            "": page("Acme Gov", '<a href="/about">About</a>'),
+            "/sitemap_index.xml": (200, f"<sitemapindex><sitemap><loc>https://other-site.test/"
+                                        f"page-sitemap.xml</loc></sitemap><sitemap><loc>{s}/post-"
+                                        f"sitemap.xml</loc></sitemap><sitemap><loc>{s}/page-"
+                                        f"sitemap.xml</loc></sitemap></sitemapindex>"),
+            "/page-sitemap.xml": (200, f"<urlset><url><loc>{s}/company/work-with-us</loc></url>"
+                                       f"</urlset>"),
+            "/post-sitemap.xml": (200, f"<urlset><url><loc>{s}/company/other-jobs</loc></url>"
+                                       f"</urlset>"),
+            "/company/work-with-us": page("Work with us", "", _CF_CAREERS_WORDS)})
+        if marked(rec) != [s + "/company/work-with-us"] \
+                or any("other-site" in u or "post-sitemap" in u for u in reads) \
+                or fsb.CONTROL_PATH in reads:
+            errors += fail(f"the sweep, a careers page listed in the child of a sitemap INDEX: "
+                           f"not found there, or another site's child or a second child was read, "
+                           f"or a guess was made: {reads}, {rec['pages']}")
+    finally:
+        robots._SITEMAPS.clear()
+        robots._SITEMAPS.update(keep_maps)
+    # ---- the door ----------------------------------------------------------------
+    site = _wb_site("doorpins")
+    co = _wb_co("doorpins", "Door Pins", kind="unknown")
+    base_page = {"asked": site + "/jobs.htm", "final": site + "/jobs.htm", "same_site": True,
+                 "status": "read", "careers": True, "note": ""}
+
+    def entry(**over):
+        e = {"website": [site], "pages": [dict(base_page)], "candidates": [], "off_site": [],
+             "elsewhere": [], "says_no_openings": False}
+        e.update(over)
+        return e
+    for label, rec, want in (
+            ("clean", entry(), ("FILE", "careers page, no ATS behind it (/jobs.htm)")),
+            ("empty", entry(says_no_openings=True),
+             ("FILE", "careers page, says it has no openings (/jobs.htm)")),
+            ("two pages", entry(says_no_openings=True, pages=[
+                dict(base_page), dict(base_page, asked=site + "/careers", final=site + "/careers")]),
+             ("FILE", "careers page, no ATS behind it (/jobs.htm)")),
+            ("offsite", entry(off_site=[{"type": "lever", "ref": "x"}]), ("SKIP", "wiring door")),
+            ("leftsite", entry(pages=[dict(base_page, status="left-site")]),
+             ("SKIP", "no careers page")),
+            ("flag", entry(pages=[dict(base_page, same_site=False)]), ("SKIP", "no careers page"))):
+        got = fcp.consider("doorpins", rec, co, {})
+        if got["action"] != want[0] or want[1] not in (got.get("note") or got.get("why") or ""):
+            errors += fail(f"file_careers_pages, {label}: {got} - wanted {want}")
+
+    def results_file(tmp, name, recs):
+        p = tmp / name
+        p.write_text(json.dumps({"generated": "2026-11-29T00:00:00Z", "mode": "render",
+                                 "companies": recs}))
+        return p
+    other = _wb_co("doorother", "Door Other", kind="unknown")
+    bad = _wb_co("doorbad", "Door Bad", kind="unknown", year_founded=1500)
+    with _sandbox_admin({"companies.json": [co, other, bad],
+                         "schema.json": json.loads((DATA / "schema.json").read_text()),
+                         bp.FOUND.name: [], bp.RULED.name: {}, "agent_proposals.json": {},
+                         "discovery_log.json": {}}) as tmp:
+        keep_held = bp.held_for_the_owner
+        bp.held_for_the_owner = lambda data=None: {}
+        try:
+            def raw(website, **over):         # a results file's own form: the website a string
+                e = entry(**over)
+                e["website"] = website
+                return e
+            one = results_file(tmp, "one.json", {"doorpins": raw(site)})
+            two = results_file(tmp, "two.json", {"doorpins": raw(site, candidates=[
+                {"type": "lever", "ref": "x", "element": "href", "times": 1, "page": site,
+                 "hop": 0}])})
+            moved = results_file(tmp, "moved.json", {"doorpins": raw("https://www.old-address.test")})
+            out = io.StringIO()
+            with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                bare = fcp.main(["--results", str(one), "--by", "agent:", "--write", "--expect", "1"])
+                pooled_board = fcp.main(["--results", str(two), str(one), "--by", "agent:selftest",
+                                         "--write", "--expect", "0"])
+                pooled_site = fcp.main(["--results", str(moved), str(one), "--by", "agent:selftest",
+                                        "--write", "--expect", "0"])
+                invalid = fcp.main(["--results", str(one), "--by", "agent:selftest", "--write",
+                                    "--expect", "1"])
+            now = {c["id"]: c["ats"]["type"] for c in json.loads((tmp / "companies.json").read_text())}
+            if bare != 2 or pooled_board != 0 or pooled_site != 0 or invalid != 1 \
+                    or any(t != "unknown" for t in now.values()):
+                errors += fail(f"file_careers_pages: a bare 'agent:' label is refused (2); a board "
+                               f"either of two results files named holds the company back, and so "
+                               f"does a website that moved between them (both write nothing: 0); "
+                               f"the data's own rules refuse a write that would leave an invalid "
+                               f"record on file (1): exit codes {[bare, pooled_board, pooled_site, invalid]}, "
+                               f"{now}")
+        finally:
+            bp.held_for_the_owner = keep_held
+    return errors
+
+
+def check_a_careers_page_is_never_a_parents_a_products_or_a_loop() -> int:
+    """FAILS TODAY (a reviewer's findings, 2026-11-29); register it in main() with the fix.
+
+    The careers rules say a parent's careers page is never the company's own,
+    a page says careers by its own words, and a look costs about what it did.
+    Four ways the code does otherwise, each reproduced:
+
+      1. page_says_careers counts "job" and "jobs" as two of its three terms
+         (the first four letters of each word, and "job" has three), and it
+         counts the words of the site's own navigation: a print-queue page at
+         /jobs, its header linking Careers, is a careers page.
+      2. a product line whose website is a sub-domain or a path of its
+         parent's site (the records on file: assetlifecycle.trimble.com,
+         www.hydropoint.com/baseline, risk.lexisnexis.com/government) takes
+         the PARENT's careers page, because "their own site" is the registered
+         domain alone. find_site_boards holds this with Whose/Ground; discovery
+         has nothing.
+      3. a website that itself redirects to another registered domain (an
+         acquired company's old address) has the buyer's careers page filed
+         as its own: theirs() takes "where the website landed" for theirs.
+      4. discovery asks every board a page names while each answers "gone": 60
+         dead boards on one page were 60 requests (it was one), with no clock.
+    Also: robots.sitemaps keeps a Sitemap a robots.txt no longer lists.
+    """
+    import careers_rules as cr
+    errors = 0
+    prod = ("Print Jobs. Queue print jobs to any plotter on the network. Release a held job "
+            "when the operator is ready. Apply a billing profile to each job. ") * 6
+    if cr.page_says_careers(prod):
+        errors += fail("careers_rules.page_says_careers: 'job' and 'jobs' are one word, not two of "
+                       "the three different terms: a print-queue page is not a careers page")
+    nav = ('<header><nav><a href="/products">Products</a><a href="/careers-x">Careers</a>'
+           '</nav></header>')
+    body = "Queue print to any plotter on the network. Apply a billing profile to the queue. " * 8
+    r, _ = _cf_probe("navwords", {"": _cf_home('<a href="/jobs">Print Jobs</a>'),
+                                  "/jobs": f"<html><head><title>Print Jobs</title></head><body>"
+                                           f"{nav}{body}</body></html>"})
+    if r.get("found"):
+        errors += fail(f"discovery filed a print-queue page as the company's careers page: its "
+                       f"site header says Careers, its address says jobs, its button says Apply: {r}")
+    # 2. a product line inside its parent's site
+    for site, link in (("https://assetlife.parentco.example", "https://www.parentco.example/careers"),
+                       ("https://www.parentco.example/milo", "/careers")):
+        r, asked = _cf_probe("product", {
+            "": _cf_home(f'<nav><a href="{link}">Careers</a></nav>'),
+            "https://www.parentco.example/careers": _cf_careers("Careers | Parentco")},
+            website=site)
+        if r.get("found"):
+            errors += fail(f"discovery, a product line whose website ({site}) is a part of its "
+                           f"parent's site: the PARENT's careers page was filed as its own: {r}")
+    # 3. the website on file itself lands on another registered domain
+    r, asked = _cf_probe("movedaway", {
+        "": (_cf_home(""), "https://www.buyerco.example/"),
+        "/careers": (_cf_careers("Careers | Buyerco"), "https://www.buyerco.example/careers")})
+    if r.get("found"):
+        errors += fail(f"discovery, a website that redirects to another registered domain: the "
+                       f"buyer's careers page was filed as the company's own: {r}")
+    # 4. dead boards: bounded
+    import ats as ats_mod
+    gone = ats_mod.AtsError("HTTP 404 for https://boards-api.greenhouse.io/v1/boards/x/jobs")
+    fetched = []
+    _cf_probe("dead60", {"": _cf_home("".join(
+        f'<a href="https://boards.greenhouse.io/oldco{i}">x</a>' for i in range(60)))},
+        boards={f"greenhouse:oldco{i}": gone for i in range(60)}, fetched=fetched)
+    if len(fetched) > 5:
+        errors += fail(f"discovery asked {len(fetched)} boards of one home page that named 60 "
+                       f"gone ones: it was one before, and nothing here is watching the clock")
+    keep_maps = dict(robots._SITEMAPS)
+    try:
+        robots._rules("https://stale.example", lambda u: (200, "Sitemap: https://stale.example/s.xml\n"))
+        robots._rules("https://stale.example", lambda u: (404, ""))
+        if robots.sitemaps("https://stale.example/"):
+            errors += fail("robots.sitemaps hands back a Sitemap line the host's robots.txt no longer "
+                           "has (the file answered 404 on its next reading)")
+    finally:
+        robots._SITEMAPS.clear()
+        robots._SITEMAPS.update(keep_maps)
+    return errors
+
+
 def check_a_careers_page_cannot_stall_discovery() -> int:
     """Every ATS marker pattern is linear in the page it reads, and still
     finds the tenant on a real address.
@@ -77415,6 +78025,7 @@ def main() -> int:
     errors += check_a_careers_page_cannot_stall_discovery()
     errors += check_the_finders_find_the_careers_page_a_site_points_to()
     errors += check_the_board_sweep_follows_a_site_to_its_careers_page()
+    errors += check_the_careers_rules_hold_where_the_first_two_checks_did_not_reach()
     errors += check_the_news_sweep_stops_before_the_job_does()
     errors += check_a_slow_site_cannot_outlast_the_sweep()
     errors += check_sled_hq_jobs_reach_the_board()
