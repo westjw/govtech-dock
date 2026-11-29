@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-27",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-27",
    "headline": "Two Wheel Walkers: When They Are The Right Choice",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-26",
    "headline": "Sock Aids: Putting Socks On Without Bending",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-26",
    "headline": "Gait Belts: How To Use One Safely",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-26",
    "headline": "Shower Stools: When They Are The Right Choice",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-26",
    "headline": "Rollator Walkers: Who They Suit And How To Choose One",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "How To Survive 6 Weeks Non Weight Bearing",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Non Weight Bearing: A Caregiver\u2019s Guide",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-25",
    "headline": "Commode With Wheels: Which Type Do You Actually Need?",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Nose Cups: Who They Help And How To Choose One",
    "kind": "press",

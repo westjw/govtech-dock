@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "Why School Bus Tracking Apps Lose Parent Adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/why-school-bus-tracking-apps-lose-parent-adoption"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "json-ld",
    "first_seen": "2026-11-27",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/school-bus-dispatch-training-guide-for-district-rollouts"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Best Dispatch Software for Special Ed Routes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-dispatch-software-for-special-ed-routes"
   }
  ],
  "profile": {

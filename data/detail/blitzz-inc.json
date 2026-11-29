@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-28",
+   "headline": "Better Accountability on Every Job: How To Keep Your Field Teams on Track",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/better-accountability-on-every-job-how-to-keep-your-field-teams-on-track"
+  },
+  {
    "date": "2026-11-27",
    "date_source": "json-ld",
    "first_seen": "2026-11-27",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/techsee-vs-remote-visual-support-platforms"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "BlitzzCam CRM Integration for Job Photos: A Setup Guide for Contractors",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/blitzzcam-crm-integration-for-job-photos-a-setup-guide-for-contractors"
   }
  ]
 }

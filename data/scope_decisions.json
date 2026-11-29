@@ -6418,5 +6418,593 @@
    "company": "Workiva",
    "description": "Experience selling to the office of the CFO at pre IPO Customers"
   }
+ },
+ "babel-street::Commercial Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad itself splits Babel Street's buyers into 'government and commercial organizations', and the title puts this seat on the Commercial side. Its buyers are named as business functions, and the pitch is about business outcomes. No police, state or local agency or other public buyer appears anywhere in the ad. The only 'Federal' is the paid-holidays line.",
+  "saw": {
+   "title": "Commercial Account Executive",
+   "company": "Babel Street",
+   "description": "Commercial Account Executive ... government and commercial organizations ... investigations, fraud, risk, compliance, intelligence, security, operations, and other business functions"
+  }
+ },
+ "boomi::Enterprise Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad never names a government, agency, city, school or university. It describes its customers as companies with business goals and asks for experience with buyers like a VP Ecommerce. Boomi gives state, local and education accounts to separately titled SLED sellers: the SLED Partner Sales Director ad in this chunk says 'Support Boomi's SLED direct sales teams'. This is the same reasoning as the 11-21 Cribl Enterprise-template rulings.",
+  "saw": {
+   "title": "Enterprise Account Executive",
+   "company": "Boomi",
+   "description": "Enterprise Account Executive ... deeply understand their unique company challenges and goals ... help them reach their business goals"
+  }
+ },
+ "boomi::Enterprise Account Executive - Northeast": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. This is the Enterprise AE ad for the Northeast: new logos, 'unique company challenges', 'business goals', and no public buyer anywhere in it. Boomi's SLED accounts sit with its separate SLED direct sales teams. I added the business-goals line from the same ad to the quote.",
+  "saw": {
+   "title": "Enterprise Account Executive - Northeast",
+   "company": "Boomi",
+   "description": "As an Enterprise Account Executive in the US ... deeply understand their unique company challenges and goals ... help them reach their business goals"
+  }
+ },
+ "boomi::Enterprise Account Executive - Southeast": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. Apart from the TN and Atlanta hiring locations and the pay, this is the national Enterprise AE ad word for word. It names company and business buyers and no public one. Georgia and Tennessee public accounts would sit with Boomi's SLED direct sales teams.",
+  "saw": {
+   "title": "Enterprise Account Executive - Southeast",
+   "company": "Boomi",
+   "description": "Enterprise Account Executive ... deeply understand their unique company challenges and goals ... help them reach their business goals"
+  }
+ },
+ "boomi::Enterprise Account Manager": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The seat grows the existing Enterprise customer base. It describes customers by 'their company challenges and goals' and 'business goals', and no government, education or other public buyer appears in the ad. Boomi's SLED accounts belong to its SLED direct sales teams.",
+  "saw": {
+   "title": "Enterprise Account Manager",
+   "company": "Boomi",
+   "description": "Enterprise Account Manager ... deeply understand their company challenges and goals ... help them reach their business goals"
+  }
+ },
+ "boomi::Enterprise Account Manager - NYC": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. This is the same Enterprise account manager body for New York and New Jersey, printed twice in the posting. It describes company and business customers and never names a public buyer.",
+  "saw": {
+   "title": "Enterprise Account Manager - NYC",
+   "company": "Boomi",
+   "description": "Enterprise Account Manager ... deeply understand their company challenges and goals ... help them reach their business goals"
+  }
+ },
+ "boomi::Enterprise Account Manager - Southeast": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad is word for word the national Enterprise Account Manager ad: company challenges, business goals, and no public buyer. Southeast public accounts would sit with Boomi's SLED direct sales teams.",
+  "saw": {
+   "title": "Enterprise Account Manager - Southeast",
+   "company": "Boomi",
+   "description": "Enterprise Account Manager ... deeply understand their company challenges and goals ... help them reach their business goals"
+  }
+ },
+ "boomi::Enterprise Account Manager - TX": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad is word for word the national Enterprise Account Manager ad. Texas appears only in the title, and the ad names no public buyer. Texas state and local accounts would sit with Boomi's SLED direct sales teams, which its SLED Partner ad names.",
+  "saw": {
+   "title": "Enterprise Account Manager - TX",
+   "company": "Boomi",
+   "description": "Enterprise Account Manager ... deeply understand their company challenges and goals ... help them reach their business goals"
+  }
+ },
+ "boomi::Mid Market Account Executive (Remote Fort Lauderdale-Miami)": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. This is new business in the Mid Market segment, with customers 'in complex business environments' and 'C-level business audiences'. No public buyer appears. Boomi's SLED accounts belong to its SLED direct sales teams.",
+  "saw": {
+   "title": "Mid Market Account Executive (Remote Fort Lauderdale-Miami)",
+   "company": "Boomi",
+   "description": "focus on acquiring new customers in the Mid Market segment ... customers in complex business environments"
+  }
+ },
+ "boomi::Mid Market Account Executive (Remote New Jersey)": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad is word for word the Mid Market new-business ad, with New Jersey as the territory. Its customers are in business environments, and no public buyer is named.",
+  "saw": {
+   "title": "Mid Market Account Executive (Remote New Jersey)",
+   "company": "Boomi",
+   "description": "focus on acquiring new customers in the Mid Market segment ... customers in complex business environments"
+  }
+ },
+ "checkr::Commercial Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The seat sells new business 'in the commercial segment' to 'Commercial champions and economic buyers', and the customers it names are companies. The only state or local words are in the fair-chance hiring law line. Checkr's state-agency Medicaid and SNAP verification work does not appear in this ad.",
+  "saw": {
+   "title": "Commercial Account Executive",
+   "company": "Checkr",
+   "description": "drive U.S.- based new business in the commercial segment ... 2-3 years of B2B SaaS ... Customers include Uber, Pennymac, Airbnb, Doordash, and Anthropic"
+  }
+ },
+ "checkr::Enterprise Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The seat wins new logos in Checkr's Enterprise segment (>5K employees) and wants a background 'selling B2B solutions, preferably to HR buyers'. The named customers are companies, and no government or education buyer appears in the ad.",
+  "saw": {
+   "title": "Enterprise Account Executive",
+   "company": "Checkr",
+   "description": "own new logo growth within Checkr's Enterprise segment (>5K employees) ... Customers include Uber, Pennymac, Airbnb, Doordash, and Anthropic"
+  }
+ },
+ "checkr::Senior Enterprise Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. This is the same Enterprise-segment (>5K employees) ad at senior level. It asks for '7+ years of experience selling B2B solutions, preferably to HR buyers', and no public buyer appears.",
+  "saw": {
+   "title": "Senior Enterprise Account Executive",
+   "company": "Checkr",
+   "description": "own new logo growth within Checkr's Enterprise segment (>5K employees) ... 7+ years of experience selling B2B solutions, preferably to HR buyers"
+  }
+ },
+ "cloudflare::Senior Account Executive, FedCiv (opens in a new tab) Sales \u00b7 , Washington DC, US 2 Days Ago Date posted:": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "out of scope (federal or another country's government): Agree. I re-read the Greenhouse page today. It is a Washington DC seat 'to help cover the Federal market for US'. It wants experience selling 'to the Public Sector (Federal Government); all FedCiv agency experience' and 'selling to the Federal customer base'. State and local governments appear only in the free Athenian Project paragraph. All three parts of the quote are on the page.",
+  "saw": {
+   "title": "Senior Account Executive, FedCiv (opens in a new tab) Sales \u00b7 , Washington DC, US 2 Days Ago Date posted:",
+   "company": "Cloudflare",
+   "description": "Senior Account Executive, FedCiv ... help cover the Federal market for US ... selling technical solutions or products to the Public Sector (Federal Government)"
+  }
+ },
+ "conduent::Pharmaceutical Inside Sales Representative": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The rep calls doctors' offices for 'one of the world's top 10 pharmaceutical companies', and the customers are physicians, pharmacists, nurses and office staff. Conduent's 'over 500 governments' is company boilerplate, not this role's buyers.",
+  "saw": {
+   "title": "Pharmaceutical Inside Sales Representative",
+   "company": "Conduent",
+   "description": "placing outbound calls to Health Care Professionals identified and provided by the pharmaceutical client ... Customers include physicians, pharmacists, nurses, physician office staff"
+  }
+ },
+ "cribl-inc::Regional Sales Manager, Chicago (Enterprise)": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. Apart from the city and pay, this is word for word the Enterprise RSM ad ruled B2B on 11-21 for Houston, NYC, Minneapolis, St Louis, North Carolina, Tennessee and Atlanta. It names the Enterprise segment and Enterprise Security selling to CISOs and CIOs, and no public buyer. Cribl titles its state and local seats SLED or PubSec. Both parts of the quote are in the ad.",
+  "saw": {
+   "title": "Regional Sales Manager, Chicago (Enterprise)",
+   "company": "Cribl, Inc",
+   "description": "We are seeking an Enterprise Regional Sales Manager ... biggest enterprises, including half of the Fortune 100"
+  }
+ },
+ "docusign-inc::Account Executive, Commercial": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The title names the Commercial segment. The seat requires native-level Japanese, is posted on Docusign's APJ careers board and reports to the Manager, Enterprise Sales, so it is a commercial seat abroad, not a US state or local one. I tried the posting page, but robots.txt refused it (exit 3), so I did not read it.",
+  "saw": {
+   "title": "Account Executive, Commercial",
+   "company": "Docusign Inc.",
+   "description": "Account Executive, Commercial ... Native-level Japanese and intermediate level (reading/writing) of English"
+  }
+ },
+ "docusign-inc::Account Executive, Commercial Sales FINS": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The title puts the seat in Commercial Sales for FINS (financial services), working its install base, and the ad body names no public buyer. Docusign sells to government through a separate line: today's Small to Medium Government ad reports to a 'Regional Vice President, Small to Medium Government sales'. This seat reports to the Regional Vice President, Sales. The 10-27 Socure 'Finserv' title was ruled the same way.",
+  "saw": {
+   "title": "Account Executive, Commercial Sales FINS",
+   "company": "Docusign Inc.",
+   "description": "Account Executive, Commercial Sales FINS"
+  }
+ },
+ "docusign-inc::Account Executive, Commercial Sales GEOS Install": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree, on the title. The ad body is a generic geographic-territory template that names no buyer beyond the boilerplate 'companies' and 'businesses'. The title puts the seat in Commercial Sales. Docusign runs government as its own line: the Small to Medium Government AE reports to an RVP of Small to Medium Government sales, and a sibling title says Small to Medium Business. So the Commercial GEOS seat works business accounts. This matches the 10-27 title-word Commercial rulings (Samsara, Tanium, Merative).",
+  "saw": {
+   "title": "Account Executive, Commercial Sales GEOS Install",
+   "company": "Docusign Inc.",
+   "description": "Account Executive, Commercial Sales GEOS Install"
+  }
+ },
+ "docusign-inc::Account Executive, Mid Market Install": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree, on the title. The ad is the same generic territory template and names no buyer. Mid Market is a business size segment. Docusign gives small and mid-size governments to its separately run Small to Medium Government team, whose RVP is a different person from this seat's 'Regional Vice President, Sales'. This matches the 10-27 title-word Mid-Market rulings (Samsara, monday.com, Absolute).",
+  "saw": {
+   "title": "Account Executive, Mid Market Install",
+   "company": "Docusign Inc.",
+   "description": "Account Executive, Mid Market Install"
+  }
+ },
+ "docusign-inc::Account Executive, Mid Market NewCo": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The title puts the seat in Docusign's Mid Market new-logo segment, and the rules count mid-market as B2B. I searched the ad for government, public, agency, city, county, school, university, utility and federal and found none. 'Core verticals' names nothing. Docusign posts its government seat separately in this same batch.",
+  "saw": {
+   "title": "Account Executive, Mid Market NewCo",
+   "company": "Docusign Inc.",
+   "description": "Account Executive, Mid Market NewCo"
+  }
+ },
+ "docusign-inc::Account Executive, SMB Install": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is word for word in the ad and names small and medium-sized businesses as the buyers. The seat reports to the RVP of SMB Sales, and no public buyer appears anywhere in the ad.",
+  "saw": {
+   "title": "Account Executive, SMB Install",
+   "company": "Docusign Inc.",
+   "description": "you will drive revenue growth and market expansion across small and medium-sized businesses"
+  }
+ },
+ "docusign-inc::Account Executive, Small to Medium Business": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is word for word in the ad. The title says Small to Medium Business and the pipeline line says 'within the SMB or Mid-Market segment'. No public buyer appears in the ad.",
+  "saw": {
+   "title": "Account Executive, Small to Medium Business",
+   "company": "Docusign Inc.",
+   "description": "closing new business or expanding our footprint with current customers within the SMB business segment"
+  }
+ },
+ "docusign-inc::Account Executive, Strategic Enterprise": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is word for word in the ad. The seat reports to the RVP of Enterprise Sales Management and asks for a multinational background. No public buyer appears anywhere in the ad.",
+  "saw": {
+   "title": "Account Executive, Strategic Enterprise",
+   "company": "Docusign Inc.",
+   "description": "expanding our footprint within strategic enterprise accounts"
+  }
+ },
+ "docusign-inc::Sr. Account Executive, Commercial Sales": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is word for word in the ad, and the title also says Commercial Sales. The only account types named are the candidate's past 'small-to-medium, mid-market, or enterprise accounts'. No public buyer appears in the ad.",
+  "saw": {
+   "title": "Sr. Account Executive, Commercial Sales",
+   "company": "Docusign Inc.",
+   "description": "reporting to the Regional Vice President, Commercial Sales"
+  }
+ },
+ "docusign-inc::Sr. Account Executive, Commercial Sales GEOS": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The duties and the reporting line, the Commercial Sales RVP, are the same as in the Chicago Commercial Sales ad, and the quote is word for word here too. No public buyer appears in the ad.",
+  "saw": {
+   "title": "Sr. Account Executive, Commercial Sales GEOS",
+   "company": "Docusign Inc.",
+   "description": "reporting to the Regional Vice President, Commercial Sales"
+  }
+ },
+ "eagleview::Regional Sales Manager": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. I checked the word Utilities in the team name 'Construction & Utilities Sales - West'. No utility, city or other public buyer is named in any duty. Every client the ad names is a contractor, reached through distribution and manufacturing partners, for a construction-team safety product. 'Government' appears only in EagleView's company-wide overview.",
+  "saw": {
+   "title": "Regional Sales Manager",
+   "company": "EagleView",
+   "description": "Identify and foster relationships with key local market leaders and major contractor clients."
+  }
+ },
+ "first-due::Account Executive - EMS": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad says four times that this seat is the private EMS business: private EMS providers, the private EMS business, private EMS customers, and private EMS sales experience. Its public mentions name no public buyer for this seat. They are the company-wide line about public safety agencies, a discovery line copied word for word from the fire AE ad, and government procurement listed as a skill.",
+  "saw": {
+   "title": "Account Executive - EMS",
+   "company": "First Due",
+   "description": "Identify and pursue new business opportunities with private EMS customers within assigned territory."
+  }
+ },
+ "magnet-forensics::Enterprise Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad's own pipeline line puts the seat in Magnet's Corporate vertical, and it asks for 'business drivers for enterprise clients'. Refute check: no police, sheriff, prosecutor or other public buyer is named. The only public-sounding words are company boilerplate ('protect their companies, communities, and countries'). This matches the 10-27 ruling on its 'Enterprise Account Executive - Corporate (US West)' sibling; Magnet sells to agencies through a separate Public Sector Sales AE.",
+  "saw": {
+   "title": "Enterprise Account Executive",
+   "company": "Magnet Forensics",
+   "description": "Build a pipeline of new clients through heavy prospecting and networking within the Corporate vertical"
+  }
+ },
+ "mentimeter::Account Executive - German speaking": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "out of scope (federal or another country's government): Agree. I read the Greenhouse page, and both parts of the quote are on it. The seat is in Stockholm ('This role is based in our Stockholm office') and wins new customers in Germany, Austria and Switzerland. Its buyers are businesses there plus German-speaking higher education and public sector, so there is no US state or local buyer. A role abroad that sells partly to another country's government is out of scope, as ruled for Transoft (UK) on 10-27.",
+  "saw": {
+   "title": "Account Executive - German speaking",
+   "company": "Mentimeter",
+   "description": "Win new customers across the German-speaking market, with a particular focus on Germany and Austria ... Meet HR, L&D, Communications and business leaders, as well as higher education and public sector stakeholders"
+  }
+ },
+ "mitel::Channel Account Manager (iCAM) (m/f/d)": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is in the ad. The seat is in Brasov and serves Mitel's assigned resellers, working with distributors. The ad asks for German and English, with French as a plus, so these are European partners. Refute check: the ad names no end customer and no US or public buyer. This matches the 11-19 AVEVA (Europe) and Mitel Inside Sales channel rulings.",
+  "saw": {
+   "title": "Channel Account Manager (iCAM) (m/f/d)",
+   "company": "Mitel",
+   "description": "Own a revenue target and individual sales objectives for assigned reseller partners."
+  }
+ },
+ "mitel::Inside Sales Manager Channel Large Enterprise (m/f/d)": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is in the English half of the ad. The Brasov seat supports Mitel's channel team for large enterprise customers in Germany. The German half says 'Grosskunden' (large customers); even if that included German public bodies, it would still be outside the US. No US buyer is named.",
+  "saw": {
+   "title": "Inside Sales Manager Channel Large Enterprise (m/f/d)",
+   "company": "Mitel",
+   "description": "support our Mitel Channel Sales Team in the Large Enterprise segment in Germany"
+  }
+ },
+ "mitel::Named Account Manager \u2013 Hospitality & Gaming Sales": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is in the ad. The seat sells to hotel brands, ownership groups, management companies and casino operators across the US. Refute check: the ad names no tribal, public venue, government or school buyer.",
+  "saw": {
+   "title": "Named Account Manager \u2013 Hospitality & Gaming Sales",
+   "company": "Mitel",
+   "description": "Build and maintain relationships with corporate IT executives, hotel brands, ownership groups, management companies, and gaming operators."
+  }
+ },
+ "msa-safety::Industrial Field Sales Manager": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is in the ad, typo included. This is the industrial channel seat for Western PA, West Virginia and Eastern Kentucky. It sells fall, gas and respiratory protection through distributors and asks for 'Knowledge of the industrial market'. Refute check: no fire department, public utility or agency is named; MSA's fire-service selling is not this role. This matches the 10-27 Xylem Light Industry ruling.",
+  "saw": {
+   "title": "Industrial Field Sales Manager",
+   "company": "MSA Safety",
+   "description": "products to industrial, construction on and commercial customers"
+  }
+ },
+ "msa-safety::Industrial Field Sales Manager (MD/ Northern Virginia/ Washington DC)": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad is the same industrial-channel text for the Maryland, Northern Virginia and DC territory, and the quote is in it. Refute check: no fire department, public utility, federal or other public buyer is named.",
+  "saw": {
+   "title": "Industrial Field Sales Manager (MD/ Northern Virginia/ Washington DC)",
+   "company": "MSA Safety",
+   "description": "products to industrial, construction on and commercial customers"
+  }
+ },
+ "nearmap::Strategic Account Executive, Roof and Exterior Measurement": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. Both parts of the quote are in the ad. The seat sells roof measurement to property and casualty insurance carriers (Claims, CAT response, Underwriting) and asks for 5+ years in the Insurance vertical. Refute check: no government buyer is named. This matches the 10-27 ruling on Nearmap's 'Enterprise Account Executive, Insurance'.",
+  "saw": {
+   "title": "Strategic Account Executive, Roof and Exterior Measurement",
+   "company": "Nearmap",
+   "description": "across the Property & Casualty Insurance market ... direct experience selling into insurance carriers"
+  }
+ },
+ "onit::Global Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is in the ad, and the ad repeats it ('secure new logo business with Fortune 500 companies'). The buyers are corporate legal departments: General Counsel and Legal Ops. Refute check: no government legal team is named, even though Onit exhibited at IMLA.",
+  "saw": {
+   "title": "Global Account Executive",
+   "company": "Onit",
+   "description": "winning new logo business within Fortune 500 companies"
+  }
+ },
+ "palo-alto-networks::Identity Enterprise Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. I read the posting page and the quote is on it. The Idira Identity seat covers Global Fortune 1000 strategic customers in the Pacific Northwest, and the page asks for C-level B2B and cybersecurity enterprise sales. Refute check: the page names no state, local, school or public buyer. Palo Alto sells to SLED through its own SLED teams.",
+  "saw": {
+   "title": "Identity Enterprise Account Executive",
+   "company": "Palo Alto Networks",
+   "description": "capture our rapid market share in the Global Fortune 1000 covering some of our most strategic customer partners in the Pacific Northwest/Seattle Area region"
+  }
+ },
+ "precisely::Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The quote is in the ad and is the seat's own market: manufacturing, retail, high-tech, property-tech and logistics companies, in the West/Central region. Refute check: no government, school or agency buyer is named.",
+  "saw": {
+   "title": "Account Executive",
+   "company": "Precisely",
+   "description": "you will sell Data Integrity SaaS solutions to verticals such as manufacturing, retail, high-tech, property-tech and logistics industries"
+  }
+ },
+ "precisely::Senior Commercial Account Executive": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree, with the quote narrowed. The title and the ad put the seat in Precisely's Commercial segment. '5\u20138+ years of B2B software sales experience' is only the hire's background and does not carry the call. Refute check: the ad names no government, school or agency buyer. This matches the 11-19 Talkdesk 'Sales Director, Commercial' ruling and the 11-21 Wasabi, Zscaler and Cloudflare Commercial rulings. Less certain than those: the ad also describes Commercial as the tier below Enterprise, and no Precisely public-sector posting is on the board to show the split.",
+  "saw": {
+   "title": "Senior Commercial Account Executive",
+   "company": "Precisely",
+   "description": "Title: Senior Commercial Account Executive; ad: own the largest and most complex accounts and territory within the Commercial segment"
+  }
+ },
+ "spothero::Growth Manager II (Account Manager), Phoenix/Las Vegas": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. Both parts of the quote are in the ad. The seat signs parking supply from SpotHero's largest parking-company partners in Phoenix and Las Vegas and serves 'operator needs'; parking-industry experience is a plus. Refute check: the board's company line mentions airport operators, but the ad never mentions airports, cities, universities or any other public parking owner.",
+  "saw": {
+   "title": "Growth Manager II (Account Manager), Phoenix/Las Vegas",
+   "company": "SpotHero",
+   "description": "parking companies rely on us to help them reach new customers while optimizing their business ... obtaining new parking supply from our largest partners"
+  }
+ },
+ "thales::Sales Account Manager, Mid-Market": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad names its own team as B2B Software Sales in Software Monetization, and it asks for 4-7 years of B2B account management. The line about governments is Thales-wide boilerplate. Nothing in the role names a public buyer.",
+  "saw": {
+   "title": "Sales Account Manager, Mid-Market",
+   "company": "Thales",
+   "description": "join our Software Monetization B2B Software Sales Expand team"
+  }
+ },
+ "ukg::Install Base Account Executive - Enterprise": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The book is the Healthcare Team's largest customers, which means hospitals and health systems (B2B under the rules). In this chunk UKG serves state and local government through separate Public Sector teams, and the ad names no public buyer.",
+  "saw": {
+   "title": "Install Base Account Executive - Enterprise",
+   "company": "UKG",
+   "description": "most significant customer relationships for the Healthcare Team"
+  }
+ },
+ "vaisala::Account Manager, Data Centers": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The ad names data center operators, colocation and cloud companies, engineering firms, contractors and integrators as the accounts. No public buyer is named.",
+  "saw": {
+   "title": "Account Manager, Data Centers",
+   "company": "Vaisala",
+   "description": "you will work with data center operators, colocation providers, cloud service companies, engineering firms, contractors, and system integrators"
+  }
+ },
+ "vaisala::Inside Sales Representative": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The opening has two postings. I read the Boston one, which is the only US posting and is not in the brief: it is the same Industrial Measurements inside sales role in Burlington, MA, with the same sentence naming high-tech industries, and it asks for HVAC and instrumentation sales experience. The Birmingham ad is Industrial EMEA and asks for B2B sales. No public buyer is named in either.",
+  "saw": {
+   "title": "Inside Sales Representative",
+   "company": "Vaisala",
+   "description": "supporting customers in a variety of high-tech industries"
+  }
+ },
+ "vaisala::Sales Manager - Northeast Region": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. This is an Industrial Instruments territory selling to life sciences, HVAC, automotive, food, aerospace, semiconductor and data center customers through OEMs, integrators and distributors. No public buyer is named.",
+  "saw": {
+   "title": "Sales Manager - Northeast Region",
+   "company": "Vaisala",
+   "description": "across industries such as life sciences, HVAC and building automation, automotive, food and beverage, aerospace, semiconductor, and data centers"
+  }
+ },
+ "vector-solutions::Enterprise Account Manager, Commercial": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The seat owns Vector's largest Commercial Enterprise customers. Vector posts its public sector and education seats separately (Law Enforcement, K-12 and Higher Education AEs in its record). No public buyer is in this ad.",
+  "saw": {
+   "title": "Enterprise Account Manager, Commercial",
+   "company": "Vector Solutions",
+   "description": "a focused book of our largest Commercial Enterprise customers"
+  }
+ },
+ "workday::Account Executive Large Enterprise Diversified Industries": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "B2B: Agree. The title puts the seat in Workday's commercial Diversified Industries group. Workday posts that group separately from its 'SLED, Higher Ed, NFP', 'Local Government' and 'Higher Education' seats (titles in its board record). The Adaptive Planning ad names no public buyer.",
+  "saw": {
+   "title": "Account Executive Large Enterprise Diversified Industries",
+   "company": "Workday",
+   "description": "Account Executive Large Enterprise Diversified Industries"
+  }
+ },
+ "workday::Account Executive Public Services UKI": {
+  "in_scope": false,
+  "on": "2026-11-28",
+  "at": "2026-11-28T19:11:11-05:00",
+  "by": "agent:scope-review-2026-11-28",
+  "why": "out of scope (federal or another country's government): Agree. This is a London-based seat selling to the UK and Ireland public services sector (it also asks for UKI Public Sector and UK social housing experience). That is another country's public sector, not US state and local. The quote holds word for word.",
+  "saw": {
+   "title": "Account Executive Public Services UKI",
+   "company": "Workday",
+   "description": "focused on growing Workday's presence and revenue across the UKI public services sector"
+  }
  }
 }
