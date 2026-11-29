@@ -5348,8 +5348,16 @@ def check_saved_roles_reach_only_the_hunter_origin() -> int:
     if not shutil.which("node"):
         return fail("node is not installed here, so WHO MAY READ THE SAVED LIST WAS NOT PROVEN: this check runs "
                     "scripts/saved_cors_harness.mjs and cannot pass without it")
-    r = subprocess.run(["node", str(ROOT / "scripts" / "saved_cors_harness.mjs")],
-                       capture_output=True, text=True, timeout=120, cwd=str(ROOT))
+    # A HARNESS THAT NEVER FINISHES IS A FAILURE WITH A NAME, not a traceback out of main(): a breakage that makes an
+    # answer loop for ever (or never settle) used to leave this waiting its whole limit and then raise TimeoutExpired,
+    # which a mutation run could only call "hung" (review, 2026-11-29). The harness takes about ten seconds; ninety
+    # is generous, and it ends before the two minutes a run of this check is given.
+    try:
+        r = subprocess.run(["node", str(ROOT / "scripts" / "saved_cors_harness.mjs")],
+                           capture_output=True, text=True, timeout=90, cwd=str(ROOT))
+    except subprocess.TimeoutExpired:
+        return fail("saved_cors_harness.mjs did not finish in 90 seconds: some answer never comes back (a loop, a promise "
+                    "that never settles), so who may read the saved list was NOT PROVEN; that is a failure, not a skip")
     if r.returncode:
         return fail(f"saved_cors_harness.mjs would not run: {r.stderr.strip()[-300:]}")
     try:
@@ -5607,6 +5615,36 @@ def check_the_cors_proof_cannot_pass_by_not_running() -> int:
     said = out.getvalue()
     if n < 1 or "NOT PROVEN" not in said or "SKIP" in said:
         return fail(f"with no node the CORS check did not fail and name what it did not prove: {n} error(s), said {said.strip()[:200]!r}")
+    return 0
+
+
+def check_a_hung_cors_harness_is_a_failure() -> int:
+    """If the harness never finishes, the CORS check FAILS and says so; it does not raise TimeoutExpired out of the suite.
+
+    Review, 2026-11-29: a deliberate breakage that made the production code loop for ever for the hunter origin left
+    check_saved_roles_reach_only_the_hunter_origin waiting out its limit and then raising subprocess.TimeoutExpired
+    through main(): a crash with a traceback, which nothing could tell from a broken machine. Driven: subprocess.run
+    is swapped for a function that raises what it raises on a timeout, and the check must return an error that names
+    the harness and says it did not finish.
+    """
+    import contextlib, io, shutil, subprocess
+    if not shutil.which("node"):
+        return fail("node is not installed here, so the hung-harness path of the CORS check was not driven")
+    real = subprocess.run
+
+    def stuck(cmd, *a, **k):
+        raise subprocess.TimeoutExpired(cmd, k.get("timeout") or 90)
+
+    subprocess.run = stuck
+    out = io.StringIO()
+    try:
+        with contextlib.redirect_stdout(out):
+            n = check_saved_roles_reach_only_the_hunter_origin()
+    finally:
+        subprocess.run = real
+    said = out.getvalue()
+    if n < 1 or "saved_cors_harness.mjs did not finish" not in said or "NOT PROVEN" not in said:
+        return fail(f"a harness that never finishes did not fail the CORS check by name: {n} error(s), said {said.strip()[:240]!r}")
     return 0
 
 
@@ -87616,6 +87654,7 @@ def main() -> int:
     errors += check_saved_roles_follow_the_sign_in()
     errors += check_saved_roles_reach_only_the_hunter_origin()
     errors += check_the_cors_proof_cannot_pass_by_not_running()
+    errors += check_a_hung_cors_harness_is_a_failure()
     errors += check_ratings_cannot_spend_the_shared_store()
     errors += check_a_submission_cannot_flood_the_public_repo()
     errors += check_an_emailed_link_waits_for_a_person()
