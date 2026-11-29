@@ -33,6 +33,9 @@ checked here, in code, against the page it was sent (judge()):
   - a place must be a line or segment on the title's line or just around it,
     never a place that is merely somewhere on the page: otherwise it is
     blanked, never published;
+  - a title made of nothing but a department's or a menu's words ("Sales",
+    "Contact Sales") is a role only with a job's furniture beside it: a
+    place, "Full-time", "Posted ...", "Apply", or a numbered link of its own;
   - over MAX_ROLES roles, a title that is a button or a menu word, or more
     than half the roles failing: the whole answer is refused;
   - "none_posted" is settled only off a page a BROWSER drew (a plain read
@@ -77,8 +80,8 @@ the caps are reached.
 
 IT CANNOT SPEND THE MONTH. A call cap and a dollar cap per run (flags and
 env, small by default), checked BEFORE each call; TEXT_CAP characters of text
-and LINKS_CAP links per page; an unchanged page is not asked again for
-FRESH_DAYS. No key is not an error (llm.py's rule): nothing is asked, and
+and LINKS_CAP links per page; an unchanged page (its text, and its links
+without their query strings) is not asked again for FRESH_DAYS. No key is not an error (llm.py's rule): nothing is asked, and
 nothing changes.
 
 OFF BY DEFAULT. build_board.py calls read_boards() only with --page-reader AND
@@ -675,11 +678,28 @@ def prompt(page: dict) -> str:
             f"<<<LINKS\n{links}\nLINKS>>>")
 
 
+def _no_query(u: str) -> str:
+    try:
+        p = urllib.parse.urlsplit(u or "")
+    except ValueError:
+        return ""
+    return urllib.parse.urlunsplit((p.scheme.lower(), p.netloc.lower(), p.path, "", ""))
+
+
 def digest(page: dict) -> str:
-    """The hash of what was sent. The prompt's version is in it: a page
-    answered under an older question is asked the new one."""
-    return hashlib.sha256((PROMPT_VERSION + "\n" + SYSTEM + "\n" + prompt(page))
-                          .encode("utf-8", "surrogatepass")).hexdigest()
+    """The hash that says "this is the page that was asked about". The
+    prompt's version and the system message are in it: a page answered under
+    an older question is asked the new one.
+
+    OF THE TEXT AND OF EACH LINK'S WORDS AND PATH, NOT OF ITS QUERY STRING. A
+    drawn page's links carry a per-visit analytics or session token
+    (?_gl=..., ?sid=...): hashed whole, the same page was a new page every
+    night, asked and billed every night until the call cap (blind review,
+    2026-11-29: five nights, five calls)."""
+    return hashlib.sha256("\n".join(
+        [PROMPT_VERSION, SYSTEM, _no_query(page["url"]), page["text"], "LINKS"]
+        + [f"{t} | {_no_query(u)}" for t, u in page["links"]])
+        .encode("utf-8", "surrogatepass")).hexdigest()
 
 
 # ------------------------------------------------- the checks (plain code)
@@ -762,6 +782,59 @@ FURNITURE = re.compile(
 COUNT = re.compile(r"^\d[\d,]*\s*\+?\s*(open\s+|current\s+|new\s+)?"
                    r"(jobs?|positions?|roles?|openings?|vacanc(y|ies)|opportunit(y|ies))\b",
                    re.I)
+
+
+# A DEPARTMENT'S HEADING OR A MENU'S LABEL IS NOT A ROLE. "Sales",
+# "Engineering", "Customer Success", "Sales Team", "Contact Sales", "Sales
+# Solutions" are each a whole line of a careers page (the rows of its
+# department filter, the items of its menu), so each passed the test that a
+# title is a line of the page, and a model that listed them put "Sales" on a
+# public board as an opening (blind review, 2026-11-29). Containment proves a
+# string is on the page, never that it is a job.
+#
+# THE RULE: a title made of NOTHING BUT these words is a role only with a
+# job's own furniture beside it - a place the page writes next to it, a line
+# or segment beside it that says how the job is held or when it was posted
+# ("Full-time", "Posted 3 days ago", "Apply"), or a link of its own to a job's
+# page that carries a number (a requisition's address; a department's page is
+# /careers/sales). Otherwise that row is dropped and counted. A title with any
+# other word in it ("Sales Engineer", "Director of Sales") is not touched: a
+# menu item that is exactly a job title cannot be told from a listing, and
+# that is said in CLAUDE.md, not hidden.
+HEADING_WORDS = frozenset("""
+    sales presales engineering marketing product products design operations
+    finance accounting legal support success customer customers client clients
+    people talent hr human resources team teams department departments
+    technology tech it security data research development business service
+    services solution solutions partner partners partnerships company
+    corporate contact request demo pricing platform administration general
+    management leadership growth revenue analytics science software hardware
+    infrastructure quality compliance communications experience professional
+    implementation delivery strategy innovation all other open positions roles
+    jobs us a an our the and of for in at to with""".split())
+# how a job is held, or when it was posted: what sits beside a listed role
+JOB_META = re.compile(
+    r"\b(?:full[- ]?time|part[- ]?time|contract|temporary|seasonal|internship|"
+    r"posted|apply|req(?:uisition)?\s*(?:id|#|no\.?)|job\s*(?:id|#|no\.?)|"
+    r"\d{1,2}/\d{1,2}/\d{2,4}|\d{4}-\d{2}-\d{2}|"
+    r"(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)[a-z]*\.?\s+\d{1,2})\b",
+    re.I)
+
+
+def heading_only(title: str) -> bool:
+    """Every word of the title is a department's or a menu's word."""
+    words = re.findall(r"[^\W\d_]+", (title or "").casefold())
+    return bool(words) and all(w in HEADING_WORDS for w in words)
+
+
+def _numbered_job(u: str) -> bool:
+    """A link to one job's own page: its address looks like a job's AND
+    carries a number."""
+    try:
+        p = urllib.parse.urlsplit(u or "")
+    except ValueError:
+        return False
+    return _job_href(u) and bool(re.search(r"\d", p.path + "?" + p.query))
 
 
 def furniture(title: str) -> bool:
@@ -1103,6 +1176,7 @@ def judge(answer, page: dict) -> dict:
     if len(rows) > MAX_ROLES:
         return rejected(f"more than {MAX_ROLES} roles")
     index, at = _units(page["text"])
+    lines = page["text"].splitlines()
     link_spell: dict = {}
     for t, _ in page["links"]:
         for x in (t, ats.strip_cta(t)):
@@ -1152,6 +1226,17 @@ def judge(answer, page: dict) -> dict:
                 and lk != t:
             where = next((at[j][lk] for i, _ in hit for j in range(max(0, i - 1), i + 3)
                           if lk in at.get(j, {})), "")
+        if heading_only(spelled) and not where and not _numbered_job(
+                "" if url == page["url"] else url):
+            # a department's heading or a menu's label (HEADING_WORDS): a role
+            # only with a job's furniture beside it
+            beside = [seg for i, _ in hit for j in range(max(0, i - 1), i + 3)
+                      if j < len(lines)
+                      for seg in ([lines[j]] if j != i else _SEP.split(lines[j]))
+                      if _norm(seg.strip(" .:;,")) != t]
+            if not any(JOB_META.search(seg) for seg in beside):
+                dropped += 1
+                continue
         mark = (t, _url_key(url), _norm(where))
         if mark in seen:
             continue                              # the same row twice is one row
@@ -1260,7 +1345,12 @@ def load_cache(path: pathlib.Path | None = None) -> dict:
         doc = json.loads(path.read_text())
     except (OSError, ValueError):
         return {}
-    return doc if isinstance(doc, dict) else {}
+    # AN ENTRY THAT IS NOT AN OBJECT IS NO ENTRY. The file is in the
+    # repository, where a hand edit or a merge can leave a string for a
+    # value; every reader of an entry below asks it .get(), and one such value
+    # ended the run outside the per-page net (blind review, 2026-11-29).
+    return {k: e for k, e in doc.items() if isinstance(e, dict)} \
+        if isinstance(doc, dict) else {}
 
 
 def save_cache(cache: dict, path: pathlib.Path | None = None) -> None:
