@@ -33,7 +33,6 @@ import json
 import pathlib
 import re
 import sys
-import html as html_lib
 import threading
 import time
 import urllib.parse
