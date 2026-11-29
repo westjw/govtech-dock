@@ -113,9 +113,16 @@ def available() -> bool:
     return True
 
 
-def fetch_rendered(url: str, *, timeout_ms: int = 25000,
-                   settle_ms: int = 2200) -> list[dict]:
-    """Return [{title, location, url}] from a rendered careers page."""
+def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
+           want_text: bool = False) -> tuple[str, str, list, str, list]:
+    """Open `url` in the browser and hand back (the address its redirects
+    end on, the address the drawn page says it is, its links as [href, text]
+    pairs, and - only when asked - its visible text and the addresses of
+    its frames).
+
+    THE ONE PLACE A PAGE IS DRAWN HERE. fetch_rendered and fetch_page both
+    come through it, so the three robots.txt layers below hold for both and
+    a second reader cannot grow its own, weaker copy of them."""
     # ROBOTS.TXT, AT EVERY STEP A BROWSER TAKES ON ITS OWN (owner's ruling,
     # 2026-10-09; scripts/robots.py). A browser follows redirects and scripts
     # without asking anybody, and Playwright's router sees only the first URL
@@ -145,7 +152,7 @@ def fetch_rendered(url: str, *, timeout_ms: int = 25000,
         else:
             route.continue_()
 
-    out, seen = [], set()
+    text, frames = "", []
     with sync_playwright() as p:
         browser = p.chromium.launch()
         ctx = browser.new_context(user_agent=UA,
@@ -164,8 +171,43 @@ def fetch_rendered(url: str, *, timeout_ms: int = 25000,
                 "a[href]",
                 "els => els.map(e => [e.getAttribute('href') || '', "
                 "(e.innerText || '').trim()])")
+            if want_text:
+                # what a person sees: innerText leaves out scripts, styles
+                # and anything the page hides
+                text = page.evaluate(
+                    "() => document.body ? document.body.innerText : ''") or ""
+                # a board in a frame has no link on the page: its address is
+                # how the reader knows a board is there (never opened here)
+                frames = page.eval_on_selector_all(
+                    "iframe[src]", "els => els.map(e => e.getAttribute('src') || '')")
+            landed = page.url
         finally:
             browser.close()
+    return url, landed, links, text, frames
+
+
+def fetch_page(url: str, *, timeout_ms: int = 25000,
+               settle_ms: int = 2200) -> dict:
+    """{url, text, links, frames}: the drawn page's own address, its visible
+    text, its links as (text, absolute address) pairs and its frames'
+    addresses. For scripts/page_reader.py, which reads a page that lists its
+    roles as plain text; nothing here decides what is a job."""
+    _, landed, links, text, frames = _drawn(url, timeout_ms=timeout_ms,
+                                            settle_ms=settle_ms, want_text=True)
+    return {"url": landed, "text": text,
+            "frames": [urllib.parse.urljoin(landed, f) for f in frames if f],
+            "links": [(re.sub(r"\s+", " ", raw or "").strip(),
+                       urllib.parse.urljoin(landed, href))
+                      for href, raw in links if href]}
+
+
+def fetch_rendered(url: str, *, timeout_ms: int = 25000,
+                   settle_ms: int = 2200) -> list[dict]:
+    """Return [{title, location, url}] from a rendered careers page."""
+    # relative links are joined to where the redirects ended, as they
+    # always were here
+    url, _, links, _, _ = _drawn(url, timeout_ms=timeout_ms, settle_ms=settle_ms)
+    out, seen = [], set()
 
     # THE COUNT RULE LIVES IN ats.py AND IS IMPORTED, NOT COPIED. This
     # extractor has its own NAV filter and never learned that a count is not a
