@@ -57833,10 +57833,12 @@ def check_workday_is_named_by_a_sample_of_its_postings() -> int:
             with vb.workday_sampled():
                 pass
             nested = "workday" in ats._GATE_MAY and vb._WD_DOOR == 1
-        if not hooked or not nested:
+        if not hooked:
             errors += fail(f"the door's plan did not hold its hook on the Workday gate while it "
-                           f"was open ({ats._GATE_MAY}, depth {vb._WD_DOOR}): the pin proves "
-                           f"nothing about its removal")
+                           f"was open: the pin proves nothing about its removal")
+        if not nested:
+            errors += fail("a plan inside a plan took the outer plan's hook off the Workday gate "
+                           "when it ended: the hook goes with the OUTER plan's end")
         if not ended or not failed_ or not gone():
             errors += fail(f"the door's plan left its state behind when it ended (after a plan "
                            f"{ended}, after one that failed {failed_}, after a nested one "
