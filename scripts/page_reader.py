@@ -1047,10 +1047,12 @@ class Reader:
          plain text says nothing about a list a script loads);
       2. otherwise the plain page is taken. Unchanged since it was asked,
          and asked inside FRESH_DAYS: the answer on file stands, no call;
-      3. a plain page that settles it (listings, or none_posted with the
-         page's own sentence) is the answer;
-      4. anything else - a shell, "unclear", "not a careers page", a refused
-         answer - is drawn and asked once more, while the browser has time.
+      3. a plain page that settles it (listings) is the answer - "none_posted"
+         is never settled off a plain read (none_rule: a script loads a list
+         after the markup, and the markup can carry a hidden "no jobs");
+      4. anything else - a shell, "none_posted", "unclear", "not a careers
+         page", a refused answer - is drawn and asked once more, while the
+         browser has time.
     A page that cannot be reached, or a call that did not happen, carries
     the entry on file while it is younger than FRESH_DAYS, and no longer."""
 
