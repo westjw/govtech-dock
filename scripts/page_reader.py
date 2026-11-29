@@ -25,9 +25,14 @@ model door), asking a small model to sort the page into "listings",
 THE MODEL IS BELIEVED ABOUT NOTHING IT CANNOT SHOW. Everything it returns is
 checked here, in code, against the page it was sent (judge()):
 
-  - a title must be on the page: in its text, or the text of one of its links;
-  - a role's address must be one of the page's own links, or the page itself;
-  - a place that is not on the page is blanked, never published;
+  - a title must be a LINE of the page (or a segment of one between
+    separators, or a link's text), and is published as the page spells it: not
+    built across two lines, not lifted out of a sentence, not shortened;
+  - a role's address must be a link of the page that is a job's (it says the
+    title, or its address looks like a job's), or the page itself;
+  - a place must be a line or segment on the title's line or just around it,
+    never a place that is merely somewhere on the page: otherwise it is
+    blanked, never published;
   - over MAX_ROLES roles, a title that is a button or a menu word, or more
     than half the roles failing: the whole answer is refused;
   - "none_posted" is settled only off a page a BROWSER drew (a plain read
@@ -53,7 +58,10 @@ gitignored for the same reason).
 THE PAGE IS TAKEN THE WAY EVERY PAGE IS: ats._page for the plain read and
 render_fetch.fetch_page for the drawn one, so robots.txt is asked at every hop
 and the crawler says who it is. A page it may not read is never fetched, so it
-is never sent to a model either; its cache entry is dropped.
+is never sent to a model either; its cache entry is dropped. A page that
+answered an error is not a page, and neither is one that is not on the
+company's own site (own_site): grounding proves a role is on a page, never that
+the page is this company's.
 
 IT CANNOT SPEND THE MONTH. A call cap and a dollar cap per run (flags and
 env, small by default), checked BEFORE each call; TEXT_CAP characters of text
@@ -287,6 +295,15 @@ def _markup(raw: str, landed: str) -> tuple[str, list, list]:
             break                            # a tag that never ends: the rest of it
         attrs, i = raw[m.end():e.end() - 1], e.end()
         selfclosed = attrs.rstrip().endswith("/")
+        if name in _OPAQUE and not closing:
+            # raw text up to its closing tag, hidden or not: a script that
+            # writes "</div>" must not end the element that hides it
+            c = _CLOSERS[name].search(raw, i)
+            if c is None:
+                break                        # a script that never closes: the rest of it
+            e = _TAG_END.match(raw, c.end())
+            i = e.end() if e else n
+            continue
         if hide:
             if name == hide:
                 if closing:
@@ -302,16 +319,9 @@ def _markup(raw: str, landed: str) -> tuple[str, list, list]:
             put("\n" if name in _BLOCK else " ")
             continue
         got = {}
-        if attrs.strip() and name not in _OPAQUE:
+        if attrs.strip():
             for a in _ATTR.finditer(attrs):
                 got.setdefault(a.group(1).lower(), a.group(2) or a.group(3) or a.group(4) or "")
-        if name in _OPAQUE:
-            c = _CLOSERS[name].search(raw, i)
-            if c is None:
-                break                        # a script that never closes: the rest of it
-            e = _TAG_END.match(raw, c.end())
-            i = e.end() if e else n
-            continue
         if name == "iframe" and got.get("src"):
             u = _join(landed, html_lib.unescape(got["src"]).strip())
             if u:

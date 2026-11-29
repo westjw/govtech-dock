@@ -76713,6 +76713,8 @@ def check_page_reader_treats_the_page_as_data() -> int:
               "<a href='/careers/ga'>Grants Analyst</a>"
               "<a href='http://[broken'>Bad Address</a><a href=/careers/ft>Field Technician</a>"
               "<div hidden><div>inner row</div>Still Hidden Analyst</div>"
+              "<div hidden>Scripted Hidden Analyst<script>document.write('</div>')</script>"
+              "Still Scripted Analyst</div>"
               "<p>Last Visible Line</p></body></html>")
 
     def plain_of(markup: str) -> dict:
@@ -76733,7 +76735,7 @@ def check_page_reader_treats_the_page_as_data() -> int:
     shown = view.get("text", "")
     leaked = [w for w in ("Hidden Attribute", "Display None", "nested", "Visibility", "Aria Hidden",
                           "Template Analyst", "Noscript", "Option Analyst", "Still Hidden",
-                          "inner row") if w in shown]
+                          "inner row", "Scripted") if w in shown]
     if leaked or any(w not in shown for w in ("Grants Analyst", "Field Technician",
                                               "Last Visible Line")):
         errors += fail(f"the plain view's text is {shown!r}: it holds {leaked} (hidden, "
