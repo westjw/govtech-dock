@@ -17,16 +17,22 @@ filed one in these words: "careers page, no ATS behind it (<path>)".
 WHAT IT FILES, AND ONLY THIS. A company whose record says no board
 (`unknown`), for which the finder marked a page `careers`: read, on the
 company's own site and nobody else's, its path or title saying careers and
-its own words carrying careers vocabulary (find_site_boards.absorb,
-careers_rules.page_says_careers). And only when the site named NO board and
+its own words saying careers where its address says only "jobs"
+(find_site_boards.absorb, careers_rules.page_vouches). And only when the site named NO board and
 no platform anywhere: a site that names one is the wiring door's, and filing
 its careers page here would take the company off that door's list.
 
 WHAT IT NEVER DOES. It wires no board, reads no page and makes no request.
-It never files a page on another registered domain (a parent's careers site
-is the owner's to rule on), never touches a company a person ruled out of
-scope or one the owner holds, and never replaces a board or a page already
-on file. A company it skips is listed with the reason; none is silence.
+It never files a page outside what the company's website names (a parent's
+careers site, or the parent's part of the same site: careers_rules.theirs),
+never touches a company a person ruled on - out of scope, held by the owner
+under its id OR under the board (the same holds the other three doors ask),
+dismissed from "No board found", or carrying a note about its board - and
+never replaces a board or a page already on file. It files no address that
+is not a web page, no page that is already another record's board (or that
+two records in this run would both be given), and nothing from a results
+file older than MAX_AGE_DAYS (a sweep's findings go stale: the page may be
+gone). A company it skips is listed with the reason; none is silence.
 
 ONE JOURNALLED WRITE, under the agent's own label: admin.read_companies(),
 validate(), save_companies(by=...). `--expect` must repeat the count the look
@@ -42,10 +48,14 @@ import sys
 import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+import board_proposals  # noqa: E402
 import careers_rules  # noqa: E402
 
 FILED = "careers page, no ATS behind it"
 FILED_EMPTY = "careers page, says it has no openings"
+# A results file's `generated` is the date of its OLDEST record. Past this a
+# careers page it names may be gone, or the company's site may have moved.
+MAX_AGE_DAYS = 14
 
 
 def load(paths) -> dict:
@@ -76,9 +86,15 @@ def _site(url) -> str:
     return str(url or "").strip().rstrip("/").lower()
 
 
-def consider(cid: str, rec: dict, company: dict | None, held: dict) -> dict:
+def consider(cid: str, rec: dict, company: dict | None, held: dict,
+             boards_held: dict | None = None, dismissed=(), on_file: dict | None = None) -> dict:
     """One company: {"id", "action": FILE | SKIP, "why", and for FILE "ref"
-    and "note"}."""
+    and "note"}. `held` is the owner's holds by company id; `boards_held`
+    (board_proposals.held_boards_for_the_owner) the holds by BOARD, which the
+    other three doors ask too (a refusal of this page under an id since
+    merged away holds it here); `dismissed` the ids a person dismissed from
+    "No board found"; `on_file` {board_key: [ids]} of the html pages already
+    on file."""
     def skip(why):
         return {"id": cid, "action": "SKIP", "why": why}
     if company is None:
@@ -90,6 +106,14 @@ def consider(cid: str, rec: dict, company: dict | None, held: dict) -> dict:
         return skip(f"a {'careers page' if kind == 'html' else 'board'} is already on file")
     if cid in held:
         return skip("held for the owner: " + str(held[cid]))
+    if cid in dismissed:
+        return skip("dismissed from the No board found queue by a person")
+    if str(company.get("ats_note") or "").strip():
+        # somebody said something about its board ("unwired on purpose",
+        # "website cleared"); filing a page writes over it (wire_found.py's
+        # door holds the same record the same way)
+        return skip("a note about its board is on file: "
+                    + str(company["ats_note"]).strip()[:60])
     website = str(company.get("website") or "")
     if not website or [_site(w) for w in rec["website"]] != [_site(website)]:
         return skip("the website on file is not the one the finder read")
@@ -103,19 +127,70 @@ def consider(cid: str, rec: dict, company: dict | None, held: dict) -> dict:
     mine = [p for p in rec["pages"]
             if p.get("careers") is True and p.get("status") == "read"
             and p.get("same_site") is True
-            and careers_rules.same_site(str(p.get("final") or ""), website)]
+            and careers_rules.theirs(str(p.get("final") or ""), website)]
     if not mine:
         return skip("no careers page of their own was read")
     ref = str(mine[0]["final"])
-    path = urllib.parse.urlsplit(ref).path or "/"
+    parts = urllib.parse.urlsplit(ref)
+    if parts.scheme not in ("http", "https") or not parts.hostname:
+        return skip("the page is not a web address")
+    path = parts.path or "/"
+    hit = board_proposals.held_board(boards_held or {}, "html", ref, cid,
+                                     board_proposals.their_names(company))
+    if hit:
+        return skip(f"held for the owner, by its page: {hit[1]}")
+    twins = sorted(i for i in (on_file or {}).get(board_proposals.board_key("html", ref), [])
+                   if i != cid)
+    if twins:
+        return skip(f"that page is already the html board of {', '.join(twins[:3])}")
     note = FILED_EMPTY if rec["says_no_openings"] and len(mine) == 1 else FILED
     return {"id": cid, "action": "FILE", "ref": ref, "note": f"{note} ({path[:44]})",
             "why": "a careers page of their own, no board or platform named on their site"}
 
 
-def plan(results: dict, companies: list, held: dict) -> list[dict]:
+def plan(results: dict, companies: list, held: dict, boards_held: dict | None = None,
+         dismissed=()) -> list[dict]:
     by_id = {c.get("id"): c for c in companies}
-    return [consider(cid, rec, by_id.get(cid), held) for cid, rec in sorted(results.items())]
+    on_file: dict = {}
+    for c in companies:
+        a = c.get("ats") or {}
+        if a.get("type") == "html" and a.get("ref"):
+            on_file.setdefault(board_proposals.board_key("html", a["ref"]), []).append(c.get("id"))
+    rows = [consider(cid, rec, by_id.get(cid), held, boards_held, dismissed, on_file)
+            for cid, rec in sorted(results.items())]
+    # TWO RECORDS THIS RUN WOULD GIVE ONE PAGE: a website two records share
+    # reaches the same careers page for both, and a page is one record's
+    # board. Neither is filed: which of them it is, the page cannot say.
+    same: dict = {}
+    for r in rows:
+        if r["action"] == "FILE":
+            same.setdefault(board_proposals.board_key("html", r["ref"]), []).append(r["id"])
+    for r in rows:
+        twins = same.get(board_proposals.board_key("html", r.get("ref") or ""), [])
+        if r["action"] == "FILE" and len(twins) > 1:
+            r.update(action="SKIP", why="two records would be given the same page ("
+                     + ", ".join(sorted(twins)[:3]) + "): a page is one record's board")
+            r.pop("ref", None)
+            r.pop("note", None)
+    return rows
+
+
+def stale_why(paths, now=None) -> str | None:
+    """Why these results files are too old to file from, or None. A file's
+    `generated` is the date of its OLDEST record; an undated file is stale."""
+    now = now or dt.datetime.now(dt.timezone.utc)
+    for p in paths:
+        try:
+            stamp = json.loads(pathlib.Path(p).read_text()).get("generated")
+        except (OSError, ValueError, AttributeError):
+            stamp = None
+        when = board_proposals.when(stamp)
+        if when is None:
+            return f"{p} carries no date for its findings"
+        if now - when > dt.timedelta(days=MAX_AGE_DAYS):
+            return (f"{p} is dated {str(stamp)[:10]}, over {MAX_AGE_DAYS} days ago: a page it "
+                    f"names may be gone. Sweep again")
+    return None
 
 
 def main(argv=None) -> int:
@@ -128,15 +203,22 @@ def main(argv=None) -> int:
     a = ap.parse_args(argv)
 
     import admin
-    import board_proposals
     try:
         results = load(a.results)
         held = board_proposals.held_for_the_owner(admin.DATA)
+        companies = admin.read_companies()
+        boards_held = board_proposals.held_boards_for_the_owner(admin.DATA, companies)
+        dismissed = (admin.dismissed().get("boards") or {})
     except (ValueError, OSError, board_proposals.Unreadable) as exc:
         print(f"{exc}. Nothing was written.", file=sys.stderr)
         return 2
-    companies = admin.read_companies()
-    rows = plan(results, companies, held)
+    old = stale_why(a.results)
+    if old:
+        print(f"{old}.", file=sys.stderr if a.write else sys.stdout)
+        if a.write:
+            print("Nothing was written.", file=sys.stderr)
+            return 2
+    rows = plan(results, companies, held, boards_held, dismissed)
     files = [r for r in rows if r["action"] == "FILE"]
     why: dict = {}
     for r in rows:
