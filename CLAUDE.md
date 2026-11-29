@@ -3379,6 +3379,48 @@ Rules that hold here:
     by the checks that own them: the wrong owner's rows
     (`check_saved_roles_follow_the_sign_in`) and the site launched
     (`check_the_site_is_signed_in_only_until_launch`).
+  - **The third review (2026-11-29): one more origin, by name.** With 86
+    origins asked, an edit that let in ONE more literal and echoed it back
+    still passed, five times of five (`http://localhost:5173`, `:8080`,
+    `:3001`, `http://127.0.0.1:5173`, a pages.dev preview of the hunter
+    page), and a page on that origin would have read the list. Asking origins
+    cannot prove "exactly one": whatever the list, an edit can name the origin
+    that is not on it. So the check now stands on three things, and each is
+    there because the one before it cannot be complete. (1) The families,
+    asked through every state: each loopback host (`localhost`, `127.0.0.1`,
+    `[::1]`), http and https, bare and on the ports a dev server or a preview
+    commonly takes (3000 3001 4173 5173 5174 8000 8080 8787 8788 8888 9000);
+    the pages.dev names a preview of either project would have; the apex and
+    www in both schemes (177 origins, 2,789 answers; the check writes the
+    families out itself, so taking one out of the harness fails). (2) A
+    sweep: EVERY port, 1 to 65535, on each loopback host in both schemes,
+    through `withCors` and `isHunter` (393,210 origins, about a second), with
+    the hunter origin put through the same reading first so a sweep that
+    cannot see a permission is a failure. (3) The shape of
+    `functions/_cors.js` itself, comments removed: Allow-Origin is named once,
+    in the one call that sets it to `HUNTER_ORIGIN`; Allow-Credentials once,
+    set to `"true"`; three header writes in all and no `append`; the request's
+    Origin read once, by an `isHunter` that is exactly the whole comparison
+    with the constant; `HUNTER_ORIGIN` defined once, from `DOMAIN`; no other
+    address written in the file. **So `_cors.js` cannot be refactored
+    freely:** a change to how it writes those two headers fails the check by
+    design, and the fix is to keep the one writer, never to loosen the rule.
+    And, flatly, on every answer of any kind: Allow-Origin is the hunter
+    origin or absent, and Allow-Credentials goes to the hunter origin or to
+    nobody. Breakages at this head, in a private copy: 36 tried, 35 caught.
+    The five above are caught, as are a port on no list (`:4200`, by the
+    sweep), a preview hash and an outside site on no list, a second constant,
+    a computed header name, an origin echoed through `isHunter`'s return
+    value, a regex for any loopback port, and credentials for everyone (by
+    the shape or the answers); the reviewer's other 13 (Vary, HEAD, the path,
+    the case, the body) are caught as before; three edits of the harness
+    itself (ports dropped, previews dropped, one host swept) are caught. The
+    one survivor deletes the harness's own count of what the sweep let in,
+    with the production code right: the sweep's list of the first few still
+    records them, so nothing is hidden by it. The 127 of the second review
+    were NOT all run again at this head; two of its eleven survivors were (a
+    match that also reads the Referer, an origin echoed back by `isHunter`),
+    and the shape rule now catches both.
 - **Before the sign-in carried them, saved roles stayed local by default.**
   The alert sync below still carries them where no `DB` is bound. It is off
   until someone turns it on
