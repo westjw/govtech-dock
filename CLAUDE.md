@@ -7475,9 +7475,23 @@ produced nothing", which the board counts as not read.
   decides to turn it on from a number, with the addresses to open himself.
   The company page says "No roles listed on their careers page (read <date>)"
   (`build_site.none_listed`, index.html `noneListed`); a role on file from an
-  earlier read still stands over it. Browser time: a `none_posted` is now
-  always a drawn answer, and a drawn answer is drawn again each night, so the
-  reader's browser budget is spent faster.
+  earlier read still stands over it. **Never on a page that was CUT**
+  (`prepare` sets `cut` when the page had more text than `TEXT_CAP`, more
+  links than `LINKS_CAP` / `LINKS_CHARS_CAP`, or a link too long to send):
+  every hidden-list test read the capped copy, so "no open positions" at the
+  top of a long page with its job titles after character 12,000, or its board
+  at the 151st link, was recorded as listing nothing. What was cut was not
+  read; roles that ARE in the part sent are still published, each being on the
+  page. **The quoted sentence is held tighter than `NONE_SHAPE`**
+  (`says_none`): one sentence at a time, the words between the negator and the
+  noun are an ALLOW-LIST (open, current, available, any, have, at this time
+  ...), a bare "position / role / job / opportunity" needs a word of
+  availability in the same sentence, and no other sentence of the quote may
+  say something IS open. The wide net took "No experience necessary. Positions
+  available at all levels", "No matter what position you hold", "No role is
+  too small" and "no problem with remote positions" for the page saying
+  nothing is open; `NONE_SHAPE` stays wide where it keeps the unquoted arm
+  OFF a page.
 - **The page is untrusted data and stays out of the repository.** Its text
   goes in the user message only, inside a fence it cannot close; "ignore the
   above" on a page changes nothing because the checks do not read prompts.
@@ -7491,8 +7505,9 @@ produced nothing", which the board counts as not read.
   not be fetched tonight): a carried answer is the claim "we read this page"
   made again, so `_carry` asks robots.txt of the address first (only a refusal
   drops it, never an unreachable robots.txt: `_barred`). **A page is the
-  company's own** (`own_site`, the same rule as `find_site_boards.own_site`,
-  held equal by selftest) **or it is not read**: grounding proves a role is on
+  company's own** (`theirs`: `own_site`, the same rule as
+  `find_site_boards.own_site`, held equal by selftest, AND inside what the
+  website on file names - next bullet) **or it is not read**: grounding proves a role is on
   a page, never that the page is THIS company's, and 88 of the 901 html boards
   name a page off the company's own site - a parent's (Fortive's for Accruent
   and eMaint, Tyler's for US eDirect and ResourceX, Motorola's for IPVideo and
@@ -7504,6 +7519,55 @@ produced nothing", which the board counts as not read.
   company in its path (Fortive's /accruent/, Veralto's /hach). Whether any of
   those may be admitted, and on what second check (the board names the company
   as the employer), is his.
+- **Whose page, by where it ENDED and by what the website names (second blind
+  review, 2026-11-29).** Two ways round "own site" were found. (1) A
+  subsidiary's own `/careers` answers 301 to the parent's careers page: the
+  rule was asked only of the address on file, the fetcher handed back the page
+  it LANDED on, and the parent's roles were published under the subsidiary.
+  Now every hop is asked BEFORE anything is sent to it (`_stay`, through
+  `ats._page(may=)` for the plain read and `render_fetch.fetch_page(may=)` ->
+  `ats.resolve(may=)` for the browser's redirect walk), `_drawn` asks the
+  address the browser ended on (a script can send a browser on), and the
+  Reader asks the landed address of EVERY view it is handed (`landed`, in
+  `Reader._view`): plain, drawn, and the redraw of an answer on file. A page
+  that left is not read, not sent, its entry is dropped and the run counts it
+  ("leads off the company's own site"); the trial holds the kind of page the
+  nightly reads to the same rule. **No exception for a job-board host**: a
+  careers address that lands on a platform's board is a board the company
+  has, and wiring it is the Boards-we-found door's work under the two checks,
+  not a page this reader may publish from on one. (2) A product line or
+  sub-brand is on file with a website that is a PAGE INSIDE its parent's site
+  (or a named part of its host), so by host the parent's global careers page
+  was its own. A website names a host and, when it is a page inside a larger
+  site, the path it lives under (`ground`); a locale (`/en-us`, `us.`) or a
+  front-door page is not a part of a site; the host ABOVE a named part is the
+  parent's (`theirs`). `closer_claim` leaves a page inside the part of a site
+  that is ANOTHER record's website to that record (build_board hands the
+  reader every record, `on_file`); an equal claim (two records, one website)
+  refuses nobody - one ADDRESS under two records is the shared-board rule's.
+  The careers finders decide this the same way on their branch
+  (`careers_rules.ground` / `find_site_boards.Whose`); the code here is the
+  reader's own, and **when the branches meet, selftest should hold
+  `page_reader.theirs` equal to `careers_rules.theirs`**. Measured on the 901
+  html boards: 813 passed the host rule, 795 pass this one. **The cost, and
+  the owner's call**: of the 18 now left unread, about ten are true product
+  lines (the ruling), and about eight are the company itself on file with a
+  government LANDING page as its website (a path under its own host), whose
+  own careers page is therefore "outside what the website names". Fixing the
+  website on file (through the admin door) reads them again; loosening the
+  rule would read the product lines too.
+- **A department's heading or a menu's label is not a role** (`heading_only`,
+  `HEADING_WORDS`). "Sales", "Engineering", "Customer Success", "Contact
+  Sales" are each a whole line of a careers page, so each passed "a title is a
+  line of the page". A title made of NOTHING BUT those words is a role only
+  with a job's own furniture beside it: a place the page writes next to it, a
+  line or segment beside it that says how the job is held or when it was
+  posted (`JOB_META`: Full-time, Posted, Apply, a date, a requisition number),
+  or its own link to a job's page whose address carries a number (a
+  department's page is `/careers/sales`). Otherwise the ROW is dropped and
+  counted (the half-dropped rule then refuses an answer that is mostly
+  headings). A title with any other word ("Sales Engineer") is untouched: **a
+  menu item that is exactly a job title still cannot be told from a listing.**
 - **What a person cannot see is not on the page** (`_markup`, the plain
   view): hidden elements (`hidden`, `aria-hidden`, `display:none`,
   `visibility:hidden`), `<template>`, `<noscript>`, `<select>` and the
@@ -7520,7 +7584,10 @@ produced nothing", which the board counts as not read.
   llm.py's own**: "nan" and "inf" compare false against everything, so a
   dollar cap of nan never bites (the trial workflow's box passes its text
   straight through). An unchanged page is not asked again for 14 days
-  (`FRESH_DAYS`); a changed one is. A call that did not happen carries the
+  (`FRESH_DAYS`); a changed one is. **"Unchanged" is the text and each link's
+  words and PATH, not its query string** (`digest`): a drawn page's links carry
+  a per-visit token (`?_gl=`, `?sid=`), and hashed whole the same page was a
+  new page, asked and billed, every night. A call that did not happen carries the
   answer on file while it is under 14 days old, marked not read tonight.
   **A call that was PAID FOR and came back cut off or not JSON is a refused
   answer, remembered with the page's hash** (it was forgotten, so the page was
@@ -7535,14 +7602,43 @@ produced nothing", which the board counts as not read.
   answer", a whole page's read raising is carried, and `read_boards` saves the
   cache in a `finally`, so a run stopped half way keeps what its pages paid
   for (an address Python cannot parse, `https://[x`, in a model's answer took
-  the whole night's paid answers with it).
+  the whole night's paid answers with it). A cache entry that is not an object
+  (a hand edit, a merge) is no entry (`load_cache`), and `build_board` wraps
+  the whole reader: whatever fails inside it, the board is built, with nothing
+  read by it, and the run says so.
 - **Plain first, then the browser.** Every candidate's plain page is fetched
   each night (cheap; the hash is of tonight's page). A plain page that
   settles it is the answer; a shell (under 400 characters), "unclear", "not
   a careers page" or a refused answer is drawn and asked once more, inside
-  `--page-reader-budget` seconds (900). An answer read off a drawn page is
-  re-checked by drawing it. Pages that listed roles go first, then never-read
-  pages, then the longest unread (`order`).
+  `--page-reader-budget` seconds (900). An answer off a drawn page that READ
+  it (listings, none listed) is re-checked by drawing it; any other answer off
+  a drawn page stands for 14 days with no browser turn and no call.
+- **Every page gets its turn** (`order`, `Reader._turn`; second blind review:
+  4 of 60 pages were drawn in 7 nights and 56 waited for ever). A night has
+  too few of two things, model calls and the browser's seconds, and `tried`
+  is the night a page last TOOK one, stamped BEFORE the attempt whether or not
+  anything came back (a page with no answer keeps a bare entry holding only
+  the stamp; the stamp is not written when the caps were already reached,
+  since no attempt was made). The order: pages that listed roles; then pages
+  OWED a turn (never asked, an answer older than 14 days, a turn that came
+  back with nothing, an answer off the plain page still waiting on a browser),
+  the longest since their last turn first; then pages asked and answered
+  inside the window. It used to sort on `checked`, which every page on file
+  was given every night, so ties fell to the id. **Pages that listed roles
+  take at most half the browser's time** (`LISTINGS_SHARE`): they go first
+  every night, and enough of them would take every draw; one not re-read
+  tonight is carried with its date. **No draw once the caps are reached**: a
+  drawn page nobody can be asked about is a request to somebody's site and
+  ten seconds of the browser for nothing.
+- **The render queue is the render's** (`build_board.recent_yielders`). Roles
+  the reader publishes are in the same `data/history` snapshots, with nothing
+  on an id to say who read it, so every reader-read company became a "recent
+  yielder" and went to the FRONT of the render pre-pass for 21 nights, where
+  its render finds nothing (that is why the reader had it). The night's
+  snapshot now carries `page_reader` (the companies whose postings that night
+  were the reader's; written only on a night there are any, so a night
+  without the reader writes the file it always wrote) and those do not count
+  as that night's yielders.
 - **The switch**: `build_board.py --page-reader` AND `PAGE_READER=1` AND a
   key (`page_reader.enabled`), never on `--dry-run`. With any one missing the
   board is byte for byte the board it was (no `page_read` key, no "page
@@ -7571,10 +7667,21 @@ produced nothing", which the board counts as not read.
   check asserts one trigger, `contents: read` and no permission below it, the
   key on exactly one step, no `${{ }}` in any command, three first-party
   actions and none with an environment, a timeout, and the order.
-- Eight checks, synthetic pages and a stubbed model: `check_page_reader_`
+- Twelve checks, synthetic pages and a stubbed model: `check_page_reader_`
   `holds_every_role_to_the_page`, `none_posted_is_what_the_page_says`,
   `treats_the_page_as_data`, `cache_and_caps`,
-  `is_off_until_turned_on_and_counts_as_read`, then
+  `is_off_until_turned_on_and_counts_as_read` (which also drives build_board
+  over a follower that shares its holder's website, a board that has jobs, a
+  board that is not an html board, a careers address inside another record's
+  part of a site, the three cap flags, the night's `page_reader` list and the
+  reader raising whole), `reads_only_the_companys_own_page` (a landing on the
+  parent's page by the plain read, the drawn read and the redraw of an answer
+  on file; each hop refused before it is sent to; `render_fetch` and
+  `ats.resolve` carrying the rule; the `theirs` table; the trial),
+  `gives_every_page_its_turn` (24 pages and a browser with time for 4 a
+  night; a turn that came back with nothing; the caps reached; the listings'
+  share; the order; the render queue), `none_posted_needs_the_whole_page_and_`
+  `a_plain_sentence`, `small_rules_each_have_a_case`, then
   `check_every_coverage_reader_knows_page_read` (the six places that sort
   companies into coverage states, by name),
   `check_page_read_trial_is_inert_and_holds_no_text` and
@@ -7594,7 +7701,23 @@ produced nothing", which the board counts as not read.
   run and in the trial. Two of the first 125 were not caught
   because a second guard does the same work: `build_board` asks `not shared`
   and `not jobs` again where it USES a page read, after already leaving those
-  companies out of what it hands the reader.
+  companies out of what it hands the reader. **"A second guard does the same
+  work" was not good enough** (second blind review, 2026-11-29: 85 of 318
+  breakages survived, and with BOTH guards of a pair removed every check
+  still passed, because the fixture's follower failed "own site" first and
+  the moved board had no website at all). Each pair now has a fixture in
+  which only the rule under test stands between the reader and the wrong
+  outcome, and the pair is broken TOGETHER. The pass after that review: 127
+  breakages in a private copy, 125 caught. Ten survived the first set of
+  cases and eight got one that kills them (the order asked of another night,
+  NFKC, build_board not handing over the other records, `theirs` without its
+  host half, a path on a host under the website's, any words between the
+  negator and the noun, a place as a heading's evidence, a heading's own
+  line). The two that still survive ALONE are the two length limits on a
+  title (the model's string and the page's spelling of it are the same
+  length); removed together they are caught. Not pinned, and said so: that a
+  reader's listing goes through `ats.plain_rows`, and that `page_read` is set
+  only when rows came back.
 
 **Workday is one service, paced as one** (2026-11-16). Each Workday tenant is
 a host of its own, so the per-host gate (`ats._host_gate`) never paced
