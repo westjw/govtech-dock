@@ -260,9 +260,10 @@ async function unitTests(corsMod) {
     const wrapped = corsMod.withCors(Response.redirect("https://sledjobs.com/elsewhere", 302), reqFor(HUNTER));
     unit.frozen = { status: wrapped.status, location: wrapped.headers.get("location"), acao: wrapped.headers.get("access-control-allow-origin") };
   } catch (e) { unit.frozen = { threw: String(e && e.message) }; }
-  // a status that has no body (204, 205, 304), which the runtime may still report with an empty
-  // stream for a body, is answered and not refused by the Response constructor (functions/_middleware.js
-  // withOwner met the same thing); node cannot make such a Response, so the answer is made up
+  // a status that has no body (204, 205, 304), which a runtime may still report with an empty
+  // stream for a body, is answered and not refused by the Response constructor (withOwner, in
+  // functions/_middleware.js, guards the same case); node cannot make such a Response, so the
+  // answer is made up
   unit.no_body = {};
   for (const status of [204, 205, 304]) {
     const made = { status, statusText: "", headers: new Headers(), body: new ReadableStream({ start(c) { c.close(); } }) };
