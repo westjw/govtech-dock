@@ -2,7 +2,7 @@
  "_comment": "Written by scripts/workday_snapshot.py on the owner's machine; read by ats.fetch when GOVTECH_DOCK_WORKDAY_SNAPSHOT=1 (refresh.yml). Never edit by hand.",
  "boards": {
   "[\"adtran\", \"wd3\", \"ADTRAN\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -98,49 +98,35 @@
    ]
   },
   "[\"alteryx\", \"wd108\", \"AlteryxCareers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
      "jd": "",
      "location": "United Kingdom - Remote",
-     "title": "Principal Revenue Enablement Specialist - Sales Engineering",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/United-Kingdom---Remote/Revenue-Enablement-Professional---Sales-Engineering_R12461"
+     "title": "Account Executive",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/United-Kingdom---Remote/Account-Executive---UK_R11853"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "41 Locations",
-     "title": "Sales Development Representative (Remote USA based)",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Sales-Development-Representative--Remote-USA--based-_R12511"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "2 Locations",
-     "title": "SVP Demand Generation",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Southern-California-USA---Remote/SVP-Demand-Generation_R12617"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "London, United Kingdom",
-     "title": "Forward Deployed Engineer",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/London-United-Kingdom/Forward-Deployed-Engineer_R12638"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "US - Remote",
-     "title": "Forward Deployed Engineer",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Forward-Deployed-Engineer_R12630"
+     "location": "Sydney, Australia",
+     "title": "Enterprise Account Executive",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Sydney-Australia/Enterprise-Account-Executive_R12222"
     },
     {
      "comp": null,
      "jd": "",
      "location": "2 Locations",
      "title": "Enterprise Account Executive",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Georgia-USA---Remote/Enterprise-Account-Executive_R12631"
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Arizona-USA---Remote/Enterprise-Account-Executive_R12382"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "5 Locations",
+     "title": "Enterprise Account Executive",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Massachusetts-USA---Remote/Enterprise-Account-Executive_R12452"
     },
     {
      "comp": null,
@@ -154,42 +140,7 @@
      "jd": "",
      "location": "2 Locations",
      "title": "Enterprise Account Executive",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Arizona-USA---Remote/Enterprise-Account-Executive_R12382"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "7 Locations",
-     "title": "Rev Ops Business Partner supporting Customer Success",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Illinois-USA---Remote/Rev-Ops-Business-Partner--CX-Renewals_R12466-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "5 Locations",
-     "title": "Enterprise Account Executive",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Massachusetts-USA---Remote/Enterprise-Account-Executive_R12452"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "47 Locations",
-     "title": "Remote SaaS Inside Sales Representative",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Inside-Sales-Representative_R12261"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Sydney, Australia",
-     "title": "Enterprise Account Executive",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Sydney-Australia/Enterprise-Account-Executive_R12222"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Bangalore, India",
-     "title": "Manager, Customer Success Management",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Bangalore-India/Manager--Customer-Success-Management_R12575"
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Georgia-USA---Remote/Enterprise-Account-Executive_R12631"
     },
     {
      "comp": null,
@@ -201,16 +152,9 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Sydney, Australia",
-     "title": "Senior Technical Trainer",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Sydney-Australia/Senior-Technical-Trainer_R12559"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "12 Locations",
-     "title": "Senior Financial Analyst, GTM",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Southern-California-USA---Remote/Senior-Financial-Analyst--GTM_R12270"
+     "location": "United Kingdom - Remote",
+     "title": "Principal Revenue Enablement Specialist - Sales Engineering",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/United-Kingdom---Remote/Revenue-Enablement-Professional---Sales-Engineering_R12461"
     },
     {
      "comp": null,
@@ -218,13 +162,6 @@
      "location": "13 Locations",
      "title": "Alteryx Digital Representative",
      "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/North-Carolina-USA---Remote/Alteryx-Digital-Representative_R12259"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "United Kingdom - Remote",
-     "title": "Account Executive",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/United-Kingdom---Remote/Account-Executive---UK_R11853"
     },
     {
      "comp": null,
@@ -243,9 +180,23 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Irvine, California",
-     "title": "Director, Deal Desk",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Irvine-California/Director--Deal-Desk_R12632"
+     "location": "Bangalore, India",
+     "title": "Customer Success Manager",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Bangalore-India/Customer-Success-Manager_R12573"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Bangalore, India",
+     "title": "Customer Success Manager",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Bangalore-India/Customer-Success-Manager_R12572"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "7 Locations",
+     "title": "Rev Ops Business Partner supporting Customer Success",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Illinois-USA---Remote/Rev-Ops-Business-Partner--CX-Renewals_R12466-1"
     },
     {
      "comp": null,
@@ -257,16 +208,44 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Georgia, USA - Remote",
-     "title": "Consulting Sales Engineer",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Georgia-USA---Remote/Consulting-Sales-Engineer_R12588"
+     "location": "2 Locations",
+     "title": "SVP Demand Generation",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Southern-California-USA---Remote/SVP-Demand-Generation_R12617"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Bangalore, India",
-     "title": "Customer Success Manager",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Bangalore-India/Customer-Success-Manager_R12573"
+     "location": "41 Locations",
+     "title": "Sales Development Representative (Remote USA based)",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Sales-Development-Representative--Remote-USA--based-_R12511"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "7 Locations",
+     "title": "Sales Enablement Professional \u2013 Sales Leadership",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Colorado-USA---Remote/Sales-Enablement-Professional---Sales-Leadership_R12558"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "12 Locations",
+     "title": "Senior Financial Analyst, GTM",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Southern-California-USA---Remote/Senior-Financial-Analyst--GTM_R12270"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Irvine, California",
+     "title": "Director, Deal Desk",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Irvine-California/Director--Deal-Desk_R12632"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Sydney, Australia",
+     "title": "Senior Technical Trainer",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Sydney-Australia/Senior-Technical-Trainer_R12559"
     },
     {
      "comp": null,
@@ -278,16 +257,44 @@
     {
      "comp": null,
      "jd": "",
-     "location": "7 Locations",
-     "title": "Principal level enablement and product launch readiness across our Go-To-Market (GTM) organization",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Northern-California-USA---Remote/Enablement-Specialist_R12557"
+     "location": "47 Locations",
+     "title": "Remote SaaS Inside Sales Representative",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Inside-Sales-Representative_R12261"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "London, United Kingdom",
+     "title": "Forward Deployed Engineer",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/London-United-Kingdom/Forward-Deployed-Engineer_R12638"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "US - Remote",
+     "title": "Forward Deployed Engineer",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Forward-Deployed-Engineer_R12630"
     },
     {
      "comp": null,
      "jd": "",
      "location": "Bangalore, India",
-     "title": "Customer Success Manager",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Bangalore-India/Customer-Success-Manager_R12572"
+     "title": "Manager, Customer Success Management",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Bangalore-India/Manager--Customer-Success-Management_R12575"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Georgia, USA - Remote",
+     "title": "Consulting Sales Engineer",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Georgia-USA---Remote/Consulting-Sales-Engineer_R12588"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "7 Locations",
+     "title": "Principal level enablement and product launch readiness across our Go-To-Market (GTM) organization",
+     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Northern-California-USA---Remote/Enablement-Specialist_R12557"
     },
     {
      "comp": null,
@@ -320,13 +327,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "7 Locations",
-     "title": "Sales Enablement Professional \u2013 Sales Leadership",
-     "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/Colorado-USA---Remote/Sales-Enablement-Professional---Sales-Leadership_R12558"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "US - Remote",
      "title": "Director, Product Management - AI",
      "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Director--Product-Management---AI_R12525"
@@ -355,7 +355,7 @@
    ]
   },
   "[\"americanfidelity\", \"wd5\", \"External\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -675,7 +675,7 @@
    ]
   },
   "[\"aveva\", \"wd3\", \"AVEVA_careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -1499,7 +1499,7 @@
    ]
   },
   "[\"badgermeter\", \"wd5\", \"us_careersite\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -1728,7 +1728,7 @@
    ]
   },
   "[\"bentleysystems\", \"wd5\", \"bentley\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -1901,7 +1901,7 @@
    ]
   },
   "[\"bostondynamics\", \"wd1\", \"Boston_Dynamics\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -2172,7 +2172,7 @@
    ]
   },
   "[\"cloudera\", \"wd5\", \"External_Career\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -2422,7 +2422,7 @@
    ]
   },
   "[\"crowdstrike\", \"wd5\", \"crowdstrikecareers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -3540,7 +3540,7 @@
    ]
   },
   "[\"cubic\", \"wd1\", \"cubic_USA_careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -3741,7 +3741,7 @@
    ]
   },
   "[\"dataminr\", \"wd12\", \"Dataminr\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -3830,7 +3830,7 @@
    ]
   },
   "[\"dtn\", \"wd1\", \"DTN_Careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -3912,7 +3912,7 @@
    ]
   },
   "[\"flir\", \"wd1\", \"flircareers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -5065,7 +5065,7 @@
    ]
   },
   "[\"giro\", \"wd10\", \"GIRO\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -5217,7 +5217,7 @@
    ]
   },
   "[\"harriscomputer\", \"wd3\", \"1\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -5936,11 +5936,11 @@
    ]
   },
   "[\"harriscomputer\", \"wd3\", \"Smartworks\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": []
   },
   "[\"itron\", \"wd5\", \"Itron\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -6148,7 +6148,7 @@
    ]
   },
   "[\"kyriba\", \"wd5\", \"Kyriba-Careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -6272,7 +6272,7 @@
    ]
   },
   "[\"lytx\", \"wd1\", \"Lytx\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -6450,7 +6450,7 @@
    ]
   },
   "[\"mitel\", \"wd3\", \"mitelcareers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -6798,7 +6798,7 @@
    ]
   },
   "[\"modaxo\", \"wd3\", \"Modaxo\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -6845,11 +6845,11 @@
    ]
   },
   "[\"modaxo\", \"wd3\", \"TransTrack\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": []
   },
   "[\"motorolasolutions\", \"wd5\", \"Careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -9458,7 +9458,7 @@
    ]
   },
   "[\"mrisoftware\", \"wd501\", \"External_CareerSite\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -9666,7 +9666,7 @@
    ]
   },
   "[\"muellerwaterproducts\", \"wd5\", \"Mueller\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -9846,7 +9846,7 @@
    ]
   },
   "[\"nelnet\", \"wd1\", \"MyNelnet\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -9956,7 +9956,7 @@
    ]
   },
   "[\"oclc\", \"wd1\", \"OCLC_Careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -10031,7 +10031,7 @@
    ]
   },
   "[\"pluralsight\", \"wd1\", \"Careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -10078,7 +10078,7 @@
    ]
   },
   "[\"sailpoint\", \"wd1\", \"SailPoint\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -10650,7 +10650,7 @@
    ]
   },
   "[\"sharecare\", \"wd1\", \"Sharecare_Careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -10676,7 +10676,7 @@
    ]
   },
   "[\"smiinc\", \"wd108\", \"smicareers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -10688,7 +10688,7 @@
    ]
   },
   "[\"streamlinehealthcare\", \"wd501\", \"Streamline_Healthcare_External_Careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -10707,7 +10707,7 @@
    ]
   },
   "[\"syniverse\", \"wd1\", \"SyniverseCareers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -10719,7 +10719,7 @@
    ]
   },
   "[\"thales\", \"wd3\", \"Careers\"]": {
-   "read_at": "2026-11-28T12:12:29+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -13475,7 +13475,7 @@
    ]
   },
   "[\"tricentis\", \"wd1\", \"Tricentis_Careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -13704,7 +13704,7 @@
    ]
   },
   "[\"valmont\", \"wd1\", \"ValmontCareers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -14206,7 +14206,7 @@
    ]
   },
   "[\"veritone\", \"wd1\", \"Veritone_Career_Site\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -14225,7 +14225,7 @@
    ]
   },
   "[\"volarisgroup\", \"wd3\", \"Intellicene\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -14244,7 +14244,7 @@
    ]
   },
   "[\"wastequip\", \"wd108\", \"Wastequip_Careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -14277,7 +14277,7 @@
    ]
   },
   "[\"wellsky\", \"wd1\", \"WellSkyCareers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -14317,7 +14317,7 @@
    ]
   },
   "[\"workday\", \"wd5\", \"Workday\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -15505,7 +15505,7 @@
    ]
   },
   "[\"workiva\", \"wd503\", \"careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -16063,7 +16063,7 @@
    ]
   },
   "[\"xylem\", \"wd5\", \"xylem-careers\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -17713,7 +17713,7 @@
    ]
   },
   "[\"zoll\", \"wd5\", \"ZOLLMedicalCorp\"]": {
-   "read_at": "2026-11-29T04:45:56+00:00",
+   "read_at": "2026-11-29T12:22:02+00:00",
    "rows": [
     {
      "comp": null,
@@ -18677,5 +18677,5 @@
    ]
   }
  },
- "generated": "2026-11-29T04:45:56+00:00"
+ "generated": "2026-11-29T12:22:02+00:00"
 }
