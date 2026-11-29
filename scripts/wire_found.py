@@ -458,14 +458,20 @@ def by_website(row: dict) -> bool:
 # WHY EACH CONDITION OF A. The board names nobody, so the website is the only
 # identity it has, and each condition is one way a website points at somebody
 # else's board: a sighting that is a sentence or sits on another site (an old
-# slug, a directory, a news page, a partner's page); a "website on file" that
-# is a directory's or a social network's address and no domain of theirs; a
-# domain two records on file share (a parent's or an umbrella's site, whose
-# careers link is the group's board: Springbrook and Xpress Bill Pay); a
-# board that lists nothing (an account id nobody holds answers the same
-# way). The board being shared with another record, found for two companies,
-# held by the owner, or argued with by discovery or a reader are the door's
-# own doubts and hold the row as they always did.
+# slug, a directory, a news page, a partner's page); a board that gives ANOTHER
+# website than the one on file (a parent's); a "website on file" that is a
+# directory's or a social network's address and no domain of theirs; a domain
+# two records on file share (a parent's or an umbrella's site, whose careers
+# link is the group's board: Springbrook and Xpress Bill Pay); a website on
+# file that is not the record's OWN site by the ADP rule's own test
+# (verify_boards._site_not_theirs: a page on a site, a name that sets a brand
+# or a unit beside another, a site whose name does not name the record, a
+# country's arm, a unit named after its parent - Comtech and Solacom, which
+# the owner held on 2026-11-27, whose parent need not be on file for the
+# site to be the parent's); a board that lists nothing (an account id nobody
+# holds answers the same way). The board being shared with another record,
+# found for two companies, held by the owner, or argued with by discovery or
+# a reader are the door's own doubts and hold the row as they always did.
 WEBSITE_RULING = verify_boards.WEBSITE_RULING
 # hosts that are never a company's own registered domain: a record whose
 # website on file sits on one has no site of its own to point at a board
@@ -513,11 +519,15 @@ def website_counts(kind, cid: str, c: dict, check_1: dict, said: dict, openings,
 
     ok only when ALL of these hold, asked in this order so a HOLD says ONE
     reason: the board was asked whose it is and answered (`probe`); the
+    board gives no other website than the one on file (`stated-site`); the
     sighting is a link, embed, script, request or redirect on a page of their
     own site (`sighting`); the website on file is a registered domain of
     their own - not a directory's, a network's or a news site's - and the
     page is on it (`domain`); no other record on file is on that domain
-    (`shared-site`); and the live read has an opening on it (`reads`)."""
+    (`shared-site`); the website on file is this record's own site by the
+    ADP rule's test, not a page on a site, a brand's or a unit's or a
+    country's arm's on its maker's or its group's (`own-site`); and the live
+    read has an opening on it (`reads`)."""
     said = said if isinstance(said, dict) else {}
     if kind not in verify_boards.WEBSITE_COUNTS or said.get("names") or said.get("name") \
             or said.get("stated") is True:
@@ -540,6 +550,13 @@ def website_counts(kind, cid: str, c: dict, check_1: dict, said: dict, openings,
         return no("probe", f"asking the board whose it is did not answer "
                            f"({str(said.get('how') or said.get('failed'))[:160]}), and a board "
                            f"nobody could ask is not shown to name nobody")
+    where, theirs, ours_site = verify_boards._website(c, said)
+    if where == "other":
+        # (the one statement a board that names nobody can still make: whose website it is)
+        return no("stated-site", f"the board gives its website as {theirs}, where the one on file "
+                                 f"is {ours_site}: a board that states another website is that "
+                                 f"website's own - a parent's - and their own site linking it "
+                                 f"does not make it theirs")
     if c1.get("on_their_site") is not True or not c1.get("page") \
             or STRENGTH.get(c1.get("element"), 2) >= 2:
         return no("sighting", "the sighting is not a link, embed, script, request or redirect "
@@ -557,6 +574,16 @@ def website_counts(kind, cid: str, c: dict, check_1: dict, said: dict, openings,
                                  + " on file: a site two records share is what a parent's or an "
                                    "umbrella's looks like, and its careers link is the group's "
                                    "board")
+    # THE WEBSITE ON FILE MUST BE THIS RECORD'S OWN SITE, by the test the ADP rule
+    # holds its own website to (one test, verify_boards._site_not_theirs): a record
+    # whose website is a page on a site, a brand or a unit, a country's arm or a
+    # unit named after its parent has a site that is its maker's or its group's,
+    # whether or not the parent is on file
+    why = verify_boards._site_not_theirs(
+        c, f"the board names no employer and is linked from "
+           f"{verify_boards._site((c or {}).get('website'))}")
+    if why:
+        return no("own-site", why)
     if not isinstance(openings, int) or isinstance(openings, bool) or openings < 1:
         return no("reads", "the board lists no opening, and a board that names nobody and "
                            "lists nothing shows no account at all (an account id nobody holds "
@@ -3996,6 +4023,12 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         # asked and named, every label as written - which the look, the note
         # and the write's second asking of check 2 all go by
         base["check_2"]["sample"] = json.loads(json.dumps(sample))
+    if kind not in verify_boards.STATES_ITS_WEBSITE and verify_boards._site(said.get("site")):
+        # THE WEBSITE A BOARD STATES BESIDE ITS NAMES, win or hold (ashby, jazzhr and
+        # others state one): apply asks the name form and the own-website rule again
+        # with it, and both refuse a board that gives another website than the one on
+        # file. An adp board's is kept below, as it always was.
+        base["check_2"]["site"] = said.get("site")
     if kind in verify_boards.STATES_ITS_WEBSITE:
         # (what the board stated, as it wrote it, and whether that was the
         # pass: apply asks proven() again with it, of the record as it reads
@@ -5374,7 +5407,8 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
         # condition is asked again of the record and the file as they read
         # now - its website, the records sharing its domain - and the site it
         # turns on must be the one the plan quoted
-        now_2 = website_counts(kind, cid, c, c1, {"names": [], "stated": False}, n, by_id)
+        now_2 = website_counts(kind, cid, c, c1, {"names": [], "stated": False,
+                                                  "site": c2.get("site")}, n, by_id)
         if not (now_2 and now_2["ok"]
                 and now_2["evidence"]["site"] == c2["website"].get("site")):
             return "evidence", ("check 2 does not stand on their own website as the record "

@@ -46433,13 +46433,22 @@ def check_the_website_counts_for_a_board_that_names_nobody() -> int:
                  co("web-twin-b", "Web Twin B", website=twin_site + "/b"),
                  co("web-share-a", "Web Share A"), co("web-share-b", "Web Share B"),
                  co("web-sus-co", "Web Sus Co"), co("web-deaf-co", "Web Deaf Co"),
-                 co("web-other-co", "Web Other Co")]
+                 co("web-other-co", "Web Other Co"),
+                 # (a brand set beside its maker, a website that is a page on a site, a
+                 # country's arm, and a board that states another website: the four ways
+                 # the ADP rule holds a board that a board naming nobody must be held to)
+                 co("web-brand-co", "Web Brand (Webbrand Maker)"),
+                 co("web-page-co", "Web Page Co", website="https://www.webpageco.test/products/page"),
+                 co("web-arm-co", "Web Arm Canada"), co("web-stated-co", "Web Stated Co")]
     BOARDS = {"greenhouse/webokco": (4, None), "recruitee/webrecco": (4, None),
               "greenhouse/webemptyco": (0, None), "greenhouse/webtwina": (3, None),
               "greenhouse/webshared": (5, None), "greenhouse/websusco": (4, None),
-              "greenhouse/webdeafco": (4, None), "greenhouse/webotherco": (4, ["Somebody Else"])}
+              "greenhouse/webdeafco": (4, None), "greenhouse/webotherco": (4, ["Somebody Else"]),
+              "lever/webbrandco": (5, None), "ashby/webpageco": (5, None),
+              "workable/webarmco": (5, None), "ashby/webstatedco": (5, None)}
     says = {"greenhouse/webdeafco": {"failed": "unreadable",
-                                     "how": "the board's page led off to another host"}}
+                                     "how": "the board's page led off to another host"},
+            "ashby/webstatedco": {"site": "https://www.webparentgroup.test", "site_stated": True}}
     twin_entry = _wb_entry("web-twin-a", [_wb_cand("greenhouse", "webtwina",
                                                    f"{twin_site}/careers")],
                            pages=[{"asked": f"{twin_site}/careers", "final": f"{twin_site}/careers",
@@ -46453,7 +46462,11 @@ def check_the_website_counts_for_a_board_that_names_nobody() -> int:
              "web-share-b": one("web-share-b", "greenhouse", "webshared"),
              "web-sus-co": one("web-sus-co", "greenhouse", "websusco"),
              "web-deaf-co": one("web-deaf-co", "greenhouse", "webdeafco"),
-             "web-other-co": one("web-other-co", "greenhouse", "webotherco")}
+             "web-other-co": one("web-other-co", "greenhouse", "webotherco"),
+             "web-brand-co": one("web-brand-co", "lever", "webbrandco"),
+             "web-page-co": one("web-page-co", "ashby", "webpageco"),
+             "web-arm-co": one("web-arm-co", "workable", "webarmco"),
+             "web-stated-co": one("web-stated-co", "ashby", "webstatedco")}
     files = {"ats_suspects.json": {"web-sus-co": {
         "note": "greenhouse:websusco reads, but does not match 'Web Sus Co'"}}}
     want_holds = (("web-rec-co", "unknown", ("states no employer name",), None),
@@ -46463,7 +46476,11 @@ def check_the_website_counts_for_a_board_that_names_nobody() -> int:
                   ("web-share-b", "unknown", ("the same board was found for",), None),
                   ("web-sus-co", "unknown", ("discovery already doubted",), None),
                   ("web-deaf-co", "unknown", ("did not answer",), "probe"),
-                  ("web-other-co", "MISMATCH", ("Somebody Else",), None))
+                  ("web-other-co", "MISMATCH", ("Somebody Else",), None),
+                  ("web-brand-co", "unknown", ("names a unit or a brand",), "own-site"),
+                  ("web-page-co", "unknown", ("is a page on webpageco.test",), "own-site"),
+                  ("web-arm-co", "unknown", ("one country's arm (Canada)",), "own-site"),
+                  ("web-stated-co", "unknown", ("webparentgroup.test",), "stated-site"))
     with _WiringBox(companies, BOARDS, says=says, files=files, rulings=("website",)) as box:
         code, text, wl, rows = box.plan(_wb_results(found))
         if code != 0 or rows is None:
@@ -46534,6 +46551,24 @@ def check_the_website_counts_for_a_board_that_names_nobody() -> int:
         code, text, _ = box.look(box.edited(wl, "wl-web-flipped.json", flip))
         if "would wire 1" not in text or "does not carry both checks" not in text:
             errors += fail(f"a held row flipped to WIRE was not left alone: {text[-300:]}")
+        # ...and a held row of a board that states ANOTHER website, made to carry both checks as
+        # a WIRE row does, is left alone by apply's own asking of the website lock: the plan
+        # keeps the website the board stated on the row for it
+        if (rows.get("web-stated-co") or {}).get("check_2", {}).get("site") \
+                != "https://www.webparentgroup.test":
+            errors += fail("the held row of a board that states a website does not carry it, so "
+                           "apply cannot ask the website lock again")
+
+        def flip_stated(by_id, doc):
+            r = by_id["web-stated-co"]
+            r.update(action="WIRE")
+            r["check_2"].update(ok=True, by="own-website", names=[], stated=False,
+                                website=dict(by_id["web-ok-co"]["check_2"]["website"],
+                                             site="webstatedco.test"))
+        code, text, _ = box.look(box.edited(wl, "wl-web-stated.json", flip_stated))
+        if "would wire 1" not in text or "does not stand on their own website" not in text:
+            errors += fail(f"a held row of a board that states ANOTHER website, hand-flipped to a "
+                           f"website WIRE, was not left alone: {text[-300:]}")
         # THE RULING IS ONE RULE A PERSON CAN DELETE: the family off the list,
         # then the list empty - at the plan and at apply of the earlier plan
         keep = vb.WEBSITE_COUNTS
@@ -46569,8 +46604,8 @@ def check_the_website_counts_for_a_board_that_names_nobody() -> int:
                 errors += fail(f"{cid} was wired")
 
     # each condition alone, and where the ruling does not reach at all
-    by_id = {"a": {"id": "a", "name": "A Co", "website": "https://www.aco.example"},
-             "b": {"id": "b", "name": "B Co", "website": "https://www.bco.example"}}
+    by_id = {"a": {"id": "a", "name": "Aco Co", "website": "https://www.aco.example"},
+             "b": {"id": "b", "name": "Bco Co", "website": "https://www.bco.example"}}
     c1 = {"page": "https://careers.aco.example/jobs", "element": "iframe", "saw": "x",
           "times": 2, "on_their_site": True}
     nobody = {"names": [], "stated": False}
@@ -46605,11 +46640,64 @@ def check_the_website_counts_for_a_board_that_names_nobody() -> int:
              dict(by_id, c={"id": "c", "name": "C Co", "website": "https://shop.aco.example/x"}),
              "shared-site"),
             ("no opening", "lever", by_id["a"], c1, nobody, 0, by_id, "reads"),
-            ("a count that is no count", "lever", by_id["a"], c1, nobody, True, by_id, "reads")):
+            ("a count that is no count", "lever", by_id["a"], c1, nobody, True, by_id, "reads"),
+            # THE BOARD STATES ANOTHER WEBSITE (a parent's): held; the same one, or one under it, is
+            # no argument
+            ("a board stating another website", "lever", by_id["a"], c1,
+             dict(nobody, site="https://www.parentco.example", site_stated=True), 3, by_id,
+             "stated-site"),
+            ("a board stating the website on file", "lever", by_id["a"], c1,
+             dict(nobody, site="https://www.aco.example", site_stated=True), 3, by_id, "ok"),
+            ("a board stating a site under it", "lever", by_id["a"], c1,
+             dict(nobody, site="https://careers.aco.example"), 3, by_id, "ok"),
+            # THE WEBSITE ON FILE MUST BE THE RECORD'S OWN, as the ADP rule holds it: a page on a
+            # site, a unit or a brand beside another name, a site whose name is not the record's,
+            # a country's arm, a unit named after its parent - whether or not the parent is on file
+            ("a website that is a page on a site", "lever",
+             dict(by_id["a"], website="https://www.maker.example/products/aco"),
+             dict(c1, page="https://www.maker.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a name in brackets", "lever",
+             dict(by_id["a"], name="Solacom (Comtech)", website="https://www.comtech.example"),
+             dict(c1, page="https://www.comtech.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a brand set beside its maker", "lever",
+             dict(by_id["a"], name="Parkspace by BookFlowGo", website="https://www.bookflowgo.example"),
+             dict(c1, page="https://www.bookflowgo.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a unit set beside its maker's name by a dash (the site's name would name it)", "lever",
+             dict(by_id["a"], name="Aco - Systems"), c1, nobody, 3, by_id, "own-site"),
+            ("a brand on its maker's site", "lever",
+             dict(by_id["a"], name="Parkspace", website="https://www.bookflowgo.example"),
+             dict(c1, page="https://www.bookflowgo.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a country's arm on the group's site", "lever",
+             dict(by_id["a"], name="Aco Canada"), c1, nobody, 3, by_id, "own-site"),
+            ("a unit named after its parent", "lever",
+             dict(by_id["a"], name="Comtechish Solacom", website="https://www.comtechish.example"),
+             dict(c1, page="https://www.comtechish.example/careers"), nobody, 3, by_id, "own-site"),
+            ("a country's arm on a site that names the country", "lever",
+             dict(by_id["a"], name="Aco Canada", website="https://www.acocanada.example"),
+             dict(c1, page="https://www.acocanada.example/careers"), nobody, 3, by_id, "ok")):
         got = wf.website_counts(kind, "a", c, check_1, said, n, file)
+        if want == "ok":
+            if not (got and got["ok"]):
+                errors += fail(f"wire_found.website_counts on {label} is not passed: {got}")
+            continue
         if (got is None) != (want is None) or (got and (got["ok"] or got["failed"] != want)):
             errors += fail(f"wire_found.website_counts on {label}: {got}; wanted "
                            f"{'no reach (None)' if want is None else 'a refusal on ' + want}")
+    # THE REGISTERED DOMAIN, where the public suffix has two labels (co.uk, com.au): two
+    # unrelated companies on .co.uk are not on one site, or every UK company would be held as
+    # "shared" with every other
+    for url, want in (("https://careers.acme.co.uk/x", "acme.co.uk"), ("www.acme.com/jobs", "acme.com"),
+                      ("https://shop.acme.com.au", "acme.com.au"), ("https://acme.io", "acme.io"),
+                      ("", ""), (None, ""), ("https://localhost", "")):
+        if vb.registered_domain(url) != want:
+            errors += fail(f"verify_boards.registered_domain({url!r}) is {vb.registered_domain(url)!r}, "
+                           f"not {want!r}")
+    uk = {"a": {"id": "a", "name": "Acme", "website": "https://www.acme.co.uk"},
+          "b": {"id": "b", "name": "Other", "website": "https://www.other.co.uk"},
+          "c": {"id": "c", "name": "Acme Careers", "website": "https://careers.acme.co.uk/jobs"}}
+    if [o["id"] for o in wf.same_domain("a", uk["a"], uk)] != ["c"]:
+        errors += fail(f"wire_found.same_domain: an unrelated .co.uk company is on the site, or the "
+                       f"record on a subdomain of it is not: {wf.same_domain('a', uk['a'], uk)}")
     if {"workday", "adp", "html", "oracle"} & vb.WEBSITE_COUNTS \
             or not vb.WEBSITE_COUNTS <= (set(ats.FETCHERS) & vb.NAMES_ITS_EMPLOYER) \
             or len(vb.WEBSITE_COUNTS) != 22:
@@ -46882,6 +46970,23 @@ def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
                                f"wanted HOLD as MISMATCH saying {words}")
         if "alias the owner must see" in _wb_words(rows.get("form-parent-co") or {}):
             errors += fail("a parent's name was called an alias the owner must see")
+
+        # THE WEBSITE A BOARD STATES IS KEPT ON ITS ROW, WIN OR HOLD, because apply asks
+        # the name form again with it: a board giving another website is not wired on a name
+        if (rows.get("form-site-co") or {}).get("check_2", {}).get("site") \
+                != "https://www.somebodyelse.test":
+            errors += fail("the held row of a board that states a website does not carry it, so "
+                           "apply cannot ask the name form's website lock again")
+
+        def site_flip(by_id, doc):
+            by_id["form-site-co"].update(action="WIRE")
+            by_id["form-site-co"]["check_2"].update(
+                ok=True, by="name-form", alias=["Form Site Systems"],
+                forms={"Form Site Systems": ["furniture", "Form Site"]})
+        code, text, _ = box.look(box.edited(wl, "wl-form-site.json", site_flip))
+        if "would wire 1" not in text or "in another form as the record reads now" not in text:
+            errors += fail(f"a held row of a board that states ANOTHER website, hand-flipped to a "
+                           f"name-form WIRE, was not left alone: {text[-300:]}")
 
         def other(by_id, doc):
             by_id["form-ok-co"]["check_2"]["alias"] = ["Somebody Else"]

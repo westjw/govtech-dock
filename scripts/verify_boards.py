@@ -583,6 +583,83 @@ def _site_reach(site: str, name: str, tail: bool = False) -> tuple[bool, list[st
     return False, past
 
 
+def _site_not_theirs(company: dict, lead: str, linked=None) -> str | None:
+    """Why the website on file is NOT this record's own site, in words that
+    open with `lead` - or None where it is. THE ONE TEST OF "THE WEBSITE ON
+    FILE IS THE RECORD'S OWN" (see the comments above), asked by the ADP rule
+    (_adp_site_proven) and by the wiring door's own-website rule
+    (wire_found.website_counts, the owner's ruling of 2026-11-29) alike, so a
+    board that names nobody is held to what an ADP board is held to: a
+    website that is a page on a site, a name that sets a brand or a unit
+    beside another, a site whose own name does not name the record, one
+    country's arm of a group, a unit named after its parent. `linked`: the
+    address a board links as its website, held to be a site's home page too
+    (the ADP board's own link), or None where nothing is linked."""
+    ours_name = _clean(company.get("name"))
+    raw = company.get("website") if isinstance(company.get("website"), str) else ""
+    ours = _site(raw)
+    page = _adp_page(raw)
+    if page is None or page:
+        return (f'{lead}, but the website on file for "{ours_name}" is a page on {ours} '
+                f'({_clean(raw)[:120]}), not a site of its own, so the board linking {ours} may '
+                f'be the site\'s owner\'s - a parent\'s - and the website alone does not say it '
+                f'is this record\'s own')
+    if linked is not None:
+        linked_page = _adp_page(linked)
+        if linked_page is None or linked_page:
+            return (f'{lead}, but what it links is a page on that site ({_clean(linked)[:120]}), '
+                    f'not the site: a career centre linking a unit\'s or a brand\'s page on a site is '
+                    f'that unit\'s statement, and it does not say the board is "{ours_name}"\'s own')
+    if _BRAND_MARK.search(ours_name):
+        return (f'{lead}, which is the website on file, but "{ours_name}" sets a brand or a unit '
+                f'beside another name, and the website on file can then be the maker\'s or the '
+                f'group\'s: Comtech\'s corporate board links comtech.com, the website on file for '
+                f'"Comtech (Solacom)", and the owner holds that board (2026-11-27). The website '
+                f'alone does not say the board is this record\'s own')
+    outside = re.sub(r"\([^()]*\)", " ", ours_name)
+    inside = [x.strip() for x in re.findall(r"\(([^()]*)\)", ours_name)]
+    names = [ours_name]
+    if "(" in ours_name or ")" in ours_name:
+        own = (len(inside) == 1 and "(" not in outside and ")" not in outside and inside[0]
+               and (_site(inside[0]) == ours and "." in inside[0] and " " not in inside[0]
+                    or squash(inside[0]) == _initials(outside)
+                    or squash(outside) == _initials(inside[0])))
+        if not own:
+            return (f'{lead}, which is the website on file, but "{ours_name}" names a unit or a '
+                    f'brand beside another name (in brackets), and the website on file can then '
+                    f'be the group\'s: Comtech\'s corporate board links comtech.com, the website '
+                    f'on file for "Comtech (Solacom)", and the owner holds that board '
+                    f'(2026-11-27). The website alone does not say the board is this record\'s own')
+        # a website in brackets names no unit, and the name outside them is
+        # held to the site's name all the same (A WEBSITE IN BRACKETS above)
+        tail = _site(inside[0]) == ours
+        names = [_clean(outside)] + ([] if tail else [inside[0]])
+    else:
+        tail = False
+    tag = strict(ours_name)[1]
+    if not any(_site_reach(ours, n, tail)[0] for n in names):
+        if tag is not None:
+            return (f'{lead}, which is the website on file, but "{ours_name}" is one country\'s '
+                    f'arm ({tag}) of a group, and {ours} does not name that country: the group\'s '
+                    f'own site links the group\'s board, which the name rule holds for a country\'s '
+                    f'arm too, so the website alone does not say the board is this record\'s own')
+        past = next((p for p in (_site_reach(ours, n, tail)[1] for n in names) if p), [])
+        if past:
+            return (f'{lead}, which is the website on file, but the site\'s own name '
+                    f'({", ".join(_site_labels(ours))}) names only the start of "{ours_name}", and '
+                    f'what runs past it ("{" ".join(past)}") is not corporate furniture such as '
+                    f'Systems or Inc.: a unit named after its parent, on the parent\'s own website, '
+                    f'links the parent\'s board - Comtech\'s corporate board links comtech.com, the '
+                    f'website "Comtech Solacom" would have on file - and the website alone does not '
+                    f'say the board is this record\'s own')
+        return (f'{lead}, which is the website on file, but the site\'s own name '
+                f'({", ".join(_site_labels(ours)) or ours}) does not name "{ours_name}": a brand '
+                f'or a product on its maker\'s website - as "Parkspace by BookFlowGo" is on '
+                f'bookflowgo.com - links the maker\'s board, and the website alone does not say '
+                f'the board is this record\'s own')
+    return None
+
+
 def _adp_site_proven(company: dict, said: dict) -> dict:
     """proven() for an adp board that states its website and no name (see
     THE OWNER'S RULING FOR ADP above). {"ok", "why", "name": None, "site":
@@ -607,64 +684,9 @@ def _adp_site_proven(company: dict, said: dict) -> dict:
         return no(f'{lead}, and the website on file for "{ours_name}" is {ours}: a board that '
                   f'links another company\'s website - a parent\'s, as Comtech\'s corporate board '
                   f'links comtech.com for Solacom - is held for a person')
-    page = _adp_page(raw)
-    if page is None or page:
-        return no(f'{lead}, but the website on file for "{ours_name}" is a page on {ours} '
-                  f'({_clean(raw)[:120]}), not a site of its own, so the board linking {ours} may '
-                  f'be the site\'s owner\'s - a parent\'s - and the website alone does not say it '
-                  f'is this record\'s own')
-    linked = _adp_page(said.get("site"))
-    if linked is None or linked:
-        return no(f'{lead}, but what it links is a page on that site ({_clean(said.get("site"))[:120]}), '
-                  f'not the site: a career centre linking a unit\'s or a brand\'s page on a site is '
-                  f'that unit\'s statement, and it does not say the board is "{ours_name}"\'s own')
-    if _BRAND_MARK.search(ours_name):
-        return no(f'{lead}, which is the website on file, but "{ours_name}" sets a brand or a unit '
-                  f'beside another name, and the website on file can then be the maker\'s or the '
-                  f'group\'s: Comtech\'s corporate board links comtech.com, the website on file for '
-                  f'"Comtech (Solacom)", and the owner holds that board (2026-11-27). The website '
-                  f'alone does not say the board is this record\'s own')
-    outside = re.sub(r"\([^()]*\)", " ", ours_name)
-    inside = [x.strip() for x in re.findall(r"\(([^()]*)\)", ours_name)]
-    names = [ours_name]
-    if "(" in ours_name or ")" in ours_name:
-        own = (len(inside) == 1 and "(" not in outside and ")" not in outside and inside[0]
-               and (_site(inside[0]) == ours and "." in inside[0] and " " not in inside[0]
-                    or squash(inside[0]) == _initials(outside)
-                    or squash(outside) == _initials(inside[0])))
-        if not own:
-            return no(f'{lead}, which is the website on file, but "{ours_name}" names a unit or a '
-                      f'brand beside another name (in brackets), and the website on file can then '
-                      f'be the group\'s: Comtech\'s corporate board links comtech.com, the website '
-                      f'on file for "Comtech (Solacom)", and the owner holds that board '
-                      f'(2026-11-27). The website alone does not say the board is this record\'s own')
-        # a website in brackets names no unit, and the name outside them is
-        # held to the site's name all the same (A WEBSITE IN BRACKETS above)
-        tail = _site(inside[0]) == ours
-        names = [_clean(outside)] + ([] if tail else [inside[0]])
-    else:
-        tail = False
-    tag = strict(ours_name)[1]
-    if not any(_site_reach(ours, n, tail)[0] for n in names):
-        if tag is not None:
-            return no(f'{lead}, which is the website on file, but "{ours_name}" is one country\'s '
-                      f'arm ({tag}) of a group, and {ours} does not name that country: the group\'s '
-                      f'own site links the group\'s board, which the name rule holds for a country\'s '
-                      f'arm too, so the website alone does not say the board is this record\'s own')
-        past = next((p for p in (_site_reach(ours, n, tail)[1] for n in names) if p), [])
-        if past:
-            return no(f'{lead}, which is the website on file, but the site\'s own name '
-                      f'({", ".join(_site_labels(ours))}) names only the start of "{ours_name}", and '
-                      f'what runs past it ("{" ".join(past)}") is not corporate furniture such as '
-                      f'Systems or Inc.: a unit named after its parent, on the parent\'s own website, '
-                      f'links the parent\'s board - Comtech\'s corporate board links comtech.com, the '
-                      f'website "Comtech Solacom" would have on file - and the website alone does not '
-                      f'say the board is this record\'s own')
-        return no(f'{lead}, which is the website on file, but the site\'s own name '
-                  f'({", ".join(_site_labels(ours)) or ours}) does not name "{ours_name}": a brand '
-                  f'or a product on its maker\'s website - as "Parkspace by BookFlowGo" is on '
-                  f'bookflowgo.com - links the maker\'s board, and the website alone does not say '
-                  f'the board is this record\'s own')
+    why = _site_not_theirs(company, lead, linked=said.get("site"))
+    if why:
+        return no(why)
     return {"ok": True, "name": None, "site": theirs,
             "why": (f'{lead}, which is the website on file for "{ours_name}": on an ADP board, and '
                     f'only there, the owner\'s ruling of {ADP_RULING} lets the website the board '
