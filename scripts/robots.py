@@ -313,7 +313,27 @@ def _workday_host(url: str) -> bool:
 # place the file is read: a finder fetching robots.txt again to read one
 # line would be a second request for a file already in hand.
 _SITEMAPS: dict[str, list[str]] = {}
-_SITEMAP = re.compile(r"^\s*sitemap\s*:\s*(https?://\S+)\s*$", re.I | re.M)
+# ONE LINE AT A TIME, AND NO \s ACROSS A NEWLINE. The first form of this was
+# `^\s*sitemap\s*:...` with re.M, and \s spans lines: a robots.txt of N blank
+# lines cost N*N/2 steps (20,000 blank lines took 2.2 s, 40,000 took 8.8 s,
+# and a file at the 512,000-byte cap about 20 minutes), run under _TABLE,
+# the lock every worker takes, holding the GIL: one hostile site's file
+# stopped every worker (reviewed 2026-11-29; the 2026-10-19 stall again).
+_SITEMAP_LINE = re.compile(r"[ \t]*sitemap[ \t]*:[ \t]*(https?://\S+)[ \t]*$", re.I)
+MAX_SITEMAPS = 10
+
+
+def _sitemap_lines(text: str) -> list[str]:
+    """The Sitemap addresses a robots.txt lists (RFC 9309 leaves the line to
+    the sitemaps protocol: it belongs to no user-agent group), the first ten."""
+    out: list[str] = []
+    for line in (text or "").splitlines():
+        m = _SITEMAP_LINE.match(line)
+        if m and m.group(1) not in out:
+            out.append(m.group(1))
+            if len(out) >= MAX_SITEMAPS:
+                break
+    return out
 
 
 def sitemaps(url: str) -> list[str]:
@@ -338,10 +358,16 @@ def _rules(base: str, fetch=None) -> _Answer:
             status, text = fetch(base + "/robots.txt")
     except Exception as exc:                            # noqa: BLE001 - no answer
         return _Answer(None, "network", type(exc).__name__, exc, TTL_NETWORK)
+    # (the sitemaps the file lists are kept beside its rules: sitemaps(). What
+    # a read that returned no file leaves is none, never the last file's. The
+    # lines are found BEFORE the lock is taken: nothing is run under it.)
+    listed = _sitemap_lines(text or "") if status == 200 else []
+    with _TABLE:
+        if listed:
+            _SITEMAPS[base] = listed
+        else:
+            _SITEMAPS.pop(base, None)
     if status == 200:
-        # (the sitemaps the file lists are kept beside its rules: sitemaps())
-        with _TABLE:
-            _SITEMAPS[base] = [m.group(1) for m in _SITEMAP.finditer(text or "")][:10]
         return _Answer(rules_for(parse(text or "")))
     if 400 <= status < 500 and not (status == 429 and _workday_host(base)):
         return _Answer([])                              # unavailable: no rules

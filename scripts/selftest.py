@@ -65817,9 +65817,12 @@ def check_the_careers_rules_hold_where_the_first_two_checks_did_not_reach() -> i
     if cr.sitemap_candidates(idx, www)[1] != ["https://www.acme.example/page-sitemap.xml"]:
         errors += fail("careers_rules.sitemap_candidates: an index's children on another "
                        "registered domain are never read")
-    if cr.sitemap_lines("Sitemap: https://a.example/s.xml\nsitemap : https://a.example/s.xml\n"
-                        "Disallow: /x") != ["https://a.example/s.xml"]:
-        errors += fail("careers_rules.sitemap_lines does not read a robots.txt's Sitemap lines")
+    if robots._sitemap_lines("Sitemap: https://a.example/s.xml\nsitemap : https://a.example/s.xml\n"
+                             "Disallow: /x\r\n  SITEMAP:\thttps://b.example/m.xml  \r\n\r\n"
+                             "Sitemap: /relative.xml\n") \
+            != ["https://a.example/s.xml", "https://b.example/m.xml"]:
+        errors += fail("robots._sitemap_lines does not read a robots.txt's Sitemap lines (any "
+                       "case, indented, CRLF, a tab, listed twice, a relative address is none)")
     keep_maps = dict(robots._SITEMAPS)
     try:
         robots._rules("https://many.example", lambda u: (
@@ -66332,6 +66335,55 @@ def check_a_careers_page_cannot_stall_discovery() -> int:
     for k, v in want.items():
         if got.get(k) != v:
             errors += fail(f"the {k} marker no longer reads its tenant off a real address: {got.get(k)!r}")
+    return errors
+
+
+def check_a_hostile_robots_txt_or_sitemap_cannot_stall_a_worker() -> int:
+    """Any site's robots.txt and sitemap reach the new careers patterns, and
+    they are linear.
+
+    `^\\s*sitemap\\s*:` (re.M) let \\s span newlines: 20,000 blank lines took
+    2.2 s, 40,000 took 8.8 s, and a file at the 512,000-byte cap would hold
+    the GIL for about twenty minutes, inside the lock every robots.verdict
+    takes. `<loc>\\s*(?:<!\\[CDATA\\[)?\\s*` did the same to a sitemap of spaces.
+    (A review of 2026-11-29 measured both; the 2026-10-19 stall again.) Run in
+    a child process with a deadline, because a regressed pattern hangs rather
+    than fails; and the lines a real file lists are still read.
+    """
+    import subprocess
+    code = (
+        "import sys,time\n"
+        "sys.path.insert(0,'scripts')\n"
+        "import careers_rules as cr, robots\n"
+        "def took(fn):\n"
+        "    t=time.perf_counter(); fn(); return round(time.perf_counter()-t, 3)\n"
+        "n=200000\n"
+        "print(took(lambda: robots._rules('https://hostile.example', lambda u: (200, "
+        "'User-agent: *\\nSitemap: https://hostile.example/s.xml\\n' + '\\n'*n + 'Disallow: /p\\n'))))\n"
+        "print(took(lambda: robots._rules('https://hostile2.example', lambda u: (200, "
+        "'  \\n'*n + 'x'))))\n"
+        "print(took(lambda: cr.sitemap_candidates('<urlset><url><loc>' + ' '*n + 'x</loc></url>"
+        "</urlset>', 'https://www.acme.example')))\n"
+        "print(took(lambda: cr.sitemap_candidates('<urlset>' + '<loc> '*20000 + ' '*n, "
+        "'https://www.acme.example')))\n"
+        "print(robots.sitemaps('https://hostile.example/'))\n")
+    try:
+        r = subprocess.run([sys.executable, "-c", code], cwd=str(ROOT), capture_output=True,
+                           text=True, timeout=40)
+    except subprocess.TimeoutExpired:
+        return fail("a robots.txt of 200,000 blank lines, or a sitemap of 200,000 spaces, held "
+                    "a worker for over 40s: a pattern lets \\s run across lines or runs two "
+                    "\\s* together again")
+    lines = r.stdout.strip().split("\n")
+    if r.returncode != 0 or len(lines) != 5:
+        return fail(f"the hostile-file timing run failed: {r.stderr[-300:]} {r.stdout[-200:]}")
+    errors = 0
+    for what, t in zip(("a robots.txt of blank lines", "a robots.txt of lines of spaces",
+                        "a sitemap of <loc> and spaces", "a sitemap of 20,000 <loc>s"), lines):
+        if float(t) > 2.0:
+            errors += fail(f"{what} took {t}s to read: it must be linear in the file")
+    if lines[4] != "['https://hostile.example/s.xml']":
+        errors += fail(f"the Sitemap line before 200,000 blank lines was not read: {lines[4]}")
     return errors
 
 
@@ -78023,6 +78075,7 @@ def main() -> int:
     errors += check_discovery_stages_every_file_it_writes()
     errors += check_the_refresh_tests_the_board_it_built()
     errors += check_a_careers_page_cannot_stall_discovery()
+    errors += check_a_hostile_robots_txt_or_sitemap_cannot_stall_a_worker()
     errors += check_the_finders_find_the_careers_page_a_site_points_to()
     errors += check_the_board_sweep_follows_a_site_to_its_careers_page()
     errors += check_the_careers_rules_hold_where_the_first_two_checks_did_not_reach()

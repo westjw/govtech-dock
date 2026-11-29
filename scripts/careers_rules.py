@@ -51,7 +51,7 @@ So the rules, each with the failure it prevents:
   site whose own links end that way.
 
   A SITEMAP THE SITE'S OWN robots.txt LISTS IS THE SITE SPEAKING
-  (sitemap_lines, sitemap_candidates): an address in it whose path says
+  (robots.sitemaps, sitemap_candidates): an address in it whose path says
   careers is a candidate, on the company's own registered domain only.
 
 Nothing here makes a request, and nothing here decides whose board a board
@@ -331,14 +331,12 @@ def guesses(links=(), website: str = "", cap: int = MAX_GUESSES) -> list[str]:
 
 # ---- the sitemap a robots.txt lists -----------------------------------------
 
-_SITEMAP_LINE = re.compile(r"^\s*sitemap\s*:\s*(https?://\S+)\s*$", re.I | re.M)
-_LOC = re.compile(r"<loc>\s*(?:<!\[CDATA\[)?\s*(https?://[^<\]\s]{1,2000})", re.I)
-
-
-def sitemap_lines(robots_txt: str) -> list[str]:
-    """The sitemap addresses a robots.txt lists (RFC 9309 leaves the line to
-    the sitemaps protocol: it belongs to no user-agent group)."""
-    return list(dict.fromkeys(m.group(1) for m in _SITEMAP_LINE.finditer(robots_txt or "")))[:10]
+# (robots.sitemaps hands back the Sitemap lines of a robots.txt already read.)
+# NO TWO \s* IN A ROW: `<loc>\s*(?:<!\[CDATA\[)?\s*` backtracked across a run of
+# N spaces N times (a sitemap of `<loc>` and 40,000 spaces took 6.6 s, and a
+# body at the 600,000-byte cap about 26 minutes, holding the GIL: reviewed
+# 2026-11-29).
+_LOC = re.compile(r"<loc>\s*(?:<!\[CDATA\[\s*)?(https?://[^<\]\s]{1,2000})", re.I)
 
 
 def sitemap_candidates(xml: str, website: str) -> tuple[list[str], list[str]]:
