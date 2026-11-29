@@ -3338,6 +3338,44 @@ Rules that hold here:
     a HEAD, another path or `/api/saved/`, a cacheable answer. Three more runs
     must pass: the site launched (`GATED` false), a route that adds its own
     `Vary: Cookie`, and no change.
+  - **The second review (2026-11-29): the code was right, and the check let
+    breakages of it through.** A blind review found nine edits that
+    passed. Each let a SECOND origin in and echoed it back (a page on the
+    person's own machine, a pages.dev preview of this project, one named
+    sibling of the domain, every subdomain but www), and one of them let a
+    page on `http://localhost` read the list. The check had asked seventeen
+    look-alikes of the one origin and no other, so nothing it was asked could
+    show a second origin getting in. The harness now asks 86 origins (1,424
+    answers): those, the loopback hosts with and without a port, this
+    project's pages.dev names, 26 sibling names of the domain, and the
+    spellings a loose comparison accepts (scheme or host in another case,
+    userinfo, an empty port, a path, a query, a longer domain), and the check
+    names the ones that must have been asked, so taking one out of the harness
+    fails too. What else it holds now: the WHOLE BODY of every answer (a
+    refusal is exactly its error word, so a message, a stack or a saved list
+    in a second field is a leak; the list answer has its own five fields; both
+    are JSON); `Vary: Origin` on a 204, 205 and 304 too; the path as sent
+    (`/api/sav%65d` and the other encoded spellings get nothing, at both
+    layers); and a machine with no node FAILS and says "NOT PROVEN" where it
+    used to print SKIP and pass (`check_the_cors_proof_cannot_pass_by_not_running`;
+    the runner image ships node and the workflow installs none, so an image that
+    ever drops it turns the suite red, with the reason). A harness that never
+    finishes fails by name at 90 seconds, where it used to raise TimeoutExpired
+    out of `main()` (`check_a_hung_cors_harness_is_a_failure`). Breakages of the
+    production code, run again at this head against the check in a private
+    copy: 127 tried, 116 caught, 11 survived, and each of the 11 is explained.
+    Eight change nothing a browser can see: a match that also reads the
+    Referer or `Sec-Fetch-Site`, folds Unicode, or echoes the request's origin
+    (the answer's Allow-Origin is the one constant, so a loosened match alone can
+    only give permission to the hunter page itself), a copy of an expression, a
+    status text of "OK", `withCors` applied twice (it is idempotent), and a
+    route's 501 left without the outer layer's permission (the route's own
+    `withCors` has already said it; each layer is there for the answers the
+    other cannot reach). One is a `Set-Cookie` on the thrown 503, a header this
+    check does not judge and no CORS or leak decision rests on. Two are caught
+    by the checks that own them: the wrong owner's rows
+    (`check_saved_roles_follow_the_sign_in`) and the site launched
+    (`check_the_site_is_signed_in_only_until_launch`).
 - **Before the sign-in carried them, saved roles stayed local by default.**
   The alert sync below still carries them where no `DB` is bound. It is off
   until someone turns it on
