@@ -98610,8 +98610,12 @@
     "category": "Fleet & Operations",
     "description": "Video telematics and driver safety for municipal and transit fleets - exhibited at SWANA WASTECON 2025",
     "ats": {
-      "type": "html",
-      "ref": "https://www.lytx.com/careers"
+      "type": "workday",
+      "ref": [
+        "lytx",
+        "wd1",
+        "Lytx"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -98725,7 +98729,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "wired 2026-11-28: lytx.com/about-us/careers links to the board (seen 2 times); the board names \"Lytx, Inc.\" on 4 of the 4 Workday posting(s) asked (the first 4 of the 4 its \"sales\" search lists); 4 postings read",
+    "board_owner": "Lytx, Inc."
   },
   {
     "id": "netradyne",
@@ -105509,8 +105515,12 @@
     "category": "Street Lighting & Poles",
     "description": "Steel and aluminum lighting poles and structures for cities and DOTs",
     "ats": {
-      "type": "html",
-      "ref": "https://www.valmont.com/careers"
+      "type": "workday",
+      "ref": [
+        "valmont",
+        "wd1",
+        "ValmontCareers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -105553,7 +105563,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "wired 2026-11-28: valmont.com/careers links to the board (seen 8 times); the board names \"Valmont Industries Inc.\" on 5 of the 5 Workday posting(s) asked (the first 5 of the 49 its \"sales\" search lists); 71 postings read",
+    "board_owner": "Valmont Industries Inc."
   },
   {
     "id": "pelco-structural",
@@ -133820,8 +133832,12 @@
     "category": "Behavioral Health",
     "description": "SmartCare EHR for county behavioral health and state HHS agencies - exhibited at NatCon 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://streamlinehealthcare.com/careers"
+      "type": "workday",
+      "ref": [
+        "streamlinehealthcare",
+        "wd501",
+        "Streamline_Healthcare_External_Careers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -133953,7 +133969,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "wired 2026-11-28: streamlinehealthcare.com/careers links to the board; the board names \"Streamline Healthcare Solutions LLC\" on 2 of the 2 Workday posting(s) asked (the first 2 of the 2 its \"sales\" search lists); 2 postings read",
+    "board_owner": "Streamline Healthcare Solutions LLC"
   },
   {
     "id": "getinsured",
