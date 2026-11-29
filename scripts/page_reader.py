@@ -171,28 +171,165 @@ def _squash(s: str) -> str:
     return re.sub(r"[ \t\r\f\v ]+", " ", s or "")
 
 
+# The markup read of one page is capped: a page is not a book, and the pass
+# below costs its length.
+RAW_CAP = 1_500_000
+_VOID = frozenset("area base br col embed hr img input link meta param source "
+                  "track wbr".split())
+# raw text up to the closing tag: nothing in here is markup
+_OPAQUE = ("script", "style")
+# what a person is shown none of, whatever is inside: a <template> is
+# never drawn, <noscript> is what the page says when its script runs
+# unavailable, <select> and <datalist> are choices in a menu (a filter's
+# "Senior Solutions Consultant" is not an opening), <svg> and the rest are
+# pictures and embeds
+_NOT_SHOWN = frozenset("template noscript select datalist svg iframe object "
+                       "canvas".split())
+# a block's edge is a line's edge, so a title and the sentence after it do not
+# run together; every other tag's edge is a space
+_BLOCK = frozenset("p div li tr h1 h2 h3 h4 h5 h6 section article td th title "
+                   "ul ol table header footer nav main dd dt form button br".split())
+_NAME = re.compile(r"</?([A-Za-z][A-Za-z0-9:_-]*)")
+_TAG_END = re.compile(r"""(?:[^>"']|"[^"]*"|'[^']*')*>""")
+_ATTR = re.compile(r"""([^\s=/"'>]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?""")
+_HIDDEN_STYLE = re.compile(r"display\s*:\s*none|visibility\s*:\s*hidden", re.I)
+_CLOSERS = {n: re.compile(r"</" + n + r"\b", re.I) for n in _OPAQUE}
+
+
+def _join(base: str, ref: str) -> str:
+    """urljoin, or "" for an address that cannot be joined (a page can write
+    'http://[x' as an href)."""
+    try:
+        return urllib.parse.urljoin(base, ref)
+    except ValueError:
+        return ""
+
+
+def _markup(raw: str, landed: str) -> tuple[str, list, list]:
+    """(visible text, links [(text, address)], frames) off a page's markup.
+
+    ONE PASS, ITS COST THE PAGE'S LENGTH: the regexes this replaces (ats._TAG,
+    _COMMENT, _ANCHOR) rescan to the end of the page from every unclosed
+    `<a href>`, `<script>` or `<!--`, so 16,000 of them took 18 seconds to
+    read - and all the night's pages wait on the slowest one. Here a tag that
+    never ends, a script that never closes or a comment that never closes
+    ends the page's markup, and nothing is scanned twice.
+
+    WHAT A PERSON CANNOT SEE IS NOT ON THE PAGE. An element that is hidden
+    (a `hidden` or `aria-hidden` attribute, `display:none` or
+    `visibility:hidden`), a script, a style, a comment and the _NOT_SHOWN
+    elements are dropped with everything inside them. A careers page keeps
+    its filled and archived rows in the markup, and its filter menus: a
+    title read off those is a role nobody can apply to.
+
+    A link whose address cannot be joined to the page's is left out; it does
+    not make the page unreadable."""
+    raw = raw[:RAW_CAP]
+    n, i = len(raw), 0
+    out: list[str] = []
+    links: list[tuple[str, str]] = []
+    frames: list[str] = []
+    anchor = None                           # [address, label pieces] being read
+    hide, depth = "", 0                     # the element being skipped, and how deep in it
+
+    def put(piece: str, label: str = " ") -> None:
+        out.append(piece)
+        if anchor is not None:
+            anchor[1].append(label if piece == "\n" else piece)
+
+    def end_anchor() -> None:
+        nonlocal anchor
+        if anchor is not None:
+            label = re.sub(r"\s+", " ", "".join(anchor[1])).strip()
+            href = _join(landed, html_lib.unescape(anchor[0]).strip())
+            if href:
+                links.append((label, href))
+            anchor = None
+
+    while i < n:
+        j = raw.find("<", i)
+        if j < 0:
+            if not hide:
+                put(html_lib.unescape(raw[i:]))
+            break
+        if j > i and not hide:
+            put(html_lib.unescape(raw[i:j]))
+        if raw.startswith("<!--", j):
+            k = raw.find("-->", j + 4)
+            if k < 0:
+                break                       # a comment that never closes: the rest of it
+            i = k + 3
+            continue
+        if raw[j + 1:j + 2] in ("!", "?"):   # a doctype, a declaration
+            k = raw.find(">", j)
+            if k < 0:
+                break
+            i = k + 1
+            continue
+        m = _NAME.match(raw, j)
+        if m is None:                        # a "<" that opens nothing: text
+            if not hide:
+                put("<")
+            i = j + 1
+            continue
+        closing = raw[j + 1] == "/"
+        name = m.group(1).lower()
+        e = _TAG_END.match(raw, m.end())
+        if e is None:
+            break                            # a tag that never ends: the rest of it
+        attrs, i = raw[m.end():e.end() - 1], e.end()
+        selfclosed = attrs.rstrip().endswith("/")
+        if hide:
+            if name == hide:
+                if closing:
+                    depth -= 1
+                    if depth == 0:
+                        hide = ""
+                elif not selfclosed:
+                    depth += 1
+            continue
+        if closing:
+            if name == "a":
+                end_anchor()
+            put("\n" if name in _BLOCK else " ")
+            continue
+        got = {}
+        if attrs.strip() and name not in _OPAQUE:
+            for a in _ATTR.finditer(attrs):
+                got.setdefault(a.group(1).lower(), a.group(2) or a.group(3) or a.group(4) or "")
+        if name in _OPAQUE:
+            c = _CLOSERS[name].search(raw, i)
+            if c is None:
+                break                        # a script that never closes: the rest of it
+            e = _TAG_END.match(raw, c.end())
+            i = e.end() if e else n
+            continue
+        if name == "iframe" and got.get("src"):
+            u = _join(landed, html_lib.unescape(got["src"]).strip())
+            if u:
+                frames.append(u)
+        if (name in _NOT_SHOWN or "hidden" in got or got.get("aria-hidden", "").lower() == "true"
+                or _HIDDEN_STYLE.search(got.get("style", ""))) \
+                and name not in _VOID and not selfclosed:
+            hide, depth = name, 1
+            continue
+        if name == "a":
+            end_anchor()                    # one that was never closed
+            if got.get("href"):
+                anchor = [got["href"], []]
+        put("\n" if name in _BLOCK else " ")
+    end_anchor()
+    return "".join(out), links, frames
+
+
 def plain_view(url: str) -> dict:
     """The page as the server sends it: {url, text, links, frames, drawn}.
 
     Through ats._page, so robots.txt is asked at every redirect hop and a
     refused page raises before a byte of it is read."""
     resp = ats._page(url)
-    raw = resp.text or ""
     landed = str(getattr(resp, "url", "") or url)
-    body = ats._COMMENT.sub(" ", ats._TAG.sub(" ", raw))
-    links = []
-    for m in ats._ANCHOR.finditer(body):
-        label = html_lib.unescape(ats._ANYTAG.sub(" ", m.group(2)))
-        links.append((re.sub(r"\s+", " ", label).strip(),
-                      urllib.parse.urljoin(landed, html_lib.unescape(m.group(1)))))
-    frames = [urllib.parse.urljoin(landed, html_lib.unescape(src)) for src in
-              re.findall(r'<iframe\b[^>]*\bsrc=["\']([^"\']+)["\']', body, re.I)]
-    # a block's edge is a line's edge, so a title and the sentence after it
-    # do not run together; everything else is a space
-    text = re.sub(r"</?(p|div|li|tr|h[1-6]|section|article|td|th|title|ul|ol|"
-                  r"table|header|footer|nav|main|dd|dt|form|button)\b[^>]*>|<br\s*/?>",
-                  "\n", body, flags=re.I)
-    text = html_lib.unescape(ats._ANYTAG.sub(" ", text))
+    text, links, frames = _markup(resp.text or "", landed)
     return {"url": landed, "text": text, "links": links, "frames": frames,
             "drawn": False}
 

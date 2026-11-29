@@ -76472,6 +76472,68 @@ def check_page_reader_treats_the_page_as_data() -> int:
         errors += fail(f"the plain view of a page is {page}: its visible text line by line "
                        f"(no script, no style, no commented-out job), its http links joined "
                        f"to where the page ended, and its frames")
+    # ---- what a person cannot see is not on the page -------------------------
+    # A careers page keeps its filled and archived rows in the markup, and a
+    # filter menu's choices, and a title read off any of those is a role
+    # nobody can apply to. Neither is a link nobody can join to the page's
+    # address a reason to read none of the page.
+    hidden = ("<html><body><h1>Careers</h1><ul><li>Grants Analyst</li>"
+              "<li hidden>Hidden Attribute Analyst</li>"
+              "<li style='display:none'>Display None Analyst <b>nested</b></li>"
+              "<li style=\"color:red; VISIBILITY : hidden\">Visibility Analyst</li>"
+              "<li aria-hidden='true'>Aria Hidden Analyst</li>"
+              "<li>Field Technician</li></ul>"
+              "<template><li>Template Analyst</li></template>"
+              "<noscript><li>Noscript Analyst</li></noscript>"
+              "<select><option>Option Analyst</option></select>"
+              "<a href='/careers/ga'>Grants Analyst</a>"
+              "<a href='http://[broken'>Bad Address</a><a href=/careers/ft>Field Technician</a>"
+              "<div hidden><div>inner row</div>Still Hidden Analyst</div>"
+              "<p>Last Visible Line</p></body></html>")
+
+    def plain_of(markup: str) -> dict:
+        keep = pr.ats._page
+        try:
+            pr.ats._page = lambda url, **kw: types.SimpleNamespace(
+                text=markup, url="https://acmegov.example.invalid/careers/")
+            return pr.plain_view(_PR_HOME)
+        finally:
+            pr.ats._page = keep
+
+    try:
+        view = plain_of(hidden)
+    except ValueError as exc:
+        view = {}
+        errors += fail(f"one link whose address cannot be joined ('http://[broken') made the "
+                       f"whole page unreadable: {exc}")
+    shown = view.get("text", "")
+    leaked = [w for w in ("Hidden Attribute", "Display None", "nested", "Visibility", "Aria Hidden",
+                          "Template Analyst", "Noscript", "Option Analyst", "Still Hidden",
+                          "inner row") if w in shown]
+    if leaked or any(w not in shown for w in ("Grants Analyst", "Field Technician",
+                                              "Last Visible Line")):
+        errors += fail(f"the plain view's text is {shown!r}: it holds {leaked} (hidden, "
+                       f"template, noscript or menu text - not on the page a person sees) or "
+                       f"lost a row that is shown")
+    if view.get("links") != [("Grants Analyst", "https://acmegov.example.invalid/careers/ga"),
+                             ("Field Technician", "https://acmegov.example.invalid/careers/ft")]:
+        errors += fail(f"the plain view's links are {view.get('links')}: the two that can be "
+                       f"joined, and not the one that cannot")
+    # ---- a page whose markup never closes cannot stall the night -------------
+    # 16,000 unclosed `<a href>`, `<script>` or `<!--` took the regexes this
+    # reads with 18, 11 and 8 seconds (their cost is the page's length SQUARED,
+    # and every other page waits for the slowest), and a page is not a book.
+    for shape in ('<a href="/x">y\n', "<script>x\n", "<!-- x\n"):
+        began = time.monotonic()
+        plain_of(shape * 16000)
+        took = time.monotonic() - began
+        if took > 5:
+            errors += fail(f"reading a page of 16,000 unclosed {shape[:9]!r} took {took:.0f} s: "
+                           f"the plain view must cost the page's length, not its square")
+    far = plain_of("<p>first line</p>" + "<p>filler</p>" * 200_000 + "<p>after the cap</p>")
+    if "first line" not in far["text"] or "after the cap" in far["text"]:
+        errors += fail(f"a 2.6 MB page was read past pr.RAW_CAP ({pr.RAW_CAP:,} characters of "
+                       f"markup): a page is not a book")
     # ...and the two views are the repository's own page fetchers
     code = _code_only(ROOT / "scripts" / "page_reader.py")
     if "ats._page(url)" not in code or "render_fetch.fetch_page(url)" not in code \
