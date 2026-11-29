@@ -375,6 +375,16 @@ def recent_yielders(today: str, days: int = YIELD_DAYS,
     read (it is written after the render), nor is anything older than the
     window, so a page that stops yielding leaves the front of the queue by
     itself.
+
+    NOT A COMPANY WHOSE POSTINGS THAT NIGHT CAME FROM THE PAGE READER (the
+    snapshot's `page_reader` list). Those roles are in the same history with
+    nothing on the id to say who read them, so every company the reader read
+    became a "yielder" for 21 nights and went to the FRONT of this queue,
+    where its render finds nothing every time (that is why the reader had it):
+    with ~180 of them the 900 s render budget is spent before the ~870 pages
+    that have never had a render get one. The two queues are separate: the
+    reader's own order is page_reader.order. A night the render itself read
+    the company still counts.
     """
     history = HISTORY if history is None else history
     try:
@@ -390,10 +400,13 @@ def recent_yielders(today: str, days: int = YIELD_DAYS,
         except (OSError, json.JSONDecodeError):
             continue
         day = snap.get("date") or f.stem
+        by_reader = snap.get("page_reader")
+        by_reader = {x for x in by_reader if isinstance(x, str)} \
+            if isinstance(by_reader, list) else set()
         for i in snap.get("ids") or []:
             if isinstance(i, str) and "::" in i:
                 co = i.split("::")[0]
-                if day > out.get(co, ""):
+                if co not in by_reader and day > out.get(co, ""):
                     out[co] = day
     return out
 
@@ -2701,10 +2714,20 @@ def main() -> int:
                       and isinstance((c.get("ats") or {}).get("ref"), str)
                       and c["id"] not in owns
                       and not jobs and not rendered_rows.get(c["id"])]
-            page_reads = page_reader.read_boards(
-                unread, today=today,
-                budget=page_reader.caps_from(a.page_reader_calls, a.page_reader_usd),
-                draw_seconds=a.page_reader_budget, workers=a.workers)
+            # THE READER DOES NOT END THE NIGHT. It is an addition to a crawl
+            # that has already read every board; whatever goes wrong inside it
+            # (its cache, a page, the model's door), the board is still built,
+            # with nothing read by it.
+            try:
+                page_reads = page_reader.read_boards(
+                    unread, today=today,
+                    budget=page_reader.caps_from(a.page_reader_calls, a.page_reader_usd),
+                    draw_seconds=a.page_reader_budget, workers=a.workers,
+                    on_file=companies)
+            except Exception as exc:               # noqa: BLE001
+                page_reads = {}
+                print(f"  page reader: failed ({type(exc).__name__}); nothing read",
+                      flush=True)
         else:
             print("  page reader: --page-reader was passed, and PAGE_READER=1 "
                   "or the API key is missing; nothing read", flush=True)
@@ -3132,6 +3155,8 @@ def main() -> int:
           f"news and profile are no longer in board.json")
 
     prev_path.write_text(json.dumps(payload, indent=1) + "\n")
+    by_reader = sorted({p["company_id"] for p in postings
+                        if p.get("read_by") == "page-reader"})
     # snapshot only the ids: enough for repost detection, small enough to keep
     (HISTORY / f"{today}.json").write_text(json.dumps(
         # `hiring` rides along for build_site's sanity gate. Its leg for "a big
@@ -3141,8 +3166,12 @@ def main() -> int:
         # meta.json because the gate must compare against the best of the last
         # week: a broken run writes a collapsed snapshot too, and comparing
         # against yesterday alone lets a bad day disarm the gate on the next.
-        {"date": today, "ids": sorted(p["id"] for p in postings),
-         "hiring": sum(1 for o in orgs if o.get("open_roles"))}, indent=1) + "\n")
+        dict({"date": today, "ids": sorted(p["id"] for p in postings),
+              "hiring": sum(1 for o in orgs if o.get("open_roles"))},
+             # who the PAGE READER read tonight, and only on a night it read
+             # somebody (so a night without it writes the file it always
+             # wrote): recent_yielders keeps them out of the render queue's front
+             **({"page_reader": by_reader} if by_reader else {})), indent=1) + "\n")
     # WHAT CAME OFF. The board could say what arrived and never what left, so
     # a role a reader saw yesterday simply vanished. A posting leaving is not
     # a role filled - a board that stops answering looks the same from here -

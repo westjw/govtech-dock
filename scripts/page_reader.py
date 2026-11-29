@@ -60,9 +60,18 @@ THE PAGE IS TAKEN THE WAY EVERY PAGE IS: ats._page for the plain read and
 render_fetch.fetch_page for the drawn one, so robots.txt is asked at every hop
 and the crawler says who it is. A page it may not read is never fetched, so it
 is never sent to a model either; its cache entry is dropped. A page that
-answered an error is not a page, and neither is one that is not on the
-company's own site (own_site): grounding proves a role is on a page, never that
-the page is this company's.
+answered an error is not a page, and neither is one that is not the company's
+own: grounding proves a role is on a page, never that the page is this
+company's. "Own" is inside the host AND the path the website on file names
+(theirs: a product line filed at parentco.example/product does not own the
+parent's /careers), asked of the address on file, of every redirect hop
+before it is sent to (_stay) and of the address the page ENDED on (landed).
+
+EVERY PAGE GETS ITS TURN. Calls and the browser's seconds run out before the
+pages do, so the order (order) turns on the night a page last TOOK a call or
+a draw (`tried`, stamped before the attempt, answered or not), pages that
+listed roles take at most half the browser's time, and nothing is drawn once
+the caps are reached.
 
 IT CANNOT SPEND THE MONTH. A call cap and a dollar cap per run (flags and
 env, small by default), checked BEFORE each call; TEXT_CAP characters of text
@@ -130,6 +139,7 @@ FRESH_DAYS = 14                 # an unchanged page is not asked again sooner
 MAX_CALLS = 150                 # per run, unless a flag or the env says less/more
 MAX_USD = 1.00
 THIN = 400                      # under this the plain page is a shell: draw it
+LISTINGS_SHARE = 0.5            # of the browser's time, for pages that listed roles
 # bump when PROMPT changes meaning: an answer to the old question is not an
 # answer to the new one, and the hash is how a page is asked again
 PROMPT_VERSION = "2"
@@ -141,7 +151,7 @@ READ = ("listings", "none_posted")
 # repository from a page. No field here carries page text except a grounded
 # role's own title, place and link.
 ENTRY_KEYS = ("url", "via", "hash", "kind", "roles", "dropped", "why",
-              "asked", "checked")
+              "asked", "checked", "tried")
 ROLE_KEYS = ("title", "location", "url")
 
 SYSTEM = """\
@@ -341,27 +351,69 @@ def _markup(raw: str, landed: str) -> tuple[str, list, list]:
     return "".join(out), links, frames
 
 
-def plain_view(url: str) -> dict:
+class OffSite(Exception):
+    """A hop, or the page a fetch ended on, is not on the company's own site."""
+
+
+def _stay(home: str | None):
+    """The rule every hop of a fetch is held to, or None with no `home`.
+
+    A CAREERS ADDRESS ON THE COMPANY'S OWN SITE THAT LEADS SOMEWHERE ELSE IS
+    NOT THE COMPANY'S PAGE. After an acquisition a subsidiary's own /careers
+    answers 301 to the parent's careers page; asked only of the address on
+    file, own-site passed, the fetcher handed back the page it LANDED on, and
+    the parent's roles were grounded on the parent's page and published under
+    the subsidiary (blind review, 2026-11-29). So the question is asked of
+    every hop BEFORE anything is sent to it (ats.follow's `may`), and of the
+    address the page finally says it is (landed).
+
+    NO EXCEPTION FOR A JOB-BOARD HOST. A careers address that lands on a
+    platform's board is a board the company has, and wiring a board is the
+    Boards-we-found door's work under the owner's two checks; it is not a
+    page this reader may publish from on one check."""
+    if not home:
+        return None
+
+    def may(u: str) -> None:
+        if not theirs(u, home):
+            raise OffSite(f"leads off the company's own site, to {_host(u) or 'no address'}")
+    return may
+
+
+def landed(view: dict, home: str | None) -> dict:
+    """`view`, or OffSite when the page it ended on is not within `home`."""
+    if home and not theirs(view.get("url") or "", home):
+        raise OffSite(f"ended off the company's own site, on "
+                      f"{_host(view.get('url') or '') or 'no address'}")
+    return view
+
+
+def plain_view(url: str, home: str | None = None) -> dict:
     """The page as the server sends it: {url, text, links, frames, drawn}.
 
     Through ats._page, so robots.txt is asked at every redirect hop and a
-    refused page raises before a byte of it is read."""
-    resp = ats._page(url)
-    landed = str(getattr(resp, "url", "") or url)
-    text, links, frames = _markup(resp.text or "", landed)
-    return {"url": landed, "text": text, "links": links, "frames": frames,
+    refused page raises before a byte of it is read. `home` is the company's
+    website: a hop off what it names is refused before it is asked (_stay)."""
+    resp = ats._page(url, may=_stay(home))
+    end = str(getattr(resp, "url", "") or url)
+    if home and not theirs(end, home):
+        landed({"url": end}, home)             # raises, before the markup is read
+    text, links, frames = _markup(resp.text or "", end)
+    return {"url": end, "text": text, "links": links, "frames": frames,
             "drawn": False}
 
 
-def drawn_view(url: str) -> dict:
+def drawn_view(url: str, home: str | None = None) -> dict:
     """The page as a browser draws it, through render_fetch (robots.txt at
-    every step a browser takes on its own; the crawler's own name)."""
+    every step a browser takes on its own; the crawler's own name). `home`:
+    as plain_view, for the redirects walked before the browser opens and for
+    the address the drawn page says it is (a script can send a browser on)."""
     if not can_draw():
         raise RuntimeError("no browser here (playwright is not installed)")
-    v = render_fetch.fetch_page(url)
-    return {"url": v["url"], "text": v.get("text") or "",
-            "links": list(v.get("links") or []),
-            "frames": list(v.get("frames") or []), "drawn": True}
+    v = render_fetch.fetch_page(url, may=_stay(home))
+    return landed({"url": v["url"], "text": v.get("text") or "",
+                   "links": list(v.get("links") or []),
+                   "frames": list(v.get("frames") or []), "drawn": True}, home)
 
 
 def can_draw() -> bool:
@@ -413,6 +465,141 @@ def own_site(page: str, website: str) -> bool:
     own, and what is not read is as it was."""
     a, b = _host(page), _host(website)
     return bool(a and b) and (a == b or a.endswith("." + b) or b.endswith("." + a))
+
+
+# ---- whose page: the part of the web a website on file names ----------------
+#
+# THE HOST IS NOT THE ANSWER. A product line or a sub-brand is on file with a
+# website that is a PAGE INSIDE its parent's site (parentco.example/industries/
+# utilities) or a named part of its host (security.parentco.example), and by
+# host alone the parent's global careers page was "on the company's own site":
+# it would have been read and the parent's roles published under the product
+# (blind review, 2026-11-29; five such records were html boards that passed).
+# The owner's ruling is that a parent's board stays held. So a website names a
+# host AND, when it is a page inside a larger site, the path it lives under,
+# and a careers page is the company's only inside that.
+#
+# The careers finders decide the same question the same way (find_site_boards.
+# Whose / careers_rules.ground on their branch): the idea is shared, the code
+# is this file's own, because the reader runs on a bare machine. When the two
+# branches meet, selftest should hold theirs() here equal to the finders'.
+
+# a locale in an address is not a part of a site: acme.com/en-us is acme.com
+# and so is us.acme.com. SHORT ON PURPOSE: a word wrongly on it turns a
+# product line's path into "the whole host" ("it" is somebody's IT division).
+_LOCALE_WORDS = frozenset("en us uk gb ca au de fr es eu usa eng intl global".split())
+_LOCALE_PAIR = re.compile(r"^[a-z]{2}[-_][a-z]{2}$")
+# the page a site's front door answers at is not a part of the site either
+_FRONT_DOOR = frozenset("home index default main welcome".split())
+_FILE_NAME = re.compile(r"\.[a-z0-9]{2,5}$")
+_SECOND_LEVEL = frozenset("co com org net gov ac edu".split())
+
+
+def _locale(word: str) -> bool:
+    return word in _LOCALE_WORDS or bool(_LOCALE_PAIR.match(word))
+
+
+def _registered(host: str) -> str:
+    """acme.co.uk from careers.acme.co.uk, by rule of thumb: the last two
+    labels, three under a two-part country name."""
+    labels = (host or "").split(".")
+    n = 3 if len(labels) >= 3 and len(labels[-1]) == 2 and labels[-2] in _SECOND_LEVEL else 2
+    return ".".join(labels[-n:])
+
+
+def _bare(host: str) -> str:
+    """A host with a locale label in front taken off: us.acme.com is acme.com."""
+    labels = host.split(".")
+    floor = len(_registered(host).split("."))
+    while len(labels) > floor and _locale(labels[0]):
+        labels.pop(0)
+    return ".".join(labels)
+
+
+def _segments(url: str) -> list:
+    """An address's path, lower case, a locale in front of it taken off."""
+    try:
+        path = urllib.parse.urlsplit(url if "//" in url else "https://" + url).path
+    except ValueError:
+        return []
+    segs = [s for s in path.lower().split("/") if s]
+    while segs and _locale(segs[0]):
+        segs.pop(0)
+    return segs
+
+
+def ground(website: str):
+    """(host, base) a website on file names, and no more than it names; None
+    for no website. base is "" for a whole host.
+
+      www.parentco.example/milo/        parentco.example, under /milo only
+      security.parentco.example         that host, not parentco.example above
+      www.acme.example/en-us/           all of acme.example: a locale is no part
+      acme.example/en-us/index.html     all of acme.example: a file in the root
+    """
+    host = _host(website or "")
+    if not host:
+        return None
+    segs = _segments(website)
+    if segs and _FILE_NAME.search(segs[-1]):
+        segs.pop()
+    if segs and segs[-1] in _FRONT_DOOR:
+        segs.pop()
+    return _bare(host), ("/" + "/".join(segs) if segs else "")
+
+
+def _within(page: str, g) -> bool:
+    host, base = g
+    h = _bare(_host(page))
+    if not h or not (h == host or h.endswith("." + host)):
+        return False
+    if not base:
+        return True
+    rel = "/" + "/".join(_segments(page))
+    return h == host and (rel == base or rel.startswith(base + "/"))
+
+
+def theirs(page: str, website: str) -> bool:
+    """Is this address inside what the website on file names: the host (and
+    the hosts under it) and, for a website that is a page inside a larger
+    site, only the path it lives under? A page on the parent's host outside
+    it is the PARENT's, whatever the host says."""
+    g = ground(website)
+    return g is not None and own_site(page, website) and _within(page, g)
+
+
+def site_index(companies) -> dict:
+    """Every website on file by host: {host: [(ground, company id)]}. From
+    EVERY record, wired or not: a record that reads its own board still owns
+    its site."""
+    out: dict = {}
+    for c in companies or []:
+        if isinstance(c, dict) and c.get("id"):
+            g = ground(str(c.get("website") or "").strip())
+            if g:
+                out.setdefault(g[0], []).append((g, c["id"]))
+    return out
+
+
+def closer_claim(page: str, company: dict, index: dict) -> list:
+    """The ids of OTHER records on file whose website names this address more
+    closely than this company's does: the page is inside the part of the site
+    that is THEIR website (acme.example/careers for a record whose website is
+    acme.example, read for one filed at the host above it or a shorter path).
+    A page like that is theirs, and reading it for this company publishes
+    their roles twice."""
+    mine = ground(str(company.get("website") or "").strip())
+    if mine is None:
+        return []
+    rank = (mine[0].count("."), mine[1].count("/"))
+    labels = _bare(_host(page)).split(".")
+    out = set()
+    for i in range(max(1, len(labels) - 1)):
+        for g, other in index.get(".".join(labels[i:]), ()):
+            if other != company.get("id") and _within(page, g) \
+                    and (g[0].count("."), g[1].count("/")) > rank:
+                out.add(other)
+    return sorted(out)
 
 
 def _lines(text: str) -> str:
@@ -1043,8 +1230,10 @@ class Reader:
     """One run over many pages: the cache, the caps and the browser's clock.
 
     For each company, in this order:
-      1. an entry read off a DRAWN page is checked by drawing it again (its
-         plain text says nothing about a list a script loads);
+      1. an entry read off a DRAWN page: one that listed roles, or said none
+         are listed, is checked by drawing it again (its plain text says
+         nothing about a list a script loads); any other answer off a drawn
+         page stands for FRESH_DAYS, with no browser turn and no call;
       2. otherwise the plain page is taken. Unchanged since it was asked,
          and asked inside FRESH_DAYS: the answer on file stands, no call;
       3. a plain page that settles it (listings) is the answer - "none_posted"
@@ -1052,14 +1241,30 @@ class Reader:
          after the markup, and the markup can carry a hidden "no jobs");
       4. anything else - a shell, "none_posted", "unclear", "not a careers
          page", a refused answer - is drawn and asked once more, while the
-         browser has time.
+         browser has time and the caps have room.
     A page that cannot be reached, or a call that did not happen, carries
-    the entry on file while it is younger than FRESH_DAYS, and no longer."""
+    the entry on file while it is younger than FRESH_DAYS, and no longer.
+
+    WHOSE PAGE. `homes` is {company id: its website}. Every view - fetched
+    here or handed in - is held to it by the address it ENDED on (landed):
+    a page that left the company's own site is not read, not sent, and what
+    is on file for it is dropped. With no website for a company the address
+    asked is its own ground, so a page must at least end where it was asked.
+
+    THE TURN. A model call and a browser's draw are the two things a night
+    has too few of, and `tried` is the date a page last TOOK one, written
+    before the attempt whether or not anything came back (_turn). order()
+    sorts on it. It used to sort on `checked`, which every page was given
+    every night whether or not it got a turn, so ties fell to the id and the
+    same few pages took the browser every night while the rest waited for
+    ever (blind review, 2026-11-29: 4 of 60 pages drawn in 7 nights)."""
 
     def __init__(self, cache: dict, *, today: str, budget: Budget,
-                 draw_seconds: float = 600.0, model: str = MODEL):
+                 draw_seconds: float = 600.0, model: str = MODEL,
+                 homes: dict | None = None):
         self.cache, self.today, self.budget = cache, today, budget
         self.draw_seconds, self.model = float(draw_seconds), model
+        self.homes = homes or {}
         self.drawing = 0.0
         self.stats: dict = {}
 
@@ -1076,18 +1281,30 @@ class Reader:
             return None
         return e
 
-    def _carry(self, cid: str, url: str):
+    def _turn(self, cid: str, url: str) -> None:
+        """This page takes a turn (a call or a draw) tonight. Stamped BEFORE
+        the attempt, like the render queue's: a page that reliably fails
+        would otherwise keep its place at the front and block the rest. A
+        page with no answer on file gets a bare entry that holds the stamp
+        and nothing else (no kind: it is no verdict, and nothing reads it as
+        one)."""
+        e = self.cache.get(cid)
+        if not isinstance(e, dict) or e.get("url") != url:
+            e = self.cache[cid] = {"url": url}
+        e["tried"] = self.today
+
+    def _carry(self, cid: str, url: str, what: str = "carried"):
         """The answer on file while it is younger than FRESH_DAYS, marked not
         read tonight. It is the claim "we read this page" made again, so
         robots.txt is asked of its address first: a page that has closed
         itself to us since is dropped, not repeated for two more weeks."""
         e = self.cache.get(cid)
-        if e and fresh(e.get("checked"), self.today):
+        if e and e.get("kind") and fresh(e.get("checked"), self.today):
             if _barred(url):
                 self.cache.pop(cid, None)
                 self._count("kept out by robots.txt")
                 return None
-            self._count("carried")
+            self._count(what)
             return outcome(e, False)
         return None
 
@@ -1109,19 +1326,27 @@ class Reader:
         e = {"url": url, "via": "drawn" if page["drawn"] else "plain", "hash": h,
              "kind": res["kind"], "roles": res["roles"],
              "dropped": res.get("dropped") or 0, "why": res.get("why") or "",
-             "asked": self.today, "checked": self.today}
+             "asked": self.today, "checked": self.today, "tried": self.today}
         self.cache[cid] = e
         self._count(res["kind"])
         if res.get("why") == UNQUOTED_OFF:
             self._count("would be read as empty if the unquoted arm were on")
         return e
 
-    def _view(self, cid: str, fn, url: str):
-        """A page, or None with the reason counted. A page robots.txt keeps
-        us out of loses its entry: what we may not read we do not keep
-        saying we read."""
+    def _view(self, cid: str, fn, url: str, given=None):
+        """A page, or None with the reason counted. `given`: a view (or the
+        exception its fetch raised) taken already. A page robots.txt keeps us
+        out of, or one that left the company's own site, loses its entry: what
+        we may not read, or what is not theirs, we do not keep saying we
+        read."""
+        home = self.homes.get(cid) or url
         try:
-            return prepare(fn(url))
+            if isinstance(given, BaseException):
+                raise given
+            return prepare(landed(fn(url, home) if given is None else given, home))
+        except OffSite:
+            self.cache.pop(cid, None)
+            self._count("leads off the company's own site")
         except robots.Refused as exc:
             if getattr(exc, "kind", "disallowed") == "disallowed":
                 self.cache.pop(cid, None)
@@ -1132,23 +1357,31 @@ class Reader:
             self._count("could not be reached")
         return None
 
-    def read(self, cid: str, url: str, plain: dict | None = None):
+    def read(self, cid: str, url: str, plain=None):
         """One company. Returns outcome() or None (nothing known)."""
         e = self.entry(cid, url)
         if e and e.get("via") == "drawn":
+            if e.get("kind") not in READ and fresh(e.get("asked"), self.today):
+                # ASKED AND ANSWERED, and the answer was not a read: the page
+                # was drawn, the model saw it, and nothing a second draw this
+                # fortnight could add is worth a turn somebody else is
+                # waiting for (or the call a line of changed text would cost)
+                return self._carry(cid, url, "answered inside the window, not drawn again")
             return self._draw(cid, url, e, None)
-        page = prepare(plain) if plain is not None else self._view(cid, plain_view, url)
+        page = self._view(cid, plain_view, url, plain)
         if page is None:
             return self._carry(cid, url)
         if len(page["text"]) < THIN:
             return self._draw(cid, url, e, None)
         h = digest(page)
         if e and e.get("hash") == h and fresh(e.get("asked"), self.today):
-            e["checked"] = self.today
             self._count("unchanged, not asked")
             if e["kind"] in READ:
+                e["checked"] = self.today
                 return outcome(e, True)
             return self._draw(cid, url, e, e)      # still waiting on a browser
+        if not self.budget.full():
+            self._turn(cid, url)
         res = ask(page, self.budget, model=self.model)
         if res is None:
             self._count("not asked")
@@ -1158,9 +1391,21 @@ class Reader:
         return self._draw(cid, url, e, (page, res, h))
 
     def _draw(self, cid: str, url: str, e, fallback):
-        """The drawn page. `fallback` is what stands if no browser, no time
-        or no answer: the entry on file (a dict), or the plain read just
-        made ((page, res, hash)), or None."""
+        """The drawn page. `fallback` is what stands if no browser, no time,
+        no room under the caps or no answer: the entry on file (a dict), or
+        the plain read just made ((page, res, hash)), or None.
+
+        THE BROWSER'S TIME IS COUNTED HERE (self.drawing against
+        draw_seconds), and a page that listed roles may take LISTINGS_SHARE of
+        it at most: those pages go first every night (order), and enough of
+        them would otherwise take every draw and leave the pages that have
+        never had one waiting for ever. One that does not get its draw
+        tonight is carried, dated the night it was read.
+
+        NO DRAW ONCE THE CAPS ARE REACHED. A drawn page is only worth its
+        ten seconds of somebody's server if it can then be asked about; with
+        the call or dollar cap hit, every remaining shell page was still
+        opened and thrown away (blind review, 2026-11-29)."""
         def settle():
             if isinstance(fallback, tuple):
                 return self._record(cid, url, *fallback)
@@ -1168,9 +1413,14 @@ class Reader:
                 return outcome(fallback, True)
             return self._carry(cid, url)
 
-        if not can_draw() or self.drawing >= self.draw_seconds:
+        listed = bool(e) and e.get("kind") == "listings"
+        if not can_draw() or self.drawing >= self.draw_seconds * (LISTINGS_SHARE if listed else 1.0):
             self._count("waiting for a browser turn")
             return settle()
+        if self.budget.full():
+            self._count("not asked")
+            return settle()
+        self._turn(cid, url)
         t0 = time.monotonic()
         page = self._view(cid, drawn_view, url)
         self.drawing += time.monotonic() - t0
@@ -1189,43 +1439,73 @@ class Reader:
         return self._record(cid, url, page, res, h)
 
 
-def order(companies: list, cache: dict) -> list:
-    """Pages that listed roles last time go first, so a posting on the board
-    is re-read every night; then pages never read; then the longest unread."""
+def order(companies: list, cache: dict, today: str | None = None) -> list:
+    """Who goes first, when calls and the browser's time run out before the
+    pages do:
+
+      0  pages that listed roles last time, so a posting on the board is
+         re-read every night;
+      1  pages OWED A TURN: never asked, or asked with no answer, or answered
+         off the plain page and still waiting on a browser, or answered longer
+         ago than FRESH_DAYS;
+      2  pages asked and answered inside FRESH_DAYS (a drawn page's verdict,
+         or "none listed"): out of the front until the window ends.
+
+    Within each, the page whose last TURN is oldest goes first (`tried`: the
+    night it last took a call or a draw; never is oldest), then the id. Not
+    `checked`: that is the night an answer was last confirmed, every page on
+    file got tonight's date whether or not it had a turn, and the queue stood
+    still (see Reader)."""
+    today = today or dt.date.today().isoformat()
+
     def rank(c):
         e = cache.get(c["id"]) or {}
-        return (0 if e.get("kind") == "listings" else 1 if not e else 2,
-                e.get("checked") or "", c["id"])
+        kind = e.get("kind")
+        if kind == "listings":
+            r = 0
+        elif kind and fresh(e.get("asked"), today) and (kind in READ or e.get("via") == "drawn"):
+            r = 2
+        else:
+            r = 1
+        return (r, e.get("tried") or "", c["id"])
     return sorted(companies, key=rank)
 
 
 def read_boards(companies: list, *, today: str | None = None,
                 budget: Budget | None = None, draw_seconds: float = 600.0,
                 workers: int = 8, cache_path: pathlib.Path | None = None,
-                write: bool = True) -> dict:
+                write: bool = True, on_file: list | None = None) -> dict:
     """{company id: outcome} for html boards nothing else could read.
 
     Returns {} having asked nothing when no key is configured. The plain
     pages are fetched together (each is one request to a different site);
-    the model calls and the browser are one at a time, under the caps."""
+    the model calls and the browser are one at a time, under the caps.
+
+    `on_file`: every company record (build_board hands its whole list), so a
+    page inside the part of a site that is ANOTHER record's website is left to
+    that record (closer_claim). Without it only the company's own website is
+    asked."""
     if not llm.key():
         print("  page reader: no ANTHROPIC_API_KEY set; nothing read", flush=True)
         return {}
     today = today or dt.date.today().isoformat()
     cache = load_cache(cache_path)
+    index = site_index(on_file if on_file is not None else companies)
     rd = Reader(cache, today=today, budget=budget or caps_from(),
                 draw_seconds=draw_seconds)
     todo = []
-    for c in order(companies, cache):
+    for c in order(companies, cache, today):
         ref = (c.get("ats") or {}).get("ref")
         if not isinstance(ref, str):
             continue
-        if not own_site(ref, c.get("website") or ""):
-            # not the company's own page (see own_site): never fetched, never
+        site = str(c.get("website") or "")
+        if not theirs(ref, site) or closer_claim(ref, c, index):
+            # not the company's own page (see theirs): never fetched, never
             # sent, and an answer read off it earlier is not this company's
             cache.pop(c["id"], None)
             rd._count("not on the company's own site")
             continue
+        rd.homes[c["id"]] = site
         todo.append(c)
     for c in todo:
         rd.entry(c["id"], c["ats"]["ref"])         # a moved board's old answer goes
@@ -1234,8 +1514,8 @@ def read_boards(companies: list, *, today: str | None = None,
         if (cache.get(c["id"]) or {}).get("via") == "drawn":
             return None
         try:
-            return plain_view(c["ats"]["ref"])
-        except Exception as exc:                   # noqa: BLE001 - told apart in read()
+            return plain_view(c["ats"]["ref"], rd.homes[c["id"]])
+        except Exception as exc:                   # noqa: BLE001 - told apart in Reader._view
             return exc
 
     with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
@@ -1245,15 +1525,10 @@ def read_boards(companies: list, *, today: str | None = None,
         for c, v in zip(todo, views):
             url = c["ats"]["ref"]
             try:
-                if isinstance(v, robots.Refused) and getattr(v, "kind", "disallowed") == "disallowed":
-                    cache.pop(c["id"], None)
-                    rd._count("kept out by robots.txt")
-                    continue
-                if isinstance(v, Exception):
-                    rd._count("could not be reached")
-                    got = rd._carry(c["id"], url)
-                else:
-                    got = rd.read(c["id"], url, plain=v)
+                # (a fetch that raised is handed in as it is: Reader._view
+                # tells a robots.txt refusal and a page that left the site,
+                # which both drop the entry, from a page that failed)
+                got = rd.read(c["id"], url, plain=v)
             except Exception:                       # noqa: BLE001
                 # ONE PAGE DOES NOT END THE NIGHT. What the pages before it
                 # paid for is in the cache, and what is on file for this one
@@ -1297,7 +1572,7 @@ def population(company: dict | None, url: str) -> str:
     nightly reads (read_boards asks own_site of the page and the website)."""
     board = (company or {}).get("ats") or {}
     if board.get("type") == "html" and isinstance(board.get("ref"), str):
-        return POPULATIONS[0] if own_site(url, (company or {}).get("website") or "") \
+        return POPULATIONS[0] if theirs(url, (company or {}).get("website") or "") \
             else POPULATIONS[1]
     return POPULATIONS[2]
 
@@ -1344,7 +1619,13 @@ def trial(a) -> int:
             rec["kind"] = "not asked (cap)"       # and its page is not opened either
         else:
             try:
-                page = prepare(drawn_view(url))
+                # the kind the nightly reads is held to the nightly's rule:
+                # a page that leaves the company's own site is not read
+                home = (known.get(cid) or {}).get("website") \
+                    if rec["population"] == POPULATIONS[0] else None
+                page = prepare(landed(drawn_view(url, home), home))
+            except OffSite:
+                rec["kind"] = "leads off the company's own site"
             except robots.Refused as exc:
                 rec["kind"] = ("kept out by robots.txt"
                                if getattr(exc, "kind", "disallowed") == "disallowed"
@@ -1427,7 +1708,10 @@ def show() -> int:
     cache = load_cache()
     by: dict = {}
     for e in cache.values():
-        by[e.get("kind", "?")] = by.get(e.get("kind", "?"), 0) + 1
+        # (an entry with no kind holds only the night a page took a turn that
+        # came back with nothing: Reader._turn)
+        kind = e.get("kind") or "took a turn, no answer"
+        by[kind] = by.get(kind, 0) + 1
     print(f"{len(cache)} page(s) on file in {CACHE.name}")
     for k in sorted(by):
         print(f"  {k:22} {by[k]:5}")
