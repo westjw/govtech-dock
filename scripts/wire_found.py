@@ -699,6 +699,54 @@ def giant_lifted(cid: str) -> bool:
     return roles.sled_giant(cid)
 
 
+def check_2_way(row: dict) -> str:
+    """How a WIRE row's check 2 stood, in the journal's words: which of the
+    owner's rulings let the board through."""
+    c2 = row.get("check_2") if isinstance(row.get("check_2"), dict) else {}
+    if by_name_form(row):
+        return (f"a name that is the company's in another form, recorded in also_known_as "
+                f"(owner's name-form ruling of {verify_boards.NAME_FORM_RULING})")
+    if by_own_website(row):
+        return (f"the company's own website pointing at it, the board naming nobody "
+                f"(owner's ruling of {WEBSITE_RULING}: the website counts)")
+    if by_website(row):
+        return (f"the website the board links, which is the one on file (ADP states no "
+                f"employer name; owner's ruling of {verify_boards.ADP_RULING})")
+    if isinstance(c2.get("sample"), dict):
+        return ("a sample of its postings, every one of which names the company "
+                "(owner's ruling of 2026-11-27)")
+    return ("the name the board itself states for its employer, which is the company's "
+            "(owner's ruling of 2026-11-18)")
+
+
+def wire_why(rows: list, short_sha: str, planned: str) -> str:
+    """The journal's words for why a batch of boards was wired, built FROM THE
+    ROWS: which of the owner's rulings let each through. It said, for every
+    batch, that "the board itself names the company as the employer" and cited
+    the ruling of 2026-11-18 alone - false for a board wired on the website
+    with no name, on a name in another form or on a confirmed empty list, the
+    very rows the rulings of 2026-11-29 made possible (blind review)."""
+    ways: dict = {}
+    for row in rows:
+        way = check_2_way(row)
+        ways[way] = ways.get(way, 0) + 1
+    extras = []
+    n_empty = sum(1 for r in rows if isinstance(r.get("empty_list"), dict))
+    n_giant = sum(1 for r in rows if isinstance(r.get("giant"), dict))
+    if n_empty:
+        extras.append(f"{many(n_empty, 'board')} read as a confirmed empty list (owner's ruling "
+                      f"of {WEBSITE_RULING}: at least one posting, or a confirmed empty list)")
+    if n_giant:
+        extras.append(f"{many(n_giant, 'giant')} kept to sellers' titles (owner's ruling of "
+                      f"{roles.SLED_GIANTS_RULING})")
+    stood = "; ".join(f"{many(n, 'board')} on {way}" for way, n in ways.items())
+    return (f"{many(len(rows), 'board')} wired on two checks each: the company's own website "
+            f"points to the board, and check 2 stood as follows: {stood}"
+            + "".join(f"; {x}" for x in extras)
+            + f"; each read live first (worklist {short_sha}, planned {planned}). Owner's "
+              f"ruling of 2026-11-18: verified batches are written and he is told after")
+
+
 def check_2_words(row: dict, the: str = "the ") -> str:
     """Check 2 in the words the look ('board names ...') and the record's
     note ('the board names ...') say it: the name the board states, or - on
@@ -6365,11 +6413,7 @@ def cmd_apply(a) -> int:
                       f"printed above, so the write is confirmed")
             bad = admin.save_companies(
                 companies, ACTION,
-                f"{many(n_wire, 'board')} wired on two checks each: the company's own "
-                f"website points to the board, and the board itself names the company "
-                f"as the employer; each read live first (worklist {short_sha}, planned "
-                f"{str(doc.get('generated'))[:16]}). Owner's ruling of 2026-11-18: "
-                f"verified batches are written and he is told after",
+                wire_why(d["wire"], short_sha, str(doc.get("generated"))[:16]),
                 by=by, force=force)
             if bad:
                 print(f"\nSTOPPED: {bad}. Nothing was wired or filed by this write"

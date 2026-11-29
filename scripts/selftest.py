@@ -46205,6 +46205,15 @@ class _WiringBox:
         return next(c for c in json.loads((self.tmp / "companies.json").read_text())
                     if c["id"] == cid)
 
+    def wired_why(self):
+        """The `why` of the journal entry the wiring write made to companies.json
+        ("" where it made none)."""
+        log = self.tmp / "admin_journal.jsonl"
+        entries = [json.loads(x) for x in log.read_text().splitlines() if x.strip()] \
+            if log.exists() else []
+        return next((str(e.get("why") or "") for e in reversed(entries)
+                     if e.get("file") == "companies.json" and e.get("action") == "wire-found"), "")
+
     def by_hand(self, change, why="selftest: a person corrected the record"):
         """A person's own write to companies.json, through the journal."""
         import admin
@@ -46602,6 +46611,14 @@ def check_the_website_counts_for_a_board_that_names_nobody() -> int:
         for cid in found:
             if cid != "web-ok-co" and box.record(cid)["ats"]["type"] != "html":
                 errors += fail(f"{cid} was wired")
+        # THE JOURNAL SAYS WHICH RULING LET THE BOARD THROUGH: it said, of every batch, that the
+        # board itself names the company as the employer, and cited 2026-11-18 alone
+        why = box.wired_why()
+        if "naming nobody" not in why or "the website counts" not in why or "2026-11-29" not in why \
+                or "itself states for its employer" in why:
+            errors += fail(f"the journal's why for a board wired on the website with no name says "
+                           f"{why!r}: it must say the board names nobody and cite the ruling of "
+                           f"2026-11-29, not that the board names the company")
 
     # each condition alone, and where the ruling does not reach at all
     by_id = {"a": {"id": "a", "name": "Aco Co", "website": "https://www.aco.example"},
@@ -46791,6 +46808,9 @@ def check_an_empty_list_counts_only_where_it_is_confirmed() -> int:
                 or "an empty list, confirmed" not in (rec.get("ats_note") or ""):
             errors += fail(f"the confirmed empty board was not wired with a note saying so: "
                            f"{text[-200:]} / {rec.get('ats_note')!r}")
+        if "a confirmed empty list" not in box.wired_why():
+            errors += fail(f"the journal's why for a confirmed empty list does not say so: "
+                           f"{box.wired_why()!r}")
     named = {"ok": True, "stated": True, "names": ["Acme"]}
     for label, kind, c2, shown, want in (
             ("a named empty board, nothing shown", "bamboohr", named, 0, True),
@@ -47066,6 +47086,10 @@ def check_a_name_form_board_is_wired_and_its_name_recorded() -> int:
                            f"{rec.get('also_known_as')} / {rec.get('ats_note')!r}")
         if box.record("form-parent-co").get("also_known_as"):
             errors += fail("a held board's name was recorded as an alias")
+        if "in another form, recorded in also_known_as" not in box.wired_why() \
+                or "2026-11-29" not in box.wired_why():
+            errors += fail(f"the journal's why for a name-form board does not say it was wired on "
+                           f"a name in another form (ruling of 2026-11-29): {box.wired_why()!r}")
     for kind, said in (("workday", {"names": ["Form Wd Systems"], "stated": True}),
                        ("adp", {"names": ["Form Wd Systems"], "stated": True}),
                        ("lever", {"names": ["Form Wd Systems"], "stated": False}),
@@ -47449,6 +47473,10 @@ def check_a_listed_giant_is_read_sales_roles_only() -> int:
                            f"sales-family only: {text[-200:]} / {rec.get('ats_note')!r}")
         if box.record("big-co")["ats"]["type"] != "html":
             errors += fail("a giant that is not listed was wired")
+        if "giants kept to sellers' titles" not in box.wired_why() \
+                and "giant kept to sellers' titles" not in box.wired_why():
+            errors += fail(f"the journal's why for a listed giant does not say it was kept to "
+                           f"sellers' titles: {box.wired_why()!r}")
     return errors
 
 
@@ -48103,6 +48131,12 @@ def check_a_found_board_is_wired_only_on_two_checks() -> int:
             errors += fail(f"the wiring is not one entry by {LABEL} holding exactly the "
                            f"three boards: by {comp[0].get('by')!r}, "
                            f"{sorted(comp[0].get('changes') or {})}")
+        elif "3 boards wired on two checks each" not in str(comp[0].get("why")) \
+                or "3 boards on the name the board itself states for its employer, which is the " \
+                   "company's (owner's ruling of 2026-11-18)" not in str(comp[0].get("why")):
+            errors += fail(f"the journal's why for three boards wired on their names does not say "
+                           f"how check 2 stood (the name the board states, ruling of 2026-11-18): "
+                           f"{comp[0].get('why')!r}")
         filed = json.loads((tmp / bp.FOUND.name).read_text())
         new = filed[len(waiting):]
         want = sorted(set(got["HOLD"]) - {"queued-co", "old-row-co"})
