@@ -40,6 +40,8 @@ import urllib.parse
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 import ats            # noqa: E402
+import careers_rules  # noqa: E402
+import robots         # noqa: E402
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -50,8 +52,9 @@ SUSPECTS = DATA / "ats_suspects.json"
 # "nothing found" would freeze a company out of monitoring forever.
 RETRY_DAYS = 45
 
-CAREER_PATHS = ["/careers", "/careers/", "/jobs", "/company/careers",
-                "/about/careers", "/join-us", "/careers/open-positions"]
+# The guessed paths, most likely first (careers_rules.guesses adds /jobs.htm
+# and its like for a site whose own pages end that way, and caps the list).
+CAREER_PATHS = list(careers_rules.GUESS_PATHS)
 
 # Ordered: a structured API beats a generic careers page.
 #
@@ -82,7 +85,10 @@ MARKERS: list[tuple[str, str]] = [
     ("breezy", rf"({L})\.breezy\.hr"),
     ("bamboohr", rf"({L})\.bamboohr\.com"),
     ("jazzhr", rf"({L})\.applytojob\.com"),
-    ("rippling", r"ats\.rippling\.com/([a-zA-Z0-9-]+)"),
+    # (the embed a careers page frames is ats.rippling.com/embed/<slug>/jobs:
+    # read without this, its slug was "embed", which is nobody's board, and
+    # Camus Energy's framed board was never seen - measured 2026-11-29)
+    ("rippling", r"ats\.rippling\.com/(?:embed/)?([a-zA-Z0-9-]+)"),
     ("icims", rf"({L})\.icims\.com"),
     # Families a field audit found on real govtech careers pages, in plain HTML,
     # that the script simply had no pattern for. This was the single highest
@@ -377,8 +383,14 @@ COMPANY_BUDGET = 45   # default; --budget raises it for a retry sweep
 # relatives, and bare http:// links. Small individually; together they were
 # silently dropping links the rest of the pipeline depended on.
 HREF = re.compile(r"""href\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)""", re.I)
-CAREER_HREF = re.compile(r"(career|jobs?|join-?us|work-?with-?us|employment|"
-                         r"vacanc|open-?positions?|hiring|opportunit)", re.I)
+# NOT "opportunit" (2026-11-29). It was here, and it is what sent a look at
+# a company's home page to /project/white-paper-grant-opportunities-for-
+# problem-solving-courts as its careers link. An address that means careers
+# by it says career-, job- or employment-opportunities, and those words are
+# here already.
+CAREER_HREF = re.compile(r"(career|jobs?|join-?us|join-?(?:our|the)-?team|work-?with-?us|"
+                         r"work-?here|employment|vacanc|open-?positions?|openings|hiring)",
+                         re.I)
 # A path that IS a careers page, rather than one that merely mentions the word.
 CAREER_PATH = re.compile(r"/(careers?|jobs?|join-?us|work-?with-?us|employment|"
                          r"vacanc\w*|open-?positions?)(/|$|\.\w+$)", re.I)
@@ -438,6 +450,67 @@ def career_links(html: str, resp_url: str) -> list[str]:
     return [u for _, u in scored[:8]]
 
 
+# Hosts that are a job platform's without the platform's name leading them.
+_PLATFORM_EXTRA = frozenset({"gusto", "zohorecruit", "trinethire", "comeet", "jobscore",
+                             "hirebridge", "eightfold", "phenompeople", "successfactors",
+                             "sapsf", "ukg", "paycor", "paycom", "jobvite", "workday"})
+
+
+def platform_host(url: str) -> bool:
+    """Is this address on a job platform's host? A careers link that leaves
+    the company's registered domain is followed only when it goes to one:
+    there a board may be named, and it is still held to the name test. Any
+    other domain is somebody else's site (careers_rules.sort_links)."""
+    name = careers_rules.registered(careers_rules.host_of(url)).split(".")[0]
+    return name in VENDOR_HOSTS or name in _PLATFORM_EXTRA
+
+
+def site_links(html: str, resp_url: str, site: str) -> dict:
+    """What a page of the company's offers a finder, by careers_rules' rules:
+    `own` (careers links on their own registered domain, best first),
+    `weak` (own-site addresses that merely contain a careers word: the older
+    reading of any href-shaped text, kept for the links an <a> tag does not
+    show), `platform` (careers links to a job platform's host) and `leaves`
+    ([(address, domain)] careers links to any other registered domain, never
+    followed)."""
+    rows = careers_rules.anchors(html, resp_url)
+    out = careers_rules.sort_links(rows, site, platform_host)
+    have = {u.rstrip("/") for u in out["own"] + out["platform"]}
+    out["weak"] = []
+    for u in career_links(html, resp_url):
+        if u.rstrip("/") in have:
+            continue
+        if careers_rules.same_site(u, site):
+            out["weak"].append(u)
+        elif platform_host(u):
+            out["platform"].append(u)
+        have.add(u.rstrip("/"))
+    out["rows"] = rows
+    return out
+
+
+def sitemap_links(site: str, started: float) -> list[str]:
+    """Careers addresses the site's own sitemap lists, where its robots.txt
+    names a sitemap (the one already read for the home page: robots.sitemaps
+    asks nothing). At most careers_rules.MAX_SITEMAP_READS requests, each
+    through get() and so through robots.txt, on the company's own registered
+    domain only."""
+    todo = [u for u in robots.sitemaps(site) if careers_rules.same_site(u, site)][:1]
+    reads = 0
+    while todo and reads < careers_rules.MAX_SITEMAP_READS:
+        if time.monotonic() - started > COMPANY_BUDGET - 10:
+            break
+        reads += 1
+        r = get(todo.pop(0))
+        if r.outcome != "ok":
+            break
+        found, kids = careers_rules.sitemap_candidates(r.text, site)
+        if found:
+            return found
+        todo = kids[:1] if reads == 1 else []
+    return []
+
+
 def identity_of(kind: str, groups: list, ref) -> str:
     """The tenant name inside a discovered board reference.
 
@@ -475,44 +548,56 @@ def identity_of(kind: str, groups: list, ref) -> str:
     return label
 
 
-def read_marker(html: str, company: dict) -> tuple[dict | None, str]:
+def _board_key(block: dict) -> str:
+    return json.dumps([block.get("type"), block.get("ref")]).lower()
+
+
+def read_marker(html: str, company: dict, skip=()) -> tuple[dict | None, str]:
     """First ATS marker in the page, as a fetchable block, plus the tenant name
     to check it against. Body only, never headers - WordPress.com stamps an ad
-    for join.a8c.com on every response it serves."""
+    for join.a8c.com on every response it serves. `skip` is the boards
+    (_board_key) already asked and found gone: a page that still links one is
+    read for the next board it names."""
     for kind, pat in MARKERS:
-        m = re.search(pat, html, re.I)
-        if not m:
-            continue
-        groups = [g for g in m.groups() if g]
-        if not groups:
-            continue
-        if kind == "workday":
-            if len(groups) < 3:
-                continue
-            block = {"type": kind, "ref": list(groups[:3])}
-            return block, identity_of(kind, groups, block["ref"])
-        ref = groups[0]
-        if kind in URL_MARKERS or "/" in ref or "." in ref:
-            if not ref.startswith("http"):
-                ref = "https://" + ref
-            ident = identity_of(kind, groups, ref)
-            if ident.lower() in RESERVED or ident.lower() in VENDOR_HOSTS:
-                continue          # the vendor's own app host, not a tenant
-            if not ident:
-                # No tenant name anywhere. That is fine when the reference still
-                # pins one employer - ADP's ?cid= and Paycom's ?clientkey= do -
-                # and meaningless for a bare vendor host like app.teamtailor.com,
-                # which identifies nobody and should not reach the review queue.
-                rest = ref.split("//", 1)[-1]
-                if "?" not in rest and len(rest.split("/", 1)) < 2:
-                    continue
-                if "?" not in rest and not rest.split("/", 1)[1].strip("/"):
-                    continue
-            return {"type": kind, "ref": ref}, ident
-        if ref.lower() in RESERVED:
-            continue
-        return {"type": kind, "ref": ref}, identity_of(kind, groups, ref)
+        for m in re.finditer(pat, html, re.I):
+            got = _marker(kind, m)
+            if got is not None and _board_key(got[0]) not in skip:
+                return got
     return None, ""
+
+
+def _marker(kind: str, m) -> tuple[dict, str] | None:
+    """One marker match as (block, tenant name), or None when it names no
+    board (the vendor's own host)."""
+    groups = [g for g in m.groups() if g]
+    if not groups:
+        return None
+    if kind == "workday":
+        if len(groups) < 3:
+            return None
+        block = {"type": kind, "ref": list(groups[:3])}
+        return block, identity_of(kind, groups, block["ref"])
+    ref = groups[0]
+    if kind in URL_MARKERS or "/" in ref or "." in ref:
+        if not ref.startswith("http"):
+            ref = "https://" + ref
+        ident = identity_of(kind, groups, ref)
+        if ident.lower() in RESERVED or ident.lower() in VENDOR_HOSTS:
+            return None          # the vendor's own app host, not a tenant
+        if not ident:
+            # No tenant name anywhere. That is fine when the reference still
+            # pins one employer - ADP's ?cid= and Paycom's ?clientkey= do -
+            # and meaningless for a bare vendor host like app.teamtailor.com,
+            # which identifies nobody and should not reach the review queue.
+            rest = ref.split("//", 1)[-1]
+            if "?" not in rest and len(rest.split("/", 1)) < 2:
+                return None
+            if "?" not in rest and not rest.split("/", 1)[1].strip("/"):
+                return None
+        return {"type": kind, "ref": ref}, ident
+    if ref.lower() in RESERVED:
+        return None
+    return {"type": kind, "ref": ref}, identity_of(kind, groups, ref)
 
 
 def probe(company: dict) -> dict:
@@ -558,11 +643,25 @@ def probe(company: dict) -> dict:
         bad.add(fingerprint(ctl.text))
         catch_all = True
 
-    links = career_links(home.text, home.url)
-    # Only fall back to guessed paths when the page offered nothing. Measured:
-    # 3 companies in 90 needed a guess, and skipping them buys the budget that
-    # the control request and the one-hop crawl cost.
-    guesses = [] if len(links) >= 2 or catch_all else [site + p for p in CAREER_PATHS]
+    # WHERE THE SITE ITSELF SAYS ITS CAREERS PAGE IS (careers_rules; measured
+    # 2026-11-29). Its own careers links, best first; then the links to a job
+    # platform's host. A careers link to ANY OTHER registered domain - a
+    # parent's careers site, a sister company's jobs site - is written down
+    # and never followed: this function used to follow it, and a careers page
+    # on the parent's site was one _is_careers away from being filed as this
+    # company's board.
+    offer = site_links(home.text, home.url, site)
+    leaves = [d for _u, d in offer["leaves"]]
+    links = (offer["own"] + offer["weak"][:1] + offer["platform"])[:careers_rules.MAX_CANDIDATES]
+    # THE SITEMAP ITS robots.txt LISTS, when the page offered no careers link.
+    from_sitemap = [] if offer["own"] else sitemap_links(site, started)
+    # GUESS ONLY WHEN THE SITE OFFERED NOTHING, and never of a host that
+    # answers 200 to anything: there a 200 says nothing at all. (It used to
+    # guess beside ONE offered link too, and a refusal at a guessed /jobs
+    # threw away the /jobs.htm the site had linked and this had read.)
+    guesses = ([] if offer["own"] or from_sitemap or catch_all
+               else [site + p for p in careers_rules.guesses(offer["rows"], site)])
+    guessed = {g.rstrip("/") for g in guesses}
     targets, seen = [], set()
     # A LINK TO ONE PAYLOCITY POSTING IS LEFT TO THE WIRING DOOR (owner,
     # 2026-11-23). Read here, the posting's page named its board and the
@@ -572,81 +671,25 @@ def probe(company: dict) -> dict:
     # and a page whose address LANDED on a posting (a careers address that
     # redirects to one; review of the posting change, 2026-11-23) is not read
     # either: the read is where the fetch landed, never the address asked.
-    left_to_the_door = [t for t in links if posting_link(t)]
-    for t in links + guesses:
+    every = offer["own"] + offer["weak"] + offer["platform"]
+    left_to_the_door = [t for t in every if posting_link(t)]
+    for t in links + from_sitemap + guesses:
         t = t.rstrip("/")
         if t and t not in seen and t != site and not posting_link(t):
             seen.add(t)
             targets.append(t)
 
-    block, slug = read_marker(home.text, company)
-    pages = [(site, home.text)]
-    careers_url, careers_empty = None, False
-    hopped = False
+    dead: set[str] = set()          # boards a page named that answered "gone"
+    gone_note = None
 
-    while True:
-        if block is None:
-            for target in targets:
-                if time.monotonic() - started > COMPANY_BUDGET:
-                    return {"id": company["id"], "found": None, "retry_soon": True,
-                            "note": f"gave up after {COMPANY_BUDGET}s"}
-                r = get(target)
-                if r.outcome == "robots":
-                    continue          # that page is closed to us; the next may not be
-                if r.outcome == "blocked":
-                    where = (target[len(site):] or "/") if target.startswith(site) else target
-                    return {"id": company["id"], "found": None, "retry_soon": True,
-                            "note": f"blocked at {where} (HTTP {r.status})"}
-                if r.outcome != "ok":
-                    continue
-                if posting_link(r.url):
-                    left_to_the_door.append(r.url)
-                    continue          # it landed on a posting: not read (above)
-                if fingerprint(r.text) in bad:
-                    continue          # soft 404: the homepage wearing a new URL
-                pages.append((r.url, r.text))
-                block, slug = read_marker(r.text, company)
-                if block is not None:
-                    break
-                if careers_url is None and _is_careers(r.url, r.text):
-                    careers_url = r.url
-                    careers_empty = bool(NO_OPENINGS.search(visible(r.text)[:4000]))
-        if block is not None or hopped:
-            break
-        # Nothing yet. Try one hop into the pages that tend to hide a careers
-        # link, and re-run link extraction on them.
-        hopped = True
-        if time.monotonic() - started > COMPANY_BUDGET - 6:
-            break
-        more = []
-        for hp in HOP_PATHS:
-            if time.monotonic() - started > COMPANY_BUDGET - 3:
-                break
-            r = get(site + hp)
-            if r.outcome != "ok" or fingerprint(r.text) in bad:
-                continue
-            if posting_link(r.url):
-                left_to_the_door.append(r.url)
-                continue              # it landed on a posting: not read (above)
-            block, slug = read_marker(r.text, company)
-            if block is not None:
-                break
-            found_links = career_links(r.text, r.url)
-            left_to_the_door += [u for u in found_links if posting_link(u)]
-            more += [u for u in found_links
-                     if u.rstrip("/") not in seen and not posting_link(u)]
-        if block is not None:
-            break
-        targets = []
-        for u in more:
-            k = u.rstrip("/")
-            if k not in seen:
-                seen.add(k)
-                targets.append(k)
-        if not targets:
-            break
-
-    if block is not None:
+    def judged(block, slug):
+        """The result for a board a page named - or None when the board
+        answered 404 or 410: a link nobody took down (Camus Energy's home
+        page still named a Greenhouse board that was gone, and the look
+        ended there, one page short of the careers page with the live board
+        in it). A board that failed any other way may be there tomorrow, and
+        that is still the answer for today."""
+        nonlocal gone_note
         ref = block["ref"]
         identity = slug
         try:
@@ -656,9 +699,14 @@ def probe(company: dict) -> dict:
             finally:
                 ats.TIMEOUT = saved
         except Exception as exc:
-            return {"id": company["id"], "found": None, "retry_soon": True,
-                    "note": f"{block['type']}:{str(ref)[:34]} found but unreadable "
-                            f"({str(exc)[:36]})"}
+            res = {"id": company["id"], "found": None, "retry_soon": True,
+                   "note": f"{block['type']}:{str(ref)[:34]} found but unreadable "
+                           f"({str(exc)[:36]})"}
+            if re.search(r"\bHTTP (?:404|410)\b", str(exc)):
+                dead.add(_board_key(block))
+                gone_note = gone_note or res
+                return None
+            return res
         real = [j for j in jobs if (j.get("title") or "").strip()]
         # Every board gets the name test, whatever shape its ref takes. A board
         # found on a company's own careers page is routinely the parent's: an
@@ -685,6 +733,105 @@ def probe(company: dict) -> dict:
                 "note": f"{block['type']}:{str(ref)[:40]}, {len(real)} posting(s) readable",
                 "postings": len(real)}
 
+    def named(html):
+        """What the first live board `html` names comes to, or None."""
+        while True:
+            block, slug = read_marker(html, company, dead)
+            if block is None:
+                return None
+            res = judged(block, slug)
+            if res is not None:
+                return res
+
+    def theirs(url):
+        # where the website on file is, or where it answered from
+        return careers_rules.same_site(url, site) or careers_rules.same_site(url, home.url)
+
+    res = named(home.text)
+    if res is not None:
+        return res
+    pages = [(site, home.text)]
+    careers_url, careers_empty = None, False
+    hopped = stopped = False
+    blocked_note = None
+
+    while True:
+        for target in targets:
+            if time.monotonic() - started > COMPANY_BUDGET:
+                return {"id": company["id"], "found": None, "retry_soon": True,
+                        "note": f"gave up after {COMPANY_BUDGET}s"}
+            r = get(target)
+            if r.outcome == "robots":
+                continue          # that page is closed to us; the next may not be
+            if r.outcome == "blocked":
+                # A REFUSAL IS NOT ASKED TWICE, AND IT TAKES BACK NOTHING
+                # ALREADY READ. The site said no to this address; no other
+                # is tried. A careers page read before the refusal was still
+                # read (Caliper's /jobs.htm, 2026-11-29).
+                where = (target[len(site):] or "/") if target.startswith(site) else target
+                blocked_note = {"id": company["id"], "found": None, "retry_soon": True,
+                                "note": f"blocked at {where} (HTTP {r.status})"}
+                stopped = True
+                break
+            if r.outcome != "ok":
+                continue
+            if posting_link(r.url):
+                left_to_the_door.append(r.url)
+                continue          # it landed on a posting: not read (above)
+            if fingerprint(r.text) in bad:
+                continue          # soft 404: the homepage wearing a new URL
+            if not theirs(r.url) and not platform_host(r.url):
+                # THEIR ADDRESS WENT TO SOMEBODY ELSE'S SITE (an acquired
+                # company's /careers answering with the buyer's). Written
+                # down; nothing on that page is read as this company's.
+                leaves.append(careers_rules.registered(careers_rules.host_of(r.url)))
+                continue
+            pages.append((r.url, r.text))
+            res = named(r.text)
+            if res is not None:
+                return res
+            if careers_url is None and theirs(r.url) and _is_careers(r.url, r.text):
+                careers_url = r.url
+                careers_empty = bool(NO_OPENINGS.search(visible(r.text)[:4000]))
+                if target in guessed:
+                    break         # one real page is the answer to a guess
+        if hopped or stopped or careers_url:
+            break
+        # Nothing yet. Try one hop into the pages that tend to hide a careers
+        # link, and re-run link extraction on them.
+        hopped = True
+        if time.monotonic() - started > COMPANY_BUDGET - 6:
+            break
+        more = []
+        for hp in HOP_PATHS:
+            if time.monotonic() - started > COMPANY_BUDGET - 3:
+                break
+            r = get(site + hp)
+            if r.outcome != "ok" or fingerprint(r.text) in bad:
+                continue
+            if posting_link(r.url):
+                left_to_the_door.append(r.url)
+                continue              # it landed on a posting: not read (above)
+            if not theirs(r.url):
+                continue              # /about went to somebody else's site
+            res = named(r.text)
+            if res is not None:
+                return res
+            hop = site_links(r.text, r.url, site)
+            found_links = hop["own"] + hop["weak"][:1] + hop["platform"]
+            leaves += [d for _u, d in hop["leaves"]]
+            left_to_the_door += [u for u in found_links if posting_link(u)]
+            more += [u for u in found_links
+                     if u.rstrip("/") not in seen and not posting_link(u)]
+        targets = []
+        for u in more:
+            k = u.rstrip("/")
+            if k not in seen and len(targets) < careers_rules.MAX_CANDIDATES:
+                seen.add(k)
+                targets.append(k)
+        if not targets:
+            break
+
     if careers_url:
         # Honest about what this is worth: a careers page with no ATS behind it
         # is a page a person can read and a text scan can sometimes mine. It is
@@ -700,8 +847,19 @@ def probe(company: dict) -> dict:
                 "note": f"{note} ({shown[:44]})",
                 "postings": 0, "weak": True}
 
+    if blocked_note is not None:
+        return blocked_note
+    if gone_note is not None:
+        return gone_note
     if left_to_the_door:
         return {"id": company["id"], "found": None, "note": LEFT_TO_THE_DOOR}
+    leaves = list(dict.fromkeys(d for d in leaves if d))
+    if leaves:
+        # (it starts "no board found" so the coverage count and the admin's
+        # queue file it where they file every look that found none; the rest
+        # is what the owner reads there)
+        return {"id": company["id"], "found": None, "careers_link_to": leaves[:3],
+                "note": "no board found here; their " + careers_rules.leaves_words(leaves)}
     if catch_all:
         return {"id": company["id"], "found": None,
                 "note": "no board found; host answers 200 to any path, so a "
@@ -733,13 +891,17 @@ def _is_careers(url: str, html: str) -> bool:
     heads = re.findall(r"<title[^>]*>(.*?)</title>", html or "", re.I | re.S)[:1]
     heads += re.findall(r"<h1[^>]*>(.*?)</h1>", html or "", re.I | re.S)[:2]
     head = re.sub(r"<[^>]+>", " ", " ".join(heads))
-    if CAREER_PATH.search(path):
+    if CAREER_PATH.search(path) or careers_rules.path_ends_careers(path):
         pass
     elif CAREER_TITLE.search(head) and not ARTICLE_PATH.search(path):
         pass
     else:
         return False
-    return len(visible(html)) >= 400
+    # THE PAGE MUST SAY SO ITSELF (2026-11-29). The path and the title are
+    # the site's label for the page; a /jobs.htm about print jobs, or an
+    # address that answers with a product page, carries no careers words.
+    words = visible(html)
+    return len(words) >= 400 and careers_rules.page_says_careers(words)
 
 
 def main() -> int:
@@ -922,6 +1084,8 @@ def main() -> int:
                 log[r["id"]]["retry_soon"] = True
             if r.get("weak"):
                 log[r["id"]]["weak"] = True
+            if r.get("careers_link_to"):
+                log[r["id"]]["careers_link_to"] = r["careers_link_to"]
             if a.write and r.get("found"):
                 by_id_all[r["id"]]["ats"] = r["found"]
         LOG.write_text(json.dumps(log, indent=1) + "\n")
@@ -1021,6 +1185,11 @@ def main() -> int:
     if weak:
         print(f"\n{len(weak)} more have a careers page with no ATS behind it. "
               "A person can read those; a fetcher mostly cannot.")
+    elsewhere = [r for r in results if r.get("careers_link_to")]
+    if elsewhere:
+        # counts only: the workflow's log is public
+        print(f"{len(elsewhere)} have a careers link that goes to another site (a parent's or "
+              f"a sister company's?). Written in the log for the owner; never followed.")
     if blocked:
         print(f"{len(blocked)} were blocked or unreachable - not a negative, "
               f"and requeued in {RETRY_SOON_DAYS} days.")
@@ -1031,6 +1200,8 @@ def main() -> int:
             log[r["id"]]["retry_soon"] = True
         if r.get("weak"):
             log[r["id"]]["weak"] = True
+        if r.get("careers_link_to"):
+            log[r["id"]]["careers_link_to"] = r["careers_link_to"]
 
     if not a.write:
         print("\ndry run. re-run with --write to record the discoveries.")
