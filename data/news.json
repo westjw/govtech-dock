@@ -1788,7 +1788,7 @@
     "date": "2026-11-27",
     "date_source": "json-ld",
     "first_seen": "2026-11-27",
-    "headline": "Source Selection November 2026 \u00b7 10 min read",
+    "headline": "Source Selection November 2026 \u00b7 6 min read",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.aframesolutions.com/blog/source-selection-protest-lessons-2026"
@@ -2090,7 +2090,7 @@
     "url": "https://aatral.io/news/aatral-newsroom-launch/"
    }
   ],
-  "state": "none_found"
+  "state": "unread"
  },
  "ablespace": {
   "checked_on": "2026-11-28",
@@ -8014,7 +8014,7 @@
     "url": "https://amanomcgann.com/2023/10/cardonecorporatecenter/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "amazon-web-services": {
   "checked_on": "2026-11-28",
@@ -12531,7 +12531,7 @@
    },
    {
     "date": "2026-11-19",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-19",
     "headline": "What Towing Pros Told Us About 2026: Insurance, Drivers, New Rules, AI and More",
     "kind": "press",
@@ -12540,7 +12540,7 @@
    },
    {
     "date": "2026-11-12",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-12",
     "headline": "4 Things Top Tow Operators and Business Owners Do Differently",
     "kind": "press",
@@ -12549,7 +12549,7 @@
    },
    {
     "date": "2026-11-03",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-03",
     "headline": "Towing Business Owners: What Did Paperwork Cost You Last Month?",
     "kind": "press",
@@ -12576,7 +12576,7 @@
    },
    {
     "date": "2026-10-07",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-07",
     "headline": "Fall 2026 Towing, Public Safety, and Auto Recycling Events: Where to Find Autura",
     "kind": "press",
@@ -12702,7 +12702,7 @@
    },
    {
     "date": "2026-06-12",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Autura Pathways: Get to Know Ron Petras",
     "kind": "press",
@@ -14797,7 +14797,7 @@
     "url": "https://batonroute.com/blog/optimizacion-rutas-menos-kilometros-mas-eficiencia/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "bchex": {
   "checked_on": "2026-11-28",
@@ -18444,7 +18444,7 @@
  "blue-voice": {
   "checked_on": "2026-11-28",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "blueconduit": {
   "checked_on": "2026-11-28",
@@ -20196,7 +20196,7 @@
     "url": "https://bostondynamics.com/blog/training-a-humanoid-robot-for-hard-work/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "botcopy": {
   "checked_on": "2026-11-28",
@@ -21861,7 +21861,7 @@
     "url": "https://buspas.com/category/press/feature/"
    }
   ],
-  "state": "none_found"
+  "state": "unread"
  },
  "buspatrol": {
   "checked_on": "2026-11-28",
@@ -27917,7 +27917,7 @@
     "url": "https://www.citiri.com/blog/orat-airport-leaders"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "citiz3n": {
   "checked_on": "2026-11-28",
@@ -34285,7 +34285,7 @@
  "connectpoint": {
   "checked_on": "2026-11-28",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "connixt": {
   "checked_on": "2026-11-28",
@@ -34771,7 +34771,7 @@
     "url": "https://www.consat.com/news/consat-telematics-solution-go-live-in-finnmark/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "constituo-software": {
   "checked_on": "2026-11-28",
@@ -49077,7 +49077,7 @@
     "url": "https://edgeaisolutions.com/blog/my-experience-entering-the-pipeline-assessment-industry/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "edlio": {
   "checked_on": "2026-11-28",
@@ -54018,7 +54018,7 @@
  "epic-io": {
   "checked_on": "2026-11-28",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "epoch-solutions-group": {
   "checked_on": "2026-11-28",
@@ -58181,7 +58181,7 @@
     "url": "https://extradutysolutions.com/insights/management-vs-administration-extra-duty-programs/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "eyeride": {
   "checked_on": "2026-11-28",
@@ -75098,7 +75098,7 @@
     "url": "https://www.hubparking.com/news/pdays-florence-2026-luigi-carparelli-on-italys-parking-evolution/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "huntress": {
   "checked_on": "2026-11-28",
@@ -86658,7 +86658,7 @@
     "url": "https://www.long.com/blog/press-release-weve-partnered-with-rauland-in-alaska/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "justicetext": {
   "checked_on": "2026-11-28",
@@ -93592,7 +93592,7 @@
     "url": "https://www.lexipol.com/resources/blog/a-second-bite-at-the-apple-two-stops-one-dog-and-the-traffic-stop-clock/"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "liberty-defense": {
   "checked_on": "2026-11-28",
@@ -102053,7 +102053,7 @@
     "url": "https://www.millermendel.com/news/maricopa-county-sheriffs-office-implements-innovative-esoph-background-investigation-software-by-miller-mendel/"
    }
   ],
-  "state": "none_found"
+  "state": "unread"
  },
  "millerbernd-manufacturing": {
   "checked_on": "2026-11-28",
@@ -105420,7 +105420,7 @@
   "items": [
    {
     "date": "2026-11-22",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-11-22",
     "headline": "Public Works Cybersecurity: What Minnesota's Water Attacks Taught Leaders Nationwide",
     "kind": "press",
@@ -105429,7 +105429,7 @@
    },
    {
     "date": "2026-11-19",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-11-19",
     "headline": "The Doomsday Prepper's Government Surplus Gift Guide",
     "kind": "press",
@@ -105438,7 +105438,7 @@
    },
    {
     "date": "2026-11-09",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-11-11",
     "headline": "Commercial Dump Truck Insurance: Costs & Savings",
     "kind": "press",
@@ -105447,7 +105447,7 @@
    },
    {
     "date": "2026-11-04",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-11-04",
     "headline": "Best Used SUV: Government Fleet Auction Deals",
     "kind": "press",
@@ -105456,7 +105456,7 @@
    },
    {
     "date": "2026-11-04",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-11-04",
     "headline": "Dump Truck Rental vs. Buying: Break-Even Guide",
     "kind": "press",
@@ -105465,7 +105465,7 @@
    },
    {
     "date": "2026-09-17",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "Mini Skid Steer vs. Full-Size, Tractor & Excavator",
     "kind": "press",
@@ -105474,7 +105474,7 @@
    },
    {
     "date": "2026-09-17",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-28",
     "headline": "2028 Ford Expedition Police Responder: Specs & Tech",
     "kind": "press",
@@ -112361,7 +112361,7 @@
  "offerioai": {
   "checked_on": "2026-11-28",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "ohmio-automotion": {
   "checked_on": "2026-11-28",
@@ -119487,7 +119487,7 @@
  "peerconnect": {
   "checked_on": "2026-11-28",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "peerless-vr": {
   "checked_on": "2026-11-28",
@@ -124104,7 +124104,7 @@
     "url": "https://www.proofpoint.com/de/newsroom/press-releases/proofpoint-ehrt-gewinner-der-global-partner-awards-2026-auf-flaggschiff"
    }
   ],
-  "state": "items"
+  "state": "none_found"
  },
  "propel": {
   "checked_on": "2026-11-28",
@@ -127023,7 +127023,7 @@
     "url": "https://rapidsos.com/blog/google-rapidsos-text-911-with-rcs/"
    }
   ],
-  "state": "unread"
+  "state": "none_found"
  },
  "raptor-technologies": {
   "checked_on": "2026-11-28",
@@ -135657,7 +135657,7 @@
     "url": "https://sentrycs.com/lt/news/ondas-completes-acquisition-of-sentrycs-a-global-leader-in-counter-uas-cyber-technology/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "senturo": {
   "checked_on": "2026-11-28",
@@ -137275,7 +137275,7 @@
  "silverride": {
   "checked_on": "2026-11-28",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "simcare": {
   "checked_on": "2026-11-28",
@@ -145873,7 +145873,7 @@
  "t2-systems": {
   "checked_on": "2026-11-28",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "tablet-command": {
   "checked_on": "2026-11-28",
@@ -150698,7 +150698,7 @@
     "url": "https://www.transoftsolutions.com/news/aerocentral-brings-enhanced-geospatial-capabilities-and-operational-insights/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "transparent-language": {
   "checked_on": "2026-11-28",
@@ -160561,7 +160561,7 @@
     "url": "https://whiparound.com/blog/reduce-fleet-fuel-waste-connected-data/"
    }
   ],
-  "state": "items"
+  "state": "unread"
  },
  "whoosh": {
   "checked_on": "2026-11-28",
@@ -160680,7 +160680,7 @@
  "whooster-inc": {
   "checked_on": "2026-11-28",
   "items": [],
-  "state": "none_found"
+  "state": "unread"
  },
  "wi-plat-co-ltd": {
   "checked_on": "2026-11-28",
