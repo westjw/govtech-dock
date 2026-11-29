@@ -66737,6 +66737,29 @@ def check_the_careers_rules_hold_at_their_edges() -> int:
         errors += fail(f"the sweep followed {grant} for the word 'opportunities' in its address: "
                        f"{net.reads}")
 
+    # the sweep reads a link that merely holds a careers word for the boards it names, and
+    # never marks the page it reaches as a careers page (a guide titled "Careers in ...")
+    guide = "/careers-in-public-safety-guide"
+    life = "/about/life-at-acme"
+    for cid, link, path, want in (("weakgd", "Read more", guide, False),
+                                  ("stronglife", "Careers", life, True)):
+        site = _wb_site(cid)
+        title = "Careers in Public Safety: A Guide" if not want else "Careers at Acme Gov"
+        with _SiteBoardsWeb(fsb, {site: (200, _cf_home(f'<p><a href="{path}">{link}</a></p>')),
+                                  site + path: (200, f"<html><head><title>{title}</title></head>"
+                                                     f"<body><h1>{title}</h1>{_CF_PLAIN_WORDS}"
+                                                     f"</body></html>")}) as net:
+            rec = asyncio.run(fsb.look(_site_boards_co(cid, "Acme Gov", site), "static",
+                                       fsb.read_plain))
+        marks = [pg["final"] for pg in rec["pages"] if pg.get("careers")]
+        read = path in [u[len(site):] if u.startswith(site) else u for u in net.reads]
+        if bool(marks) != want or not read:
+            errors += fail(f"the sweep, a link {link!r} to {path} titled {title!r}: "
+                           f"{'marked' if marks else 'not marked'} as a careers page "
+                           f"(want {'marked' if want else 'not marked'}; a link that only holds "
+                           f"a careers word is read for boards and never marks), "
+                           f"{'read' if read else 'not read'}: {net.reads}, {rec['pages']}")
+
     # robots.sitemaps is asked of the host's own scheme
     keep_maps = dict(robots._SITEMAPS)
     try:

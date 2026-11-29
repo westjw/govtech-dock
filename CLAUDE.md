@@ -3538,7 +3538,11 @@ found, and the rules below are the ones that review changed.
   careers by its whole label or one whole segment of its address, and
   `careers_rules.ARTICLE_PATH` (blog, news, press, resources, insights,
   articles, stories, posts, events, webinars, projects, case studies, white
-  papers) is the one list `discover_ats` and the sweep both use.
+  papers) is the one list `discover_ats` and the sweep both use. The sweep
+  still reads one link that merely holds a careers word (`pick_links` rank 2),
+  for the boards it names, as it always did; the page it reaches is never
+  MARKED a careers page (`absorb(..., weak=True)`), so the door cannot file a
+  guide called "Careers in Public Safety" as the company's careers page.
 - **A page naming boards is asked of at most `MAX_BOARDS_JUDGED` (3) of them,
   and none once the company's time is spent.** A board that answers 404 or
   410 is passed over for the next one a page names; with no cap, one page of

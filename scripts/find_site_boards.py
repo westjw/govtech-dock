@@ -3133,9 +3133,11 @@ def _flat(items) -> list[str]:
 
 
 def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = False,
-           via: str | None = None) -> bool:
+           via: str | None = None, weak: bool = False) -> bool:
     """File one page's reading into the company's record. True when it was a
-    page of their own site that could be read.
+    page of their own site that could be read. `weak` is a page reached by a
+    link that merely holds a careers word (pick_links rank 2 and below): read
+    for the boards it names, never marked as a careers page.
 
     THE WHOLE RULE IS IN WHICH LIST A REFERENCE LANDS IN. `candidates` only
     from a page that is the company's own and nobody else's (`Whose.of` says
@@ -3255,12 +3257,13 @@ def absorb(rec: dict, pr: dict, hop: int, who: "Whose | str", guessed: bool = Fa
                 rec["says_no_openings"] = True
             page["note"] = f"{len(boards)} board reference(s)"
             # A CAREERS PAGE OF THEIR OWN (2026-11-29): the site linked it,
-            # listed it or answered a guess with it; its path or its title
-            # says careers; and where its address says only "jobs", its own
-            # words say careers too (careers_rules.page_vouches). Marked, so a
+            # listed it or answered a guess with it (never a link that merely
+            # held a careers word: `weak`); its path or its title says
+            # careers; and where its address says only "jobs", its own words
+            # say careers too (careers_rules.page_vouches). Marked, so a
             # page with no board behind it can be filed as what it is. Never
             # the home page, and never a page two records share.
-            if (own and (hop > 0 or guessed)
+            if (own and (hop > 0 or guessed) and not weak
                     and careers_page(final, pr["html"], pr.get("words") or "")
                     and careers_rules.page_vouches(final, pr["html"])):
                 page["careers"] = True
@@ -3539,7 +3542,7 @@ async def look(company: dict, mode: str, read, plain=read_plain,
                               "address already asked")})
             continue
         done.add(key)
-        readable = absorb(rec, pr, item["hop"], who, via=item["via"])
+        readable = absorb(rec, pr, item["hop"], who, via=item["via"], weak=item["rank"] >= 2)
         landed[key] = rec["pages"][-1]
         if _key(item["url"]) in from_map:
             rec["pages"][-1]["note"] = (rec["pages"][-1]["note"]
