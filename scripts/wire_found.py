@@ -421,6 +421,17 @@ def ref_problem(kind, ref) -> str | None:
         if f"{host}|{site}" != ref:
             return (f"an Oracle Recruiting Cloud board is written as its host and its site "
                     f"number, '{host}|{site}', not {ref[:120]!r}")
+    if kind in ("amazonjobs", "ibmcareers"):
+        # THESE TWO TYPES HAVE ONE FORM, THEIR READER'S OWN (2026-11-29): amazon.jobs a business as
+        # ats.AMAZONJOBS_BUSINESSES spells it, 'aws' ('AWS', ' aws', 'aws\n', 'Amazon Web Services' and
+        # 'aws|x' are refused), IBM's careers search the one page address exactly. The reader refuses
+        # every other string before it asks anything; without this the door met such a ref only as a
+        # failed size question ('size unknown ... skipped with the giants') or an unreadable board,
+        # never as an unusable one, and apply's own ref check passed it (review of 2026-11-29)
+        try:
+            (ats.amazonjobs_ref if kind == "amazonjobs" else ats.ibmcareers_ref)(ref)
+        except ats.AtsError as exc:
+            return str(exc)
     if board_proposals.paylocity_posting(kind, ref):
         # one job's address written as a board (an older finder's file, or one
         # made by hand): its reader would read the posting's page as a board

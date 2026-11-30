@@ -6414,7 +6414,10 @@ rewired by this; the session runs the door.
   or none, raises ("another business's row"), is never dropped in silence and
   never kept, and nothing of that answer is read (`ats.amazonjobs_check`). The refs
   are a closed set, `ats.AMAZONJOBS_BUSINESSES` ('aws', and no other until one is
-  measured and added): 'amazon', 'AWS', '' or a list is refused before a request.
+  measured and added): 'amazon', 'AWS', '' or a list is refused before a request, and
+  the wiring door refuses the same refs as unusable, in the reader's own words
+  (`wire_found.ref_problem`: without it such a ref was met only as a failed size
+  question or an unreadable board).
 - **`company_name` IS NOT THE BUSINESS, and it filters nothing.** It is the employing
   LEGAL ENTITY: AWS-tagged rows state 'Amazon Web Services, Inc.' (119 of the 127
   sales rows), 'Amazon Development Center U.S., Inc.', 'Amazon Web Services, Inc. -
@@ -6545,7 +6548,8 @@ the type `ibmcareers`. No record is rewired by this; the session runs the door.
 
 - **The ref is the careers search page, exactly** (`ats.IBMC_PAGE`,
   https://www.ibm.com/careers/search; `ats.ibmcareers_ref`: any other string
-  raises before anything is asked). IBM is the only company on this API (POST
+  raises before anything is asked, and the wiring door refuses it as unusable in
+  the same words: `wire_found.ref_problem`). IBM is the only company on this API (POST
   https://www-api.ibm.com/search/api/v2, appId 'careers', scope 'careers2'), so
   there is no tenant to carry: the ref is the one page a person opens, and the
   API and the filter are IBM's own constants.

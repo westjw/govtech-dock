@@ -8886,6 +8886,18 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
             got, exc = read(main_routes(), ref=ref)
             pin(got is None and isinstance(exc, ats.AtsError) and not sent and "not a business" in str(exc),
                 f"the ref {ref!r} was read, or asked of the site before it was refused: {exc} {sent}")
+        # ...and the wiring door refuses the same refs as unusable, in the reader's own words, never
+        # letting one through to be met as a failed size question (wire_found.ref_problem)
+        for ref, ok in (("aws", True), ("AWS", False), (" aws", False), ("aws\n", False),
+                        ("Amazon Web Services", False), ("amazon", False), ("retail", False),
+                        ("aws|x", False), ("", False), (None, False), (["aws"], False)):
+            problem = wf.ref_problem("amazonjobs", ref)
+            pin((problem is None) == ok and (ok or bool(problem)),
+                f"the door's ref_problem('amazonjobs', {ref!r}) is {problem!r}: a board is wired only as the "
+                f"business the reader is built for, 'aws'")
+            if not ok and ref and isinstance(ref, str):
+                pin("not a business" in str(problem),
+                    f"the door's ref_problem('amazonjobs', {ref!r}) does not say it in the reader's words: {problem!r}")
 
         # ---- robots.txt, redirects, statuses, bodies: each raises in its own words ----------
         got, exc = read(main_routes(), refusing=(HOST,))
@@ -28226,6 +28238,14 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
             raises(f"the ref {bad!r}", rows, exc, ("not the IBM careers search",))
             if sent or asked:
                 errors += fail(f"ibmcareers: the ref {bad!r} was asked about before it was refused: {sent}")
+            # ...and the wiring door refuses the same refs as unusable, in the reader's own words, never
+            # letting one through to be met as a failed size question (wire_found.ref_problem)
+            problem = wf.ref_problem("ibmcareers", bad)
+            if not problem or (isinstance(bad, str) and bad and "not the IBM careers search" not in problem):
+                errors += fail(f"ibmcareers: the door's ref_problem({bad!r}) is {problem!r}, not the reader's "
+                               f"own words: a board is wired only as the one page address")
+        if wf.ref_problem("ibmcareers", PAGE) is not None:
+            errors += fail("ibmcareers: the door refuses the one page address the reader reads")
 
         # ---- a refusal is a fact: robots.txt, a redirect, a status, a body ----------------
         rows, exc = read(answer(GOOD), refuse=True)
