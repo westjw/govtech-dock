@@ -28612,6 +28612,16 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
             got = says({_ID_ORA_PAGE: page, UNF: _ID_ORA_COUNT})
             if got["names"] or got["stated"] or words not in (got["how"] or ""):
                 errors += fail(f"oracle probe: {why} was read as a name: {got['names']} {got['how']!r}")
+        # the door writes a board only as '<host>|<site number>': a bare host (the old form, read as a
+        # guessed CX_1), a spelling with spaces or capitals, or another host is no ref it may wire
+        import wire_found as wf
+        for ref, ok in ((REF, True), (H, False), (f"{H.upper()}|{N}", False), (f"{H} | {N}", False),
+                        (f"{H}|", False), (f"https://{H}|{N}", False), ("evil.example|CX_1", False),
+                        ([H, N], False), (None, False)):
+            problem = wf.ref_problem("oracle", ref)
+            if (problem is None) != ok or (not ok and not problem):
+                errors += fail(f"oracle: the door's ref_problem({ref!r}) is {problem!r}: a board is wired "
+                               f"only in the one form '<host>|<site number>'")
         # the public link, and the board's key: a site is its host AND its number
         for ref, link in ((REF, f"https://{H}/hcmUI/CandidateExperience/en/sites/{N}"),
                           (H, f"https://{H}/hcmUI/CandidateExperience/en/sites/CX_1"),
@@ -48885,7 +48895,7 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
 
       GIANTS IT COULD NOT SEE. The owner ruled the giants out of this round,
       and the door counted what the reader returned. The Workday reader asks
-      two sales searches and the Oracle reader takes one reply, so a company
+      two sales searches and the Oracle reader the site's sales categories, so a company
       with thousands of openings read as 180, or as 25, and was wired or
       filed. Now the board's own total is asked first (one request, and a
       giant is never read at all), and a board whose size nobody can show is

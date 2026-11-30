@@ -399,6 +399,20 @@ def ref_problem(kind, ref) -> str | None:
         if canon != ref:
             return (f"an ADP board is written as its career centre's own link names it, "
                     f"{canon!r}, not {ref[:120]!r}")
+    if kind == "oracle":
+        # AN ORACLE BOARD IS WRITTEN AS ITS HOST AND ITS SITE NUMBER,
+        # '<host>|<site number>' (ats.oracle_ref; 2026-11-29). The one-string
+        # form is a bare host, read as the site CX_1 the first reader assumed:
+        # the door never writes a guess. And a spelling with spaces or capitals
+        # reads as the same board and keys as another (board_key lower-cases
+        # and does not strip a part), so it would walk past the holder check
+        try:
+            host, site = ats.oracle_ref(ref)
+        except ats.AtsError as exc:
+            return str(exc)
+        if f"{host}|{site}" != ref:
+            return (f"an Oracle Recruiting Cloud board is written as its host and its site "
+                    f"number, '{host}|{site}', not {ref[:120]!r}")
     if board_proposals.paylocity_posting(kind, ref):
         # one job's address written as a board (an older finder's file, or one
         # made by hand): its reader would read the posting's page as a board

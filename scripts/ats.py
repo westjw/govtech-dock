@@ -2218,9 +2218,9 @@ def fetch_paylocity(ref: str) -> list[dict]:
 # THE REF is "<host>|<site number>" (`oracle_ref`): the REST host (a
 # <label>.fa.<label>.oraclecloud.com, lower-case) and the site's NUMBER, which
 # the page's <base> states as data-sitenumber. The number is not the name in
-# the site's address on every tenant (a tenant's page can read .../sites/
-# Lucyzodion while its number is CX_16), which is why it is stated and never
-# derived from an address. The one-string form every older ref is - a host, or
+# the site's address on every tenant (a tenant on file links its site as
+# .../sites/<name>, a name and no CX_<n> number), which is why it is stated and
+# never derived from an address. The one-string form every older ref is - a host, or
 # its https origin - stays readable as the site the old reader always asked,
 # CX_1 (ORACLE_SITE_OLD; no company on file holds one).
 #

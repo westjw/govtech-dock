@@ -411,7 +411,10 @@ EIGHTFOLD_SHARED_HOST = "app.eightfold.ai"
 _ADP = re.compile(r"([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})"
                   r"(?:\|([0-9]{0,20}(?:_[0-9]{1,20})?))?(?:\|[a-z]{2}_[a-z]{2})?")
 ADP_DEFAULT_CC = "19000101_000001"
-# the platforms whose board is a whole host: any address on it is the board
+# the platforms whose board is a whole host: any address on it is the board.
+# (An Oracle board is its host AND its site number, "<host>|<site number>"
+# - two sites of one host are two boards - which this split at the first
+# slash keeps whole, since the ref has none; a bare host is the old form.)
 HOST_BOARDS = ("jibe", "oracle", "applicantpro", "teamtailor", "successfactors")
 # the words wire_found.py writes on a wired record's note and a held row's
 # doubt when a site asks for a Workable board by its account number (its
