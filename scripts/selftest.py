@@ -7219,6 +7219,21 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
 
     # kind, ref, the company on file, routes, POST body, the names stated, n,
     # and the PAGE that must be asked of robots.txt (None: a feed alone).
+    # (an amazon.jobs business's sales category, its first page the whole search: two rows
+    # of one employing entity, the search the feed says it answered the one asked)
+    AJ_URL = ats.amazonjobs_url("aws", None, ats.AMAZONJOBS_SALES, 0, ats.AMAZONJOBS_PAGE)
+    AJ_FEED = json.dumps({
+        "error": None, "hits": 2, "facets": {}, "content": {},
+        "jobs": [{"id_icims": f"700000{i}", "job_path": f"/en/jobs/700000{i}/account-executive-{i}",
+                  "title": f"Account Executive {i}", "business_category": "aws",
+                  "job_category": ats.AMAZONJOBS_SALES[1], "company_name": "Acme Gov Systems, Inc."}
+                 for i in (1, 2)],
+        "job_posting_search_request": json.dumps({"jobPostingSearchRequest": {
+            "query": "", "filterFacets": [
+                {"name": "businessCategory", "values": [{"name": "aws"}]},
+                {"name": "category", "values": [{"name": ats.AMAZONJOBS_SALES[1]}]}],
+            "start": "0", "size": str(ats.AMAZONJOBS_PAGE),
+            "locationFacets": [[{"name": "normalizedCountryCode", "values": [{"name": "USA"}]}]]}})})
     BOARDS = [
         ("ashby", "snd", "Social News Desk", {A_FEED: ASHBY_FEED, A_PAGE: _ID_ASHBY}, None,
          ["Social News Desk"], 1, A_PAGE),
@@ -7296,6 +7311,10 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
         # never the group or the host; n the list's own count)
         ("eightfold", _ID_EF, "Acme Gov Systems", {_ID_EF: _ef_page(), _ef_search_url(0): _ID_EF_FIRST},
          None, ["Acme Gov Systems"], 1, _ID_EF),
+        # (the company_name of the rows of the business's sales category: the employing
+        # entity, never the business or the ref; n that search's count)
+        ("amazonjobs", "aws", "Acme Gov Systems", {AJ_URL: AJ_FEED}, None,
+         ["Acme Gov Systems, Inc."], 2, None),
     ]
 
     keep = (ats.requests.get, ats.requests.post, ats.HTTP_CACHE, ats.HOST_PAUSE,
@@ -8093,7 +8112,8 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
                                         else "q6NaVfwI" if kind == "jobvitefeed"
                                         else "41234-acme" if kind == "trinethire"
                                         else ["acmegov", "wd5", "Careers"] if kind == "workday"
-                                        else _ID_PH if kind == "phenom" else "acme")
+                                        else _ID_PH if kind == "phenom"
+                                        else "aws" if kind == "amazonjobs" else "acme")
                 if got["stated"]:
                     errors += fail(f"{kind}: a board that did not answer stated a name")
                 # a blip is "unreadable" - asked again another day - and is
@@ -8456,6 +8476,507 @@ def _adp_network(boards=None, content=None, shift=None, hop=None):
         yield seen
     finally:
         ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = keep
+
+
+def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
+    """AWS's roles on amazon.jobs, a site that lists EVERY Amazon business
+    (2026-11-29), driven through ats.requests with answers written here by
+    hand - every id, title, place, entity and host made up - and nothing that
+    can reach a real host. A page of 3 rows and a cap of 7 stand in for the
+    feed's 100 and this reader's 300.
+
+    THE BUSINESS: the ref is the business the feed tags each row with
+    (business_category), asked as the site's own filter and held row by row;
+    a ref of any other form, 'amazon', 'AWS' or a list, is refused before a
+    request; a row of another business, one tagged 'no-business-category'
+    that states the business's entity as its employer included, is never
+    kept and the answer is never read in part; company_name (the employing
+    legal entity) is NOT the business and filters nothing.
+    THE READ: three searches (the site's sales category, 'account
+    executive', 'account manager'), every request a page's - robots.txt asked
+    first (refusing it raises, nothing more is asked, a later search's
+    refusal leaves the next unasked), the crawler's own name, the host gate,
+    no redirect followed (to another host or to itself, the target never
+    asked), read as a stream capped as it arrives, nothing written to the
+    HTTP cache, at most AMAZONJOBS_REQUESTS_MAX requests (the 13th never
+    sent). Never a keyword search that is no sales search.
+    WHOLE OR NOT AT ALL, each in its own words and never []: another status,
+    a 429, non-JSON, JSON that is no object, an answer past the byte cap, an
+    answer that stops mid-body, the feed's `error` (HTTP 200, hits 0, jobs
+    null: a result_limit over 100 - not a zero), hits that is no integer,
+    jobs that is no list of objects, an answer that does not say it answered
+    THIS search (another term, no business filter in its echo, another
+    offset), a count past the cap (never read in part, the next search not
+    asked), a count that moves between pages, a page short of or past the
+    rows the count leaves, a posting listed twice in one search, a row whose
+    address is not /en/jobs/<number>/<slug> naming its own number, a row of
+    another category in the category's search - and a read that lists
+    nothing in all three searches. A walk ends where the count says (hits 6
+    is two requests, never a third); the one zero is hits 0, jobs [] and the
+    echo.
+    THE ROWS: one a posting across the searches; the address the site's own
+    posting page, never url_next_step; posted the day posted_date states
+    ('June  5, 2026'), never updated_time; the place the row's own and each
+    other place once; 'Virtual Location' no city; the ad kept in full
+    (description, then both qualifications under their headings) and the
+    pay read from its text.
+    THE SIZE AND THE NAME: the business's count in one request for one row,
+    past the search cap allowed and never zero; the probe states the
+    distinct company_name of the first page, `stated` only where that page is
+    the whole search, hosts empty, never the ref - and proven() refuses a
+    board whose rows state two entities and passes one that states the
+    company's.
+    THE REST OF THE REPO: FETCHERS, STRUCTURED, the public link, the
+    desk's link, the door's size question, add_company's verify.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    import add_company
+    import admin as adm
+    import build_board as bb
+    import coverage as cov
+    import page_belt
+    import verify_boards as vb
+    import wire_found as wf
+    errors = 0
+
+    def pin(ok, msg):
+        nonlocal errors
+        if not ok:
+            errors += fail(f"amazonjobs: {msg}")
+
+    SALES, SLUG = ats.AMAZONJOBS_SALES[1], ats.AMAZONJOBS_SALES[0]
+    HOST = "www.amazon.jobs"
+
+    def job(n, title=None, biz="aws", cat=SALES, name="Acme Cloud, Inc.", **over):
+        num = 7000000 + n
+        t = title or f"Account Executive {n}"
+        slug = re.sub(r"[^a-z0-9]+", "-", t.lower()).strip("-")
+        j = {"id": f"00000000-0000-4000-8000-{n:012d}", "id_icims": str(num), "title": t,
+             "job_path": f"/en/jobs/{num}/{slug}", "location": "US, TX, Austin",
+             "locations": [json.dumps({"location": "US, TX, Austin"})], "city": "Austin", "state": "TX",
+             "country_code": "USA", "posted_date": "June  5, 2026", "updated_time": "3 days",
+             "description": f"<p>Sell product {n}.</p><br/>The base pay for this position ranges from "
+                            f"100,000.00 - 150,000.00 USD annually.",
+             "basic_qualifications": "- Five years selling<br/>- A degree",
+             "preferred_qualifications": "- Public sector", "business_category": biz,
+             "job_category": cat, "company_name": name,
+             "url_next_step": f"https://account.acme.example/jobs/{num}/apply"}
+        j.update(over)
+        return j
+
+    def answer(jobs, hits, term="", cat=None, offset=0, size=None, biz="aws", error=None, **raw):
+        filters = [{"name": "businessCategory", "values": [{"name": biz}]}]
+        if cat:
+            filters.append({"name": "category", "values": [{"name": cat}]})
+        echo = {"jobPostingSearchRequest": {
+            "query": term, "excludeFacets": [], "filterFacets": filters, "start": str(offset),
+            "size": str(ats.AMAZONJOBS_PAGE if size is None else size), "sort": {}, "location": None,
+            "accessLevel": "EXTERNAL", "includeFacets": [],
+            "locationFacets": [[{"name": "normalizedCountryCode", "values": [{"name": "USA"}]}]]}}
+        got = {"error": error, "hits": hits, "facets": {}, "content": {}, "jobs": jobs,
+               "job_posting_search_request": json.dumps(echo)}
+        got.update(raw)
+        return got
+
+    sent, asked, gated, web, drained, sipped, refused = [], [], [], {}, [], [], set()
+
+    class Resp:
+        def __init__(self, code, text="", headers=None, url="", chunks=None):
+            self.status_code, self.headers, self.url = code, dict(headers or {}), url
+            self._body, self.content, self.encoding = text, text.encode("utf-8"), "utf-8"
+            self._chunks = chunks
+
+        @property
+        def text(self):                  # an answer taken whole, not read as a stream
+            drained.append(self.url)
+            return self._body
+
+        def json(self):
+            drained.append(self.url)
+            return json.loads(self._body)
+
+        def iter_content(self, chunk_size=1):
+            if self._chunks is not None:
+                yield from self._chunks()
+                return
+            for i in range(0, len(self.content), chunk_size):
+                sipped.append(len(self.content[i:i + chunk_size]))
+                yield self.content[i:i + chunk_size]
+
+        def close(self):
+            pass
+
+    def key_of(url):
+        q = up.parse_qs(up.urlsplit(url).query, keep_blank_values=True)
+        return (q.get("base_query", [""])[0], (q.get("category[]") or [None])[0],
+                int(q["offset"][0]), int(q["result_limit"][0]))
+
+    def get(url, **kw):
+        sent.append((url, kw))
+        v = web.get(key_of(url))
+        if isinstance(v, Resp):
+            v.url = v.url or url
+            return v
+        if v is None:
+            return Resp(404, url=url)
+        return Resp(200, json.dumps(v), {"content-type": "application/json; charset=utf-8"}, url)
+
+    def robots_says(url):
+        asked.append(url)
+        if any(r in url for r in refused):
+            raise ats.RobotsRefused(f"robots.txt asks crawlers not to read {url}")
+
+    def serve(routes, refusing=()):
+        for x in (sent, asked, gated, drained, sipped):
+            x.clear()
+        web.clear()
+        refused.clear()
+        web.update(routes)
+        refused.update(refusing)
+
+    raw_titles = []
+
+    def read(routes, ref="aws", refusing=()):
+        serve(routes, refusing)
+        try:
+            got = ats.fetch_amazonjobs(ref)
+            raw_titles[:] = [r["title"] for r in got]      # (before plain_rows tidies a title)
+            return ats.plain_rows(got), None
+        except Exception as exc:                            # noqa: BLE001 - said by the pin
+            return None, exc
+
+    def keys():
+        return [key_of(u) for u, _ in sent]
+
+    # the main read: the sales category over two pages (5 rows), 'account executive' holding
+    # one of them again and one seller filed in another category, 'account manager' the one zero
+    CAT = [job(1), job(2, "Sales Manager 2", locations=[json.dumps({"location": "US, TX, Austin"}),
+                                                       json.dumps({"location": "US, WA, Seattle"}),
+                                                       json.dumps({"location": "US, TX, Austin"})]),
+           job(3, "Senior Seller 3", city="Virtual Location - Indiana", state="IN",
+               location="US, IN, Virtual Location - Indiana",
+               locations=[json.dumps({"location": "US, IN, Virtual Location - Indiana"})]),
+           job(4, posted_date="not a date"), job(5, "Account  Executive 5 ")]
+    OUT = job(6, "ProServe Account Executive 6", cat="Solutions Architect")
+
+    def main_routes(over=None):
+        r = {("", SLUG, 0, 3): answer(CAT[:3], 5, "", SALES, 0, 3),
+             ("", SLUG, 3, 3): answer(CAT[3:], 5, "", SALES, 3, 3),
+             ("account executive", None, 0, 3): answer([CAT[0], OUT], 2, "account executive", None, 0, 3),
+             ("account manager", None, 0, 3): answer([], 0, "account manager", None, 0, 3)}
+        r.update(over or {})
+        return r
+
+    held = (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, ats.FETCH_DETAILS,
+            dict(ats._HOST_NOT_BEFORE), dict(ats._LAST_429), ats.AMAZONJOBS_PAGE,
+            ats.AMAZONJOBS_SEARCH_MAX, ats.AMAZONJOBS_REQUESTS_MAX, ats.AMAZONJOBS_ANSWER_MAX)
+    cache = pathlib.Path(tempfile.mkdtemp(prefix="amazonjobs-cache-"))
+    try:
+        ats.requests.get, ats.ask_robots = get, robots_says
+        ats._host_gate = gated.append
+        ats.HTTP_CACHE, ats.FETCH_DETAILS = cache, False
+        ats.AMAZONJOBS_PAGE, ats.AMAZONJOBS_SEARCH_MAX = 3, 7
+
+        # ---- the real constants: a read can never pass its request cap -------------------------
+        pin(ats.AMAZONJOBS_REQUESTS_MAX <= 12 and ats.AMAZONJOBS_BUSINESSES == {"aws"}
+            and len(ats.AMAZONJOBS_SEARCHES) * -(-held[8] // held[7]) <= ats.AMAZONJOBS_REQUESTS_MAX
+            and all((t in ("account executive", "account manager") and c is None) or (t is None and c == ats.AMAZONJOBS_SALES)
+                    for t, c in ats.AMAZONJOBS_SEARCHES) and held[7] == 100 and held[8] == 300,
+            "the read's constants are not three sales searches, pages of 100, a cap of 300 rows a "
+            "search and at most 12 requests a read for the one business AWS")
+
+        # ---- the read: three searches, one row a posting --------------------------------------
+        rows, exc = read(main_routes())
+        want = [CAT[0]["title"], "Sales Manager 2", "Senior Seller 3", "Account Executive 4",
+                "Account Executive 5", "ProServe Account Executive 6"]
+        if exc or [r["title"] for r in rows] != want:
+            errors += fail(f"amazonjobs: the three searches did not read as one row a posting: "
+                           f"{exc or [r['title'] for r in rows]}")
+        else:
+            pin(raw_titles == want, f"the reader's own rows do not carry each title as a person reads it "
+                                    f"(one run of spaces, none at the ends): {raw_titles}")
+            pin(keys() == [("", SLUG, 0, 3), ("", SLUG, 3, 3), ("account executive", None, 0, 3),
+                           ("account manager", None, 0, 3)],
+                f"the requests were not the category's two pages and the two terms' one each: {keys()}")
+            qs = [up.parse_qs(up.urlsplit(u).query, keep_blank_values=True) for u, _ in sent]
+            pin(all(q.get("business_category[]") == ["aws"] and q.get("country") == ["USA"]
+                    and q.get("loc_query") == [""] for q in qs)
+                and all(up.urlsplit(u).netloc == HOST and up.urlsplit(u).path == "/en/search.json" for u, _ in sent),
+                "a request did not ask the business's own filter (business_category[]=aws) and the USA on "
+                "the feed's own address")
+            pin(all(kw.get("headers", {}).get("User-Agent") == ats.UA["User-Agent"]
+                    and kw.get("allow_redirects") is False and kw.get("stream") is True for _, kw in sent)
+                and gated == [u for u, _ in sent] and asked == [u for u, _ in sent],
+                "a request was not the crawler's own name, with no redirect followed, as a stream, at the "
+                "host gate, after robots.txt was asked of that very address")
+            pin(not drained and not list(cache.iterdir()),
+                "an answer was taken whole (resp.text / resp.json) or written to the HTTP cache")
+            by = {r["title"]: r for r in rows}
+            pin(all(r["url"] == f"https://{HOST}" + j["job_path"] for r, j in zip(rows, CAT + [OUT]))
+                and not any("account.acme" in r["url"] or "apply" in r["url"] for r in rows),
+                "a posting's address is not the site's own posting page (job_path), or is the apply form")
+            pin(by["Account Executive 5"]["posted"] == "2026-06-05" and by["Account Executive 4"]["posted"] is None,
+                "posted is not the day posted_date states ('June  5, 2026'), or a date that is no date is a day")
+            pin(by["Sales Manager 2"]["location"] == "US, TX, Austin; US, WA, Seattle"
+                and by["Senior Seller 3"]["location"] == "US, IN, Virtual Location - Indiana"
+                and by["Senior Seller 3"]["office_hint"] == {"city": None, "state": "IN", "country": "USA"}
+                and by["Account Executive 5"]["office_hint"] == {"city": "Austin", "state": "TX", "country": "USA"},
+                "the place is not the row's own with each other place once, or 'Virtual Location' is a city")
+            ad = by["Account Executive 5"]["jd"]
+            pin("Sell product 5." in ad and "Basic Qualifications\n- Five years selling\n- A degree" in ad
+                and "Preferred Qualifications\n- Public sector" in ad and "<" not in ad,
+                "the ad is not kept in full as plain text (description, then both qualifications under headings)")
+            pin(by["Account Executive 5"]["comp"] and by["Account Executive 5"]["comp"]["min"] == 100000
+                and by["Account Executive 5"]["comp"]["max"] == 150000,
+                "the pay stated as text at the end of the ad is not read")
+            pin(not any("mode" in r for r in rows), "a mode was invented (the feed states none it keeps true)")
+
+        # ---- the business: every row held to it, a ref held to the closed set ------------------
+        for label, bad in (("another business's row", job(9, biz="advertising", name="Acme Ads LLC")),
+                           ("a row tagged no-business-category that states the business's own entity",
+                            job(9, biz="no-business-category")),
+                           ("a row of no business", job(9, biz=None))):
+            got, exc = read(main_routes({("", SLUG, 3, 3): answer([CAT[3], bad], 5, "", SALES, 3, 3)}))
+            pin(got is None and isinstance(exc, ats.AtsError) and "another business's row" in str(exc),
+                f"{label} was kept, or dropped in silence, instead of raising in its own words: {exc}")
+        got, exc = read(main_routes({("account manager", None, 0, 3): answer(
+            [job(8, "Account Manager 8", name="Acme Cloud Development Center, Inc.")], 1, "account manager", None, 0, 3)}))
+        pin(exc is None and len(got) == 7 and any(r["title"] == "Account Manager 8" for r in got),
+            "a row of the business whose company_name is another legal entity was refused: company_name is "
+            "the employing entity, and the business is the business_category")
+        got, exc = read(main_routes({("", SLUG, 3, 3): answer([CAT[3], job(9, cat="Software Development")], 5, "", SALES, 3, 3)}))
+        pin(got is None and "category" in str(exc), f"a row of another category in the category's search was kept: {exc}")
+        for ref in ("amazon", "AWS", "aws ", "", None, ["aws"], "advertising"):
+            got, exc = read(main_routes(), ref=ref)
+            pin(got is None and isinstance(exc, ats.AtsError) and not sent and "not a business" in str(exc),
+                f"the ref {ref!r} was read, or asked of the site before it was refused: {exc} {sent}")
+
+        # ---- robots.txt, redirects, statuses, bodies: each raises in its own words ----------
+        got, exc = read(main_routes(), refusing=(HOST,))
+        pin(got is None and isinstance(exc, ats.RobotsRefused) and not sent and len(asked) == 1,
+            f"robots.txt refusing the feed did not raise and ask nothing more: {exc} {asked}")
+        got, exc = read(main_routes(), refusing=("base_query=account+executive",))
+        pin(got is None and isinstance(exc, ats.RobotsRefused)
+            and keys() == [("", SLUG, 0, 3), ("", SLUG, 3, 3)] and len(asked) == 3,
+            f"robots.txt refusing the second search did not stop the read there: {exc} {keys()}")
+        for label, resp, needle in (
+                ("a redirect to another host", Resp(301, headers={"Location": "https://other.example/x"}), "redirect, not followed"),
+                ("a redirect to itself", Resp(302, headers={"Location": "/en/search.json?base_query=&loc_query=&country=USA&business_category%5B%5D=aws&category%5B%5D=" + SLUG + "&result_limit=3&offset=0&sort=relevant"}), "redirect, not followed"),
+                ("a 404", Resp(404), "HTTP 404"), ("a 403", Resp(403), "HTTP 403"), ("a 500", Resp(500), "HTTP 500"),
+                ("a 503", Resp(503), "HTTP 503"),
+                ("a page where JSON was asked", Resp(200, "<html>not json</html>", {"content-type": "text/html"}), "did not answer JSON"),
+                ("JSON that is no object", Resp(200, "[1, 2]", {"content-type": "application/json"}), "not an object")):
+            got, exc = read(main_routes({("", SLUG, 0, 3): resp}))
+            pin(got is None and isinstance(exc, ats.AtsError) and needle in str(exc),
+                f"{label} did not raise in its own words ({needle!r}): {exc}")
+            if "redirect" in label:
+                pin(all("other.example" not in a for a in asked) and len(sent) == 1,
+                    f"{label} was followed or its target asked of robots.txt: {asked} {len(sent)}")
+        got, exc = read(main_routes({("", SLUG, 0, 3): Resp(429, headers={"Retry-After": "7"})}))
+        pin(got is None and isinstance(exc, ats.RateLimited), f"a 429 was not raised as the gate's own: {exc}")
+        ats._HOST_NOT_BEFORE.clear(), ats._HOST_NOT_BEFORE.update(held[5])
+        ats._LAST_429.clear(), ats._LAST_429.update(held[6])
+        ats.AMAZONJOBS_ANSWER_MAX = 100_000
+        big = Resp(200, json.dumps({"x": "y" * 200_000}), {"content-type": "application/json"})
+        got, exc = read(main_routes({("", SLUG, 0, 3): big}))
+        pin(got is None and "more than 100,000 bytes" in str(exc) and sum(sipped) < len(big.content),
+            f"an answer past the byte cap was not refused as it arrives: {exc} {sum(sipped)}")
+        ats.AMAZONJOBS_ANSWER_MAX = held[10]
+
+        def torn():
+            yield b'{"error": null, "hits": 5'
+            raise ats.requests.ConnectionError("reset by peer")
+        got, exc = read(main_routes({("", SLUG, 0, 3): Resp(200, "x", chunks=torn)}))
+        pin(got is None and isinstance(exc, ats.AtsError) and "network error" in str(exc),
+            f"an answer that stopped mid-body did not raise as a network error: {exc}")
+
+        # ---- an answer is read only whole -----------------------------------------------------
+        first = ("", SLUG, 0, 3)
+        for label, body, needle in (
+                ("the feed's error for a result_limit over 100 (HTTP 200, hits 0, jobs null)",
+                 {"error": "Result limit cannot be greater than 100", "hits": 0, "facets": {}, "jobs": None},
+                 "answered an error"),
+                ("an error beside rows", answer(CAT[:3], 5, "", SALES, 0, 3, error="busy"), "answered an error"),
+                ("no error key", {k: v for k, v in answer(CAT[:3], 5, "", SALES, 0, 3).items() if k != "error"}, "shape measured"),
+                ("hits True", answer(CAT[:3], True, "", SALES, 0, 3), "shape measured"),
+                ("hits a string", answer(CAT[:3], "5", "", SALES, 0, 3), "shape measured"),
+                ("hits 3.0", answer(CAT[:3], 3.0, "", SALES, 0, 3), "shape measured"),
+                ("hits negative", answer([], -1, "", SALES, 0, 3), "shape measured"),
+                ("jobs null", answer(None, 5, "", SALES, 0, 3), "shape measured"),
+                ("a row that is a string", answer(["x", CAT[1], CAT[2]], 5, "", SALES, 0, 3), "shape measured"),
+                ("no echo of the search", answer(CAT[:3], 5, "", SALES, 0, 3, job_posting_search_request=None), "another search's answer"),
+                ("an echo that is not JSON", answer(CAT[:3], 5, "", SALES, 0, 3, job_posting_search_request="{"), "another search's answer"),
+                ("another term's answer", answer(CAT[:3], 5, "account manager", SALES, 0, 3), "another search's answer"),
+                ("an answer for the whole of Amazon (no business filter in its echo)",
+                 dict(answer(CAT[:3], 5, "", SALES, 0, 3),
+                      job_posting_search_request=json.dumps({"jobPostingSearchRequest": {
+                          "query": "", "filterFacets": [{"name": "category", "values": [{"name": SALES}]}],
+                          "start": "0", "size": "3", "locationFacets": [[{"name": "normalizedCountryCode",
+                                                                          "values": [{"name": "USA"}]}]]}})),
+                 "another search's answer"),
+                ("another business in its echo", answer(CAT[:3], 5, "", SALES, 0, 3, biz="advertising"), "another search's answer"),
+                ("another category in its echo", answer(CAT[:3], 5, "", "Software Development", 0, 3), "another search's answer"),
+                ("another offset's answer", answer(CAT[:3], 5, "", SALES, 3, 3), "another search's answer"),
+                ("another size's answer", answer(CAT[:3], 5, "", SALES, 0, 100), "another search's answer"),
+                ("another country's answer", answer(CAT[:3], 5, "", SALES, 0, 3, job_posting_search_request=answer(
+                    CAT[:3], 5, "", SALES, 0, 3)["job_posting_search_request"].replace('"USA"', '"CAN"')),
+                 "another search's answer"),
+                ("rows short of the count", answer(CAT[:2], 5, "", SALES, 0, 3), "answered 2 rows at offset 0, where 3 follow"),
+                ("rows past the count", answer(CAT[:3] + [CAT[3]], 5, "", SALES, 0, 3), "answered 4 rows at offset 0, where 3 follow"),
+                ("a row with no title", answer([CAT[0], CAT[1], dict(CAT[2], title="  ")], 5, "", SALES, 0, 3), "not a posting"),
+                ("a row with no company_name", answer([CAT[0], CAT[1], dict(CAT[2], company_name=None)], 5, "", SALES, 0, 3), "not a posting"),
+                ("a row whose address is another host's", answer([CAT[0], CAT[1], dict(CAT[2], job_path="https://other.example/en/jobs/7000003/x")], 5, "", SALES, 0, 3), "not a posting"),
+                ("a row whose address names another number", answer([CAT[0], CAT[1], dict(CAT[2], job_path="/en/jobs/7000099/senior-seller-3")], 5, "", SALES, 0, 3), "not a posting"),
+                ("a row whose address climbs", answer([CAT[0], CAT[1], dict(CAT[2], job_path="/en/jobs/7000003/../x")], 5, "", SALES, 0, 3), "not a posting"),
+                ("a row with no id_icims", answer([CAT[0], CAT[1], dict(CAT[2], id_icims=None)], 5, "", SALES, 0, 3), "not a posting")):
+            got, exc = read(main_routes({first: body}))
+            pin(got is None and isinstance(exc, ats.AtsError) and needle in str(exc),
+                f"{label} did not raise in its own words ({needle!r}): {exc}")
+
+        # ---- pages: the walk ends where the count says, and the count holds -----------------
+        got, exc = read(main_routes({("", SLUG, 0, 3): answer(CAT[:3], 6, "", SALES, 0, 3),
+                                       ("", SLUG, 3, 3): answer(CAT[3:5] + [job(7)], 6, "", SALES, 3, 3)}))
+        pin(exc is None and keys()[:3] == [("", SLUG, 0, 3), ("", SLUG, 3, 3), ("account executive", None, 0, 3)],
+            f"a count of 6 over pages of 3 was not read in exactly two requests (never a third at offset 6): {exc} {keys()}")
+        got, exc = read(main_routes({("", SLUG, 3, 3): answer(CAT[3:], 4, "", SALES, 3, 3)}))
+        pin(got is None and "moved from 5 to 4" in str(exc), f"a count that moved between pages was read: {exc}")
+        got, exc = read(main_routes({("", SLUG, 3, 3): answer([CAT[2], CAT[4]], 5, "", SALES, 3, 3)}))
+        pin(got is None and "distinct" in str(exc), f"a posting listed on two pages (a count read in part) was read: {exc}")
+        got, exc = read(main_routes({("", SLUG, 3, 3): answer([CAT[3]], 5, "", SALES, 3, 3)}))
+        pin(got is None and "never read in part" in str(exc), f"a short second page was read as the end of the search: {exc}")
+        got, exc = read(main_routes({("", SLUG, 0, 3): answer([CAT[0], CAT[0], CAT[1]], 5, "", SALES, 0, 3)}))
+        pin(got is None and isinstance(exc, ats.AtsError), f"a posting listed twice in one answer was read: {exc}")
+        # a search of the cap reads whole; one past it never does, and the next is not asked
+        seven = [job(20 + i) for i in range(7)]
+        got, exc = read(main_routes({("", SLUG, 0, 3): answer(seven[:3], 7, "", SALES, 0, 3),
+                                       ("", SLUG, 3, 3): answer(seven[3:6], 7, "", SALES, 3, 3),
+                                       ("", SLUG, 6, 3): answer(seven[6:], 7, "", SALES, 6, 3)}))
+        pin(exc is None and len(got) == 9 and len(sent) == 5, f"a search of exactly the cap (7) was not read whole: {exc} {len(sent)}")
+        for hits in (8, 10000):
+            got, exc = read(main_routes({first: answer(seven[:3], hits, "", SALES, 0, 3)}))
+            pin(got is None and f"counts {hits} postings, more than the 7" in str(exc) and len(sent) == 1,
+                f"a search counting {hits}, past the cap, was read in part or the next search asked: {exc} {len(sent)}")
+        # the one zero is a search with nothing in it; every search empty is no business with nothing open
+        got, exc = read(main_routes({("", SLUG, 0, 3): answer([], 0, "", SALES, 0, 3)}))
+        pin(exc is None and len(got) == 2 and keys()[0] == ("", SLUG, 0, 3) and keys()[1][0] == "account executive",
+            f"a category search with nothing in it (hits 0, jobs [], its echo) was not the one zero, in one request: {exc}")
+        got, exc = read({("", SLUG, 0, 3): answer([], 0, "", SALES, 0, 3),
+                         ("account executive", None, 0, 3): answer([], 0, "account executive", None, 0, 3),
+                         ("account manager", None, 0, 3): answer([], 0, "account manager", None, 0, 3)})
+        pin(got is None and isinstance(exc, ats.AtsError) and "listed nothing" in str(exc),
+            f"a read that listed nothing in all three searches was returned as a list or kept as no openings: {got} {exc}")
+        # the request cap: the fourth request of a three-request read is never sent
+        ats.AMAZONJOBS_REQUESTS_MAX = 3
+        got, exc = read(main_routes())
+        pin(got is None and "more than 3 requests" in str(exc) and len(sent) == 3,
+            f"a read past its request cap was not stopped before the request: {exc} {len(sent)}")
+        ats.AMAZONJOBS_REQUESTS_MAX = held[9]
+        pin(all(urlparts.netloc == HOST for urlparts in (up.urlsplit(u) for u, _ in sent)),
+            "a request went to a host other than the feed's")
+
+        # ---- the business's size, and the name its rows state ---------------------------------
+        def size_routes(over=None):
+            r = {("", None, 0, 1): answer([job(1)], 4784, "", None, 0, 1)}
+            r.update(over or {})
+            return r
+        serve(size_routes())
+        n = ats.amazonjobs_total("aws")
+        pin(n == 4784 and keys() == [("", None, 0, 1)],
+            f"the business's count (past the search cap) was not read in one request for one row: {n} {keys()}")
+        for label, body, needle in (
+                ("zero", answer([], 0, "", None, 0, 1), "nothing open"),
+                ("an error", answer([], 0, "", None, 0, 1, error="x"), "shape measured"),
+                ("another business's row", answer([job(1, biz="advertising")], 4784, "", None, 0, 1), "another business's row"),
+                ("an answer to another search", answer([job(1)], 4784, "account manager", None, 0, 1), "another search's answer"),
+                ("two rows for a size of one", answer([job(1), job(2)], 4784, "", None, 0, 1), "nothing open")):
+            serve(size_routes({("", None, 0, 1): body}))
+            try:
+                ats.amazonjobs_total("aws")
+                pin(False, f"the size was read from {label}")
+            except ats.AtsError as exc2:
+                pin(needle in str(exc2), f"the size from {label} raised in other words than {needle!r}: {exc2}")
+        try:
+            serve({})
+            ats.amazonjobs_total("amazon")
+            pin(False, "the size of a business no reader is built for was asked")
+        except ats.AtsError:
+            pin(not sent, "the size of an unknown business was asked of the site first")
+
+        # the probe: one request, the first page of the category; stated only over the whole search
+        two = [job(1), job(2, name="Acme Cloud Services LLC"), job(3)]
+        ats.AMAZONJOBS_PAGE = 5
+        serve({("", SLUG, 0, 5): answer(two, 3, "", SALES, 0, 5)})
+        said = vb.board_says("amazonjobs", "aws")
+        pin(said["names"] == ["Acme Cloud Services LLC", "Acme Cloud, Inc."] and said["stated"] is True
+            and said["n"] == 3 and said["hosts"] == set()
+            and said["failed"] is None and keys() == [("", SLUG, 0, 5)],
+            f"the probe did not state every distinct company_name of the whole first search in one request, "
+            f"with no host: {said}")
+        co = {"id": "acme-cloud", "name": "Acme Cloud", "website": "https://acme.example/"}
+        pin(vb.proven(co, said)["ok"] is False and "Acme Cloud Services LLC" in vb.proven(co, said)["why"],
+            "a board whose rows state two employing entities was proven the company's")
+        serve({("", SLUG, 0, 5): answer([job(1), job(2)], 2, "", SALES, 0, 5)})
+        one = vb.board_says("amazonjobs", "aws")
+        pin(vb.proven(co, one)["ok"] is True and one["names"] == ["Acme Cloud, Inc."],
+            f"a board whose rows state the company's own entity was not proven its: {vb.proven(co, one)}")
+        ats.AMAZONJOBS_PAGE = 3
+        serve({("", SLUG, 0, 3): answer(two, 5, "", SALES, 0, 3)})
+        part = vb.board_says("amazonjobs", "aws")
+        pin(part["stated"] is False and part["names"] and vb.proven(co, part)["ok"] is False,
+            f"names read off the first page of a longer search were stated: {part}")
+        serve({("", SLUG, 0, 3): answer([job(1, biz="advertising")], 1, "", SALES, 0, 3)})
+        bad = vb.board_says("amazonjobs", "aws")
+        pin(bad["names"] == [] and bad["failed"] is not None and "another business's row" in str(bad["how"]),
+            f"a probe of another business's rows stated a name: {bad}")
+        serve({("", SLUG, 0, 3): answer([], 0, "", SALES, 0, 3)})
+        empty = vb.board_says("amazonjobs", "aws")
+        pin(empty["names"] == [] and empty["failed"] is not None and not empty["stated"],
+            f"a probe of a business whose sales category lists nothing stated a name or did not fail: {empty}")
+        for ref in ("amazon", "AWS"):
+            serve({})
+            said2 = vb.board_says("amazonjobs", ref)
+            pin(said2["names"] == [] and not sent, f"the probe asked the site, or stated a name, for the ref {ref!r}")
+
+        # ---- the rest of the repo -------------------------------------------------------------
+        pin(ats.FETCHERS.get("amazonjobs") is ats.fetch_amazonjobs and "amazonjobs" in cov.STRUCTURED
+            and "amazonjobs" in adm.STRUCTURED_ATS and "amazonjobs" in vb.NAMES_ITS_EMPLOYER
+            and page_belt.ATS_NAME.get("amazonjobs") == "Amazon Jobs"
+            and "amazonjobs:{" in (ROOT / "index.html").read_text()
+            and "f.type === 'amazonjobs'" in (ROOT / "admin.html").read_text()
+            and "amazonjobs" in wf.PARTIAL,
+            "amazonjobs is missing from a table that lists the types the crawl reads (FETCHERS, "
+            "coverage.STRUCTURED, admin.STRUCTURED_ATS, verify_boards.NAMES_ITS_EMPLOYER, page_belt.ATS_NAME, "
+            "index.html's ATSHOW, admin.html's link, wire_found.PARTIAL)")
+        site = "https://acme.example/careers"
+        pin(bb.board_url({"ats": {"type": "amazonjobs", "ref": "aws"}, "website": site}) == ats.amazonjobs_page("aws")
+            and "business_category%5B%5D=aws" in ats.amazonjobs_page("aws")
+            and bb.board_url({"ats": {"type": "amazonjobs", "ref": "amazon"}, "website": site}) == site,
+            "the public link is not the site's own search for the business's sales roles, or links a ref "
+            "that is no business")
+        serve(size_routes())
+        total, how = add_company.board_total({"type": "amazonjobs", "ref": "aws"})
+        pin(total == 4784 and "amazon.jobs" in how, f"the door's size question did not take the feed's count: {total} {how}")
+        serve({})
+        total, how = add_company.board_total({"type": "amazonjobs", "ref": "amazon"})
+        pin(total is None and "not a business" in how and not sent,
+            f"the size of a ref that is no business was not 'unknown' with the reason, unasked: {total} {how}")
+        serve(main_routes())
+        ok, detail = add_company.verify({"type": "amazonjobs", "ref": "aws"})
+        pin(ok is True and detail == "6 posting(s) readable",
+            f"add_company.verify did not read the board once and say how many postings: {ok} {detail}")
+        serve(main_routes())
+        ok, detail = add_company.verify({"type": "amazonjobs", "ref": "amazon"})
+        pin(ok is False and "not a business" in detail and not sent,
+            f"add_company.verify read a ref that is no business: {ok} {detail}")
+    finally:
+        (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, ats.FETCH_DETAILS) = held[:5]
+        ats._HOST_NOT_BEFORE.clear(), ats._HOST_NOT_BEFORE.update(held[5])
+        ats._LAST_429.clear(), ats._LAST_429.update(held[6])
+        (ats.AMAZONJOBS_PAGE, ats.AMAZONJOBS_SEARCH_MAX, ats.AMAZONJOBS_REQUESTS_MAX,
+         ats.AMAZONJOBS_ANSWER_MAX) = held[7:11]
+        shutil.rmtree(cache, ignore_errors=True)
+    return errors
 
 
 def check_the_adp_reader_reads_its_whole_board() -> int:
@@ -9258,6 +9779,7 @@ def check_a_stated_name_does_not_loosen_the_older_doors() -> int:
                    "jobvitefeed",                                                # 2026-11-23
                    "trinethire", "jobscore", "clearcompany",                     # 2026-11-24
                    "phenom", "eightfold",                                                     # 2026-11-27
+                   "amazonjobs",                                                     # 2026-11-29
                    "workday"}                          # 2026-11-27: on a sample, the door's alone
     if vb._ALWAYS_NAMED != {"greenhouse", "workable", "jibe"} or set(new) != named_since:
         errors += fail(f"the types judge() is forgiving on have changed: "
@@ -31515,7 +32037,8 @@ def check_what_the_second_review_of_the_new_readers_found_stays_fixed() -> int:
                     "oracle": "acme.fa.us2.oraclecloud.com", "jibe": "careers.acme.test",
                     "adp": "cbabd1ae-568b-4f70-933b-3f462f76c1b5", "gusto": "acme-c850a9b3",
                     "gem": "acme", "successfactors": "https://jobs.acme.example/",
-                    "eightfold": "https://careers.acme.example/careers?domain=acme.example"}
+                    "eightfold": "https://careers.acme.example/careers?domain=acme.example",
+                    "amazonjobs": "aws"}
     # the public page each sample's board answers at (fifth blind review: a
     # Gusto or Gem link to the wrong page passed a test that asked only for
     # https:// and not the website)
@@ -31532,7 +32055,9 @@ def check_what_the_second_review_of_the_new_readers_found_stays_fixed() -> int:
         "zohorecruit": "https://acme.zohorecruit.com/jobs/Careers",
         "comeet": "https://www.comeet.com/jobs/acme/F7.009",
         "gusto": "https://jobs.gusto.com/boards/acme-c850a9b3", "gem": "https://jobs.gem.com/acme",
-        "successfactors": "https://jobs.acme.example/search/"}
+        "successfactors": "https://jobs.acme.example/search/",
+        "amazonjobs": "https://www.amazon.jobs/en/search?base_query=&loc_query=&country=USA"
+                      "&business_category%5B%5D=aws&category%5B%5D=sales-advertising-account-management"}
     for kind in sorted(set(ats.FETCHERS) - {"html"}):
         if kind not in page_belt.ATS_NAME:
             errors += fail(f"page_belt.ATS_NAME has no name for {kind!r}: the belt prints the bare type")
@@ -56826,6 +57351,7 @@ def check_the_boards_found_card_opens_what_it_names() -> int:
         "jobvitefeed": "qAcmefwX", "trinethire": "41234-acme-gov", "jobscore": "acmegov", "clearcompany": "acmegov",
         "successfactors": "https://jobs.acme.test", "phenom": "https://careers.acme.test/careers/us/en/",
         "eightfold": "https://careers.acme.test/careers?domain=acme.test",
+        "amazonjobs": "aws",
     }
     types = sorted(t for t in ats.FETCHERS if t != "html")
     missing = [t for t in types if t not in SAMPLES]
@@ -83526,6 +84052,7 @@ def main() -> int:
     errors += check_a_board_is_proven_only_by_its_own_stated_name()
     errors += check_a_stated_name_does_not_loosen_the_older_doors()
     errors += check_the_adp_reader_reads_its_whole_board()
+    errors += check_amazonjobs_reads_one_business_whole_and_names_it()
     errors += check_an_adp_link_keeps_its_career_centre_and_language()
     errors += check_an_adp_board_is_proven_by_its_own_website_only()
     errors += check_an_adp_board_is_wired_on_its_website_by_the_door()

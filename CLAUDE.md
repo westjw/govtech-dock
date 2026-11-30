@@ -4839,7 +4839,7 @@ The owner, on coverage (28.5% of 2,442 companies have a board we read): "we neee
 
 **B. Name-form boards** (`verify_boards.NAME_FORMS`, `name_form`, `wire_found.form_proof`). His ruling of 2026-11-27 for 19 boards, made a rule: where the board's stated name and the company's differ ONLY IN FORM the board is wired and the board's name is recorded in `also_known_as` (apply writes it). `proven()` is untouched and still refuses every one. Five shapes and nothing else: `legal-form` (PBC, ", a public benefit corporation", a trailing "Au"), `furniture` (one name is the START of the other and every word past it is in `NAME_FORM_FURNITURE`: "Verint" for Verint Systems - never "group" or "holdings", an umbrella's board), `short-form` (the BOARD's name carries ours in brackets, quoted or as the initials of the words outside: 'Midwestern Software Solutions, LLC ("MS2")'; the registered name outside them carries no umbrella word, `NAME_FORM_UMBRELLA`, and does not start with our name - the furniture shape alone says whether what follows is a form), `careers-page` ("LeoTech Engineering Career Page": ONE department word from the closed list `NAME_FORM_DEPARTMENTS` and nothing else, never a country, "Holdings" or "Group"; the name without its careers words is compared with the other records on file too, `careers_head`), `tagline` (a dash or colon, then a participle phrase of at least three words, none capitalised, none an owner's or a deal's word: "Regrid - bringing the actionable unit of geography to everyone."; a slogan that is no participle phrase is held for him, which costs one queue row and never a wrong wiring). The first versions of the last three let "Acme Canada Careers", 'Springbrook Holdings, Inc. ("Springbrook")' and "Acme - now Tyler Technologies" through as forms (blind review, 2026-11-29): where a shape can be an allow-list it is, and every condition of every shape has a NOT row in the check that fails without it. The nine name forms in his queue (Canibuild, MS2, Orijin, Regrid, Verint, LeoTech, Aventiv, Eightfold, ModivCare) pass. NOT a form, and held: a parent, an acquirer, a sibling, a list of brands ("BLR | Leadership Platforms | CCMI"), a name inside the other not at its start, a country on OUR name the board lacks, a name that is another record's on file, a board giving another website. And "Education Logistics" for Edulog or "Facilities Management Express" for FMX is an ALIAS THE OWNER MUST SEE: nothing in a name says a company calls itself that, so the hold says so (`made_of`, words only, never a pass) and it passes once he puts it in `also_known_as`.
 
-**C. The giants that sell to state and local government** (`roles.SLED_GIANTS`, ten ids; `roles.SALES_FAMILIES`). The door's giants skip (GIANT = 500, his ruling of 2026-11-18) is lifted for those ten and for nobody else, on one condition: the board is kept SALES-FAMILY ROLES ONLY, read as SELLERS (`roles.giant_keeps`: a title in a sales family that carries a number, `is_quota_carrying`). The family alone is no seller at a giant: `roles.family` is a keyword classifier whose broad gtm rule sits before engineering, finance and people, so "Software Engineer, Sales Cloud", "Sales Tax Analyst", "Recruiter, Sales Organization", "Data Scientist, Growth" and "Event Coordinator" are all gtm. What the stricter rule does NOT keep at a giant: pre-sales (sales engineer, solutions architect), business development, partner and marketing roles, "sales specialist" - whether he wants those is HIS CALL, and widening it is that one function. The door sizes and judges a listed giant on its sellers' openings (`row.giant`), and the crawl drops every other row where the board is read (`build_board.giant_cut`, after the scope rulings, before a posting is built), counts the drops with the title filters' (`offtopic_dropped`, so a giant cut to nothing says on its card that it lists roles the board does not show, never "empty right now"), and says the count every night (`giants_cut_lines`, with "EVERY ROW DROPPED" where a giant keeps none). A capture by hand at a listed giant is cut too (`merge_manual`). The cut follows the company's id, however its board is read: it applies from the first nightly, to an html page too; the ten ids are exact (`oracle-utilities`, `esri-canada` and `axon-vibe` are other companies). A reader that refuses a giant by itself (the Jobvite feed's cap) and a platform with no reader (amazon.jobs, careers.ibm.com) are not changed by this.
+**C. The giants that sell to state and local government** (`roles.SLED_GIANTS`, ten ids; `roles.SALES_FAMILIES`). The door's giants skip (GIANT = 500, his ruling of 2026-11-18) is lifted for those ten and for nobody else, on one condition: the board is kept SALES-FAMILY ROLES ONLY, read as SELLERS (`roles.giant_keeps`: a title in a sales family that carries a number, `is_quota_carrying`). The family alone is no seller at a giant: `roles.family` is a keyword classifier whose broad gtm rule sits before engineering, finance and people, so "Software Engineer, Sales Cloud", "Sales Tax Analyst", "Recruiter, Sales Organization", "Data Scientist, Growth" and "Event Coordinator" are all gtm. What the stricter rule does NOT keep at a giant: pre-sales (sales engineer, solutions architect), business development, partner and marketing roles, "sales specialist" - whether he wants those is HIS CALL, and widening it is that one function. The door sizes and judges a listed giant on its sellers' openings (`row.giant`), and the crawl drops every other row where the board is read (`build_board.giant_cut`, after the scope rulings, before a posting is built), counts the drops with the title filters' (`offtopic_dropped`, so a giant cut to nothing says on its card that it lists roles the board does not show, never "empty right now"), and says the count every night (`giants_cut_lines`, with "EVERY ROW DROPPED" where a giant keeps none). A capture by hand at a listed giant is cut too (`merge_manual`). The cut follows the company's id, however its board is read: it applies from the first nightly, to an html page too; the ten ids are exact (`oracle-utilities`, `esri-canada` and `axon-vibe` are other companies). A reader that refuses a giant by itself (the Jobvite feed's cap) and a platform with no reader (careers.ibm.com) are not changed by this; amazon.jobs has had a reader since 2026-11-29 ("Amazon Jobs (amazon.jobs): the reader for AWS" below).
 
 The journal's why for a wiring batch is built from the rows (`wire_why`): it says which ruling let each board through (the name the board states, the website, a name in another form, a confirmed empty list, a giant kept to sellers), not that every board names the company.
 
@@ -6391,6 +6391,148 @@ the door.
   `check_what_the_second_review_of_the_new_readers_found_stays_fixed`, and
   the desk card's link in `check_the_boards_found_card_opens_what_it_names`.
   28 one-rule breakages at the build, each red.
+
+## Amazon Jobs (amazon.jobs): the reader for AWS (2026-11-29)
+
+The owner, 2026-11-29, asked "AWS, IBM, Oracle and Esri have no reader (amazon.jobs,
+IBM's career search, Oracle Recruiting Cloud, Esri's own job search) ... Build the
+four readers now, honouring robots.txt, sales-family roles only?" and answered "Yes,
+build the four (Recommended)", after ruling that the giants that sell to state and
+local government are read, sales-family roles only (see "Three rulings on the wiring
+door", C). Amazon Web Services (`amazon-web-services`) was type html, its careers page
+on aws.amazon.com. `ats.fetch_amazonjobs` reads the type `amazonjobs`. No record is
+rewired by this; the session runs the door.
+
+- **THE TRAP: amazon.jobs is every Amazon business's careers site.** AWS's roles in
+  the USA are 4,784 of it, beside retail, advertising, devices and the rest. The
+  unfiltered 'account executive' search in the USA answered 89 rows, of which 48
+  were AWS's and 41 were another business's (advertising 27, devices 3, Amazon
+  Business 3, a studio, a logistics arm...): shown as AWS's they are a parent's
+  board shown as a sister's. So **the ref is the business the feed tags each row
+  with** (`business_category`: 'aws'), asked as the site's own filter
+  (`business_category[]=aws`) and held row by row: a row tagged another business,
+  or none, raises ("another business's row"), is never dropped in silence and
+  never kept, and nothing of that answer is read (`ats.amazonjobs_check`). The refs
+  are a closed set, `ats.AMAZONJOBS_BUSINESSES` ('aws', and no other until one is
+  measured and added): 'amazon', 'AWS', '' or a list is refused before a request.
+- **`company_name` IS NOT THE BUSINESS, and it filters nothing.** It is the employing
+  LEGAL ENTITY: AWS-tagged rows state 'Amazon Web Services, Inc.' (119 of the 127
+  sales rows), 'Amazon Development Center U.S., Inc.', 'Amazon Web Services, Inc. -
+  A97', 'Amazon Data Services, Inc.' and 'Amazon.com Services LLC' - which retail's
+  rows state too - and one row tagged 'no-business-category' states 'Amazon Web
+  Services, Inc.'. Filtering on the name drops real AWS rows and keeps one the feed
+  does not tag AWS's. AWS's rows do not carry one company_name; they carry five.
+- **The feed**: `GET https://www.amazon.jobs/en/search.json?base_query=<term>&loc_query=
+  &country=USA&business_category[]=aws&category[]=<slug>&result_limit=<n>&offset=<k>
+  &sort=relevant`. robots.txt answers 200 and closes only /internal; the crawler's own
+  name is answered with no token, cookie or wall. The answer: `error`, `hits`,
+  `facets`, `content`, `jobs`, `job_posting_search_request`. Three measured quirks,
+  each a rule: **`result_limit` over 100 is HTTP 200 with `error` set, hits 0 and jobs
+  null** - a reader that reads hits 0 reads "not hiring" (the answer is an error and
+  raises); `hits` is a count capped at 10,000 (the unfiltered USA search says
+  10000); and `job_posting_search_request` is the search the feed says it answered,
+  as JSON text (query, filterFacets, start, size, locationFacets), which the reader
+  holds to the search it asked (`ats.amazonjobs_echo`): an answer for another term,
+  another offset, another size, another country, a category the search did not
+  ask, or with no business in its echo (the filter ignored: the whole of Amazon) is
+  "another search's answer" and raises.
+- **Sales searches only, three, each read whole** (`ats.AMAZONJOBS_SEARCHES`): the
+  site's own sales category (`category[]=sales-advertising-account-management`, 'Sales,
+  Advertising, & Account Management': **127** AWS rows in the USA), 'account
+  executive' (**48**) and 'account manager' (**141**), which find a seller filed in
+  another category ('Principal ProServe Account Executive', in Solutions Architect).
+  The union read on 2026-11-29 was **230 distinct postings**, of which
+  `roles.giant_keeps` keeps **77** (the category alone keeps 76; the term searches add
+  one). Never 'sales' (704 of AWS's USA roles, far past the sales category's 127) or the
+  whole business. **5 requests and about 4 seconds** for AWS (the category's 100 and 27, one
+  page of 48, 100 and 41), robots.txt asked once; at most
+  `AMAZONJOBS_REQUESTS_MAX` = 12 a read, and the 13th is never sent. USA only
+  (`country=USA`, the owner's own call shape): the board is US state and local
+  government.
+- **A search is whole or not at all** (`ats.amazonjobs_answer`, `amazonjobs_search`):
+  pages of `AMAZONJOBS_PAGE` = 100 (the feed's own largest); the walk ends where the
+  count says it does, never on a short page; the count may not pass
+  `AMAZONJOBS_SEARCH_MAX` = 300 (a search counting more raises, and the next is not
+  asked), may not move between pages, and the rows must be exactly the count, each
+  posting once (a posting on two pages is a count read in part: offset pages cut
+  through rows of tied score, as Phenom's did). An error, a hits that is no integer
+  (True too), jobs that is no list of objects, a page short of or past the rows the
+  count leaves, a row with no title, company_name, id or an address other than
+  `/en/jobs/<number>/<slug>` naming its own number, a row of another category in the
+  category's search, a redirect (to itself too), a non-200, a 429 (honoured at the
+  gate), non-JSON, JSON that is no object or an answer past 6,000,000 bytes (read as
+  a stream and refused as it arrives; 100 rows are 1.1 MB) each raises, kept Unknown
+  with its words first and its address last. **The one zero** is a search with hits 0,
+  jobs [] and its echo; **a read that lists nothing in all three searches raises**: an
+  AWS with no sales opening is a filter that moved, never "not hiring". Every request
+  is a page's (`ats._aj_get`: `ats.follow`, robots.txt first at every hop, the
+  crawler's own name at the host gate, no redirect, a bounded stream, never the HTTP
+  cache), never `ats._post_json` or `_get`.
+- **A row** (`ats.amazonjobs_posting`): the title (a run of spaces one space: 38 of
+  275 had odd spacing); **the address is the site's own posting page**,
+  `https://www.amazon.jobs` + `job_path`, never `url_next_step` (the apply form, on
+  account.amazon.jobs, which is never read or followed); **posted is `posted_date`**
+  ('June  5, 2026'), never `updated_time` ('about 5 hours'); the place the row's own
+  and each other place of a role open in several (`locations`, each a JSON text; up
+  to 10), each once, '; ' between; the office hint from city, state and country_code,
+  a 'Virtual Location - <state>' no city; **the ad kept in full** (`jd`: the
+  description, then 'Basic Qualifications' and 'Preferred Qualifications', all three
+  on 275 of 275 rows), the pay read from its text by `plain_rows` ('USA, TX,
+  Austin - 100,000.00 - 150,000.00 USD annually': 149 of the 230 rows); no mode (the feed's
+  location type is VIRTUAL for most 'Virtual Location' rows and ONSITE for one).
+- **The size** (`ats.amazonjobs_total`, `add_company.board_total`, `wire_found.PARTIAL`):
+  one request for one row, the business's count in the USA (4,784 for AWS), which may
+  pass the search cap and is never zero. The door asks it first, as for Workday, and
+  the giants skip is lifted for AWS (`roles.SLED_GIANTS`).
+- **The employer** (`verify_boards._amazonjobs`, one request: the first page of the
+  sales category): every distinct `company_name` its rows state, `stated` only where
+  that page is the whole search (127 rows are two pages: not stated), `hosts` empty,
+  and never the ref or the business tag, which would be a probe that echoes what it
+  was asked with. **So `proven()` holds AWS for the owner**, with the five entities
+  quoted ('Amazon Web Services (AWS)' on file against 'Amazon Web Services, Inc.'
+  among four others): the board states a legal entity per row and no name for the
+  business, and `judge()` says MISMATCH on the alphabetically first
+  ('Amazon Data Services, Inc.'). It is the owner's to rule in Boards we found, once he
+  has read the entities; the door cannot pass it unattended and is not loosened.
+- **Part of the board by design**: three sales searches say nothing of the size of
+  the business. 'amazonjobs' is in `wire_found.PARTIAL` and `n` from the probe (the
+  category's count) is never a size.
+- **The registrations**: `ats.FETCHERS`, `coverage.STRUCTURED`, `admin.STRUCTURED_ATS`,
+  `verify_boards._PROBES`, `wire_found.PARTIAL`, `add_company.board_total`,
+  `build_board.board_url` (the site's own search for the business's sales roles,
+  `ats.amazonjobs_page`, the same address admin.html's boardUrlFor opens),
+  `page_belt.ATS_NAME`, index.html's ATSHOW, `data/platforms.json` and its
+  docs/PLATFORMS.md (written by `platform_catalog.py --write`: the platform
+  catalogue's check fails for a reader with no entry, and the doc's live counts are
+  those of the day it was written - rewrite it after a merge). Ranks 'none'
+  (`build_board.ats_tier`): Job Hunter's parsers do not list it.
+- **NOT BUILT, and why**: the finder (`find_site_boards`) has no pattern for
+  amazon.jobs - the site is Amazon's own and names every business, so a company is
+  wired to it by the owner's ruling with the ref 'aws', not found on a page; and no
+  `amazonjobs_kept` (the plan asks 7 requests - the size, the read's 5 and the
+  probe's one, the sales category's first page twice - where 6 would do, for one
+  company).
+- **Read**: 26 requests of the 30 allowed, every one through the repo's gates
+  (`ats.follow`, `ats._one`, the reader's own `ats._aj_get`): robots.txt, the facets,
+  the three searches and their pages, the limit-300 refusal, the zero, the whole
+  unfiltered answer, and the finished reader's own read (230 postings in 5 requests),
+  size, probe and the public link (HTTP 200).
+- Guard: `check_amazonjobs_reads_one_business_whole_and_names_it` (the business and
+  the closed set of refs, every row held to it, company_name filtering nothing;
+  robots.txt refusing the feed and a later search, a redirect to another host and to
+  itself with the target never asked, every status, a 429, non-JSON, an answer past
+  its cap and one torn mid-body; the feed's error, hits that is no integer, rows that
+  are no objects, an answer that does not say it answered the search asked, a count
+  past the cap, a count that moves, rows short of or past the count, a posting twice,
+  a row whose address names another number, a read that lists nothing, and the
+  request cap; the walk ending where the count says; the zero; the rows, the
+  address, the date, the place, the ad and the pay; the size; the probe and
+  `proven()` on one entity and on two; and the registrations), beside a row in
+  `check_a_board_is_proven_only_by_its_own_stated_name`'s BOARDS, the type in
+  `check_a_stated_name_does_not_loosen_the_older_doors`, the sample refs of
+  `check_the_boards_found_card_opens_what_it_names` and
+  `check_what_the_second_review_of_the_new_readers_found_stays_fixed`. 63
+  one-rule breakages of the reader in a private copy at the build, each red.
 
 ## ADP Workforce Now: the reader (2026-11-27)
 

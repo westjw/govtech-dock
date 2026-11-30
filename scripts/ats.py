@@ -58,6 +58,10 @@ Where the description lives, per board (measured, 2026-08-23):
                  else of that answer (it can name the people a candidate would
                  work with); never written to the HTTP cache (2026-11-27)
 
+  free, in the search answer (3 sales searches of one business)
+    amazonjobs   description + basic and preferred qualifications on every row,
+                 pay as text at the end of the ad (2026-11-29)
+
   nothing published
     oracle       no company on file uses it; unverified either way
 
@@ -7491,6 +7495,364 @@ def phenom_total(ref) -> int:
     unfiltered search page's totalHits (see THE READER READS PART above) -
     postings, the unit the reader keys on, and the identity probe's n."""
     return phenom_site(ref)["total"]
+# ---- amazonjobs: ONE Amazon business's roles on amazon.jobs (2026-11-29)
+#
+# The owner (2026-11-29): the giants that sell to state and local government
+# are read, sales-family roles only; AWS had no reader (its careers page on
+# file was type html). amazon.jobs is every Amazon business's careers site -
+# 4,784 AWS roles in the USA beside retail, advertising, devices - so THE
+# TRAP IS A BOARD THAT IS NOT ONE BUSINESS'S: the ref is the business the
+# feed itself tags each row with (business_category: 'aws'), the site's own
+# filter, and every row is held to it.
+#
+# THE FIELD THAT STATES THE BUSINESS IS business_category, AND company_name
+# IS NOT IT (measured 2026-11-29 on 275 AWS rows and 89 of every business):
+# company_name is the employing LEGAL ENTITY. AWS-tagged rows state 'Amazon
+# Web Services, Inc.' (119 of 127 in its sales category), 'Amazon Development
+# Center U.S., Inc.', 'Amazon Web Services, Inc. - A97', 'Amazon Data
+# Services, Inc.' and 'Amazon.com Services LLC' - which is also what
+# retail's rows state - and one row tagged 'no-business-category' states
+# 'Amazon Web Services, Inc.'. Filtering on the name would have dropped real
+# AWS rows and kept another business's; the site's own AWS page lists
+# exactly the business_category rows.
+#
+# THE FEED, GET https://www.amazon.jobs/en/search.json (robots.txt closes only
+# /internal; the crawler's own name is answered): base_query (the term),
+# loc_query, country=USA, business_category[]=aws, category[]=<slug>,
+# result_limit (AT MOST 100: more is HTTP 200 with `error` set, hits 0 and
+# jobs null - not a zero), offset, sort. The answer: error, hits, facets,
+# content, jobs, job_posting_search_request (the search it answered, as JSON
+# text: query, filterFacets, start, size, locationFacets). hits is a count
+# capped at 10,000. A row carries the whole ad (description,
+# basic_qualifications, preferred_qualifications), and the pay as text at the
+# end of it, 'USA, TX, Austin - 100,000.00 - 150,000.00 USD annually' (no
+# field): salary.parse reads it off 91 of the 127 sales rows, through
+# plain_rows.
+#
+# SALES SEARCHES ONLY, three, each whole: the site's own sales category
+# (category[]=sales-advertising-account-management: 127 AWS rows in the USA)
+# and the terms 'account executive' (48) and 'account manager' (141), which
+# find a seller filed in another category ('Principal ProServe Account
+# Executive', Solutions Architect). Never 'sales' (704) or the whole board.
+# A search is read by offsets of 100 and is whole or it raises: the count may
+# not pass AMAZONJOBS_SEARCH_MAX, may not move between pages, the rows must
+# be exactly the count and distinct. At most AMAZONJOBS_REQUESTS_MAX requests
+# a read (5 today). Every request is a page's (robots.txt at every hop, the
+# crawler's own name at the host gate, no redirect followed, the answer read
+# as a bounded stream), never ats._post_json or _get.
+AMAZONJOBS_HOST = "www.amazon.jobs"
+AMAZONJOBS_PAGE = 100                  # the feed's own largest result_limit
+AMAZONJOBS_SEARCH_MAX = 300            # rows one search is read to, whole; a count past it raises
+AMAZONJOBS_REQUESTS_MAX = 12           # requests one read may make
+AMAZONJOBS_ANSWER_MAX = 6_000_000      # bytes of one answer (100 rows: 1.1 MB)
+AMAZONJOBS_COUNTRY = "USA"
+AMAZONJOBS_BUSINESSES = frozenset({"aws"})          # the businesses a ref may name
+AMAZONJOBS_SALES = ("sales-advertising-account-management", "Sales, Advertising, & Account Management")
+AMAZONJOBS_SEARCHES = ((None, AMAZONJOBS_SALES), ("account executive", None), ("account manager", None))
+_AJ_PATH = re.compile(r"/en/jobs/([0-9]{5,12})/([a-z0-9][a-z0-9-]{0,200})")
+
+
+def amazonjobs_ref(ref) -> str:
+    """The business a ref names, as written, or AtsError for any other string:
+    amazon.jobs carries every Amazon business, and a board is one business's
+    rows - never the site's, never a business nobody measured."""
+    if not isinstance(ref, str) or ref not in AMAZONJOBS_BUSINESSES:
+        raise AtsError(f"{str(ref)[:60]!r} is not a business this amazon.jobs reader is built for "
+                       f"({', '.join(sorted(AMAZONJOBS_BUSINESSES))}): the site carries every Amazon "
+                       f"business, and a board is one business's rows")
+    return ref
+
+
+def amazonjobs_url(ref, term=None, category=None, offset: int = 0, limit: int | None = None) -> str:
+    """The feed's address for one page of one search of one business."""
+    limit = AMAZONJOBS_PAGE if limit is None else limit
+    pairs = [("base_query", term or ""), ("loc_query", ""), ("country", AMAZONJOBS_COUNTRY),
+             ("business_category[]", amazonjobs_ref(ref))]
+    if category:
+        pairs.append(("category[]", category[0]))
+    pairs += [("result_limit", str(limit)), ("offset", str(offset)), ("sort", "relevant")]
+    return f"https://{AMAZONJOBS_HOST}/en/search.json?" + urllib.parse.urlencode(pairs)
+
+
+def amazonjobs_page(ref) -> str:
+    """Where a person looks for the business's sales roles on the site itself."""
+    pairs = [("base_query", ""), ("loc_query", ""), ("country", AMAZONJOBS_COUNTRY),
+             ("business_category[]", amazonjobs_ref(ref)), ("category[]", AMAZONJOBS_SALES[0])]
+    return f"https://{AMAZONJOBS_HOST}/en/search?" + urllib.parse.urlencode(pairs)
+
+
+def _aj_get(url: str) -> dict:
+    """The feed's answer to ONE GET, a JSON object, or AtsError: asked as a
+    page is (follow: robots.txt first at every hop, the crawler's own name at
+    the host gate), any redirect refused - to itself too - before anything is
+    asked of where it points, the body refused past AMAZONJOBS_ANSWER_MAX
+    bytes as it arrives, a 429 honoured at the gate and raised. Never the
+    HTTP cache, never ats._post_json or _get."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"a redirect, not followed: {url} leads off to {str(u)[:160]} - the feed "
+                           f"answers where it is asked, and a hop is not read as a business with "
+                           f"nothing open")
+    resp = follow(url, lambda u: _one(u, stream=True), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        try:
+            for chunk in resp.iter_content(chunk_size=65536):
+                raw += chunk
+                if len(raw) > AMAZONJOBS_ANSWER_MAX:
+                    raise AtsError(f"more than {AMAZONJOBS_ANSWER_MAX:,} bytes, this reader's cap: it "
+                                   f"is not read, and never read in part ({url})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    try:
+        got = json.loads(bytes(raw).decode("utf-8"))
+    except ValueError as exc:                      # (UnicodeDecodeError is one)
+        raise AtsError(f"the feed did not answer JSON ({str(exc)[:80]}), so the search is not read "
+                       f"({url})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"the feed answered JSON that is not an object, so the search is not read ({url})")
+    return got
+
+
+def _aj_ask(url: str, spent: list) -> dict:
+    """_aj_get, counted: the read's requests may not pass AMAZONJOBS_REQUESTS_MAX."""
+    if spent[0] >= AMAZONJOBS_REQUESTS_MAX:
+        raise AtsError(f"more than {AMAZONJOBS_REQUESTS_MAX} requests for one amazon.jobs read: not "
+                       f"read, and never read in part ({url})")
+    spent[0] += 1
+    return _aj_get(url)
+
+
+def amazonjobs_echo(raw):
+    """What the feed says it answered - job_posting_search_request, JSON text -
+    as (query, {facet: [values]}, start, size, [[(facet, [values])]] for the
+    country), or None where it is not in the shape measured."""
+    try:
+        req = json.loads(raw)["jobPostingSearchRequest"]
+        filters = {f["name"]: [v["name"] for v in f["values"]] for f in req["filterFacets"]}
+        where = [[(g["name"], [v["name"] for v in g["values"]]) for g in grp]
+                 for grp in req["locationFacets"]]
+        return req["query"], filters, str(req["start"]), str(req["size"]), where
+    except (TypeError, KeyError, ValueError, AttributeError):
+        return None
+
+
+def amazonjobs_answer(got: dict, url: str, biz: str, term, category, offset: int, limit: int,
+                      count: int | None = None) -> tuple:
+    """(hits, the page's rows) of one answer, or AtsError for one that is not
+    that page of that search of that business, read whole: no `error` (the
+    feed answers HTTP 200 with an error, hits 0 and jobs null for a result_limit
+    over 100 - not a zero), hits an integer within AMAZONJOBS_SEARCH_MAX (a
+    count past it is never read in part), the search it says it answered the
+    one asked (term, business, category, offset, size, country), the page
+    exactly the rows the count leaves from the offset, and every row a
+    posting of THIS business - and, where `count` is given (the first page's),
+    the same count. Each refusal says why first and where last."""
+    label = f"{term!r}" if term else f"the {category[1]!r} category" if category else "the whole business"
+    err, hits, jobs = got.get("error"), got.get("hits"), got.get("jobs")
+    if "error" not in got:
+        raise AtsError(f"the search {label} was not answered in the shape measured (an `error` key, an "
+                       f"integer hits, a list of rows), so it is not read ({url})")
+    if err is not None:
+        raise AtsError(f"the feed answered an error ({str(err)[:80]!r}), so the search {label} is not "
+                       f"read as one with nothing in it ({url})")
+    if (type(hits) is not int or hits < 0 or not isinstance(jobs, list)
+            or not all(isinstance(j, dict) for j in jobs)):
+        raise AtsError(f"the search {label} was not answered in the shape measured (an integer hits, a "
+                       f"list of rows), so it is not read ({url})")
+    filters = {"businessCategory": [biz]}
+    if category:
+        filters["category"] = [category[1]]
+    if amazonjobs_echo(got.get("job_posting_search_request")) != (
+            term or "", filters, str(offset), str(limit), [[("normalizedCountryCode", [AMAZONJOBS_COUNTRY])]]):
+        raise AtsError(f"another search's answer: the feed does not say it answered the search {label} "
+                       f"of {biz!r} at offset {offset}, so it is not read as this one ({url})")
+    if count is not None and hits != count:
+        raise AtsError(f"the count of the amazon.jobs search {label} moved from {count} to {hits} "
+                       f"between pages, so it is not read ({url})")
+    if hits > AMAZONJOBS_SEARCH_MAX:
+        raise AtsError(f"the amazon.jobs search {label} counts {hits} postings, more than the "
+                       f"{AMAZONJOBS_SEARCH_MAX} one search is read to: not read, and never read in "
+                       f"part ({url})")
+    want = max(0, min(limit, hits - offset))
+    if len(jobs) != want:
+        raise AtsError(f"the amazon.jobs search {label} counts {hits} postings and answered {len(jobs)} "
+                       f"rows at offset {offset}, where {want} follow: never read in part ({url})")
+    for j in jobs:
+        amazonjobs_check(j, biz, category, label, url)
+    return hits, jobs
+
+
+def amazonjobs_check(j: dict, biz: str, category, label: str, url: str) -> None:
+    """AtsError unless the row is a posting of THIS business in the shape
+    measured: its address /en/jobs/<number>/<slug> naming the number the row
+    states, a title, an employing entity, business_category the business and,
+    in a category's search, job_category that category."""
+    m = _AJ_PATH.fullmatch(j.get("job_path")) if isinstance(j.get("job_path"), str) else None
+    if (not m or not isinstance(j.get("id_icims"), str) or m.group(1) != j["id_icims"]
+            or not isinstance(j.get("title"), str) or not _text(j["title"])
+            or not isinstance(j.get("company_name"), str) or not _text(j["company_name"])):
+        raise AtsError(f"a row of the search {label} is not a posting in the shape measured (an address "
+                       f"/en/jobs/<number>/<slug> naming its own number, a title, a company_name), so "
+                       f"the search is not read in part ({url})")
+    if j.get("business_category") != biz:
+        raise AtsError(f"another business's row: a row of the search {label} is tagged "
+                       f"{str(j.get('business_category'))[:40]!r}, not {biz!r}, and amazon.jobs carries "
+                       f"every Amazon business - the answer is not this business's board ({url})")
+    if category and j.get("job_category") != category[1]:
+        raise AtsError(f"a row of the search {label} is in the category {str(j.get('job_category'))[:60]!r}, "
+                       f"so the answer is not that category's ({url})")
+
+
+def amazonjobs_search(biz: str, term, category, spent: list) -> list[dict]:
+    """Every row of ONE search, offsets of AMAZONJOBS_PAGE, read whole or not
+    at all: the walk ends where the count says it does (never on a short page),
+    the count may not move between pages, and the rows must be exactly the
+    count, each posting once. A search with nothing in it (hits 0, jobs [], its
+    echo) is the one zero."""
+    rows, first, offset = [], None, 0
+    label = f"{term!r}" if term else f"the {category[1]!r} category"
+    while True:
+        url = amazonjobs_url(biz, term, category, offset, AMAZONJOBS_PAGE)
+        hits, jobs = amazonjobs_answer(_aj_ask(url, spent), url, biz, term, category, offset,
+                                       AMAZONJOBS_PAGE, first)
+        first = hits if first is None else first
+        rows += jobs
+        offset += AMAZONJOBS_PAGE
+        if offset >= first:
+            break
+    ids = [j["id_icims"] for j in rows]
+    if len(rows) != first or len(set(ids)) != first:
+        raise AtsError(f"the amazon.jobs search {label} counts {first} postings and its pages hold "
+                       f"{len(set(ids))} distinct of {len(rows)} rows: never read in part "
+                       f"({amazonjobs_url(biz, term, category, 0, AMAZONJOBS_PAGE)})")
+    return rows
+
+
+def amazonjobs_place(j: dict) -> str:
+    """The row's own place, then each other place a posting open in several
+    is listed at (`locations`, each a JSON text), each once."""
+    primary = _text(j.get("location")) if isinstance(j.get("location"), str) else ""
+    more = []
+    for raw in j.get("locations") if isinstance(j.get("locations"), list) else []:
+        try:
+            got = json.loads(raw) if isinstance(raw, str) else None
+        except ValueError:
+            got = None
+        if isinstance(got, dict) and isinstance(got.get("location"), str) and _text(got["location"]):
+            more.append(_text(got["location"]))
+    return "; ".join(dict.fromkeys(([primary] if primary else []) + more))
+
+
+def amazonjobs_ad(j: dict) -> str:
+    """The ad as the posting page shows it: the description, then the basic
+    and the preferred qualifications under their headings. The feed carries
+    all three on every row (275 of 275); pay is stated in the text, never in
+    a field, and is read from this text alone (plain_rows)."""
+    parts = []
+    for key, head in (("description", ""), ("basic_qualifications", "Basic Qualifications"),
+                      ("preferred_qualifications", "Preferred Qualifications")):
+        body = plain_html(j[key]) if isinstance(j.get(key), str) else ""
+        if body:
+            parts.append(f"{head}\n{body}" if head else body)
+    return "\n\n".join(parts)
+
+
+def amazonjobs_posting(j: dict) -> dict:
+    """One row. The address is the site's own posting page (job_path), never
+    url_next_step (the apply form, on account.amazon.jobs); posted is
+    posted_date, 'June 11, 2026' (updated_time is a relative 'about 5 hours'
+    and never read); the place the row's own and each other place of it; the
+    hint from city, state and country_code, a 'Virtual Location - <state>' no
+    city. No mode (the feed's location type calls one 'Virtual Location' row
+    ONSITE) and no comp: pay is read from the ad's text by plain_rows."""
+    def part(key):
+        return _text(j.get(key)) if isinstance(j.get(key), str) else ""
+    city = part("city")
+    if city.lower().startswith("virtual location"):
+        city = ""
+    return {"title": _text(j["title"]), "location": amazonjobs_place(j),
+            "url": f"https://{AMAZONJOBS_HOST}{j['job_path']}",
+            "posted": _dated(j.get("posted_date"), "%B %d, %Y") if isinstance(j.get("posted_date"), str) else None,
+            "office_hint": office_hint(city, part("state"), part("country_code")),
+            "jd": amazonjobs_ad(j)}
+
+
+def fetch_amazonjobs(ref) -> list[dict]:
+    """One business's sales roles: the three searches of AMAZONJOBS_SEARCHES,
+    each read whole, a posting once however many of them list it. A read that
+    lists nothing raises - an AWS with no sales opening is a filter that moved,
+    never "not hiring"."""
+    biz = amazonjobs_ref(ref)
+    spent, seen, rows = [0], set(), []
+    for term, category in AMAZONJOBS_SEARCHES:
+        for j in amazonjobs_search(biz, term, category, spent):
+            if j["id_icims"] not in seen:
+                seen.add(j["id_icims"])
+                rows.append(amazonjobs_posting(j))
+    if not rows:
+        raise AtsError(f"amazon.jobs listed nothing for {biz!r} in any of its three sales searches: that "
+                       f"is a filter that moved, not a business with nothing open, and is not read as one "
+                       f"({amazonjobs_page(biz)})")
+    return rows
+
+
+def amazonjobs_total(ref) -> int:
+    """How many roles the WHOLE business lists in the USA by the feed's own
+    count (the sales searches say nothing of its size: 4,784 for AWS against
+    its 127 sales rows): one request for one row. The count is the answer, so
+    it may pass AMAZONJOBS_SEARCH_MAX, which a search read in rows may not;
+    everything else is held as for a search: no error, the search it says it
+    answered the one asked, the one row a posting of the business. Never zero."""
+    biz, spent = amazonjobs_ref(ref), [0]
+    url = amazonjobs_url(biz, None, None, 0, 1)
+    got = _aj_ask(url, spent)
+    hits, jobs = got.get("hits"), got.get("jobs")
+    if got.get("error") is not None or type(hits) is not int or not isinstance(jobs, list) \
+            or not all(isinstance(j, dict) for j in jobs):
+        raise AtsError(f"the business's size was not answered in the shape measured (no error, an "
+                       f"integer hits, a list of rows), so it is not read ({url})")
+    if amazonjobs_echo(got.get("job_posting_search_request")) != (
+            "", {"businessCategory": [biz]}, "0", "1", [[("normalizedCountryCode", [AMAZONJOBS_COUNTRY])]]):
+        raise AtsError(f"another search's answer: the feed does not say it answered the whole business "
+                       f"{biz!r}, so its count is not read as this one's ({url})")
+    if hits < 1 or len(jobs) != 1:
+        raise AtsError(f"the feed counts {hits} postings for {biz!r} and listed {len(jobs)}: not read as "
+                       f"a business with nothing open ({url})")
+    amazonjobs_check(jobs[0], biz, None, "the whole business", url)
+    return hits
+
+
+def amazonjobs_identity(ref) -> dict:
+    """{names, hits, rows, whole}: what the board states of its employer, read
+    off ONE request - the first page of the first search (the sales category):
+    every distinct company_name its rows state (the employing legal entity,
+    never the business: see THE FIELD THAT STATES THE BUSINESS), its count,
+    and whether that page is the whole search. Never the ref."""
+    biz, spent = amazonjobs_ref(ref), [0]
+    term, category = AMAZONJOBS_SEARCHES[0]
+    url = amazonjobs_url(biz, term, category, 0, AMAZONJOBS_PAGE)
+    hits, jobs = amazonjobs_answer(_aj_ask(url, spent), url, biz, term, category, 0, AMAZONJOBS_PAGE)
+    if not jobs:
+        raise AtsError(f"amazon.jobs listed nothing for {biz!r} in its sales category: it states no "
+                       f"employer, and is not read as a business with nothing open ({url})")
+    return {"names": sorted({_text(j["company_name"]) for j in jobs}), "hits": hits,
+            "rows": len(jobs), "whole": hits <= len(jobs)}
+
+
 # ---- eightfold: Eightfold career sites, https://<host>/careers?domain=<group>
 #
 # Four companies on file hire through Eightfold (research of 2026-11-23): UKG
@@ -9440,6 +9802,7 @@ FETCHERS = {
     "clearcompany": fetch_clearcompany,
     "phenom": fetch_phenom,
     "eightfold": fetch_eightfold,
+    "amazonjobs": fetch_amazonjobs,
     "successfactors": fetch_successfactors,
 }
 

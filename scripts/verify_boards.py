@@ -1147,6 +1147,17 @@ def proven(company: dict, said: dict) -> dict:
 #                                                group and held to it (`n` is
 #                                                the list's own count;
 #                                                2026-11-27)
+#     amazonjobs       company_name on the rows of the business's sales
+#                                                category, one request (its
+#                                                first page): the employing LEGAL
+#                                                ENTITY, never the business -
+#                                                AWS's rows state five, among them
+#                                                'Amazon.com Services LLC', which
+#                                                retail states too - so proven()
+#                                                holds an AWS board for the owner
+#                                                (`n` is that search's count, the
+#                                                size the door asks apart;
+#                                                2026-11-29)
 #   (lever's page is read as far as the end of its <head> and no further;
 #   ashby, jazzhr and clearcompany also state the employer's website, which
 #   proven() holds to the one on file)
@@ -2269,6 +2280,32 @@ def _eightfold(ref, out: dict) -> None:
         out["how"] = "eightfold careers page states its employer in no form a person could read"
 
 
+def _amazonjobs(ref, out: dict) -> None:
+    # amazon.jobs lists every Amazon business, and a row's business_category is
+    # what tags it to one (the ref's, the filter the read asks with and every
+    # row is held to). What a row states of its EMPLOYER is company_name, the
+    # employing legal entity: 'Amazon Web Services, Inc.' on 119 of AWS's 127
+    # sales rows and four other entities on the rest, 'Amazon.com Services LLC'
+    # among them - which retail's rows state too (measured 2026-11-29). So the
+    # names stated are every distinct company_name of the first page of the
+    # business's sales category (ats.amazonjobs_identity: one request), `stated`
+    # only where that page is the whole search - and NEVER the ref or the
+    # business tag, which would be a probe that echoes what it was asked with.
+    # proven() needs every name stated to be the company's, so a business whose
+    # rows state another entity is held for the owner with the names quoted.
+    # `hosts` is empty as phenom's is: the host is Amazon's for every business.
+    # `n` is that search's count; the door sizes a PARTIAL kind by its own
+    # question (add_company.board_total), never by `n`, as for workday.
+    b = ats.amazonjobs_identity(ref)
+    out["n"], out["hosts"] = b["hits"], set()
+    if not _state(out, b["names"],
+                  "amazonjobs feed's company_name (the employing legal entity), stated by the rows "
+                  "of the business's sales category" + ("" if b["whole"] else
+                  f"; only the first {b['rows']} of {b['hits']} rows were read, so these may not be "
+                  f"every name the board states"), whole=b["whole"]):
+        out["how"] = "amazon.jobs rows state no company_name in a form a person could read"
+
+
 def _jvx_said(jobs: list, field: str) -> tuple:
     """(every distinct name a feed's rows give `field`, how many rows give it
     one): a value that is blank is none."""
@@ -3119,6 +3156,7 @@ _PROBES = {"breezy": _breezy, "recruitee": _recruitee,
            "jobvitefeed": _jobvitefeed, "trinethire": _trinethire,
            "jobscore": _jobscore, "clearcompany": _clearcompany,
            "phenom": _phenom, "eightfold": _eightfold, "successfactors": _successfactors,
+           "amazonjobs": _amazonjobs,
            # (on a sample of its postings, inside the wiring door only, and
            # judged by its own rule: the owner's ruling of 2026-11-27)
            "workday": _workday}

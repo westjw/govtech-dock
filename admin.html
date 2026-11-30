@@ -5175,6 +5175,12 @@ function boardUrlFor(f, c){
   if (f.type === 'phenom')
     return (typeof r === 'string' && /^https:\/\/[a-z0-9.-]+(?:\/[a-z0-9-]{1,80}){0,4}\/[a-z]{2}\/[a-z]{2}\/$/.test(r))
       ? r + 'search-results' : '#';
+  // an amazon.jobs board is the business it is filtered to (as ats.AMAZONJOBS_BUSINESSES
+  // lists them); a person opens the site's own search for its sales roles (as
+  // build_board.board_url links it), never a row's apply address
+  if (f.type === 'amazonjobs')
+    return (r === 'aws')
+      ? 'https://www.amazon.jobs/en/search?base_query=&loc_query=&country=USA&business_category%5B%5D=aws&category%5B%5D=sales-advertising-account-management' : '#';
   // an Eightfold board is its careers page with its group, an address a
   // person opens as it is (build_board.board_url): https only, the path
   // /careers and the one query domain=<group>

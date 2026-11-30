@@ -159,7 +159,11 @@ PARTIAL = {"workday": "the Workday reader asks only two sales searches",
            # (its two keyword searches, each read whole through the site's
            # own API since 2026-11-28; the size is the unfiltered search
            # page's totalHits, its postings, ats.phenom_total: 2026-11-27)
-           "phenom": "the Phenom reader reads only two sales searches"}
+           "phenom": "the Phenom reader reads only two sales searches",
+           # (amazon.jobs carries every Amazon business: three sales searches
+           # of ONE business, and its size is the feed's count of that
+           # business's roles in the USA, ats.amazonjobs_total: 2026-11-29)
+           "amazonjobs": "the amazon.jobs reader reads only three sales searches of one business"}
 # A READER THAT READS THE WHOLE BOARD BUT IS TOLD ITS SIZE FIRST is asked that
 # total before the read too, so a giant is skipped as a giant without being
 # walked: an Eightfold board's list states its count on its first page, ten

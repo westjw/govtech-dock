@@ -480,6 +480,14 @@ def board_url(c: dict) -> str | None:
             return ats.phenom_search_url(ats.phenom_base(ref))
         except ats.AtsError:
             return c.get("website")
+    if kind == "amazonjobs":
+        # the site's own search for the business's sales roles, on the site
+        # the reader reads - never a row's apply address (account.amazon.jobs);
+        # a ref that is no business: their website
+        try:
+            return ats.amazonjobs_page(ref)
+        except ats.AtsError:
+            return c.get("website")
     if kind == "eightfold":
         # the careers page with its group, https://<host>/careers?domain=<group>:
         # every opening, each linking its own page; a ref that is no board:
