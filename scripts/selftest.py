@@ -14461,6 +14461,17 @@ FEDERAL_CASES = [
     ("Presales Business Manager: DoD SkillBridge", True),
     ("Senior Software Engineer, Federal Platform", True),
     ("Account Executive - Department of Defense", True),
+    # the new name and the services, as the giants title their federal seats (2026-11-30)
+    ("Account Executive, AWS NATSEC", True),
+    ("Senior Sales Executive - 4th Estate, Defense Agencies", True),
+    ("Account Manager, USAF", True),
+    ("Account Executive, Department of War", True),
+    ("Sales Executive, U.S. Army Accounts", True),
+    ("Account Manager, Space Force and Air Force", True),
+    # not the Pentagon: a company, an ordinary word
+    ("Sales Executive, Dow Jones", False),
+    ("Account Executive, Air Quality Monitoring", False),
+    ("Territory Manager, Coastal Resilience", False),
     # THE PLACE NAMES. None is on the board today; the guard is here so the
     # day one is, a state-and-local role is not deleted as a federal one.
     ("Account Executive - Federal Way", False),
@@ -16514,6 +16525,90 @@ def check_the_daily_scope_review_reads_once_and_rules_only_on_quotes() -> int:
     first = {p.get("first_seen") for rs in left.values() for p in rs}
     if left and first <= {None, ""}:
         errors += fail(f"{len(left)} opening(s) on the board were never read, and none is new")
+    return errors
+
+
+def check_the_scope_review_reads_the_company_before_its_roles() -> int:
+    """scope_review.py: the brief carries each company's profile, and a profile is kept only with its evidence.
+
+    Owner, 2026-11-30: "sled. government sales / state and local sales. you
+    have to understand what the company does before you decide how to approach
+    the jobs." The board had filled with business roles (Fiserv's Sam's Club
+    point-of-sale reps, Qualtrics' enterprise seats, 272 sellers from the new
+    giant and Workday boards of whom 29 sold to a state or a school) because
+    each role was read alone. Driven on a fixture (no network, nothing written): the brief
+    names the profile of every company with an opening in it and no other, and
+    gives each opening its company id; a company with no profile is simply
+    absent; the rules tell the reader to read the company first and what no
+    profile means; check_profile refuses a company not on file, a word for who
+    buys it does not know, a claim about who buys with no page behind it, and
+    a profile with no account of what the company does, drops a source that is
+    not an address, and removes an e-mail address (the repository is public);
+    and every profile on file is one it would keep.
+    """
+    import scope_review as sr
+    errors = 0
+
+    def row(cid, title):
+        return {"id": f"{cid}::{title}::x", "opening_id": f"{cid}::{title}", "company_id": cid,
+                "company": cid.title(), "title": title, "quota_carrying": True, "is_us": None}
+    board = {"postings": [row("acme", "AE"), row("bco", "AE, SLED")]}
+    cos = [{"id": c, "description": c, "sector": "S"} for c in ("acme", "bco", "cco")]
+    good = {"does": "Sells payments.", "buyers": "business-first", "buyers_why": "Banks and merchants.",
+            "generic_title_rule": "A generic seat here is commercial.", "confidence": "high",
+            "gov_line": ["Public Sector"], "gov_markers": ["SLG"], "non_gov_markers": ["Commercial"],
+            "federal_markers": ["Federal"],
+            "sources": [{"url": "https://acme.test/about", "quote": "We serve banks."}]}
+    known = {"acme", "bco", "cco"}
+    kept, why = sr.check_profile("acme", good, known)
+    if why or not kept:
+        return errors + fail(f"a complete profile was refused: {why}")
+    out = sr.brief(board, cos, {}, {}, fetch=False, profiles={"acme": kept, "cco": kept})
+    if sorted(out.get("profiles", {})) != ["acme"]:
+        errors += fail(f"the brief carries profiles for {sorted(out.get('profiles', {}))}; only a company "
+                       f"with an opening in it should")
+    if [o.get("company_id") for o in out["openings"]] != ["acme", "bco"]:
+        errors += fail("an opening in the brief does not say which company it is")
+    if sr.brief(board, cos, {}, {}, fetch=False)["profiles"] != {}:
+        errors += fail("a brief with no profiles on file should carry none")
+    for need in ("UNDERSTAND THE COMPANY", "NO profile", "state and local"):
+        if need.lower() not in sr.RULES.lower():
+            errors += fail(f"the rules no longer say {need!r}")
+    refusals = (
+        ("nobody", good, "not a company on file"),
+        ("acme", dict(good, buyers="everyone"), "is not one of"),
+        ("acme", dict(good, confidence="sure"), "is not one of"),
+        ("acme", {k: v for k, v in good.items() if k != "does"}, "no does"),
+        ("acme", dict(good, buyers="mixed", sources=[{"url": "ftp://x", "quote": "y"}, {"url": "https://x.test", "quote": " "}]),
+         "needs a source"),
+        ("acme", dict(good, gov_markers="SLG"), "not a list"),
+    )
+    for cid, prof, must in refusals:
+        got, why = sr.check_profile(cid, prof, known)
+        if got is not None or must not in (why or ""):
+            errors += fail(f"check_profile did not refuse {cid} for {must!r}: {why!r}")
+    # "unknown" is an honest answer and needs no page; a source that is no address is dropped
+    unk, why = sr.check_profile("acme", dict(good, buyers="unknown", sources=[]), known)
+    if why or not unk or unk["sources"] != []:
+        errors += fail(f"an honest 'unknown' was refused: {why}")
+    mixed = dict(good, sources=[{"url": "javascript:alert(1)", "quote": "x"}] + good["sources"])
+    got, why = sr.check_profile("acme", mixed, known)
+    if why or [s["url"] for s in got["sources"]] != ["https://acme.test/about"]:
+        errors += fail(f"a source that is not an address was kept: {got and got['sources']}")
+    # the repository is public: an address in the words is removed (assembled here, so this file carries none)
+    addr = "jane" + "@" + "acme-realmail.io"
+    got, why = sr.check_profile("acme", dict(good, does=f"Sells payments, write {addr}."), known)
+    if why or "@" in json.dumps(got):
+        errors += fail(f"an address stayed in a kept profile: {got and got['does']}")
+    # the record on file: every profile there is one check_profile would keep
+    path = DATA / "scope_profiles.json"
+    if path.exists():
+        every = {c["id"] for c in json.loads((DATA / "companies.json").read_text())}
+        for cid, prof in json.loads(path.read_text()).items():
+            bare = {k: v for k, v in prof.items() if k not in ("read_on", "by")}
+            _, why = sr.check_profile(cid, bare, every)
+            if why:
+                errors += fail(f"scope_profiles.json: {cid}: {why}")
     return errors
 
 
@@ -85765,6 +85860,7 @@ def main() -> int:
     errors += check_a_capture_answers_to_the_scope_rulings()
     errors += check_show_all_opens_the_department_page()
     errors += check_the_daily_scope_review_reads_once_and_rules_only_on_quotes()
+    errors += check_the_scope_review_reads_the_company_before_its_roles()
     errors += check_a_conference_fact_is_read_never_guessed()
     errors += check_the_feed_and_the_no_js_page_say_what_is_true()
     errors += check_a_cut_sentence_is_never_printed_cut()

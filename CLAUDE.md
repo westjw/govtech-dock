@@ -1998,6 +1998,30 @@ rulings on those counts:
   owner. A scheduled task on the owner's Mac runs it daily in its own
   worktree (~/govtech-dock-scope), redraws, runs selftest and pushes.
   `check_the_daily_scope_review_reads_once_and_rules_only_on_quotes`.
+- **The company is understood before its roles are read (owner, 2026-11-30).**
+  He said the board was "pulling sooooo many non sled or even government
+  roles", and then what SLED is: "sled. government sales / state and local
+  sales. you have to understand what the company does before you decide how to
+  approach the jobs." The first read of 110 unjudged roles that day found 88
+  B2B (Fiserv's 57 Sam's Club and restaurant point-of-sale seats, Snowflake's
+  11, Qualtrics' enterprise seats) and the 272 sellers on the newly wired giant
+  and Workday boards (AWS, Oracle, Esri, Palo Alto Networks, Thomson Reuters...)
+  found 29 selling to a state or a school: each role had been read alone, and
+  a company description written to say what it sells to government (Fiserv's
+  says "government agencies, schools and utilities") made every role at it look
+  like it did. So `data/scope_profiles.json` keeps, per company, what it does,
+  who buys (`government-first`, `mixed`, `business-first` or `unknown`, with the
+  page and the words that say so), what it calls its state-and-local seats, the
+  words that mark a commercial or a federal seat there, and how a generic title
+  reads there. `scope_review.py profiles P.json [--write --by agent:...]` is its
+  door (journalled, one record per company, a newer read replaces an older one,
+  `check_profile` refuses a company not on file, an unknown word for who buys, a
+  claim about buyers with no page behind it, and removes an address); `brief`
+  carries the profile of every company with an opening in it under `profiles`
+  and each opening's `company_id`, and the rules tell the reader to read the
+  company first and that a company with no profile stays unread: say so, and a
+  generic title there is UNCLEAR.
+  `check_the_scope_review_reads_the_company_before_its_roles`.
 - **A capture answers to the scope rulings too.** `merge_manual()` never
   asked `out_of_scope()`, so two hand-captured B2B roles (SAP Concur, Nearmap)
   stayed listed after their ruling. Both builds pass `scope` now;

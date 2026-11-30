@@ -5,6 +5,7 @@
     python3 scripts/scope_review.py apply verdicts.json      # look only
     python3 scripts/scope_review.py apply verdicts.json --write --by agent:scope-review-2026-10-28
     python3 scripts/scope_review.py unclear                  # what a person should look at
+    python3 scripts/scope_review.py profiles P.json --write --by agent:...   # what each company does
 
 WHY. Owner, 2026-10-27: "review the roles open, make sure they are just sled
 jobs not b2b". Every one of the 694 openings on the board's default was read
@@ -48,13 +49,29 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 DATA = ROOT / "data"
 REVIEWS = "scope_reviews.json"
+PROFILES = "scope_profiles.json"
 VERDICTS = ("SLED", "B2B", "MIXED", "FEDERAL", "UNCLEAR")
 OFF = ("B2B", "FEDERAL")
+BUYERS = ("government-first", "mixed", "business-first", "unknown")
+CONFIDENCE = ("high", "medium", "low")
+# what a profile keeps, and how much of it: the file is public and the reader
+# needs the gist, not a page of the company's own marketing
+PROFILE_TEXT = {"does": 600, "buyers_why": 800, "generic_title_rule": 600}
+PROFILE_LISTS = ("gov_line", "gov_markers", "non_gov_markers", "federal_markers")
 
 RULES = """SLED JOBS is a public job board for SALES roles that sell to US STATE AND LOCAL
 GOVERNMENT and education (SLED). The owner's rule (2026-10-27): only SLED jobs, not
 B2B; roles that sell to BOTH public and private buyers stay; a role is judged by
-READING it, never by a title rule.
+READING it, never by a title rule. In his words (2026-11-30): "sled. government
+sales / state and local sales."
+
+UNDERSTAND THE COMPANY BEFORE ITS ROLES (owner, 2026-11-30: "you have to understand
+what the company does before you decide how to approach the jobs"). The brief's
+"profiles" say, for each company here that has one, what it does, who buys from it,
+what it calls its state-and-local seats, the words that mark a commercial or a
+federal seat there, and how a generic title reads there. Read a company's profile
+before its roles and judge each role in its light. A company with NO profile has not
+been understood yet: say so in "why", and a generic title there stays UNCLEAR.
 
 One verdict per opening:
 - SLED: sells to US state or local government buyers: cities, counties, states, K-12
@@ -129,19 +146,104 @@ def ads_for(want: dict, companies: dict) -> dict:
     return out
 
 
-def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool = True) -> dict:
+def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool = True,
+          profiles: dict | None = None) -> dict:
     cos = {c["id"]: c for c in companies}
     want = pending(board, scope, reviews)
     ads = ads_for(want, cos) if (fetch and want) else {}
     items = []
     for k, rs in sorted(want.items()):
         p, c = rs[0], cos.get(rs[0]["company_id"]) or {}
-        items.append({"opening_id": k, "title": p["title"], "company": p.get("company"),
+        items.append({"opening_id": k, "company_id": p["company_id"], "title": p["title"],
+                      "company": p.get("company"),
                       "company_description": c.get("description"), "sector": c.get("sector"),
                       "places": sorted({p_.get("location") or "" for p_ in rs})[:4],
                       "url": p.get("url"), "first_seen": p.get("first_seen"),
                       "ad": ads.get(k)})
-    return {"rules": RULES, "openings": items}
+    # THE COMPANY BEFORE ITS ROLES (owner, 2026-11-30): the profile of every company
+    # that has an opening here and has been understood; a company with none is
+    # simply absent, and RULES tell the reader what that means
+    have = profiles or {}
+    return {"rules": RULES,
+            "profiles": {cid: have[cid] for cid in sorted({i["company_id"] for i in items}) if cid in have},
+            "openings": items}
+
+
+def check_profile(cid: str, p, known: set) -> tuple[dict | None, str | None]:
+    """(the profile as it is kept, None) or (None, the reason it is refused).
+
+    A profile is what a reader needs to know about a company before judging its
+    roles: what it does, who buys, what it calls its state-and-local seats, the
+    words that mark a commercial or a federal seat there, how a generic title
+    reads. Who buys needs a page and the words it said (a claim the reader will
+    lean on for hundreds of roles), unless the honest answer is "unknown".
+    """
+    import privacy
+    if cid not in known:
+        return None, "not a company on file"
+    if not isinstance(p, dict):
+        return None, "not an object"
+    out: dict = {}
+    for key, cap in PROFILE_TEXT.items():
+        v = p.get(key)
+        if not isinstance(v, str) or not v.strip():
+            return None, f"no {key}"
+        out[key] = v.strip()[:cap]
+    if p.get("buyers") not in BUYERS:
+        return None, f"buyers {p.get('buyers')!r} is not one of {', '.join(BUYERS)}"
+    if p.get("confidence") not in CONFIDENCE:
+        return None, f"confidence {p.get('confidence')!r} is not one of {', '.join(CONFIDENCE)}"
+    out["buyers"], out["confidence"] = p["buyers"], p["confidence"]
+    for key in PROFILE_LISTS:
+        v = p.get(key)
+        if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+            return None, f"{key} is not a list of words"
+        out[key] = [x.strip()[:80] for x in v if x.strip()][:30]
+    src = []
+    for s_ in p.get("sources") or []:
+        if (isinstance(s_, dict) and str(s_.get("url") or "").startswith(("http://", "https://"))
+                and str(s_.get("quote") or "").strip()):
+            src.append({"url": s_["url"].strip()[:300], "quote": s_["quote"].strip()[:400]})
+    if p["buyers"] != "unknown" and not src:
+        return None, "who buys needs a source: a page address and the words it said"
+    out["sources"] = src[:8]
+    # the repository is public and refuses an address anywhere in a tracked file
+    return privacy.redact_deep(out), None
+
+
+def store_profiles(profiles, write: bool, by: str) -> int:
+    """`profiles FILE`: look, or --write, the company profiles a run of readers made."""
+    import admin
+    if isinstance(profiles, list):
+        profiles = {x.get("company_id"): x for x in profiles if isinstance(x, dict)}
+    known = {c["id"] for c in read_json("companies.json", [])}
+    with admin.desk_lock():
+        have = read_json(PROFILES, {})
+        today = dt.date.today().isoformat()
+        kept, refused = {}, []
+        for cid, p in sorted(profiles.items(), key=lambda kv: str(kv[0])):
+            prof, why = check_profile(cid, p, known)
+            if why:
+                refused.append((cid, why))
+            else:
+                kept[cid] = {**prof, "read_on": today, "by": by}
+        print(f"profiles: {len(kept)} kept, {len(refused)} refused")
+        for cid, why in refused:
+            print(f"  refused {cid}: {why}")
+        for cid, prof in kept.items():
+            print(f"  {cid}: {prof['buyers']} ({prof['confidence']})")
+        if not write:
+            print("(look only: --write records them)")
+            return 1 if refused else 0
+        why = (f"company profiles, {today}: {len(kept)} read (what the company does, who buys, how it "
+               f"labels its seats), per the owner's 2026-11-30 word")
+        refusal = admin.save_decisions(PROFILES, {**have, **kept}, "scope-profile", why=why, by=by,
+                                       force=True)
+        if refusal:
+            print(f"refused by the journal: {refusal}")
+            return 2
+    print("written")
+    return 1 if refused else 0
 
 
 def plan(verdicts: list, board: dict, scope: dict, reviews: dict) -> tuple[list, list]:
@@ -238,12 +340,16 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("verdicts")
     a.add_argument("--write", action="store_true")
     a.add_argument("--by", default=f"agent:scope-review-{dt.date.today().isoformat()}")
+    pr = sub.add_parser("profiles")
+    pr.add_argument("file")
+    pr.add_argument("--write", action="store_true")
+    pr.add_argument("--by", default=f"agent:scope-profiles-{dt.date.today().isoformat()}")
     sub.add_parser("unclear")
     args = ap.parse_args(argv)
     if args.cmd == "brief":
         out = brief(read_json("board.json", {}), read_json("companies.json", []),
                     read_json("scope_decisions.json", {}), read_json(REVIEWS, {}),
-                    fetch=not args.no_ads)
+                    fetch=not args.no_ads, profiles=read_json(PROFILES, {}))
         text = json.dumps(out, indent=1, ensure_ascii=False)
         if args.out:
             pathlib.Path(args.out).write_text(text)
@@ -252,6 +358,11 @@ def main(argv: list[str] | None = None) -> int:
         else:
             print(text)
         return 0
+    if args.cmd == "profiles":
+        if not args.by.startswith("agent:"):
+            print("--by names the agent that read them (agent:...); a person rules in the admin")
+            return 2
+        return store_profiles(json.loads(pathlib.Path(args.file).read_text()), args.write, args.by)
     if args.cmd == "apply":
         if not args.by.startswith("agent:"):
             print("--by names the agent that read them (agent:...); a person rules in the admin")

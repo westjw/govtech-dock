@@ -595,7 +595,13 @@ SLED_ROLE = re.compile(
 FEDERAL_ROLE = re.compile(
     r"\bfederal\b(?!\s+(way|heights|hill|hts\b))|national security|"
     r"intelligence community|\bDoD\b|civilian agenc|\bCONUS\b|"
-    r"department of defen[cs]e", re.I)
+    r"department of defen[cs]e|"
+    # the services and the new name, as AWS and Oracle title their federal seats
+    # (2026-11-30: "Account Executive, AWS NATSEC", "Account Manager, USAF",
+    # "Senior Sales Executive - 4th Estate", "Department of War"). "DoW" alone is
+    # NOT here: Dow Jones and Dow Chemical are companies, not the Pentagon.
+    r"department of war|\bNATSEC\b|\b4th estate\b|\bUSAF\b|\bair force\b|\bspace force\b|"
+    r"\bmarine corps\b|\bcoast guard\b|\bU\.?S\.? (army|navy)\b", re.I)
 AMBIGUOUS_SCOPE = FEDERAL_ROLE        # the old name, for anything still reading it
 
 NOT_OUR_GOV = re.compile(
