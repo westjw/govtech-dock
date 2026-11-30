@@ -533,6 +533,15 @@ def _marker(kind: str, m) -> tuple[dict, str] | None:
     groups = [g for g in m.groups() if g]
     if not groups:
         return None
+    if kind == "oracle":
+        # AN ORACLE BOARD IS ITS HOST AND ITS SITE NUMBER (ats.oracle_ref; 2026-11-29), and a page's
+        # link names the host and, in its path, a site by NAME - never the number, which is not read out
+        # of an address. A bare host is the old form, read as the CX_1 the first reader assumed: a
+        # guess no door writes (ats.oracle_written), and nothing this marker captures could say better.
+        # So discovery files no Oracle board - no write, no suspect, no read of the tenant (five
+        # suspects were filed as 'reads (0 posting(s))' by the old reader, a false zero) - and the
+        # page's link is left to the wiring door's finder, which tallies the host under elsewhere
+        return None
     if kind == "workday":
         if len(groups) < 3:
             return None
@@ -1193,6 +1202,13 @@ def main() -> int:
             print(f"{exc}. Nothing was written.", file=sys.stderr)
             return 2
         block = entry.get("ats") or {}
+        if block.get("type") == "oracle" and ats.oracle_written(block.get("ref")):
+            # (an old-form suspect, filed before discovery stopped filing Oracle boards: it would be
+            # written verbatim, with no read, and the nightly would read the CX_1 of that tenant)
+            print(f"{a.confirm}: {ats.oracle_written(block.get('ref'))}; discovery cannot say which "
+                  f"site, so it is wired by the owner with the site number, through the wiring door. "
+                  f"Nothing was written.", file=sys.stderr)
+            return 1
         if a.confirm in held_ids or board_proposals.held_board(
                 boards_held, block.get("type"), block.get("ref"), a.confirm,
                 board_proposals.their_names(by_id[a.confirm])):

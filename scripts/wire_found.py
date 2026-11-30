@@ -414,13 +414,9 @@ def ref_problem(kind, ref) -> str | None:
         # the door never writes a guess. And a spelling with spaces or capitals
         # reads as the same board and keys as another (board_key lower-cases
         # and does not strip a part), so it would walk past the holder check
-        try:
-            host, site = ats.oracle_ref(ref)
-        except ats.AtsError as exc:
-            return str(exc)
-        if f"{host}|{site}" != ref:
-            return (f"an Oracle Recruiting Cloud board is written as its host and its site "
-                    f"number, '{host}|{site}', not {ref[:120]!r}")
+        why = ats.oracle_written(ref)
+        if why:
+            return why
     if kind in ("amazonjobs", "ibmcareers"):
         # THESE TWO TYPES HAVE ONE FORM, THEIR READER'S OWN (2026-11-29): amazon.jobs a business as
         # ats.AMAZONJOBS_BUSINESSES spells it, 'aws' ('AWS', ' aws', 'aws\n', 'Amazon Web Services' and

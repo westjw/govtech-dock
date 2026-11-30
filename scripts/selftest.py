@@ -29921,6 +29921,62 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
         ats._HOST_NOT_BEFORE.update(held[5])
         ats._LAST_429.pop(ats._gate_key(UNF), None)
         shutil.rmtree(cache, ignore_errors=True)
+
+    # ---- DISCOVERY FILES NO ORACLE BOARD, and --confirm refuses the old-form suspects (review of 2026-11-29) ----
+    # A page's link names an ORC host and, in its path, a site by NAME - never the number, which is not read
+    # out of an address - so a bare host, read as the CX_1 the first reader assumed, is a guess no door writes.
+    # Five discovery suspects were filed in that form as 'reads (0 posting(s))' (the old reader's false zero):
+    # confirmed, one would be written verbatim with no read and the nightly would read that tenant's CX_1.
+    import discover_ats as da
+    import wire_found as wf
+    link = f'<a href="https://{H}/hcmUI/CandidateExperience/en/sites/{N}">Careers</a>'
+    gh = '<a href="https://boards.greenhouse.io/acmegov">Jobs</a>'
+    co_ = {"id": "acme-gov", "name": "Acme Gov Systems", "website": "https://acme.example"}
+    if da.read_marker(link, co_) != (None, ""):
+        errors += fail(f"oracle: discovery filed a board for a page that only links an Oracle Recruiting "
+                       f"Cloud site: {da.read_marker(link, co_)} (a host names no site number)")
+    block_, _slug = da.read_marker(link + gh, co_)
+    if (block_ or {}).get("type") != "greenhouse":
+        errors += fail(f"oracle: a page linking an Oracle site and a Greenhouse board did not give the "
+                       f"Greenhouse one (the Oracle link hid it): {block_}")
+    for ref, ok in ((REF, None), (H, "written as its host and its site number"),
+                    (f"https://{H}", "written as its host and its site number"),
+                    (f"{H.upper()}|{N}", "written as its host and its site number"),
+                    (f"{H} | {N}", "written as its host and its site number"),
+                    (f"{H}|", "not an Oracle Recruiting Cloud site"), ("acme", "not an Oracle Recruiting Cloud site"),
+                    (None, "not an Oracle Recruiting Cloud site")):
+        why = ats.oracle_written(ref)
+        if (ok is None and why is not None) or (ok is not None and ok not in str(why)):
+            errors += fail(f"oracle: ats.oracle_written({ref!r}) is {why!r}, wanted {ok or 'nothing against it'!r}")
+        if isinstance(ref, str) and wf.ref_problem("oracle", ref) != why:     # (None is 'no ref' first, at the door)
+            errors += fail(f"oracle: the door and discovery do not share one rule for a ref that may be written: "
+                           f"{wf.ref_problem('oracle', ref)!r} against {why!r}")
+    with _WiringBox([_wb_co("acme-gov", "Acme Gov Systems")], {}) as box:
+        keep_da = (da.DATA, da.LOG, da.SUSPECTS, sys.argv)
+        try:
+            da.DATA, da.LOG, da.SUSPECTS = box.tmp, box.tmp / "discovery_log.json", box.tmp / "ats_suspects.json"
+            for ref, wired in ((f"https://{H}", False), (H, False), (REF, True)):
+                (box.tmp / "ats_suspects.json").write_text(json.dumps({"acme-gov": {
+                    "ats": {"type": "oracle", "ref": ref},
+                    "note": "oracle:acme reads (0 posting(s)), but does not match 'Acme Gov'", "on": "2026-10-19"}}))
+                before = (box.tmp / "companies.json").read_bytes()
+                sys.argv = ["discover_ats.py", "--confirm", "acme-gov"]
+                out = io.StringIO()
+                with contextlib.redirect_stdout(out), contextlib.redirect_stderr(out):
+                    code = da.main()
+                now = box.record("acme-gov").get("ats")
+                if wired and (code not in (0, None) or now != {"type": "oracle", "ref": ref}):
+                    errors += fail(f"oracle: discover_ats --confirm of a suspect in the one written form was "
+                                   f"refused or not written (exit {code}, now {now}): {out.getvalue()[-200:]!r}")
+                if not wired and (code in (0, None) or (box.tmp / "companies.json").read_bytes() != before
+                                  or "written as its host and its site number" not in out.getvalue()
+                                  or "Nothing was written" not in out.getvalue()
+                                  or "acme-gov" not in json.loads((box.tmp / "ats_suspects.json").read_text())):
+                    errors += fail(f"oracle: discover_ats --confirm of the old-form suspect {ref!r} was not "
+                                   f"refused with nothing written, in the rule's words (exit {code}): "
+                                   f"{out.getvalue()[-240:]!r}")
+        finally:
+            da.DATA, da.LOG, da.SUSPECTS, sys.argv = keep_da
     return errors
 
 

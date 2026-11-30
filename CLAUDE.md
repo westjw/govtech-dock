@@ -6735,7 +6735,12 @@ included, none cached); the reader itself read Oracle whole in 4.
   number is never read out of an address: a tenant can link its site as `.../sites/<name>` (a
   tenant on file does: `.../sites/Lucyzodion`), and that name is not its `CX_<n>` number. The old
   one-string form (a host, or its https origin) stays readable as the site the old reader asked,
-  `CX_1` (`ORACLE_SITE_OLD`; `discover_ats` still files a bare host). Any other ref - an address
+  `CX_1` (`ORACLE_SITE_OLD`): READ-ONLY LEGACY, a guess no door writes (`ats.oracle_written`,
+  one rule for `wire_found.ref_problem` and `discover_ats --confirm`), and `discover_ats` files no
+  Oracle board at all (`_marker`: a page's link names a host and never a number; five suspects
+  filed as 'reads (0 posting(s))', the old reader's false zero, are still in
+  data/ats_suspects.json, `--confirm` refuses them, and the owner or a data pass may drop or
+  re-probe them). Any other ref - an address
   with a path, a port, another host, a bad number, a third part - raises before anything is asked.
 - **The keyword is not a sales search, so it is never asked.** `keyword="account executive"`
   counted 666 of Oracle's 2,880 jobs: it matches any text of a job, not its title (data-centre

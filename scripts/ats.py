@@ -2351,6 +2351,25 @@ def oracle_ref(ref) -> tuple[str, str]:
     return host, site
 
 
+def oracle_written(ref) -> str | None:
+    """Why `ref` may not be WRITTEN to a record as an Oracle board, or None:
+    the one form is '<host>|<site number>' exactly as oracle_ref reads it. A
+    bare host (or its https origin) is the old form, READ as the site CX_1 the
+    first reader assumed - a guess, which no door writes - and a spelling with
+    spaces or capitals reads as the same board and keys as another
+    (board_proposals.board_key lower-cases and strips no part), so it would
+    walk past the holder check. wire_found.ref_problem asks it at the door and
+    discover_ats at --confirm."""
+    try:
+        host, site = oracle_ref(ref)
+    except AtsError as exc:
+        return str(exc)
+    if f"{host}|{site}" != ref:
+        return (f"an Oracle Recruiting Cloud board is written as its host and its site "
+                f"number, '{host}|{site}', not {str(ref)[:120]!r}")
+    return None
+
+
 def oracle_page_url(host: str, site: str) -> str:
     """The site's own page, which a person opens: the board's public link."""
     return f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}"
