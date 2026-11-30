@@ -30025,7 +30025,8 @@ def check_the_docs_say_what_the_giants_readers_are_and_cost() -> int:
     another's work). Each line holds one claim that was wrong:
       - board_says' count, 'Thirty-two types state their employer', is len(verify_boards.NAMES_ITS_EMPLOYER),
         and every one of those types is named in that paragraph (amazonjobs was left out of it);
-      - the section on the wiring door's giants does not say IBM has no reader;
+      - the section on the wiring door's giants does not say IBM has no reader, and the IBM section does not say
+        its ATSHOW entry is missing (check_ats_advice_covers_the_board holds that every reader has one);
       - A NIGHT IS TWO READS (refresh.py, then build_board.py: the Oracle, amazon.jobs and IBM sections of
         CLAUDE.md and the three catalogue entries say so, and the old '4 requests a night' figure, one read's
         requests, is gone) - each reader's own check measures the two reads;
@@ -30052,6 +30053,9 @@ def check_the_docs_say_what_the_giants_readers_are_and_cost() -> int:
     if "a platform with no reader (careers.ibm.com)" in flat:
         errors += fail("CLAUDE.md still says careers.ibm.com has no reader (section C of the three rulings on the "
                        "wiring door): the IBM reader is documented beside it")
+    if "has no entry and falls back" in flat:
+        errors += fail("CLAUDE.md still says index.html's ATSHOW has no entry for the IBM reader and falls back: "
+                       "check_ats_advice_covers_the_board forbids exactly that")
 
     def section(head):
         i = flat.find(head)

@@ -6664,14 +6664,17 @@ the type `ibmcareers`. No record is rewired by this; the session runs the door.
   that is no answer, the cap and a count one past it, a zero, the count that is
   not exact, every shape change and every way the filter is not proven, the
   address's forms, one posting listed twice, the rows, the count's own ask, no
-  probe and nothing asked, the host rule clause by clause and its two hooks, the
-  public link), beside a row in `check_what_the_second_review_of_the_new_readers_found_stays_fixed`'s
+  probe and nothing asked, the host rule clause by clause and its two hooks driven
+  end to end at the plan and the write, the public link), beside a row in `check_what_the_second_review_of_the_new_readers_found_stays_fixed`'s
   link samples and the desk card's link in `check_the_boards_found_card_opens_what_it_names`
   (admin.html's `boardUrlFor` opens the page exactly and any other string opens nothing). 49
   one-rule breakages at the build (46 on the reader and the door, 3 on the desk card), each red.
-  The public how-to-apply text (index.html's `ATSHOW`) has no entry and falls back to the
-  board's `ranks`: nobody has seen IBM's apply flow (the posting pages answer the crawler
-  202 and nothing), and that table is a claim about the software.
+  The public how-to-apply text (index.html's `ATSHOW`) has an entry that says only where the
+  board is, since the review of 2026-11-29 (it had none and "fell back" to the board's `ranks`,
+  which is what `check_ats_advice_covers_the_board` forbids: the day IBM was wired the suite
+  would have gone red, and the pre-crawl self-test stops the nightly): nobody has seen IBM's
+  apply flow (the posting pages answer the crawler 202 and nothing), and that table is a claim
+  about the software.
 
 ## ADP Workforce Now: the reader (2026-11-27)
 

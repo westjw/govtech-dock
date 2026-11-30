@@ -8402,8 +8402,10 @@ def amazonjobs_identity(ref) -> dict:
 # API and the board are IBM's own, appId 'careers' on www-api.ibm.com, and the
 # ref is exactly the one page that asks it, so the only way to read this as
 # somebody else's board is to wire the type to another company. That is held
-# at check 1 (ibmcareers_off_site: the website on file is ibm.com, or its
-# locale root, never a page inside it). Some titles carry ' - Confluent' or
+# at check 1 (ibmcareers_off_site: the website on file is exactly https://www.
+# ibm.com or https://ibm.com, its home page or one locale root - never a page
+# inside it, a unit's subdomain, plain http, a port or a login). Some titles
+# carry ' - Confluent' or
 # ' - Hashicorp' (IBM has acquired both; neither has a record on file): they
 # are IBM's own postings on IBM's own board, and kept.
 #
