@@ -125,10 +125,37 @@ TIMEOUT = 20
 # readers (review of 2026-11-29). TIMEOUT is per socket read, so a host that drips a few bytes every
 # few seconds keeps a reader that stops only at its byte cap for hours: 5 bytes a second would take
 # IBM's 1 MB about 55 hours, holding one of build_board's ten workers or refresh.py's only one. The
-# clock is asked per chunk, so an answer that is slow is read and one that does not finish is an
+# clock is asked per receive (_answer_chunks), so an answer that is slow is read and one that does not finish is an
 # AtsError in words, kept Unknown - never a part of a board, never a zero. The older streamed
 # readers (Phenom's, Workday's, the Jobvite and JobScore feeds) share the gap and are not changed.
 ANSWER_SECONDS = 60
+
+
+def _answer_chunks(resp, size: int = 16384):
+    """The body of a streamed answer AS IT ARRIVES, so the answer clock above can be asked
+    while a host drips. requests' iter_content(chunk_size=N) yields only when N bytes are in (or
+    at the end), so a clock tested after each of ITS chunks is never tested during a drip: a host
+    at 5 bytes a second held a reader about 3.6 hours before the first test (verified 2026-11-30
+    over a socket pair). urllib3's read1 returns what ONE receive brought, decoded as requests
+    decodes it. A stand-in with no raw read1 stream (a check's) is read with iter_content. The
+    errors are the ones iter_content raises, so a caller's `except requests.RequestException`
+    holds."""
+    read1 = getattr(getattr(resp, "raw", None), "read1", None)
+    if not callable(read1):
+        yield from resp.iter_content(chunk_size=size)
+        return
+    while True:
+        try:
+            chunk = read1(size, decode_content=True)
+        except Exception as exc:                   # noqa: BLE001
+            # urllib3's own errors (a torn stream, a bad encoding, a read timeout, TLS) leave as
+            # the requests errors iter_content turns them into; nothing else is wrapped
+            if type(exc).__module__.startswith("urllib3"):
+                raise requests.exceptions.ConnectionError(exc) from exc
+            raise
+        if not chunk:
+            return
+        yield chunk
 
 # Seven boards only publish the description on the posting page. Reading them
 # turns ONE request per company into one per posting - roughly 900 extra calls
@@ -2426,7 +2453,7 @@ def _ora_take(url: str, cap: int) -> tuple[bytes, str, str | None]:
         raw = bytearray()
         quit_at = time.monotonic() + ANSWER_SECONDS
         try:
-            for chunk in resp.iter_content(chunk_size=65536):
+            for chunk in _answer_chunks(resp):
                 raw += chunk
                 if len(raw) > cap:
                     raise AtsError(f"more than {cap:,} bytes, this reader's cap: it is not read, and "
@@ -2509,6 +2536,9 @@ def oracle_answer(got: dict, url: str, site: str, limit: int, category: str | No
                        f"carries: not read, and never read in part ({url})")
     if len(reqs) != total:
         raise AtsError(f"the search counts {total} jobs and its answer carries {len(reqs)}: never read "
+                       f"in part ({url})")
+    if not all(isinstance(r.get("Id"), str) for r in reqs):
+        raise AtsError(f"a row has no Id in the site's own form (digits), so the search is not read "
                        f"in part ({url})")
     if len({r.get("Id") for r in reqs}) != total:
         raise AtsError(f"the search counts {total} jobs and its rows are {len({r.get('Id') for r in reqs})} "
@@ -8051,7 +8081,7 @@ def _aj_get(url: str) -> dict:
         raw = bytearray()
         quit_at = time.monotonic() + ANSWER_SECONDS
         try:
-            for chunk in resp.iter_content(chunk_size=65536):
+            for chunk in _answer_chunks(resp):
                 raw += chunk
                 if len(raw) > AMAZONJOBS_ANSWER_MAX:
                     raise AtsError(f"more than {AMAZONJOBS_ANSWER_MAX:,} bytes, this reader's cap: it "
@@ -8529,7 +8559,7 @@ def _ibmc_post(body: dict) -> dict:
         raw = bytearray()
         quit_at = time.monotonic() + ANSWER_SECONDS
         try:
-            for chunk in resp.iter_content(chunk_size=65536):
+            for chunk in _answer_chunks(resp):
                 raw += chunk
                 if len(raw) > IBMC_PAGE_MAX:
                     raise AtsError(f"more than {IBMC_PAGE_MAX:,} bytes, this reader's cap: it is not "

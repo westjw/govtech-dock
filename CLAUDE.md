@@ -6472,7 +6472,7 @@ rewired by this; the session runs the door.
   whole within `ats.ANSWER_SECONDS` (60: `requests`' timeout is per socket read, so a
   host dripping a few bytes every few seconds kept a reader that stopped only at its
   byte cap for hours - 5 bytes a second is about 55 hours to IBM's 1 MB; the clock is
-  asked per chunk, here, in IBM's and in Oracle's helpers alone: Phenom's, Workday's
+  asked per RECEIVE, through `ats._answer_chunks` (urllib3's read1: what one receive brought - never iter_content(N), which yields only each N bytes, so a drip was never timed), here, in IBM's and in Oracle's helpers alone: Phenom's, Workday's
   and the Jobvite and JobScore feeds share the gap and are unchanged) each raises, kept
   Unknown with its words first and its address last. **The one zero** is a TERM search with hits 0,
   jobs [] and its echo. **The site's own sales category answering nothing raises**
@@ -6842,9 +6842,11 @@ included, none cached); the reader itself read Oracle whole in 4.
   tallies an `oraclecloud.com` host under elsewhere) and never reads a site number off a page
   (careers.oracle.com's page states `data-apibaseurl` and `data-sitenumber` in its <base>: a form it
   could learn). So Oracle is wired on his word, with ref `eeho.fa.us2.oraclecloud.com|CX_45001`.
-  (2) The door asks the site's count twice a plan (once for the size, once inside the read): an
-  `oracle_kept()` like Phenom's would make it one; two small requests were not worth another
-  decorator on `wire_found.plan`. (3) 'Pre Sales' is read because its name says sales; at a giant
+  (2) The door asks the site's unfiltered count THREE times a plan (once for the size,
+  add_company.board_total; once inside the read, oracle_site; once in the identity probe, _oracle ->
+  oracle_total), 6 requests with the two category searches and the page: an `oracle_kept()` like
+  Phenom's would make it one; three small requests were not worth another decorator on
+  `wire_found.plan`. (3) 'Pre Sales' is read because its name says sales; at a giant
   the board build drops all of it (no seller in it today), one more request a read, two a night. (4) HEADROOM: 'Sales' holds 145 of
   the 200 rows one answer carries. Past 200 the read raises every night and Oracle goes Unknown, with
   its reason, until a tie-safe way to page is measured (offset pages of a date sort cut through
@@ -6872,7 +6874,7 @@ proved by a deliberate breakage in place, restored byte for byte):
   down (`ats._get` reads it to fix a charset) and an answer with an ETag is one `_get` writes to the HTTP
   cache. The amazon.jobs check's stand-in had neither, so swapping `_aj_get` for the cached, whole-body
   `_get` kept every pin green; the three streamed helpers are also held by their source
-  (`check_the_crawler_honours_robots_txt`: no `_get`/`_page`/`_post_json`, `follow(...)`, `iter_content(`, the
+  (`check_the_crawler_honours_robots_txt`: no `_get`/`_page`/`_post_json`, `follow(...)`, `_answer_chunks(`, the
   cap; every function that asks through `_aj_ask` counts its request).
 - **The cost rules are asserted as shipped** before a check overrides them: Oracle's 200 rows, 4 categories,
   300 ads, 3 MB an answer and 2 MB a page; amazon.jobs' 6 MB and 12 requests; IBM's 100 rows and 1 MB.
@@ -6899,8 +6901,8 @@ proved by a deliberate breakage in place, restored byte for byte):
 - **A streamed answer is bounded by a clock as well as its bytes** (`ats.ANSWER_SECONDS`, 60, in `_aj_get`,
   `_ibmc_post` and `_ora_take`; `check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes`): the
   library's timeout is per socket read, so a host dripping 5 bytes a second would have held a worker for about 55
-  hours. The older streamed readers (Phenom's, Workday's, the Jobvite and JobScore feeds) share the gap and are
-  unchanged: add the same three lines where one is touched next.
+  hours. The clock is asked per RECEIVE (`ats._answer_chunks`: urllib3's read1; iter_content(N) yields only each N bytes, so a clock tested after its chunks was never tested during a drip, found 2026-11-30 and pinned over a socket pair by `check_a_real_dripping_answer_is_stopped_by_the_clock`). The older streamed readers (Phenom's, Workday's, the Jobvite and JobScore feeds) share the gap and are
+  unchanged: use `_answer_chunks` where one is touched next.
 - **A night is two reads** (refresh.py, then build_board.py), so the readers' "requests a night" are twice a
   read's; measured in each reader's check, stated in their sections and the catalogue
   (`check_the_docs_say_what_the_giants_readers_are_and_cost`, which also holds board_says' type count, 32, to

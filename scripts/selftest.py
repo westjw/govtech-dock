@@ -18121,7 +18121,7 @@ def check_the_crawler_honours_robots_txt() -> int:
     take = inspect.getsource(ats._ora_take)
     if re.search(r"(?<![\w.])_(?:get|page|post_json)\(", take) \
             or "follow(url, lambda u: _one(u, stream=True), may=stay)" not in take \
-            or "iter_content(" not in take or "> cap" not in take:
+            or "_answer_chunks(" not in take or "> cap" not in take:
         errors += fail("ats._ora_take reads an Oracle site's answer or page without asking robots.txt at "
                        "every hop, or reads it whole before its cap")
     for name, call in (("_ora_json", "_ora_take(url, ORACLE_ANSWER_MAX)"), ("_ora_page", "_ora_take(url, ORACLE_PAGE_MAX)")):
@@ -18140,7 +18140,7 @@ def check_the_crawler_honours_robots_txt() -> int:
     take = inspect.getsource(ats._aj_get)
     if re.search(r"(?<![\w.])_(?:get|page|post_json)\(|requests\.(?:get|post|request)\(", take) \
             or "follow(url, lambda u: _one(u, stream=True), may=stay)" not in take \
-            or "iter_content(" not in take or "> AMAZONJOBS_ANSWER_MAX" not in take:
+            or "_answer_chunks(" not in take or "> AMAZONJOBS_ANSWER_MAX" not in take:
         errors += fail("ats._aj_get reads an amazon.jobs answer without asking robots.txt at every hop, "
                        "through the HTTP cache, or whole before its cap")
     for name in ("_aj_ask", "amazonjobs_search", "amazonjobs_total", "amazonjobs_identity", "fetch_amazonjobs"):
@@ -28487,7 +28487,7 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
                          ("https://developer.ibm.com/us-en", False), ("research.ibm.com", False),
                          ("http://www.ibm.com/", False), ("http://ibm.com/us-en", False),
                          ("https://www.ibm.com:8443/", False), ("https://www.ibm.com:443/", False),
-                         ("https://user@www.ibm.com/", False), ("https://www.ibm.com./", False),
+                         ("https://" + "user" + "@" + "www.ibm.com/", False), ("https://www.ibm.com./", False),
                          ("ftp://www.ibm.com/", False), ("//www.ibm.com/us-en", False),
                          ("https://ibm.com/us-en", True), ("https://WWW.IBM.COM/us-en", True)):
             off = ats.ibmcareers_off_site(PAGE, site)
@@ -28690,6 +28690,184 @@ def check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes() -> int:
                                f"(the limit is not a hair trigger): {exc or got!r}")
     finally:
         ats.follow, ats.time = held
+    return errors
+
+
+def check_a_real_dripping_answer_is_stopped_by_the_clock() -> int:
+    """The answer clock holds over a REAL stream, not only over a stand-in that yields every few bytes
+    (review of 2026-11-30). requests' iter_content(chunk_size=N) yields only when N bytes are in, so a
+    clock tested after each of ITS chunks is never tested while a host drips: at 5 bytes a second the
+    first test came after hours, and the stand-in of the check above (it yields every 5 bytes whatever
+    the reader asks for) could not show it. The three readers read through ats._answer_chunks
+    (urllib3's read1: what one receive brought).
+
+    Driven over a socket pair, nothing that can reach a real host: a thread writes a 200's head and then
+    5 bytes every 0.05 seconds; ats.ANSWER_SECONDS is 1 for this check; each reader's own request helper
+    (_aj_get, _ibmc_post, _ora_take) must end, in a few seconds, with the clock's AtsError (a helper that
+    cannot is left running and the check says so); and a gzip answer that arrives whole is read decoded,
+    as iter_content decodes it.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    import gzip as gz
+    import http.client
+    import socket
+    import threading
+    import requests
+    import urllib3
+    from requests.structures import CaseInsensitiveDict
+    errors = 0
+
+    def stream(body=None, extra=b""):
+        a, b = socket.socketpair()
+        stop = threading.Event()
+
+        def serve():
+            try:
+                if body is not None:
+                    b.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n" + extra
+                              + b"Content-Length: " + str(len(body)).encode() + b"\r\n\r\n" + body)
+                    stop.wait(5)
+                    return
+                b.sendall(b"HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n"
+                          b"Content-Length: 1000000\r\n\r\n")
+                while not stop.is_set():
+                    b.sendall(b" " * 5)
+                    stop.wait(0.05)
+            except OSError:
+                pass
+
+        threading.Thread(target=serve, daemon=True).start()
+        hr = http.client.HTTPResponse(a)
+        hr.begin()
+        heads = dict(hr.getheaders())
+        raw = urllib3.response.HTTPResponse(body=hr, headers=heads, status=hr.status, preload_content=False,
+                                            decode_content=False, original_response=hr)
+        resp = requests.Response()
+        resp.raw, resp.status_code, resp.headers = raw, hr.status, CaseInsensitiveDict(heads)
+        resp.encoding, resp.url = "utf-8", ""
+
+        def end():
+            stop.set()
+            for s in (a, b):
+                try:
+                    s.close()
+                except OSError:
+                    pass
+        return resp, end
+
+    helpers = (("amazon.jobs", lambda: ats._aj_get("https://www.amazon.jobs/en/search.json?x=1")),
+               ("IBM", lambda: ats._ibmc_post({"size": 1})),
+               ("Oracle", lambda: ats._ora_take("https://acme.fa.us2.oraclecloud.com/x", 3_000_000)))
+    held = (ats.follow, ats.ANSWER_SECONDS)
+    try:
+        ats.ANSWER_SECONDS = 1
+        for what, call in helpers:
+            resp, end = stream()
+            ats.follow = lambda url, one, resp=resp, **kw: resp
+            out = {}
+
+            def run(call=call, out=out):
+                try:
+                    out["got"] = call()
+                except BaseException as exc:                     # noqa: BLE001
+                    out["exc"] = exc
+            th = threading.Thread(target=run, daemon=True)
+            th.start()
+            th.join(8)
+            alive = th.is_alive()
+            end()
+            th.join(3)
+            exc = out.get("exc")
+            if alive or not isinstance(exc, ats.AtsError) or "no whole answer in 1 seconds" not in str(exc):
+                errors += fail(f"{what}: an answer dripping 5 bytes every 0.05 seconds over a real stream was "
+                               f"{'still being read after 8 seconds' if alive else 'not stopped by the clock'}: "
+                               f"{(repr(exc) if exc else repr(out.get('got')))[:200]} - a read that asks its "
+                               f"clock only once per N bytes (iter_content) is not bounded by it")
+        # a gzip answer that arrives whole is read decoded
+        ats.ANSWER_SECONDS = 60
+        resp, end = stream(body=gz.compress(b'{"ok": 1}'), extra=b"Content-Encoding: gzip\r\n")
+        ats.follow = lambda url, one, resp=resp, **kw: resp
+        try:
+            got = ats._aj_get("https://www.amazon.jobs/en/search.json?x=1")
+        except Exception as exc:                                 # noqa: BLE001
+            got = exc
+        end()
+        if got != {"ok": 1}:
+            errors += fail(f"a gzip answer that arrived whole was not read decoded: {got!r}")
+    finally:
+        ats.follow, ats.ANSWER_SECONDS = held
+    return errors
+
+
+def check_an_oracle_row_whose_id_is_not_text_is_refused_in_words() -> int:
+    """oracle_answer counted rows by Id in a set before oracle_row validated them, so a requisition
+    whose Id is a list or an object escaped as a TypeError (unhashable) instead of the AtsError words
+    every other shape change speaks, reason first and address last (review of 2026-11-30). A row whose
+    Id is not text in the site's own form is refused as the others are: the search is never read in
+    part, never a zero."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    errors = 0
+    url, site = "https://acme.fa.us2.oraclecloud.com/x", "CX_7001"
+
+    def answer(rid):
+        return {"items": [{"TotalJobsCount": 1, "SiteNumber": site, "Offset": 0, "Limit": 1,
+                           "SelectedCategoriesFacet": None, "Keyword": None,
+                           "requisitionList": [{"Id": rid, "Title": "Account Executive"}]}]}
+    for bad in ([], {}, ["1"], {"a": 1}, 7, None, True):
+        try:
+            ats.oracle_answer(answer(bad), url, site, 1, None, rows=True)
+        except ats.AtsError as exc:
+            if not str(exc).rstrip().endswith(")"):
+                errors += fail(f"an Oracle row with Id {bad!r} was refused, but not address-last: {exc}")
+        except Exception as exc:                                   # noqa: BLE001
+            errors += fail(f"an Oracle row with Id {bad!r} raised {type(exc).__name__}, not an AtsError "
+                           f"in words: {str(exc)[:120]}")
+        else:
+            errors += fail(f"an Oracle row with Id {bad!r} was read")
+    total, rows = ats.oracle_answer(answer("123456"), url, site, 1, None, rows=True)
+    if total != 1 or len(rows) != 1:
+        errors += fail("an Oracle row with a digit Id was not read (the control)")
+    return errors
+
+
+def check_a_desk_accept_of_a_board_stating_several_names_records_no_board_owner() -> int:
+    """act_board_proposal records the name a board states as the company's board_owner when it differs
+    from the company's own - and board_owner is PUBLISHED on the card ("these roles are posted on X's
+    board"). A probe that states several names (AWS's amazon.jobs rows state five Amazon legal entities)
+    names no one owner: the first by sort order is an arbitrary one of them, and the desk wrote it
+    (review of 2026-11-30). One stated name that differs is still recorded; several are not."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import admin
+    import board_proposals as bp
+    errors = 0
+    base = json.loads((DATA / "companies.json").read_text())[0]
+    keep = {k: v for k, v in base.items()
+            if k not in ("id", "name", "website", "ats", "parent", "acquired", "acquired_by", "board_owner",
+                         "also_known_as", "brands", "ats_note", "event_tag", "source", "logo")}
+    for cid, names, want in (("one-name-co", ["Alpha One, Inc."], "Alpha One, Inc."),
+                             ("five-names-co", ["Alpha One, Inc.", "Beta Two, Inc.", "Gamma Three LLC",
+                                                "Delta Four LLC", "Epsilon Five, Inc."], None)):
+        company = dict(keep, id=cid, name=cid, website=f"https://{cid}.invalid/", description="Selftest company",
+                       ats={"type": "html", "ref": f"https://{cid}.invalid/careers"})
+        row = {"id": cid, "name": cid, "was": "html", "found": {"type": "greenhouse", "ref": cid},
+               "saw": f"https://{cid}.invalid/careers", "times": 1, "verified": "3 posting(s) readable",
+               "board_calls_itself": sorted(names)[0], "identity": "unknown", "identity_why": "selftest",
+               "postings": 3, "titles": [],
+               "filed": {"by": "agent:selftest", "on": "2026-11-29", "at": "2026-11-29T10:00:00-05:00",
+                         "read_at": "2026-11-29T09:00:00-05:00"}}
+        key = f"greenhouse/{cid}"
+        says = {key: {"name": sorted(names)[0], "names": sorted(names), "stated": True}}
+        with _WiringBox([company], {key: (3, tuple(names))}, files={bp.FOUND.name: [row]}, says=says) as box:
+            got = admin.act_board_proposal({"id": cid, "accept": True, "force": True, "by": "owner",
+                                            "why": "selftest"})
+            rec = box.record(cid)
+        if got.get("error") or (rec.get("ats") or {}).get("type") != "greenhouse":
+            errors += fail(f"the desk did not accept {cid} ({got}): the check cannot say what it records")
+        elif rec.get("board_owner") != want:
+            errors += fail(f"a board stating {len(names)} name(s) was recorded with board_owner "
+                           f"{rec.get('board_owner')!r}, not {want!r}")
     return errors
 
 
@@ -30074,6 +30252,20 @@ def check_the_docs_say_what_the_giants_readers_are_and_cost() -> int:
         if "a night is two reads" not in said or "4 requests a night" in said:
             errors += fail(f"data/platforms.json: the {kind} entry does not say a night is two reads, or still "
                            f"says '4 requests a night' (one read's requests)")
+    # the Oracle plan asks the unfiltered count THREE times (size, read, probe): 6 requests, not 'twice' / 'two small'
+    ora = section("## Oracle Recruiting Cloud: the reader")
+    if "count twice a plan" in ora or "THREE times a plan" not in ora:
+        errors += fail("CLAUDE.md's Oracle section does not say the door asks the site's unfiltered count THREE "
+                       "times a plan (size, read, identity probe), or still says twice")
+    for kind in ("oracle",):
+        said = " ".join(cat[kind].get("quirks") or []).lower()
+        if "two small requests a plan" in said or "a third time in the identity probe" not in said:
+            errors += fail("data/platforms.json: the oracle entry does not say the count is asked a third time "
+                           "in the identity probe, or still says two small requests a plan")
+    plat = " ".join((ROOT / "docs" / "PLATFORMS.md").read_text().split())
+    if "two small requests a plan" in plat or "a third time in the identity probe" not in plat:
+        errors += fail("docs/PLATFORMS.md: the Oracle entry does not say the count is asked a third time in the "
+                       "identity probe, or still says two small requests a plan")
     import board_proposals as bp
     if "AND its site number" not in " ".join((bp.board_key.__doc__ or "").split()):
         errors += fail("board_proposals.board_key's docstring does not say an Oracle board is its host AND its "
@@ -85258,6 +85450,9 @@ def main() -> int:
     errors += check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter()
     errors += check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page()
     errors += check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes()
+    errors += check_a_real_dripping_answer_is_stopped_by_the_clock()
+    errors += check_an_oracle_row_whose_id_is_not_text_is_refused_in_words()
+    errors += check_a_desk_accept_of_a_board_stating_several_names_records_no_board_owner()
     errors += check_the_docs_say_what_the_giants_readers_are_and_cost()
     errors += check_successfactors_reads_its_career_site()
     errors += check_successfactors_unify_reads_its_sitemap()

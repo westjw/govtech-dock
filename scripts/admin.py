@@ -1912,7 +1912,11 @@ def act_board_proposal(body: dict) -> dict:
                          f"parent first - otherwise this reports somebody "
                          f"else's requisitions as {c['name']}'s."}
     c["ats"] = {"type": block["type"], "ref": block["ref"]}
-    if said.get("name") and said["name"].lower() != c["name"].lower():
+    # (a probe that states several names - AWS's rows state five Amazon entities - names no one
+    # owner: its first name by sort order is an arbitrary one of them, and board_owner is
+    # published on the card)
+    if said.get("name") and said["name"].lower() != c["name"].lower() \
+            and len(said.get("names") or [said["name"]]) <= 1:
         c["board_owner"] = said["name"]
     err = validate(companies)
     if err:

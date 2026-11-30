@@ -406,7 +406,7 @@
         "The category list is the site's top 18: Oracle's categories summed to 2,877 of its 2,880 jobs, so a tiny sales category could be left off it, and a seller filed under a category whose name lacks 'sales' is not read. Of Oracle's 145 'Sales' jobs, 111 are a seller's by roles.giant_keeps (87 in the US), and the 36 seller titles among the first 200 'account executive' keyword hits were all in 'Sales'; 'Pre Sales' held none.",
         "A tenant can link its site by a name that is not its number (a site on file is linked as .../sites/<name>), so the ref carries the number and the reader never derives one from an address.",
         "Every request of a read: one unfiltered answer, one search a sales category (at most 4), and under FETCH_DETAILS one detail a row (at most 300). Oracle: a read is 4 requests (3 on the site and robots.txt) and 217 rows, and a night is two reads - refresh.py for the card's status, then build_board.py for its postings, each a process of its own that asks robots.txt for itself - so 8 requests a night, 6 on the site and 2 for robots.txt; a failing night asks the failing request up to four times (refresh.py asks a 429 once more, build_board.py a 429 or a network failure once more).",
-        "The door asks the site's count (add_company.board_total) before it reads, and asks the unfiltered answer again inside the read: two small requests a plan."
+        "The door asks the site's unfiltered count (add_company.board_total) before it reads, again inside the read and a third time in the identity probe: three small requests of one answer, 6 requests a plan with the two category searches and the page."
       ],
       "reader": "fetch_oracle",
       "probe": "_oracle",
