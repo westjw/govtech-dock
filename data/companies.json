@@ -83190,8 +83190,12 @@
     "category": "IT & AI Platforms",
     "description": "Cybersecurity software and network security platforms - exhibited at IACP 2026, NASCIO 2026, CoSN 2026, EDUCAUSE 2026, ITS America 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.paloaltonetworks.com/careers"
+      "type": "workday",
+      "ref": [
+        "paloaltonetworks",
+        "wd5",
+        "panwexternalcareers"
+      ]
     },
     "hiring": {
       "status": "Yes",
@@ -87806,8 +87810,12 @@
     "category": "Suppliers & Services",
     "description": "CLEAR investigative data and research platform - exhibited at IACP 2026, IMLA 2026, NACM 2026, APHSA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.thomsonreuters.com/en/careers"
+      "type": "workday",
+      "ref": [
+        "thomsonreuters",
+        "wd5",
+        "External_Career_Site"
+      ]
     },
     "hiring": {
       "status": "Yes",
@@ -87963,8 +87971,12 @@
     "category": "Suppliers & Services",
     "description": "Asset management software (Cityworks), positioning technology - exhibited at ICMA 2025, NRPA 2026, PWX 2026, AWWA ACE 2026, AAAE 2027, TRB 2027",
     "ats": {
-      "type": "html",
-      "ref": "https://www.trimble.com/en/careers"
+      "type": "workday",
+      "ref": [
+        "trimble",
+        "wd1",
+        "TrimbleCareers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -133826,8 +133838,12 @@
     "category": "Case Management & Social Care",
     "description": "Apricot and ETO case management for public and grant-funded programs",
     "ats": {
-      "type": "html",
-      "ref": "https://www.bonterratech.com/careers"
+      "type": "workday",
+      "ref": [
+        "bonterra",
+        "wd1",
+        "bonterratech"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -226510,8 +226526,12 @@
     "category": "Business & Finance",
     "description": "Fundraising CRM, fund accounting, scholarship and award management, and K-12 school management software sold to colleges, universities, K-12 schools and nonprofits - exhibited at NACUBO 2026, GFOA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.blackbaud.com/us/en?_gl=1*andnev*_gcl_au*MTE3NjM2Njg3Mi4xNjg3NDU5Nzk1&_ga=2.179888804.1463122241.1687459796-541182962.1687459796"
+      "type": "workday",
+      "ref": [
+        "blackbaud",
+        "wd1",
+        "ExternalCareers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -233780,8 +233800,12 @@
     "category": "Citizen Services",
     "description": "Diligent sells board and meeting management software, including agendas, minutes and public transparency sites, to school boards, municipal councils and special districts - exhibited at Maryland Municipal League 2026, ASBO School Business 2026, NSBA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.diligent.com/company/careers"
+      "type": "workday",
+      "ref": [
+        "diligent",
+        "wd115",
+        "Diligent_Careers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -233961,8 +233985,12 @@
     "category": "Citizen Services",
     "description": "Genesys sells Genesys Cloud CX, a cloud contact center platform, to federal, state and local government agencies - exhibited at Healthcare IT Connect 2026, MESC 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "workday",
+      "ref": [
+        "genesys",
+        "wd1",
+        "Genesys"
+      ]
     },
     "hiring": {
       "status": "Unknown",

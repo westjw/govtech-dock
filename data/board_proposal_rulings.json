@@ -549,5 +549,54 @@
   "by": "agent:coverage-owner-yes-2026-11-29",
   "on": "2026-11-29",
   "at": "2026-11-29T20:08:38-05:00"
+ },
+ "bonterra": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question card: \"Yes, tenant named for the company (Recommended)\" (a Workday tenant named for the company counts, with its own legal entities and subsidiaries; a parent's tenant such as Volaris or Harris does not); each row re-read by two blind readers (the company's own pages point at this tenant and no other board serves its roles; the tenant's employer entities are the company's own group) before writing; sales roles only for the listed giants (Palo Alto Networks, Thomson Reuters, Trimble)",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "at": "2026-11-29T22:00:57-05:00"
+ },
+ "diligent": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question card: \"Yes, tenant named for the company (Recommended)\" (a Workday tenant named for the company counts, with its own legal entities and subsidiaries; a parent's tenant such as Volaris or Harris does not); each row re-read by two blind readers (the company's own pages point at this tenant and no other board serves its roles; the tenant's employer entities are the company's own group) before writing; sales roles only for the listed giants (Palo Alto Networks, Thomson Reuters, Trimble)",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "at": "2026-11-29T22:00:57-05:00"
+ },
+ "genesys": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question card: \"Yes, tenant named for the company (Recommended)\" (a Workday tenant named for the company counts, with its own legal entities and subsidiaries; a parent's tenant such as Volaris or Harris does not); each row re-read by two blind readers (the company's own pages point at this tenant and no other board serves its roles; the tenant's employer entities are the company's own group) before writing; sales roles only for the listed giants (Palo Alto Networks, Thomson Reuters, Trimble)",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "at": "2026-11-29T22:00:57-05:00"
+ },
+ "trimble": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question card: \"Yes, tenant named for the company (Recommended)\" (a Workday tenant named for the company counts, with its own legal entities and subsidiaries; a parent's tenant such as Volaris or Harris does not); each row re-read by two blind readers (the company's own pages point at this tenant and no other board serves its roles; the tenant's employer entities are the company's own group) before writing; sales roles only for the listed giants (Palo Alto Networks, Thomson Reuters, Trimble)",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "at": "2026-11-29T22:00:57-05:00"
+ },
+ "blackbaud": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question card: \"Yes, tenant named for the company (Recommended)\" (a Workday tenant named for the company counts, with its own legal entities and subsidiaries; a parent's tenant such as Volaris or Harris does not); each row re-read by two blind readers (the company's own pages point at this tenant and no other board serves its roles; the tenant's employer entities are the company's own group) before writing; sales roles only for the listed giants (Palo Alto Networks, Thomson Reuters, Trimble)",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "at": "2026-11-29T22:00:57-05:00"
+ },
+ "palo-alto-networks": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question card: \"Yes, tenant named for the company (Recommended)\" (a Workday tenant named for the company counts, with its own legal entities and subsidiaries; a parent's tenant such as Volaris or Harris does not); each row re-read by two blind readers (the company's own pages point at this tenant and no other board serves its roles; the tenant's employer entities are the company's own group) before writing; sales roles only for the listed giants (Palo Alto Networks, Thomson Reuters, Trimble)",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "at": "2026-11-29T22:00:57-05:00"
+ },
+ "thomson-reuters": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question card: \"Yes, tenant named for the company (Recommended)\" (a Workday tenant named for the company counts, with its own legal entities and subsidiaries; a parent's tenant such as Volaris or Harris does not); each row re-read by two blind readers (the company's own pages point at this tenant and no other board serves its roles; the tenant's employer entities are the company's own group) before writing; sales roles only for the listed giants (Palo Alto Networks, Thomson Reuters, Trimble)",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "at": "2026-11-29T22:00:57-05:00"
  }
 }

@@ -41,6 +41,13 @@
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
  },
+ "diligent": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "not_acquired",
+  "parent": "",
+  "why": "owner, 2026-11-29, question card: \"Yes, tenant named for the company (Recommended)\" (a Workday tenant named for the company counts, with its own legal entities and subsidiaries; a parent's tenant such as Volaris or Harris does not); each row re-read by two blind readers (the company's own pages point at this tenant and no other board serves its roles; the tenant's employer entities are the company's own group) before writing; sales roles only for the listed giants (Palo Alto Networks, Thomson Reuters, Trimble)"
+ },
  "earthdaily": {
   "by": "agent:coverage-owner-yes-2026-11-27",
   "on": "2026-11-27",
