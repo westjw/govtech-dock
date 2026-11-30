@@ -28263,7 +28263,7 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
         src = inspect.getsource(ats._ibmc_post)
         if re.search(r"(?<![\w.])_(?:get|page|post_json)\(|requests\.(?:get|post|request)\(", src) \
                 or "follow(IBMC_API, lambda u: _ph_send(u, body), may=stay)" not in src \
-                or "iter_content(" not in src or "IBMC_PAGE_MAX" not in src:
+                or "_answer_chunks(" not in src or "IBMC_PAGE_MAX" not in src:
             errors += fail("ats._ibmc_post reads the IBM careers search without asking robots.txt at every "
                            "hop, past the host gate, or whole before its cap")
 
