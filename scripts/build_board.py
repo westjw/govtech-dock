@@ -375,6 +375,16 @@ def recent_yielders(today: str, days: int = YIELD_DAYS,
     read (it is written after the render), nor is anything older than the
     window, so a page that stops yielding leaves the front of the queue by
     itself.
+
+    NOT A COMPANY WHOSE POSTINGS THAT NIGHT CAME FROM THE PAGE READER (the
+    snapshot's `page_reader` list). Those roles are in the same history with
+    nothing on the id to say who read them, so every company the reader read
+    became a "yielder" for 21 nights and went to the FRONT of this queue,
+    where its render finds nothing every time (that is why the reader had it):
+    with ~180 of them the 900 s render budget is spent before the ~870 pages
+    that have never had a render get one. The two queues are separate: the
+    reader's own order is page_reader.order. A night the render itself read
+    the company still counts.
     """
     history = HISTORY if history is None else history
     try:
@@ -390,10 +400,13 @@ def recent_yielders(today: str, days: int = YIELD_DAYS,
         except (OSError, json.JSONDecodeError):
             continue
         day = snap.get("date") or f.stem
+        by_reader = snap.get("page_reader")
+        by_reader = {x for x in by_reader if isinstance(x, str)} \
+            if isinstance(by_reader, list) else set()
         for i in snap.get("ids") or []:
             if isinstance(i, str) and "::" in i:
                 co = i.split("::")[0]
-                if day > out.get(co, ""):
+                if co not in by_reader and day > out.get(co, ""):
                     out[co] = day
     return out
 
@@ -1400,13 +1413,14 @@ def conference_rows(cat: list, orgs: list, companies: list) -> list:
 # scripts/quick_rebuild.py both build every organization through org_record()
 # below; the only thing they hand it differently is `crawl`.
 
-# THE SIX FIELDS ONLY A CRAWL CAN WRITE. Everything else on an organization
+# THE SEVEN FIELDS ONLY A CRAWL CAN WRITE. Everything else on an organization
 # is derived from companies.json and the side files next to it; these come
 # off the fetch itself (what the board answered, what the filters dropped,
-# whether the roles came from storage). A redraw carries them from the last
-# crawl's board rather than inventing them.
+# whether the roles came from storage, what the page reader read). A redraw
+# carries them from the last crawl's board rather than inventing them.
 CRAWL_FIELDS = ("unreadable", "roles_from_storage", "enumerable",
-                "offtopic_dropped", "federal_dropped", "scan_lead")
+                "offtopic_dropped", "federal_dropped", "scan_lead",
+                "page_read")
 
 # A company nobody has crawled yet. Every crawl-owned field is None - not the
 # False or the count a read would have produced - because nothing was read.
@@ -1652,6 +1666,8 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
         # lives in the admin, and the public card never saw it.
         "probe": _probe_state(c["id"], ctx["discovery"]) if no_board else None,
         "enumerable": crawl["enumerable"],
+        # (`page_read` is added below, and only where the page reader read
+        # this company's careers page)
         # A LEAD, WHERE WE HAVE ONE AND CANNOT TURN IT INTO A POSTING.
         # 89 companies are in this state: a page scan found a
         # quota-carrying title in the text of their careers page, but the
@@ -1711,6 +1727,14 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # website since the read publishes nothing, the mark included.
     if (ctx.get("hq_verified") or {}).get(c["id"]) and (c.get("website") or "").strip():
         o["hq_verified"] = ctx["hq_verified"][c["id"]]
+    # WHAT THE PAGE READER READ ON THEIR CAREERS PAGE, only where it read
+    # one (scripts/page_reader.py): {"kind": "listings" | "none_posted",
+    # "on": the day the page was last opened}. "none_posted" is "no roles
+    # listed on their careers page (read <on>)" and never "not hiring". A key
+    # only where there is one, so a board built with the reader off is byte
+    # for byte the board it was.
+    if crawl.get("page_read"):
+        o["page_read"] = crawl["page_read"]
     return o
 
 
@@ -2559,6 +2583,21 @@ def main() -> int:
                          "~27s a page, so an uncapped render phase can run "
                          "longer than the entire parallel fetch.")
     ap.add_argument("--workers", type=int, default=10)
+    ap.add_argument("--page-reader", dest="page_reader", action="store_true",
+                    help="read the html boards nothing else could with the "
+                         "model-assisted page reader (scripts/page_reader.py). "
+                         "OFF unless this flag AND PAGE_READER=1 AND an API "
+                         "key are all present: it spends money")
+    ap.add_argument("--page-reader-budget", dest="page_reader_budget",
+                    type=float, default=900,
+                    help="seconds the page reader may spend drawing pages in "
+                         "a browser (default 900)")
+    ap.add_argument("--page-reader-calls", dest="page_reader_calls", type=int,
+                    help="model calls the page reader may make this run "
+                         "(env PAGE_READER_MAX_CALLS; default 150)")
+    ap.add_argument("--page-reader-usd", dest="page_reader_usd", type=float,
+                    help="dollars the page reader may spend this run "
+                         "(env PAGE_READER_MAX_USD; default 1.00)")
     a = ap.parse_args()
 
     # Only ever turned ON here. ats.py reads GOVTECH_DOCK_JD_DETAILS at import,
@@ -2709,6 +2748,43 @@ def main() -> int:
         if not a.dry_run:
             _save_render_attempts(attempts)
 
+    # ------------------------------------------------------------------
+    # THE PAGE READER (scripts/page_reader.py), for the html boards the plain
+    # read and the browser both got nothing from: a careers page that lists
+    # its roles as plain text, or says there are none, or lists nothing.
+    #
+    # OFF UNLESS THREE THINGS AGREE: --page-reader, PAGE_READER=1 and a key
+    # (page_reader.enabled). With any one missing the module is not even
+    # imported and this run is the run it always was. Never on a dry run: a
+    # run that writes nothing must not spend.
+    # ------------------------------------------------------------------
+    page_reads: dict[str, dict] = {}
+    if a.page_reader and not a.dry_run:
+        import page_reader
+        if page_reader.enabled(a.page_reader):
+            unread = [c for c, jobs, err, enumerable, may_render in fetched
+                      if (c.get("ats") or {}).get("type") == "html"
+                      and isinstance((c.get("ats") or {}).get("ref"), str)
+                      and c["id"] not in owns
+                      and not jobs and not rendered_rows.get(c["id"])]
+            # THE READER DOES NOT END THE NIGHT. It is an addition to a crawl
+            # that has already read every board; whatever goes wrong inside it
+            # (its cache, a page, the model's door), the board is still built,
+            # with nothing read by it.
+            try:
+                page_reads = page_reader.read_boards(
+                    unread, today=today,
+                    budget=page_reader.caps_from(a.page_reader_calls, a.page_reader_usd),
+                    draw_seconds=a.page_reader_budget, workers=a.workers,
+                    on_file=companies)
+            except Exception as exc:               # noqa: BLE001
+                page_reads = {}
+                print(f"  page reader: failed ({type(exc).__name__}); nothing read",
+                      flush=True)
+        else:
+            print("  page reader: --page-reader was passed, and PAGE_READER=1 "
+                  "or the API key is missing; nothing read", flush=True)
+
     boards_read = 0
     # what each listed giant's board lost to "sales-family roles only"
     # (giant_cut): {company id: [name, rows kept, rows dropped]}, said below
@@ -2735,6 +2811,18 @@ def main() -> int:
             jobs = rendered_rows[c["id"]]
             if jobs:
                 err = None
+        # WHAT THE PAGE READER READ, where it was this company's turn. Roles
+        # it found on the page are this run's jobs, marked so every row says
+        # who read it; they go through the same title, scope and family
+        # rules as any other row below.
+        page_read = None
+        pr = page_reads.get(c["id"]) if not jobs and not shared else None
+        if pr and pr["kind"] == "listings":
+            jobs = ats.plain_rows([dict(r, read_by="page-reader")
+                                   for r in pr["roles"]])
+            if jobs:
+                err = None
+                page_read = {"kind": "listings", "on": pr["on"]}
         # A BOARD THAT WILL NOT ENUMERATE IS NOT A COMPANY WITHOUT JOBS. The
         # refresh pass renders these pages and stores what it finds, so when
         # enumeration comes back empty the role is often already on file with
@@ -2790,7 +2878,18 @@ def main() -> int:
         # already running. A counter placed after the code that rewrites its
         # input measures the rewrite.
         rendered_ok = bool(rendered_rows.get(c["id"]))
-        if not no_board and not shared and (not fetch_err or rendered_ok):
+        # "NO ROLES LISTED ON THE PAGE" IS A READ, and only where nothing
+        # else has a role to show: roles on file from an earlier read stand
+        # (promoted just above), because one reading of a page that found
+        # nothing does not close a posting somebody else saw.
+        if pr and pr["kind"] == "none_posted" and not jobs:
+            page_read = {"kind": "none_posted", "on": pr["on"]}
+            err = None
+        # ...AND A READ THIS RUN ONLY IF THE PAGE WAS OPENED THIS RUN. An
+        # answer carried from an earlier night keeps its date on the company
+        # page and is not one of tonight's reads.
+        page_read_ok = bool(page_read and pr["fetched"])
+        if not no_board and not shared and (not fetch_err or rendered_ok or page_read_ok):
             boards_read += 1
 
         if err and not jobs:
@@ -2799,7 +2898,9 @@ def main() -> int:
                 err = None
             else:
                 unreadable += 1
-        if not jobs and kind == "html" and not err:
+        # (a page the reader read as listing nothing IS enumerated: its zero
+        # is what the page says, dated, not a read that failed)
+        if not jobs and kind == "html" and not err and not page_read:
             enumerable = False
 
         sled_only = bool(c.get("sled_only"))
@@ -2920,6 +3021,10 @@ def main() -> int:
                 "also": c.get("also") or None,
                 "first_seen": today, "source": "ats",
             })
+            if j.get("read_by"):
+                # who read this row off the page, where it was not a board's
+                # own feed or links: the role review reads this
+                postings[-1]["read_by"] = j["read_by"]
             if isinstance(j.get("_ef_card"), str):
                 cards[rid] = j["_ef_card"]
 
@@ -2929,6 +3034,7 @@ def main() -> int:
             "unreadable": err,
             "roles_from_storage": from_storage or None,
             "enumerable": enumerable,
+            "page_read": page_read,
             "offtopic_dropped": dropped_offtopic or None,
             "federal_dropped": dropped_federal or None,
             # a lead only where the board handed us nothing to publish
@@ -3118,6 +3224,8 @@ def main() -> int:
           f"news and profile are no longer in board.json")
 
     prev_path.write_text(json.dumps(payload, indent=1) + "\n")
+    by_reader = sorted({p["company_id"] for p in postings
+                        if p.get("read_by") == "page-reader"})
     # snapshot only the ids: enough for repost detection, small enough to keep
     (HISTORY / f"{today}.json").write_text(json.dumps(
         # `hiring` rides along for build_site's sanity gate. Its leg for "a big
@@ -3127,8 +3235,12 @@ def main() -> int:
         # meta.json because the gate must compare against the best of the last
         # week: a broken run writes a collapsed snapshot too, and comparing
         # against yesterday alone lets a bad day disarm the gate on the next.
-        {"date": today, "ids": sorted(p["id"] for p in postings),
-         "hiring": sum(1 for o in orgs if o.get("open_roles"))}, indent=1) + "\n")
+        dict({"date": today, "ids": sorted(p["id"] for p in postings),
+              "hiring": sum(1 for o in orgs if o.get("open_roles"))},
+             # who the PAGE READER read tonight, and only on a night it read
+             # somebody (so a night without it writes the file it always
+             # wrote): recent_yielders keeps them out of the render queue's front
+             **({"page_reader": by_reader} if by_reader else {})), indent=1) + "\n")
     # WHAT CAME OFF. The board could say what arrived and never what left, so
     # a role a reader saw yesterday simply vanished. A posting leaving is not
     # a role filled - a board that stops answering looks the same from here -

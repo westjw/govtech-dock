@@ -2828,6 +2828,15 @@ function noBoardText(o){
    empty; this board leaves part of it out and says how much and why. Same
    sentence as build_site.scope_note(). Granicus (2 federal, 52 off-topic) and
    OpenGov (71) printed "it is empty right now" over boards full of jobs. */
+/* What a careers page the page reader read as listing nothing says, or "".
+   The page lists no roles; that is all we know, and it is dated. NEVER "not
+   hiring": a company hires in places its careers page does not show. Same
+   sentence as build_site.none_listed(), and selftest holds the two. */
+function noneListed(o){
+  const r=o.page_read;
+  if(!r||r.kind!=="none_posted")return "";
+  return "No roles listed on their careers page"+(r.on?" (read "+r.on+")":"")+".";
+}
 function scopeNote(o){
   const fed=o.federal_dropped||0, off=o.offtopic_dropped||0;
   if(!fed&&!off)return "";
@@ -7673,6 +7682,8 @@ function co(id,fromUrl){
         : readable&&scopeNote(o)
         ? `Their board is one we read every night, and it lists roles this board
            does not show. ${esc(scopeNote(o))}`
+        : readable&&noneListed(o)
+        ? esc(noneListed(o))
         : readable
         ? `Their board is one we read every night and it is empty right now.`
         : `Their board is live but built in a way we cannot read automatically,
@@ -7992,6 +8003,8 @@ function how(){
     const rows=[
       ["structured","a real API — titles, locations and links, re-read every run",
        "This is the number worth moving."],
+      ["page read","a careers page we read: it lists its roles in plain text, or lists none",
+       "Read by the page reader. No roles listed on a page is what the page says, not that they are not hiring."],
       ["page only","a careers page a person can read and a fetcher mostly cannot",
        "A worklist, not coverage: there is often no board behind these to find."],
       ["blocked","a bot wall or a transport failure",

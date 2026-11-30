@@ -3168,7 +3168,7 @@ def coverage_split(companies, board, sector: str = "") -> dict:
     orgs = {o["id"]: o for o in board.get("organizations", [])}
     n = collections.Counter(
         cov.state(c, log.get(c["id"]), orgs.get(c["id"])) for c in seq)
-    order = ["structured", "page only", "blocked", "absent", "unchecked"]
+    order = list(cov.ORDER)
     total = sum(n.values()) or 1
     # THE DENOMINATOR THAT MEANS SOMETHING. Against every company it reads as
     # failure; against the companies that HAVE a board to find it reads as
@@ -3226,14 +3226,16 @@ def coverage_split(companies, board, sector: str = "") -> dict:
     # every company minus the ones checked and boardless; of_findable is the
     # share of those with some board on file.
     findable = total - n["absent"]
-    on_file = n["structured"] + n["page only"]
+    on_file = n["structured"] + n["page read"] + n["page only"]
     return {
         "sector": sector or None,
         "total": total,
         "findable": findable,
         "of_findable": round(100 * on_file / findable) if findable else None,
+        # ("page read" only once the page reader has read one: with the
+        # reader off this box is the five rows it always was)
         "buckets": [{"name": k, "n": n[k], "pct": round(100 * n[k] / total)}
-                    for k in order],
+                    for k in order if k != "page read" or n[k]],
         "by_ats": sorted(per.values(), key=lambda e: -e["n"]),
         "unread_hosts": sorted(hosts.values(), key=lambda e: -e["n"])[:20],
         # THE BUCKET NO INTEGRATION CAN REACH. A page-only board whose host is

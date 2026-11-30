@@ -113,9 +113,17 @@ def available() -> bool:
     return True
 
 
-def fetch_rendered(url: str, *, timeout_ms: int = 25000,
-                   settle_ms: int = 2200) -> list[dict]:
-    """Return [{title, location, url}] from a rendered careers page."""
+def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
+           want_text: bool = False, may=None) -> tuple[str, str, list, str, list, int]:
+    """Open `url` in the browser and hand back (the address its redirects
+    end on, the address the drawn page says it is, its links as [href, text]
+    pairs, and - only when asked - its visible text and the addresses of
+    its frames, and the HTTP status the page answered, 0 when the browser
+    gave none).
+
+    THE ONE PLACE A PAGE IS DRAWN HERE. fetch_rendered and fetch_page both
+    come through it, so the three robots.txt layers below hold for both and
+    a second reader cannot grow its own, weaker copy of them."""
     # ROBOTS.TXT, AT EVERY STEP A BROWSER TAKES ON ITS OWN (owner's ruling,
     # 2026-10-09; scripts/robots.py). A browser follows redirects and scripts
     # without asking anybody, and Playwright's router sees only the first URL
@@ -132,7 +140,11 @@ def fetch_rendered(url: str, *, timeout_ms: int = 25000,
         sys.path.insert(0, here)
     import ats
     import robots
-    url = ats.resolve(url)
+    # `may(u)` is a caller's own rule for where the walk may go (the page
+    # reader's: still on the company's own site). It is asked of every
+    # redirect hop before the browser opens, and of the address the drawn
+    # page ends on, before anything is read off it.
+    url = ats.resolve(url, may=may)
     try:
         from playwright.sync_api import sync_playwright
     except ImportError as exc:                    # pragma: no cover
@@ -145,7 +157,7 @@ def fetch_rendered(url: str, *, timeout_ms: int = 25000,
         else:
             route.continue_()
 
-    out, seen = [], set()
+    text, frames, status = "", [], 0
     with sync_playwright() as p:
         browser = p.chromium.launch()
         ctx = browser.new_context(user_agent=UA,
@@ -153,19 +165,77 @@ def fetch_rendered(url: str, *, timeout_ms: int = 25000,
         page = ctx.new_page()
         page.route("**/*", only_allowed)
         try:
-            page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            reply = page.goto(url, wait_until="domcontentloaded", timeout=timeout_ms)
+            status = int(getattr(reply, "status", 0) or 0)
             try:
                 page.wait_for_load_state("networkidle", timeout=12000)
             except Exception:
                 pass                              # some boards never go idle
             page.wait_for_timeout(settle_ms)
             robots.check(page.url)
+            if may is not None:
+                may(page.url)                     # a script can send a browser on
             links = page.eval_on_selector_all(
                 "a[href]",
                 "els => els.map(e => [e.getAttribute('href') || '', "
                 "(e.innerText || '').trim()])")
+            if want_text:
+                # what a person sees: innerText leaves out scripts, styles
+                # and anything the page hides
+                text = page.evaluate(
+                    "() => document.body ? document.body.innerText : ''") or ""
+                # a board in a frame has no link on the page: its address is
+                # how the reader knows a board is there (never opened here)
+                frames = page.eval_on_selector_all(
+                    "iframe[src]", "els => els.map(e => e.getAttribute('src') || '')")
+            landed = page.url
         finally:
             browser.close()
+    return url, landed, links, text, frames, status
+
+
+def _join(base: str, ref: str) -> str:
+    """urljoin, or "" for an address that cannot be joined: a page can write
+    'http://[x' as an href, urljoin raises on it, and one such link anywhere
+    on a page must not make the whole page unreadable."""
+    try:
+        return urllib.parse.urljoin(base, ref)
+    except ValueError:
+        return ""
+
+
+def fetch_page(url: str, *, timeout_ms: int = 25000,
+               settle_ms: int = 2200, may=None) -> dict:
+    """{url, text, links, frames}: the drawn page's own address, its visible
+    text, its links as (text, absolute address) pairs and its frames'
+    addresses. For scripts/page_reader.py, which reads a page that lists its
+    roles as plain text; nothing here decides what is a job.
+
+    A PAGE THAT ANSWERED AN ERROR IS NOT A PAGE (HTTP 400 and up: a bot wall's
+    403, a 404, a 503). It raises, so the reader never sends it to a model and
+    never records a read off it: what the browser drew there is the error's
+    own text, and "no roles listed" would be a zero made of a refusal.
+
+    `may(u)` raises to refuse an address: asked of every redirect hop and of
+    the address the drawn page ends on (_drawn)."""
+    _, landed, links, text, frames, status = _drawn(
+        url, timeout_ms=timeout_ms, settle_ms=settle_ms, want_text=True, may=may)
+    if status >= 400:
+        raise ValueError(f"the page answered HTTP {status}")
+    pairs = [(re.sub(r"\s+", " ", raw or "").strip(), _join(landed, href))
+             for href, raw in links if href]
+    return {"url": landed, "text": text,
+            "frames": [u for u in (_join(landed, f) for f in frames if f) if u],
+            "links": [(t, u) for t, u in pairs if u]}
+
+
+def fetch_rendered(url: str, *, timeout_ms: int = 25000,
+                   settle_ms: int = 2200) -> list[dict]:
+    """Return [{title, location, url}] from a rendered careers page."""
+    # relative links are joined to where the redirects ended, as they
+    # always were here
+    url, _, links, _, _, _ = _drawn(url, timeout_ms=timeout_ms, settle_ms=settle_ms)
+    out, seen = [], set()
 
     # THE COUNT RULE LIVES IN ats.py AND IS IMPORTED, NOT COPIED. This
     # extractor has its own NAV filter and never learned that a count is not a

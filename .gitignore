@@ -64,3 +64,9 @@ public/
 # Beta codes in plain text: minted by scripts/beta_codes.py for the owner only;
 # the site keeps its own copy in KV. Never in this public repository.
 data/beta_codes.jsonl
+
+# The page reader's trial output (scripts/page_reader.py --trial): an artifact
+# to read, uploaded by page-read-trial.yml, never committed - the nightly's
+# `git add -A` must not pick up a copy somebody made locally.
+/trial-results.json
+/data/page_reads.tmp

@@ -1,0 +1,86 @@
+name: page-read-trial
+
+# THE PAGE READER'S TRIAL, and nothing else. scripts/page_reader.py reads a
+# careers page that lists its roles as plain text with one small model call,
+# and holds every word of the answer to the page in code. This job runs it
+# once over the 120 companies sampled on 2026-11-29 (data/page_read_trial.json:
+# ids and addresses, no page text), with a real browser and the real model, and
+# hands back a table: what each page was read as, how many roles were found on
+# it, how many the checks dropped, and what it cost.
+#
+# IT COMMITS NOTHING AND CHANGES NOTHING. No cache is written, no board is
+# built; the result is an artifact to read. Turning the reader on in the
+# nightly is a separate decision (build_board.py --page-reader with
+# PAGE_READER=1 in refresh.yml), and this job is how to make it with numbers.
+#
+# NOT ON A SCHEDULE: every run spends the owner's API balance. It runs when
+# somebody presses the button, and never otherwise.
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: "how many of the 120 pages to read"
+        default: "120"
+      max_usd:
+        description: "the most this run may spend, in dollars"
+        default: "1.00"
+
+permissions:
+  contents: read
+
+jobs:
+  trial:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Install the browser the pages are drawn in
+        # NOT optional here, unlike the nightly: the trial measures the reader
+        # on drawn pages, and page_reader.py --trial stops with a message
+        # rather than quietly reading something else.
+        run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+
+      - name: Self-test BEFORE spending anything
+        # the checks that hold the model's answer to the page are in here; a
+        # trial of a reader whose checks are broken measures nothing
+        run: python scripts/selftest.py
+
+      - name: What this run may spend
+        # THIS run's model, calls and dollars, from the code that enforces
+        # them. (llm.py --check would say another run's defaults and "no key
+        # anywhere": this step is handed no key, on purpose.) The box's value
+        # comes in as environment, like the trial step's.
+        env:
+          PAGE_READER_MAX_USD: ${{ inputs.max_usd }}
+        run: python scripts/page_reader.py --limits --max-calls 150
+
+      - name: Read the sampled pages
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          # the two inputs arrive as environment, never pasted into the
+          # command line: what somebody types in a box is data
+          PAGE_READER_MAX_USD: ${{ inputs.max_usd }}
+          TRIAL_LIMIT: ${{ inputs.limit }}
+        run: python scripts/page_reader.py --trial --limit "$TRIAL_LIMIT" --max-calls 150
+
+      - name: What it cost
+        run: python scripts/llm.py --spend
+
+      - name: Keep the results
+        # verdicts and grounded job titles; no page text (page_reader.trial)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: page-read-trial
+          path: trial-results.json
+          if-no-files-found: warn

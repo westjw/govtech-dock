@@ -933,10 +933,14 @@ def _one(url: str, **kw):
         raise AtsError(f"network error: {exc}") from exc
 
 
-def resolve(url: str) -> str:
+def resolve(url: str, *, may=None) -> str:
     """Where `url` lands, every hop asked first, no body read. For a browser
-    that is about to open it: it follows redirects without asking anybody."""
-    resp = follow(url, lambda u: _one(u, stream=True))
+    that is about to open it: it follows redirects without asking anybody.
+
+    `may(u)`: a caller's own rule for every hop, asked before anything is
+    sent to it (follow). The page reader's is "still on the company's own
+    site"."""
+    resp = follow(url, lambda u: _one(u, stream=True), may=may)
     resp.close()
     return str(resp.url or url)
 

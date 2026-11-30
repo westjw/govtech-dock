@@ -1325,6 +1325,18 @@ def _posts_at_phrase(pa: dict) -> str:
     return f"they post on {html.escape(pa.get('label') or 'another site')}"
 
 
+def none_listed(o: dict) -> str:
+    """What a careers page the page reader read as listing nothing says, or
+    "". The page lists no roles; that is all we know, and it is dated. NEVER
+    "not hiring": a company hires in places its careers page does not show.
+    index.html's noneListed() is the same sentence."""
+    r = o.get("page_read") or {}
+    if r.get("kind") != "none_posted":
+        return ""
+    return ("No roles listed on their careers page"
+            + (f" (read {r['on']})" if r.get("on") else "") + ".")
+
+
 def scope_note(o: dict) -> str:
     """Why a board we read shows fewer roles than it lists, or "". The board
     is not empty; this board leaves some of it out, and says how many and why.
@@ -1841,6 +1853,8 @@ def _co_roles_html(o: dict, mine: list, readable: bool, now: dt.date) -> str:
         elif readable and scope_note(o):
             why = ("Their board is one we read every night, and it lists roles this "
                    "board does not show. " + scope_note(o))
+        elif readable and none_listed(o):
+            why = esc(none_listed(o))
         elif readable:
             why = "Their board is one we read every night and it is empty right now."
         else:
