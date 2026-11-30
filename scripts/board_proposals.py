@@ -1246,7 +1246,17 @@ def when(stamp):
         t = dt.datetime.fromisoformat(str(stamp))
     except (TypeError, ValueError):
         return None
-    return t if t.tzinfo else t.astimezone()
+    if t.tzinfo:
+        return t
+    try:
+        return t.astimezone()
+    except (OverflowError, ValueError, OSError):
+        # A stamp at the edge of the calendar (9999-12-31) has no local time on
+        # some Pythons (3.12 raised "year 10000 is out of range" on CI, and a
+        # results file dated 9999 crashed file_careers_pages.stale_why instead
+        # of being refused as the future it is). It is a moment all the same:
+        # read it as UTC.
+        return t.replace(tzinfo=dt.timezone.utc)
 
 
 def stale_read(stamp, now=None) -> str | None:
