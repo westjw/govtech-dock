@@ -6985,5 +6985,104 @@
    "read_at": "2026-11-29T23:20:52-05:00",
    "page": "https://www.esri.com/careers/5259316007?gh_jid=5259316007"
   }
+ },
+ {
+  "id": "amazon-web-services",
+  "name": "Amazon Web Services (AWS)",
+  "was": "html",
+  "found": {
+   "type": "amazonjobs",
+   "ref": "aws"
+  },
+  "saw": "aws.amazon.com/careers links to https://www.amazon.jobs/en/business_categories/amazon-web-services (the AWS page on amazon.jobs); its header and footer Careers ",
+  "times": 1,
+  "verified": "230 posting(s) readable",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "the finder has no amazon.jobs pattern, and the feed states FIVE Amazon legal entities with no single owner (verify_boards.proven refuses); the reader keeps only the rows amazon.jobs itself tags business_category 'aws'. Two blind readers (2026-11-29): the pointer is on AWS's own pages; the identity reader's one doubt (three of the five entity names do not say AWS) was settled from 14 AWS-tagged rows under those names, each carrying Amazon's own aws.team label and naming AWS in its own text",
+  "postings": 230,
+  "titles": [
+   "Senior Professional Services Sales Executive, AWS Professional Services Healthcare and Life Sciences",
+   "Global Account Manager, Healthcare and Life Sciences",
+   "Agentic WorkSpaces Sales Specialist, Applied AI Solutions",
+   "Senior Agentic WorkSpaces Specialist, Applied AI Solutions",
+   "Sr. Worldwide Specialist Seller - Amazon Connect, Amazon Connect Sales Team - WWPS",
+   "Director \u2013 Automotive & Manufacturing Industry Specialists & Solutions , AWS Industries",
+   "Global Account Manager, AWS Telco",
+   "Principal Worldwide Specialist Sales, Amazon Connect (CXE), AWS"
+  ],
+  "filed": {
+   "by": "agent:giants-wiring",
+   "on": "2026-11-30",
+   "at": "2026-11-30T10:32:12-05:00",
+   "read_at": "2026-11-30T10:31:57-05:00",
+   "page": "https://aws.amazon.com/careers/"
+  }
+ },
+ {
+  "id": "ibm",
+  "name": "IBM",
+  "was": "html",
+  "found": {
+   "type": "ibmcareers",
+   "ref": "https://www.ibm.com/careers/search"
+  },
+  "saw": "ibm.com/careers links 'Search Jobs' to https://www.ibm.com/careers/search, IBM's own careers search page",
+  "times": 1,
+  "verified": "30 posting(s) readable",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "the feed names no employer, so there is no identity probe: check 1 is the host rule (the website on file must be ibm.com's own address). Two blind readers (2026-11-29) confirm the pointer and that the board is IBM's own, including the roles of companies IBM bought (Confluent's own careers address redirects to this board)",
+  "postings": 30,
+  "titles": [
+   "IBM Quantum Sales Intern 2027",
+   "Regional Sales Director - Confluent",
+   "Enterprise Account Executive - Confluent",
+   "Senior Solutions Engineer - Confluent",
+   "Technology Seller \u2013 Entry Level Sales Program 2027",
+   "Enterprise Account Executive - Confluent",
+   "Technology Seller Intern - Entry Level Sales Program 2027",
+   "Oracle Cloud Business Development Executive (Public Sector)"
+  ],
+  "filed": {
+   "by": "agent:giants-wiring",
+   "on": "2026-11-30",
+   "at": "2026-11-30T10:32:12-05:00",
+   "read_at": "2026-11-30T10:31:59-05:00",
+   "page": "https://www.ibm.com/careers"
+  }
+ },
+ {
+  "id": "oracle",
+  "name": "Oracle",
+  "was": "html",
+  "found": {
+   "type": "oracle",
+   "ref": "eeho.fa.us2.oraclecloud.com|CX_45001"
+  },
+  "saw": "oracle.com's careers pages link 'Search jobs at Oracle' to https://careers.oracle.com/en/sites/jobsearch, the Oracle Recruiting Cloud site eeho.fa.us2.oracleclo",
+  "times": 1,
+  "verified": "212 posting(s) readable",
+  "board_calls_itself": "Oracle",
+  "identity": "unknown",
+  "identity_why": "the website on file for oracle is a path (https://www.oracle.com/government/state-local/), which the door's own-site rule holds; the board's own page names 'Oracle'. Two blind readers (2026-11-29) confirm the pointer chain end to end and that the site is Oracle's own",
+  "postings": 212,
+  "titles": [
+   "Oracle Applications Industry Account Executive - Saudi Arabia",
+   "Services Sales Representative V",
+   "Senior Client Success Specialist - Oracle Health",
+   "Lead Inside Sales Executive - Oracle Health Mid-Market",
+   "Sales Representative, CSS NA, SaaS Co-Prime - Northeast",
+   "NetSuite Senior Sales Manager - Construction & Energy",
+   "NetSuite - Regional Sales Director H&H West",
+   "Account Executive (Consulting)"
+  ],
+  "filed": {
+   "by": "agent:giants-wiring",
+   "on": "2026-11-30",
+   "at": "2026-11-30T10:32:12-05:00",
+   "read_at": "2026-11-30T10:32:12-05:00",
+   "page": "https://www.oracle.com/careers/"
+  }
  }
 ]

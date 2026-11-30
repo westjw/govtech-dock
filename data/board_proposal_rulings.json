@@ -605,5 +605,26 @@
   "by": "agent:coverage-owner-yes-2026-11-29",
   "on": "2026-11-29",
   "at": "2026-11-29T23:21:12-05:00"
+ },
+ "amazon-web-services": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question cards: the giants skip lifted for the ones that sell to SLED (AWS, IBM and Oracle among them), sales-family roles only, then the usual role review; and \"Yes, build the four (Recommended)\" for their readers (honouring robots.txt, sales-family roles only); two blind readers each: IBM and Oracle confirmed on both lenses; AWS's pointer confirmed on AWS's own pages and its identity reader's one doubt (three of five entity names do not say AWS) settled from 14 AWS-tagged rows under those names, each carrying Amazon's own aws.team label and naming AWS in its text",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-30",
+  "at": "2026-11-30T10:33:07-05:00"
+ },
+ "ibm": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question cards: the giants skip lifted for the ones that sell to SLED (AWS, IBM and Oracle among them), sales-family roles only, then the usual role review; and \"Yes, build the four (Recommended)\" for their readers (honouring robots.txt, sales-family roles only); two blind readers each: IBM and Oracle confirmed on both lenses; AWS's pointer confirmed on AWS's own pages and its identity reader's one doubt (three of five entity names do not say AWS) settled from 14 AWS-tagged rows under those names, each carrying Amazon's own aws.team label and naming AWS in its text",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-30",
+  "at": "2026-11-30T10:33:07-05:00"
+ },
+ "oracle": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question cards: the giants skip lifted for the ones that sell to SLED (AWS, IBM and Oracle among them), sales-family roles only, then the usual role review; and \"Yes, build the four (Recommended)\" for their readers (honouring robots.txt, sales-family roles only); two blind readers each: IBM and Oracle confirmed on both lenses; AWS's pointer confirmed on AWS's own pages and its identity reader's one doubt (three of five entity names do not say AWS) settled from 14 AWS-tagged rows under those names, each carrying Amazon's own aws.team label and naming AWS in its text",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-30",
+  "at": "2026-11-30T10:33:07-05:00"
  }
 }

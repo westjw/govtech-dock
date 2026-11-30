@@ -71658,8 +71658,8 @@
     "category": "Suppliers & Services",
     "description": "Cloud computing platform - exhibited at ICMA 2025, NACM 2026, AIRA 2026, EDUCAUSE 2026, NASWA 2025, ITS America 2026, NCSL Legislative Summit 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
-      "type": "html",
-      "ref": "https://aws.amazon.com/careers/"
+      "type": "amazonjobs",
+      "ref": "aws"
     },
     "hiring": {
       "status": "Unknown",
@@ -78130,8 +78130,8 @@
     "category": "Suppliers & Services",
     "description": "Enterprise software and IT for agencies - exhibited at APTA 2026, GFOA 2026, NASWA 2025, APHSA 2026, AIRA 2026, MESC 2026, NAMPI 2026, IFMA World Workplace 2026, ASBO School Business 2026, DISTRIBUTECH 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.ibm.com/us-en/careers"
+      "type": "ibmcareers",
+      "ref": "https://www.ibm.com/careers/search"
     },
     "hiring": {
       "status": "Unknown",
@@ -83142,8 +83142,8 @@
     "category": "Suppliers & Services",
     "description": "Enterprise database, cloud and ERP software - exhibited at IACP 2026, NSA 2026, GFOA 2026, PSHRA 2026, NatCon 2026, APTA 2026, ICC 2026, ASBO School Business 2026, DISTRIBUTECH 2026, APA California Chapter 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.oracle.com/careers/"
+      "type": "oracle",
+      "ref": "eeho.fa.us2.oraclecloud.com|CX_45001"
     },
     "hiring": {
       "status": "Sales (non-AE)",
