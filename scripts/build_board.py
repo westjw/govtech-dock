@@ -568,7 +568,7 @@ def board_url(c: dict) -> str | None:
 # So: `sled_only: true` on a company keeps the roles that name the public sector
 # and drops the rest. The company still appears with an honest count.
 SLED_ROLE = re.compile(
-    r"public[- ]sector|\bstate,?\s*(and|&|/)?\s*local\b|\bSLED\b|\bSLG\b|"
+    r"public[- ]sector|\bstate,?\s*(and|&|/)?\s*local\b|\bSLED\b|\bSLG\b|\bSLTT\b|\bpub[- ]?sec\b|"
     r"\bgov(ernments?|tech|t)?\b|"
     r"civic|municipal|federal|public safety|\bK-?12\b|higher[- ]ed", re.I)
 
@@ -1768,7 +1768,7 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     return o
 
 
-def held_ids() -> set:
+def held_ids(strict: bool = False) -> set:
     """The companies whose roles show only once read (roles.held_companies): the
     listed giants and the companies profiled mixed or business-first. Read from
     data/scope_profiles.json each time it is asked, so a profile landed an hour ago
@@ -1777,10 +1777,16 @@ def held_ids() -> set:
     try:
         profiles = json.loads(path.read_text()) if path.exists() else {}
     except (OSError, json.JSONDecodeError):
-        # fail OPEN, and say so: only the listed giants are held until the file reads again
+        profiles = None
+    if not isinstance(profiles, dict):
+        # a redraw (strict) refuses; a crawl fails OPEN and says so: only the listed giants
+        # are held until the file reads again
+        if strict:
+            raise RuntimeError(f"{path.name} will not read; a redraw would drop the notes of "
+                               f"every company it holds")
         print(f"  WARNING: {path.name} will not read; only the listed giants are held", file=sys.stderr)
         profiles = {}
-    return roles.held_companies(profiles if isinstance(profiles, dict) else {})
+    return roles.held_companies(profiles)
 
 
 def read_in_ids() -> set:
@@ -1843,6 +1849,22 @@ def out_of_scope(title: str, rid: str, oid: str, scope: dict,
         # a reader rules it in or its title places it in the public sector
         return "unread"
     return None
+
+
+def us_of(loc: str, title: str, hint) -> bool | None:
+    """Is this posting in the US: the location text first, then the country the board itself
+    sent (Lever sends an ISO-2 for every posting and no city). One reading, for the row and
+    for the note of a role that waits."""
+    us = roles.is_us(loc, title)
+    if us is None and hint and hint.get("country"):
+        k = str(hint["country"]).strip().lower().replace(".", "")
+        if k in ("us", "usa", "united states", "united states of america"):
+            us = True
+        elif len(k) <= 24:
+            # A named country that is not the US. Length-capped so a
+            # sentence in a country field cannot assert "not US".
+            us = False
+    return us
 
 
 def held_note(c: dict, rid: str, oid: str, title: str, loc: str, url, day: str, us) -> dict:
@@ -2725,6 +2747,7 @@ def main() -> int:
         prev_notes = (json.loads(held_path.read_text()).get("roles") or []) if held_path.exists() else []
     except (OSError, json.JSONDecodeError):
         prev_notes = []
+    prev_first = {r.get("id"): r.get("first_seen") for r in prev_notes}   # a note keeps its date
     if a.company:
         companies = [c for c in companies if c["id"] == a.company]
     if a.limit:
@@ -2789,6 +2812,7 @@ def main() -> int:
     # the discovery log and manual.json's hand checks. Read once, up front.
     man = load_manual()
     companies, man, ruled = ruled_out(companies, man)
+    on_file_ids -= set(ruled)         # a company a person ruled out of scope keeps no notes
     ctx = run_context(companies, man)
     owns, unowned = ctx["owns"], ctx["unowned"]
 
@@ -3003,6 +3027,9 @@ def main() -> int:
         page_read_ok = bool(page_read and pr["fetched"])
         if not no_board and not shared and (not fetch_err or rendered_ok or page_read_ok):
             boards_read += 1
+            # the board answered THIS run (fetch_err, not the rewritten err: an html board that
+            # failed and a board promoted from storage both clear err): its notes are rewritten
+            answered.add(c["id"])
 
         if err and not jobs:
             if kind == "html":
@@ -3015,8 +3042,6 @@ def main() -> int:
         if not jobs and kind == "html" and not err and not page_read:
             enumerable = False
 
-        if not err:
-            answered.add(c["id"])
         sled_only = bool(c.get("sled_only"))
         dropped_offtopic = 0
         # FEDERAL ROLES ARE COUNTED, NOT JUST DROPPED. "A wrong 'out of scope'
@@ -3050,8 +3075,9 @@ def main() -> int:
                 # review has not read, so it can still be read (held_roles.json)
                 if (why == "unread" and roles.is_quota_carrying(title)
                         and not roles.giant_drops(c["id"], title)):
-                    held_rows.append(held_note(c, rid, oid, title, loc, url, today,
-                                               roles.is_us(loc, title)))
+                    held_rows.append(held_note(c, rid, oid, title, loc, url,
+                                               prev_first.get(rid) or today,
+                                               us_of(loc, title, j.get("office_hint"))))
                 continue
             # A LISTED GIANT IS KEPT SALES-FAMILY ROLES ONLY (giant_cut; the
             # owner's ruling of 2026-11-29), counted and said below - and
@@ -3092,16 +3118,7 @@ def main() -> int:
             # The country is useful on its own, though, and is the honest way
             # to settle is_us for a row whose location text says nothing -
             # Lever sends one for every posting and no city at all.
-            us = roles.is_us(loc, title)
-            if us is None and hint and hint.get("country"):
-                k = str(hint["country"]).strip().lower().replace(".", "")
-                if k in ("us", "usa", "united states",
-                         "united states of america"):
-                    us = True
-                elif len(k) <= 24:
-                    # A named country that is not the US. Length-capped so a
-                    # sentence in a country field cannot assert "not US".
-                    us = False
+            us = us_of(loc, title, hint)
             postings.append({
                 # `scope_pending` USED TO RIDE HERE. It meant "kept by the
                 # pattern, but the pattern is not sure", and federal was the

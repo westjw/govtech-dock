@@ -195,7 +195,7 @@ def ads_for(want: dict, companies: dict) -> dict:
 
 
 def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool = True,
-          profiles: dict | None = None, waiting=None) -> dict:
+          profiles: dict | None = None, waiting=None, held=frozenset()) -> dict:
     cos = {c["id"]: c for c in companies}
     want = pending(board, scope, reviews, frozenset(waiting or ()))
     ads = ads_for(want, cos) if (fetch and want) else {}
@@ -207,6 +207,9 @@ def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool 
                       "company_description": c.get("description"), "sector": c.get("sector"),
                       "places": sorted({p_.get("location") or "" for p_ in rs})[:4],
                       "url": p.get("url"), "first_seen": p.get("first_seen"),
+                      "held": p["company_id"] in held,
+                      "earlier_read": ({"verdict": reviews[k].get("verdict"), "why": reviews[k].get("why"),
+                                        "on": reviews[k].get("on")} if k in reviews else None),
                       "ad": ads.get(k)})
     # THE COMPANY BEFORE ITS ROLES (owner, 2026-11-30): the profile of every company
     # that has an opening here and has been understood; a company with none is
@@ -294,7 +297,7 @@ def store_profiles(profiles, write: bool, by: str) -> int:
     return 1 if refused else 0
 
 
-def plan(verdicts: list, board: dict, scope: dict, reviews: dict) -> tuple[list, list]:
+def plan(verdicts: list, board: dict, scope: dict, reviews: dict, held=frozenset()) -> tuple[list, list]:
     """(accepted, refused) - each accepted row says what it will do."""
     on_board = board_default(board)
     ok, bad, seen = [], [], set()
@@ -314,6 +317,9 @@ def plan(verdicts: list, board: dict, scope: dict, reviews: dict) -> tuple[list,
             bad.append((k, "no reason given")); continue
         if verdict in OFF and not quote:
             bad.append((k, f"{verdict} with no quote: a role comes off only on words a reader can show")); continue
+        if verdict in ("SLED", "MIXED") and not quote and k.split("::")[0] in held:
+            bad.append((k, f"{verdict} with no quote at a company held until read: give the role's own words "
+                           f"that place it in the public sector, or say UNCLEAR")); continue
         ok.append({"opening_id": k, "verdict": verdict, "why": why, "quote": quote,
                    "title": on_board[k][0]["title"], "company": on_board[k][0].get("company")})
     return ok, bad
@@ -321,15 +327,20 @@ def plan(verdicts: list, board: dict, scope: dict, reviews: dict) -> tuple[list,
 
 def apply(verdicts: list, write: bool, by: str) -> int:
     import admin
-    board = with_held(read_json("board.json", {}), held_notes())
+    import build_board as bb
+    notes = held_notes()
+    board = with_held(read_json("board.json", {}), notes)
+    waiting = {n.get("opening_id") for n in notes}
     with admin.desk_lock():
         scope = read_json("scope_decisions.json", {})
         reviews = read_json(REVIEWS, {})
-        ok, bad = plan(verdicts, board, scope, reviews)
+        ok, bad = plan(verdicts, board, scope, reviews, bb.held_ids())
         off = [r for r in ok if r["verdict"] in OFF]
         counts = collections.Counter(r["verdict"] for r in ok)
+        read_in = sum(1 for r in ok if r["verdict"] in ("SLED", "MIXED") and r["opening_id"] in waiting)
         print(f"read {len(ok)}: " + ", ".join(f"{n} {v}" for v, n in sorted(counts.items()))
-              + f"; {len(off)} come off the board")
+              + f"; {len(off)} come off the board"
+              + (f"; {read_in} waiting role(s) read in, which show from the next crawl" if read_in else ""))
         for k, why in bad:
             print(f"  refused {k}: {why}")
         for r in off:
@@ -402,7 +413,8 @@ def main(argv: list[str] | None = None) -> int:
         out = brief(with_held(read_json("board.json", {}), held_notes()), read_json("companies.json", []),
                     read_json("scope_decisions.json", {}), read_json(REVIEWS, {}),
                     fetch=not args.no_ads, profiles=read_json(PROFILES, {}),
-                    waiting={n.get("opening_id") for n in held_notes()})
+                    waiting={n.get("opening_id") for n in held_notes()},
+                    held=__import__("build_board").held_ids())
         text = json.dumps(out, indent=1, ensure_ascii=False)
         if args.out:
             pathlib.Path(args.out).write_text(text)

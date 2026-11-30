@@ -2054,7 +2054,17 @@ rulings on those counts:
   MIXED with no quote, so an unclear verdict does not hide a role for good. At a held
   company the reader's SLED or MIXED needs a quote (the brief's rules say so). A role read
   in shows from the next crawl (a redraw cannot bring back a row it never stored: the same
-  rule as turning `sled_only` off). On the 2026-11-30 board the hold took 70 roles off the
+  rule as turning `sled_only` off). `plan` refuses a SLED or MIXED with no quote at a held
+  company (so one role is not offered every night for ever), and each brief item says
+  whether its company is `held` and what a waiting role was `earlier_read` as. A title that
+  says PubSec or SLTT places a role as SLED does; WWPS alone does not (AWS's Worldwide Public
+  Sector org also holds federal and nonprofit seats). The crawl reads the board's own country
+  hint for a note as for a row (`build_board.us_of`), a note keeps its first-seen date, a
+  company a person ruled out of scope keeps none, and a redraw STOPS on a profile file that
+  will not read (a crawl fails open, with a warning, holding only the giants). Known gaps, for
+  the owner: a held company's card counts what waits with the postings the title filter does
+  not keep, and there is no desk queue yet where a person can rule a waiting role in.
+  On the 2026-11-30 board the hold took 70 roles off the
   671 on the default (67 unclear and 3 mixed reads with no words behind them, at the 25
   profiled companies and the giants) and not one of the 363 SLED ones read. The daily
   task's staged-path list (`data/held_roles.json`, `data/scope_profiles.json`) is the

@@ -363,7 +363,7 @@ def redraw() -> dict:
     scope = json.loads(scope_path.read_text()) if scope_path.exists() else {}
     man = bb.load_manual()
     # HOLD UNTIL READ (roles.held_companies): who waits, what waited, and what waits now
-    held = bb.held_ids()
+    held = bb.held_ids(strict=True)     # a profile file that will not read stops the redraw
     read_in = bb.read_in_ids()
     held_rows: list[dict] = []
     held_path = bb.DATA / "held_roles.json"

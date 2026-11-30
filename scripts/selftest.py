@@ -16654,6 +16654,9 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
         (dict(title="Account Executive, SLG"), None, "SLG in the title"),
         (dict(title="Account Executive - State and Local"), None, "state and local in the title"),
         (dict(title="Account Executive - K-12"), None, "K-12 in the title"),
+        (dict(title="Account Executive - PubSec"), None, "PubSec in the title"),
+        (dict(title="Account Executive, SLTT"), None, "SLTT in the title"),
+        (dict(title="Sr. Worldwide Specialist Seller - WWPS"), "unread", "WWPS alone places nothing (federal and nonprofit seats carry it too)"),
         (dict(title="AWS Account Executive - State of Indiana, SLG/EDU"), None, "Indiana is not India"),
         (dict(title="Account Executive, State and Local Government - New Mexico"), None, "New Mexico is not Mexico"),
         (dict(title="Account Executive - SLED - Indianapolis"), None, "Indianapolis is not India"),
@@ -16733,6 +16736,37 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
         errors += fail("a waiting role read lately, or read SLED with its words, was offered again")
     if sr.pending(board, {}, reviews, frozenset(), "2026-11-30"):
         errors += fail("a role that is not waiting was offered again")
+    # a SLED or MIXED with no words at a held company is refused (or the same role would be offered
+    # every night for ever), with words it is taken; the brief says which companies are held and
+    # what a waiting role was read as before
+    pl = lambda v, held: sr.plan([dict(v, opening_id="x::AE", why="w")], board, {}, {}, held)
+    if pl({"verdict": "SLED"}, {"x"})[0] or "no quote" not in dict(pl({"verdict": "SLED"}, {"x"})[1]).get("x::AE", ""):
+        errors += fail("a SLED with no quote at a held company was accepted")
+    if not pl({"verdict": "SLED", "quote": "K-12 districts"}, {"x"})[0] or not pl({"verdict": "SLED"}, set())[0]:
+        errors += fail("a SLED with words at a held company, or without at one that is not held, was refused")
+    cos = [{"id": "x", "description": "d", "sector": "S"}, {"id": "a", "description": "d", "sector": "S"}]
+    out = sr.brief(board, cos, {}, {"a::AE": {"verdict": "UNCLEAR", "why": "no ad", "on": "2026-11-01"}},
+                   fetch=False, waiting={"a::AE"}, held={"x"})
+    items = {o["opening_id"]: o for o in out["openings"]}
+    if items["x::AE"]["held"] is not True or items["a::AE"]["held"] is not False \
+            or (items["a::AE"]["earlier_read"] or {}).get("verdict") != "UNCLEAR" or items["x::AE"]["earlier_read"] is not None:
+        errors += fail(f"the brief does not say which companies are held and what a waiting role was read as: {items}")
+    # the board's own country hint settles a posting whose location text says nothing (the note and the row read it alike)
+    if bb.us_of("", "Account Executive", {"country": "DE"}) is not False or bb.us_of("", "Account Executive", {"country": "US"}) is not True:
+        errors += fail("us_of ignores the board's own country hint")
+    # a damaged profile file stops a redraw and leaves a crawl holding the giants
+    with tempfile.TemporaryDirectory() as tmp:
+        keep = bb.DATA
+        bb.DATA = pathlib.Path(tmp)
+        try:
+            (pathlib.Path(tmp) / "scope_profiles.json").write_text("[1]")
+            try:
+                bb.held_ids(strict=True)
+                errors += fail("a redraw went on with a profile file that is not a dict")
+            except RuntimeError:
+                pass
+        finally:
+            bb.DATA = keep
     # the places that ask out_of_scope pass the held set, and a hand capture is exempt
     for path, pins in (("build_board.py", ('c["id"] in held and oid not in read_in)',)),
                        ("quick_rebuild.py", ("held_here and oid not in read_in)",
@@ -16744,6 +16778,21 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
     import inspect
     if "held_ids" in inspect.getsource(bb.merge_manual):
         errors += fail("merge_manual asks the hold about a hand capture; a person's capture is exempt")
+    # the crawl's note-keeping, pinned in its own source: a board that did not answer keeps its notes,
+    # answered means what boards_read means (fetch_err, not the rewritten err), a company ruled out
+    # keeps none, a note keeps its date, and the notes are written where board.json is
+    src = (ROOT / "scripts" / "build_board.py").read_text()
+    for pin in ("held_rows += [r for r in prev_notes if r.get(\"company_id\") in held",
+                "boards_read += 1\n            # the board answered THIS run",
+                "answered.add(c[\"id\"])", "on_file_ids -= set(ruled)", "prev_first.get(rid) or today",
+                "waiting = write_held_roles(held_rows, today)"):
+        if pin not in src:
+            errors += fail(f"build_board.py no longer has {pin!r}, so a crawl would lose or misdate what waits")
+    qsrc = (ROOT / "scripts" / "quick_rebuild.py").read_text()
+    if 'held_ids(strict=True)' not in qsrc:
+        errors += fail("a redraw no longer stops on a profile file that will not read")
+    if 'bb.write_held_roles(plan["held_roles"]' not in qsrc:
+        errors += fail("a redraw no longer writes the roles that wait: the roles it set aside would be lost")
     # the files a build draws are generated: a both-sides change must not stop the nightly's rebase
     if "data/held_roles.json" not in merge_data.GENERATED:
         errors += fail("data/held_roles.json is drawn by the build and is not in merge_data.GENERATED")
@@ -34117,7 +34166,8 @@ def check_a_long_location_is_published_short() -> int:
     if '"location": published_location(loc)' not in src \
             or "rid = posting_id(c[\"id\"], title, url, loc)" not in src \
             or "geo = roles.geography(loc, title)" not in src \
-            or "us = roles.is_us(loc, title)" not in src:
+            or "us = us_of(loc, title, hint)" not in src \
+            or "roles.is_us(loc, title)" not in inspect.getsource(bb.us_of):
         errors += fail("the crawl must publish published_location(loc) and hash the id, read "
                        "geography and is_us off the WHOLE location")
     return errors
@@ -34404,7 +34454,8 @@ def check_manual_merge_never_doubles_a_fetched_row() -> int:
 # --- quick_rebuild: a redraw is the crawl without the fetch ----------------
 
 # The inputs a board is drawn from. detail/ is copied separately.
-_BOARD_INPUTS = ("companies.json", "board.json", "scope_decisions.json",
+_BOARD_INPUTS = ("companies.json", "board.json", "scope_decisions.json", "scope_reviews.json",
+                 "scope_profiles.json", "held_roles.json",
                  "manual.json", "news.json", "claims.json", "discovery_log.json",
                  "cities.json", "conferences.json", "schema.json")
 
@@ -34790,6 +34841,7 @@ def check_a_redraw_is_the_crawl_without_the_fetch() -> int:
     with _board_sandbox(files) as tmp:
         _offline_crawl(source)
         crawl_text, crawl_detail = _board_files(tmp)
+        crawl_notes = (tmp / "held_roles.json").read_bytes() if (tmp / "held_roles.json").exists() else b""
         rc, text = _redraw_quietly(["--write"])
         if rc != 0:
             return fail(f"quick_rebuild --write failed ({rc}) over a board main() "
@@ -34797,6 +34849,12 @@ def check_a_redraw_is_the_crawl_without_the_fetch() -> int:
         first_text, first_detail = _board_files(tmp)
         errors += _same_board("a redraw of the crawl's own inputs", crawl_text,
                               crawl_detail, first_text, first_detail)
+        # HOLD UNTIL READ: the roles that wait are the same file whichever drew the board
+        first_notes = (tmp / "held_roles.json").read_bytes() if (tmp / "held_roles.json").exists() else b""
+        if not crawl_notes:
+            errors += fail("the crawl wrote no data/held_roles.json: the giants hold, so some seller waits")
+        elif crawl_notes != first_notes:
+            errors += fail("a redraw of the crawl's own inputs writes a different data/held_roles.json")
 
         done = _metadata_edits(tmp)
         twin = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
