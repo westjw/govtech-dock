@@ -8705,10 +8705,19 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
     sent, asked, gated, web, drained, sipped, refused = [], [], [], {}, [], [], set()
 
     class Resp:
+        # AS FAITHFUL AS requests' OWN: .content pulls the whole stream down (ats._get reads it to fix a
+        # charset), and an answer that carries an ETag is one ats._get writes to the HTTP cache - a stand-in
+        # with neither could not tell a stream read from a whole one (review of 2026-11-29: _aj_get's
+        # request helper swapped for _get stayed green)
         def __init__(self, code, text="", headers=None, url="", chunks=None):
             self.status_code, self.headers, self.url = code, dict(headers or {}), url
-            self._body, self.content, self.encoding = text, text.encode("utf-8"), "utf-8"
+            self._body, self._raw, self.encoding = text, text.encode("utf-8"), "utf-8"
             self._chunks = chunks
+
+        @property
+        def content(self):               # an answer taken whole, not read as a stream
+            drained.append(self.url)
+            return self._raw
 
         @property
         def text(self):                  # an answer taken whole, not read as a stream
@@ -8723,9 +8732,9 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
             if self._chunks is not None:
                 yield from self._chunks()
                 return
-            for i in range(0, len(self.content), chunk_size):
-                sipped.append(len(self.content[i:i + chunk_size]))
-                yield self.content[i:i + chunk_size]
+            for i in range(0, len(self._raw), chunk_size):
+                sipped.append(len(self._raw[i:i + chunk_size]))
+                yield self._raw[i:i + chunk_size]
 
         def close(self):
             pass
@@ -8743,7 +8752,8 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
             return v
         if v is None:
             return Resp(404, url=url)
-        return Resp(200, json.dumps(v), {"content-type": "application/json; charset=utf-8"}, url)
+        return Resp(200, json.dumps(v), {"content-type": "application/json; charset=utf-8",
+                                         "ETag": '"demo"'}, url)
 
     def robots_says(url):
         asked.append(url)
@@ -8805,9 +8815,11 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
         pin(ats.AMAZONJOBS_REQUESTS_MAX <= 12 and ats.AMAZONJOBS_BUSINESSES == {"aws"}
             and len(ats.AMAZONJOBS_SEARCHES) * -(-held[8] // held[7]) <= ats.AMAZONJOBS_REQUESTS_MAX
             and all((t in ("account executive", "account manager") and c is None) or (t is None and c == ats.AMAZONJOBS_SALES)
-                    for t, c in ats.AMAZONJOBS_SEARCHES) and held[7] == 100 and held[8] == 300,
+                    for t, c in ats.AMAZONJOBS_SEARCHES) and held[7] == 100 and held[8] == 300
+            and held[10] == 6_000_000,
             "the read's constants are not three sales searches, pages of 100, a cap of 300 rows a "
-            "search and at most 12 requests a read for the one business AWS")
+            "search, 6,000,000 bytes an answer and at most 12 requests a read for the one business AWS "
+            f"(the answer cap is {held[10]:,}: a cost rule, raised only with its docs and this pin)")
 
         # ---- the read: three searches, one row a posting --------------------------------------
         rows, exc = read(main_routes())
@@ -8888,6 +8900,15 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
                 ("a redirect to itself", Resp(302, headers={"Location": "/en/search.json?base_query=&loc_query=&country=USA&business_category%5B%5D=aws&category%5B%5D=" + SLUG + "&result_limit=3&offset=0&sort=relevant"}), "redirect, not followed"),
                 ("a 404", Resp(404), "HTTP 404"), ("a 403", Resp(403), "HTTP 403"), ("a 500", Resp(500), "HTTP 500"),
                 ("a 503", Resp(503), "HTTP 503"),
+                # (the rule is 'a 200 or an error', whatever the body: a 202, a 204 or a 206 that carries a
+                # whole answer is still no answer - review of 2026-11-29: `status not in (200, 202)` and
+                # `status >= 400` both stayed green)
+                ("a 202 that carries a whole answer", Resp(202, json.dumps(answer(CAT[:3], 5, "", SALES, 0, 3)),
+                                                           {"content-type": "application/json"}), "HTTP 202"),
+                ("a 204 that carries a whole answer", Resp(204, json.dumps(answer(CAT[:3], 5, "", SALES, 0, 3)),
+                                                           {"content-type": "application/json"}), "HTTP 204"),
+                ("a 206 that carries a whole answer", Resp(206, json.dumps(answer(CAT[:3], 5, "", SALES, 0, 3)),
+                                                           {"content-type": "application/json"}), "HTTP 206"),
                 ("a page where JSON was asked", Resp(200, "<html>not json</html>", {"content-type": "text/html"}), "did not answer JSON"),
                 ("JSON that is no object", Resp(200, "[1, 2]", {"content-type": "application/json"}), "not an object")):
             got, exc = read(main_routes({("", SLUG, 0, 3): resp}))
@@ -8903,7 +8924,7 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
         ats.AMAZONJOBS_ANSWER_MAX = 100_000
         big = Resp(200, json.dumps({"x": "y" * 200_000}), {"content-type": "application/json"})
         got, exc = read(main_routes({("", SLUG, 0, 3): big}))
-        pin(got is None and "more than 100,000 bytes" in str(exc) and sum(sipped) < len(big.content),
+        pin(got is None and "more than 100,000 bytes" in str(exc) and sum(sipped) < len(big._raw),
             f"an answer past the byte cap was not refused as it arrives: {exc} {sum(sipped)}")
         ats.AMAZONJOBS_ANSWER_MAX = held[10]
 
@@ -18063,6 +18084,25 @@ def check_the_crawler_honours_robots_txt() -> int:
         src = inspect.getsource(getattr(ats, name))
         if re.search(r"(?<![\w.])_(?:get|page|post_json|one)\(|requests\.|follow\(", src):
             errors += fail(f"ats.{name} asks an Oracle site by a way that is not _ora_json or _ora_page")
+    # ...and so does amazon.jobs (2026-11-29): its feed's answers, 1.1 MB a page, robots.txt first at
+    # every hop, the crawler's own name at the host gate, no redirect, the stream cap - never _get
+    # (which takes a body whole to fix its charset, follows nothing it was not told to and writes an
+    # answer that carries an ETag to the HTTP cache), _page or _post_json. Held by its source as well
+    # as by its behaviour (check_amazonjobs_...): a stand-in answer with no ETag could not tell them apart
+    take = inspect.getsource(ats._aj_get)
+    if re.search(r"(?<![\w.])_(?:get|page|post_json)\(|requests\.(?:get|post|request)\(", take) \
+            or "follow(url, lambda u: _one(u, stream=True), may=stay)" not in take \
+            or "iter_content(" not in take or "> AMAZONJOBS_ANSWER_MAX" not in take:
+        errors += fail("ats._aj_get reads an amazon.jobs answer without asking robots.txt at every hop, "
+                       "through the HTTP cache, or whole before its cap")
+    for name in ("_aj_ask", "amazonjobs_search", "amazonjobs_total", "amazonjobs_identity", "fetch_amazonjobs"):
+        src = inspect.getsource(getattr(ats, name))
+        if re.search(r"(?<![\w.])_(?:get|page|post_json|one)\(|requests\.(?:get|post|request)\(|follow\(", src):
+            errors += fail(f"ats.{name} asks amazon.jobs by a way that is not _aj_get (through _aj_ask)")
+    for name in ("amazonjobs_search", "amazonjobs_total", "amazonjobs_identity"):
+        if "_aj_ask(url, spent)" not in inspect.getsource(getattr(ats, name)):
+            errors += fail(f"ats.{name} asks amazon.jobs without counting the request (_aj_ask): the "
+                           f"request cap of a read is not held")
     # ...and so does the Workday identity probe (the owner's ruling of
     # 2026-11-27): its one search POST and each sampled posting's detail,
     # robots.txt first at every hop, the crawler's own name at the one Workday
@@ -28122,6 +28162,13 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
         ats._post_json = no_post_json
         ats.FETCH_DETAILS = True         # nothing here reads a posting page, flag or no flag
 
+        # the cost rule as shipped (the body of the oversized answer below is built from the cap itself,
+        # so only a pin on the number can see it raised): 100 rows an answer, 1,000,000 bytes an answer
+        if (ats.IBMC_SEARCH_MAX, ats.IBMC_PAGE_MAX) != (100, 1_000_000):
+            errors += fail(f"ibmcareers: the caps are not 100 rows an answer and 1,000,000 bytes an answer "
+                           f"(the gateway answers 100 and refuses 300): "
+                           f"{(ats.IBMC_SEARCH_MAX, ats.IBMC_PAGE_MAX)}")
+
         # ---- the read: one POST, the site's own body, as a page is asked ---------------
         rows, exc = read(answer(GOOD))
         want = [("Account Executive, Demo Public Sector", "Springfield, US", "remote"),
@@ -29196,9 +29243,16 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
     sent, asked, gated, web, drained, sipped, refused = [], [], [], {}, [], [], set()
 
     class Resp:
+        # AS FAITHFUL AS requests' OWN: .content pulls the whole stream down and an answer with an ETag is
+        # one ats._get writes to the HTTP cache (see the amazon.jobs check's stand-in)
         def __init__(self, code, text="", headers=None, url=""):
             self.status_code, self.headers, self.url = code, dict(headers or {}), url
-            self._body, self.content, self.encoding = text, text.encode("utf-8"), "utf-8"
+            self._body, self._raw, self.encoding = text, text.encode("utf-8"), "utf-8"
+
+        @property
+        def content(self):               # an answer taken whole, not read as a stream
+            drained.append(self.url)
+            return self._raw
 
         @property
         def text(self):                  # an answer taken whole, not read as a stream
@@ -29206,9 +29260,9 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
             return self._body
 
         def iter_content(self, chunk_size=1):
-            for i in range(0, len(self.content), chunk_size):
-                sipped.append(len(self.content[i:i + chunk_size]))
-                yield self.content[i:i + chunk_size]
+            for i in range(0, len(self._raw), chunk_size):
+                sipped.append(len(self._raw[i:i + chunk_size]))
+                yield self._raw[i:i + chunk_size]
 
         def json(self):
             drained.append(self.url)
@@ -29224,7 +29278,8 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
             v.url = v.url or url
             return v
         return Resp(404, url=url) if v is None else Resp(
-            200, v, {"content-type": "application/vnd.oracle.adf.resourcecollection+json"}, url)
+            200, v, {"content-type": "application/vnd.oracle.adf.resourcecollection+json",
+                     "ETag": '"demo"'}, url)
 
     def robots_says(url):
         asked.append(url)
@@ -29274,6 +29329,12 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
         ats.requests.get, ats.ask_robots = get, robots_says
         ats._host_gate = gated.append
         ats.HTTP_CACHE, ats.FETCH_DETAILS, ats.DETAIL_PAUSE = cache, False, 0
+
+        # ---- the cost rule as shipped, before any check below lowers a cap to try it -------------
+        if (held[7], held[8], held[9], held[10], ats.ORACLE_PAGE_MAX) != (200, 4, 300, 3_000_000, 2_000_000):
+            errors += fail(f"oracle: the caps a read spends are not 200 rows an answer, 4 sales categories "
+                           f"and 300 ads a read, 3,000,000 bytes an answer and 2,000,000 a page (CLAUDE.md, "
+                           f"data/platforms.json): {(held[7], held[8], held[9], held[10], ats.ORACLE_PAGE_MAX)}")
 
         # ---- the read: the unfiltered answer once, then one search a sales category -------------
         rows, exc = read(MAIN)
@@ -29351,7 +29412,13 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
                 ("a redirect", Resp(302, headers={"Location": f"https://{H}/elsewhere"}), "a redirect, not followed"),
                 ("a redirect to itself", Resp(302, headers={"Location": UNF}), "a redirect, not followed"),
                 ("a 500", Resp(500, "{}"), "HTTP 500"), ("a 404", Resp(404, "{}"), "HTTP 404"),
-                ("a 403", Resp(403, "{}"), "HTTP 403")):
+                ("a 403", Resp(403, "{}"), "HTTP 403"),
+                # (the rule is 'a 200 or an error', whatever the body: a 202, a 204 or a 206 that carries a
+                # whole answer is still no answer - review of 2026-11-29: `status not in (200, 202)` and
+                # `status >= 400` both stayed green)
+                ("a 202 that carries a whole answer", Resp(202, MAIN[UNF]), "HTTP 202"),
+                ("a 204 that carries a whole answer", Resp(204, MAIN[UNF]), "HTTP 204"),
+                ("a 206 that carries a whole answer", Resp(206, MAIN[UNF]), "HTTP 206")):
             must_raise(why, swap(MAIN, unf=resp), words, sends=[UNF])
         if asked != [UNF]:
             errors += fail(f"oracle: a redirect's target was asked of robots.txt or sent: {asked}")
