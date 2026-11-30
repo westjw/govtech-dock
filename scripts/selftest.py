@@ -28409,12 +28409,30 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
                          ("https://www.ibm.com/consulting", False), ("https://www.ibm.com/?x=1", False),
                          ("https://www.demo-corp.example", False), ("https://ibm.com.demo.example/", False),
                          ("https://notibm.com", False), ("https://www.ibm.com.evil.example/us-en", False),
-                         ("", False), (None, False), (5, False)):
+                         ("", False), (None, False), (5, False),
+                         # ONE STRICT RULE, not a list (review of 2026-11-29: every *.ibm.com home page, plain
+                         # http, a port and a login passed): a unit's subdomain is not the company's home
+                         ("https://research.ibm.com/", False), ("https://quantum.ibm.com", False),
+                         ("https://cloud.ibm.com", False), ("https://newsroom.ibm.com/", False),
+                         ("https://confluent.ibm.com", False), ("https://www.redhat.ibm.com", False),
+                         ("https://developer.ibm.com/us-en", False), ("research.ibm.com", False),
+                         ("http://www.ibm.com/", False), ("http://ibm.com/us-en", False),
+                         ("https://www.ibm.com:8443/", False), ("https://www.ibm.com:443/", False),
+                         ("https://user@www.ibm.com/", False), ("https://www.ibm.com./", False),
+                         ("ftp://www.ibm.com/", False), ("//www.ibm.com/us-en", False),
+                         ("https://ibm.com/us-en", True), ("https://WWW.IBM.COM/us-en", True)):
             off = ats.ibmcareers_off_site(PAGE, site)
             if (off is None) != ok:
                 errors += fail(f"ibmcareers: the host rule for the website {site!r} says "
                                f"{'nothing against' if off is None else off[:90]!r}, and it "
                                f"{'passes' if ok else 'is held'}")
+        for site, words in (("https://research.ibm.com/", "not ibm.com's own address"),
+                            ("http://www.ibm.com/", "not ibm.com's own address"),
+                            ("https://www.ibm.com/products/demo", "a page inside ibm.com"),
+                            ("https://www.demo-corp.example", "is not ibm.com's:")):
+            if words not in (ats.ibmcareers_off_site(PAGE, site) or ""):
+                errors += fail(f"ibmcareers: the website {site!r} is held without saying {words!r}: "
+                               f"{ats.ibmcareers_off_site(PAGE, site)!r}")
         for ref in ("https://www.ibm.com/careers", "ibm", None):
             if not ats.ibmcareers_off_site(ref, "https://www.ibm.com/us-en"):
                 errors += fail(f"ibmcareers: a ref that is not the search page ({ref!r}) is on the "
@@ -28432,6 +28450,14 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
                                  "website": site}) != site:
             errors += fail("ibmcareers: the public link is not the careers search page, or a ref that is "
                            "no such board does not link their website")
+        # the type ranks 'none' (Job Hunter's parsers do not list it), and it is a type the crawl reads
+        # and the coverage report counts (the other tables are held by check_structured_matches_the_fetchers)
+        import admin as adm
+        import coverage as cov
+        if bb.ats_tier("ibmcareers") != "none" or ats.FETCHERS.get("ibmcareers") is not ats.fetch_ibmcareers \
+                or "ibmcareers" not in cov.STRUCTURED or "ibmcareers" not in adm.STRUCTURED_ATS:
+            errors += fail("ibmcareers: the type does not rank 'none', or is missing from ats.FETCHERS, "
+                           "coverage.STRUCTURED or admin.STRUCTURED_ATS")
     finally:
         (ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
          ats.FETCH_DETAILS, saved_hold, saved_429, ats._post_json) = held
@@ -28439,6 +28465,84 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
         ats._HOST_NOT_BEFORE.update(saved_hold)
         ats._LAST_429.clear()
         ats._LAST_429.update(saved_429)
+
+    # ---- the host rule at the DOOR, driven end to end: plan, look ------------------------------------
+    # Two hooks carry the rule into the door: consider() asks it at the plan and wire_problem() again at
+    # the write, and both were held by their source text alone (review of 2026-11-29: deleting what is done
+    # with the answer, leaving the call, left every check green). Here the sandbox's identity seam states
+    # the name 'IBM' for the board (the real probe states none, so the door holds IBM at check 2 and the
+    # owner rules it in): the host rule is check 1's half, asked whatever check 2 says, so a record named
+    # 'IBM' is held for its website alone - and wired where the website is ibm.com's own.
+    KEY = wf.show("ibmcareers", PAGE)
+
+    def at_the_door(cid, site):
+        """(the plan's row for a record named IBM at `site`, the box's worklist) - one record a plan, so
+        the same board is never 'found for two companies in this run'."""
+        parts = up.urlsplit(site if "//" in site else "https://" + site)
+        home = f"{parts.scheme or 'https'}://{parts.netloc}"
+        entry = _wb_entry(cid, [_wb_cand("ibmcareers", PAGE, home + "/careers")], website=site,
+                          pages=[{"asked": home + "/careers", "final": home + "/careers",
+                                  "same_site": True, "status": "read", "note": ""}])
+        with _WiringBox([_wb_co(cid, "IBM", website=site)], {KEY: (5, ["IBM"])}, totals={KEY: 40}) as box, \
+                contextlib.redirect_stderr(io.StringIO()):
+            _code, text, wl, rows = box.plan(_wb_results({cid: entry}))
+            return (rows or {}).get(cid) or {}, text
+    ROOT_SITE = "https://www.ibm.com/us-en"
+    row, text = at_the_door("ibm-home", ROOT_SITE)
+    if row.get("action") != "WIRE" or (row.get("type"), row.get("ref")) != ("ibmcareers", PAGE):
+        errors += fail(f"ibmcareers door: a record named IBM on ibm.com's own locale root, linking the "
+                       f"careers search, was not planned to wire: {row.get('action')} "
+                       f"({_wb_words(row)[:240]!r}) {text[-200:]!r}")
+    for cid, site, words in (
+            ("ibm-unit", "https://research.ibm.com/", "not ibm.com's own address"),
+            ("ibm-plain", "http://www.ibm.com/", "not ibm.com's own address"),
+            ("ibm-port", "https://www.ibm.com:8443/", "not ibm.com's own address"),
+            ("ibm-page", "https://www.ibm.com/consulting", "a page inside ibm.com"),
+            ("ibm-other", "https://www.demo-corp.test", "is not ibm.com's:")):
+        row, text = at_the_door(cid, site)
+        if row.get("action") != "HOLD" or "the IBM careers search is not shown to be their board" \
+                not in _wb_words(row) or words not in _wb_words(row):
+            errors += fail(f"ibmcareers door: a record named IBM whose website is {site} was planned "
+                           f"{row.get('action')} saying {_wb_words(row)[:240]!r}, not held with the host "
+                           f"rule's words {words!r} (the plan's hook is dead, or the rule is)")
+    # the write asks it again, of the record as it reads NOW: a website corrected between the plan and the
+    # write to a unit's subdomain, a page or another domain is left alone, and put back it is wired again
+    cid = "ibm-moved"
+    entry = _wb_entry(cid, [_wb_cand("ibmcareers", PAGE, "https://www.ibm.com/careers")], website=ROOT_SITE,
+                      pages=[{"asked": "https://www.ibm.com/careers", "final": "https://www.ibm.com/careers",
+                              "same_site": True, "status": "read", "note": ""}])
+    with _WiringBox([_wb_co(cid, "IBM", website=ROOT_SITE)], {KEY: (5, ["IBM"])}, totals={KEY: 40}) as box, \
+            contextlib.redirect_stderr(io.StringIO()):
+        _code, _text, wl, rows = box.plan(_wb_results({cid: entry}))
+        if ((rows or {}).get(cid) or {}).get("action") != "WIRE":
+            errors += fail(f"ibmcareers door: the record to be moved was not planned to wire: "
+                           f"{_wb_words((rows or {}).get(cid) or {})[:240]!r}")
+        for to, words in (("https://research.ibm.com/", "the IBM careers search is not shown to be their "
+                                                          "board as the record reads now"),
+                          ("https://www.ibm.com/consulting", "the IBM careers search is not shown to be "
+                                                             "their board as the record reads now"),
+                          ("http://www.ibm.com/", "the IBM careers search is not shown to be their board "
+                                                  "as the record reads now"),
+                          # (another domain moves the page check's own question first: the page that
+                          # pointed at the board is no longer on the website on file)
+                          ("https://www.demo-corp.test", "is not on the website now on file")):
+            def edit(by_id, _cs, to=to):
+                by_id[cid]["website"] = to
+            box.by_hand(edit, why="selftest: the website on file was corrected")
+            _code, said, _x = box.look(wl)
+            said = " ".join(said.split())          # (the look wraps its lines)
+            if "WIRE 0 -" not in said or "LEFT ALONE 1" not in said or words not in said:
+                errors += fail(f"ibmcareers door: apply wired, or left alone without saying why, a record "
+                               f"whose website became {to} since the plan (the write's hook is dead, or "
+                               f"the rule is): {said[-300:]!r}")
+
+        def back(by_id, _cs):
+            by_id[cid]["website"] = ROOT_SITE
+        box.by_hand(back, why="selftest: the website put back")
+        _code, said, _x = box.look(wl)
+        if "would wire 1" not in said:
+            errors += fail(f"ibmcareers door: the record with ibm.com's own website put back was not "
+                           f"planned to wire again: {said[-300:]!r}")
     return errors
 
 

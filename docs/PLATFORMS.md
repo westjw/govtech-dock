@@ -577,7 +577,7 @@ On file today: 3 companies (CentralSquare Technologies, EAB, Tribute Technology)
 
 **robots.txt.** Asked at every hop (ats.follow). www-api.ibm.com/robots.txt answers 200 with ibm.com's home page, 214,660 characters and no rules (allowed); careers.ibm.com/robots.txt answers 200 and allows /careers and /\*/careers, closing only the paths with a qtvc= query. Measured 2026-11-29.
 
-**Where it names its employer.** The feed states none, so there is no identity probe: the API and the board are IBM's own and the ref is the one page that asks it, so the host is the proof, and the only way to read it as somebody else's board is to wire the type to another company, which check 1 holds (ats.ibmcareers_off_site: the website on file is ibm.com's, its home page or a locale's root, never a page inside it). Titles carrying ' - Confluent' or ' - Hashicorp' (IBM has acquired both; neither has a record on file) are IBM's own postings on IBM's own board.
+**Where it names its employer.** The feed states none, so there is no identity probe: the API and the board are IBM's own and the ref is the one page that asks it, so the host is the proof, and the only way to read it as somebody else's board is to wire the type to another company, which check 1 holds (ats.ibmcareers_off_site: the website on file is exactly https://www.ibm.com or https://ibm.com, its home page or one locale's root, never a page inside it, a unit's subdomain of its own such as research.ibm.com, plain http, a port or a login). Titles carrying ' - Confluent' or ' - Hashicorp' (IBM has acquired both; neither has a record on file) are IBM's own postings on IBM's own board.
 
 **Quirks.**
 

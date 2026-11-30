@@ -8368,6 +8368,7 @@ def amazonjobs_identity(ref) -> dict:
 # read as a stream refused past IBMC_PAGE_MAX bytes as it arrives. Never
 # ats._post_json, which asks robots.txt nothing.
 IBMC_PAGE = "https://www.ibm.com/careers/search"
+IBMC_HOSTS = ("ibm.com", "www.ibm.com")     # the whole network location a website on file may have (ibmcareers_off_site)
 IBMC_API = "https://www-api.ibm.com/search/api/v2"
 IBMC_AREA = ("field_keyword_08", "Sales")              # the site's Professional Area facet, its sales value
 IBMC_COUNTRY = ("field_keyword_05", "United States")   # the site's Country facet
@@ -8403,8 +8404,16 @@ def ibmcareers_off_site(ref, website) -> str | None:
     in words. Check 1's half for this type (wire_found, at the plan and again
     at the write): the feed names no employer, so the host is the proof, and
     a record whose website is a page inside ibm.com (a product's, a
-    consultancy's) or another domain is not IBM: wiring it here would read
-    IBM's board as somebody else's."""
+    consultancy's), a site of its own inside it (research.ibm.com, a unit's
+    subdomain) or another domain is not IBM: wiring it here would read IBM's
+    board as somebody else's.
+
+    ONE STRICT RULE, NOT A LIST OF CASES (review of 2026-11-29: the first one
+    passed every *.ibm.com home page, plain http, a port and a login): the
+    website's address is https:// - or none, read as https - and then
+    EXACTLY ibm.com or www.ibm.com, its whole network location, so a
+    subdomain, a port, a login or a trailing dot is another address; and
+    its path is the home page or one locale's root, no query."""
     try:
         ibmcareers_ref(ref)
     except AtsError:
@@ -8420,6 +8429,11 @@ def ibmcareers_off_site(ref, website) -> str | None:
     if not site or not (site == "ibm.com" or site.endswith(".ibm.com")):
         return (f"their website on file ({w[:120]}) is not ibm.com's: the IBM careers search is IBM's "
                 f"own board and states no employer, so a record on another domain is not shown to be IBM")
+    if parts.scheme != "https" or parts.netloc.lower() not in IBMC_HOSTS:
+        return (f"their website on file ({w[:120]}) is not ibm.com's own address, https://www.ibm.com "
+                f"or https://ibm.com exactly: a site of its own inside ibm.com (a unit's subdomain), "
+                f"another scheme, a port or a login is not the company's home - the IBM careers "
+                f"search is the whole company's board, not a unit's")
     if parts.query or not _IBMC_LOCALE.fullmatch(parts.path or "/"):
         return (f"their website on file ({w[:120]}) is a page inside ibm.com, not its home page or a "
                 f"locale's root: the IBM careers search is the whole company's board, not a unit's")

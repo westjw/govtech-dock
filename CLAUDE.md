@@ -6614,9 +6614,14 @@ the type `ibmcareers`. No record is rewired by this; the session runs the door.
   is the proof: the API and the board are IBM's, and the only way to read this as
   somebody else's board is to wire the type to another company, which check 1
   holds (`ats.ibmcareers_off_site`, at the door's plan and again at the write):
-  the website on file must be ibm.com's own, its home page or a locale root
+  the website on file must be ibm.com's own, https://www.ibm.com or https://ibm.com
+  exactly (its whole network location), its home page or one locale root
   ('https://www.ibm.com/us-en', IBM's on file), never a page inside it (a product's
-  or a consultancy's) and never another or a lookalike domain. At check 2 the door
+  or a consultancy's), never a site of its own inside ibm.com (research.ibm.com,
+  quantum.ibm.com: a unit's), plain http, a port or a login, and never another or a
+  lookalike domain. It is ONE strict rule, not a list of cases: the first version
+  passed every *.ibm.com home page, so a record for an IBM unit with a site of its
+  own cleared check 1 for the whole company's board (review of 2026-11-29). At check 2 the door
   therefore holds IBM for the owner's queue as any board that names nobody and has
   no website rule; the finder has no pattern for this type (one company, one page).
   Some titles carry ' - Confluent' or ' - Hashicorp': IBM has acquired both,
