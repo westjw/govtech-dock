@@ -8135,8 +8135,9 @@ def amazonjobs_search(biz: str, term, category, spent: list) -> list[dict]:
     """Every row of ONE search, offsets of AMAZONJOBS_PAGE, read whole or not
     at all: the walk ends where the count says it does (never on a short page),
     the count may not move between pages, and the rows must be exactly the
-    count, each posting once. A search with nothing in it (hits 0, jobs [], its
-    echo) is the one zero."""
+    count, each posting once. A TERM search with nothing in it (hits 0, jobs
+    [], its echo) is the one zero; the site's own sales CATEGORY with nothing
+    in it is not (see below)."""
     rows, first, offset = [], None, 0
     label = f"{term!r}" if term else f"the {category[1]!r} category"
     while True:
@@ -8148,6 +8149,17 @@ def amazonjobs_search(biz: str, term, category, spent: list) -> list[dict]:
         offset += AMAZONJOBS_PAGE
         if offset >= first:
             break
+    if category and not first:
+        # THE SITE'S OWN SALES CATEGORY ANSWERING NOTHING IS A FILTER THAT MOVED, never a category with
+        # nothing open (review of 2026-11-29): it holds 76 of the 77 sellers measured, 127 AWS rows in the
+        # USA on 2026-11-29, as IBM's Sales area and Oracle's own sales categories are refused at zero
+        # ("a read that produced nothing is never not hiring"). The echo proves only the search that was
+        # asked, not that the category it names still holds anything, so a read that got only the two
+        # term searches' rows would be a one-row board with no error. A TERM search may answer nothing.
+        raise AtsError(f"the amazon.jobs search {label} counts no posting, which has not been seen "
+                       f"(127 for AWS on 2026-11-29): the site's own sales category answering nothing "
+                       f"is a filter that moved, and is not read as a category with nothing open "
+                       f"({amazonjobs_url(biz, term, category, 0, AMAZONJOBS_PAGE)})")
     ids = [j["id_icims"] for j in rows]
     if len(rows) != first or len(set(ids)) != first:
         raise AtsError(f"the amazon.jobs search {label} counts {first} postings and its pages hold "

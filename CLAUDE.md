@@ -6465,9 +6465,14 @@ rewired by this; the session runs the door.
   category's search, a redirect (to itself too), a non-200, a 429 (honoured at the
   gate), non-JSON, JSON that is no object or an answer past 6,000,000 bytes (read as
   a stream and refused as it arrives; 100 rows are 1.1 MB) each raises, kept Unknown
-  with its words first and its address last. **The one zero** is a search with hits 0,
-  jobs [] and its echo; **a read that lists nothing in all three searches raises**: an
-  AWS with no sales opening is a filter that moved, never "not hiring". Every request
+  with its words first and its address last. **The one zero** is a TERM search with hits 0,
+  jobs [] and its echo. **The site's own sales category answering nothing raises**
+  (`ats.amazonjobs_search`; 127 AWS rows on 2026-11-29): the echo proves only the search
+  that was asked, not that the category it names still holds anything, so a read of the
+  two term searches' rows alone would be a one-row board with no error (review of
+  2026-11-29; as IBM's Sales area and Oracle's sales categories are refused at zero),
+  and **a read that lists nothing at all raises**: an AWS with no sales opening is a
+  filter that moved, never "not hiring". Every request
   is a page's (`ats._aj_get`: `ats.follow`, robots.txt first at every hop, the
   crawler's own name at the host gate, no redirect, a bounded stream, never the HTTP
   cache), never `ats._post_json` or `_get`.

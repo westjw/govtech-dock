@@ -8635,8 +8635,9 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
     address is not /en/jobs/<number>/<slug> naming its own number, a row of
     another category in the category's search - and a read that lists
     nothing in all three searches. A walk ends where the count says (hits 6
-    is two requests, never a third); the one zero is hits 0, jobs [] and the
-    echo.
+    is two requests, never a third); the one zero is a TERM search's hits 0,
+    jobs [] and its echo - the site's own sales category answering nothing is
+    a filter that moved and raises (127 AWS rows on 2026-11-29).
     THE ROWS: one a posting across the searches; the address the site's own
     posting page, never url_next_step; posted the day posted_date states
     ('June  5, 2026'), never updated_time; the place the row's own and each
@@ -9013,15 +9014,35 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
             got, exc = read(main_routes({first: answer(seven[:3], hits, "", SALES, 0, 3)}))
             pin(got is None and f"counts {hits} postings, more than the 7" in str(exc) and len(sent) == 1,
                 f"a search counting {hits}, past the cap, was read in part or the next search asked: {exc} {len(sent)}")
-        # the one zero is a search with nothing in it; every search empty is no business with nothing open
+        # the one zero is a TERM search with nothing in it (hits 0, jobs [], its echo); the site's own sales
+        # CATEGORY answering nothing is a filter that moved, never a category with nothing open (review of
+        # 2026-11-29: the read returned the term searches' rows alone, a one-row board with no error)
+        got, exc = read(main_routes({("account executive", None, 0, 3): answer([], 0, "account executive", None, 0, 3)}))
+        pin(exc is None and [r["title"] for r in got] == want[:5]
+            and keys()[2:] == [("account executive", None, 0, 3), ("account manager", None, 0, 3)],
+            f"a term search with nothing in it (hits 0, jobs [], its echo) was not the one zero, in one request: "
+            f"{exc or [r['title'] for r in got]}")
         got, exc = read(main_routes({("", SLUG, 0, 3): answer([], 0, "", SALES, 0, 3)}))
-        pin(exc is None and len(got) == 2 and keys()[0] == ("", SLUG, 0, 3) and keys()[1][0] == "account executive",
-            f"a category search with nothing in it (hits 0, jobs [], its echo) was not the one zero, in one request: {exc}")
+        pin(got is None and isinstance(exc, ats.AtsError) and "counts no posting" in str(exc)
+            and "category" in str(exc) and keys() == [("", SLUG, 0, 3)] and not str(exc).startswith("http"),
+            f"the sales category answering nothing (hits 0, jobs [], its echo) was read as a category with nothing "
+            f"open - the term searches' rows alone - or asked on after it: {got} {exc} {keys()}")
         got, exc = read({("", SLUG, 0, 3): answer([], 0, "", SALES, 0, 3),
                          ("account executive", None, 0, 3): answer([], 0, "account executive", None, 0, 3),
                          ("account manager", None, 0, 3): answer([], 0, "account manager", None, 0, 3)})
-        pin(got is None and isinstance(exc, ats.AtsError) and "listed nothing" in str(exc),
+        pin(got is None and isinstance(exc, ats.AtsError) and "counts no posting" in str(exc),
             f"a read that listed nothing in all three searches was returned as a list or kept as no openings: {got} {exc}")
+        # ...and the read's own last guard, with no category in it to say so first: two terms both answering
+        # nothing is a filter that moved too
+        real_searches = ats.AMAZONJOBS_SEARCHES
+        ats.AMAZONJOBS_SEARCHES = real_searches[1:]
+        try:
+            got, exc = read({("account executive", None, 0, 3): answer([], 0, "account executive", None, 0, 3),
+                             ("account manager", None, 0, 3): answer([], 0, "account manager", None, 0, 3)})
+        finally:
+            ats.AMAZONJOBS_SEARCHES = real_searches
+        pin(got is None and isinstance(exc, ats.AtsError) and "listed nothing" in str(exc),
+            f"two term searches that listed nothing were returned as a list or kept as no openings: {got} {exc}")
         # the request cap: the fourth request of a three-request read is never sent
         ats.AMAZONJOBS_REQUESTS_MAX = 3
         got, exc = read(main_routes())
