@@ -27802,6 +27802,458 @@ def check_phenom_reads_two_searches_and_states_its_name_once() -> int:
     return errors
 
 
+def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
+    """IBM's own careers search (2026-11-29), driven through ats.requests with
+    answers written here by hand - every id, title, place and excerpt made up -
+    and nothing that can reach a real host.
+
+    THE REQUEST: ONE POST to the API, the site's own body (written out below
+    in full, so a drift from it is caught): the bool filter of two terms -
+    area 'Sales', country 'United States' - and no keyword, size 100, the
+    site's sort, _source, lang, localeSelector and sm. Through the helper:
+    robots.txt asked first, the crawler's own name at the host gate, no
+    redirect followed, the answer read as a stream and never taken whole,
+    never ats._post_json, never a GET. The count is its own ask: no filter,
+    size 1 (size 0 is refused by the gateway).
+    NEVER GUESSED: a ref other than the careers search page raises before
+    anything is asked.
+    A REFUSAL IS A FACT: robots.txt refusing (nothing asked), a redirect
+    (to another address and to itself: asked once, the target never asked),
+    a 403, 404, 500 or 202, a 429, a page where JSON was asked, JSON that is
+    no object, an answer past the cap (refused as it arrives) - each raises,
+    its reason first and the address last. Never an empty list for 'could
+    not read'.
+    WHOLE OR NOT AT ALL: a count that is not an exact integer (a bare number,
+    a float, True, 'at least'), a timed-out answer, a shard that did not
+    answer, rows null or short of the count or beyond it, a repeated _id, a
+    row with no title, an address that is not a posting page of
+    careers.ibm.com in the form measured (another host, a lookalike host,
+    another path, another query, http), a count of 101 (read to 100, never in
+    part; 100 reads whole), and a ZERO (never read as nobody hiring) - each
+    raises.
+    THE FILTER IS PROVEN BY THE ANSWER: the area and the country
+    aggregations must each be ONE bucket counting every row, and every row
+    states the area itself; another area or country in a bucket (the filter
+    dropped), a bucket short of the rows, a missing aggregation, a row of
+    another area each raise.
+    THE ROWS: title with its whitespace collapsed; the address rebuilt from the
+    jobId; the feed's place with IBM's placeholder city left out; the office
+    hint naming the country the filter proved and never a state; mode only from
+    the feed's own word; no date; jd \"\" - the excerpt is no ad and is not
+    kept; two rows naming one jobId are one posting.
+    THE DOOR: no identity probe (the feed states no employer, so nothing is
+    asked and nothing named); the size from the unfiltered ask, the words
+    whole, None and the reason where it will not answer; a listed partial
+    reader; the host rule clause by clause (the website ibm.com's own or a
+    locale's root; never a page inside it, another domain, a lookalike), at
+    the plan and again at the write; the public link the search page.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    import add_company
+    import build_board as bb
+    import verify_boards as vb
+    import wire_found as wf
+    errors = 0
+    API, PAGE = ats.IBMC_API, ats.IBMC_PAGE
+
+    def job(i, title, place="Springfield, US", mode="Remote", area="Sales", job_id=None, **extra):
+        src = {"title": title,
+               "url": f"https://careers.ibm.com/careers/JobDetail?jobId={job_id or 100000 + i}",
+               "description": f"An invented excerpt number {i}, which is no ad at all...",
+               "language": "en", "entitled": "", "field_keyword_17": mode, "field_keyword_08": area,
+               "field_keyword_18": "Professional", "field_keyword_19": place}
+        src.update(extra)
+        return {"_index": "demo-index", "_id": f"demo-{i:04d}", "_score": None, "_source": src,
+                "sort": [1.0, 0]}
+
+    def buckets(pairs):
+        return {"doc_count_error_upper_bound": 0, "sum_other_doc_count": 0,
+                "buckets": [{"key": k, "doc_count": v} for k, v in pairs]}
+
+    def answer(rows, total=None, relation="eq", area=None, country=None):
+        n = len(rows) if total is None else total
+        return {"took": 3, "timed_out": False,
+                "_shards": {"total": 4, "successful": 4, "skipped": 0, "failed": 0},
+                "hits": {"total": {"value": n, "relation": relation}, "max_score": None, "hits": rows},
+                "aggregations": {"field_keyword_08": buckets([("Sales", n)] if area is None else area),
+                                 "field_keyword_05": buckets([("United States", n)] if country is None
+                                                             else country)}}
+
+    GOOD = [job(1, "Account Executive, Demo Public Sector", place="Springfield, US"),
+            job(2, "Regional Sales Director, Demo Region", place="No City, US", mode="Hybrid"),
+            job(3, "Sales Engineer, Demo Cloud", place="Multiple Cities", mode=""),
+            job(4, "Account  Manager -   Demo Corp", place="Riverside, US", mode="Onsite-ish"),
+            job(5, "Territory Seller", place="Multiple Cities", mode="Remote")]
+    # the site's own body, written out in full (see THE REQUEST)
+    WANT = {"appId": "careers", "scopes": ["careers2"],
+            "query": {"bool": {"must": [], "filter": [{"term": {"field_keyword_08": "Sales"}},
+                                                      {"term": {"field_keyword_05": "United States"}}]}},
+            "aggs": {"field_keyword_08": {"terms": {"field": "field_keyword_08", "size": 60}},
+                     "field_keyword_05": {"terms": {"field": "field_keyword_05", "size": 60}}},
+            "size": 100, "sort": [{"_score": "desc"}, {"pageviews": "desc"}], "lang": "zz",
+            "localeSelector": {}, "sm": {"query": "", "lang": "zz"},
+            "_source": ["_id", "title", "url", "description", "language", "entitled",
+                        "field_keyword_17", "field_keyword_08", "field_keyword_18",
+                        "field_keyword_19"]}
+    sent, asked, gated, drained, sipped, refused = [], [], [], [], [], [False]
+    state = {"search": None, "count": None}
+
+    class Resp:
+        def __init__(self, code, text="", headers=None):
+            self.status_code, self.headers, self.url = code, dict(headers or {}), API
+            self.content, self.encoding = text.encode("utf-8"), "utf-8"
+
+        @property
+        def text(self):                  # an answer taken whole, not read as a stream
+            drained.append(1)
+            return self.content.decode("utf-8")
+
+        def iter_content(self, chunk_size=1):
+            for i in range(0, len(self.content), chunk_size):
+                sipped.append(len(self.content[i:i + chunk_size]))
+                yield self.content[i:i + chunk_size]
+
+        def json(self):
+            drained.append(1)
+            return json.loads(self.content.decode("utf-8"))
+
+        def close(self):
+            pass
+
+    def given(v):
+        if isinstance(v, Resp):
+            return v
+        return Resp(200, v if isinstance(v, str) else json.dumps(v), {"content-type": "application/json"})
+
+    def post(url, **kw):
+        sent.append((url, kw))
+        return given(state["search" if (kw.get("json") or {}).get("query", {}).get("bool", {})
+                           .get("filter") else "count"])
+
+    def get(url, **kw):                  # a GET is never asked: a feed read as a page would be
+        sent.append((url, {"GET": True}))
+        return Resp(404)
+
+    def robots_says(url):
+        asked.append(url)
+        if refused[0]:
+            raise ats.RobotsRefused(f"robots.txt asks crawlers not to read {url}")
+
+    def clear():
+        for x in (sent, asked, gated, drained, sipped):
+            x.clear()
+
+    def read(search, ref=PAGE, refuse=False):
+        clear()
+        state["search"], refused[0] = search, refuse
+        try:
+            return ats.plain_rows(ats.fetch_ibmcareers(ref)), None
+        except Exception as exc:                            # noqa: BLE001 - said by the pin
+            return None, exc
+
+    def count(answer_or_resp, refuse=False):
+        clear()
+        state["count"], refused[0] = answer_or_resp, refuse
+        try:
+            return ats.ibmcareers_total(PAGE), None
+        except Exception as exc:                            # noqa: BLE001 - said by the pin
+            return None, exc
+
+    def raises(what, got, exc, words=()):
+        nonlocal errors
+        if got is not None or not isinstance(exc, ats.AtsError):
+            errors += fail(f"ibmcareers: {what} did not raise AtsError (read {got!r}, raised {exc!r}) - "
+                           f"it is never an empty list or a part of the board")
+        elif any(w not in str(exc) for w in words):
+            errors += fail(f"ibmcareers: {what} raised {str(exc)[:200]!r}, which lacks {words}")
+        elif str(exc).startswith(API):
+            errors += fail(f"ibmcareers: {what} says its address before its reason: {str(exc)[:120]!r}")
+
+    held = (ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+            ats.FETCH_DETAILS, dict(ats._HOST_NOT_BEFORE), dict(ats._LAST_429), ats._post_json)
+    try:
+        ats.requests.get, ats.requests.post, ats.ask_robots = get, post, robots_says
+        ats._host_gate = gated.append
+
+        def no_post_json(*a, **k):
+            raise AssertionError("ats._post_json asks robots.txt nothing")
+        ats._post_json = no_post_json
+        ats.FETCH_DETAILS = True         # nothing here reads a posting page, flag or no flag
+
+        # ---- the read: one POST, the site's own body, as a page is asked ---------------
+        rows, exc = read(answer(GOOD))
+        want = [("Account Executive, Demo Public Sector", "Springfield, US", "remote"),
+                ("Regional Sales Director, Demo Region", "US", "hybrid"),
+                ("Sales Engineer, Demo Cloud", "Multiple Cities", None),
+                ("Account Manager - Demo Corp", "Riverside, US", None),
+                ("Territory Seller", "Multiple Cities", "remote")]
+        if exc or [(r["title"], r["location"], r["mode"]) for r in rows] != want:
+            errors += fail(f"ibmcareers: the five rows did not read as title, the feed's place with the "
+                           f"placeholder city left out, and the feed's own word for the mode: "
+                           f"{exc or [(r['title'], r['location'], r['mode']) for r in rows]}")
+        else:
+            if [r["url"] for r in rows] != [f"https://careers.ibm.com/careers/JobDetail?jobId={100001 + i}"
+                                            for i in range(5)]:
+                errors += fail("ibmcareers: a row's address is not the posting page rebuilt from its jobId")
+            if rows[0]["office_hint"] != {"city": "Springfield", "state": None, "country": "United States"} \
+                    or any(r["office_hint"] != {"city": None, "state": None, "country": "United States"}
+                           for r in rows[1:3] + rows[4:]):
+                errors += fail(f"ibmcareers: the office hint is not the city the feed names, never a "
+                               f"state, and the country the filter proved: "
+                               f"{[r['office_hint'] for r in rows]}")
+            if any(r["posted"] is not None or r["jd"] != "" or r["comp"] is not None for r in rows) \
+                    or any("invented excerpt" in json.dumps(r) for r in rows):
+                errors += fail("ibmcareers: a row carries a date, pay or the excerpt: the feed states no "
+                               "date or pay, and its excerpt is no ad (jd is \"\", never marked as read)")
+            if any(set(r) != {"title", "location", "url", "posted", "mode", "office_hint", "jd", "comp"}
+                   for r in rows):
+                errors += fail(f"ibmcareers: a row carries more than the standard keys: "
+                               f"{sorted({k for r in rows for k in r})}")
+        if len(sent) != 1 or sent[0][0] != API or sent[0][1].get("json") != WANT:
+            errors += fail(f"ibmcareers: the read is not ONE POST of the site's own body to the API: "
+                           f"{[(u, k.get('json')) for u, k in sent][:2]}")
+        else:
+            kw = sent[0][1]
+            if kw.get("allow_redirects") is not False or kw.get("stream") is not True \
+                    or "govtech-dock" not in (kw.get("headers") or {}).get("User-Agent", "") \
+                    or (kw.get("headers") or {}).get("Content-Type") != "application/json":
+                errors += fail(f"ibmcareers: the POST follows redirects, takes the answer whole, or is "
+                               f"not sent under the crawler's own name: {sorted(kw)}")
+        if asked != [API] or gated != [API] or drained or not sipped:
+            errors += fail(f"ibmcareers: robots.txt asked {asked}, the host gate {gated}; the answer was "
+                           f"{'taken whole' if drained else 'not read as a stream'}")
+        # the helper's source: never a GET, never _post_json, the stream and its cap
+        src = inspect.getsource(ats._ibmc_post)
+        if re.search(r"(?<![\w.])_(?:get|page|post_json)\(|requests\.(?:get|post|request)\(", src) \
+                or "follow(IBMC_API, lambda u: _ph_send(u, body), may=stay)" not in src \
+                or "iter_content(" not in src or "IBMC_PAGE_MAX" not in src:
+            errors += fail("ats._ibmc_post reads the IBM careers search without asking robots.txt at every "
+                           "hop, past the host gate, or whole before its cap")
+
+        # ---- a ref that is not the one board raises before anything is asked ----------------
+        for bad in (None, "", "ibm", PAGE + "/", PAGE.replace("www.", ""), PAGE.replace("https", "http"),
+                    PAGE + "?q=sales", PAGE.upper(), ["x"], 5, "https://www.ibm.com/careers"):
+            rows, exc = read(answer(GOOD), ref=bad)
+            raises(f"the ref {bad!r}", rows, exc, ("not the IBM careers search",))
+            if sent or asked:
+                errors += fail(f"ibmcareers: the ref {bad!r} was asked about before it was refused: {sent}")
+
+        # ---- a refusal is a fact: robots.txt, a redirect, a status, a body ----------------
+        rows, exc = read(answer(GOOD), refuse=True)
+        if rows is not None or not isinstance(exc, ats.RobotsRefused) or sent:
+            errors += fail(f"ibmcareers: robots.txt refusing the API did not raise and ask nothing more "
+                           f"(read {rows!r}, raised {exc!r}, sent {len(sent)})")
+        for where in (API + "/elsewhere", API, "https://www-api.ibm.com/other/api/v2"):
+            rows, exc = read(Resp(302, "", {"Location": where}))
+            raises(f"a redirect to {where}", rows, exc, ("a redirect, not followed",))
+            if len(sent) != 1 or asked != [API]:
+                errors += fail(f"ibmcareers: a redirect to {where} was followed or its target asked "
+                               f"(requests {len(sent)}, robots.txt {asked})")
+        for code in (202, 403, 404, 500, 503):
+            rows, exc = read(Resp(code, ""))
+            raises(f"HTTP {code}", rows, exc, (f"HTTP {code}",))
+        rows, exc = read(Resp(429, "", {"Retry-After": "2"}))
+        raises("HTTP 429", rows, exc)
+        if not isinstance(exc, ats.RateLimited):
+            errors += fail(f"ibmcareers: a 429 is not raised as RateLimited, honoured at the gate: {exc!r}")
+        for what, body in (("a page where JSON was asked", "<html>sign in</html>"), ("an empty body", ""),
+                           ("JSON that is no object", "[1, 2]"), ("a bare string", '"ok"')):
+            rows, exc = read(Resp(200, body))
+            raises(what, rows, exc)
+        big = json.dumps({"pad": "x" * (ats.IBMC_PAGE_MAX + 300_000)})
+        rows, exc = read(Resp(200, big))
+        raises("an answer past the cap", rows, exc, ("bytes",))
+        if drained or sum(sipped) >= len(big):
+            errors += fail("ibmcareers: an answer past the cap was pulled down whole before it was refused")
+
+        # ---- whole or not at all ------------------------------------------------------
+        import copy
+
+        def mutated(change):
+            g = copy.deepcopy(answer(GOOD))
+            change(g)
+            return g
+        U = "https://careers.ibm.com/careers/JobDetail?jobId="
+
+        def retotal(g, n):          # the count AND both buckets say n, so only the rows disagree
+            g["hits"]["total"]["value"] = n
+            for f in ("field_keyword_08", "field_keyword_05"):
+                g["aggregations"][f]["buckets"][0]["doc_count"] = n
+        for what, change in (
+                ("a bare number for hits.total", lambda g: g["hits"].__setitem__("total", 5)),
+                ("no hits", lambda g: g.pop("hits")),
+                ("no total", lambda g: g["hits"].pop("total")),
+                ("rows null", lambda g: g["hits"].__setitem__("hits", None)),
+                ("a row that is a string", lambda g: g["hits"]["hits"].__setitem__(2, "row")),
+                ("a timed-out answer", lambda g: g.__setitem__("timed_out", True)),
+                ("a missing timed_out", lambda g: g.pop("timed_out")),
+                ("a shard that failed", lambda g: g["_shards"].__setitem__("failed", 1)),
+                ("a shard that did not answer", lambda g: g["_shards"].__setitem__("successful", 3)),
+                ("no shards", lambda g: g.pop("_shards")),
+                ("a count that is 'at least'", lambda g: g["hits"]["total"].__setitem__("relation", "gte")),
+                ("a count of 5.0", lambda g: g["hits"]["total"].__setitem__("value", 5.0)),
+                ("a count of True", lambda g: g["hits"]["total"].__setitem__("value", True)),
+                ("a count of '5'", lambda g: g["hits"]["total"].__setitem__("value", "5")),
+                ("rows short of the count", lambda g: retotal(g, 6)),
+                ("rows beyond the count", lambda g: retotal(g, 4)),
+                ("a repeated _id", lambda g: g["hits"]["hits"][1].__setitem__("_id", "demo-0001")),
+                ("a row with no _id", lambda g: g["hits"]["hits"][1].pop("_id")),
+                ("an _id in no form", lambda g: g["hits"]["hits"][1].__setitem__("_id", "a/b c")),
+                ("a row with no source", lambda g: g["hits"]["hits"][1].pop("_source")),
+                ("a row with no title", lambda g: g["hits"]["hits"][1]["_source"].__setitem__("title", "  ")),
+                ("a title that is not text", lambda g: g["hits"]["hits"][1]["_source"].pop("title")),
+                ("an address with no url", lambda g: g["hits"]["hits"][1]["_source"].pop("url")),
+                ("an address on another host", lambda g: g["hits"]["hits"][1]["_source"].__setitem__(
+                    "url", "https://jobs.demo.example/careers/JobDetail?jobId=1")),
+                ("an address on a lookalike host", lambda g: g["hits"]["hits"][1]["_source"].__setitem__(
+                    "url", "https://careers.ibm.com.demo.example/careers/JobDetail?jobId=1")),
+                ("an address in another path", lambda g: g["hits"]["hits"][1]["_source"].__setitem__(
+                    "url", "https://careers.ibm.com/careers/SearchJobs?jobId=1")),
+                ("an address with another query", lambda g: g["hits"]["hits"][1]["_source"].__setitem__(
+                    "url", U + "1&source=demo")),
+                ("an address with no jobId digits", lambda g: g["hits"]["hits"][1]["_source"].__setitem__(
+                    "url", U + "abc")),
+                ("an http address", lambda g: g["hits"]["hits"][1]["_source"].__setitem__(
+                    "url", "http://careers.ibm.com/careers/JobDetail?jobId=1")),
+                ("a row of another area", lambda g: g["hits"]["hits"][3]["_source"].__setitem__(
+                    "field_keyword_08", "Consulting")),
+                ("a row that states no area", lambda g: g["hits"]["hits"][3]["_source"].pop("field_keyword_08")),
+                ("no area aggregation", lambda g: g["aggregations"].pop("field_keyword_08")),
+                ("no country aggregation", lambda g: g["aggregations"].pop("field_keyword_05")),
+                ("no aggregations at all", lambda g: g.pop("aggregations")),
+                ("buckets that are no list", lambda g: g["aggregations"]["field_keyword_08"].__setitem__(
+                    "buckets", {"Sales": 5})),
+                ("the filter dropped: another area beside Sales", lambda g: g["aggregations"].__setitem__(
+                    "field_keyword_08", buckets([("Sales", 4), ("Consulting", 1)]))),
+                ("the filter dropped: another country beside the US", lambda g: g["aggregations"].__setitem__(
+                    "field_keyword_05", buckets([("United States", 4), ("India", 1)]))),
+                ("an area bucket short of the rows", lambda g: g["aggregations"].__setitem__(
+                    "field_keyword_08", buckets([("Sales", 4)]))),
+                ("an area bucket of another name", lambda g: g["aggregations"].__setitem__(
+                    "field_keyword_08", buckets([("Sales & Marketing", 5)]))),
+                ("a country bucket of another name", lambda g: g["aggregations"].__setitem__(
+                    "field_keyword_05", buckets([("Canada", 5)]))),
+                ("a bucket count that is no integer", lambda g: g["aggregations"]["field_keyword_05"][
+                    "buckets"][0].__setitem__("doc_count", "5"))):
+            rows, exc = read(mutated(change))
+            raises(what, rows, exc)
+        # a search of IBMC_SEARCH_MAX reads whole; one past it is never read in part
+        full = [job(i, f"Account Executive {i}") for i in range(1, ats.IBMC_SEARCH_MAX + 1)]
+        rows, exc = read(answer(full))
+        if exc or len(rows) != ats.IBMC_SEARCH_MAX:
+            errors += fail(f"ibmcareers: a search of exactly {ats.IBMC_SEARCH_MAX} did not read whole: "
+                           f"{exc or len(rows)}")
+        rows, exc = read(answer(full + [job(900, "Account Executive 900")]))
+        raises(f"a search of {ats.IBMC_SEARCH_MAX + 1}", rows, exc, (f"more than the {ats.IBMC_SEARCH_MAX}",))
+        # a ZERO has not been seen: never read as nobody hiring
+        rows, exc = read(answer([], total=0, area=[], country=[]))
+        raises("a count of nothing", rows, exc, ("no Sales posting",))
+        rows, exc = read(answer([], total=0, area=[("Sales", 0)], country=[("United States", 0)]))
+        raises("a count of nothing with its buckets agreeing", rows, exc, ("no Sales posting",))
+        # one posting listed twice (two _id, one jobId) is one posting
+        twice = GOOD + [job(6, "Account Executive, Demo Public Sector", job_id=100001)]
+        rows, exc = read(answer(twice))
+        if exc or len(rows) != 5 or len({r["url"] for r in rows}) != 5:
+            errors += fail(f"ibmcareers: a posting listed twice is not one posting: {exc or len(rows)}")
+
+        # ---- the board's own count: the door's size question ---------------------------------
+        OTHER = job(50, "Data Engineer, Demo", area="Software Engineering", place="Austin, US")
+        COUNT = answer([OTHER], total=4200, area=[("Software Engineering", 4000), ("Sales", 60)],
+                       country=[("India", 3000), ("United States", 1000)])
+        got, exc = count(COUNT)
+        body = sent[0][1].get("json") if sent else {}
+        if exc or got != 4200 or len(sent) != 1 or asked != [API] or drained \
+                or body.get("size") != 1 or body["query"] != {"bool": {"must": []}} \
+                or {k: v for k, v in body.items() if k not in ("query", "size")} != \
+                {k: v for k, v in WANT.items() if k not in ("query", "size")}:
+            errors += fail(f"ibmcareers: the board's count is not one ask of the site's body with no filter "
+                           f"and size 1: {exc or got}, {body.get('size')}, {body.get('query')}")
+        got, exc = count(answer([OTHER], total=10000, relation="gte", area=[("Sales", 60)],
+                                country=[("United States", 1000)]))
+        if exc or got != 10000:
+            errors += fail(f"ibmcareers: an 'at least' count of the whole board is no size: {exc or got}")
+        for what, resp in (
+                ("a board with no Sales area", answer([OTHER], total=4200, area=[("Software Engineering", 4200)],
+                                                      country=[("United States", 1000)])),
+                ("a board with no United States", answer([OTHER], total=4200, area=[("Sales", 60)],
+                                                         country=[("India", 4200)])),
+                ("a board counting nothing", answer([], total=0, area=[("Sales", 1)], country=[("United States", 1)])),
+                ("a count beside several rows", answer([OTHER, OTHER], total=4200, area=[("Sales", 60)],
+                                                       country=[("United States", 1000)])),
+                ("a count that timed out", dict(COUNT, timed_out=True)),
+                ("a count from a short shard answer", dict(COUNT, _shards={"total": 4, "successful": 3,
+                                                                           "skipped": 0, "failed": 1})),
+                ("a 500", Resp(500, "")), ("a 202", Resp(202, "")), ("a redirect", Resp(302, "", {"Location": API}))):
+            got, exc = count(resp)
+            raises(f"the board's count from {what}", got, exc)
+        got, exc = count(COUNT, refuse=True)
+        if got is not None or not isinstance(exc, ats.RobotsRefused) or sent:
+            errors += fail("ibmcareers: robots.txt refusing the API did not stop the count unasked")
+        # ...which the door asks first, in the door's own words, and never guesses
+        state["count"], refused[0] = COUNT, False
+        total, how = add_company.board_total({"type": "ibmcareers", "ref": PAGE})
+        if total != 4200 or "own total" not in how:
+            errors += fail(f"ibmcareers: add_company.board_total gave {(total, how)}, not the board's count")
+        state["count"] = Resp(500, "")
+        total, how = add_company.board_total({"type": "ibmcareers", "ref": PAGE})
+        if total is not None or "HTTP 500" not in how:
+            errors += fail(f"ibmcareers: a board that will not state its size gave {(total, how)}, not "
+                           f"None and the reason (size unknown, never zero)")
+        if "ibmcareers" not in wf.PARTIAL:
+            errors += fail("ibmcareers: wire_found.PARTIAL does not list the reader: its rows say nothing "
+                           "of the board's size, and the door must ask the count first")
+        # ---- the board names nobody: no probe, nothing asked, nothing named -------------------
+        clear()
+        got = vb.board_says("ibmcareers", PAGE)
+        if got["stated"] or got["names"] or got["name"] is not None or sent or asked \
+                or "no identity probe" not in str(got["how"]) or "ibmcareers" in vb.NAMES_ITS_EMPLOYER \
+                or "ibmcareers" in vb.WEBSITE_COUNTS:
+            errors += fail(f"ibmcareers: the feed states no employer, so no name is read and nothing is "
+                           f"asked: {got['how']}, sent {len(sent)}")
+
+        # ---- the host rule: check 1's half, clause by clause ----------------------------------
+        for site, ok in (("https://www.ibm.com/us-en", True), ("https://www.ibm.com", True),
+                         ("https://www.ibm.com/", True), ("ibm.com", True), ("https://www.ibm.com/us-en/", True),
+                         ("https://www.ibm.com/us", False), ("https://www.ibm.com/en", False),
+                         ("https://www.ibm.com/products/demo", False),
+                         ("https://www.ibm.com/us-en/products/demo", False),
+                         ("https://www.ibm.com/consulting", False), ("https://www.ibm.com/?x=1", False),
+                         ("https://www.demo-corp.example", False), ("https://ibm.com.demo.example/", False),
+                         ("https://notibm.com", False), ("https://www.ibm.com.evil.example/us-en", False),
+                         ("", False), (None, False), (5, False)):
+            off = ats.ibmcareers_off_site(PAGE, site)
+            if (off is None) != ok:
+                errors += fail(f"ibmcareers: the host rule for the website {site!r} says "
+                               f"{'nothing against' if off is None else off[:90]!r}, and it "
+                               f"{'passes' if ok else 'is held'}")
+        for ref in ("https://www.ibm.com/careers", "ibm", None):
+            if not ats.ibmcareers_off_site(ref, "https://www.ibm.com/us-en"):
+                errors += fail(f"ibmcareers: a ref that is not the search page ({ref!r}) is on the "
+                               f"host rule's side")
+        plan_src, apply_src = inspect.getsource(wf.consider), inspect.getsource(wf.wire_problem)
+        if 'ats.ibmcareers_off_site(ref, website) if kind == "ibmcareers" else None' not in plan_src \
+                or 'ats.ibmcareers_off_site(ref, c.get("website")) if kind == "ibmcareers" else None' \
+                not in apply_src:
+            errors += fail("ibmcareers: the host rule is not asked at the door's plan (consider) and "
+                           "again at the write (wire_problem)")
+        # ---- the public link: the search page, or their website for a ref that is no such board ----
+        site = "https://www.ibm.com/us-en"
+        if bb.board_url({"ats": {"type": "ibmcareers", "ref": PAGE}, "website": site}) != PAGE \
+                or bb.board_url({"ats": {"type": "ibmcareers", "ref": "https://www.demo.example/careers"},
+                                 "website": site}) != site:
+            errors += fail("ibmcareers: the public link is not the careers search page, or a ref that is "
+                           "no such board does not link their website")
+    finally:
+        (ats.requests.get, ats.requests.post, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE,
+         ats.FETCH_DETAILS, saved_hold, saved_429, ats._post_json) = held
+        ats._HOST_NOT_BEFORE.clear()
+        ats._HOST_NOT_BEFORE.update(saved_hold)
+        ats._LAST_429.clear()
+        ats._LAST_429.update(saved_429)
+    return errors
+
+
 def check_eightfold_reads_its_list_whole_and_names_it_twice() -> int:
     """An Eightfold career site (https://<host>/careers?domain=<group>),
     driven through ats.requests with answers written here by hand - every
@@ -32038,7 +32490,8 @@ def check_what_the_second_review_of_the_new_readers_found_stays_fixed() -> int:
                     "adp": "cbabd1ae-568b-4f70-933b-3f462f76c1b5", "gusto": "acme-c850a9b3",
                     "gem": "acme", "successfactors": "https://jobs.acme.example/",
                     "eightfold": "https://careers.acme.example/careers?domain=acme.example",
-                    "amazonjobs": "aws"}
+                    "amazonjobs": "aws",
+                    "ibmcareers": "https://www.ibm.com/careers/search"}
     # the public page each sample's board answers at (fifth blind review: a
     # Gusto or Gem link to the wrong page passed a test that asked only for
     # https:// and not the website)
@@ -32047,6 +32500,7 @@ def check_what_the_second_review_of_the_new_readers_found_stays_fixed() -> int:
         "applicantpro": "https://acme.applicantpro.com/jobs/", "pinpoint": "https://acme.pinpointhq.com",
         "jobvite": "https://jobs.jobvite.com/acme/jobs", "teamtailor": "https://acme.teamtailor.com",
         "eightfold": "https://careers.acme.example/careers?domain=acme.example",
+        "ibmcareers": "https://www.ibm.com/careers/search",
         "jobvitefeed": "https://app.jobvite.com/CompanyJobs/Careers.aspx?c=qAcmefwX",
         "trinethire": "https://app.trinethire.com/companies/41234-acme-gov/jobs/embed",
         "jobscore": "https://careers.jobscore.com/careers/acmegov",
@@ -57352,6 +57806,7 @@ def check_the_boards_found_card_opens_what_it_names() -> int:
         "successfactors": "https://jobs.acme.test", "phenom": "https://careers.acme.test/careers/us/en/",
         "eightfold": "https://careers.acme.test/careers?domain=acme.test",
         "amazonjobs": "aws",
+        "ibmcareers": "https://www.ibm.com/careers/search",
     }
     types = sorted(t for t in ats.FETCHERS if t != "html")
     missing = [t for t in types if t not in SAMPLES]
@@ -57397,6 +57852,10 @@ def check_the_boards_found_card_opens_what_it_names() -> int:
         "eightfold, another query": {"type": "eightfold",
                                      "ref": "https://careers.acme.test/careers?domain=acme.test&pid=1"},
         "eightfold, no group": {"type": "eightfold", "ref": "https://careers.acme.test/careers"},
+        # (IBM's careers search is one page, opened as it is; any other string
+        # opens nothing)
+        "ibmcareers, another page": {"type": "ibmcareers", "ref": "https://www.ibm.com/careers"},
+        "ibmcareers, a last slash": {"type": "ibmcareers", "ref": "https://www.ibm.com/careers/search/"},
     })
     site_ = "https://www.acme.test"
     number = {"type": "workable", "ref": "710855"}
@@ -57474,6 +57933,8 @@ console.log(JSON.stringify(out));"""
         ("eightfold over http", "#"),
         ("eightfold, another query", "#"),
         ("eightfold, no group", "#"),
+        ("ibmcareers", "https://www.ibm.com/careers/search"),
+        ("ibmcareers, another page", "#"), ("ibmcareers, a last slash", "#"),
         ("successfactors", "https://jobs.acme.test/search/"),
         ("successfactors with a path", "#"),
         ("phenom", "https://careers.acme.test/careers/us/en/search-results"),
@@ -83690,6 +84151,7 @@ def main() -> int:
     errors += check_clearcompany_reads_its_site_whole_and_names_it_twice()
     errors += check_phenom_reads_two_searches_and_states_its_name_once()
     errors += check_eightfold_reads_its_list_whole_and_names_it_twice()
+    errors += check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter()
     errors += check_successfactors_reads_its_career_site()
     errors += check_successfactors_unify_reads_its_sitemap()
     errors += check_what_the_second_review_of_the_new_readers_found_stays_fixed()

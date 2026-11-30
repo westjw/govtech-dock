@@ -10,7 +10,7 @@ How a platform is met. find_site_boards.py reads a company's own website: an add
 
 measured_on lists the days the code or the research records a live measurement; a window (day..day) is a day within it that the research does not narrow down; unknown is none recorded. A form is a finder vendor id that belongs to the platform and names no board the wiring door can use.
 
-51 platforms: 34 read, 1 build, 3 skip, 13 seen.
+52 platforms: 35 read, 1 build, 3 skip, 13 seen.
 
 | Status | Means |
 |---|---|
@@ -38,6 +38,7 @@ measured_on lists the days the code or the research records a live measurement; 
 | [Greenhouse](#greenhouse) | `greenhouse` | read | `fetch_greenhouse` | `board_says` | 2026-08-23 |
 | [Gusto](#gusto) | `gusto` | read | `fetch_gusto` | `_gusto` | unknown |
 | [Hirebridge](#hirebridge) | `hirebridge` | read | `fetch_hirebridge` | `_hirebridge` | 2026-11-19, 2026-11-21 |
+| [IBM careers search](#ibm-careers-search) | `ibmcareers` | read | `fetch_ibmcareers` | - | 2026-11-29 |
 | [iCIMS](#icims) | `icims` | read | `fetch_icims` | `_icims` | 2026-08-23, 2026-09-01, 2026-10-09 |
 | [JazzHR](#jazzhr) | `jazzhr` | read | `fetch_jazzhr` | `_jazzhr` | 2026-08-23, 2026-09-01, 2026-11-18 |
 | [Jibe (iCIMS Talent Cloud)](#jibe-icims-talent-cloud) | `jibe` | read | `fetch_jibe` | `board_says` | unknown |
@@ -561,6 +562,37 @@ On file today: 7 companies (GUARDIAN RFID, Kaiden AI, MD Ally, Regrid, TCARE, In
 <!-- live -->
 
 On file today: 3 companies (CentralSquare Technologies, EAB, Tribute Technology), 3 of them with roles. The last sweep (2026-11-22): 4 companies' own sites pointed to a board on it.
+
+<!-- /live -->
+
+### IBM careers search
+
+`ibmcareers` · **read** · researched as build · reader `ats.fetch_ibmcareers` · no identity probe · measured 2026-11-29
+
+**How to spot it.** IBM's own careers search, https://www.ibm.com/careers/search: one company on one host, whose page asks one search API (https://www-api.ibm.com/search/api/v2, appId 'careers', scope 'careers2') for its rows. Not a platform other employers use, so the ref is that page's address and nothing else (ats.ibmcareers_ref) and the finder has no pattern for it: IBM is wired to it by hand, through the owner's queue. IBM is on file as type html, https://www.ibm.com/us-en/careers, which reads nothing. Hint: ibm.com.
+
+**How it publishes.** One POST of the site's own Elasticsearch-style body: appId, scopes, a bool query, aggs, size, sort [\_score desc, pageviews desc], lang 'zz', localeSelector {}, sm {query, lang} and the site's own \_source list. The answer is {took, timed_out, \_shards, hits: {total: {value, relation}, hits: [{\_index, \_id, \_score, \_source, sort}]}, aggregations}. What each field_keyword_NN is was read off the aggregation buckets (2026-11-29): \_05 the country, \_08 the professional area ('Sales' is one of twelve), \_17 how a role is worked ('Hybrid', 'Remote', blank), \_18 the level ('Professional', 'Internship', 'Entry Level'), \_19 a row's own place text ('City, US', 'No City, US', 'Multiple Cities'). The reader asks ONE search, the site's own filter: a bool filter of two terms, area 'Sales' and country 'United States', no keyword, at size 100 (the gateway answers 100 and refuses 300 and size 0 with HTTP 400), read whole in one answer: 32 postings on 2026-11-29, of 5,716 on the whole board (78 in Sales worldwide). A keyword search is not used: it matches a posting's body text ('account executive' counts 385, 60 of them in Sales). A title search of the seller phrases over the United States with the Sales area excluded counted 0, and the same search without the exclusion 12, all in Sales. A row: \_id (64 hex digits), title, url https://careers.ibm.com/careers/JobDetail?jobId=\<digits>, description (a 250-character excerpt ending '...', the same paragraph on every seller, not kept), language, field_keyword_08/\_17/\_18/\_19. No date, no pay, no employer.
+
+**Public link** (`build_board.board_url`). The careers search page, https://www.ibm.com/careers/search (build_board.board_url).
+
+**robots.txt.** Asked at every hop (ats.follow). www-api.ibm.com/robots.txt answers 200 with ibm.com's home page, 214,660 characters and no rules (allowed); careers.ibm.com/robots.txt answers 200 and allows /careers and /\*/careers, closing only the paths with a qtvc= query. Measured 2026-11-29.
+
+**Where it names its employer.** The feed states none, so there is no identity probe: the API and the board are IBM's own and the ref is the one page that asks it, so the host is the proof, and the only way to read it as somebody else's board is to wire the type to another company, which check 1 holds (ats.ibmcareers_off_site: the website on file is ibm.com's, its home page or a locale's root, never a page inside it). Titles carrying ' - Confluent' or ' - Hashicorp' (IBM has acquired both; neither has a record on file) are IBM's own postings on IBM's own board.
+
+**Quirks.**
+
+- THE AD IS NOT READABLE BY THE CRAWLER. The feed's description is an excerpt, and the posting pages (careers.ibm.com, whose robots.txt names an Avature sitemap) answered one redirect to the /en_US/ form and then HTTP 202 with an empty text/html body to the crawler's own name on both postings asked (2026-11-29). jd is therefore "" on every row and nothing reads a posting page; the role review judges an IBM row by its title.
+- A posting redirects once: careers.ibm.com/careers/JobDetail?jobId=N answers a hop to /en_US/careers/JobDetail?jobId=N.
+- A search counting more than 100 raises, and so does one counting nothing (a renamed area would answer 0): Unknown, never nobody hiring.
+- The excerpts carry an encoding slip in the feed itself on some rows (an apostrophe as three characters); they are not kept.
+
+**Notes.**
+
+- The filter is proven by the answer: its aggregations must hold one bucket for the area and one for the country, each counting every row.
+
+<!-- live -->
+
+On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 

@@ -7853,6 +7853,357 @@ def amazonjobs_identity(ref) -> dict:
             "rows": len(jobs), "whole": hits <= len(jobs)}
 
 
+# ---- ibmcareers: IBM's own careers search, https://www.ibm.com/careers/search
+#
+# IBM sells to state and local government and is one of the ten giants the
+# owner lifted the giants skip for (2026-11-29, roles.SLED_GIANTS), on one
+# condition: SALES-FAMILY ROLES ONLY. It is on file as type html
+# (https://www.ibm.com/us-en/careers), which reads nothing: the careers
+# search is a JavaScript page that asks one search API for its rows. The
+# owner's answer to a reader for it was "Yes, build the four". This is that
+# reader. Measured 2026-11-29, read-only, 24 requests in all (the build's budget
+# was 30), every one through the repo's own gates.
+#
+# THE API is POST https://www-api.ibm.com/search/api/v2, an Elasticsearch-
+# style body (appId 'careers', scope 'careers2'), the site's own. Its answer
+# is {took, timed_out, _shards, hits: {total: {value, relation}, hits: [...]},
+# aggregations}. WHAT EACH field_keyword_NN IS was read off the answer's own
+# aggregation buckets, not guessed: _05 the COUNTRY ('India' 3,618, 'United
+# States' 1,430 of 5,716), _08 the PROFESSIONAL AREA ('Software Engineering'
+# 2,292, 'Consulting' 1,574, ..., 'Sales' 78), _17 how the role is worked
+# ('Hybrid', 'Remote', '' - blank is not 'onsite'), _18 the level
+# ('Professional', 'Internship', 'Entry Level'), and _19, a row's own place
+# text ('Yorktown Heights, US', 'No City, US', 'Multiple Cities').
+#
+# SALES ONLY, ASKED AS THE SITE ASKS IT: ONE SEARCH, the site's own filter for
+# its Sales area in the United States - a bool filter of two terms,
+# field_keyword_08 'Sales' and field_keyword_05 'United States', and no
+# keyword - never the board's 5,716 rows. 32 postings on 2026-11-29 (78 'Sales'
+# on the whole board), read whole in ONE answer at size IBMC_SEARCH_MAX.
+# WHY THE AREA AND NOT KEYWORD SEARCHES: a keyword search of this API matches
+# a posting's body text ('account executive' counts 385 postings, 60 of them
+# in Sales), so it returns the board's other areas and cannot be read whole.
+# And the area misses no seller: a title search of the seller phrases
+# giant_keeps can keep (account executive, account manager, sales
+# representative / manager / director, seller, territory manager, regional or
+# enterprise sales, named account) over the United States with the Sales area
+# EXCLUDED counted 0 postings, and the same search without the exclusion
+# counted 12, every one in Sales (2026-11-29). The cut to sellers is the
+# board build's (roles.giant_keeps); this reader does not apply it: 12 of the
+# 32 are sellers today.
+#
+# THE REQUEST IS THE SITE'S AND NOTHING ELSE: its keys (appId, scopes, query,
+# aggs, size, sort, lang, localeSelector, sm, _source), its _source list, its
+# sort, its empty keyword (sm.query ''), and as aggs the two facets whose
+# buckets prove the filter (the area and the country). The one thing that
+# differs is size: the site asks 30; the gateway answered 100 and refused 300
+# (HTTP 400), and size 0 (HTTP 400): so a count is asked with size 1.
+#
+# AN ANSWER IS READ ONLY WHOLE (ibmcareers_answer): status 200, not timed out,
+# every shard answering, hits.total exact ('eq', never 'at least'), the rows
+# exactly that many and distinct by _id, a count within IBMC_SEARCH_MAX (a
+# search counting more raises, never read in part), and THE FILTER PROVEN BY
+# THE ANSWER ITSELF: the aggregations hold ONE bucket for the area, 'Sales',
+# and ONE for the country, 'United States', each counting every row (a filter
+# the API dropped would show the other areas and countries), and every row
+# states the area itself. Another status, a 202, a short answer, a shape
+# change, non-JSON, a redirect, robots.txt refusing, a 429 (honoured at the
+# gate) or a 5xx raises, kept Unknown, its words the reason first and the
+# address last (the door keeps a read's first 70 characters).
+#
+# A ZERO HAS NOT BEEN SEEN FOR THIS SEARCH, so it raises, as Eightfold's does:
+# a renamed area ('Sales' to something else) answers 0 and would read as a
+# giant with nobody to sell for, and "a read that produced nothing is never
+# not hiring". Unknown, with the reason; the next night asks again.
+#
+# THE ROWS: the title; the address the feed states, https://careers.ibm.com/
+# careers/JobDetail?jobId=<digits>, held to exactly that form (a row naming
+# any other address raises) and rebuilt from the jobId, the posting being its
+# jobId; the place as the feed writes it, with IBM's placeholder 'No City'
+# left out ('No City, US' is 'US'; 'Multiple Cities' is kept) and the country
+# the answer's own filter proved, in the office hint only (never written into
+# the place); mode from field_keyword_17 ('Remote', 'Hybrid'; blank is none);
+# NO posted date (the feed states none and none is made up) and no pay.
+#
+# THE AD IS NOT KEPT (jd is ""): the feed's description is a 250-character
+# excerpt that ends '...' and, on every seller, is the same 'At IBM Global
+# Sales, we bring together...' paragraph, some of it damaged by an encoding
+# slip in the feed itself; keeping it would mark an ad as read when none was.
+# The ad is on the posting page, and the crawler's own name is not served it:
+# both postings asked on 2026-11-29 (careers.ibm.com robots.txt allows
+# /careers and /*/careers) answered one redirect to the /en_US/ form and then
+# HTTP 202 with an EMPTY text/html body. That is a fact to report and is not
+# worked around (no browser, no other name). So the role review reads an IBM
+# row by its title, and a generic title with no ad is UNCLEAR, never B2B.
+#
+# THE POSTING'S EMPLOYER IS NOT STATED BY THE FEED, so there is no identity
+# probe (verify_boards states none, and says so): the host is the proof - the
+# API and the board are IBM's own, appId 'careers' on www-api.ibm.com, and the
+# ref is exactly the one page that asks it, so the only way to read this as
+# somebody else's board is to wire the type to another company. That is held
+# at check 1 (ibmcareers_off_site: the website on file is ibm.com, or its
+# locale root, never a page inside it). Some titles carry ' - Confluent' or
+# ' - Hashicorp' (IBM has acquired both; neither has a record on file): they
+# are IBM's own postings on IBM's own board, and kept.
+#
+# THE REQUESTS: ONE search a read (1.1 KB asked, about 50 KB answered) and
+# ONE ask for the board's own count (ibmcareers_total, the door's size
+# question), both through the helper below - robots.txt asked at every hop
+# (www-api.ibm.com serves its home page at /robots.txt: no rules, allowed),
+# the crawler's own name at the host gate, no redirect followed, the answer
+# read as a stream refused past IBMC_PAGE_MAX bytes as it arrives. Never
+# ats._post_json, which asks robots.txt nothing.
+IBMC_PAGE = "https://www.ibm.com/careers/search"
+IBMC_API = "https://www-api.ibm.com/search/api/v2"
+IBMC_AREA = ("field_keyword_08", "Sales")              # the site's Professional Area facet, its sales value
+IBMC_COUNTRY = ("field_keyword_05", "United States")   # the site's Country facet
+IBMC_SEARCH_MAX = 100       # rows one answer is read to, whole (the gateway answered 100, refused 300); more raises
+IBMC_PAGE_MAX = 1_000_000   # bytes of one answer; more is refused as it arrives (100 rows measured: about 50 KB)
+IBMC_SOURCE = ("_id", "title", "url", "description", "language", "entitled", "field_keyword_17",
+               "field_keyword_08", "field_keyword_18", "field_keyword_19")      # the site's own list
+_IBMC_POSTING = re.compile(r"https://careers\.ibm\.com/careers/JobDetail\?jobId=([0-9]{1,12})")
+_IBMC_ID = re.compile(r"[A-Za-z0-9_-]{1,128}")
+_IBMC_LOCALE = re.compile(r"/(?:[a-z]{2}-[a-z]{2}/?)?")      # IBM's home page, or a locale's: /us-en
+_IBMC_NO_CITY = frozenset({"no city", "multiple cities"})
+
+
+def ibmcareers_ref(ref) -> str:
+    """The one ref this type has, IBM's careers search page - what a person
+    opens - or AtsError for anything else: the API and the filter are IBM's
+    own, so nothing is derived from another string."""
+    if ref != IBMC_PAGE:
+        raise AtsError(f"not the IBM careers search: {str(ref)[:120]!r} (the one board this reader "
+                       f"reads is {IBMC_PAGE})")
+    return IBMC_PAGE
+
+
+def ibmcareers_url(ref) -> str:
+    """The board's public link: the careers search page itself."""
+    return ibmcareers_ref(ref)
+
+
+def ibmcareers_off_site(ref, website) -> str | None:
+    """None where this board is shown to be the company's own - the ref IBM's
+    careers search, and the website on file ibm.com's own, its home page or a
+    locale's root ('https://www.ibm.com/us-en') - and else WHICH HALF FAILED,
+    in words. Check 1's half for this type (wire_found, at the plan and again
+    at the write): the feed names no employer, so the host is the proof, and
+    a record whose website is a page inside ibm.com (a product's, a
+    consultancy's) or another domain is not IBM: wiring it here would read
+    IBM's board as somebody else's."""
+    try:
+        ibmcareers_ref(ref)
+    except AtsError:
+        return f"{str(ref)[:120]!r} is not the IBM careers search"
+    w = website.strip() if isinstance(website, str) else ""
+    if not w:
+        return "no website is on file for them, so IBM's own site is not shown to be theirs"
+    try:
+        parts = urllib.parse.urlsplit(w if "//" in w else "https://" + w)
+        site = (parts.hostname or "").lower().rstrip(".")
+    except ValueError:
+        site = ""
+    if not site or not (site == "ibm.com" or site.endswith(".ibm.com")):
+        return (f"their website on file ({w[:120]}) is not ibm.com's: the IBM careers search is IBM's "
+                f"own board and states no employer, so a record on another domain is not shown to be IBM")
+    if parts.query or not _IBMC_LOCALE.fullmatch(parts.path or "/"):
+        return (f"their website on file ({w[:120]}) is a page inside ibm.com, not its home page or a "
+                f"locale's root: the IBM careers search is the whole company's board, not a unit's")
+    return None
+
+
+def ibmcareers_body(filtered: bool) -> dict:
+    """The site's own request body (see THE REQUEST above): the Sales area of
+    the United States - the filter, no keyword - at IBMC_SEARCH_MAX rows; or,
+    unfiltered, the board's own count, at size 1 (size 0 is refused)."""
+    query: dict = {"bool": {"must": []}}
+    if filtered:
+        query["bool"]["filter"] = [{"term": {IBMC_AREA[0]: IBMC_AREA[1]}},
+                                   {"term": {IBMC_COUNTRY[0]: IBMC_COUNTRY[1]}}]
+    return {"appId": "careers", "scopes": ["careers2"], "query": query,
+            "aggs": {f: {"terms": {"field": f, "size": 60}} for f in (IBMC_AREA[0], IBMC_COUNTRY[0])},
+            "size": IBMC_SEARCH_MAX if filtered else 1,
+            "sort": [{"_score": "desc"}, {"pageviews": "desc"}], "lang": "zz", "localeSelector": {},
+            "sm": {"query": "", "lang": "zz"}, "_source": list(IBMC_SOURCE)}
+
+
+def _ibmc_post(body: dict) -> dict:
+    """The API's answer to one POST, a JSON object, or AtsError: asked as a
+    page is - robots.txt first at every hop (follow), the crawler's own name at
+    the host gate (_ph_send), any redirect refused before anything is asked of
+    where it points (a hop to itself included), a 429 honoured at the gate, any
+    status but 200 an error (a 202 included), the answer read as a stream and
+    refused past IBMC_PAGE_MAX bytes as it arrives. Never ats._post_json."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != IBMC_API or len(hops) > 1:
+            raise AtsError(f"a redirect, not followed: {IBMC_API} leads off to {str(u)[:160]} - the IBM "
+                           f"careers search answers where it is asked, and it is not read as a board "
+                           f"with nothing open")
+    resp = follow(IBMC_API, lambda u: _ph_send(u, body), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(IBMC_API, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {IBMC_API}")
+        raw = bytearray()
+        try:
+            for chunk in resp.iter_content(chunk_size=65536):
+                raw += chunk
+                if len(raw) > IBMC_PAGE_MAX:
+                    raise AtsError(f"more than {IBMC_PAGE_MAX:,} bytes, this reader's cap: it is not "
+                                   f"read, and never read in part ({IBMC_API})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    try:
+        got = json.loads(bytes(raw).decode("utf-8"))
+    except ValueError as exc:                      # (UnicodeDecodeError is one)
+        raise AtsError(f"the API did not answer JSON ({str(exc)[:80]}), so the search is not read "
+                       f"({IBMC_API})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"the API answered JSON that is not an object, so the search is not read "
+                       f"({IBMC_API})")
+    return got
+
+
+def _ibmc_envelope(got: dict) -> tuple[int, str, list]:
+    """(hits.total.value, its relation, the rows) of one answer in the shape
+    measured, or AtsError: not timed out, every shard answering, a count that
+    is an integer, rows that are objects."""
+    shards = got.get("_shards")
+    hits = got.get("hits")
+    total = hits.get("total") if isinstance(hits, dict) else None
+    rows = hits.get("hits") if isinstance(hits, dict) else None
+    value = total.get("value") if isinstance(total, dict) else None
+    relation = total.get("relation") if isinstance(total, dict) else None
+    if (got.get("timed_out") is not False or not isinstance(shards, dict)
+            or type(shards.get("total")) is not int or shards["total"] < 1
+            or shards.get("successful") != shards["total"] or shards.get("failed") != 0
+            or type(value) is not int or value < 0 or not isinstance(relation, str)
+            or not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows)):
+        raise AtsError(f"the IBM careers search was not answered in the shape measured (not timed out, "
+                       f"every shard answering, hits.total.value and .relation, hits.hits), so it is not "
+                       f"read ({IBMC_API})")
+    return value, relation, rows
+
+
+def _ibmc_buckets(got: dict, field: str) -> dict:
+    """{key: doc_count} of one aggregation of the answer, or AtsError."""
+    aggs = got.get("aggregations")
+    agg = aggs.get(field) if isinstance(aggs, dict) else None
+    buckets = agg.get("buckets") if isinstance(agg, dict) else None
+    if not isinstance(buckets, list) or not all(
+            isinstance(b, dict) and isinstance(b.get("key"), str) and type(b.get("doc_count")) is int
+            for b in buckets):
+        raise AtsError(f"the IBM careers search's answer carries no {field} aggregation in the shape "
+                       f"measured, so the filter is not proven and it is not read ({IBMC_API})")
+    return {b["key"]: b["doc_count"] for b in buckets}
+
+
+def ibmcareers_answer(got: dict) -> list[tuple[str, dict]]:
+    """[(jobId, _source)] of the Sales search, from its one answer, or
+    AtsError for an answer that is not that search read whole (see AN ANSWER
+    IS READ ONLY WHOLE above). A posting is its jobId: two rows naming one are
+    one posting. Each refusal says why first and where last."""
+    value, relation, rows = _ibmc_envelope(got)
+    if relation != "eq":
+        raise AtsError(f"the IBM careers search counts {value} postings, and only 'at least' "
+                       f"({relation!r}): never read in part ({IBMC_API})")
+    if value > IBMC_SEARCH_MAX:
+        raise AtsError(f"the IBM careers search counts {value} postings, more than the {IBMC_SEARCH_MAX} "
+                       f"one answer is read to: not read, and never read in part ({IBMC_API})")
+    if value == 0:
+        raise AtsError(f"the IBM careers search counts no Sales posting in the United States, which has "
+                       f"not been seen (32 on 2026-11-29) and is not read as nobody hiring - a renamed "
+                       f"area answers the same ({IBMC_API})")
+    ids = [r.get("_id") for r in rows]
+    if len(rows) != value or not all(isinstance(i, str) and _IBMC_ID.fullmatch(i) for i in ids) \
+            or len(set(ids)) != value:
+        raise AtsError(f"the IBM careers search counts {value} postings and answered {len(rows)} rows "
+                       f"({len(set(map(str, ids)))} distinct by _id): never read in part ({IBMC_API})")
+    for field, key in (IBMC_AREA, IBMC_COUNTRY):
+        if _ibmc_buckets(got, field) != {key: value}:
+            raise AtsError(f"the IBM careers search's filter is not shown to hold: its {field} buckets "
+                           f"are not one, {key!r}, counting all {value} rows, so it is not read "
+                           f"({IBMC_API})")
+    out, seen = [], set()
+    for r in rows:
+        src = r.get("_source")
+        if not isinstance(src, dict) or not _text(src.get("title")):
+            raise AtsError(f"a row has no title, so the search is not read in part ({IBMC_API})")
+        m = _IBMC_POSTING.fullmatch(src.get("url")) if isinstance(src.get("url"), str) else None
+        if not m:
+            raise AtsError(f"a row's address is not a posting page of careers.ibm.com in the form "
+                           f"measured, so the search is not read in part ({IBMC_API})")
+        if src.get(IBMC_AREA[0]) != IBMC_AREA[1]:
+            raise AtsError(f"a row of another area: one of {value} rows does not state "
+                           f"{IBMC_AREA[0]} {IBMC_AREA[1]!r}, so the answer is not the Sales search "
+                           f"and is not read ({IBMC_API})")
+        if m.group(1) in seen:                     # one posting, listed twice
+            continue
+        seen.add(m.group(1))
+        out.append((m.group(1), src))
+    return out
+
+
+def ibmcareers_place(raw) -> tuple[str, dict]:
+    """(the place, the office hint) of one row, all of them in the United
+    States (the answer's own filter proved it). The place is the feed's own
+    text with IBM's placeholder city left out: 'Yorktown Heights, US' stays,
+    'No City, US' is 'US', 'Multiple Cities' stays. The hint names the city
+    where the feed does, never a state (the feed gives none) and the country
+    the filter proved - never written into the place."""
+    parts = [p.strip() for p in _text(raw).split(",") if p.strip()]
+    named = [p for p in parts if p.lower() != "no city"]
+    city = named[0] if named and named[0].lower() not in _IBMC_NO_CITY | {"us"} else None
+    return ", ".join(named), office_hint(city, None, IBMC_COUNTRY[1])
+
+
+def fetch_ibmcareers(ref) -> list[dict]:
+    """The rows of IBM's Sales area in the United States, read whole in one
+    answer of the careers search's own API (see the notes above). jd is ""
+    always: the feed carries no ad (THE AD IS NOT KEPT), and nothing here
+    reads a posting page."""
+    ibmcareers_ref(ref)
+    rows = []
+    for job_id, src in ibmcareers_answer(_ibmc_post(ibmcareers_body(True))):
+        place, hint = ibmcareers_place(src.get("field_keyword_19"))
+        rows.append({"title": _text(src["title"]), "location": place,
+                     "url": f"https://careers.ibm.com/careers/JobDetail?jobId={job_id}",
+                     "posted": None, "mode": work_mode(src.get("field_keyword_17")),
+                     "office_hint": hint, "jd": ""})
+    return rows
+
+
+def ibmcareers_total(ref) -> int:
+    """How many postings the WHOLE board holds, by its own count: the
+    unfiltered ask's hits.total (5,716 on 2026-11-29) - the door's size
+    question, since the rows say nothing of the board's size (wire_found.
+    PARTIAL). One request. Raises AtsError when the board will not answer, or
+    when its own facets no longer list the area and the country this reader
+    filters on: 'the size is unknown' is the caller's answer to give."""
+    ibmcareers_ref(ref)
+    got = _ibmc_post(ibmcareers_body(False))
+    value, relation, rows = _ibmc_envelope(got)
+    if relation not in ("eq", "gte") or value < 1 or len(rows) > 1:
+        raise AtsError(f"the IBM careers search's own count is not in the shape measured (an exact or "
+                       f"'at least' count of one or more, one row asked), so the size is not known "
+                       f"({IBMC_API})")
+    for field, key in (IBMC_AREA, IBMC_COUNTRY):
+        if _ibmc_buckets(got, field).get(key, 0) < 1:
+            raise AtsError(f"the IBM careers search's own {field} facet no longer lists {key!r}, so "
+                           f"the filter this reader asks is not the site's ({IBMC_API})")
+    return value
+
+
 # ---- eightfold: Eightfold career sites, https://<host>/careers?domain=<group>
 #
 # Four companies on file hire through Eightfold (research of 2026-11-23): UKG
@@ -9804,6 +10155,7 @@ FETCHERS = {
     "eightfold": fetch_eightfold,
     "amazonjobs": fetch_amazonjobs,
     "successfactors": fetch_successfactors,
+    "ibmcareers": fetch_ibmcareers,
 }
 
 

@@ -163,7 +163,11 @@ PARTIAL = {"workday": "the Workday reader asks only two sales searches",
            # (amazon.jobs carries every Amazon business: three sales searches
            # of ONE business, and its size is the feed's count of that
            # business's roles in the USA, ats.amazonjobs_total: 2026-11-29)
-           "amazonjobs": "the amazon.jobs reader reads only three sales searches of one business"}
+           "amazonjobs": "the amazon.jobs reader reads only three sales searches of one business",
+           # (one search of IBM's own careers site, its Sales area in the
+           # United States, read whole; the size is the unfiltered ask's own
+           # count, ats.ibmcareers_total: 2026-11-29)
+           "ibmcareers": "the IBM careers reader reads only the Sales area of the United States"}
 # A READER THAT READS THE WHOLE BOARD BUT IS TOLD ITS SIZE FIRST is asked that
 # total before the read too, so a giant is skipped as a giant without being
 # walked: an Eightfold board's list states its count on its first page, ten
@@ -3393,6 +3397,12 @@ def consider(cid: str, entry: dict, boards: list, unusable: list,
         # the host to (blind review of 2026-11-27); apply asks it again
         # (wire_problem)
         doubts.append(f"the Phenom site {short(ref)} is not shown to be on their own domain: {off}")
+    off = ats.ibmcareers_off_site(ref, website) if kind == "ibmcareers" else None
+    if off:
+        # CHECK 1 FOR IBM'S CAREERS SEARCH IS ALSO ITS HOST (2026-11-29): the
+        # feed states no employer, so the one board, IBM's own, is theirs only
+        # where the website on file is ibm.com's (apply asks it again)
+        doubts.append(f"the IBM careers search is not shown to be their board: {off}")
     # the boards the Paylocity postings' pages named (resolved_by_posting),
     # every posting asked: one board is the find; a posting naming more than
     # one, or two postings naming different boards, is a doubt of its own,
@@ -5560,6 +5570,10 @@ def wire_problem(row: dict, by_id: dict, holders: dict, ruled: dict,
     if off:
         return "moved", (f"the Phenom site {short(ref)} is not shown to be on their own domain as "
                          f"the record reads now: {off} - plan again")
+    off = ats.ibmcareers_off_site(ref, c.get("website")) if kind == "ibmcareers" else None
+    if off:
+        return "moved", (f"the IBM careers search is not shown to be their board as the record reads "
+                         f"now: {off} - plan again")
     owned = ownership_on_file(c)
     if owned:
         return "moved", f"since the plan, {owned[0]}"
