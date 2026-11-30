@@ -10308,8 +10308,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "ArcGIS - the mapping and asset data backbone of most public works departments - exhibited at NLC City Summit 2026, AWWA ACE 2026, IAAO 2026, NASCIO 2026, WEFTEC 2026, IAFC FRI 2026, APCO 2026, APTA 2026, NRPA 2026, IAEM 2026, NCSL Legislative Summit 2026, URISA GIS-Pro 2026, NSGIC 2026, DISTRIBUTECH 2026, FDIC International 2026, FDIC International 2027, TRB 2027, DISTRIBUTECH 2027, APA Texas Chapter 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.esri.com/en-us/about/careers/job-search"
+      "type": "greenhouse",
+      "ref": "esri"
     },
     "hiring": {
       "status": "Unknown",

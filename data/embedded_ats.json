@@ -6952,5 +6952,38 @@
    "read_at": "2026-11-29T20:07:42-05:00",
    "page": "https://zagaran.com/join-us/application/6731bae0-ff2f-4f11-828e-65aed23561fc/?ashby_jid=6731bae0-ff2f-4f11-828e-65aed23561fc"
   }
+ },
+ {
+  "id": "esri",
+  "name": "Esri",
+  "was": "html",
+  "found": {
+   "type": "greenhouse",
+   "ref": "esri"
+  },
+  "saw": "a posting page on esri.com whose source loads Greenhouse's job-board embed for the account 'esri' (Apply Now opens that embed)",
+  "times": 1,
+  "verified": "474 posting(s) readable",
+  "board_calls_itself": "Esri",
+  "identity": "unknown",
+  "identity_why": "the board names Esri (greenhouse company_name, stated by the employer) and every posting has an address on Esri's own site, but the finder found no pointer to it: Esri's job-search page is a JavaScript app that names no board, and the page that loads the board's embed is a posting page, which the finder never reads. Two blind readers read it (2026-11-29): the posting pages' source loads Greenhouse's job-board embed for the account 'esri' and Esri's own careers sitemap lists the same 474 postings; the account hands over to esri.com and Esri is privately held. One narrow doubt is kept on record: Esri's job-search page also links a RippleMatch page for internships and student assistantships (student roles only, not these).",
+  "postings": 474,
+  "titles": [
+   "Accountant I - Revenue",
+   "Accountant I - Revenue",
+   "Accounting Representative - AP",
+   "Account Manager - AEC",
+   "Account Manager \u2013 AEC",
+   "Account Manager - Education",
+   "Account Manager - Education",
+   "Account Manager \u2013 Local Government (Northern Midwest)"
+  ],
+  "filed": {
+   "by": "agent:giants-wiring",
+   "on": "2026-11-29",
+   "at": "2026-11-29T23:20:52-05:00",
+   "read_at": "2026-11-29T23:20:52-05:00",
+   "page": "https://www.esri.com/careers/5259316007?gh_jid=5259316007"
+  }
  }
 ]
