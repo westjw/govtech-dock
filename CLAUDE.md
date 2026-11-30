@@ -6513,8 +6513,8 @@ included, none cached); the reader itself read Oracle whole in 4.
 - **The ad, behind FETCH_DETAILS** (`ats.oracle_ad`): one request a posting to the detail resource
   (`recruitingCEJobRequisitionDetails`, `finder=ById;Id="<id>",siteNumber=<n>`), of which only
   `ExternalDescriptionStr`, `ExternalResponsibilitiesStr` and `ExternalQualificationsStr` are
-  read - the three the page prints, joined; the pay is in the last ('$136,700 to $243,800 per
-  annum', which `salary.parse` read on the one posting measured: 8,587 characters of ad). Nothing
+  read - the three the page prints, joined; the pay is in the last (a range written '$<min> to
+  $<max> per annum', which `salary.parse` read on the one posting measured: 8,587 characters of ad). Nothing
   else of that answer: it carries `ExternalContactName`, `ExternalContactEmail` and `HiringManager`
   (people, null on the one read), the corporate boilerplate and the internal copy of the ad. Only
   that very posting's (its Id and its Title), at most `ORACLE_DETAIL_MAX` (300) a read - a row
@@ -6533,6 +6533,10 @@ included, none cached); the reader itself read Oracle whole in 4.
 - **The size** (`add_company.board_total`, `ats.oracle_total`): the unfiltered answer's count, one
   request, asked before the read (`wire_found.PARTIAL`): 2,880 today, so Oracle is a giant, and the
   ten-id lift of 2026-11-29 (`roles.SLED_GIANTS`) is what lets the door read it.
+- **The door writes a ref only as `<host>|<site number>`** (`wire_found.ref_problem`): a bare host
+  is the old form, read as the CX_1 the first reader assumed, and the door never writes a guess; a
+  spelling with spaces or capitals reads as the same board and keys as another (`board_key`
+  lower-cases and strips no part), so it would walk past the holder check, as an ADP ref's did.
 - **The public link** is the site's own page (`ats.oracle_page_url`, `build_board.board_url`; the
   desk's card opens the same; a bare host is `.../sites/CX_1`). `board_proposals.board_key` keys a
   board on `<host>|<site number>` (a site is its host AND its number: two sites of one host are
@@ -6547,7 +6551,13 @@ included, none cached); the reader itself read Oracle whole in 4.
   (2) The door asks the site's count twice a plan (once for the size, once inside the read): an
   `oracle_kept()` like Phenom's would make it one; two small requests were not worth another
   decorator on `wire_found.plan`. (3) 'Pre Sales' is read because its name says sales; at a giant
-  the board build drops all of it (no seller in it today), one more request a night.
+  the board build drops all of it (no seller in it today), one more request a night. (4) HEADROOM: 'Sales' holds 145 of
+  the 200 rows one answer carries. Past 200 the read raises every night and Oracle goes Unknown, with
+  its reason, until a tie-safe way to page is measured (offset pages of a date sort cut through
+  rows posted the same day; no unique sort key is known). (5) The reader was measured from the
+  owner's Mac. GitHub's runners are untried: Workday answered them 429 from the first request in
+  November, so the first nightly that reads Oracle there is the proof, and a 429 is honoured at the
+  gate and kept Unknown, never "not hiring".
 - Ranks 'hard' (`build_board.RANKS_HARD`, as before). Guard:
   `check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page` (the read, its
   requests and every way an answer is not whole, the ref, the rows, the ad and its cap, the probe,
@@ -6556,7 +6566,7 @@ included, none cached); the reader itself read Oracle whole in 4.
   `check_a_stated_name_does_not_loosen_the_older_doors`, `ats._ora_take` among the streamed readers
   of `check_the_crawler_honours_robots_txt`, the public link in
   `check_what_the_second_review_of_the_new_readers_found_stays_fixed` and the desk card's link in
-  `check_the_boards_found_card_opens_what_it_names`. 52 one-rule breakages at the build, each red.
+  `check_the_boards_found_card_opens_what_it_names`. 53 one-rule breakages at the build, each red.
 
 ## Build order (owner, 2026-08-23)
 

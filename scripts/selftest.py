@@ -6602,7 +6602,7 @@ _HB_ROW = {"joblistid": "612567", "jobtitle": "Account Manager - Public Safety",
            "url": "https://recruit.hirebridge.com/v3/careercenter/v2/details.aspx"
                   "?jid=612567&cid=7724&locvalue=1",
            "publicdate": "9/29/2026", "createdate": "8/1/2026",
-           "description": "<p>Work with city and county buyers.</p>", "skills": "<p>Five years.</p>",
+           "description": "<p>Sell to cities and counties.</p>", "skills": "<p>Five years.</p>",
            "descriptioninternal": "INTERNAL-ONLY ad for current staff",
            "extrainfo": "<p>EEO boilerplate</p>",
            "joblist": {"gentext1": "INTERNAL note: Pat Example to interview",
@@ -7080,7 +7080,7 @@ def _ora_detail(req_id="50001", title="Account Executive, State and Local", **ov
          "CorporateDescriptionStr": "<p>About us: CORPORATE-BOILERPLATE</p>",
          "InternalQualificationsStr": "<p>INTERNAL-AD-NEVER-READ</p>",
          "ShortDescriptionStr": "A summary the recruiter typed.",
-         "ExternalContactName": _ORA_PERSON, "ExternalContactEmail": "NEVER-READ@acme.example",
+         "ExternalContactName": _ORA_PERSON, "ExternalContactEmail": "EMAIL-NEVER-READ",
          "HiringManager": _ORA_PERSON}
     d.update(over)
     return json.dumps({"items": [d], "count": 1, "hasMore": False, "limit": 499, "offset": 0,
@@ -30013,7 +30013,7 @@ def check_successfactors_unify_reads_its_sitemap() -> int:
                 f'</div></div>')
 
     def posting(title="Account Executive", tokens=(), site_name="Acme Gov Software", lang="en-US",
-                ad="<p>Work with city and county buyers.</p>", titled="token", og=True,
+                ad="<p>Sell to cities and counties.</p>", titled="token", og=True,
                 phrase="Job Details", nbsp="&nbsp;", page_title=None, canonical=None):
         # (titled: "token" - a 'Job Title' token holds the itemprop title, as
         # Aurigo's and Esri Canada's pages do; "h1" - the title in an <h1>
@@ -30176,7 +30176,7 @@ def check_successfactors_unify_reads_its_sitemap() -> int:
         ats.FETCH_DETAILS = True
         rows, exc, err = go(five)
         ats.FETCH_DETAILS = False
-        if exc or [r.get("jd") for r in rows or []] != ["Work with city and county buyers."] * 5 \
+        if exc or [r.get("jd") for r in rows or []] != ["Sell to cities and counties."] * 5 \
                 or sent != expect or any(r["comp"] if "comp" in r else False for r in rows or []):
             errors += fail(f"successfactors unify: with details on, the ad was not the posting page's own, "
                            f"or cost a request ({len(sent)} asked): {exc or [r.get('jd') for r in rows]}")
@@ -49113,7 +49113,7 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
         "workday/wdsmall/wd5/Careers": (9, ["Wd Small Co"]),
         "workday/wdhold/wd5/Careers": (12, None),
         "workday/wdunknown/wd5/External": (180, ["Wd Unknown Co"]),
-        "oracle/oracleco.fa.us2.oraclecloud.com": (25, ["Oracle Co"]),
+        "oracle/oracleco.fa.us2.oraclecloud.com|CX_5": (25, ["Oracle Co"]),
         "smartrecruiters/StatedBigCo": (40, ["Stated Big Co"]),
         "workable/zeroco": (0, ["Zero Co"]),
         "greenhouse/fewerco": (4, ["Fewer Co"]),
@@ -49209,7 +49209,7 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
                            element="iframe"),
         "wd-hold-co": one("wd-hold-co", "workday", ["wdhold", "wd5", "Careers"]),
         "wd-unknown-co": one("wd-unknown-co", "workday", ["wdunknown", "wd5", "External"]),
-        "oracle-co": one("oracle-co", "oracle", "oracleco.fa.us2.oraclecloud.com"),
+        "oracle-co": one("oracle-co", "oracle", "oracleco.fa.us2.oraclecloud.com|CX_5"),
         "stated-big-co": one("stated-big-co", "smartrecruiters", "StatedBigCo"),
         "zero-co": one("zero-co", "workable", "zeroco"),
         "fewer-co": one("fewer-co", "greenhouse", "fewerco", element="iframe"),
@@ -49389,13 +49389,13 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
         hold = {i: rows[i]["queue_row"] for i in got["HOLD"]}
 
         # giants: sized before read, and never read when the size is not known
-        if sorted(sized) != ["oracle/oracleco.fa.us2.oraclecloud.com",
+        if sorted(sized) != ["oracle/oracleco.fa.us2.oraclecloud.com|CX_5",
                              "workday/wdhold/wd5/Careers", "workday/wdsmall/wd5/Careers",
                              "workday/wdunknown/wd5/External"]:
             errors += fail(f"the board's own total was asked of {sorted(sized)}; it is asked "
                            f"once of each board whose reader does not read the whole board, "
                            f"and of no other")
-        for board in ("workday/wdunknown/wd5/External", "oracle/oracleco.fa.us2.oraclecloud.com"):
+        for board in ("workday/wdunknown/wd5/External", "oracle/oracleco.fa.us2.oraclecloud.com|CX_5"):
             if board in asked or board in probed:
                 errors += fail(f"{board}: a board whose size could not be shown was read "
                                f"anyway - up to 120 requests for a board that is skipped")

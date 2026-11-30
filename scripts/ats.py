@@ -2274,8 +2274,8 @@ def fetch_paylocity(ref: str) -> list[dict]:
 # THE AD, behind FETCH_DETAILS like every reader whose ad is one request a
 # posting (`oracle_ad`): the detail's ExternalDescriptionStr, ExternalResponsi-
 # bilitiesStr and ExternalQualificationsStr - the three the CE page prints; the
-# pay of a posting is in the last (Oracle states '$136,700 to $243,800 per
-# annum' there, and salary.parse reads it) - and NOTHING else of that answer:
+# pay of a posting is in the last (a range written '$<min> to $<max> per
+# annum', which salary.parse reads) - and NOTHING else of that answer:
 # it carries ExternalContactName, ExternalContactEmail and HiringManager, which
 # name people where a tenant fills them (null on the one read), and the same
 # text as the internal ad. At most ORACLE_DETAIL_MAX ads a read, asked only of
