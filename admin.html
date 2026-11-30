@@ -5182,6 +5182,11 @@ function boardUrlFor(f, c){
     return (typeof r === 'string'
             && /^https:\/\/[a-z0-9.-]+\/careers\?domain=[a-z0-9][a-z0-9.-]{0,252}$/i.test(r.trim()))
       ? r.trim() : '#';
+  // IBM's careers search is one page, an address a person opens as it is
+  // (build_board.board_url): that address exactly, and any other string opens
+  // nothing, as the reader (ats.ibmcareers_ref) reads no other board
+  if (f.type === 'ibmcareers')
+    return r === 'https://www.ibm.com/careers/search' ? r : '#';
   if (typeof r === 'string' && /^https?:\/\//i.test(r)) return r;   // paylocity; a jibe, icims or oracle address
   if (f.type === 'workday') {
     // the list [tenant, pod, site], or [pod, tenant, site] on Workday's other

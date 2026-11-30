@@ -6392,6 +6392,118 @@ the door.
   the desk card's link in `check_the_boards_found_card_opens_what_it_names`.
   28 one-rule breakages at the build, each red.
 
+## IBM's careers search: the reader (2026-11-29)
+
+IBM is one of the ten giants the owner lifted the giants skip for (section "Three
+rulings on the wiring door", C), on one condition: sales-family roles only. It is
+on file as type html (https://www.ibm.com/us-en/careers), which reads nothing: the
+careers search is a JavaScript page that asks one search API for its rows. His
+answer to a reader for it was "Yes, build the four". `ats.fetch_ibmcareers` reads
+the type `ibmcareers`. No record is rewired by this; the session runs the door.
+
+- **The ref is the careers search page, exactly** (`ats.IBMC_PAGE`,
+  https://www.ibm.com/careers/search; `ats.ibmcareers_ref`: any other string
+  raises before anything is asked). IBM is the only company on this API (POST
+  https://www-api.ibm.com/search/api/v2, appId 'careers', scope 'careers2'), so
+  there is no tenant to carry: the ref is the one page a person opens, and the
+  API and the filter are IBM's own constants.
+- **ONE search, the site's own filter** (`ats.ibmcareers_body`): a bool filter of two
+  terms, field_keyword_08 'Sales' (the Professional Area facet) and
+  field_keyword_05 'United States' (the Country facet), no keyword, size
+  `IBMC_SEARCH_MAX` (100), read whole in one answer. What each field_keyword_NN
+  is was read off the answer's aggregation buckets (2026-11-29), never guessed:
+  _05 country (India 3,618 and United States 1,430 of 5,716), _08 area (twelve
+  of them, Sales 78), _17 how a role is worked (Hybrid, Remote, blank), _18 level
+  (Professional, Internship, Entry Level), _19 a row's own place text. **Why the
+  area and not keyword searches**: this API matches a posting's body text
+  ('account executive' counts 385, only 60 in Sales), so a keyword search returns
+  the board's other areas and cannot be read whole. **And the area misses no
+  seller**: a title search of the phrases `roles.giant_keeps` can keep over the
+  United States with the Sales area EXCLUDED counted 0, and without the
+  exclusion 12, all in Sales (a positive control; 2026-11-29). **Measured today**:
+  32 postings, of which 12 are sellers by `giant_keeps` (8 are '- Confluent', 1
+  '- Hashicorp', 3 IBM early-career programme roles: an intern, a co-op and an
+  entry-level 'Technology Seller'); the cut to sellers is the board build's, not
+  the reader's. The request is the site's body and nothing else (its keys, sort,
+  _source list and empty keyword; as aggs only the two facets whose buckets prove
+  the filter); size is the one difference: the gateway answered 100 and refused
+  300 and size 0 (HTTP 400), so a count is asked at size 1.
+- **The filter is proven by the answer** (`ats.ibmcareers_answer`). A filter the API
+  drops answers every area and country, so the area and country aggregations
+  must each be ONE bucket ('Sales', 'United States') counting every row, and
+  every row states its own area; hits.total must be exact ('eq', never 'at
+  least'), the rows exactly that many and distinct by _id, not timed out, every
+  shard answering, a count within the cap (one past it raises, never read in
+  part), and every row's address `https://careers.ibm.com/careers/JobDetail?jobId=
+  <digits>` and nothing else. **A zero raises** (as Eightfold's does): a renamed
+  area answers 0 and would read as a giant with nobody to sell for; a read that
+  produced nothing is never "not hiring". Another status (a 202 too), a short
+  answer, a shape change, non-JSON, a redirect, a refusal by robots.txt, a 429 or
+  a 5xx raises, kept Unknown, its reason first and the address last.
+- **Asked as a page is** (`ats._ibmc_post`): robots.txt first at every hop
+  (`ats.follow`; www-api.ibm.com serves its home page at /robots.txt, 214,660
+  characters and no rules, so allowed), the crawler's own name at the host gate
+  (`ats._ph_send`), no redirect followed (a hop to itself included), the answer a
+  stream refused past `IBMC_PAGE_MAX` as it arrives. NEVER `ats._post_json`, which
+  asks robots.txt nothing. One request a read (the search) and one for the door's
+  size question (`ats.ibmcareers_total`: the unfiltered ask's count, 5,716; it
+  raises where the board's own facets no longer list 'Sales' or 'United States').
+- **A row** (`ats.fetch_ibmcareers`): the title; the address rebuilt from the jobId;
+  the place as the feed writes it with IBM's placeholder 'No City' left out ('No
+  City, US' is 'US', 'Multiple Cities' stays); the office hint the city where the
+  feed names one, never a state (the feed gives none) and the country the filter
+  proved, never written into the place; mode from the feed's own word (Hybrid,
+  Remote; blank is none); **no posted date and no pay** (the feed states none, and
+  none is made up).
+- **THE AD IS NOT KEPT, AND CANNOT BE READ: jd is "" on every row.** The feed's
+  description is a 250-character excerpt ending '...', the same 'At IBM Global
+  Sales, we bring together...' paragraph on every Confluent and HashiCorp row, some
+  of it damaged by an encoding slip in the feed itself: keeping it would mark an
+  ad as read when none was. The ad is on the posting page (careers.ibm.com, whose
+  robots.txt names an Avature sitemap); it allows /careers and /*/careers, but both postings asked answered one
+  redirect to the /en_US/ form and then HTTP 202 with an EMPTY text/html body to the
+  crawler's own name. That is a fact, not worked around (no browser, no other name),
+  and no reader of a posting page was built on a page nobody has seen. So the role
+  review judges an IBM row by its title ('SLED' and 'Federal' are in two of them),
+  and its rule holds: a generic title with no ad is UNCLEAR, never B2B.
+- **The feed states no employer, so there is no identity probe** (`verify_boards.
+  board_says` says "no identity probe written for ibmcareers", names nobody, asks
+  nothing; the type is in neither NAMES_ITS_EMPLOYER nor WEBSITE_COUNTS). The host
+  is the proof: the API and the board are IBM's, and the only way to read this as
+  somebody else's board is to wire the type to another company, which check 1
+  holds (`ats.ibmcareers_off_site`, at the door's plan and again at the write):
+  the website on file must be ibm.com's own, its home page or a locale root
+  ('https://www.ibm.com/us-en', IBM's on file), never a page inside it (a product's
+  or a consultancy's) and never another or a lookalike domain. At check 2 the door
+  therefore holds IBM for the owner's queue as any board that names nobody and has
+  no website rule; the finder has no pattern for this type (one company, one page).
+  Some titles carry ' - Confluent' or ' - Hashicorp': IBM has acquired both,
+  neither has a record on file, and they are IBM's own postings on IBM's own board,
+  so they are kept (the owner may rule otherwise).
+- **Listed as partial** (`wire_found.PARTIAL`; `add_company.board_total`): the rows
+  say nothing of the board's size, so the door asks the count first (5,716, a
+  giant, but IBM is listed in `roles.SLED_GIANTS` and is not skipped); a size that
+  could not be had is None with its reason, never zero. Public link: the careers
+  search page (`build_board.board_url`). Ranks 'none' for Job Hunter.
+- **Measured 2026-11-29, 24 requests in all** (the build's budget was 30): 21 asking
+  the API, its robots.txt and the posting pages' answers, and the finished reader
+  once live through `add_company.read_board` ('32 posting(s) readable') and
+  `board_total` (5,716). What was measured is saved outside the repository.
+- Guard: `check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter` (the
+  site's body written out in full, one POST asked as a page is, robots.txt
+  refusing, a redirect to another address and to itself, every status and body
+  that is no answer, the cap and a count one past it, a zero, the count that is
+  not exact, every shape change and every way the filter is not proven, the
+  address's forms, one posting listed twice, the rows, the count's own ask, no
+  probe and nothing asked, the host rule clause by clause and its two hooks, the
+  public link), beside a row in `check_what_the_second_review_of_the_new_readers_found_stays_fixed`'s
+  link samples and the desk card's link in `check_the_boards_found_card_opens_what_it_names`
+  (admin.html's `boardUrlFor` opens the page exactly and any other string opens nothing). 49
+  one-rule breakages at the build (46 on the reader and the door, 3 on the desk card), each red.
+  The public how-to-apply text (index.html's `ATSHOW`) has no entry and falls back to the
+  board's `ranks`: nobody has seen IBM's apply flow (the posting pages answer the crawler
+  202 and nothing), and that table is a claim about the software.
+
 ## ADP Workforce Now: the reader (2026-11-27)
 
 `ats.fetch_adp` reads type `adp`, ADP's public career-centre API on

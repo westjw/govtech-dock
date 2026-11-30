@@ -480,6 +480,14 @@ def board_url(c: dict) -> str | None:
             return ats.phenom_search_url(ats.phenom_base(ref))
         except ats.AtsError:
             return c.get("website")
+    if kind == "ibmcareers":
+        # IBM's own careers search, https://www.ibm.com/careers/search, the
+        # page that asks the API the reader asks; a ref that is not it: their
+        # website
+        try:
+            return ats.ibmcareers_url(ref)
+        except ats.AtsError:
+            return c.get("website")
     if kind == "eightfold":
         # the careers page with its group, https://<host>/careers?domain=<group>:
         # every opening, each linking its own page; a ref that is no board:

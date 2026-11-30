@@ -339,6 +339,14 @@ def board_total(ats_block: dict) -> tuple[int | None, str]:
             return ats.phenom_total(ref), "the Phenom site's own totalHits for its unfiltered search"
         except Exception as exc:
             return None, str(exc)[:300]
+    if kind == "ibmcareers":
+        # (the reader asks one search, IBM's Sales area in the United States;
+        # the unfiltered ask states the whole board's count: 2026-11-29). Its
+        # words whole: they are the door's
+        try:
+            return ats.ibmcareers_total(ref), "IBM's careers search's own total for an unfiltered ask"
+        except Exception as exc:
+            return None, str(exc)[:300]
     if kind == "eightfold":
         # AN EIGHTFOLD BOARD STATES ITS COUNT ON ITS LIST'S FIRST PAGE, after its
         # careers page answered as the ref's own group (ats.eightfold_total):
