@@ -44018,6 +44018,15 @@ def check_ats_advice_covers_the_board() -> int:
                         f"index.html's ATSHOW has no entry for it - the role "
                         f"page falls back to the generic sentence and nobody "
                         f"can tell that it did")
+    # ...AND EVERY TYPE THE CRAWL READS HAS ITS ENTRY, in use today or not (review of 2026-11-29). The
+    # rule above fails only on the day a record is wired to the type, and daily-refresh runs this suite as
+    # its pre-crawl step (so do links, news, discovery, board-sweep and write-profiles): the data push that
+    # wires a board whose reader has no entry stops the nightly with it. IBM's careers search was the one
+    # reader with none, and a reader with no company on it was not asked for one at all.
+    for t in sorted(set(ats.FETCHERS) - {"html"} - have):
+        bad += fail(f"ats.py reads {t!r} and index.html's ATSHOW has no entry for it: the day a company is "
+                    f"wired to it this check fails with it, the pre-crawl self-test stops the nightly, and "
+                    f"until then the role page would fall back to the generic sentence")
     # and the entries must stay about the product. A line naming a company is
     # a claim about that employer's screening, which this board cannot make.
     # ...and NOT the vendor whose product the entry is about. Workday is on
