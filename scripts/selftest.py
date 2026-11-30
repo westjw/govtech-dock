@@ -9125,6 +9125,8 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
             "amazonjobs is missing from a table that lists the types the crawl reads (FETCHERS, "
             "coverage.STRUCTURED, admin.STRUCTURED_ATS, verify_boards.NAMES_ITS_EMPLOYER, page_belt.ATS_NAME, "
             "index.html's ATSHOW, admin.html's link, wire_found.PARTIAL)")
+        pin(bb.ats_tier("amazonjobs") == "none",
+            "amazonjobs ranks other than 'none', which Job Hunter's parsers do not say")
         site = "https://acme.example/careers"
         pin(bb.board_url({"ats": {"type": "amazonjobs", "ref": "aws"}, "website": site}) == ats.amazonjobs_page("aws")
             and "business_category%5B%5D=aws" in ats.amazonjobs_page("aws")
@@ -29781,7 +29783,17 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
                  "not this site's page"),
                 ("a <base> only a comment holds", _ora_site_page(base=" ", head=f'<!-- <base data-sitenumber="{N}" '
                                                                                 f'data-apibaseurl="https://{H}:443"> -->'),
-                 "not this site's page")):
+                 "not this site's page"),
+                # THE <HEAD> ONLY (review of 2026-11-29: reading the whole page for the <base> stayed green):
+                # a <base> in the body is page content, and where a page never closes its head the first 64 KB
+                # are the head - a <base> past them is none
+                ("a <base> only the body holds", _ora_site_page(base=" ").replace(
+                    '<div id="root"></div>', '<div id="root"></div>' + f'<base href="/x" data-sitenumber="{N}" '
+                                                                       f'data-apibaseurl="https://{H}:443"/>'),
+                 "not this site's page"),
+                ("a <base> past the first 64 KB of a page with no </head>",
+                 '<html><head><title>Acme Gov Systems</title>' + " " * 70_000 + f'<base data-sitenumber="{N}" '
+                 f'data-apibaseurl="https://{H}:443"/>', "not this site's page")):
             got = says({_ID_ORA_PAGE: page, UNF: _ID_ORA_COUNT})
             if got["names"] or got["stated"] or got["failed"] is None or words not in got["how"]:
                 errors += fail(f"oracle probe: {why} still named the site's employer: {got['names']} "
@@ -29815,6 +29827,9 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
             got = bb.board_url({"ats": {"type": "oracle", "ref": ref}, "website": "https://acme.example/"})
             if got != link:
                 errors += fail(f"oracle: the public link of {ref!r} is {got!r}, not {link!r}")
+        if bb.ats_tier("oracle") != "hard":
+            errors += fail("oracle: the type does not rank 'hard' (build_board.RANKS_HARD), as it did before "
+                           "this reader")
         if len({bp.board_key("oracle", f"{H}|CX_1"), bp.board_key("oracle", f"{H}|CX_2")}) != 2 \
                 or bp.board_key("oracle", f"{H.upper()}|{N}") != bp.board_key("oracle", f"https://{H}|{N}") \
                 or bp.board_key("oracle", f"{H}|{N}") == bp.board_key("oracle", f"other.fa.us2.oraclecloud.com|{N}"):
@@ -58692,6 +58707,11 @@ def check_the_boards_found_card_opens_what_it_names() -> int:
         "ibmcareers, a last slash": {"type": "ibmcareers", "ref": "https://www.ibm.com/careers/search/"},
         # (an Oracle site is its host and its site number; a bare host is the old form, CX_1)
         "oracle, a site number": {"type": "oracle", "ref": "acme.fa.us2.oraclecloud.com|CX_7001"},
+        # (an amazon.jobs board is the one business it is filtered to, 'aws'; any other string opens
+        # nothing, as the reader (ats.amazonjobs_ref) reads no other)
+        "amazonjobs, another business": {"type": "amazonjobs", "ref": "advertising"},
+        "amazonjobs, in capitals": {"type": "amazonjobs", "ref": "AWS"},
+        "amazonjobs, spaced": {"type": "amazonjobs", "ref": " aws"},
     })
     site_ = "https://www.acme.test"
     number = {"type": "workable", "ref": "710855"}
@@ -58773,6 +58793,8 @@ console.log(JSON.stringify(out));"""
         ("eightfold, no group", "#"),
         ("ibmcareers", "https://www.ibm.com/careers/search"),
         ("ibmcareers, another page", "#"), ("ibmcareers, a last slash", "#"),
+        ("amazonjobs", ats.amazonjobs_page("aws")),
+        ("amazonjobs, another business", "#"), ("amazonjobs, in capitals", "#"), ("amazonjobs, spaced", "#"),
         ("successfactors", "https://jobs.acme.test/search/"),
         ("successfactors with a path", "#"),
         ("phenom", "https://careers.acme.test/careers/us/en/search-results"),
