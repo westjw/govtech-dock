@@ -3747,7 +3747,7 @@ found, and the rules below are the ones that review changed.
 
 The owner's rule for wiring a found board without him has two checks, and both must agree: the company's own website points to the board, and the board itself names that company as the employer. `scripts/verify_boards.py` is the second check and only the second. It wires nothing and writes nothing. (Its `main()` is the older audit and still writes `data/board_identity.json`; never run it for this.)
 
-**`board_says(kind, ref)` asks the board whose it is.** Thirty types state their employer (`NAMES_ITS_EMPLOYER`). Fifteen from 2026-11-18: greenhouse, workable, jibe, breezy, recruitee, smartrecruiters and gem in the feed the reader already reads; ashby, lever, bamboohr, rippling, jazzhr, gusto, paylocity and icims on the board's own hosted page. Fifteen more since: hirebridge, applicantpro, teamtailor, pinpoint, zohorecruit, comeet and jobvite (2026-11-21), successfactors (2026-11-22: the site's own title and description, and its postings' hiringOrganization; on a Unify site, since 2026-11-23, its postings' own titles; see "SAP SuccessFactors career sites" below), jobvitefeed (2026-11-23: a name the account's feed states on every row; see "A Jobvite account's XML feed" below), trinethire (2026-11-24: the list's own <title>, 'Open Jobs | {Company}'; see "TriNet Hire: the reader" below), jobscore (2026-11-24: the feed's own <subtitle>, agreeing with its <title> 'Careers at ...'; see "JobScore: the reader" below), clearcompany (2026-11-24: brandFullName, where the hosted page's <title> agrees; see "ClearCompany: the reader" below), phenom (2026-11-27: the unfiltered search page's og:site_name, agreeing with its <title> in a shape measured, or that title alone where it has no og:site_name; see "Phenom: the reader" below), eightfold (2026-11-27: the careers page's branding.companyName, where its <title> 'Careers at ...' agrees; see "Eightfold: the reader" below), and workday (2026-11-27: per POSTING, on a sample, inside the wiring door only and judged by a rule of its own; see "Workday names its employer per posting" below). adp states no name and has a probe of its own for the employer's WEBSITE (`STATES_ITS_WEBSITE`, 2026-11-27; see "ADP: the website is the second check" below). oracle and html have no probe, answer "no identity probe written for <kind>", and can never pass. It never raises. Beside `name`, `hosts`, `n` and `how` it returns:
+**`board_says(kind, ref)` asks the board whose it is.** Thirty-one types state their employer (`NAMES_ITS_EMPLOYER`). Fifteen from 2026-11-18: greenhouse, workable, jibe, breezy, recruitee, smartrecruiters and gem in the feed the reader already reads; ashby, lever, bamboohr, rippling, jazzhr, gusto, paylocity and icims on the board's own hosted page. Fifteen more since: hirebridge, applicantpro, teamtailor, pinpoint, zohorecruit, comeet and jobvite (2026-11-21), successfactors (2026-11-22: the site's own title and description, and its postings' hiringOrganization; on a Unify site, since 2026-11-23, its postings' own titles; see "SAP SuccessFactors career sites" below), jobvitefeed (2026-11-23: a name the account's feed states on every row; see "A Jobvite account's XML feed" below), trinethire (2026-11-24: the list's own <title>, 'Open Jobs | {Company}'; see "TriNet Hire: the reader" below), jobscore (2026-11-24: the feed's own <subtitle>, agreeing with its <title> 'Careers at ...'; see "JobScore: the reader" below), clearcompany (2026-11-24: brandFullName, where the hosted page's <title> agrees; see "ClearCompany: the reader" below), phenom (2026-11-27: the unfiltered search page's og:site_name, agreeing with its <title> in a shape measured, or that title alone where it has no og:site_name; see "Phenom: the reader" below), eightfold (2026-11-27: the careers page's branding.companyName, where its <title> 'Careers at ...' agrees; see "Eightfold: the reader" below), workday (2026-11-27: per POSTING, on a sample, inside the wiring door only and judged by a rule of its own; see "Workday names its employer per posting" below), and oracle (2026-11-29: the candidate site's own page, its og:site_name agreeing with its <title>, held to the ref's host and site number by its <base>; the feed names nobody; see "Oracle Recruiting Cloud: the reader" below). adp states no name and has a probe of its own for the employer's WEBSITE (`STATES_ITS_WEBSITE`, 2026-11-27; see "ADP: the website is the second check" below). html has no probe, answers "no identity probe written for <kind>", and can never pass. It never raises. Beside `name`, `hosts`, `n` and `how` it returns:
 
 - `names`: every distinct employer name the board states. `stated`: True only when the employer said it through the board itself AND over the whole board. A jibe site longer than the one page read keeps its names and is not `stated`.
 - `site`: the employer's website where the board gives one (ashby, jazzhr, clearcompany, adp). `site_stated`: True only where the board stated ONE website itself and no name - set by the adp probe and nothing else.
@@ -4355,14 +4355,14 @@ round.
   ruled company again). Only "no board seen on their site" is counted
   without being listed.
 - **A reader that filters cannot show a board is small.** The Workday reader
-  asks two sales searches and the Oracle reader takes one reply
+  asks two sales searches and the Oracle reader the site's sales categories
   (`wire_found.PARTIAL`). Measured 2026-11-18: Motorola Solutions' board holds
   868 postings by its own count on a day the reader returned 385 rows, and no
   Workday board on file reads as 500. So for those the board's own total is
   asked FIRST, in one request (`ats.workday_total`: `total` on the first reply
   to an empty search), a giant is never read at all, and a board whose total
-  cannot be had is skipped with the giants. Oracle has no way to ask, so every
-  Oracle find is skipped. The Phenom reader reads the same two searches (each
+  cannot be had is skipped with the giants. Oracle states the site's count
+  on its unfiltered answer (`ats.oracle_total`, 2026-11-29). The Phenom reader reads the same two searches (each
   whole, in one answer of the site's own API), and its board's total is the
   unfiltered search page's totalHits, a count of postings (`ats.phenom_total`,
   one request, which the read and the identity probe then take without asking
@@ -6699,6 +6699,128 @@ door.
 Selftests: `check_the_adp_reader_reads_its_whole_board`,
 `check_an_adp_link_keeps_its_career_centre_and_language`, and the ADP rows of
 SITE_BOARD_FORMS.
+
+## Oracle Recruiting Cloud: the reader (2026-11-29)
+
+Owner, 2026-11-29: "Build the four readers now, honouring robots.txt, sales-family roles only?" -
+"Yes, build the four (Recommended)" (AWS, IBM, Oracle, Esri). `ats.fetch_oracle` read an Oracle
+Recruiting Cloud (ORC) site from 2026-08 with the site number hard-coded to CX_1, one reply, no
+paging and no validation, and no company used it. It is replaced. Oracle's own careers site
+(careers.oracle.com) is an ORC site: host eeho.fa.us2.oraclecloud.com, site number CX_45001. No
+record is rewired by this; the session runs the door. Measured live 2026-11-29 (22 requests, robots
+included, none cached); the reader itself read Oracle whole in 4.
+
+- **The ref is `<host>|<site number>`** (`ats.oracle_ref`): the REST host (a `<label>.fa.<label>.
+  oraclecloud.com`, lower-case) and the site's NUMBER, which the site's page states as
+  `data-sitenumber`. The host and the number are the ref's and never a constant of the reader. The
+  number is never read out of an address: a tenant can link its site as `.../sites/<name>` (a
+  tenant on file does: `.../sites/Lucyzodion`), and that name is not its `CX_<n>` number. The old
+  one-string form (a host, or its https origin) stays readable as the site the old reader asked,
+  `CX_1` (`ORACLE_SITE_OLD`; `discover_ats` still files a bare host). Any other ref - an address
+  with a path, a port, another host, a bad number, a third part - raises before anything is asked.
+- **The keyword is not a sales search, so it is never asked.** `keyword="account executive"`
+  counted 666 of Oracle's 2,880 jobs: it matches any text of a job, not its title (data-centre
+  operators and engineers are in it), and "sales" would match most of the site. The site's own
+  sales filter is its CATEGORY facet, which its page offers every candidate. One unfiltered answer
+  (`ats.oracle_site`: `limit=1`, no expand: the descriptor and the facets) gives the site's count
+  and its categories; each category whose name carries the whole word "sales" (`ats.oracle_sales`:
+  Oracle's 'Sales', 145 jobs, and 'Pre Sales', 72; never 'Salesforce Support') is asked ONE search,
+  `selectedCategoriesFacet=<its id>` with `limit=200`, `expand=requisitionList`, whole. A read is
+  1 + the sales categories requests (4 for Oracle, robots.txt included; at most
+  `ORACLE_SEARCHES_MAX` = 4 categories, never read in part). Measured today: **217 rows** (145 +
+  72), of which `roles.giant_keeps` keeps **111** (87 in the US), all of them in 'Sales': 'Pre Sales'
+  holds no seller, and the 36 seller titles among the first 200 'account executive' keyword hits
+  were all inside 'Sales' too. `giant_keeps` is not applied here: the board build does.
+  **What this cannot see**: a seller filed under a category whose name lacks 'sales', and a tiny sales
+  category - the site's facet lists stop at 18 entries (the categories summed to 2,877 of 2,880
+  jobs), so the smallest could be off the list.
+- **A search is read whole or not at all.** ORC caps one answer at 200 rows WITHOUT SAYING SO:
+  `limit=700` answered 200 rows of a search counting 666 and echoed `Limit: 700`. So the answer's
+  `TotalJobsCount` must be exactly the rows it carries, their Ids distinct, and a search counting
+  more than `ORACLE_ROWS_MAX` (200) raises - it is never paged (offset pages of a date sort cut
+  through rows posted the same day: the Phenom reader's lesson) and never read in part
+  (`ats.oracle_answer`). The answer is the descriptor of THIS search: one item, this site number
+  (`SiteNumber`), offset 0, the limit asked, the category asked (and none on the unfiltered
+  answer), no keyword; a count that is an integer. Another status, a redirect (to itself too),
+  non-JSON, JSON that is no object, an answer past `ORACLE_ANSWER_MAX` (refused as it arrives), a
+  429 (honoured at the gate: `RateLimited`) or robots.txt refusing raises, kept Unknown, its reason
+  first and its address last (the door keeps a read's first 70 characters).
+- **The zero is not measured.** A site whose unfiltered answer counts no job raises (a ref nobody
+  holds could answer so), a sales category its own facet counted that answers none raises, and so
+  does a site naming no sales category. Sales categories reading more than the whole site counts
+  raise too (the count is not the size). Never `[]` for 'could not read it'.
+- **Every request is asked as a page is** (`ats._ora_take`, through `ats._ora_json` and
+  `ats._ora_page`): robots.txt first at every hop (`ats.follow`; eeho.fa.us2.oraclecloud.com
+  has none: 404, allowed, measured 2026-11-29; careers.oracle.com's answered 404 on the owner's
+  read the same day, and nothing of this reader goes to it), the crawler's own name at the host gate, no
+  redirect followed, the answer read as a stream refused past its cap as it arrives, nothing written
+  to the HTTP cache. Never `ats._get` (the library follows redirects) or `ats._post_json`.
+- **A row**: `Title`; the posting's own page on the site, `https://<host>/hcmUI/CandidateExperience/
+  en/sites/<number>/job/<Id>` (answered 200 and drew that posting's own og:title); posted =
+  `PostedDate` (a day); the place `PrimaryLocation` as written ('Austin, TX, United States', or
+  'United States' alone for a role open in many) - the secondary places are not read: they move,
+  and the posting's id hashes its place; the office hint only the country code the row states
+  (`PrimaryLocationCountry`: 'US', 'IN'), never a city or state parsed out of a string; no mode
+  (`WorkplaceType` is blank on every row measured) and no pay of its own. A posting listed in both
+  sales categories is one. `ShortDescriptionStr` is a recruiter's summary, never the ad: a row's
+  jd is "" until the detail is read.
+- **The ad, behind FETCH_DETAILS** (`ats.oracle_ad`): one request a posting to the detail resource
+  (`recruitingCEJobRequisitionDetails`, `finder=ById;Id="<id>",siteNumber=<n>`), of which only
+  `ExternalDescriptionStr`, `ExternalResponsibilitiesStr` and `ExternalQualificationsStr` are
+  read - the three the page prints, joined; the pay is in the last (a range written '$<min> to
+  $<max> per annum', which `salary.parse` read on the one posting measured: 8,587 characters of ad). Nothing
+  else of that answer: it carries `ExternalContactName`, `ExternalContactEmail` and `HiringManager`
+  (people, null on the one read), the corporate boilerplate and the internal copy of the ad. Only
+  that very posting's (its Id and its Title), at most `ORACLE_DETAIL_MAX` (300) a read - a row
+  past the cap keeps jd "" ("not asked", never "no ad") and the read says so on stderr - and only
+  of the rows the searches returned: the role review replaces `_details` to ask for the titles it
+  wants (`scope_review.ads_for`), and the reader honours that.
+- **The employer** (`verify_boards._oracle`): the feed states none (`LegalEmployer`,
+  `BusinessUnit`, `Department` and `Organization` are null on every row; the organizations facet
+  reads an internal label), but the candidate site's own page does, twice, in its <head>:
+  `og:site_name` ('Oracle') agreeing with its <title> ('Oracle'). The page is held to the ref
+  first (`ats.oracle_said`): its one <base> must state the very site number (`data-sitenumber`) and
+  host (`data-apibaseurl`) the ref carries, so a page for another site names nobody for this one,
+  and a <base> a script or a comment holds is none. `n` is the site's own count of jobs, and
+  `hosts` is empty (the host is the door's to hold). Never a row's text, the organizations facet,
+  the host, the site number or a person. Oracle's board passes strict() as it stands ('Oracle').
+- **The size** (`add_company.board_total`, `ats.oracle_total`): the unfiltered answer's count, one
+  request, asked before the read (`wire_found.PARTIAL`): 2,880 today, so Oracle is a giant, and the
+  ten-id lift of 2026-11-29 (`roles.SLED_GIANTS`) is what lets the door read it.
+- **The door writes a ref only as `<host>|<site number>`** (`wire_found.ref_problem`): a bare host
+  is the old form, read as the CX_1 the first reader assumed, and the door never writes a guess; a
+  spelling with spaces or capitals reads as the same board and keys as another (`board_key`
+  lower-cases and strips no part), so it would walk past the holder check, as an ADP ref's did.
+- **The public link** is the site's own page (`ats.oracle_page_url`, `build_board.board_url`; the
+  desk's card opens the same; a bare host is `.../sites/CX_1`). `board_proposals.board_key` keys a
+  board on `<host>|<site number>` (a site is its host AND its number: two sites of one host are
+  two boards; HOST_BOARDS' split at the first slash keeps both parts).
+- **What the owner must decide / what this did not do.** (1) The door cannot wire Oracle by itself:
+  check 2 passes ('Oracle' names itself), check 1 needs the company's own website to point at the
+  board, and the website on file for `oracle` is a path (https://www.oracle.com/government/state-
+  local/), which the website rule holds ('own-site'); the finder has no ORC form (find_site_boards
+  tallies an `oraclecloud.com` host under elsewhere) and never reads a site number off a page
+  (careers.oracle.com's page states `data-apibaseurl` and `data-sitenumber` in its <base>: a form it
+  could learn). So Oracle is wired on his word, with ref `eeho.fa.us2.oraclecloud.com|CX_45001`.
+  (2) The door asks the site's count twice a plan (once for the size, once inside the read): an
+  `oracle_kept()` like Phenom's would make it one; two small requests were not worth another
+  decorator on `wire_found.plan`. (3) 'Pre Sales' is read because its name says sales; at a giant
+  the board build drops all of it (no seller in it today), one more request a night. (4) HEADROOM: 'Sales' holds 145 of
+  the 200 rows one answer carries. Past 200 the read raises every night and Oracle goes Unknown, with
+  its reason, until a tie-safe way to page is measured (offset pages of a date sort cut through
+  rows posted the same day; no unique sort key is known). (5) The reader was measured from the
+  owner's Mac. GitHub's runners are untried: Workday answered them 429 from the first request in
+  November, so the first nightly that reads Oracle there is the proof, and a 429 is honoured at the
+  gate and kept Unknown, never "not hiring".
+- Ranks 'hard' (`build_board.RANKS_HARD`, as before). Guard:
+  `check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page` (the read, its
+  requests and every way an answer is not whole, the ref, the rows, the ad and its cap, the probe,
+  the size, the link and the key), beside a row in
+  `check_a_board_is_proven_only_by_its_own_stated_name`'s BOARDS, the type in
+  `check_a_stated_name_does_not_loosen_the_older_doors`, `ats._ora_take` among the streamed readers
+  of `check_the_crawler_honours_robots_txt`, the public link in
+  `check_what_the_second_review_of_the_new_readers_found_stays_fixed` and the desk card's link in
+  `check_the_boards_found_card_opens_what_it_names`. 53 one-rule breakages at the build, each red.
 
 ## Build order (owner, 2026-08-23)
 

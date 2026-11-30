@@ -737,8 +737,10 @@ def _here(kind, pattern, make=None):
 # NOT borrowed, and why: workday (skips only en-US, and has no form for the
 # API address a rendered page calls), rippling (reads "embed" as the board in
 # ats.rippling.com/embed/<board>/jobs), paylocity (no scheme, and no /List/
-# shape), oracle (ats.fetch_oracle reads site CX_1 only, so a tenant with a
-# named site cannot be read: filed under "elsewhere" until it can).
+# shape), oracle (its ref is "<host>|<site number>", ats.oracle_ref, and a
+# site number is never read out of an address - a tenant can link its site by
+# a name - so the host alone is no board: filed under "elsewhere" until the
+# finder reads the number off a page's own <base>, data-sitenumber).
 _FROM_MARKERS = {"ashby", "greenhouse", "lever", "smartrecruiters", "workable",
                  "recruitee", "breezy", "bamboohr", "jazzhr", "icims"}
 

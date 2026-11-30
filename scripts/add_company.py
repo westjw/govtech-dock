@@ -369,6 +369,14 @@ def board_total(ats_block: dict) -> tuple[int | None, str]:
             return ats.eightfold_total(ref), "the Eightfold feed's own count (data.count)"
         except Exception as exc:
             return None, str(exc)[:300]
+    if kind == "oracle":
+        # (the reader asks the site's sales categories; the unfiltered
+        # answer states the whole site's count of jobs: 2026-11-29). Its words
+        # whole, as Phenom's and Eightfold's: they are the door's
+        try:
+            return ats.oracle_total(ref), "the Oracle Recruiting Cloud site's own count (TotalJobsCount) for an unfiltered search"
+        except Exception as exc:
+            return None, str(exc)[:300]
     if kind != "workday":
         return None, f"nothing here asks a {kind} board how many postings it holds"
     try:

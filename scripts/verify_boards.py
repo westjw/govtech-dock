@@ -1158,6 +1158,13 @@ def proven(company: dict, said: dict) -> dict:
 #                                                (`n` is that search's count, the
 #                                                size the door asks apart;
 #                                                2026-11-29)
+#     oracle           the candidate site's own page: og:site_name agreeing
+#                                                with its <title>, the page held
+#                                                to the ref's host and site
+#                                                number by its <base> (`n` the
+#                                                site's own count of jobs; the
+#                                                feed states no employer;
+#                                                2026-11-29)
 #   (lever's page is read as far as the end of its <head> and no further;
 #   ashby, jazzhr and clearcompany also state the employer's website, which
 #   proven() holds to the one on file)
@@ -1187,7 +1194,7 @@ def proven(company: dict, said: dict) -> dict:
 #                      2026-11-27, proven)
 #
 #   nowhere, so no probe and no pass
-#     oracle, html     no company on file / a page is not a board
+#     html             a page is not a board
 #
 # WHAT IS NEVER READ AS A NAME, because each of these sits right beside the
 # name and is a different thing: the slug ("snd" is Social News Desk,
@@ -2306,6 +2313,39 @@ def _amazonjobs(ref, out: dict) -> None:
         out["how"] = "amazon.jobs rows state no company_name in a form a person could read"
 
 
+def _oracle(ref, out: dict) -> None:
+    # THE SITE'S OWN PAGE (ats.oracle_said), one request, and the site's own
+    # count (ats.oracle_total), one more: the feed states no employer (every
+    # row's LegalEmployer, BusinessUnit, Department and Organization are null,
+    # and its organizations facet is an internal label), but the candidate
+    # site's page does, twice, in its <head>: og:site_name ('Oracle') and its
+    # <title> ('Oracle'), believed only where they agree. The page is held to
+    # the ref first (ats.oracle_said): its <base> must state the very site
+    # number and host the ref carries, so a page for another site names
+    # nobody for this one. Never a row's text (an ad names its employer in
+    # prose), the organizations facet, the host, the site number or a
+    # person. `n` is the site's own count of jobs, the whole board (the
+    # reader asks only the sales categories). No hosts, as phenom: the host is
+    # the door's to hold, and the site's own host would turn a page naming
+    # nobody into 'matches'.
+    s = ats.oracle_said(ref)
+    out["n"] = ats.oracle_total(ref)
+    out["hosts"] = set()
+    site = _clean(s["site_name"])
+    titled = list(dict.fromkeys(_clean(t) for t in s["titles"] if _clean(t)))
+    if not site or len(titled) != 1:
+        out["how"] = ("oracle site's page names nobody: no og:site_name, or not exactly one <title>, "
+                      "in its <head>")
+        return
+    if titled[0] != site:
+        out["how"] = (f"oracle site's og:site_name \"{site}\" and its <title> (\"{titled[0]}\") do not "
+                      f"agree on a name")
+        return
+    if not _state(out, [site], "oracle site's own page: its og:site_name, agreeing with its <title>, "
+                               "stated by the candidate site"):
+        out["how"] = "oracle site states its employer in no form a person could read"
+
+
 def _jvx_said(jobs: list, field: str) -> tuple:
     """(every distinct name a feed's rows give `field`, how many rows give it
     one): a value that is blank is none."""
@@ -3157,6 +3197,7 @@ _PROBES = {"breezy": _breezy, "recruitee": _recruitee,
            "jobscore": _jobscore, "clearcompany": _clearcompany,
            "phenom": _phenom, "eightfold": _eightfold, "successfactors": _successfactors,
            "amazonjobs": _amazonjobs,
+           "oracle": _oracle,
            # (on a sample of its postings, inside the wiring door only, and
            # judged by its own rule: the owner's ruling of 2026-11-27)
            "workday": _workday}

@@ -6969,6 +6969,124 @@ _ID_ICIMS_THIRD_PARTY = (
     'Contact us and apply today!"/>')
 
 
+# An Oracle Recruiting Cloud site, made up end to end: the host, the site number, every id, title and
+# place. Written out by hand, never derived from the reader's own builders.
+_ORA_HOST = "acme.fa.us2.oraclecloud.com"
+_ORA_NUM = "CX_7001"
+_ID_ORA = f"{_ORA_HOST}|{_ORA_NUM}"
+_ORA_PERSON = "PERSON-NAME-NEVER-READ"
+_ORA_REST = "/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true"
+
+
+def _ora_unfiltered(host=_ORA_HOST, num=_ORA_NUM):
+    """The unfiltered request: the site's descriptor and facets only (limit 1, no expand)."""
+    return (f"https://{host}{_ORA_REST}&finder=findReqs;siteNumber={num},limit=1,offset=0,"
+            f"sortBy=POSTING_DATES_DESC")
+
+
+def _ora_search(cat, host=_ORA_HOST, num=_ORA_NUM, limit=200):
+    """One category's search: its rows expanded, selectedCategoriesFacet its id."""
+    return (f"https://{host}{_ORA_REST}&expand=requisitionList&finder=findReqs;siteNumber={num},"
+            f"limit={limit},offset=0,selectedCategoriesFacet={cat},sortBy=POSTING_DATES_DESC")
+
+
+def _ora_detail_url(req_id, host=_ORA_HOST, num=_ORA_NUM):
+    return (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
+            f"?onlyData=true&finder=ById;Id=\"{req_id}\",siteNumber={num}")
+
+
+def _ora_page_url(host=_ORA_HOST, num=_ORA_NUM):
+    return f"https://{host}/hcmUI/CandidateExperience/en/sites/{num}"
+
+
+def _ora_req(n, title, **over):
+    r = {"Id": str(50000 + n), "Title": title, "PostedDate": "2026-11-20", "PostingEndDate": None,
+         "Language": "US", "PrimaryLocationCountry": "US", "GeographyId": 100, "HotJobFlag": False,
+         "WorkplaceTypeCode": None, "WorkplaceType": "", "JobFamily": None, "JobFunction": None,
+         "LegalEmployer": None, "BusinessUnit": None, "Department": None, "Organization": None,
+         # (a recruiter's summary: never the ad, never parsed for pay)
+         "ShortDescriptionStr": "A summary the recruiter typed. Pay: $1,000,000 - $2,000,000 a year.",
+         "PrimaryLocation": "Austin, TX, United States",
+         "secondaryLocations": [{"Name": "Denver, CO, United States", "CountryCode": "US"}]}
+    r.update(over)
+    return r
+
+
+def _ora_item(num=_ORA_NUM, limit=1, total=0, cat=None, reqs=None, cats=None, **over):
+    it = {"SearchId": 1, "Keyword": None, "SiteNumber": num, "Offset": 0, "Limit": limit,
+          "TotalJobsCount": total, "SelectedCategoriesFacet": cat, "SortBy": "POSTING_DATES_DESC"}
+    if reqs is not None:
+        it["requisitionList"] = reqs
+    if cats is not None:
+        it["categoriesFacet"] = cats
+    it.update(over)
+    return it
+
+
+def _ora_answer(item=None, **kw):
+    """The REST resource's answer, as its JSON: one item, the search's descriptor."""
+    return json.dumps({"items": [item if item is not None else _ora_item(**kw)], "count": 1,
+                       "hasMore": False, "limit": 200, "offset": 0, "links": []})
+
+
+_ORA_CATS = [{"Id": 1003, "Name": "Engineering", "TotalCount": 6},
+             {"Id": 1001, "Name": "Sales", "TotalCount": 3},
+             {"Id": 1002, "Name": "Pre Sales", "TotalCount": 2},
+             {"Id": 1004, "Name": "Salesforce Support", "TotalCount": 1}]
+
+
+def _ora_site_page(host=_ORA_HOST, num=_ORA_NUM, name="Acme Gov Systems", title="Acme Gov Systems",
+                   base=None, head=""):
+    """The candidate site's own page: its <head> states its employer twice (og:site_name and
+    <title>) and its <base> the very host and site number it is (data-apibaseurl, data-sitenumber)."""
+    og = f'<meta property="og:site_name" content="{name}"/>' if name is not None else ""
+    t = f"<title>{title}</title>" if title is not None else ""
+    if base is None:
+        base = (f'<base href="/hcmUI/CandidateExperience/en/sites/{num}" '
+                f'data-apibaseurl="https://{host}:443" data-fahosturl="" data-sitenumber="{num}" '
+                f'data-shorturl=\'{{"challengeFlag":null,"url":null}}\'/>')
+    return (f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">'
+            f'<meta property="og:title" content="Acme Careers"/>{og}{t}{base}{head}</head>'
+            f'<body><div id="root"></div></body></html>')
+
+
+_ID_ORA_PAGE = _ora_page_url()
+_ID_ORA_COUNT = _ora_answer(total=12, cats=_ORA_CATS)
+
+
+def _ora_routes(host=_ORA_HOST, num=_ORA_NUM, rows_max=200):
+    """Every answer one read of the made-up site asks: 12 jobs, four categories - two named
+    sales, one named after a product that starts with the word, one engineering - the posting in
+    both sales categories listed twice."""
+    ae = _ora_req(1, "Account Executive, State and Local")
+    sm = _ora_req(2, "Sales Manager", PrimaryLocation="Denver, CO, United States")
+    sr = _ora_req(3, "Sales Representative (Remote)", PrimaryLocation="United States")
+    se = _ora_req(4, "Solutions Engineer", PrimaryLocation="LONDON, United Kingdom",
+                  PrimaryLocationCountry="GB")
+    return {
+        _ora_unfiltered(host, num): _ora_answer(num=num, total=12, cats=_ORA_CATS),
+        _ora_search(1001, host, num, rows_max): _ora_answer(
+            num=num, limit=rows_max, total=3, cat="1001", reqs=[ae, sm, sr]),
+        _ora_search(1002, host, num, rows_max): _ora_answer(
+            num=num, limit=rows_max, total=2, cat="1002", reqs=[sr, se]),
+    }
+
+
+def _ora_detail(req_id="50001", title="Account Executive, State and Local", **over):
+    d = {"Id": req_id, "Title": title, "Category": "Sales",
+         "ExternalDescriptionStr": "<p>Work with city and county buyers.</p>",
+         "ExternalResponsibilitiesStr": "<ul><li>Own a territory</li></ul>",
+         "ExternalQualificationsStr": "<p>Hiring Range in USD from: $90,000 to $120,000 per annum.</p>",
+         "CorporateDescriptionStr": "<p>About us: CORPORATE-BOILERPLATE</p>",
+         "InternalQualificationsStr": "<p>INTERNAL-AD-NEVER-READ</p>",
+         "ShortDescriptionStr": "A summary the recruiter typed.",
+         "ExternalContactName": _ORA_PERSON, "ExternalContactEmail": "EMAIL-NEVER-READ",
+         "HiringManager": _ORA_PERSON}
+    d.update(over)
+    return json.dumps({"items": [d], "count": 1, "hasMore": False, "limit": 499, "offset": 0,
+                       "links": []})
+
+
 def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
     """A found board is wired unattended only when the BOARD names the company.
 
@@ -7315,6 +7433,10 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
         # entity, never the business or the ref; n that search's count)
         ("amazonjobs", "aws", "Acme Gov Systems", {AJ_URL: AJ_FEED}, None,
          ["Acme Gov Systems, Inc."], 2, None),
+        # (the site's own page: its og:site_name agreeing with its <title>, held to the ref by its
+        # <base>; never a row, the feed's organizations facet or the host; n the site's own count)
+        ("oracle", _ID_ORA, "Acme Gov Systems", {_ID_ORA_PAGE: _ora_site_page(), _ora_unfiltered(): _ID_ORA_COUNT},
+         None, ["Acme Gov Systems"], 12, _ID_ORA_PAGE),
     ]
 
     keep = (ats.requests.get, ats.requests.post, ats.HTTP_CACHE, ats.HOST_PAUSE,
@@ -8112,6 +8234,7 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
                                         else "q6NaVfwI" if kind == "jobvitefeed"
                                         else "41234-acme" if kind == "trinethire"
                                         else ["acmegov", "wd5", "Careers"] if kind == "workday"
+                                        else _ID_ORA if kind == "oracle"
                                         else _ID_PH if kind == "phenom"
                                         else "aws" if kind == "amazonjobs" else "acme")
                 if got["stated"]:
@@ -9780,6 +9903,7 @@ def check_a_stated_name_does_not_loosen_the_older_doors() -> int:
                    "trinethire", "jobscore", "clearcompany",                     # 2026-11-24
                    "phenom", "eightfold",                                                     # 2026-11-27
                    "amazonjobs",                                                     # 2026-11-29
+                   "oracle",                                                                  # 2026-11-29
                    "workday"}                          # 2026-11-27: on a sample, the door's alone
     if vb._ALWAYS_NAMED != {"greenhouse", "workable", "jibe"} or set(new) != named_since:
         errors += fail(f"the types judge() is forgiving on have changed: "
@@ -17922,6 +18046,23 @@ def check_the_crawler_honours_robots_txt() -> int:
                                    "stream=True")):
         errors += fail("ats._ph_send POSTs to a Phenom site's API past the host gate, under another "
                        "name, following redirects or taking the answer whole")
+    # ...and so does an Oracle Recruiting Cloud site (2026-11-29): its answers up to 0.4 MB and its
+    # page, robots.txt first at every hop, the crawler's own name at the host gate, no redirect,
+    # the stream cap - never _get or _page, which let the library follow a redirect unasked
+    take = inspect.getsource(ats._ora_take)
+    if re.search(r"(?<![\w.])_(?:get|page|post_json)\(", take) \
+            or "follow(url, lambda u: _one(u, stream=True), may=stay)" not in take \
+            or "iter_content(" not in take or "> cap" not in take:
+        errors += fail("ats._ora_take reads an Oracle site's answer or page without asking robots.txt at "
+                       "every hop, or reads it whole before its cap")
+    for name, call in (("_ora_json", "_ora_take(url, ORACLE_ANSWER_MAX)"), ("_ora_page", "_ora_take(url, ORACLE_PAGE_MAX)")):
+        src = inspect.getsource(getattr(ats, name))
+        if call not in src or re.search(r"(?<![\w.])_(?:get|page|post_json)\(|requests\.", src):
+            errors += fail(f"ats.{name} reads an Oracle site without asking robots.txt at every hop")
+    for name in ("oracle_site", "oracle_ad", "fetch_oracle", "oracle_said"):
+        src = inspect.getsource(getattr(ats, name))
+        if re.search(r"(?<![\w.])_(?:get|page|post_json|one)\(|requests\.|follow\(", src):
+            errors += fail(f"ats.{name} asks an Oracle site by a way that is not _ora_json or _ora_page")
     # ...and so does the Workday identity probe (the owner's ruling of
     # 2026-11-27): its one search POST and each sampled posting's detail,
     # robots.txt first at every hop, the crawler's own name at the one Workday
@@ -28999,6 +29140,485 @@ def check_eightfold_reads_its_list_whole_and_names_it_twice() -> int:
     return errors
 
 
+def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -> int:
+    """An Oracle Recruiting Cloud site (2026-11-29), driven through ats.requests with answers and
+    pages written here by hand - every host, site number, id, title and place made up - and
+    nothing that can reach a real host.
+
+    THE READ: the site's unfiltered answer once (its count of jobs and its categories), then ONE
+    search a category whose name carries the whole word 'sales' ('Sales', 'Pre Sales'; never
+    'Salesforce Support', never 'Engineering'), each with limit 200, offset 0 and its category's
+    id. Never a keyword (it matches any text of a job, not its title: 'account executive' counted
+    666 of Oracle's 2,880 jobs). The host and the site number are the ref's: a second host and a
+    second site number read the same way, "<host>|<number>", a list of the two, and the old
+    one-string form (a host, or its https origin) read as the site CX_1. A ref that is no ORC host
+    and site - an address with a path, a port, another host, a bad number - raises before anything
+    is asked. Every request through the page-like helpers: robots.txt asked at every hop, the
+    crawler's own name, the host gate, no redirect followed, read as a stream capped as it
+    arrives, nothing written to the HTTP cache.
+    WHOLE OR NOT AT ALL, never [] for 'could not read it': a redirect (to itself too: asked once),
+    a status other than 200, a 429 (honoured at the gate: RateLimited), non-JSON, JSON that is no
+    object, an answer past the cap (refused as it arrives), robots.txt refusing, an answer in
+    another shape (no items, two items, another site number, offset, limit, category or keyword
+    than asked, a count that is no integer), rows short of the count or more than it, two rows of
+    one Id, a count past ORACLE_ROWS_MAX (ORC answers 200 rows to any larger limit and says so
+    nowhere: the count is what shows it - and the next search is then not asked), the site
+    counting no job at all, a category its own facet counted that answers none, no sales
+    category or more than ORACLE_SEARCHES_MAX, categories in a form not measured, sales
+    categories reading more than the whole site counts, a row with no Id (or one that is not
+    digits) or no title - each raises in its own words, its reason first and its address last.
+    THE ROWS: one a posting by Id (a posting listed in both sales categories is one); url the
+    posting's own page on the site, never anything else; posted the day PostedDate states
+    (nothing where it is in another shape); the place PrimaryLocation as written (the secondary
+    places move, and the id hashes the place); the office hint only the country code the row
+    states; no mode; jd "" - a recruiter's summary is never the ad nor parsed for pay - until
+    FETCH_DETAILS reads that posting's detail: the three ad fields the page prints, joined, the
+    pay parsed from them; nothing else of that answer (a contact, a hiring manager, the
+    corporate boilerplate, the internal ad); only that very posting's (its Id, its title); at
+    most ORACLE_DETAIL_MAX a read, asked only of the rows the review asks for when it replaces
+    _details; a detail that fails keeps its row.
+    THE SIZE AND THE NAME: the board's own total is the unfiltered answer's count (one request;
+    the door asks it first); the employer is the site's own page's og:site_name, agreeing with its
+    <title>, the page held to the ref by its <base> (the very site number and host, one <base>,
+    not one a script or a comment holds), never the feed, a row's text or the host. The public
+    link is the site's own page.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    import add_company
+    import board_proposals as bp
+    import build_board as bb
+    import verify_boards as vb
+    errors = 0
+    H, N, REF = _ORA_HOST, _ORA_NUM, _ID_ORA
+    UNF, S1, S2 = _ora_unfiltered(), _ora_search(1001), _ora_search(1002)
+    MAIN = _ora_routes()
+    sent, asked, gated, web, drained, sipped, refused = [], [], [], {}, [], [], set()
+
+    class Resp:
+        def __init__(self, code, text="", headers=None, url=""):
+            self.status_code, self.headers, self.url = code, dict(headers or {}), url
+            self._body, self.content, self.encoding = text, text.encode("utf-8"), "utf-8"
+
+        @property
+        def text(self):                  # an answer taken whole, not read as a stream
+            drained.append(self.url)
+            return self._body
+
+        def iter_content(self, chunk_size=1):
+            for i in range(0, len(self.content), chunk_size):
+                sipped.append(len(self.content[i:i + chunk_size]))
+                yield self.content[i:i + chunk_size]
+
+        def json(self):
+            drained.append(self.url)
+            return json.loads(self._body)
+
+        def close(self):
+            pass
+
+    def get(url, **kw):
+        sent.append((url, kw))
+        v = web.get(url)
+        if isinstance(v, Resp):
+            v.url = v.url or url
+            return v
+        return Resp(404, url=url) if v is None else Resp(
+            200, v, {"content-type": "application/vnd.oracle.adf.resourcecollection+json"}, url)
+
+    def robots_says(url):
+        asked.append(url)
+        if url in refused:
+            raise ats.RobotsRefused(f"robots.txt asks crawlers not to read {url}")
+
+    def serve(routes, refusing=()):
+        for x in (sent, asked, gated, drained, sipped):
+            x.clear()
+        web.clear(), refused.clear()
+        web.update(routes), refused.update(refusing)
+
+    def read(routes, ref=REF, refusing=()):
+        serve(routes, refusing)
+        try:
+            return ats.plain_rows(ats.fetch_oracle(ref)), None
+        except Exception as exc:                            # noqa: BLE001 - said by the pin
+            return None, exc
+
+    def labels():
+        return [u for u, _ in sent]
+
+    def swap(routes, **by):
+        """`routes` with each key's answer replaced (a callable gets the old one)."""
+        out = dict(routes)
+        for k, v in by.items():
+            out[{"unf": UNF, "s1": S1, "s2": S2}[k]] = v
+        return out
+
+    def must_raise(why, routes, words, ref=REF, sends=None, refusing=()):
+        nonlocal errors
+        rows, exc = read(routes, ref, refusing)
+        if rows is not None or exc is None or words not in str(exc):
+            errors += fail(f"oracle: {why} did not raise saying {words!r}: {exc or len(rows or [])}")
+        elif str(exc).startswith("http"):
+            errors += fail(f"oracle: {why} raised its address first, its reason after: {str(exc)[:120]!r}")
+        if sends is not None and labels() != sends:
+            errors += fail(f"oracle: {why} asked {labels()}, not {sends}")
+        return exc
+
+    held = (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, ats.FETCH_DETAILS,
+            dict(ats._HOST_NOT_BEFORE), ats.DETAIL_PAUSE, ats.ORACLE_ROWS_MAX,
+            ats.ORACLE_SEARCHES_MAX, ats.ORACLE_DETAIL_MAX, ats.ORACLE_ANSWER_MAX, ats._details)
+    cache = pathlib.Path(tempfile.mkdtemp(prefix="oracle-cache-"))
+    err = io.StringIO()
+    try:
+        ats.requests.get, ats.ask_robots = get, robots_says
+        ats._host_gate = gated.append
+        ats.HTTP_CACHE, ats.FETCH_DETAILS, ats.DETAIL_PAUSE = cache, False, 0
+
+        # ---- the read: the unfiltered answer once, then one search a sales category -------------
+        rows, exc = read(MAIN)
+        want = [("Account Executive, State and Local", f"https://{H}/hcmUI/CandidateExperience/en/sites/{N}/job/50001"),
+                ("Sales Manager", f"https://{H}/hcmUI/CandidateExperience/en/sites/{N}/job/50002"),
+                ("Sales Representative (Remote)", f"https://{H}/hcmUI/CandidateExperience/en/sites/{N}/job/50003"),
+                ("Solutions Engineer", f"https://{H}/hcmUI/CandidateExperience/en/sites/{N}/job/50004")]
+        if exc or [(r["title"], r["url"]) for r in rows] != want:
+            errors += fail(f"oracle: the two sales categories did not read as one row a posting (the one "
+                           f"listed in both once), each url the posting's own page on the site: "
+                           f"{exc or [(r['title'], r['url']) for r in rows]}")
+        else:
+            by = {r["title"]: r for r in rows}
+            if (by["Account Executive, State and Local"]["posted"], by["Sales Manager"]["location"],
+                    by["Sales Representative (Remote)"]["location"],
+                    by["Account Executive, State and Local"]["office_hint"],
+                    by["Solutions Engineer"]["office_hint"]) != (
+                    "2026-11-20", "Denver, CO, United States", "United States",
+                    {"city": None, "state": None, "country": "US"},
+                    {"city": None, "state": None, "country": "GB"}):
+                errors += fail("oracle: posted, the place as PrimaryLocation writes it, or the office "
+                               "hint (the country code the row states, nothing parsed out of a place) "
+                               "is not the row's own")
+            if any(r["jd"] or r["comp"] or r.get("mode") for r in rows):
+                errors += fail("oracle: a recruiter's summary was read as the ad, parsed for pay, or "
+                               "a mode was invented")
+            if any(x in json.dumps(rows) for x in ("Denver, CO, United States; ", "summary", "_ora_id",
+                                                   "secondaryLocations", "1,000,000")):
+                errors += fail("oracle: a row carries a secondary place, the summary or the reader's "
+                               "own id")
+        if labels() != [UNF, S1, S2] or asked != [UNF, S1, S2] or gated != [UNF, S1, S2] \
+                or any((kw.get("headers") or {}).get("User-Agent") != ats.UA["User-Agent"]
+                       or kw.get("allow_redirects") is not False or kw.get("stream") is not True
+                       for _u, kw in sent):
+            errors += fail(f"oracle: one read asked {labels()} (robots.txt of {asked}, the gate {gated}): "
+                           f"the unfiltered answer once, then one search a category named sales - never "
+                           f"'Salesforce Support' or 'Engineering' - robots.txt at each, at the gate, "
+                           f"under the crawler's own name, no redirect followed, each read as a stream")
+        if list(cache.iterdir()):
+            errors += fail("oracle: an answer was written to the HTTP cache")
+        if drained:
+            errors += fail(f"oracle: {len(drained)} answer(s) were taken whole, not read as a stream")
+        # ...and the host and the site number are the ref's, never this reader's
+        H2, N2 = "other.fa.em2.oraclecloud.com", "CX_9"
+        rows, exc = read(_ora_routes(H2, N2), f"{H2}|{N2}")
+        if exc or labels() != [_ora_unfiltered(H2, N2), _ora_search(1001, H2, N2), _ora_search(1002, H2, N2)] \
+                or [r["url"] for r in rows] != [
+                    f"https://{H2}/hcmUI/CandidateExperience/en/sites/{N2}/job/{50000 + i}"
+                    for i in (1, 2, 3, 4)]:
+            errors += fail(f"oracle: a second host and site number were not asked and linked as their "
+                           f"own: {exc or labels()}")
+        # ...the old one-string form (a host, or its https origin) is the site CX_1, a list is the
+        # same two parts, and a ref in any other form raises before anything is asked
+        for ref, num in ((H, "CX_1"), (f"https://{H.upper()}/", "CX_1"), ([H, "CX_5"], "CX_5"),
+                         (f"{H} | CX_5 ", "CX_5")):
+            rows, exc = read(_ora_routes(H, num), ref)
+            if exc or labels()[0] != _ora_unfiltered(H, num) or len(rows) != 4:
+                errors += fail(f"oracle: the ref {ref!r} did not read as the site {num}: {exc or labels()}")
+        for ref, why in ((f"https://{H}/hcmUI/CandidateExperience/en/sites/Lucyzodion", "an address"),
+                         ("acme", "a name"), (f"{H}:443|{N}", "a host with a port"),
+                         (f"{H}|", "no site number"), (f"{H}|CX 1", "a site number with a space"),
+                         (f"{H}|{N}|x", "a third part"), ("evil.example|CX_1", "another host"),
+                         (f"{H}.evil.example|CX_1", "a host that only starts as one"),
+                         ([H], "a list of one"), (42, "a number"), (None, "nothing")):
+            must_raise(f"the ref {why}", MAIN, "not an Oracle Recruiting Cloud site", ref=ref, sends=[])
+
+        # ---- robots.txt, a redirect, a status, a body that is not the answer: raise, ask no more
+        exc = must_raise("robots.txt refusing the first answer", MAIN, "robots.txt asks", sends=[],
+                         refusing=[UNF])
+        if not isinstance(exc, ats.RobotsRefused) or asked != [UNF]:
+            errors += fail(f"oracle: robots.txt refusing the site was not a refusal, or more was asked: {asked}")
+        must_raise("robots.txt refusing a sales search", MAIN, "robots.txt asks", sends=[UNF],
+                   refusing=[S1])
+        for why, resp, words in (
+                ("a redirect", Resp(302, headers={"Location": f"https://{H}/elsewhere"}), "a redirect, not followed"),
+                ("a redirect to itself", Resp(302, headers={"Location": UNF}), "a redirect, not followed"),
+                ("a 500", Resp(500, "{}"), "HTTP 500"), ("a 404", Resp(404, "{}"), "HTTP 404"),
+                ("a 403", Resp(403, "{}"), "HTTP 403")):
+            must_raise(why, swap(MAIN, unf=resp), words, sends=[UNF])
+        if asked != [UNF]:
+            errors += fail(f"oracle: a redirect's target was asked of robots.txt or sent: {asked}")
+        exc = must_raise("a 429", swap(MAIN, unf=Resp(429, "{}", {"Retry-After": "2"})), "429", sends=[UNF])
+        if not isinstance(exc, ats.RateLimited):
+            errors += fail(f"oracle: a 429 was not honoured as one: {exc!r}")
+        must_raise("a page where JSON was asked", swap(MAIN, unf="<html>not json</html>"),
+                   "did not answer JSON", sends=[UNF])
+        must_raise("JSON that is no object", swap(MAIN, unf="[]"), "is not an object", sends=[UNF])
+        ats.ORACLE_ANSWER_MAX = 100_000
+        big = _ora_answer(total=5, cats=_ORA_CATS, Padding="x" * 400_000)
+        must_raise("an answer past the cap", swap(MAIN, unf=big), "more than 100,000 bytes", sends=[UNF])
+        if sum(sipped) >= len(big):
+            errors += fail("oracle: an answer past the cap was read whole before it was refused")
+        ats.ORACLE_ANSWER_MAX = held[10]
+
+        # ---- whole or not at all: every way an answer is not the search asked -----------------
+        good_s1 = json.loads(MAIN[S1])["items"][0]
+
+        def s1_with(**over):
+            return _ora_answer(dict(good_s1, **over))
+
+        def unf_with(**over):
+            return _ora_answer(dict(json.loads(MAIN[UNF])["items"][0], **over))
+
+        for why, routes, words, sends in (
+                ("no items", swap(MAIN, unf=json.dumps({"count": 0})), "not in the shape measured", [UNF]),
+                ("items that is no list", swap(MAIN, unf=json.dumps({"items": {}})), "not in the shape measured", [UNF]),
+                ("two items", swap(MAIN, unf=json.dumps({"items": [{}, {}]})), "not in the shape measured", [UNF]),
+                ("an item that is no object", swap(MAIN, unf=json.dumps({"items": ["x"]})), "not in the shape measured", [UNF]),
+                ("another site number", swap(MAIN, unf=unf_with(SiteNumber="CX_1")), "another site's answer", [UNF]),
+                ("no site number", swap(MAIN, unf=unf_with(SiteNumber=None)), "another site's answer", [UNF]),
+                ("another offset", swap(MAIN, unf=unf_with(Offset=20)), "another search's answer", [UNF]),
+                ("an offset that is True", swap(MAIN, unf=unf_with(Offset=False)), "another search's answer", [UNF]),
+                ("another limit", swap(MAIN, unf=unf_with(Limit=100)), "another search's answer", [UNF]),
+                ("a keyword", swap(MAIN, unf=unf_with(Keyword="account executive")), "another search's answer", [UNF]),
+                ("a category on the unfiltered answer", swap(MAIN, unf=unf_with(SelectedCategoriesFacet="1001")),
+                 "another search's answer", [UNF]),
+                ("another category's answer", swap(MAIN, s1=s1_with(SelectedCategoriesFacet="1002")),
+                 "another search's answer", [UNF, S1]),
+                ("no category echoed", swap(MAIN, s1=s1_with(SelectedCategoriesFacet=None)),
+                 "another search's answer", [UNF, S1]),
+                ("a count that is True", swap(MAIN, unf=unf_with(TotalJobsCount=True)), "states no count", [UNF]),
+                ("a count that is a string", swap(MAIN, unf=unf_with(TotalJobsCount="12")), "states no count", [UNF]),
+                ("a negative count", swap(MAIN, unf=unf_with(TotalJobsCount=-1)), "states no count", [UNF]),
+                ("no count", swap(MAIN, unf=unf_with(TotalJobsCount=None)), "states no count", [UNF]),
+                ("no list of jobs", swap(MAIN, s1=_ora_answer(num=N, limit=200, total=3, cat="1001")),
+                 "carries no list of jobs", [UNF, S1]),
+                ("a list of jobs that is no list", swap(MAIN, s1=s1_with(requisitionList={})),
+                 "carries no list of jobs", [UNF, S1]),
+                ("a job that is a string", swap(MAIN, s1=s1_with(requisitionList=["x", "y", "z"])),
+                 "carries no list of jobs", [UNF, S1]),
+                ("rows short of the count", swap(MAIN, s1=s1_with(TotalJobsCount=4)),
+                 "counts 4 jobs and its answer carries 3", [UNF, S1]),
+                ("more rows than the count", swap(MAIN, s1=s1_with(TotalJobsCount=2)),
+                 "counts 2 jobs and its answer carries 3", [UNF, S1]),
+                ("a count past the cap, ORC's silent 200 rows", swap(MAIN, s1=s1_with(
+                    TotalJobsCount=666, requisitionList=[_ora_req(i, f"Sales {i}") for i in range(200)])),
+                 "more than the 200 one answer carries", [UNF, S1]),
+                ("two rows of one Id", swap(MAIN, s1=s1_with(requisitionList=[
+                    _ora_req(1, "Account Executive"), _ora_req(1, "Account Executive"), _ora_req(2, "Sales Manager")])),
+                 "by Id", [UNF, S1]),
+                ("a row with no Id", swap(MAIN, s1=s1_with(requisitionList=[
+                    _ora_req(1, "Account Executive"), _ora_req(2, "Sales Manager"), _ora_req(3, "Rep", Id=None)])),
+                 "no Id in the site's own form", [UNF, S1]),
+                ("an Id that is not digits", swap(MAIN, s1=s1_with(requisitionList=[
+                    _ora_req(1, "Account Executive"), _ora_req(2, "Sales Manager"), _ora_req(3, "Rep", Id="50x03")])),
+                 "no Id in the site's own form", [UNF, S1]),
+                ("a row with no title", swap(MAIN, s1=s1_with(requisitionList=[
+                    _ora_req(1, "Account Executive"), _ora_req(2, "Sales Manager"), _ora_req(3, "  ")])),
+                 "has no title", [UNF, S1]),
+                ("the site counting no job at all", swap(MAIN, unf=unf_with(TotalJobsCount=0)),
+                 "counts no job at all", [UNF]),
+                ("a sales category its own facet counted answering none", swap(MAIN, s1=_ora_answer(
+                    num=N, limit=200, total=0, cat="1001", reqs=[])), "answers none", [UNF, S1]),
+                ("no categories", swap(MAIN, unf=unf_with(categoriesFacet=None)),
+                 "lists no categories", [UNF]),
+                ("an empty list of categories", swap(MAIN, unf=unf_with(categoriesFacet=[])),
+                 "lists no categories", [UNF]),
+                ("a category with a string Id", swap(MAIN, unf=unf_with(categoriesFacet=[
+                    {"Id": "1001", "Name": "Sales", "TotalCount": 3}])), "categories are not in the shape", [UNF]),
+                ("a category with no name", swap(MAIN, unf=unf_with(categoriesFacet=[
+                    {"Id": 1001, "Name": " ", "TotalCount": 3}])), "categories are not in the shape", [UNF]),
+                ("a category counting none", swap(MAIN, unf=unf_with(categoriesFacet=[
+                    {"Id": 1001, "Name": "Sales", "TotalCount": 0}])), "categories are not in the shape", [UNF]),
+                ("a category Id that is True", swap(MAIN, unf=unf_with(categoriesFacet=[
+                    {"Id": True, "Name": "Sales", "TotalCount": 3}])), "categories are not in the shape", [UNF]),
+                ("one category twice", swap(MAIN, unf=unf_with(categoriesFacet=[
+                    {"Id": 1001, "Name": "Sales", "TotalCount": 3}, {"Id": 1001, "Name": "Pre Sales", "TotalCount": 2}])),
+                 "one twice", [UNF]),
+                ("no category named sales", swap(MAIN, unf=unf_with(categoriesFacet=_ORA_CATS[:1] + _ORA_CATS[3:])),
+                 "names no sales category", [UNF]),
+                ("sales categories reading more than the site counts", swap(MAIN, unf=unf_with(TotalJobsCount=3)),
+                 "is not its size", [UNF, S1, S2])):
+            must_raise(why, routes, words, sends=sends)
+        # a search at the cap reads whole in one answer; one past it never reads, and the next is
+        # not asked (the cap is lowered to 4, the limit asked with it)
+        ats.ORACLE_ROWS_MAX = 4
+        four = [_ora_req(i, f"Sales Representative {i}") for i in range(1, 5)]
+        R4 = _ora_routes(rows_max=4)
+        rows, exc = read({**R4, _ora_search(1001, limit=4): _ora_answer(
+            limit=4, total=4, cat="1001", reqs=four)})
+        if exc or len(rows) != 4:
+            errors += fail(f"oracle: a search of exactly ORACLE_ROWS_MAX did not read whole: {exc}")
+        must_raise("a search one past the cap", {**R4, _ora_search(1001, limit=4): _ora_answer(
+            limit=4, total=5, cat="1001", reqs=four)}, "more than the 4 one answer carries",
+            sends=[UNF, _ora_search(1001, limit=4)])
+        ats.ORACLE_ROWS_MAX = held[7]
+        ats.ORACLE_SEARCHES_MAX = 1
+        must_raise("more sales categories than a read asks", MAIN, "more than the 1 one read asks",
+                   sends=[UNF])
+        ats.ORACLE_SEARCHES_MAX = held[8]
+        # a row the site writes in an odd form is the row's own, never a crash or a guess
+        odd = _ora_req(1, "Account Executive", PostedDate="20-11-2026", PrimaryLocationCountry="us",
+                       PrimaryLocation=None)
+        rows, exc = read(swap(MAIN, s1=s1_with(requisitionList=[odd, _ora_req(2, "Sales Manager"),
+                                                                _ora_req(3, "Rep")])))
+        if exc or rows[0]["posted"] is not None or rows[0]["office_hint"] is not None or rows[0]["location"] != "":
+            errors += fail(f"oracle: a date in another form, a lower-case country or no place was guessed: "
+                           f"{exc or rows[0]}")
+
+        # ---- the ad: only behind FETCH_DETAILS, one request a row, that very posting's -------
+        D1 = _ora_detail_url("50001")
+        details = {_ora_detail_url(str(50000 + i), H, N): _ora_detail(str(50000 + i), t)
+                   for i, t in ((1, "Account Executive, State and Local"), (2, "Sales Manager"),
+                                (3, "Sales Representative (Remote)"), (4, "Solutions Engineer"))}
+        rows, exc = read({**MAIN, **details})
+        if exc or any(u in labels() for u in details):
+            errors += fail("oracle: a detail was asked with FETCH_DETAILS off")
+        ats.FETCH_DETAILS = True
+        rows, exc = read({**MAIN, **details})
+        ad = (rows or [{}])[0].get("jd", "")
+        if exc or labels() != [UNF, S1, S2] + list(details) or ad != (
+                "Work with city and county buyers.\n\nOwn a territory\n\nHiring Range in USD from: $90,000 to $120,000 per annum.") \
+                or (rows[0]["comp"] or {}).get("min") != 90000 or any(not r["jd"] for r in rows):
+            errors += fail(f"oracle: under FETCH_DETAILS the three ad fields were not the ad, joined, "
+                           f"with its pay parsed, one request a row at the detail resource: "
+                           f"{exc or ad!r} {labels()[3:]}")
+        if any(x in json.dumps(rows) for x in (_ORA_PERSON, "NEVER-READ", "CORPORATE-BOILERPLATE",
+                                               "INTERNAL-AD", "summary the recruiter")):
+            errors += fail("oracle: a row carries a contact, a hiring manager, the boilerplate, the "
+                           "internal ad or the summary")
+        if list(cache.iterdir()) or drained:
+            errors += fail("oracle: a detail's answer (which can name a person) was cached, or taken whole")
+        # a detail that is another posting's, another title's, two items', or fails, gives no ad and
+        # never takes the row down
+        for why, bad in (("another posting", _ora_detail("50099")),
+                         ("another title", _ora_detail("50001", "Something Else")),
+                         ("two items", json.dumps({"items": [{}, {}]})), ("no items", "{}"),
+                         ("a 500", Resp(500, "{}")), ("a redirect", Resp(302, headers={"Location": UNF})),
+                         ("non-JSON", "oops"),
+                         ("no ad fields", _ora_detail(ExternalDescriptionStr=None,
+                                                      ExternalResponsibilitiesStr=None,
+                                                      ExternalQualificationsStr=None))):
+            rows, exc = read({**MAIN, **details, D1: bad})
+            if exc or len(rows) != 4 or rows[0]["jd"] or not rows[1]["jd"]:
+                errors += fail(f"oracle: a detail that is {why} gave the row an ad, or took the read "
+                               f"down: {exc or rows[0]['jd']!r}")
+        # the cap: asked of no more than ORACLE_DETAIL_MAX rows, and said so
+        ats.ORACLE_DETAIL_MAX = 2
+        real_err, sys.stderr = sys.stderr, err
+        try:
+            rows, exc = read({**MAIN, **details})
+        finally:
+            sys.stderr = real_err
+        asked_details = [u for u in labels() if u in details]
+        if exc or len(asked_details) != 2 or [bool(r["jd"]) for r in rows] != [True, True, False, False] \
+                or "cap of 2 ads" not in err.getvalue():
+            errors += fail(f"oracle: the ads of a read were not held to ORACLE_DETAIL_MAX, or the rows past "
+                           f"it did not keep no ad and say so: {asked_details} {err.getvalue()!r}")
+        ats.ORACLE_DETAIL_MAX = held[9]
+        # the role review replaces _details to ask for the titles it wants only: a detail is asked
+        # of those rows, and never of the rest
+        real_details = ats._details
+        try:
+            ats._details = lambda rs, rd: real_details([r for r in rs if r["title"] == "Sales Manager"], rd)
+            rows, exc = read({**MAIN, **details})
+        finally:
+            ats._details = real_details
+        if exc or [u for u in labels() if u in details] != [_ora_detail_url("50002")] \
+                or [bool(r["jd"]) for r in rows] != [False, True, False, False]:
+            errors += fail(f"oracle: the review's replaced _details did not ask the one title it wanted: "
+                           f"{exc or [u for u in labels() if u in details]}")
+        ats.FETCH_DETAILS = False
+
+        # ---- the size, the name, the public link, the board's key ------------------------------
+        serve(MAIN)
+        total, how = add_company.board_total({"type": "oracle", "ref": REF})
+        if total != 12 or labels() != [UNF] or "TotalJobsCount" not in how:
+            errors += fail(f"oracle: the board's own total is not the unfiltered answer's count in one "
+                           f"request: {total} {labels()} {how!r}")
+        serve(swap(MAIN, unf=Resp(500, "{}")))
+        total, how = add_company.board_total({"type": "oracle", "ref": REF})
+        if total is not None or "HTTP 500" not in how:
+            errors += fail(f"oracle: a size that could not be had is not unknown, with its reason: {total} {how!r}")
+
+        def says(routes, ref=REF):
+            serve(routes)
+            return vb.board_says("oracle", ref)
+
+        PAGE = {_ID_ORA_PAGE: _ora_site_page(), UNF: _ID_ORA_COUNT}
+        got = says(PAGE)
+        if got["names"] != ["Acme Gov Systems"] or not got["stated"] or got["n"] != 12 or got["hosts"] \
+                or got["failed"] is not None or labels() != [_ID_ORA_PAGE, UNF] or asked != [_ID_ORA_PAGE, UNF]:
+            errors += fail(f"oracle probe: the site's og:site_name, agreeing with its <title>, was not the "
+                           f"name, or n is not the site's count, or hosts were read: {got} {labels()}")
+        for why, page, words in (
+                ("a page for another site number", _ora_site_page(num="CX_1"), "not this site's page"),
+                ("a page whose <base> states another host", _ora_site_page(host="other.fa.us2.oraclecloud.com"),
+                 "not this site's page"),
+                ("a page with no <base>", _ora_site_page(base=" "), "not this site's page"),
+                ("a page with two <base>s", _ora_site_page(head='<base href="/x"/>'), "not this site's page"),
+                ("a <base> only a script holds", _ora_site_page(base=" ", head='<script>var b = \'<base data-'
+                                                                f'sitenumber="{N}" data-apibaseurl="https://{H}:443">\';</script>'),
+                 "not this site's page"),
+                ("a <base> only a comment holds", _ora_site_page(base=" ", head=f'<!-- <base data-sitenumber="{N}" '
+                                                                                f'data-apibaseurl="https://{H}:443"> -->'),
+                 "not this site's page")):
+            got = says({_ID_ORA_PAGE: page, UNF: _ID_ORA_COUNT})
+            if got["names"] or got["stated"] or got["failed"] is None or words not in got["how"]:
+                errors += fail(f"oracle probe: {why} still named the site's employer: {got['names']} "
+                               f"{got['stated']} {got['how'][:100]!r}")
+        for why, page, words in (
+                ("no og:site_name", _ora_site_page(name=None), "names nobody"),
+                ("no <title>", _ora_site_page(title=None), "names nobody"),
+                ("two <title>s", _ora_site_page(head="<title>Acme Gov Systems</title><title>Other</title>"),
+                 "names nobody"),
+                ("a <title> that is not the og:site_name", _ora_site_page(title="Acme Careers"), "do not agree"),
+                ("a name only in a script of the <head>", _ora_site_page(name=None, title=None, head=(
+                    '<script>var og = \'<meta property="og:site_name" content="Script Name"/>\';</script>')),
+                 "names nobody")):
+            got = says({_ID_ORA_PAGE: page, UNF: _ID_ORA_COUNT})
+            if got["names"] or got["stated"] or words not in (got["how"] or ""):
+                errors += fail(f"oracle probe: {why} was read as a name: {got['names']} {got['how']!r}")
+        # the door writes a board only as '<host>|<site number>': a bare host (the old form, read as a
+        # guessed CX_1), a spelling with spaces or capitals, or another host is no ref it may wire
+        import wire_found as wf
+        for ref, ok in ((REF, True), (H, False), (f"{H.upper()}|{N}", False), (f"{H} | {N}", False),
+                        (f"{H}|", False), (f"https://{H}|{N}", False), ("evil.example|CX_1", False),
+                        ([H, N], False), (None, False)):
+            problem = wf.ref_problem("oracle", ref)
+            if (problem is None) != ok or (not ok and not problem):
+                errors += fail(f"oracle: the door's ref_problem({ref!r}) is {problem!r}: a board is wired "
+                               f"only in the one form '<host>|<site number>'")
+        # the public link, and the board's key: a site is its host AND its number
+        for ref, link in ((REF, f"https://{H}/hcmUI/CandidateExperience/en/sites/{N}"),
+                          (H, f"https://{H}/hcmUI/CandidateExperience/en/sites/CX_1"),
+                          ("not a site", "https://acme.example/")):
+            got = bb.board_url({"ats": {"type": "oracle", "ref": ref}, "website": "https://acme.example/"})
+            if got != link:
+                errors += fail(f"oracle: the public link of {ref!r} is {got!r}, not {link!r}")
+        if len({bp.board_key("oracle", f"{H}|CX_1"), bp.board_key("oracle", f"{H}|CX_2")}) != 2 \
+                or bp.board_key("oracle", f"{H.upper()}|{N}") != bp.board_key("oracle", f"https://{H}|{N}") \
+                or bp.board_key("oracle", f"{H}|{N}") == bp.board_key("oracle", f"other.fa.us2.oraclecloud.com|{N}"):
+            errors += fail("oracle: a board's key is not its host and its site number: two sites of one "
+                           "host are one board, or one site under two spellings is two")
+    finally:
+        (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, ats.FETCH_DETAILS) = held[:5]
+        (ats.DETAIL_PAUSE, ats.ORACLE_ROWS_MAX, ats.ORACLE_SEARCHES_MAX, ats.ORACLE_DETAIL_MAX,
+         ats.ORACLE_ANSWER_MAX, ats._details) = held[6:]
+        ats._HOST_NOT_BEFORE.clear()
+        ats._HOST_NOT_BEFORE.update(held[5])
+        ats._LAST_429.pop(ats._gate_key(UNF), None)
+        shutil.rmtree(cache, ignore_errors=True)
+    return errors
+
+
 def check_successfactors_reads_its_career_site() -> int:
     """SAP SuccessFactors' Career Site Builder (2026-11-22), driven through
     ats.requests so every hop and every robots.txt ask is seen. Fixtures are
@@ -32506,6 +33126,8 @@ def check_what_the_second_review_of_the_new_readers_found_stays_fixed() -> int:
         "jobscore": "https://careers.jobscore.com/careers/acmegov",
         "clearcompany": "https://apply.clearcompany.com/acmegov",
         "phenom": "https://careers.acmegov.example/us/en/search-results",
+        # (a bare host is the old form: the site CX_1)
+        "oracle": "https://acme.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1",
         "zohorecruit": "https://acme.zohorecruit.com/jobs/Careers",
         "comeet": "https://www.comeet.com/jobs/acme/F7.009",
         "gusto": "https://jobs.gusto.com/boards/acme-c850a9b3", "gem": "https://jobs.gem.com/acme",
@@ -49259,7 +49881,7 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
 
       GIANTS IT COULD NOT SEE. The owner ruled the giants out of this round,
       and the door counted what the reader returned. The Workday reader asks
-      two sales searches and the Oracle reader takes one reply, so a company
+      two sales searches and the Oracle reader the site's sales categories, so a company
       with thousands of openings read as 180, or as 25, and was wired or
       filed. Now the board's own total is asked first (one request, and a
       giant is never read at all), and a board whose size nobody can show is
@@ -49477,7 +50099,7 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
         "workday/wdsmall/wd5/Careers": (9, ["Wd Small Co"]),
         "workday/wdhold/wd5/Careers": (12, None),
         "workday/wdunknown/wd5/External": (180, ["Wd Unknown Co"]),
-        "oracle/oracleco.fa.us2.oraclecloud.com": (25, ["Oracle Co"]),
+        "oracle/oracleco.fa.us2.oraclecloud.com|CX_5": (25, ["Oracle Co"]),
         "smartrecruiters/StatedBigCo": (40, ["Stated Big Co"]),
         "workable/zeroco": (0, ["Zero Co"]),
         "greenhouse/fewerco": (4, ["Fewer Co"]),
@@ -49573,7 +50195,7 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
                            element="iframe"),
         "wd-hold-co": one("wd-hold-co", "workday", ["wdhold", "wd5", "Careers"]),
         "wd-unknown-co": one("wd-unknown-co", "workday", ["wdunknown", "wd5", "External"]),
-        "oracle-co": one("oracle-co", "oracle", "oracleco.fa.us2.oraclecloud.com"),
+        "oracle-co": one("oracle-co", "oracle", "oracleco.fa.us2.oraclecloud.com|CX_5"),
         "stated-big-co": one("stated-big-co", "smartrecruiters", "StatedBigCo"),
         "zero-co": one("zero-co", "workable", "zeroco"),
         "fewer-co": one("fewer-co", "greenhouse", "fewerco", element="iframe"),
@@ -49715,7 +50337,7 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
             ("wd-hold-co", "HOLD", None, "states no employer name"),
             ("wd-unknown-co", "SKIP", "size-unknown", "asks only two sales searches"),
             ("wd-unknown-co", "SKIP", "size-unknown", "HTTP 429"),
-            ("oracle-co", "SKIP", "size-unknown", "takes one reply"),
+            ("oracle-co", "SKIP", "size-unknown", "reads only the site's sales categories"),
             ("stated-big-co", "SKIP", "giant", "the board states 2000 postings"),
             ("zero-co", "HOLD", None, "read no postings"),
             ("fewer-co", "HOLD", None, "already shows 11 postings"),
@@ -49753,13 +50375,13 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
         hold = {i: rows[i]["queue_row"] for i in got["HOLD"]}
 
         # giants: sized before read, and never read when the size is not known
-        if sorted(sized) != ["oracle/oracleco.fa.us2.oraclecloud.com",
+        if sorted(sized) != ["oracle/oracleco.fa.us2.oraclecloud.com|CX_5",
                              "workday/wdhold/wd5/Careers", "workday/wdsmall/wd5/Careers",
                              "workday/wdunknown/wd5/External"]:
             errors += fail(f"the board's own total was asked of {sorted(sized)}; it is asked "
                            f"once of each board whose reader does not read the whole board, "
                            f"and of no other")
-        for board in ("workday/wdunknown/wd5/External", "oracle/oracleco.fa.us2.oraclecloud.com"):
+        for board in ("workday/wdunknown/wd5/External", "oracle/oracleco.fa.us2.oraclecloud.com|CX_5"):
             if board in asked or board in probed:
                 errors += fail(f"{board}: a board whose size could not be shown was read "
                                f"anyway - up to 120 requests for a board that is skipped")
@@ -57856,6 +58478,8 @@ def check_the_boards_found_card_opens_what_it_names() -> int:
         # opens nothing)
         "ibmcareers, another page": {"type": "ibmcareers", "ref": "https://www.ibm.com/careers"},
         "ibmcareers, a last slash": {"type": "ibmcareers", "ref": "https://www.ibm.com/careers/search/"},
+        # (an Oracle site is its host and its site number; a bare host is the old form, CX_1)
+        "oracle, a site number": {"type": "oracle", "ref": "acme.fa.us2.oraclecloud.com|CX_7001"},
     })
     site_ = "https://www.acme.test"
     number = {"type": "workable", "ref": "710855"}
@@ -57910,6 +58534,8 @@ console.log(JSON.stringify(out));"""
         ("jibe", "https://careers.acme.test"),
         ("jibe as an address", "https://careers.acme.test"),
         ("oracle", "https://acme.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1"),
+        ("oracle, a site number",
+         "https://acme.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_7001"),
         ("adp", "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html"
                 "?cid=cbabd1ae-568b-4f70-933b-3f462f76c1b5&ccId=19000101_000001&lang=en_US"),
         ("adp with its ccId", "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/"
@@ -84152,6 +84778,7 @@ def main() -> int:
     errors += check_phenom_reads_two_searches_and_states_its_name_once()
     errors += check_eightfold_reads_its_list_whole_and_names_it_twice()
     errors += check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter()
+    errors += check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page()
     errors += check_successfactors_reads_its_career_site()
     errors += check_successfactors_unify_reads_its_sitemap()
     errors += check_what_the_second_review_of_the_new_readers_found_stays_fixed()
