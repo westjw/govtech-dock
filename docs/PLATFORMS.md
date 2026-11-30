@@ -44,7 +44,7 @@ measured_on lists the days the code or the research records a live measurement; 
 | [Jobvite](#jobvite) | `jobvite` | read | `fetch_jobvite` | `_jobvite` | 2026-11-19, 2026-11-21, 2026-11-22 |
 | [Jobvite (an account's XML feed)](#jobvite-an-accounts-xml-feed) | `jobvitefeed` | read | `fetch_jobvitefeed` | `_jobvitefeed` | 2026-11-20, 2026-11-23 |
 | [Lever](#lever) | `lever` | read | `fetch_lever` | `board_says` | 2026-08-23, 2026-11-18 |
-| [Oracle Recruiting Cloud](#oracle-recruiting-cloud) | `oracle` | read | `fetch_oracle` | - | unknown |
+| [Oracle Recruiting Cloud](#oracle-recruiting-cloud) | `oracle` | read | `fetch_oracle` | `_oracle` | 2026-11-29 |
 | [Paylocity](#paylocity) | `paylocity` | read | `fetch_paylocity` | `_paylocity` | 2026-08-23, 2026-11-18, 2026-11-22 |
 | [Phenom](#phenom) | `phenom` | read | `fetch_phenom` | `_phenom` | 2026-11-23, 2026-11-27, 2026-11-28 |
 | [Pinpoint](#pinpoint) | `pinpoint` | read | `fetch_pinpoint` | `_pinpoint` | 2026-11-19, 2026-11-21 |
@@ -760,26 +760,28 @@ On file today: 44 companies, 23 of them with roles. The last sweep (2026-11-22):
 
 ### Oracle Recruiting Cloud
 
-`oracle` · **read** · reader `ats.fetch_oracle` · no identity probe · measured unknown
+`oracle` · **read** · reader `ats.fetch_oracle` · identity probe `verify_boards._oracle` · measured 2026-11-29
 
-**How to spot it.** \<x>.fa.\<y>.oraclecloud.com. Discovery (discover_ats.MARKERS) files the host as type oracle, the host being the ref. find_site_boards does not take it as a board: fetch_oracle reads site CX_1 only, so a tenant with a named site cannot be read, and the finder tallies the host under elsewhere as 'oraclecloud' until it can.
+**How to spot it.** \<x>.fa.\<y>.oraclecloud.com. A company's own careers site can sit on its own domain and state the REST host and the site number in its page's \<base> (data-apibaseurl, data-sitenumber: Oracle's own, careers.oracle.com, states eeho.fa.us2.oraclecloud.com and CX_45001). The ref is '\<host>|\<site number>' (ats.oracle_ref); discovery (discover_ats.MARKERS) still files a bare host, which reads as the site CX_1, the one the first reader always asked. find_site_boards does not take it as a board, and the finder tallies the host under elsewhere as 'oraclecloud' until it can read a site number off a page: a tenant's address can name its site by a name that is not its number (.../sites/\<name> beside a number CX\_\<n>), so a number is never read out of an address.
 
 **Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
 
 - `oraclecloud`: An Oracle Recruiting Cloud host (\<x>.fa.\<y>.oraclecloud.com). It is in neither TENANT_FORMS nor \_NO_BOARD_IN_IT, so the finder's summary counts it under 'no reader for', although fetch_oracle exists.
 
-**How it publishes.** JSON: \<host>/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true&finder=findReqs;siteNumber=CX_1 -> items[].requisitionList[] with Title, PrimaryLocation, Id and ShortDescription or ExternalDescriptionStr. One reply, never paged.
+**How it publishes.** JSON: \<host>/hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true[&expand=requisitionList]&finder=findReqs;siteNumber=\<n>,limit=\<k>,offset=0[,selectedCategoriesFacet=\<id>],sortBy=POSTING_DATES_DESC -> items[0], the search's descriptor (SiteNumber, Offset, Limit, TotalJobsCount, SelectedCategoriesFacet, categoriesFacet and the other facets, each capped at 18 entries) with requisitionList[] when expanded (Id, Title, PostedDate, PrimaryLocation, PrimaryLocationCountry, ShortDescriptionStr, secondaryLocations[]). ORC answers at most 200 rows to any larger limit and says so nowhere (limit=700 answered 200 rows of 666 and echoed 700), so TotalJobsCount is what shows an answer short. The keyword matches any text of a job, not its title ('account executive' counted 666 of Oracle's 2,880), so the reader asks the site's own sales filter instead: its categories. One unfiltered answer lists them; each whose name carries the whole word 'sales' (Oracle's 'Sales', 145 jobs, and 'Pre Sales', 72, on 2026-11-29) is asked once, whole, and a search counting more than 200 raises. The ad is the detail resource, \<host>/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails?onlyData=true&finder=ById;Id="\<id>",siteNumber=\<n>, one request a posting behind FETCH_DETAILS: ExternalDescriptionStr, ExternalResponsibilitiesStr and ExternalQualificationsStr (the last states the pay), and nothing else of it - it carries a contact and a hiring manager's fields (null on the one read).
 
-**Public link** (`build_board.board_url`). board_url links the ref when it is a full address, else the company's website.
+**Public link** (`build_board.board_url`). The candidate site's own page, https://\<host>/hcmUI/CandidateExperience/en/sites/\<site number> (build_board.board_url; the desk's card opens the same); a bare host is the old form, the site CX_1. A posting is \<that>/job/\<Id>, which answered 200 and drew that posting's own og:title on 2026-11-29.
 
-**robots.txt.** Not asked: read through ats.\_get. Not measured.
+**robots.txt.** Asked at every hop through ats.follow for every request (ats.\_ora_take: the answers and the page alike, never ats.\_get). Neither eeho.fa.us2.oraclecloud.com nor careers.oracle.com has a robots.txt (404: allowed, measured 2026-11-29); the posting pages carry a robots meta tag of noindex, nofollow, and no page of a posting is read by the reader.
 
-**Where it names its employer.** No identity probe: verify_boards.board_says answers 'no identity probe written for oracle'.
+**Where it names its employer.** verify_boards.\_oracle reads the candidate site's own page once: its og:site_name ('Oracle'), agreeing with its \<title> ('Oracle'), the page held to the ref first (its one \<base> must state the very site number and host the ref carries), and the site's own count of jobs for n. The feed states no employer: LegalEmployer, BusinessUnit, Department and Organization are null on every row and the organizations facet reads an internal label.
 
 **Quirks.**
 
-- UNVERIFIED: no company on file used the type when the reader was written, so nothing live was probed, and an empty Oracle description is not 'this tenant publishes no descriptions'.
-- Its size cannot be asked (the reader takes one reply and never pages: wire_found.PARTIAL), so the wiring door skips every Oracle find; whether Oracle finds are worth a way to ask is the owner's to settle.
+- The category list is the site's top 18: Oracle's categories summed to 2,877 of its 2,880 jobs, so a tiny sales category could be left off it, and a seller filed under a category whose name lacks 'sales' is not read. Of Oracle's 145 'Sales' jobs, 111 are a seller's by roles.giant_keeps (87 in the US), and the 36 seller titles among the first 200 'account executive' keyword hits were all in 'Sales'; 'Pre Sales' held none.
+- A site's page can name it by a name that is not its number (a tenant read .../sites/\<name> beside the number CX_16), so the ref carries the number and the reader never derives one from an address.
+- Every request of a read: one unfiltered answer, one search a sales category (at most 4), and under FETCH_DETAILS one detail a row (at most 300). Oracle: 4 requests a night, 217 rows, robots.txt included.
+- The door asks the site's count (add_company.board_total) before it reads, and asks the unfiltered answer again inside the read: two small requests a plan.
 
 <!-- live -->
 

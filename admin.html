@@ -5202,6 +5202,13 @@ function boardUrlFor(f, c){
     const site = c && typeof c.website === 'string' ? c.website.trim() : '';
     return boardFoundPage(c) || (/^https?:\/\//i.test(site) ? site : '#');
   }
+  if (f.type === 'oracle') {
+    // the candidate site's own page: its host and its site number, "host|CX_45001"
+    // (a bare host is the old form, the site CX_1)
+    const [host, num] = r.split('|');
+    return 'https://' + host.trim() + '/hcmUI/CandidateExperience/en/sites/'
+      + encodeURIComponent((num || 'CX_1').trim());
+  }
   if (f.type === 'adp') {
     // the portal's cid, with its ccId after a bar when it needs one
     const [cid, cc] = r.split('|');
@@ -5220,7 +5227,6 @@ function boardUrlFor(f, c){
            icims:'https://'+r+'.icims.com',
            smartrecruiters:'https://careers.smartrecruiters.com/'+r,
            jibe:'https://'+r,
-           oracle:'https://'+r+'/hcmUI/CandidateExperience/en/sites/CX_1',
            gusto:'https://jobs.gusto.com/boards/'+r,
            gem:'https://jobs.gem.com/'+r,
            hirebridge:'https://recruit.hirebridge.com/v3/jobs/list.aspx?cid='+encodeURIComponent(r),

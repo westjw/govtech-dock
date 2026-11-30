@@ -146,16 +146,19 @@ import verify_boards                                   # noqa: E402
 GIANT = 500
 GIANT_WHY = "giant - skipped this round on the owner's ruling of 2026-11-18"
 # A READER THAT DOES NOT READ THE WHOLE BOARD CANNOT SHOW A BOARD IS SMALL.
-# The Workday reader asks two sales searches and the Oracle reader takes one
-# reply, so 180 rows from either is as likely a company with 4,000 openings
-# as one with 200 - and the first draft of this door wired exactly that, on
+# The Workday reader asks two sales searches and the Oracle reader asks the
+# site's sales categories, so 180 rows from either is as likely a company with
+# 4,000 openings as one with 200 - and the first draft of this door wired exactly that, on
 # the strength of a count that was never the board's. For these the board's
 # OWN total is asked first (add_company.board_total, one request, and a giant
 # is then never read at all). Where no total can be had the size is unknown,
 # and unknown is skipped with the giants: "probably small" is not this door's
 # to decide, and a giant in the owner's queue is what his ruling ruled out.
 PARTIAL = {"workday": "the Workday reader asks only two sales searches",
-           "oracle": "the Oracle reader takes one reply and never pages",
+           # (the site's own sales categories, each read whole in one answer
+           # since 2026-11-29; the size is the unfiltered answer's count of
+           # jobs, ats.oracle_total)
+           "oracle": "the Oracle reader reads only the site's sales categories",
            # (its two keyword searches, each read whole through the site's
            # own API since 2026-11-28; the size is the unfiltered search
            # page's totalHits, its postings, ats.phenom_total: 2026-11-27)

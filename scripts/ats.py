@@ -57,9 +57,13 @@ Where the description lives, per board (measured, 2026-08-23):
     eightfold    /api/pcsx/position_details -> data.jobDescription, and nothing
                  else of that answer (it can name the people a candidate would
                  work with); never written to the HTTP cache (2026-11-27)
+    oracle       recruitingCEJobRequisitionDetails -> the three ad fields the
+                 candidate page prints, and nothing else of that answer (it
+                 can name a contact and a hiring manager); never cached, at
+                 most ORACLE_DETAIL_MAX a read (2026-11-29)
 
   nothing published
-    oracle       no company on file uses it; unverified either way
+    (none)
 
   not asked at all
     trinethire   the posting page carries the ad; it is never asked, flag or
@@ -2203,35 +2207,445 @@ def fetch_paylocity(ref: str) -> list[dict]:
     return out
 
 
-def fetch_oracle(ref: str) -> list[dict]:
-    """Oracle Recruiting Cloud. `ref` is the host it was discovered on.
+# ---- oracle: Oracle Recruiting Cloud (ORC) candidate-experience sites ----------
+#
+# Oracle's own careers site (careers.oracle.com) is an ORC site: host
+# eeho.fa.us2.oraclecloud.com, site number CX_45001 (measured 2026-11-29; 7
+# requests). ORC answers every candidate-experience site, whatever employer
+# owns it, at the same two public REST resources, so this reader is generic:
+# THE HOST AND THE SITE NUMBER ARE THE REF'S, never constants here.
+#
+# THE REF is "<host>|<site number>" (`oracle_ref`): the REST host (a
+# <label>.fa.<label>.oraclecloud.com, lower-case) and the site's NUMBER, which
+# the page's <base> states as data-sitenumber. The number is not the name in
+# the site's address on every tenant (a tenant's page can read .../sites/
+# Lucyzodion while its number is CX_16), which is why it is stated and never
+# derived from an address. The one-string form every older ref is - a host, or
+# its https origin - stays readable as the site the old reader always asked,
+# CX_1 (ORACLE_SITE_OLD; no company on file holds one).
+#
+# WHAT IS ASKED, EVERY REQUEST A PAGE-LIKE ONE (`_ora_take`: robots.txt first
+# at every hop, the crawler's own name at the host gate, no redirect followed -
+# one to itself included - the answer read as a stream capped as it arrives,
+# nothing written to the HTTP cache; never `_get`, which follows redirects):
+#   GET /hcmRestApi/resources/latest/recruitingCEJobRequisitions?onlyData=true
+#       [&expand=requisitionList]&finder=findReqs;siteNumber=<n>,limit=<k>,
+#       offset=0[,selectedCategoriesFacet=<id>],sortBy=POSTING_DATES_DESC
+#   GET /hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails
+#       ?onlyData=true&finder=ById;Id="<id>",siteNumber=<n>
+#
+# THE KEYWORD IS NOT A SALES SEARCH, SO IT IS NEVER ASKED. `keyword="account
+# executive"` answered 666 of Oracle's 2,880 jobs (engineers, data-centre
+# operators: it matches any text of a job, not its title), and 'sales' would
+# match most of the site. The site's own sales filter is its CATEGORY facet,
+# which the page offers every candidate: Oracle's 'Sales' (145 jobs on
+# 2026-11-29) and 'Pre Sales' (72). So the reader asks the site's categories
+# (one unfiltered answer: `oracle_site`), takes each whose name carries the
+# whole word 'sales' (`oracle_sales`; at most ORACLE_SEARCHES_MAX), and asks
+# each category ONE search, whole. Of Oracle's 145 'Sales' jobs, 111 are a
+# seller's by roles.giant_keeps (87 in the US), and the 36 seller titles in
+# the first 200 'account executive' keyword hits were ALL inside the 'Sales'
+# category. NOT FOUND BY THIS: a seller filed under a category whose name
+# lacks 'sales'. The category list is the site's top 18 (the unfiltered
+# answer's categories summed to 2,877 of 2,880 jobs, the facets of titles and
+# places stop at 18 too), so a tiny sales category could be left off it.
+#
+# A SEARCH IS READ WHOLE OR NOT AT ALL. ORC caps one answer at 200 rows
+# WITHOUT SAYING SO: limit=700 answered 200 rows of a search counting 666 and
+# echoed Limit 700. So the answer's TotalJobsCount must be exactly the rows it
+# carries, and a search counting more than ORACLE_ROWS_MAX raises - it is never
+# paged (offset pages of a date sort cut through rows posted the same day: the
+# Phenom reader's lesson) and never read in part.
+#
+# THE ZERO IS NOT MEASURED. A site whose unfiltered answer counts 0 is not read
+# as one with nothing open (a ref nobody holds could answer so): it raises.
+# So does a sales category the site's own facet counted that answers none.
+#
+# THE ROWS: Title, the posting's own page on the site -
+# https://<host>/hcmUI/CandidateExperience/en/sites/<n>/job/<Id>, which
+# answered 200 and drew that posting's own og:title (2026-11-29) - posted =
+# PostedDate (a day), the place PrimaryLocation as the site writes it ('Austin,
+# TX, United States', or 'United States' alone for a role open in many). The
+# secondary places are not read: they move, and the posting's id hashes its
+# place. The office hint is the country code the row states (PrimaryLocation
+# Country: 'US', 'IN'), never a city or a state parsed out of a string. No
+# mode (WorkplaceType is blank on every row measured) and no pay of its own.
+#
+# THE AD, behind FETCH_DETAILS like every reader whose ad is one request a
+# posting (`oracle_ad`): the detail's ExternalDescriptionStr, ExternalResponsi-
+# bilitiesStr and ExternalQualificationsStr - the three the CE page prints; the
+# pay of a posting is in the last (Oracle states '$136,700 to $243,800 per
+# annum' there, and salary.parse reads it) - and NOTHING else of that answer:
+# it carries ExternalContactName, ExternalContactEmail and HiringManager, which
+# name people where a tenant fills them (null on the one read), and the same
+# text as the internal ad. At most ORACLE_DETAIL_MAX ads a read, asked only of
+# the rows the searches returned (and, for the role review, of the titles it
+# asks for: scope_review replaces _details), each held to be that very posting
+# (its Id, its Title). The list's ShortDescriptionStr is a recruiter's summary,
+# never the ad: a row's jd is "" until the detail is read.
+#
+# THE EMPLOYER: the feed states none (LegalEmployer, BusinessUnit, Department
+# and Organization are null on every row; the organizations facet reads
+# 'CLBPTS - All Lines of Business', an internal label). The site's own page
+# does: <meta property="og:site_name" content="Oracle"> agreeing with its
+# <title> (`oracle_said`, verify_boards._oracle), and its <base> states the
+# very host and site number the ref carries.
+ORACLE_SITE_OLD = "CX_1"
+ORACLE_ROWS_MAX = 200               # rows one answer carries (measured: limit=700 gave 200)
+ORACLE_SEARCHES_MAX = 4             # sales categories one read asks, one request each
+ORACLE_DETAIL_MAX = 300             # ads one read asks, behind FETCH_DETAILS
+ORACLE_ANSWER_MAX = 3_000_000       # bytes of one answer (200 rows: 0.4 MB)
+ORACLE_PAGE_MAX = 2_000_000         # bytes of the site's page (42 KB)
+_ORA_LABEL = r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
+_ORA_HOST = re.compile(rf"{_ORA_LABEL}\.fa\.{_ORA_LABEL}\.oraclecloud\.com")
+_ORA_SITE = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,39}")
+_ORA_ID = re.compile(r"[0-9]{1,20}")
+_ORA_DAY = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
+_ORA_COUNTRY = re.compile(r"[A-Z]{2}")
+_ORA_SALES = re.compile(r"\bsales\b", re.I)
+_ORA_BASE = re.compile(r"<base\b[^<>]{0,4000}>", re.I)
+ORACLE_AD_FIELDS = ("ExternalDescriptionStr", "ExternalResponsibilitiesStr",
+                    "ExternalQualificationsStr")
 
-    UNVERIFIED for descriptions: no company on file uses this type, so there
-    was nothing live to probe. The requisition list is documented to carry a
-    ShortDescription on some tenants and not others, so it is read when present
-    and left empty when not - which is the honest outcome either way. Nobody
-    should read an empty Oracle jd as "this tenant publishes no descriptions"
-    until one has actually been looked at.
-    """
-    host = ref if ref.startswith("http") else f"https://{ref}"
-    api = (f"{host.rstrip('/')}/hcmRestApi/resources/latest/"
-           "recruitingCEJobRequisitions?onlyData=true"
-           "&finder=findReqs;siteNumber=CX_1")
-    data = _json(_get(api))
-    out = []
-    items = (data or {}).get("items") or []
-    for block in items:
-        for j in block.get("requisitionList", []) or []:
-            title = (j.get("Title") or "").strip()
-            if not title:
+
+def oracle_ref(ref) -> tuple[str, str]:
+    """(host, site number) a ref names, or AtsError: "<host>|<site number>",
+    a two-string list of the same, or the one-string form every older ref is -
+    a host, or its https origin - read as the site the old reader asked
+    (ORACLE_SITE_OLD). The host is an ORC host, <label>.fa.<label>.oraclecloud
+    .com, lower-cased; the site number letters, digits, '_' and '-' as written.
+    Nothing else: no address with a path (its site is the name in the address,
+    which is not always the number), no port, no other host."""
+    if isinstance(ref, (list, tuple)):
+        parts = [p.strip() if isinstance(p, str) else None for p in ref]
+        if len(parts) != 2 or None in parts:
+            raise AtsError(f"not an Oracle Recruiting Cloud site: {str(ref)[:120]!r} (a site is its "
+                           f"host and its site number, '<host>|<site number>')")
+        host, site = parts
+    elif isinstance(ref, str):
+        s = ref.strip()
+        if "|" in s:
+            host, _bar, site = (p.strip() for p in s.partition("|"))
+        else:
+            host, site = s.removeprefix("https://").rstrip("/"), ORACLE_SITE_OLD
+    else:
+        raise AtsError(f"not an Oracle Recruiting Cloud site: {str(ref)[:120]!r} (a site is its host "
+                       f"and its site number, '<host>|<site number>')")
+    host = host.lower()
+    if not _ORA_HOST.fullmatch(host) or not _ORA_SITE.fullmatch(site):
+        raise AtsError(f"not an Oracle Recruiting Cloud site: {str(ref)[:120]!r} (a site is a "
+                       f"<label>.fa.<label>.oraclecloud.com host and its site number, "
+                       f"'<host>|<site number>')")
+    return host, site
+
+
+def oracle_page_url(host: str, site: str) -> str:
+    """The site's own page, which a person opens: the board's public link."""
+    return f"https://{host}/hcmUI/CandidateExperience/en/sites/{site}"
+
+
+def oracle_posting_url(host: str, site: str, req_id: str) -> str:
+    """One posting's own page on the site (its og:title is the posting's)."""
+    return f"{oracle_page_url(host, site)}/job/{req_id}"
+
+
+def oracle_list_url(host: str, site: str, limit: int, category: int | str | None = None) -> str:
+    """The requisitions resource asked for one search: unfiltered with limit 1
+    (the descriptor and the facets only: no expand, no rows), or one category
+    (selectedCategoriesFacet=<its id>) with its rows expanded."""
+    finder = f"findReqs;siteNumber={site},limit={limit},offset=0"
+    if category is not None:
+        finder += f",selectedCategoriesFacet={category}"
+    expand = "&expand=requisitionList" if category is not None else ""
+    return (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitions"
+            f"?onlyData=true{expand}&finder={finder},sortBy=POSTING_DATES_DESC")
+
+
+def oracle_detail_url(host: str, site: str, req_id: str) -> str:
+    return (f"https://{host}/hcmRestApi/resources/latest/recruitingCEJobRequisitionDetails"
+            f"?onlyData=true&finder=ById;Id=\"{req_id}\",siteNumber={site}")
+
+
+def _ora_take(url: str, cap: int) -> tuple[bytes, str, str | None]:
+    """(the body, its content-type, the charset requests read) of ONE GET to
+    an ORC host, asked as a page is: robots.txt first at every hop (follow),
+    the crawler's own name at the host gate (_one), any redirect refused
+    before anything is asked of where it points - a site answers where it is
+    asked, so a hop to itself is refused too - and the body refused past `cap`
+    bytes as they arrive. A 429 is honoured at the gate and raised, any other
+    answer but a 200 is an error, and the network failing on the way is a
+    network error. Nothing is written to the HTTP cache: a detail's answer
+    can name a person (ExternalContactName, HiringManager) and is served with
+    max-age=1800."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"a redirect, not followed: {url} leads off to {str(u)[:160]} - an Oracle "
+                           f"Recruiting Cloud site answers where it is asked, and is not read as a "
+                           f"site with nothing open")
+    resp = follow(url, lambda u: _one(u, stream=True), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        try:
+            for chunk in resp.iter_content(chunk_size=65536):
+                raw += chunk
+                if len(raw) > cap:
+                    raise AtsError(f"more than {cap:,} bytes, this reader's cap: it is not read, and "
+                                   f"never read in part ({url})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+        ctype = str((getattr(resp, "headers", None) or {}).get("content-type") or "")
+        declared = getattr(resp, "encoding", None)
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    return bytes(raw), ctype, declared
+
+
+def _ora_json(url: str) -> dict:
+    """The JSON object one ORC answer is, or AtsError."""
+    raw, _ctype, _declared = _ora_take(url, ORACLE_ANSWER_MAX)
+    try:
+        got = json.loads(raw.decode("utf-8"))
+    except ValueError as exc:                      # (UnicodeDecodeError is one)
+        raise AtsError(f"Oracle did not answer JSON ({str(exc)[:80]}), so it is not read ({url})") from exc
+    if not isinstance(got, dict):
+        raise AtsError(f"Oracle answered JSON that is not an object, so it is not read ({url})")
+    return got
+
+
+def _ora_page(url: str) -> str:
+    """One page of the site (_ora_take), decoded by the one charset rule."""
+    raw, ctype, declared = _ora_take(url, ORACLE_PAGE_MAX)
+    charset = best_charset(raw, ctype, declared)
+    try:
+        return raw.decode(charset or "utf-8", errors="replace")
+    except LookupError:                            # a charset Python does not know
+        return raw.decode("utf-8", errors="replace")
+
+
+def oracle_answer(got: dict, url: str, site: str, limit: int, category: str | None = None,
+                  rows: bool = False) -> tuple[int, list[dict]]:
+    """(TotalJobsCount, the requisitions the answer carries) of one search, or
+    AtsError for an answer that is not THAT search read whole in the shape
+    measured: one item, the search's descriptor, naming this site number,
+    offset 0, the limit asked, the category asked (None: none) and no keyword;
+    a TotalJobsCount that is an integer; and, where the rows were asked for,
+    a requisitionList of exactly that many distinct postings (Id) and no more
+    than ORACLE_ROWS_MAX of them - ORC answers 200 rows to any larger limit
+    and echoes the limit asked, so the count is what says the answer is
+    short. Each refusal says why first and where last."""
+    items = got.get("items")
+    if not (isinstance(items, list) and len(items) == 1 and isinstance(items[0], dict)):
+        raise AtsError(f"the site's answer is not in the shape measured (one search, in items), so it "
+                       f"is not read ({url})")
+    it = items[0]
+    total, said_site = it.get("TotalJobsCount"), it.get("SiteNumber")
+    if said_site != site:
+        raise AtsError(f"another site's answer: it answered the site {str(said_site)[:40]!r}, not "
+                       f"{site}, and is not read as this one ({url})")
+    echoed = it.get("SelectedCategoriesFacet")
+    if (type(it.get("Offset")) is not int or it["Offset"] != 0
+            or type(it.get("Limit")) is not int or it["Limit"] != limit
+            or (None if echoed is None else str(echoed)) != category
+            or it.get("Keyword") not in (None, "")):
+        raise AtsError(f"another search's answer: its offset, limit, category or keyword is not the "
+                       f"one asked, and it is not read as this search ({url})")
+    if type(total) is not int or total < 0:
+        raise AtsError(f"the site's answer states no count of jobs in the shape measured "
+                       f"(TotalJobsCount), so it is not read ({url})")
+    if not rows:
+        return total, []
+    reqs = it.get("requisitionList")
+    if not (isinstance(reqs, list) and all(isinstance(r, dict) for r in reqs)):
+        raise AtsError(f"the site's answer carries no list of jobs in the shape measured "
+                       f"(requisitionList), so it is not read ({url})")
+    if total > ORACLE_ROWS_MAX:
+        raise AtsError(f"the search counts {total} jobs, more than the {ORACLE_ROWS_MAX} one answer "
+                       f"carries: not read, and never read in part ({url})")
+    if len(reqs) != total:
+        raise AtsError(f"the search counts {total} jobs and its answer carries {len(reqs)}: never read "
+                       f"in part ({url})")
+    if len({r.get("Id") for r in reqs}) != total:
+        raise AtsError(f"the search counts {total} jobs and its rows are {len({r.get('Id') for r in reqs})} "
+                       f"by Id: never read in part ({url})")
+    return total, reqs
+
+
+def oracle_site(ref) -> dict:
+    """{host, site, url, total, categories}: the site's UNFILTERED answer, one
+    request - the whole site's count of jobs, and its categories as its own
+    facet lists them, each {id, name, count}. Raises AtsError for a site that
+    answers in another shape, counts no job at all (see THE ZERO IS NOT
+    MEASURED) or lists categories in a form not measured (an integer Id, a
+    name, a count of one or more)."""
+    host, site = oracle_ref(ref)
+    url = oracle_list_url(host, site, 1)
+    got = _ora_json(url)
+    total, _ = oracle_answer(got, url, site, 1)
+    if total == 0:
+        raise AtsError(f"the site counts no job at all: a site with nothing on it is not measured, so "
+                       f"it is not read as one with nothing open ({url})")
+    facet = got["items"][0].get("categoriesFacet")
+    cats = []
+    for f in facet if isinstance(facet, list) else ():
+        ok = (isinstance(f, dict) and type(f.get("Id")) is int and f["Id"] > 0
+              and isinstance(f.get("Name"), str) and _text(f["Name"])
+              and type(f.get("TotalCount")) is int and f["TotalCount"] >= 1)
+        if not ok:
+            raise AtsError(f"the site's categories are not in the shape measured (an integer Id, a "
+                           f"Name, a TotalCount of one or more), so they are not read ({url})")
+        cats.append({"id": f["Id"], "name": _text(f["Name"]), "count": f["TotalCount"]})
+    if not isinstance(facet, list) or not cats or len({c["id"] for c in cats}) != len(cats):
+        raise AtsError(f"the site lists no categories, or one twice, so its sales filter is not "
+                       f"read ({url})")
+    return {"host": host, "site": site, "url": url, "total": total, "categories": cats}
+
+
+def oracle_total(ref) -> int:
+    """How many jobs the WHOLE site holds, by its own count: the unfiltered
+    answer's TotalJobsCount (one request). The reader asks only the sales
+    categories, so its rows say nothing of the site's size, and the door
+    (add_company.board_total) needs the size before it reads."""
+    return oracle_site(ref)["total"]
+
+
+def oracle_sales(site: dict) -> list[dict]:
+    """The site's own sales filter: each category whose name carries the whole
+    word 'sales' ('Sales', 'Pre Sales'), in the order the site lists them, or
+    AtsError where it names none or more than ORACLE_SEARCHES_MAX (never read
+    in part, and never a guess at which)."""
+    sales = [c for c in site["categories"] if _ORA_SALES.search(c["name"])]
+    if not sales:
+        raise AtsError(f"the site names no sales category among its {len(site['categories'])} "
+                       f"categories, so its sales filter cannot be asked and the site is not read "
+                       f"({site['url']})")
+    if len(sales) > ORACLE_SEARCHES_MAX:
+        raise AtsError(f"the site names {len(sales)} sales categories, more than the "
+                       f"{ORACLE_SEARCHES_MAX} one read asks: not read, and never read in part "
+                       f"({site['url']})")
+    return sales
+
+
+def oracle_row(r: dict, host: str, site: str, url: str = "the search") -> dict:
+    """One row, or AtsError for one that does not read as a posting (an Id in
+    no other form than digits, no title): a search is never read in part.
+    `_ora_id` (the Id, for oracle_ad) leaves with the read."""
+    rid, title = r.get("Id"), r.get("Title")
+    if not isinstance(rid, str) or not _ORA_ID.fullmatch(rid):
+        raise AtsError(f"a row has no Id in the site's own form (digits), so the search is not read "
+                       f"in part ({url})")
+    title = _text(title) if isinstance(title, str) else ""
+    if not title:
+        raise AtsError(f"a row has no title, so the search is not read in part ({url})")
+    where, day = r.get("PrimaryLocation"), r.get("PostedDate")
+    country = r.get("PrimaryLocationCountry")
+    return {"title": title,
+            "location": _text(where) if isinstance(where, str) else "",
+            "url": oracle_posting_url(host, site, rid),
+            "posted": posted_date(day) if isinstance(day, str) and _ORA_DAY.fullmatch(day) else None,
+            "office_hint": (office_hint(None, None, country)
+                            if isinstance(country, str) and _ORA_COUNTRY.fullmatch(country) else None),
+            "jd": "", "_ora_id": rid}
+
+
+def oracle_ad(host: str, site: str, req_id: str, title: str) -> str:
+    """The employer's own ad for one posting, from the detail resource (one
+    request): the three fields the page prints (ORACLE_AD_FIELDS), each as
+    plain text, joined by a blank line - "" where the posting gives none - or
+    AtsError for an answer that is not this very posting on this site (one
+    item, its Id and its Title the row's: _details then keeps the row as it
+    is). Nothing else of the answer is read: not ExternalContactName,
+    ExternalContactEmail or HiringManager (people), not the internal ad."""
+    if not _ORA_ID.fullmatch(req_id or ""):
+        raise AtsError(f"{req_id!r} is not a posting's Id on {host}")
+    url = oracle_detail_url(host, site, req_id)
+    items = _ora_json(url).get("items")
+    it = items[0] if isinstance(items, list) and len(items) == 1 and isinstance(items[0], dict) else None
+    if it is None or it.get("Id") != req_id or _text(it.get("Title")) != _text(title):
+        raise AtsError(f"the detail does not answer as that posting ({req_id}) on {site} ({url})")
+    parts = [plain_html(it[k]) for k in ORACLE_AD_FIELDS if isinstance(it.get(k), str)]
+    return "\n\n".join(p for p in parts if p)
+
+
+def fetch_oracle(ref) -> list[dict]:
+    """The rows of the site's sales categories, each category read whole in
+    one answer (see the notes above): the unfiltered answer once - the site's
+    count and its categories - then one search a sales category. The ad of a
+    row only behind FETCH_DETAILS, one request a row, at most
+    ORACLE_DETAIL_MAX (a row past it keeps jd "", which says only that the
+    site was not asked)."""
+    site = oracle_site(ref)
+    host, number = site["host"], site["site"]
+    rows, seen = [], set()
+    for cat in oracle_sales(site):
+        url = oracle_list_url(host, number, ORACLE_ROWS_MAX, cat["id"])
+        total, reqs = oracle_answer(_ora_json(url), url, number, ORACLE_ROWS_MAX, str(cat["id"]), rows=True)
+        if total == 0:
+            raise AtsError(f"the site's own facet counted {cat['count']} jobs in its {cat['name']!r} "
+                           f"category and the search for it answers none: not read as an empty "
+                           f"category ({url})")
+        for r in reqs:
+            row = oracle_row(r, host, number, url)
+            if row["_ora_id"] in seen:             # a posting in two categories is one
                 continue
-            out.append({"title": title,
-                        "location": (j.get("PrimaryLocation") or "").strip(),
-                        "url": f"{host.rstrip('/')}/hcmUI/CandidateExperience/en/"
-                               f"sites/CX_1/job/{j.get('Id', '')}",
-                        "jd": plain_html(j.get("ShortDescription")
-                                         or j.get("ExternalDescriptionStr") or "")})
-    return out
+            seen.add(row["_ora_id"])
+            rows.append(row)
+        if len(seen) > site["total"]:
+            raise AtsError(f"the site's own count is not its size: its unfiltered answer counts "
+                           f"{site['total']} jobs and its sales categories read {len(seen)} of them, "
+                           f"so it is not read ({site['url']})")
+    if FETCH_DETAILS:
+        count = {"asked": 0, "past": 0}
+
+        def ad(row):
+            if count["asked"] >= ORACLE_DETAIL_MAX:
+                count["past"] += 1
+                raise AtsError(f"more than {ORACLE_DETAIL_MAX} ads in one read")
+            count["asked"] += 1
+            return oracle_ad(host, number, row["_ora_id"], row["title"]), None
+        _details(rows, ad)
+        if count["past"]:
+            print(f"  oracle: {host}: the read asked its cap of {ORACLE_DETAIL_MAX} ads and {count['past']} "
+                  f"row(s) past it keep no ad (jd \"\" is 'not asked', never 'no ad')", file=sys.stderr)
+    for r in rows:
+        r.pop("_ora_id", None)
+    return rows
+
+
+def oracle_said(ref) -> dict:
+    """{host, site, url, site_name, titles}: what the site's own page states -
+    its og:site_name and its <title>s (phenom_said: the one reader of a
+    <head>) - one request, or AtsError for a page that is not this site's: its
+    <base> (the one) must state the very site number (data-sitenumber) and
+    host (data-apibaseurl) the ref carries. A page for another site, or none,
+    states nothing for this one; and a name is never read where the page was
+    not held to the ref (verify_boards._oracle)."""
+    host, site = oracle_ref(ref)
+    url = oracle_page_url(host, site)
+    page = _ora_page(url)
+    # (the <head> only, its scripts and comments left out: a <base> a script
+    # writes into a string or a comment holds is none)
+    end = lower_same(page).find("</head")
+    head = _TAG.sub(" ", _COMMENT.sub(" ", page[:end] if end >= 0 else page[:65536]))
+    bases = _ORA_BASE.findall(head)
+    attrs = {k.lower(): (a or b) for k, a, b in _PH_ATTR.findall(bases[0])} if len(bases) == 1 else {}
+    if attrs.get("data-sitenumber") != site or attrs.get("data-apibaseurl") not in (
+            f"https://{host}:443", f"https://{host}"):
+        raise AtsError(f"not this site's page: its <base> states the site "
+                       f"{str(attrs.get('data-sitenumber'))[:40]!r} on {str(attrs.get('data-apibaseurl'))[:80]!r}"
+                       f", not {site} on https://{host}:443 ({url})")
+    name, titles = phenom_said(page)
+    return {"host": host, "site": site, "url": url, "site_name": name, "titles": titles}
 
 
 # ------------------------------------------------- server-rendered HTML boards

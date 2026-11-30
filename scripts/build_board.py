@@ -480,6 +480,14 @@ def board_url(c: dict) -> str | None:
             return ats.phenom_search_url(ats.phenom_base(ref))
         except ats.AtsError:
             return c.get("website")
+    if kind == "oracle":
+        # the candidate site's own page, https://<host>/hcmUI/CandidateExperience/
+        # en/sites/<site number>: the site the reader reads (the old one-string
+        # form, a bare host, is the site CX_1); a ref that is no site: their website
+        try:
+            return ats.oracle_page_url(*ats.oracle_ref(ref))
+        except ats.AtsError:
+            return c.get("website")
     if kind == "eightfold":
         # the careers page with its group, https://<host>/careers?domain=<group>:
         # every opening, each linking its own page; a ref that is no board:
