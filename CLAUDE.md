@@ -6478,8 +6478,8 @@ rewired by this; the session runs the door.
   to 10), each once, '; ' between; the office hint from city, state and country_code,
   a 'Virtual Location - <state>' no city; **the ad kept in full** (`jd`: the
   description, then 'Basic Qualifications' and 'Preferred Qualifications', all three
-  on 275 of 275 rows), the pay read from its text by `plain_rows` ('<place> -
-  142,800.00 - 193,200.00 USD annually': 149 of the 230 rows); no mode (the feed's
+  on 275 of 275 rows), the pay read from its text by `plain_rows` ('USA, TX,
+  Austin - 100,000.00 - 150,000.00 USD annually': 149 of the 230 rows); no mode (the feed's
   location type is VIRTUAL for most 'Virtual Location' rows and ONSITE for one).
 - **The size** (`ats.amazonjobs_total`, `add_company.board_total`, `wire_found.PARTIAL`):
   one request for one row, the business's count in the USA (4,784 for AWS), which may

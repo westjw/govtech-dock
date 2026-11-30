@@ -7525,7 +7525,7 @@ def phenom_total(ref) -> int:
 # text: query, filterFacets, start, size, locationFacets). hits is a count
 # capped at 10,000. A row carries the whole ad (description,
 # basic_qualifications, preferred_qualifications), and the pay as text at the
-# end of it, 'USA, NJ, Jersey City - 157,100.00 - 212,600.00 USD annually' (no
+# end of it, 'USA, TX, Austin - 100,000.00 - 150,000.00 USD annually' (no
 # field): salary.parse reads it off 91 of the 127 sales rows, through
 # plain_rows.
 #
