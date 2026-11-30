@@ -6463,9 +6463,14 @@ rewired by this; the session runs the door.
   count leaves, a row with no title, company_name, id or an address other than
   `/en/jobs/<number>/<slug>` naming its own number, a row of another category in the
   category's search, a redirect (to itself too), a non-200, a 429 (honoured at the
-  gate), non-JSON, JSON that is no object or an answer past 6,000,000 bytes (read as
-  a stream and refused as it arrives; 100 rows are 1.1 MB) each raises, kept Unknown
-  with its words first and its address last. **The one zero** is a TERM search with hits 0,
+  gate), non-JSON, JSON that is no object, an answer past 6,000,000 bytes (read as
+  a stream and refused as it arrives; 100 rows are 1.1 MB) or one that does not arrive
+  whole within `ats.ANSWER_SECONDS` (60: `requests`' timeout is per socket read, so a
+  host dripping a few bytes every few seconds kept a reader that stopped only at its
+  byte cap for hours - 5 bytes a second is about 55 hours to IBM's 1 MB; the clock is
+  asked per chunk, here, in IBM's and in Oracle's helpers alone: Phenom's, Workday's
+  and the Jobvite and JobScore feeds share the gap and are unchanged) each raises, kept
+  Unknown with its words first and its address last. **The one zero** is a TERM search with hits 0,
   jobs [] and its echo. **The site's own sales category answering nothing raises**
   (`ats.amazonjobs_search`; 127 AWS rows on 2026-11-29): the echo proves only the search
   that was asked, not that the category it names still holds anything, so a read of the
@@ -6595,8 +6600,8 @@ the type `ibmcareers`. No record is rewired by this; the session runs the door.
   (`ats.follow`; www-api.ibm.com serves its home page at /robots.txt, 214,660
   characters and no rules, so allowed), the crawler's own name at the host gate
   (`ats._ph_send`), no redirect followed (a hop to itself included), the answer a
-  stream refused past `IBMC_PAGE_MAX` as it arrives. NEVER `ats._post_json`, which
-  asks robots.txt nothing. One request a read (the search) and one for the door's
+  stream refused past `IBMC_PAGE_MAX` as it arrives or past `ANSWER_SECONDS` (60) in
+  all. NEVER `ats._post_json`, which asks robots.txt nothing. One request a read (the search) and one for the door's
   size question (`ats.ibmcareers_total`: the unfiltered ask's count, 5,716; it
   raises where the board's own facets no longer list 'Sales' or 'United States').
 - **A row** (`ats.fetch_ibmcareers`): the title; the address rebuilt from the jobId;
@@ -6756,9 +6761,10 @@ included, none cached); the reader itself read Oracle whole in 4.
   (`ats.oracle_answer`). The answer is the descriptor of THIS search: one item, this site number
   (`SiteNumber`), offset 0, the limit asked, the category asked (and none on the unfiltered
   answer), no keyword; a count that is an integer. Another status, a redirect (to itself too),
-  non-JSON, JSON that is no object, an answer past `ORACLE_ANSWER_MAX` (refused as it arrives), a
-  429 (honoured at the gate: `RateLimited`) or robots.txt refusing raises, kept Unknown, its reason
-  first and its address last (the door keeps a read's first 70 characters).
+  non-JSON, JSON that is no object, an answer past `ORACLE_ANSWER_MAX` (refused as it arrives) or
+  not whole within `ANSWER_SECONDS` (60), a 429 (honoured at the gate: `RateLimited`) or
+  robots.txt refusing raises, kept Unknown, its reason first and its address last (the door
+  keeps a read's first 70 characters).
 - **The zero is not measured.** A site whose unfiltered answer counts no job raises (a ref nobody
   holds could answer so), a sales category its own facet counted that answers none raises, and so
   does a site naming no sales category. Sales categories reading more than the whole site counts

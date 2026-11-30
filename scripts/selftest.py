@@ -28589,6 +28589,84 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
     return errors
 
 
+def check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes() -> int:
+    """The amazon.jobs, IBM and Oracle readers read an answer as a stream, refused past a byte cap as it
+    arrives. requests' timeout is per socket read, so a host that drips a few bytes every few seconds
+    kept such a reader for hours (5 bytes a second would take IBM's 1 MB about 55 hours, holding one of
+    build_board's ten workers or refresh.py's only one): the whole answer must also arrive within
+    ats.ANSWER_SECONDS, asked per chunk (review of 2026-11-29).
+
+    Driven through each reader's own request helper (_aj_get, _ibmc_post, _ora_take) with the one thing
+    under it replaced - ats.follow answers a response whose body arrives 5 bytes every 10 seconds of a
+    clock this check owns, so nothing waits - and nothing that can reach a real host:
+      - an answer that never finishes raises AtsError saying the seconds, its reason first and its
+        address last, after exactly the chunk that passed the limit (never read in part, never a zero);
+      - a slow answer that does finish inside the limit is read (the limit is not a hair trigger);
+      - the shipped limit is 60 seconds (a cost rule, raised only with its docs and this pin).
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    errors = 0
+    if ats.ANSWER_SECONDS != 60:
+        errors += fail(f"the streamed readers' limit is {ats.ANSWER_SECONDS} seconds, not the 60 CLAUDE.md "
+                       f"and data/platforms.json say")
+    clock = {"t": 1000.0}
+
+    class Drip:
+        """A 200 whose body arrives chunk by chunk, each 10 seconds after the last."""
+        status_code, encoding, url = 200, "utf-8", ""
+        headers = {"content-type": "application/json"}
+
+        def __init__(self, chunks):
+            self.chunks, self.served, self.closed = chunks, 0, False
+
+        def iter_content(self, chunk_size=1):
+            while self.served < len(self.chunks):
+                clock["t"] += 10.0
+                self.served += 1
+                yield self.chunks[self.served - 1]
+
+        def close(self):
+            self.closed = True
+
+    helpers = (("amazon.jobs", lambda: ats._aj_get("https://www.amazon.jobs/en/search.json?x=1")),
+               ("IBM", lambda: ats._ibmc_post({"size": 1})),
+               ("Oracle", lambda: ats._ora_take("https://acme.fa.us2.oraclecloud.com/x", 3_000_000)))
+    held = (ats.follow, ats.time)
+    try:
+        ats.time = types.SimpleNamespace(monotonic=lambda: clock["t"], sleep=lambda s: None)
+        for what, call in helpers:
+            # an answer that drips for ever: stopped by the clock, a chunk after the limit, in words
+            clock["t"] = 1000.0
+            drip = Drip([b" " * 5] * 500)
+            ats.follow = lambda url, one, **kw: drip
+            try:
+                got, exc = call(), None
+            except ats.AtsError as e:
+                got, exc = None, e
+            if exc is None or f"no whole answer in {ats.ANSWER_SECONDS} seconds" not in str(exc) \
+                    or str(exc).startswith("http") or not str(exc).rstrip().endswith(")") \
+                    or drip.served != 7 or not drip.closed:
+                errors += fail(f"{what}: an answer dripping 5 bytes every 10 seconds was read, or stopped "
+                               f"without the clock saying so, after {drip.served} chunk(s) (seven is the "
+                               f"first past 60 seconds): {exc or got!r}")
+            # a slow answer that finishes inside the limit is read, whole
+            clock["t"] = 1000.0
+            slow = Drip([b'{"o', b'k"', b":", b"1", b"}"])
+            ats.follow = lambda url, one, **kw: slow
+            try:
+                got, exc = call(), None
+            except ats.AtsError as e:
+                got, exc = None, e
+            ok = exc is None and (got[0] == b'{"ok":1}' if what == "Oracle" else got == {"ok": 1})
+            if not ok:
+                errors += fail(f"{what}: a slow answer that finished in 50 seconds was not read whole "
+                               f"(the limit is not a hair trigger): {exc or got!r}")
+    finally:
+        ats.follow, ats.time = held
+    return errors
+
+
 def check_eightfold_reads_its_list_whole_and_names_it_twice() -> int:
     """An Eightfold career site (https://<host>/careers?domain=<group>),
     driven through ats.requests with answers written here by hand - every
@@ -85022,6 +85100,7 @@ def main() -> int:
     errors += check_eightfold_reads_its_list_whole_and_names_it_twice()
     errors += check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter()
     errors += check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page()
+    errors += check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes()
     errors += check_successfactors_reads_its_career_site()
     errors += check_successfactors_unify_reads_its_sitemap()
     errors += check_what_the_second_review_of_the_new_readers_found_stays_fixed()

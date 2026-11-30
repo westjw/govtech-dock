@@ -121,6 +121,14 @@ except ImportError:                       # pragma: no cover - see comment above
 UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
                     "+https://github.com/westjw/govtech-dock)"}
 TIMEOUT = 20
+# THE WHOLE OF A STREAMED ANSWER MUST ARRIVE IN THIS MANY SECONDS - the amazon.jobs, IBM and Oracle
+# readers (review of 2026-11-29). TIMEOUT is per socket read, so a host that drips a few bytes every
+# few seconds keeps a reader that stops only at its byte cap for hours: 5 bytes a second would take
+# IBM's 1 MB about 55 hours, holding one of build_board's ten workers or refresh.py's only one. The
+# clock is asked per chunk, so an answer that is slow is read and one that does not finish is an
+# AtsError in words, kept Unknown - never a part of a board, never a zero. The older streamed
+# readers (Phenom's, Workday's, the Jobvite and JobScore feeds) share the gap and are not changed.
+ANSWER_SECONDS = 60
 
 # Seven boards only publish the description on the posting page. Reading them
 # turns ONE request per company into one per posting - roughly 900 extra calls
@@ -2397,12 +2405,16 @@ def _ora_take(url: str, cap: int) -> tuple[bytes, str, str | None]:
         if status != 200:
             raise AtsError(f"HTTP {status} for {url}")
         raw = bytearray()
+        quit_at = time.monotonic() + ANSWER_SECONDS
         try:
             for chunk in resp.iter_content(chunk_size=65536):
                 raw += chunk
                 if len(raw) > cap:
                     raise AtsError(f"more than {cap:,} bytes, this reader's cap: it is not read, and "
                                    f"never read in part ({url})")
+                if time.monotonic() > quit_at:
+                    raise AtsError(f"no whole answer in {ANSWER_SECONDS} seconds, this reader's limit: it "
+                                   f"is not read, and never read in part ({url})")
         except requests.RequestException as exc:
             raise AtsError(f"network error: {exc}") from exc
         ctype = str((getattr(resp, "headers", None) or {}).get("content-type") or "")
@@ -8018,11 +8030,15 @@ def _aj_get(url: str) -> dict:
         if status != 200:
             raise AtsError(f"HTTP {status} for {url}")
         raw = bytearray()
+        quit_at = time.monotonic() + ANSWER_SECONDS
         try:
             for chunk in resp.iter_content(chunk_size=65536):
                 raw += chunk
                 if len(raw) > AMAZONJOBS_ANSWER_MAX:
                     raise AtsError(f"more than {AMAZONJOBS_ANSWER_MAX:,} bytes, this reader's cap: it "
+                                   f"is not read, and never read in part ({url})")
+                if time.monotonic() > quit_at:
+                    raise AtsError(f"no whole answer in {ANSWER_SECONDS} seconds, this reader's limit: it "
                                    f"is not read, and never read in part ({url})")
         except requests.RequestException as exc:
             raise AtsError(f"network error: {exc}") from exc
@@ -8490,12 +8506,16 @@ def _ibmc_post(body: dict) -> dict:
         if status != 200:
             raise AtsError(f"HTTP {status} for {IBMC_API}")
         raw = bytearray()
+        quit_at = time.monotonic() + ANSWER_SECONDS
         try:
             for chunk in resp.iter_content(chunk_size=65536):
                 raw += chunk
                 if len(raw) > IBMC_PAGE_MAX:
                     raise AtsError(f"more than {IBMC_PAGE_MAX:,} bytes, this reader's cap: it is not "
                                    f"read, and never read in part ({IBMC_API})")
+                if time.monotonic() > quit_at:
+                    raise AtsError(f"no whole answer in {ANSWER_SECONDS} seconds, this reader's limit: it "
+                                   f"is not read, and never read in part ({IBMC_API})")
         except requests.RequestException as exc:
             raise AtsError(f"network error: {exc}") from exc
     finally:
