@@ -20,6 +20,13 @@
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
  },
+ "aventiv-technologies": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "not_acquired",
+  "parent": "",
+  "why": "owner, 2026-11-29, question card: \"Yes, two blind readers each (Recommended)\" (a board whose platform never names the employer is wired when the company's own website points at it) and \"Yes, after readers re-check (Recommended)\" (name-form boards, the board's name recorded as one of the company's names); each row re-read by two blind readers (the company's own page points at it; the board is this company's) before writing"
+ },
  "blyncsy": {
   "by": "agent:owner-ruling-2026-11-24",
   "on": "2026-11-24",
@@ -40,6 +47,13 @@
   "outcome": "not_acquired",
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
+ },
+ "eightfold-ai": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "not_acquired",
+  "parent": "",
+  "why": "owner, 2026-11-29, question card: \"Yes, two blind readers each (Recommended)\" (a board whose platform never names the employer is wired when the company's own website points at it) and \"Yes, after readers re-check (Recommended)\" (name-form boards, the board's name recorded as one of the company's names); each row re-read by two blind readers (the company's own page points at it; the board is this company's) before writing"
  },
  "get-group-north-america": {
   "by": "agent:coverage-owner-yes-2026-11-27",
@@ -96,6 +110,13 @@
   "outcome": "not_acquired",
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
+ },
+ "regrid": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "not_acquired",
+  "parent": "",
+  "why": "owner, 2026-11-29, question card: \"Yes, two blind readers each (Recommended)\" (a board whose platform never names the employer is wired when the company's own website points at it) and \"Yes, after readers re-check (Recommended)\" (name-form boards, the board's name recorded as one of the company's names); each row re-read by two blind readers (the company's own page points at it; the board is this company's) before writing"
  },
  "rollkall": {
   "by": "agent:coverage-owner-yes-2026-11-27",

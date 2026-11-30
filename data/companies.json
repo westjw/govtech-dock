@@ -103283,7 +103283,7 @@
     "category": "Youth Sports & Leagues",
     "description": "Team communication and scheduling app for youth sports clubs",
     "ats": {
-      "type": "html",
+      "type": "teamtailor",
       "ref": "https://jobs.heja.io"
     },
     "hiring": {
@@ -161340,7 +161340,7 @@
     "category": "Grid & Energy",
     "description": "Dynamic line rating sensors (Neuron) for transmission utilities - exhibited at DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
-      "type": "html",
+      "type": "teamtailor",
       "ref": "https://careers.heimdallpower.com"
     },
     "hiring": {
@@ -167277,8 +167277,8 @@
     "category": "Demand-Response & AV",
     "description": "Demand-responsive transit dispatch and booking software for transit agencies - exhibited at CTAA EXPO 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.blaisetransit.com/careers"
+      "type": "breezy",
+      "ref": "blaise-transit-ltd"
     },
     "hiring": {
       "status": "Unknown",
@@ -167439,7 +167439,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "board_owner": "Blaise Transit Ltd"
   },
   {
     "id": "liberty-mobility-now",
@@ -173679,8 +173680,8 @@
     "category": "Strategy & Performance",
     "description": "Nationwide parcel data and property mapping licensed to government agencies - exhibited at NSGIC 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://regrid.com/careers"
+      "type": "gusto",
+      "ref": "regrid-map-your-future-c265c805-0902-4628-bd27-d013fdcfb5bc"
     },
     "hiring": {
       "status": "Unknown",
@@ -173788,7 +173789,8 @@
     },
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "board_owner": "Regrid - bringing the actionable unit of geography to everyone."
   },
   {
     "id": "planet-labs",
@@ -189182,8 +189184,8 @@
     "category": "Corrections",
     "description": "Inmate communications, tablets, electronic monitoring, and trust fund payment systems for corrections and community supervision agencies - exhibited at APPA Probation 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.aventiv.com/careers"
+      "type": "eightfold",
+      "ref": "https://careers.aventiv.com/careers?domain=aventiv.com"
     },
     "hiring": {
       "status": "Unknown",
@@ -189296,7 +189298,11 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "board_owner": "Aventiv",
+    "also_known_as": [
+      "Aventiv"
+    ]
   },
   {
     "id": "cogsdale-corporation",
@@ -213187,8 +213193,8 @@
     "category": "IT & Administration",
     "description": "Student engagement platform for colleges and universities combining AI chatbot, live chat, texting, forms, events and a light CRM - exhibited at EDUCAUSE 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.geckoengage.com/"
+      "type": "teamtailor",
+      "ref": "https://careers.geckoengage.com"
     },
     "hiring": {
       "status": "Unknown",
@@ -229219,8 +229225,8 @@
     "category": "Finance & ERP",
     "description": "GovEase sells an online auction platform that state and local governments use to run tax lien and tax deed sales - exhibited at Iowa State Association of Counties 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.govease.com/careers"
+      "type": "zohorecruit",
+      "ref": "https://govease.zohorecruit.com/jobs/Careers"
     },
     "hiring": {
       "status": "None found",
@@ -241804,8 +241810,8 @@
     "category": "Workforce & Labor",
     "description": "AI talent-matching software for public employers and state workforce agencies, including a job marketplace linking job seekers to employers - exhibited at NASWA 2025",
     "ats": {
-      "type": "html",
-      "ref": "https://app.eightfold.ai/careers/search"
+      "type": "eightfold",
+      "ref": "https://app.eightfold.ai/careers?domain=volkscience.com"
     },
     "hiring": {
       "status": "Unknown",
@@ -241816,7 +241822,11 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: NASWA 2025",
-    "researched": true
+    "researched": true,
+    "board_owner": "Eightfold",
+    "also_known_as": [
+      "Eightfold"
+    ]
   },
   {
     "id": "jps-interoperability-solutions-inc",
@@ -243277,8 +243287,8 @@
     "category": "IT & Administration",
     "description": "Virtual science lab simulations for STEM courses, licensed by colleges and universities campus-wide or by department",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "teamtailor",
+      "ref": "https://careers.labster.com"
     },
     "hiring": {
       "status": "Unknown",
