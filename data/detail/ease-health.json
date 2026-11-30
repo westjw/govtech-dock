@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-29",
+   "headline": "Behavioral Health EHR API Integration Checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/behavioral-health-ehr-api-integration-checklist"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-29",
+   "headline": "Behavioral Health Billing: Software vs Service",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/behavioral-health-billing-software-vs-billing-service"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "near-h1",
    "first_seen": "2026-11-11",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://easehealth.com/blog/rhode-island-ccbhc-shadow-billing-service-reconciliation"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Rhode Island CCBHC Program-Year Changes in the EHR",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/rhode-island-ccbhc-program-year-ehr-change-control"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Rescheduled Consults: Keep the Original Access Clock",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/psychiatry-rescheduled-consultation-access-clock"
   }
  ],
  "profile": {

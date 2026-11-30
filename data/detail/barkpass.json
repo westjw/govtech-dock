@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Stop Selling a Pet License. Promote the Outcome.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.barkpass.com/post/stop-selling-a-pet-license-promote-the-outcome"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.barkpass.com/post/animals-first-strategic-partnership-announcement"
-  },
-  {
-   "date": "2026-03-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-09",
-   "headline": "The Modern Dog Park: Designing Dog Parks to Scale",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.barkpass.com/post/the-modern-dog-park-designing-dog-parks-to-scal"
   }
  ],
  "profile": {

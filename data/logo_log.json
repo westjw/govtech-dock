@@ -9635,5 +9635,49 @@
   "via": "declared-icon",
   "url": "https://greenriver.com/wp-content/uploads/2023/03/cropped-gr-logo-square-small-300x300.webp",
   "sha256": "619be4c0804b1efd68ff39efc7e8898877feca871b7bb2212b70155298c43830"
+ },
+ "snowflake": {
+  "ok": false,
+  "note": "blocked to non-browser clients (403)",
+  "site": "https://www.snowflake.com/",
+  "on": "2026-11-30"
+ },
+ "fiserv": {
+  "ok": true,
+  "note": "https://www.fiserv.com/content/dam/fiserv-ent/final-files/digital-graphics/fiserv-com-graphics/fiserv-logo-orange-ff6600",
+  "site": "https://www.fiserv.com/",
+  "on": "2026-11-30",
+  "via": "markup-logo",
+  "url": "https://www.fiserv.com/content/dam/fiserv-ent/final-files/digital-graphics/fiserv-com-graphics/fiserv-logo-orange-ff6600.svg",
+  "sha256": "75605328f0ba99021a81cc1771a878f37853337091094b7004a89f376b1ca2b8",
+  "review": true
+ },
+ "sysaid": {
+  "ok": true,
+  "note": "https://cdn.sysaid.com/wp-content/uploads/sysaid-logo-blogs.png",
+  "site": "https://www.sysaid.com/",
+  "on": "2026-11-30",
+  "via": "markup-logo",
+  "url": "https://cdn.sysaid.com/wp-content/uploads/sysaid-logo-blogs.png",
+  "sha256": "8b4702c7eb97e0a2a94152dc85a5e7cac9fb1a50c9b2604605eac5a2c51adfb7",
+  "review": true
+ },
+ "tellabs": {
+  "ok": true,
+  "note": "https://b3219540.assetcdn.net/2.0/3219540/wp-content/uploads/2024/08/cropped-tellabs-favicon-192x192.png",
+  "site": "https://tellabs.com/",
+  "on": "2026-11-30",
+  "via": "declared-icon",
+  "url": "https://b3219540.assetcdn.net/2.0/3219540/wp-content/uploads/2024/08/cropped-tellabs-favicon-192x192.png",
+  "sha256": "8406c169d24feaf3b1dc42d3c6367bbc430f71e167c060996fb0f03ff6c43a73"
+ },
+ "learning-ally": {
+  "ok": true,
+  "note": "https://i0.wp.com/learningally.org/wp-content/uploads/2026/08/cropped-LA-Soundwaves-Icon-.png",
+  "site": "https://learningally.org/",
+  "on": "2026-11-30",
+  "via": "declared-icon",
+  "url": "https://i0.wp.com/learningally.org/wp-content/uploads/2026/08/cropped-LA-Soundwaves-Icon-.png",
+  "sha256": "146027ba562e7a6511ada8ca0f57fb8773cd7d457749b58cff752a434d6d84ae"
  }
 }

@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-05-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "You\u2019ve Gone Digital. Now What? Why Payment Integration Is the Real Modernization Play",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-04-14",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Residents Don\u2019t Compare You to Other Governments \u2014 They Compare You to Their Bank App",
    "kind": "press",

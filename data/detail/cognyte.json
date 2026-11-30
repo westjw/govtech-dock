@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-29",
+   "date_source": "index-text",
+   "first_seen": "2026-11-29",
+   "headline": "Agentic Workflows for Intelligence and Investigations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cognyte.com/blog/agentic-workflows/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -10,17 +19,8 @@
    "url": "https://www.cognyte.com/news/cognyte-to-announce-third-quarter-fye27-financial-results-on-december-9-2026/"
   },
   {
-   "date": "2026-11-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-22",
-   "headline": "Cognyte Named as a Sample Vendor in the 2026 Gartner\u00ae Navigate Executive Threat Protection Solutions Against Evolving AI Threats",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.cognyte.com/blog/gartner-executive-threat-protection/"
-  },
-  {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "Romance Scams: Following the Network Behind the Profile",
    "kind": "press",
@@ -28,8 +28,17 @@
    "url": "https://www.cognyte.com/blog/romance-scams/"
   },
   {
+   "date": "2026-11-05",
+   "date_source": "index-text",
+   "first_seen": "2026-11-22",
+   "headline": "Cognyte Named as a Sample Vendor in the 2026 Gartner\u00ae Navigate Executive Threat Protection Solutions Against Evolving AI Threats",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cognyte.com/blog/gartner-executive-threat-protection/"
+  },
+  {
    "date": "2026-10-29",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-29",
    "headline": "Cognyte Awarded New Federal and State Law Enforcement Contracts, Expanding US Presence",
    "kind": "contract",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Cognyte Expands Military Footprint with $20+ Million Framework Agreement with Tier-1 Ministry of Defense",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-09-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Cognyte Renews $20+ Million Annual Agreement with Tier-1 National Security Agency",
    "kind": "contract",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-09-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "Cognyte Signs ~$20 Million AI-Powered Expansion with EMEA National Security Customer",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-09-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "The OSINT Framework: A 4-Pillar Maturity Model for Law Enforcement",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-09-15",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "Cognyte Secures ~$10 Million Contract with Long-Standing APAC National Security Customer",
    "kind": "contract",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-09-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-10",
    "headline": "Cognyte Reports Strong Second Quarter Results with Accelerating Software Growth and Expanding Profitability",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cognyte.com/news/cognyte-reports-strong-second-quarter-results-with-accelerating-software-growth-and-expanding-profitability/"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "You Can\u2019t Legislate Your Way Off the FATF Grey List",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.cognyte.com/blog/fatf-grey-list-investigative-capabilities/"
   }
  ],
  "profile": {

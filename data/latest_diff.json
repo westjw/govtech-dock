@@ -1,108 +1,248 @@
 {
-  "date": "2026-11-29",
-  "previous": "2026-11-28",
+  "date": "2026-11-30",
+  "previous": "2026-11-29",
   "changes": [
     {
-      "company": "Infinite Campus",
-      "id": "infinite-campus",
+      "company": "Esri",
+      "id": "esri",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Manager - AEC (San Antonio, TX)"
+    },
+    {
+      "company": "Edulog",
+      "id": "edulog",
       "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Imagry",
-      "id": "imagry",
+      "company": "Envisio",
+      "id": "envisio",
       "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Qualtrics",
-      "id": "qualtrics",
-      "from": "Unknown",
       "to": "Yes",
-      "note": "Account Executive (Munich, Germany)"
+      "note": "Senior Account Executive \u2013 Utiliti (Canada)"
     },
     {
-      "company": "UFA, Inc.",
-      "id": "ufa-inc",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Lytx",
-      "id": "lytx",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Amano McGann",
-      "id": "amano-mcgann",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Sales Executive (Fort Lauderdale Br)"
-    },
-    {
-      "company": "Valmont Industries",
-      "id": "valmont-industries",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Regional Sales Manager (10 Locations)"
-    },
-    {
-      "company": "Millerbernd Manufacturing",
-      "id": "millerbernd-manufacturing",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Manager (CP) - Sauk Rapids (Circular Products,)"
-    },
-    {
-      "company": "Baron Weather",
-      "id": "baron-weather",
-      "from": "Unknown",
+      "company": "Aurigo Software",
+      "id": "aurigo-software",
+      "from": "Yes",
       "to": "Sales (non-AE)",
-      "note": "Client Success Meteorologist only"
+      "note": "Account Manager, Renewals and Expa only"
     },
     {
-      "company": "Streamline Healthcare Solutions",
-      "id": "streamline-healthcare-solutions",
+      "company": "Amazon Web Services (AWS)",
+      "id": "amazon-web-services",
       "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Professional Services Sales (US, NY, New York; )"
+    },
+    {
+      "company": "E-Ring Software Solutions, Inc.",
+      "id": "e-ring-software-solutions-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "IBM",
+      "id": "ibm",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Regional Sales Director - Confluen (US)"
+    },
+    {
+      "company": "Oracle",
+      "id": "oracle",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Oracle Applications Industry Accou (RIYADH, Saudi Arab)"
+    },
+    {
+      "company": "Trimble",
+      "id": "trimble",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (2 Locations)"
+    },
+    {
+      "company": "Outsight SA",
+      "id": "outsight-sa",
+      "from": "None found",
       "to": "Sales (non-AE)",
       "note": "Customer Success Manager only"
     },
     {
-      "company": "Tax Management Associates",
-      "id": "tax-management-associates",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Senior Vice President of Sales only"
+      "company": "Digital Ally",
+      "id": "digital-ally",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
     },
     {
-      "company": "Fiserv",
-      "id": "fiserv",
+      "company": "Wrap Technologies",
+      "id": "wrap-technologies",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Heja",
+      "id": "heja",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Democracy Works",
+      "id": "democracy-works",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Brandkit",
+      "id": "brandkit",
       "from": "Unknown",
       "to": "Yes",
-      "note": "Outside Sales Representative-Hunti (Remote, California)"
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "Snowflake",
-      "id": "snowflake",
+      "company": "Bonterra",
+      "id": "bonterra",
       "from": "Unknown",
       "to": "Yes",
-      "note": "Account Executive (New York, New York)"
+      "note": "EA-Account Executive, National Cam (Remote, United Sta)"
     },
     {
-      "company": "Tellabs",
-      "id": "tellabs",
+      "company": "Vanderlande",
+      "id": "vanderlande",
       "from": "Unknown",
       "to": "Sales (non-AE)",
-      "note": "Solutions Architect only"
+      "note": "sales roles, none AE"
     },
     {
-      "company": "Learning Ally",
-      "id": "learning-ally",
+      "company": "Heimdall Power",
+      "id": "heimdall-power",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Blaise Transit",
+      "id": "blaise-transit",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "MuniPro",
+      "id": "munipro",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Aventiv Technologies",
+      "id": "aventiv-technologies",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive Sr (United States)"
+    },
+    {
+      "company": "Chorus Innovations",
+      "id": "chorus-innovations",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Senior Sales Account Executive (Long Beach (Hybrid)"
+    },
+    {
+      "company": "LearnWise AI",
+      "id": "learnwise-ai",
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "sales roles, none AE"
+    },
+    {
+      "company": "SwiftComply",
+      "id": "swiftcomply",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Gecko",
+      "id": "gecko",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Blackbaud",
+      "id": "blackbaud",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Account Executive (Remote - Sydney - )"
+    },
+    {
+      "company": "GovHost",
+      "id": "govhost",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Kaltura Inc",
+      "id": "kaltura-inc",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive - Media and Tele (Thailand)"
+    },
+    {
+      "company": "Qlik",
+      "id": "qlik",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Commercial Account Executive - Hig (Maryland, USA; Was)"
+    },
+    {
+      "company": "Diligent (BoardDocs)",
+      "id": "diligent",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Solutions Sales Director (Remote: United Sta)"
+    },
+    {
+      "company": "GENESYS",
+      "id": "genesys",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Account Executive (London (Flexible))"
+    },
+    {
+      "company": "Blumira",
+      "id": "blumira",
+      "from": "None found",
+      "to": "Sales (non-AE)",
+      "note": "Senior Solution Engineer, Pre-Sale only"
+    },
+    {
+      "company": "Eightfold AI",
+      "id": "eightfold-ai",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive, Medium Enterpri (London)"
+    },
+    {
+      "company": "Labster",
+      "id": "labster",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Otus",
+      "id": "otus",
       "from": "Unknown",
       "to": "None found",
       "note": ""

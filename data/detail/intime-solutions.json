@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-29",
+   "headline": "How to Test and Implement New Patrol Schedules for Law Enforcement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intime.com/resources/the-role-of-technology-in-modern-policing-copy/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://intime.com/resources/blog/top-six-types-of-law-enforcement-technology/"
-  },
-  {
-   "date": "2026-02-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Intelligent Workforce Management for Public Safety: From Complexity to Control",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://intime.com/resources/intelligent-workforce-management-for-public-safety-from-complexity-to-control/"
   }
  ],
  "profile": {
