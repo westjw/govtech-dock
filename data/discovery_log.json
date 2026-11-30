@@ -2494,9 +2494,9 @@
  },
  "caliper-corporation": {
   "on": "2026-11-29",
-  "found": false,
-  "note": "blocked at /jobs (HTTP 403)",
-  "retry_soon": true
+  "found": true,
+  "note": "careers page, no ATS behind it (/jobs.htm)",
+  "weak": true
  },
  "netfile": {
   "on": "2026-11-29",
@@ -2868,9 +2868,10 @@
   "note": "no board found"
  },
  "bitco-software": {
-  "on": "2026-11-22",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/about-us/careers)",
+  "weak": true
  },
  "symbium": {
   "on": "2026-08-20",
@@ -2912,9 +2913,10 @@
   "weak": true
  },
  "idox-group": {
-  "on": "2026-11-22",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers/)",
+  "weak": true
  },
  "balancing-act": {
   "on": "2026-11-22",
@@ -3159,9 +3161,10 @@
   "note": "no board found"
  },
  "edgital": {
-  "on": "2026-11-22",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/en/career/)",
+  "weak": true
  },
  "iseechange": {
   "on": "2026-11-22",
@@ -3281,9 +3284,10 @@
   "weak": true
  },
  "replica": {
-  "on": "2026-11-22",
-  "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, says it has no openings (/careers)",
+  "weak": true
  },
  "numetric": {
   "on": "2026-11-29",
@@ -3441,9 +3445,10 @@
   "note": "no board found"
  },
  "smartcover-systems": {
-  "on": "2026-11-22",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/join-our-team/)",
+  "weak": true
  },
  "ads-environmental-services": {
   "on": "2026-08-20",
@@ -3913,9 +3918,10 @@
   "weak": true
  },
  "novo-solutions": {
-  "on": "2026-11-22",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/jobs/)",
+  "weak": true
  },
  "greensight": {
   "on": "2026-08-19",
@@ -4029,9 +4035,10 @@
   "note": "no board found"
  },
  "brandkit": {
-  "on": "2026-10-19",
-  "found": false,
-  "note": "workday:generalmotors reads (216 posting(s)), but does not match 'Brandkit'; likely a parent or another company"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/jobs)",
+  "weak": true
  },
  "cuseum": {
   "on": "2026-08-20",
@@ -4333,9 +4340,10 @@
   "note": "no board found"
  },
  "911-inform": {
-  "on": "2026-11-22",
-  "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers.html)",
+  "weak": true
  },
  "911-systems": {
   "on": "2026-11-22",
@@ -4435,9 +4443,10 @@
   "note": "no board found"
  },
  "operative-iq": {
-  "on": "2026-11-22",
-  "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
  },
  "operator-xr": {
   "on": "2026-08-20",
@@ -4556,9 +4565,10 @@
   "retry_soon": true
  },
  "southern-software": {
-  "on": "2026-11-22",
-  "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, says it has no openings (/careers)",
+  "weak": true
  },
  "sun-ridge-systems": {
   "on": "2026-11-29",
@@ -4758,9 +4768,10 @@
   "note": "no board found"
  },
  "marquis-software-solutions": {
-  "on": "2026-10-25",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/about/join-our-team/)",
+  "weak": true
  },
  "syscon-justice-systems": {
   "on": "2026-10-25",
@@ -5324,9 +5335,10 @@
   "note": "no board found"
  },
  "padam-mobility": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/en/join-us)",
+  "weak": true
  },
  "flowbird": {
   "on": "2026-08-20",
@@ -5816,9 +5828,10 @@
   "note": "workday:lighting reads (107 posting(s)), but does not match 'Telensa'; likely a parent or another company"
  },
  "signify": {
-  "on": "2026-10-19",
-  "found": false,
-  "note": "workday:lighting reads (107 posting(s)), but does not match 'Signify'; likely a parent or another company"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/en-us/careers)",
+  "weak": true
  },
  "acuity-brands": {
   "on": "2026-08-20",
@@ -5957,9 +5970,10 @@
   "weak": true
  },
  "intermatic": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/about-us/Careers)",
+  "weak": true
  },
  "amerlux": {
   "on": "2026-08-20",
@@ -6181,9 +6195,10 @@
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "illuminex-ai": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
  },
  "infax-inc": {
   "on": "2026-08-19",
@@ -6230,9 +6245,10 @@
   "note": "no board found"
  },
  "rebokeh-vision-technologies": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/about/careers)",
+  "weak": true
  },
  "reunitus": {
   "on": "2026-08-19",
@@ -6518,9 +6534,10 @@
   "note": "careers page at n/careers, no ATS marker"
  },
  "kale-logistics-solutions": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
  },
  "atac-corporation": {
   "on": "2026-08-20",
@@ -6623,9 +6640,10 @@
   "note": "no board found"
  },
  "univerus": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
  },
  "brainfuse": {
   "on": "2026-08-23",
@@ -6666,9 +6684,10 @@
   "note": "no board found"
  },
  "munipro": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, says it has no openings (/careers/)",
+  "weak": true
  },
  "asldeafined": {
   "on": "2026-11-29",
@@ -8061,9 +8080,10 @@
   "note": "no board found"
  },
  "learnwise-ai": {
-  "on": "2026-11-01",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/)",
+  "weak": true
  },
  "terminalfour": {
   "on": "2026-11-29",
@@ -8139,9 +8159,10 @@
   "weak": true
  },
  "greencourt-legal-technologies-inc": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/join-our-team/)",
+  "weak": true
  },
  "noble-software-group": {
   "on": "2026-10-18",
@@ -8164,9 +8185,10 @@
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "sacs-software": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/about-us/careers)",
+  "weak": true
  },
  "next-chapter-technology-inc": {
   "on": "2026-08-23",
@@ -8964,9 +8986,10 @@
   "note": "after website saved in admin: no board on the site yet"
  },
  "e-ring-software-solutions-inc": {
-  "on": "2026-10-19",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/jobs.html)",
+  "weak": true
  },
  "edge-ai-solutions": {
   "on": "2026-10-19",
@@ -9087,9 +9110,10 @@
   "note": "no board found"
  },
  "vault-technologies-inc": {
-  "on": "2026-11-01",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/about-us/careers)",
+  "weak": true
  },
  "strategic-solutions-group": {
   "on": "2026-09-13",
@@ -9688,9 +9712,10 @@
   "weak": true
  },
  "govhost": {
-  "on": "2026-10-19",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
  },
  "bk-technologies": {
   "on": "2026-10-19",
@@ -10597,9 +10622,10 @@
   "weak": true
  },
  "hotb-software-solutions": {
-  "on": "2026-11-15",
-  "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/career/)",
+  "weak": true
  },
  "sc-strategic-solutions": {
   "on": "2026-10-25",
@@ -10679,9 +10705,10 @@
   "note": "no board found"
  },
  "forward": {
-  "on": "2026-10-25",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
  },
  "property-inspect": {
   "on": "2026-10-25",
@@ -11243,9 +11270,10 @@
   "note": "no board found"
  },
  "lexia": {
-  "on": "2026-11-15",
-  "found": false,
-  "note": "workday:cambiumlearning reads (2 posting(s)), but does not match 'Lexia'; likely a parent or another company"
+  "on": "2026-11-29",
+  "found": true,
+  "note": "careers page, no ATS behind it (/company/careers)",
+  "weak": true
  },
  "jps-interoperability-solutions-inc": {
   "on": "2026-11-15",

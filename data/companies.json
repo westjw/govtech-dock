@@ -17117,8 +17117,8 @@
     "category": "Transportation",
     "description": "Longtime standard for school bus routing and planning software",
     "ats": {
-      "type": "html",
-      "ref": "https://www.edulog.com/careers/"
+      "type": "rippling",
+      "ref": "education-logistics"
     },
     "hiring": {
       "status": "Unknown",
@@ -17247,7 +17247,11 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "board_owner": "Education Logistics",
+    "also_known_as": [
+      "Education Logistics"
+    ]
   },
   {
     "id": "powerschool",
@@ -38866,8 +38870,8 @@
     "category": "Streets",
     "description": "AI pavement condition and asset platform from the Turner/HOCHTIEF venture family; US ops Denver",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://edgital.io/en/career/"
     },
     "hiring": {
       "status": "Unknown",
@@ -70418,8 +70422,8 @@
     "category": "Suppliers & Services",
     "description": "911 emergency notification and location software - exhibited at IACP 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://inform.911inform.com/careers.html"
     },
     "hiring": {
       "status": "Unknown",
@@ -75371,8 +75375,8 @@
     "category": "Suppliers & Services",
     "description": "Software solutions for government agencies - exhibited at NACo 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.ering-cad.com/jobs.html"
     },
     "hiring": {
       "status": "Unknown",
@@ -82956,8 +82960,8 @@
     "category": "Suppliers & Services",
     "description": "EMS/fire inventory and asset management software - exhibited at IACP 2026, IAFC FRI 2026, FDIC International 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.operativeiq.com/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -92817,8 +92821,8 @@
     "category": "Airfield & Operations",
     "description": "Sensor-fusion AI (InspectEx) mounted on airfield vehicles to automate FOD detection, pavement and airfield safety inspections with real-time alerts.",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.illuminex.ai/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -94204,8 +94208,8 @@
     "category": "Terminal & Passenger Experience",
     "description": "Mobile vision-assistance app licensed by airports (MIA, PHX, BWI) to help low-vision travelers read signage and navigate terminals.",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.rebokeh.com/about/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -96029,8 +96033,8 @@
     "category": "Police",
     "description": "Integrated CAD, RMS, JMS and finance software for local government - exhibited at North Carolina Sheriffs' Association 2026, APCO 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.southernsoftware.com/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -98510,8 +98514,8 @@
     "category": "Police",
     "description": "BolaWrap remote restraint devices sold to police departments",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "jazzhr",
+      "ref": "wraptechnologies"
     },
     "hiring": {
       "status": "Unknown",
@@ -98530,7 +98534,8 @@
       }
     ],
     "competitors_checked_on": "2026-09-02",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "board_owner": "Wrap Technologies, Inc."
   },
   {
     "id": "fortem-technologies",
@@ -100882,8 +100887,8 @@
     "category": "Fleet & Operations",
     "description": "Demand-responsive transport software for transit authorities",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.padam-mobility.com/en/join-us"
     },
     "hiring": {
       "status": "Unknown",
@@ -104578,8 +104583,8 @@
     "category": "Street Lighting & Poles",
     "description": "Interact City connected street lighting and luminaires for municipalities",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.signify.com/en-us/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -108157,8 +108162,8 @@
     "category": "Street Lighting & Poles",
     "description": "Photocontrols and lighting control devices for utilities and cities",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.intermatic.com/about-us/Careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -115207,8 +115212,8 @@
     "category": "Elections",
     "description": "Ballot Scout mail-ballot tracking and voter data tools for election officials",
     "ats": {
-      "type": "html",
-      "ref": "https://www.democracy.works/careers"
+      "type": "pinpoint",
+      "ref": "democracy-works"
     },
     "hiring": {
       "status": "Unknown",
@@ -115344,8 +115349,8 @@
     "category": "Elections",
     "description": "Maptitude for Redistricting used by states, counties and municipalities",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.caliper.com/jobs.htm"
     },
     "hiring": {
       "status": "Unknown",
@@ -117600,8 +117605,8 @@
     "category": "Streets",
     "description": "Synthetic mobility and land-use data platform for transportation planners",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://replicahq.com/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -120248,8 +120253,8 @@
     "category": "Park Assets, Forestry & Visitor Data",
     "description": "Work order and park maintenance management software for municipalities",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://novosolutions.com/jobs/"
     },
     "hiring": {
       "status": "Unknown",
@@ -126765,8 +126770,8 @@
     "category": "Destination Marketing & Tourism",
     "description": "Digital asset management and media libraries for DMOs and tourism boards",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://brandkit.com/jobs"
     },
     "hiring": {
       "status": "Unknown",
@@ -144653,8 +144658,8 @@
     "category": "Corrections",
     "description": "EOMIS offender management systems for state departments of corrections",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.marquisware.com/about/join-our-team/"
     },
     "hiring": {
       "status": "Unknown",
@@ -155963,8 +155968,8 @@
     "category": "Water",
     "description": "Remote sewer level and overflow monitoring for municipal collection systems - exhibited at WEFTEC 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://smartcoversystems.com/join-our-team/"
     },
     "hiring": {
       "status": "Unknown",
@@ -164738,8 +164743,8 @@
     "category": "Permitting & Licensing",
     "description": "PermitTrax permit tracking and inspection suite for small government agencies",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.bitcosoftware.com/about-us/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -166635,8 +166640,8 @@
     "category": "Permitting & Licensing",
     "description": "Planning, building control and land charges software for government planning authorities",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.idoxgroup.com/careers/"
     },
     "hiring": {
       "status": "Unknown",
@@ -177350,8 +177355,8 @@
     "category": "Airfield & Operations",
     "description": "Airport cargo community systems and truck slot booking for airports",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.kalelogistics.com/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -183432,8 +183437,8 @@
     "category": "Finance & ERP",
     "description": "Enterprise software suite for local governments, utilities, and public agencies covering finance, asset and field management, workforce, and recreation - exhibited at GFOA 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.univerus.com/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -188713,8 +188718,8 @@
     "category": "Finance & ERP",
     "description": "Municipal bond market data, debt structuring, and issuer debt management software for government finance officers, underwriters, and municipal advisors - exhibited at GFOA 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.munipro.com/careers/"
     },
     "hiring": {
       "status": "Unknown",
@@ -198288,8 +198293,8 @@
     "category": "IT & Administration",
     "description": "AI student support, tutoring, grading, and operations assistants for universities and colleges - exhibited at EDUCAUSE 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://join.learnwise.ai/"
     },
     "hiring": {
       "status": "Unknown",
@@ -200954,8 +200959,8 @@
     "category": "Courts & Case Management",
     "description": "GovLink agency workflow software and PeachCourt eFiling for child support agencies, regulators, and civil, criminal, and appellate courts - exhibited at NCSEA 2026, NCSEA Policy Forum 2027",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://greencourt.com/join-our-team/"
     },
     "hiring": {
       "status": "Unknown",
@@ -201817,8 +201822,8 @@
     "category": "Housing & Assistance",
     "description": "Accounting, occupancy, Section 8, maintenance, and tenant management software for public housing authorities - exhibited at NAHRO 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.sacssoftware.com/about-us/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -224904,8 +224909,8 @@
     "category": "Public Health",
     "description": "Public health clinic and mass-vaccination software - IIS data transfer and interoperability, clinic management, school and community clinic planning, vaccination billing and consumer immunization record portals - for public health agencies - exhibited at AIRA 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.vaulttechinc.com/about-us/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -229252,8 +229257,8 @@
     "category": "Police",
     "description": "GovHost sells computer-aided dispatch, records management and jail management software to law enforcement and other government agencies - exhibited at Michigan Sheriffs Association 2026, APCO 2026, Illinois Chapter of APCO 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.govhost.com/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -236950,8 +236955,8 @@
     "category": "Housing & Assistance",
     "description": "Cloud software for government assistance programs: grant management, loan reservation and down payment assistance, and LIHEAP energy program administration - exhibited at NCSHA 2026, Housing Washington 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://hotbsoftware.com/career/"
     },
     "hiring": {
       "status": "Unknown",
@@ -238816,8 +238821,8 @@
     "category": "Benefits & Medicaid Systems",
     "description": "Program administration platform (intake, eligibility, case management, payments, reporting) for government rent, utility and income assistance programs",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.forwardplatform.com/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -242565,8 +242570,8 @@
     "category": "Operations & SIS",
     "description": "Sells Core5 Reading, PowerUp Literacy and English Language Development curriculum software, embedded assessment and LETRS professional learning to school districts - exhibited at AASA 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "html",
+      "ref": "https://www.lexialearning.com/company/careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -243401,8 +243406,8 @@
     "category": "Operations & SIS",
     "description": "Assessment, standards-based grading, progress monitoring and student data platform sold to K-12 school districts",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "bamboohr",
+      "ref": "otus"
     },
     "hiring": {
       "status": "Unknown",
