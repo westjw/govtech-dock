@@ -66,5 +66,16 @@
   "by": "agent:coverage-readers-2026-11-28",
   "on": "2026-11-28",
   "at": "2026-11-28T02:23:23-05:00"
+ },
+ "zagaran-software@2026-11-29T19:59:15-05:00": {
+  "id": "zagaran-software",
+  "name": "Zagaran Software",
+  "board": "ashby/zagaran",
+  "type": "ashby",
+  "ref": "zagaran",
+  "why": "both readers confirm the Ashby board 'zagaran' is Zagaran's own and that the company's own page loads it, but the board's public list holds no posting while zagaran.com/join-us lists three openings (a founding business development representative, a software engineer, an intern) whose application forms use that board by job id: wiring the empty board would replace a careers page that shows roles with a board that shows none, so the owner decides",
+  "by": "agent:board-wiring-sweep2",
+  "on": "2026-11-29",
+  "at": "2026-11-29T19:59:15-05:00"
  }
 }

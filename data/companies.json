@@ -210293,8 +210293,8 @@
     "category": "Water",
     "description": "Regulatory compliance software for water utilities covering backflow prevention, stormwater MS4, industrial pretreatment and fats, oils and grease programs - exhibited at AWWA ACE 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.swiftcomply.com/careers/"
+      "type": "rippling",
+      "ref": "swiftcomply"
     },
     "hiring": {
       "status": "Unknown",
@@ -229982,8 +229982,8 @@
     "category": "IT & Administration",
     "description": "Kaltura sells a video platform with lecture capture, virtual classroom and LMS video tools to colleges and universities, and to enterprises and media companies - exhibited at EDUCAUSE 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://corp.kaltura.com/company/careers/"
+      "type": "comeet",
+      "ref": "E2.00D|2EDEA12ED017688C7147B1A555DA2ED"
     },
     "hiring": {
       "status": "Unknown",
@@ -230014,7 +230014,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "wired 2026-11-29: corp.kaltura.com/careers/account-manager-education/58.37D embeds the board (seen 2 times); the board names \"Kaltura\"; 37 postings read",
+    "board_owner": "Kaltura"
   },
   {
     "id": "kl-a",
@@ -231332,8 +231334,8 @@
     "category": "IT & AI Platforms",
     "description": "Qlik sells data integration and analytics software to state and local government agencies and to schools and universities - exhibited at NASCIO 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "eightfold",
+      "ref": "https://careerhub.qlik.com/careers?domain=qlik.com"
     },
     "hiring": {
       "status": "Unknown",
@@ -231356,7 +231358,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "wired 2026-11-29: careerhub.qlik.com/careers?utm_source=qlik-website&start=0&pid=1133916967431&sort_by=hot loads the board; the board names \"Qlik\"; 34 postings read"
   },
   {
     "id": "rapid7",

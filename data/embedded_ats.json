@@ -6790,5 +6790,167 @@
    "read_at": "2026-11-28T21:12:33-05:00",
    "page": "https://careers.vanderlande.com/all-jobs/"
   }
+ },
+ {
+  "id": "gitlab",
+  "name": "GitLab",
+  "was": "html",
+  "found": {
+   "type": "greenhouse",
+   "ref": "gitlab"
+  },
+  "saw": "https://boards-api.greenhouse.io/v1/boards/gitlab/departments",
+  "times": 1,
+  "verified": "244 posting(s) readable",
+  "board_calls_itself": "GitLab",
+  "identity": "unknown",
+  "identity_why": "the board names \"GitLab\", which is this company, but their site points to more than one board: greenhouse/gitlab (seen 249 times) and greenhouse/gitlabcrm (seen 19 times); their own site also names other:gitlab.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://about.gitlab.com/jobs/all-jobs/ loads its jobs from the board",
+  "postings": 244,
+  "titles": [
+   "Applied AI Engineer, Enterprise AI",
+   "Backend Engineer, GitLab Orbit",
+   "Backend Engineer (Python),AI Engineering: Agent Foundations",
+   "Backend Engineer (Ruby), AI Engineering: AI Catalog",
+   "Backend Engineer (Ruby), Plan: Spec-Driven Development",
+   "Backend Engineer (Ruby), Plan: Spec-Driven Development",
+   "Backend Engineer, Trusted Agentic Development",
+   "Business Development Representative"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:02:42-05:00",
+   "page": "https://about.gitlab.com/jobs/all-jobs/"
+  }
+ },
+ {
+  "id": "gps-insight",
+  "name": "GPS Insight",
+  "was": "html",
+  "found": {
+   "type": "applicantpro",
+   "ref": "gpsinsight.isolvedhire.com"
+  },
+  "saw": "https://gpsinsight.isolvedhire.com/jobs/",
+  "times": 1,
+  "verified": "6 posting(s) readable",
+  "board_calls_itself": "GPS Insight / InSight Mobile Data (dba GPS Insight)",
+  "identity": "MISMATCH",
+  "identity_why": "the board states 2 employer names (\"GPS Insight\", \"InSight Mobile Data (dba GPS Insight)\") and \"InSight Mobile Data (dba GPS Insight)\" is one of them, which is not \"GPS Insight\": one name only contains the other, and a name inside another name is never taken for the same company; https://www.gpsinsight.com/resources/careers/ links to the board",
+  "postings": 6,
+  "titles": [
+   "Accounts Receivable Supervisor/Manager",
+   "Customer Experience Associate",
+   "Customer Experience Support Manager",
+   "Field Service Sales Account Executive",
+   "Salesforce Administrator",
+   "Visual & Multimedia Designer"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:02:46-05:00",
+   "page": "https://www.gpsinsight.com/resources/careers/"
+  }
+ },
+ {
+  "id": "palo-alto-networks",
+  "name": "Palo Alto Networks",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "paloaltonetworks",
+    "wd5",
+    "panwexternalcareers"
+   ]
+  },
+  "saw": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/introduceYourself?clientRequestID=06f06ca6dae2441d99391ed600fc2265",
+  "times": 1,
+  "verified": "1106 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 1318; Palo Alto Networks is a giant that sells to state and local government, not skipped as a giant and kept sales-family roles only (owner, 2026-11-29): 209 openings of the 1106 read are a seller's",
+  "board_calls_itself": "Palo Alto Networks (Australia) Pty Ltd / Palo Alto Networks (Germany) GmbH / Palo Alto Networks (Netherlands) B.V., France Branch / Palo Alto Networks Belgium BVBA and 1 more",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 1079 its \"sales\" search lists - naming \"Palo Alto Networks (Germany) GmbH\", \"Palo Alto Networks Belgium BVBA\", \"Palo Alto Networks (Netherlands) B.V., France Branch\", \"Palo Alto Networks FZ-LLC\" and 1 more: the board states 5 employer names (\"Palo Alto Networks (Australia) Pty Ltd\", \"Palo Alto Networks (Germany) GmbH\", \"Palo Alto Networks (Netherlands) B.V., France Branch\", \"Palo Alto Networks Belgium BVBA\" and 1 more) and \"Palo Alto Networks (Australia) Pty Ltd\" is one of them, which is not \"Palo Alto Networks\": one name only contains the other, and a name inside another name is never taken for the same company; their own site also names other:cyberark.com and other:survale.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://jobs.paloaltonetworks.com/en links to the board",
+  "postings": 209,
+  "titles": [
+   "Regional Sales Manager",
+   "Regional Sales Manager - SADC",
+   "Major Account Manager",
+   "Identity Account Manager - India",
+   "Major Account Manager",
+   "Enterprise Identity Account Executive- Kansas City",
+   "Regional Sales Manager - SADC",
+   "Strategic Account Manager - NATO"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:05:16-05:00",
+   "page": "https://jobs.paloaltonetworks.com/en"
+  }
+ },
+ {
+  "id": "thomson-reuters",
+  "name": "Thomson Reuters",
+  "was": "html",
+  "found": {
+   "type": "workday",
+   "ref": [
+    "thomsonreuters",
+    "wd5",
+    "External_Career_Site"
+   ]
+  },
+  "saw": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site",
+  "times": 8,
+  "verified": "249 posting(s) readable - the Workday reader asks only two sales searches, and the whole board holds 508; Thomson Reuters is a giant that sells to state and local government, not skipped as a giant and kept sales-family roles only (owner, 2026-11-29): 31 openings of the 249 read are a seller's",
+  "board_calls_itself": "MEX004 Dofiscal Editores SA de CV / MYS005 Thomson Reuters Asia Sdn. Bhd / POL008 Thomson Reuters Polska Sp. z o.o. / SGP005 Thomson Reuters Corporation Pte Ltd",
+  "identity": "unknown",
+  "identity_why": "workday hiringOrganization of a sample of the board's postings, never the whole board: 5 of the 5 posting(s) asked - the first 5 of the 217 its \"sales\" search lists - naming \"SGP005 Thomson Reuters Corporation Pte Ltd\", \"MEX004 Dofiscal Editores SA de CV\", \"POL008 Thomson Reuters Polska Sp. z o.o.\", \"MYS005 Thomson Reuters Asia Sdn. Bhd\": the board states 4 employer names (\"MEX004 Dofiscal Editores SA de CV\", \"MYS005 Thomson Reuters Asia Sdn. Bhd\", \"POL008 Thomson Reuters Polska Sp. z o.o.\", \"SGP005 Thomson Reuters Corporation Pte Ltd\") and \"MEX004 Dofiscal Editores SA de CV\" is one of them, which is not \"Thomson Reuters\": a different name, which is what a parent's, an operating entity's or another company's board looks like; their own site also names other:flipsnack.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://www.thomsonreuters.com/en/careers links to the board (seen 8 times)",
+  "postings": 31,
+  "titles": [
+   "Sales Manager, Media & Sponsorships",
+   "Delegate Sales Executive",
+   "Key Account Manager",
+   "Senior Enterprise Account Executive Tax and Trade",
+   "Key Account Manager - Sector Gubernamental",
+   "Senior Sales Executive, Audit Large",
+   "Sr. Account Executive",
+   "Associate Sales Executive II, Print"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:07:05-05:00",
+   "page": "https://www.thomsonreuters.com/en/careers"
+  }
+ },
+ {
+  "id": "zagaran-software",
+  "name": "Zagaran Software",
+  "was": "html",
+  "found": {
+   "type": "ashby",
+   "ref": "zagaran"
+  },
+  "saw": "https://jobs.ashbyhq.com/zagaran",
+  "times": 2,
+  "verified": "0 posting(s) readable",
+  "board_calls_itself": "Zagaran",
+  "identity": "unknown",
+  "identity_why": "the board names \"Zagaran\", which is this company in another form, but a reader checking this plan doubted it: both readers confirm the Ashby board 'zagaran' is Zagaran's own and that the company's own page loads it, but the board's public list holds no posting while zagaran.com/join-us lists three openings (a founding business development representative, a software engineer, an intern) whose application forms use that board by job id: wiring the empty board would replace a careers page that shows roles with a board that shows none, so the owner decides; https://zagaran.com/join-us/application/6731bae0-ff2f-4f11-828e-65aed23561fc/?ashby_jid=6731bae0-ff2f-4f11-828e-65aed23561fc loads the board (seen 2 times)",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:board-wiring-sweep2",
+   "on": "2026-11-29",
+   "at": "2026-11-29T20:08:29-05:00",
+   "read_at": "2026-11-29T20:07:42-05:00",
+   "page": "https://zagaran.com/join-us/application/6731bae0-ff2f-4f11-828e-65aed23561fc/?ashby_jid=6731bae0-ff2f-4f11-828e-65aed23561fc"
+  }
  }
 ]

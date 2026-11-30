@@ -542,5 +542,12 @@
   "by": "agent:coverage-owner-yes-2026-11-29",
   "on": "2026-11-29",
   "at": "2026-11-29T19:50:17-05:00"
+ },
+ "swiftcomply": {
+  "accept": true,
+  "why": "owner, 2026-11-29, question card: \"Yes, two blind readers each (Recommended)\" (a board whose platform never names the employer is wired when the company's own website points at it); re-read by two blind readers (the company's own careers page source loads rippling board 'swiftcomply', quoted; the board is this company's) before writing",
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "at": "2026-11-29T20:08:38-05:00"
  }
 }
