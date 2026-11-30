@@ -32567,12 +32567,19 @@ def check_an_ats_change_waits_for_the_crawl() -> int:
         return cid
 
     def pair(pred):
-        """(holder, its one follower), both on file and on the board, unused."""
+        """(holder, its one follower), both on file and on the board, unused,
+        and both STILL holding a board in companies.json: board.json is the
+        last crawl's picture and companies.json moves between crawls (a
+        record unwired by the owner's parent-page ruling of 2026-11-29 was
+        still a follower in board.json until the nightly drew it again, and
+        the check then asked a company with no board to be a shared one)."""
         for c in companies:
             f = follows.get(c["id"], [None])
             if (len(f) != 1 or c["id"] in taken or f[0] in taken or f[0] not in by_id
                     or c["id"] not in orgs or f[0] not in orgs
                     or orgs[c["id"]].get("shares_board_with")
+                    or not (c.get("ats") or {}).get("ref")
+                    or not (by_id[f[0]].get("ats") or {}).get("ref")
                     or not pred(orgs[c["id"]], orgs[f[0]])):
                 continue
             taken.update((c["id"], f[0]))

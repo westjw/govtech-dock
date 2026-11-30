@@ -13,6 +13,41 @@
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
  },
+ "accruent": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Fortive",
+  "why": "\"Being part of the Fortive family\" | page nav: \"Back to Fortive.com\" | accruent.com footer: Careers -> careers.fortive.com/accruent/"
+ },
+ "aclara-technologies": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Hubbell Incorporated",
+  "why": "aclara.com lands on hubbell.com/aclara/en, titled \"Homepage | Aclara\", with \"A Hubbell Company\", \"A Hubbell brand\" and \"\u00a9 2026 Hubbell. All Rights Reserved\"; its Careers link is careers.hubbell.com. Hubbell careers: \"Hubbell Incorporated is a leading manufactu"
+ },
+ "active-network": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Global Payments",
+  "why": "'ACTIVE is also acquired by Global Payments' (activenetwork.com/about-us timeline) | 'another company under the Global Payments vertical markets umbrella' (same page) | careers button 'Explore Careers in North America & UK' -> https://jobs.globalpayments.com/e"
+ },
+ "acuity-brands": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Acuity Inc.",
+  "why": "acuitybrands.com nav: \"Our Parent Company\" -> acuityinc.com | page on file titled \"Careers | Acuity Inc.\""
+ },
+ "aladtec": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "TCP Software",
+  "why": "'\u00a9 TimeClock Plus, LLC (TCP Software)' (footer of the Aladtec product page) | 'Careers | TCP Software' / 'Careers at TCP' (the page on file) | www.aladtec.com resolves to tcpsoftware.com/products/aladtec/"
+ },
  "aristotle-international": {
   "by": "agent:coverage-owner-yes-2026-11-27",
   "on": "2026-11-27",
@@ -34,12 +69,33 @@
   "parent": "Bentley Systems",
   "why": "jobs.bentley.com is Bentley Systems' company-wide careers site, not Blyncsy's own board (Blyncsy is a Bentley company); taken off on the owner's word, 2026-11-24"
  },
+ "brightly": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Siemens",
+  "why": "'being acquired by Siemens in 2022, Brightly is now Siemens' | 'Asset Management Software | Siemens' (title; brightlysoftware.com resolves to www.assetmanagement.siemens.com) | 'Jobs & careers | Siemens' (the page on file)"
+ },
+ "datamark": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Michael Baker International",
+  "why": "our parent company, Michael Baker"
+ },
  "deckard-technologies": {
   "by": "agent:coverage-owner-yes-2026-11-27",
   "on": "2026-11-27",
   "outcome": "not_acquired",
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
+ },
+ "dedrone-by-axon": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Axon",
+  "why": "'Dedrone is now part of' (first line of dedrone.com; the Axon mark is an image) | link 'Jobs at Dedrone / Your career in the Airspace Security sector' -> https://www.axon.com/careers/all | blog link 'axon-completes-acquisition-of-dedrone'"
  },
  "diligent": {
   "by": "agent:coverage-owner-yes-2026-11-29",
@@ -69,12 +125,40 @@
   "parent": "",
   "why": "owner, 2026-11-29, question card: \"Yes, two blind readers each (Recommended)\" (a board whose platform never names the employer is wired when the company's own website points at it) and \"Yes, after readers re-check (Recommended)\" (name-form boards, the board's name recorded as one of the company's names); each row re-read by two blind readers (the company's own page points at it; the board is this company's) before writing"
  },
+ "emaint": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Fortive",
+  "why": "emaint.com About: \"Fluke Electronics Corporation, its subsidiary eMaint Enterprises, LLC\" | emaint.com footer: Careers -> careers.fortive.com | page title \"Careers at Fortive\""
+ },
+ "enghouse-transportation": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Enghouse Systems Limited",
+  "why": "\"Enghouse Transportation (pronounced Enj-house) is a subsidiary of Enghouse Systems Limited, a software and services company traded on the Toronto Stock Exchange (TSX) under the symbol \u201cENGH.\u201d\" (enghousetransportation.com/about-us/); its Careers link goes to h"
+ },
+ "genfare": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "SPX Technologies",
+  "why": "our parent company, SPX Technologies"
+ },
  "get-group-north-america": {
   "by": "agent:coverage-owner-yes-2026-11-27",
   "on": "2026-11-27",
   "outcome": "not_acquired",
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
+ },
+ "gmv": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "GMV Innovating Solutions S.L.",
+  "why": "'General Manager of GMV's US transportation division' (gmv.com press release) | '\u00a9 2026, GMV Innovating Solutions S.L.' (gmv.com footer) | 'GMV North America' / 'In partnership with our European colleagues' (gmvtransit.com/about)"
  },
  "goodvision": {
   "by": "agent:coverage-owner-yes-2026-11-27",
@@ -83,12 +167,40 @@
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
  },
+ "govbuilt": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "MCCi",
+  "why": "MCCi About: \"acquiring GovBuilt to improve permitting and licensing\" | govbuilt.com title \"MCCi | Community Development & Government Licensing Solution\""
+ },
+ "govdeals": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Liquidity Services",
+  "why": "liquidityservices.com careers page titled \"Careers - Liquidity Services\": \"Liquidity Services offers high-powered career opportunities across the globe\"; its Marketplaces list: \"AllSurplus, AllSurplus Deals, Auction.IO, Bid4Assets, GovDeals, Liquidation.com, R"
+ },
  "green-river": {
   "by": "agent:coverage-owner-yes-2026-11-27",
   "on": "2026-11-27",
   "outcome": "not_acquired",
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
+ },
+ "hach": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Veralto",
+  "why": "Hach is part of Veralto"
+ },
+ "identity-automation": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Jamf",
+  "why": "now part of Jamf"
  },
  "implan": {
   "by": "agent:coverage-owner-yes-2026-11-27",
@@ -97,6 +209,20 @@
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
  },
+ "ipvideo": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Motorola Solutions",
+  "why": "motorolasolutions.com menu: Video security > Product lines: Avigilon, Pelco, IPVideo, Silent Sentinel, CAPE | pelco.com HALO page: \"MOTOROLA SOLUTIONS\" trademark notice"
+ },
+ "linewize": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Qoria",
+  "why": "linewize.com link text: \"Linewize is part of the Qoria family\" (and \"Our Qoria story\"); qoria.com/careers titled \"Careers | Qoria\": \"Qoria People is the recruitment website for Smoothwall (UK), Linewize in North America, Australia, New Zealand and Qoria in Spa"
+ },
  "liveview-technologies": {
   "by": "agent:coverage-owner-yes-2026-11-27",
   "on": "2026-11-27",
@@ -104,12 +230,75 @@
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
  },
+ "lobbyguard-solutions": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Raptor Technologies",
+  "why": "'LobbyGuard is Part of Raptor Technologies' (raptortech.com/lobbyguard) | lobbyguard.com resolves to https://raptortech.com/lobbyguard/ | 'Careers - Raptor Technologies\u00ae' (page on file)"
+ },
+ "mindmixer": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Social Assurance",
+  "why": "mindmixer.com: \"Social Assurance for Government is now MindMixer by Social Assurance\" and \"MindMixer by Social Assurance's social media management and archiving software\"; its Careers link goes to socialassurance.com/join-our-team/saci-careers-page/ titled \"Ca"
+ },
+ "navblue": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Airbus",
+  "why": "Careers page on file titled \"Careers | Airbus\" (jobs listed from ag.wd3.myworkdayjobs.com/Airbus: Bristol, Getafe, Wichita, Tokyo...; the word NAVBLUE never appears on it). Airbus's own Services pages (aircraft.airbus.com/en/services/enhance and /expand) list"
+ },
+ "ncourt": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Catalis",
+  "why": "NCourt LP | Catalis (banner: IS NOW)"
+ },
+ "nedap-identification-systems": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Nedap N.V.",
+  "why": "is part of Nedap N.V."
+ },
+ "noggin": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Motorola Solutions",
+  "why": "noggin.io footer column 'Motorola Solutions' (About Motorola Solutions, Executive Commitee, Board of Directors, Investor Relations, Careers) | Motorola's careers page 'Product lines ... Callyo, Noggin, Orchestrate' | 'Careers and Benefits - Motorola Solutions'"
+ },
+ "o-city": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "BPC",
+  "why": "o-city.com About: \"designed by BPC, a leading banking and payment firm\" | page on file titled \"Careers | BPC\""
+ },
+ "omnitracs": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Solera",
+  "why": "solera.com/careers titled \"Professional Automotive Jobs | Solera Inc\", whose Solutions menu lists under Fleet: \"eDriving, FleetLocate, Fleet International, Omnitracs, SmartDrive, Spireon Trailer Tracking, SuperVision\" (with a link to solera.com/solutions/fleet"
+ },
  "pantheon": {
   "by": "agent:coverage-owner-yes-2026-11-27",
   "on": "2026-11-27",
   "outcome": "not_acquired",
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
+ },
+ "park-assist": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "TKH Security",
+  "why": "parkassist.com lands on tkhsecurity.com/us/ (title \"Security Management & Parking Guidance Solutions | PARK ASSIST\"; footer \"Copyright \u00a9 2026 TKH Security B.V.\"); About: \"We are TKH Security. We provide technologies for security, asset & site, and parking mana"
  },
  "precisely": {
   "by": "agent:coverage-owner-yes-2026-11-27",
@@ -139,6 +328,20 @@
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
  },
+ "securus-technologies": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Aventiv",
+  "why": "Aventiv is the parent company of"
+ },
+ "smartsimple": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Foundant",
+  "why": "smartsimple.com About: \"SmartSimple is part of the Foundant family of products\" | page on file titled \"Careers - Foundant\""
+ },
  "soundthinking": {
   "by": "agent:coverage-owner-yes-2026-11-27",
   "on": "2026-11-27",
@@ -153,12 +356,26 @@
   "parent": "",
   "why": "owner, 2026-11-27, question card: Springbrook \"Wire to Springbrook only (Recommended)\" (Xpress Bill Pay stays without a board); SITA \"Wire it (Recommended)\"; the readers' old doubts \"Wire 5, hold Oxa (Recommended)\" (Agate Software, Allocore, JustFOIA, PlayMetrics, SpotHero)"
  },
+ "srs-computing": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "Tribute Technology",
+  "why": "srscomputing.com lands on tributetech.com/srs-by-tribute titled \"SRS Computing | Tribute Technology\": \"8 years with Tribute Technology \u2014 same team, same commitment\"; \"SRS remains a trusted funeral home management software partner since 1999\"; page on file titl"
+ },
  "sysaid": {
   "by": "agent:coverage-owner-yes-2026-11-27",
   "on": "2026-11-27",
   "outcome": "not_acquired",
   "parent": "",
   "why": "owner, 2026-11-27, question card: \"Wire all 19 (Recommended)\" (each is the company's own board under another form of its name; the board's name is recorded as one of the company's names) and \"Wire all 18 (Recommended)\" (own boards held on technicalities); each row re-checked by two blind readers before writing"
+ },
+ "uptrust": {
+  "by": "agent:coverage-owner-yes-2026-11-29",
+  "on": "2026-11-29",
+  "outcome": "unwire",
+  "parent": "FieldWare",
+  "why": "fieldware.com press releases (Nov 28, 2023): \"FieldWare Buys Uptrust in Justice System Tech Deal\" | page on file titled \"FieldWare Careers\""
  },
  "vaisala": {
   "by": "agent:coverage-owner-yes-2026-11-27",

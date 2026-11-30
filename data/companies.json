@@ -10907,8 +10907,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "Asset management ex-Dude Solutions, now Siemens-owned",
     "ats": {
-      "type": "html",
-      "ref": "https://www.siemens.com/en-us/company/jobs/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -11055,7 +11055,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.siemens.com/en-us/company/jobs/' is Siemens's, not Brightly's - 'being acquired by Siemens in 2022, Brightly is now Siemens' | 'Asset Management Software | Siemens' (title; brightlysoftware.com resolves to www.assetmanagement.siemens.com) | 'Jobs & careers | Siemens' (the page on file)",
+    "board_owner": "Siemens"
   },
   {
     "id": "vantiq",
@@ -14979,8 +14981,8 @@
     "category": "Recreation Management",
     "description": "ACTIVEnet registration and payments giant for communities and rec agencies (Global Payments)",
     "ats": {
-      "type": "html",
-      "ref": "https://jobs.globalpayments.com/en/jobs/?search=account+executive"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -15050,7 +15052,9 @@
     "buyer_checked_on": "2026-09-30",
     "sells_to_gov": "yes",
     "buyer_source": "owner (owner)",
-    "buyer_mix": "gov_and_business"
+    "buyer_mix": "gov_and_business",
+    "ats_note": "unwired 2026-11-29: the html board 'https://jobs.globalpayments.com/en/jobs/?search=account+executive' is Global Payments's, not Active Network's - 'ACTIVE is also acquired by Global Payments' (activenetwork.com/about-us timeline) | 'another company under the Global Payments vertical markets umbrella' (same page) | careers button 'Explore Careers in North America & UK' -> https://jobs.globalpayments.com/e",
+    "board_owner": "Global Payments"
   },
   {
     "id": "amilia",
@@ -23662,8 +23666,8 @@
     "category": "Procurement & Payments",
     "description": "Online surplus auction marketplace for government agencies and schools (Liquidity Services) - exhibited at NACUBO 2026, Maryland Municipal League 2026, North Carolina League of Municipalities 2027, NRPA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.liquidityservices.com/careers/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -23686,7 +23690,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.liquidityservices.com/careers/' is Liquidity Services's, not GovDeals's - liquidityservices.com careers page titled \"Careers - Liquidity Services\": \"Liquidity Services offers high-powered career opportunities across the globe\"; its Marketplaces list: \"AllSurplus, AllSurplus Deals, Auction.IO, Bid4Assets, GovDeals, Liquidation.com, R",
+    "board_owner": "Liquidity Services"
   },
   {
     "id": "ventek-international",
@@ -48157,8 +48163,8 @@
     "category": "EMS",
     "description": "NG9-1-1 GIS addressing data and VEP software for 911 authorities and PSAPs - exhibited at Illinois Chapter of APCO 2026, NSGIC 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.mbakerintl.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -48270,7 +48276,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.mbakerintl.com/careers' is Michael Baker International's, not DATAMARK (Michael Baker)'s - our parent company, Michael Baker",
+    "board_owner": "Michael Baker International"
   },
   {
     "id": "readyop",
@@ -52988,8 +52996,8 @@
     "category": "Corrections",
     "description": "Inmate phone, video calling, tablets, and investigative analytics for jails and DOCs (Aventiv) - exhibited at Michigan Sheriffs Association 2026, ACA Congress 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.aventiv.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -53106,7 +53114,9 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.aventiv.com/careers' is Aventiv's, not Securus Technologies's - Aventiv is the parent company of",
+    "board_owner": "Aventiv"
   },
   {
     "id": "smart-communications",
@@ -60951,8 +60961,8 @@
     "category": "Fare & Payments",
     "description": "Fareboxes, validators, TVMs, and Genfare Link cloud fare software for 400+ NA transit agencies (SPX) - exhibited at APTA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.spx.com"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -61067,7 +61077,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://careers.spx.com' is SPX Technologies's, not Genfare's - our parent company, SPX Technologies",
+    "board_owner": "SPX Technologies"
   },
   {
     "id": "scheidt-bachmann",
@@ -61376,8 +61388,8 @@
     "category": "Fare & Payments",
     "description": "Account-based ticketing and open-loop EMV fare collection in 150+ cities (BPC Group) - exhibited at APTA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.bpcbt.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -61515,7 +61527,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.bpcbt.com/careers' is BPC's, not O-CITY's - o-city.com About: \"designed by BPC, a leading banking and payment firm\" | page on file titled \"Careers | BPC\"",
+    "board_owner": "BPC"
   },
   {
     "id": "tmoney",
@@ -62875,8 +62889,8 @@
     "category": "Fleet & Operations",
     "description": "Transit CAD/AVL, route optimization, and fare collection for agencies and DOTs (TSX: ENGH)",
     "ats": {
-      "type": "html",
-      "ref": "https://www.enghouse.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -63032,7 +63046,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.enghouse.com/careers' is Enghouse Systems Limited's, not Enghouse Transportation's - \"Enghouse Transportation (pronounced Enj-house) is a subsidiary of Enghouse Systems Limited, a software and services company traded on the Toronto Stock Exchange (TSX) under the symbol \u201cENGH.\u201d\" (enghousetransportation.com/about-us/); its Careers link goes to h",
+    "board_owner": "Enghouse Systems Limited"
   },
   {
     "id": "consat",
@@ -63213,8 +63229,8 @@
     "category": "Fleet & Operations",
     "description": "Transit ITS, CAD/AVL, and fare collection (GMV Syncromatics in North America; LA and Houston) - exhibited at APTA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.gmv.com/en/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -63384,7 +63400,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.gmv.com/en/careers' is GMV Innovating Solutions S.L.'s, not GMV's - 'General Manager of GMV's US transportation division' (gmv.com press release) | '\u00a9 2026, GMV Innovating Solutions S.L.' (gmv.com footer) | 'GMV North America' / 'In partnership with our European colleagues' (gmvtransit.com/about)",
+    "board_owner": "GMV Innovating Solutions S.L."
   },
   {
     "id": "transtrack-solutions-group",
@@ -100234,8 +100252,8 @@
     "category": "Fleet & Operations",
     "description": "Fleet telematics and compliance software incl. government fleets",
     "ats": {
-      "type": "html",
-      "ref": "https://www.solera.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -100251,7 +100269,7 @@
     "sells_to_gov": "yes",
     "acquisition_note": "Formed in 1998 as a division of Qualcomm (stated on their own About page); now operates under parent Solera, evidenced by a \"Solera-Omnitracs\" logo and Solera careers/privacy links on omnitracs.com, though no acquisition year for the Solera deal is stated on the site",
     "acquisitions_checked_on": "2026-09-10",
-    "ats_note": "Omnitracs posts into parent Solera's Workday tenant at solera.wd5.myworkdayjobs.com/Global_Career_Site - Solera's WHOLE company, 188 jobs across Audatex, Identifix, Omnitracs and the rest, with no per-brand site path. Wiring Omnitracs to it would file all 188 as theirs, which is the never-point-a-company-at-its-parent's-board rule. Left unwired on purpose; checked 2026-09-10.",
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.solera.com/careers' is Solera's, not Omnitracs's - solera.com/careers titled \"Professional Automotive Jobs | Solera Inc\", whose Solutions menu lists under Fleet: \"eDriving, FleetLocate, Fleet International, Omnitracs, SmartDrive, Spireon Trailer Tracking, SuperVision\" (with a link to solera.com/solutions/fleet",
     "competitors": [
       {
         "id": "calamp",
@@ -100350,7 +100368,8 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "board_owner": "Solera"
   },
   {
     "id": "apollo-video-technology",
@@ -104732,8 +104751,8 @@
     "category": "Street Lighting & Poles",
     "description": "Roadway and area luminaires plus controls for cities and DOTs",
     "ats": {
-      "type": "html",
-      "ref": "https://acuityinc.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -104885,7 +104904,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://acuityinc.com/careers' is Acuity Inc.'s, not Acuity Brands's - acuitybrands.com nav: \"Our Parent Company\" -> acuityinc.com | page on file titled \"Careers | Acuity Inc.\"",
+    "board_owner": "Acuity Inc."
   },
   {
     "id": "current-lighting-solutions",
@@ -127274,8 +127295,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "Facilities, EAM and CMMS software for public agencies and schools - exhibited at EDUCAUSE 2026, IFMA World Workplace 2026, DISTRIBUTECH 2026, DISTRIBUTECH 2027",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.fortive.com/accruent/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -127399,7 +127420,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://careers.fortive.com/accruent/' is Fortive's, not Accruent's - \"Being part of the Fortive family\" | page nav: \"Back to Fortive.com\" | accruent.com footer: Careers -> careers.fortive.com/accruent/",
+    "board_owner": "Fortive"
   },
   {
     "id": "ifs",
@@ -127918,8 +127941,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "CMMS for public works, water districts and government facilities",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.fortive.com/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -128031,7 +128054,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://careers.fortive.com/' is Fortive's, not eMaint (Fluke Reliability)'s - emaint.com About: \"Fluke Electronics Corporation, its subsidiary eMaint Enterprises, LLC\" | emaint.com footer: Careers -> careers.fortive.com | page title \"Careers at Fortive\"",
+    "board_owner": "Fortive"
   },
   {
     "id": "fiix",
@@ -129064,8 +129089,8 @@
     "category": "EMS",
     "description": "Scheduling and workforce management for EMS, fire and dispatch",
     "ats": {
-      "type": "html",
-      "ref": "https://tcpsoftware.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -129167,7 +129192,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://tcpsoftware.com/careers' is TCP Software's, not Aladtec (TCP Software)'s - '\u00a9 TimeClock Plus, LLC (TCP Software)' (footer of the Aladtec product page) | 'Careers | TCP Software' / 'Careers at TCP' (the page on file) | www.aladtec.com resolves to tcpsoftware.com/products/aladtec/",
+    "board_owner": "TCP Software"
   },
   {
     "id": "digitech",
@@ -131295,8 +131322,8 @@
     "category": "Parking & Ground Transport",
     "description": "Long-range vehicle ID and access control for airport ground transport",
     "ats": {
-      "type": "html",
-      "ref": "https://www.nedap.com/en/careers/vacancies"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -131409,7 +131436,9 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.nedap.com/en/careers/vacancies' is Nedap N.V.'s, not Nedap Identification Systems's - is part of Nedap N.V.",
+    "board_owner": "Nedap N.V."
   },
   {
     "id": "tagmaster",
@@ -138895,8 +138924,8 @@
     "category": "Procurement & Payments",
     "description": "Online payment collection for courts, jails and municipal agencies",
     "ats": {
-      "type": "html",
-      "ref": "https://catalisgov.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -138935,7 +138964,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://catalisgov.com/careers' is Catalis's, not nCourt's - NCourt LP | Catalis (banner: IS NOW)",
+    "board_owner": "Catalis"
   },
   {
     "id": "trapeze-group",
@@ -142100,8 +142131,8 @@
     "category": "School Safety",
     "description": "Visitor screening and sex-offender check kiosks for schools",
     "ats": {
-      "type": "html",
-      "ref": "https://raptortech.com/about-us/careers/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -142128,7 +142159,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://raptortech.com/about-us/careers/' is Raptor Technologies's, not LobbyGuard Solutions's - 'LobbyGuard is Part of Raptor Technologies' (raptortech.com/lobbyguard) | lobbyguard.com resolves to https://raptortech.com/lobbyguard/ | 'Careers - Raptor Technologies\u00ae' (page on file)",
+    "board_owner": "Raptor Technologies"
   },
   {
     "id": "singlewire-software",
@@ -142676,8 +142709,8 @@
     "category": "School Safety",
     "description": "Multi-sensor vape, gunshot and aggression detection for schools",
     "ats": {
-      "type": "html",
-      "ref": "https://www.motorolasolutions.com/en_us/about/careers.html"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -142704,7 +142737,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.motorolasolutions.com/en_us/about/careers.html' is Motorola Solutions's, not IPVideo (HALO Smart Sensor)'s - motorolasolutions.com menu: Video security > Product lines: Avigilon, Pelco, IPVideo, Silent Sentinel, CAPE | pelco.com HALO page: \"MOTOROLA SOLUTIONS\" trademark notice",
+    "board_owner": "Motorola Solutions"
   },
   {
     "id": "leidos-security-detection-automation",
@@ -143782,8 +143817,8 @@
     "category": "Security & Screening",
     "description": "Airspace security and drone detection for airports and public agencies",
     "ats": {
-      "type": "html",
-      "ref": "https://www.axon.com/careers/all"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -143907,7 +143942,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.axon.com/careers/all' is Axon's, not Dedrone by Axon's - 'Dedrone is now part of' (first line of dedrone.com; the Axon mark is an image) | link 'Jobs at Dedrone / Your career in the Airspace Security sector' -> https://www.axon.com/careers/all | blog link 'axon-completes-acquisition-of-dedrone'",
+    "board_owner": "Axon"
   },
   {
     "id": "hidden-level",
@@ -146007,8 +146044,8 @@
     "category": "Corrections",
     "description": "Client messaging and reminders for probation, pretrial and defenders",
     "ats": {
-      "type": "html",
-      "ref": "https://fieldware.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -146019,7 +146056,9 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep"
+    "source": "competitor sweep",
+    "ats_note": "unwired 2026-11-29: the html board 'https://fieldware.com/careers' is FieldWare's, not Uptrust's - fieldware.com press releases (Nov 28, 2023): \"FieldWare Buys Uptrust in Justice System Tech Deal\" | page on file titled \"FieldWare Careers\"",
+    "board_owner": "FieldWare"
   },
   {
     "id": "bi-incorporated",
@@ -150404,8 +150443,8 @@
     "category": "Parking & Curb",
     "description": "Camera-based parking guidance and space monitoring for public garages",
     "ats": {
-      "type": "html",
-      "ref": "https://tkhsecurity.com/us/careers/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -150437,7 +150476,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://tkhsecurity.com/us/careers/' is TKH Security's, not Park Assist's - parkassist.com lands on tkhsecurity.com/us/ (title \"Security Management & Parking Guidance Solutions | PARK ASSIST\"; footer \"Copyright \u00a9 2026 TKH Security B.V.\"); About: \"We are TKH Security. We provide technologies for security, asset & site, and parking mana",
+    "board_owner": "TKH Security"
   },
   {
     "id": "whoosh",
@@ -154711,8 +154752,8 @@
     "category": "Water",
     "description": "Water quality instrumentation and analytics for municipal water and wastewater plants - exhibited at WEFTEC 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://jobs.veralto.com/global/en/hach?origin=dropdown&c1=careers&clickedon=careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -154823,7 +154864,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://jobs.veralto.com/global/en/hach?origin=dropdown&c1=careers&clickedon=careers' is Veralto's, not Hach (Veralto)'s - Hach is part of Veralto",
+    "board_owner": "Veralto"
   },
   {
     "id": "in-situ",
@@ -159540,8 +159583,8 @@
     "category": "Grid & Energy",
     "description": "AMI metering and grid sensing for public power, water and gas utilities - exhibited at DISTRIBUTECH 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.hubbell.com"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -159568,7 +159611,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://careers.hubbell.com' is Hubbell Incorporated's, not Aclara Technologies (Hubbell)'s - aclara.com lands on hubbell.com/aclara/en, titled \"Homepage | Aclara\", with \"A Hubbell Company\", \"A Hubbell brand\" and \"\u00a9 2026 Hubbell. All Rights Reserved\"; its Careers link is careers.hubbell.com. Hubbell careers: \"Hubbell Incorporated is a leading manufactu",
+    "board_owner": "Hubbell Incorporated"
   },
   {
     "id": "ge-vernova",
@@ -163294,8 +163339,8 @@
     "category": "Cemetery Management",
     "description": "Funeral home and cemetery management software including municipal cemeteries",
     "ats": {
-      "type": "html",
-      "ref": "https://www.tributetech.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -163404,7 +163449,9 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.tributetech.com/careers' is Tribute Technology's, not SRS Computing's - srscomputing.com lands on tributetech.com/srs-by-tribute titled \"SRS Computing | Tribute Technology\": \"8 years with Tribute Technology \u2014 same team, same commitment\"; \"SRS remains a trusted funeral home management software partner since 1999\"; page on file titl",
+    "board_owner": "Tribute Technology"
   },
   {
     "id": "tribute-technology",
@@ -165717,8 +165764,8 @@
     "category": "Permitting & Licensing",
     "description": "Configurable permitting, licensing and workflow platform for local government",
     "ats": {
-      "type": "html",
-      "ref": "https://mccinnovations.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -165873,7 +165920,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://mccinnovations.com/careers' is MCCi's, not GovBuilt's - MCCi About: \"acquiring GovBuilt to improve permitting and licensing\" | govbuilt.com title \"MCCi | Community Development & Government Licensing Solution\"",
+    "board_owner": "MCCi"
   },
   {
     "id": "gridics",
@@ -177145,8 +177194,8 @@
     "category": "Airfield & Operations",
     "description": "Airspace, airport and flight operations software for airports and ANSPs",
     "ats": {
-      "type": "html",
-      "ref": "https://www.airbus.com/en/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -177240,7 +177289,9 @@
       "by": "agent:descriptions-01",
       "ruled_by": "owner",
       "ruled_on": "2026-10-20"
-    }
+    },
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.airbus.com/en/careers' is Airbus's, not NAVBLUE's - Careers page on file titled \"Careers | Airbus\" (jobs listed from ag.wd3.myworkdayjobs.com/Airbus: Bristol, Getafe, Wichita, Tokyo...; the word NAVBLUE never appears on it). Airbus's own Services pages (aircraft.airbus.com/en/services/enhance and /expand) list",
+    "board_owner": "Airbus"
   },
   {
     "id": "nallian",
@@ -179478,8 +179529,8 @@
     "category": "Emergency Mgmt",
     "description": "Crisis, emergency and business continuity management software for public agencies",
     "ats": {
-      "type": "html",
-      "ref": "https://www.motorolasolutions.com/en_us/about/careers.html"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -179591,7 +179642,9 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.motorolasolutions.com/en_us/about/careers.html' is Motorola Solutions's, not Noggin's - noggin.io footer column 'Motorola Solutions' (About Motorola Solutions, Executive Commitee, Board of Directors, Investor Relations, Careers) | Motorola's careers page 'Product lines ... Callyo, Noggin, Orchestrate' | 'Careers and Benefits - Motorola Solutions'",
+    "board_owner": "Motorola Solutions"
   },
   {
     "id": "vetro",
@@ -216195,8 +216248,8 @@
     "category": "School Safety",
     "description": "Web filtering, classroom management, self-harm and threat detection and parent engagement software for K-12 school districts - exhibited at CoSN 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://qoria.com/careers"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -216348,7 +216401,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://qoria.com/careers' is Qoria's, not Linewize's - linewize.com link text: \"Linewize is part of the Qoria family\" (and \"Our Qoria story\"); qoria.com/careers titled \"Careers | Qoria\": \"Qoria People is the recruitment website for Smoothwall (UK), Linewize in North America, Australia, New Zealand and Qoria in Spa",
+    "board_owner": "Qoria"
   },
   {
     "id": "itopia",
@@ -221480,8 +221535,8 @@
     "category": "Citizen Services",
     "description": "Social media management, community engagement surveys and public-records archiving for government communications teams - exhibited at 3CMA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://socialassurance.com/join-our-team/saci-careers-page/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -221584,7 +221639,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://socialassurance.com/join-our-team/saci-careers-page/' is Social Assurance's, not MindMixer's - mindmixer.com: \"Social Assurance for Government is now MindMixer by Social Assurance\" and \"MindMixer by Social Assurance's social media management and archiving software\"; its Careers link goes to socialassurance.com/join-our-team/saci-careers-page/ titled \"Ca",
+    "board_owner": "Social Assurance"
   },
   {
     "id": "identity-automation",
@@ -221596,8 +221653,8 @@
     "category": "Operations & SIS",
     "description": "Identity and access management, rostering and access governance for K-12 school districts and universities - exhibited at CoSN 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.jamf.com/about/careers/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -221711,7 +221768,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.jamf.com/about/careers/' is Jamf's, not Identity Automation's - now part of Jamf",
+    "board_owner": "Jamf"
   },
   {
     "id": "eratesync",
@@ -239445,8 +239504,8 @@
     "category": "Procurement & Payments",
     "description": "Grants management software, including a Government Funding edition for federal, state, local and tribal grant programs",
     "ats": {
-      "type": "html",
-      "ref": "https://www.foundant.com/about/careers/"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Unknown",
@@ -239481,7 +239540,9 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "unwired 2026-11-29: the html board 'https://www.foundant.com/about/careers/' is Foundant's, not SmartSimple's - smartsimple.com About: \"SmartSimple is part of the Foundant family of products\" | page on file titled \"Careers - Foundant\"",
+    "board_owner": "Foundant"
   },
   {
     "id": "locationone",
