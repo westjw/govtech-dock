@@ -6421,8 +6421,7 @@ rewired by this; the session runs the door.
   A97', 'Amazon Data Services, Inc.' and 'Amazon.com Services LLC' - which retail's
   rows state too - and one row tagged 'no-business-category' states 'Amazon Web
   Services, Inc.'. Filtering on the name drops real AWS rows and keeps one the feed
-  does not tag AWS's. The brief expected AWS's rows to carry one company_name; they
-  carry five.
+  does not tag AWS's. AWS's rows do not carry one company_name; they carry five.
 - **The feed**: `GET https://www.amazon.jobs/en/search.json?base_query=<term>&loc_query=
   &country=USA&business_category[]=aws&category[]=<slug>&result_limit=<n>&offset=<k>
   &sort=relevant`. robots.txt answers 200 and closes only /internal; the crawler's own
