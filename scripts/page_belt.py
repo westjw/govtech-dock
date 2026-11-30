@@ -73,6 +73,7 @@ ATS_NAME = {"ashby": "Ashby", "greenhouse": "Greenhouse", "lever": "Lever",
             "clearcompany": "ClearCompany",
             "phenom": "Phenom",
             "eightfold": "Eightfold",
+            "amazonjobs": "Amazon Jobs",
             "successfactors": "SAP SuccessFactors",
             "html": "Careers page", "unknown": "No board on file"}
 

@@ -10,7 +10,7 @@ How a platform is met. find_site_boards.py reads a company's own website: an add
 
 measured_on lists the days the code or the research records a live measurement; a window (day..day) is a day within it that the research does not narrow down; unknown is none recorded. A form is a finder vendor id that belongs to the platform and names no board the wiring door can use.
 
-50 platforms: 33 read, 1 build, 3 skip, 13 seen.
+51 platforms: 34 read, 1 build, 3 skip, 13 seen.
 
 | Status | Means |
 |---|---|
@@ -26,6 +26,7 @@ measured_on lists the days the code or the research records a live measurement; 
 |---|---|---|---|---|---|
 | [A careers page (html)](#a-careers-page-html) | `html` | read | `fetch_html` | - | 2026-08-23, 2026-11-18 |
 | [ADP Workforce Now](#adp-workforce-now) | `adp` | read | `fetch_adp` | `_adp` | 2026-09-02, 2026-11-27 |
+| [Amazon Jobs (amazon.jobs)](#amazon-jobs-amazonjobs) | `amazonjobs` | read | `fetch_amazonjobs` | `_amazonjobs` | 2026-11-29 |
 | [ApplicantPro (isolved)](#applicantpro-isolved) | `applicantpro` | read | `fetch_applicantpro` | `_applicantpro` | 2026-11-19, 2026-11-21 |
 | [Ashby](#ashby) | `ashby` | read | `fetch_ashby` | `board_says` | 2026-08-23 |
 | [BambooHR](#bamboohr) | `bamboohr` | read | `fetch_bamboohr` | `_bamboohr` | 2026-08-23 |
@@ -79,42 +80,42 @@ measured_on lists the days the code or the research records a live measurement; 
 
 <!-- live -->
 
-From data/companies.json as last refreshed 2026-11-28. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
+From data/companies.json as last refreshed 2026-11-29. **On file** is how many companies have that `ats.type`; **with roles** is how many of them have roles on file (`hiring.roles` is not empty: the AE-type roles the last refresh found).
 
 | Type | On file | With roles |
 |---|---:|---:|
-| `unknown` (no board on file) | 925 | 0 |
-| [`html`](#a-careers-page-html) | 908 | 118 |
+| [`html`](#a-careers-page-html) | 918 | 117 |
+| `unknown` (no board on file) | 887 | 0 |
 | [`greenhouse`](#greenhouse) | 123 | 71 |
 | [`ashby`](#ashby) | 93 | 49 |
-| [`bamboohr`](#bamboohr) | 56 | 21 |
+| [`bamboohr`](#bamboohr) | 57 | 21 |
 | [`paylocity`](#paylocity) | 48 | 12 |
+| [`workday`](#workday) | 45 | 33 |
 | [`lever`](#lever) | 44 | 23 |
-| [`workday`](#workday) | 42 | 32 |
-| [`rippling`](#rippling) | 40 | 19 |
+| [`rippling`](#rippling) | 42 | 19 |
 | [`workable`](#workable) | 34 | 14 |
-| [`jazzhr`](#jazzhr) | 23 | 3 |
-| [`breezy`](#breezy-hr) | 13 | 2 |
+| [`jazzhr`](#jazzhr) | 24 | 3 |
+| [`adp`](#adp-workforce-now) | 16 | 3 |
+| [`breezy`](#breezy-hr) | 14 | 2 |
 | [`icims`](#icims) | 12 | 5 |
-| [`comeet`](#comeet-spark-hire-recruit) | 10 | 4 |
-| [`adp`](#adp-workforce-now) | 7 | 0 |
+| [`comeet`](#comeet-spark-hire-recruit) | 11 | 4 |
+| [`teamtailor`](#teamtailor) | 10 | 5 |
+| [`gusto`](#gusto) | 7 | 0 |
 | [`jibe`](#jibe-icims-talent-cloud) | 7 | 6 |
-| [`gusto`](#gusto) | 6 | 0 |
 | [`successfactors`](#sap-successfactors-career-site-builder) | 6 | 5 |
-| [`teamtailor`](#teamtailor) | 6 | 5 |
 | [`jobvite`](#jobvite) | 5 | 4 |
+| [`pinpoint`](#pinpoint) | 5 | 3 |
 | [`recruitee`](#recruitee) | 5 | 4 |
 | [`smartrecruiters`](#smartrecruiters) | 5 | 2 |
-| [`phenom`](#phenom) | 4 | 1 |
-| [`pinpoint`](#pinpoint) | 4 | 3 |
+| [`eightfold`](#eightfold) | 4 | 1 |
+| [`phenom`](#phenom) | 4 | 4 |
 | [`trinethire`](#trinet-hire) | 4 | 2 |
+| [`zohorecruit`](#zoho-recruit) | 4 | 0 |
 | [`applicantpro`](#applicantpro-isolved) | 3 | 3 |
 | [`gem`](#gem) | 3 | 1 |
 | [`hirebridge`](#hirebridge) | 3 | 3 |
-| [`zohorecruit`](#zoho-recruit) | 3 | 0 |
 | [`clearcompany`](#clearcompany) | 2 | 1 |
 | [`jobscore`](#jobscore) | 2 | 1 |
-| [`eightfold`](#eightfold) | 1 | 1 |
 | [`jobvitefeed`](#jobvite-an-accounts-xml-feed) | 1 | 1 |
 
 **The last sweep**: a `find_site_boards.py` results file generated 2026-11-22T04:00:53+00:00 in static mode, over 59 companies (a sweep covers the companies it was given, not the whole map). 42 companies had a board we read named on their own site.
@@ -152,7 +153,7 @@ From data/companies.json as last refreshed 2026-11-28. **On file** is how many c
 
 <!-- live -->
 
-On file today: 908 companies, 118 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 918 companies, 117 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -186,7 +187,35 @@ On file today: 908 companies, 118 of them with roles. The last sweep (2026-11-22
 
 <!-- live -->
 
-On file today: 7 companies (Ad Astra Information Systems, Anterix, CHESS Health, Curbtender, Hidden Level, Sentinel Offender Services, Zenner USA), 0 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
+On file today: 16 companies, 3 of them with roles. The last sweep (2026-11-22): 1 company's own site pointed to a board on it.
+
+<!-- /live -->
+
+### Amazon Jobs (amazon.jobs)
+
+`amazonjobs` · **read** · researched as build · reader `ats.fetch_amazonjobs` · identity probe `verify_boards._amazonjobs` · measured 2026-11-29
+
+**Why build.** Read since 2026-11-29 (ats.fetch_amazonjobs), for the one business on file that needs it: Amazon Web Services, a giant that sells to state and local government (the owner's ruling of 2026-11-29: the giants' skip is lifted, sales-family roles only). Its careers address on file was a page of aws.amazon.com (type html). amazon.jobs is every Amazon business's careers site - 4,784 AWS roles in the USA beside retail, advertising and devices - so a board here is ONE BUSINESS's rows, never the site's.
+
+**How to spot it.** A link to www.amazon.jobs: the business's own page /en/business_categories/\<business> (it redirects to /content/en/teams/\<business>) or a search with business_category[]=\<business>. The finder has no pattern for it: amazon.jobs is Amazon's own careers site and every Amazon business sits on it, so a company is wired to it by the owner's ruling, with the ref the business tag the feed gives its rows (ats.AMAZONJOBS_BUSINESSES: 'aws', and no other until one is measured).
+
+**How it publishes.** GET https://www.amazon.jobs/en/search.json?base_query=\<term>&loc_query=&country=USA&business_category[]=\<business>&category[]=\<slug>&result_limit=\<n, at most 100>&offset=\<k>&sort=relevant, JSON: {error, hits, facets, content, jobs, job_posting_search_request}. result_limit over 100 answers HTTP 200 with error set, hits 0 and jobs null (not a zero); hits is a count capped at 10,000; job_posting_search_request is the search the feed says it answered, as JSON text (query, filterFacets, start, size, locationFacets), which the reader holds to the search it asked. A row: id, id_icims, title, job_path (/en/jobs/\<number>/\<slug>, the posting's own page), location ('US, WA, Seattle'), locations (JSON texts, one a place), city, state, country_code, posted_date ('June  5, 2026', the day posted; updated_time is relative and never read), description, basic_qualifications and preferred_qualifications (HTML: the whole ad; pay is stated in its text as '\<place> - 142,800.00 - 193,200.00 USD annually', 149 of 230 rows), business_category ('aws'), job_category, job_family, company_name, url_next_step (the apply form on account.amazon.jobs, never read). Three sales searches of one business, each read whole by offsets of 100: the site's own sales category (category[]=sales-advertising-account-management) and the terms 'account executive' and 'account manager'; 5 requests and about 4 seconds for AWS on 2026-11-29 (127, 48 and 141 postings; 230 distinct), at most 12 a read. Every request is a page's (ats.follow: robots.txt first at every hop, the crawler's own name at the host gate, no redirect followed, a bounded stream), never ats.\_post_json or \_get.
+
+**robots.txt.** www.amazon.jobs/robots.txt answers 200 and closes only /internal paths; /en/search.json and the posting pages are allowed to the crawler's own name (measured 2026-11-29). No bot wall, token or cookie met on any answer.
+
+**Where it names its employer.** company_name states the employing LEGAL ENTITY, not the business: AWS-tagged rows state 'Amazon Web Services, Inc.' (119 of the 127 sales rows), 'Amazon Development Center U.S., Inc.', 'Amazon Web Services, Inc. - A97', 'Amazon Data Services, Inc.' and 'Amazon.com Services LLC' - which retail's rows state too - and a row tagged no-business-category states 'Amazon Web Services, Inc.'. The business is business_category, which the site's own filter and every row of a read are held to. The identity probe (verify_boards.\_amazonjobs, one request: the first page of the sales category) states every distinct company_name, so proven() holds an AWS board for the owner with the entities quoted: never the ref or the business tag, which would be a probe that echoes what it was asked with.
+
+**Quirks.**
+
+- The trap is another business's rows: 41 of the 89 rows the unfiltered 'account executive' search answered in the USA were not AWS's (advertising, devices, Amazon Business, a studio). Every row of a read must carry business_category equal to the ref, or the read raises and keeps nothing.
+- company_name is not the business: filtering on it would drop AWS's rows stated by four other entities and keep the one tagged no-business-category.
+- A search is whole or not at all: a count past 300, a count that moves between pages, rows short of or past the count, a posting twice, an answer that is not the search asked (its echo), an error, a redirect, a non-200, non-JSON, or an answer past 6,000,000 bytes raises, and nothing is read in part. A read that lists nothing in all three searches raises: an AWS with no sales opening is a filter that moved, never 'not hiring'.
+- A role open in several places is one row at its row's place and each other place once (locations), and 'Virtual Location - \<state>' is no city. No mode is read: the feed's location type calls one 'Virtual Location' row ONSITE.
+- Only sellers are kept at a listed giant (roles.giant_keeps, in the crawl): of the 230 AWS rows read on 2026-11-29, 77 were sellers' titles.
+
+<!-- live -->
+
+On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -272,7 +301,7 @@ On file today: 93 companies, 49 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 56 companies, 21 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 57 companies, 21 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -296,7 +325,7 @@ On file today: 56 companies, 21 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 13 companies, 2 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 14 companies, 2 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -374,7 +403,7 @@ On file today: 2 companies (Clearfield, Rehrig Pacific), 1 of them with roles. T
 
 <!-- live -->
 
-On file today: 10 companies (Bond Sports, Cellebrite, Claroty, Cognyte, Imagry, Penlink, SuperCom, SysAid, UVeye, Zencity), 4 of them with roles. The last sweep (2026-11-22): 9 companies' own sites pointed to a board on it; 3 sites named it as `comeet-other`.
+On file today: 11 companies (Bond Sports, Cellebrite, Claroty, Cognyte, Imagry, Kaltura Inc, Penlink, SuperCom, SysAid, UVeye, Zencity), 4 of them with roles. The last sweep (2026-11-22): 9 companies' own sites pointed to a board on it; 3 sites named it as `comeet-other`.
 
 <!-- /live -->
 
@@ -411,7 +440,7 @@ On file today: 10 companies (Bond Sports, Cellebrite, Claroty, Cognyte, Imagry, 
 
 <!-- live -->
 
-On file today: 1 company (UKG), 1 with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 4 companies (Aventiv Technologies, Eightfold AI, Qlik, UKG), 1 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -497,7 +526,7 @@ On file today: 123 companies, 71 of them with roles. The last sweep (2026-11-22)
 
 <!-- live -->
 
-On file today: 6 companies (GUARDIAN RFID, Kaiden AI, MD Ally, TCARE, Inc., Tranquility AI, Upper Hand), 0 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 7 companies (GUARDIAN RFID, Kaiden AI, MD Ally, Regrid, TCARE, Inc., Tranquility AI, Upper Hand), 0 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -584,7 +613,7 @@ On file today: 12 companies (BigBear.ai (Pangiam), Bruker Detection, Cotiviti, E
 
 <!-- live -->
 
-On file today: 23 companies, 3 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 24 companies, 3 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -860,7 +889,7 @@ On file today: 48 companies, 12 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 4 companies (Conduent, Fiserv, Qualtrics, Snowflake), 1 of them with roles. The last sweep (2026-11-22): did not meet it.
+On file today: 4 companies (Conduent, Fiserv, Qualtrics, Snowflake), 4 of them with roles. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 
@@ -897,7 +926,7 @@ On file today: 4 companies (Conduent, Fiserv, Qualtrics, Snowflake), 1 of them w
 
 <!-- live -->
 
-On file today: 4 companies (CARTO, Clearview AI, Eptura, Pathify), 3 of them with roles. The last sweep (2026-11-22): 6 companies' own sites pointed to a board on it.
+On file today: 5 companies (CARTO, Clearview AI, Democracy Works, Eptura, Pathify), 3 of them with roles. The last sweep (2026-11-22): 6 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -949,7 +978,7 @@ On file today: 5 companies (Amilia, Cyclomedia, Greyparrot, Sensys Gatso Group, 
 
 <!-- live -->
 
-On file today: 40 companies, 19 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 42 companies, 19 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -1051,7 +1080,7 @@ On file today: 5 companies (Dimonoff, IFS (Ultimo), Nearmap, Skyward, Xplor Recr
 
 <!-- live -->
 
-On file today: 6 companies (AM, Fonroche Lighting America, iLOQ, Powerfleet, Transit, VODA.ai), 5 of them with roles. The last sweep (2026-11-22): 11 companies' own sites pointed to a board on it; 4 sites named it as `teamtailor-other`.
+On file today: 10 companies (AM, Fonroche Lighting America, Gecko, Heimdall Power, Heja, iLOQ, Labster, Powerfleet, Transit, VODA.ai), 5 of them with roles. The last sweep (2026-11-22): 11 companies' own sites pointed to a board on it; 4 sites named it as `teamtailor-other`.
 
 <!-- /live -->
 
@@ -1152,7 +1181,7 @@ On file today: 34 companies, 14 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 42 companies, 32 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
+On file today: 45 companies, 33 of them with roles. The last sweep (2026-11-22): 0 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
@@ -1189,7 +1218,7 @@ On file today: 42 companies, 32 of them with roles. The last sweep (2026-11-22):
 
 <!-- live -->
 
-On file today: 3 companies (Cantata Health Solutions, NEXGEN Asset Management, RedMane Technology), 0 of them with roles. The last sweep (2026-11-22): 7 companies' own sites pointed to a board on it.
+On file today: 4 companies (Cantata Health Solutions, GOVEASE, NEXGEN Asset Management, RedMane Technology), 0 of them with roles. The last sweep (2026-11-22): 7 companies' own sites pointed to a board on it.
 
 <!-- /live -->
 
