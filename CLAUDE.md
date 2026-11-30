@@ -2022,6 +2022,46 @@ rulings on those counts:
   company first and that a company with no profile stays unread: say so, and a
   generic title there is UNCLEAR.
   `check_the_scope_review_reads_the_company_before_its_roles`.
+- **Hold until read (owner, 2026-11-30).** Asked, after that day's review took 274 roles
+  off, whether an unclear or unread role at a company that sells to business as well as
+  government should show or wait, he chose "hide until read". A SELLER (a quota-carrying
+  title) at a HELD company shows only when its title places it in the public sector
+  (`build_board.SLED_ROLE`: public sector, state and local, SLED, SLG, K-12, higher ed,
+  government, municipal...), or a person ruled it in (`scope_decisions.json`, `in_scope`
+  true), or a reader called it SLED or MIXED WITH THE ROLE'S OWN WORDS
+  (`build_board.read_in_ids`, from `scope_reviews.json`: the reading is the ruling in, so
+  a profile landing later cannot hide a role somebody already read and nothing is written
+  down twice); until then it waits. `out_of_scope(..., held)` says `"unread"` for it and
+  the callers count it with the off-topic ones, as they do the `sled_only` drops (the
+  crawl loop and `quick_rebuild`'s redraw and takeover; a hand capture is exempt, a person
+  looked at the page). Only sellers wait: a held company's engineers show as they always
+  did. `NOT_OUR_GOV` keeps `\bIndia\b` and `(?<!New )\bMexico\b` so Indiana, Indianapolis
+  and New Mexico are states, not countries.
+  **Held** = `roles.held_companies`: the ten listed giants from the day they are wired
+  (`roles.SLED_GIANTS`; a new giant board cannot flood the board before anyone has read
+  it) and every company whose profile (`data/scope_profiles.json`) says its buyers are
+  `mixed` or `business-first`. Government-first, unknown and unprofiled companies are not
+  held: nobody has understood the last yet, and the review says so. A damaged profile file
+  fails OPEN with a warning (only the giants are held).
+  **What waits is not lost.** The crawl and the redraw keep a note of each waiting seller in
+  `data/held_roles.json` (`build_board.held_note`; one per opening, the US-leaning posting;
+  the same bytes on a rerun; a company whose board did not answer keeps its notes;
+  `quick_rebuild.waiting_notes` drops one once somebody rules on it; registered in
+  `merge_data.GENERATED` and staged by the desk publisher), and `scope_review.py` reads them
+  with the board (`with_held`), so `brief`, `apply` and `unclear` see them: without that a
+  role the hold hid could never be read, and so never shown. A waiting role is read AGAIN
+  (`scope_review.second_look`) when its first read was UNCLEAR a fortnight ago or SLED or
+  MIXED with no quote, so an unclear verdict does not hide a role for good. At a held
+  company the reader's SLED or MIXED needs a quote (the brief's rules say so). A role read
+  in shows from the next crawl (a redraw cannot bring back a row it never stored: the same
+  rule as turning `sled_only` off). On the 2026-11-30 board the hold took 70 roles off the
+  671 on the default (67 unclear and 3 mixed reads with no words behind them, at the 25
+  profiled companies and the giants) and not one of the 363 SLED ones read. The daily
+  task's staged-path list (`data/held_roles.json`, `data/scope_profiles.json`) is the
+  scheduled task's own prompt, not this repository.
+  `check_a_held_company_shows_a_seller_only_once_read` (structure only on the files: a
+  profile can change between a crawl and the next, and a selftest that blocked the
+  pre-crawl gate on a generated side file would stop the nightly).
 - **A capture answers to the scope rulings too.** `merge_manual()` never
   asked `out_of_scope()`, so two hand-captured B2B roles (SAP Concur, Nearmap)
   stayed listed after their ruling. Both builds pass `scope` now;

@@ -174,7 +174,7 @@ def merge_lines(base: list[str], ours: list[str], theirs: list[str]) -> list[str
 
 # Files a build DRAWS. They are never merged: the side that is building takes
 # its own, and the publisher's quick rebuild redraws the board afterwards.
-GENERATED = ("data/board.json", "data/removed.json", "data/latest_diff.json",
+GENERATED = ("data/board.json", "data/held_roles.json", "data/removed.json", "data/latest_diff.json",
              "data/render_attempts.json", "data/refresh_render_attempts.json")
 GENERATED_DIRS = ("data/detail/", "data/history/", "data/hiring_history/",
                   "exports/")

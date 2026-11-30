@@ -654,9 +654,9 @@ def cycle(dry_run: bool = False, *, now: float | None = None,
         if why:
             inbox("rebuild", "The quick rebuild failed; nothing was published:\n" + why, st)
             return done("failed", why="quick rebuild failed")
-        tracked = set(git("ls-files", "--", *merged, "data/board.json", "data/detail",
-                          cwd=wt).stdout.split())
-        paths = [p for p in list(merged) + ["data/board.json", "data/detail"]
+        tracked = set(git("ls-files", "--", *merged, "data/board.json", "data/held_roles.json",
+                          "data/detail", cwd=wt).stdout.split())
+        paths = [p for p in list(merged) + ["data/board.json", "data/held_roles.json", "data/detail"]
                  if (wt / p).exists() or p in tracked
                  or any(t.startswith(p + "/") for t in tracked)]
         git("add", "--", *paths, cwd=wt)

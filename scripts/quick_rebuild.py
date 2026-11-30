@@ -109,7 +109,7 @@ STAMPED = ("company", "sector", "category", "also")
 
 # The side files a redraw reads, hashed into the `redrawn` marker.
 HASHED = ("news.json", "manual.json", "claims.json", "scope_decisions.json",
-          "discovery_log.json", "cities.json", "conferences.json",
+          "scope_profiles.json", "discovery_log.json", "cities.json", "conferences.json",
           "schema.json", "hq_jobs.json", "link_health.json")
 
 
@@ -282,6 +282,8 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
         return [], crawl, None
 
     sled_only = bool(c.get("sled_only"))
+    held_here = c["id"] in bb.held_ids()     # roles.held_companies; a note of what waits is
+    read_in = bb.read_in_ids()               # not kept here: the next crawl writes them all
     fallback = gone.get("board_url")
     moved, drop, why = [], collections.Counter(), None
     for p in rows:
@@ -305,13 +307,16 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
         q.update(id=rid, opening_id=oid, company_id=cid, first_seen=generated)
         if bb.roles.not_a_listing(title, c["name"]):
             continue                    # not an opening; the crawl counts none
-        v = bb.out_of_scope(title, rid, oid, scope, sled_only)
+        v = bb.out_of_scope(title, rid, oid, scope, sled_only, held_here and oid not in read_in)
         if v:
             drop[v] += 1
         else:
             moved.append(q)
     crawl["federal_dropped"] = ((crawl["federal_dropped"] or 0) + drop["federal"]) or None
-    crawl["offtopic_dropped"] = ((crawl["offtopic_dropped"] or 0) + drop["offtopic"]) or None
+    # "unread" (a held company's role nobody has read) is counted with the off-topic ones,
+    # as the crawl counts it
+    crawl["offtopic_dropped"] = ((crawl["offtopic_dropped"] or 0) + drop["offtopic"]
+                                 + drop["unread"]) or None
 
     # WHAT THE HOLDER'S FILTERS DROPPED WAS NEVER STORED. c's filters only
     # drop at least as much when both carry sled_only and no ruling of the
@@ -327,6 +332,29 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
     return moved, crawl, why
 
 
+def waiting_notes(prev_held: list, held_rows: list, held: set, on_file: set, scope: dict) -> list:
+    """The roles waiting to be read after this redraw (data/held_roles.json): the notes kept
+    before, for a company that is still held and still on file and whose role nobody has
+    ruled on since, plus what this redraw just set aside. A role ruled in or out leaves the
+    list (the next crawl shows the first); one note per opening."""
+    notes: dict = {}
+
+    def keep(r):
+        # one note per opening, the most US-leaning posting of it (write_held_roles)
+        old = notes.get(r["opening_id"])
+        if old is None or (old.get("is_us") is False and r.get("is_us") is not False):
+            notes[r["opening_id"]] = r
+
+    for r in prev_held:
+        cid = r.get("company_id")
+        if (cid in held and cid in on_file and not scope.get(r.get("id"))
+                and not scope.get(r.get("opening_id"))):
+            keep(r)
+    for r in held_rows:
+        keep(r)
+    return list(notes.values())
+
+
 def redraw() -> dict:
     """Everything a redraw would write, and what it did to get there. Writes nothing."""
     companies = json.loads((bb.DATA / "companies.json").read_text())
@@ -334,6 +362,15 @@ def redraw() -> dict:
     scope_path = bb.DATA / "scope_decisions.json"
     scope = json.loads(scope_path.read_text()) if scope_path.exists() else {}
     man = bb.load_manual()
+    # HOLD UNTIL READ (roles.held_companies): who waits, what waited, and what waits now
+    held = bb.held_ids()
+    read_in = bb.read_in_ids()
+    held_rows: list[dict] = []
+    held_path = bb.DATA / "held_roles.json"
+    try:
+        prev_held = (json.loads(held_path.read_text()).get("roles") or []) if held_path.exists() else []
+    except (OSError, json.JSONDecodeError):
+        prev_held = []
     # The same people's rulings a crawl honours (build_board.ruled_out): a
     # company ruled out of scope is not on file as far as the board knows.
     companies, man, ruled = bb.ruled_out(companies, man)
@@ -419,16 +456,25 @@ def redraw() -> dict:
             sled_only = bool(c.get("sled_only"))
             kept, drop = [], collections.Counter()
             for p in rows:
-                v = bb.out_of_scope(p["title"], p["id"], p["opening_id"], scope, sled_only)
+                v = bb.out_of_scope(p["title"], p["id"], p["opening_id"], scope, sled_only,
+                                    cid in held and p["opening_id"] not in read_in)
                 if v:
                     drop[v] += 1
+                    # WAITING TO BE READ, not refused: keep a note of the seller, so the
+                    # review can still read it (the crawl does the same; "unread" is only
+                    # ever said of a seller)
+                    if v == "unread" and not bb.roles.giant_drops(cid, p["title"]):
+                        held_rows.append(bb.held_note(c, p["id"], p["opening_id"], p["title"],
+                                                      p.get("location") or "", p.get("url"),
+                                                      p.get("first_seen") or prev["generated"],
+                                                      p.get("is_us")))
                 else:
                     kept.append(p)
             if drop:
                 crawl["federal_dropped"] = ((crawl["federal_dropped"] or 0)
                                             + drop["federal"]) or None
                 crawl["offtopic_dropped"] = ((crawl["offtopic_dropped"] or 0)
-                                             + drop["offtopic"]) or None
+                                             + drop["offtopic"] + drop["unread"]) or None
                 narrowed[cid] = narrowed.get(cid, 0) + sum(drop.values())
             rows = kept
         postings.extend(rows)
@@ -474,9 +520,14 @@ def redraw() -> dict:
     bodies = bb.detail_bodies(orgs)
     bb.strip_details(orgs)
 
+    # WHAT STILL WAITS: the notes the last crawl or redraw kept, for a company that is still
+    # held and still on file and whose role nobody has ruled on since, plus what this redraw
+    # just set aside. A role ruled in leaves the list (the next crawl shows it).
+    notes = waiting_notes(prev_held, held_rows, held, on_file, scope)
     changed, new, removed = detail_changes(bodies)
     same = (_without_mark(payload) == _without_mark(prev))
     return {"payload": payload, "bodies": bodies, "prev": prev, "ruled": ruled,
+            "held_roles": notes,
             "companies": companies, "waits": waits, "narrowed": narrowed,
             "off": off, "handed": handed,
             "restamped": restamped, "gone_rows": gone_rows,
@@ -630,6 +681,9 @@ def write(plan: dict) -> None:
     tmp = path.with_suffix(".json.tmp")
     tmp.write_text(json.dumps(payload, indent=1) + "\n")
     os.replace(tmp, path)
+    # the roles waiting to be read, dated by the crawl (a redraw that changes nothing
+    # writes the same bytes)
+    bb.write_held_roles(plan["held_roles"], prev["generated"])
 
 
 def main(argv: list[str] | None = None) -> int:

@@ -25,7 +25,9 @@ takes the verdicts:
                  admin's journalled door (save_decisions, under desk_lock),
                  with the reader's reason and the words it quoted
   SLED, MIXED    stay on the board
-  UNCLEAR        stays on the board, and is listed by `unclear` for a person
+  UNCLEAR        stays on the board, and is listed by `unclear` for a person; AT A HELD
+                 COMPANY (roles.held_companies) it waits instead, off the board, until a
+                 reader calls it SLED or MIXED with the role's own words (a quote)
 Every verdict is kept in data/scope_reviews.json, so a role is read once.
 
 A PERSON'S RULING IS NEVER OVERWRITTEN, either way: an opening already in
@@ -85,7 +87,15 @@ One verdict per opening:
 - MIXED: sells to both public and private buyers in one territory.
 - FEDERAL: sells to the US federal government, or is a role abroad selling to another
   country's government (both out of this board's scope).
-- UNCLEAR: the ad, the title and the company do not settle it.
+- UNCLEAR: the ad, the title and the company do not settle it. At a company the board
+  HOLDS UNTIL READ (a listed giant, or one whose profile says its buyers are mixed or
+  business-first: HOLD UNTIL READ, owner 2026-11-30) an unclear role is not shown: it
+  waits, with every role nobody has read, until a reader calls it SLED or MIXED. So at
+  such a company SLED and MIXED are the verdicts that put a role on the board, and each
+  needs a "quote": the role's own words (its title, team, territory or ad) that place it
+  in the public sector. The company's public-sector business alone is not enough, and a
+  SLED or MIXED with no quote shows nothing there. A role that waits is read again when
+  its first read was UNCLEAR a fortnight ago, or SLED or MIXED with no quote.
 
 THE ASYMMETRIC RULE: a wrong B2B call takes a real SLED job off a public board and
 nothing looks wrong afterwards. B2B and FEDERAL need a "quote": the ad's own words (or
@@ -112,10 +122,48 @@ def read_json(name: str, default):
     return json.loads(path.read_text()) if path.exists() else default
 
 
-def pending(board: dict, scope: dict, reviews: dict) -> dict:
-    """The openings nobody has ruled on or read yet."""
+def held_notes() -> list:
+    """The roles waiting to be read at held companies (data/held_roles.json, written by the
+    crawl and the redraw: a seller whose company is held until read and whose title does
+    not place it in the public sector). They are not on the board; the review reads them."""
+    return read_json("held_roles.json", {}).get("roles") or []
+
+
+def with_held(board: dict, notes: list) -> dict:
+    """The board plus the roles waiting to be read: what the review reads from."""
+    return {**board, "postings": list(board.get("postings") or []) + [n for n in notes or []
+                                                                       if n.get("opening_id")]}
+
+
+SECOND_LOOK_DAYS = 14
+
+
+def second_look(review: dict, today: str) -> bool:
+    """Is a role that WAITS (held until read) and was read before due for another reader?
+
+    HOLD UNTIL READ shows a role at a held company only on a read that called it SLED or
+    MIXED with the role's own words. So a waiting role is offered again when its read was
+    SLED or MIXED with no quote (the vendor alone said so: say which words, or say
+    UNCLEAR), and when it was UNCLEAR and that was a fortnight ago (an ad may be
+    readable now, a title may have been reposted with more words): otherwise an unclear
+    verdict would hide a role for good."""
+    verdict = review.get("verdict")
+    if verdict in ("SLED", "MIXED"):
+        return not str(review.get("quote") or "").strip()
+    if verdict == "UNCLEAR":
+        try:
+            return (dt.date.fromisoformat(today) - dt.date.fromisoformat(str(review.get("on")))).days >= SECOND_LOOK_DAYS
+        except ValueError:
+            return True
+    return False
+
+
+def pending(board: dict, scope: dict, reviews: dict, waiting=frozenset(), today: str | None = None) -> dict:
+    """The openings nobody has ruled on or read yet, and the waiting ones due a second look."""
+    today = today or dt.date.today().isoformat()
     return {k: rs for k, rs in board_default(board).items()
-            if k not in scope and k not in reviews}
+            if k not in scope and (k not in reviews
+                                   or (k in waiting and second_look(reviews[k], today)))}
 
 
 def ads_for(want: dict, companies: dict) -> dict:
@@ -147,9 +195,9 @@ def ads_for(want: dict, companies: dict) -> dict:
 
 
 def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool = True,
-          profiles: dict | None = None) -> dict:
+          profiles: dict | None = None, waiting=None) -> dict:
     cos = {c["id"]: c for c in companies}
-    want = pending(board, scope, reviews)
+    want = pending(board, scope, reviews, frozenset(waiting or ()))
     ads = ads_for(want, cos) if (fetch and want) else {}
     items = []
     for k, rs in sorted(want.items()):
@@ -273,7 +321,7 @@ def plan(verdicts: list, board: dict, scope: dict, reviews: dict) -> tuple[list,
 
 def apply(verdicts: list, write: bool, by: str) -> int:
     import admin
-    board = read_json("board.json", {})
+    board = with_held(read_json("board.json", {}), held_notes())
     with admin.desk_lock():
         scope = read_json("scope_decisions.json", {})
         reviews = read_json(REVIEWS, {})
@@ -319,14 +367,18 @@ def apply(verdicts: list, write: bool, by: str) -> int:
 
 
 def unclear() -> int:
-    board = read_json("board.json", {})
-    on_board = board_default(board)
+    notes = held_notes()
+    waiting = {n["opening_id"] for n in notes if n.get("opening_id")}
+    on_board = board_default(with_held(read_json("board.json", {}), notes))
     rows = [(k, v) for k, v in read_json(REVIEWS, {}).items()
             if v.get("verdict") == "UNCLEAR" and k in on_board]
-    print(f"{len(rows)} role(s) on the board that no reader could call:")
+    shown = sum(1 for k, _ in rows if k not in waiting)
+    print(f"{len(rows)} role(s) that no reader could call: {shown} on the board, "
+          f"{len(rows) - shown} waiting (held until read as SLED):")
     for k, v in sorted(rows):
         p = on_board[k][0]
-        print(f"  {p.get('company')}: {p['title']}\n      {p.get('url')}\n      {v.get('why')}")
+        print(f"  {p.get('company')}: {p['title']}{'  [waiting]' if k in waiting else ''}\n"
+              f"      {p.get('url')}\n      {v.get('why')}")
     return 0
 
 
@@ -347,9 +399,10 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("unclear")
     args = ap.parse_args(argv)
     if args.cmd == "brief":
-        out = brief(read_json("board.json", {}), read_json("companies.json", []),
+        out = brief(with_held(read_json("board.json", {}), held_notes()), read_json("companies.json", []),
                     read_json("scope_decisions.json", {}), read_json(REVIEWS, {}),
-                    fetch=not args.no_ads, profiles=read_json(PROFILES, {}))
+                    fetch=not args.no_ads, profiles=read_json(PROFILES, {}),
+                    waiting={n.get("opening_id") for n in held_notes()})
         text = json.dumps(out, indent=1, ensure_ascii=False)
         if args.out:
             pathlib.Path(args.out).write_text(text)

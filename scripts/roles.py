@@ -106,6 +106,35 @@ def giant_drops(company_id, title) -> bool:
     return sled_giant(company_id) and not giant_keeps(title)
 
 
+# HOLD UNTIL READ (owner, 2026-11-30). He said the board was "pulling sooooo many
+# non sled or even government roles" and, asked whether an unclear or unread role at
+# a company that sells to business as well as government should show or wait, chose
+# "hide until read". The first read of the new giant and Workday boards found 29 SLED
+# roles in 272 sellers, and Fiserv's 61 were Sam's Club point-of-sale seats: a role
+# at such a company has to be READ as selling to a state, a city or a school before
+# it shows, instead of showing until somebody rules it off.
+#   WHICH COMPANIES: the listed giants (SLED_GIANTS, from the day they are wired, so
+#   a new giant board cannot flood the board before anyone has read it) and every
+#   company whose profile (data/scope_profiles.json, scope_review.py profiles) says
+#   its buyers are `mixed` or `business-first`. A company with no profile and not a
+#   giant is NOT held: nobody has understood it yet, and the daily review says so.
+#   WHAT SHOWS: a role the title itself places in the public sector (build_board.
+#   SLED_ROLE), and a role a person or a reader ruled in (scope_decisions.json,
+#   in_scope true). Everything else waits, and is kept in data/held_roles.json so the
+#   review can still read it. Federal and a ruling OFF still win.
+HOLD_BUYERS = ("mixed", "business-first")
+
+
+def held_companies(profiles) -> set:
+    """The ids of the companies whose roles show only once read: the listed giants,
+    and the companies whose profile says mixed or business-first buyers."""
+    held = set(SLED_GIANTS)
+    for cid, prof in (profiles or {}).items():
+        if isinstance(prof, dict) and prof.get("buyers") in HOLD_BUYERS:
+            held.add(cid)
+    return held
+
+
 # Extraction artifacts. Some careers pages yield image filenames and stray markup;
 # "Xplor_Logo_withTag_Color.png" is not an opening and must never reach the board.
 JUNK = re.compile(r"\.(png|jpe?g|svg|gif|webp|pdf|css|js)\b|^\s*[\W_]+\s*$|"

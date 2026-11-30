@@ -568,7 +568,7 @@ def board_url(c: dict) -> str | None:
 # So: `sled_only: true` on a company keeps the roles that name the public sector
 # and drops the rest. The company still appears with an honest count.
 SLED_ROLE = re.compile(
-    r"public[- ]sector|\bstate,?\s*(and|&|/)?\s*local\b|\bSLED\b|"
+    r"public[- ]sector|\bstate,?\s*(and|&|/)?\s*local\b|\bSLED\b|\bSLG\b|"
     r"\bgov(ernments?|tech|t)?\b|"
     r"civic|municipal|federal|public safety|\bK-?12\b|higher[- ]ed", re.I)
 
@@ -606,8 +606,8 @@ AMBIGUOUS_SCOPE = FEDERAL_ROLE        # the old name, for anything still reading
 
 NOT_OUR_GOV = re.compile(
     r"\bASEAN\b|\bEMEA\b|\bAPAC\b|\bLATAM\b|\bUK\b|Tokyo|Japan|Singapore|"
-    r"Korea|India|Australia|Canada|Germany|France|Netherlands|Nordics|Ireland|"
-    r"Brazil|Mexico|Dubai|\bUAE\b|Israel", re.I)
+    r"Korea|\bIndia\b|Australia|Canada|Germany|France|Netherlands|Nordics|Ireland|"
+    r"Brazil|(?<!New )\bMexico\b|Dubai|\bUAE\b|Israel", re.I)
 
 
 def opening_id(company_id: str, title: str) -> str:
@@ -1768,9 +1768,46 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     return o
 
 
+def held_ids() -> set:
+    """The companies whose roles show only once read (roles.held_companies): the
+    listed giants and the companies profiled mixed or business-first. Read from
+    data/scope_profiles.json each time it is asked, so a profile landed an hour ago
+    holds in the redraw that follows."""
+    path = DATA / "scope_profiles.json"
+    try:
+        profiles = json.loads(path.read_text()) if path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        # fail OPEN, and say so: only the listed giants are held until the file reads again
+        print(f"  WARNING: {path.name} will not read; only the listed giants are held", file=sys.stderr)
+        profiles = {}
+    return roles.held_companies(profiles if isinstance(profiles, dict) else {})
+
+
+def read_in_ids() -> set:
+    """The openings a reader called SLED or MIXED WITH THE ROLE'S OWN WORDS (a quote), from
+    data/scope_reviews.json. At a held company these show: the reading IS the ruling in, so
+    a profile landing later cannot hide a role somebody already read, and nothing has to
+    be written down twice. A SLED or MIXED read with no quote (the vendor alone said so)
+    does not show a role at a company that sells to business too: it waits to be read again."""
+    path = DATA / "scope_reviews.json"
+    try:
+        reviews = json.loads(path.read_text()) if path.exists() else {}
+    except (OSError, json.JSONDecodeError):
+        print(f"  WARNING: {path.name} will not read; no role is shown on its word", file=sys.stderr)
+        reviews = {}
+    return {k for k, v in (reviews.items() if isinstance(reviews, dict) else [])
+            if isinstance(v, dict) and v.get("verdict") in ("SLED", "MIXED")
+            and str(v.get("quote") or "").strip()}
+
+
 def out_of_scope(title: str, rid: str, oid: str, scope: dict,
-                 sled_only: bool) -> str | None:
-    """"federal" or "offtopic" for a posting this board does not carry, else None.
+                 sled_only: bool, held: bool = False) -> str | None:
+    """"federal", "offtopic" or "unread" for a posting this board does not carry, else None.
+
+    "unread" is HOLD UNTIL READ (roles.HOLD_BUYERS; owner, 2026-11-30): the posting is at
+    a held company, nobody has ruled on it, and its title does not place it in the
+    public sector. It is dropped like "offtopic" and counted with it, but the caller
+    keeps a note of it (data/held_roles.json) so the daily review can still read it.
 
     The narrowing filters, lifted out of main()'s posting loop so a redraw
     applies exactly the rule a crawl does to the rows it already holds.
@@ -1799,7 +1836,38 @@ def out_of_scope(title: str, rid: str, oid: str, scope: dict,
                 return "offtopic"
         elif not SLED_ROLE.search(title) or NOT_OUR_GOV.search(title):
             return "offtopic"
+    elif (held and roles.is_quota_carrying(title)
+          and (not SLED_ROLE.search(title) or NOT_OUR_GOV.search(title))):
+        # HOLD UNTIL READ: only a SELLER waits (the review reads sellers; a held company's
+        # engineers and customer-success staff show as they always did), and only until
+        # a reader rules it in or its title places it in the public sector
+        return "unread"
     return None
+
+
+def held_note(c: dict, rid: str, oid: str, title: str, loc: str, url, day: str, us) -> dict:
+    """What the daily review needs of a role that waits to be read (data/held_roles.json):
+    the fields scope_review.pending() asks of a board row, and no more."""
+    return {"id": rid, "opening_id": oid, "company": c["name"], "company_id": c["id"],
+            "title": title, "quota_carrying": True, "is_us": us,
+            "location": published_location(loc), "url": safe_url(url),
+            "first_seen": day, "source": "ats"}
+
+
+def write_held_roles(rows: list, day: str, path: pathlib.Path | None = None) -> int:
+    """data/held_roles.json: one note per OPENING waiting to be read, sorted, so a rerun
+    that changes nothing writes the same bytes. Returns how many."""
+    path = path or (DATA / "held_roles.json")
+    one: dict = {}
+    # ONE NOTE PER OPENING, THE MOST US-LEANING POSTING OF IT: the review reads an opening
+    # that has a US or unplaced posting (scope_review.board_default), so a Munich sibling
+    # must not be the note that stands for a Washington opening
+    for r in sorted(rows, key=lambda r: (r["company_id"], r["opening_id"], r.get("is_us") is False, r["id"])):
+        one.setdefault(r["opening_id"], r)
+    tmp = path.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps({"generated": day, "roles": list(one.values())}, indent=1) + "\n")
+    tmp.replace(path)
+    return len(one)
 
 
 def ruled_out(companies: list, man: dict | None) -> tuple[list, dict | None, list]:
@@ -1886,6 +1954,8 @@ def merge_manual(postings: list[dict], man: dict | None,
         if roles.not_a_listing(mp.get("title") or "", mp.get("company")):
             continue
         row = manual_row(mp)
+        # (A hand capture is exempt from HOLD UNTIL READ: a person looked at the page and
+        # captured it, which is a reading of its own.)
         if scope is not None and out_of_scope(row["title"], row["id"], row["opening_id"],
                                               scope, row.get("company_id") in sled):
             scoped += 1
@@ -2638,11 +2708,23 @@ def main() -> int:
         ats.FETCH_DETAILS = True
 
     companies = json.loads((DATA / "companies.json").read_text())
+    on_file_ids = {c["id"] for c in companies}      # before --company or --limit narrows the run
     # A person's rulings on whether a posting belongs on this board at all.
     # Keyed by posting id (company::title), so a role that reposts under the
     # same title keeps its ruling and is not asked about twice.
     scope_path = DATA / "scope_decisions.json"
     scope = json.loads(scope_path.read_text()) if scope_path.exists() else {}
+    # HOLD UNTIL READ (roles.held_companies): the companies whose unread roles wait,
+    # and a note of each one that does, for the daily review (data/held_roles.json)
+    held = held_ids()
+    read_in = read_in_ids()
+    held_rows: list[dict] = []
+    answered: set = set()           # companies whose board answered this run
+    held_path = DATA / "held_roles.json"
+    try:
+        prev_notes = (json.loads(held_path.read_text()).get("roles") or []) if held_path.exists() else []
+    except (OSError, json.JSONDecodeError):
+        prev_notes = []
     if a.company:
         companies = [c for c in companies if c["id"] == a.company]
     if a.limit:
@@ -2933,6 +3015,8 @@ def main() -> int:
         if not jobs and kind == "html" and not err and not page_read:
             enumerable = False
 
+        if not err:
+            answered.add(c["id"])
         sled_only = bool(c.get("sled_only"))
         dropped_offtopic = 0
         # FEDERAL ROLES ARE COUNTED, NOT JUST DROPPED. "A wrong 'out of scope'
@@ -2955,12 +3039,19 @@ def main() -> int:
             # Federal first and on every company, then sled_only and a
             # person's scope ruling, which beats the pattern both ways. See
             # out_of_scope(), which a redraw applies to stored rows too.
-            why = out_of_scope(title, rid, oid, scope, sled_only)
+            why = out_of_scope(title, rid, oid, scope, sled_only,
+                               c["id"] in held and oid not in read_in)
             if why == "federal":
                 dropped_federal += 1
                 continue
             if why:
                 dropped_offtopic += 1
+                # WAITING TO BE READ, not refused: keep a note of a seller the
+                # review has not read, so it can still be read (held_roles.json)
+                if (why == "unread" and roles.is_quota_carrying(title)
+                        and not roles.giant_drops(c["id"], title)):
+                    held_rows.append(held_note(c, rid, oid, title, loc, url, today,
+                                               roles.is_us(loc, title)))
                 continue
             # A LISTED GIANT IS KEPT SALES-FAMILY ROLES ONLY (giant_cut; the
             # owner's ruling of 2026-11-29), counted and said below - and
@@ -3254,6 +3345,12 @@ def main() -> int:
           f"news and profile are no longer in board.json")
 
     prev_path.write_text(json.dumps(payload, indent=1) + "\n")
+    # a held company whose board did not answer tonight keeps the notes it had
+    held_rows += [r for r in prev_notes if r.get("company_id") in held and r.get("company_id") in on_file_ids
+                  and r.get("company_id") not in answered]
+    waiting = write_held_roles(held_rows, today)
+    if waiting:
+        print(f"  {waiting} role(s) at held companies wait to be read (data/held_roles.json)")
     by_reader = sorted({p["company_id"] for p in postings
                         if p.get("read_by") == "page-reader"})
     # snapshot only the ids: enough for repost detection, small enough to keep
