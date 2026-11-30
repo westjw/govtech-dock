@@ -438,8 +438,10 @@ def board_key(kind, ref) -> str:
     after it (keyed on the whole address, a board already on file as
     .../<uuid>/<Tenant> was not seen to be the board found as .../<uuid>, and
     would have been wired to a second company); an iCIMS portal is its slug,
-    bare or inside its address; a Jibe, Oracle, ApplicantPro, Teamtailor or
-    SuccessFactors board is its host; a Zoho Recruit career site is its host and its page's
+    bare or inside its address; a Jibe, ApplicantPro, Teamtailor or
+    SuccessFactors board is its host; an Oracle Recruiting Cloud board is its
+    host AND its site number, '<host>|<site number>' (2026-11-29: two sites of
+    one host are two boards; a bare host is the old form, its own key); a Zoho Recruit career site is its host and its page's
     name (a posting's address is under it); a Comeet board is its company
     uid, whether the ref is "<UID>|<TOKEN>" or the hosted board's address;
     a TriNet Hire board is its company number, whatever slug follows it; an

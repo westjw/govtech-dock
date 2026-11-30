@@ -251,7 +251,8 @@
         "THE AD IS NOT READABLE BY THE CRAWLER. The feed's description is an excerpt, and the posting pages (careers.ibm.com, whose robots.txt names an Avature sitemap) answered one redirect to the /en_US/ form and then HTTP 202 with an empty text/html body to the crawler's own name on both postings asked (2026-11-29). jd is therefore \"\" on every row and nothing reads a posting page; the role review judges an IBM row by its title.",
         "A posting redirects once: careers.ibm.com/careers/JobDetail?jobId=N answers a hop to /en_US/careers/JobDetail?jobId=N.",
         "A search counting more than 100 raises, and so does one counting nothing (a renamed area would answer 0): Unknown, never nobody hiring.",
-        "The excerpts carry an encoding slip in the feed itself on some rows (an apostrophe as three characters); they are not kept."
+        "The excerpts carry an encoding slip in the feed itself on some rows (an apostrophe as three characters); they are not kept.",
+        "A night is two reads (refresh.py, then build_board.py, each its own process): 2 searches a night and 2 fetches of www-api.ibm.com's robots.txt, which serves ibm.com's home page (214,660 characters, no rules), and one more request for the board's count whenever the door plans; a failing night asks the failing request up to four times (refresh.py asks a 429 once more, build_board.py a 429 or a network failure once more)."
       ],
       "notes": [
         "The filter is proven by the answer: its aggregations must hold one bucket for the area and one for the country, each counting every row."
@@ -404,7 +405,7 @@
       "quirks": [
         "The category list is the site's top 18: Oracle's categories summed to 2,877 of its 2,880 jobs, so a tiny sales category could be left off it, and a seller filed under a category whose name lacks 'sales' is not read. Of Oracle's 145 'Sales' jobs, 111 are a seller's by roles.giant_keeps (87 in the US), and the 36 seller titles among the first 200 'account executive' keyword hits were all in 'Sales'; 'Pre Sales' held none.",
         "A tenant can link its site by a name that is not its number (a site on file is linked as .../sites/<name>), so the ref carries the number and the reader never derives one from an address.",
-        "Every request of a read: one unfiltered answer, one search a sales category (at most 4), and under FETCH_DETAILS one detail a row (at most 300). Oracle: 4 requests a night, 217 rows, robots.txt included.",
+        "Every request of a read: one unfiltered answer, one search a sales category (at most 4), and under FETCH_DETAILS one detail a row (at most 300). Oracle: a read is 4 requests (3 on the site and robots.txt) and 217 rows, and a night is two reads - refresh.py for the card's status, then build_board.py for its postings, each a process of its own that asks robots.txt for itself - so 8 requests a night, 6 on the site and 2 for robots.txt; a failing night asks the failing request up to four times (refresh.py asks a 429 once more, build_board.py a 429 or a network failure once more).",
         "The door asks the site's count (add_company.board_total) before it reads, and asks the unfiltered answer again inside the read: two small requests a plan."
       ],
       "reader": "fetch_oracle",
@@ -828,7 +829,8 @@
         "company_name is not the business: filtering on it would drop AWS's rows stated by four other entities and keep the one tagged no-business-category.",
         "A search is whole or not at all: a count past 300, a count that moves between pages, rows short of or past the count, a posting twice, an answer that is not the search asked (its echo), an error, a redirect, a non-200, non-JSON, or an answer past 6,000,000 bytes raises, and nothing is read in part. The site's own sales category answering nothing raises (127 AWS rows on 2026-11-29; a read of the two term searches' rows alone would be a one-row board with no error), and so does a read that lists nothing at all: an AWS with no sales opening is a filter that moved, never 'not hiring'.",
         "A role open in several places is one row at its row's place and each other place once (locations), and 'Virtual Location - <state>' is no city. No mode is read: the feed's location type calls one 'Virtual Location' row ONSITE.",
-        "Only sellers are kept at a listed giant (roles.giant_keeps, in the crawl): of the 230 AWS rows read on 2026-11-29, 77 were sellers' titles."
+        "Only sellers are kept at a listed giant (roles.giant_keeps, in the crawl): of the 230 AWS rows read on 2026-11-29, 77 were sellers' titles.",
+        "A night is two reads (refresh.py for the card's status, then build_board.py for its postings, each a process of its own that asks robots.txt for itself): for AWS 5 feed requests a read, so 10 a night and 2 fetches of robots.txt; a failing night asks the failing request up to four times (refresh.py asks a 429 once more, build_board.py a 429 or a network failure once more)."
       ],
       "reader": "fetch_amazonjobs",
       "probe": "_amazonjobs",

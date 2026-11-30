@@ -3747,7 +3747,7 @@ found, and the rules below are the ones that review changed.
 
 The owner's rule for wiring a found board without him has two checks, and both must agree: the company's own website points to the board, and the board itself names that company as the employer. `scripts/verify_boards.py` is the second check and only the second. It wires nothing and writes nothing. (Its `main()` is the older audit and still writes `data/board_identity.json`; never run it for this.)
 
-**`board_says(kind, ref)` asks the board whose it is.** Thirty-one types state their employer (`NAMES_ITS_EMPLOYER`). Fifteen from 2026-11-18: greenhouse, workable, jibe, breezy, recruitee, smartrecruiters and gem in the feed the reader already reads; ashby, lever, bamboohr, rippling, jazzhr, gusto, paylocity and icims on the board's own hosted page. Fifteen more since: hirebridge, applicantpro, teamtailor, pinpoint, zohorecruit, comeet and jobvite (2026-11-21), successfactors (2026-11-22: the site's own title and description, and its postings' hiringOrganization; on a Unify site, since 2026-11-23, its postings' own titles; see "SAP SuccessFactors career sites" below), jobvitefeed (2026-11-23: a name the account's feed states on every row; see "A Jobvite account's XML feed" below), trinethire (2026-11-24: the list's own <title>, 'Open Jobs | {Company}'; see "TriNet Hire: the reader" below), jobscore (2026-11-24: the feed's own <subtitle>, agreeing with its <title> 'Careers at ...'; see "JobScore: the reader" below), clearcompany (2026-11-24: brandFullName, where the hosted page's <title> agrees; see "ClearCompany: the reader" below), phenom (2026-11-27: the unfiltered search page's og:site_name, agreeing with its <title> in a shape measured, or that title alone where it has no og:site_name; see "Phenom: the reader" below), eightfold (2026-11-27: the careers page's branding.companyName, where its <title> 'Careers at ...' agrees; see "Eightfold: the reader" below), workday (2026-11-27: per POSTING, on a sample, inside the wiring door only and judged by a rule of its own; see "Workday names its employer per posting" below), and oracle (2026-11-29: the candidate site's own page, its og:site_name agreeing with its <title>, held to the ref's host and site number by its <base>; the feed names nobody; see "Oracle Recruiting Cloud: the reader" below). adp states no name and has a probe of its own for the employer's WEBSITE (`STATES_ITS_WEBSITE`, 2026-11-27; see "ADP: the website is the second check" below). html has no probe, answers "no identity probe written for <kind>", and can never pass. It never raises. Beside `name`, `hosts`, `n` and `how` it returns:
+**`board_says(kind, ref)` asks the board whose it is.** Thirty-two types state their employer (`NAMES_ITS_EMPLOYER`). Fifteen from 2026-11-18: greenhouse, workable, jibe, breezy, recruitee, smartrecruiters and gem in the feed the reader already reads; ashby, lever, bamboohr, rippling, jazzhr, gusto, paylocity and icims on the board's own hosted page. Seventeen more since: hirebridge, applicantpro, teamtailor, pinpoint, zohorecruit, comeet and jobvite (2026-11-21), successfactors (2026-11-22: the site's own title and description, and its postings' hiringOrganization; on a Unify site, since 2026-11-23, its postings' own titles; see "SAP SuccessFactors career sites" below), jobvitefeed (2026-11-23: a name the account's feed states on every row; see "A Jobvite account's XML feed" below), trinethire (2026-11-24: the list's own <title>, 'Open Jobs | {Company}'; see "TriNet Hire: the reader" below), jobscore (2026-11-24: the feed's own <subtitle>, agreeing with its <title> 'Careers at ...'; see "JobScore: the reader" below), clearcompany (2026-11-24: brandFullName, where the hosted page's <title> agrees; see "ClearCompany: the reader" below), phenom (2026-11-27: the unfiltered search page's og:site_name, agreeing with its <title> in a shape measured, or that title alone where it has no og:site_name; see "Phenom: the reader" below), eightfold (2026-11-27: the careers page's branding.companyName, where its <title> 'Careers at ...' agrees; see "Eightfold: the reader" below), workday (2026-11-27: per POSTING, on a sample, inside the wiring door only and judged by a rule of its own; see "Workday names its employer per posting" below), oracle (2026-11-29: the candidate site's own page, its og:site_name agreeing with its <title>, held to the ref's host and site number by its <base>; the feed names nobody; see "Oracle Recruiting Cloud: the reader" below), and amazonjobs (2026-11-29: every distinct company_name, the employing LEGAL ENTITY, the sales category's first page states - never the business tag, and `stated` only where that page is the whole search - so `proven()` holds AWS for the owner with its five entities quoted; see "Amazon Jobs (amazon.jobs): the reader for AWS" below). adp states no name and has a probe of its own for the employer's WEBSITE (`STATES_ITS_WEBSITE`, 2026-11-27; see "ADP: the website is the second check" below). html has no probe, answers "no identity probe written for <kind>", and can never pass. It never raises. Beside `name`, `hosts`, `n` and `how` it returns:
 
 - `names`: every distinct employer name the board states. `stated`: True only when the employer said it through the board itself AND over the whole board. A jibe site longer than the one page read keeps its names and is not `stated`.
 - `site`: the employer's website where the board gives one (ashby, jazzhr, clearcompany, adp). `site_stated`: True only where the board stated ONE website itself and no name - set by the adp probe and nothing else.
@@ -4839,7 +4839,7 @@ The owner, on coverage (28.5% of 2,442 companies have a board we read): "we neee
 
 **B. Name-form boards** (`verify_boards.NAME_FORMS`, `name_form`, `wire_found.form_proof`). His ruling of 2026-11-27 for 19 boards, made a rule: where the board's stated name and the company's differ ONLY IN FORM the board is wired and the board's name is recorded in `also_known_as` (apply writes it). `proven()` is untouched and still refuses every one. Five shapes and nothing else: `legal-form` (PBC, ", a public benefit corporation", a trailing "Au"), `furniture` (one name is the START of the other and every word past it is in `NAME_FORM_FURNITURE`: "Verint" for Verint Systems - never "group" or "holdings", an umbrella's board), `short-form` (the BOARD's name carries ours in brackets, quoted or as the initials of the words outside: 'Midwestern Software Solutions, LLC ("MS2")'; the registered name outside them carries no umbrella word, `NAME_FORM_UMBRELLA`, and does not start with our name - the furniture shape alone says whether what follows is a form), `careers-page` ("LeoTech Engineering Career Page": ONE department word from the closed list `NAME_FORM_DEPARTMENTS` and nothing else, never a country, "Holdings" or "Group"; the name without its careers words is compared with the other records on file too, `careers_head`), `tagline` (a dash or colon, then a participle phrase of at least three words, none capitalised, none an owner's or a deal's word: "Regrid - bringing the actionable unit of geography to everyone."; a slogan that is no participle phrase is held for him, which costs one queue row and never a wrong wiring). The first versions of the last three let "Acme Canada Careers", 'Springbrook Holdings, Inc. ("Springbrook")' and "Acme - now Tyler Technologies" through as forms (blind review, 2026-11-29): where a shape can be an allow-list it is, and every condition of every shape has a NOT row in the check that fails without it. The nine name forms in his queue (Canibuild, MS2, Orijin, Regrid, Verint, LeoTech, Aventiv, Eightfold, ModivCare) pass. NOT a form, and held: a parent, an acquirer, a sibling, a list of brands ("BLR | Leadership Platforms | CCMI"), a name inside the other not at its start, a country on OUR name the board lacks, a name that is another record's on file, a board giving another website. And "Education Logistics" for Edulog or "Facilities Management Express" for FMX is an ALIAS THE OWNER MUST SEE: nothing in a name says a company calls itself that, so the hold says so (`made_of`, words only, never a pass) and it passes once he puts it in `also_known_as`.
 
-**C. The giants that sell to state and local government** (`roles.SLED_GIANTS`, ten ids; `roles.SALES_FAMILIES`). The door's giants skip (GIANT = 500, his ruling of 2026-11-18) is lifted for those ten and for nobody else, on one condition: the board is kept SALES-FAMILY ROLES ONLY, read as SELLERS (`roles.giant_keeps`: a title in a sales family that carries a number, `is_quota_carrying`). The family alone is no seller at a giant: `roles.family` is a keyword classifier whose broad gtm rule sits before engineering, finance and people, so "Software Engineer, Sales Cloud", "Sales Tax Analyst", "Recruiter, Sales Organization", "Data Scientist, Growth" and "Event Coordinator" are all gtm. What the stricter rule does NOT keep at a giant: pre-sales (sales engineer, solutions architect), business development, partner and marketing roles, "sales specialist" - whether he wants those is HIS CALL, and widening it is that one function. The door sizes and judges a listed giant on its sellers' openings (`row.giant`), and the crawl drops every other row where the board is read (`build_board.giant_cut`, after the scope rulings, before a posting is built), counts the drops with the title filters' (`offtopic_dropped`, so a giant cut to nothing says on its card that it lists roles the board does not show, never "empty right now"), and says the count every night (`giants_cut_lines`, with "EVERY ROW DROPPED" where a giant keeps none). A capture by hand at a listed giant is cut too (`merge_manual`). The cut follows the company's id, however its board is read: it applies from the first nightly, to an html page too; the ten ids are exact (`oracle-utilities`, `esri-canada` and `axon-vibe` are other companies). A reader that refuses a giant by itself (the Jobvite feed's cap) and a platform with no reader (careers.ibm.com) are not changed by this; amazon.jobs has had a reader since 2026-11-29 ("Amazon Jobs (amazon.jobs): the reader for AWS" below).
+**C. The giants that sell to state and local government** (`roles.SLED_GIANTS`, ten ids; `roles.SALES_FAMILIES`). The door's giants skip (GIANT = 500, his ruling of 2026-11-18) is lifted for those ten and for nobody else, on one condition: the board is kept SALES-FAMILY ROLES ONLY, read as SELLERS (`roles.giant_keeps`: a title in a sales family that carries a number, `is_quota_carrying`). The family alone is no seller at a giant: `roles.family` is a keyword classifier whose broad gtm rule sits before engineering, finance and people, so "Software Engineer, Sales Cloud", "Sales Tax Analyst", "Recruiter, Sales Organization", "Data Scientist, Growth" and "Event Coordinator" are all gtm. What the stricter rule does NOT keep at a giant: pre-sales (sales engineer, solutions architect), business development, partner and marketing roles, "sales specialist" - whether he wants those is HIS CALL, and widening it is that one function. The door sizes and judges a listed giant on its sellers' openings (`row.giant`), and the crawl drops every other row where the board is read (`build_board.giant_cut`, after the scope rulings, before a posting is built), counts the drops with the title filters' (`offtopic_dropped`, so a giant cut to nothing says on its card that it lists roles the board does not show, never "empty right now"), and says the count every night (`giants_cut_lines`, with "EVERY ROW DROPPED" where a giant keeps none). A capture by hand at a listed giant is cut too (`merge_manual`). The cut follows the company's id, however its board is read: it applies from the first nightly, to an html page too; the ten ids are exact (`oracle-utilities`, `esri-canada` and `axon-vibe` are other companies). A reader that refuses a giant by itself (the Jobvite feed's cap) is not changed by this; amazon.jobs, careers.ibm.com and Oracle Recruiting Cloud have had readers since 2026-11-29 (the sections "Amazon Jobs (amazon.jobs): the reader for AWS", "IBM's careers search: the reader" and "Oracle Recruiting Cloud: the reader" below).
 
 The journal's why for a wiring batch is built from the rows (`wire_why`): it says which ruling let each board through (the name the board states, the website, a name in another form, a confirmed empty list, a giant kept to sellers), not that every board names the company.
 
@@ -6449,7 +6449,11 @@ rewired by this; the session runs the door.
   one). Never 'sales' (704 of AWS's USA roles, far past the sales category's 127) or the
   whole business. **5 requests and about 4 seconds** for AWS (the category's 100 and 27, one
   page of 48, 100 and 41), robots.txt asked once; at most
-  `AMAZONJOBS_REQUESTS_MAX` = 12 a read, and the 13th is never sent. USA only
+  `AMAZONJOBS_REQUESTS_MAX` = 12 a read, and the 13th is never sent. **A night is two reads**
+  (refresh.py for the card's status, then build_board.py for its postings, each a process of its
+  own that asks robots.txt for itself): 10 feed requests and 2 robots.txt fetches a night for
+  AWS, and a failing night asks the failing request up to four times (refresh.py asks a 429 once
+  more, build_board.py a 429 or a network failure once more). USA only
   (`country=USA`, the owner's own call shape): the board is US state and local
   government.
 - **A search is whole or not at all** (`ats.amazonjobs_answer`, `amazonjobs_search`):
@@ -6604,6 +6608,10 @@ the type `ibmcareers`. No record is rewired by this; the session runs the door.
   all. NEVER `ats._post_json`, which asks robots.txt nothing. One request a read (the search) and one for the door's
   size question (`ats.ibmcareers_total`: the unfiltered ask's count, 5,716; it
   raises where the board's own facets no longer list 'Sales' or 'United States').
+  **A night is two reads** (refresh.py, then build_board.py, each its own process, each
+  asking robots.txt for itself): 2 searches and 2 fetches of that 214,660-character robots.txt
+  page a night, and a failing night asks the failing request up to four times (refresh.py asks
+  a 429 once more, build_board.py a 429 or a network failure once more).
 - **A row** (`ats.fetch_ibmcareers`): the title; the address rebuilt from the jobId;
   the place as the feed writes it with IBM's placeholder 'No City' left out ('No
   City, US' is 'US', 'Multiple Cities' stays); the office hint the city where the
@@ -6751,7 +6759,11 @@ included, none cached); the reader itself read Oracle whole in 4.
   Oracle's 'Sales', 145 jobs, and 'Pre Sales', 72; never 'Salesforce Support') is asked ONE search,
   `selectedCategoriesFacet=<its id>` with `limit=200`, `expand=requisitionList`, whole. A read is
   1 + the sales categories requests (4 for Oracle, robots.txt included; at most
-  `ORACLE_SEARCHES_MAX` = 4 categories, never read in part). Measured today: **217 rows** (145 +
+  `ORACLE_SEARCHES_MAX` = 4 categories, never read in part). **A night is two reads** (refresh.py
+  for the card's status, then build_board.py for its postings, each a process of its own that
+  asks robots.txt for itself - `ats.fetch` twice): 8 requests a night for Oracle, 6 on the site
+  and 2 for robots.txt, and a failing night asks the failing request up to four times (refresh.py
+  asks a 429 once more, build_board.py a 429 or a network failure once more). Measured today: **217 rows** (145 +
   72), of which `roles.giant_keeps` keeps **111** (87 in the US), all of them in 'Sales': 'Pre Sales'
   holds no seller, and the 36 seller titles among the first 200 'account executive' keyword hits
   were all inside 'Sales' too. `giant_keeps` is not applied here: the board build does.
@@ -6830,7 +6842,7 @@ included, none cached); the reader itself read Oracle whole in 4.
   (2) The door asks the site's count twice a plan (once for the size, once inside the read): an
   `oracle_kept()` like Phenom's would make it one; two small requests were not worth another
   decorator on `wire_found.plan`. (3) 'Pre Sales' is read because its name says sales; at a giant
-  the board build drops all of it (no seller in it today), one more request a night. (4) HEADROOM: 'Sales' holds 145 of
+  the board build drops all of it (no seller in it today), one more request a read, two a night. (4) HEADROOM: 'Sales' holds 145 of
   the 200 rows one answer carries. Past 200 the read raises every night and Oracle goes Unknown, with
   its reason, until a tie-safe way to page is measured (offset pages of a date sort cut through
   rows posted the same day; no unique sort key is known). (5) The reader was measured from the
@@ -6846,6 +6858,63 @@ included, none cached); the reader itself read Oracle whole in 4.
   of `check_the_crawler_honours_robots_txt`, the public link in
   `check_what_the_second_review_of_the_new_readers_found_stays_fixed` and the desk card's link in
   `check_the_boards_found_card_opens_what_it_names`. 53 one-rule breakages at the build, each red.
+
+## The giants' readers: what the blind reviews of 2026-11-29 found, and the rules they left
+
+Three readers (amazon.jobs, IBM, Oracle Recruiting Cloud) were built beside each other and merged, then
+reviewed blind. Each line is a rule, the failure it prevents, and the check that fails without it (each
+proved by a deliberate breakage in place, restored byte for byte):
+
+- **A stand-in answer in a check is as faithful as `requests`' own**: `.content` pulls the whole stream
+  down (`ats._get` reads it to fix a charset) and an answer with an ETag is one `_get` writes to the HTTP
+  cache. The amazon.jobs check's stand-in had neither, so swapping `_aj_get` for the cached, whole-body
+  `_get` kept every pin green; the three streamed helpers are also held by their source
+  (`check_the_crawler_honours_robots_txt`: no `_get`/`_page`/`_post_json`, `follow(...)`, `iter_content(`, the
+  cap; every function that asks through `_aj_ask` counts its request).
+- **The cost rules are asserted as shipped** before a check overrides them: Oracle's 200 rows, 4 categories,
+  300 ads, 3 MB an answer and 2 MB a page; amazon.jobs' 6 MB and 12 requests; IBM's 100 rows and 1 MB.
+  A cap raised tenfold used to be green.
+- **A reader's status rule is "200 or an error", whatever the body**: a 202, 204 or 206 carrying a whole answer
+  is tried on amazon.jobs and Oracle as it was on IBM (`status >= 400` and `not in (200, 202)` were green).
+- **The IBM website rule is ONE strict rule, not a list of cases** (`ats.ibmcareers_off_site`): https or no scheme,
+  the whole network location exactly ibm.com or www.ibm.com, the home page or one locale root. The first
+  version passed every *.ibm.com home page, plain http, a port and a login, so a record for an IBM unit with a
+  site of its own cleared check 1 for the company's whole board. The door's two hooks (the plan's
+  `consider`, the write's `wire_problem`) are driven end to end in `check_ibmcareers_...`, not only held by the
+  text of their calls: deleting what is done with the answer left every check green.
+- **`wire_found.ref_problem` holds an amazonjobs or ibmcareers ref to its reader's own form** (`ats.amazonjobs_ref`,
+  `ats.ibmcareers_ref`), as it holds oracle and adp: without it a malformed ref was met as a failed size question
+  ("skipped with the giants"), never as an unusable one.
+- **amazon.jobs: the site's own sales category answering nothing raises** (a term search may answer nothing:
+  the one zero). It holds 76 of the 77 sellers measured; the echo proves only the search that was asked, so an
+  emptied category returned the two term searches' rows alone, a one-row board with no error.
+- **Every reader the crawl has has an ATSHOW entry in index.html**, used today or not
+  (`check_ats_advice_covers_the_board`). IBM's was missing, and `daily-refresh` runs the suite as its pre-crawl
+  step (so do links, news, discovery, board-sweep and write-profiles): the data push that wired IBM would have
+  stopped the nightly. With the three records wired in a private copy (ibm, amazon-web-services, oracle), the 34
+  checks that scan the real company file and the readers' 24 ran clean after this.
+- **A streamed answer is bounded by a clock as well as its bytes** (`ats.ANSWER_SECONDS`, 60, in `_aj_get`,
+  `_ibmc_post` and `_ora_take`; `check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes`): the
+  library's timeout is per socket read, so a host dripping 5 bytes a second would have held a worker for about 55
+  hours. The older streamed readers (Phenom's, Workday's, the Jobvite and JobScore feeds) share the gap and are
+  unchanged: add the same three lines where one is touched next.
+- **A night is two reads** (refresh.py, then build_board.py), so the readers' "requests a night" are twice a
+  read's; measured in each reader's check, stated in their sections and the catalogue
+  (`check_the_docs_say_what_the_giants_readers_are_and_cost`, which also holds board_says' type count, 32, to
+  `NAMES_ITS_EMPLOYER`: three builders had each bumped it by one).
+- **A bare Oracle host is read-only legacy** (`ats.oracle_written`: one rule for the door and for `discover_ats
+  --confirm`); discovery files no Oracle board (`_marker`). Five old-form suspects are still in
+  data/ats_suspects.json, inert: `--confirm` refuses them.
+- Rank tiers (amazonjobs and ibmcareers 'none', oracle 'hard'), amazon.jobs' desk link (an exact 'aws', any other
+  string opens nothing) and Oracle's head-only `<base>` are pinned. The reviewers' claim that removing ibmcareers
+  from `coverage.STRUCTURED` and `admin.STRUCTURED_ATS` stays green was wrong: `check_structured_matches_the_fetchers`
+  and the STRUCTURED_ATS disagreement check catch each (they ran nine named checks).
+- **OPEN FOR THE OWNER, not decided here** (the IBM board is judged by title alone, its ads are unreadable):
+  `roles.giant_keeps` keeps 'Account Executive - Confluent' and 'Senior Account Executive - Hashicorp' (companies
+  IBM acquired: 8 and 1 of the 12 sellers on 2026-11-29, by the build's own count) and 'Federal Account Executive'
+  (federal is not state and local), and drops 'Client Executive, State and Local Government', IBM's own SLED
+  seller title (as it drops 'Sales Intern' and 'Sales Co-op'). Rule on it before IBM is wired; `giant_keeps` is
+  the one function to change.
 
 ## Build order (owner, 2026-08-23)
 

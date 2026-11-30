@@ -9115,6 +9115,19 @@ def check_amazonjobs_reads_one_business_whole_and_names_it() -> int:
             said2 = vb.board_says("amazonjobs", ref)
             pin(said2["names"] == [] and not sent, f"the probe asked the site, or stated a name, for the ref {ref!r}")
 
+        # ---- A NIGHT IS TWO READS (CLAUDE.md, data/platforms.json; review of 2026-11-29): refresh.py for
+        # the card's status and build_board.py for its postings, each through ats.fetch and each a process
+        # of its own, so the feed is asked twice a night
+        import refresh
+        serve(main_routes())
+        night = {"type": "amazonjobs", "ref": "aws"}
+        refresh.check_company({"id": "acme-cloud", "name": "Acme Cloud", "website": "https://acme.example", "ats": night})
+        ats.fetch(night)                      # (build_board.read_board's once())
+        pin(len(sent) == 2 * 4 and keys() == 2 * [("", SLUG, 0, 3), ("", SLUG, 3, 3), ("account executive", None, 0, 3),
+                                                   ("account manager", None, 0, 3)],
+            f"a night did not ask the feed twice, a read each by refresh.py and build_board.py (the docs say "
+            f"10 requests and 2 robots.txt fetches a night for AWS): {keys()}")
+
         # ---- the rest of the repo -------------------------------------------------------------
         pin(ats.FETCHERS.get("amazonjobs") is ats.fetch_amazonjobs and "amazonjobs" in cov.STRUCTURED
             and "amazonjobs" in adm.STRUCTURED_ATS and "amazonjobs" in vb.NAMES_ITS_EMPLOYER
@@ -28388,6 +28401,19 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
         if exc or len(rows) != 5 or len({r["url"] for r in rows}) != 5:
             errors += fail(f"ibmcareers: a posting listed twice is not one posting: {exc or len(rows)}")
 
+        # ---- A NIGHT IS TWO READS (CLAUDE.md, data/platforms.json; review of 2026-11-29): refresh.py for
+        # the card's status and build_board.py for its postings, each through ats.fetch and each a process
+        # of its own, so the search is asked twice a night (and robots.txt's page once by each)
+        import refresh
+        clear()
+        state["search"], refused[0] = answer(GOOD), False
+        night = {"type": "ibmcareers", "ref": PAGE}
+        refresh.check_company({"id": "ibm", "name": "IBM", "website": "https://www.ibm.com/us-en", "ats": night})
+        ats.fetch(night)                      # (build_board.read_board's once())
+        if len(sent) != 2 or asked != [API, API]:
+            errors += fail(f"ibmcareers: a night did not ask the search twice, a read each by refresh.py and "
+                           f"build_board.py (the docs say 2 searches a night): {len(sent)} {asked}")
+
         # ---- the board's own count: the door's size question ---------------------------------
         OTHER = job(50, "Data Engineer, Demo", area="Software Engineering", place="Austin, US")
         COUNT = answer([OTHER], total=4200, area=[("Software Engineering", 4000), ("Sales", 60)],
@@ -29829,6 +29855,19 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
                            f"{exc or [u for u in labels() if u in details]}")
         ats.FETCH_DETAILS = False
 
+        # ---- A NIGHT IS TWO READS (CLAUDE.md, data/platforms.json; review of 2026-11-29: they said "4
+        # requests a night" for a read's 3 on the site plus robots.txt): refresh.py asks the board for the
+        # card's status and build_board.py for its postings, each through ats.fetch and each a process of
+        # its own, so the site is asked twice - and robots.txt once by each process
+        import refresh
+        serve(MAIN)
+        night = {"type": "oracle", "ref": REF}
+        refresh.check_company({"id": "acme-gov", "name": "Acme Gov", "website": "https://acme.example", "ats": night})
+        ats.fetch(night)                      # (build_board.read_board's once())
+        if labels() != [UNF, S1, S2] * 2:
+            errors += fail(f"oracle: a night did not ask the site twice, a read each by refresh.py and "
+                           f"build_board.py (the docs say 8 requests a night, robots.txt included): {labels()}")
+
         # ---- the size, the name, the public link, the board's key ------------------------------
         serve(MAIN)
         total, how = add_company.board_total({"type": "oracle", "ref": REF})
@@ -29977,6 +30016,64 @@ def check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page() -
                                    f"{out.getvalue()[-240:]!r}")
         finally:
             da.DATA, da.LOG, da.SUSPECTS, sys.argv = keep_da
+    return errors
+
+
+def check_the_docs_say_what_the_giants_readers_are_and_cost() -> int:
+    """CLAUDE.md and the platform catalogue say true things about the three readers the giants branch merged
+    (review of 2026-11-29: three builders each bumped a count by one, and a sentence kept the old state of
+    another's work). Each line holds one claim that was wrong:
+      - board_says' count, 'Thirty-two types state their employer', is len(verify_boards.NAMES_ITS_EMPLOYER),
+        and every one of those types is named in that paragraph (amazonjobs was left out of it);
+      - the section on the wiring door's giants does not say IBM has no reader;
+      - A NIGHT IS TWO READS (refresh.py, then build_board.py: the Oracle, amazon.jobs and IBM sections of
+        CLAUDE.md and the three catalogue entries say so, and the old '4 requests a night' figure, one read's
+        requests, is gone) - each reader's own check measures the two reads;
+      - board_key's docstring says an Oracle board is its host and its site number.
+    """
+    import verify_boards as vb
+    errors = 0
+    text = (ROOT / "CLAUDE.md").read_text()
+    flat = " ".join(text.split())
+    ones = ["", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve",
+            "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"]
+    tens = {2: "twenty", 3: "thirty", 4: "forty", 5: "fifty", 6: "sixty", 7: "seventy", 8: "eighty", 9: "ninety"}
+    n = len(vb.NAMES_ITS_EMPLOYER)
+    word = ones[n] if n < 20 else tens[n // 10] + (f"-{ones[n % 10]}" if n % 10 else "")
+    start = flat.find("**`board_says(kind, ref)` asks the board whose it is.**")
+    para = flat[start:flat.find("It never raises.", start)] if start >= 0 else ""
+    if not para or f"{word.capitalize()} types state their employer (`NAMES_ITS_EMPLOYER`)" not in para:
+        errors += fail(f"CLAUDE.md's board_says paragraph does not say '{word.capitalize()} types state their "
+                       f"employer': verify_boards.NAMES_ITS_EMPLOYER has {n}")
+    missing = sorted(t for t in vb.NAMES_ITS_EMPLOYER if not re.search(rf"\b{re.escape(t)}\b", para))
+    if missing:
+        errors += fail(f"CLAUDE.md's board_says paragraph does not name {missing}, though "
+                       f"verify_boards.NAMES_ITS_EMPLOYER holds them")
+    if "a platform with no reader (careers.ibm.com)" in flat:
+        errors += fail("CLAUDE.md still says careers.ibm.com has no reader (section C of the three rulings on the "
+                       "wiring door): the IBM reader is documented beside it")
+
+    def section(head):
+        i = flat.find(head)
+        j = flat.find(" ## ", i + 4) if i >= 0 else -1
+        return flat[i:j] if i >= 0 and j > i else ""
+    for head in ("## Amazon Jobs (amazon.jobs): the reader for AWS", "## IBM's careers search: the reader",
+                 "## Oracle Recruiting Cloud: the reader"):
+        if "a night is two reads" not in section(head).lower() or "4 requests a night" in section(head):
+            errors += fail(f"CLAUDE.md's section {head!r} does not say a night is two reads (refresh.py, then "
+                           f"build_board.py), or says '4 requests a night': its per-night figures count one "
+                           f"read's requests")
+    import json as _json
+    cat = _json.loads((ROOT / "data" / "platforms.json").read_text())["platforms"]
+    for kind in ("amazonjobs", "ibmcareers", "oracle"):
+        said = " ".join(cat[kind].get("quirks") or []).lower()
+        if "a night is two reads" not in said or "4 requests a night" in said:
+            errors += fail(f"data/platforms.json: the {kind} entry does not say a night is two reads, or still "
+                           f"says '4 requests a night' (one read's requests)")
+    import board_proposals as bp
+    if "AND its site number" not in " ".join((bp.board_key.__doc__ or "").split()):
+        errors += fail("board_proposals.board_key's docstring does not say an Oracle board is its host AND its "
+                       "site number")
     return errors
 
 
@@ -85157,6 +85254,7 @@ def main() -> int:
     errors += check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter()
     errors += check_oracle_reads_its_sales_categories_whole_and_names_it_from_its_page()
     errors += check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes()
+    errors += check_the_docs_say_what_the_giants_readers_are_and_cost()
     errors += check_successfactors_reads_its_career_site()
     errors += check_successfactors_unify_reads_its_sitemap()
     errors += check_what_the_second_review_of_the_new_readers_found_stays_fixed()
