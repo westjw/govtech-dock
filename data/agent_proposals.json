@@ -81964,7 +81964,10 @@
   },
   "by": "agent:descriptions-05",
   "at": "2026-09-03T21:07:10-04:00",
-  "status": "pending"
+  "status": "rejected",
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "stale: company folded into ativion (already has a write-up); nothing to land under an id that no longer exists"
  },
  "profile:calsense": {
   "kind": "profile",
@@ -98686,7 +98689,10 @@
   },
   "by": "agent:descriptions-07",
   "at": "2026-09-03T21:45:26-04:00",
-  "status": "pending"
+  "status": "rejected",
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "stale: company folded into arrive (already has a write-up); nothing to land under an id that no longer exists"
  },
  "profile:fybr": {
   "kind": "profile",
@@ -109376,7 +109382,10 @@
   "saw": {},
   "by": "claude-opus-5:profile-batch-08",
   "at": "2026-09-03T22:09:16-04:00",
-  "status": "pending"
+  "status": "rejected",
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "stale: company folded into mirza (already has a write-up); nothing to land under an id that no longer exists"
  },
  "profile:i-o-solutions": {
   "kind": "profile",
@@ -167626,16 +167635,6 @@
      "text": "The pages present the product as designed for schools of any type and any size, with sections for schools under 100 students, 101 to 500 students, and 500 or more students.",
      "url": "https://nuxight.com",
      "quote": "Designed for schools of any type, any size."
-    },
-    {
-     "text": "A customer testimonial describes a messaging module that lets staff and students interact without exchanging personal contact information.",
-     "url": "https://nuxight.com",
-     "quote": "It enables staff and students to interact without compromising their personal contact information."
-    },
-    {
-     "text": "Another section says a school leader can schedule periodic reports on each student and deliver them to parents.",
-     "url": "https://nuxight.com",
-     "quote": "As a school leader, nuXight enables you to schedule and configure periodic reports according to your permissive level of transparency for each student and deliver them to their parents."
     }
    ],
    [
@@ -167683,7 +167682,24 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:00-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 4,
+     "text": "A customer testimonial describes a messaging module that lets staff and students interact without exchanging personal contact information."
+    },
+    {
+     "n": 5,
+     "text": "Another section says a school leader can schedule periodic reports on each student and deliver them to parents."
+    }
+   ],
+   "by": "agent:writeup-review-2026-11-30",
+   "on": "2026-11-30"
+  },
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "two blind readers checked every sentence against the company's own cached pages; cuts are the union of both readers' cuts"
  },
  "buyer:national-center-for-safety-initiatives": {
   "kind": "buyer",
@@ -173447,7 +173463,10 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:59:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "two blind readers checked every sentence against the company's own cached pages; cuts are the union of both readers' cuts"
  },
  "profile:orange-data": {
   "kind": "profile",
@@ -187861,11 +187880,6 @@
      "text": "Canary gathers feedback on vendor performance and uses AI to surface trends, risks, and patterns early for procurement.",
      "url": "https://www.procurated.com",
      "quote": "Feedback becomes understanding. AI surfaces trends, risks, and patterns early, giving procurement the context it needs to take the right steps."
-    },
-    {
-     "text": "The material for procurement teams names visibility, insight, accountability, and collaboration as what the product delivers.",
-     "url": "https://www.procurated.com",
-     "quote": "For Procurement Teams, Canary Delivers"
     }
    ],
    [
@@ -187918,7 +187932,20 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:11:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 5,
+     "text": "The material for procurement teams names visibility, insight, accountability, and collaboration as what the product delivers."
+    }
+   ],
+   "by": "agent:writeup-review-2026-11-30",
+   "on": "2026-11-30"
+  },
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "two blind readers checked every sentence against the company's own cached pages; cuts are the union of both readers' cuts"
  },
  "profile:prodata-ptexcellence": {
   "kind": "profile",
@@ -189245,11 +189272,6 @@
      "text": "Sellers register on a separate path, after which a Public Surplus account representative makes contact to activate the account.",
      "url": "https://www.publicsurplus.com/sms/about/home.ftlh",
      "quote": "After you register, a Public Surplus account representative will contact you to activate your account."
-    },
-    {
-     "text": "The contact page lists separate buyer support and agency support addresses and a mailing address in Henderson, NV.",
-     "url": "https://www.publicsurplus.com/sms/about/contactus.ftlh",
-     "quote": "[address removed]"
     }
    ]
   ],
@@ -189293,7 +189315,20 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:11:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 5,
+     "text": "The contact page lists separate buyer support and agency support addresses and a mailing address in Henderson, NV."
+    }
+   ],
+   "by": "agent:writeup-review-2026-11-30",
+   "on": "2026-11-30"
+  },
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "two blind readers checked every sentence against the company's own cached pages; cuts are the union of both readers' cuts"
  },
  "profile:publicinput": {
   "kind": "profile",
@@ -189551,11 +189586,6 @@
      "quote": "Pulse provides kiosks and displays."
     },
     {
-     "text": "Open text comments are categorized automatically before anyone reads them.",
-     "url": "https://pulseforgood.com/case-studies",
-     "quote": "Open-text comments auto-categorized"
-    },
-    {
      "text": "Dashboards present the result so leadership can respond to trends rather than single anecdotes.",
      "url": "https://pulseforgood.com/case-studies",
      "quote": "Real-time dashboards turn raw feedback into actionable insights\u2014so leadership can respond to trends, not just anecdotes."
@@ -189636,7 +189666,20 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:11:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 2,
+     "text": "Open text comments are categorized automatically before anyone reads them."
+    }
+   ],
+   "by": "agent:writeup-review-2026-11-30",
+   "on": "2026-11-30"
+  },
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "two blind readers checked every sentence against the company's own cached pages; cuts are the union of both readers' cuts"
  },
  "profile:pulselight": {
   "kind": "profile",
@@ -190235,11 +190278,6 @@
      "text": "The stated mission is to supply technologies that enable care teams to improve the success of their treatment programs and interventions.",
      "url": "https://q2i.com",
      "quote": "Our mission is to design, develop then supply the most advanced technologies that enable care teams to improve the success of their treatment programs and interventions."
-    },
-    {
-     "text": "Q2i works with the National Institutes of Health and academic partners that test and measure the efficacy of its technology on target outcomes.",
-     "url": "https://q2i.com",
-     "quote": "In conjunction with the National Institutes of Health, and collaboration with various academic partners Q2i designs, develops, refines, tests, and empirically measures its technology\u2019s efficacy in impacting and improving target outcomes."
     }
    ],
    [
@@ -190299,7 +190337,20 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:11:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 2,
+     "text": "Q2i works with the National Institutes of Health and academic partners that test and measure the efficacy of its technology on target outcomes."
+    }
+   ],
+   "by": "agent:writeup-review-2026-11-30",
+   "on": "2026-11-30"
+  },
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "two blind readers checked every sentence against the company's own cached pages; cuts are the union of both readers' cuts"
  },
  "profile:qless-inc": {
   "kind": "profile",
@@ -192168,11 +192219,6 @@
    ],
    [
     {
-     "text": "The rail yard and terminal product is described as developed specifically for the operator.",
-     "url": "https://www.railroadsoftware.com/products/",
-     "quote": "Rail Yard and Terminal Management developed specifically for the operator"
-    },
-    {
      "text": "Automatic Equipment Identification systems are offered to railroads and industrial shippers.",
      "url": "https://www.railroadsoftware.com/products/",
      "quote": "Railroad Software offers Automatic Equipment Identification (AEI) Systems to railroads and industrial shippers"
@@ -192241,7 +192287,20 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:11:37-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 3,
+     "text": "The rail yard and terminal product is described as developed specifically for the operator."
+    }
+   ],
+   "by": "agent:writeup-review-2026-11-30",
+   "on": "2026-11-30"
+  },
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "two blind readers checked every sentence against the company's own cached pages; cuts are the union of both readers' cuts"
  },
  "profile:rain": {
   "kind": "profile",
@@ -213715,7 +213774,10 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T19:27:51-04:00",
-  "status": "pending"
+  "status": "rejected",
+  "ruled_by": "agent:writeup-review-2026-11-30",
+  "ruled_on": "2026-11-30",
+  "ruled_why": "stale: company folded into open-point (already has a write-up); nothing to land under an id that no longer exists"
  },
  "profile:socialbridge-technologies": {
   "kind": "profile",
@@ -430738,5 +430800,3033 @@
   "ruled_by": "agent:card-research (2026-11-17 GovWire 150 round, researcher + blind second reader)",
   "ruled_on": "2026-11-17",
   "ruled_why": "passed the card door: high confidence, evidence on the site, second reader agreed"
+ },
+ "profile:blackbaud": {
+  "kind": "profile",
+  "id": "blackbaud",
+  "name": "Blackbaud",
+  "sector": "Higher Education",
+  "category": "Business & Finance",
+  "confidence": "high",
+  "why": "The pages describe fundraising CRM, donor prospect research, and AI agent products with clear descriptions of their functions and intended users across nonprofit and education sectors.",
+  "evidence": "https://www.blackbaud.com/products/blackbaud-raisers-edge-nxt",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Blackbaud sells software for nonprofits, education institutions, and social impact and corporate social responsibility teams.",
+     "url": "https://www.blackbaud.com/",
+     "quote": "Get ahead with the leading software for nonprofits, education and social impact teams."
+    },
+    {
+     "text": "Its core fundraising product, Raiser's Edge NXT, is a CRM that manages donor data, gift processing, campaigns, membership, and planned giving in one platform.",
+     "url": "https://www.blackbaud.com/products/blackbaud-raisers-edge-nxt",
+     "quote": "Raiser\u2019s Edge NXT helps carry the work behind them \u2014 connecting your donor data, fundraising intelligence, and AI-powered tools into one platform, built for today\u2019s work and ready for what\u2019s next."
+    },
+    {
+     "text": "The company also sells ResearchPoint, a donor prospect research tool that screens wealth indicators and predicts giving capacity.",
+     "url": "https://www.blackbaud.com/products/blackbaud-researchpoint",
+     "quote": "Understand each constituent\u2019s capacity, affinity, and inclination to give so you can grow revenue and find the best prospects for any campaign or program."
+    }
+   ],
+   [
+    {
+     "text": "Blackbaud offers an AI agent product, the Development Agent, that conducts personalized donor outreach via email and SMS for fundraising teams.",
+     "url": "https://www.blackbaud.com/products/blackbaud-development-agent",
+     "quote": "Engage\u00a0donors\u00a0you\u00a0don\u2019t\u00a0have the time or resources to steward today\u00a0with personalized, ongoing email and SMS outreach."
+    },
+    {
+     "text": "This agent is currently available to Raiser's Edge NXT customers in the United States, with broader release planned.",
+     "url": "https://www.blackbaud.com/products/blackbaud-development-agent",
+     "quote": "The Development Agent is available to Raiser\u2019s Edge NXT customers in the U.S., with a broader release internationally and Blackbaud Enterprise Fundraising CRM customers anticipated later in 2026."
+    },
+    {
+     "text": "The homepage describes software offerings organized around fundraising, fund accounting, school management, and corporate giving and grantmaking workflows.",
+     "url": "https://www.blackbaud.com/",
+     "quote": "Manage restricted funds, automate reconciliation, and give finance teams the reporting clarity they need to move with confidence."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "The Development Agent is available to Raiser\u2019s Edge NXT customers in the U.S.",
+   "url": "https://www.blackbaud.com/products/blackbaud-development-agent"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.blackbaud.com/",
+     "sha": "dfb004615c5a8790"
+    },
+    {
+     "url": "https://www.blackbaud.com/products/blackbaud-raisers-edge-nxt",
+     "sha": "2472f60b8dd352c6"
+    },
+    {
+     "url": "https://www.blackbaud.com/products/blackbaud-development-agent",
+     "sha": "cb45a86990b59315"
+    },
+    {
+     "url": "https://www.blackbaud.com/products/blackbaud-researchpoint",
+     "sha": "e44e17b9d15a34d8"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:jamf": {
+  "kind": "profile",
+  "id": "jamf",
+  "name": "Jamf",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "The pages describe Jamf's Apple device management and security products across Mac, mobile, K-12, and small business segments with specific feature detail.",
+  "evidence": "https://www.jamf.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Jamf provides Apple device management and security software covering Mac, mobile, K-12 and small business environments.",
+     "url": "https://www.jamf.com/",
+     "quote": "Whether you have a handful of Mac, iPhone, iPad, Apple Watch, Vision Pro or Apple TV devices\u2014or tens of thousands\u2014Jamf delivers enterprise Apple management and security designed for today\u2019s workplace."
+    },
+    {
+     "text": "The platform includes device management tools like zero-touch deployment, inventory collection and dynamic grouping, alongside security capabilities such as threat detection and endpoint protection.",
+     "url": "https://www.jamf.com/solutions/",
+     "quote": "Minimize risk with Jamf by automating active threat detection, monitoring, remediation, and defense\u2014without disrupting end-user productivity. Jamf protects your environment against evolving threats while keeping users productive."
+    },
+    {
+     "text": "A small business offering called Elevate simplifies setup and security policy configuration for smaller device fleets.",
+     "url": "https://www.jamf.com/solutions/jamf-for-small-business/",
+     "quote": "Guided setup, built-in compliance, and smart automation for small businesses that need it to just work ."
+    }
+   ],
+   [
+    {
+     "text": "Jamf for Mac extends the platform with Mac-specific management, patching and endpoint security, including governance over AI tools on devices.",
+     "url": "https://www.jamf.com/solutions/jamf-for-mac/",
+     "quote": "Jamf for Mac allows organizations to: Streamline Mac MDM and security Eliminate Windows-first security challenges for Mac users Deliver security insights without compromising the Mac experience Govern AI tools running on your Mac fleet"
+    },
+    {
+     "text": "Jamf for K-12 is positioned to support student success through device management and security built for schools.",
+     "url": "https://www.jamf.com/",
+     "quote": "Support student success and empower learning with purpose-built Apple device management and security for schools."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Support student success and empower learning with purpose-built Apple device management and security for schools.",
+   "url": "https://www.jamf.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.jamf.com/",
+     "sha": "b623818d229c56b0"
+    },
+    {
+     "url": "https://www.jamf.com/solutions/",
+     "sha": "e4ad5a5586815a91"
+    },
+    {
+     "url": "https://www.jamf.com/solutions/jamf-for-small-business/",
+     "sha": "02c98620bd237888"
+    },
+    {
+     "url": "https://www.jamf.com/solutions/jamf-for-mac/",
+     "sha": "f9697fcc9d076c69"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:metrc": {
+  "kind": "profile",
+  "id": "metrc",
+  "name": "Metrc",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The pages describe Metrc's track-and-trace software, RFID tags, and data services for cannabis supply chains and name both government regulators and licensed businesses as users.",
+  "evidence": "https://www.metrc.com/about/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Metrc provides track-and-trace technology that consolidates supply chain data points into one platform using software, RFID technology, a customer support team, and a secure database to track cannabis from seed to sale.",
+     "url": "https://www.metrc.com",
+     "quote": "Our trusted platform combines advanced software, radio-frequency identification (RFID) technology , a dedicated customer support team, and a secure database to track and trace cannabis from seed to sale."
+    },
+    {
+     "text": "The system is designed to tighten regulated market security, ensure valid tax revenue accounting, and ease inspection, auditing, and reporting.",
+     "url": "https://www.metrc.com",
+     "quote": "Ease inspection, auditing, and reporting"
+    }
+   ],
+   [
+    {
+     "text": "Governments that contract with Metrc receive an off-the-shelf software-as-a-service system configured to their needs, including cloud-based tracking software, RFID-enabled tags, data management, reporting services, and training and support.",
+     "url": "https://www.metrc.com/about/",
+     "quote": "Governments contracting with Metrc receive an off-the-shelf software-as-a-service (SaaS) system configured specifically to their needs."
+    },
+    {
+     "text": "The same tracking tools used by state agencies to secure cannabis markets have also been applied by businesses to track fresh food, packaged goods shipments, and other sensitive cargo, and by law enforcement to log and track evidence.",
+     "url": "https://www.metrc.com/about/",
+     "quote": "The same Metrc-pioneered tracking tools that give state agencies and regulators the ability to secure statewide cannabis markets have been put to use by business to provide real-time location, handling, and custody information on fresh food, packaged goods shipments, and other sensitive cargo."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Metrc closely monitors the cannabis supply chain to secure markets against theft and infiltration.",
+   "url": "https://www.metrc.com/about/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.metrc.com",
+     "sha": "18ae2e4d9e29c579"
+    },
+    {
+     "url": "https://www.metrc.com/about/",
+     "sha": "92758c146559fee1"
+    },
+    {
+     "url": "https://www.metrc.com/about/leadership/",
+     "sha": "e1fcb2eb8c00cb79"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:blr": {
+  "kind": "profile",
+  "id": "blr",
+  "name": "BLR",
+  "sector": "General Gov",
+  "category": "HR & Workforce",
+  "confidence": "high",
+  "why": "The pages describe HR and EHS compliance products, training courses, and a learning management system in enough detail to summarize what BLR sells and to whom, though specific named buyers are limited to testimonial job titles rather than organizations.",
+  "evidence": "https://blr.com/solutions/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "BLR provides compliance expertise, operational tools, and training courses for HR and EHS teams through a single provider.",
+     "url": "https://blr.com/",
+     "quote": "BLR brings compliance expertise, operational tools, and 800+ training courses together in one trusted resource, so your teams can spend less time searching for answers and more time taking action."
+    },
+    {
+     "text": "Its products include EHS Hero, a compliance content and management tool covering auditing, incident tracking, and training, and HR Hero, a compliance and HR resource platform delivering attorney-reviewed policies and tools.",
+     "url": "https://blr.com/solutions/",
+     "quote": "EHS Hero combines expertly curated compliance content with configurable management tools\u2014covering auditing, incident tracking, training, and more\u2014to help organizations standardize processes and efficiently meet complex federal, state, and local regulations."
+    },
+    {
+     "text": "TrainingToday delivers eLearning for HR, EHS, and soft skills development, along with a custom-branded learning management system offering learning paths and reporting.",
+     "url": "https://blr.com/solutions/",
+     "quote": "TrainingToday delivers expert-developed, always-current eLearning for HR, EHS, and soft skills development, helping organizations maintain compliance, close skill gaps, and boost workforce performance through flexible delivery options."
+    }
+   ],
+   [
+    {
+     "text": "On the EHS management page, the company describes software that centralizes safety data, tracks incidents and near misses, and automates OSHA 300 and 301 forms.",
+     "url": "https://blr.com/solutions/ehs-management/",
+     "quote": "Keep track of all incidents and near misses and create OSHA 300 and 301 forms automatically."
+    },
+    {
+     "text": "The audits and inspections page explains that the software lets teams schedule, complete, document, and follow up on audits across multiple sites from mobile devices or computers.",
+     "url": "https://blr.com/solutions/ehs-management/audits-and-inspections/",
+     "quote": "EHS audit management software helps safety and environmental teams schedule, complete, document, and follow up on audits and inspections."
+    },
+    {
+     "text": "BLR also offers to white-label its compliance solutions for professional associations, insurance providers, HR and safety consultants, HR technology companies, and PEOs.",
+     "url": "https://blr.com/",
+     "quote": "Give your clients and members the HR compliance, EHS compliance, and workforce training resources they need without building them yourself."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Safety management. Simplified compliance. Stronger teams.",
+   "url": "https://blr.com/solutions/ehs-management/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://blr.com/",
+     "sha": "88e5bb72c32bb5ec"
+    },
+    {
+     "url": "https://blr.com/solutions/",
+     "sha": "2a88ba1234cf328a"
+    },
+    {
+     "url": "https://blr.com/solutions/ehs-management/",
+     "sha": "7433e34edc36d04b"
+    },
+    {
+     "url": "https://blr.com/solutions/ehs-management/audits-and-inspections/",
+     "sha": "e743830d53715ef5"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:cdp-inc": {
+  "kind": "profile",
+  "id": "cdp-inc",
+  "name": "CDP, Inc.",
+  "sector": "Health & Human Services",
+  "category": "Public Health",
+  "confidence": "medium",
+  "why": "The homepage describes CDP as a provider of electronic health systems for public health organizations since 1979, but it does not name specific products, customers, or pricing beyond general statements.",
+  "evidence": "https://www.cdpehs.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "CDP provides electronic health systems and services built around public health work.",
+     "url": "https://www.cdpehs.com/",
+     "quote": "We provide electronic health systems and services for the public health community."
+    },
+    {
+     "text": "The company has focused on public health organizations since 1979, aiming to help them work more efficiently.",
+     "url": "https://www.cdpehs.com/",
+     "quote": "Since 1979, we\u2019ve delivered innovative solutions that help public health organizations work smarter, serve better, and stay ahead."
+    },
+    {
+     "text": "Its software work spans environmental health tracking, WIC services, and EHR platforms for public health agencies.",
+     "url": "https://www.cdpehs.com/",
+     "quote": "From environmental health to WIC services and EHR platforms, our solutions evolve with your needs."
+    }
+   ],
+   [
+    {
+     "text": "CDP positions its solutions as serving everyone involved in public health administration, from community members to the agencies running programs.",
+     "url": "https://www.cdpehs.com/",
+     "quote": "The solutions and services available aim to improve the lives of all stakeholders in the process\u2014from those in the communities who benefit from the services to those who administer them."
+    },
+    {
+     "text": "The company says its team is built to understand the needs of agencies and programs so its tools work in practice.",
+     "url": "https://www.cdpehs.com/",
+     "quote": "Our team understands the unique needs of agencies and programs, allowing us to create solutions that truly work in the real world."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "We provide electronic health systems and services for the public health community.",
+   "url": "https://www.cdpehs.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.cdpehs.com/",
+     "sha": "a177fb41f7021a31"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:cloudlabs-by-spektra-systems": {
+  "kind": "profile",
+  "id": "cloudlabs-by-spektra-systems",
+  "name": "CloudLabs by Spektra Systems",
+  "sector": "Higher Education",
+  "category": "IT & Administration",
+  "confidence": "high",
+  "why": "The homepage and about page describe three platforms (SaaSify, CloudLabs, CSP Control Center) and explicitly name who they work with, giving enough to describe what is sold and to whom.",
+  "evidence": "https://spektrasystems.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Spektra Systems builds three cloud platforms: SaaSify for cloud marketplace go-to-market, CloudLabs for hands-on lab and workshop environments, and CSP Control Center for Microsoft CSP billing and subscription automation.",
+     "url": "https://spektrasystems.com",
+     "quote": "We are a partner-focused cloud solutions company, and we build three platforms: SaaSify for cloud marketplace go-to-market, CloudLabs for hands-on lab and workshop environments, and CSP Control Center for Microsoft CSP billing and subscription automation."
+    },
+    {
+     "text": "CloudLabs provisions browser-based, hands-on cloud environments for training, workshops and pre-sales demos, with labs that can run on Azure, AWS or Google Cloud.",
+     "url": "https://spektrasystems.com",
+     "quote": "If you need real cloud environments for training, workshops, or pre-sales demos, start with CloudLabs."
+    },
+    {
+     "text": "SaaSify lets software vendors list, transact and co-sell on AWS, Azure and Google Cloud marketplaces while handling invoicing and billing automation.",
+     "url": "https://spektrasystems.com",
+     "quote": "List and transact on AWS, Azure and Google Cloud with no engineering work, prove your product with labs that provision on demand, and bill every customer, reseller and marketplace transaction automatically."
+    }
+   ],
+   [
+    {
+     "text": "The company states it typically works with independent software vendors listing on cloud marketplaces, enterprises and systems integrators running hands-on enablement, Microsoft CSP partners, and universities, colleges and training providers.",
+     "url": "https://spektrasystems.com",
+     "quote": "Independent software vendors listing on the cloud marketplaces, enterprises and systems integrators running hands-on enablement, Microsoft CSP partners automating their billing, and universities, colleges, and training providers delivering technology courses."
+    },
+    {
+     "text": "The about page confirms the company serves tech companies scaling through hyperscalers and educational institutions pursuing upskilling.",
+     "url": "https://spektrasystems.com/about-us/",
+     "quote": "Empowering tech companies to scale through hyperscalers and enabling educational institutions to drive impactful upskilling."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "We are a partner-focused cloud solutions company, and we build three platforms: SaaSify for cloud marketplace go-to-market, CloudLabs for hands-on lab and workshop environments, and CSP Control Center for Microsoft CSP billing and subscription automation.",
+   "url": "https://spektrasystems.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://spektrasystems.com",
+     "sha": "c0ae11a8afff2466"
+    },
+    {
+     "url": "https://spektrasystems.com/about-us/",
+     "sha": "eff1be890c186859"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:data-axle-reference-solutions": {
+  "kind": "profile",
+  "id": "data-axle-reference-solutions",
+  "name": "Data Axle, Reference Solutions",
+  "sector": "General Gov",
+  "category": "Libraries",
+  "confidence": "medium",
+  "why": "The product page describes Reference Solutions features accessed through a library but never states the pages are sold to libraries, so the library-buyer claim in the description is not itself confirmed by these pages' quotes.",
+  "evidence": "https://www.data-axle.com/platforms-products/reference-solutions/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Reference Solutions is accessed through a library's website, where users can log in with a personalized account to save searches and customize records.",
+     "url": "https://www.data-axle.com/platforms-products/reference-solutions/",
+     "quote": "Every time you access Reference Solutions through your library, you start fresh."
+    },
+    {
+     "text": "The platform includes My Jobs Library, a tool for job search, resume building, and career planning, which users are told to ask their library to add.",
+     "url": "https://www.data-axle.com/platforms-products/reference-solutions/",
+     "quote": "Search millions of job postings from 24,000+ sources"
+    },
+    {
+     "text": "Free webinars teach core database tools, advanced data filters, business research strategies, and platform expertise for staff training.",
+     "url": "https://www.data-axle.com/platforms-products/reference-solutions/",
+     "quote": "Equip library staff with platform expertise for staff training"
+    }
+   ],
+   [
+    {
+     "text": "The underlying data is compiled and verified by Data Axle, which has built business and consumer data since 1972.",
+     "url": "https://www.data-axle.com/platforms-products/reference-solutions/",
+     "quote": "Since 1972, Data Axle has set the standard for high-quality data."
+    },
+    {
+     "text": "That data is described as fueling growth for the companies that use it to target smarter and move faster.",
+     "url": "https://www.data-axle.com/platforms-products/reference-solutions/",
+     "quote": "see exactly how we compile and verify the business and consumer data thousands of companies use to target smarter, move faster, and confidently grow"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Every time you access Reference Solutions through your library, you start fresh.",
+   "url": "https://www.data-axle.com/platforms-products/reference-solutions/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.data-axle.com/platforms-products/reference-solutions/",
+     "sha": "555716e7e2f44891"
+    },
+    {
+     "url": "https://www.data-axle.com/resources/case-studies/",
+     "sha": "26ee5555e6a21f04"
+    },
+    {
+     "url": "https://www.data-axle.com/about-us/",
+     "sha": "d3042d02eedbed06"
+    },
+    {
+     "url": "https://www.data-axle.com/about-us/news-media-coverage/",
+     "sha": "dd161ea2195e23e4"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:deaf-link": {
+  "kind": "profile",
+  "id": "deaf-link",
+  "name": "Deaf Link",
+  "sector": "Public Safety",
+  "category": "Emergency Mgmt",
+  "confidence": "high",
+  "why": "Both pages describe Deaf Link's accessible communication services and explicitly name government and private sector organizations as the customers they serve.",
+  "evidence": "https://www.deaflink.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Deaf Link provides accessible communication solutions addressing the critical communications needs of persons with sensory disabilities who may be Deaf, Hard of Hearing, Blind, Deaf-Blind or literacy challenged.",
+     "url": "https://www.deaflink.com/",
+     "quote": "Deaf Link is a unique provider of accessible communication solutions with a mission to address the critical communications needs of persons with sensory disabilities who may be Deaf, Hard of Hearing, Blind, Deaf-Blind or literacy challenged."
+    },
+    {
+     "text": "Its core offerings include the Accessible Hazard Alert System, Accessible Video Productions, Video Remote Interpreting services, and ShelterLink services for Mass Care organizations.",
+     "url": "https://www.deaflink.com/",
+     "quote": "Our services include the Accessible Hazard Alert System (AHAS\u2122), Accessible Video Productions (AVP), Video Remote Interpreting (VRI) services and ShelterLink\u2122 services for Mass Care organizations."
+    },
+    {
+     "text": "The Accessible Hazard Alert System gives emergency managers the ability to send accessible emergency information before, during and after a disaster.",
+     "url": "https://www.deaflink.com/",
+     "quote": "Deaf Link AHAS\u2122 provides Emergency Mangers with the capability to send accessible emergency information to persons who are Deaf, Hard of Hearing, Blind, Deaf/Blind or literacy challenged before, during and after a disaster."
+    }
+   ],
+   [
+    {
+     "text": "Deaf Link serves government and private sector organizations across the United States that interface directly with the public.",
+     "url": "https://www.deaflink.com/",
+     "quote": "Deaf Link serves government and private sector organizations who interface directly with the public to provide services and information."
+    },
+    {
+     "text": "The company aims to help local, state, and Federal agencies deliver critical information in accessible formats during emergencies.",
+     "url": "https://www.deaflink.com/about-us/",
+     "quote": "Deaf Link provides an experienced and reliable resource for solutions and education to help local, state, and Federal agencies in the delivery of critical information in accessible formats before, during and after emergencies."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Deaf Link AHAS\u2122 provides Emergency Mangers with the capability to send accessible emergency information to persons who are Deaf, Hard of Hearing, Blind, Deaf/Blind or literacy challenged before, during and after a disaster.",
+   "url": "https://www.deaflink.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.deaflink.com/",
+     "sha": "1b75221581ec3e10"
+    },
+    {
+     "url": "https://www.deaflink.com/about-us/",
+     "sha": "4ed316b4601147be"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:hiplink-software": {
+  "kind": "profile",
+  "id": "hiplink-software",
+  "name": "HipLink Software",
+  "sector": "Public Safety",
+  "category": "Emergency Mgmt",
+  "confidence": "high",
+  "why": "The pages describe a consistent set of alerting, paging, alarm management and mass notification products and name the industries and roles they serve.",
+  "evidence": "https://www.hiplink.com/products",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "HipLink provides critical alerting software that routes alarms, pages, and notifications to the right person or group based on role, schedule, escalation policy, or context.",
+     "url": "https://www.hiplink.com/",
+     "quote": "Route alerts, text messages, pages, and notifications to the right person or group based on role, schedule, escalation policy, or context."
+    },
+    {
+     "text": "The system delivers across multiple channels including SMS, voice, email, mobile app, pager, and desktop alert, with acknowledgement tracking and automatic escalation when a primary responder does not respond.",
+     "url": "https://www.hiplink.com/",
+     "quote": "Deliver across SMS, voice, email, mobile app, pager, desktop alert, and other supported channels based on policy and urgency."
+    },
+    {
+     "text": "It connects to existing systems such as CAD/dispatch, SCADA/ICS, building management, clinical monitors, and IoT sensors rather than requiring replacement of those systems.",
+     "url": "https://www.hiplink.com/",
+     "quote": "No rip-and-replace. Connect sources, route by policy, deliver across channels\u2014with acknowledgement, escalation, and audit trail."
+    }
+   ],
+   [
+    {
+     "text": "The product line includes desktop and mobile text messaging and paging, two-way desktop-to-SMS conversation, a secure mobile app for field use, alarm management with policy-based routing, and mass notification for reaching large groups.",
+     "url": "https://www.hiplink.com/products",
+     "quote": "Filter alarm noise and route only actionable alerts with policy-based escalation and audit trail."
+    },
+    {
+     "text": "Desktop texting and paging is built for dispatch and operational teams that need to mobilize people in real time with confirmed delivery and follow-up.",
+     "url": "https://www.hiplink.com/products/desktop-texting-and-paging",
+     "quote": "Dispatch and operational teams that need to mobilize people in real time with confirmed delivery and clear follow-up"
+    },
+    {
+     "text": "HipText+ offers reliable two-way desktop-to-SMS conversation for connecting with employees, contractors, patients, responders, citizens, and customers in real time.",
+     "url": "https://www.hiplink.com/products/hiptext-desktop-to-sms",
+     "quote": "Connect with employees, contractors, patients, responders, citizens, and customers in real-time via text"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Intelligent Alerting for the Messages That Matter",
+   "url": "https://www.hiplink.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.hiplink.com/",
+     "sha": "8ba9ae4e50270c73"
+    },
+    {
+     "url": "https://www.hiplink.com/products",
+     "sha": "e374c870a0dd95b1"
+    },
+    {
+     "url": "https://www.hiplink.com/products/desktop-texting-and-paging",
+     "sha": "d835121d35fe693c"
+    },
+    {
+     "url": "https://www.hiplink.com/products/hiptext-desktop-to-sms",
+     "sha": "c8dd064d9cf6aeeb"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:oscilloquartz": {
+  "kind": "profile",
+  "id": "oscilloquartz",
+  "name": "Oscilloquartz",
+  "sector": "Public Safety",
+  "category": "Emergency Mgmt",
+  "confidence": "medium",
+  "why": "The homepage names specific products and application domains, giving enough for a short write-up, though it never describes a transaction or named customer.",
+  "evidence": "https://www.oscilloquartz.com/en",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Oscilloquartz offers coreSync optical pumping cesium clocks designed to maintain precise timing in GNSS-denied environments.",
+     "url": "https://www.oscilloquartz.com/en",
+     "quote": "Maintain 100ns of holdover for up to 150 days in GNSS-denied environments"
+    },
+    {
+     "text": "The company also introduced the ruggedSync Series OSA 5510 and expanded its OSAinside Series OSA 5400 TimeCard with server-integrated timing capabilities.",
+     "url": "https://www.oscilloquartz.com/en",
+     "quote": "Introducing ruggedSync\u2122 Series OSA 5510"
+    },
+    {
+     "text": "Its timing equipment is positioned for public safety communications, supporting coordinated emergency response and mission-critical operations.",
+     "url": "https://www.oscilloquartz.com/en",
+     "quote": "Public safety communications - trusted timing for coordinated emergency response and mission-critical operations"
+    }
+   ],
+   [
+    {
+     "text": "Oscilloquartz has also been expanding its presence in aerospace, defense and government markets to meet demand for resilient positioning, navigation and timing.",
+     "url": "https://www.oscilloquartz.com/en",
+     "quote": "Oscilloquartz expands US aerospace, defense and government presence to address rising demand for resilient PNT"
+    },
+    {
+     "text": "It has paired with Iridium to extend resilient positioning and navigation capabilities through new service integration.",
+     "url": "https://www.oscilloquartz.com/en",
+     "quote": "Oscilloquartz and Iridium expand resilient positioning and navigation capabilities with new PNT service integration"
+    },
+    {
+     "text": "The company additionally addresses timing needs for live and mobile broadcast, including network synchronization for Sonet/SDH systems.",
+     "url": "https://www.oscilloquartz.com/en",
+     "quote": "Sonet/SDH network synchronization"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "When timing fails, networks fail",
+   "url": "https://www.oscilloquartz.com/en"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.oscilloquartz.com/en",
+     "sha": "bc31df02092723b6"
+    },
+    {
+     "url": "https://www.oscilloquartz.com/en/about-us/events",
+     "sha": "98bdb70889892c95"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:saadian-technologies": {
+  "kind": "profile",
+  "id": "saadian-technologies",
+  "name": "Saadian Technologies",
+  "sector": "Public Safety",
+  "category": "Corrections",
+  "confidence": "high",
+  "why": "The pages describe Saadian PINS, a jail intelligence software product, and name sheriff's offices and police departments as users, with no non-government buyer mentioned.",
+  "evidence": "https://www.saadian.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Saadian sells PINS, a software product that transforms jail data into actionable intelligence for law enforcement and corrections agencies.",
+     "url": "https://www.saadian.com/",
+     "quote": "Transforming Jail Data into Actionable Intelligence with Saadian PINS"
+    },
+    {
+     "text": "The product reveals offender and inmate connections, maps criminal networks such as cellmate associations and shared addresses, and visualizes locations of recently released inmates.",
+     "url": "https://www.saadian.com/",
+     "quote": "Maps criminal networks and relationships, including cellmate associations, shared addresses, and other key connections, providing richer insights."
+    },
+    {
+     "text": "It also quickly retrieves inmate records and group affiliations to reduce investigation time.",
+     "url": "https://www.saadian.com/",
+     "quote": "Quickly retrieves inmate records, group affiliations, and related intelligence, reducing investigation time and improving efficiency."
+    }
+   ],
+   [
+    {
+     "text": "The company positions its solutions as turning jail and prison data into actionable intelligence for law enforcement and corrections to make informed and timely decisions.",
+     "url": "https://www.saadian.com/about-us/",
+     "quote": "To save lives and strengthen community safety by delivering intuitive software solutions that turn jail and prison data into actionable intelligence, enabling law enforcement and corrections to make informed and timely decisions."
+    },
+    {
+     "text": "Saadian PINS integrates data from jail management systems, inmate communications, commissary, and banking systems to unlock intelligence for investigations.",
+     "url": "https://www.saadian.com/",
+     "quote": "By bringing together data from our Jail Management System, inmate communications, commissary, and banking systems, PINS will unlock the untapped potential of this information"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Transforming Jail Data into Actionable Intelligence with Saadian PINS",
+   "url": "https://www.saadian.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.saadian.com/",
+     "sha": "2219d950d35bbc26"
+    },
+    {
+     "url": "https://www.saadian.com/about-us/",
+     "sha": "e0c327abf2503a8b"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:secto-io": {
+  "kind": "profile",
+  "id": "secto-io",
+  "name": "Secto.io",
+  "sector": "General Gov",
+  "category": "IT & AI Platforms",
+  "confidence": "high",
+  "why": "The pages describe a browser security extension with specific features (credential theft prevention, phishing defense, AI data protection, extension control) and state it is built for public sector and other regulated organizations.",
+  "evidence": "https://secto.io/about",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Secto is a managed browser extension that stops attacks and data leaks inside the browser.",
+     "url": "https://secto.io/",
+     "quote": "Secto blocks credential theft, fake CAPTCHA attacks and risky extensions, and keeps sensitive data out of AI tools."
+    },
+    {
+     "text": "It detects work passwords entered on untrusted sites, blocks cloned sign-in pages built from known phishing kits, and keeps sensitive data out of AI tools and unapproved AI apps.",
+     "url": "https://secto.io/platform/credential-harness",
+     "quote": "Credential Harness\u2122 keeps work passwords on work sites. When an employee enters a company sign-in password on a site the company doesn't own, such as a fake sign-in page reached from an email, a chat message, a QR code or a search ad, Secto blocks the page."
+    },
+    {
+     "text": "It also recognizes relay phishing kits that pass MFA codes to the real sign-in page and replaces the fake page with a warning before credentials are submitted.",
+     "url": "https://secto.io/platform/phishing-defense",
+     "quote": "Secto phishing defense recognizes pages built with known phishing kits as they load in the browser and replaces the fake sign-in with a warning page."
+    }
+   ],
+   [
+    {
+     "text": "The product is positioned as a browser security company built for public sector and other regulated organizations.",
+     "url": "https://secto.io/about",
+     "quote": "Secto is a browser security company built for public sector and other regulated organizations."
+    },
+    {
+     "text": "It deploys as a managed extension through device management tools organizations already run, such as Intune, Jamf and Group Policy.",
+     "url": "https://secto.io/",
+     "quote": "Deploys with Intune, Jamf and Group Policy"
+    },
+    {
+     "text": "It is SOC 2 Type II audited and connects to Microsoft Sentinel for security teams reviewing alerts.",
+     "url": "https://secto.io/",
+     "quote": "SOC 2 Type II audited"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Secto blocks credential theft, fake CAPTCHA attacks and risky extensions, and keeps sensitive data out of AI tools.",
+   "url": "https://secto.io/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://secto.io/",
+     "sha": "4907fb3da5362dd4"
+    },
+    {
+     "url": "https://secto.io/about",
+     "sha": "c13d22c6c1f543b0"
+    },
+    {
+     "url": "https://secto.io/platform/credential-harness",
+     "sha": "f120a057897782d3"
+    },
+    {
+     "url": "https://secto.io/platform/phishing-defense",
+     "sha": "8de1d1b7d07ecfa1"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:shah-software-inc": {
+  "kind": "profile",
+  "id": "shah-software-inc",
+  "name": "Shah Software, Inc.",
+  "sector": "Transit & Parking",
+  "category": "Demand-Response & AV",
+  "confidence": "high",
+  "why": "The homepage clearly describes two software product lines and their functions, with testimonials naming transit agencies and a community action agency as users.",
+  "evidence": "https://shahsoftware.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Shah Software provides transit scheduling and dispatching software for paratransit, demand response, rural transit, and microtransit providers.",
+     "url": "https://shahsoftware.com/",
+     "quote": "Complete transit scheduling and dispatching software for paratransit, demand response, rural transit, and microtransit providers."
+    },
+    {
+     "text": "That platform includes trip scheduling, route optimization, vehicle tracking, driver management, fare collection, passenger notifications, and reporting.",
+     "url": "https://shahsoftware.com/",
+     "quote": "Includes trip scheduling, route optimization, vehicle tracking (AVL), driver management, fare collection, passenger notifications, and reporting."
+    },
+    {
+     "text": "The company also sells case management software for Community Action Agencies and human services organizations covering intake, eligibility, benefits, services, outcomes and reporting for assistance programs such as CSBG, LIHEAP, and Weatherization.",
+     "url": "https://shahsoftware.com/",
+     "quote": "Comprehensive case management software for Community Action Agencies and human services organizations. Manage intake, eligibility, benefits, services, outcomes, and reporting for CSBG, LIHEAP, Weatherization, and other assistance programs."
+    }
+   ],
+   [
+    {
+     "text": "A related mobility management product tracks client interactions, transportation referrals, follow-ups, outreach, services, and outcomes to connect people with transportation and community services.",
+     "url": "https://shahsoftware.com/",
+     "quote": "Mobility management software for tracking client interactions, transportation referrals, follow-ups, outreach, services, and outcomes."
+    },
+    {
+     "text": "The company has delivered software for government agencies and nonprofit organizations since its founding, and is headquartered in Dallas, Texas serving clients across the United States.",
+     "url": "https://shahsoftware.com/",
+     "quote": "we have delivered innovative, in-house software for government agencies and nonprofit organizations, helping clients streamline operations with solutions tailored to their unique needs."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Complete transit scheduling and dispatching software for paratransit, demand response, rural transit, and microtransit providers.",
+   "url": "https://shahsoftware.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://shahsoftware.com/",
+     "sha": "902637db825e0208"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:systems-definition-inc": {
+  "kind": "profile",
+  "id": "systems-definition-inc",
+  "name": "Systems Definition, Inc. (SDI)",
+  "sector": "Public Safety",
+  "category": "Fire",
+  "confidence": "medium",
+  "why": "The homepage describes the APX fireground accountability application and technical services to federal agencies and fire departments, but gives no product details, pricing, or additional pages to confirm further specifics.",
+  "evidence": "https://www.systemsdefinition.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Systems Definition, Inc. offers a suite of fireground personnel accountability applications built from work done to meet New York City Fire Department objectives for firefighter accountability and safety.",
+     "url": "https://www.systemsdefinition.com/",
+     "quote": "The SDI suite of First Responder fireground accountability applications are derived from our efforts to develop high-value applications to meet Fire Department of New York City (FDNY) strategic objectives for firefighter accountability and safety."
+    },
+    {
+     "text": "The company also provides technical services and application software development work.",
+     "url": "https://www.systemsdefinition.com/",
+     "quote": "SDI provides focused and efficient technical services and application software development to multiple federal agencies, municipal First Responder organizations, government contractors, and commercial clients."
+    }
+   ],
+   [
+    {
+     "text": "Based in Alexandria, VA, the company supplies software development, system planning, technical documentation, and related work to the First Responder community as well as to DoD and commercial clients.",
+     "url": "https://www.systemsdefinition.com/",
+     "quote": "Headquartered in Alexandria, VA, Systems Definition, Inc. (SDI) provides innovative, focused software development, system planning, technical documentation, and more to the First Responder community, as well as a variety of DoD and commercial clients."
+    },
+    {
+     "text": "Its fireground accountability applications are used daily by fire departments across the United States, including the New York City Fire Department.",
+     "url": "https://www.systemsdefinition.com/",
+     "quote": "We deliver a comprehensive suite of fireground accountability applications which are used daily by fire departments across the United States, including the New York City Fire Department."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "DoD First Responders, just like civilian First Responders, need tools and capabilities like these to enhance safety and increase operational awareness.",
+   "url": "https://www.systemsdefinition.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.systemsdefinition.com/",
+     "sha": "96b64c7d780415f7"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:thomson-reuters": {
+  "kind": "profile",
+  "id": "thomson-reuters",
+  "name": "Thomson Reuters",
+  "status": "refused",
+  "refused_why": "4. every sentence needs a quote of at least 20 characters from its page: 'Risk and compliance officers are also na'.",
+  "confidence": "medium",
+  "why": "The page lists numerous products across legal, tax, risk and investigative domains but gives little narrative context, so coverage is broad but shallow for any single offering.",
+  "proposal": {
+   "id": "thomson-reuters",
+   "confidence": "medium",
+   "why": "The page lists numerous products across legal, tax, risk and investigative domains but gives little narrative context, so coverage is broad but shallow for any single offering.",
+   "evidence": "https://www.thomsonreuters.com/en",
+   "paragraphs": [
+    [
+     {
+      "text": "Thomson Reuters offers software and research tools for legal professionals, including research, drafting, and matter management products.",
+      "url": "https://www.thomsonreuters.com/en",
+      "quote": "Integrate research, analysis, and drafting with professional-grade AI grounded in trusted Westlaw and Practical Law content."
+     },
+     {
+      "text": "It also provides tax, audit, and global trade compliance software for corporate and accounting environments.",
+      "url": "https://www.thomsonreuters.com/en",
+      "quote": "Ensure accurate tax calculations across all systems with a certified, automated software for global indirect taxes."
+     },
+     {
+      "text": "The company sells investigative and risk tools such as CLEAR, which combine public-records data with identity verification and fraud detection capabilities.",
+      "url": "https://www.thomsonreuters.com/en",
+      "quote": "Advance your investigations with trusted public-records technology that reveals critical connections in one platform."
+     }
+    ],
+    [
+     {
+      "text": "Products are aimed at distinct professional groups including law firms, corporate legal departments, and finance leaders.",
+      "url": "https://www.thomsonreuters.com/en",
+      "quote": "Chief financial officers and heads of tax"
+     },
+     {
+      "text": "Risk and compliance officers are also named as a target audience for its fraud and screening tools.",
+      "url": "https://www.thomsonreuters.com/en",
+      "quote": "Chief risk officers"
+     },
+     {
+      "text": "Smaller and larger law firms are offered different plan tiers for research and drafting software.",
+      "url": "https://www.thomsonreuters.com/en",
+      "quote": "Law firms under 10 attorneys"
+     }
+    ]
+   ],
+   "quote": {
+    "text": "Advance your investigations with trusted public-records technology that reveals critical connections in one platform.",
+    "url": "https://www.thomsonreuters.com/en"
+   },
+   "kind": "profile",
+   "key": "profile:thomson-reuters",
+   "also_known_as": [],
+   "name": "Thomson Reuters",
+   "sector": "Public Safety",
+   "category": "Suppliers & Services",
+   "saw": {
+    "pages": [
+     {
+      "url": "https://www.thomsonreuters.com/en",
+      "sha": "7263f950bd5f96d3"
+     }
+    ]
+   }
+  },
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00"
+ },
+ "profile:tinymobilerobots": {
+  "kind": "profile",
+  "id": "tinymobilerobots",
+  "name": "TinyMobileRobots",
+  "sector": "Parks & Rec",
+  "category": "Grounds, Irrigation & Turf",
+  "confidence": "high",
+  "why": "The pages directly describe the product and its intended users in a dedicated FAQ section plus the homepage and about page.",
+  "evidence": "https://tinymobilerobots.us",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "TinyMobileRobots develops and manufactures autonomous line marking robots for sports fields and outdoor surfaces.",
+     "url": "https://tinymobilerobots.us",
+     "quote": "At TinyMobileRobots we develop and manufacture autonomous line marking robots for sports fields and outdoor surfaces."
+    },
+    {
+     "text": "The robots can paint a wide range of sports fields including soccer, football, rugby, lacrosse, baseball, and athletics.",
+     "url": "https://tinymobilerobots.us",
+     "quote": "Our robots can paint a wide range of sports fields \u2014 including soccer, football, rugby, lacrosse, baseball, athletics, and more."
+    },
+    {
+     "text": "Different robot models are offered to suit needs ranging from a small club to a municipality managing multiple fields.",
+     "url": "https://tinymobilerobots.us",
+     "quote": "Whether you're a small club or managing multiple fields across a municipality, there\u2019s a robot to match."
+    }
+   ],
+   [
+    {
+     "text": "The solutions serve clubs, schools, municipalities, and professional sports facilities around the world.",
+     "url": "https://tinymobilerobots.us",
+     "quote": "Our solutions are used by clubs, schools, municipalities, and professional sports facilities around the world."
+    },
+    {
+     "text": "The robots are in use across more than 35 countries, with schools, universities, local governments, and professional sports organizations among the users.",
+     "url": "https://tinymobilerobots.us",
+     "quote": "Our robots are in use across more than 35 countries, trusted by schools, universities, local governments, and professional sports organizations."
+    },
+    {
+     "text": "The TinySurveyor robots extend the same automation to infrastructure projects such as roads and construction.",
+     "url": "https://tinymobilerobots.us/about",
+     "quote": "Our TinySurveyor robots bring the same high-precision automation to infrastructure projects\u2014opening up endless possibilities for roads, construction, and beyond."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "TinyMobileRobots makes autonomous field painting robots for sports clubs, schools, and municipalities.",
+   "url": "https://tinymobilerobots.us"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://tinymobilerobots.us",
+     "sha": "92b97b4a54667272"
+    },
+    {
+     "url": "https://tinymobilerobots.us/about",
+     "sha": "9b71acd12ac33962"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:transcore": {
+  "kind": "profile",
+  "id": "transcore",
+  "name": "TransCore",
+  "sector": "Airports & Aviation",
+  "category": "Parking & Ground Transport",
+  "confidence": "medium",
+  "why": "The pages describe tolling, traffic management, and RFID access control systems for transportation agencies, but do not mention airports or ground transportation specifically despite the category label.",
+  "evidence": "https://transcore.com/about",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "TransCore develops tolling solutions and advanced traffic management systems for transportation projects.",
+     "url": "https://www.transcore.com",
+     "quote": "Successfully delivering comprehensive tolling solutions for the most complex projects and challenging schedules"
+    },
+    {
+     "text": "The company also works on mobile identification and authentication technology for transportation applications.",
+     "url": "https://www.transcore.com",
+     "quote": "Pioneering\u00a0mobile identification and authentication technology for each unique transportation need"
+    },
+    {
+     "text": "TransCore provides Radio Frequency Identification technology used for tolling and access control.",
+     "url": "https://transcore.com/about",
+     "quote": "Radio Frequency Identification (RFID) technology for tolling and access control."
+    }
+   ],
+   [
+    {
+     "text": "TransCore has delivered products and services to transportation departments and agencies since its founding.",
+     "url": "https://transcore.com/about",
+     "quote": "For more than 80 years, TransCore has led the industry in delivering innovative products and services to transportation departments and agencies across the globe."
+    },
+    {
+     "text": "Its earliest work involved radio communications for a toll road, and it now builds express lanes and traffic systems.",
+     "url": "https://transcore.com/about",
+     "quote": "In 1939, we provided radio communications for one of Pennsylvania\u2019s first toll roads."
+    },
+    {
+     "text": "TransCore operates tolling customer service and revenue transaction centers as part of its offerings.",
+     "url": "https://transcore.com/about",
+     "quote": "Tolling Customer Service and Revenue Transaction Centers"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Developing advanced traffic management systems that span the entire transportation project lifecycle",
+   "url": "https://www.transcore.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.transcore.com",
+     "sha": "da3f113459e52e18"
+    },
+    {
+     "url": "https://transcore.com/about",
+     "sha": "34aea563d220c372"
+    },
+    {
+     "url": "https://transcore.com/about/corporate-responsibility",
+     "sha": "4fd686dd411106b5"
+    },
+    {
+     "url": "https://transcore.com/about/management-team",
+     "sha": "a10817161446d255"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:transfinder": {
+  "kind": "profile",
+  "id": "transfinder",
+  "name": "Transfinder",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "The solutions pages clearly describe a suite of school bus routing, fleet maintenance, driver navigation, and parent communication software sold to school transportation departments, with the homepage naming a school district as a client.",
+  "evidence": "https://www.transfinder.com/solutions/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Transfinder provides software for school bus routing, driver navigation, fleet maintenance, and parent communication used by district transportation departments.",
+     "url": "https://www.transfinder.com/solutions/",
+     "quote": "Transfinder provides a comprehensive suite of tools including routing software (Routefinder PLUS), parent communication (Stopfinder), driver navigation (Wayfinder), and fleet maintenance (Servicefinder)."
+    },
+    {
+     "text": "Its routing product, Routefinder PLUS, helps districts build and optimize bus routes with mapping and scheduling tools.",
+     "url": "https://www.transfinder.com/solutions/Routefinder_PLUS",
+     "quote": "School bus routing software, like no other on the market today"
+    },
+    {
+     "text": "Stopfinder is a parent-facing app that shows real-time bus location and schedule information and allows two-way messaging with the transportation department.",
+     "url": "https://www.transfinder.com/solutions/Stopfinder",
+     "quote": "Know in real-time where your child\u2019s bus is and have the most accurate information about your child\u2019s bus schedule in the palm of your hand."
+    }
+   ],
+   [
+    {
+     "text": "Servicefinder extends the platform into fleet and asset management for vehicle maintenance teams.",
+     "url": "https://www.transfinder.com/solutions/",
+     "quote": "Servicefinder was built with input from the technicians and fleet managers who use it every day."
+    },
+    {
+     "text": "The School District of Philadelphia is named on the homepage as a client turning to Transfinder for routing.",
+     "url": "https://www.transfinder.com",
+     "quote": "The School District of Philadelphia (PA) Turns to Transfinder for Routing"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "School bus routing software, like no other on the market today",
+   "url": "https://www.transfinder.com/solutions/Routefinder_PLUS"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.transfinder.com",
+     "sha": "e11a14684f407404"
+    },
+    {
+     "url": "https://www.transfinder.com/solutions/",
+     "sha": "e9a64bce15b9c716"
+    },
+    {
+     "url": "https://www.transfinder.com/solutions/Routefinder_PLUS",
+     "sha": "1095e80d07891913"
+    },
+    {
+     "url": "https://www.transfinder.com/solutions/Stopfinder",
+     "sha": "76b6c1afb9ad39c6"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:transitfare": {
+  "kind": "profile",
+  "id": "transitfare",
+  "name": "TransitFare",
+  "sector": "Transit & Parking",
+  "category": "Fare & Payments",
+  "confidence": "high",
+  "why": "The homepage clearly describes the product suite and its intended customer, small and mid-sized transit agencies, with direct quotes supporting each claim.",
+  "evidence": "https://transitfare.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "TransitFare provides a single cloud platform for transit agencies that combines automated fare collection, real-time vehicle tracking, rider alerts, and passenger counting.",
+     "url": "https://transitfare.com/",
+     "quote": "TransitFare is the solution. One cloud platform, one vendor, and one set of onboard hardware that delivers automated fare collection, real-time CAD/AVL, transit alerts, automated passenger counting, and GTFS data publishing."
+    },
+    {
+     "text": "The fare collection module accepts contactless smart cards, mobile barcodes, printed QR tickets, and integrated fareboxes for agencies that still need cash capability.",
+     "url": "https://transitfare.com/",
+     "quote": "Accept contactless smart cards, mobile barcodes via the UseTransit app, printed QR tickets, and integrated fareboxes for agencies that still need cash capability."
+    },
+    {
+     "text": "Riders interact with the system through the UseTransit app, where they plan trips, buy fares, subscribe to alerts, and check live arrival times.",
+     "url": "https://transitfare.com/",
+     "quote": "Your riders get UseTransit \u2013 a single branded app where they plan trips, buy fares, subscribe to route-level alerts, and check live arrival times."
+    }
+   ],
+   [
+    {
+     "text": "The onboard hardware, the TF4 Edge Gateway, is built for transit vehicles ranging from paratransit vans to large fixed-route buses.",
+     "url": "https://transitfare.com/",
+     "quote": "The TF4 Edge Gateway is a family of onboard devices designed for transit vehicles \u2013 from paratransit vans to 60-foot fully articulated fixed-route buses."
+    },
+    {
+     "text": "The platform is positioned for agencies running a modest fleet size rather than large metro networks.",
+     "url": "https://transitfare.com/",
+     "quote": "Your agency runs 10 to 150 buses."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Transit Technology Built for Small and Mid\u2011Sized Agencies",
+   "url": "https://transitfare.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://transitfare.com/",
+     "sha": "4ecb0107b680761e"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "profile:vapar": {
+  "kind": "profile",
+  "id": "vapar",
+  "name": "VAPAR",
+  "sector": "Public Works",
+  "category": "Water",
+  "confidence": "high",
+  "why": "The pages describe an AI software product for analyzing pipe CCTV inspection footage and name councils, cities, and utilities as the intended users across multiple workflow pages.",
+  "evidence": "https://vapar.co/product",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "VAPAR provides AI-powered software that analyzes CCTV inspection footage of sewer and stormwater pipes to assess pipe condition and flag defects.",
+     "url": "https://vapar.co/product",
+     "quote": "Vapar AI analyzes CCTV inspections in minutes, not weeks, automatically detecting defects and structuring results for review."
+    },
+    {
+     "text": "The platform converts inspection results into repair recommendations and risk-based priorities that integrate with GIS and asset management systems.",
+     "url": "https://vapar.co/product",
+     "quote": "Vapar AI converts inspection results into clear repair recommendations and risk-based priorities."
+    },
+    {
+     "text": "It is built for organizations that own and manage gravity pipe networks, including municipalities, cities, and utilities.",
+     "url": "https://vapar.co/product",
+     "quote": "Vapar AI is designed for organizations that own and manage gravity pipe networks, including municipalities, cities, and utilities."
+    }
+   ],
+   [
+    {
+     "text": "Field teams use the software to process inspections quickly instead of manually coding defects on site.",
+     "url": "https://vapar.co",
+     "quote": "Field teams use Vapar AI to process inspections in minutes, not weeks."
+    },
+    {
+     "text": "Capital planning teams use it to turn inspection data into risk-based renewal programs that support funding decisions.",
+     "url": "https://vapar.co/solutions/capital-works-rehabilitation-planning",
+     "quote": "Turn inspection data into defensible, risk-based capital decisions"
+    },
+    {
+     "text": "Asset managers and consulting teams also rely on the structured condition data for long-term planning and reporting across projects.",
+     "url": "https://vapar.co",
+     "quote": "Asset managers use Vapar AI to structure inspections around each pipe asset, creating consistent, reusable condition data that supports forecasting, risk assessments, and long-term planning across the network."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Fix your pipes before they fail",
+   "url": "https://vapar.co"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://vapar.co",
+     "sha": "4bac5bddc4b9b5a6"
+    },
+    {
+     "url": "https://vapar.co/product",
+     "sha": "1fa6f8e8fbf55731"
+    },
+    {
+     "url": "https://vapar.co/solutions/field-operations-maintenance",
+     "sha": "7e24f2e9f5220ef6"
+    },
+    {
+     "url": "https://vapar.co/solutions/capital-works-rehabilitation-planning",
+     "sha": "054ab83d91e93d43"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:40-05:00",
+  "status": "pending"
+ },
+ "buyer:blackbaud": {
+  "kind": "buyer",
+  "id": "blackbaud",
+  "name": "Blackbaud",
+  "sector": "Higher Education",
+  "category": "Business & Finance",
+  "confidence": "medium",
+  "why": "The pages name nonprofits, higher education institutions, schools, and corporate giving programs as buyers, but do not name any specific government entity as a buyer.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.blackbaud.com/",
+     "sha": "dfb004615c5a8790"
+    },
+    {
+     "url": "https://www.blackbaud.com/products/blackbaud-raisers-edge-nxt",
+     "sha": "2472f60b8dd352c6"
+    },
+    {
+     "url": "https://www.blackbaud.com/products/blackbaud-development-agent",
+     "sha": "cb45a86990b59315"
+    },
+    {
+     "url": "https://www.blackbaud.com/products/blackbaud-researchpoint",
+     "sha": "e44e17b9d15a34d8"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Nonprofits, higher education institutions, arts and cultural organizations, K-12 schools, and corporate social responsibility teams.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Trusted by fundraisers, finance teams, school leaders and CSR pros.",
+  "buyer_url": "https://www.blackbaud.com/",
+  "other_quote": "San Diego Humane Society",
+  "other_url": "https://www.blackbaud.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:jamf": {
+  "kind": "buyer",
+  "id": "jamf",
+  "name": "Jamf",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The homepage names K-12 schools as a solution area and the small business page describes organizations with specific employee counts, but no page names a specific government entity as a buyer.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.jamf.com/",
+     "sha": "b623818d229c56b0"
+    },
+    {
+     "url": "https://www.jamf.com/solutions/",
+     "sha": "e4ad5a5586815a91"
+    },
+    {
+     "url": "https://www.jamf.com/solutions/jamf-for-small-business/",
+     "sha": "02c98620bd237888"
+    },
+    {
+     "url": "https://www.jamf.com/solutions/jamf-for-mac/",
+     "sha": "f9697fcc9d076c69"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages describe buyers as businesses, small to medium-sized companies, and K-12 schools seeking Apple device management.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "yes",
+  "buyer_quote": "",
+  "buyer_url": "https://www.jamf.com/solutions/jamf-for-small-business/",
+  "other_quote": "Small and medium-sized businesses with 25\u2013250 employees and limited IT resources typically find Elevate well suited to their needs and workflows.",
+  "other_url": "https://www.jamf.com/solutions/jamf-for-small-business/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:metrc": {
+  "kind": "buyer",
+  "id": "metrc",
+  "name": "Metrc",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The about page explicitly states governments contract with Metrc, and the homepage quote from an inventory controller at a cultivation facility shows licensed cannabis businesses also use the system.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.metrc.com",
+     "sha": "18ae2e4d9e29c579"
+    },
+    {
+     "url": "https://www.metrc.com/about/",
+     "sha": "92758c146559fee1"
+    },
+    {
+     "url": "https://www.metrc.com/about/leadership/",
+     "sha": "e1fcb2eb8c00cb79"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "State governments and regulatory agencies (such as Colorado's Department of Revenue and Marijuana Enforcement Division) contract with Metrc, and licensed cannabis businesses also use the system.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Governments contracting with Metrc receive an off-the-shelf software-as-a-service (SaaS) system configured specifically to their needs.",
+  "buyer_url": "https://www.metrc.com/about/",
+  "other_quote": "There would be no possible way to manage our cultivation facility of 18,000+ plants without a system like Metrc.",
+  "other_url": "https://www.metrc.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:blr": {
+  "kind": "buyer",
+  "id": "blr",
+  "name": "BLR",
+  "sector": "General Gov",
+  "category": "HR & Workforce",
+  "confidence": "medium",
+  "why": "Testimonials name job titles and one company, Safe Auto Insurance Company, as a customer, but no page explicitly names a government agency as a buyer of BLR products.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://blr.com/",
+     "sha": "88e5bb72c32bb5ec"
+    },
+    {
+     "url": "https://blr.com/solutions/",
+     "sha": "2a88ba1234cf328a"
+    },
+    {
+     "url": "https://blr.com/solutions/ehs-management/",
+     "sha": "7433e34edc36d04b"
+    },
+    {
+     "url": "https://blr.com/solutions/ehs-management/audits-and-inspections/",
+     "sha": "e743830d53715ef5"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Testimonials point to HR, EHS, and safety professionals at companies such as an insurance company and an HR consulting firm, with no government buyer named.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "yes",
+  "buyer_quote": "",
+  "buyer_url": "https://blr.com/",
+  "other_quote": "Safe Auto Insurance Company",
+  "other_url": "https://blr.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:cdp-inc": {
+  "kind": "buyer",
+  "id": "cdp-inc",
+  "name": "CDP, Inc.",
+  "sector": "Health & Human Services",
+  "category": "Public Health",
+  "confidence": "low",
+  "why": "The page speaks generally of public health organizations and agencies but does not name a specific government entity such as a city, county, or state agency, nor any non-government buyer by name.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.cdpehs.com/",
+     "sha": "a177fb41f7021a31"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages describe buyers only generally as public health organizations and agencies, without naming a specific government or non-government entity.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "unclear",
+  "buyer_quote": "",
+  "buyer_url": "https://www.cdpehs.com/",
+  "other_quote": "",
+  "other_url": "https://www.cdpehs.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:cloudlabs-by-spektra-systems": {
+  "kind": "buyer",
+  "id": "cloudlabs-by-spektra-systems",
+  "name": "CloudLabs by Spektra Systems",
+  "sector": "Higher Education",
+  "category": "IT & Administration",
+  "confidence": "medium",
+  "why": "The pages name educational institutions, ISVs, enterprises, systems integrators and CSP partners as buyers, but no government entity is named anywhere in the provided pages.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://spektrasystems.com",
+     "sha": "c0ae11a8afff2466"
+    },
+    {
+     "url": "https://spektrasystems.com/about-us/",
+     "sha": "eff1be890c186859"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Universities, colleges and training providers, independent software vendors, enterprises, systems integrators, and Microsoft CSP partners.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "yes",
+  "buyer_quote": "",
+  "buyer_url": "https://spektrasystems.com",
+  "other_quote": "Independent software vendors listing on the cloud marketplaces, enterprises and systems integrators running hands-on enablement, Microsoft CSP partners automating their billing, and universities, colleges, and training providers delivering technology courses.",
+  "other_url": "https://spektrasystems.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:data-axle-reference-solutions": {
+  "kind": "buyer",
+  "id": "data-axle-reference-solutions",
+  "name": "Data Axle, Reference Solutions",
+  "sector": "General Gov",
+  "category": "Libraries",
+  "confidence": "medium",
+  "why": "The Reference Solutions page implies library access but does not explicitly state libraries purchase the product, while the about-us page separately names government agencies as data customers of the parent company.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.data-axle.com/platforms-products/reference-solutions/",
+     "sha": "555716e7e2f44891"
+    },
+    {
+     "url": "https://www.data-axle.com/resources/case-studies/",
+     "sha": "26ee5555e6a21f04"
+    },
+    {
+     "url": "https://www.data-axle.com/about-us/",
+     "sha": "d3042d02eedbed06"
+    },
+    {
+     "url": "https://www.data-axle.com/about-us/news-media-coverage/",
+     "sha": "dd161ea2195e23e4"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages describe access through libraries for Reference Solutions, and separately name government agencies, technology companies, automobile manufacturers, insurance companies, and financial institutions as Data Axle's broader data customers.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "the trusted data provider for businesses of all sizes including leading technology companies, major automobile manufacturers, government agencies, insurance companies, and financial institutions",
+  "buyer_url": "https://www.data-axle.com/about-us/",
+  "other_quote": "the trusted data provider for businesses of all sizes including leading technology companies, major automobile manufacturers, government agencies, insurance companies, and financial institutions",
+  "other_url": "https://www.data-axle.com/about-us/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:deaf-link": {
+  "kind": "buyer",
+  "id": "deaf-link",
+  "name": "Deaf Link",
+  "sector": "Public Safety",
+  "category": "Emergency Mgmt",
+  "confidence": "high",
+  "why": "The homepage and about-us page both explicitly name government organizations, including local, state, and Federal agencies, alongside private sector organizations as buyers.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.deaflink.com/",
+     "sha": "1b75221581ec3e10"
+    },
+    {
+     "url": "https://www.deaflink.com/about-us/",
+     "sha": "4ed316b4601147be"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Government organizations (local, state, and Federal agencies) and private sector organizations that interface with the public.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Deaf Link provides an experienced and reliable resource for solutions and education to help local, state, and Federal agencies in the delivery of critical information in accessible formats before, during and after emergencies.",
+  "buyer_url": "https://www.deaflink.com/about-us/",
+  "other_quote": "Deaf Link serves government and private sector organizations who interface directly with the public to provide services and information.",
+  "other_url": "https://www.deaflink.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:hiplink-software": {
+  "kind": "buyer",
+  "id": "hiplink-software",
+  "name": "HipLink Software",
+  "sector": "Public Safety",
+  "category": "Emergency Mgmt",
+  "confidence": "medium",
+  "why": "The homepage lists public safety, healthcare, utilities and enterprise IT as the markets served, and a 911 center testimonial names a government-type buyer, while no distinctly private commercial buyer is quoted by name.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.hiplink.com/",
+     "sha": "8ba9ae4e50270c73"
+    },
+    {
+     "url": "https://www.hiplink.com/products",
+     "sha": "e374c870a0dd95b1"
+    },
+    {
+     "url": "https://www.hiplink.com/products/desktop-texting-and-paging",
+     "sha": "d835121d35fe693c"
+    },
+    {
+     "url": "https://www.hiplink.com/products/hiptext-desktop-to-sms",
+     "sha": "c8dd064d9cf6aeeb"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "911 dispatch centers, emergency management, and first responder organizations, alongside healthcare, utilities, and enterprise IT operations.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "911 dispatch, emergency management, and first responder coordination with mission-critical reliability.",
+  "buyer_url": "https://www.hiplink.com/",
+  "other_quote": "Operations Director, F500 Company \u2022 Source: G2",
+  "other_url": "https://www.hiplink.com/products/desktop-texting-and-paging",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:oscilloquartz": {
+  "kind": "buyer",
+  "id": "oscilloquartz",
+  "name": "Oscilloquartz",
+  "sector": "Public Safety",
+  "category": "Emergency Mgmt",
+  "confidence": "medium",
+  "why": "The homepage names public safety communications, defense, and broadcast as application areas but does not name a specific government agency or commercial customer by name.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.oscilloquartz.com/en",
+     "sha": "bc31df02092723b6"
+    },
+    {
+     "url": "https://www.oscilloquartz.com/en/about-us/events",
+     "sha": "98bdb70889892c95"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages describe public safety communications, defense platforms, and government/aerospace sectors as markets served.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Oscilloquartz expands US aerospace, defense and government presence to address rising demand for resilient PNT",
+  "buyer_url": "https://www.oscilloquartz.com/en",
+  "other_quote": "Building resilient timing architectures for live and mobile broadcast",
+  "other_url": "https://www.oscilloquartz.com/en",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:saadian-technologies": {
+  "kind": "buyer",
+  "id": "saadian-technologies",
+  "name": "Saadian Technologies",
+  "sector": "Public Safety",
+  "category": "Corrections",
+  "confidence": "high",
+  "why": "The homepage directly quotes sheriff's office and police department personnel describing their use of Saadian PINS, confirming government agencies as buyers, and no non-government buyer is named.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.saadian.com/",
+     "sha": "2219d950d35bbc26"
+    },
+    {
+     "url": "https://www.saadian.com/about-us/",
+     "sha": "e0c327abf2503a8b"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Sheriff's offices (e.g. San Joaquin, Collier County) and police departments (e.g. Tracy PD) buy and use Saadian PINS.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "The Collier County Sheriff\u2019s Office is excited to partner with Saadian to implement PINS, a solution that will transform how we leverage jail intelligence.",
+  "buyer_url": "https://www.saadian.com/",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:secto-io": {
+  "kind": "buyer",
+  "id": "secto-io",
+  "name": "Secto.io",
+  "sector": "General Gov",
+  "category": "IT & AI Platforms",
+  "confidence": "medium",
+  "why": "A customer quote attributed to a Chief Technology Officer at a Municipal Government confirms a government buyer, and the conference list shows the company targets state and local government IT associations, but no non-government buyer is explicitly quoted.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://secto.io/",
+     "sha": "4907fb3da5362dd4"
+    },
+    {
+     "url": "https://secto.io/about",
+     "sha": "c13d22c6c1f543b0"
+    },
+    {
+     "url": "https://secto.io/platform/credential-harness",
+     "sha": "f120a057897782d3"
+    },
+    {
+     "url": "https://secto.io/platform/phishing-defense",
+     "sha": "8de1d1b7d07ecfa1"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "A municipal government customer (via a CTO quote) and state/local government IT associations the company targets at conferences.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "unclear",
+  "buyer_quote": "Chief Technology Officer Municipal Government",
+  "buyer_url": "https://secto.io/",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:shah-software-inc": {
+  "kind": "buyer",
+  "id": "shah-software-inc",
+  "name": "Shah Software, Inc.",
+  "sector": "Transit & Parking",
+  "category": "Demand-Response & AV",
+  "confidence": "high",
+  "why": "Testimonials on the homepage name a council of governments transit department and a community action agency as customers, directly identifying a government buyer and a nonprofit buyer.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://shahsoftware.com/",
+     "sha": "902637db825e0208"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Transit departments such as the Heart of Texas Council of Governments, rural/community transit providers, and nonprofit community action agencies.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "I am the Director of Transportation for the Heart of Texas Council of Governments.",
+  "buyer_url": "https://shahsoftware.com/",
+  "other_quote": "Hanna Adams, Executive Director\nCornerstone Community Action Agency",
+  "other_url": "https://shahsoftware.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:systems-definition-inc": {
+  "kind": "buyer",
+  "id": "systems-definition-inc",
+  "name": "Systems Definition, Inc. (SDI)",
+  "sector": "Public Safety",
+  "category": "Fire",
+  "confidence": "medium",
+  "why": "The homepage names fire departments including FDNY and federal agencies as buyers of its services, supporting a government sales relationship, while also naming commercial clients as a separate buyer category.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.systemsdefinition.com/",
+     "sha": "96b64c7d780415f7"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Fire departments across the United States, including the New York City Fire Department, plus federal agencies and government contractors.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "We deliver a comprehensive suite of fireground accountability applications which are used daily by fire departments across the United States, including the New York City Fire Department.",
+  "buyer_url": "https://www.systemsdefinition.com/",
+  "other_quote": "SDI provides focused and efficient technical services and application software development to multiple federal agencies, municipal First Responder organizations, government contractors, and commercial clients.",
+  "other_url": "https://www.systemsdefinition.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:thomson-reuters": {
+  "kind": "buyer",
+  "id": "thomson-reuters",
+  "name": "Thomson Reuters",
+  "sector": "Public Safety",
+  "category": "Suppliers & Services",
+  "confidence": "medium",
+  "why": "The page names a tribal government customer using one product, which supports a government buyer, while other case studies name private companies and firms.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.thomsonreuters.com/en",
+     "sha": "7263f950bd5f96d3"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages name the Pascua Yaqui Tribe as a government-type buyer of HighQ, alongside private companies and law firms as other customers.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "See how the Pascua Yaqui Tribe used HighQ to transform legal matter management.",
+  "buyer_url": "https://www.thomsonreuters.com/en",
+  "other_quote": "See how Brinks used CoCounsel to streamline legal work, cut outside counsel spend, and strengthen global operations.",
+  "other_url": "https://www.thomsonreuters.com/en",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:tinymobilerobots": {
+  "kind": "buyer",
+  "id": "tinymobilerobots",
+  "name": "TinyMobileRobots",
+  "sector": "Parks & Rec",
+  "category": "Grounds, Irrigation & Turf",
+  "confidence": "medium",
+  "why": "The homepage explicitly lists local governments among the users of the robots alongside schools and sports organizations, giving a clear basis for a government-buyer verdict.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://tinymobilerobots.us",
+     "sha": "92b97b4a54667272"
+    },
+    {
+     "url": "https://tinymobilerobots.us/about",
+     "sha": "9b71acd12ac33962"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Clubs, schools, universities, municipalities, local governments, and professional sports organizations use the robots.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Our robots are in use across more than 35 countries, trusted by schools, universities, local governments, and professional sports organizations.",
+  "buyer_url": "https://tinymobilerobots.us",
+  "other_quote": "Our solutions are used by clubs, schools, municipalities, and professional sports facilities around the world.",
+  "other_url": "https://tinymobilerobots.us",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:transcore": {
+  "kind": "buyer",
+  "id": "transcore",
+  "name": "TransCore",
+  "sector": "Airports & Aviation",
+  "category": "Parking & Ground Transport",
+  "confidence": "medium",
+  "why": "The homepage names transportation agencies, specifically a named expressway authority and a toll bridge commission, as buyers, while no non-government buyer is identified on these pages.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.transcore.com",
+     "sha": "da3f113459e52e18"
+    },
+    {
+     "url": "https://transcore.com/about",
+     "sha": "34aea563d220c372"
+    },
+    {
+     "url": "https://transcore.com/about/corporate-responsibility",
+     "sha": "4fd686dd411106b5"
+    },
+    {
+     "url": "https://transcore.com/about/management-team",
+     "sha": "a10817161446d255"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Transportation agencies such as the Tampa-Hillsborough Expressway Authority and the Delaware River Joint Toll Bridge Commission",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "TransCore has been selected by the Tampa-Hillsborough Expressway Authority (THEA) to modernize the roadside toll collection system along the Selmon Expressway, extending",
+  "buyer_url": "https://www.transcore.com",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:transfinder": {
+  "kind": "buyer",
+  "id": "transfinder",
+  "name": "Transfinder",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The homepage names specific school districts as users of the product, which settles that school districts (a government body) are buyers, while no non-government buyer is named on these pages.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.transfinder.com",
+     "sha": "e11a14684f407404"
+    },
+    {
+     "url": "https://www.transfinder.com/solutions/",
+     "sha": "e9a64bce15b9c716"
+    },
+    {
+     "url": "https://www.transfinder.com/solutions/Routefinder_PLUS",
+     "sha": "1095e80d07891913"
+    },
+    {
+     "url": "https://www.transfinder.com/solutions/Stopfinder",
+     "sha": "76b6c1afb9ad39c6"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "School districts, such as the School District of Philadelphia and El Paso ISD, buy and use Transfinder's transportation software.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "The School District of Philadelphia (PA) Turns to Transfinder for Routing",
+  "buyer_url": "https://www.transfinder.com",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:transitfare": {
+  "kind": "buyer",
+  "id": "transitfare",
+  "name": "TransitFare",
+  "sector": "Transit & Parking",
+  "category": "Fare & Payments",
+  "confidence": "medium",
+  "why": "The page repeatedly addresses transit agencies as the customer and references FTA-funded agencies and NTD reporting requirements, indicating a government/public-sector buyer, but no specific named agency is given.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://transitfare.com/",
+     "sha": "4ecb0107b680761e"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Small and mid-sized transit agencies, including FTA-funded agencies that must report to the National Transit Database.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "FTA-funded agencies must report Passenger Miles Traveled and ridership metrics to the National Transit Database.",
+  "buyer_url": "https://transitfare.com/",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
+ },
+ "buyer:vapar": {
+  "kind": "buyer",
+  "id": "vapar",
+  "name": "VAPAR",
+  "sector": "Public Works",
+  "category": "Water",
+  "confidence": "medium",
+  "why": "The pages repeatedly name councils, cities, and utilities as the users and intended organizations for the software, which settles the government side but no private company is named as a buyer.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://vapar.co",
+     "sha": "4bac5bddc4b9b5a6"
+    },
+    {
+     "url": "https://vapar.co/product",
+     "sha": "1fa6f8e8fbf55731"
+    },
+    {
+     "url": "https://vapar.co/solutions/field-operations-maintenance",
+     "sha": "7e24f2e9f5220ef6"
+    },
+    {
+     "url": "https://vapar.co/solutions/capital-works-rehabilitation-planning",
+     "sha": "054ab83d91e93d43"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Councils, cities, utilities, and municipalities that own and manage sewer and stormwater pipe networks.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "unclear",
+  "buyer_quote": "Vapar AI is designed for organizations that own and manage gravity pipe networks, including municipalities, cities, and utilities.",
+  "buyer_url": "https://vapar.co/product",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-11-30T22:21:41-05:00",
+  "status": "pending"
  }
 }

@@ -32613,7 +32613,70 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Public Surplus operates an online auction site on which public institutions sell surplus items to registered buyers. Auction categories listed on the homepage include Heavy Equipment Parts, Office Equipment, School Supplies and Real Estate. A visitor can register as a buyer from the homepage or contact the company for more information.",
+        "The about page presents the system as one created for public agencies, covering the sale and purchase of an agency's surplus items. Sellers register on a separate path, after which a Public Surplus account representative makes contact to activate the account."
+      ],
+      "quote": {
+        "text": "This system was created with unique capabilities specifically for public agencies, making it much more than an auction site.",
+        "url": "https://www.publicsurplus.com/sms/about/home.ftlh"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.publicsurplus.com",
+          "quote": "Only selected, public institutions can sell their items on this site, therefore you"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.publicsurplus.com",
+          "quote": "Heavy Equipment Parts"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.publicsurplus.com",
+          "quote": "Click the button below to become a buyer, or Contact Us for more information."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.publicsurplus.com/sms/about/home.ftlh",
+          "quote": "This system was created with unique capabilities specifically for public agencies, making it much more than an auction site."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.publicsurplus.com/sms/about/home.ftlh",
+          "quote": "After you register, a Public Surplus account representative will contact you to activate your account."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.publicsurplus.com",
+          "sha": "6f7e6c0230fd11fb",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.publicsurplus.com/sms/about/home.ftlh",
+          "sha": "ef95d91f48162879",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.publicsurplus.com/sms/about/contactus.ftlh",
+          "sha": "4ed7102e646616c3",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-11-30",
+      "by": "agent:write-profiles",
+      "ruled_by": "agent:writeup-review-2026-11-30",
+      "ruled_on": "2026-11-30"
+    }
   },
   {
     "id": "gogov",
@@ -51230,7 +51293,79 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Procurated runs a supplier search and review platform for public procurement. A buyer can filter vendors by small business status or performance scores, or read reviews written by peers about a single supplier. A separate section for suppliers lists supplier performance and spend analytics.",
+        "Canary, described as Procurated's flagship product, is presented as vendor performance intelligence for procurement teams. Canary gathers feedback on vendor performance and uses AI to surface trends, risks, and patterns early for procurement.",
+        "The contact options separate people who work in government or higher ed from people who work for a supplier. A testimonial on the site says the service helps government buyers find the right choice. Categories shown for supplier search include information technology, fleet, construction, education, and office supplies and equipment."
+      ],
+      "quote": {
+        "text": "Government works better when vendors perform well.",
+        "url": "https://www.procurated.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.procurated.com",
+          "quote": "Search for the highest rated vendor in any category. Filter it down by small business status or performance scores."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.procurated.com",
+          "quote": "Or conduct your due diligence on a single supplier, reading reviews written by your peers about their own experience."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.procurated.com",
+          "quote": "Supplier Performance and Spend Analytics"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.procurated.com",
+          "quote": "We created Canary, Procurated's flagship product, to finally give you visibility into your vendors' performance."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.procurated.com",
+          "quote": "Feedback becomes understanding. AI surfaces trends, risks, and patterns early, giving procurement the context it needs to take the right steps."
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://www.procurated.com",
+          "quote": "I work in Government or Higher Ed"
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://www.procurated.com",
+          "quote": "It also helps government buyers find the right choice."
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://www.procurated.com",
+          "quote": "Office Supplies & Equipment"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.procurated.com",
+          "sha": "80f5493d66c27556",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-11-30",
+      "by": "agent:write-profiles",
+      "ruled_by": "agent:writeup-review-2026-11-30",
+      "ruled_on": "2026-11-30"
+    }
   },
   {
     "id": "municibid",
@@ -64566,7 +64701,89 @@
     "sled_only": false,
     "sled_only_why": "transit run 2026-09-10: buyer stated as Freight railroads (Class 1/2/3), rail contractors, and maintenance-of-way operations appear to be the primary named customers (Conrail, Herzog, Anacostia Rail Holdings); commuter rail/transit agencies",
     "acquisition_note": "Now one of four rail-tech companies (with ZEDAS, Raspberry Software, Automated Rail) unified under new parent Waynova Group, itself backed by Arcadea Group as permanent-equity owner",
-    "acquisitions_checked_on": "2026-09-10"
+    "acquisitions_checked_on": "2026-09-10",
+    "profile": {
+      "paragraphs": [
+        "Railroad Software sells rail terminal and railroad compliance software, and its trackAsset product is presented as a map-based asset management application. The trackHOS product is an Hours of Service application, which the products page says is designed to be the most user friendly in the railroad industry. Other listings on that page include trackWorker, railcar inspections with unlimited inspection forms, rail yard inventory software, AEI tag readers, data services and business intelligence.",
+        "Automatic Equipment Identification systems are offered to railroads and industrial shippers. The company states it was founded with a single goal for the rail yard industry, to create management software by railyard professionals as an affordable solution regardless of size or technical capabilities.",
+        "Testimonials on the home page name Conrail, the Metrolink Commuter System in Southern California, Anacostia Rail Holdings and Louisville & Indiana Railroad. The same page says four ARH affiliates chose Railroad Software for electronic tracking of the track, bridge, and signal inspection process. One testimonial says an RFP required compliance with FRA regulatory requirements."
+      ],
+      "quote": {
+        "text": "Create management software, by railyard professionals, as an affordable solution regardless of size or technical capabilities.",
+        "url": "https://www.railroadsoftware.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.railroadsoftware.com",
+          "quote": "trackAsset is a map-based asset management application software"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.railroadsoftware.com/products/",
+          "quote": "Railroad Software\u2019s Hours of Service application is designed to be the most user friendly in the railroad industry"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.railroadsoftware.com/products/",
+          "quote": "You can create unlimited inspection forms and assign specific inspections to individual users."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.railroadsoftware.com/products/",
+          "quote": "Railroad Software offers Automatic Equipment Identification (AEI) Systems to railroads and industrial shippers"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.railroadsoftware.com",
+          "quote": "Railroad Software was founded with a single goal for the rail yard industry"
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://www.railroadsoftware.com",
+          "quote": "Louisville & Indiana Railroad signed on with Railroad Software to utilize their trackAsset and trackHOS products"
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://www.railroadsoftware.com",
+          "quote": "four ARH affiliates chose Railroad Software for electronic tracking of the track, bridge, and signal inspection process"
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://www.railroadsoftware.com",
+          "quote": "The RFP required compliance with FRA regulatory requirements (Parts 213 and 237)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.railroadsoftware.com",
+          "sha": "49a993d67c1d052e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.railroadsoftware.com/about-us/",
+          "sha": "15abf99664e07d3f",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.railroadsoftware.com/products/",
+          "sha": "a444fbbd5f0c0dc7",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-11-30",
+      "by": "agent:write-profiles",
+      "ruled_by": "agent:writeup-review-2026-11-30",
+      "ruled_on": "2026-11-30"
+    }
   },
   {
     "id": "willowglen-systems",
@@ -165082,7 +165299,73 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "OpusXenta sells Byond, cemetery software for cemeteries and crematoria. The software handles records, operations and digital cemetery mapping, and is presented as a route for cemeteries moving from paper to digital or replacing a system that no longer fits their needs. Features listed include sales management, rights (deeds) management, bookings management, burial and cremation management, grounds and task management, and permits and applications.",
+        "Byond is sold in three plans. Basic covers cemetery mapping, deceased search and records management; Core adds rights (deeds) management, online funeral director bookings and after care programs; CorePLUS adds advanced cemetery mapping integrations, permits and applications.",
+        "Death care providers across Australia and New Zealand, the USA, and the UK are named as the customer base. Named customers quoted on the site include Schuman Cemetery Association and Newton Cemetery & Arboretum."
+      ],
+      "quote": {
+        "text": "Comprehensive business management software for cemeteries and crematoria",
+        "url": "https://opusxenta.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://opusxenta.com",
+          "quote": "Byond by OpusXenta is powerful cemetery software that helps cemeteries and crematoria manage records, streamline operations, and enable digital cemetery mapping."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://opusxenta.com",
+          "quote": "Whether you are just starting on transitioning from paper to digital, or upgrading to a system that better meets your needs"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://opusxenta.com",
+          "quote": "Burial and Cremation Management"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://opusxenta.com",
+          "quote": "there is a Byond cemetery software plan to fit your requirements"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://opusxenta.com",
+          "quote": "Everything in Core PLUS"
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://opusxenta.com",
+          "quote": "death care providers across Australia and New Zealand, the USA, and the UK"
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://opusxenta.com",
+          "quote": "President of Schuman Cemetery Association"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://opusxenta.com",
+          "sha": "9edf02d1eabdf837",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-11-30",
+      "by": "agent:write-profiles",
+      "ruled_by": "agent:writeup-review-2026-11-30",
+      "ruled_on": "2026-11-30"
+    }
   },
   {
     "id": "webcemeteries",
@@ -189294,7 +189577,95 @@
     "researched": true,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "Pulse For Good sells a feedback system rather than a survey tool, built for settings where speaking honestly can carry risk. The company provides on-site kiosks and displays, so people can answer anonymously where they receive services. Dashboards present the result so leadership can respond to trends rather than single anecdotes.",
+        "The pages describe nonprofits and care providers as the organizations using the kiosks with clients and guests. Segments listed include homeless services and shelters, behavioral health providers, domestic violence and family services, community health centers, and veteran services organizations. Case studies quote directors at shelters and behavioral health agencies describing feedback from clients and guests.",
+        "The homepage states that 200+ organizations use it and that more than 2 million anonymous responses have been collected. Case study figures cite 250+ kiosks running around the clock across the platform. The case studies page describes a 30 day pilot as the starting point."
+      ],
+      "quote": {
+        "text": "Pulse For Good was built specifically for high-stakes settings \u2014 not adapted from generic survey software.",
+        "url": "https://pulseforgood.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://pulseforgood.com",
+          "quote": "Pulse For Good is not a survey tool \u2014 it's a feedback system designed to reduce fear, protect anonymity, and surface the truth."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://pulseforgood.com",
+          "quote": "Pulse provides kiosks and displays."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://pulseforgood.com/case-studies",
+          "quote": "Real-time dashboards turn raw feedback into actionable insights\u2014so leadership can respond to trends, not just anecdotes."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://pulseforgood.com/case-studies",
+          "quote": "Pulse For Good helps nonprofits and care providers capture honest, anonymous feedback at the moment of service\u2014without adding work for staff."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://pulseforgood.com",
+          "quote": "Homeless Services & Shelters Behavioral Health Providers Domestic Violence & Family Services FQHCs & Community Health Centers Veteran Services Organizations"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://pulseforgood.com/case-studies",
+          "quote": "Pulse For Good's kiosks are an excellent tool for gathering direct feedback from clients and guests."
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://pulseforgood.com",
+          "quote": "Pulse For Good is trusted by 200+ organizations serving people in high-risk environments, has collected more than 2 million anonymous responses, and sees 3x higher participation than traditional surveys."
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://pulseforgood.com/case-studies",
+          "quote": "Platform-wide impact from 250+ kiosks running 24/7"
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://pulseforgood.com/case-studies",
+          "quote": "Run a 30-day pilot and start hearing the truth\u2014without adding work for your staff."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://pulseforgood.com",
+          "sha": "d1070c5b7d12153a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://pulseforgood.com/case-studies",
+          "sha": "d58f032395679b74",
+          "fetched_on": null
+        },
+        {
+          "url": "https://pulseforgood.com/about",
+          "sha": "9ee9d537168b015e",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-11-30",
+      "by": "agent:write-profiles",
+      "ruled_by": "agent:writeup-review-2026-11-30",
+      "ruled_on": "2026-11-30"
+    }
   },
   {
     "id": "prg-insight",
@@ -208310,7 +208681,67 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Q2i is a software-as-a-service digital health company, founded in 2016, that develops technology for unmet needs in healthcare. The stated mission is to supply technologies that enable care teams to improve the success of their treatment programs and interventions.",
+        "One division sells contingency management technology, which the company says organizations use to implement and manage CM programs. Recovery centers named on the site include The Haven Substance Abuse Recovery Center, which the page says adopted Q2i's CASA technology for after-treatment care.",
+        "A third division covers criminal justice, where the patented PARCA technology, developed with funding and oversight by the National Institutes of Health, is aimed at improving the success of probation and parole supervision. News items on the site report that Travis County deployed the PARCA platform for domestic violence probation."
+      ],
+      "quote": {
+        "text": "Q2i is a digital health company dedicated to developing, refining, validating, and commercializing innovative, evidence-based solutions.",
+        "url": "https://q2i.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://q2i.com",
+          "quote": "Q2i, founded in 2016, is a software-as-a-service (SaaS) digital health company dedicated to addressing unmet technology needs in healthcare."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://q2i.com",
+          "quote": "Our mission is to design, develop then supply the most advanced technologies that enable care teams to improve the success of their treatment programs and interventions."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://q2i.com",
+          "quote": "More organizations rely on Q2i\u2019s CMI Technology to address and overcome the burdens, barriers, and challenges of implementing and managing CM and improve CM programs\u2019 accuracy, immediacy, fidelity, security, and success than all our competitors combined."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://q2i.com",
+          "quote": "The Haven Substance Abuse Recovery Center Adopts Q2i\u2019s CASA Technology to Increase Efficacy of After-Treatment Care"
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://q2i.com",
+          "quote": "Q2i\u2019s patented \u201cPARCA\u201d technology developed through funding and oversight by the National Institutes of Health works to help improve the success of probation and parole/community supervision, reducing recidivism, rearrests, and reincarcerations."
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://q2i.com",
+          "quote": "Travis County Deploys AI-Enabled PARCA Platform Improves Domestic Violence Probation Outcomes & Enhance Community Safety"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://q2i.com",
+          "sha": "f1aaa09b111ae455",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-11-30",
+      "by": "agent:write-profiles",
+      "ruled_by": "agent:writeup-review-2026-11-30",
+      "ruled_on": "2026-11-30"
+    }
   },
   {
     "id": "daupler",
@@ -211365,7 +211796,67 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "nuXight sells AI-Accelerated Grading, software that speeds up the feedback educators write rather than substituting for it. The homepage says the product is built around a patent-pending methodology invented by a school principal. It claims grading time is cut by 90% using AI while every single word of the feedback stays the educator's.",
+        "The pages present the product as designed for schools of any type and any size, with sections for schools under 100 students, 101 to 500 students, and 500 or more students.",
+        "Two customers are named on the page: KAM School, in Cupertino, CA, and Prajna Literature and Art Institute, in Taipei, Taiwan. Both appear under a heading for customer comments, and each testimonial is signed by an owner and principal."
+      ],
+      "quote": {
+        "text": "nuXight, built around a patent-pending methodology invented by a school principal, uses AI to change the equation.",
+        "url": "https://nuxight.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://nuxight.com",
+          "quote": "AI-Accelerated Grading"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://nuxight.com",
+          "quote": "nuXight, built around a patent-pending methodology invented by a school principal, uses AI to change the equation."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://nuxight.com",
+          "quote": "You get superhuman typing speed \u2014 cutting grading time by 90% using AI, while ensuring every single word is yours."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://nuxight.com",
+          "quote": "Designed for schools of any type, any size."
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://nuxight.com",
+          "quote": "Prajna Literature and Art Institute"
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://nuxight.com",
+          "quote": "Diane K - Owner and Principal"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://nuxight.com",
+          "sha": "720940ece5a1301a",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-11-30",
+      "by": "agent:write-profiles",
+      "ruled_by": "agent:writeup-review-2026-11-30",
+      "ruled_on": "2026-11-30"
+    }
   },
   {
     "id": "propeller",
