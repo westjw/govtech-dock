@@ -1025,6 +1025,20 @@ the page sweep no longer prints "no readable board" on it.
 `check_a_page_that_reads_nothing_is_offered_to_a_person` drives both. Work
 the queue one sector at a time (`?sector=`).
 
+**Blocked sources (2026-12-01).** Blocked boards is a pile of COMPANIES whose own site
+turned a probe away. The review and comparison sites the competitor research would
+cite are a different thing: G2, Capterra, GetApp, TrustRadius, Software Advice and
+Gartner Peer Insights all answer the repo's own fetcher HTTP 403, while Slashdot and
+SourceForge answer 200, so an edge that could cite the best page cites an
+auto-generated "Compare A vs. B" page or is not sourced, and nothing errors.
+`scripts/blocked_sources.py` keeps that as `data/blocked_sources.json` (what each site
+said, when, what it costs, what worked instead; `--check` asks each once, `--add` logs a
+new one) and the desk's "Blocked sources" tab shows it (`q_blocked_sources`, dismissed
+with the generic dismissal under queue key `sources`). A block that lifts is marked
+`open` and listed FIRST, not assumed. The log is not retried on a clock and not a
+decision file. `check_the_blocked_sources_tab_reads_its_log` pins the tab's order, its
+dismissal key and a garbled file.
+
 The two newest are both about boards that may not belong to the company they
 are filed under, and they are different questions. **Boards we found** holds a
 board discovered INSIDE a careers page - the page named its own widget - and

@@ -16612,6 +16612,69 @@ def check_the_scope_review_reads_the_company_before_its_roles() -> int:
     return errors
 
 
+def check_the_blocked_sources_tab_reads_its_log() -> int:
+    """The "Blocked sources" tab shows data/blocked_sources.json and nothing hides a row.
+
+    scripts/blocked_sources.py logs the review and comparison sites that turn our
+    readers away (G2, Capterra, GetApp, TrustRadius...), because the cost of that
+    block is invisible: an edge cites a weaker page and nothing errors. The tab is
+    only worth having if it shows what the log holds, shows a block that LIFTED
+    ahead of the ones still standing, and drops a row only when a person dismissed
+    it. And the log itself must read as a log: a missing or garbled file is an empty
+    list, never a crash in the desk.
+    """
+    import admin
+    import blocked_sources as bs
+    errors = 0
+    if "sources" not in admin.QUEUES or admin.LABEL.get("sources") != "Blocked sources":
+        return fail("the desk has no 'sources' queue labelled 'Blocked sources'")
+    real = admin.QUEUES["sources"]([], {})
+    if not real:
+        errors += fail("data/blocked_sources.json shows no row in the tab: the log is empty or unreadable")
+    for r in real:
+        for field in ("id", "name", "status", "answer", "first_seen", "last_checked", "pages_tried"):
+            if not r.get(field):
+                errors += fail(f"blocked source {r.get('id')!r} has no {field}: a row nobody can act on")
+        if r.get("status") not in ("blocked", "open"):
+            errors += fail(f"blocked source {r.get('id')!r} has status {r.get('status')!r}, not blocked or open")
+        for u in r.get("pages_tried") or []:
+            if not str(u).startswith(("http://", "https://")):
+                errors += fail(f"blocked source {r.get('id')!r} lists {u!r}, which is not a page address")
+        if "@" in json.dumps(r):
+            errors += fail(f"blocked source {r.get('id')!r} carries an address: the repo is public")
+    keep_read, keep_dis = admin.read, admin.dismissed
+    try:
+        admin.read = lambda name, default: ([
+            {"id": "c.test", "name": "C", "status": "blocked", "kind": "site"},
+            {"id": "b.test", "name": "B", "status": "blocked", "kind": "site"},
+            {"id": "z.test", "name": "Z", "status": "open", "kind": "site"},
+            {"id": "d.test", "name": "D", "status": "blocked", "kind": "site"},
+            "not a row", {"name": "no id"}] if name == "blocked_sources.json" else keep_read(name, default))
+        admin.dismissed = lambda: {"sources": {"d.test": {}}, "blocked": {"c.test": {}}}
+        got = [r["id"] for r in admin.QUEUES["sources"]([], {})]
+        if got != ["z.test", "b.test", "c.test"]:
+            errors += fail(f"the tab shows {got}, wanted ['z.test', 'b.test', 'c.test']: an open (lifted) block "
+                           f"goes first, only a dismissal in THIS queue hides a row, and a malformed row is skipped")
+    finally:
+        admin.read, admin.dismissed = keep_read, keep_dis
+    keep_file = bs.FILE
+    try:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            bs.FILE = pathlib.Path(d) / "blocked_sources.json"
+            if bs.load() != []:
+                errors += fail("a missing blocked_sources.json must read as an empty log")
+            bs.FILE.write_text("{not json")
+            if bs.load() != []:
+                errors += fail("a garbled blocked_sources.json must read as an empty log, not crash the desk")
+            bs.save([{"id": "x.test", "name": "X"}])
+            if [r["id"] for r in bs.load()] != ["x.test"]:
+                errors += fail("blocked_sources.save and load do not round-trip")
+    finally:
+        bs.FILE = keep_file
+    return errors
+
+
 def check_a_held_company_shows_a_seller_only_once_read() -> int:
     """HOLD UNTIL READ: at a mixed or business-first company a seller waits to be read.
 
@@ -86071,6 +86134,7 @@ def main() -> int:
     errors += check_show_all_opens_the_department_page()
     errors += check_the_daily_scope_review_reads_once_and_rules_only_on_quotes()
     errors += check_the_scope_review_reads_the_company_before_its_roles()
+    errors += check_the_blocked_sources_tab_reads_its_log()
     errors += check_a_held_company_shows_a_seller_only_once_read()
     errors += check_a_conference_fact_is_read_never_guessed()
     errors += check_the_feed_and_the_no_js_page_say_what_is_true()
