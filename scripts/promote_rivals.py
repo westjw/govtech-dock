@@ -169,6 +169,17 @@ def resolve_add(add: dict, by_host: dict, by_name: dict | None = None) -> str | 
     return None
 
 
+def _visible(html_source: str) -> str:
+    """The text of a page as it reads, tags and entities removed, scripts and
+    styles dropped (so nothing hidden in them counts as on the page)."""
+    import html as _html
+    import re as _re
+    t = _re.sub(r"(?is)<(script|style|noscript|template)[^>]*>.*?</\1\s*>", " ", html_source or "")
+    t = _re.sub(r"(?s)<!--.*?-->", " ", t)
+    t = _re.sub(r"<[^>]+>", " ", t)
+    return _html.unescape(t)
+
+
 def verify_sources(store: dict, category: str | None, limit: int) -> int:
     """Fetch each add's source page and hold the quote against it.
 
@@ -194,10 +205,17 @@ def verify_sources(store: dict, category: str | None, limit: int) -> int:
                 a["unverified"] = f"could not fetch the source: {str(exc)[:90]}"
                 done += 1
                 continue
-            hay = agents._pf_norm(text) if hasattr(agents, "_pf_norm") else \
-                " ".join(text.split()).casefold()
-            needle = agents._pf_norm(quote) if hasattr(agents, "_pf_norm") else \
-                " ".join(quote.split()).casefold()
+            norm = agents._pf_norm if hasattr(agents, "_pf_norm") else \
+                (lambda t: " ".join((t or "").split()).casefold())
+            # THE PAGE AS A PERSON READS IT, not its HTML source. This held the quote
+            # against the normalised SOURCE, so a sentence the markup splits
+            # ("ESO Fire RMS vs. <b>RedAlert</b> Comparison Chart") was "not on the
+            # page" while sitting plainly on it: 74 of 274 real quotes were refused
+            # that way on 2026-12-01 (SourceForge, Panorama), and only quotes that
+            # happened to be unbroken in the source were passing. Scripts and styles
+            # are removed first so data hidden in them cannot stand in for the page.
+            hay = norm(_visible(text))
+            needle = norm(quote)
             if needle and needle in hay:
                 a["verified_on"] = dt.date.today().isoformat()
                 a.pop("unverified", None)

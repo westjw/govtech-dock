@@ -640,6 +640,49 @@ def check_a_rival_category_over_the_blast_limit_lands_whole() -> int:
     return errors
 
 
+def check_a_competitor_source_quote_is_read_off_the_page_not_its_source() -> int:
+    """verify_sources holds a quote against the page as it reads, not its HTML source.
+
+    It normalised the raw source, so a sentence the markup splits across tags or
+    entities was "not on the page" while sitting plainly on it: 74 of 274 real
+    quotes were refused that way on 2026-12-01. A quote that is NOT on the page
+    must still fail, and text hidden in a script or a style must not stand in
+    for the page.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats, agents, promote_rivals as pr
+    errors = 0
+    pages = {
+        "https://review.test/split": "<html><body><h1>ESO Fire RMS vs. <b>RedAlert</b> Comparison&nbsp;Chart</h1></body></html>",
+        "https://review.test/absent": "<html><body><p>A page about something else entirely.</p></body></html>",
+        "https://review.test/hidden": "<html><body><p>nothing</p><script>var t = 'ESO Fire RMS vs. RedAlert Comparison Chart';</script><style>.x{content:'ESO Fire RMS vs. RedAlert Comparison Chart'}</style></body></html>",
+    }
+    class R:
+        def __init__(self, t): self.text = t
+    quote = "ESO Fire RMS vs. RedAlert Comparison Chart"
+    def store():
+        return {f"rivweb:{k}": {"kind": "rival", "id": k, "status": "pending", "add": [
+                {"name": "X", "website": "https://x.test", "why": "same job entirely", "source": {"url": u, "quote": quote}}]}
+                for k, u in (("split", "https://review.test/split"), ("absent", "https://review.test/absent"), ("hidden", "https://review.test/hidden"))}
+    st = store()
+    real = (ats._page, agents.save)
+    try:
+        ats._page = lambda url, **k: R(pages[url])
+        agents.save = lambda *a, **k: None
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            pr.verify_sources(st, None, 0)
+    finally:
+        ats._page, agents.save = real
+    ok = {k: bool(v["add"][0].get("verified_on")) for k, v in st.items()}
+    if not ok["rivweb:split"]:
+        errors += fail("a quote split across tags and entities was refused as not on the page")
+    if ok["rivweb:absent"]:
+        errors += fail("a quote that is not on the page was verified")
+    if ok["rivweb:hidden"]:
+        errors += fail("text hidden in a script or a style stood in for the page")
+    return errors
+
+
 def check_a_web_shortlist_keeps_its_edges_at_intake() -> int:
     """A web shortlist's add/keep/drop/searches must survive agents.ingest.
 
@@ -86226,6 +86269,7 @@ def main() -> int:
     errors += check_show_all_opens_the_department_page()
     errors += check_the_daily_scope_review_reads_once_and_rules_only_on_quotes()
     errors += check_the_scope_review_reads_the_company_before_its_roles()
+    errors += check_a_competitor_source_quote_is_read_off_the_page_not_its_source()
     errors += check_a_web_shortlist_keeps_its_edges_at_intake()
     errors += check_a_web_shortlist_with_edges_is_not_marked_none_found()
     errors += check_the_blocked_sources_tab_reads_its_log()
