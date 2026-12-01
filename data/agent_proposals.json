@@ -204232,10 +204232,10 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T18:50:56-04:00",
-  "status": "accepted",
-  "ruled_by": "agent:claude",
-  "ruled_on": "2026-09-13",
-  "ruled_why": "high-confidence write-ups only, reviewed by Claude on the owner's standing instruction: all re-run through check_profile immediately before landing. Medium, low and unsure were NOT reviewed and do not land here."
+  "status": "rejected",
+  "ruled_by": "agent:sahay-fix-2026-12-01",
+  "ruled_on": "2026-12-01",
+  "ruled_why": "The website on file (sahay.io) is an Indian WhatsApp/phone sales product, not the company: Sahay AI is the Philadelphia rail-inspection startup that renamed itself Scout Robotics in 2025 (trade press; its own site scoutrobo.com). This write-up and buyer answer were written from the wrong site."
  },
  "profile:salamander-technologies": {
   "kind": "profile",
@@ -209114,7 +209114,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T18:50:58-04:00",
-  "status": "pending"
+  "status": "rejected",
+  "ruled_by": "agent:sahay-fix-2026-12-01",
+  "ruled_on": "2026-12-01",
+  "ruled_why": "The website on file (sahay.io) is an Indian WhatsApp/phone sales product, not the company: Sahay AI is the Philadelphia rail-inspection startup that renamed itself Scout Robotics in 2025 (trade press; its own site scoutrobo.com). This write-up and buyer answer were written from the wrong site."
  },
  "buyer:salamander-technologies": {
   "kind": "buyer",

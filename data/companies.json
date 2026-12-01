@@ -67856,8 +67856,8 @@
   },
   {
     "id": "sahay-ai",
-    "name": "Sahay AI",
-    "website": "https://www.sahay.io/",
+    "name": "Scout Robotics",
+    "website": "https://scoutrobo.com/",
     "location": "Philadelphia, PA",
     "year_founded": 2023,
     "sector": "Transit & Parking",
@@ -67881,93 +67881,9 @@
     "sells_to_gov": "unclear",
     "acquisitions_checked_on": "2026-09-10",
     "acquisitions_none_found": true,
-    "profile": {
-      "paragraphs": [
-        "Sahay is an AI sales platform that captures enquiries arriving on WhatsApp, on phone calls and from website visitors. The home page lists six inbound channels feeding one system, among them WhatsApp messages, sales calls, IndiaMART leads and missed calls. Five jobs are described as run end to end by the AI, with a sixth covering call analytics for the human sales team.",
-        "The calling agent rings new leads back, asks qualifying questions and shares quotes on WhatsApp, speaking Hindi, English and natural Hinglish. Sales calls are recorded from the team's own SIMs, then transcribed, summarised and logged.",
-        "Case studies cover Heels on Wheels Originals, which runs motorcycle training for women across 12 Indian cities and captured 1,581 enquiries in 2 months. MSF, a non-profit running community services with a four-person team, reports roughly 70% less administrative work. JoyzAI, an outbound telecalling team with 11 reps, is listed with 97% of answered calls captured across 6,542 dials."
-      ],
-      "quote": {
-        "text": "Six channels, one brain. Nothing slips.",
-        "url": "https://www.sahay.io/"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://www.sahay.io/",
-          "quote": "Sahay captures every WhatsApp message, call and website visitor."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://www.sahay.io/",
-          "quote": "WhatsApp messages, sales calls, IndiaMART leads, missed calls, whatever the channel, Sahay captures it, understands it, and acts."
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://www.sahay.io/",
-          "quote": "Five jobs Sahay's AI does end to end, and one that covers your human team."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://www.sahay.io/",
-          "quote": "First questions asked, quote shared on WhatsApp, hot leads passed to your team with full context"
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://www.sahay.io/",
-          "quote": "Every sales call recorded from your reps' own SIMs"
-        },
-        {
-          "p": 2,
-          "s": 0,
-          "url": "https://www.sahay.io/case-studies/heels-on-wheels",
-          "quote": "Heels on Wheels Originals runs motorcycle training for women across 12 Indian cities."
-        },
-        {
-          "p": 2,
-          "s": 1,
-          "url": "https://www.sahay.io/case-studies/msf",
-          "quote": "MSF report roughly 70% less administrative work as a result."
-        },
-        {
-          "p": 2,
-          "s": 2,
-          "url": "https://www.sahay.io/case-studies",
-          "quote": "97% of answered calls captured across 6,542 dials"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://www.sahay.io/",
-          "sha": "9f9b4a84e4512847",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.sahay.io/case-studies",
-          "sha": "5aa2b8b1fcb83d43",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.sahay.io/case-studies/heels-on-wheels",
-          "sha": "157cfb1ece943294",
-          "fetched_on": null
-        },
-        {
-          "url": "https://www.sahay.io/case-studies/msf",
-          "sha": "814128c5e9146bfe",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-09-13",
-      "by": "agent:write-profiles",
-      "ruled_by": "agent:claude",
-      "ruled_on": "2026-09-13"
-    }
+    "also_known_as": [
+      "Sahay AI"
+    ]
   },
   {
     "id": "transify",
