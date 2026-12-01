@@ -40168,10 +40168,10 @@
   },
   "by": "agent:descriptions-01",
   "at": "2026-09-03T19:55:49-04:00",
-  "status": "accepted",
-  "ruled_by": "owner",
-  "ruled_on": "2026-10-20",
-  "ruled_why": "landed after gate review"
+  "status": "rejected",
+  "ruled_by": "agent:wrongsite-fix-2026-12-01",
+  "ruled_on": "2026-12-01",
+  "ruled_why": "Identiv sold its physical access-control business (Hirsch, Velocity, TouchSecure) to Vitaprotech in 2024 and the brand now trades as Hirsch (hirschsecure.com); the record describes that access-control business for airports and government, while identiv.com is only the RFID tag business, so the write-up and the Workable board identiv belong to the other company."
  },
  "profile:just-appraised": {
   "kind": "profile",
@@ -42501,10 +42501,10 @@
   },
   "by": "agent:descriptions-01",
   "at": "2026-09-03T19:55:49-04:00",
-  "status": "accepted",
-  "ruled_by": "owner",
-  "ruled_on": "2026-09-08",
-  "ruled_why": "blanket accept of high-confidence write-ups after gate review, 2026-09-08"
+  "status": "rejected",
+  "ruled_by": "agent:wrongsite-fix-2026-12-01",
+  "ruled_on": "2026-12-01",
+  "ruled_why": "The record describes KPA's EHS compliance software business, which KPA spun out as a separate company, Novara (novara.com), in January 2026 (EHS Today and a Business Wire release); kpa.io is now automotive-dealership compliance only, so the write-up (automotive) and the Lever board kpaonline belong to the other company."
  },
  "profile:mcm-technology-llc": {
   "kind": "profile",
@@ -125432,7 +125432,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:32-04:00",
-  "status": "pending"
+  "status": "rejected",
+  "ruled_by": "agent:wrongsite-fix-2026-12-01",
+  "ruled_on": "2026-12-01",
+  "ruled_why": "Identiv sold its physical access-control business (Hirsch, Velocity, TouchSecure) to Vitaprotech in 2024 and the brand now trades as Hirsch (hirschsecure.com); the record describes that access-control business for airports and government, while identiv.com is only the RFID tag business, so the write-up and the Workable board identiv belong to the other company."
  },
  "buyer:intelligent-video-solutions": {
   "kind": "buyer",
@@ -157018,10 +157021,10 @@
   "sled_eligible": null,
   "by": "agent:write-profiles",
   "at": "2026-09-13T13:38:21-04:00",
-  "status": "accepted",
-  "ruled_by": "agent:writeup-review",
-  "ruled_on": "2026-11-10",
-  "ruled_why": "write-up review of 2026-11-09: two readers per write-up against the cached pages; carried out on the owner's go-ahead of 2026-11-10"
+  "status": "rejected",
+  "ruled_by": "agent:wrongsite-fix-2026-12-01",
+  "ruled_on": "2026-12-01",
+  "ruled_why": "The site on file, moev.co, is an unrelated Chicago mobile EV-charging van service; the record's company is MOEV Inc., the Los Angeles AI smart-charging software firm at moev.ai (a California Energy Commission grant with Gardena Transit; APTA exhibitor)."
  },
  "profile:moia": {
   "kind": "profile",
@@ -160982,7 +160985,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T13:38:23-04:00",
-  "status": "pending"
+  "status": "rejected",
+  "ruled_by": "agent:wrongsite-fix-2026-12-01",
+  "ruled_on": "2026-12-01",
+  "ruled_why": "The site on file, moev.co, is an unrelated Chicago mobile EV-charging van service; the record's company is MOEV Inc., the Los Angeles AI smart-charging software firm at moev.ai (a California Energy Commission grant with Gardena Transit; APTA exhibitor)."
  },
  "buyer:moia": {
   "kind": "buyer",

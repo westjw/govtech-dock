@@ -83467,16 +83467,16 @@
   },
   {
     "id": "kpa",
-    "name": "KPA",
-    "website": "https://kpa.io",
+    "name": "Novara",
+    "website": "https://novara.com/",
     "location": null,
     "year_founded": null,
     "sector": "General Gov",
     "category": "HR & Workforce",
     "description": "EHS compliance software and services - exhibited at ICMA 2025",
     "ats": {
-      "type": "lever",
-      "ref": "kpaonline"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "Yes",
@@ -83494,112 +83494,7 @@
     "vendor_type": "GovTech Product",
     "source": "ICMA 2025",
     "researched": false,
-    "ats_note": "careers page was a JS shell; the real board is lever, found by rendering it 2026-08-28",
-    "profile": {
-      "paragraphs": [
-        "KPA sells compliance help to automotive businesses, combining Vera Suite software, consulting, and training across EHS, HR, and FTC regulations. The buyers named throughout the site are dealerships, collision centers, and auto care facilities.",
-        "The approach brings together compliance technology, 150 local consultants, and a training library. Vera Suite is offered as one login covering every compliance area, replacing patchwork systems and manual tracking. On the safety side, the tools handle trackable issue management, QR code access to facility-specific Safety Data Sheets, and environmental testing. Consultants add quarterly onsite visits. A separate line handles cybersecurity and data privacy, simplifying compliance for MFA, DSARs, cookie banners, and more. A third covers advertising, sales and finance and insurance work, with an advertising archive, mystery shopping of website leads, and deal jacket analysis.",
-        "The company traces its consulting work back to 1986. It states that clients completed over 3 million courses in the past year. Customers span franchise auto groups, RV dealerships, and truck, motorsports, motorcycle, or marine dealerships."
-      ],
-      "quote": {
-        "text": "Compliance is complex. KPA makes it manageable with Vera Suite software, consulting, and training across EHS, HR, and FTC regulations.",
-        "url": "https://kpa.io"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://kpa.io",
-          "quote": "KPA makes it manageable with Vera Suite software, consulting, and training across EHS, HR, and FTC regulations."
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://kpa.io",
-          "quote": "dealerships, collision centers, and auto care facilities"
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://kpa.io",
-          "quote": "KPA brings together compliance technology, 150 local consultants"
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://kpa.io",
-          "quote": "One login, one partner, every compliance area covered. Vera Suite replaces patchwork systems and manual tracking"
-        },
-        {
-          "p": 1,
-          "s": 2,
-          "url": "https://kpa.io/solutions/ehs-compliance",
-          "quote": "trackable issue management, QR code access to facility-specific Safety Data Sheets, or environmental testing"
-        },
-        {
-          "p": 1,
-          "s": 3,
-          "url": "https://kpa.io/solutions/ehs-compliance",
-          "quote": "Through quarterly onsite visits"
-        },
-        {
-          "p": 1,
-          "s": 4,
-          "url": "https://kpa.io/solutions/cybersecurity-data-privacy-compliance",
-          "quote": "Simplifying compliance for MFA, DSARs, Cookie Banners, and more."
-        },
-        {
-          "p": 1,
-          "s": 5,
-          "url": "https://kpa.io/solutions/advertising-sales-fi-compliance",
-          "quote": "AI-powered advertising archive and mystery shopping for your website leads. Industry-expert deal jacket analysis."
-        },
-        {
-          "p": 2,
-          "s": 0,
-          "url": "https://kpa.io",
-          "quote": "Since 1986, KPA\u2019s local compliance consultants have been the partner automotive businesses turn to when regulations get complex."
-        },
-        {
-          "p": 2,
-          "s": 1,
-          "url": "https://kpa.io",
-          "quote": "completed over 3 million courses"
-        },
-        {
-          "p": 2,
-          "s": 2,
-          "url": "https://kpa.io",
-          "quote": "Whether you run a franchise auto group, an RV dealership, or a truck, motorsports, motorcycle, or marine dealership"
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://kpa.io",
-          "sha": "0c4ca90a68f1da83",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://kpa.io/solutions/ehs-compliance",
-          "sha": "6eb778192e055bbb",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://kpa.io/solutions/cybersecurity-data-privacy-compliance",
-          "sha": "59d17b217427c773",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://kpa.io/solutions/advertising-sales-fi-compliance",
-          "sha": "b921a1be68c2f7f5",
-          "fetched_on": "2026-09-03"
-        }
-      ],
-      "written_on": "2026-09-08",
-      "by": "agent:descriptions-01",
-      "ruled_by": "owner",
-      "ruled_on": "2026-09-08"
-    },
+    "ats_note": "unwired 2026-12-01: that board belongs to the other company (KPA), not this record",
     "buyer": "Automotive retail businesses - franchise and independent car dealerships, RV, powersports, marine and truck dealers, collision centers and auto care shops.",
     "sells_to_gov": "no",
     "buyer_source": "https://kpa.io/industry/dealership-compliance",
@@ -83612,7 +83507,10 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "KPA"
+    ]
   },
   {
     "id": "karda-inc",
@@ -85066,7 +84964,7 @@
   {
     "id": "moev-inc",
     "name": "MOEV Inc.",
-    "website": "https://moev.co",
+    "website": "https://moev.ai/",
     "location": null,
     "year_founded": null,
     "sector": "Transit & Parking",
@@ -85093,79 +84991,7 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false,
-    "profile": {
-      "paragraphs": [
-        "Moev sells mobile EV charging, sending a van with a charger to the vehicle instead of asking the driver to find a public charger. The site sets out three modes: scheduled top-ups at home, planned routes for fleets, and emergency roadside power for a driver who has run out. Pricing is set in an admin console and shown to the customer before the session rather than after it.",
-        "Fleet work is described as multi-EV depots and lots served on a recurring schedule, with mixed connectors handled in a single visit. Emergency roadside work is dispatched by phone and brings enough charge to reach the nearest fast-charger or the driver's home. A session is run by a Moev driver who connects the charger, reports kWh while it runs, and leaves an itemized receipt.",
-        "Coverage is given as Chicago Southland, with dispatch 7 days a week. Requests from outside that area are invited, and expansion is described as following where the calls come from."
-      ],
-      "quote": {
-        "text": "No public chargers, no waiting in line.",
-        "url": "https://moev.co"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://moev.co",
-          "quote": "We bring the charger to your car"
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://moev.co",
-          "quote": "scheduled top-ups at home, planned routes for fleets, and emergency roadside power"
-        },
-        {
-          "p": 0,
-          "s": 2,
-          "url": "https://moev.co",
-          "quote": "Pricing is set in our admin console and shown to the customer up front"
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://moev.co",
-          "quote": "Multi-EV depots and lots. We route through your fleet on a recurring schedule."
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://moev.co",
-          "quote": "Call dispatch and we'll bring enough juice to reach the nearest fast-charger or your home."
-        },
-        {
-          "p": 1,
-          "s": 2,
-          "url": "https://moev.co",
-          "quote": "Our driver hooks up the charger and gives you kWh-by-kWh visibility while it runs."
-        },
-        {
-          "p": 2,
-          "s": 0,
-          "url": "https://moev.co",
-          "quote": "Dispatching 7 days a week."
-        },
-        {
-          "p": 2,
-          "s": 1,
-          "url": "https://moev.co",
-          "quote": "we expand based on where the calls come from."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://moev.co",
-          "sha": "f25cb508c594ad14",
-          "fetched_on": null
-        }
-      ],
-      "written_on": "2026-11-10",
-      "by": "agent:write-profiles",
-      "ruled_by": "agent:writeup-review",
-      "ruled_on": "2026-11-10"
-    }
+    "competitors_none_found": false
   },
   {
     "id": "mitel",
@@ -152098,16 +151924,16 @@
   },
   {
     "id": "identiv",
-    "name": "Identiv",
-    "website": "https://identiv.com",
+    "name": "Hirsch",
+    "website": "https://www.hirschsecure.com/",
     "location": "Fremont, CA",
     "year_founded": 1990,
     "sector": "Airports & Aviation",
     "category": "Security & Screening",
     "description": "Physical access control and credentials for airports and government facilities",
     "ats": {
-      "type": "workable",
-      "ref": "identiv"
+      "type": "unknown",
+      "ref": null
     },
     "hiring": {
       "status": "None found",
@@ -152119,100 +151945,6 @@
     "researched": false,
     "vendor_type": "GovTech Product",
     "source": "competitor sweep",
-    "profile": {
-      "paragraphs": [
-        "Identiv designs and manufactures specialized IoT inlays, tags and labels for organizations that need physical objects to carry a digital identity. The markets it names run from smart home devices and healthcare to cold chain logistics, smart packaging, specialty retail and luxury goods.",
-        "The products are used to authenticate goods and consumables, engage consumers and support patient care. They also track items and environmental conditions across a supply chain for control, compliance and decision making. Sensing options cover temperature, humidity, shock, strain and capacitive sensors. For cold chain work the company describes real-time monitoring and alerts on conditions such as temperature and humidity. Manufacturing is described as running from concept to deployment under one roof.",
-        "Libraries are one of the applications shown, with RFID gates and inventory that manages itself. The company says its global network includes semiconductor manufacturers, software platform providers and industry associations. Its case studies page groups use cases, white papers and customer stories across healthcare, retail and logistics."
-      ],
-      "quote": {
-        "text": "Standard IoT gives you data. Identiv gives you intelligence.",
-        "url": "https://identiv.com"
-      },
-      "provenance": [
-        {
-          "p": 0,
-          "s": 0,
-          "url": "https://identiv.com/about-us/",
-          "quote": "We design and manufacture specialized IoT inlays, tags, and labels that solve high-stakes, real-world challenges across industries"
-        },
-        {
-          "p": 0,
-          "s": 1,
-          "url": "https://identiv.com/about-us/",
-          "quote": "from smart home devices and healthcare to cold chain logistics, smart packaging, specialty retail, and luxury goods."
-        },
-        {
-          "p": 1,
-          "s": 0,
-          "url": "https://identiv.com/about-us/",
-          "quote": "Authenticate products and consumables, engage consumers, support patient care, and more."
-        },
-        {
-          "p": 1,
-          "s": 1,
-          "url": "https://identiv.com/about-us/",
-          "quote": "Track items and environmental conditions for better control, compliance, and decision-making across the supply chain."
-        },
-        {
-          "p": 1,
-          "s": 2,
-          "url": "https://identiv.com/about-us/",
-          "quote": "Monitor temperature, humidity, shock, strain and capacitive sensors."
-        },
-        {
-          "p": 1,
-          "s": 3,
-          "url": "https://identiv.com",
-          "quote": "Our solutions deliver real-time monitoring and alerts for critical cold chain conditions like temperature and humidity, ensuring compliance, product safety, quality, and full traceability."
-        },
-        {
-          "p": 1,
-          "s": 4,
-          "url": "https://identiv.com/about-us/",
-          "quote": "From concept to deployment, all under one roof and tailored for your unique application needs."
-        },
-        {
-          "p": 2,
-          "s": 0,
-          "url": "https://identiv.com",
-          "quote": "RFID gates that think. Inventory that manages itself."
-        },
-        {
-          "p": 2,
-          "s": 1,
-          "url": "https://identiv.com/about-us/",
-          "quote": "Our global network includes collaborations with semiconductor manufacturers, software platform providers and industry associations"
-        },
-        {
-          "p": 2,
-          "s": 2,
-          "url": "https://identiv.com/case-studies/",
-          "quote": "Explore real-world use cases, white papers, and customer stories that reveal how we create smarter, safer, and more connected experiences across healthcare, retail, logistics, and beyond."
-        }
-      ],
-      "sources": [
-        {
-          "url": "https://identiv.com",
-          "sha": "edd8a79aa49c3a06",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://identiv.com/about-us/",
-          "sha": "a9ad5ac01224dda3",
-          "fetched_on": "2026-09-03"
-        },
-        {
-          "url": "https://identiv.com/case-studies/",
-          "sha": "eda945382a303ca1",
-          "fetched_on": "2026-09-03"
-        }
-      ],
-      "written_on": "2026-10-20",
-      "by": "agent:descriptions-01",
-      "ruled_by": "owner",
-      "ruled_on": "2026-10-20"
-    },
     "competitors": [
       {
         "id": "hid-global",
@@ -152224,7 +151956,11 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "Identiv"
+    ],
+    "ats_note": "unwired 2026-12-01: that board belongs to the other company (Identiv), not this record"
   },
   {
     "id": "hid-global",

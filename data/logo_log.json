@@ -1081,10 +1081,6 @@
   "ok": true,
   "note": "https://cdn.prod.website-files.com/6929c987d0764313881be2cb/693890095011d3668a3e03a8_aidkit-favicon-medium.png"
  },
- "identiv": {
-  "ok": true,
-  "note": "https://identiv.com/wp-content/uploads/2026/01/cropped-favicon-min-192x192.png"
- },
  "ameelio": {
   "ok": true,
   "note": "https://cdn.prod.website-files.com/62b46effbcd71847b5acd1bc/62c731a483c19f51514a6fe3_ogimage.jpg"
@@ -3235,10 +3231,6 @@
   "ok": false,
   "note": "no readable icon on the site"
  },
- "kpa": {
-  "ok": true,
-  "note": "https://hs.kpa.io/hubfs/EVGN-2026_Auto_IMG_KPA-Logomark-Full-Color-Transparent-Background.png"
- },
  "kinotek-inc": {
   "ok": true,
   "note": "https://images.squarespace-cdn.com/content/v1/5fca42d81c277604413e21cd/a6af1c70-9543-4274-a051-c064227a4856/favicon.ico?"
@@ -3270,10 +3262,6 @@
  "mcci": {
   "ok": true,
   "note": "https://mcci.com/wp-content/uploads/2018/11/icon2-300x300.png"
- },
- "moev-inc": {
-  "ok": true,
-  "note": "https://moev.co/icon-512.png"
  },
  "mitel": {
   "ok": true,
