@@ -875,6 +875,22 @@ def q_blocked(companies, board) -> list:
     return out
 
 
+def q_blocked_sources(companies, board) -> list:
+    """Third-party sites that turn our readers away, as scripts/blocked_sources.py logs them.
+
+    These are SOURCES, not companies: pages the competitor research would like
+    to cite and a script cannot read, so they are not the "Blocked boards"
+    retry pile. The rows are read as they stand in data/blocked_sources.json;
+    a person dismisses one when the block does not matter or has lifted.
+    Not about a company on the board, so it cannot be filtered by sector.
+    """
+    rows = read("blocked_sources.json", [])
+    out = [r for r in rows if isinstance(r, dict) and r.get("id")
+           and not is_dismissed("sources", r["id"])]
+    out.sort(key=lambda r: (r.get("status") != "open", r.get("kind") or "", r.get("name") or r["id"]))
+    return out
+
+
 def q_placement(companies, board) -> list:
     """Companies whose description disagrees with the sector they are filed in.
 
@@ -4225,7 +4241,7 @@ def act_logo_refuse(body: dict) -> dict:
                                    f"looks once more on their site"}
 
 
-QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked,
+QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked, "sources": q_blocked_sources,
           "placement": q_placement, "unclassified": q_unclassified,
           "acquisitions": q_acquisitions, "review": q_review,
           "calendar": _q_calendar, "sweeps": q_sweeps,
@@ -4282,7 +4298,7 @@ def _page_belt():
     return page_belt
 
 LABEL = {"users": "Users", "profiles": "Write-ups to check", "proposals": "Agent proposals", "leads": "Warm leads", "boardfound": "Boards we found", "founded": "Founding year", "miscategorized": "Wrong bucket", "vendors": "Vendor scope", "scope": "Scope review", "submissions": "Submissions", "duplicates": "Duplicates", "websites": "Missing websites",
-         "boards": "No board found", "blocked": "Blocked boards", "placement": "Wrong placement",
+         "boards": "No board found", "blocked": "Blocked boards", "sources": "Blocked sources", "placement": "Wrong placement",
          "unclassified": "Unclassified roles", "acquisitions": "Acquisitions",
          "review": "Website review", "calendar": "Conference dates",
          "sweeps": "Conference floors",

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "g2.com",
+    "name": "G2",
+    "kind": "software review site",
+    "status": "blocked",
+    "answer": "HTTP 403 for https://www.g2.com/",
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-01",
+    "pages_tried": [
+      "https://www.g2.com/",
+      "https://www.g2.com/products/first-due/competitors/alternatives"
+    ],
+    "seen_in": "Competitor research, 2026-12-01: both pilot research agents got HTTP 403 from it; the repo's own fetcher gets the same answer.",
+    "effect": "A competitor edge that could cite this site's category or comparison page cannot, and a script cannot check a quote on it. Research falls back on auto-generated comparison pages and trade-press roundups, which are weaker evidence.",
+    "instead": [
+      "slashdot.org",
+      "sourceforge.net"
+    ]
+  },
+  {
+    "id": "capterra.com",
+    "name": "Capterra",
+    "kind": "software review site",
+    "status": "blocked",
+    "answer": "HTTP 403 for https://www.capterra.com/",
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-01",
+    "pages_tried": [
+      "https://www.capterra.com/",
+      "https://www.capterra.com/fire-department-software/"
+    ],
+    "seen_in": "Competitor research, 2026-12-01: both pilot research agents got HTTP 403 from it; the repo's own fetcher gets the same answer.",
+    "effect": "A competitor edge that could cite this site's category or comparison page cannot, and a script cannot check a quote on it. Research falls back on auto-generated comparison pages and trade-press roundups, which are weaker evidence.",
+    "instead": [
+      "slashdot.org",
+      "sourceforge.net"
+    ]
+  },
+  {
+    "id": "getapp.com",
+    "name": "GetApp",
+    "kind": "software review site",
+    "status": "blocked",
+    "answer": "HTTP 403 for https://www.getapp.com/",
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-01",
+    "pages_tried": [
+      "https://www.getapp.com/",
+      "https://www.getapp.com/industries-software/a/fire-department-software/"
+    ],
+    "seen_in": "Competitor research, 2026-12-01: the K-12 pilot research agent got HTTP 403 from it; the repo's own fetcher gets the same answer.",
+    "effect": "A competitor edge that could cite this site's category or comparison page cannot, and a script cannot check a quote on it. Research falls back on auto-generated comparison pages and trade-press roundups, which are weaker evidence.",
+    "instead": [
+      "slashdot.org",
+      "sourceforge.net"
+    ]
+  },
+  {
+    "id": "trustradius.com",
+    "name": "TrustRadius",
+    "kind": "software review site",
+    "status": "blocked",
+    "answer": "HTTP 403 for https://www.trustradius.com/",
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-01",
+    "pages_tried": [
+      "https://www.trustradius.com/",
+      "https://www.trustradius.com/categories/fire-department-software"
+    ],
+    "seen_in": "Competitor research, 2026-12-01: the K-12 pilot research agent got HTTP 403 (410 on some pages) from it; the repo's own fetcher gets 403.",
+    "effect": "A competitor edge that could cite this site's category or comparison page cannot, and a script cannot check a quote on it. Research falls back on auto-generated comparison pages and trade-press roundups, which are weaker evidence.",
+    "instead": [
+      "slashdot.org",
+      "sourceforge.net"
+    ]
+  },
+  {
+    "id": "softwareadvice.com",
+    "name": "Software Advice",
+    "kind": "software review site",
+    "status": "blocked",
+    "answer": "HTTP 403 for https://www.softwareadvice.com/",
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-01",
+    "pages_tried": [
+      "https://www.softwareadvice.com/"
+    ],
+    "seen_in": "Found while checking the competitor research's sources with the repo's own fetcher on 2026-12-01 (no agent had tried it).",
+    "effect": "A competitor edge that could cite this site's category or comparison page cannot, and a script cannot check a quote on it. Research falls back on auto-generated comparison pages and trade-press roundups, which are weaker evidence.",
+    "instead": [
+      "slashdot.org",
+      "sourceforge.net"
+    ]
+  },
+  {
+    "id": "gartner.com",
+    "name": "Gartner Peer Insights",
+    "kind": "software review site",
+    "status": "blocked",
+    "answer": "HTTP 403 for https://www.gartner.com/reviews/market/fire-department-software",
+    "first_seen": "2026-12-01",
+    "last_checked": "2026-12-01",
+    "pages_tried": [
+      "https://www.gartner.com/reviews/market/fire-department-software"
+    ],
+    "seen_in": "Found while checking the competitor research's sources with the repo's own fetcher on 2026-12-01 (no agent had tried it).",
+    "effect": "A competitor edge that could cite this site's category or comparison page cannot, and a script cannot check a quote on it. Research falls back on auto-generated comparison pages and trade-press roundups, which are weaker evidence.",
+    "instead": [
+      "slashdot.org",
+      "sourceforge.net"
+    ]
+  }
+]

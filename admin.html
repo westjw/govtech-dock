@@ -758,6 +758,12 @@ const INTRO = {
     + 'anything except that the fetcher was refused - these re-probe themselves after '
     + 'seven days. Retry now is for when the block looked transient or you just fixed '
     + 'the website field.',
+  sources: 'Websites we would like to cite that turn our readers away: the review and '
+    + 'comparison sites a buyer actually uses. This is not the Blocked boards pile, which '
+    + 'is companies; nothing here is retried for you. Each row says what the site answered, '
+    + 'when, and what it costs: a competitor edge that could cite it cites an auto-generated '
+    + 'comparison page instead, or is not sourced at all. Open one in your own browser to see '
+    + 'what a reader would see. Dismiss a row when the block does not matter or has lifted.',
   boards: 'Probed, and nothing found. Most of these genuinely have no public job board - '
     + 'they hire on LinkedIn or by email - so this is the capture extension\'s worklist: '
     + 'open the company, find where they actually post, paste the address. The green '
@@ -5390,6 +5396,34 @@ RENDER.sweeps = s => {
   n.appendChild(e);
   const row = el('div', 'row');
   row.appendChild(dismissBtn('sweeps', s.id, 'No floor to read here'));
+  n.appendChild(row);
+  return n;
+};
+
+RENDER.sources = s => {
+  const n = el('div', 'item');
+  n.appendChild(el('h3', null, s.name || s.id));
+  const meta = el('div', 'kv');
+  meta.append(el('span', s.status === 'open' ? 'chip ok' : 'chip warn',
+                 s.status === 'open' ? 'answers again' : 'blocked'),
+              document.createTextNode(s.kind || 'site'));
+  n.appendChild(meta);
+  const e = el('div', 'evi');
+  const said = el('div', 'kv', `${s.answer || 'no answer recorded'} — first seen ${s.first_seen || '?'}, last asked ${s.last_checked || '?'}`);
+  e.appendChild(said);
+  if (s.effect) e.appendChild(el('div', 'kv', s.effect));
+  if (s.seen_in) e.appendChild(el('div', 'kv', s.seen_in));
+  if ((s.instead || []).length)
+    e.appendChild(el('div', 'kv', 'what worked instead: ' + s.instead.join(', ')));
+  (s.pages_tried || []).slice(0, 3).forEach(u => {
+    const a = el('a', 'kv');
+    a.href = u; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'open in your own browser: ' + u.replace(/^https?:\/\//, '');
+    e.appendChild(a);
+  });
+  n.appendChild(e);
+  const row = el('div', 'row');
+  row.appendChild(dismissBtn('sources', s.id, 'Does not matter / lifted'));
   n.appendChild(row);
   return n;
 };
