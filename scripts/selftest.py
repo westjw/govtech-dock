@@ -640,6 +640,58 @@ def check_a_rival_category_over_the_blast_limit_lands_whole() -> int:
     return errors
 
 
+def check_a_web_shortlist_with_edges_is_not_marked_none_found() -> int:
+    """A web-researched shortlist that wrote competitors must not also say "none found".
+
+    promote_rivals.write_accepted stamped competitors_none_found from
+    `not p.get("rivals")`, and a web (v2) proposal carries add/keep/drop and no
+    `rivals` at all, so EVERY accepted web shortlist read as "nobody competes
+    with them" beside the competitors it had just been given. Found reading the
+    function before the first web batch landed (2026-12-01). The flag means one
+    thing: somebody looked and found nobody. A web answer says that only when
+    it asserted none_found and wrote no edge, resolved or awaiting.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import admin, agents, promote_rivals as pr
+    errors = 0
+    cos = [{"id": "c0", "name": "C0", "website": "https://c0.test", "sector": "Public Works", "category": "Streets"},
+           {"id": "c1", "name": "C1", "website": "https://c1.test", "sector": "Public Works", "category": "Streets"},
+           {"id": "c2", "name": "C2", "website": "https://c2.test", "sector": "Public Works", "category": "Streets"},
+           {"id": "c3", "name": "C3", "website": "https://c3.test", "sector": "Public Works", "category": "Streets"}]
+    src = {"url": "https://review.test/a", "quote": "C1 is an alternative to C0 for street sweeping fleets", "verified_on": "2026-12-01"}
+    store = {
+        "rivweb:c0": {"kind": "rival", "id": "c0", "status": "pending", "none_found": False,
+                      "add": [{"name": "C1", "website": "https://c1.test", "why": "same street sweeping software", "source": src, "verified_on": "2026-12-01"},
+                              {"name": "Offboard Co", "website": "https://offboard.test", "why": "same street sweeping software", "source": src, "verified_on": "2026-12-01"}]},
+        "rivweb:c2": {"kind": "rival", "id": "c2", "status": "pending", "none_found": True, "add": [], "keep": []},
+        "rivweb:c3": {"kind": "rival", "id": "c3", "status": "pending", "none_found": True,
+                      "add": [{"name": "Offboard Co", "website": "https://offboard.test", "why": "same street sweeping software", "source": src, "verified_on": "2026-12-01"}]},
+    }
+    written = {}
+    real = (admin.read_companies, admin.save_companies, agents.save)
+    try:
+        admin.read_companies = lambda: [dict(c) for c in cos]
+        def keep(companies, *a, **k):
+            written.update({c["id"]: c for c in companies}); return None
+        admin.save_companies = keep
+        agents.save = lambda *a, **k: None
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            got = pr.write_accepted(store, ["c0", "c2", "c3"], "selftest", "fixture")
+    finally:
+        admin.read_companies, admin.save_companies, agents.save = real
+    if got != 3:
+        errors += fail(f"write_accepted wrote {got} of 3 web shortlists")
+    if written.get("c0", {}).get("competitors_none_found") is not False:
+        errors += fail("a web shortlist that wrote competitors was stamped none found")
+    if not any(e.get("id") == "c1" for e in written.get("c0", {}).get("competitors") or []):
+        errors += fail("the sourced competitor on the board did not become an edge")
+    if written.get("c2", {}).get("competitors_none_found") is not True:
+        errors += fail("a web shortlist that asserted none_found and wrote nothing was not stamped none found")
+    if written.get("c3", {}).get("competitors_none_found") is not False:
+        errors += fail("a web shortlist whose only competitor is off the board yet (awaiting) was stamped none found")
+    return errors
+
+
 def check_rival_door_refuses_a_category() -> int:
     """The competitor door must refuse a category wearing a better word.
 
@@ -86134,6 +86186,7 @@ def main() -> int:
     errors += check_show_all_opens_the_department_page()
     errors += check_the_daily_scope_review_reads_once_and_rules_only_on_quotes()
     errors += check_the_scope_review_reads_the_company_before_its_roles()
+    errors += check_a_web_shortlist_with_edges_is_not_marked_none_found()
     errors += check_the_blocked_sources_tab_reads_its_log()
     errors += check_a_held_company_shows_a_seller_only_once_read()
     errors += check_a_conference_fact_is_read_never_guessed()

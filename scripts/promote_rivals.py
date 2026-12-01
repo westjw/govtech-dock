@@ -342,8 +342,19 @@ def write_accepted(store: dict, ids: list[str], by: str, why: str,
         # or the page cannot tell "nobody competes with them" from "nobody
         # has looked" - which are the two states this whole engine exists to
         # keep apart.
-        index[cid]["competitors_none_found"] = bool(
-            p.get("none_found") or not p.get("rivals"))
+        #
+        # A WEB SHORTLIST HAS NO `rivals` FIELD, so `not p.get("rivals")` was
+        # True for every one of them and a company that had just been given
+        # three sourced competitors was ALSO stamped "none found" (found
+        # 2026-12-01 reading this before the first web batch landed). A web
+        # answer is empty only when it asserted none_found AND no edge was
+        # written, resolved or awaiting.
+        if p.get("add") is not None or p.get("keep") is not None:
+            index[cid]["competitors_none_found"] = bool(
+                p.get("none_found") and not index[cid].get("competitors"))
+        else:
+            index[cid]["competitors_none_found"] = bool(
+                p.get("none_found") or not p.get("rivals"))
         p["status"] = "accepted"
         p["ruled_by"], p["ruled_on"], p["ruled_why"] = by, today, why
         wrote += 1
