@@ -79,8 +79,14 @@ def placed(p: dict) -> tuple:
 
 
 def key_for(store: dict, cid: str) -> str | None:
-    """The stored key for a company's shortlist, whichever brief built it."""
-    for k in (f"rival:{cid}", f"rivweb:{cid}"):
+    """The stored key for a company's shortlist, whichever brief built it.
+
+    THE SOURCED ANSWER WINS. This looked for `rival:` (the roster pass, no web,
+    no sources) before `rivweb:` (the web pass, every edge fetched and its quote
+    checked), so a company with both would have been written from the unsourced
+    one the moment its web shortlist was accepted (found 2026-12-01, before the
+    first web batch landed: 129 companies had both)."""
+    for k in (f"rivweb:{cid}", f"rival:{cid}"):
         if k in store:
             return k
     return None

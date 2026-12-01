@@ -640,6 +640,46 @@ def check_a_rival_category_over_the_blast_limit_lands_whole() -> int:
     return errors
 
 
+def check_the_sourced_web_shortlist_wins_over_the_roster_one() -> int:
+    """A company with both a roster (rival:) and a web (rivweb:) shortlist is written from the web one.
+
+    key_for looked for the roster key first, so accepting a company's sourced web
+    shortlist would have written its UNSOURCED roster edges instead, with no
+    error: both were pending for 129 companies on 2026-12-01.
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import admin, agents, promote_rivals as pr
+    errors = 0
+    store = {"rival:c0": {"kind": "rival", "id": "c0", "status": "pending", "rivals": [{"id": "c9", "why": "roster guess"}]},
+             "rivweb:c0": {"kind": "rival", "id": "c0", "status": "pending", "none_found": False,
+                           "add": [{"name": "C1", "website": "https://c1.test", "why": "sourced overlap here",
+                                    "source": {"url": "https://r.test/a", "quote": "C1 competes with C0 in street sweeping"}, "verified_on": "2026-12-01"}]},
+             "rival:c5": {"kind": "rival", "id": "c5", "status": "pending", "rivals": []}}
+    if pr.key_for(store, "c0") != "rivweb:c0":
+        errors += fail("key_for chose the roster shortlist over the sourced web one")
+    if pr.key_for(store, "c5") != "rival:c5":
+        errors += fail("key_for no longer finds a roster-only shortlist")
+    cos = [{"id": "c0", "name": "C0", "website": "https://c0.test", "sector": "Public Works", "category": "Streets"},
+           {"id": "c1", "name": "C1", "website": "https://c1.test", "sector": "Public Works", "category": "Streets"},
+           {"id": "c9", "name": "C9", "website": "https://c9.test", "sector": "Public Works", "category": "Streets"}]
+    written = {}
+    real = (admin.read_companies, admin.save_companies, agents.save)
+    try:
+        admin.read_companies = lambda: [dict(c) for c in cos]
+        def keep(companies, *a, **k):
+            written.update({c["id"]: c for c in companies}); return None
+        admin.save_companies = keep
+        agents.save = lambda *a, **k: None
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            pr.write_accepted(store, ["c0"], "selftest", "fixture")
+    finally:
+        admin.read_companies, admin.save_companies, agents.save = real
+    edges = [e.get("id") for e in written.get("c0", {}).get("competitors") or []]
+    if edges != ["c1"]:
+        errors += fail(f"accepting c0 wrote {edges}, wanted the sourced edge ['c1'] and not the roster guess c9")
+    return errors
+
+
 def check_a_competitor_source_quote_is_read_off_the_page_not_its_source() -> int:
     """verify_sources holds a quote against the page as it reads, not its HTML source.
 
@@ -86269,6 +86309,7 @@ def main() -> int:
     errors += check_show_all_opens_the_department_page()
     errors += check_the_daily_scope_review_reads_once_and_rules_only_on_quotes()
     errors += check_the_scope_review_reads_the_company_before_its_roles()
+    errors += check_the_sourced_web_shortlist_wins_over_the_roster_one()
     errors += check_a_competitor_source_quote_is_read_off_the_page_not_its_source()
     errors += check_a_web_shortlist_keeps_its_edges_at_intake()
     errors += check_a_web_shortlist_with_edges_is_not_marked_none_found()
