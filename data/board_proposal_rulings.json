@@ -626,5 +626,12 @@
   "by": "agent:coverage-owner-yes-2026-11-29",
   "on": "2026-11-30",
   "at": "2026-11-30T10:33:07-05:00"
+ },
+ "axon": {
+  "accept": true,
+  "why": "owner, 2026-11-30: 'yes wire axon'. Axon's own posting pages (axon.com/careers/job/<id>) send applicants to job-boards.greenhouse.io/axon, and the board calls itself Axon; the 11-10 refusal was for Prepared, whose board this is not.",
+  "by": "agent:board-wiring-2026-11-30",
+  "on": "2026-12-01",
+  "at": "2026-12-01T00:04:09-05:00"
  }
 }

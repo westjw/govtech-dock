@@ -7084,5 +7084,38 @@
    "read_at": "2026-11-30T10:32:12-05:00",
    "page": "https://www.oracle.com/careers/"
   }
+ },
+ {
+  "id": "axon",
+  "name": "Axon",
+  "was": "html",
+  "found": {
+   "type": "greenhouse",
+   "ref": "axon"
+  },
+  "saw": "https://job-boards.greenhouse.io/axon/jobs/8203642003",
+  "times": 1,
+  "verified": "459 posting(s) readable; Axon is a giant that sells to state and local government, not skipped as a giant and kept sales-family roles only (owner, 2026-11-29): 42 openings of the 459 read are a seller's",
+  "board_calls_itself": "Axon",
+  "identity": "unknown",
+  "identity_why": "the board names \"Axon\", which is this company, but greenhouse/axon was refused for Prepared in Agent proposals (agent:proposals-review on 2026-11-10: the board is Axon's, not this company's (two readers, 2026-11-10)) - refused for another company, still on file (Prepared); whether it is Axon's own board is the owner's to rule on; https://www.axon.com/careers/job/8203642003 links to the board",
+  "postings": 42,
+  "titles": [
+   "Account Executive, CEW",
+   "Account Executive, CEW",
+   "Account Executive, CEW",
+   "Account Executive, Corrections",
+   "Account Executive, Corrections",
+   "Account Executive (Inside Sales)",
+   "Account Executive (Inside Sales)",
+   "Account Executive, Lightpost/Outpost"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-2026-11-30",
+   "on": "2026-12-01",
+   "at": "2026-12-01T00:03:58-05:00",
+   "read_at": "2026-11-30T23:01:29-05:00",
+   "page": "https://www.axon.com/careers/job/8203642003"
+  }
  }
 ]

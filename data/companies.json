@@ -1369,8 +1369,8 @@
     "category": "Police",
     "description": "Body cameras, TASER energy weapons, digital evidence cloud, and real-time operations - exhibited at APTA 2026, Illinois Chapter of APCO 2026, NCSL Legislative Summit 2026, APCO 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.axon.com/careers/all"
+      "type": "greenhouse",
+      "ref": "axon"
     },
     "hiring": {
       "status": "Unknown",
@@ -11762,8 +11762,8 @@
     "category": "Citizen Services",
     "description": "Municipal websites, 311/CRM, mass notification, and agenda software - exhibited at NLC City Summit 2026, AWWA ACE 2026, 3CMA 2026, WEFTEC 2026, StormCon 2026, APTA 2026, NIGP 2026, NRPA 2026, ICC 2026, Washington Recreation and Park Association 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://jobs.jobvite.com/civicplus/search"
+      "type": "greenhouse",
+      "ref": "civicplus"
     },
     "hiring": {
       "status": "None found",
@@ -11818,7 +11818,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "wired 2026-12-01: civicplus.com/careers links to the board (seen 8 times); the board names \"CivicPlus\"; 8 postings read 2026-11-30"
   },
   {
     "id": "polimorphic",
