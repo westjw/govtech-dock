@@ -14956,7 +14956,21 @@
       "by": "claude-opus-5:profile-batch-08",
       "ruled_by": "owner",
       "ruled_on": "2026-10-20"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Salary.com sells CompAnalyst salary benchmarking, CompXL pay planning and classification consulting to cities, counties and state agencies, the same compensation-intelligence job TrueComp sells; a third-party comparison page pairs CompAnalyst directly with TrueComp.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/CompAnalyst-vs-TrueComp/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Salary.com (CompAnalyst)",
+        "website": "https://www.salary.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "holly",
@@ -28493,7 +28507,21 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Trumba sells hosted public event calendars to state and local government agencies for council meetings, parks and community events, so a city comms team shortlisting a calendar platform would weigh it against BeWith.",
+        "source": {
+          "url": "https://slashdot.org/software/p/Trumba",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Trumba",
+        "website": "https://www.trumba.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "effigov",
@@ -30230,7 +30258,20 @@
         "sector": "Housing & Community Dev",
         "category": "Planning & Economic Development"
       }
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Zartico sells visitor-economy analytics to destination marketing organizations and tourism offices, the tourism and economic-development buyers Placer.ai's civic offer targets.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Placer.ai-vs-Zartico/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "zartico"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "legislaide",
@@ -34251,7 +34292,28 @@
         "sector": "Housing & Community Dev",
         "category": "Planning & Economic Development"
       }
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Web mapping and data subscription for U.S. demographic, housing and health indicators sold to government, nonprofit and university buyers who also license Social Explorer.",
+        "source": {
+          "url": "https://guides.library.upenn.edu/online_mapping",
+          "verified_on": "2026-12-01"
+        },
+        "id": "policymap"
+      },
+      {
+        "why": "Web-based demographic and business mapping subscription licensed to university and public libraries that also subscribe to Social Explorer.",
+        "source": {
+          "url": "https://guides.library.upenn.edu/online_mapping",
+          "verified_on": "2026-12-01"
+        },
+        "id": "simplyanalytics"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "meridian-knowledge-solutions",
@@ -50889,7 +50951,45 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:claude",
       "ruled_on": "2026-09-13"
-    }
+    },
+    "competitors": [
+      {
+        "why": "OnBase and Alfresco are the enterprise content management lines that city, county, state and university buyers most often weigh against Laserfiche.",
+        "source": {
+          "url": "https://resources.rework.com/tools/document-management/best-laserfiche-alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "hyland"
+      },
+      {
+        "why": "OpenText Content Management is the other vendor on Washington's statewide ECM master contract with Laserfiche, appears in the same large government records RFPs, and has US county customers on its own customer pages.",
+        "source": {
+          "url": "https://resources.rework.com/tools/document-management/best-laserfiche-alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "OpenText",
+        "website": "https://www.opentext.com"
+      },
+      {
+        "why": "Tyler Content Manager is Tyler's public-sector ECM product sold to the same city and county records buyers, and Tyler was awarded a Sourcewell public-sector software contract that covers enterprise content management alongside Hyland.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Laserfiche-vs-Tyler-Content-Manager/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "tyler-technologies"
+      },
+      {
+        "why": "Etrieve is document management with forms and workflow sold to colleges, school districts and governments, and South Carolina's statewide EDMS term contract lists Softdocs beside Hyland for those same public buyers.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Etrieve-vs-Laserfiche/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "softdocs"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "traction-rec",
@@ -57177,7 +57277,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "NSA 2026; AAAE 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Sells an AI X-ray scanner/add-on that flags guns and knives in bags for schools and government buildings; same job and buyers as NeuralGuard's X-ray overlay.",
+        "source": {
+          "url": "https://securitysales.com/news/athena-securitys-workforce-multiplier-integrates-ai-x-ray-scanning-technologies/164138",
+          "verified_on": "2026-12-01"
+        },
+        "id": "athena-security"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "compumed",
@@ -60595,7 +60708,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Sells trail and park visitor counters with a data platform to local park agencies, for example a county open-space district counting trail users; overlaps Varidx's trail and visitor counting.",
+        "source": {
+          "url": "https://patch.com/california/sanrafael/devices-track-trail-users-marin-county-open-space-district",
+          "verified_on": "2026-12-01"
+        },
+        "id": "eco-counter"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "azora-software",
@@ -61164,7 +61290,21 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "competitors": [
+      {
+        "why": "No-code website translation service that a US city (Boston.gov) documents using for page translation and that is sold to US public bodies through a public-sector reseller; same job as LetzChat's website product.",
+        "source": {
+          "url": "https://docs.boston.gov/digital/guides/weglot-translation",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Weglot",
+        "website": "https://www.weglot.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "offerioai",
@@ -66776,7 +66916,29 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "APTA 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Alstom Signaling Operations won Dallas Area Rapid Transit's SCADA upgrade, a rail SCADA replacement of the kind Willowglen bids for.",
+        "source": {
+          "url": "https://www.masstransitmag.com/technology/computer-hardware-software/press-release/21140058/dallas-area-rapid-transit-dart-dart-approves-new-scada-system-contract",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Alstom",
+        "website": "https://www.alstom.com"
+      },
+      {
+        "why": "Kapsch's DYNAC software underpins New York City Transit's SCADA, a large rail control system in the same market as Willowglen's transit SCADA.",
+        "source": {
+          "url": "https://blog.phoenixcontact.com/marketing-anz/?p=38",
+          "verified_on": "2026-12-01"
+        },
+        "id": "kapsch-trafficcom"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "piper-networks",
@@ -69872,7 +70034,36 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:claude",
       "ruled_on": "2026-09-13"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Modular CAD/AVL, real-time passenger information, rider app and passenger counting for agencies, campuses and shuttles, the same buyers and bundle as Peak; also scored against Peak in Topeka Metro's TM-24-01 bus-technology RFP.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/Passio-Tech-vs-Peak-Transit/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "passio-technologies"
+      },
+      {
+        "why": "DoubleMap, now part of TransLoc under Modaxo, sells real-time bus tracking, rider apps and dispatch to municipal transit, universities and airports, the same segments Peak targets; the comparison page names the DoubleMap product, which sits inside this board company.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/DoubleMap-vs-Peak-Transit/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "transloc"
+      },
+      {
+        "why": "ETA SPOT is hardware-agnostic CAD/AVL with passenger apps and GTFS-realtime for small US agencies, listed as a Peak Transit alternative; Bloomington Public Transit selected ETA to replace its CAD/AVL.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/ETA-SPOT-vs-Peak-Transit/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "eta"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "luminator-technology-group",
@@ -77351,7 +77542,36 @@
       "by": "agent:descriptions-04",
       "ruled_by": "owner",
       "ruled_on": "2026-10-20"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Draft One is Axon's AI report-writing tool built on bodycam audio, the same job as CLIPr's bodycam-to-report drafts for police agencies, and a third-party buyer guide names the two together.",
+        "source": {
+          "url": "https://softcircles.com/blog/ai-tools-law-enforcement",
+          "verified_on": "2026-12-01"
+        },
+        "id": "axon"
+      },
+      {
+        "why": "Code Four sells AI police report drafting from bodycam footage to police departments, and a Utah department tested it directly against Draft One, the same shortlist CLIPr sits on.",
+        "source": {
+          "url": "https://www.fox13now.com/news/local-news/summit-county/how-utah-police-departments-are-using-ai-to-keep-streets-safer",
+          "verified_on": "2026-12-01"
+        },
+        "id": "code-four"
+      },
+      {
+        "why": "Truleo sells bodycam analytics and has added AI report writing (Field Notes) for police agencies, and trade press frames it as an Axon competitor in AI-written officer reports.",
+        "source": {
+          "url": "https://www.nbcdfw.com/news/business/money-report/police-departments-across-u-s-are-starting-to-use-artificial-intelligence-to-write-crime-reports/3706674/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "truleo"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "cops-training-portal",
@@ -78120,7 +78340,28 @@
       "by": "agent:descriptions-06",
       "ruled_by": "owner",
       "ruled_on": "2026-09-08"
-    }
+    },
+    "competitors": [
+      {
+        "why": "CommunityReport (formerly Case Service) is a conversational-AI online reporting tool for non-emergency police reports, now working with third-party records systems, and Austin and Tampa bought it for the same resident-intake job.",
+        "source": {
+          "url": "https://www.govtech.com/biz/versaterm-launches-ai-tool-for-non-emergency-police-reports",
+          "verified_on": "2026-12-01"
+        },
+        "id": "versaterm"
+      },
+      {
+        "why": "LexisNexis Coplogic runs the Desk Officer Reporting System that lets residents file non-emergency police reports online, now with an AI-guided Field Clarity add-on, the incumbent product for the same intake job.",
+        "source": {
+          "url": "https://www.govtech.com/public-safety/residents-connect-to-oklahoma-city-online-crime-reporting",
+          "verified_on": "2026-12-01"
+        },
+        "id": "lexisnexis-risk-solutions-government"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "creatio",
@@ -80465,7 +80706,28 @@
       "by": "agent:descriptions-07",
       "ruled_by": "owner",
       "ruled_on": "2026-10-20"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Sells the FuelFocus automated fuel management system to public fleets, and AssetWorks' own King County Metro Transit case study shows the same product in transit; a transit or state fleet buyer would weigh it against FLEETWATCH.",
+        "source": {
+          "url": "https://www.government-fleet.com/news/oregon-dot-selects-fuel-management-system",
+          "verified_on": "2026-12-01"
+        },
+        "id": "assetworks"
+      },
+      {
+        "why": "Sells automated fuel management systems to county and city fleets; same kind of product and buyer type as FLEETWATCH, though no transit-agency award could be read directly (an OCTA bid Q&A references an existing E.J. Ward system but the PDF was unreadable).",
+        "source": {
+          "url": "https://www.government-fleet.com/152984/fuel-management-on-any-budget",
+          "verified_on": "2026-12-01"
+        },
+        "id": "e-j-ward"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "first-arriving",
@@ -81915,7 +82177,20 @@
       "by": "claude-opus-5:profile-batch-08",
       "ruled_by": "owner",
       "ruled_on": "2026-10-20"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Gemini Enterprise Agent Platform is listed as an alternative to IBM watsonx Orchestrate, and state governments run AI assistants on Google's platform.",
+        "source": {
+          "url": "https://www.softwarereviews.com/categories/523/products/12321/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "google-cloud"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "icc-innovation",
@@ -87154,7 +87429,53 @@
         "sector": "Transit & Parking",
         "category": "Suppliers & Services"
       }
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Workday sells cloud finance and HR to state, local and education buyers and is the usual head-to-head rival to Oracle Fusion in government ERP replacements.",
+        "source": {
+          "url": "https://www.panorama-consulting.com/?p=237864",
+          "verified_on": "2026-12-01"
+        },
+        "id": "workday"
+      },
+      {
+        "why": "Tyler's Enterprise ERP is built only for cities, counties and schools and is the main municipal-specialist alternative to Oracle's cloud ERP.",
+        "source": {
+          "url": "https://www.panorama-consulting.com/?p=237864",
+          "verified_on": "2026-12-01"
+        },
+        "id": "tyler-technologies"
+      },
+      {
+        "why": "Infor Public Sector sells ERP to states, cities, counties, K-12 districts and utilities, the same buyers Oracle targets, and is often replaced by or compared with Oracle.",
+        "source": {
+          "url": "https://www.panorama-consulting.com/?p=237864",
+          "verified_on": "2026-12-01"
+        },
+        "id": "infor"
+      },
+      {
+        "why": "CGI Advantage is a state and local government ERP suite that competes with Oracle in statewide financial system replacements.",
+        "source": {
+          "url": "https://www.panorama-consulting.com/?p=237864",
+          "verified_on": "2026-12-01"
+        },
+        "id": "cgi-technologies-and-solutions-inc"
+      },
+      {
+        "why": "SAP S/4HANA public-sector cloud and private editions are sold to state, local and education buyers against Oracle Fusion and PeopleSoft.",
+        "source": {
+          "url": "https://www.panorama-consulting.com/?p=237864",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "SAP",
+        "website": "https://www.sap.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "oracle-netsuite-for-government",
@@ -89793,7 +90114,20 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:claude",
       "ruled_on": "2026-09-13"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Senstar sells perimeter intrusion detection sensors, video analytics and video management to airports and critical infrastructure, the same outdoor perimeter detection job PureActiv does for airport and utility buyers.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/PureActiv-vs-Senstar/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "senstar"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "qualtrics",
@@ -91538,7 +91872,36 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:claude",
       "ruled_on": "2026-09-13"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Texas offers its school systems a choice of exactly these two vendors for managed endpoint detection and response, so K-12 buyers weigh them directly.",
+        "source": {
+          "url": "https://tea.texas.gov/academics/learning-support-and-programs/technology-planning/k-12-cybersecurity-initiative-faqs",
+          "verified_on": "2026-12-01"
+        },
+        "id": "crowdstrike"
+      },
+      {
+        "why": "Cortex XDR is ranked in the same endpoint detection and response roundup as SentinelOne and is a standard alternative for government security teams.",
+        "source": {
+          "url": "https://www.cryptika.com/top-10-best-endpoint-detection-response-edr-solutions-in-2026/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "palo-alto-networks"
+      },
+      {
+        "why": "Sophos Intercept X and its managed detection service are the usual alternative for schools and small local governments choosing an endpoint platform.",
+        "source": {
+          "url": "https://www.cryptika.com/top-10-best-endpoint-detection-response-edr-solutions-in-2026/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "sophos-inc"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "simforge",
@@ -92047,7 +92410,28 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:claude",
       "ruled_on": "2026-09-13"
-    }
+    },
+    "competitors": [
+      {
+        "why": "OCV's TheSheriffApp sells custom sheriff's-office apps with push alerts, tips and most-wanted pages, the same product StackBench sells as UCP for Sheriff's Offices, and counties price the two against each other.",
+        "source": {
+          "url": "https://www.yahoo.com/news/why-did-pierce-county-sheriff-174841440.html",
+          "verified_on": "2026-12-01"
+        },
+        "id": "thesheriffapp"
+      },
+      {
+        "why": "OCV's police-department app brand builds agency-branded apps with alerts and tips for city police, the same product as StackBench's UCP for Police Departments (the board's recruitment description of this site looks wrong).",
+        "source": {
+          "url": "https://patch.com/alabama/tuscaloosa/tuscaloosa-police-department-launches-new-mobile-app",
+          "verified_on": "2026-12-01"
+        },
+        "id": "thepoliceapp-com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "status-solutions-network",
@@ -92434,7 +92818,20 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:claude",
       "ruled_on": "2026-09-13"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Conduent operates state disbursement units and processes about a third of US child support payments, the same service Systems & Methods sells to the same state child support agencies.",
+        "source": {
+          "url": "https://www.route-fifty.com/tech-data/2019/10/after-30-years-south-carolina-finally-automated-its-child-support-system/160908/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "conduent"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "tootris-child-care-solutions",
@@ -97742,7 +98139,20 @@
       "by": "agent:descriptions-00",
       "ruled_by": "owner",
       "ruled_on": "2026-10-20"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Outdoor autonomous security patrol robots sold to cities, campuses and airports (San Antonio International Airport announced a K5 rollout); named by Ascento's own founder as one of its two closest competitors.",
+        "source": {
+          "url": "https://techcrunch.com/2023/09/11/ascento/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "knightscope"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "chargerback",
@@ -98793,7 +99203,28 @@
       "by": "claude-opus-5:profile-batch-08",
       "ruled_by": "owner",
       "ruled_on": "2026-10-20"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Sells the FODetect/RunWize radar-and-camera runway debris detection system to US airport authorities (Port of Seattle, Boston Logan); same FOD-detection job as InspectEx, fixed sensors instead of vehicle-mounted AI.",
+        "source": {
+          "url": "https://www.portseattle.org/node/1438",
+          "verified_on": "2026-12-01"
+        },
+        "id": "xsight-systems"
+      },
+      {
+        "why": "AI airfield inspection platform (LAIRA) on utility-vehicle sensors that flags pavement defects and FOD for an airport authority; the closest like-for-like rival to InspectEx's vehicle-mounted AI inspection.",
+        "source": {
+          "url": "https://www.esri.com/en-us/lg/industry/transportation/stories/san-bernardino-international-airport-arcgis-airfield-operations",
+          "verified_on": "2026-12-01"
+        },
+        "id": "airwai-inc"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "infax-inc",
@@ -101030,7 +101461,21 @@
     "govtech": true,
     "researched": true,
     "vendor_type": "GovTech Product",
-    "source": "AAAE 2026"
+    "source": "AAAE 2026",
+    "competitors": [
+      {
+        "why": "Doron sells ARFF, airfield operations and airport snow removal driving simulators to US public agencies via a Sourcewell cooperative contract, the same product and buyer as ThoroughTec's ARFF and snow removal simulators.",
+        "source": {
+          "url": "https://www.sourcewell-mn.gov/cooperative-purchasing/102325-DRN",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Doron Precision Systems",
+        "website": "https://doronprecision.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "tiba-parking-systems-llc",
@@ -101466,7 +101911,29 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "MaxSim ATC tower and radar simulators are sold to the same FAA Collegiate Training Initiative university programs; Kent State bought Adacel to modernize its simulators and also procured a UFA simulator.",
+        "source": {
+          "url": "https://www.airport-technology.com/?p=13038",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Adacel",
+        "website": "https://www.adacel.com"
+      },
+      {
+        "why": "Dallas Fort Worth is deploying ThoroughTec full-mission airside vehicle simulators, the same airside driver training that UFA ATVehicle serves at Omaha, Denver and Boston.",
+        "source": {
+          "url": "https://aviationindustry-news.com/dfw-introduces-simulation-technology-for-firefighting-and-airside-operations",
+          "verified_on": "2026-12-01"
+        },
+        "id": "thoroughtec-simulation-usa-inc"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "vector-airport-systems",
@@ -118838,7 +119305,36 @@
     "buyer_checked_on": "2026-09-11",
     "scope_note": "Public-sector only; no commercial buyer named. Describes itself as 'A single platform to transform documents and data into operational value and connect the flow of public funds across mission-critical government functions', and says roughly 60% of its staff have worked in government. FINDING: our category 'HR & Workforce' looks wrong. The site's named functions are procurement, contract lifecycle management, budget requests, grants management and legislative analysis \u2014 that is procurement/contracting and grants, not HR. Worth re-categorizing. Also note the federal U.S. Air Force work sits out",
     "sled_only": false,
-    "sled_only_why": "scope pass 2026-09-11: their own site names no non-government buyer. Government agencies \u2014 state and local first (CalPERS is the named customer), plus federal work with the U.S. Air Force."
+    "sled_only_why": "scope pass 2026-09-11: their own site names no non-government buyer. Government agencies \u2014 state and local first (CalPERS is the named customer), plus federal work with the U.S. Air Force.",
+    "competitors": [
+      {
+        "why": "OpenGov Procurement links purchasing requests to solicitation development, bidding, evaluation and contracts for US state and local governments, the same workflow Authorium sells; trade press lists OpenGov first among the government procurement AI tools in the field Authorium entered.",
+        "source": {
+          "url": "https://www.smartcitiesdive.com/news/authorium-steps-into-growing-field-ai-supported-government-procurement/745255/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "opengov"
+      },
+      {
+        "why": "Euna Procurement (formerly Bonfire) was awarded Choice Partners cooperative contract 25/039MF-04 in the same Electronic Procurement Software RFP that produced Authorium's contract 25/039MF-01, so cooperative members choose between them for the same job.",
+        "source": {
+          "url": "https://www.choicepartners.org/printvendordetails.php?id=5375",
+          "verified_on": "2026-12-01"
+        },
+        "id": "euna-solutions"
+      },
+      {
+        "why": "CobbleStone sells contract management and procurement software to state and local governments and holds Choice Partners contract 25/039MF-03 from the same Electronic Procurement Software RFP as Authorium's 25/039MF-01.",
+        "source": {
+          "url": "https://www.choicepartners.org/printvendordetails.php?id=5374",
+          "verified_on": "2026-12-01"
+        },
+        "id": "cobblestone-software"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "propelus",
@@ -142595,7 +143091,28 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:claude",
       "ruled_on": "2026-09-13"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Conduent sells state child support case systems (converted from its Delaware system for South Carolina after earlier vendors failed) and runs state disbursement units, the same buyer and job as Protech's CSE system work.",
+        "source": {
+          "url": "https://www.route-fifty.com/tech-data/2019/10/after-30-years-south-carolina-finally-automated-its-child-support-system/160908/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "conduent"
+      },
+      {
+        "why": "Fast Enterprises built Alaska's federally certified commercial-off-the-shelf child support system (FastCSE/ACSESS), a direct alternative to Protech for a state replacing a legacy CSE system.",
+        "source": {
+          "url": "https://www.route-fifty.com/digital-government/2026/03/alaska-sees-efficiency-gains-after-adopting-new-child-support-system/412497/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "fast-enterprises"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "sandata-technologies",
@@ -153860,7 +154377,20 @@
     "vendor_type": "GovTech Product",
     "source": "competitor sweep",
     "ats_note": "unwired 2026-11-29: the html board 'https://fieldware.com/careers' is FieldWare's, not Uptrust's - fieldware.com press releases (Nov 28, 2023): \"FieldWare Buys Uptrust in Justice System Tech Deal\" | page on file titled \"FieldWare Careers\"",
-    "board_owner": "FieldWare"
+    "board_owner": "FieldWare",
+    "competitors": [
+      {
+        "why": "Sells multi-channel court-date reminders and pretrial/probation check-in software to the same courts, public defenders and supervision agencies; Texas's statewide reminder program runs on it.",
+        "source": {
+          "url": "https://www.captira.com/pages/probation-court-reminder-software",
+          "verified_on": "2026-12-01"
+        },
+        "id": "ecourtdate"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "bi-incorporated",
@@ -156631,7 +157161,21 @@
     "sells_to_gov": "unclear",
     "buyer_source": "https://www.overstory.com/case-studies",
     "buyer_checked_on": "2026-09-11",
-    "scope_note": "This one does not fit the board's premise well. Every US customer named on the homepage, case studies and /wildfire page is an investor-owned utility or a member-owned electric cooperative - both private entities, not public buyers. The only publicly-owned utilities named are foreign: BC Hydro (British Columbia crown corporation), Hydro Ottawa (owned by the City of Ottawa), Copel (Brazilian state-controlled) and Red Electrica (Spain). No US state, county, city, fire agency or land-management agency appears anywhere I read, so sells_to_gov is 'unclear' for SLED purposes rather than 'no' - the f"
+    "scope_note": "This one does not fit the board's premise well. Every US customer named on the homepage, case studies and /wildfire page is an investor-owned utility or a member-owned electric cooperative - both private entities, not public buyers. The only publicly-owned utilities named are foreign: BC Hydro (British Columbia crown corporation), Hydro Ottawa (owned by the City of Ottawa), Copel (Brazilian state-controlled) and Red Electrica (Spain). No US state, county, city, fire agency or land-management agency appears anywhere I read, so sells_to_gov is 'unclear' for SLED purposes rather than 'no' - the f",
+    "competitors": [
+      {
+        "why": "Treeline satellite vegetation-risk software for utilities, including city-owned systems; a third-party US utility vendor review lists it with AiDash and Overstory as satellite vegetation vendors.",
+        "source": {
+          "url": "https://parse.gl/topics/satellite-imaging-insight-providers-for-us-utilities",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "LiveEO",
+        "website": "https://www.live-eo.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "alchera-x",
@@ -158387,7 +158931,28 @@
       "on": "2026-10-20",
       "by": "owner",
       "why": "owner 2026-10-20 'yes take whoosh off': the website on file, whoosh.com, is a glass screen-cleaner company, and the parking-payments Whoosh this record describes (Ottawa, 2021) could not be identified; held until someone can"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Sells mobile parking payment, digital permits and enforcement to cities; Tacoma is moving its signed pay-by-app options from Flowbird (Whoosh's successor) to Passport and ParkMobile.",
+        "source": {
+          "url": "https://tacoma.gov/government/departments/public-works/parking/parking-system-updates/mobile-app-payment-options-for-parking/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "passport"
+      },
+      {
+        "why": "Pay-by-phone vendor that US cities offer beside Flowbird apps for metered parking, a direct substitute for the Whoosh app.",
+        "source": {
+          "url": "https://www.newportbeachca.gov/government/departments/finance/revenue-division/parking-information/pay-by-cell-parking",
+          "verified_on": "2026-12-01"
+        },
+        "id": "paybyphone"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "data-ticket",
@@ -160669,7 +161234,20 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://highlandfleets.com/projects/",
     "buyer_checked_on": "2026-09-11",
-    "scope_note": "The projects page is the evidence and it is almost wall-to-wall public school districts - Highland calls itself the #1 owner/operator of EV school buses under contract in the US. The 'yes' on outside-government is narrow and I want it read that way: three entries on that page are private companies - Beacon Mobility (MA), GreenPower Motor Co. (NM) and Attridge Transportation (Ontario, Canada) - all labelled 'Service Provider', i.e. private bus operators/suppliers rather than commercial fleets in a different market. Highland also markets a /commercial-evs/ offering, but I fetched that page and i"
+    "scope_note": "The projects page is the evidence and it is almost wall-to-wall public school districts - Highland calls itself the #1 owner/operator of EV school buses under contract in the US. The 'yes' on outside-government is narrow and I want it read that way: three entries on that page are private companies - Beacon Mobility (MA), GreenPower Motor Co. (NM) and Attridge Transportation (Ontario, Canada) - all labelled 'Service Provider', i.e. private bus operators/suppliers rather than commercial fleets in a different market. Highland also markets a /commercial-evs/ offering, but I fetched that page and i",
+    "competitors": [
+      {
+        "why": "Zum is a transportation-as-a-service provider that finances and deploys electric school bus fleets with charging for districts such as Oakland, the alternative a district weighs against Highland's overlay model of keeping its existing operator.",
+        "source": {
+          "url": "https://canarymedia.com/articles/clean-fleets/us-schools-can-subscribe-to-an-electric-school-bus-fleet-at-prices-that-beat-diesel",
+          "verified_on": "2026-12-01"
+        },
+        "id": "zum"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "kajeet",
@@ -181779,7 +182357,36 @@
       "by": "agent:descriptions-04",
       "ruled_by": "owner",
       "ruled_on": "2026-09-08"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Lists Participatory Budgeting and Voting and Prioritization as features for local governments, with US city customers, so a city could weigh it against Balancing Act's Prioritize.",
+        "source": {
+          "url": "https://slashdot.org/software/p/Balancing-Act/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "go-vocal"
+      },
+      {
+        "why": "Its Fund It tool gives residents a virtual budget to allocate across projects, sold to local and state governments and utilities (City of Seattle), the same job as Balancing Act's budget simulation.",
+        "source": {
+          "url": "https://slashdot.org/software/p/Balancing-Act/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "open-point"
+      },
+      {
+        "why": "Its EngagementHQ resident-engagement product lets communities allocate budget and comment on priorities, overlapping Balancing Act's budget input and Prioritize, and it sells to the same city and county buyers.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Balancing-Act/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "granicus"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "munetrix",
@@ -183519,7 +184126,20 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep"
+    "source": "competitor sweep",
+    "competitors": [
+      {
+        "why": "Miovision sells video-based traffic management that counts vehicles, pedestrians and cyclists for city and state traffic agencies, the same counting job Numina's curb sensors do for the same transportation buyers.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Numina-vs-Miovision/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "miovision"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "equivant",
@@ -206926,7 +207546,28 @@
       "by": "agent:descriptions-02",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Library-licensed web mapping and demographic indicator platform for public and academic libraries; Temple and Penn library guides present it as one of the three tools patrons choose between, and public libraries moved patrons from retired DemographicsNow to either it or SimplyAnalytics.",
+        "source": {
+          "url": "https://guides.temple.edu/online-mapping",
+          "verified_on": "2026-12-01"
+        },
+        "id": "policymap"
+      },
+      {
+        "why": "Census and demographic mapping subscription sold to university and public libraries; Penn's library guide frames it, SimplyAnalytics and PolicyMap as the three online mapping tools to pick from (Social Explorer already lists SimplyAnalytics, so this adds the reverse link).",
+        "source": {
+          "url": "https://guides.library.upenn.edu/online_mapping",
+          "verified_on": "2026-12-01"
+        },
+        "id": "social-explorer"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "ad-astra-information-systems",
@@ -216526,7 +217167,60 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: CoSN 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Classroom management and web filtering for K-12 districts; an independent directory lists Hapara as a GoGuardian alternative.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/GoGuardian/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "goguardian"
+      },
+      {
+        "why": "Securly Classroom and Securly Filter are sold to K-12 districts for classroom monitoring and web filtering; listed as a Hapara alternative.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Hapara/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "securly"
+      },
+      {
+        "why": "Lightspeed Classroom Management and filtering for K-12 districts; listed as a Hapara alternative.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Hapara/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "lightspeed-systems"
+      },
+      {
+        "why": "Cloud K-12 platform combining classroom management and web filtering; listed as a Hapara alternative.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Hapara/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "blocksi"
+      },
+      {
+        "why": "Classwize is Linewize's classroom screen-visibility product for schools and districts; listed as a Hapara alternative.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Hapara/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "linewize"
+      },
+      {
+        "why": "Impero Classroom is classroom management software for schools; listed as a Hapara alternative.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Hapara/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "impero-software"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "typing-com",
@@ -218903,7 +219597,20 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Harvey Mudd College's IT group demoed FeedbackFruits specifically to enable oral assessment at scale, with video or audio responses graded against rubrics, which is the job RhetorixLab sells for.",
+        "source": {
+          "url": "https://www.hmc.edu/cis/?p=7574",
+          "verified_on": "2026-12-01"
+        },
+        "id": "feedbackfruits"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "starrez",
@@ -224088,7 +224795,20 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Turnitin Clarity records pasted text, writing time and draft history for instructors and is sold to institutions, which is the same faculty-facing job as OKhuman's stamp; PlagiarismToday lists it with OkHuman as a way to show writing is human.",
+        "source": {
+          "url": "https://www.plagiarismtoday.com/2026/08/11/how-to-prove-that-your-writing-is-not-ai/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "turnitin"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "pathify",
@@ -235017,7 +235737,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: EDUCAUSE 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Kuali Build is named beside InfoReady as one of the two internal grantmaking tools focused mainly on the education market.",
+        "source": {
+          "url": "https://listedtech.com/?p=5551",
+          "verified_on": "2026-12-01"
+        },
+        "id": "kuali"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "modo-labs",
@@ -236976,7 +237709,38 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Email protection sold to state, local and education buyers; listed as a direct alternative to Abnormal on a peer-review comparison site, and a higher-ed college evaluated both.",
+        "source": {
+          "url": "https://www.peerspot.com/products/abnormal-security-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "id": "proofpoint-inc"
+      },
+      {
+        "why": "Cloud email security and archiving used by school districts; named as an Abnormal alternative on a peer-review site.",
+        "source": {
+          "url": "https://www.peerspot.com/products/abnormal-security-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Mimecast",
+        "website": "https://www.mimecast.com"
+      },
+      {
+        "why": "Email security and phishing protection with a dedicated education and government offer and US school district customers; named as an Abnormal alternative on a peer-review site.",
+        "source": {
+          "url": "https://www.peerspot.com/products/abnormal-security-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "IRONSCALES",
+        "website": "https://ironscales.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "action1",
@@ -238157,7 +238921,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: NACUBO 2026; GFOA 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "University advancement offices choose between Raiser's Edge NXT and Salesforce's education and nonprofit CRM for donor and alumni management, and Blackbaud's annual report names Salesforce as a competitor.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1280058/000128005826000006/blkb-20251231.htm",
+          "verified_on": "2026-12-01"
+        },
+        "id": "salesforce"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "blr",
@@ -240541,7 +241318,38 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: EDUCAUSE 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "CyberArk's privileged access management is Delinea's most frequently named rival, and CyberArk is now part of Palo Alto Networks, which sells the product as Idira, so it matches the Palo Alto Networks entry already on the board.",
+        "source": {
+          "url": "https://www.peerspot.com/products/comparisons/cyberark-privileged-access-manager_vs_delinea-secret-server",
+          "verified_on": "2026-12-01"
+        },
+        "id": "palo-alto-networks"
+      },
+      {
+        "why": "BeyondTrust Password Safe and endpoint privilege management are sold against Secret Server and Privilege Manager for the same IT security buyers, including public universities.",
+        "source": {
+          "url": "https://www.peerspot.com/products/comparisons/beyondtrust-password-safe_vs_delinea-secret-server",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "BeyondTrust",
+        "website": "https://www.beyondtrust.com"
+      },
+      {
+        "why": "KeeperPAM and Keeper's enterprise password and secrets vault are weighed against Secret Server by the same agency and university IT buyers, and Keeper sells a government platform to state and local agencies.",
+        "source": {
+          "url": "https://www.peerspot.com/products/comparisons/delinea-secret-server_vs_keeper-enterprise-password-manager",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Keeper Security",
+        "website": "https://www.keepersecurity.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "docusign-inc",
@@ -242268,7 +243076,21 @@
     "vendor_type": "GovTech Product",
     "source": "conference sweep: EDUCAUSE 2026",
     "researched": true,
-    "ats_note": "wired 2026-11-22: gigamon.com links to the board (seen 2 times); the board names \"Gigamon\"; 21 postings read"
+    "ats_note": "wired 2026-11-22: gigamon.com links to the board (seen 2 times); the board names \"Gigamon\"; 21 postings read",
+    "competitors": [
+      {
+        "why": "NETSCOUT sells packet-flow visibility switches and network monitoring to state and local IT teams, and a review site compares it against Gigamon and Ixia in one three-way page.",
+        "source": {
+          "url": "https://www.peerspot.com/products/comparisons/gigamon-deep-observability-pipeline_vs_ixia-network-packet-brokers_vs_netscout-network-application-observability",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "NETSCOUT",
+        "website": "https://www.netscout.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "businessolver",
@@ -244243,7 +245065,21 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "10ZiG sells RepurpOS endpoint software and thin and zero clients to US school districts and is named by a trade publication as one of the Linux endpoint OS vendors alongside IGEL.",
+        "source": {
+          "url": "https://www.virtualizationreview.com/articles/2026/01/29/the-thin-client-landscape-part-1.aspx",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "10ZiG Technology",
+        "website": "https://www.10zig.com/"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "incode-technologies",
@@ -244817,7 +245653,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "SecurityScorecard sells external cyber risk ratings to insurers and, through a county association deal, to local governments, the same monitoring job KYND does for pools; a software directory compares the two.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/KYND-vs-SecurityScorecard/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "securityscorecard"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "kyriba",
@@ -245694,7 +246543,30 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Hybrid file server replacement and remote file access platform that a city or agency would weigh against MyWorkDrive to retire VPN access to on-premises file shares.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/Egnyte-vs-MyWorkDrive/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Egnyte",
+        "website": "https://www.egnyte.com"
+      },
+      {
+        "why": "Self-hosted file sharing and remote file server access product that installs over existing infrastructure and is sold to government agencies, the same job MyWorkDrive is bought for.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/FileCloud-vs-MyWorkDrive/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "FileCloud",
+        "website": "https://www.filecloud.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "netskope",
@@ -245948,7 +246820,21 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Vanderbilt University replaced its Ping single sign-on with Okta, showing the two are weighed head to head by university IT; Ping also sells identity access to state and local agencies.",
+        "source": {
+          "url": "https://vanderbilthustler.com/2025/04/02/cybersecurity-authentication-to-transition-from-duo-mobile-to-okta-sso-okta-verify/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Ping Identity",
+        "website": "https://www.pingidentity.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "omnissa",
@@ -247458,7 +248344,21 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "AbsenceSoft sells leave of absence and ADA accommodation management software with dedicated K-12 district and higher education pages, the same leave and accommodation job Pulpstream sells to public-sector HR teams, and both are listed as exhibitors at the public sector HR association's 2026 conference.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/AbsenceSoft-vs-Pulpstream/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "AbsenceSoft",
+        "website": "https://absencesoft.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "qlik",
@@ -249973,7 +250873,21 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Closest pure application-allowlisting rival, listed as an alternative to ThreatLocker and marketed to US state and local governments.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/product/ThreatLocker/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Airlock Digital",
+        "website": "https://www.airlockdigital.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "tikler",
@@ -253651,7 +254565,29 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: CoSN 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Apple-only device management and security platform sold to K-12 schools and districts, listed by a software directory as an alternative to Jamf Pro.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Jamf-Pro-vs-Mosyle/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Mosyle",
+        "website": "https://mosyle.com"
+      },
+      {
+        "why": "Its Mobile Device Management product is a cloud MDM for district IT teams and appears as an alternative to Jamf School.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Jamf-School/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "lightspeed-systems"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "labware-inc",
@@ -255138,7 +256074,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Makes fire station alerting systems (MAX Fire Station Alerting, IP station alerting, Model 25 encoder) for fire departments and dispatch centers.",
+        "source": {
+          "url": "https://www.nielsoncom.com/fire-station-alerting-systems/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "zetron"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "pulsepoint",
@@ -256750,7 +257699,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "BoardDocs is the best-known paperless meeting and governance platform sold to school boards, the same buyer and job as Sparq Meetings and policy publishing.",
+        "source": {
+          "url": "https://schooldataleadership.org/systems/board-management?listview=2",
+          "verified_on": "2026-12-01"
+        },
+        "id": "diligent"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "zed-digital",
@@ -262914,7 +263876,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: GovTech 100 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Sells traffic-speed and roadway analytics to state and local governments, the same buyers and the same traffic-data job as UrbanLogiq's traffic and transportation product; the two list each other as alternatives on SourceForge.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Transportation-Data-Analytics/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "urban-sdk"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "brandt-information-services",
@@ -264182,7 +265157,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Lightcast sells labor market and skills data and analytics to workforce boards, economic developers and colleges, the same buyers and job as JobsEQ, and software directories list it as a JobsEQ alternative.",
+        "source": {
+          "url": "https://slashdot.org/software/p/JobsEQ",
+          "verified_on": "2026-12-01"
+        },
+        "id": "lightcast"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "green-river",
@@ -264995,7 +265983,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Texas Homeless Network, the state CoC lead, contracts Green River to run the statewide HMIS data warehouse, the same job as Simtech's HomelessData.com data warehouse for CoCs.",
+        "source": {
+          "url": "https://www.thn.org/thdsn/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "green-river"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "helpseeker-technologies",
@@ -265349,7 +266350,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "owner 2026-10-21: add infilla.com; APA California Chapter 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Sells a permit guide, application assistant and first-review triage to city permitting departments (Bellevue, Louisville), matching Infilla's guided intake, answer base and review tools for the same buyers.",
+        "source": {
+          "url": "https://bellevuewa.gov/city-government/departments/ITD/innovation-programs/innovation-partnerships/innovation-partnership-govstreamai",
+          "verified_on": "2026-12-01"
+        },
+        "id": "govstream-ai"
+      },
+      {
+        "why": "Seed confirmed: AI agents for city and county permitting that read applications and draft review output, aimed at the same planning and land-use departments as Infilla.",
+        "source": {
+          "url": "https://www.ycombinator.com/companies/verdant",
+          "verified_on": "2026-12-01"
+        },
+        "id": "verdant"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "24pet",
@@ -265373,7 +266395,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: Animal Care Expo 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Shelter staff weigh a PetPoint-to-Shelterluv switch head to head, and Shelterluv sells to government shelters, animal control and field services and runs its own microchip registry.",
+        "source": {
+          "url": "https://forum.maddiesfund.org/discussion/switching-from-petpoint-to-shelterluv",
+          "verified_on": "2026-12-01"
+        },
+        "id": "shelterluv"
+      },
+      {
+        "why": "Sells shelter and animal-control management software to municipalities; a county animal services user in a peer forum thread on shelter software with an animal-control component reports moving to it, and the same thread names PetPoint as the other option.",
+        "source": {
+          "url": "https://forum.maddiesfund.org/discussion/animal-shelter-software",
+          "verified_on": "2026-12-01"
+        },
+        "id": "shelterbuddy"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "here-technologies",
@@ -265448,7 +266491,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: NSGIC 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "TomTom sells maps, real-time traffic and traffic analytics to the same city and state transportation buyers, and a third-party software directory lists HERE as TomTom's closest alternative.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/TomTom/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "tomtom-international"
+      },
+      {
+        "why": "INRIX sells probe-based roadway speed, congestion and mobility analytics to DOTs, MPOs and cities, and a third-party software directory lists HERE as the first alternative to its INRIX IQ product.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/INRIX-IQ/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "inrix"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "arcos-inc",
@@ -265767,7 +266831,46 @@
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
     "researched": true,
-    "ats_note": "wired 2026-11-21: claroty.com/open-positions loads the board; the board names \"Claroty\"; 37 postings read"
+    "ats_note": "wired 2026-11-21: claroty.com/open-positions loads the board; the board names \"Claroty\"; 37 postings read",
+    "competitors": [
+      {
+        "why": "Gartner's CPS protection platform ranking places Armis directly beside Claroty and Nozomi, and Armis sells IT, OT and IoT asset visibility to the same state, local and education agencies.",
+        "source": {
+          "url": "https://www.bankinfosecurity.com/claroty-nozomi-armis-top-cyber-physical-security-rankings-a-27632",
+          "verified_on": "2026-12-01"
+        },
+        "id": "armis"
+      },
+      {
+        "why": "Nozomi sells the same OT/IoT monitoring and threat detection to water utilities, ports and transit agencies, and trade press ranks it with Claroty as a pure-play CPS vendor.",
+        "source": {
+          "url": "https://www.bankinfosecurity.com/claroty-nozomi-armis-top-cyber-physical-security-rankings-a-27632",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Nozomi Networks",
+        "website": "https://www.nozominetworks.com"
+      },
+      {
+        "why": "Dragos sells industrial control system security to water and electric utilities, including municipal power, and sits in the same pure-play OT group as Claroty in Gartner's ranking.",
+        "source": {
+          "url": "https://www.bankinfosecurity.com/claroty-nozomi-armis-top-cyber-physical-security-rankings-a-27632",
+          "verified_on": "2026-12-01"
+        },
+        "id": "dragos"
+      },
+      {
+        "why": "Forescout sells device discovery and segmentation across IT, OT and IoT to state and local buyers through state contracts, and Gartner scored it just behind the top CPS platforms.",
+        "source": {
+          "url": "https://www.bankinfosecurity.com/claroty-nozomi-armis-top-cyber-physical-security-rankings-a-27632",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Forescout",
+        "website": "https://www.forescout.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "copa-data",
@@ -265791,7 +266894,37 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "VTScada is SCADA software sold to municipal water, wastewater and power utilities, the same buyers and job as zenon, and SourceForge's curated zenon alternatives list names it second.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/zenon/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "trihedral-engineering"
+      },
+      {
+        "why": "Ignition SCADA is used by water utilities and city utility departments for the same SCADA and HMI jobs as zenon, and SourceForge lists it as a zenon alternative.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/zenon/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Inductive Automation",
+        "website": "https://inductiveautomation.com/"
+      },
+      {
+        "why": "AVEVA InTouch HMI and System Platform SCADA are weighed against zenon by power and water utilities, and SourceForge lists AVEVA InTouch HMI as a zenon alternative.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/zenon/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "aveva-software-llc"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "dragos",
@@ -265861,7 +266994,37 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Claroty sells OT/xIoT security to water, energy and state and local government buyers and is the first alternative PeerSpot names for Dragos Platform.",
+        "source": {
+          "url": "https://www.peerspot.com/products/dragos-platform-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "id": "claroty"
+      },
+      {
+        "why": "Nozomi Networks sells OT/IoT security monitoring to electric utilities, water systems and state and local public authorities, and PeerSpot names it as a top Dragos alternative.",
+        "source": {
+          "url": "https://www.peerspot.com/products/dragos-platform-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Nozomi Networks",
+        "website": "https://www.nozominetworks.com/"
+      },
+      {
+        "why": "Armis Centrix for OT/IoT security is sold to public-sector and utility operators and PeerSpot sets it directly against Dragos Platform.",
+        "source": {
+          "url": "https://www.peerspot.com/products/dragos-platform-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "id": "armis"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "easymetering-llc",
@@ -265936,7 +267099,36 @@
     "researched": true,
     "also_known_as": [
       "EDMI LIMITED"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Trade press names Itron and EDMI together as the companies accelerating AMI 2.0 deployments; both sell smart electric meters and grid-edge platforms to co-ops and public power.",
+        "source": {
+          "url": "https://www.tdworld.com/smart-utility/news/55413310/ami-20-evolution-how-advanced-metering-companies-and-utilities-are-leveraging-next-gen-solutions-for-greater-consumer-visibility",
+          "verified_on": "2026-12-01"
+        },
+        "id": "itron"
+      },
+      {
+        "why": "Listed in the same US smart meter competitive matrix as EDMI; Landis+Gyr sells AMI meters and head-end to US electric utilities, the same job EDMI is pitching.",
+        "source": {
+          "url": "https://www.mordorintelligence.com/industry-reports/united-states-smart-meter-market/companies",
+          "verified_on": "2026-12-01"
+        },
+        "id": "landis-gyr"
+      },
+      {
+        "why": "Appears with EDMI in the same US smart meter matrix; Aclara sells AMI meters and grid sensing to public power, co-op and water utilities.",
+        "source": {
+          "url": "https://www.mordorintelligence.com/industry-reports/united-states-smart-meter-market/companies",
+          "verified_on": "2026-12-01"
+        },
+        "id": "aclara-technologies"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "esmart-systems-as",
@@ -265960,7 +267152,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "PowerAI analyzes drone imagery of power lines for defects, sold to utilities including the New York Power Authority through open bidding; an analyst profile calls eSmart a direct feature-for-feature competitor.",
+        "source": {
+          "url": "https://www.teardown.ai/companies/buzz-solutions",
+          "verified_on": "2026-12-01"
+        },
+        "id": "buzz-solutions"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "felt",
@@ -265984,7 +267189,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "ArcGIS is the incumbent web GIS that city and county GIS staff would weigh Felt against, and press coverage of Felt names it as the biggest competitor.",
+        "source": {
+          "url": "https://techcrunch.com/2021/08/10/felt-raised-4-5-million-to-get-you-to-think-in-maps",
+          "verified_on": "2026-12-01"
+        },
+        "id": "esri"
+      },
+      {
+        "why": "CARTO sells a cloud spatial analytics and mapping platform to city and government agencies, and a third-party software comparison site sets it directly against Felt.",
+        "source": {
+          "url": "https://www.spotsaas.com/compare/carto-vs-felt",
+          "verified_on": "2026-12-01"
+        },
+        "id": "carto"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "firescape-inc",
@@ -266015,7 +267241,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Wildfire risk modeling for electric utilities (including a Colorado co-op) and state fire agencies; sits beside Firescape in the EPRI wildfire technology database.",
+        "source": {
+          "url": "https://distribution.epri.com/wildfire/public/wildfire-tech-database/modeling-simulation/active-fire-spread/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "technosylva"
+      },
+      {
+        "why": "AI wildfire risk platform for utilities with a municipal utility (Seattle City Light) as a named partner.",
+        "source": {
+          "url": "https://heatmap.news/technology/ai-fire-prevention",
+          "verified_on": "2026-12-01"
+        },
+        "id": "rhizome"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "gridtwin",
@@ -266127,7 +267374,38 @@
     "researched": true,
     "also_known_as": [
       "Irth Solutions"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Cloud 811 ticket management sold to utilities and municipalities (city logos on its site); the City of San Diego listed a DigAlert positive-response ticket management RFP awarded to KorTerra, Inc. in 2025, a head-to-head buyer choice, and a state one-call center lists both Irth and KorTerra as options for member utilities.",
+        "source": {
+          "url": "https://zipdo.co/best/811-ticket-management-software/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "KorTerra",
+        "website": "https://korterra.com"
+      },
+      {
+        "why": "BOSS811 is one-call locate ticket management marketed to municipalities, water and sewer utilities and locators, and is offered through a Texas state cooperative (DIR) contract; a one-call center lists it next to Irth for member utilities.",
+        "source": {
+          "url": "https://zipdo.co/best/811-ticket-management-software/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "boss-solutions"
+      },
+      {
+        "why": "LOGiX locate and 811 ticket management sold to utilities, municipalities and 811 centers; its site shows US public customers such as a large city water and power department, a state transportation department and several city and county governments, and it is ranked beside Irth in the same category.",
+        "source": {
+          "url": "https://zipdo.co/best/811-ticket-management-software/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Norfield",
+        "website": "https://norfielddp.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "journyx",
@@ -266151,7 +267429,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "TimeClock Plus is time and attendance software whose maker says thousands of state and local agencies run on it, the same timekeeping job Journyx sells to counties and municipal utilities; third-party software directories pair the two as compare/alternative products.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/Journyx-vs-TimeClock-Plus/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "tcp-software"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "kevala-inc",
@@ -266223,7 +267514,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Sells an AI inspection platform that reads imagery of distribution poles for defects such as bad pole-top pins; a Michigan municipal utility runs it, so a public-power buyer weighing AI pole-condition inspection could set it beside Noteworthy's drive-by approach (drone imagery versus fleet cameras).",
+        "source": {
+          "url": "https://www.publicpower.org/periodical/article/coldwater-board-public-utilities-deploying-ai-prevent-grid-outages",
+          "verified_on": "2026-12-01"
+        },
+        "id": "esmart-systems-as"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "oati",
@@ -266257,7 +267561,28 @@
     "researched": true,
     "also_known_as": [
       "Open Access Technology International Inc"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "GE Vernova's GridOS DERMS and ADMS go to public and investor utilities, and Verdantix names it a Leader in the same DERMS evaluation as OATI.",
+        "source": {
+          "url": "https://www.verdantix.com/report/green-quadrant--derms-2025",
+          "verified_on": "2026-12-01"
+        },
+        "id": "ge-vernova"
+      },
+      {
+        "why": "AspenTech OSI sells DERMS with SCADA, EMS and ADMS to municipal utilities and co-ops, and Verdantix names it a Leader alongside OATI.",
+        "source": {
+          "url": "https://www.verdantix.com/insights/blog/first-derms-green-quadrant--what-we-learned-from-comparing-10-leading-providers",
+          "verified_on": "2026-12-01"
+        },
+        "id": "aspentech-osi"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "pointerra",
@@ -266329,7 +267654,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Sells AI mountaintop camera stations for early wildfire detection to fire agencies, counties and municipal utilities (Austin Energy, Aspen and Carbondale fire districts), the same buyers and job as SYTIS's fixed thermal cameras.",
+        "source": {
+          "url": "https://www.firerescue1.com/artificial-intelligence/ai-tech-aims-to-improve-wildfire-alert-time",
+          "verified_on": "2026-12-01"
+        },
+        "id": "pano-ai"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "ubiik-inc",
@@ -266377,7 +267715,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: FDIC International 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Cloud platform that digitizes vehicle, station, PPE, SCBA, supply and controlled-substance checks for fire and EMS agencies, the closest like-for-like product.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/PSTrax/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "pstrax"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "fireprograms-software",
@@ -266401,7 +267752,52 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: FDIC International 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "RedAlert is an all-in-one fire RMS for career, volunteer and combination departments, the same product and buyer as FirePrograms; a SourceForge comparison page pairs the two.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/FirePrograms-vs-RedAlert/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "alpine-software-corp"
+      },
+      {
+        "why": "Responserack sells volunteer-department fire RMS that replaces NFIRS reporting, aimed at the same small departments as FirePrograms' entry package.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/FirePrograms-vs-Responserack/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "responserack"
+      },
+      {
+        "why": "First Due sells a cloud fire RMS with inspections, training and reporting that competes for the same career-department budgets; a SourceForge comparison page pairs it with FirePrograms.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/FirePrograms-vs-First-Due/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "first-due"
+      },
+      {
+        "why": "ImageTrend sells a fire and EMS records platform to the same departments; a SourceForge comparison page pairs it with FirePrograms.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/FirePrograms-vs-ImageTrend/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "imagetrend"
+      },
+      {
+        "why": "ESO Fire RMS (successor to FIREHOUSE Software) is the largest fire RMS offering sold to the same departments; a SourceForge comparison page pairs FIREHOUSE Software with FirePrograms.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/FIREHOUSE-Software-vs-FirePrograms/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "eso"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "hotwash",
@@ -266449,7 +267845,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: FDIC International 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "ArcGIS Indoors is Esri's indoor mapping product for campuses, airports and public buildings, the same job as Mappedin VenueOS; a SourceForge comparison page pairs the two.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/ArcGIS-Indoors-vs-Mappedin/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "esri"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "respondermap",
@@ -266504,7 +267913,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: FDIC International 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Sells ActiveAlert CAD-to-phone alerting plus an ActiveComms radio bridge to fire departments, the same volunteer and small-department buyers and the same alert-plus-radio job as Tango Tango.",
+        "source": {
+          "url": "https://zipdo.co/best/volunteer-fire-department-software/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "active911"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "drivewyze-inc",
@@ -266600,7 +268022,29 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Activu sells vis/ability control-room video wall software and controllers to EOCs, RTCCs, sheriff and police departments and utilities, and holds a Texas DIR contract: the same job and buyers as Userful.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Activu-vs-Userful/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "activu-corporation"
+      },
+      {
+        "why": "Hiperwall sells software-based AV-over-IP video wall control for EOCs, NOCs, SOCs and mobile command, with public safety, education and utility markets, directly overlapping Userful's software-defined video wall platform.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Hiperwall-vs-Userful/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Hiperwall",
+        "website": "https://hiperwall.com/"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "utilismart-corporation",
@@ -266710,7 +268154,45 @@
     "also_known_as": [
       "CGI Technologies and Solutions Inc.",
       "CGI Federal"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Washington State picked Workday for its statewide finance and HR system, the same kind of job state buyers put to CGI Advantage.",
+        "source": {
+          "url": "https://govtech.com/computing/where-are-states-on-the-path-to-upgrading-erp-systems",
+          "verified_on": "2026-12-01"
+        },
+        "id": "workday"
+      },
+      {
+        "why": "SAP S/4HANA Public Sector is the enterprise ERP that large state agencies (Illinois among them) weigh against a government-specialist ERP such as CGI Advantage.",
+        "source": {
+          "url": "https://pickmysoft.com/blog/best-government-public-sector-erp-software",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "SAP",
+        "website": "https://www.sap.com"
+      },
+      {
+        "why": "Infor CloudSuite Public Sector is a purpose-built state and local government ERP, and Idaho runs its statewide ERP on it, so it is shortlisted against CGI Advantage for state work.",
+        "source": {
+          "url": "https://kreativecoretech.com/best-public-sector-erp-systems/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "infor"
+      },
+      {
+        "why": "Tyler's Enterprise ERP is the other government-only ERP specialist, and counties and larger cities weigh it directly against CGI Advantage.",
+        "source": {
+          "url": "https://pickmysoft.com/blog/best-government-public-sector-erp-software",
+          "verified_on": "2026-12-01"
+        },
+        "id": "tyler-technologies"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "clean-power-research",
@@ -266765,7 +268247,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Overhead line sensors plus analytics for fault detection and load monitoring, used by municipal utilities such as JEA; the direct product-for-product alternative to EGM's sensors.",
+        "source": {
+          "url": "https://marketintelo.com/report/distribution-line-sensor-market",
+          "verified_on": "2026-12-01"
+        },
+        "id": "sentient-energy"
+      },
+      {
+        "why": "Pole-mounted Gridscope sensors for fault detection and location on distribution lines, piloted by municipal public power members of UAMPS; sold for the same fault-location job as EGM's Meta-Alert.",
+        "source": {
+          "url": "https://distribution.epri.com/wildfire/public/wildfire-tech-database/asset-condition-monitoring/line-sensing-technology/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "gridware"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "ensight-plus-llc",
@@ -266841,7 +268344,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "A third-party comparison page sets OATI's webCTRM energy trading and risk system directly against PCI's ETRM; OATI sells market, scheduling and trading software to municipal utilities, co-ops and grid operators.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/OATI-webCTRM-vs-PCI-ETRM/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "oati"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "resilient-link",
@@ -266916,7 +268432,20 @@
     "researched": true,
     "also_known_as": [
       "Weave Grid, Inc. (WeaveGrid)"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Virtual Peaker sells a cloud DER platform with EV managed charging to utilities and co-ops, the same program WeaveGrid runs for utilities.",
+        "source": {
+          "url": "https://tdworld.com/electrification/article/21270381/virtual-peaker-ev-charging-solution-helps-utilities-manage-ev-loads",
+          "verified_on": "2026-12-01"
+        },
+        "id": "virtual-peaker"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "alpine-software-corp",
@@ -266940,7 +268469,52 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: FDIC International 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Cloud fire RMS suite with incident reporting, scheduling, inspections and pre-plans sold to the same volunteer, combination and career departments; SourceForge pairs it directly with RedAlert.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/RedAlert/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "first-due"
+      },
+      {
+        "why": "ESO Fire RMS is a fire records system with state and NERIS-era reporting sold to the same fire departments; SourceForge has a head-to-head chart with RedAlert.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/ESO-Fire-RMS-vs-RedAlert/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "eso"
+      },
+      {
+        "why": "Fire reporting and records platform for fire and EMS agencies that overlaps RedAlert on incident reporting and compliance; SourceForge has a head-to-head chart with RedAlert.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/ImageTrend-vs-RedAlert/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "imagetrend"
+      },
+      {
+        "why": "Fire RMS with NERIS reporting, inspections, staffing and training sold to volunteer and career departments, the closest like-for-like product; SourceForge has a head-to-head chart with RedAlert.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/FirePrograms-vs-RedAlert/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "fireprograms-software"
+      },
+      {
+        "why": "Cloud incident reporting, training and apparatus-check software built for volunteer fire departments, the low-cost alternative a volunteer chief weighs against RedAlert; SourceForge pairs it with RedAlert.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/RedAlert/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "responserack"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "sims-u-share",
@@ -266964,7 +268538,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: FDIC International 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Fire Studio builds fire and incident scenarios from local photos for fire department officer and company training; a trade magazine review covers it side by side with SimsUshare.",
+        "source": {
+          "url": "https://www.fireapparatusmagazine.com/2017/04/04/smart-decision-making-with-computer-fireground-simulators/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "digital-combustion"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "streetwise-response-software",
@@ -266988,7 +268575,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: FDIC International 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Mobile incident command and response software with maps and pre-plans, sold to fire departments as an alternative to mobile data terminal software.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/product/StreetWise-CADlink/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "tablet-command"
+      },
+      {
+        "why": "Cloud fire department suite with pre-incident planning and mobile response; StreetWise CADlink is listed as one of its alternatives on a third-party comparison page.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/product/First-Due/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "first-due"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "command-established",
@@ -267012,7 +268620,44 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: FDIC International 2027",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Cloud fire department suite with incident reporting, pre-incident planning, scheduling and inspections for the same departments.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/First-Due/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "first-due"
+      },
+      {
+        "why": "ESO Fire RMS covers fire incident reporting, inspections and records for the same fire departments.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/ESO-Fire-RMS/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "eso"
+      },
+      {
+        "why": "Fire RMS with NERIS reporting, training, hydrants, inspections and assets for volunteer and career departments, the closest like-for-like module set.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/FirePrograms/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "fireprograms-software"
+      },
+      {
+        "why": "RedAlert is an all-in-one fire RMS with NERIS reporting, scheduling, training and inspections for volunteer and combination departments.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/RedAlert/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "alpine-software-corp"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "decon-track-inc",
@@ -267070,7 +268715,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: TRB 2027",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Masterworks Plan is a capital planning module sold to state DOTs, counties and cities (Nevada DOT, MassDOT, Pinellas County named), the same capital program prioritization job Decision Lens sells to Kentucky and Texas DOTs.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Aurigo-Masterworks-vs-Decision-Lens/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "aurigo-software"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "woods-poole-economics-inc",
@@ -267094,7 +268752,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: TRB 2027",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Indiana's DOT tried the REMI model for its long-range socioeconomic forecasts and then used a Woods and Poole forecast instead, so a state transportation buyer weighed the two for the same county forecast job.",
+        "source": {
+          "url": "https://rosap.ntl.bts.gov/view/dot/25410",
+          "verified_on": "2026-12-01"
+        },
+        "id": "remi"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "honeywell-smart-energy",
@@ -267121,7 +268792,44 @@
     "researched": true,
     "also_known_as": [
       "Honeywell - Smart Energy"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Itron's SEC annual report lists Elster (Honeywell) among its primary global electricity competitors, and the two met head to head in municipal AMI bids such as Independence Power & Light, where Honeywell, Itron and Landis-Gyr all presented to the city council; the filing is FY2017, before the Honeywell Smart Energy name.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000780571/000078057118000013/itri10k12312017.htm",
+          "verified_on": "2026-12-01"
+        },
+        "id": "itron"
+      },
+      {
+        "why": "Landis+Gyr sells the same AMI meters and networks to municipal utilities and co-ops and is listed beside Elster (Honeywell) as a primary electricity competitor; municipal and co-op AMI choices often come down to Landis+Gyr versus Honeywell, Itron and Aclara.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000780571/000078057118000013/itri10k12312017.htm",
+          "verified_on": "2026-12-01"
+        },
+        "id": "landis-gyr"
+      },
+      {
+        "why": "Aclara sells AMI metering and communications to public power, water and gas utilities and is named alongside Elster (Honeywell) as a primary global electricity competitor.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000780571/000078057118000013/itri10k12312017.htm",
+          "verified_on": "2026-12-01"
+        },
+        "id": "aclara-technologies"
+      },
+      {
+        "why": "Xylem's Sensus unit sells AMI and smart meters for water, gas and electric utilities and is listed beside Elster (Honeywell) as a primary global competitor in water and gas metering, so municipal water and gas buyers weigh Sensus against Honeywell.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/0000780571/000078057118000013/itri10k12312017.htm",
+          "verified_on": "2026-12-01"
+        },
+        "id": "xylem"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "blumira",
@@ -267145,7 +268853,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: GMIS International 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Managed SIEM and detection sold to small IT teams in K-12, colleges and local government; compared directly with Blumira Cloud SIEM on a peer-review site.",
+        "source": {
+          "url": "https://www.peerspot.com/products/blumira-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "id": "huntress"
+      },
+      {
+        "why": "InsightIDR SIEM and managed detection for public-sector and higher-ed security teams; compared one-to-one with Blumira Cloud SIEM on a peer-review site.",
+        "source": {
+          "url": "https://www.peerspot.com/products/comparisons/blumira-cloud-siem_vs_rapid7-insightidr",
+          "verified_on": "2026-12-01"
+        },
+        "id": "rapid7"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "boomi",
@@ -267290,7 +269019,38 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: EDUCAUSE 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Most common head-to-head rival: API and integration platform with named state and city customers (California DMV, City and County of Denver, State of Colorado, Indiana Office of Technology), the same state-agency buyers Boomi serves. MuleSoft is a Salesforce company, but its own site and product are separate from the Salesforce CRM entry on the board.",
+        "source": {
+          "url": "https://www.peerspot.com/products/boomi-ipaas-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "id": "salesforce"
+      },
+      {
+        "why": "Low-code enterprise iPaaS sold to higher education and to US state and local agencies through the Carahsoft government channel; Gonzaga University replaced Boomi with it, and review sites list it as a primary Boomi alternative.",
+        "source": {
+          "url": "https://www.peerspot.com/products/boomi-ipaas-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Workato",
+        "website": "https://www.workato.com"
+      },
+      {
+        "why": "Harmony iPaaS marketed to universities (Indiana University, Rutgers, University of Pittsburgh shown as customers) and sold to government through Carahsoft; review sites list it as a direct Boomi alternative for hybrid and API-heavy integration.",
+        "source": {
+          "url": "https://www.peerspot.com/products/boomi-ipaas-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Jitterbit",
+        "website": "https://www.jitterbit.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "canonical",
@@ -267360,7 +269120,21 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: EDUCAUSE 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Red Hat Enterprise Linux with a support subscription is the usual alternative to Ubuntu Pro for the same server fleets, and Red Hat markets directly to US state and local agencies and universities.",
+        "source": {
+          "url": "https://www.peerspot.com/products/ubuntu-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Red Hat",
+        "website": "https://www.redhat.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "checkr",
@@ -267400,7 +269174,36 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: APHSA 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Washington's statewide Employment and Income Verification contract lists Argyle in the same award as Truv and Equifax, so state agencies can pick between them for the same job.",
+        "source": {
+          "url": "https://apps.des.wa.gov/DESContracts/Home/ContractSummary/10925",
+          "verified_on": "2026-12-01"
+        },
+        "id": "argyle"
+      },
+      {
+        "why": "Experian holds the national SNAP Earnings Verification Service contract with Equifax and also sells Experian Verify for Medicaid and SNAP income checks, the same agency job Truv and Checkr now target.",
+        "source": {
+          "url": "https://www.route-fifty.com/digital-government/2023/11/usda-hopes-more-data-access-will-improve-states-snap-delivery/391885/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "experian"
+      },
+      {
+        "why": "SteadyIQ sells consent-based income verification to state human services agencies (Missouri), the same kind of product and buyer as Truv, which is Checkr's government line.",
+        "source": {
+          "url": "https://colrows.com/blogs/plaid-for-government-benefits/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "steadyiq"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "dynatrace",
@@ -267424,7 +269227,46 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: EDUCAUSE 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Datadog sells cloud observability and monitoring to the same state, local and higher-education IT teams, and is named first among Dynatrace's principal competitors.",
+        "source": {
+          "url": "https://www.stratrix.com/companies/dynatrace/competitors",
+          "verified_on": "2026-12-01"
+        },
+        "id": "datadog"
+      },
+      {
+        "why": "Elastic sells observability and security search software to state and local agencies and schools and is a named principal competitor of Dynatrace.",
+        "source": {
+          "url": "https://www.stratrix.com/companies/dynatrace/competitors",
+          "verified_on": "2026-12-01"
+        },
+        "id": "elastic"
+      },
+      {
+        "why": "New Relic sells an observability and APM platform to government agencies through state and local contract vehicles and is a named principal competitor of Dynatrace.",
+        "source": {
+          "url": "https://www.stratrix.com/companies/dynatrace/competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "New Relic",
+        "website": "https://newrelic.com"
+      },
+      {
+        "why": "Grafana Labs sells observability cloud services to state, local and education organizations through a FedRAMP High offering and is a named principal competitor of Dynatrace.",
+        "source": {
+          "url": "https://www.stratrix.com/companies/dynatrace/competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Grafana Labs",
+        "website": "https://grafana.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "eightfold-ai",
@@ -267478,7 +269320,29 @@
     "board_owner": "Eightfold",
     "also_known_as": [
       "Eightfold"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Sells an AI talent marketplace and labor exchange to state workforce systems (Connecticut's Career ConneCT), the same job-seeker-to-employer matching Eightfold's Workforce Exchange sells to state agencies.",
+        "source": {
+          "url": "https://gapletter.com/letter_200.php",
+          "verified_on": "2026-12-01"
+        },
+        "id": "futurefit-ai"
+      },
+      {
+        "why": "A third-party directory lists Phenom as an alternative to Eightfold, and Phenom has a dedicated state and local government offering (GovRAMP Ready) for hiring and internal mobility, the same public-employer talent acquisition job Eightfold sells.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Eightfold-AI/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Phenom",
+        "website": "https://www.phenom.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "jps-interoperability-solutions-inc",
@@ -267547,7 +269411,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: EDUCAUSE 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Huntress sells managed EDR with ransomware canaries and 24/7 monitoring to the same K-12, college and local government IT teams that buy Halcyon's managed ransomware service.",
+        "source": {
+          "url": "https://www.peerspot.com/products/comparisons/halcyon_vs_huntress-managed-edr",
+          "verified_on": "2026-12-01"
+        },
+        "id": "huntress"
+      },
+      {
+        "why": "ThreatLocker's allowlisting and ringfencing is bought by state, local and school IT teams as ransomware prevention, the same job as Halcyon; a review site ranks them in one ransomware-protection category.",
+        "source": {
+          "url": "https://www.peerspot.com/products/comparisons/halcyon_vs_threatlocker-zero-trust-platform",
+          "verified_on": "2026-12-01"
+        },
+        "id": "threatlocker"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "knowbe4",
@@ -267593,7 +269478,54 @@
     "vendor_type": "GovTech Product",
     "source": "conference sweep: EDUCAUSE 2026",
     "researched": true,
-    "ats_note": "wired 2026-11-19: knowbe4.com/careers loads the board; the board names \"KnowBe4\"; 54 postings read"
+    "ats_note": "wired 2026-11-19: knowbe4.com/careers loads the board; the board names \"KnowBe4\"; 54 postings read",
+    "competitors": [
+      {
+        "why": "Proofpoint's security awareness product is certified on the same Texas state list that state agencies, local governments and school districts pick from.",
+        "source": {
+          "url": "http://www.txcc.texas.gov/services/certified-training-programs",
+          "verified_on": "2026-12-01"
+        },
+        "id": "proofpoint-inc"
+      },
+      {
+        "why": "Infosec IQ is certified on the same Texas state list and is marketed to school districts and municipalities as a KnowBe4 alternative.",
+        "source": {
+          "url": "http://www.txcc.texas.gov/services/certified-training-programs",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Infosec",
+        "website": "https://www.infosecinstitute.com/"
+      },
+      {
+        "why": "SANS Security Awareness is certified on the same Texas state list and competes for the same annual government and school staff training.",
+        "source": {
+          "url": "http://www.txcc.texas.gov/services/certified-training-programs",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "SANS Institute",
+        "website": "https://www.sans.org/"
+      },
+      {
+        "why": "Huntress sells managed security awareness training to K-12 and local government and is on the same Texas state-certified list.",
+        "source": {
+          "url": "http://www.txcc.texas.gov/services/certified-training-programs",
+          "verified_on": "2026-12-01"
+        },
+        "id": "huntress"
+      },
+      {
+        "why": "CyberNut sells phishing simulation and staff awareness training built only for K-12 districts and is on the same Texas state-certified list.",
+        "source": {
+          "url": "http://www.txcc.texas.gov/services/certified-training-programs",
+          "verified_on": "2026-12-01"
+        },
+        "id": "cybernut"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "pathsolutions",
@@ -267617,7 +269549,30 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: EDUCAUSE 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "SolarWinds Network Performance Monitor is the on-premises network monitoring product TotalView is most often set against, and SolarWinds runs dedicated public sector and education offerings.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/Network-Performance-Monitor-vs-PathSolutions-TotalView/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "SolarWinds",
+        "website": "https://www.solarwinds.com"
+      },
+      {
+        "why": "PRTG Network Monitor is a direct on-premises network monitoring alternative used by school districts and colleges for the same device and traffic troubleshooting job.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/PathSolutions-TotalView-vs-PRTG-Network-Monitor/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Paessler PRTG",
+        "website": "https://www.paessler.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "securityscorecard",
@@ -267647,7 +269602,30 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: NASCIO 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Sells third-party cyber risk ratings and intelligence to public agencies through NASPO ValuePoint, TIPS, OMNIA and E&I contracts; Forrester ranks it third behind the same two leaders.",
+        "source": {
+          "url": "https://www.bankinfosecurity.com/bitsight-securityscorecard-panorays-lead-risk-ratings-tech-a-25326",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Black Kite",
+        "website": "https://blackkite.com"
+      },
+      {
+        "why": "Sells vendor risk and security-rating software to a county government and universities and is offered on OMNIA and Internet2 vehicles; Forrester evaluates it in the same ratings market.",
+        "source": {
+          "url": "https://www.bankinfosecurity.com/bitsight-securityscorecard-panorays-lead-risk-ratings-tech-a-25326",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "UpGuard",
+        "website": "https://www.upguard.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "zoom",
@@ -267674,7 +269652,30 @@
     "researched": true,
     "also_known_as": [
       "Zoom Communications"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "Cisco Webex for government is the other long-standing meetings and calling platform that state, local and school buyers shortlist beside Zoom.",
+        "source": {
+          "url": "https://www.peerspot.com/products/zoom-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Cisco",
+        "website": "https://www.cisco.com"
+      },
+      {
+        "why": "RingCentral sells cloud phone, video and contact center to city, county and state agencies and is the usual shortlist rival to Zoom Phone and Zoom Meetings.",
+        "source": {
+          "url": "https://en.wikipedia.org/wiki/RingCentral",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "RingCentral",
+        "website": "https://www.ringcentral.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "zscaler",
@@ -268025,7 +270026,63 @@
     "vendor_type": "GovTech Product",
     "source": "conference sweep: NASCIO 2026",
     "researched": true,
-    "ats_note": "wired 2026-11-19: zscaler.com/careers/search links to the board (seen 10 times); the board names \"Zscaler\"; 376 postings read"
+    "ats_note": "wired 2026-11-19: zscaler.com/careers/search links to the board (seen 10 times); the board names \"Zscaler\"; 376 postings read",
+    "competitors": [
+      {
+        "why": "Netskope's next-generation secure web gateway and SASE platform is the closest like-for-like alternative to Zscaler Internet Access for state, local and education agencies.",
+        "source": {
+          "url": "https://www.peerspot.com/products/zscaler-internet-access-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "id": "netskope"
+      },
+      {
+        "why": "Prisma Access from Palo Alto Networks is a direct SSE rival that a third vendor's annual report lists beside Zscaler as a primary competitor.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/2063196/000119312526135011/ck0002063196-20260131.htm",
+          "verified_on": "2026-12-01"
+        },
+        "id": "palo-alto-networks"
+      },
+      {
+        "why": "Cloudflare One (zero trust access, secure web gateway) is named by reviewers as a top alternative to Zscaler Internet Access, and Cloudflare sells it to state, local and university buyers.",
+        "source": {
+          "url": "https://www.peerspot.com/products/zscaler-internet-access-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "id": "cloudflare"
+      },
+      {
+        "why": "Cisco Umbrella and Cisco Secure Access are the incumbent secure web gateway and SASE products that state, local and school buyers already hold and compare with Zscaler.",
+        "source": {
+          "url": "https://www.peerspot.com/products/zscaler-internet-access-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Cisco",
+        "website": "https://www.cisco.com"
+      },
+      {
+        "why": "Fortinet FortiGate and its SASE offering are named as the top alternative to Zscaler Internet Access, and Fortinet markets directly to state and local governments and school districts.",
+        "source": {
+          "url": "https://www.peerspot.com/products/zscaler-internet-access-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Fortinet",
+        "website": "https://www.fortinet.com"
+      },
+      {
+        "why": "iboss sells a cloud secure web gateway and zero trust platform to state and local agencies and K-12 districts and is named as a top alternative to Zscaler Internet Access.",
+        "source": {
+          "url": "https://www.peerspot.com/products/zscaler-internet-access-alternatives-and-competitors",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "iboss",
+        "website": "https://www.iboss.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "customguide",
@@ -268097,7 +270154,52 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: IAFC FRI 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "ESO EHR is a leading EMS ePCR sold to the same EMS and fire agencies; a third-party site lists it as a direct HealthEMS comparison and alternative.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/ESO-Electronic-Health-Record-EHR-vs-HealthEMS/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "eso"
+      },
+      {
+        "why": "ImageTrend sells ePCR and fire/EMS records to the same agencies and state EMS offices; listed as a HealthEMS comparison and alternative.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/HealthEMS-vs-ImageTrend",
+          "verified_on": "2026-12-01"
+        },
+        "id": "imagetrend"
+      },
+      {
+        "why": "ZOLL emsCharts is an ePCR that integrates with CAD and billing for EMS agencies; listed as a HealthEMS comparison and alternative.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/compare/HealthEMS-vs-ZOLL-emsCharts",
+          "verified_on": "2026-12-01"
+        },
+        "id": "zoll-medical"
+      },
+      {
+        "why": "Beyond Lucid's MediView is an ePCR with EMS-to-hospital data exchange for EMS agencies, the same product and buyer as HealthEMS; listed as a HealthEMS alternative.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/HealthEMS-vs-MediView/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "beyond-lucid-technologies"
+      },
+      {
+        "why": "First Due sells fire and EMS records and operations software to fire and EMS agencies, the buyers of MobileTouch Fire and EMS; a third-party site compares it with HealthEMS.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/First-Due-vs-HealthEMS/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "first-due"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "flairsoft",
@@ -268152,7 +270254,29 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: APTA 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Audio navigation app licensed to transit agencies; MTA's Accessible Station Lab tested it beside NaviLens at the same station, and CapMetro runs pilots of both for the same riders.",
+        "source": {
+          "url": "https://www.mta.info/accessibility/innovations/stationlab",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Waymap",
+        "website": "https://waymapnav.com"
+      },
+      {
+        "why": "Station navigation app for blind and low-vision riders sold to transit agencies (Sound Transit, NJ TRANSIT); St. Louis Metro Transit ran a Civic Center pilot of GoodMaps and NaviLens together, and a federal ACL practice page lists both as agency wayfinding apps.",
+        "source": {
+          "url": "https://www.soundtransit.org/ride-with-us/know-before-you-go/transit-accessibility/station-navigation-apps",
+          "verified_on": "2026-12-01"
+        },
+        "id": "goodmaps"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "routeward",
@@ -268176,7 +270300,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: APTA 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "INIT sells operations control with real-time passenger information to transit agencies, the same buyers and job as Routeward's fleet management line, and Conduent's FY2025 annual report lists it among competitors of the transportation business that included that line.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1677703/000167770326000024/cndt-20251231.htm",
+          "verified_on": "2026-12-01"
+        },
+        "id": "init"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "digital-global-systems",
@@ -268224,7 +270361,52 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: AASA 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "i-Ready Assessment and personalized reading instruction are sold to K-8 districts for the same diagnostic and adaptive-reading job as Core5 and Lexia's embedded assessment; i-Ready's SourceForge alternatives page lists Lexia Core5 Reading in return.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Lexia-Core5-Reading/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "curriculum-associates-llc"
+      },
+      {
+        "why": "Imagine Language & Literacy, Imagine Sonday and the EarlyBird screener are K-12 literacy and intervention programs sold to districts against Core5 and PowerUp; Imagine Learning's SourceForge alternatives page lists Lexia Core5 Reading in return.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Lexia-Core5-Reading/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "imagine-learning"
+      },
+      {
+        "why": "Amplify's CKLA literacy core, mCLASS screener and Boost Reading are sold to districts and states for the same K-8 reading instruction and assessment decisions as Lexia; Amplify's SourceForge alternatives page lists Lexia Core5 Reading in return.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Lexia-Core5-Reading/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "Istation's reading assessment and instruction (ISIP) is now delivered by Amira Learning (istation.com redirects to amiralearning.com/istation-to-amira and Amira sells 'Amira ISIP Assess'), and Istation is directly compared against Lexia Core5 Reading on SourceForge; matched to the board under its parent brand, with the Istation-to-Amira link resting on that redirect rather than a quoted sentence.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Istation/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "amira-learning"
+      },
+      {
+        "why": "Star early literacy and reading assessments, Accelerated Reader practice and Renaissance Next are sold to districts for reading screening and practice alongside or instead of Lexia's embedded assessment; Renaissance products appear repeatedly among Lexia Core5 Reading and Lexia RAPID alternatives on SourceForge.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Lexia-Core5-Reading/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "renaissance"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "govpath",
@@ -268272,7 +270454,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: ICC 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "A city commission replaced Selectron's IVR and bill-payment service with Paymentus for utility billing and permit payments because Paymentus integrated with the city's billing system; Paymentus also absorbed Tele-Works, the other IVR vendor weighed against Selectron for inspection scheduling.",
+        "source": {
+          "url": "https://delraybeach.legistar.com/LegislationDetail.aspx?ID=3212584&GUID=840C7C99-40E8-47B3-B4F9-2125085D03F8&Options=&Search=&FullText=1",
+          "verified_on": "2026-12-01"
+        },
+        "id": "paymentus"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "carto",
@@ -268297,7 +270492,20 @@
     "vendor_type": "GovTech Product",
     "source": "conference sweep: ITS America 2026",
     "researched": true,
-    "ats_note": "wired 2026-11-21: carto.com/careers links to the board; the board names \"CARTO\"; 1 posting read"
+    "ats_note": "wired 2026-11-21: carto.com/careers links to the board; the board names \"CARTO\"; 1 posting read",
+    "competitors": [
+      {
+        "why": "Browser-based GIS mapping sold to city and county governments, set directly against CARTO on a third-party comparison page.",
+        "source": {
+          "url": "https://www.spotsaas.com/compare/felt-vs-carto",
+          "verified_on": "2026-12-01"
+        },
+        "id": "felt"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "cavnue",
@@ -268345,7 +270553,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: ITS America 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Sells the Glance connected-vehicle platform with a C-V2X roadside unit, emergency vehicle preemption and transit signal priority to transportation agencies, the same product class and buyers as Commsignia's RSUs and priority software.",
+        "source": {
+          "url": "https://omniair.org/certification/certified-products/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "applied-information"
+      },
+      {
+        "why": "Sells V2X Connect software and a connected-vehicle roadside unit to state and local road agencies, the same buyers and product class as Commsignia's roadside units; both appear in OmniAir's certified V2X products list.",
+        "source": {
+          "url": "https://omniair.org/certification/certified-products/?paged=5",
+          "verified_on": "2026-12-01"
+        },
+        "id": "iteris"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "gridmatrix",
@@ -268369,7 +270598,36 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: ITS America 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "INRIX sells traffic speed, congestion and signal analytics to DOTs and cities, and a third-party software directory lists GridMatrix among the alternatives to INRIX AI Traffic.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/INRIX-AI-Traffic/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "inrix"
+      },
+      {
+        "why": "Urban SDK sells a transportation data analytics platform to state and local governments, and a third-party software directory lists GridMatrix among the alternatives to Urban SDK.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Urban-SDK/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "urban-sdk"
+      },
+      {
+        "why": "Miovision sells a cloud traffic-management and signal-performance platform to cities and transportation agencies, and a third-party software directory lists it as an alternative to GridMatrix.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/GridMatrix/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "miovision"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "boosterhub",
@@ -268417,7 +270675,37 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: ASBO School Business 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Content management and workflow software sold to local governments and school districts, named by Intellinetics' annual report among its main competitors that also serve K-12 education and governmental buyers.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1081745/000149315226013568/form10-k.htm",
+          "verified_on": "2026-12-01"
+        },
+        "id": "laserfiche"
+      },
+      {
+        "why": "OnBase content services platform is sold to school districts and state and local governments, and appears in the same competitor list in Intellinetics' annual report.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1081745/000149315226013568/form10-k.htm",
+          "verified_on": "2026-12-01"
+        },
+        "id": "hyland"
+      },
+      {
+        "why": "Document management and workflow automation vendor with a state and local government line, named first among the software competitors in Intellinetics' annual report.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1081745/000149315226013568/form10-k.htm",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "DocuWare",
+        "website": "https://www.docuware.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "selerix",
@@ -268441,7 +270729,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: ASBO School Business 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Third-party benefits administration comparison pages set Businessolver directly against Selerix, and Businessolver's own public-sector page says it serves higher education institutions, municipalities and state and local governments (also sold through the OMNIA Partners cooperative contract).",
+        "source": {
+          "url": "https://erpresearch.com/erp-add-ons/benefits/businessolver-vs-selerix",
+          "verified_on": "2026-12-01"
+        },
+        "id": "businessolver"
+      },
+      {
+        "why": "WEX Health holds Sourcewell cooperative contract 111623-WXH under the same employee benefits administration solicitation, listing full benefits administration and ACA administration, which overlaps Selerix's administration and ACA/COBRA modules for public entities.",
+        "source": {
+          "url": "https://www.sourcewell-mn.gov/cooperative-purchasing/111623-WXH",
+          "verified_on": "2026-12-01"
+        },
+        "id": "wex"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "diffit",
@@ -268489,7 +270798,36 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: CEC Convention 2027",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "IEP goal-data, service-minute and progress-report software with district plans; listed beside Everway's EmbraceIEP and Polaris in independent special-education software directories.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/EmbraceIEP/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "ablespace"
+      },
+      {
+        "why": "Frontline Special Education Management builds compliant IEPs and progress reports for districts and is listed as a direct alternative to Everway's EmbraceIEP, Polaris and Unique Learning System.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/EmbraceIEP/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "frontline-education"
+      },
+      {
+        "why": "PowerSchool Special Programs is a K-12 special education case management product sold to districts and listed as an alternative to Everway's EmbraceIEP.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/EmbraceIEP/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "powerschool"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "spedsync",
@@ -268537,7 +270875,36 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: NASS Winter/Summer 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Equifax and Experian were co-awarded the national SNAP Earnings Verification Service contract, and both sell income and employment verification to state benefit agencies.",
+        "source": {
+          "url": "https://www.route-fifty.com/digital-government/2023/11/usda-hopes-more-data-access-will-improve-states-snap-delivery/391885/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "equifax"
+      },
+      {
+        "why": "State agencies contract with LexisNexis Risk Solutions for identity verification of benefit claimants, the same identity proofing job Experian handles for Illinois's state login.",
+        "source": {
+          "url": "https://www.nelp.org/publication/id-verification/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "lexisnexis-risk-solutions-government"
+      },
+      {
+        "why": "ID.me sold identity verification to 27 state agencies, the same buyers and job as Experian's state identity proofing (Illinois ILogin), per the same policy brief.",
+        "source": {
+          "url": "https://www.nelp.org/publication/id-verification/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "id-me"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "sonicwall",
@@ -268588,7 +270955,29 @@
     "vendor_type": "GovTech Product",
     "source": "conference sweep: Smart Cities Connect 2026",
     "researched": true,
-    "ats_note": "wired 2026-11-19: sonicwall.com/careers links to the board (seen 43 times); the board names \"SonicWall\"; 43 postings read"
+    "ats_note": "wired 2026-11-19: sonicwall.com/careers links to the board (seen 43 times); the board names \"SonicWall\"; 43 postings read",
+    "competitors": [
+      {
+        "why": "A Michigan intermediate school district evaluated SonicWall and Cisco before choosing WatchGuard firewalls, and reviewers compare Firebox directly with SonicWall.",
+        "source": {
+          "url": "https://www.peerspot.com/products/comparisons/fortinet-fortigate_vs_sonicwall-tz_vs_watchguard-firebox",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "WatchGuard",
+        "website": "https://www.watchguard.com"
+      },
+      {
+        "why": "Sells Sophos Firewall and endpoint protection to schools and appears in the same firewall comparisons as SonicWall.",
+        "source": {
+          "url": "https://www.peerspot.com/products/comparisons/fortinet-fortigate_vs_sonicwall-tz_vs_watchguard-firebox",
+          "verified_on": "2026-12-01"
+        },
+        "id": "sophos-inc"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "deepmatrix",
@@ -268711,7 +271100,44 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: FDIC International 2027",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Cloud fire department suite covering incident reporting, pre-incident planning, scheduling, assets and personnel, the main suite a chief would weigh against an all-in-one operations platform.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/First-Due/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "first-due"
+      },
+      {
+        "why": "ESO Fire RMS and related fire modules cover incidents, inspections and records for the same fire departments.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/ESO-Fire-RMS/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "eso"
+      },
+      {
+        "why": "Fire RMS with NERIS reporting, inspections, training, hydrants, assets and gear records for volunteer and career departments, overlapping Astral8's modules.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/FirePrograms/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "fireprograms-software"
+      },
+      {
+        "why": "RedAlert is an all-in-one fire RMS covering incidents, scheduling, training, inspections and apparatus records for volunteer and combination departments.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/RedAlert/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "alpine-software-corp"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "abre",
@@ -268742,7 +271168,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "PowerSchool Connected Intelligence and Student Analytics are district data-platform alternatives to Abre Analytics, listed side by side with Abre on a K-12 data platform buyer guide.",
+        "source": {
+          "url": "https://www.doowii.io/k-12/data-platform-alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "powerschool"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "branching-minds",
@@ -268773,7 +271212,20 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "wired 2026-11-19: branchingminds.com/careers embeds the board; the board names \"Branching Minds\"; 1 posting read"
+    "ats_note": "wired 2026-11-19: branchingminds.com/careers embeds the board; the board names \"Branching Minds\"; 1 posting read",
+    "competitors": [
+      {
+        "why": "Both sell MTSS, early-warning and student-support data platforms to K-12 districts, and a third-party alternatives directory lists Branching Minds among the alternatives to Abre.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Abre/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "abre"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "codehs",
@@ -268850,7 +271302,28 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "wired 2026-11-19: edpuzzle.com/jobs redirects to the board; the board names \"Edpuzzle\"; 2 postings read"
+    "ats_note": "wired 2026-11-19: edpuzzle.com/jobs redirects to the board; the board names \"Edpuzzle\"; 2 postings read",
+    "competitors": [
+      {
+        "why": "AI assessment, presentation and video lesson platform for K-12 teachers with school and district plans; listed by an independent software directory as a direct alternative to Edpuzzle.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Edpuzzle/alternatives",
+          "verified_on": "2026-12-01"
+        },
+        "id": "wayground"
+      },
+      {
+        "why": "Cloud video creation plus interactive video learning (it absorbed PlayPosit, an interactive-video rival of Edpuzzle) sold to K-12 schools and districts; an independent directory has an Edpuzzle vs. WeVideo comparison and WeVideo publishes its own Edpuzzle comparison.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Edpuzzle-vs-WeVideo/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "wevideo"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "edsights",
@@ -268881,7 +271354,44 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "read live 2026-11-17: 4 posting(s)"
+    "ats_note": "read live 2026-11-17: 4 posting(s)",
+    "competitors": [
+      {
+        "why": "Texting, AI chatbot and live chat for student support and retention at colleges, now sold by Gravyty as Ivy & Ocelot.",
+        "source": {
+          "url": "https://www.listedtech.com/blog/chatbots-in-higher-education/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "gravyty"
+      },
+      {
+        "why": "Student engagement platform with AI chatbot, live chat and texting for college recruitment and retention teams.",
+        "source": {
+          "url": "https://www.listedtech.com/blog/chatbots-in-higher-education/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "gecko"
+      },
+      {
+        "why": "Two-way texting (Cadence) and chatbot (Harmony) engagement platform for admissions and student success teams at colleges.",
+        "source": {
+          "url": "https://www.listedtech.com/blog/chatbots-in-higher-education/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "mongoose"
+      },
+      {
+        "why": "Modern Campus Message, formerly Signal Vine, is a two-way student texting platform that colleges weigh against EdSights for outreach and retention.",
+        "source": {
+          "url": "https://www.listedtech.com/blog/chatbots-in-higher-education/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "modern-campus"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "kami",
@@ -268922,7 +271432,20 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "wired 2026-11-19: kamiapp.com/careers loads its jobs from the board (seen 2 times); the board names \"Kami\"; 10 postings read"
+    "ats_note": "wired 2026-11-19: kamiapp.com/careers loads its jobs from the board (seen 2 times); the board names \"Kami\"; 10 postings read",
+    "competitors": [
+      {
+        "why": "Everway's OrbitNote lets students annotate and work with PDFs with built-in text-to-speech and literacy tools, is priced for individual schools and districts, and is positioned head-to-head against Kami in its own FAQ; a district choosing a classroom PDF annotation and accessibility tool would weigh the two. The source is the rival's own page, so the evidence is weak and uncorroborated.",
+        "source": {
+          "url": "https://www.everway.com/products/orbitnote/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "everway"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "labster",
@@ -268971,7 +271494,29 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "read live 2026-11-17: 4 posting(s)"
+    "ats_note": "read live 2026-11-17: 4 posting(s)",
+    "competitors": [
+      {
+        "why": "AI tutor and student support assistant that plugs into the campus LMS, grouped with Nectir as an LMS course assistant in an independent guide.",
+        "source": {
+          "url": "https://weteachwithai.com/orchestration/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "learnwise-ai"
+      },
+      {
+        "why": "Faculty digital-twin course assistants inside Canvas, listed with Nectir under course assistants inside the LMS and deployed at public universities.",
+        "source": {
+          "url": "https://weteachwithai.com/orchestration/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Praxis AI",
+        "website": "https://www.praxis-ai.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "newsela",
@@ -269012,7 +271557,20 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "read live 2026-11-17: 10 posting(s)"
+    "ats_note": "read live 2026-11-17: 10 posting(s)",
+    "competitors": [
+      {
+        "why": "Both sell supplemental ELA and writing content with student data to K-12 districts, and third-party comparison pages pair them as alternatives to each other.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/Newsela-vs-NoRedInk/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "noredink"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "noredink",
@@ -269036,7 +271594,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Sells supplemental ELA content, writing and assessment to the same K-12 district buyers; third-party comparison pages pair the two as alternatives.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/Newsela-vs-NoRedInk/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "newsela"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "otus",
@@ -269091,7 +271662,20 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "wired 2026-11-19: packback.co/careers loads its jobs from the board, and asks for it as Workable account 713917; its postings open under apply.workable.com/packback; the board names \"Packback\"; 2 postings read"
+    "ats_note": "wired 2026-11-19: packback.co/careers loads its jobs from the board, and asks for it as Workable account 713917; its postings open under apply.workable.com/packback; the board names \"Packback\"; 2 postings read",
+    "competitors": [
+      {
+        "why": "A Penn State teaching unit presents Yellowdig and Packback side by side as discussion platforms that replace the standard Canvas discussion board, both with gradebook sync.",
+        "source": {
+          "url": "https://cei.bd.psu.edu/2022/06/15/discussion-boards-in-online-courses-ed-tech-tools-to-enhance-engagement/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "yellowdig"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "padlet",
@@ -269115,7 +271699,21 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Content curation and sharing platform for classrooms with paid school and district plans, described as the closest board-style alternative to Padlet.",
+        "source": {
+          "url": "https://rigorousthemes.com/blog/wakelet-vs-padlet-which-is-better/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Wakelet",
+        "website": "https://wakelet.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "schoolinks",
@@ -269146,7 +271744,28 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "read live 2026-11-17: 9 posting(s)"
+    "ats_note": "read live 2026-11-17: 9 posting(s)",
+    "competitors": [
+      {
+        "why": "Naviance is the incumbent college and career readiness product that districts are replacing with SchooLinks, so the two compete head to head for the same district contract.",
+        "source": {
+          "url": "https://groups.google.com/g/techleadershipforumcolorado/c/GMlSnslmD1o",
+          "verified_on": "2026-12-01"
+        },
+        "id": "powerschool"
+      },
+      {
+        "why": "A Colorado district reports it weighed Xello directly against SchooLinks, and other districts in the thread are evaluating Xello as a Naviance replacement.",
+        "source": {
+          "url": "https://groups.google.com/g/techleadershipforumcolorado/c/GMlSnslmD1o",
+          "verified_on": "2026-12-01"
+        },
+        "id": "xello"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "seesaw",
@@ -269171,7 +271790,20 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "read live 2026-11-17: 4 posting(s)"
+    "ats_note": "read live 2026-11-17: 4 posting(s)",
+    "competitors": [
+      {
+        "why": "An education trade-press piece says Seesaw offers the same family messaging as ClassDojo, and both are used in elementary classrooms to connect teachers and families.",
+        "source": {
+          "url": "https://www.edweek.org/leadership/the-good-and-the-bad-of-using-apps-to-connect-with-parents/2024/04",
+          "verified_on": "2026-12-01"
+        },
+        "id": "classdojo"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "wayground",
@@ -269207,7 +271839,20 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "read live 2026-11-17: 8 posting(s)"
+    "ats_note": "read live 2026-11-17: 8 posting(s)",
+    "competitors": [
+      {
+        "why": "Game-based quiz platform sold to schools; reviewers name it among the most recognizable Quizizz competitors.",
+        "source": {
+          "url": "https://www.jotform.com/blog/quizizz-alternatives/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "kahoot"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "wevideo",
@@ -269231,7 +271876,29 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Screen recording and video creation tool sold to schools and districts, named alongside WeVideo as the usual classroom video picks in a TCEA educator-association post.",
+        "source": {
+          "url": "https://blog.tcea.org/video-editing-tools-for-remote-teachers/",
+          "verified_on": "2026-12-01"
+        },
+        "awaiting": "Screencastify",
+        "website": "https://www.screencastify.com"
+      },
+      {
+        "why": "Interactive video lesson platform with school and district plans; overlaps WeVideo's interactive video product, though Edpuzzle is lesson delivery rather than video creation, so the overlap is partial. Source is an auto-generated comparison page.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/compare/Edpuzzle-vs-WeVideo",
+          "verified_on": "2026-12-01"
+        },
+        "id": "edpuzzle"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "amira-learning",
@@ -269354,7 +272021,36 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Carnegie sells a Texas supplemental math program for grades 6-8 and Algebra I on the same state-approved list as Magma Math, to the same district buyers.",
+        "source": {
+          "url": "https://im.tea.texas.gov/search-band/15500131",
+          "verified_on": "2026-12-01"
+        },
+        "id": "carnegie-learning"
+      },
+      {
+        "why": "Imagine+ Math is a supplemental K-8 math program on the same Texas list as Magma Math, sold to the same districts for practice, assignments and intervention.",
+        "source": {
+          "url": "https://im.tea.texas.gov/search-band/15500131?page=4",
+          "verified_on": "2026-12-01"
+        },
+        "id": "imagine-learning"
+      },
+      {
+        "why": "Its Math Nation+ and STEMscopes Math Pulse programs for grades 6-12 are on the same Texas supplemental math list as Magma Math and are sold to the same districts.",
+        "source": {
+          "url": "https://im.tea.texas.gov/search-band/15500131",
+          "verified_on": "2026-12-01"
+        },
+        "id": "accelerate-learning"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
   },
   {
     "id": "top-hat",
@@ -269390,6 +272086,323 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
     "researched": true,
-    "ats_note": "wired 2026-11-19: tophat.com/company/work-with-us embeds the board; the board names \"Top Hat\"; 9 postings read"
+    "ats_note": "wired 2026-11-19: tophat.com/company/work-with-us embeds the board; the board names \"Top Hat\"; 9 postings read",
+    "competitors": [
+      {
+        "why": "Interactive polling and question software that one large university chose over Top Hat after a procurement exercise, making it a direct institutional alternative (evidence is a UK university; Wooclap also sells to US campuses).",
+        "source": {
+          "url": "https://blogs.ed.ac.uk/ilts/2024/09/03/wooclap-electronic-voting-system/",
+          "verified_on": "2026-12-01"
+        },
+        "id": "wooclap"
+      },
+      {
+        "why": "Live polling and quiz software with campus-wide plans that university teaching centers list as an option alongside Top Hat for in-class response.",
+        "source": {
+          "url": "https://www.utimes.pitt.edu/news/teaching-pitt-6",
+          "verified_on": "2026-12-01"
+        },
+        "id": "mentimeter"
+      },
+      {
+        "why": "Echo360 merged with Turning Technologies, whose PointSolutions clickers were the incumbent response system at many US campuses that later ran RFPs won by Top Hat; it sells engagement and assessment to the same institutions (thin third-party evidence).",
+        "source": {
+          "url": "https://www.sourceforge.net/software/compare/Echo360-vs-Top-Hat",
+          "verified_on": "2026-12-01"
+        },
+        "id": "echo360"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-01",
+    "competitors_none_found": false
+  },
+  {
+    "id": "airwai-inc",
+    "name": "Airwai, Inc.",
+    "website": "https://www.airwai.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Airports & Aviation",
+    "category": "Airfield & Operations",
+    "description": "AI pavement and airfield inspection software with a vehicle-mounted sensor rig that flags cracks and debris, sold to airport operators and defense airfields",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "amplify",
+    "name": "Amplify",
+    "website": "https://amplify.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "K-12 literacy, math and science curriculum plus mCLASS reading screening and intervention, sold to US school districts and state education agencies",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "goodmaps",
+    "name": "GoodMaps",
+    "website": "https://www.goodmaps.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Transit & Parking",
+    "category": "Rider Experience",
+    "description": "Indoor navigation platform and accessible app for airports, transit stations and campuses, giving blind and low-vision riders turn-by-turn directions without installed hardware",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "mongoose",
+    "name": "Mongoose",
+    "website": "https://hellomongoose.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Higher Education",
+    "category": "IT & Administration",
+    "description": "Two-way texting, chat and AI agent platform for admissions, student success and advancement teams at colleges and universities",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "turnitin",
+    "name": "Turnitin",
+    "website": "https://www.turnitin.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Higher Education",
+    "category": "IT & Administration",
+    "description": "Academic integrity software for colleges, universities and secondary schools covering similarity checking, AI-writing detection and the Clarity drafting workspace",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "xello",
+    "name": "Xello",
+    "website": "https://xello.world",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "College and career readiness software for K-12 students, covering career exploration and planning portfolios, sold only to schools and school districts",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "xsight-systems",
+    "name": "Xsight Systems",
+    "website": "https://xsightsys.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Airports & Aviation",
+    "category": "Airfield & Operations",
+    "description": "Runway foreign object debris detection and bird hazard systems for airports, installed at US airports including Seattle-Tacoma and Boston Logan",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "yellowdig",
+    "name": "Yellowdig",
+    "website": "https://yellowdig.co",
+    "location": null,
+    "year_founded": null,
+    "sector": "Higher Education",
+    "category": "IT & Administration",
+    "description": "Student community platform that runs inside a college's learning management system for course, program and campus discussion, sold to colleges and universities",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "accelerate-learning",
+    "name": "Accelerate Learning",
+    "website": "https://acceleratelearning.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "K-12 science and math curriculum publisher (STEMscopes, Math Nation, Collaborate Science) sold to US school districts and schools",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "boss-solutions",
+    "name": "BOSS Solutions",
+    "website": "https://www.boss-solutions.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "IT & AI Platforms",
+    "description": "IT help desk (BOSSDesk) and 811 one-call ticket software (BOSS811) sold mainly to cities, counties and state agencies, plus utilities and locators",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "imagine-learning",
+    "name": "Imagine Learning",
+    "website": "https://www.imaginelearning.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "K-12 curriculum, intervention, assessment and courseware (including Edgenuity) in literacy, math, science and social studies, sold to school districts",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
+  },
+  {
+    "id": "renaissance",
+    "name": "Renaissance (Renaissance Learning, Inc.)",
+    "website": "https://www.renaissance.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "Star reading and math assessments, Accelerated Reader practice and other instruction and data software sold to K-12 schools and districts",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-01",
+    "researched": true
   }
 ]

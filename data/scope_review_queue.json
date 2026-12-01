@@ -2015,6 +2015,374 @@
    "why": "possible duplicate of 'Line Mobility' - they share a distinctive word. Merge, or confirm they are two companies and this becomes a card.",
    "source_event": "North Carolina Sheriffs' Association 2026",
    "queued_on": "2026-09-02"
+  },
+  {
+   "name": "10ZiG Technology",
+   "website": "https://www.10zig.com/",
+   "description": "",
+   "why": "Its site lists nine industries (government, military and education beside six commercial ones) and names Chico Unified School District and a transit authority a Found as a competitor of IGEL in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Adacel",
+   "website": "https://www.adacel.com",
+   "description": "",
+   "why": "adacel.com names the FAA, US Air Force, NASA and foreign air navigation providers as its core buyers, while press coverage shows public US colleges (Kent State, Found as a competitor of UFA, Inc. in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Airlock Digital",
+   "website": "https://www.airlockdigital.com",
+   "description": "",
+   "why": "Its US State & Local Government industry page and datasheet cite CJIS and NIST CSF alignment, but the site equally lists banking, healthcare, manufacturing, ret Found as a competitor of ThreatLocker in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Alstom",
+   "website": "https://www.alstom.com",
+   "description": "",
+   "why": "alstom.com/alstom-us names New York MTA, BART, Metrolink, Sound Transit and Atlanta airport as customers, so US business is largely public agencies, but it is a Found as a competitor of Willowglen Systems in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Asset Panda",
+   "website": "https://www.assetpanda.com",
+   "description": "",
+   "why": "assetpanda.com lists public sector, education, healthcare, industrial, transportation and nonprofit markets; its police page names Wilson County Sheriff's Offic Found as a competitor of NueGOV in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Autoclear",
+   "website": "https://www.autoclear.com",
+   "description": "",
+   "why": "autoclear.com lists military, customs, mail, venue, transportation, critical infrastructure and commercial markets alongside courts, corrections, municipalities Found as a competitor of NeuralGuard in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Black Kite",
+   "website": "https://blackkite.com",
+   "description": "",
+   "why": "Black Kite's Nov 2025 press release says Carahsoft distributes it to public agencies under NASPO ValuePoint Master Agreement #AR2472, but it names no US public  Found as a competitor of SecurityScorecard in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Cisco",
+   "website": "https://www.cisco.com",
+   "description": "",
+   "why": "Cisco's US government solutions page has a state and local government section with a public funding office and education E-Rate links, and Carahsoft lists Cisco Found as a competitor of Zoom, Zscaler in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "DocuWare",
+   "website": "https://www.docuware.com",
+   "description": "",
+   "why": "start.docuware.com lists nine industries (auto dealers, finance, construction, healthcare, manufacturing and others) with state and local government as one; its Found as a competitor of Intellinetics in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Doron Precision Systems",
+   "website": "https://doronprecision.com",
+   "description": "",
+   "why": "doronprecision.com sells nine simulator lines (law enforcement, fire, EMS, transit bus, airport ground vehicle, but also CDL truck, novice and military) worldwi Found as a competitor of ThoroughTec Simulation USA Inc., UFA, Inc. in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Egnyte",
+   "website": "https://www.egnyte.com",
+   "description": "",
+   "why": "egnyte.com lists architecture and construction, financial services, life sciences, media and public sector as its industries; its public-sector page centers on  Found as a competitor of MyWorkDrive in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "FileCloud",
+   "website": "https://www.filecloud.com",
+   "description": "",
+   "why": "filecloud.com homepage pitches file sharing to enterprises, MSPs and SharePoint replacers across healthcare, finance, legal and construction, with government an Found as a competitor of MyWorkDrive in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Forescout",
+   "website": "https://www.forescout.com",
+   "description": "",
+   "why": "forescout.com/solutions/public-sector/ lists state and local contract vehicles (NY OGS, TX DIR, SC, NC, CA SLP) and quotes a State of Utah CIO, and it has K-12  Found as a competitor of Claroty in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Grafana Labs",
+   "website": "https://grafana.com",
+   "description": "",
+   "why": "grafana.com/products/fedramp-federal-cloud/ lists federal agencies, SLED organizations, integrators and software vendors as audiences and names no state, local  Found as a competitor of Dynatrace in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Hiperwall",
+   "website": "https://hiperwall.com/",
+   "description": "",
+   "why": "hiperwall.com lists Public Safety, Law Enforcement, Business, Transportation, Utilities and Education as markets, and its case studies (Santa Ana police EOC, LA Found as a competitor of Userful Corporation in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "iboss",
+   "website": "https://www.iboss.com",
+   "description": "",
+   "why": "iboss.com/verticals/government cites StateRAMP and state and local use cases and iboss case studies name Memphis Shelby County Schools and Boston Public Schools Found as a competitor of Zscaler in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Inductive Automation",
+   "website": "https://inductiveautomation.com/",
+   "description": "",
+   "why": "The home page calls Ignition a universal industrial platform for automotive, data centers, manufacturing and solar as well as water; the water page cites 1,600+ Found as a competitor of COPA-DATA in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Infosec",
+   "website": "https://www.infosecinstitute.com/",
+   "description": "",
+   "why": "Infosec has separate state and local government, K-12 and higher-education pages, a Maryland DoIT offering, a Texas DIR-certified module with a state-funded sch Found as a competitor of KnowBe4 in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "IRONSCALES",
+   "website": "https://ironscales.com",
+   "description": "",
+   "why": "Its gov-edu pricing page and case studies name Paramount School District and City of Memphis as customers, but the site lists no government industry page and it Found as a competitor of Abnormal AI in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Jitterbit",
+   "website": "https://www.jitterbit.com",
+   "description": "",
+   "why": "Its higher-education page names Indiana University, Rutgers, Columbia and Pittsburgh, and Carahsoft lists NASPO cloud contracts, but higher education is one of  Found as a competitor of Boomi in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Keeper Security",
+   "website": "https://www.keepersecurity.com",
+   "description": "",
+   "why": "Its government-cloud page cites FedRAMP High and GovRAMP High and its contract page lists Texas DIR, California SLP and NASPO vehicles, but it names no state, l Found as a competitor of Delinea in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "KorTerra",
+   "website": "https://korterra.com",
+   "description": "",
+   "why": "Its site has a municipalities page naming the cities of La Crosse, Fort Wayne and Saint Paul and the City of San Diego holds a KorTerra ticket-management contra Found as a competitor of Irth in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "LiveEO",
+   "website": "https://www.live-eo.com",
+   "description": "",
+   "why": "The Treeline page (live-eo.com/product/treeline) sells to investor-owned utilities, municipalities and co-ops and lists City of Westerville and Hetch Hetchy as  Found as a competitor of Overstory in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Localize",
+   "website": "https://localizejs.com",
+   "description": "",
+   "why": "localizejs.com/solutions/government shows Nebraska DHHS, Wisconsin Department of Children and Families and County of Maui, with state labor and Nebraska DHHS ca Found as a competitor of LetzChat in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "MERMEC",
+   "website": "https://www.mermecgroup.com",
+   "description": "",
+   "why": "The company site claims railway operators worldwide, and the only US public buyer found is BART (2015 FTA-funded track geometry car award, vehicle unveiled 2023 Found as a competitor of Scout Robotics in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Mimecast",
+   "website": "https://www.mimecast.com",
+   "description": "",
+   "why": "Its home page targets enterprise security teams with no public-sector segment, but it publishes a state and local government industry brief and a School Distric Found as a competitor of Abnormal AI in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Mosyle",
+   "website": "https://mosyle.com",
+   "description": "",
+   "why": "Its K-12 line (school.mosyle.com, Mosyle Manager, claimed 20,000-plus schools worldwide) is a separate page, but the company also sells a business and MSP line  Found as a competitor of Jamf in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "NETSCOUT",
+   "website": "https://www.netscout.com",
+   "description": "",
+   "why": "netscout.com/solutions/government/state-local is a solutions page for state and local agencies (courts, DMVs, unemployment, health and human services) with a co Found as a competitor of Gigamon in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "New Relic",
+   "website": "https://newrelic.com",
+   "description": "",
+   "why": "newrelic.com sells to retail, media, finance, telecom and SaaS buyers and only lists Public Sector as one industry page that does not mention state or local gov Found as a competitor of Dynatrace in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Norfield",
+   "website": "https://norfielddp.com",
+   "description": "",
+   "why": "norfielddp.com names public customers (LADWP, the cities of Anaheim, Irvine, Greensboro and Fayetteville, Franklin County Engineer, Colorado DOT, Oregon DOT) an Found as a competitor of Irth in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Nozomi Networks",
+   "website": "https://www.nozominetworks.com",
+   "description": "",
+   "why": "Its State & Local Public Authorities page targets water, ports and transit and promotes SLCGP grant funding, but names no US state or local customer; its custom Found as a competitor of Claroty, Dragos in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "OpenText",
+   "website": "https://www.opentext.com",
+   "description": "",
+   "why": "Its customer stories show Harris County, Texas and other unnamed US counties running OpenText content management (including a FedRAMP-authorized government edit Found as a competitor of Laserfiche in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Paessler PRTG",
+   "website": "https://www.paessler.com",
+   "description": "",
+   "why": "Paessler has Government and Education industry pages next to Industrial, Healthcare, Energy, Data Center and Finance; the Education page names the School Distri Found as a competitor of PathSolutions in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Phenom",
+   "website": "https://www.phenom.com",
+   "description": "",
+   "why": "phenom.com/industries/public-sector says Phenom is FedRAMP Ready and GovRAMP Ready and splits public sector into federal, state and local, and higher education, Found as a competitor of Eightfold AI in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "RingCentral",
+   "website": "https://www.ringcentral.com",
+   "description": "",
+   "why": "The RingCentral for Government page names City of Williamsburg, Surry County and Delaware County and lists Sourcewell, TIPS, OMNIA Partners, PEPPM and NYS OGS v Found as a competitor of Zoom in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Salary.com",
+   "website": "https://www.salary.com",
+   "description": "",
+   "why": "salary.com/solutions/industry/government names City of Columbus, City of Durham, Cook County and the Georgia Department of Administrative Services, but the home Found as a competitor of GovInvest (TrueComp) in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "SANS Institute",
+   "website": "https://www.sans.org/",
+   "description": "",
+   "why": "The Texas Cybersecurity Council page lists SANS Cybersecurity Awareness Training FY26-27 as certified for State Agency, Local Govt and K-12 users, but sans.org/ Found as a competitor of KnowBe4 in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Screencastify",
+   "website": "https://www.screencastify.com",
+   "description": "",
+   "why": "The homepage is education-led (FERPA, COPPA and SOPPA badges, Enterprise & EDU plan, purchase orders accepted, claim that teachers in over 70% of US districts u Found as a competitor of WeVideo in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Timely",
+   "website": "https://time.ly",
+   "description": "",
+   "why": "time.ly/markets/parks-recreation/ says it serves municipalities and local governments and shows City of Winter Park (Florida) and City of Sacramento, but the ma Found as a competitor of With (bewith.io) in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Trumba",
+   "website": "https://www.trumba.com",
+   "description": "",
+   "why": "trumba.com/industries/government names Seattle Public Library, Spartanburg County Public Libraries and Juneau libraries and the homepage shows a Mississippi edu Found as a competitor of With (bewith.io) in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "UpGuard",
+   "website": "https://www.upguard.com",
+   "description": "",
+   "why": "upguard.com/customers/riverside-county describes a county government with about 26,000 employees and 2.5 million residents choosing it for vendor risk, but the  Found as a competitor of SecurityScorecard in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Wakelet",
+   "website": "https://wakelet.com",
+   "description": "",
+   "why": "wakelet.com leads with education and shows Rochester City School District and City School District of New Rochelle logos plus a school-districts page, but it is Found as a competitor of Padlet in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "WatchGuard",
+   "website": "https://www.watchguard.com",
+   "description": "",
+   "why": "watchguard.com sells exclusively through MSP and reseller partners to midsize and small businesses and lists six industries (Education, Finance, Healthcare, Man Found as a competitor of SonicWall in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Waymap",
+   "website": "https://waymapnav.com",
+   "description": "",
+   "why": "waymapnav.com has a Rail & Transport page naming WMATA (all 98 stations) and CapMetro, and its logo list includes LA Metro, but its model is venue licensing acr Found as a competitor of NaviLens in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Weglot",
+   "website": "https://www.weglot.com",
+   "description": "",
+   "why": "weglot.com is general-purpose translation for 110,000+ brands (ecommerce, marketing, agencies) with a Government solution page and a blog post saying it can be  Found as a competitor of LetzChat in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Workato",
+   "website": "https://www.workato.com",
+   "description": "",
+   "why": "workato.com/highered describes campus integrations (Ellucian Banner, Workday Student, Canvas, Blackboard) and preferred higher-ed pricing and shows a Gonzaga te Found as a competitor of Boomi in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-01"
   }
  ]
 }
