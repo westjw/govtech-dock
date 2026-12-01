@@ -640,6 +640,46 @@ def check_a_rival_category_over_the_blast_limit_lands_whole() -> int:
     return errors
 
 
+def check_a_web_shortlist_keeps_its_edges_at_intake() -> int:
+    """A web shortlist's add/keep/drop/searches must survive agents.ingest.
+
+    The stored row was built from a fixed list of fields that had no place for
+    them, so the first web batch (129 shortlists, 2026-12-01) was stored as a
+    thesis with NO competitors: nothing could be fetched, verified or accepted,
+    and no error said so. A v1 row must stay exactly as it was (no add key).
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import agents
+    errors = 0
+    src = {"url": "https://review.test/a", "quote": "C1 is an alternative to C0 for street sweeping fleets"}
+    web = {"kind": "rival", "key": "rivweb:c0", "id": "c0", "name": "C0", "website": "https://c0.test", "confidence": "medium",
+           "why": "street sweeping software", "existing": [], "keep": [], "drop": [],
+           "add": [{"name": "C1", "website": "https://c1.test", "why": "same street sweeping software", "source": src}],
+           "searches": [{"q": "C0 competitors", "hits": 1}], "none_found": False}
+    v1 = {"kind": "rival", "id": "c9", "name": "C9", "confidence": "medium", "why": "x", "rivals": [], "none_found": True}
+    real = (agents.load, agents.save)
+    got = {}
+    try:
+        agents.load = lambda: {}
+        def keep(store, *a, **k):
+            got.update(store); return None
+        agents.save = keep
+        with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+            agents.ingest("rival", [web, v1], model="selftest")
+    finally:
+        agents.load, agents.save = real
+    row = got.get("rivweb:c0") or {}
+    if not row.get("add") or row["add"][0].get("source", {}).get("quote") != src["quote"]:
+        errors += fail("a web shortlist lost its add list at intake")
+    if row.get("searches") != web["searches"]:
+        errors += fail("a web shortlist lost its recorded searches at intake")
+    if row.get("keep") != [] or row.get("drop") != [] or row.get("existing") != []:
+        errors += fail("a web shortlist's empty keep/drop/existing were not stored as asserted")
+    if any(f in (got.get("rival:c9") or {}) for f in ("add", "keep", "drop", "searches", "existing")):
+        errors += fail("a v1 shortlist grew web fields at intake")
+    return errors
+
+
 def check_a_web_shortlist_with_edges_is_not_marked_none_found() -> int:
     """A web-researched shortlist that wrote competitors must not also say "none found".
 
@@ -86186,6 +86226,7 @@ def main() -> int:
     errors += check_show_all_opens_the_department_page()
     errors += check_the_daily_scope_review_reads_once_and_rules_only_on_quotes()
     errors += check_the_scope_review_reads_the_company_before_its_roles()
+    errors += check_a_web_shortlist_keeps_its_edges_at_intake()
     errors += check_a_web_shortlist_with_edges_is_not_marked_none_found()
     errors += check_the_blocked_sources_tab_reads_its_log()
     errors += check_a_held_company_shows_a_seller_only_once_read()
