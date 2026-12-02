@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "VR Systems makes technology for elections, including electronic pollbooks and online training systems alongside comprehensive software platforms. The EViD electronic pollbook comes in several forms, including a ruggedized workhorse model, a tablet called EViD Edge, and a software package for customers who supply their own devices. The system supports voter check-in, ID lookup, signature verification, and curbside voting at polling locations.",
+   "Voter Focus is a separate product that manages the full election cycle, including voter registration, mail ballot delivery, pollworker management, and reporting."
+  ],
+  "quote": {
+   "text": "Elections Are All We Do",
+   "url": "https://www.vrsystems.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vrsystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vrsystems.com/Products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vrsystems.com/Products/EViD",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vrsystems.com/Products/Voter-Focus",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vrsystems.com",
+    "https://www.vrsystems.com/Products/EViD"
+   ],
+   [
+    "https://www.vrsystems.com/Products/Voter-Focus"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

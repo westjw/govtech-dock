@@ -27,5 +27,35 @@
    "kind_rule": "Appoints",
    "url": "https://www.sysaid.com/news/sysaid-appoints-francis-li-to-chief-revenue-officer-as-growth-accelerates"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "SysAid provides enterprise IT service management paired with agentic AI that resolves incidents, fulfills requests, and acts on its own. The platform includes incident management, request fulfillment, a configuration management database, change management, and service level agreements, configured by the customer's own team. Its AI resolves issues for end users in natural language without requiring a help desk intermediary, and every AI action is logged and tied to rules the organization sets.",
+   "A county government used SysAid to replace fragmented, manual processes with a unified cloud ITSM system including ITIL-compliant ticketing, automated SLAs, and real-time asset management. The county also used SysAid's License Manager to centralize software contract management and discover unknown applications across its departments."
+  ],
+  "quote": {
+   "text": "The only platform pairing enterprise ITSM with agentic AI that resolves incidents, fulfills requests, and acts on its own.",
+   "url": "https://www.sysaid.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.sysaid.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sysaid.com/customers/grand-traverse-county-case-study",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sysaid.com/"
+   ],
+   [
+    "https://www.sysaid.com/customers/grand-traverse-county-case-study"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

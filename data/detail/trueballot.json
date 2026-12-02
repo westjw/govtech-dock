@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TrueBallot provides election services for labor unions, associations, Native American tribal organizations, homeowners associations and cooperatives, and public entities. The company administers elections on-site, by mail, by web, and by phone, combining these methods with security, transparency, and auditability. Staff including attorneys, software engineers, and election administrators adapt technology to the circumstances of any particular election.",
+   "A patented ballot auditing system called TrueReview is used alongside optical scan paper elections to provide auditing of results. The TrueReview Ballot Browser component is presented as giving confidence in election results."
+  ],
+  "quote": {
+   "text": "TrueBallot, Inc. provides election services for labor unions,",
+   "url": "https://www.trueballot.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.trueballot.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trueballot.com"
+   ],
+   [
+    "https://www.trueballot.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Telos Corporation offers security solutions including Xacta, a cyber risk management and compliance tool used to manage assessment and authorization processes.",
+   "Telos supplies secure networks, secure mobility, and cloud security services, including message handling systems for mission-critical communications. The company provides digital identity and access services, including fingerprint submission channeling, airport employee vetting, Census enumerator screening, and TSA PreCheck enrollment support. Xacta is positioned as a cyber risk management and compliance solution used across a range of federal agencies to meet frameworks such as the NIST Risk Management Framework and FedRAMP."
+  ],
+  "quote": {
+   "text": "Telos is an authorized provider of TSA PreCheck\u00ae enrollment services for travelers.",
+   "url": "https://telos.com"
+  },
+  "sources": [
+   {
+    "url": "https://telos.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.telos.com/solutions/federal-government/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://telos.com"
+   ],
+   [
+    "https://www.telos.com/solutions/federal-government/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

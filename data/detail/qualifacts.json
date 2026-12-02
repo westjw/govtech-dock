@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Qualifacts CEO Josh Schoeller Discusses Maximizing AI ROI in Behavioral Health with OPEN MINDS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.qualifacts.com/resources/qualifacts-ceo-josh-schoeller-discusses-maximizing-ai-roi-in-behavioral-health-with-open-minds/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.qualifacts.com/resources/best-practices-checklist-for-successful-ai-adoption-in-behavioral-health/"
-  },
-  {
-   "date": "2026-09-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "2026 CCBHC Impact Areas: 9 Ways Qualifacts Supports CCBHC Success",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.qualifacts.com/resources/2026-ccbhc-impact-areas-9-ways-qualifacts-supports-ccbhc-success/"
   }
  ],
  "profile": {

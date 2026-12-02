@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tiger provides commissary, food service, and jail management software to detention facilities, positioning itself as a single source provider for the services a facility needs most. The company states its mission is to provide commissary, food service, and jail management software to federal, state, and county detention facilities on a national level. Its offerings include Tiger Food Services, which it says lets officers focus on protecting and serving rather than handling food operations, along with a service for inmate communication needs.",
+   "Tiger Banking Software was introduced as the first Windows-based inmate banking and accounting system, and TigerTrack Jail Management Software System was later introduced to provide corrections management software. The company also developed an online service allowing inmate friends and family to purchase commissary for inmate accounts, along with TigerExpress for smaller jail markets."
+  ],
+  "quote": {
+   "text": "Our Mission is to provide the most advanced and most efficient commissary, food service and jail management software to federal, state and county detention facilities on a national level.",
+   "url": "https://tigercorrectional.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://tigercorrectional.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tigercorrectional.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tigercorrectional.com",
+    "https://tigercorrectional.com/about-us/"
+   ],
+   [
+    "https://tigercorrectional.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

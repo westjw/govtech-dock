@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Black Friday brings the crowds: Here\u2019s how US retailers can make the most of them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/black-friday-brings-the-crowds-heres-how-us-retailers-can-make-the-most-of-them/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mrisoftware.com/blog/what-is-resident-retention/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "How good governance can help organizations move faster with intelligence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/how-good-governance-can-help-organizations-move-faster-with-intelligence/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "MRI Software sells real estate software covering multifamily, commercial, and affordable and public housing property management. For public and affordable housing providers, the company frames its offering around resident service and regulatory compliance. Its property management platform lists affordable housing management as one of the included capabilities alongside leasing, tenant portals, and fraud management tools.",
+   "The company's FAQ content identifies public housing providers as a distinct customer type needing software to manage complex regulatory requirements. MRI also sells accounting software built specifically for property finance tasks such as budgeting, forecasting, and fixed asset accounting."
+  ],
+  "quote": {
+   "text": "Better serve your residents, stay compliant, manage your assets, and support your team.",
+   "url": "https://www.mrisoftware.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.mrisoftware.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mrisoftware.com/products/property-management-x/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mrisoftware.com/solutions/commercial-real-estate-software/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mrisoftware.com/products/real-estate-financial-software/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.mrisoftware.com/",
+    "https://www.mrisoftware.com/products/property-management-x/"
+   ],
+   [
+    "https://www.mrisoftware.com/products/property-management-x/",
+    "https://www.mrisoftware.com/products/real-estate-financial-software/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

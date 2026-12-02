@@ -45,5 +45,44 @@
    "kind_rule": null,
    "url": "https://thentia.com/resources/thentia-brochure/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Thentia Cloud is a cloud-based platform built for regulators to manage professional licensing processes, covering applications, renewals, complaints, investigations, and payments. The platform includes a back office for staff administrators, a self-serve registration portal for licensees, a public-facing licensee search tool, and a complaints intake form that feeds into case management. It also supports non-occupational licensing, such as licensing businesses, facilities, and objects, along with inspection scheduling.",
+   "The platform is hosted on AWS with data redundancy, disaster recovery, and compliance with Canadian, U.S., and international data privacy laws."
+  ],
+  "quote": {
+   "text": "Thentia Cloud is a secure and user-friendly solution with a powerful suite of functionalities that support all critical regulatory activities",
+   "url": "https://thentia.com"
+  },
+  "sources": [
+   {
+    "url": "https://thentia.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://thentia.com/product/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://thentia.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://thentia.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://thentia.com",
+    "https://thentia.com/product/"
+   ],
+   [
+    "https://thentia.com/product/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

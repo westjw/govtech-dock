@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "Bringing the Incident Response Community Together: Tablet Command\u2019s California User Conference",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tabletcommand.com/blog/user-conference"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "How Technology Can Reduce Command Staff Burnout",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tabletcommand.com/blog/how-technology-reduces-burnout"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "index-text",
    "first_seen": "2026-11-16",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tabletcommand.com/blog/incident-sharing-what-it-solves-and-how-to-use-it"
-  },
-  {
-   "date": "2025-08-04",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Beyond the Whiteboard: Puget Sound\u2019s Operational Upgrade",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tabletcommand.com/blog/beyond-the-whiteboard-puget-sounds-operational-upgrade"
-  },
-  {
-   "date": "2025-07-29",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "How Tablet Command Modernizes Fire Response",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tabletcommand.com/blog/how-tablet-command-modernizes-fire-response"
   }
  ],
  "profile": {

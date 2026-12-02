@@ -36,5 +36,44 @@
    "kind_rule": null,
    "url": "https://www.cyberfox.com/resources/events/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "CyberFOX offers privileged access management, password management, DNS filtering, and Zero Trust network access products for IT teams. The company's portfolio includes AutoElevate for privileged access, a Password Manager with encryption and dark web monitoring, DNS Filtering, and Timus SASE to replace legacy VPNs. It recently acquired Optimize365 to add continuous Microsoft 365 tenant monitoring to its endpoint and identity security portfolio.",
+   "CyberFOX sells to IT departments and managed service providers that serve organizations across multiple sectors. The company publishes guidance specifically about privileged access management for local government agencies."
+  ],
+  "quote": {
+   "text": "Privileged Access Management for Local Government Agencies",
+   "url": "https://www.cyberfox.com/solutions/"
+  },
+  "sources": [
+   {
+    "url": "https://www.cyberfox.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cyberfox.com/products/free-trial/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cyberfox.com/company/news-press/cyberfox-acquires-optimize365/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cyberfox.com/solutions/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cyberfox.com/",
+    "https://www.cyberfox.com/company/news-press/cyberfox-acquires-optimize365/"
+   ],
+   [
+    "https://www.cyberfox.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

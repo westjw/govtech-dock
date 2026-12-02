@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Elastic achieves the new AWS Data Competency",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.elastic.co/blog/elastic-aws-data-competency"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Powering partner growth with Elastic Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.elastic.co/blog/security-partner-activation-for-revenue-kickstart"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -89,24 +107,40 @@
    "kind": "product",
    "kind_rule": "released",
    "url": "https://www.elastic.co/blog/elastic-stack-8-19-25-released"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Scaling cyber protection for US critical infrastructure: How Elastic supports the Community Cyber Resilience Foundation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.elastic.co/blog/how-elastic-supports-the-community-cyber-resilience-foundation"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "AI in the SOC: Where security teams stand",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.elastic.co/blog/ai-adoption-in-soc"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Elastic builds a data platform that unifies search, observability, and security, helping organizations ingest, normalize, and operationalize data at scale. Its security product supports security operations centers with SIEM, endpoint detection, and cloud defense capabilities powered by machine learning.",
+   "Defense agencies use the platform for cyber defense operations, situational awareness, and intelligence workflows. Government agencies use it to enable Zero Trust architectures, meet compliance standards, and build generative AI citizen services, while state and local government leaders use it for SIEM deployment and real-time data access. Colleges, universities, and K-12 districts also use Elastic to unify data for security, student outcomes, and campus operations."
+  ],
+  "quote": {
+   "text": "Elastic transforms fragmented public sector data into a single, AI-ready foundation",
+   "url": "https://www.elastic.co/industries/public-sector/"
+  },
+  "sources": [
+   {
+    "url": "https://www.elastic.co/industries/public-sector/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.elastic.co/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.elastic.co/platform/autoops",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.elastic.co/industries/public-sector/"
+   ],
+   [
+    "https://www.elastic.co/industries/public-sector/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

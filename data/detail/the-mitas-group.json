@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The Mitas Group builds enterprise software for state and local Housing Finance Agencies, covering loan servicing, homeownership, multifamily and financial management needs. The platform supports layered financing structures for first and second mortgages, grants and MCCs, and uses financing sources such as MRBs and TBA. The multifamily system covers development applications through construction management, asset management, and program compliance, and the software is hosted in Microsoft Azure.",
+   "The company supports well over 100 clients across more than 25 states, including state and local HFAs, public-sector entities, and private-sector lenders. Loan servicing solutions span traditional mortgage loans as well as commercial, seller-financed, and hard money lending."
+  ],
+  "quote": {
+   "text": "MITAS supports loan servicing, homeownership programs, multifamily programs, and full accounting, all within a single, integrated system.",
+   "url": "https://www.mitas.com/our-story"
+  },
+  "sources": [
+   {
+    "url": "https://www.mitas.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mitas.com/our-story",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.mitas.com"
+   ],
+   [
+    "https://www.mitas.com/our-story"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

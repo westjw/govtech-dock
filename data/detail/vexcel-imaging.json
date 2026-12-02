@@ -4,7 +4,7 @@
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Master\u2019s Thesis on Richer Building Data and Urban Noise Mapping",
+   "headline": "Master's Thesis on Building Data & Noise Mapping",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vexcel-imaging.com/news/master-thesis-richer-building-data-urban-noise-mapping/"
@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.vexcel-imaging.com/news/ultramap-new-reconstruction-pipeline/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Vexcel Imaging makes UltraCam large-format aerial cameras and hybrid LiDAR-imaging mapping systems for airborne photogrammetry. The product range spans nadir cameras, oblique cameras, wide-area mapping cameras, and a hybrid system combining LiDAR with nadir and oblique image capture. The company also sells UltraMap, software for processing UltraCam imagery into point clouds, DSMs, DTMs, and orthophotos, along with aerial system components.",
+   "The technology is used by professional mapping organizations including aerial survey and mapping companies, national and regional mapping agencies, and defense and security mapping units. Case studies show adoption by survey firms and municipal projects, such as a city building a 3D city model for planning and open data use. Beyond cameras and software, Vexcel also offers the Vexcel Data Program, a geospatial data program built on the UltraCam and UltraMap technology foundation."
+  ],
+  "quote": {
+   "text": "Building on the UltraCam and UltraMap technology foundation, the Vexcel Data Program delivers the world\u2019s largest aerial imagery and geospatial data program for geospatial intelligence at global scale.",
+   "url": "https://www.vexcel-imaging.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vexcel-imaging.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vexcel-imaging.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vexcel-imaging.com/insights/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vexcel-imaging.com/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vexcel-imaging.com/products/",
+    "https://www.vexcel-imaging.com/"
+   ],
+   [
+    "https://www.vexcel-imaging.com",
+    "https://www.vexcel-imaging.com/insights/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TransCore develops tolling solutions and advanced traffic management systems for transportation projects. The company also works on mobile identification and authentication technology for transportation applications. TransCore provides Radio Frequency Identification technology used for tolling and access control.",
+   "TransCore has delivered products and services to transportation departments and agencies since its founding. Its earliest work involved radio communications for a toll road, and it now builds express lanes and traffic systems. TransCore operates tolling customer service and revenue transaction centers as part of its offerings."
+  ],
+  "quote": {
+   "text": "Developing advanced traffic management systems that span the entire transportation project lifecycle",
+   "url": "https://www.transcore.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.transcore.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transcore.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transcore.com/about/corporate-responsibility",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transcore.com/about/management-team",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.transcore.com",
+    "https://transcore.com/about"
+   ],
+   [
+    "https://transcore.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

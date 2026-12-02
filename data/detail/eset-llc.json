@@ -9,5 +9,44 @@
    "kind_rule": null,
    "url": "https://www.eset.com/us/about/newsroom/press-releases/eset-recognizes-top-channel-partners-at-2026-us-partner-awards/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ESET offers antivirus software for personal devices that includes real-time protection against malware, ransomware, spyware and phishing. The company also sells proactive cybersecurity solutions aimed at businesses of all sizes and enterprise organizations. Its consumer offerings extend to identity protection services covering dark web scanning, credit report monitoring and social media identity monitoring.",
+   "ESET also develops ransomware defense and recovery capabilities that back up data automatically and restore it after an attack. The company has released a portfolio update bundling AI security, cyber warranty and cybersecurity awareness training for businesses. ESET also markets security solutions specifically to managed service providers (MSPs)."
+  ],
+  "quote": {
+   "text": "Proactive cybersecurity for all business sizes and enterprise organizations.",
+   "url": "https://www.eset.com/us/"
+  },
+  "sources": [
+   {
+    "url": "https://www.eset.com/us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eset.com/us/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eset.com/us/about/newsroom/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eset.com/us/about/events-list/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.eset.com/us/"
+   ],
+   [
+    "https://www.eset.com/us/",
+    "https://www.eset.com/us/about/newsroom/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

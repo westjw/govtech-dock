@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Powered by its Asset Intelligence Engine, the platform continuously discovers, monitors and secures every asset including IT, OT, IoT, and IoMT devices across complex environments. The platform includes modular solutions such as Vulnerability Prioritization and Remediation that adapt to different environments to detect threats and ensure operational resilience.",
+   "A related offering, Armis Centrix for Asset Management and Security, helps organizations streamline asset management while fortifying their security posture. It provides full asset inventory, attack surface management, and security hygiene and gap analysis across IT, OT, IoT, and medical environments."
+  ],
+  "quote": {
+   "text": "Armis gave us the complete visibility we needed across both IT and OT environments.",
+   "url": "https://www.armis.com/platform/armis-centrix-for-asset-management-and-security/"
+  },
+  "sources": [
+   {
+    "url": "https://www.armis.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.armis.com/platform/armis-centrix/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.armis.com/platform/armis-centrix-for-asset-management-and-security/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.armis.com/platform/armis-centrix/"
+   ],
+   [
+    "https://www.armis.com/platform/armis-centrix-for-asset-management-and-security/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

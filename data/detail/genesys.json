@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Genesys Cloud Navigator: The Right Start to Every Interaction",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.genesys.com/blog/post/genesys-cloud-navigator-the-right-start-to-every-customer-interaction"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.genesys.com/blog/post/empowering-people-to-transform-customer-experience"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Leading CX Teams That Thrive in the AI Era | Genesys",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.genesys.com/blog/post/leading-cx-teams-that-thrive-in-the-ai-era"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Genesys sells Genesys Cloud, a platform described as the agentic AI CX platform for the enterprise, connecting customer intent to the people, systems and workflows that resolve, automate and deliver customer experiences. The platform includes an Agentic Virtual Agent, AI copilots, journey management and integrations with systems such as Salesforce and ServiceNow. It is offered under pricing models including Named or Concurrent counting, Hourly Interacting, Hourly Logged In, and consumption-based Tokens for AI functionality.",
+   "Genesys sells to financial institutions, helping banks, credit unions and other financial organizations orchestrate experiences for customers, members and clients. It also sells to healthcare organizations, with over 700 healthcare organizations using the platform to manage patient access, triage, care management and onboarding."
+  ],
+  "quote": {
+   "text": "The agentic AI CX platform for the enterprise",
+   "url": "https://www.genesys.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.genesys.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.genesys.com/solutions/financial-services",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.genesys.com/solutions/healthcare",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.genesys.com/solutions/retail",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.genesys.com/",
+    "https://www.genesys.com/solutions/financial-services"
+   ],
+   [
+    "https://www.genesys.com/solutions/financial-services",
+    "https://www.genesys.com/solutions/healthcare"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

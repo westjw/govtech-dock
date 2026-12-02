@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-10-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "UKG in Claude Makes AI Work Beyond the Chat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ukg.com/company/newsroom/ukg-claude-makes-ai-work-beyond-chat"
+  },
+  {
    "date": "2026-09-17",
    "date_source": "time",
    "first_seen": "2026-09-28",
@@ -98,15 +107,47 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ukg.com/company/newsroom/people-watching-world-cup-during-work-hours-leading-drop-productivity"
-  },
-  {
-   "date": "2026-06-10",
-   "date_source": "time",
-   "first_seen": "2026-09-09",
-   "headline": "UKG and OMNIA Partners Expand Access to UKG\u2019s Workforce Operating Platform for 35,000+ Private Sector Members",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ukg.com/company/newsroom/ukg-and-omnia-partners-expand-access-ukgs-workforce-operating-platform-35000-private-sector-members"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "UKG offers a workforce operating platform combining HR, payroll, and workforce management into one connected suite. Its UKG Pro product is a human capital management suite covering HR, payroll, talent, and workforce management in a single platform. UKG Ready brings together HR, benefits, payroll, talent, time, and scheduling into a single solution aimed at growing businesses.",
+   "UKG lists industry verticals it serves including hospitality and food service, logistics and distribution, field and contract services, and hospitals and health systems. Payroll coverage extends internationally, supporting organizations managing workforces across more than 160 countries."
+  ],
+  "quote": {
+   "text": "The workforce operating platform that empowers the front line and connects the front office with technology and insights to solve any challenge.",
+   "url": "https://www.ukg.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.ukg.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ukg.com/products/ukg-pro",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ukg.com/products/ukg-ready",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ukg.com/products/ukg-bryte-ai",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ukg.com",
+    "https://www.ukg.com/products/ukg-pro",
+    "https://www.ukg.com/products/ukg-ready"
+   ],
+   [
+    "https://www.ukg.com",
+    "https://www.ukg.com/products/ukg-pro"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

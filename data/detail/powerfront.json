@@ -9,5 +9,39 @@
    "kind_rule": null,
    "url": "https://www.powerfront.com/press-releases/booting-up"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Powerfront builds INSIDE, a platform that combines autonomous AI, AI-assisted agents, and human-led service to help brands resolve customer questions and guide purchases. The platform is positioned across several industries, including connecting residents and officials through always-on service as well as supporting retail and education journeys.",
+   "Case studies show local government councils using INSIDE to handle resident inquiries automatically, alongside retail brands using it to drive sales and support. Another council case study describes INSIDE resolving a large share of enquiries without additional staff involvement."
+  ],
+  "quote": {
+   "text": "INSIDE turns digital touchpoints into personal, guided experiences that help customers get the answers, recommendations, and confidence they need to act.",
+   "url": "https://www.powerfront.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.powerfront.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://powerfront.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://powerfront.com/company/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.powerfront.com/"
+   ],
+   [
+    "https://powerfront.com/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

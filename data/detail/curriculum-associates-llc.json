@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.curriculumassociates.com/about/press-releases/2026/9/stile-back-to-school-2026"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "The company offers assessment and instruction software along with print and digital curricula spanning reading, math, and science. A diagnostic tool identifies gaps in student learning and feeds into personalized instruction aligned to those needs. The assessment and instruction suite includes multiple named components beyond the diagnostic and personalized instruction pieces.",
+   "These programs are implemented across thousands of districts, with educators from those districts describing results in case studies. District leaders quoted on the company's pages describe using the tools for curriculum, instruction, and data-driven decision making."
+  ],
+  "quote": {
+   "text": "every student deserves the opportunity to learn and grow, and every educator deserves the tools to make that possible",
+   "url": "https://www.curriculumassociates.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.curriculumassociates.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.curriculumassociates.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.curriculumassociates.com/about/events",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.curriculumassociates.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.curriculumassociates.com/about",
+    "https://www.curriculumassociates.com/case-studies"
+   ],
+   [
+    "https://www.curriculumassociates.com/case-studies",
+    "https://www.curriculumassociates.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

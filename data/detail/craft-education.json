@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-11-30",
+   "headline": "Delaware's Grow-Your-Own Teacher Program: Early Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crafteducation.com/post/delawares-grow-your-own-teacher-program-early-results"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "near-h1",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/livetext-alternative-for-work-based-learning"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "dateline",
-   "first_seen": "2026-10-13",
-   "headline": "Western Governors University, Craft Education and The Innovation Project Join Forces to Scale Paid Teacher Apprenticeships in North Carolina",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crafteducation.com/post/western-governors-university-craft-education-and-the-innovation-project-join-forces-to-scale-paid-teacher-apprenticeships-in-north-carolina"
   }
  ],
  "profile": {

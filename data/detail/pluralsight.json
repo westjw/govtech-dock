@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Pluralsight offers a library of technology courses covering software development, cloud computing, cybersecurity, AI, and data. It also sells curated learning paths that combine courses, labs, and skill assessments to guide teams toward measurable skill goals and certifications. Hands-on labs and sandboxes let learners practice real-world tasks in safe, secure environments as part of the broader training offering.",
+   "Pluralsight also sells AI Ready, a managed upskilling program for software and DevOps teams that combines instructor-led training, labs, and skill assessments over a structured curriculum. A dedicated program manager handles assessments, training schedules, and cohort logistics as part of the service."
+  ],
+  "quote": {
+   "text": "Technology is ready. Is your workforce?",
+   "url": "https://www.pluralsight.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.pluralsight.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pluralsight.com/solutions/ai-ready",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pluralsight.com/product/courses-overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pluralsight.com/product/paths",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.pluralsight.com/product/courses-overview",
+    "https://www.pluralsight.com/product/paths"
+   ],
+   [
+    "https://www.pluralsight.com/solutions/ai-ready"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

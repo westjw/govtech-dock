@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Yodel is an end-to-end digital platform that helps organizations sell, distribute, and validate tickets, passes, memberships, and permits, built for mobile use in outdoor and public environments. The platform combines parking, memberships, daily passes, event tickets, and permits into one system rather than separate disconnected tools. It is positioned to serve parks, festivals, and civic venues, offering features such as mobile cashier tools, pay by plate, and SMS wallet delivery.",
+   "The platform is offered with no upfront licensing fees, instead running on a small per-transaction convenience fee, and can launch within four to six weeks."
+  ],
+  "quote": {
+   "text": "Modern Ticketing & Digital Pass Solutions for the Outdoors",
+   "url": "https://yodelpass.com"
+  },
+  "sources": [
+   {
+    "url": "https://yodelpass.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://yodelpass.com"
+   ],
+   [
+    "https://yodelpass.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

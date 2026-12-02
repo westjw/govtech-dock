@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Hijacked Optimizely snippets served malicious code on major websites",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "The day the FAA halted departures nationwide",
    "kind": "press",
@@ -101,12 +101,46 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Your training data is boring: Anomaly detection with LLMs",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/en-us/blog/your-training-data-is-boring-anomaly-detection-with-llms"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Sophos sells cybersecurity products and services to K-12 schools and universities, including endpoint protection, extended detection and response, cloud security, and managed detection and response. The company markets Sophos Protected Classroom as a solution for multi-device K-12 environments, combining tech tools with human-led threat hunting. It also offers special discounted pricing for educational institutions and notes its solutions are eligible under the FCC Cybersecurity Pilot Program for E-rate funding.",
+   "Beyond education, Sophos provides Digital Forensics and Incident Response services for active cyberattacks, available to existing and non-Sophos customers alike."
+  ],
+  "quote": {
+   "text": "Sophos Protected Classroom",
+   "url": "https://www.sophos.com/en-us/solutions/industries/education"
+  },
+  "sources": [
+   {
+    "url": "https://www.sophos.com/en-us/solutions/industries/education",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sophos.com/en-us/products/incident-response-services/emergency-response",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sophos.com/en-us/products/sophos-fusion",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sophos.com/en-us/solutions/industries/education"
+   ],
+   [
+    "https://www.sophos.com/en-us/products/incident-response-services/emergency-response"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

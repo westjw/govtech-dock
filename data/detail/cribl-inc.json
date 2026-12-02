@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Cribl sells a platform for managing and analyzing telemetry data that spans IT and security use cases, including SIEM modernization, observability, and AI-ready data pipelines. The product line includes tools for turning log management into a shared service, building custom workflows, and searching across data without being locked into a single vendor's interface. The page lists industry categories it serves, including technology and software, communications and media, manufacturing and logistics, and state, local government, and education.",
+   "Customer testimonials on the page come from security and engineering roles at named companies, indicating enterprise buyers across security operations and engineering teams."
+  ],
+  "quote": {
+   "text": "All your telemetry. A new way to AI SOC. AI O11y. APM. SIEM.",
+   "url": "https://cribl.io/"
+  },
+  "sources": [
+   {
+    "url": "https://cribl.io/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://cribl.io/"
+   ],
+   [
+    "https://cribl.io/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

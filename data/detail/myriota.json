@@ -81,5 +81,45 @@
    "kind_rule": null,
    "url": "https://myriota.com/news/myriota-assethawk-redgps-satellite-tracking-integration/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Myriota builds satellite and hybrid satellite-cellular IoT connectivity networks along with the hardware needed to use them. FlexSense is positioned as a configurable edge device for building remote sensing solutions, while the Myriota Module provides the underlying connection to its nanosatellite constellation.",
+   "These products are applied to tank and water monitoring, agriculture, and heavy equipment tracking in remote locations without terrestrial coverage. Case studies describe water utility metering and remote pump monitoring on a cattle station as real deployments of the technology. The company also highlights a government groundwater management project and a defence partnership among its case studies."
+  ],
+  "quote": {
+   "text": "Low-power, cost-effective, direct-to-satellite IoT connectivity built for tank monitoring.",
+   "url": "https://myriota.com/"
+  },
+  "sources": [
+   {
+    "url": "https://myriota.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://myriota.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://myriota.com/category/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://myriota.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://myriota.com/",
+    "https://myriota.com/products/"
+   ],
+   [
+    "https://myriota.com/",
+    "https://myriota.com/category/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

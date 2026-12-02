@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Payment Friction: How Customer Experience Helps Close the Payment Experience Gap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://home.paynearme.com/blog/payment-friction-customer-experience/"
+  },
+  {
    "date": "2026-11-06",
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://home.paynearme.com/blog/spotlight-series-a-conversation-with-carley-parker/"
-  },
-  {
-   "date": "2026-06-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Payment Experience Gap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://home.paynearme.com/resources/the-payment-experience-gap/"
   }
  ],
  "profile": {

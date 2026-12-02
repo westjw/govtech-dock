@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "First Student Celebrates Giving Tuesday by Showcasing Charitable Impact Across North America",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://firststudentinc.com/resources/newsroom/first-student-celebrates-giving-tuesday-by-showcasing-charitable-impact-across-north-america/"
+  },
+  {
    "date": "2026-10-29",
    "date_source": "json-ld",
    "first_seen": "2026-10-30",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-08-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "First Student Named to Inc. 5000 for Second Consecutive Year, Reflecting Leadership in Modernizing and Transforming the Home-to-School Transportation Experience",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-08-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "First Student Enters the New School Year with Strong Safety, Technology, and Operational Performance",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-06-25",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "First Student Named Official New York New Jersey World Cup 2026 Host City Supporter",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-06-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "First Student, Inc. Launches National Hiring Week Events to Recruit and Empower the Next Generation of School Transportation Professionals",
    "kind": "product",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://firststudentinc.com/resources/newsroom/first-student-partners-with-advanced-remarketing-services-to-support-special-olympics-north-america-through-sustainable-vehicle-retirement-program/"
-  },
-  {
-   "date": "2026-05-06",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "First Student, Inc. Wins Major Student Transportation Contract in Saskatchewan, Expanding Commitment to Innovation and Partnership in Canada",
-   "kind": "contract",
-   "kind_rule": "Wins Major Student Transportation Contract",
-   "url": "https://firststudentinc.com/resources/newsroom/first-student-inc-wins-major-student-transportation-contract-in-saskatchewan-expanding-commitment-to-innovation-and-partnership-in-canada/"
   }
  ],
  "profile": {

@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.workiva.com/resources/intro-to-csrd-corporate-sustainability-reporting-directive"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Workiva builds a cloud platform for integrated reporting that covers financial reporting, audit, risk, and sustainability disclosures. The platform supports annual and interim financial reporting, capital market transactions, policies and procedures, IT risk and compliance, and sustainability program management. It is used for preparing financial reports, annual reports, 10-Qs, 10-Ks, climate disclosures, SOX compliance, internal audit management, and investment fund reporting, among other filings.",
+   "Buyers span accounting, finance, sustainability, audit, and risk professionals working across thousands of organizations worldwide. The company connects to systems such as ERP, HCM, CRM, and EHS platforms so finance, risk, and sustainability teams can pull data directly into the platform."
+  ],
+  "quote": {
+   "text": "A platform built for high-stakes work.",
+   "url": "https://www.workiva.com/platform"
+  },
+  "sources": [
+   {
+    "url": "https://www.workiva.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.workiva.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.workiva.com/platform/why-workiva",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.workiva.com/platform/data-connectivity/connectors",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.workiva.com/platform/why-workiva",
+    "https://www.workiva.com"
+   ],
+   [
+    "https://www.workiva.com/platform/why-workiva",
+    "https://www.workiva.com/platform"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

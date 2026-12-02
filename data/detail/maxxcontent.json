@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "MaxxContent delivers digital educational resources that aid in reducing recidivism and promoting successful re-entry. The company provides an array of educational and self-improvement digital courses on its secure LMS to improve the lives of students of all ages involved in the justice system, including jails, prisons, probation and re-entry. At no cost to the justice-involved learner or their families, it provides self-improvement and rehabilitative digital courses such as CRI, SkillSoft, 2nd Opportunity and i-Pathways.",
+   "Users of MaxxLMS, both admins and students, can access the system with Single Sign On capabilities and secure hosting on GovCloud. The system motivates students with completion certificates and badges as part of its design for facility administrators and learners."
+  ],
+  "quote": {
+   "text": "MaxxContent provides an array of educational and self-improvement digital courses on our secure LMS to improve the lives of students of all ages involved in the justice system, including: jails, prisons, probation and re-entry.",
+   "url": "https://www.maxxcontent.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.maxxcontent.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.maxxcontent.com/"
+   ],
+   [
+    "https://www.maxxcontent.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

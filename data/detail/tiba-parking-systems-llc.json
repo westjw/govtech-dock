@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TIBA sells a cloud-based parking management platform called SPARK, which combines ticketless entry, real-time data, and AI-driven insight to run parking operations. The platform brings together pre-paid parking, scan-to-pay, license plate recognition, dynamic pricing, and operational control tools in a single portal. It also includes reporting, user and access management, validations and passes, and lot configuration tools for operators managing one or many facilities.",
+   "TIBA positions these parking solutions for operators across several property types, including airports, hospitals, universities, hotels, retail centers, and municipalities. For airports specifically, TIBA describes keeping parking infrastructure running as passenger volumes grow and facilities expand capacity. For cities and municipal facilities, TIBA frames its product as a way to evolve enforcement, permits, and digital payments without new taxpayer funding."
+  ],
+  "quote": {
+   "text": "SPARK brings pre-paid parking, scan-to-pay, license plate recognition, dynamic pricing, and full operational control into one platform",
+   "url": "https://www.tibaparking.com/platform/spark-parking-management"
+  },
+  "sources": [
+   {
+    "url": "https://www.tibaparking.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tibaparking.com/platform/spark-parking-management",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tibaparking.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tibaparking.com/platform/spark-parking-management"
+   ],
+   [
+    "https://www.tibaparking.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

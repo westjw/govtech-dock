@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "Sure advances 5G expansion across Guernsey, Jersey and the Isle of Man with Adtran and Fibre Technologies Ltd",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.adtran.com/en/newsroom/press-releases/20261201-sure-advances-5g-expansion-across-guernsey-jersey-and-the-isle-of-man-with-adtran"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "time",
    "first_seen": "2026-11-24",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-10-08",
-   "date_source": "card-date",
+   "date_source": "time",
    "first_seen": "2026-10-08",
    "headline": "Adtran launches Mosaic One Agents to help teams easily scale operations",
    "kind": "product",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adtran.com/en/newsroom/press-releases/20260819-sap-strengthens-its-cloud-infrastructure-in-germany-with-bsi-approved-layer-1-encryption"
-  },
-  {
-   "date": "2026-08-11",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "TEC reduces pressure on support teams with proactive outage communications powered by Adtran and GOCare",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.adtran.com/en/newsroom/press-releases/20260811-tec-reduces-pressure-on-support-teams-with-proactive-outage-communications"
   }
  ],
  "profile": {

@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Proud participant in the U.S. FTA Innovation Showcase 2026: One Journey, Three Views.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://luminator.com/news/proud-participant-in-the-u.s.-fta-innovation-showcase"
+  },
+  {
    "date": "2026-11-19",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Luminator Partners with Avail Technologies to Modernize HB Connect with a Fleet-Wide Destination Display Upgrade",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-10-01",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-06",
    "headline": "Luminator Introduces First-of-Its-Kind AI Technology That Sees, Assesses, and Reports On Bus Stop Conditions and Cleanliness",
    "kind": "product",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-09-28",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Luminator Announces Transformation Journey into a Digital Partner for Modern Transit",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-09-18",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Where Transit Technology Is Heading: From Devices to Decisions",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-09-15",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Rail Mood Lighting: One Interior. Many Atmospheres.",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-09-14",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "From Hardware to Digital Partner: Luminator Charts Its Next Chapter",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-08-14",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Luminator Marks Milestone and More",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://luminator.com/news/the-next-chapter-for-luminator"
-  },
-  {
-   "date": "2026-06-15",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "The Quiet Work of Keeping Transit Safe",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://luminator.com/news/the-quiet-work-of-keeping-transit-safe"
   }
  ],
  "profile": {

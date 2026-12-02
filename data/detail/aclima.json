@@ -1,0 +1,34 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Aclima operates a network of roving and stationary sensors that measures air pollution and greenhouse gases at block-by-block resolution. The platform tracks multiple pollutants, greenhouse gases, and toxics simultaneously and includes end-to-end management of the sensor network, from calibration to device integration. Customers access this data through a software subscription, and the company separately offers a free app that maps address-level air and climate insights for communities.",
+   "Aclima's professional analytics software translates the measurements into environmental intelligence for governments, companies, and communities. The homepage states that customers across industry, government, and communities use this data and analytics to reduce emissions and improve public health."
+  ],
+  "quote": {
+   "text": "Measure pollution, drive solutions.",
+   "url": "https://aclima.earth"
+  },
+  "sources": [
+   {
+    "url": "https://aclima.earth",
+    "fetched_on": null
+   },
+   {
+    "url": "https://aclima.earth/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://aclima.earth",
+    "https://aclima.earth/about"
+   ],
+   [
+    "https://aclima.earth/about",
+    "https://aclima.earth"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://goempyrean.com/en/insights/empyrean-announces-an-expansion-of-solutions-that-champion-a-connected-culture-across-the-employee-journey"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Empyrean sells a benefits administration platform that manages eligibility, enrollment, compliance, reporting, and employee engagement for organizations. The platform connects to payroll, HRIS systems, carriers, and consumer accounts to automate eligibility and enrollment processes. It also delivers real-time reporting and analytics so organizations can track trends and improve program performance.",
+   "Beyond the platform, Empyrean provides administrative services such as billing consolidation, premium payment handling for employees on leave or retirees, and dependent and document verification. A HIPAA-compliant service center with trained representatives supports employees with benefits questions on behalf of client HR teams. Empyrean also offers employee communication and engagement tools, including digital benefit guides, email campaigns, and educational videos, to help employees understand and use their benefits."
+  ],
+  "quote": {
+   "text": "Empyrean combines accurate administration and personalized support to simplify even the most complex plans, ensuring that both employees and HR teams get the best results, every time.",
+   "url": "https://goempyrean.com/solutions/benefits-administration/benefits-platform"
+  },
+  "sources": [
+   {
+    "url": "https://goempyrean.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://goempyrean.com/solutions/benefits-administration",
+    "fetched_on": null
+   },
+   {
+    "url": "https://goempyrean.com/solutions/benefits-administration/benefits-platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://goempyrean.com/solutions/benefits-administration/administrative-services",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://goempyrean.com/",
+    "https://goempyrean.com/solutions/benefits-administration/benefits-platform"
+   ],
+   [
+    "https://goempyrean.com/solutions/benefits-administration/administrative-services",
+    "https://goempyrean.com/solutions/benefits-administration/benefits-platform"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

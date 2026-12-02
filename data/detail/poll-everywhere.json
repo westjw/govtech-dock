@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Poll Everywhere lets presenters embed live, interactive polls directly into slide tools and documents rather than a single proprietary format. The platform offers multiple poll types, from single-click answer options to open-ended word clouds and Q&A queues with upvoting. It also supports attendance check-in during live sessions, with a code or scan option for participants.",
+   "The company positions the tool for classrooms as well as business settings such as meetings and trainings. Case studies describe use across presentations, trainings, meetings, classes, and events. The about page states that the product is deployed campus-wide at many top U.S. universities."
+  ],
+  "quote": {
+   "text": "Embed live, interactive polls directly into PowerPoint, Google Slides, Canva, PDFs, and more",
+   "url": "http://www.polleverywhere.com/"
+  },
+  "sources": [
+   {
+    "url": "http://www.polleverywhere.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.polleverywhere.com/case-studies?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.polleverywhere.com/about?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://www.polleverywhere.com/"
+   ],
+   [
+    "http://www.polleverywhere.com/",
+    "http://www.polleverywhere.com/case-studies?hsLang=en",
+    "https://www.polleverywhere.com/about?hsLang=en"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

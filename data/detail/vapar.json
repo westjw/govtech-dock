@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://vapar.co/blog/meet-the-newest-addition-to-our-team-scotty-hunt"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VAPAR provides AI-powered software that analyzes CCTV inspection footage of sewer and stormwater pipes to assess pipe condition and flag defects. The platform converts inspection results into repair recommendations and risk-based priorities that integrate with GIS and asset management systems. It is built for organizations that own and manage gravity pipe networks, including municipalities, cities, and utilities.",
+   "Field teams use the software to process inspections quickly instead of manually coding defects on site. Capital planning teams use it to turn inspection data into risk-based renewal programs that support funding decisions. Asset managers and consulting teams also rely on the structured condition data for long-term planning and reporting across projects."
+  ],
+  "quote": {
+   "text": "Fix your pipes before they fail",
+   "url": "https://vapar.co"
+  },
+  "sources": [
+   {
+    "url": "https://vapar.co",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vapar.co/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vapar.co/solutions/field-operations-maintenance",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vapar.co/solutions/capital-works-rehabilitation-planning",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vapar.co/product"
+   ],
+   [
+    "https://vapar.co",
+    "https://vapar.co/solutions/capital-works-rehabilitation-planning"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

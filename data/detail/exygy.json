@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Exygy builds public sector solutions intended to simplify government technology for the people it serves. The company offers a way to access and administer government services, alongside a separate tool for finding and applying for affordable housing. Its first product, Bloom Housing, grew out of earlier work improving affordable housing access and now supports that work in more than one hundred cities nationwide.",
+   "Exygy also stewards CiviForm, which turns the public benefits application process into a product governments can use to serve their communities. The company states it offers services to government clients through contract vehicles, certifications, and technical partnerships, including a listed technology marketplace pool."
+  ],
+  "quote": {
+   "text": "We believe in simple government tech",
+   "url": "https://exygy.com"
+  },
+  "sources": [
+   {
+    "url": "https://exygy.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://exygy.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://exygy.com",
+    "https://exygy.com/about"
+   ],
+   [
+    "https://exygy.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

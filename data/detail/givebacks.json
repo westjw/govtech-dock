@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.givebacks.com/post/10-screen-free-summer-activities-for-kids-and-families"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Givebacks offers an all-in-one payments solution for school districts, schools, and nonprofits. The platform covers student activity fees, letting districts collect, track, and manage fees tied to grade, class, course, or group. It also provides storefronts so schools and parent-led organizations can sell tickets, merchandise, memberships, and donations online.",
+   "The system is built for K-12 use across district offices, schools, PTA, PTO and booster clubs, as well as families and supporters. Families can manage student fees, school fundraisers, and event tickets in one place even across multiple schools."
+  ],
+  "quote": {
+   "text": "Enable schools and parent-led organizations to create online stores for tickets, merchandise, memberships, and donations",
+   "url": "https://www.givebacks.com/school-districts/platform/storefront"
+  },
+  "sources": [
+   {
+    "url": "https://www.givebacks.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.givebacks.com/school-districts/platform/student-activity-fees",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.givebacks.com/school-districts/platform/storefront",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.givebacks.com/school-districts/platform/ticketed-events",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.givebacks.com/",
+    "https://www.givebacks.com/school-districts/platform/student-activity-fees",
+    "https://www.givebacks.com/school-districts/platform/storefront"
+   ],
+   [
+    "https://www.givebacks.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

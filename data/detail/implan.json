@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "card-date",
+   "first_seen": "2026-11-30",
+   "headline": "Keep Up with IMPLAN\u2019s Latest U.S. Core Data: Model Year 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://implan.com/resources/blog/latest-us-core-data-release/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "card-date",
    "first_seen": "2026-11-25",
@@ -98,15 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://implan.com/resources/blog/forward-linkages-mrio/"
-  },
-  {
-   "date": "2026-08-13",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "Grounded, Not Generated: AI Now In IMPLAN",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://implan.com/resources/blog/ai-features/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "IMPLAN helps organizations quantify how policies, investments, and industry activity affect jobs, income, economic output, and taxes, so decisions are backed by data, not assumptions. The product is a web-based economic impact and analytics platform built on decades of modeling expertise, letting users build impact and contribution analyses and compare scenarios. It also offers a REST API so organizations can embed economic insight into enterprise applications and business intelligence tools.",
+   "In the United States, the model integrates data from more than 120 public sources, including the Bureau of Economic Analysis and Census Bureau, into an annually updated dataset covering national, state, and local geographies. Buyers in the U.S. offering span federal, state, and local government agencies as well as non-profits and associations."
+  ],
+  "quote": {
+   "text": "IMPLAN helps organizations quantify how policies, investments, and industry activity affect jobs, income, economic output, and taxes, so decisions are backed by data, not assumptions.",
+   "url": "https://implan.com"
+  },
+  "sources": [
+   {
+    "url": "https://implan.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://implan.com/products/software/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://implan.com/products/regions/united-states/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://implan.com/products/regions/global/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://implan.com",
+    "https://implan.com/products/software/"
+   ],
+   [
+    "https://implan.com/products/regions/united-states/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

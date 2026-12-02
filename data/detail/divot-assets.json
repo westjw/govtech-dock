@@ -8,6 +8,50 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://divotassets.com/blog/guide-to-fixed-asset-management-for-public-schools/"
+  },
+  {
+   "date": "2022-02-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Zombie Assets: What They Are and How to Avoid Them\ufffc",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://divotassets.com/blog/what-are-zombie-assets/"
+  },
+  {
+   "date": "2022-02-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "what assets meet reporting requirements",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://divotassets.com/blog/what-should-you-include-in-your-fixed-asset-inventory/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Divot Assets provides fixed asset tracking software and physical inventories for public school districts. Their services include district-wide physical inventory audits, asset management software, barcode asset tags, consulting, and supplies and staff training. They also provide barcode labels for asset tagging and consulting services for process improvement or data clean-up.",
+   "The company's K12 Asset Pro software tracks, manages, and reports on fixed assets, designed specifically for K-12 schools. The software supports check-out of devices to students and staff, maintenance tracking, and compliance reporting by funding source. The company states that audits help districts maintain compliance with GASB-34 and continue receiving Federal Title I grants."
+  ],
+  "quote": {
+   "text": "K12 Asset Pro software gives you everything you need to track, manage, and report on all your fixed assets.",
+   "url": "https://divotassets.com/"
+  },
+  "sources": [
+   {
+    "url": "https://divotassets.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://divotassets.com/"
+   ],
+   [
+    "https://divotassets.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

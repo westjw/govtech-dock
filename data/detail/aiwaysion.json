@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "AIWaysion builds plug-and-play edge AI hardware and software for roadway infrastructure, combining computer vision and sensor fusion with onboard AI processing. The devices collect traffic data such as vehicle volume, speed, classification, and travel time, as well as pedestrian and micromobility counts. They also support road safety functions including adaptive signal control, dilemma zone protection, wrong way driving detection, and integration with signal controllers, beacons, message boards, and V2X message generation, plus smart parking and curb management event tracking.",
+   "The company states it has been deployed at over 200 locations and names state and local DOTs as users of its technology. AIWaysion is a University of Washington spin-off founded by two professors, positioning the company within transportation engineering research origins."
+  ],
+  "quote": {
+   "text": "200+ Deployed Locations | 15+ State & Local DOTs | BABA Compliant | US Patented Tech.",
+   "url": "https://www.aiwaysion.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.aiwaysion.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.aiwaysion.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.aiwaysion.com/"
+   ],
+   [
+    "https://www.aiwaysion.com/",
+    "https://www.aiwaysion.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

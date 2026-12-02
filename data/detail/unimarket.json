@@ -108,5 +108,41 @@
    "kind_rule": null,
    "url": "https://www.unimarket.com/resources/unimarket-to-showcase-source-to-pay-innovation-at-epic-2026-conference/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Unimarket provides source-to-pay software solutions covering sourcing, contracts, purchasing, invoicing, and expenses to give organizations clarity and control over spend. The platform helps identify suppliers, negotiate value, access contracts, purchase from the right suppliers, enforce budget compliance, and automate invoice handling and reimbursement claims. Unimarket also offers Beacon, an AI capability built into the platform that answers policy questions, extracts invoice data, and surfaces contract details.",
+   "The company has over 15 years of experience helping organizations transform their source-to-pay processes with visibility and control over spend. Universities such as Adelphi University, Xavier University, and Ramapo College of New Jersey are named as customers using Unimarket's solutions. A cooperative purchasing organization, E&I Cooperative Services, has awarded Unimarket a contract so its member organizations can use the source-to-pay tools."
+  ],
+  "quote": {
+   "text": "Source-to-pay software solutions you need to gain clarity and control over spend",
+   "url": "https://www.unimarket.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.unimarket.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.unimarket.com/solutions/beacon-ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.unimarket.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.unimarket.com",
+    "https://www.unimarket.com/solutions/beacon-ai/"
+   ],
+   [
+    "https://www.unimarket.com/about-us/",
+    "https://www.unimarket.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

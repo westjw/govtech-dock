@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "How to verify your GitLab Duo Agent Platform sandbox rules",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/verify-duo-agent-platform-sandbox-rules/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.gitlab.com/blog/cisa-2030-cyber-strategy/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Turn Jira tickets into GitLab merge requests with Duo Agent Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/jira-ticket-to-gitlab-mr-with-duo-agent-platform/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "GitLab provides a platform for agentic software engineering that combines planning, source control, and CI/CD in one place. The platform lets teams define how human teams and AI agents work together, turning issues into merge requests and remediating vulnerabilities inside set guardrails. Security scanning, policies, and approvals run inside the pipeline rather than alongside it, generating audit evidence as changes move through.",
+   "On the CI/CD side, GitLab automates build, test, package, and deploy steps and offers a CI/CD Catalog of reusable, versioned pipeline components. Source code management features include merge requests, access controls, compliance pipelines, audit events, and secret detection to protect code and secrets."
+  ],
+  "quote": {
+   "text": "Teams orchestrate, agents execute, turning issues into merge requests, remediating vulnerabilities, and reviewing code, all inside the guardrails you set.",
+   "url": "https://about.gitlab.com"
+  },
+  "sources": [
+   {
+    "url": "https://about.gitlab.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://about.gitlab.com/solutions/continuous-integration/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://about.gitlab.com/solutions/source-code-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://about.gitlab.com/solutions/agile-delivery/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://about.gitlab.com"
+   ],
+   [
+    "https://about.gitlab.com/solutions/continuous-integration/",
+    "https://about.gitlab.com/solutions/source-code-management/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

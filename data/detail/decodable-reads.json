@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Why Do Decodable Texts Matter for Early Reading Development?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://decodablereads.com/blog/why-decodable-texts-matter-early-reading"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://decodablereads.com/blog/why-phonics-instruction-is-essential"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "What Do Parents Need to Know About the Science of Reading?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://decodablereads.com/blog/what-parents-need-to-know-science-of-reading"
   }
  ],
  "profile": {

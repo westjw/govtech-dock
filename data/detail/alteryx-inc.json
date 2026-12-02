@@ -99,5 +99,45 @@
    "kind_rule": null,
    "url": "https://www.alteryx.com/resources/professional-services"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Alteryx sells a platform called Alteryx One that connects and prepares data from disparate sources such as spreadsheets, ERPs, and CRMs into automated analytic workflows. The platform supports two main uses: automating operations such as month-end close and reconciliation, and generating insights for reporting and forecasting. Alteryx One also includes Agent Studio, which lets business users build agents on approved datasets to ask questions in plain language and receive governed answers.",
+   "The platform integrates with major data systems including Snowflake, Databricks, Google BigQuery, AWS, SAP, and Salesforce. Alteryx states it has served thousands of organizations over more than 25 years, helping business teams connect, prepare, and automate messy data without coding."
+  ],
+  "quote": {
+   "text": "AI is only as reliable as the data and logic behind it.",
+   "url": "https://www.alteryx.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.alteryx.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.alteryx.com/platform/whats-new",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.alteryx.com/platform/ai-analytics/agentic-analytics/agent-studio",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.alteryx.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.alteryx.com/",
+    "https://www.alteryx.com/platform/ai-analytics/agentic-analytics/agent-studio"
+   ],
+   [
+    "https://www.alteryx.com/",
+    "https://www.alteryx.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.druidai.com/blog/ai-voice-agents-for-healthcare-the-phone-queue-is-still-your-biggest-access-channel.-now-it-can-run-itself"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Druid AI sells AI agents built for enterprise work, designed to understand business context, connect to existing systems, and execute multi-step processes. The platform includes a Conductor orchestration layer that routes work across specialist agents and systems to complete end-to-end tasks. Customers can use models such as Azure OpenAI, Anthropic Claude, or Druid's own private LLM, with retrieval-augmented generation to keep answers grounded in company data.",
+   "Druid AI markets this platform across sectors including healthcare, higher education, banking, insurance, and retail. The company positions its offering for higher education use cases such as scaling enrollment and retention through continuous student support."
+  ],
+  "quote": {
+   "text": "AI Agents built for enterprise",
+   "url": "https://www.druidai.com/platform/druid-ai-agents"
+  },
+  "sources": [
+   {
+    "url": "https://www.druidai.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.druidai.com/platform/druid-ai-agents",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.druidai.com/platform/enterprise-agentic-platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.druidai.com/platform/ai-agent-orchestration",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.druidai.com/platform/druid-ai-agents",
+    "https://www.druidai.com/platform/ai-agent-orchestration"
+   ],
+   [
+    "https://www.druidai.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

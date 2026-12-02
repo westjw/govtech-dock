@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://propertyinspect.com/blog/cushman-wakefield-partners-with-property-inspect-to-manage-compliance-across-its-largest-real-estate-assets/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Property Inspect is mobile property inspection software that lets field inspectors complete structured inspections and generates professional reports from the results. The product turns inspection findings into trackable actions and keeps a time-stamped audit trail of photos, edits, signatures and GPS data for compliance and insurers. It includes compliance templates for housing standards such as HHSRS, NSPIRE and HQS alongside other regulatory and condition-survey templates.",
+   "The software is built for landlords, rental agents, multi-family operators, facility managers, surveyors and public housing authorities handling move-in, periodic and compliance inspections. It also serves commercial, hospitality and asset management teams, with solutions covering facility management, property management, asset management, survey and valuation, and specialist compliance inspections. The platform connects to existing systems through integrations and an open API, and offers AI-assisted reporting to reduce administrative work across teams."
+  ],
+  "quote": {
+   "text": "Every photo, edit, timestamp, signature \u2014 preserved for compliance and insurers.",
+   "url": "https://propertyinspect.com"
+  },
+  "sources": [
+   {
+    "url": "https://propertyinspect.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://propertyinspect.com/product/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://propertyinspect.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://propertyinspect.com/customers/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://propertyinspect.com"
+   ],
+   [
+    "https://propertyinspect.com",
+    "https://propertyinspect.com/solutions/",
+    "https://propertyinspect.com/product/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

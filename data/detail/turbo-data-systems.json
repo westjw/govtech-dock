@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Turbo Data Systems provides citation processing, collections, code enforcement, permit management and related solutions to help customers collect revenue at low cost.",
+   "The handheld includes an integrated thermal printer, a biometric scanner, RMS swipe, laser scanner and license plate recognition capability for auto-filling information. It also features a rear facing camera for uploading photos in the field and runs on an Android operating system. The ticketPRO Magic pairs a handheld with a rugged printer connected by Bluetooth, offering wired and wireless printing anywhere."
+  ],
+  "quote": {
+   "text": "Achieving maximum revenue collection for our customers at an amazingly low expense.",
+   "url": "https://www.turbodata.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.turbodata.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.turbodata.com/Products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.turbodata.com"
+   ],
+   [
+    "https://www.turbodata.com/Products"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

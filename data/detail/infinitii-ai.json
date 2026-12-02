@@ -108,5 +108,31 @@
    "kind_rule": "launches",
    "url": "https://www.infinitii.ai/post/infinitii-ai-launches-mobile-and-dashboards-products-for-water-utilities-at-weftec-2025"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "infinitii ai builds AI-enabled predictive analytics software aimed at critical infrastructure such as water, wastewater and stormwater systems. The products are sold under the infinitii dataworks platform and center on predictive machine learning and streaming analytics for time-series data. One named product, flowworks, places rainfall data alongside system response data such as depth, velocity, flow and capacity status so engineers can see cause and effect during storms.",
+   "The company is introducing an overflow risk mitigation and regulatory compliance system for water utilities, tied to wet-weather overflow management needs. The platform also offers a scripting engine that lets users build continuously updating calculated channels on top of raw sensor data using Python and R."
+  ],
+  "quote": {
+   "text": "AI-enabled Predictive Analytics for Critical Infrastructure",
+   "url": "https://www.infinitii.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://www.infinitii.ai/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.infinitii.ai/"
+   ],
+   [
+    "https://www.infinitii.ai/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

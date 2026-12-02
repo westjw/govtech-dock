@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Simtech Solutions provides reporting services for multiple HMIS vendors, works with HUD as Technical Assistance providers, serves as HMIS administrators for several communities, and works directly with regions to design and administer effective coordinated entry systems. The company also developed mobile technology for the annual point-in-time homeless count used by more than fifty communities across the US. Its HMIS data warehouse, HomelessData.com, accepts data adhering to the HUD Data Exchange Format and allows communities to meet federal requirements to produce regional reports such as the Annual Performance Report and System Performance Measures.",
+   "The HomelessData platform can support a Coordinated Entry Framework, produce prioritized by-name lists, create reports for regions of any size, automate the scorecard for the HUD NOFA, and provide public-facing dashboards. The Point in Time Counting Tool mobile app and the Point in Time Regional Command Center were developed for frontline and street outreach workers and were licensed and later purchased by HUD. The HMIS Report Generation Tool was developed by Simtech and licensed by HUD so grantees could produce required reports from data exported from any HMIS software capable of producing the HUD CSV Exchange Format."
+  ],
+  "quote": {
+   "text": "Using Tech to Guide People from Homelessness to Housed Since 2002",
+   "url": "https://www.simtechsolutions.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.simtechsolutions.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.simtechsolutions.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.simtechsolutions.com/about-us/hmis-experience/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.simtechsolutions.com/about-us/presentations/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.simtechsolutions.com",
+    "https://www.simtechsolutions.com/about-us/"
+   ],
+   [
+    "https://www.simtechsolutions.com/about-us/hmis-experience/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

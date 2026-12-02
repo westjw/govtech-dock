@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "http://doxy.me/media/doxy-me-vs-zoom-healthcare"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Doxy.me is a video platform built solely for healthcare professionals to connect with patients remotely. Patients join sessions through a single link without downloads, logins, or apps, while providers get a room link that never changes. The platform includes adaptive HD video, screen sharing, a waiting room, and picture-in-picture so providers can manage sessions while keeping patients in view.",
+   "Clinics can manage check-in, messaging, and handoffs between staff and providers within shared virtual rooms. Administrative tools let practices accept payments, collect consent forms, review analytics, and set team roles and permissions."
+  ],
+  "quote": {
+   "text": "Join over 1.8M providers who trust doxy.me to deliver HIPAA-compliant care.",
+   "url": "http://doxy.me"
+  },
+  "sources": [
+   {
+    "url": "http://doxy.me",
+    "fetched_on": null
+   },
+   {
+    "url": "http://doxy.me/product/overview",
+    "fetched_on": null
+   },
+   {
+    "url": "http://doxy.me/product/releases",
+    "fetched_on": null
+   },
+   {
+    "url": "http://doxy.me/product/apps/scribe",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://doxy.me",
+    "http://doxy.me/product/overview"
+   ],
+   [
+    "http://doxy.me/product/overview"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

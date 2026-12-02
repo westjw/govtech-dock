@@ -1,6 +1,87 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "World Down Syndrome Day: What It Is And Why It Matters To Caregivers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/world-down-syndrome-day-caregiver/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "GPS Tracking For Seniors: Is It Worth It?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/gps-tracking-for-seniors-worth-it/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Grab Bars: Where To Install Them And How To Choose",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/grab-bars-where-to-install-and-how-choose/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Are Grab Bars Covered By Insurance?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/grab-bars-covered-by-insurance/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Quad Cane Vs Standard Cane: Which One And How To Use It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/quad-cane-vs-standard-cane-which-one-how-use/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Adaptive Clothing For Women: What To Look For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/adaptive-clothing-for-women/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Morning Routine For People Who Hate Mornings: A Caregiver\u2019s Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/a-morning-routine-for-people-who-hate-mornings/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Occupational Therapy Near Me: A Caregiver\u2019s Secret Weapon",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/occupational-therapy-near-me-a-caregivers/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Adult Day Care Centers Near Me: How To Find And Choose One",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/adult-day-care-centers-near-me-how-to-find-the-best/"
+  },
+  {
    "date": "2026-11-27",
    "date_source": "json-ld",
    "first_seen": "2026-11-27",
@@ -11,7 +92,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "Sock Aids: Putting Socks On Without Bending",
    "kind": "press",
@@ -20,93 +101,47 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "Gait Belts: How To Use One Safely",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/gait-belt-how-to-use-safety/"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-26",
-   "headline": "Bedside Commodes: Choosing One, Setting It Up, And Living With It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/bedside-commodes-choosing-one-setting/"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-26",
-   "headline": "Shower Stools: When They Are The Right Choice",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/shower-stools-right-choice/"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "time",
-   "first_seen": "2026-11-26",
-   "headline": "Rollator Walkers: Who They Suit And How To Choose One",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/rollator-walker-who-they-suit/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Lift Chair Recliners After Heart Surgery: What Caregivers Should Know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/lift-chair-recliner-for-heart-surgery-recovery-what-caregivers-need-to-know/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "time",
-   "first_seen": "2026-11-25",
-   "headline": "How To Survive 6 Weeks Non Weight Bearing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/how-to-survive-6-weeks-non-weight-bearing/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "time",
-   "first_seen": "2026-11-25",
-   "headline": "Non Weight Bearing: A Caregiver\u2019s Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/non-weight-bearing-caregivers-guide/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-25",
-   "headline": "Caregiver\u2019s Guide To Medical Compression Socks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/caregivers-guide-to-medical-compression-socks/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-25",
-   "headline": "Commode With Wheels: Which Type Do You Actually Need?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/commode-with-wheels-which-type-need/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "time",
-   "first_seen": "2026-11-25",
-   "headline": "Nose Cups: Who They Help And How To Choose One",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/nose-cups-who-help-and-how-choose-one/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Trualta offers caregivers a platform of resources, live events, and forums to help them learn skills and feel supported while caring for someone at home. The platform is offered to caregivers at no direct cost, made possible through local partnerships. The company describes itself as having reimagined clinical skills training originally built for professional healthcare aides so that family caregivers can access similar practical education.",
+   "Trualta has introduced specialized content such as a toolkit addressing caregiving alongside work and a cancer care toolkit added to its support platform. The company has also worked with a state government to certify professional caregivers while supporting family caregivers."
+  ],
+  "quote": {
+   "text": "We have reimagined clinical skills training for non-professional caregivers.",
+   "url": "https://www.trualta.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://www.trualta.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trualta.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trualta.com/about/team/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trualta.com",
+    "https://www.trualta.com/about/"
+   ],
+   [
+    "https://www.trualta.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

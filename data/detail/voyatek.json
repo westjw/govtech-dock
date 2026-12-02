@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://www.voyatek.com/insights/who-is-behind-the-computer/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Voyatek delivers outcome-driven technology solutions to public sector agencies and higher education institutions nationwide, with a focus on Tax & Revenue, Health & Human Services, and Justice & Public Safety. Within Health & Human Services, offerings include Child and Adult Nutrition, Child Support Solutions, Computerized Criminal History, and Federal Incident Reporting. Voyatek RevHub is described as an Enterprise Platform for Tax built to meet the needs of state tax and revenue agencies, including fraud detection and self-service compliance tools.",
+   "The company also builds tailored analytics platforms for higher education institutions to support data visualization, forecasting, and fraud analysis. Its Student Success Analytics Cloud solution provides on-demand analytics offering real-time insights for institutions' strategies."
+  ],
+  "quote": {
+   "text": "We\u2019re not just a technology company, we\u2019re an outcomes company.",
+   "url": "https://voyatek.com"
+  },
+  "sources": [
+   {
+    "url": "https://voyatek.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.voyatek.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://voyatek.com"
+   ],
+   [
+    "https://voyatek.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

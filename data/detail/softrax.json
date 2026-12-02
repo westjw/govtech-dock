@@ -81,5 +81,44 @@
    "kind_rule": null,
    "url": "https://rms.softrax.com/blog/the-telecom-billing-data-journey-where-revenue-leakage-enters-and-how-to-stop-it/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "SOFTRAX provides a revenue lifecycle management platform that automates revenue recognition, usage pricing, recurring billing, subscription management, and contract renewals. Its Revenue Management System automates revenue recognition with compliance to accounting standards, while its BluIQ Billing product handles complex billing management. The company also offers chargeback software for the public sector that automates IT cost recovery for centralized shared services.",
+   "This chargeback solution uses metered, usage-based billing models built to conform with federal cost allocation and accounting standards. The platform integrates with CRM, ERP, CPQ, and financial systems to connect billing, revenue recognition, and reporting into one workflow. SOFTRAX combines its RMS revenue recognition product with the BluIQ billing solution to manage the full revenue lifecycle from contract through compliance."
+  ],
+  "quote": {
+   "text": "Streamline IT Cost Recovery For Public Sector Shared Services",
+   "url": "https://www.softrax.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.softrax.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.softrax.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.softrax.com/company/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.softrax.com/company/leadership/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.softrax.com/"
+   ],
+   [
+    "https://www.softrax.com/",
+    "https://www.softrax.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

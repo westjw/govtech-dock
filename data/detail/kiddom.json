@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://www.kiddom.co/insights/coherent-math-curriculum"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Kiddom offers a coherent system of core curriculum solutions spanning math and English language arts, available in digital, print, and kit formats. Its product line includes named curricula such as Kiddom Illustrative Mathematics and Kiddom EL Education, along with a Math Assessment System and assessment and intervention tools. The platform also includes Learning Intelligence Technology that supports planning, instruction, grading, and data analysis, including a tool called Atlas that groups students by misconception or extension and a feature called Spotlight for sharing student work mid-lesson.",
+   "The demo request form is addressed to roles such as superintendents, district leadership, principals, curriculum teams, instructional coaches, and teachers, indicating these are the intended buyers and users. The page explicitly frames its value proposition around why districts choose the product over fragmented alternatives."
+  ],
+  "quote": {
+   "text": "The coherent system that makes curriculum work.",
+   "url": "https://www.kiddom.co/"
+  },
+  "sources": [
+   {
+    "url": "https://www.kiddom.co/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kiddom.co/"
+   ],
+   [
+    "https://www.kiddom.co/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

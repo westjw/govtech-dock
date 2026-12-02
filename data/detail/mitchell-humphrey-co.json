@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company builds FastTrackGov and Financial Management Software intended to help municipalities streamline operations and strengthen service delivery. Its software covers permitting, licensing, and code enforcement workflows alongside budgeting, reporting, and accountability tools. The product line also includes a citizen self-service portal, online payments and tracking, general ledger, procurement, and grant and project accounting.",
+   "On the solutions page, the company positions itself as building software and services designed specifically for the public sector. Within its Neighborhood Resources offerings, FastTrackGov provides pet licensing application and approval tools, hospitality tax software, and a citizen interaction tool called FTG Connect. The same page states that FastTrackGov also handles application and renewal processing for virtually any type of license."
+  ],
+  "quote": {
+   "text": "Empowering People Who Serve the Public",
+   "url": "https://mitchellhumphrey.com/solutions/"
+  },
+  "sources": [
+   {
+    "url": "https://mitchellhumphrey.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mitchellhumphrey.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mitchellhumphrey.com/solutions/neighborhood-resources/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://mitchellhumphrey.com/"
+   ],
+   [
+    "https://mitchellhumphrey.com/solutions/",
+    "https://mitchellhumphrey.com/solutions/neighborhood-resources/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

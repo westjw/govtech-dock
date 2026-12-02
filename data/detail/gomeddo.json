@@ -27,5 +27,43 @@
    "kind_rule": null,
    "url": "https://www.gomeddo.com/blog/how-claude-read-docs"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "GoMeddo builds a scheduling and booking system entirely within Salesforce, covering appointments, resources, and spaces across locations. The platform is positioned for use across industries including healthcare, travel and hospitality, automotive, events, non-profits, and courses, tutors and housing scheduling. It also serves non-profit and NGO organizations that need to organize volunteers and activities.",
+   "On the solutions page, GoMeddo offers rooms and facilities booking with real-time availability, calendar and floorplan views, and self-service booking for customers. It also supports long-term rentals such as recurring classroom assignments, tracked entirely within Salesforce. The system additionally manages activity scheduling, attendance tracking, and payments integrated with Salesforce records."
+  ],
+  "quote": {
+   "text": "GoMeddo is an advanced, flexible scheduling system built 100% in Salesforce.",
+   "url": "https://www.gomeddo.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.gomeddo.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.gomeddo.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.gomeddo.com/solutions/release-notes",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.gomeddo.com/company/blog",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.gomeddo.com/"
+   ],
+   [
+    "https://www.gomeddo.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/continuing-2025-momentum-into-the-new-year"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "C\u00faram sells a software platform for modernizing benefits delivery, covering eligibility, enrollment, casework, and service delivery in one system. The platform supports eligibility and enrollment decisions, child welfare case management aligned with CCWIS compliance, and coordinated health and social outcomes for individuals and families. It is built to handle multi-program eligibility, enrollment, and administration with end-to-end business processes specific to government requirements, deployable in the cloud, on-premises, or hybrid environments.",
+   "A newer feature, C\u00faram Action View, centralizes information into a single view for caseworkers to reduce clicks and simplify workflows, with initial analysis showing productivity gains. The company also provides prebuilt APIs, integrations, and pre-configured workflows meant to speed implementation and connect to core systems and external data sources. Curam combines this technology with domain and implementation expertise to help governments deliver complex social programs."
+  ],
+  "quote": {
+   "text": "Modernize benefits delivery with confidence",
+   "url": "https://www.curaminnovations.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.curaminnovations.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.curaminnovations.com/"
+   ],
+   [
+    "https://www.curaminnovations.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

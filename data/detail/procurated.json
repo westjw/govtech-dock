@@ -54,5 +54,35 @@
    "kind_rule": null,
    "url": "https://home.procurated.com/press/opengov-and-procurated-announce-platform-integration/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Procurated runs a supplier search and review platform for public procurement. A buyer can filter vendors by small business status or performance scores, or read reviews written by peers about a single supplier. A separate section for suppliers lists supplier performance and spend analytics.",
+   "Canary, described as Procurated's flagship product, is presented as vendor performance intelligence for procurement teams. Canary gathers feedback on vendor performance and uses AI to surface trends, risks, and patterns early for procurement.",
+   "The contact options separate people who work in government or higher ed from people who work for a supplier. A testimonial on the site says the service helps government buyers find the right choice. Categories shown for supplier search include information technology, fleet, construction, education, and office supplies and equipment."
+  ],
+  "quote": {
+   "text": "Government works better when vendors perform well.",
+   "url": "https://www.procurated.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.procurated.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.procurated.com"
+   ],
+   [
+    "https://www.procurated.com"
+   ],
+   [
+    "https://www.procurated.com"
+   ]
+  ],
+  "written_on": "2026-11-30",
+  "by_kind": "site"
+ }
 }

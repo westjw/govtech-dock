@@ -45,5 +45,44 @@
    "kind_rule": null,
    "url": "https://www.trinnex.io/insights/your-lcri-journey-to-clean-water"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Trinnex provides software and consulting for water and wastewater utility leaders, centered on an AI-enabled digital water platform called waterCAST. The platform includes applications for water quality tracking, sewer overflow and blockage management, and public health surveillance, unifying lab, SCADA, and GIS data into one system. A dedicated water quality module automates compliance reporting and predicts risks before they become violations.",
+   "Trinnex also offers Raini, an AI agent built for water utility operators to get instant answers from SOPs and assign tasks using natural language."
+  ],
+  "quote": {
+   "text": "The AI-powered, digital future for public infrastructure is here.",
+   "url": "https://www.trinnex.io"
+  },
+  "sources": [
+   {
+    "url": "https://www.trinnex.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trinnex.io/products/raini",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trinnex.io/products/watercast-platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trinnex.io/products/watercast-wq",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trinnex.io/products/watercast-platform",
+    "https://www.trinnex.io/products/watercast-wq"
+   ],
+   [
+    "https://www.trinnex.io/products/raini"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

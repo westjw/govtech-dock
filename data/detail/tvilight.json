@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tvilight specialises in smart city lighting control solutions, including sensors, connected lighting controls, and management software, built on an open platform with Open API for Smart City and IoT integration. The company offers a flexible lighting control solution that works with any kind of street light regardless of manufacturer, letting cities choose luminaires from any supplier while controlling them from one dashboard. Its software product, CityManager, is a TALQ-certified smart city application that gives full command over public lighting infrastructure and allows monitoring and control of individual or grouped street lights remotely.",
+   "The system also provides maintenance tools such as citywide fault alerts and energy usage insight to help optimize lighting infrastructure. Street light controllers are offered in both Zhaga and NEMA variants so luminaire manufacturers can integrate them into their lamps."
+  ],
+  "quote": {
+   "text": "TVILIGHT is a European market leader in smart city lighting control solutions, specialising in sensors, connected lighting controls, and management software.",
+   "url": "https://tvilight.com"
+  },
+  "sources": [
+   {
+    "url": "https://tvilight.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tvilight.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tvilight.com/products/smart-city-software/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tvilight.com",
+    "https://tvilight.com/products/smart-city-software/"
+   ],
+   [
+    "https://tvilight.com/products/smart-city-software/",
+    "https://tvilight.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

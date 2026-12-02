@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/security-insights-report"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Huntress sells a managed security platform built around 24/7 monitoring, combining endpoint protection with identity and log monitoring. The platform also covers identity-based threats in common productivity suites and provides log monitoring for compliance needs. A posture management product continuously finds and closes misconfigurations and risky access in Microsoft 365 environments.",
+   "Huntress targets organizations of all sizes, from small businesses to enterprises, and the managed service providers that support them. The endpoint detection product is positioned as protection deployed quickly across an organization's whole device fleet."
+  ],
+  "quote": {
+   "text": "We wreck hackers.",
+   "url": "https://www.huntress.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.huntress.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.huntress.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.huntress.com/platform/ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.huntress.com/platform/managed-edr",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.huntress.com/platform",
+    "https://www.huntress.com/"
+   ],
+   [
+    "https://www.huntress.com/",
+    "https://www.huntress.com/platform/managed-edr"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

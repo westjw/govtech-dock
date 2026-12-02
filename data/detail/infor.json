@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Better corporate banking relationships start with better billing",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Population health works best when you can trust the numbers",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Real-time credit intelligence for distributors, now inside Infor CloudSuite Distribution",
    "kind": "press",
@@ -91,6 +91,15 @@
    "url": "https://www.infor.com/resources/when-ai-understands-your-industry"
   },
   {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "From compliance burden to competitive advantage: building a more sustainable distribution operation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/sustainable-distribution-competitive-advantage"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "og:published",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/self-service-hr-answers-with-infor-hr-knowledgebase"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "Infor Talent Science: Truth in Data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/resources/infor-talent-science-truth-in-data"
   }
  ],
  "profile": {

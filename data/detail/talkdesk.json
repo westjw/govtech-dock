@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.talkdesk.com/news-and-press/press-releases/2026-holiday-shopping-survey/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Talkdesk provides a cloud contact center platform combining human agents with AI agents that handle customer interactions such as appointments, order tracking, travel notifications, and card authorization issues. The platform includes features such as Copilot, Interaction and Quality Analytics, Workforce Management, and integrations with systems like Salesforce, Confluence, and ServiceNow.",
+   "Customers using the platform include a bedding and mattress manufacturer that applied it across SMS, chat, and voice channels for its customer service teams. A global business and technical professional services firm also uses the platform to run its service desk supporting hundreds of thousands of end users."
+  ],
+  "quote": {
+   "text": "Compose, deploy, and orchestrate specialized AI agents, each focused on a specific task, to execute real CX work.",
+   "url": "https://www.talkdesk.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.talkdesk.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.talkdesk.com/customers/serta-simmons-bedding/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.talkdesk.com/customers/cai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.talkdesk.com/customers/wafd-bank/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.talkdesk.com",
+    "https://www.talkdesk.com/customers/cai/"
+   ],
+   [
+    "https://www.talkdesk.com/customers/serta-simmons-bedding/",
+    "https://www.talkdesk.com/customers/cai/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

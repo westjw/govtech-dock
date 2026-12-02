@@ -9,5 +9,44 @@
    "kind_rule": null,
    "url": "https://www.hyland.com/en/resources/articles/ai-readiness"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Hyland sells a content management and automation platform called Content Innovation Cloud, which connects enterprise content, enriches it with context, and activates it within governed business processes. The platform includes named components such as Content Federation Service, Enterprise Context Engine, and Enterprise Agent Mesh for connecting systems and scaling automated decision-making.",
+   "For higher education specifically, Hyland automates the capture and routing of applications, speeds financial aid packaging, and automates transcript capture and evaluation. It also unites student information into a single source so staff can store and access data quickly, and offers process automation software with workflow and queue management features used by at least one university. A customer testimonial on the process automation page comes from a programmer analyst at a university, describing use of Hyland's automation tool for forms and processes."
+  ],
+  "quote": {
+   "text": "Unite student information into one single source of truth, so the people who need to store and access data can do so quickly and easily.",
+   "url": "https://www.hyland.com/en"
+  },
+  "sources": [
+   {
+    "url": "https://www.hyland.com/en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hyland.com/en/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hyland.com/en/platform/process-automation",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hyland.com/en/platform/content-intelligence",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hyland.com/en/platform"
+   ],
+   [
+    "https://www.hyland.com/en",
+    "https://www.hyland.com/en/platform/process-automation"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://writesea.com/blog/ai-skills-every-graduate-should-have-before-leaving-university/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "WriteSea provides career readiness infrastructure for higher education institutions, supporting students from enrollment through alumni outcomes. The platform combines Career OS, Engage OS, and Headshot OS to help students build career readiness while giving career services teams tools to measure outcomes.",
+   "WriteSea integrates with campus systems such as student information systems, learning management systems, and CRM platforms. The company says it tracks career readiness outcomes such as internship placements, job offers, salary benchmarks, and alumni engagement rates. WriteSea describes itself as built for career services and designed for higher education, partnering with colleges, universities, workforce development organizations, and nonprofits."
+  ],
+  "quote": {
+   "text": "Career Readiness Infrastructure for Higher Education",
+   "url": "https://writesea.com"
+  },
+  "sources": [
+   {
+    "url": "https://writesea.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://writesea.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://writesea.com"
+   ],
+   [
+    "https://writesea.com",
+    "https://writesea.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -18,5 +18,44 @@
    "kind_rule": null,
    "url": "https://abnormal.ai/blog/behavioral-ai-security-platform"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Abnormal sells a behavioral AI security platform that protects email, identity, and AI activity within an organization. The platform stops business email compromise, phishing, vendor fraud, and account takeover by learning identities, relationships, and communication patterns. It also extends into identity and AI security, correlating email, IdP, and SaaS signals and governing AI tool and agent usage across the business.",
+   "The core engine, Attune, is a behavioral AI model trained to detect attacks that signature-based tools miss. The company integrates with common enterprise platforms including Microsoft 365, Google Workspace, Okta, and CrowdStrike, plus SIEM and SOAR tools. Product offerings shown in demos include account takeover protection, security posture management, email productivity, and AI phishing coaching tools."
+  ],
+  "quote": {
+   "text": "Abnormal powers 5,000 customers, including 30% of the Fortune 500.",
+   "url": "https://abnormal.ai/platform/overview"
+  },
+  "sources": [
+   {
+    "url": "https://abnormal.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://abnormal.ai/platform/overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://abnormal.ai/platform/product-demos",
+    "fetched_on": null
+   },
+   {
+    "url": "https://abnormal.ai/platform/whats-new",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://abnormal.ai/platform/overview"
+   ],
+   [
+    "https://abnormal.ai/platform/overview",
+    "https://abnormal.ai/platform/product-demos"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

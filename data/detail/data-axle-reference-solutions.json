@@ -27,5 +27,43 @@
    "kind_rule": null,
    "url": "https://www.data-axle.com/resources/case-studies/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Reference Solutions is accessed through a library's website, where users can log in with a personalized account to save searches and customize records. The platform includes My Jobs Library, a tool for job search, resume building, and career planning, which users are told to ask their library to add. Free webinars teach core database tools, advanced data filters, business research strategies, and platform expertise for staff training.",
+   "The underlying data is compiled and verified by Data Axle, which has built business and consumer data since 1972. That data is described as fueling growth for the companies that use it to target smarter and move faster."
+  ],
+  "quote": {
+   "text": "Every time you access Reference Solutions through your library, you start fresh.",
+   "url": "https://www.data-axle.com/platforms-products/reference-solutions/"
+  },
+  "sources": [
+   {
+    "url": "https://www.data-axle.com/platforms-products/reference-solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.data-axle.com/resources/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.data-axle.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.data-axle.com/about-us/news-media-coverage/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.data-axle.com/platforms-products/reference-solutions/"
+   ],
+   [
+    "https://www.data-axle.com/platforms-products/reference-solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

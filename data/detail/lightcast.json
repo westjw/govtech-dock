@@ -108,5 +108,46 @@
    "kind_rule": null,
    "url": "https://lightcast.io/resources/blog/lightcast-announces-ask-and-mcp"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Lightcast sells labor market data, analytics software, and consulting services that turn job postings, professional profiles, and government statistics into usable intelligence. Its data covers labor markets across many countries and is paired with software for understanding supply and demand, career pathway alignment, and program strategy. The company also offers services such as workforce consulting, skills transformation roadmapping, and talent acquisition strategy to help organizations act on the data.",
+   "Lightcast positions its solutions for enterprise, education, and government teams who need to turn labor market data into action. The company's homepage also addresses colleges and businesses, describing tools to align programs to the market and manage talent."
+  ],
+  "quote": {
+   "text": "Lightcast is the global leader in labor market insight.",
+   "url": "https://lightcast.io/solutions/work-intelligence"
+  },
+  "sources": [
+   {
+    "url": "https://lightcast.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://lightcast.io/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://lightcast.io/solutions/services/workforce-consulting",
+    "fetched_on": null
+   },
+   {
+    "url": "https://lightcast.io/solutions/work-intelligence",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://lightcast.io/",
+    "https://lightcast.io/solutions",
+    "https://lightcast.io/solutions/services/workforce-consulting"
+   ],
+   [
+    "https://lightcast.io/solutions",
+    "https://lightcast.io/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

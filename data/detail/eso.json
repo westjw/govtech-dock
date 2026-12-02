@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "2027 ITDX Data Dictionary",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eso.com/resources/2027-itdx-data-dictionary/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eso.com/news/press-releases/eso-closes-nfirs-era-with-2026-fire-service-index-sets-the-stage-for-richer-data-under-neris-reporting-standard/"
-  },
-  {
-   "date": "2026-05-26",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "2026 ESO Trauma Index connects hospital and prehospital blood product data, revealing new patterns across the emergency care continuum",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eso.com/news/press-releases/2026-eso-trauma-index-connects-hospital-and-prehospital-blood-product-data-revealing-new-patterns-across-the-emergency-care-continuum/"
   }
  ],
  "profile": {

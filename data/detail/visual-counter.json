@@ -1,0 +1,34 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Visual Counter is a Spanish technology company that designs, manufactures and sells people counting and movement analytics solutions. The company offers a single sensor and platform approach, starting with basic people counting and adding analytics modules as needs grow. For retail, the sensors and analytics turn store traffic into operational decisions such as conversion ratios, staffing, product layout, queues and customer behavior.",
+   "For mobility, the company provides real time passenger counting and occupancy using certified onboard sensors. All data is unified on a single platform, with KPIs, traffic and behavior exportable via API to BI or ERP systems. The company's technology has been developed and deployed across retail, transport, airports, banking and public spaces in more than 80 countries."
+  ],
+  "quote": {
+   "text": "Comienza con el conteo de personas. A\u00f1ade m\u00f3dulos de anal\u00edtica a medida que crezcan tus necesidades.",
+   "url": "https://www.visualcounter.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.visualcounter.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.visualcounter.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.visualcounter.com/about/",
+    "https://www.visualcounter.com"
+   ],
+   [
+    "https://www.visualcounter.com",
+    "https://www.visualcounter.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

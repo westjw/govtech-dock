@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-25",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "RTO Is the Promise. RTA Is When People Can Work Again.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.igel.com/blog/rto-vs-rta-endpoint-recovery/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "index-text",
    "first_seen": "2026-11-17",
@@ -98,15 +107,44 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.igel.com/blog/ot-endpoint-security-modernization/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Trustworthy AI Requires More Than Safe Models. It Requires Boundaries on Agentic Authority",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.igel.com/blog/trustworthy-ai-agentic-authority/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "IGEL provides a secure endpoint operating system built around a Preventative Security Architecture that aims to stop threats before they start. The system is designed as an immutable, read-only OS with no local data storage, centralized policy enforcement, and a hardware-rooted chain of trust. It supports delivery of VDI, DaaS, progressive web apps, native IGEL applications, and legacy Windows workloads through a managed hypervisor.",
+   "IGEL positions itself as an end user computing solutions provider and endpoint OS designer that connects endpoints to the cloud for devices used across multiple sectors. The company describes itself as an international IT software company focused on end-user computing and operating system solutions."
+  ],
+  "quote": {
+   "text": "Immutable, read-only operating system\u2014no persistent changes or hidden malware",
+   "url": "https://www.igel.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.igel.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.igel.com/company/our-story/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.igel.com/company/vision/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.igel.com/company/leadership/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.igel.com/"
+   ],
+   [
+    "https://www.igel.com/company/vision/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

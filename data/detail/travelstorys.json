@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TravelStorysGPS offers a patented mobile platform that delivers location-aware audio tours in realtime, combining audio with photos, videos, and interactive maps. Travelers use the free app to find and download tours covering scenic drives, nature trails, historic sites, and city walks, which work even without Wi-Fi once downloaded. The app plays audio stories automatically as visitors explore a tour location on foot or by vehicle.",
+   "On the organization side, the company provides full-service support from strategy and scripting through production, launch, and promotion of a tour. The company has worked with more than 150 organizations, including destination marketing organizations, nonprofits, scenic byways, parks, cultural and historical sites, hotels, and conservation groups, to produce thousands of audio stories."
+  ],
+  "quote": {
+   "text": "Our mission is to combine innovative mobile audio technology with compelling storytelling to deepen connections between people and places",
+   "url": "https://travelstorys.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://travelstorys.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://travelstorys.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://travelstorys.com/about",
+    "https://travelstorys.com"
+   ],
+   [
+    "https://travelstorys.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

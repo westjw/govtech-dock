@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "VolunteerLocal provides a platform for organizations to manage volunteers, handling scheduling, communication, and tracking of volunteer activity. The platform includes a flexible volunteer database that allows organizations to collect, search, and export volunteer data, along with email and SMS communication tools and shift scheduling features that do not require volunteers to set a password. It also offers tracking and reporting tools meant to give organizations insight into volunteer activity and event or program performance.",
+   "The company states it serves organizations with ongoing volunteer needs as well as those organizing single events, races, or fundraisers. Listed sectors served include arts and culture, city, government and municipalities, community and civic groups, and health and human services organizations."
+  ],
+  "quote": {
+   "text": "A simple , effective platform for your organization to manage volunteers.",
+   "url": "https://www.volunteerlocal.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.volunteerlocal.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.volunteerlocal.com"
+   ],
+   [
+    "https://www.volunteerlocal.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

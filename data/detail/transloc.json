@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://transloc.com/press/reporting-phase-2-enhancements-fixed-route/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TransLoc provides a transit technology platform combining Fixed Route and OnDemand service with dispatch, rider apps, and data tools built to connect to existing systems. The company has long supplied bus transit software to transit agencies, schools, airports, and hospitals, with fixed route and on demand access solutions plus reporting, GTFS feeds, and rider- and driver-facing apps. Its solutions are organized into layers covering Fixed Route and OnDemand transportation, rider and driver applications, GTFS data and reporting, and infrastructure such as CAD/AVL, APC, AVA, and digital signage.",
+   "TransLoc states its solutions support transportation across transit agencies and municipalities, universities and campus systems, airports and transportation hubs, hospitality and hotel environments, and contract operators. The OnDemand Microtransit page describes fitting the software to low-density areas, first-mile/last-mile connections, and off-peak or late-night service including university Safe Ride programs."
+  ],
+  "quote": {
+   "text": "The software that runs the whole network",
+   "url": "https://transloc.com"
+  },
+  "sources": [
+   {
+    "url": "https://transloc.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transloc.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transloc.com/solutions/on-demand-microtransit/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transloc.com/solutions/fixed-route/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://transloc.com",
+    "https://transloc.com/solutions/"
+   ],
+   [
+    "https://transloc.com/solutions/",
+    "https://transloc.com/solutions/on-demand-microtransit/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

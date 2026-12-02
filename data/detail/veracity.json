@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.veracityvs.com/blog/the-reality-of-ai-in-k-12/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Veracity sells a platform that helps school districts discover, evaluate, adopt, and govern digital tools across their edtech ecosystem. The platform routes requests through review workflows involving curriculum, technology, privacy, security, legal, and finance stakeholders, and maintains ongoing visibility into ownership, renewals, compliance, risk, and usage. The company describes itself as connecting technology, instruction, and business office leaders through a centralized system for team collaboration and decision making.",
+   "Veracity's Technology Management System has been selected by multiple public school districts to centralize edtech management, strengthen transparency, and streamline processes. A cooperative contract for the Technology Management System was competitively bid and awarded by a regional education service center for K-12 schools across Texas and beyond."
+  ],
+  "quote": {
+   "text": "Govern Every Tool, in One Platform",
+   "url": "https://www.veracityvs.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.veracityvs.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.veracityvs.com/resources/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.veracityvs.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.veracityvs.com/about/news/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.veracityvs.com",
+    "https://www.veracityvs.com/about/"
+   ],
+   [
+    "https://www.veracityvs.com/about/news/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "AirGuard Mobile App: From Drone Alert to Answers in One Tap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airsight.com/blog/airguard-mobile-app-from-drone-alert-to-answers-in-one-tap"
+  },
+  {
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Sharing Live Drone Data Across Agencies With AirGuard | Airsight",
+   "headline": "Sharing Live Drone Data Across Agencies With AirGuard",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/airguard-drone-data-sharing"
@@ -13,7 +22,7 @@
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Mobile Drone Detection for Parades, Marathons, and LA28 | Airsight",
+   "headline": "Mobile Drone Detection for Parades, Marathons, and LA28",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/mobile-drone-detection-moving-events"
@@ -22,7 +31,7 @@
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Holiday and New Year\u2019s Eve Drone Security for Event Teams | Airsight",
+   "headline": "Holiday and New Year\u2019s Eve Drone Security for Event Teams",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/holiday-new-years-eve-drone-security"
@@ -31,7 +40,7 @@
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Super Bowl LXI Drone Security: How Airspace Is Protected | Airsight",
+   "headline": "Super Bowl LXI Drone Security: How Airspace Is Protected",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/super-bowl-lxi-drone-security"
@@ -40,7 +49,7 @@
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "FEMA Counter-UAS Award: A Six-Month Implementation Plan | Airsight",
+   "headline": "FEMA Counter-UAS Award: A Six-Month Implementation Plan",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/fema-counter-uas-award-implementation"
@@ -49,7 +58,7 @@
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Drone Detection for Data Centers: Protecting AI Sites | Airsight",
+   "headline": "Drone Detection for Data Centers: Protecting AI Sites",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/drone-detection-for-data-centers"
@@ -58,7 +67,7 @@
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Remote ID Receivers: What They Show and How They Work | Airsight",
+   "headline": "Remote ID Receivers: What They Show and How They Work",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/remote-id-receivers"
@@ -67,7 +76,7 @@
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Drone Sightings: How to Tell Drones From Planes and Stars | Airsight",
+   "headline": "Drone Sightings: How to Tell Drones From Planes and Stars",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/drone-sightings"
@@ -76,37 +85,28 @@
    "date": "2026-11-21",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
-   "headline": "Drone Detection Software: What It Does & What to Look For | Airsight",
+   "headline": "Drone Detection Software: What It Does & What to Look For",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/drone-detection-software"
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
-   "headline": "One Drone, One Picture: Data Fusion Lessons for LA28 | Airsight",
+   "headline": "One Drone, One Picture: Data Fusion Lessons for LA28",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/drone-data-fusion-la28"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "index-text",
+   "date": "2026-11-21",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
-   "headline": "FCC Opens 24 GHz for Drone Detection Radar: What It Means | Airsight",
+   "headline": "FCC Opens 24 GHz for Drone Detection Radar: What It Means",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airsight.com/blog/fcc-24-ghz-drone-detection-radar"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "AirSight Metro for DFR: Airspace Awareness and Deconfliction for DFR Programs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airsight.com/blog/metro-for-dfr-airspace-awareness-dfr-programs"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-11-26",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "Waste Management Dispatch Software Puts the Whole Day on One Live Board",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://routeware.com/blog/waste-management-dispatch-software/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "Route Dispatching in Waste Collection: How Live Tracking and AI Analytics Help Dispatchers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://routeware.com/blog/route-dispatching-waste-collection/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-23",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://routeware.com/blog/waste-management-analytics-what-to-track-how-ai-helps/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "Operational AI: Closing the Blind Spot in Waste Collection",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://routeware.com/blog/operational-ai-waste-collection/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "How to Choose the Best Waste Management Software: A UK Council\u2019s Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://routeware.com/blog/best-waste-management-software-uk/"
   }
  ],
  "profile": {

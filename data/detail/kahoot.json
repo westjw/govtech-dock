@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Kahoot! offers a toolkit for individuals, teachers and students that helps educators create engaging lessons and enables students to study smarter. A separate plan provides a workforce engagement platform aimed at turning training, meetings and events into sessions teams act on. The company positions its tools for use across meetings, presentations, conferences, polls, workshops, review sessions and lectures.",
+   "Kahoot! describes itself as a global learning and engagement platform company whose mission is to make learning awesome for children, students, and employees. Over ten million educators worldwide, from K-12 through higher education, use the platform annually to create lessons, homework, reviews and formative assessments. Businesses also use Kahoot! to make corporate learning, presentations, events, and communication more engaging and impactful."
+  ],
+  "quote": {
+   "text": "Kahoot! is a global learning and engagement platform company, on a mission to make learning awesome by empowering everyone, children, students, and employees, to reach their full potential.",
+   "url": "https://kahoot.com/company/"
+  },
+  "sources": [
+   {
+    "url": "https://kahoot.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://kahoot.com/company/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://kahoot.com/company/events/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://kahoot.com/"
+   ],
+   [
+    "https://kahoot.com/company/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

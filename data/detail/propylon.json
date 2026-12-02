@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Propylon provides domain-driven software for legislatures, parliaments and government bodies, alongside tools for consumers of laws, standards and guidance. Its drafting tools work within Microsoft Word and Microsoft 365 to help staff write legislation and regulation while handling technical structure behind the scenes. A publishing engine adds structure and metadata to documents and exports them to multiple human- and machine-readable formats, while a research portal tracks and explains changes to rules.",
+   "Beyond legislatures, the company builds content management platforms for managing, updating, and publishing primary law, standards, regulations, and guidance. These tools integrate rule updates into policies, manuals, and guidance workflows so organizations can track compliance and stay current as rules change."
+  ],
+  "quote": {
+   "text": "Empowering rule-makers and rule-takers in the AI era",
+   "url": "https://propylon.com"
+  },
+  "sources": [
+   {
+    "url": "https://propylon.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://propylon.com/our-story/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://propylon.com"
+   ],
+   [
+    "https://propylon.com/our-story/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

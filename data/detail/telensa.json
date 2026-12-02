@@ -18,5 +18,40 @@
    "kind_rule": null,
    "url": "https://www.telensa.com/news/telensa-first-to-demonstrate-that-the-open-standard-protocol-talq2-enables-interoperability-at-scale/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Telensa, now a Signify brand, provides smart street lighting control solutions designed to help cities improve energy efficiency, advance sustainability goals, and build safer, more connected communities. Its smart street lights are built to boost efficiency, conserve energy, and dynamically adapt to community needs across settings such as residential areas, industrial zones, highways, events and emergency response. The offering includes a wireless UNB smart city network and the PLANet CMS application for managing lighting at scale.",
+   "The platforms are designed for easy expansion, with claims of cutting maintenance costs by up to 50% and reducing energy consumption by as much as 70%. Deployments span cities, authorities, utilities, and companies, from parks and ports to neighborhoods and highways."
+  ],
+  "quote": {
+   "text": "Connected Lighting, Transforming Infrastructure.",
+   "url": "https://www.telensa.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.telensa.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.telensa.com/solutions/smart-streetlights/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.telensa.com/company/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.telensa.com",
+    "https://www.telensa.com/solutions/smart-streetlights/"
+   ],
+   [
+    "https://www.telensa.com/company/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

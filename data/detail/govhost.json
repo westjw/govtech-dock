@@ -18,5 +18,36 @@
    "kind_rule": "Acquires",
    "url": "https://www.govhost.com/post/govhost-acquires-true-north-software-to-expand-public-safety-technology-portfolio"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "GovHost builds records management, dispatch, jail management and related software for public safety agencies. Its dispatch tools focus on real-time data exchange and vehicle location to speed up response times, while its jail product handles inmate tracking and incident management for facilities of any size. The company also offers property and evidence management with chain of custody tracking, plus a field citation tool for officers.",
+   "GovHost pairs its software with project management, system monitoring, and advisory services aimed at government agencies. The about page states the company is built for public safety agencies needing modern, dependable tools. A customer example describes Valdosta PD replacing its records management system with GovHost's Cloud RMS."
+  ],
+  "quote": {
+   "text": "GovHost's Cloud RMS transformed how our officers handle reports\u2014faster, easier, and fully compliant.",
+   "url": "https://www.govhost.com/about-us"
+  },
+  "sources": [
+   {
+    "url": "https://www.govhost.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.govhost.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.govhost.com/"
+   ],
+   [
+    "https://www.govhost.com/",
+    "https://www.govhost.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

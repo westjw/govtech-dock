@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CrimePad is investigative software covering incident capture, evidence documentation and processing, and case management with lead tracking. The platform also supports detectives with lead and task management and warrants tracking, and carries cases through to closure with discovery document sharing and NIBRS reporting.",
+   "It runs on iPhone, iPad, Android, and Windows, switching automatically between offline and online modes so teams can keep working without signal. The software is described as purpose-built for detectives, crime scene investigators, and public safety agencies across the United States and internationally."
+  ],
+  "quote": {
+   "text": "Purpose-built investigative software for detectives, crime scene investigators, and public safety agencies across the United States and internationally.",
+   "url": "https://visionations.com"
+  },
+  "sources": [
+   {
+    "url": "https://visionations.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://visionations.com"
+   ],
+   [
+    "https://visionations.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

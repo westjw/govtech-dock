@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company provides a standards-aligned typing curriculum built around gamified lessons, test preparation, and classroom management tools for schools. Beyond keyboarding, the curriculum covers digital citizenship, technology fundamentals, AI literacy, coding basics, and writing prompts. It also includes simulated office applications for word processing, spreadsheets, and presentations with automatic grading.",
+   "Every lesson is mapped to national and state academic standards so districts can track reporting requirements. Students use the product directly for self-paced lessons, while teachers and administrators use a separate portal to manage classes and monitor progress. In Texas, the curriculum has been adopted for use in Technology Applications courses under a state proclamation."
+  ],
+  "quote": {
+   "text": "Standards-aligned typing curriculum featuring gamified lessons, test prep, and powerful classroom management tools",
+   "url": "https://www.typing.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.typing.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.typing.com"
+   ],
+   [
+    "https://www.typing.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

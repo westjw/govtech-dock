@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "London fixed its connectivity underground. The streets are next",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/blog/london-fixed-its-connectivity-underground-the-streets-are-next"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "index-text",
    "first_seen": "2026-11-12",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "chooses",
    "url": "https://www.boldyn.com/news/nyra-chooses-boldyn-networks-as-connectivity-partner-for-the-belmont-park-redevelopment-project"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "From New York to Rome, new documentary hosted on National Geographic reveals the hidden networks powering smart cities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/from-new-york-to-rome-new-documentary-hosted-on-national-geographic-reveals-the-hidden-networks-powering-smart-cities"
   }
  ],
  "profile": {

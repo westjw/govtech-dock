@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "EEOC Rescinds Criminal Records Guidance: What Employers Should Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jdp.com/blog/eeoc-rescinds-criminal-records-guidance/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jdp.com/blog/healthcare-hiring-strategy-how-to-hire-healthcare-workers/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "from the U.S. Equal Employment Opportunity Commission (EEOC) Regarding Affirmative Action",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jdp.com/blog/updates-from-the-u-s-equal-employment-opportunity-commission-eeoc-regarding-affirmative-action/"
   }
  ],
  "profile": {

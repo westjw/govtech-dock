@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Visit Widget provides a tourism platform including an AI chatbot called Via, branded mobile apps, trip planning tools, and proximity and push messaging for destinations. The platform highlights attractions and events through interactive maps and fully branded apps with itinerary building, digital passports, and analytics. It also offers touch screen way-finding kiosks for on-site visitor engagement synchronized with attraction data.",
+   "Parks and recreation systems can use the platform to connect patrons with parks and outdoor spaces using passports and augmented reality. Resorts can use interactive maps and branded apps to streamline guest way-finding and provide real-time updates on events and services."
+  ],
+  "quote": {
+   "text": "Via is a tourism chatbot built for DMOs and CVBs, a 24/7 AI concierge that helps visitors plan trips, discover events, and explore your destination, on the web, in your app, or at a kiosk.",
+   "url": "https://visitwidget.com"
+  },
+  "sources": [
+   {
+    "url": "https://visitwidget.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://visitwidget.com"
+   ],
+   [
+    "https://visitwidget.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

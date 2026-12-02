@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://varidx.io/blog/running-a-city-park-isnt-simple-heres-why/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Varidx develops a smart city platform that consolidates information on city operations, parks and recreation, events, and activities into a single dashboard.",
+   "One named solution area is smart parks and recreational centers, where sensors for soil moisture, flooding, and occupancy feed alerts to administrators and staff. Within that solution, Varidx offers monitoring for tennis and pickleball courts, parking lots, gym equipment, trail usage, and trash can levels. The company states its solutions and platforms are designed specifically for small to medium-sized cities."
+  ],
+  "quote": {
+   "text": "Varidx Smart City Platform offers a single, user-friendly dashboard that consolidates information on city operations, parks and recreation, events, and activities.",
+   "url": "https://varidx.io"
+  },
+  "sources": [
+   {
+    "url": "https://varidx.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://varidx.io/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://varidx.io/solutions/smart-parks-recreational-centers/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://varidx.io"
+   ],
+   [
+    "https://varidx.io/solutions/smart-parks-recreational-centers/",
+    "https://varidx.io/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

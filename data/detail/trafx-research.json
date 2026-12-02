@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TRAFx Research Ltd. develops and sells counting systems that gather, analyze and manage road and trail use data. The product line includes a vehicle counter, an infrared trail counter, a mountain bike counter, and an OHV counter. The vehicle counter uses a magnetometer to detect passing vehicles from up to eight metres away and can be installed at the roadside for single or two lane counting. The infrared trail counter counts people such as walkers, hikers, joggers, and cyclists on trails, paths and sidewalks by sensing the infrared wavelength people emit.",
+   "A TRAFx system also includes the TRAFx Dock for downloading counters in the field and DataNet, a web-based platform to view, analyze and manage counter data. Products are sold for parks and public lands management, recreation studies, traffic and transportation studies, and visitor studies. The counting equipment is built for government agencies and organizations that manage public lands, parks, and infrastructure."
+  ],
+  "quote": {
+   "text": "Two words that define TRAFx equipment: simple and reliable.",
+   "url": "https://www.trafx.net/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.trafx.net",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trafx.net/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trafx.net/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trafx.net/about",
+    "https://www.trafx.net/products"
+   ],
+   [
+    "https://www.trafx.net/products",
+    "https://www.trafx.net"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

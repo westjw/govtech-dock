@@ -90,5 +90,35 @@
    "kind_rule": null,
    "url": "https://sensourceinc.com/blog/how-to-set-hours-of-operation-in-vea-analytics-platform/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "SenSource sells people counter systems that combine stereo-video sensors with machine learning to measure foot traffic. The hardware sensors measure foot traffic while the Vea software platform turns that data into usable insights. The sensors process images on-device and transmit only anonymous count data rather than video or personal information.",
+   "Customers use the foot traffic data to inform operational decisions across a range of settings. The company has specialized in pairing its sensors with the Vea analytics platform since 2002, with its team based in Youngstown, Ohio."
+  ],
+  "quote": {
+   "text": "People counters anonymously measure how many people enter, exit, or occupy a space.",
+   "url": "https://sensourceinc.com/"
+  },
+  "sources": [
+   {
+    "url": "https://sensourceinc.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://sensourceinc.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://sensourceinc.com/"
+   ],
+   [
+    "https://sensourceinc.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

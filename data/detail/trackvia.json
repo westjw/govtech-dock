@@ -108,5 +108,42 @@
    "kind_rule": null,
    "url": "https://trackvia.com/blog/a-workflow-automation-guide-for-public-sector-teams/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TrackVia sells a low-code workflow management platform that converts manual, paper-based processes into digital, automated workflows. The platform lets users build and customize workflow apps without coding, and connects with other business systems to centralize data. A mobile version extends the same workflow tools to remote and field workers, letting them receive work orders and capture data from any device.",
+   "TrackVia presents itself as being used across sectors such as construction, medical, and engineering, as shown by its published case studies. The platform is built for enterprise use, with compliance certifications aimed at organizations with security and regulatory requirements."
+  ],
+  "quote": {
+   "text": "Business Led, IT Approved \u00ae",
+   "url": "https://trackvia.com"
+  },
+  "sources": [
+   {
+    "url": "https://trackvia.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://trackvia.com/platform/overview/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://trackvia.com/platform/mobile/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://trackvia.com/platform/overview/",
+    "https://trackvia.com",
+    "https://trackvia.com/platform/mobile/"
+   ],
+   [
+    "https://trackvia.com",
+    "https://trackvia.com/platform/overview/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

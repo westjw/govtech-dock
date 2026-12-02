@@ -72,5 +72,44 @@
    "kind_rule": null,
    "url": "https://www.precisely.com/news/precisely-is-turning-legacy-enterprise-data-into-fuel-for-ai-agents/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Precisely sells a unified data management platform spanning data integration, data quality, data governance, location intelligence, master data management, and customer communications. The platform includes location data products covering streets, boundaries, places, properties, risks, audiences, and demographics, along with an AI Manager, Catalog, Semantics, and Observability tools. A separate product, EngageOne RapidCX, provides governed customer communications management for regulated industries, covering creation, delivery, and archiving of communications with AI agents assisting at each stage.",
+   "The company builds solutions for specific industries including financial services, insurers, and telecoms. It also pairs its offerings with technology partners such as SAP and IBM Systems to extend data ecosystems."
+  ],
+  "quote": {
+   "text": "Your AI is only as good as your data.",
+   "url": "https://www.precisely.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.precisely.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.precisely.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.precisely.com/product/precisely-platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.precisely.com/product/engageone-rapidcx/engageone-rapidcx/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.precisely.com/product/precisely-platform/",
+    "https://www.precisely.com/product/engageone-rapidcx/engageone-rapidcx/"
+   ],
+   [
+    "https://www.precisely.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://www.veritypay.com/post/how-to-improve-customer-satisfaction-with-instant-app-free-sms-payments"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VerityPay offers a platform for sending payments such as refunds, claims, rebates, security deposit returns, settlements, and commissions, letting recipients choose how to receive funds. Recipients get a text message and select where the money lands, among PayPal, Venmo, bank account, cards, or digital wallets, without ever giving account details to the sender. The platform is designed to sit alongside existing billing systems and payment portals rather than replace them, and can also be used to collect payments such as bills, premiums, rent, and medical balances.",
+   "The platform is offered through the treasury management groups of two banks, which put it in front of their own commercial clients."
+  ],
+  "quote": {
+   "text": "Choice is why payments complete.",
+   "url": "https://www.veritypay.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.veritypay.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.veritypay.com"
+   ],
+   [
+    "https://www.veritypay.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

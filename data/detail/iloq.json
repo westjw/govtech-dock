@@ -108,5 +108,46 @@
    "kind_rule": null,
    "url": "https://www.iloq.com/en/insights/what-is-a-smart-door-reader-and-how-do-you-choose-the-right-one/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "iLOQ provides smart locking products including battery-free and cable-free locks, digital keys, phone keys and cloud-based access management software. The locking cylinders are self-powered, generating electricity from key insertion or using NFC from a smartphone so no batteries are required. The solution is designed to bring security and access management to offices, schools and municipalities by replacing traditional keys with digital access management.",
+   "The products are also aimed at critical infrastructure sites such as energy, telecom, water and transport facilities, ensuring entry for authorized personnel even during power outages or network disruptions. The iLOQ S50 product line is positioned for utility providers such as power production and distribution companies, telecom network services and data centers, as well as property services. A specialized Ex product line is manufactured for Zone 1 potentially explosive atmospheres, opened with Ex-certified phones or key fobs."
+  ],
+  "quote": {
+   "text": "Bring a new level of security, efficiency, and convenience to dynamic environments like offices, schools and municipalities.",
+   "url": "https://www.iloq.com/en/"
+  },
+  "sources": [
+   {
+    "url": "https://www.iloq.com/en/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.iloq.com/en/products/iloq-s5-en/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.iloq.com/en/products/iloq-s50-en/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.iloq.com/en/products/iloq-s50-ex-en/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.iloq.com/en/",
+    "https://www.iloq.com/en/products/iloq-s50-en/"
+   ],
+   [
+    "https://www.iloq.com/en/",
+    "https://www.iloq.com/en/products/iloq-s50-en/",
+    "https://www.iloq.com/en/products/iloq-s50-ex-en/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

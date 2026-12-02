@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Leidos continues advancing Eglin AFB weapons testing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/leidos-continues-advancing-eglin-afb-weapons-testing"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "MissionHawk puts autonomous flight on a smartphone",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/missionhawk-puts-autonomous-flight-smartphone"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://leidos.com/insights/keeping-power-and-mission-moving"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "5 ways pipeline safety management systems deliver value",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leidos.com/insights/5-ways-pipeline-safety-management-systems-deliver-value"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "U.S. Cyber Command selects Leidos to deploy unified cyber planning platform",
-   "kind": "contract",
-   "kind_rule": "selects",
-   "url": "https://leidos.com/insights/us-cyber-command-selects-leidos-deploy-unified-cyber-planning-platform"
   }
  ]
 }

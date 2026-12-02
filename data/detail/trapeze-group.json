@@ -18,5 +18,35 @@
    "kind_rule": null,
    "url": "https://trapezegroup.com/news/trapeze-workforce-management-delivering-a-modernized-cloud-platform-for-public-transit-with-microsoft/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Trapeze Group provides technology for public transit agencies to manage their operations. Its offerings include paratransit and on-demand transportation solutions for agencies. It also offers an EAM system built for the complexity of transit and rail assets. A Risk, Incident, and Safety Compliance tool helps agencies manage safety and incidents with automation and real-time data.",
+   "The company positions itself as focused specifically on transit agencies and the communities they serve. It describes its work as spanning three decades of focus solely on the transit industry. The company is part of a larger group focused on moving people, described as a Modaxo company."
+  ],
+  "quote": {
+   "text": "Transit and rail assets are complex. Your EAM system doesn't need to be.",
+   "url": "https://trapezegroup.com"
+  },
+  "sources": [
+   {
+    "url": "https://trapezegroup.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://trapezegroup.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://trapezegroup.com"
+   ],
+   [
+    "https://trapezegroup.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

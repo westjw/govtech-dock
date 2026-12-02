@@ -108,5 +108,39 @@
    "kind_rule": null,
    "url": "https://www.kynd.io/news/kynd_named_as_one_of_top_100_aifintech100/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "KYND's technology assesses, understands, and manages cyber risk, delivering tailored insights whether a client is managing internal risk, assessing vendors, underwriting cyber cover, or advising clients. The company addresses several named audiences, including public entities, offering to monitor risk across an entire pool and equip members to prove cyber readiness to underwriters. It also serves brokers, underwriters, financial services firms, and organizations generally, each with tailored uses described separately on the homepage.",
+   "The product line includes instant cyber scans that require only a company domain name and return a jargon-free rundown of vulnerabilities and remediation steps. KYND also offers third-party cyber risk management for monitoring vendors and supply chains, plus detection of known exploited vulnerabilities pulled from CISA records."
+  ],
+  "quote": {
+   "text": "KYND\u2019s technology makes it faster and easier than ever to assess, understand, and manage cyber risk.",
+   "url": "https://www.kynd.io/"
+  },
+  "sources": [
+   {
+    "url": "https://www.kynd.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kynd.io/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kynd.io/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kynd.io/"
+   ],
+   [
+    "https://www.kynd.io/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

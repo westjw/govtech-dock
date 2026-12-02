@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Blog // November 23, 2026 PFAS Management in Municipal Biosolids Starts with Better Data",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Blog // November 11, 2026 PFAS and Evolving Drinking Water Rules: Building a Data Foundation for What Comes Next",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Blog // November 2, 2026 Environmental Data as a Chain of Evidence",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Blog // October 27, 2026 How Electronic Data Deliverables (EDDs) Solve the Subsurface Puzzle",
    "kind": "press",
@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.locustec.com/blog/how-can-buyers-tell-whether-environmental-software-is-truly-proven/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Locus Technologies provides a cloud-native software-as-a-service platform for environmental, health and safety compliance, ESG reporting, and water quality data management. The platform unifies environmental, ESG, and water data into one system of record for organizations facing regulatory complexity. The platform supports an ecosystem of purpose-built apps covering areas such as Title V permits, refrigerant tracking, hazardous waste management, and ESG reporting.",
+   "The platform connects to data sources including ERPs, SCADA, IoT devices, mobile devices, and laboratory imports, and supports no-code app creation by power users. It is engineered to scale from the smallest water utility to the largest chemical manufacturer. Case studies describe use by an oil and gas sector client, a national retailer's waste disposal program, a port authority's embodied carbon calculations, and a public works department's water quality compliance."
+  ],
+  "quote": {
+   "text": "One unified, audit-grade, cloud-native SaaS platform for EHS compliance , ESG, and water .",
+   "url": "https://www.locustec.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.locustec.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.locustec.com/applications/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.locustec.com/customers/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.locustec.com/customers/testimonials/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.locustec.com/"
+   ],
+   [
+    "https://www.locustec.com/applications/platform/",
+    "https://www.locustec.com/",
+    "https://www.locustec.com/customers/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

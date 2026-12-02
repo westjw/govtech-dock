@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://businessolver.com/news/businessolver-named-a-leader-in-isg-provider-lens-2026-for-the-third-consecutive-year/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Businessolver provides a benefits administration platform that brings together enrollment, employee guidance, compliance, communications, and reporting into one connected system. The platform is powered by a system called Sofia, which surfaces guidance and support interactions to help organizations identify emerging needs. Businessolver also connects clients to a network of partners offering navigation, data analytics, fertility care, and weight management services that integrate with its Benefitsolver platform.",
+   "Clients named on the site include a regional telecommunications provider, a global defense and space manufacturer, and a retail company. Another client example describes a defense and space manufacturer seeking to eliminate manual processes and consolidate vendors. A retail client sought to reduce vendor complexity and increase benefits engagement for corporate and retail employees."
+  ],
+  "quote": {
+   "text": "Benefits should be easy for everyone",
+   "url": "https://businessolver.com/who-we-are/"
+  },
+  "sources": [
+   {
+    "url": "https://businessolver.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://businessolver.com/solutions/partnerships-integrations/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://businessolver.com/who-we-are/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://businessolver.com/",
+    "https://businessolver.com/solutions/partnerships-integrations/"
+   ],
+   [
+    "https://businessolver.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

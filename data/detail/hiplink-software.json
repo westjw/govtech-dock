@@ -99,5 +99,44 @@
    "kind_rule": null,
    "url": "https://www.hiplink.com/resources/blog/hiplink-issued-patent-for-delivery-of-critical-voice-communications"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "HipLink provides critical alerting software that routes alarms, pages, and notifications to the right person or group based on role, schedule, escalation policy, or context. The system delivers across multiple channels including SMS, voice, email, mobile app, pager, and desktop alert, with acknowledgement tracking and automatic escalation when a primary responder does not respond. It connects to existing systems such as CAD/dispatch, SCADA/ICS, building management, clinical monitors, and IoT sensors rather than requiring replacement of those systems.",
+   "The product line includes desktop and mobile text messaging and paging, two-way desktop-to-SMS conversation, a secure mobile app for field use, alarm management with policy-based routing, and mass notification for reaching large groups. Desktop texting and paging is built for dispatch and operational teams that need to mobilize people in real time with confirmed delivery and follow-up."
+  ],
+  "quote": {
+   "text": "Intelligent Alerting for the Messages That Matter",
+   "url": "https://www.hiplink.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.hiplink.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hiplink.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hiplink.com/products/desktop-texting-and-paging",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hiplink.com/products/hiptext-desktop-to-sms",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hiplink.com/"
+   ],
+   [
+    "https://www.hiplink.com/products",
+    "https://www.hiplink.com/products/desktop-texting-and-paging"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

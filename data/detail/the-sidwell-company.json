@@ -27,5 +27,39 @@
    "kind_rule": null,
    "url": "https://www.sidwellco.com/company/resources/useful-land-measurements-conversions/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Sidwell provides geospatial technology solutions and services for government and private industries nationwide, with services built around Esri implementations. The company works on land records and parcel mapping, with experience spanning small cities to large counties. Sidwell also offers GIS Strategic Enterprise Planning to help organizations design, assess, and implement GIS systems.",
+   "Its services include GIS managed services and staff augmentation, Esri implementations, data conversion, geodatabase development, website development and hosting, and desktop solutions created by the company. Sidwell supports clients with land records solutions and services, training, and technical support. The company holds an ArcGIS for Local Government Solution designation reflecting a focus on providing solutions and services to local governments."
+  ],
+  "quote": {
+   "text": "Founded in 1927, Sidwell is one of the oldest and most respected companies providing geospatial technology solutions and services for government and private industries nationwide.",
+   "url": "https://www.sidwellco.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.sidwellco.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sidwellco.com/company/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sidwellco.com/company/about-us/awards-recognition/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sidwellco.com"
+   ],
+   [
+    "https://www.sidwellco.com/company/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

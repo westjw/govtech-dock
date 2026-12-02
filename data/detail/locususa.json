@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "LocusUSA delivers radio frequency diagnostics and analysis for public safety and military agencies. Its patented product, DiagnostX, is described as the only over-the-air system that measures two-way radio alignment and performance in real time without interrupting service. The system gives agencies continuous, real-time visibility into subscriber radio health so radios needing service can be identified before they impact operations.",
+   "A case study details Cobb County's Department of Public Safety, which has 5,000 radios on its land mobile radio system, using DiagnostX to pinpoint radios in jeopardy of failure. That department reported that DiagnostX revealed the problem was with individual radios rather than the overall radio system."
+  ],
+  "quote": {
+   "text": "DiagnostX provides continuous, real-time visibility into subscriber radio health, giving agencies the insight needed to identify radios that require service before they impact operations.",
+   "url": "https://locususa.com"
+  },
+  "sources": [
+   {
+    "url": "https://locususa.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://locususa.com/case-study/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://locususa.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://locususa.com/about/",
+    "https://locususa.com"
+   ],
+   [
+    "https://locususa.com/case-study/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

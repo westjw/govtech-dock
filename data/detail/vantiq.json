@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://vantiq.com/resources/gai-insights-research-article-the-rise-of-second-generation-ai-orchestration/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Vantiq provides a real-time AI orchestration platform that integrates agents, GenAI, IoT devices, sensors, streaming data, workflows, systems and humans to take automated action the instant events occur. The platform connects to sensors, legacy systems and humans through prebuilt integrations and is built to handle large volumes of asynchronous events across cloud and edge environments. It is positioned to help teams automate complex processes and reduce development time while operating mission-critical, low-latency systems.",
+   "Buyers span enterprises and government agencies, including disaster response and municipal coordination, military health monitoring, smart city camera management, HR operations, and hospital discharge workflows. A disaster resilience platform built on Vantiq is used by Japanese municipalities, emergency response agencies and private enterprises, with adoption extending to energy, utilities, hospitals and insurance companies."
+  ],
+  "quote": {
+   "text": "Vantiq helps enterprises and government agencies overcome the complexity of infusing AI throughout existing systems, empowering them to deliver real-time, intelligent actions and automate operations.",
+   "url": "https://www.vantiq.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vantiq.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vantiq.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vantiq.com/case-studies/d-resilio-case-study/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vantiq.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vantiq.com",
+    "https://vantiq.com/platform/"
+   ],
+   [
+    "https://www.vantiq.com",
+    "https://vantiq.com/case-studies/d-resilio-case-study/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

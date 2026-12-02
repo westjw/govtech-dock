@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "Piers Dormeyer Interviews Derik Kline: Turn Weather Data into Business Opportunity (The Altitude Podcast, Season 3, Episode 3)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eagleview.com/blog/the-altitude-podcast-season-3-episode-3/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eagleview.com/fr-ca/blog/top-3-developer-use-cases-for-property-data/?wg-choose-original=false"
-  },
-  {
-   "date": "2026-08-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "3 najpopularniejsze zastosowania danych dotycz\u0105cych nieruchomo\u015bci w\u015br\u00f3d deweloper\u00f3w",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eagleview.com/pl/blog/top-3-developer-use-cases-for-property-data/?wg-choose-original=false"
   }
  ],
  "profile": {

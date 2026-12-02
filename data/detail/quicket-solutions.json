@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Quicket Solutions provides cloud-based case management software intended to connect court data, streamline workflows, and provide secure access for staff, partners, and the public. The company also offers mobile tools for law enforcement to capture field information, manage evidence, and access data in real time, along with case management tools for code enforcement teams handling inspections, violations, and notices. Additional offerings include parking solutions covering citation issuance, permits, payments, and enforcement, plus configurable payment processing for fines, fees, and permits, and analytics tools that turn agency data into dashboards and insights.",
+   "These products are built for public-sector agencies, as the company describes itself as empowering the public sector with cloud-native solutions. Named customers include a county circuit clerk and a municipal court, illustrating the type of agency that adopts the platform."
+  ],
+  "quote": {
+   "text": "Workflow Automation for Connected Government",
+   "url": "https://www.quicketsolutions.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.quicketsolutions.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.quicketsolutions.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.quicketsolutions.com"
+   ],
+   [
+    "https://www.quicketsolutions.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

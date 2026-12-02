@@ -108,5 +108,31 @@
    "kind_rule": "Selects",
    "url": "https://blog.tind.io/press/syracuse-university"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TIND provides systems for managing print and electronic resources, digital archives for digitized and special collections, and tools for research output and datasets. The company's products include a digital archive for special collections and a platform for managing publications and other traditional research output. TIND also offers capture and preservation of research datasets of any size and format.",
+   "Academic and research libraries use these products, as shown by Poets House running its catalog on TIND ILS and its recordings on TIND DA. Furman University implemented TIND Digital Archive to replace an earlier system for its archives and special collections. TIND's Institutional Repository product was selected to power a Belgian open access repository used by multiple scientific institutions."
+  ],
+  "quote": {
+   "text": "TIND IS AN OFFICIAL CERN SPIN-OFF",
+   "url": "https://tind.io"
+  },
+  "sources": [
+   {
+    "url": "https://tind.io",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tind.io"
+   ],
+   [
+    "https://tind.io"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

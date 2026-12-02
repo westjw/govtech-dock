@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Session Hijacking: Token Theft and Cloud Account Takeover",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/session-hijacking-token-theft-and-cloud-account-takeover"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -35,6 +44,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicl.com/resources/skylight-kyle-bond-real-barrier-in-defense"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-19",
+   "headline": "Sender Reputation Isn't the Same as Email Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/sender-reputation-isnt-the-same-as-email-safety"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-18",
+   "headline": "Trojanized jQuery on a Compromised Storefront Runs Operator-Pushed JavaScript over a WebSocket",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/trojanized-jquery-on-a-compromised-storefront-runs-operator-pushed-javascript-over-a-websocket-1"
   },
   {
    "date": "2026-11-13",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicl.com/resources/free-app-rented-connection"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "EP 126 \u2014 Catalyx Space's Rifath Shaarook On Why Compliance And Picking The Right Licenses Are The Hardest Part Of Space And Defense",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/catalyx-space-rifath-shaarook-compliance-licenses-space-defense"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "Security Software or Security Risk?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/security-software-or-security-risk"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "The Worst Time to Step Off the Gas: AI-Accelerated Threats Meet the CMMC Pause",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/the-worst-time-to-step-off-the-gas-ai-accelerated-threats-meet-the-cmmc-pause"
   }
  ],
  "profile": {

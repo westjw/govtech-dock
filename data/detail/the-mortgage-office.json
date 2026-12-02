@@ -90,5 +90,46 @@
    "kind_rule": null,
    "url": "https://www.themortgageoffice.com/resources/scale-escrow-administration-with-penny-perfect-accuracy/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "The Mortgage Office is a configurable loan management platform that supports the full loan lifecycle, from origination through servicing and reporting. The platform automates payment processing, interest and escrow calculations, fund and investor management, construction draws, and regulatory reporting in a single system. It also provides loan origination tools covering applications, underwriting, approvals, and funding, with a direct transition into servicing without re-entering data.",
+   "It is built for private lenders, CDFIs, nonprofits, and government agencies managing loan portfolios. The origination side is built for private lenders, affordable housing programs, and community lenders, and supports HUD lending programs such as CDBG, HOME, and Section 108. It also targets local government finance officers managing loan programs across U.S. states."
+  ],
+  "quote": {
+   "text": "Designed for private lenders, CDFIs, nonprofits, and government agencies",
+   "url": "https://www.themortgageoffice.com/products/loan-servicing-software/"
+  },
+  "sources": [
+   {
+    "url": "https://www.themortgageoffice.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.themortgageoffice.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.themortgageoffice.com/products/loan-servicing-software/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.themortgageoffice.com/products/loan-origination-software/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.themortgageoffice.com/products/",
+    "https://www.themortgageoffice.com/products/loan-servicing-software/",
+    "https://www.themortgageoffice.com/products/loan-origination-software/"
+   ],
+   [
+    "https://www.themortgageoffice.com/products/loan-servicing-software/",
+    "https://www.themortgageoffice.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

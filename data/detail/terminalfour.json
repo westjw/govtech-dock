@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.terminalfour.com/blog/posts/its-time-for-clearing-2026-what-digital-teams-did-before-results-day.html"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Terminalfour provides a digital engagement and web content management platform built for higher education institutions. The platform helps universities and colleges manage websites, recruit and retain students, and engage staff and alumni through digital strategies. It includes tools for content editing, migration of hundreds of websites, multilingual support, and publishing across websites, apps, and social media.",
+   "A dedicated search product helps prospective students find courses, events, people, and content across university websites. A separate communications product offers email marketing, SMS, landing pages, and marketing automation aimed at student recruitment and alumni engagement."
+  ],
+  "quote": {
+   "text": "A digital engagement and web content management platform for higher education",
+   "url": "https://www.terminalfour.com/products/terminalfour-digital-engagement-and-web-development-platform/"
+  },
+  "sources": [
+   {
+    "url": "https://www.terminalfour.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.terminalfour.com/products/terminalfour-digital-engagement-and-web-development-platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.terminalfour.com/products/email-marketing-and-marketing-automation/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.terminalfour.com/products/terminalfour-search/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.terminalfour.com/products/terminalfour-digital-engagement-and-web-development-platform/"
+   ],
+   [
+    "https://www.terminalfour.com/products/terminalfour-search/",
+    "https://www.terminalfour.com/products/email-marketing-and-marketing-automation/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

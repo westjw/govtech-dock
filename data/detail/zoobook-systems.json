@@ -46,8 +46,8 @@
    "url": "https://zoobooksystems.com/blog/one-license-one-system-njac-843k/"
   },
   {
-   "date": "2026-04-06",
-   "date_source": "index-text",
+   "date": "2026-09-23",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "What New Jersey outpatient facilities need to know about the new integrated license",
    "kind": "press",
@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/the-future-of-mat-clinic-safety/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Zoobook Systems provides an electronic health record and practice management platform for behavioral health, mental health and addiction treatment facilities. The platform is built for methadone clinics and medication-assisted treatment programs, residential treatment centers, and mental health agencies. It is certified health IT that supports compliance requirements specific to this sector.",
+   "The system includes clinical documentation, billing, scheduling, human resources functions and a library of reports in a single suite. Facilities use it to check insurance eligibility before claims submission and to track what has been submitted, paid, or denied. Customers range from small nonprofit outpatient programs to multi-location residential and outpatient facilities."
+  ],
+  "quote": {
+   "text": "Compliance made simple and care made smarter.",
+   "url": "https://zoobooksystems.com/company/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://zoobooksystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zoobooksystems.com/clients/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zoobooksystems.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zoobooksystems.com/company/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zoobooksystems.com/company/about-us/",
+    "https://zoobooksystems.com"
+   ],
+   [
+    "https://zoobooksystems.com/clients/",
+    "https://zoobooksystems.com/company/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

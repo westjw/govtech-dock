@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Visionaire Lighting has been bringing outdoor lighting technology to the marketplace since 2000, designing, testing, and producing a broad array of LED products. The company provides lighting solutions to markets including university parking lots, office complexes, shopping centers, auto dealerships, sporting complexes, and street lighting. Its catalog includes concrete bollards such as the Endurascape series, which are designed for walkways, entrances, promenades, plazas, courtyards, driveways, bridges and landscaped areas.",
+   "The product line extends to roadway and area luminaires, including turtle safe roadway fixtures designed for sensitive coastal environments. Pole and mounting hardware such as tenon adapters, crook arms, and wall mount brackets are also part of the offering. Additional architectural and area lighting products, such as the Lusso post top and arm mount fixtures, round out the range."
+  ],
+  "quote": {
+   "text": "We provide lighting solutions to a variety of markets, including university parking lots, office complexes, shopping centers, auto dealerships, sporting complexes, street lighting and many more.",
+   "url": "https://www.visionairelighting.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.visionairelighting.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://visionairelighting.com/lex-cms/products/all",
+    "fetched_on": null
+   },
+   {
+    "url": "https://visionairelighting.com/lex-cms/products/all?tags_id_eq=7",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.visionairelighting.com"
+   ],
+   [
+    "https://visionairelighting.com/lex-cms/products/all",
+    "https://visionairelighting.com/lex-cms/products/all?tags_id_eq=7"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

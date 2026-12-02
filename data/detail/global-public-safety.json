@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "JailTracker produces specialized information software solutions for the corrections community. The offender management software manages inmate data, facility operations, and security protocols, from intake to release, covering scheduling, record-keeping, and resource allocation. The software also includes access control, biometric identification and surveillance integration to guard against unauthorized access or misconduct.",
+   "The platform is used across more than 230 corrections and jail facilities in 29 states. Each implementation is adapted to the workflows of individual agencies, with support staff experienced in corrections."
+  ],
+  "quote": {
+   "text": "Global\u2019s premier Offender Management Solution, JailTracker, is used across 230+ corrections and jail facilities in 29 states nationwide.",
+   "url": "https://jailtracker.com/"
+  },
+  "sources": [
+   {
+    "url": "https://jailtracker.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://jailtracker.com/"
+   ],
+   [
+    "https://jailtracker.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

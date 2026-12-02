@@ -9,5 +9,35 @@
    "kind_rule": null,
    "url": "https://support.tokentransit.com/hc/en-us/articles/360003126331-How-do-I-send-passes-to-a-rider"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Token Transit operates a fare payments platform that simplifies fare distribution, collection, and management for both transit agencies and riders. The platform supports both mobile tickets and physical passes, and it is designed to scale from small to large agencies. It integrates with trip planning apps, third party fareboxes and faregates, and CAD/AVL systems, and it provides administrative tools to collect data on sales, activation, and fare validation.",
+   "Over 200 agencies across North America use the platform to manage fare collection."
+  ],
+  "quote": {
+   "text": "Token\u00a0Transit simplifies fare distribution, collection, and management for both transit agencies and riders alike.",
+   "url": "https://www.tokentransit.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.tokentransit.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tokentransit.com/company/customers",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tokentransit.com"
+   ],
+   [
+    "https://www.tokentransit.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

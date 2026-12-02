@@ -9,5 +9,44 @@
    "kind_rule": null,
    "url": "https://zycus.com/resources/what-why-how"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Zycus sells a source-to-pay procurement platform built around AI agents that work across the full procurement lifecycle. Its Merlin Intake agent captures requests inside Microsoft Teams and Slack and routes them for compliant sourcing without forms or email chains. The Autonomous Negotiation Agent recommends suppliers and runs tail-spend negotiations across price and non-price terms, while the Analytics Agent answers spend and risk questions in plain language.",
+   "Beyond intake and negotiation, the company offers core modules for sourcing, contract management with GenAI assistance, spend analytics, supplier management, and invoice automation. The company positions itself as a pioneer of agentic AI layered on an organically built source-to-pay foundation rather than an assembled suite."
+  ],
+  "quote": {
+   "text": "AI delivers. Suite governs. Enterprise stays in control.",
+   "url": "https://zycus.com/company"
+  },
+  "sources": [
+   {
+    "url": "https://zycus.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zycus.com/company",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zycus.com/company/leadership-team",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zycus.com/company/awards-and-recognition",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zycus.com"
+   ],
+   [
+    "https://zycus.com",
+    "https://zycus.com/company"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

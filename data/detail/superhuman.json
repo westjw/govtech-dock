@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Superhuman offers AI tools that connect an institution's existing apps so they work better together, aimed at faculty, staff, and students. The suite includes Go, a proactive assistant that works across email, the LMS, documents, and browsers without requiring users to switch tools.",
+   "Administrators get centralized controls over which AI features and agents are available to which departments, courses, or user groups. The company states its compliance efforts are designed to support GDPR, CCPA, and FERPA requirements for education customers. Separately, the standalone Grammarly product offers writing agents that generate, revise, and refine text, and works across more than one million apps and sites."
+  ],
+  "quote": {
+   "text": "Turn scattered apps into proactive, institution-ready AI that works alongside faculty, staff, and students in the tools they already use.",
+   "url": "https://superhuman.com/edu"
+  },
+  "sources": [
+   {
+    "url": "https://superhuman.com/edu",
+    "fetched_on": null
+   },
+   {
+    "url": "https://superhuman.com/products/whats-new",
+    "fetched_on": null
+   },
+   {
+    "url": "https://superhuman.com/products/grammarly",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://superhuman.com/edu"
+   ],
+   [
+    "https://superhuman.com/edu",
+    "https://superhuman.com/products/grammarly"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

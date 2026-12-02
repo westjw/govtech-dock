@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Fiserv provides payments and financial solutions aimed at government, education and utility customers. The company also serves merchants and corporates with commerce, billing and payment solutions, including all-in-one systems to accept payments and manage a business.",
+   "Fiserv offers digital banking and payment platforms to financial institutions, credit unions and large banks to support customer relationships and growth. It also works with software providers and independent software vendors, giving them omnichannel payment solutions to integrate and monetize payments. The company describes itself as operating at the intersection of banking and commerce, serving financial institutions and businesses globally."
+  ],
+  "quote": {
+   "text": "Payments and financial solutions for government, education and utilities",
+   "url": "https://www.fiserv.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.fiserv.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.fiserv.com/"
+   ],
+   [
+    "https://www.fiserv.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

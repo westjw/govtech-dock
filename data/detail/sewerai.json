@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "card-date",
+   "first_seen": "2026-11-30",
+   "headline": "How a clean submittal turns into a paid invoice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sewerai.com/resources/how-a-clean-submittal-turns-into-a-paid-invoice"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "index-text",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.sewerai.com/resources/sewerai-launches-command-center"
-  },
-  {
-   "date": "2026-09-14",
-   "date_source": "card-date",
-   "first_seen": "2026-09-28",
-   "headline": "From CCTV to Capital Plan: A Five-Step Playbook",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sewerai.com/resources/from-cctv-to-capital-plan-a-five-step-playbook"
   }
  ],
  "profile": {

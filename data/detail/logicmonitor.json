@@ -9,5 +9,40 @@
    "kind_rule": null,
    "url": "https://www.logicmonitor.com/resources/2026-year-of-autonomous-it"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "LogicMonitor offers a platform that detects issues, guides action, and helps teams respond before customers feel the impact across infrastructure, cloud, and edge environments. The platform includes Edwin AI, which uses context-aware reasoning and business-aware prioritization to turn signals into recommended next steps. It also executes automated workflows across tools and ITSM systems with approvals, audit trails, rollback, and validation built in.",
+   "A log management component called LM Logs correlates metrics, logs, and traces with contextual events automatically to surface anomalies and cut noise. The platform also offers IT process automation with preconfigured workflows for alert routing, escalation, and resolution that require no scripting."
+  ],
+  "quote": {
+   "text": "Say hello to Autonomous IT.",
+   "url": "https://www.logicmonitor.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.logicmonitor.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.logicmonitor.com/platform/logs",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.logicmonitor.com/solutions/automation",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.logicmonitor.com/"
+   ],
+   [
+    "https://www.logicmonitor.com/platform/logs",
+    "https://www.logicmonitor.com/solutions/automation"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

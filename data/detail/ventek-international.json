@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "VenTek International manufactures automated payment processing and compliance enforcement systems for parking, transit ticketing and parks and recreation permitting. Its parking offerings include pay stations and meters for on-street systems, mobile payment options, permitting tools, and enforcement technology such as TicketManager and license plate recognition cameras. The company also builds transit ticketing solutions for bus, light rail, heavy rail and bus rapid transit, along with automated fee machines for national and regional parks, camping and boat launches.",
+   "VenTek has installed automated fee machines at national parks including Death Valley and Chickasaw National Recreation Area for entrance and permit payments."
+  ],
+  "quote": {
+   "text": "VenTek\u2019s APS units and electronic payment technologies are currently deployed across North America in a variety of parking, transit and controlled entry applications.",
+   "url": "https://ventek-intl.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://ventek-intl.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://ventek-intl.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://ventek-intl.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://ventek-intl.com"
+   ],
+   [
+    "https://ventek-intl.com/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "DEN is a fully managed software and hardware solution that helps public safety agencies improve situational awareness and incident response while sharing data and forming a common operating picture. Web-based applications are hosted on a tiny server inside DEN, and can be accessed within WiFi range even when an Internet connection is not available. The unit is light-weight, can run on battery power for days, and is housed in a submersible, shock-resistant Pelican Storm iM2450 case for use in the field.",
+   "The product line includes multiple platform sizes built to support different numbers of users and devices, from a Core System up to an Enterprise System for any sized agency. Microwave and mesh kits are offered to increase local network coverage, add devices and users, and extend signal range."
+  ],
+  "quote": {
+   "text": "DEN (Distributable Emergency Network) is a fully managed software and hardware solution that helps public safety agencies improve situational awareness and incident response while sharing data, and forming a common operating picture.",
+   "url": "https://www.densystems.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.densystems.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.densystems.com/products/index.php",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.densystems.com/"
+   ],
+   [
+    "https://www.densystems.com/products/index.php"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

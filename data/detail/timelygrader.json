@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TimelyGrader provides an AI grading assistant that gives first-pass suggestions and feedback on student work so instructors can reimagine assessment as personalized and scalable. The platform analyzes student assignments against instructor-defined rubrics and generates draft feedback, which instructors then review and finalize before grades are returned. It is designed for use across written assignments, videos, and other formats, and is built to integrate with institutional learning management systems.",
+   "The product serves three groups within an institution: instructors who gain efficiency and capacity, students who receive feedback on their assignments, and admins who manage courses across the institution. Students can access tailored feedback on their assignments at any time. Admins are supported in managing courses across their institution."
+  ],
+  "quote": {
+   "text": "TimelyGrader's AI grading assistant helps you from start to finish, giving you first-pass suggestions and feedback for papers, videos, and more so you can reimagine assessment as meaningful, personalized, and scalable.",
+   "url": "https://www.timelygrader.ai"
+  },
+  "sources": [
+   {
+    "url": "https://www.timelygrader.ai",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.timelygrader.ai"
+   ],
+   [
+    "https://www.timelygrader.ai"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -108,5 +108,45 @@
    "kind_rule": "Launches",
    "url": "https://www.zartico.com/news/zartico-and-mmgy-global-partner-to-leverage-data-for-attribution"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Zartico builds a destination operating system that transforms visitor data into actionable intelligence for marketing and strategic planning. The product line includes strategic planning and profile building, predictive modeling and pacing, and media and website attribution tied to an integrated data model. It is used to answer questions about how visitors impact the local economy, which markets drive quality visits, and whether marketing campaigns are converting into arrivals.",
+   "Customers are destination marketing organizations such as Visit Austin, Putnam County Tourism, Discover Green Bay, Experience Champaign-Urbana, and the Tennessee Department of Tourist Development. Marketing and destination agencies also use the platform, including Noble Studios and Greenhaus Agency, which apply it on behalf of their DMO clients."
+  ],
+  "quote": {
+   "text": "Zartico operates the world's first Destination Operating System (ZDOS\u00ae), an online intelligence software that equips businesses and communities to make better decisions to navigate the future.",
+   "url": "https://www.zartico.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://zartico.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zartico.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zartico.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zartico.com/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.zartico.com/about",
+    "https://zartico.com",
+    "https://www.zartico.com/solutions"
+   ],
+   [
+    "https://zartico.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

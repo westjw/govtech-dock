@@ -81,5 +81,45 @@
    "kind_rule": null,
    "url": "https://exacom.com/announcements/best-customer-support/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Exacom builds digital logging recorders that capture voice, radio, text and screen data for mission-critical communications centers. Its recorders integrate with 911 call handling and CPE/CHE systems to capture every phase of a call, from initial pickup to call handling actions. The company also records voice audio from analog, VoIP and digital phone systems used in public safety environments.",
+   "Beyond raw recording, the system offers transcription, keyword alerts, and AI-assisted redaction of personal information from audio. These tools are aimed at helping agencies consolidate incident data by CAD ID or timeframe for quality assurance and review."
+  ],
+  "quote": {
+   "text": "Record Every Call. From First Ring to Final Transfer.",
+   "url": "https://exacom.com/solutions/logging-recorder-911-customer-premises-equipment-call-handling-systems/"
+  },
+  "sources": [
+   {
+    "url": "https://exacom.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://exacom.com/solutions/telephony-recording/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://exacom.com/solutions/logging-recorder-911-customer-premises-equipment-call-handling-systems/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://exacom.com/solutions/nena-i3-ng-911-recording/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://exacom.com/",
+    "https://exacom.com/solutions/logging-recorder-911-customer-premises-equipment-call-handling-systems/",
+    "https://exacom.com/solutions/telephony-recording/"
+   ],
+   [
+    "https://exacom.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

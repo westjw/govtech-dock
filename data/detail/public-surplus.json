@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Public Surplus operates an online auction site on which public institutions sell surplus items to registered buyers. Auction categories listed on the homepage include Heavy Equipment Parts, Office Equipment, School Supplies and Real Estate. A visitor can register as a buyer from the homepage or contact the company for more information.",
+   "The about page presents the system as one created for public agencies, covering the sale and purchase of an agency's surplus items. Sellers register on a separate path, after which a Public Surplus account representative makes contact to activate the account."
+  ],
+  "quote": {
+   "text": "This system was created with unique capabilities specifically for public agencies, making it much more than an auction site.",
+   "url": "https://www.publicsurplus.com/sms/about/home.ftlh"
+  },
+  "sources": [
+   {
+    "url": "https://www.publicsurplus.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.publicsurplus.com/sms/about/home.ftlh",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.publicsurplus.com/sms/about/contactus.ftlh",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.publicsurplus.com"
+   ],
+   [
+    "https://www.publicsurplus.com/sms/about/home.ftlh"
+   ]
+  ],
+  "written_on": "2026-11-30",
+  "by_kind": "site"
+ }
+}

@@ -9,5 +9,45 @@
    "kind_rule": null,
    "url": "https://onspring.com/resources/e-book/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Onspring sells a cloud-based governance, risk and compliance platform that connects and monitors business-critical functions, processes and information. The product line includes a GRC Suite, Risk Management, Third-party Risk Management and Compliance Management offerings, with ready-made products for government and enterprise customers. Risk management software centralizes and automates identification, analysis, monitoring and mitigation of strategic, operational, financial and regulatory threats.",
+   "Compliance management software automates end-to-end tasks to track adherence to regulations such as SOX, ISO 27001, HIPAA, PCI DSS, GDPR, NIST, CMMC and SOC 2 while centralizing workflows and data. The GRC software is positioned as configurable to align with any industry framework and need, supporting governance frameworks like ISO, NIST and CMMC within one centralized platform."
+  ],
+  "quote": {
+   "text": "Deploy secure, connected programs ready-made for federal agencies.",
+   "url": "https://onspring.com/"
+  },
+  "sources": [
+   {
+    "url": "https://onspring.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://onspring.com/products/governance-risk-compliance/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://onspring.com/products/risk-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://onspring.com/products/compliance-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://onspring.com/",
+    "https://onspring.com/products/risk-management/"
+   ],
+   [
+    "https://onspring.com/products/compliance-management/",
+    "https://onspring.com/products/governance-risk-compliance/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

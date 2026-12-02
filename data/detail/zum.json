@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.ridezum.com/blog/zum-introduces-tool-for-improved-bus-stop-management/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Zum operates a connected mobility platform for student transportation that links students, drivers, and school districts through apps and dashboards. The platform includes AI-driven routing, dynamic dispatch, and predictive resolution tools meant to keep transportation teams ahead of scheduling or mechanical issues. It also offers a unified data cloud and integration layer that syncs with a district's Student Information System for rosters, schedules, and routes.",
+   "Zum's home-to-school solution combines technology, operations, expert teams, and infrastructure including vehicles, depots, and charging infrastructure."
+  ],
+  "quote": {
+   "text": "Z\u016bm CMX connects students, drivers, and school districts to create a reliable, transparent and efficient mobility experience.",
+   "url": "https://www.ridezum.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.ridezum.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ridezum.com/cmx/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ridezum.com/solutions/home-to-school/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ridezum.com/solutions/software/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ridezum.com",
+    "https://www.ridezum.com/cmx/platform/"
+   ],
+   [
+    "https://www.ridezum.com/solutions/home-to-school/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

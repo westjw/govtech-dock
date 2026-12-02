@@ -9,5 +9,44 @@
    "kind_rule": null,
    "url": "https://www.atlassian.com/blog/ai-sdlc-index"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Atlassian sells a teamwork platform built around Jira, Confluence, and related apps that give teams shared context to coordinate work and track delivery. The company also offers collections of curated apps and AI agents spanning software delivery, service management, product strategy, and portfolio planning. A Teamwork Graph connects knowledge, people, decisions, and relationships across tools like Jira, Confluence, Slack, and GitHub to power AI agents with organizational context.",
+   "For product teams specifically, Atlassian sells a Product Collection that gathers customer feedback, prioritization, and roadmap tools alongside Jira Product Discovery."
+  ],
+  "quote": {
+   "text": "The Teamwork Graph is the context layer for intelligent organizations.",
+   "url": "https://www.atlassian.com/platform/teamwork-graph"
+  },
+  "sources": [
+   {
+    "url": "https://www.atlassian.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.atlassian.com/collections/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.atlassian.com/platform/teamwork-graph",
+    "fetched_on": null
+   },
+   {
+    "url": "https://developer.atlassian.com/platform/forge/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.atlassian.com/",
+    "https://www.atlassian.com/platform/teamwork-graph"
+   ],
+   [
+    "https://www.atlassian.com/collections/product"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

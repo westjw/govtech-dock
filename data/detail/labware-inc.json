@@ -108,5 +108,39 @@
    "kind_rule": null,
    "url": "http://www.labware.com/blog/how-does-a-lims-work"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "LabWare provides a laboratory informatics platform covering LIMS, ELN, mobile and AI tools that connects instruments, systems and data for laboratories. The company markets this platform to organizations across many industries and sizes, including biobanking, clinical research, and quality and compliance functions. A recent announcement on the homepage describes a new cloud platform aimed at municipal water utilities for sampling, testing and compliance documentation.",
+   "LabWare was founded in 1987 and has focused since then on building laboratory informatics solutions for laboratory managers, scientists and analysts. The company now offers SaaS LIMS solutions and uses machine learning and artificial intelligence to help labs turn data into insight and action."
+  ],
+  "quote": {
+   "text": "LabWare Launches LabWare WATER, a Modern Compliance Solution for Municipal Water Utilities",
+   "url": "https://www.labware.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.labware.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.labware.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.labware.com/about/partners",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.labware.com"
+   ],
+   [
+    "https://www.labware.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Wi-Tronix provides a platform combining onboard hardware, cloud software, video, and predictive diagnostics for rail operations. The onboard event recorder, called Violet Edge, is built to meet rail safety regulations. The platform is installed widely across the North American rail network.",
+   "Wi-Tronix positions its solution as compliance support across multiple regulatory regimes affecting railroads. The Violet Edge platform is tied to specific recording regulations covering passenger and commuter rail agencies. Their compliance solution combines onboard hardware with a cloud-based reporting system."
+  ],
+  "quote": {
+   "text": "Wi-Tronix ties the world\u2019s railways together: our platform-based solution is installed on over one-third of the trains in North America.",
+   "url": "https://wi-tronix.com"
+  },
+  "sources": [
+   {
+    "url": "https://wi-tronix.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www2.wi-tronix.com/products-solutions/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www2.wi-tronix.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www2.wi-tronix.com/about-us/regulatory-compliance/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://wi-tronix.com"
+   ],
+   [
+    "https://www2.wi-tronix.com/about-us/regulatory-compliance/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

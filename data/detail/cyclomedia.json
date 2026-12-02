@@ -1,4 +1,24 @@
 {
+ "news": [
+  {
+   "date": "2026-04-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Browse through our case studies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cyclomedia.com/resources/case-studies"
+  },
+  {
+   "date": "2026-04-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Browse through our collection of news and blog articles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cyclomedia.com/resources/news-and-blogs"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Cyclomedia sells geospatial data built from street-level imagery, lidar point clouds, and aerial data covering public space. Public authorities are a core market, using it to manage streets, buildings, and public assets. Utility and energy providers use it to plan, inspect, and manage their networks.",

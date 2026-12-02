@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "VTScada is a complete SCADA software suite that bundles maps, trends, reports, operator notes, and alarm management tools into one install and license agreement. The software includes alarm notification by email, SMS, or text-to-speech, along with redundant server support and redundant device communication for continuous operation. It connects to equipment through more than 100 device drivers and supports thin clients for monitoring from smartphones, tablets, PCs, and Macs.",
+   "The company presents the software as applicable across several industries, including water and wastewater, oil and gas, power generation and distribution, and food and beverage. Within those sectors it lists applications such as tank farms and transactions, tower and signal monitoring, and automation of the food and beverage industry."
+  ],
+  "quote": {
+   "text": "The Industry's Most Powerful SCADA Software",
+   "url": "https://www.vtscada.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vtscada.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vtscada.com"
+   ],
+   [
+    "https://www.vtscada.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

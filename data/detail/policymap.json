@@ -108,5 +108,43 @@
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/a-deeper-look-at-gerrymandering"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "PolicyMap is a SaaS mapping and analytics application that turns complex data into place-based insight, letting users explore thousands of curated datasets and analyze patterns across geographic levels. The company also licenses standardized U.S. socio-economic data for analytics and AI models, offers a Salesforce integration for market intelligence, and provides custom professional services. PolicyMap for Salesforce delivers neighborhood-level market intelligence directly in the Salesforce workflow for teams making lending, investment, development, or funding decisions.",
+   "The platform is used by companies and organizations across academic, banking and lending, government, health, nonprofit, library, real estate, and retail industries."
+  ],
+  "quote": {
+   "text": "Our mission is to bridge the gap between data and action.",
+   "url": "http://www.policymap.com/about"
+  },
+  "sources": [
+   {
+    "url": "http://www.policymap.com",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.policymap.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.policymap.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.policymap.com/about/our-team",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://www.policymap.com/products"
+   ],
+   [
+    "http://www.policymap.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

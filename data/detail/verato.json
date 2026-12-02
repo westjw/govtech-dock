@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://verato.com/blog/close-more-care-gaps-by-reaching-the-right-patients/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Verato delivers Verato MDM Cloud, a healthcare data platform that gives every application, workflow, and AI agent one accurate view of the patients, providers, facilities, and organizations they serve. The platform resolves identity records and enriches them with real-world context through a database of curated identities across the U.S. population. It is used by more than 100 healthcare organizations, with implementations as short as four months.",
+   "Payers, providers, and health tech vendors each keep their own records on the same person, and those records do not match across systems. Master data management is the technology that unifies this data so every system gives the same answer to who a patient, provider, or facility actually is. Verato was founded to solve identity matching problems for the government before expanding its mission to the commercial sector."
+  ],
+  "quote": {
+   "text": "Healthcare runs on data. Verato makes it trustworthy.",
+   "url": "https://www.verato.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.verato.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://verato.com/company/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.verato.com/company/leadership/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.verato.com/company/news-articles/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://verato.com/company/"
+   ],
+   [
+    "https://www.verato.com",
+    "https://verato.com/company/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

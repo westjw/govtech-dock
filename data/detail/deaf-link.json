@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Deaf Link provides accessible communication solutions addressing the critical communications needs of persons with sensory disabilities who may be Deaf, Hard of Hearing, Blind, Deaf-Blind or literacy challenged. Its core offerings include the Accessible Hazard Alert System, Accessible Video Productions, Video Remote Interpreting services, and ShelterLink services for Mass Care organizations. The Accessible Hazard Alert System gives emergency managers the ability to send accessible emergency information before, during and after a disaster.",
+   "Deaf Link serves government and private sector organizations across the United States that interface directly with the public. The company aims to help local, state, and Federal agencies deliver critical information in accessible formats during emergencies."
+  ],
+  "quote": {
+   "text": "Deaf Link AHAS\u2122 provides Emergency Mangers with the capability to send accessible emergency information to persons who are Deaf, Hard of Hearing, Blind, Deaf/Blind or literacy challenged before, during and after a disaster.",
+   "url": "https://www.deaflink.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.deaflink.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.deaflink.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.deaflink.com/"
+   ],
+   [
+    "https://www.deaflink.com/",
+    "https://www.deaflink.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

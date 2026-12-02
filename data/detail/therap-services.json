@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/person-centered-planning-what-it-actually-means-for-your-team/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Therap offers a configurable, HIPAA compliant electronic health record for health and human services programs, built to support Medicaid Home and Community Based Services Waivers, Early Intervention, Residential Treatment Centers, Intermediate Care Facilities for I/DD, State Operated Facilities, and Intellectual and Developmental Disabilities services. The system includes case management tools to track and manage services, provider management features for state governments to connect to provider accounts, health tools to monitor data at individual and aggregate levels, an electronic visit verification system for federal compliance, and critical incident tracking.",
+   "Therap also provides billing software that converts direct care documentation and EVV data into billable units, tracks service authorizations, and automates electronic claim submissions to Medicaid, managed care organizations, and other payers. A separate quality assurance product offers mobile-friendly, HIPAA-compliant tools with AI-assisted documentation review, configurable dashboards, and incident tracking to help HCBS and I/DD agencies maintain compliance."
+  ],
+  "quote": {
+   "text": "Trusted\u00a0by\u00a0\u00a0 20+ \u00a0\u00a0State and\u00a0Local\u00a0Governments",
+   "url": "https://www.therapservices.net/products/turnkey-solution-for-state-and-local-government/"
+  },
+  "sources": [
+   {
+    "url": "https://www.therapservices.net",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.therapservices.net/products/turnkey-solution-for-state-and-local-government/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.therapservices.net/products/robust-quality-assurance-tools-to-fit-your-agency-workflows/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.therapservices.net/products/integrated-billing-software-for-home-and-community-based-services-providers/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.therapservices.net/products/turnkey-solution-for-state-and-local-government/"
+   ],
+   [
+    "https://www.therapservices.net/products/integrated-billing-software-for-home-and-community-based-services-providers/",
+    "https://www.therapservices.net/products/robust-quality-assurance-tools-to-fit-your-agency-workflows/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

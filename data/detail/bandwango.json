@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "How Colleges Can Reduce Brain Drain",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/how-colleges-can-reduce-brain-drain"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "index-text",
    "first_seen": "2026-11-24",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/how-travelabilitys-2026-destination-of-the-year-uses-bandwango-to-make-north-alabama-more-accessible"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "From One Weekend to a Year-Round Program: How to Turn a Short-Term Pass Into a Lasting Campaign",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/from-one-weekend-to-a-year-round-program-how-to-turn-a-short-term-pass-into-a-lasting-campaign"
   },
   {
    "date": "2026-11-18",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/the-partnership-was-there-the-proof-wasnt"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-07",
-   "headline": "Five Ways Bandwango Helps Your DMO\u2019s Budget Go Further",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/five-ways-bandwango-helps-your-dmos-budget-go-further"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "\u201cWelcome to Campus\u201d Trends: What Modern Student Acclimation Actually Looks Like in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/welcome-to-campus-trends-what-modern-student-acclimation-actually-looks-like-in-2026"
   }
  ],
  "profile": {

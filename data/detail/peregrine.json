@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Say Less. Act More. Peregrine CEO Nick Noone on Stage at Slush",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peregrine.io/resources/say-less-act-more-peregrine-ceo-nick-noone-on-stage-at-slush"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -22,7 +31,7 @@
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
-   "headline": "Live from Slush: Peregrine CEO on etn",
+   "headline": "Company & Product Live from Slush: Peregrine CEO on etn",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/live-from-slush-peregrine-ceo-on-etn"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/hobbs-police-department-turning-unclear-questions-into-instant-reliable-answers-with-peregrine"
-  },
-  {
-   "date": "2026-09-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Company & Product Making cities awesome: Peregrine on Sequoia Capital's Training Data podcast",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.peregrine.io/resources/making-cities-awesome-peregrine-on-sequoia-capitals-training-data-podcast"
   }
  ],
  "profile": {

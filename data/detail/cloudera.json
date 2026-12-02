@@ -1,8 +1,8 @@
 {
  "news": [
   {
-   "date": "2026-09-18",
-   "date_source": "time",
+   "date": "2026-11-06",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Inside JADC2: How Data Connectivity Is Reshaping Defense Operations",
    "kind": "press",
@@ -36,5 +36,45 @@
    "kind_rule": null,
    "url": "https://www.cloudera.com/resources/resource-library.html"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Cloudera sells a hybrid data and AI platform that brings AI to data stored in clouds, data centers, and at the edge. The platform includes an Open Data Lakehouse built on Apache Iceberg that unifies data for analytics and AI. It also offers Private AI deployment so organizations can run AI models against their own governed data.",
+   "Customers using Cloudera include Regions Bank, Vodafone Idea, Telkomsel, Bank of Montreal, and Healthesystems. Cloudera also partners with Mistral to bring frontier AI models directly to enterprise customers' governed data across cloud, on-premises, edge, sovereign, and air-gapped environments."
+  ],
+  "quote": {
+   "text": "Cloudera is the only hybrid data and AI platform company that brings AI to data anywhere: in clouds, data centers, and at the edge.",
+   "url": "https://www.cloudera.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.cloudera.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cloudera.com/about/news-and-blogs/press-releases/2026-09-10-cloudera-and-mistral-partner-to-bring-specialized-sovereign-intelligence-to-enterprise-data.html?internal_keyplay=AI-Anywhere&internal_campaign=Other---FY27-Q3-GLOBAL-Cloudera-Mistral-Partnership-PR&cid=UNGATED&internal_link=h10",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cloudera.com/products/open-data-lakehouse.html?menu-why",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cloudera.com/about/our-culture.html",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cloudera.com",
+    "https://www.cloudera.com/products/open-data-lakehouse.html?menu-why"
+   ],
+   [
+    "https://www.cloudera.com",
+    "https://www.cloudera.com/about/news-and-blogs/press-releases/2026-09-10-cloudera-and-mistral-partner-to-bring-specialized-sovereign-intelligence-to-enterprise-data.html?internal_keyplay=AI-Anywhere&internal_campaign=Other---FY27-Q3-GLOBAL-Cloudera-Mistral-Partnership-PR&cid=UNGATED&internal_link=h10"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

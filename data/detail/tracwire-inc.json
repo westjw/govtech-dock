@@ -108,5 +108,43 @@
    "kind_rule": null,
    "url": "https://www.tracwire.com/blog/gresham-police-make-the-move-to-tracwires-rms"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Tracwire sells Command HQ, a platform described as the Public Safety Operating System that covers field training, scheduling, policy, evaluations, and reporting on one shared data foundation. The platform is organized into suites covering onboarding, workforce development, foundational operations, and reporting, with named applications such as COACH for field training, TRAIN for certifications, SHIFT for scheduling, VAULT for equipment, and FORCE for use of force documentation. Agencies can license individual applications rather than the whole system, starting with one tool such as field training, scheduling, or use of force and adding more over time.",
+   "The platform is built for the full range of public safety disciplines, including law enforcement, dispatch and 911, fire and EMS, corrections, campus safety, and federal agencies."
+  ],
+  "quote": {
+   "text": "Command HQ\u2122 is the Public Safety Operating System: twenty applications covering hiring, training, scheduling, equipment, reporting, and operations, all built on one shared foundation.",
+   "url": "https://www.tracwire.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.tracwire.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tracwire.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tracwire.com/about/partners",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tracwire.com/about/security",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tracwire.com"
+   ],
+   [
+    "https://www.tracwire.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

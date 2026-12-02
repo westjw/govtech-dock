@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "HigherGround develops software that captures, stores, and retrieves telecom and radio data from interactions throughout an organization. Its Capture911 product integrates data from multiple sources into a single synchronized view for incident reconstruction, while Live911 lets first responders hear 911 calls in real time and identify caller location. Calibre is a separate call recording product that turns call center interactions and associated metadata into actionable intelligence.",
+   "The company describes itself as offering two digital call recording software solutions, Capture911 and Calibre, plus a livestreaming application, Live911. These solutions are positioned for mission-critical emergency dispatch communications and contact center quality assurance. HigherGround also provides customer support for installation, training, API integrations, and customization of this software."
+  ],
+  "quote": {
+   "text": "LIVE911 IMPROVES SITUATIONAL AWARENESS, REDUCES RESPONSE TIMES AND SAVES LIVES.",
+   "url": "https://www.higherground.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.higherground.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.higherground.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.higherground.com/"
+   ],
+   [
+    "https://www.higherground.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

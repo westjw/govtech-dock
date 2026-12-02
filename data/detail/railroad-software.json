@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Railroad Software sells rail terminal and railroad compliance software, and its trackAsset product is presented as a map-based asset management application. The trackHOS product is an Hours of Service application, which the products page says is designed to be the most user friendly in the railroad industry. Other listings on that page include trackWorker, railcar inspections with unlimited inspection forms, rail yard inventory software, AEI tag readers, data services and business intelligence.",
+   "Automatic Equipment Identification systems are offered to railroads and industrial shippers. The company states it was founded with a single goal for the rail yard industry, to create management software by railyard professionals as an affordable solution regardless of size or technical capabilities.",
+   "Testimonials on the home page name Conrail, the Metrolink Commuter System in Southern California, Anacostia Rail Holdings and Louisville & Indiana Railroad. The same page says four ARH affiliates chose Railroad Software for electronic tracking of the track, bridge, and signal inspection process. One testimonial says an RFP required compliance with FRA regulatory requirements."
+  ],
+  "quote": {
+   "text": "Create management software, by railyard professionals, as an affordable solution regardless of size or technical capabilities.",
+   "url": "https://www.railroadsoftware.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.railroadsoftware.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.railroadsoftware.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.railroadsoftware.com/products/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.railroadsoftware.com",
+    "https://www.railroadsoftware.com/products/"
+   ],
+   [
+    "https://www.railroadsoftware.com/products/",
+    "https://www.railroadsoftware.com"
+   ],
+   [
+    "https://www.railroadsoftware.com"
+   ]
+  ],
+  "written_on": "2026-11-30",
+  "by_kind": "site"
+ }
+}

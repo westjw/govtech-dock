@@ -18,5 +18,41 @@
    "kind_rule": null,
    "url": "https://www.encodeplus.com/resources/project-showcase/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "enCodePlus provides an online content management platform for code management, zoning, and comprehensive plan publishing. The platform includes GIS mapping and visualization tools for zoning regulations and development opportunities. It also offers collaborative tools for drafting, editing, publishing and archiving planning and design documents.",
+   "The tools are built for planners, zoning administrators, economic developers, managers, clerks, attorneys, and planning and engineering consultants. The company markets directly to municipal planning departments as purpose-built software for their work. Clients have ranged from small communities to larger metropolitan cities and counties with populations from the low thousands to over a million."
+  ],
+  "quote": {
+   "text": "Advanced planning and zoning technology \u2013 made by planners, for planners.",
+   "url": "https://www.encodeplus.com/why-encodeplus/our-story/"
+  },
+  "sources": [
+   {
+    "url": "https://www.encodeplus.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.encodeplus.com/community-plans/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.encodeplus.com/why-encodeplus/our-story/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.encodeplus.com/why-encodeplus/our-story/",
+    "https://www.encodeplus.com"
+   ],
+   [
+    "https://www.encodeplus.com/why-encodeplus/our-story/",
+    "https://www.encodeplus.com/community-plans/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

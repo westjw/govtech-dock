@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "BK Technologies sells communications equipment for public safety professionals and government agencies. Its product line includes mobile and portable radios, base stations, and repeaters. The company has manufactured digital two-way radio communications equipment compliant with APCO Project 25 specifications for over 70 years.",
+   "The solutions page lists specific product categories including portable handheld radios that are lightweight and dependable. The company also offers P25 Mobiles designed for mid and high power applications that can be customized. P25 Base Stations and P25 Repeaters round out the line, with the repeaters built to extend range and support interoperability with other radio platforms."
+  ],
+  "quote": {
+   "text": "BK Technologies focuses on new, innovative public safety LMR/broadband convergence solutions that makes first responders safer and more productive.",
+   "url": "https://www.bktechnologies.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.bktechnologies.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.bktechnologies.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.bktechnologies.com/solutions/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.bktechnologies.com",
+    "https://www.bktechnologies.com/about-us/"
+   ],
+   [
+    "https://www.bktechnologies.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

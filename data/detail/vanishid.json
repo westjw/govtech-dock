@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://vanishid.com/resources/blog/family-office-security-and-external-identity-protection-protecting-high-net-worth-households/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VanishID sells external identity security that finds and removes exposed personal data belonging to employees, executives and their families. Its agentic AI continuously hunts exposure across data brokers, breach dumps, the dark web and public records, then removes or mitigates what it finds. The platform files takedowns, verifies each removal, and refiles if the data resurfaces, pairing automated agents with human follow-up.",
+   "VanishID offers packages built for different groups: leadership teams, entire workforces, family offices, and public officials. One package addresses exposure protection for judges, officials, and state employees. Another protects family offices from impersonation and doxxing, while others protect executives, boards, and their families from fraud and targeted attacks."
+  ],
+  "quote": {
+   "text": "Only agents keep pace with agents.",
+   "url": "https://vanishid.com"
+  },
+  "sources": [
+   {
+    "url": "https://vanishid.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vanishid.com/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vanishid.com",
+    "https://vanishid.com/company/"
+   ],
+   [
+    "https://vanishid.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

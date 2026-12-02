@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Prism-IPX Systems products include full-featured radio paging systems with VoIP input, IP based transmitter control systems and paging message encryption. Other options include email messaging, remote switch controllers, Off-The-Air paging message decoders and logging systems. Prism-IPX Systems and TPL Systems have partnered to develop the fully integrated P25 activated siren controller, the MPSC-1, and the FSA P25 is a standalone fire station alerting platform transitioning from analog alerting to P25, IP, 3/4 G LTE and POCSAG.",
+   "The company also offers pagers and devices including the Birdy SLIM IoT Smartpager and the Unication G3 Pager, which supports Analog 2-Tone Conventional, P25 Trunking, and P25 Conventional in VHF/UHF frequencies. Prism-IPX designs Critical Message Management systems using paging and other wireless technologies for message alerting and delivery. Prism-IPX works with hospitals and medical facilities, colleges and universities, firefighters and first responders, and local two-way radio dealers."
+  ],
+  "quote": {
+   "text": "Prism-IPX Systems products include full-featured radio paging systems with VoIP input, IP based transmitter control systems and paging message encryption.",
+   "url": "https://www.prism-ipx.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.prism-ipx.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.prism-ipx.com/about-us/our-expertise/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.prism-ipx.com/about-us/events/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.prism-ipx.com/"
+   ],
+   [
+    "https://www.prism-ipx.com/",
+    "https://www.prism-ipx.com/about-us/our-expertise/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

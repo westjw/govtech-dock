@@ -108,5 +108,39 @@
    "kind_rule": null,
    "url": "https://patagoniahealth.com/blog/ehr-modernization-for-state-and-metro-public-health-departments"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Patagonia Health provides an integrated EHR solution combined with practice management and billing software intended to reduce administrative work for health organizations. The solution is built for public health departments, behavioral health agencies, tribal health centers, and school health systems, with scalable features for multi-location or state-wide organizations. Public health departments use it to access clinical tools, forms and reporting for public health programs and to meet funding requirements, while school health systems use it for immunization tracking, communicable disease management, and Medicaid billing.",
+   "Alongside the software, Patagonia Health offers clinical, billing, and practice management expertise, including training and support for the transition to a new system."
+  ],
+  "quote": {
+   "text": "Unify school-based health programs with a single EHR designed for districts, counties, and states.",
+   "url": "https://patagoniahealth.com/"
+  },
+  "sources": [
+   {
+    "url": "https://patagoniahealth.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://patagoniahealth.com/why-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://patagoniahealth.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://patagoniahealth.com/"
+   ],
+   [
+    "https://patagoniahealth.com/why-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

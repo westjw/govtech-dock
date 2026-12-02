@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Champ Software builds Nightingale Notes, an electronic health records system designed to serve the unique needs of community health agencies. The system helps agencies track care delivery, outcomes, billing and reporting at the individual, family or community health level. It also provides reports and dashboards built for the needs of public health agencies to demonstrate results to stakeholders.",
+   "More than 145 community health agencies have used Nightingale Notes to track, report, and share vital information with their populations. Case studies describe county health departments and a multi-county public health agency using the system to manage documentation, collaboration, and travel-heavy service delivery. A small, rural health department also selected Nightingale Notes to replace paper-based processes with electronic data management and reporting."
+  ],
+  "quote": {
+   "text": "Created by public health professionals for public health professionals, Nightingale Notes provides the health\u00a0records management you need to manage workflow, administer programming, and facilitate reporting",
+   "url": "https://www.champsoftware.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.champsoftware.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.champsoftware.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.champsoftware.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.champsoftware.com/"
+   ],
+   [
+    "https://www.champsoftware.com/about-us/",
+    "https://www.champsoftware.com/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

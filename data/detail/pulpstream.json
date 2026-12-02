@@ -90,5 +90,46 @@
    "kind_rule": null,
    "url": "https://pulpstream.com/resources/blog/ai-use-cases-in-hr"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Pulpstream sells a platform for managing employee leave of absence, ADA accommodations, employee relations, and workers' compensation claims and incidents. The platform automates leave requests, tracks FMLA and state leave laws, generates compliance documentation, and uses AI to analyze regulations and recommend eligibility. It also handles ADA accommodation requests by searching external databases for recommendations and documenting the interactive process required by the EEOC.",
+   "The system is built to be configured rather than coded, with customizable workflows, forms, and rules that integrate with existing HRIS systems via API or SFTP. Pulpstream serves organizations ranging from 300 to over 90,000 employees across several sectors."
+  ],
+  "quote": {
+   "text": "Pulpstream replaces \"claim trackers\" with Intelligent Automation.",
+   "url": "https://pulpstream.com/platform"
+  },
+  "sources": [
+   {
+    "url": "https://pulpstream.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pulpstream.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pulpstream.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pulpstream.com/solutions/accommodation-management",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://pulpstream.com/platform",
+    "https://pulpstream.com/",
+    "https://pulpstream.com/solutions/accommodation-management"
+   ],
+   [
+    "https://pulpstream.com/platform",
+    "https://pulpstream.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Open Enrollment Is More Than a Deadline: How CHWs Can Help Clients Get Ready for Medicare and Marketplace Coverage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pearsuite.com/post/open-enrollment-is-more-than-a-deadline-how-chws-can-help-clients-get-ready-for-medicare-and-marketplace-coverage/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -98,15 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pearsuite.com/post/medicaid-reimbursement-for-chw-social-services-guide/"
-  },
-  {
-   "date": "2026-01-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Hospitals in 2026: Colby Takeda\u2019s Predictions for patient care, technology, and more",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.pearsuite.com/post/hospitals-in-2026-colby-takedas-predictions-for-patient-care-technology-and-more/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Pear Suite provides a care navigation platform that lets community providers build care plans and workflows to connect clients to health and social services. The platform documents services performed and supports submission of claims to health plans and managed care organizations for reimbursement. It also includes tools to communicate with clients by phone, SMS text, and email, and to generate and manage claims through an integrated clearinghouse.",
+   "The solutions page addresses community providers, hubs managing sub-organizations, a Provider Network, and health care plans as distinct user groups. Health plans are described as using organizations' population data to connect community investment to value-based care improvements. Pricing is offered as simple monthly subscription tiers ranging from early-stage teams to organizations needing hub or multi-org support."
+  ],
+  "quote": {
+   "text": "An All-In-One Care Management Software for Community Health Workers",
+   "url": "https://www.pearsuite.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.pearsuite.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pearsuite.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pearsuite.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pearsuite.com/post/category/partnerships/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.pearsuite.com/solutions/",
+    "https://www.pearsuite.com/"
+   ],
+   [
+    "https://www.pearsuite.com/solutions/",
+    "https://www.pearsuite.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

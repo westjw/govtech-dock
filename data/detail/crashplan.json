@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.crashplan.com/blog/microsoft-entra-id-backup-recovery/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "CrashPlan offers a data resilience platform covering endpoints, servers, Microsoft 365, and Google Workspace. The platform integrates with endpoint, SaaS, and server workloads to provide backup and recovery. Specific workloads covered include Windows, macOS and Linux endpoints, Microsoft 365 services, Google Workspace apps, and Windows servers.",
+   "For Microsoft 365, the company sells backup and archiving for SharePoint, OneDrive, and Exchange to reduce storage overages and speed recovery. Storage options span CrashPlan's own cloud, Azure, bring-your-own storage like AWS and Google Cloud, and repurposed OneDrive or Google Drive capacity."
+  ],
+  "quote": {
+   "text": "CrashPlan restores your data and your peace of mind.",
+   "url": "https://www.crashplan.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.crashplan.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crashplan.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crashplan.com/products/saas/m365/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crashplan.com/products/saas/crashplan-for-google-workspace/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.crashplan.com/",
+    "https://www.crashplan.com/platform/"
+   ],
+   [
+    "https://www.crashplan.com/products/saas/m365/",
+    "https://www.crashplan.com/platform/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

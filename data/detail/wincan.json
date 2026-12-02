@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "WinCan provides software for managing underground sewer infrastructure, helping decision-makers plan and maintain sewer systems within budget constraints. WinCan Enterprise integrates sewer inspection and maintenance into one platform so users can assess network conditions, schedule work, and make infrastructure decisions.",
+   "The company develops software tailored for the wastewater industry, helping municipalities, utilities, and service providers inspect, manage, and maintain sewer networks. The product range includes WinCan VX for detailed desktop inspection work supporting condition assessment coding such as PACP, LACP, Isybau, DWA, VSA, and WRc. WinCan ProTouch is a lightweight solution for house connections and smaller-scale networks, aimed at local authorities and small-scale maintenance planning."
+  ],
+  "quote": {
+   "text": "We created this market in 1990.",
+   "url": "https://wincan.com"
+  },
+  "sources": [
+   {
+    "url": "https://wincan.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wincan.com/solutions/infrastructure-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wincan.com/solutions/operations-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wincan.com/solutions/infrastructure-management/"
+   ],
+   [
+    "https://www.wincan.com/solutions/operations-management/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

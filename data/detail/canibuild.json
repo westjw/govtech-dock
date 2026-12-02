@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://canibuild.com/en-us/resources/insights/hoa-management-check-for-builders/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Canibuild offers an AI planning intelligence platform that assesses whether a residential site can support a planned construction project. The platform includes SiteCheck, which gives instant, parcel-specific insights into zoning, setbacks, overlays, and buildability so teams can price and quote faster. It also includes ShowLot, a digital showroom that helps website visitors match their property to compatible home designs and turns them into qualified sales inquiries, and InstaDocs, which generates submission-ready documentation such as CAD files and architectural drawing packs.",
+   "These tools are built for builders and contractors across several project types, including home builders, ADU and backyard unit builders, pool builders, and shed and garage builders. For home builders, the platform supports checking lot feasibility, placing house designs to scale, and producing a site plan and quote in a single meeting. For pool builders, it supports testing pool sizes against easements, slope, and boundary clearances before a site visit is scheduled."
+  ],
+  "quote": {
+   "text": "Everything you need to answer \u201cCan we build here?\u201d",
+   "url": "https://canibuild.com/en-us/"
+  },
+  "sources": [
+   {
+    "url": "https://canibuild.com/en-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canibuild.com/en-us/products/sitecheck/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canibuild.com/en-us/products/showlot/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canibuild.com/en-us/products/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://canibuild.com/en-us/products/sitecheck/",
+    "https://canibuild.com/en-us/products/showlot/"
+   ],
+   [
+    "https://canibuild.com/en-us/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

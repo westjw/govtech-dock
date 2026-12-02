@@ -108,5 +108,43 @@
    "kind_rule": null,
    "url": "https://www.outsystems.com/blog/posts/outsystems-enterprise-agentic-ai-governance"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "OutSystems is an agentic systems platform that empowers teams to turn ideas into AI-powered applications and agents. The platform combines visual, model-driven development with AI assistance throughout the software development lifecycle to build, manage, and scale mission-critical solutions. It is purpose-built for large enterprises that need complex integrations, high-performance workloads, and enterprise-grade security.",
+   "The platform lets organizations build agents and applications using any preferred AI coding tools while orchestrating and governing them centrally. It integrates with core systems, ERPs, and CRMs and supports more than 400 connectors, APIs, and protocols for enterprise connectivity."
+  ],
+  "quote": {
+   "text": "OutSystems is an agentic systems platform that empowers every team to turn ideas into AI-powered applications and agents that drive revenue, efficiency, and customer impact.",
+   "url": "https://www.outsystems.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.outsystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.outsystems.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.outsystems.com/platform/agentic-systems-engineering",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.outsystems.com/platform/agentic-ai-workbench",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.outsystems.com"
+   ],
+   [
+    "https://www.outsystems.com/platform"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

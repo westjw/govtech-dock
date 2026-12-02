@@ -9,5 +9,46 @@
    "kind_rule": null,
    "url": "https://pulseforgood.com/resources/how-to-optimize-compliance-based-feedback/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Pulse For Good sells a feedback system rather than a survey tool, built for settings where speaking honestly can carry risk. The company provides on-site kiosks and displays, so people can answer anonymously where they receive services. Dashboards present the result so leadership can respond to trends rather than single anecdotes.",
+   "The pages describe nonprofits and care providers as the organizations using the kiosks with clients and guests. Segments listed include homeless services and shelters, behavioral health providers, domestic violence and family services, community health centers, and veteran services organizations. Case studies quote directors at shelters and behavioral health agencies describing feedback from clients and guests.",
+   "The homepage states that 200+ organizations use it and that more than 2 million anonymous responses have been collected. Case study figures cite 250+ kiosks running around the clock across the platform. The case studies page describes a 30 day pilot as the starting point."
+  ],
+  "quote": {
+   "text": "Pulse For Good was built specifically for high-stakes settings \u2014 not adapted from generic survey software.",
+   "url": "https://pulseforgood.com"
+  },
+  "sources": [
+   {
+    "url": "https://pulseforgood.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pulseforgood.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pulseforgood.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://pulseforgood.com",
+    "https://pulseforgood.com/case-studies"
+   ],
+   [
+    "https://pulseforgood.com/case-studies",
+    "https://pulseforgood.com"
+   ],
+   [
+    "https://pulseforgood.com",
+    "https://pulseforgood.com/case-studies"
+   ]
+  ],
+  "written_on": "2026-11-30",
+  "by_kind": "site"
+ }
 }

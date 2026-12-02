@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "A government action plan for sustainable accessibility",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/a-government-action-plan-for-sustainable-accessibility/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://granicus.com/blog/building-a-future-where-every-experience-leads-to-better-outcomes/"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Building confidence in government AI: A practical framework for AI security evaluation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/building-confidence-in-government-ai-a-practical-framework-for-ai-security-evaluation/"
   }
  ],
  "profile": {

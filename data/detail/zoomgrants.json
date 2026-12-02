@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "ZoomGrants offers a cloud-based platform that allows organizations to manage their grant programs from start to finish, including application submission, review, and award tracking. The system includes an automated scoring process to help identify qualified applicants along with reporting tools to track program progress.",
+   "The platform can be customized for organizations of varying size, from small non-profits to large government agencies, and connects with other software such as accounting and CRM systems. The company states its system is used by federal, state and local agencies as well as local clubs and giving circles."
+  ],
+  "quote": {
+   "text": "Who Says You Have To Administer Funding Programs From An Office?",
+   "url": "https://zoomgrants.com"
+  },
+  "sources": [
+   {
+    "url": "https://zoomgrants.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zoomgrants.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zoomgrants.com"
+   ],
+   [
+    "https://zoomgrants.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

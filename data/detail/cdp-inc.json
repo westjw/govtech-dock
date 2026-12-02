@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CDP provides electronic health systems and services built around public health work. The company has focused on public health organizations since 1979, aiming to help them work more efficiently. Its software work spans environmental health tracking, WIC services, and EHR platforms for public health agencies.",
+   "CDP positions its solutions as serving everyone involved in public health administration, from community members to the agencies running programs. The company says its team is built to understand the needs of agencies and programs so its tools work in practice."
+  ],
+  "quote": {
+   "text": "We provide electronic health systems and services for the public health community.",
+   "url": "https://www.cdpehs.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.cdpehs.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cdpehs.com/"
+   ],
+   [
+    "https://www.cdpehs.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

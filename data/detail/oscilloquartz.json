@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://www.oscilloquartz.com/en/newsroom/blog/20260731-why-precision-timing-matters-in-public-safety-communications"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Oscilloquartz offers coreSync optical pumping cesium clocks designed to maintain precise timing in GNSS-denied environments. The company also introduced the ruggedSync Series OSA 5510 and expanded its OSAinside Series OSA 5400 TimeCard with server-integrated timing capabilities. Its timing equipment is positioned for public safety communications, supporting coordinated emergency response and mission-critical operations.",
+   "Oscilloquartz has also been expanding its presence in aerospace, defense and government markets to meet demand for resilient positioning, navigation and timing. It has paired with Iridium to extend resilient positioning and navigation capabilities through new service integration."
+  ],
+  "quote": {
+   "text": "When timing fails, networks fail",
+   "url": "https://www.oscilloquartz.com/en"
+  },
+  "sources": [
+   {
+    "url": "https://www.oscilloquartz.com/en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.oscilloquartz.com/en/about-us/events",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.oscilloquartz.com/en"
+   ],
+   [
+    "https://www.oscilloquartz.com/en"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

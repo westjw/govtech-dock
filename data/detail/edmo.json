@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Admissions Operations: How Modern Universities Manage High Application Volumes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/admissions-operations/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Student Data Integration: How Universities Build a Unified Student Record",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/student-data-integration/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Intelligent Document Processing: What It Is and How Universities Can Use It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/intelligent-document-processing-higher-education/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Student Re-Enrollment: How Colleges Can Bring Stop-Out Students Back",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/student-re-enrollment/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Prior Learning Assessment: What It Is and How Colleges Award Credit for Prior Learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/prior-learning-assessment/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/enrollment-workflow-optimization/"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "How AI Improves Multilingual Student Support in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/ai-multilingual-student-support/"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "What Is Unified Enrollment? A Guide to Building a Connected Enrollment System in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-blog-unified-enrollment-higher-education/"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "How to Detect Fake Academic Credentials During the Admissions Process",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-blog-how-to-detect-fake-academic-credentials/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "College Application Fraud: Types, Red Flags, and How Universities Can Prevent It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-blog-college-application-fraud/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "What Is Direct Admissions? A Guide for Colleges and Universities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-blog-what-is-direct-admissions/"
   }
  ],
  "profile": {

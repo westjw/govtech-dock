@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Avivo Achieves Major Financial Turnaround with Euna Budget",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/avivo-achieves-major-financial-turnaround-with-euna-budget/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eunasolutions.com/resources/how-to-improve-the-property-tax-payment-process/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "How PSEG Long Island Turned Next-Day Drop Box Waits into Same-Minute Bill Payments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/pseg-long-island-euna-payments/"
   }
  ],
  "profile": {

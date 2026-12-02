@@ -108,5 +108,43 @@
    "kind_rule": null,
    "url": "https://finquery.com/blog/interest-expense-calculation-explained/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "FinQuery sells an intelligent subledger platform covering lease accounting, fixed assets, debt management, and accrued and prepaid expense accounting. Its lease accounting product, LeaseQuery, brings all lease information into a single cloud-based subledger that integrates with any ERP. The platform supports compliance with multiple accounting standards, including those specific to public sector and federal entities.",
+   "FinQuery offers a dedicated governmental solution with lessor and lessee accounting modules for public sector standards. This includes specific coverage for GASB 87 and SFFAS 54 lease standards as well as a GASB 96 compliance module for subscription-based IT arrangements."
+  ],
+  "quote": {
+   "text": "FinQuery is the intelligent subledger platform that extracts terms directly from the document source for automated, accurate, and audit-ready technical accounting that integrates directly into any ERP.",
+   "url": "https://finquery.com/products/"
+  },
+  "sources": [
+   {
+    "url": "https://finquery.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://finquery.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://finquery.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://finquery.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://finquery.com/products/"
+   ],
+   [
+    "https://finquery.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

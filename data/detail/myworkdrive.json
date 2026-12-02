@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://www.myworkdrive.com/blog/sharepoint-server-subscription-edition-office-online-server-retirement"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "MyWorkDrive is a secure gateway that connects users to file servers, SharePoint, OneDrive, Azure, and S3 without requiring a VPN or data migration. It lets remote and hybrid employees access existing file servers and cloud storage from a browser, mapped drive, or mobile app while IT keeps existing permissions enforced. The platform includes DLP controls and watermarking, SSO and MFA integration, and unified audit logs for SIEM, built to satisfy regulated industry auditors.",
+   "MyWorkDrive is used by enterprises, governments, educational institutions, and nonprofits across more than two dozen countries. It can be deployed on-premises, in a customer's own cloud, or directly from Azure and AWS Marketplace listings. The company also partners with managed service providers, solution providers, and resellers to deliver secure file access to client organizations."
+  ],
+  "quote": {
+   "text": "The secure gateway to file servers, SharePoint, OneDrive, Azure, and S3.",
+   "url": "https://www.myworkdrive.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.myworkdrive.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.myworkdrive.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.myworkdrive.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.myworkdrive.com/"
+   ],
+   [
+    "https://www.myworkdrive.com/about",
+    "https://www.myworkdrive.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

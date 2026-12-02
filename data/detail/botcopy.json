@@ -18,5 +18,37 @@
    "kind_rule": null,
    "url": "https://www.botcopy.com/press/botcopy-new-ai-2026"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Botcopy is a platform that deploys conversational AI agents onto government websites to help residents complete service tasks rather than only answer questions. The product includes an accessible messenger interface that can be deployed as a widget, sidebar, or full-screen experience and styled to match an agency's brand. It supports identity verification through SSO workflows, routes requests to specialized AI agents or live human help, and offers WCAG 2.2 AA accessible conversational access across many languages.",
+   "Botcopy also provides analytics through a tool called TrueQ, which scans conversation transcripts to find knowledge gaps and friction points in service journeys. The company says it has spent nearly a decade working with public agencies to make citizen encounters with government websites easier and more accessible."
+  ],
+  "quote": {
+   "text": "Provide WCAG 2.2 AA-conformant conversational access and support across 190+ languages.",
+   "url": "https://www.botcopy.com/about-us"
+  },
+  "sources": [
+   {
+    "url": "https://www.botcopy.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.botcopy.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.botcopy.com/about-us",
+    "https://www.botcopy.com/"
+   ],
+   [
+    "https://www.botcopy.com/",
+    "https://www.botcopy.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

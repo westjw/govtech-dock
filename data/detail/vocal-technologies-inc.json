@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://vocal.com/press-releases/enhanced-voip-stack-design-with-echo-cancellation-for-crisp-clear-speech/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VOCAL Technologies designs software and hardware solutions for voice, video, fax, and data transmissions, including speech processing, echo cancellation, noise reduction, and beamforming. Its modem and fax offerings include cloud and data center support for legacy analog modems, SIP analog modem and fax servers, lawful interception, and analog modem adapters. The company also provides a cloud-hosted Secure Phone Service for connecting phones to VoIP, usable by public, private, and governmental agencies.",
+   "VOCAL's designs are incorporated into UAVs, video surveillance, military radios, secure government communications devices, and lawful interception systems. The company also serves industrial, automotive, and telecom applications, offering VoIP solutions for voice and video conferencing, mobile, and radio communications."
+  ],
+  "quote": {
+   "text": "VOCAL specializes in voice and VoIP technologies for telephony, network, mobile and radio applications.",
+   "url": "https://www.vocal.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vocal.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vocal.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vocal.com/about-us/privacy-policy/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vocal.com/about-us/",
+    "https://www.vocal.com"
+   ],
+   [
+    "https://www.vocal.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

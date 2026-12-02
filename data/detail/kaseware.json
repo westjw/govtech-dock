@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Behind the Mission: Why Kaseware Exists",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kaseware.com/post/behind-the-mission-why-kaseware-exists"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kaseware.com/post/kaseware-achieves-fedramp-class-d-high-certified-status"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Kaseware Achieves FedRAMP\u00ae Class D Certification to Support Mission-Critical Government Investigations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kaseware.com/post/kaseware-achieves-fedramp-class-d-certified-status"
   },
   {
    "date": "2026-11-19",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kaseware.com/post/best-oig-case-management-software-compared-2026"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "AI in the Investigative Process: When Innovation Moves Faster Than the Rules",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kaseware.com/post/ai-in-the-investigative-process-when-innovation-moves-faster-than-the-rules"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "Beyond the Fence Line: The First Warning Sign of a Data Center Threat Isn\u2019t at the Physical Perimeter",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kaseware.com/post/beyond-the-fence-line-data-center-threats"
   }
  ],
  "profile": {

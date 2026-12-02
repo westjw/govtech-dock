@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://www.way.com/news/the-pitch-way-offers-answers-to-some-of-the-big-questions-in-our-daily-lives/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Way.com operates a platform that lets drivers track, book, and save across parking, gas, carwash, and other car services in one place. The service includes booking parking spots at airports, stadiums, downtown areas, and event venues, as well as scheduling car washes at nearby locations with advance payment. It also offers savings at gas stations and a tool to search and navigate to compatible EV chargers.",
+   "The platform lists separate offerings for Consumer, Merchant, and Enterprise users, alongside a partner program for businesses."
+  ],
+  "quote": {
+   "text": "Every Service. Every Drive. One Platform.",
+   "url": "https://www.way.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.way.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.way.com"
+   ],
+   [
+    "https://www.way.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

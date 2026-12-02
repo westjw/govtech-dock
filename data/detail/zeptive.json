@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/how-do-vape-detectors-work"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Zeptive develops smart safety sensors, including wired and wireless vape detection and air-quality monitoring systems. The vape detectors are designed to detect vaping by identifying the unique chemicals associated with these activities. The company also offers solutions for real-time detection and monitoring of a range of environmental threats, along with typical air-monitoring capabilities.",
+   "Zeptive sensors are deployed in schools, workplaces, hotels and resorts, libraries, and other public spaces. Systems provide real-time monitoring, immediate notifications, and protection features in workplaces, hospitality, government and transportation settings. Case studies describe the detectors in use at school districts, middle schools, a charter school, a tribal school, and rural school districts."
+  ],
+  "quote": {
+   "text": "Vape detection brings visibility and accountability to a rural tribal boarding school",
+   "url": "https://www.zeptive.com/case-studies"
+  },
+  "sources": [
+   {
+    "url": "https://zeptive.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zeptive.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zeptive.com/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.zeptive.com/about"
+   ],
+   [
+    "https://zeptive.com",
+    "https://www.zeptive.com/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

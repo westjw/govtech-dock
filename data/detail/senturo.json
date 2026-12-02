@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/how-to-remotely-lock-a-lost-laptop"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Senturo provides real-time visibility, geo-compliance, and automated protection across an organization's mobile device fleet regardless of operating system. The platform includes an inventory management system for organizing devices with custom groups, fast enrollment, and integration with MDM solutions. It offers location tracking and geofencing to create safe zones and pinpoint device location with accuracy.",
+   "Remote security actions let administrators lock screens or wipe data directly from the dashboard, and track down missing devices to assist recovery. The fleet management module gives a map view of all devices and supports bulk actions such as broadcasting messages or executing security measures on selected devices. A security monitoring dashboard surfaces device security reports, admin activity logs, and audit-ready documentation for compliance needs."
+  ],
+  "quote": {
+   "text": "Track every device. Lock down risk. Defend your budget.",
+   "url": "https://www.senturo.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.senturo.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.senturo.com/platform/mobile-it-fleet-management",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.senturo.com/platform/policy-automation",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.senturo.com/platform/security-monitoring",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.senturo.com/"
+   ],
+   [
+    "https://www.senturo.com/",
+    "https://www.senturo.com/platform/mobile-it-fleet-management",
+    "https://www.senturo.com/platform/security-monitoring"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

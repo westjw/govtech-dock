@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Corporate Water Stewardship Software for Impact and Risk Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/corporate-water-stewardship-software-for-impact-and-risk-management/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Reduce MS4 Reporting Workload with Better Record Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/reduce-ms4-reporting-workload-with-better-record-systems/"
+  },
+  {
    "date": "2026-10-19",
    "date_source": "json-ld",
    "first_seen": "2026-10-20",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/ms4-compliance-tracking-tools-compare-workflows-not-just-features/"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "MS4 Compliance Software: Guide for Municipal Programs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ms4-compliance-software-guide-for-municipal-programs/"
-  },
-  {
-   "date": "2026-04-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Where Should Your Next Stormwater Dollar Go? There's Now a Patented Way to Answer That",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/patented-stormwater-resiliency-analysis/"
   }
  ],
  "profile": {

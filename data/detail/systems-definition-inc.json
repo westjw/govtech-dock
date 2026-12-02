@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Systems Definition, Inc. offers a suite of fireground personnel accountability applications built from work done to meet New York City Fire Department objectives for firefighter accountability and safety. The company also provides technical services and application software development work.",
+   "Based in Alexandria, VA, the company supplies software development, system planning, technical documentation, and related work to the First Responder community as well as to DoD and commercial clients. Its fireground accountability applications are used daily by fire departments across the United States, including the New York City Fire Department."
+  ],
+  "quote": {
+   "text": "DoD First Responders, just like civilian First Responders, need tools and capabilities like these to enhance safety and increase operational awareness.",
+   "url": "https://www.systemsdefinition.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.systemsdefinition.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.systemsdefinition.com/"
+   ],
+   [
+    "https://www.systemsdefinition.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

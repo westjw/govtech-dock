@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tecore builds mobile core network and radio access products spanning 2G through 5G technologies. Its radio access portfolio includes certified radios and baseband units for coverage deployments, and its Network in a Box is a portable, rapidly deployable core and radio solution. The company also sells the iNAC Managed Access platform, which lets facility owners run a private network while controlling which mobile devices can connect.",
+   "The iNAC system is specifically built to secure state and federal facilities against unauthorized wireless use. The Network in a Box product line, including an IOPS-compliant version, supports rapid deployment for disaster response, emergency management, and armed forces missions."
+  ],
+  "quote": {
+   "text": "Designed to secure state and federal facilities",
+   "url": "https://tecore.com/"
+  },
+  "sources": [
+   {
+    "url": "https://tecore.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tecore.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tecore.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tecore.com/products/core-network/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tecore.com/"
+   ],
+   [
+    "https://tecore.com/",
+    "https://tecore.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Trimble is a global technology company that connects the physical and digital worlds, transforming the ways work gets done. With innovation in precise positioning, modeling and data analytics, the company enables essential industries including construction, geospatial and transportation. The company offers purpose-built technology for the construction industry, along with 3D modeling and BIM software for architects, engineers and contractors.",
+   "Trimble also provides transportation and logistics tools for carriers, shippers and brokers, covering routing, tracking, fleet maintenance and safety compliance. The company's Building Construction Field Systems combine hardware and software to connect office and field work, including GNSS receivers and reality capture tools. For civil construction, Trimble sells automated machine control platforms such as Earthworks Grade Control for earthmoving and site surveying."
+  ],
+  "quote": {
+   "text": "Trimble empowers customers to drive productivity and progress with connected hardware and software solutions.",
+   "url": "https://www.trimble.com/en"
+  },
+  "sources": [
+   {
+    "url": "https://www.trimble.com/en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trimble.com/en"
+   ],
+   [
+    "https://www.trimble.com/en"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

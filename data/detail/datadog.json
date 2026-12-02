@@ -45,5 +45,31 @@
    "kind_rule": null,
    "url": "https://www.datadoghq.com/resources/cloud-excellence-gcp-migration-ebook/?utm_source=inbound&utm_medium=corpsite-display&utm_campaign=dg--ww-homepage-rotating-ebook-gcpmigration2024"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Datadog offers an integrated platform for monitoring and security that gives visibility into infrastructure, applications, data, and logs. The platform includes infrastructure and application performance monitoring, cloud cost management, log management, and database and data streams monitoring. It also covers security products such as cloud security posture management, cloud workload protection, application and API protection, and a cloud SIEM.",
+   "Datadog additionally provides developer-facing tools including an internal developer portal, software composition analysis, static and runtime code analysis, and AI agents for investigation and remediation. The company positions itself as building monitoring and security tools for developers, IT operations teams, and business users operating in cloud environments."
+  ],
+  "quote": {
+   "text": "We are building the monitoring and security platform for developers, IT operations teams and business users in the cloud age.",
+   "url": "https://www.datadoghq.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.datadoghq.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.datadoghq.com/"
+   ],
+   [
+    "https://www.datadoghq.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

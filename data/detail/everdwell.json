@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "EverDwell is a platform that captures homebuyer leads, connects them to approved loan officers, and follows the lead through to closing. The process is organized into three steps: capturing qualified homebuyers into a managed pipeline, connecting those leads to approved loan officers in the agency's network, and tracking every lead from inquiry to closed loan. The company describes itself as having become a partner of housing agencies including the Texas Department of Housing and Community Affairs, CalHFA, and MassHousing, who are already using the platform.",
+   "The MassHousing case study describes how, before EverDwell, program staff had no visibility into what happened to a lead once it reached a loan officer. MassHousing deployed the platform to give program administrators real-time visibility into the lead-to-close pipeline without adding work for loan officers."
+  ],
+  "quote": {
+   "text": "From First Click to Closed Loan.",
+   "url": "https://itseverdwell.com/"
+  },
+  "sources": [
+   {
+    "url": "https://itseverdwell.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://itseverdwell.com/case-studies/masshousing/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://itseverdwell.com/"
+   ],
+   [
+    "https://itseverdwell.com/case-studies/masshousing/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "What contactless can teach us about trust in agentic payments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.aciworldwide.com/blog/agentic-payments-consumer-trust"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.aciworldwide.com/blog/agentic-commerce-fashion-retail"
-  },
-  {
-   "date": "2026-10-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "Debit is gaining ground in bill pay, and raising the stakes for utilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.aciworldwide.com/blog/debit-is-gaining-ground-in-bill-pay"
   }
  ],
  "profile": {

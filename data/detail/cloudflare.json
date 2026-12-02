@@ -1,0 +1,39 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Cloudflare provides a platform spanning cybersecurity, zero trust access, content delivery, and a developer platform for building applications. Its content delivery network caches static and dynamic content across data centers worldwide to accelerate delivery and reduce bandwidth costs. The company also offers website optimization tools such as image optimization, load balancing, and DNS services to improve site performance.",
+   "Cloudflare offers Zero Trust and SASE products, DDoS protection, and serverless compute for developers building applications. The government-focused page addresses U.S. federal, state and local, and defense agencies, as well as UK and Australian public sector bodies. Cloudflare also highlights research institutions and universities as users subject to compliance programs like CMMC."
+  ],
+  "quote": {
+   "text": "Cloudflare for Government delivers maximum capability and data control without compromise.",
+   "url": "https://www.cloudflare.com/cloudflare-for-government/"
+  },
+  "sources": [
+   {
+    "url": "https://www.cloudflare.com/cloudflare-for-government/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cloudflare.com/application-services/products/cdn/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cloudflare.com/application-services/products/website-optimization/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cloudflare.com/cloudflare-for-government/",
+    "https://www.cloudflare.com/application-services/products/cdn/",
+    "https://www.cloudflare.com/application-services/products/website-optimization/"
+   ],
+   [
+    "https://www.cloudflare.com/application-services/products/cdn/",
+    "https://www.cloudflare.com/cloudflare-for-government/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

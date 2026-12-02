@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.10-8systems.com/insights/the-visibility-gap-no-cad-demo-will-show"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "10-8 Systems provides cloud-native Computer-Aided Dispatch software for managing calls, assigning units, and sharing live incident information. The platform connects dispatch, field response, records management, and agency interoperability in one system, including built-in RMS workflows for reporting, cases, property, and evidence. It includes configurable response plans, real-time unit tracking, and tools like SecureLink and CADbridge for cross-agency coordination and mutual aid.",
+   "The CAD is designed for dispatch and communications centers, law enforcement agencies, fire and rescue departments, and emergency medical services. It also supports inter-agency and regional coordination among public safety organizations operating together. The system integrates with call handling platforms, AVL and GPS systems, body cameras, ALPR tools, NG911 providers, and regulatory systems such as NCIC and CJIS-related environments."
+  ],
+  "quote": {
+   "text": "Cloud-native CAD built for modern public safety operations.",
+   "url": "https://www.10-8systems.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.10-8systems.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.10-8systems.com/products/overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.10-8systems.com/products/how-10-8-works",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.10-8systems.com/products/integrations",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.10-8systems.com/products/overview",
+    "https://www.10-8systems.com/products/integrations"
+   ],
+   [
+    "https://www.10-8systems.com/products/overview",
+    "https://www.10-8systems.com/products/integrations"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

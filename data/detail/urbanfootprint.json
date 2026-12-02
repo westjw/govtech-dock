@@ -9,5 +9,44 @@
    "kind_rule": null,
    "url": "https://urbanfootprint.com/resources/solution-overviews-ebooks-white-papers/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "UrbanFootprint provides spatial data and analysis technology called Resilience Insights, built from a platform that curates datasets into a geospatial data core covering the United States. The underlying Insight Engine organizes hazard risk, community vulnerability, and land use and infrastructure data across a large number of land parcels, delivered through cloud-based mapping and dashboard applications or direct data feeds.",
+   "The platform is used to inform energy grid investments, EV and mobility infrastructure planning, and regulatory compliance work. It also supports public agencies in targeting relief and assistance programs by mapping community vulnerability and eligibility for federal and state assistance."
+  ],
+  "quote": {
+   "text": "Resilience Insights surface critical signal at the intersection of urban, climate, and community factors that affect risk and market behavior.",
+   "url": "https://urbanfootprint.com"
+  },
+  "sources": [
+   {
+    "url": "https://urbanfootprint.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://urbanfootprint.com/solutions/infrastructure-mobility/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://urbanfootprint.com/solutions/public-service-administration/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://urbanfootprint.com/solutions/climate-risk-sustainability/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://urbanfootprint.com"
+   ],
+   [
+    "https://urbanfootprint.com/solutions/infrastructure-mobility/",
+    "https://urbanfootprint.com/solutions/public-service-administration/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

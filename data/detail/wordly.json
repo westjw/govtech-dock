@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.wordly.ai/blog/silent-disco"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Wordly provides AI-powered real-time translation and captions for meetings and events, covering the full lifecycle from pre-event setup to live sessions to post-event content. The platform lets presenters speak in one language while attendees read captions or hear translated audio on their own devices, without special equipment. It works across in-person, virtual, and hybrid formats and integrates with common video and event platforms such as Zoom, Teams, Webex, and Cvent.",
+   "Pricing is based on the number of hours purchased, bundling translation, captions, transcripts, and summaries into one price, with discounts for certain groups. Customers span organizations of all sizes and industries, from small meetings to large conferences. Named users of the platform include universities, nonprofits, industry associations, religious organizations, and government agencies, with examples ranging from enterprises to the City of San Jose and the United Nations Foundation."
+  ],
+  "quote": {
+   "text": "With Wordly, Nobody Misses a Word",
+   "url": "https://www.wordly.ai"
+  },
+  "sources": [
+   {
+    "url": "https://www.wordly.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wordly.ai/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wordly.ai/customers",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wordly.ai/company/partners",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wordly.ai",
+    "https://www.wordly.ai/about"
+   ],
+   [
+    "https://www.wordly.ai",
+    "https://www.wordly.ai/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

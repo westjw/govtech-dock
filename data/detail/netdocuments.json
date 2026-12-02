@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.netdocuments.com/blog/netdocuments-expands-mcp-ecosystem-legal-ai-context/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "NetDocuments offers a cloud-native document management system built for law firms and in-house legal teams. The platform also serves public sector organizations, helping them manage documents more efficiently and enhance transparency. The system includes document and knowledge management, collaboration tools, and legal AI-powered automated workflows.",
+   "Core features include cloud document management with version control, search, and collaboration on documents from anywhere. The platform connects with over 150 other technologies including Microsoft 365, DocuSign, and practice management systems. It also offers email management that automatically files emails and attachments into the right matter or project."
+  ],
+  "quote": {
+   "text": "Manage documents more efficiently and enhance transparency to better serve the public interest.",
+   "url": "https://www.netdocuments.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.netdocuments.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.netdocuments.com/solutions/legal-ai-platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.netdocuments.com/solutions/document-knowledge-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.netdocuments.com/solutions/email-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.netdocuments.com"
+   ],
+   [
+    "https://www.netdocuments.com/solutions/document-knowledge-management/",
+    "https://www.netdocuments.com",
+    "https://www.netdocuments.com/solutions/email-management/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

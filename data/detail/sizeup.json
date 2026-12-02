@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SizeUp sells market research and business intelligence software that helps organizations serve their small business customers. Financial service companies use the product to help small and medium enterprise customers succeed, acquire new customers, retain existing ones, and introduce banking products at key decision-making moments. Economic development organizations use it to help small businesses grow, scale beyond traditional retention and expansion programs, and serve disadvantaged small, minority, women, and veteran-owned companies.",
+   "The small business-facing product gives owners benchmarking tools to see how their business compares to competitors in their industry. It also maps the locations of potential customers, suppliers, and competitors so owners can identify underserved areas for expansion or marketing. Large enterprises use similar web portals to deliver information, tools, and services that support small and medium-sized business customers throughout their lifecycle."
+  ],
+  "quote": {
+   "text": "Big Data for Small Business",
+   "url": "https://www.sizeup.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.sizeup.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sizeup.com/company/white-papers/enterprise-web-portals/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sizeup.com/products/for-small-businesses/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sizeup.com"
+   ],
+   [
+    "https://www.sizeup.com/products/for-small-businesses/",
+    "https://www.sizeup.com/company/white-papers/enterprise-web-portals/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

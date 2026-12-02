@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Vontas provides a suite of modular, cloud-based solutions for transit agency operations, covering areas such as yard management, onboard device communication, and dispatch. Its OnTransit suite integrates scheduling, real-time data, rider information, payment systems, and sustainability tools into one connected ecosystem for agencies.",
+   "For bus and rail operations specifically, Vontas OnRoute and OnTrack provide CAD/AVL functionality, headway and schedule management, and real-time vehicle monitoring tools. A newer application called FieldOps, part of the OnRoute platform, helps transit supervisors monitor vehicles, manage disruptions, and communicate with dispatch in real time."
+  ],
+  "quote": {
+   "text": "FieldOps (formerly OnRoute Supervisor) is a modern, web-based application designed to help transit supervisors monitor vehicle movement, manage service disruptions, and communicate in real time with dispatch and operators.",
+   "url": "https://vontas.com/solutions/bus-rail-management/"
+  },
+  "sources": [
+   {
+    "url": "https://vontas.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vontas.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vontas.com/solutions/smarter-transit-powered-by-ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vontas.com/solutions/bus-rail-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vontas.com",
+    "https://vontas.com/solutions/"
+   ],
+   [
+    "https://vontas.com/solutions/bus-rail-management/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

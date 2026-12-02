@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-01",
+   "headline": "Strengthening Trust Through Smarter Fraud Prevention for Transcripts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/strengthening-trust-through-smarter-fraud-prevention-transcripts"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.instructure.com/resources/blog/biggest-challenges-facing-higher-education-institutions-today"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-29",
-   "headline": "Agentic AI in Higher Ed: Who Stays in Charge?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/agentic-ai-higher-ed-who-stays-charge"
   }
  ],
  "profile": {

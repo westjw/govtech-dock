@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://wellsky.com/blog/340b-webinar-recap-what-covered-entities-need-to-know/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "WellSky operates a connected software platform that spans the full continuum of care, including home health, long-term care, assisted and independent living, behavioral health, and post-acute care coordination. The platform is built around an Intelligent Health Record that follows patients across care transitions, supported by agentic AI workflows and reporting and analytics tools. WellSky states it is used by more than 20,000 provider organizations and describes its reach as powering care for a large share of Americans.",
+   "One specific product, WellSky Home Health, is sold to home health agencies to manage intake and scheduling, delivery of care, quality assurance, claims management, financial reporting, and predictive analytics. This home health software is described as processing claims for managed care and Medicare patients as part of the billing revenue cycle."
+  ],
+  "quote": {
+   "text": "The only platform built for the full continuum of care",
+   "url": "https://wellsky.com"
+  },
+  "sources": [
+   {
+    "url": "https://wellsky.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wellsky.com/solutions/home/home-health-software/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://wellsky.com"
+   ],
+   [
+    "https://wellsky.com/solutions/home/home-health-software/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

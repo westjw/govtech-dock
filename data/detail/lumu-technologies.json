@@ -108,5 +108,43 @@
    "kind_rule": null,
    "url": "https://lumu.io/resources/marysville-schools-lumu-ndr-case-study/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Lumu sells threat detection and response software that analyzes telemetry across network, endpoint, identity, and cloud environments to identify malicious activity. The product provides automated response and threat containment through integrations with existing security tools. It also offers retrospective threat hunting using stored network metadata to identify prior compromise.",
+   "Lumu markets a dedicated offering for K-12 school districts aimed at protecting student data and network infrastructure. The company frames schools as frequent targets because small IT teams manage networks the size of large enterprises."
+  ],
+  "quote": {
+   "text": "Lumu means \u201clight\u201d in Esperanto.",
+   "url": "https://lumu.io/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://lumu.io/cybersecurity-for-schools/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://lumu.io/product/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://lumu.io/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://lumu.io/resources/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://lumu.io/product/"
+   ],
+   [
+    "https://lumu.io/cybersecurity-for-schools/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

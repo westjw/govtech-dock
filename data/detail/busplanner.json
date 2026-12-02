@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://busplanner.com/resources/blog/evaluate-school-boundary-change-results/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "BusPlanner provides software for student transportation operations at school districts, replacing manual work with data-driven automations and real-time insights. The platform supports route planning, fleet maintenance tracking, GPS visibility, and parent and staff communication tools. It also includes school bus inspection checklists for drivers to use as part of fleet management.",
+   "The offering scales across multiple products built for different parts of district transportation operations. BusPlanner Pro handles routing, scenario planning, and KPI reporting for transportation teams making operational decisions. BusPlanner Web is a parent and staff portal offering route access, live bus tracking, and automated alerts to cut down phone calls to the district."
+  ],
+  "quote": {
+   "text": "Take control of transportation operations at your district by replacing manual work with powerful data-driven automations and real-time insights with our comprehensive software.",
+   "url": "https://busplanner.com/"
+  },
+  "sources": [
+   {
+    "url": "https://busplanner.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://busplanner.com/solutions/pro/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://busplanner.com/solutions/quick/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://busplanner.com/solutions/web/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://busplanner.com/"
+   ],
+   [
+    "https://busplanner.com/",
+    "https://busplanner.com/solutions/pro/",
+    "https://busplanner.com/solutions/web/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

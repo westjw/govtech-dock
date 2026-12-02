@@ -36,5 +36,45 @@
    "kind_rule": null,
    "url": "https://www.socure.com/blog/confronting-the-true-scale-of-first-party-fraud"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Socure provides an identity and risk platform that verifies consumers, businesses, and employees in real time. The platform includes RiskOS, a decision engine and orchestration platform with identity at the core that manages fraud, compliance, and trust across onboarding, login, and transactions. Specific products target different fraud types, including Sigma Identity Fraud for stolen identities and organized fraud attacks and Sigma Synthetic Fraud for fabricated or manipulated identities.",
+   "The homepage lists public sector organizations among the groups it serves, alongside banks, credit card issuers, gig platforms, HRIS platforms, social networks, and sportsbooks."
+  ],
+  "quote": {
+   "text": "Public sector organizations",
+   "url": "https://www.socure.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.socure.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.socure.com/solutions/riskos",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.socure.com/products/sigma-identity-fraud",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.socure.com/products/sigma-synthetic-fraud",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.socure.com/",
+    "https://www.socure.com/solutions/riskos",
+    "https://www.socure.com/products/sigma-identity-fraud"
+   ],
+   [
+    "https://www.socure.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

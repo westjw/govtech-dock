@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SimpliScada sells a cloud-based SCADA software system that lets operators monitor, analyze, and control industrial assets and receive alerts remotely. The system is aimed at municipal water and wastewater operations, offering a lower-cost alternative to traditional SCADA setups. It generates compliance reports and trending data for regulatory needs and lets users monitor sensors or assets without the complexity of a typical SCADA system.",
+   "To connect facilities to the cloud platform, SimpliScada sells the SimpliLink Hub, an industrial PLC-to-cloud gateway capable of handling multiple PLCs and tags. A larger version, the SimpliLink Hub+, is built for large facilities handling far more PLCs and tags. The company also sells a 4G LTE industrial antenna to support stable connectivity for the hub and the broader SCADA system."
+  ],
+  "quote": {
+   "text": "Think SCADA is out of your budget? Get an entire SCADA system for as little as $5000.",
+   "url": "https://simpliscada.com/"
+  },
+  "sources": [
+   {
+    "url": "https://simpliscada.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://simpliscada.com/products/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://simpliscada.com/"
+   ],
+   [
+    "https://simpliscada.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

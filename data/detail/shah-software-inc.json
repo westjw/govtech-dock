@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Shah Software provides transit scheduling and dispatching software for paratransit, demand response, rural transit, and microtransit providers. That platform includes trip scheduling, route optimization, vehicle tracking, driver management, fare collection, passenger notifications, and reporting. The company also sells case management software for Community Action Agencies and human services organizations covering intake, eligibility, benefits, services, outcomes and reporting for assistance programs such as CSBG, LIHEAP, and Weatherization.",
+   "A related mobility management product tracks client interactions, transportation referrals, follow-ups, outreach, services, and outcomes to connect people with transportation and community services."
+  ],
+  "quote": {
+   "text": "Complete transit scheduling and dispatching software for paratransit, demand response, rural transit, and microtransit providers.",
+   "url": "https://shahsoftware.com/"
+  },
+  "sources": [
+   {
+    "url": "https://shahsoftware.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://shahsoftware.com/"
+   ],
+   [
+    "https://shahsoftware.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

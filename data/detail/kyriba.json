@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "ISO 20022 address compliance: the deadline moved, the destination has not",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/iso-20022-address-deadline-extension/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,45 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kyriba.com/blog/govern-ai-agent-payment-authority/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Payment volume grew 74%. Complexity grew faster.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/payments-complexity-vs-payment-volume/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Kyriba sells a cloud liquidity platform that connects banking and ERP data, protects payments, forecasts cash, and optimizes financial decisions. The treasury product covers cash management, liquidity planning, bank account management, and cash flow forecasting built from AP, AR, and ERP data. It also offers connectivity to thousands of banks and bank account centralization with audit trails and compliance reporting.",
+   "Kyriba also sells an agentic AI layer called TAI that runs treasury workflows, answers questions, and executes governed actions with human approval. TAI can perform payment reconciliation, variance analysis, and compliance checks within the Kyriba workflow."
+  ],
+  "quote": {
+   "text": "Kyiba is trusted by Federal, State, and Local governmental agencies to safeguard and manage cash and optimize treasury and finance planning.",
+   "url": "https://www.kyriba.com/products/liquidity-performance/"
+  },
+  "sources": [
+   {
+    "url": "https://www.kyriba.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kyriba.com/products/liquidity-performance/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kyriba.com/products/kyriba-trusted-ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kyriba.com/products/treasury/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kyriba.com/products/liquidity-performance/",
+    "https://www.kyriba.com/products/treasury/"
+   ],
+   [
+    "https://www.kyriba.com/products/kyriba-trusted-ai/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

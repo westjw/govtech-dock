@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/software-that-needs-lots-of-tech-support-isn-t-simple"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Account Tree is software for managing student activity funds in K-12 school districts, automating the approval process for requests like yearbook funds and athletic accounts. The system ties requests, approvals, backup documentation and payment together so that the audit trail exists from the start rather than being reconstructed later. A request is submitted with backup attached, a named person approves it with a timestamp, and only then can money move, producing a record that is already audit ready.",
+   "The product serves several roles within a district, including the person who manages funds daily, the business official who oversees spending across schools, the club advisor submitting requests, and the auditor reviewing the trail."
+  ],
+  "quote": {
+   "text": "One approval process, defined by your district and followed by every school",
+   "url": "https://www.accounttree.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.accounttree.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.accounttree.com/"
+   ],
+   [
+    "https://www.accounttree.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

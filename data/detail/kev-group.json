@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://kevgroup.com/blog/district-wide-k-12-financial-visibility-2026/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "KEV Group sells a school finance software platform that brings fees, payments, accounting, and audit reporting together for K-12 districts. The platform connects to existing district systems, letting schools oversee school-generated funds from one solution rather than scattered spreadsheets or cash boxes. It is designed to serve multiple roles within a district, from the finance office to bookkeepers, coaches and principals, each with tailored visibility.",
+   "The company is purpose-built for K-12 bookkeepers and district finance teams who manage student funds and school-generated revenue. It also supports parents, offering flexible payment options such as card, mobile wallet, cash, check and online payment for school fees."
+  ],
+  "quote": {
+   "text": "KEV Group is trusted by 28,000+ K-12 schools to protect $4+ billion in student funds across North America",
+   "url": "https://kevgroup.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://kevgroup.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://kevgroup.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://kevgroup.com/"
+   ],
+   [
+    "https://kevgroup.com/about-us/",
+    "https://kevgroup.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

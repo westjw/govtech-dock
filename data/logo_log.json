@@ -9663,5 +9663,61 @@
   "via": "declared-icon",
   "url": "https://i0.wp.com/learningally.org/wp-content/uploads/2026/08/cropped-LA-Soundwaves-Icon-.png",
   "sha256": "146027ba562e7a6511ada8ca0f57fb8773cd7d457749b58cff752a434d6d84ae"
+ },
+ "genesys": {
+  "ok": true,
+  "note": "https://www.genesys.com/media/cropped-favicon32-192x192.png",
+  "site": "https://www.genesys.com/",
+  "on": "2026-12-01",
+  "via": "declared-icon",
+  "url": "https://www.genesys.com/media/cropped-favicon32-192x192.png",
+  "sha256": "dce6f81363fcdc8eddac8b732cef4185189e9f41c1ac6f97ea016098a7c04ccb"
+ },
+ "blackbaud": {
+  "ok": true,
+  "note": "https://www.blackbaud.com/wp-content/uploads/2026/07/cropped-FAVICON-SecondardyBrandmark-32x32-2-192x192.png",
+  "site": "https://www.blackbaud.com/",
+  "on": "2026-12-01",
+  "via": "declared-icon",
+  "url": "https://www.blackbaud.com/wp-content/uploads/2026/07/cropped-FAVICON-SecondardyBrandmark-32x32-2-192x192.png",
+  "sha256": "d5416906cc317d1ab1610a662a87a3b1ce26f3c1de015eb9117dbcc270ae6ff6"
+ },
+ "diligent": {
+  "ok": true,
+  "note": "https://www.diligent.com/assets/diligent-logo.svg",
+  "site": "https://www.diligent.com/",
+  "on": "2026-12-01",
+  "via": "markup-logo",
+  "url": "https://www.diligent.com/assets/diligent-logo.svg",
+  "sha256": "00ba1952b71c1b943f4c148bd7ca988c900696f5eb91e39c621fc31b46f9db9a",
+  "review": true
+ },
+ "qlik": {
+  "ok": true,
+  "note": "https://www.qlik.com/icons/icon-512x512.png",
+  "site": "https://www.qlik.com",
+  "on": "2026-12-01",
+  "via": "apple-touch-icon",
+  "url": "https://www.qlik.com/icons/icon-512x512.png",
+  "sha256": "a4a16415b1a216412d1aa4246abf81078d0d579e492f49ed79b03b7101bd0f05"
+ },
+ "kpa": {
+  "ok": true,
+  "note": "https://novara.com/wp-content/uploads/2026/06/novara-favicon-416x416.webp",
+  "site": "https://novara.com/",
+  "on": "2026-12-01",
+  "via": "declared-icon",
+  "url": "https://novara.com/wp-content/uploads/2026/06/novara-favicon-416x416.webp",
+  "sha256": "a06fe4701a53011301e1911bf7cad10253e6556502fccc10d742c824931429a1"
+ },
+ "oracle-netsuite-for-government": {
+  "ok": true,
+  "note": "https://www.oracle.com/a/ocom/img/social-og-netsuite-1200x630.jpg",
+  "site": "https://www.oracle.com/government/state-local/netsuite-for-government/",
+  "on": "2026-12-01",
+  "via": "og-image",
+  "url": "https://www.oracle.com/a/ocom/img/social-og-netsuite-1200x630.jpg",
+  "sha256": "8ca6b7c50b5f4964e220a4e8328c893b2fcd720a3c0a9b29084cb6f6d0d7bdd4",
+  "review": true
  }
 }

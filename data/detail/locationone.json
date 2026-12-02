@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "LocationOne operates a property marketplace where site selectors discover ready-to-build properties and economic developers showcase site and building assets. The platform has connected economic development organizations, utilities, and railroads with corporate location professionals for 25 years. Property owners can list one property or an entire portfolio through subscription plans ranging from $250 to $1,500 per year, or request a custom quote for more than ten properties.",
+   "Listings can include workforce, infrastructure, and due diligence reports along with drone videos, photos, and 3D renderings for corporate users. Search access is free for site selectors to search, save, and export property data."
+  ],
+  "quote": {
+   "text": "Used by utilities, railroads, and EDOs to promote certified and ready-to-build sites and buildings.",
+   "url": "https://locationone.com"
+  },
+  "sources": [
+   {
+    "url": "https://locationone.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://locationone.com"
+   ],
+   [
+    "https://locationone.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

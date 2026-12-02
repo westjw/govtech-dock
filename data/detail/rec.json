@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "How Yerba Buena Gardens Is Scaling Its Recreation Operations with Rec",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://partner.rec.us/blog/yerba-buena-gardens-scaling-recreation-operations-with-rec"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "index-text",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://partner.rec.us/blog/better-than-busywork"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Meet Seb: Rec\u2019s AI Platform Purpose-Built for Recreation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://partner.rec.us/blog/meet-seb"
   }
  ],
  "profile": {

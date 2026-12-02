@@ -108,5 +108,39 @@
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/why-credential-theft-is-only-the-beginning-of-an-attack"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ThreatLocker sells Zero Trust security software covering AI, endpoints, cloud, and network. The platform lets organizations take control of what runs in their environment and decide exactly what every application is allowed to do. It also removes excessive admin privileges and automatically isolates compromised machines in real time.",
+   "A dedicated ransomware-focused product enforces execution control and cuts off lateral pathways that ransomware depends on. Cloud access protection routes traffic through a managed gateway so connections only originate from an authorized network. The company also supports regulatory and federal standards with FIPS-validated routing options for policy-enforced network access."
+  ],
+  "quote": {
+   "text": "Zero Trust solutions for AI, Endpoints, Cloud, and Network",
+   "url": "https://www.threatlocker.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.threatlocker.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.threatlocker.com/company/contact-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.threatlocker.com/solutions/stop-ransomware",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.threatlocker.com/"
+   ],
+   [
+    "https://www.threatlocker.com/solutions/stop-ransomware"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

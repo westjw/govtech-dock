@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Best AI Video Inspection Platforms for Insurance Companies in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/best-ai-video-inspection-platforms-for-insurance-companies-in-2026"
+  },
+  {
    "date": "2026-11-28",
    "date_source": "json-ld",
    "first_seen": "2026-11-28",
@@ -98,15 +107,36 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/how-to-settle-hvac-callbacks-and-disputes-with-timestamped-gps-verified-photos"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Compare TechSee Alternatives for Support Teams",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/techsee-vs-remote-visual-support-platforms"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Blitzz sells remote visual assistance software that lets support agents and inspectors see through a customer's or crew's phone camera from a single link, with no app required for the customer. The company offers five products: Concierge for live video support, Inspect for remote inspections, BlitzzCam for jobsite photos, Co-Browse for guiding website visitors, and ScreenShare for viewing a customer's screen. Inspect and BlitzzCam are aimed at building departments, insurers and contractors who need to run inspections and document jobsites remotely.",
+   "Every product includes Owlbert AI, which writes session summaries, recognizes equipment, reads serial numbers and tags jobsite photos. Pricing is tiered by product, with Concierge starting at $175 per month, Inspect at $334 per month including 600 inspection credits a year, and BlitzzCam free to start."
+  ],
+  "quote": {
+   "text": "Visual AI for every support call, inspection and jobsite.",
+   "url": "https://blitzz.co/"
+  },
+  "sources": [
+   {
+    "url": "https://blitzz.co/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://blitzz.co/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://blitzz.co/"
+   ],
+   [
+    "https://blitzz.co/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

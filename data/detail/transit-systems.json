@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Transit-Systems offers cloud-native CAD/AVL and in-vehicle technology for public transit, university campus bus, and on-demand shuttle operations. The system brings dynamic route optimization, schedule accuracy tools, and operator VoIP and messaging communications to vehicle operations.",
+   "The product line includes Mobile Data Computers, Mobile Data Terminals, and tablets that give drivers navigation, schedule control, dispatcher communication, and passenger accounting tools. The company also offers route planning software for managing fleets and staff schedules. Its CAD/AVL systems provide real-time granular insights and native voice and text communication for transportation managers."
+  ],
+  "quote": {
+   "text": "Designed by transit operators, built for you.",
+   "url": "https://www.tsl.tech"
+  },
+  "sources": [
+   {
+    "url": "https://www.tsl.tech",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tsl.tech/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tsl.tech"
+   ],
+   [
+    "https://www.tsl.tech/products"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

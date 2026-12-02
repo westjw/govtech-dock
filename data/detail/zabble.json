@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Zabble offers a waste insights platform aimed at helping organizations move toward zero waste goals. The platform includes mobile tagging for field teams that uses AI to assess bin fullness and contamination, and invoice analytics that organizes hauler invoice data for finance teams. The invoice tool is designed to extract insights about waste streams and help optimize hauling service levels.",
+   "The company positions its offering for hospitals, universities, companies, and jurisdictions or haulers managing waste programs. Universities are described as institutional leaders working toward zero waste goals using the platform as a coordination tool."
+  ],
+  "quote": {
+   "text": "Zero Waste Intelligence for Sustainable Buildings",
+   "url": "https://zabbleinc.com"
+  },
+  "sources": [
+   {
+    "url": "https://zabbleinc.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zabbleinc.com/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zabbleinc.com"
+   ],
+   [
+    "https://zabbleinc.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

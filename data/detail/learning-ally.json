@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://learningally.org/resources/five-simple-ways-to-help-your-child-return-to-school-ready-to-read/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Learning Ally provides human-narrated audiobooks for students with dyslexia, language-based learning differences, blindness, and low vision. The organization offers two pathways, one for schools and districts and another presumably for families, both aimed at confident reading. Its catalog includes a searchable library of audio e-books that can be accessed on iPhone, Android, or the web.",
+   "Learning Ally has operated since 1948, originally recording textbooks for blind WWII veterans before expanding to serve students with dyslexia. The organization now works with tens of thousands of schools and hundreds of thousands of students across the country. Its approach is grounded in reading research, including the Science of Reading, and is aligned to structured literacy practices."
+  ],
+  "quote": {
+   "text": "Every child is a reader. Some just need a different path .",
+   "url": "https://learningally.org/"
+  },
+  "sources": [
+   {
+    "url": "https://learningally.org/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://learningally.org/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://learningally.org/"
+   ],
+   [
+    "https://learningally.org/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

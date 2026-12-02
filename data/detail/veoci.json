@@ -108,5 +108,37 @@
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/veoci-security"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Veoci offers a platform for managing emergencies, continuity, and daily operations, including a virtual Emergency Operations Center with tools to plan, respond, and recover. The platform also supports business continuity planning and faster coordination across teams during incidents. It is built as a no-code platform for developing applications ranging from simple approval forms to complex continuity management programs.",
+   "Clients include airports, Fortune 500 companies, and healthcare organizations that rely on the platform for operations and emergency response. Local and municipal customers across multiple states also use the platform, according to the company's about page."
+  ],
+  "quote": {
+   "text": "A virtual Emergency Operations Center (EOC) with every tool you need to plan, respond, and recover.",
+   "url": "https://www.veoci.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.veoci.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.veoci.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.veoci.com",
+    "https://www.veoci.com/about"
+   ],
+   [
+    "https://www.veoci.com",
+    "https://www.veoci.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

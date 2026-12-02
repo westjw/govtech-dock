@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Hancock Software provides a cloud platform and a mobile audit tool (MINT) used to manage energy efficiency and weatherization program workflows. The platform automates retrofit workflows, energy modeling and analysis, recommendations, proposals, and incentive verification for utility funded programs covering homes, apartments, small businesses, and commercial and industrial projects. For government funded programs, the income-eligible solution and integrated energy audit app are used to weatherize homes for families in need under Department of Energy Weatherization Assistance Program funding.",
+   "The MINT mobile field app supports data collection, ASHRAE 62.2-2013 calculations, e-signatures, photo capture, work orders, inventory tracking, and quality control inspections for community action agencies. The software supports tracking and reporting for programs including the Home Energy Performance-Based Whole-House Rebates, the High-Efficiency Electric Home Rebate Program, the Weatherization Assistance Program, and energy efficiency tax credits."
+  ],
+  "quote": {
+   "text": "Hancock' Cloud is the industry-leading solution for the weatherization assistance program (WAP)",
+   "url": "https://www.hancocksoftware.com/products/"
+  },
+  "sources": [
+   {
+    "url": "https://www.hancocksoftware.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hancocksoftware.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hancocksoftware.com/products/commercial",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hancocksoftware.com/products/low-income/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hancocksoftware.com"
+   ],
+   [
+    "https://www.hancocksoftware.com/products/low-income/",
+    "https://www.hancocksoftware.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

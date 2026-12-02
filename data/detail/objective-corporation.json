@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "At ASIC\u2019s 2026 Annual Forum, Chair Sarah Court announced nine enforcement priorities for 2027.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.objective.com/resources/blog-nine-enforcement-priorities-for-2027"
+  },
+  {
    "date": "2026-10-31",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
@@ -35,6 +44,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.objective.com/resources/blog-asd-ci-information-sharing"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Curate information for Microsoft Copilot",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.objective.com/resources/objective-curate-for-microsoft-copilot"
   },
   {
    "date": "2026-10-08",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.objective.com/resources/connect-sharepoint-integration-product-brief"
-  },
-  {
-   "date": "2026-08-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-11",
-   "headline": "Five Ways to Securely Share SharePoint Files Externally",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.objective.com/resources/sharepoint-use-case"
-  },
-  {
-   "date": "2026-07-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Five lessons from regulators on securing approval for technology investment",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.objective.com/resources/blog-five-lessons-from-regulators-on-securing-approval-for-technology-investment"
   }
  ],
  "profile": {

@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-10-28",
+   "date": "2026-11-30",
    "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "City of McMinnville Extends City Hall Services to Nights and Weekends, by Call and by Text, With EffiGov",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.effigov.com/news/mcminnville-tn-launch-2026"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "card-date",
    "first_seen": "2026-10-28",
    "headline": "City of Weston Goes Live 24/7 With EffiGov Voice AI, Connected to Accela",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.effigov.com/blog/countywide-voice-ai-rollout-plan"
-  },
-  {
-   "date": "2026-07-08",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "When the Provider Goes Down, the Phone Still Rings",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.effigov.com/blog/voice-ai-failover-provider-outage-government"
   }
  ],
  "profile": {

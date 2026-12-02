@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Traf-Sys Inc. offers people counter systems made of electronic sensor devices that count people entering a facility or zone, paired with VisiCount software that separates and analyzes the door counts. Its product line includes overhead sensors, horizontal beam-type counters, and wireless devices such as the Direct Count One, which can be mounted at an entrance to measure foot traffic. The company also sells SafeEntry, a cloud-based occupancy counter compatible with tablets, phones, or computers for live occupancy monitoring.",
+   "These systems are marketed to retail stores, supermarkets, restaurants, casinos, banks, hospitals, drugstores, and shopping malls that need to monitor visitor numbers. The data generated helps store owners, library directors, and business managers make informed decisions about staffing, revenue, and operations."
+  ],
+  "quote": {
+   "text": "People counters are electronic sensor devices used to count people as they walk into a facility or zone.",
+   "url": "https://www.trafsys.com/solutions/people-counting/"
+  },
+  "sources": [
+   {
+    "url": "http://www.trafsys.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trafsys.com/solutions/people-counting/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trafsys.com/solutions/occupancy-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trafsys.com/solutions/people-counting/",
+    "https://www.trafsys.com/solutions/occupancy-management/"
+   ],
+   [
+    "https://www.trafsys.com/solutions/occupancy-management/",
+    "https://www.trafsys.com/solutions/people-counting/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -90,5 +90,41 @@
    "kind_rule": null,
    "url": "https://blog.hdata.com/press-releases/matt-christiansen-joins-board-of-advisors"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "HData operates a platform that centralizes regulatory and legislative filings and applies AI to help users research and analyze them. A separate Data Hub lets customers upload or integrate their own private files so Regulatory AI can analyze non-public documents alongside public sources.",
+   "Beyond search, the platform offers purpose-built tools such as data request management for responding to regulators and a Gateway feature to export raw data from FERC and EIA filings. The company describes its customer base as the largest ecosystem in regulated energy, spanning utilities, regulators, advocates, advisory firms, corporates and energy technology companies. HData states it has 200 customers, including large utilities and state regulatory commissions, energy tech companies and policy advocates."
+  ],
+  "quote": {
+   "text": "The Operating System for Energy Regulation",
+   "url": "https://www.hdata.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.hdata.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hdata.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hdata.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hdata.com",
+    "https://www.hdata.com/solutions"
+   ],
+   [
+    "https://www.hdata.com/solutions",
+    "https://www.hdata.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

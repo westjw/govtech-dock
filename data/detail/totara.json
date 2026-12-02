@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "How clear is your workforce capability picture?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://totara.com/resources/public-sector-skills-gaps-ebook/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://totara.com/resources/the-lms-decision-when-to-stay-when-to-switch/"
-  },
-  {
-   "date": "2025-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "Totara achieves ISO/IEC 27001:2022 Certification, strengthening its commitment to world-class information security",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://totara.com/articles/totara-achieves-iso-iec-270012022-certification-strengthening-its-commitment-to-world-class-information-security/"
   }
  ]
 }

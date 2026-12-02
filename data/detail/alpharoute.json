@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "AlphaRoute provides software, advanced analytics and consulting support to help transportation teams move away from spreadsheets and manage routing challenges. The platform includes routing algorithms, transportation management software, an AI data analytics assistant, what-if scenario modeling, and bell and ride time optimization for school districts. For transit agencies, the company offers tools such as non-dedicated service provider optimization, driver shift optimization, and a microtransit planner API.",
+   "The company was founded after Boston Public Schools worked with MIT researchers to build routing algorithms that removed buses from the fleet, which led to launching AlphaRoute to bring routing to school districts and transit systems. The team works closely with clients to develop, test, and implement new solutions tailored to their needs."
+  ],
+  "quote": {
+   "text": "AlphaRoute is the seismic shift district transportation teams have been waiting for",
+   "url": "https://alpharoute.com/"
+  },
+  "sources": [
+   {
+    "url": "https://alpharoute.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://alpharoute.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://alpharoute.com/"
+   ],
+   [
+    "https://alpharoute.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

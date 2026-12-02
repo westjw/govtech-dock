@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://www.velosimo.com/newsroom/lehigh-county-authority-pa-expands-partnership-with-velosimo-to-integrate-tyler-utility-billing-with-cityworks"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Velosimo sells a no-code, low-code cloud integration platform built specifically for local government IT departments. The platform includes prebuilt connectors for standard government technology applications along with a low-code environment for building custom cloud-native applications. On the homepage, the company frames this as technology that connects government systems and data to meet community expectations of modern online experiences.",
+   "Case studies describe specific uses such as connecting Accela to Laserfiche, DocuSign, or other systems to automate permits, certificates, and payments. Another case study describes a city automating certificate of occupancy management through this kind of integration."
+  ],
+  "quote": {
+   "text": "Modern Cloud Integration Services for Local Government",
+   "url": "https://www.velosimo.com/platform"
+  },
+  "sources": [
+   {
+    "url": "https://www.velosimo.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.velosimo.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.velosimo.com/case-study",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.velosimo.com/platform",
+    "https://www.velosimo.com"
+   ],
+   [
+    "https://www.velosimo.com/case-study"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

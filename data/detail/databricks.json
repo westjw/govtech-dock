@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Databricks Ventures invests in Empirical Security to bring exploitation prediction to the security lakehouse",
+   "kind": "funding",
+   "kind_rule": "Ventures invests",
+   "url": "https://www.databricks.com/blog/databricks-ventures-invests-empirical-security-bring-exploitation-prediction-security"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Retention, context, trust: turning observability data into business impact",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/retention-context-trust-turning-observability-data-business-impact"
+  },
+  {
    "date": "2026-11-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "Rethinking read replicas for the lakebase architecture",
    "kind": "press",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Data Modeling Best Practices for an Agentic CDP, Part 1: The Data Foundation",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Sharing catalog metadata across data platforms, engines, and agents",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "What 5,400 Malicious npm Packages Reveal about Software Supply Chain Risk in 2026",
    "kind": "press",
@@ -89,24 +107,41 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/ai-architecture-patterns-regulated-industries"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "How partners use Genie's free tier on Azure Databricks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-partners-use-genies-free-tier-azure-databricks"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Bulk migrate your dashboards to AI/BI with Genie Code",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/bulk-migrate-your-dashboards-aibi-genie-code"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Databricks sells a unified data, analytics and AI platform that runs analytical and operational workloads on one governed foundation, covering database, AI, business intelligence, governance, data warehousing and data engineering. The platform includes Lakebase, a serverless Postgres database integrated with the lakehouse, Agent Bricks for building AI agents, Genie for conversational analytics, and Unity Catalog for governing data and AI. It is built on lakehouse architecture using open source projects including Apache Spark, Delta Lake and MLflow, designed to unify data lakes and data warehouses and reduce costs for both startups and global enterprises.",
+   "Databricks also runs a dedicated startup program offering credits and guidance to early-stage companies building data and AI products on the platform. This program connects founders with venture capital partners and technology partners to support product development and customer adoption."
+  ],
+  "quote": {
+   "text": "One database for AI, apps and agents",
+   "url": "https://www.databricks.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.databricks.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.databricks.com/product/startups",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.databricks.com/product/data-lakehouse",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.databricks.com",
+    "https://www.databricks.com/product/data-lakehouse"
+   ],
+   [
+    "https://www.databricks.com/product/startups"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

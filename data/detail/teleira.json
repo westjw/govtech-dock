@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Teleira is an operational communications continuity platform that keeps organizations connected when traditional networks fail. The platform brings together cloud voice, mass notification, satellite connectivity, service monitoring, and emergency preparedness in one layer above existing infrastructure. Its four products cover satellite-backed voice continuity, cloud call routing and virtual PBX, guaranteed emergency call delivery with E911 compliance, and mass notification and broadcast messaging.",
+   "The company positions its solutions for organizations that cannot go quiet during outages, including healthcare, hospitality, education, and enterprise settings. For healthcare, it keeps clinical, transfer, and emergency lines live, while for hospitality it keeps reservations, guest services, and life-safety lines reachable. For education it covers campus safety, administration, and parent communication, and for enterprise it keeps revenue lines, contact centers, and operations running during regional disruptions."
+  ],
+  "quote": {
+   "text": "Teleira keeps everyone communicating.",
+   "url": "https://teleira.com/"
+  },
+  "sources": [
+   {
+    "url": "https://teleira.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://teleira.com/"
+   ],
+   [
+    "https://teleira.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

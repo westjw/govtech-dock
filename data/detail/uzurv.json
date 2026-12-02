@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "UZURV operates as an Assisted Mobility Transportation Network Company delivering on-demand paratransit and assisted mobility services. The service combines technology with a network of drivers to serve individuals, families, agencies, organizations, non-profits, and communities needing mobility assistance. Riders can schedule private on-demand and pre-scheduled trips, including door to door and wheelchair accessible transportation, with specialty credentialed drivers.",
+   "The company is headquartered in Richmond, Virginia and describes itself as a Mobility Platform Technology Company in addition to being a transportation network company. Drivers in the network are described as FTA compliant and equipped to help older adults and people with disabilities with their assisted mobility needs."
+  ],
+  "quote": {
+   "text": "Let's get there together",
+   "url": "https://uzurv.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://uzurv.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://uzurv.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://uzurv.com"
+   ],
+   [
+    "https://uzurv.com/about/",
+    "https://uzurv.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

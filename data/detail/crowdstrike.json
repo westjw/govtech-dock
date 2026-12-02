@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "At AWS re:Invent, CrowdStrike Connects Build to Runtime to Secure the Cloud AI Runs On",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-connects-build-to-runtime-aws-reinvent/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "index-text",
    "first_seen": "2026-11-25",
@@ -98,15 +107,46 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/adversaries-turn-vulnerability-ecosystem-against-defenders/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "CrowdStrike Introduces Agentic Adversary Emulation to Counter AI-Enabled Adversaries",
-   "kind": "product",
-   "kind_rule": "Introduces",
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-agentic-adversary-emulation-counters-ai-enabled-adversaries/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "CrowdStrike sells the Falcon platform, built around a single sensor that captures telemetry across endpoints, identity, SaaS, and cloud to detect and stop threats. The endpoint security line includes Falcon Insight XDR, Falcon Device Control, Falcon for Mobile, and Falcon Firewall Management, along with next-gen antivirus and a 24/7 managed detection and response service called Falcon Complete. Recent additions include Falcon Guardian, an AI Detection and Response solution for securing AI agents at runtime, and an Agentic Identity Provider that assigns identities and access controls to AI agents.",
+   "The company also offers protections against software supply chain attacks, blocking malicious npm and PyPI packages across Windows, macOS, and Linux endpoints."
+  ],
+  "quote": {
+   "text": "Secure the endpoint. Stop the breach.",
+   "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/"
+  },
+  "sources": [
+   {
+    "url": "https://www.crowdstrike.com/en-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crowdstrike.com/en-us/platform/quarterly-falcon-platform-release-highlights/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crowdstrike.com/en-us/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.crowdstrike.com/en-us/platform/endpoint-security/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.crowdstrike.com/en-us/platform/",
+    "https://www.crowdstrike.com/en-us/platform/endpoint-security/",
+    "https://www.crowdstrike.com/en-us/platform/quarterly-falcon-platform-release-highlights/"
+   ],
+   [
+    "https://www.crowdstrike.com/en-us/platform/quarterly-falcon-platform-release-highlights/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

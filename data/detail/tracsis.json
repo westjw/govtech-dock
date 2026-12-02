@@ -54,5 +54,44 @@
    "kind_rule": null,
    "url": "https://tracsis.com/news/tracsis-play-key-role-in-next-generation-rail-ticketing-trial"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Tracsis builds technology for rail networks, covering service planning, personnel management, and on-day operations control. Its Computer-Aided Dispatch platform helps railroads manage train movement by combining dispatch workflows, resource planning, and real-time operational control. The company also designs timetables and workforce scheduling tools that align resources with demand and improve utilisation.",
+   "Tracsis also supplies asset monitoring hardware and software, including dataloggers that track infrastructure condition remotely. Specific products include mixed signal monitoring, track circuit monitoring, serial signal monitoring, and power supply monitoring systems. These solutions are offered to freight and passenger rail operators across the UK, Europe, and North America."
+  ],
+  "quote": {
+   "text": "Our range of railway dataloggers is engineered to deliver real-time, non-intrusive visibility into critical infrastructure across the network, from complex interlockings and power supplies to track circuits and environmental assets.",
+   "url": "https://tracsis.com/solutions/assets"
+  },
+  "sources": [
+   {
+    "url": "https://tracsis.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tracsis.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tracsis.com/solutions/operations",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tracsis.com/solutions/assets",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tracsis.com/solutions/operations"
+   ],
+   [
+    "https://tracsis.com/solutions/assets",
+    "https://tracsis.com/solutions/operations"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

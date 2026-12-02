@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "WasteHero sells WasteOS, a platform that unifies routing, fleet, tickets, billing and self-service into one data model for waste operations. The platform includes a pricing and catalog engine that lets an operator describe services once and have every quote, ticket, agreement and invoice resolve from the same rules. An operations module runs routes, live tracking, tickets, billing, CRM and inventory on a single record so field events update every module without re-entry.",
+   "The company addresses municipalities and city companies that run waste schemes and must prove service, as well as haulers and private operators focused on route economics. For haulers, the offer centers on trade-waste agreements, skip hire, route efficiency and margin, alongside a driver app and subcontractor management."
+  ],
+  "quote": {
+   "text": "The AI-native operating system for waste operations.",
+   "url": "https://wastehero.io"
+  },
+  "sources": [
+   {
+    "url": "https://wastehero.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wastehero.io/products/pricing-engine",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wastehero.io/products/operations",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wastehero.io/products/navigation",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://wastehero.io",
+    "https://wastehero.io/products/pricing-engine",
+    "https://wastehero.io/products/operations"
+   ],
+   [
+    "https://wastehero.io"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

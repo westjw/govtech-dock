@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Digital Combustion sells Fire Studio, a fire simulator software package designed to produce realistic simulations including fire incidents, hazardous material situations, and other emergency scenarios. The software lets users import their own photos and video of local structures to build training environments specific to their jurisdiction. It is offered in an Instructor Edition that creates and plays scenarios and a lower-cost Player Edition that only plays them, licensed per computer as a one-time purchase.",
+   "The company states its software is used by fire departments, militaries, colleges, and industries worldwide to train firefighters, company officers, and chief officers. Testimonials on the page come from a retired fire service chief officer, a Blue Card Command user, a Battalion Chief at Wichita Fire, and staff at Susquehanna Steam Electric Station."
+  ],
+  "quote": {
+   "text": "Fire Studio is a state-of-the-art fire simulator software package, designed to produce ultra-realistic simulations including fire incidents, hazardous material situations, and a wide range of other emergency scenarios.",
+   "url": "https://digitalcombustion.com/"
+  },
+  "sources": [
+   {
+    "url": "https://digitalcombustion.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://digitalcombustion.com/"
+   ],
+   [
+    "https://digitalcombustion.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

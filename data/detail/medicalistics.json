@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Medicalistics provides a correctional healthcare software platform combining an electronic health record, practice management, medication management, inmate request workflows, and analytics for jails and public health agencies. The platform supports medical, behavioral health, dental, and public health programs within a single system rather than requiring separate tools for each discipline.",
+   "The company also offers an inmate request product called eZportl, which it has integrated with NextGen EHR to help eliminate paper requests in public health and corrections settings. Its systems are built to capture structured data to support compliance reporting and configurable workflows for correctional agencies."
+  ],
+  "quote": {
+   "text": "Medicalistics delivers an integrated platform combining EHR, Practice Management, medication management, inmate request workflows, and analytics to improve outcomes, reduce risk, and streamline operations.",
+   "url": "https://www.medicalistics.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.medicalistics.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.medicalistics.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.medicalistics.com/"
+   ],
+   [
+    "https://www.medicalistics.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

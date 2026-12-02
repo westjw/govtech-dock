@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Integrated Behavioral Health: How Team-Based Care Complicates RCM",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.coresolutionsinc.com/blog/integrated-behavioral-health-how-team-based-care-complicates-rcm"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coresolutionsinc.com/blog/native-ai-vs-bolted-on-ai-in-behavioral-health-ehr-what-cfos-need-to-know"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Essential Questions to Ask Technology-Focused Behavioral Health RCM Companies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.coresolutionsinc.com/blog/essential-questions-to-ask-technology-focused-behavioral-health-rcm-companies"
   }
  ],
  "profile": {

@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The Library Corporation provides integrated library system software and services, including Library Solution, CARL Solution, eBiblioFile, ITS MARC, and RDAExpress. It is also the library marketplace's exclusive distributor of the SocialFlow social media management service. The company serves libraries ranging from single-site installations to large, busy systems worldwide, having provided services to more than 4,000 libraries since 1974.",
+   "Through its Tech Logic division, TLC offers RFID, barcode self-check solutions, and automated material handling for libraries, and through TLC Smart TECH it curates interactive hardware for library programs. Customers who rely on TLC for enhanced staff and patron services include Los Angeles Public Library, Dallas Independent School District, Wellington City Libraries, and the Hawaii State Department of Education."
+  ],
+  "quote": {
+   "text": "Stability, Excellence, and Unparalleled Service",
+   "url": "https://www.tlcdelivers.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.tlcdelivers.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tlcdelivers.com/who-we-are/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tlcdelivers.com"
+   ],
+   [
+    "https://tlcdelivers.com/who-we-are/",
+    "https://www.tlcdelivers.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

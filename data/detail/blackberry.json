@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "BlackBerry operates two divisions focused on security, trust, and innovation, one of which is BlackBerry Secure Communications. This division sells end-to-end encryption and zero-trust identity control intended to safeguard governments and critical industries. The offering can be deployed on-premises or in a private sovereign cloud, keeping data under the customer's jurisdiction without third-party exposure, and it enables secure collaboration and real-time intelligence across devices.",
+   "The other division, QNX, provides foundational software for automotive and other mission-critical systems. QNX software is used in more than 275 million vehicles on the road worldwide. QNX also offers high-performance embedded solutions including a Real-Time OS, hypervisor, and development tools to accelerate embedded systems development."
+  ],
+  "quote": {
+   "text": "Safeguarding governments, and critical industries with end-to-end encryption and zero-trust identity control. For true mission-critical security.",
+   "url": "https://www.blackberry.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.blackberry.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.blackberry.com/"
+   ],
+   [
+    "https://www.blackberry.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

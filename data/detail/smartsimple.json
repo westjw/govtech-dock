@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SmartSimple offers a grants management platform described as grants management made simple, now enhanced with AI-enriched workflows. The platform is organized into solutions tailored for different kinds of organizations, each built around process automation and workflows for operational data. One edition is built for federal, state, local, and tribal governments to streamline administration and reporting across the grants lifecycle.",
+   "Other editions serve foundations and grantmakers seeking to maximize efficiency and measurement across the grants lifecycle, and research foundations and institutions managing research grant administration. A further edition measures the impact of corporate and employee giving for purpose-driven companies, alongside a Salesforce-based offering called SmartSimple Cloud for complex administrative operations. SmartSimple is part of the Foundant family of products, delivering flexible technology to organizations with complex funding, research, and impact management needs."
+  ],
+  "quote": {
+   "text": "Grants management made simple",
+   "url": "https://www.smartsimple.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.smartsimple.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartsimple.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.smartsimple.com"
+   ],
+   [
+    "https://www.smartsimple.com",
+    "https://www.smartsimple.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

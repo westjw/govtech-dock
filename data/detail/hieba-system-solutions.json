@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "HIEBA sells a platform for coordinating mutual aid between fire departments and dispatch operations. The platform tracks resources in real time, lets teams launch response plans instantly, and brings fire, EMS, and utility teams together on a shared interface.",
+   "The system was originally built by dispatchers and fire professionals in Wisconsin and is now used by more than 500 agencies across the U.S. Agencies listed as users include fire protection districts, county emergency management agencies, 911 centers, ambulance services, and police departments."
+  ],
+  "quote": {
+   "text": "HIEBA simplifies mutual aid coordination by uniting Dispatch operations, Incident command, and F ire response teams in a single, reliable system.",
+   "url": "https://www.hiebasystemsolutions.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.hiebasystemsolutions.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hiebasystemsolutions.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hiebasystemsolutions.com/"
+   ],
+   [
+    "https://www.hiebasystemsolutions.com/about",
+    "https://www.hiebasystemsolutions.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

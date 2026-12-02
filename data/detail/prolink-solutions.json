@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "ProLink Solutions builds software for the affordable housing industry, serving state and local housing finance agencies, LIHTC syndicators and investors. Its ProLinkHFA platform supports public sector customers in deal origination, tax credit allocation, bond issuance, asset management and compliance monitoring on one platform. ProLinkAIM is built for LIHTC syndicators and CRA investors to manage the entire deal lifecycle with a central database, automated workflows, and reporting.",
+   "ProLinkFHA addresses FHA loan underwriting, covering HUD Section 221(d)(4) and 223(f) multifamily projects as well as HUD Section 232/LEAN healthcare facilities. ProLink+ was built so government agencies could deploy emergency funds more effectively during fund deployment challenges tied to COVID-19. Housing agencies, developers and investors use the platform to fund and produce affordable housing for low-income families."
+  ],
+  "quote": {
+   "text": "ProLinkHFA supports our public sector customers in deal origination, tax credit allocation, bond issuance, asset management and compliance monitoring on one platform.",
+   "url": "https://www.prolinksolutions.com/product/"
+  },
+  "sources": [
+   {
+    "url": "https://www.prolinksolutions.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.prolinksolutions.com/product/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.prolinksolutions.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.prolinksolutions.com/",
+    "https://www.prolinksolutions.com/product/"
+   ],
+   [
+    "https://www.prolinksolutions.com/product/",
+    "https://www.prolinksolutions.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

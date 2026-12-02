@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://www.onit.com/blog/what-is-a-legal-hold/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Onit provides a connected platform for legal teams to manage spend, matters, contracts, workflows, and AI-driven reviews. Its spend management tools unify vendor and spend data, automate eBilling and invoice approvals, and flag billing irregularities. The same solution set supports vendor benchmarking and automated budget alerts to prevent overspending.",
+   "Onit also offers a contract lifecycle management product covering intake through renewal. It captures contract data using OCR, builds a searchable repository, and provides milestone alerts and automated workflows for approvals and signing. The platform also includes AI-powered risk detection to identify unfavorable contract terms and generate compliant pre-approved agreements."
+  ],
+  "quote": {
+   "text": "Onit gives legal teams everything they need to manage spend, matters, contracts, workflows, and AI-driven reviews in one connected platform.",
+   "url": "https://www.onit.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.onit.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.onit.com/solutions/enterprise-legal-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.onit.com/solutions/contract-lifecycle-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.onit.com/",
+    "https://www.onit.com/solutions/enterprise-legal-management/"
+   ],
+   [
+    "https://www.onit.com/solutions/contract-lifecycle-management/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

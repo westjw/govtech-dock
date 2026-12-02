@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "US Digital Designs builds the Phoenix G2 fire station alerting system, an IP-based platform intended to speed firefighter turnout and reduce emergency response times. The product line covers dispatch center automation, fire station alerting hardware, and other alerting devices, including a personal alerting solution called Flex Alert. Phoenix G2 is built on a hardened Linux platform for continuous operation and includes automated text-to-speech, ramping tones, LED indicators, and zone-specific alerts.",
+   "The system is positioned as mission-critical technology that supports military bases across the United States and globally, with compliance built around government procurement requirements. USDD states the system is authorized for deployment across certain government sites and designed to meet department of war cybersecurity and compliance standards. The company also emphasizes manufacturing and support compliance tied to federal acquisition rules, alongside CAD integration for dispatch centers."
+  ],
+  "quote": {
+   "text": "Nearly 6,000 fire stations worldwide use our systems.",
+   "url": "https://usdd.com"
+  },
+  "sources": [
+   {
+    "url": "https://usdd.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://usdd.com"
+   ],
+   [
+    "https://usdd.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

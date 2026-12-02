@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.duress.com/en-au/resources/lone-worker-legislation/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Duress sells a workplace safety system combining wearable duress devices, a safety app and monitored emergency response. The product range includes four devices. Falcon is a wrist-worn duress alarm with live video to an operator in seven seconds. Phoenix is a credit-card duress alarm that reaches an operator without anyone seeing.",
+   "When an alert is triggered, a real person in the monitoring centre has eyes on video, ears on audio, and the worker's live location on a map. The system is sold across industries including healthcare, government, retail, community services, transport and utilities. Buying paths range from self-serve purchase for small teams to proposals for mid-size teams and enterprise consultation for larger or government procurement needs."
+  ],
+  "quote": {
+   "text": "Your team comes home.",
+   "url": "https://www.duress.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.duress.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.duress.com/en-au/products/falcon/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.duress.com/en-au/products/phoenix/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.duress.com/en-au/products/eagle/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.duress.com/",
+    "https://www.duress.com/en-au/products/falcon/",
+    "https://www.duress.com/en-au/products/phoenix/"
+   ],
+   [
+    "https://www.duress.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

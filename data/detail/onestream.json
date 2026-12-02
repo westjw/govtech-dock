@@ -72,5 +72,45 @@
    "kind_rule": null,
    "url": "https://www.onestream.com/news/onestream-announces-expanded-strategic-partnership-with-microsoft-to-scale-ai-adoption-and-value-for-the-office-of-the-cfo"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "OneStream provides a unified platform that brings together financial close, consolidation, planning, reporting, and operational data for Finance departments. The platform covers automated forecasting, scenario modeling, driver-based planning, global consolidations, account reconciliations, and journal entry management. It also includes built-in data integration connecting to over 250 ERP, CRM, and other data sources, along with self-service reporting and dashboards.",
+   "OneStream embeds AI agents directly into Finance workflows for querying financial data, summarizing documents, and analyzing forecasts. The AI agents work inside OneStream and Excel, and extend governed access to tools like Copilot, Claude, and ChatGPT. The company positions its offering for the Office of the CFO, supporting financial close, planning, and compliance under US GAAP and IFRS."
+  ],
+  "quote": {
+   "text": "The AI operating system for modern Finance",
+   "url": "https://www.onestream.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.onestream.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.onestream.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.onestream.com/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.onestream.com/solutions/ai-agentic-finance",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.onestream.com",
+    "https://www.onestream.com/platform"
+   ],
+   [
+    "https://www.onestream.com/solutions/ai-agentic-finance",
+    "https://www.onestream.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

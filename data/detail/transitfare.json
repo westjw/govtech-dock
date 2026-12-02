@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://transitfare.com/blog/gtfs-realtime-trip-modifications"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TransitFare provides a single cloud platform for transit agencies that combines automated fare collection, real-time vehicle tracking, rider alerts, and passenger counting. The fare collection module accepts contactless smart cards, mobile barcodes, printed QR tickets, and integrated fareboxes for agencies that still need cash capability. Riders interact with the system through the UseTransit app, where they plan trips, buy fares, subscribe to alerts, and check live arrival times.",
+   "The onboard hardware, the TF4 Edge Gateway, is built for transit vehicles ranging from paratransit vans to large fixed-route buses. The platform is positioned for agencies running a modest fleet size rather than large metro networks."
+  ],
+  "quote": {
+   "text": "Transit Technology Built for Small and Mid\u2011Sized Agencies",
+   "url": "https://transitfare.com/"
+  },
+  "sources": [
+   {
+    "url": "https://transitfare.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://transitfare.com/"
+   ],
+   [
+    "https://transitfare.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

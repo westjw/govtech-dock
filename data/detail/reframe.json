@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "ReFrame Solutions offers a suite of secure, configurable SaaS platforms built specifically for state agencies, local governments and education partners. The suite covers business filings and regulatory services, campaign finance and lobbying disclosure, election management covering voter registration and ballot creation, school attendance engagement tools, scheduling and communications, and address confidentiality for survivors. The election management product is aimed at State Election Offices and the address confidentiality product is built for State Address Confidentiality programs, while the campaign finance platform serves public transparency initiatives.",
+   "The company positions its products for staff and the public across the full lifecycle of each service, from filings to elections to student support. Agencies can adopt products independently or as part of a broader ecosystem while maintaining consistency and control."
+  ],
+  "quote": {
+   "text": "Modernize business filings, registrations,renewals and regulatory services for Secretaries of State, licensing agencies and corporation divisions.",
+   "url": "https://reframesolutions.com/products/"
+  },
+  "sources": [
+   {
+    "url": "https://reframesolutions.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://reframesolutions.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://reframesolutions.com/about/leadership/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://reframesolutions.com/products/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://reframesolutions.com/products/"
+   ],
+   [
+    "https://reframesolutions.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

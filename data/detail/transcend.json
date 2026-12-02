@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://transcendinfra.com/news/transcend-rhdhv-wastewater-treatment-technology/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Transcend builds the Transcend Design Generator, a cloud-based software platform that automates the preliminary design of water, wastewater, and electrical infrastructure projects. The platform takes project and site-specific parameters and generates validated design packages including process flow diagrams, bills of quantities, and 3D BIM files. It integrates process, mechanical, civil, and electrical design logic along with embedded OEM technologies to produce complete, multi-option design packages.",
+   "The software is used by water and wastewater utilities evaluating treatment options, power utilities working on grid modernization, engineering consulting firms scaling design delivery, and equipment manufacturers automating proposals. Case studies describe its use for municipal wastewater treatment, industrial wastewater plants, power substation projects, and drinking water storage tank design. Transcend states that it works with global utilities, engineering consultants, and equipment suppliers to accelerate design of critical infrastructure."
+  ],
+  "quote": {
+   "text": "TDG was built specifically for water, power, and wastewater infrastructure.",
+   "url": "https://www.transcendinfra.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.transcendinfra.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transcendinfra.com/case-studies/adb-dhaka-case-study/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transcendinfra.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://transcendinfra.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://transcendinfra.com/about/",
+    "https://www.transcendinfra.com"
+   ],
+   [
+    "https://www.transcendinfra.com",
+    "https://transcendinfra.com/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

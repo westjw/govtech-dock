@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://wiplat.com/blog/wi-plat-expands-southeast-asia-strategy-at-iwwef-2025-in-indonesia/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "WI.Plat develops water management solutions that combine AI and IoT technologies for leak monitoring, detection, reporting, and response planning. The company designs these systems to understand field operations and provide integrated services that improve operational efficiency for water utilities.",
+   "Its customers include municipal water utilities and authorities across multiple countries, such as Palembang PDAM in Indonesia, which signed a performance-based non-revenue-water reduction agreement. Case studies list leak management and water loss prevention pilot projects delivered in cities and regions including Bandung, Cirebon, Surabaya, Kuching, Buraydah, and Jangheung County. A project in Indonesia was carried out as part of a national government cooperation agency's inclusive business program, indicating involvement of public-sector partners alongside water utilities."
+  ],
+  "quote": {
+   "text": "AI-Powered Intelligent Leak Management",
+   "url": "https://wiplat.com"
+  },
+  "sources": [
+   {
+    "url": "https://wiplat.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wiplat.com/pr-center/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://wiplat.com"
+   ],
+   [
+    "https://wiplat.com",
+    "https://wiplat.com/pr-center/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

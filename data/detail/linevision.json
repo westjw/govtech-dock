@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "LineVision and Idaho Power Bring Dynamic Line Ratings to Critical Circuits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.linevisioninc.com/news/linevision-and-idaho-power-bring-dynamic-line-ratings-to-critical-circuits"
+  },
+  {
    "date": "2026-10-06",
    "date_source": "json-ld",
    "first_seen": "2026-10-08",
@@ -98,15 +107,6 @@
    "kind": "leadership",
    "kind_rule": "as Chief",
    "url": "https://www.linevisioninc.com/news/linevision-taps-walmart-energy-leader-vishal-kapadia-as-chief-executive-officer-to-lead-next-phase-of-growth"
-  },
-  {
-   "date": "2025-06-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "LineVision's Q2 2025 Newsletter",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.linevisioninc.com/news/linevisions-q2-2025-newsletter"
   }
  ],
  "profile": {

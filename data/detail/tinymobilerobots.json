@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TinyMobileRobots develops and manufactures autonomous line marking robots for sports fields and outdoor surfaces. The robots can paint a wide range of sports fields including soccer, football, rugby, lacrosse, baseball, and athletics. Different robot models are offered to suit needs ranging from a small club to a municipality managing multiple fields.",
+   "The solutions serve clubs, schools, municipalities, and professional sports facilities around the world. The robots are in use across more than 35 countries, with schools, universities, local governments, and professional sports organizations among the users. The TinySurveyor robots extend the same automation to infrastructure projects such as roads and construction."
+  ],
+  "quote": {
+   "text": "TinyMobileRobots makes autonomous field painting robots for sports clubs, schools, and municipalities.",
+   "url": "https://tinymobilerobots.us"
+  },
+  "sources": [
+   {
+    "url": "https://tinymobilerobots.us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tinymobilerobots.us/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tinymobilerobots.us"
+   ],
+   [
+    "https://tinymobilerobots.us",
+    "https://tinymobilerobots.us/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

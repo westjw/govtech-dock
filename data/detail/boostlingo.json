@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "Event Interpreting: The Complete Guide for Event Planners (Remote, Hybrid, and On-Site)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://boostlingo.com/blog/event-interpreting-guide/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
@@ -17,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://boostlingo.com/blog/language-barriers-in-the-workplace-survey/"
+  },
+  {
+   "date": "2026-09-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "What is Conference Interpreting?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://boostlingo.com/blog/what-is-conference-interpreting/"
   },
   {
    "date": "2026-08-21",
@@ -37,13 +55,13 @@
    "url": "https://boostlingo.com/blog/best-practices-communicating-with-multilingual-workforce/"
   },
   {
-   "date": "2026-07-24",
+   "date": "2026-08-04",
    "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Event Interpreting: The Complete Guide for Event Planners (Remote, Hybrid, and On-Site)",
+   "first_seen": "2026-12-01",
+   "headline": "5 AI Tools for Professional Interpreters: Prep, Terminology, and Study in 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://boostlingo.com/blog/event-interpreting-guide/"
+   "url": "https://boostlingo.com/blog/ai-tools-for-professional-interpreters/"
   },
   {
    "date": "2026-07-10",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://boostlingo.com/blog/what-is-a-captioner/"
-  },
-  {
-   "date": "2026-03-05",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Billing for Interpreter Services: Best Practices for Healthcare and Other Organizations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://boostlingo.com/blog/billing-for-interpreter-services/"
-  },
-  {
-   "date": "2026-02-19",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The Cost of Inaction When Choosing an Interpreting Partner",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://boostlingo.com/blog/cost-of-inaction/"
   }
  ],
  "profile": {

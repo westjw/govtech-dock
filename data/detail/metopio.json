@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://metopio.com/blog/beyond-the-rhtp-buzz"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Metopio is a data analytics tool that transforms complex data into clear, actionable insights, built for community health assessments and community health improvement plans. The platform automates the community health needs assessment process and helps organizations build, execute, and measure community health improvement plans. It also offers a Community Health Atlas, an interactive public-facing data platform for exploring community health trends.",
+   "Metopio also helps hospitals streamline CHNAs, automate reporting, and integrate social determinants of health insights into their work. The company further empowers community organizations with localized data to strengthen grant proposals and collaboration."
+  ],
+  "quote": {
+   "text": "Metopio helps public health teams automate assessments, track health trends, and drive data-based decisions through automated CHAs & CHIPs, plus a world-class Health Atlas platform.",
+   "url": "https://metopio.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://metopio.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://metopio.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://metopio.com"
+   ],
+   [
+    "https://metopio.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

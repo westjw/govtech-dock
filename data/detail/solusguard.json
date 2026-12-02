@@ -9,5 +9,45 @@
    "kind_rule": null,
    "url": "https://www.solusguard.com/articles/mainstreet-equity-and-solusguard?hsLang=en"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "SolusGuard sells a workplace safety platform for lone and mobile workers combining a mobile safety app, a wearable panic button, automated check-ins, alert monitoring, and a web dashboard for administrators. The wearable panic button sends a duress alert with one press and can automatically start a backup call to 911 if the alert is not cancelled. A satellite extender keeps the app's check-ins, alerts and messages working over the Iridium satellite network when cellular coverage is unavailable.",
+   "Buyers include organizations whose staff work alone or off-site, such as social services, homecare, property management, utilities, mining, home builders, and probation and parole agencies."
+  ],
+  "quote": {
+   "text": "Press the Button. Help Is on the Way.",
+   "url": "https://www.solusguard.com/products/wearable-panic-button?hsLang=en"
+  },
+  "sources": [
+   {
+    "url": "https://www.solusguard.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.solusguard.com/products/wearable-panic-button?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.solusguard.com/products/alert-monitoring?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.solusguard.com/products/satellite-extender?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.solusguard.com/",
+    "https://www.solusguard.com/products/wearable-panic-button?hsLang=en",
+    "https://www.solusguard.com/products/satellite-extender?hsLang=en"
+   ],
+   [
+    "https://www.solusguard.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

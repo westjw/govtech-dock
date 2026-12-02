@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Elopement in Children With Autism",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/elopement-in-children-with-autism"
+  },
+  {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "How to Become a Trauma-Informed Organization",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "How to Use Elicit-Provide-Elicit in Motivational Interviewing",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Quick Guide to Person-Centered Planning",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "The CRAFFT Screening Tool: What It Is and How to Use It",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "How to Use OARS Skills in Motivational Interviewing",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How to Improve Patient Experience (and Healthcare System Performance)",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Ambulatory Surgery Center Marketing: Strategies to Grow Your ASC",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Integrating the 4 Rs of Trauma-Informed Care Into Your Practice",
    "kind": "press",
@@ -98,15 +107,37 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.relias.com/blog/the-business-case-for-physician-engagement"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Can AI Replace Human Expertise in Healthcare Training?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/can-ai-replace-human-expertise-in-healthcare-training"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Relias offers healthcare learning and development solutions, including accredited courses, compliance training, and competency and performance tools for healthcare staff. The company also provides compliance training and management tools designed to reduce regulatory risk and simplify audits. Relias' healthcare learning solutions include thousands of accredited courses covering regulatory, clinical, and professional development needs across care settings.",
+   "Course content is built to meet licensure and regulatory requirements across many states. The platform also connects learning to performance, quality, and compliance systems used by healthcare organizations."
+  ],
+  "quote": {
+   "text": "4,500+ accredited courses across care settings",
+   "url": "http://www.relias.com/solutions/healthcare-learning"
+  },
+  "sources": [
+   {
+    "url": "http://www.relias.com",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.relias.com/solutions/healthcare-learning",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://www.relias.com",
+    "http://www.relias.com/solutions/healthcare-learning"
+   ],
+   [
+    "http://www.relias.com/solutions/healthcare-learning"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

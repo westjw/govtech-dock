@@ -10,6 +10,24 @@
    "url": "https://www.stellic.com/resources/federal-transfer-credit-rule-2027"
   },
   {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Upcoming Webinar: The 2027 Transfer Credit Rule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stellic.com/resources/transfer-credit-rule-webinar"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Upcoming Webinar: Connected Advising in Practice",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stellic.com/resources/connected-advising-webinar"
+  },
+  {
    "date": "2026-10-29",
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.stellic.com/resources/how-many-credits-to-graduate-college"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-11",
-   "headline": "Degree Audit vs. Unofficial Transcript: What's the Difference?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.stellic.com/resources/degree-audit-vs-unofficial-transcript"
-  },
-  {
-   "date": "2026-08-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "How to Build a 4-Year College Plan (and Actually Stick to It)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.stellic.com/resources/how-to-build-a-4-year-college-plan"
   }
  ],
  "profile": {

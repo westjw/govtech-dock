@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Unisyn Voting Solutions offers the OpenElect product line, a digital scan voting system certified by the United States Election Assistance Commission to the 2005 Voluntary Voting System Guidelines. The product suite includes the OpenElect Voting Optical Scan, the OpenElect FreedomVote Scan, the OpenElect FreedomVote Tablet, the OpenElect Central Suite, and the OpenElect Voting Central Scan for central tabulation of early, absentee, provisional, or recount ballots.",
+   "These systems run on a hardened Linux and Java platform, and the company provides source code for review by jurisdiction officials as part of a procurement process. The company positions its products as serving the differing needs of jurisdictions seeking either full voting system suites or enhancements to existing systems."
+  ],
+  "quote": {
+   "text": "All of our code is available for review by trusted jurisdictions officials as part of a procurement process.",
+   "url": "https://www.unisynvoting.com/products"
+  },
+  "sources": [
+   {
+    "url": "https://unisynvoting.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.unisynvoting.com/company",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.unisynvoting.com/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://unisynvoting.com",
+    "https://www.unisynvoting.com/products"
+   ],
+   [
+    "https://www.unisynvoting.com/products"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

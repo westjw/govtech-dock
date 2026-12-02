@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-28",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-28",
    "headline": "Best AI skills assessment tools in 2026: an honest comparison by use case",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-28",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-28",
    "headline": "What is AI transformation, and how do you measure whether it is working?",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-28",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-28",
    "headline": "AI capability vs AI literacy vs AI fluency: what each means and how to measure it",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-28",
    "headline": "AI fluency frameworks compared: Zapier, Anthropic's 4Ds and capability-based assessment",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-28",
    "headline": "AI skills assessment vs cognitive aptitude test: what each tells you",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-28",
    "headline": "How AI hiring assessments work: what the candidate does and what you get",
    "kind": "press",
@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-in-hiring"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Answerr.ai provides a platform that gives institutions governed access to AI models alongside tools to measure how well people work with AI. The product integrates with learning management systems and includes usage controls and audit trails. It also offers an AIQ credential that measures capability through dimensions like judgement, reasoning and learning velocity.",
+   "The platform serves both higher education institutions and enterprises, giving each a way to govern AI use and assess readiness across their people. For employers, it allows assessment of candidates and teams using a shared capability rubric. For institutions, it supports oversight of AI policies, adoption and compliance across campus."
+  ],
+  "quote": {
+   "text": "Everyone's measuring AI adoption. Nobody's measuring AI capability.",
+   "url": "https://answerr.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://answerr.ai/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://answerr.ai/"
+   ],
+   [
+    "https://answerr.ai/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -1,0 +1,43 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tellabs sells Optical LAN systems, a fiber-based enterprise network solution built to simplify the design, build and operation of local area networks. The company also sells Broadband access equipment that lets service providers converge and modernize their networks using existing infrastructure. Its product catalog includes optical network terminals and FlexSym OLT hardware and software packages for building these networks.",
+   "Optical LAN is positioned as a building and campus network technology that can shrink attack surfaces and lower costs compared to legacy copper networks. Tellabs pairs its hardware with the Panorama PON Manager to automate installation, management and monitoring of these networks. The company frames its solutions as relevant across enterprise, government and telecom customers, from homes and hospitals to corporations and colleges."
+  ],
+  "quote": {
+   "text": "Tellabs\u00ae Optical LAN is a better way to build and operate networks.",
+   "url": "https://tellabs.com/solutions/pon/olan/"
+  },
+  "sources": [
+   {
+    "url": "https://tellabs.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tellabs.com/solutions/pon/olan/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tellabs.com/solutions/pon/efficiencies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tellabs.com/solutions/pon/sustainability",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tellabs.com/",
+    "https://tellabs.com/solutions/pon/olan/"
+   ],
+   [
+    "https://tellabs.com/solutions/pon/olan/",
+    "https://tellabs.com/solutions/pon/efficiencies/",
+    "https://tellabs.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "PayLock provides a self-release vehicle boot that can be removed by the motorist without waiting for staff to return. The company also sells digital parking permits that let permit holders get approval online instead of visiting a service center. Additional offerings include license plate recognition enforcement tools, a scofflaw-location analytics tool called Opti-Route, and a real-time dashboard called Stat-Trak.",
+   "PayLock sells these parking management solutions to municipalities, universities and private entities. The company works with parking administrators in both public and private settings to manage parking as a limited resource."
+  ],
+  "quote": {
+   "text": "More than just boots.",
+   "url": "https://paylock.com/"
+  },
+  "sources": [
+   {
+    "url": "https://paylock.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://paylock.com/solutions/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://paylock.com/solutions/"
+   ],
+   [
+    "https://paylock.com/",
+    "https://paylock.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

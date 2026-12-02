@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://www.skymira.com/blog/transition-to-the-future-the-best-msat-alternative-for-users-who-need-more"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Skymira is a mission-critical RoIP provider whose secure SkyPTT platform extends land mobile radio coverage over satellite, cellular, and other IP networks without requiring organizations to replace existing radio systems. The company offers RoIP gateways such as the 4-Wire IP Relay, rapid-deployable GoKITs, GPS tracking and mapping, and radio interoperability solutions that connect brands including Motorola, Kenwood, EF Johnson, BK, and Tait. These solutions connect over satellite networks such as Starlink, Amazon LEO, Intelsat, Iridium, and OneWeb, and support interoperability across P25, DMR, NXDN, TETRA, and analog radio standards.",
+   "Public safety and law enforcement agencies, electric cooperatives, utilities, wildland fire, federal government agencies, military operations, and remote or disaster-related organizations use Skymira's solutions. The company has developed satellite-based solutions for critical communications since 1998, and its customers include law enforcement, federal agencies, energy providers, and first responders."
+  ],
+  "quote": {
+   "text": "When you hit the PTT button your call goes through \u2013 every time",
+   "url": "https://www.skymira.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.skymira.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.skymira.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.skymira.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.skymira.com/"
+   ],
+   [
+    "https://www.skymira.com/",
+    "https://www.skymira.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

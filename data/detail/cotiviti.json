@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Cotiviti works with more than 200 healthcare payers and health systems, including all of the top 25 plans in the United States, to deliver payment accuracy, risk adjustment, quality improvement, and consumer engagement programs. The company takes in billions of clinical and financial data points and analyzes them to help clients discover ways to improve efficiency and quality of care. Cotiviti also supports the retail industry with audit and recovery services to increase efficiency and align strategy and resource allocation.",
+   "Cotiviti connects data, workflows, and intelligence across the healthcare ecosystem, serving payers, providers, and government programs. Its solutions help organizations connect and exchange healthcare data, transform data into action across risk adjustment and quality improvement, and improve payment accuracy across the claims lifecycle."
+  ],
+  "quote": {
+   "text": "Cotiviti connects data, workflows, and intelligence across the healthcare ecosystem, helping payers, providers, and government programs operate with greater accuracy, efficiency, and confidence.",
+   "url": "https://www.cotiviti.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.cotiviti.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cotiviti.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cotiviti.com/about/csr",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cotiviti.com/about/associations",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cotiviti.com/about"
+   ],
+   [
+    "https://www.cotiviti.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

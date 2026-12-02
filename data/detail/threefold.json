@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Threefold builds AI agents that automate city service delivery, handling inbound calls, routing requests, and keeping field crews synchronized on one platform. The agents cover domains such as 311 and inbound calls, code enforcement, public works permits and utilities, city clerk and legal research, and cross-department workflow routing. One agent rides along with inspectors to capture voice notes and auto-fill forms, while another searches municipal code and ordinances to answer resident questions with citations.",
+   "The company positions itself as building software specifically for local government teams, replacing outdated tools with an AI platform tailored to how cities operate. Implementation is done department by department, with the team embedding on-site to map workflows and connect to existing systems like 311, permitting, billing, and GIS. A city chief information officer described the product as helping departments coordinate service requests and work orders without a lengthy implementation process."
+  ],
+  "quote": {
+   "text": "Agents fill the gaps \u2014 not the seats .",
+   "url": "https://www.threefold.ai"
+  },
+  "sources": [
+   {
+    "url": "https://www.threefold.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.threefold.ai/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.threefold.ai"
+   ],
+   [
+    "https://www.threefold.ai/about",
+    "https://www.threefold.ai"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

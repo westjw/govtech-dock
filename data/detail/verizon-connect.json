@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Verizon Connect provides GPS fleet management software that gives near real-time visibility over vehicles, drivers, and daily operations. The platform includes AI dashcam video solutions for driver safety, equipment and asset tracking software for heavy and non-powered equipment, and DOT compliance tools such as ELD and DVIR. It also supports field service and workforce management by integrating route optimization and job tracking for dispatch teams.",
+   "The company serves industries such as construction and heavy equipment, transportation and logistics, and services and specialty trades. It also offers compliance software built around Department of Transportation rules, including electronic logging devices and hours of service tracking for commercial drivers. Asset tracking hardware is designed for both powered equipment like loaders and cranes and non-powered equipment such as trailers and containers."
+  ],
+  "quote": {
+   "text": "GPS fleet management software",
+   "url": "https://www.verizonconnect.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.verizonconnect.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.verizonconnect.com/solutions/gps-fleet-tracking-software/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.verizonconnect.com/solutions/gps-asset-tracking/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.verizonconnect.com/solutions/dot-compliance/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.verizonconnect.com"
+   ],
+   [
+    "https://www.verizonconnect.com",
+    "https://www.verizonconnect.com/solutions/dot-compliance/",
+    "https://www.verizonconnect.com/solutions/gps-asset-tracking/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "HOTB provides cloud-based SaaS platforms and operational services that power large-scale government and healthcare programs, covering everything from funding disbursement to compliance oversight. The product line includes a centralized platform to manage the complete grant lifecycle from application intake through award, disbursement, and final reporting. Other offerings include a loan reservation system and down payment assistance tool with real-time tracking and fund allocation, plus structured workflows for energy assistance program delivery.",
+   "Beyond software, HOTB offers application processing and underwriting services covering intake, eligibility review, documentation, and decision workflows."
+  ],
+  "quote": {
+   "text": "HOTB supports government and healthcare organizations in managing complex, high-impact programs where compliance, accuracy, and accountability are critical.",
+   "url": "https://hotbsoftware.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://hotbsoftware.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://hotbsoftware.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://hotbsoftware.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://hotbsoftware.com/",
+    "https://hotbsoftware.com/products/"
+   ],
+   [
+    "https://hotbsoftware.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

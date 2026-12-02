@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The app helps people navigate cities by showing nearby transit options and letting them plan trips on foot, bike, bus, or train. It shows real-time arrival information pulled from data sources rather than fixed schedules, and it helps riders find transfers between routes. Step-by-step navigation guides riders through their commute, telling them when to leave, when their stop is approaching, and when to get off.",
+   "Riders contribute to the app themselves, sharing real-time bus and train locations with others nearby through crowdsourcing. The company also collects rider feedback on trips and says it works with transit agencies to improve service based on that feedback. The app is used across more than a thousand cities and is funded by a combination of riders and transit agencies rather than advertising."
+  ],
+  "quote": {
+   "text": "Your license to a car-free \u00a0life",
+   "url": "https://transitapp.com"
+  },
+  "sources": [
+   {
+    "url": "https://transitapp.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://transitapp.com"
+   ],
+   [
+    "https://transitapp.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

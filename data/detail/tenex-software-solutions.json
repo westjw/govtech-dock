@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tenex Software Solutions provides technology for election offices, describing itself as a single solution for the modern elections office. The company has offered election technology for over two decades, aiming to help election offices automate their processes.",
+   "Its product lineup includes a voter check-in tool for Election Day, election night reporting through Live Results, and call center tracking via Election Response. Other named tools include Ready Board for managing precincts and tasks, Election AIM for asset and inventory management, 10xUniversity as a cloud-based learning management system, Election Force for onboarding and payroll, and Voter Central for voter registration management. The site also references Election ToDo for task and project scheduling and a digital records retention solution, alongside electronic poll books."
+  ],
+  "quote": {
+   "text": "A single solution for the modern elections office",
+   "url": "https://www.tenexsolutions.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.tenexsolutions.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tenexsolutions.com"
+   ],
+   [
+    "https://www.tenexsolutions.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

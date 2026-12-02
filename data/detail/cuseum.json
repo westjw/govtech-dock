@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Choosing Member Engagement Software in 2027: What Museum Teams Should Test in Every Demo",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cuseum.com/blog/member-engagement-software-demo-checklist"
+  },
+  {
    "date": "2026-11-25",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "What Museums Can Learn From Brand Loyalty Strategies in 2027",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "How to Run a Museum Guest Pass Referral Program",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Museum Membership Renewal Rate: A Practical Measurement Guide for 2027",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "What Google Wallet's New Design Means for Membership Cards",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How to Win Back Lapsed Museum Members: A 2027 Playbook",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "QR Code on Membership Cards: How Museums Get Them Right in 2027",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "What We Heard at AMMC 2026: Three Membership Lessons to Plan Around in 2027",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-03",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "How the Jewish Museum Vienna Leveraged Digital to Take a Special Exhibition Beyond Its Walls",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-31",
    "headline": "What Apple Wallet's Latest Style Upgrade Means for Membership Cards",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-10-08",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "AZA 2026 Recap: Quick Wins for Zoo and Aquarium Membership",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Museum Membership Marketing: Plan Every Campaign Around Its Goal",
    "kind": "press",
    "kind_rule": null,
    "url": "https://cuseum.com/blog/museum-membership-marketing-campaigns"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "card-date",
-   "first_seen": "2026-10-05",
-   "headline": "What Keeps Members Engaged: Lessons From Three Museums",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cuseum.com/blog/museum-member-engagement-strategies"
   }
  ],
  "profile": {

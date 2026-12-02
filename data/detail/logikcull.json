@@ -108,5 +108,43 @@
    "kind_rule": null,
    "url": "https://logikcull.com/blog/more-people-are-asking-fewer-people-are-answering"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Logikcull sells software for handling public records requests, subpoenas, and legal discovery, aimed at educational institutions from small school districts to major universities. The platform lets requesters submit and track public records requests through a branded portal, pulls data directly from sources like Google Vault, Slack, Microsoft 365 or Box, and automatically identifies and redacts sensitive data such as Social Security numbers and addresses. Completed, redacted records are then published back to the requester through the same portal, covering the process from first request to final disclosure.",
+   "Beyond public records, Logikcull offers a broader eDiscovery product covering collection, processing, search, review and production of electronically stored information for disputes and investigations."
+  ],
+  "quote": {
+   "text": "Logikcull is trusted by the biggest (and smallest) educational institutions to ace education law requirements.",
+   "url": "https://logikcull.com/education"
+  },
+  "sources": [
+   {
+    "url": "https://logikcull.com/education",
+    "fetched_on": null
+   },
+   {
+    "url": "https://logikcull.com/product/ediscovery",
+    "fetched_on": null
+   },
+   {
+    "url": "https://logikcull.com/product/logikcull-ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://logikcull.com/product/legal-hold",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://logikcull.com/education"
+   ],
+   [
+    "https://logikcull.com/product/ediscovery"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

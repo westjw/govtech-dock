@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TurboPass produces verification reports covering income, employment, identity and residency, generated after an invited consumer connects their accounts or scans their ID. Its product lineup includes a Govt. Benefits Report covering SSI, SSDI and benefits documentation, an Instant Income Report, paystub authentication, KYC and identity verification, proof of address from utility data, and insurance coverage tracking. The process works by texting an invitation to a buyer, who connects accounts or scans an ID, after which an AI-generated report becomes available for review.",
+   "The site organizes its offering by industry, including a Government / PHA solutions category alongside others. Reports are also described as ready quickly after the consumer completes the verification steps."
+  ],
+  "quote": {
+   "text": "Instant proof of Income, Employment, Identity, and Residency",
+   "url": "https://turbopassusa.com"
+  },
+  "sources": [
+   {
+    "url": "https://turbopassusa.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://turbopassusa.com"
+   ],
+   [
+    "https://turbopassusa.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

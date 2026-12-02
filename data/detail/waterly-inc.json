@@ -36,5 +36,40 @@
    "kind_rule": null,
    "url": "https://www.waterly.com/blog/feedback"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Waterly sells software for water and wastewater systems that replaces manual clipboards, spreadsheets, and binders with digital data entry for operations. The product calculates chemical dosages, tracks trends in plant performance, stores lab sample results, and generates regulatory compliance reports for submission to agencies. It also connects to SCADA and other instruments through partner integrations and produces reports in formats such as PDF, CSV, and XML for regulatory needs.",
+   "Buyers include water and wastewater utilities ranging from small standalone systems to large enterprise operations, including contract operations providers."
+  ],
+  "quote": {
+   "text": "Built from the ground up by water operators\u2026for water operators, Waterly Rounds enable you to simplify operations next week , not next year.",
+   "url": "https://www.waterly.com/products"
+  },
+  "sources": [
+   {
+    "url": "https://www.waterly.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.waterly.com/why-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.waterly.com/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.waterly.com",
+    "https://www.waterly.com/products"
+   ],
+   [
+    "https://www.waterly.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

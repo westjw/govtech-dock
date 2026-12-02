@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/how-to-transform-fragmented-agreement-tools-into-a-strategic-enterprise-platform"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Docusign sells an agreement management platform that lets users analyze agreements with AI, sign documents electronically, and automate workflows. The platform supports sending, signing and tracking documents from almost any device, including collaborative commenting and shared templates. It also offers Contract Lifecycle Management software to create, review, negotiate, route and manage contracts.",
+   "Docusign markets its products across multiple business functions, including Sales, Customer Experience, Procurement, Human Resources, and Legal. For procurement teams, it offers tools to streamline intake-to-procurement workflows while maintaining compliance. Agreement Preparation tools are used by financial and insurance organizations for loan agreements, mortgage paperwork and insurance forms."
+  ],
+  "quote": {
+   "text": "Analyze agreements with AI, sign documents electronically, and automate workflows with the Intelligent Agreement Management (IAM) platform.",
+   "url": "https://www.docusign.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.docusign.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.docusign.com/products/clm",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.docusign.com/products/platform/ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.docusign.com/products/agreement-preparation",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.docusign.com",
+    "https://www.docusign.com/products/clm"
+   ],
+   [
+    "https://www.docusign.com",
+    "https://www.docusign.com/products/agreement-preparation"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

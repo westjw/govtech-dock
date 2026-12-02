@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Plum Identity uses behavioral analytics to validate identities at the time of application, without the use of Personally Identifiable Information. The system calculates a risk score using tens of thousands of data points to identify stolen and synthetic identities, bots, drophouses, mules, suspicious devices, and foreign and domestic fraud organizations, all prior to payment. The company positions itself as built to government standards and serving clients that require fraud prevention solutions respecting privacy.",
+   "Setup involves deploying a single line of JavaScript code on an application page that collects behavioral data with each keystroke and transmits it for analysis. A setup wizard detects form fields and matches them to detection models, letting users choose which fields to track and which fraud prevention models to apply. The system then delivers real-time risk scores through a dashboard so fraudulent applications can be stopped before payment and before entering the approval workflow."
+  ],
+  "quote": {
+   "text": "Plum is the first \u201cbuilt to government standards\u201d identity validation solution.",
+   "url": "https://www.plumidentity.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.plumidentity.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.plumidentity.com/product",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.plumidentity.com"
+   ],
+   [
+    "https://www.plumidentity.com/product"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

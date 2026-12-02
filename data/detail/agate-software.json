@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Agate Software provides grant management software and related services to government agencies, with its IntelliGrants IGX platform allowing clients to manage the complete lifecycle of their grants. The platform supports the grant process from the initial application through closeout, and the company also provides maintenance for the full suite of IGX Solutions products.",
+   "Agate Software developed IntelliGrants in 1997 and has since introduced Core CVC for crime victim compensation agencies and BEPro for vendors operating under the Randolph-Sheppard Act. The IntelliGrants IGX solution is used by more than 120 clients across 34 states, continuing to serve state and local government agencies and nonprofit organizations."
+  ],
+  "quote": {
+   "text": "Core CVC focuses on the unique processes of crime victim compensation agencies, while BEPro serves the needs of visually impaired food service vendors operating under the Randolph-Sheppard Act.",
+   "url": "https://agatesoftware.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://agatesoftware.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://agatesoftware.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://agatesoftware.com"
+   ],
+   [
+    "https://agatesoftware.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

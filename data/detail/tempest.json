@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tempest provides software, web, and digital marketing solutions built for Destination Organizations to help them grow and strengthen their communities. The company positions itself as the only provider offering integrated CRM, website, and marketing solutions built specifically for this industry. It also offers a Destination Management Cloud Platform as part of its product lineup.",
+   "Tempest describes itself as a company built exclusively to support the destination marketing industry, combining strategy, creativity, and technology. Within client organizations, Tempest works across sales, sports, marketing, membership, and operations teams."
+  ],
+  "quote": {
+   "text": "Tempest is the only provider offering integrated CRM, website, and marketing solutions built exclusively for Destination Marketing Organizations.",
+   "url": "https://www.tempest.im"
+  },
+  "sources": [
+   {
+    "url": "https://www.tempest.im",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tempest.im/who-we-are/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tempest.im/who-we-are/our-team/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tempest.im"
+   ],
+   [
+    "https://www.tempest.im/who-we-are/",
+    "https://www.tempest.im"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-24",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Why cost cutting falls short in financial services IT",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "What major IT outages reveal about digital resilience",
    "kind": "press",
@@ -64,6 +64,15 @@
    "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-safe-place-to-run-for-ai/"
   },
   {
+   "date": "2026-11-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-04",
+   "headline": "Zero Trust for AI agents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-zero-trust/"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "card-date",
    "first_seen": "2026-11-05",
@@ -83,15 +92,6 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "card-date",
-   "first_seen": "2026-11-04",
-   "headline": "Zero Trust for AI agents",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-zero-trust/"
-  },
-  {
-   "date": "2026-11-04",
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Agents run on the endpoint. Secure them there.",
@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-oss-expands-to-more-countries/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Omnissa sells a digital workspace platform that unifies endpoint management, digital employee experience, security, and virtual desktops and apps. The platform also includes tools such as Workspace ONE Intelligent Hub, Mobile Threat Defense, and the Secure Access Suite to address device management, employee experience, and compliance needs.",
+   "Omnissa builds solutions by industry, including education, financial services, healthcare, federal government, and public sector. The company states its platform supports regulated sectors, naming federal government and public sector alongside financial services and healthcare."
+  ],
+  "quote": {
+   "text": "Omnissa Elara helps enterprises govern AI agents and automations with context, trust and control before actions happen.",
+   "url": "https://www.omnissa.com/platform/"
+  },
+  "sources": [
+   {
+    "url": "https://www.omnissa.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.omnissa.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.omnissa.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.omnissa.com/solutions/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.omnissa.com/platform/",
+    "https://www.omnissa.com/products/"
+   ],
+   [
+    "https://www.omnissa.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

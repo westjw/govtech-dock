@@ -90,5 +90,45 @@
    "kind_rule": null,
    "url": "https://www.hackerone.com/blog/ai-vulnerability-discovery-remediation-gap"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "HackerOne sells the H1 Platform, a system that continuously discovers, validates, prioritizes, and remediates exploitable security risk across an organization's attack surface. The platform includes AI-driven pentesting designed to scale with an organization's attack surface, going beyond what time-boxed engagements can cover. A product called H1 Continuous Testing continuously finds, validates, and proves exploitable vulnerabilities in applications using specialized AI agents.",
+   "An AI orchestration layer called Hai coordinates agents across the platform, scoring and validating findings and routing confirmed exposures to the right owner. The platform also draws on an elite community of security researchers who work alongside the automated system to find what automated testing alone cannot. Managed and professional services are offered to help customer programs reach full operational maturity faster."
+  ],
+  "quote": {
+   "text": "The H1 Platform reduces risk by uncovering, validating, and fixing the vulnerabilities that actually matter",
+   "url": "https://www.hackerone.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.hackerone.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hackerone.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hackerone.com/platform/hai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hackerone.com/product/h1-continuous-testing",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hackerone.com/platform",
+    "https://www.hackerone.com/",
+    "https://www.hackerone.com/product/h1-continuous-testing"
+   ],
+   [
+    "https://www.hackerone.com/platform"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

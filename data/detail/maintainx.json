@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Total Productive Maintenance: Three Lessons to Improve Implementation and Adoption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/total-productive-maintenance-lessons-for-adoption"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "The Industrial IoT Challenge: Connectivity vs. Value",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/industrial-iot-connectivity-vs-value"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "When Pressure Drives Your Actions, Culture Is Dead",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/psychological-safety-why-teams-speak-up-under-pressure"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -13,7 +40,7 @@
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
-   "headline": "Wrench Works Florida 2026 Recap",
+   "headline": "Done With Them, Not To Them: Lessons from Wrench Works Florida 2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/lessons-from-wrench-works-florida-2026"
@@ -40,7 +67,7 @@
    "date": "2026-11-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
-   "headline": "10 Ways To Get Operators Involved In Maintenance",
+   "headline": "10 Ways to Get Operators Involved in Maintenance: A guide to operator-led and operator-assisted maintenance",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/how-to-involve-operators-involved-in-maintenance"
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/clean-in-place-checklist"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Pre-Shift Equipment Inspection Checklist: Get Your Free Template Now",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/pre-shift-equipment-inspection-checklist"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "What's New at MaintainX: November 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/whats-new-at-maintainx-november-2026"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-23",
-   "headline": "Waites and MaintainX Partner to Connect Predictive Insights to Maintenance Execution",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/newsroom/waites-and-maintainx-partnership"
   }
  ],
  "profile": {

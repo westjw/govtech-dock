@@ -54,5 +54,42 @@
    "kind_rule": "Acquires",
    "url": "https://www.filevine.com/news/filevine-announces-lois-for-word-as-it-acquires-pincites/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Filevine sells a legal case management platform built around an AI system called LOIS that reads and acts across a firm's matters. The platform brings documents, data, and workflows into one system, with tools for depositions, e-signatures, document generation, timelines, and analytics built into the work. It also offers a contract lifecycle management product, Outlaw by Filevine, covering contract creation, execution, visibility, and compliance tracking.",
+   "The company positions itself as a single system of record for a range of organizations beyond individual law firms. Contract management buyers include legal teams, companies managing vendor agreements, and attorneys handling regulatory compliance such as healthcare or financial rules."
+  ],
+  "quote": {
+   "text": "The single source of truth for law firms, global enterprises, and government agencies.",
+   "url": "https://www.filevine.com/platform/?p=security-and-compliance"
+  },
+  "sources": [
+   {
+    "url": "https://www.filevine.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.filevine.com/platform/?p=security-and-compliance",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.filevine.com/platform/contract-lifecycle-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.filevine.com/",
+    "https://www.filevine.com/platform/?p=security-and-compliance",
+    "https://www.filevine.com/platform/contract-lifecycle-management/"
+   ],
+   [
+    "https://www.filevine.com/platform/?p=security-and-compliance",
+    "https://www.filevine.com/platform/contract-lifecycle-management/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

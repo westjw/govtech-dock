@@ -72,5 +72,31 @@
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/campaign-volunteer-tasks"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Vottiv is political campaign software covering canvassing, texting, phone banking, direct mail, polling and fundraising. The platform combines a shared voter file with canvassing, SMS and MMS texting, phone calling, direct mail design and printing, and rapid polling in one system. It also includes a Data Center for targeting audiences from the voter file and a tool that generates a complete campaign website from a few questions.",
+   "The product is built for candidates running at various levels, from local races up to the U.S. Senate. It is also offered to political consultants managing multiple client campaigns, to political parties, and to PACs and independent expenditure groups. Nonprofit organizations are offered discounted pricing as well."
+  ],
+  "quote": {
+   "text": "Campaigns rarely lose on effort. They lose in the seams between seven different tools. Vottiv removes the seams.",
+   "url": "https://www.vottiv.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vottiv.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vottiv.com"
+   ],
+   [
+    "https://www.vottiv.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

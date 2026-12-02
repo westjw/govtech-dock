@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Heron Power manufactures power electronics intended to advance a more efficient, reliable, and affordable electric grid. Its core offering is an integrated medium-voltage power conversion platform designed for large-scale power needs. The platform is described as achieving single-stage conversion at 98.6% DC-to-MV efficiency with software-defined controls and a fail-operational design rated at 99.5% availability.",
+   "The company points to rising electricity demand from electrification, manufacturing, and AI as the reason grid power hardware needs new solutions. Heron is building a manufacturing facility intended to produce 40 GW of its Heron Links product annually starting in late 2027."
+  ],
+  "quote": {
+   "text": "Built for the grid ahead",
+   "url": "https://heronpower.com"
+  },
+  "sources": [
+   {
+    "url": "https://heronpower.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://heronpower.com/company/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://heronpower.com/company/about",
+    "https://heronpower.com"
+   ],
+   [
+    "https://heronpower.com/company/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

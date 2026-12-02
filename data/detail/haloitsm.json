@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Halo sells IT service management software covering incident and major incident handling, service requests, change enablement, problem management, asset and configuration data, and reporting. The platform lets teams build service catalogue items with forms, approvals, tasks and automation for common requests such as access, software, hardware, onboarding and offboarding. It also includes omnichannel ticketing that brings email, chat, phone and social conversations into one queue for support teams.",
+   "Halo includes over 1,000 out-of-the-box reports covering tickets, SLAs, teams, services, assets, changes, problems and customer satisfaction. Pricing is described as all-inclusive, with incident, request, change, problem, asset, CMDB, knowledge, automation, reporting and self-service capabilities included from day one."
+  ],
+  "quote": {
+   "text": "Every capability, every user, one published price.",
+   "url": "https://usehalo.com/haloitsm"
+  },
+  "sources": [
+   {
+    "url": "https://usehalo.com/haloitsm",
+    "fetched_on": null
+   },
+   {
+    "url": "https://usehalo.com/platform/omnichannel-ticketing",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://usehalo.com/haloitsm",
+    "https://usehalo.com/platform/omnichannel-ticketing"
+   ],
+   [
+    "https://usehalo.com/haloitsm"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

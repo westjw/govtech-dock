@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-11-25",
+   "date_source": "index-text",
+   "first_seen": "2026-11-30",
+   "headline": "After November 3: Documenting Your Election Print Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://phoenixelectionprinting.com/blog/documenting-your-election-print-process"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "index-text",
+   "first_seen": "2026-09-05",
+   "headline": "Your MOVE Act Ballot Mailing Deadline Checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://phoenixelectionprinting.com/blog/the-move-act-explained"
+  },
+  {
    "date": "2026-10-29",
    "date_source": "json-ld",
    "first_seen": "2026-10-29",
@@ -82,15 +100,6 @@
    "url": "https://phoenixelectionprinting.com/blog/how-printing-choices-protect-election-integrity"
   },
   {
-   "date": "2026-01-29",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The MOVE Act Explained: A Boards-of-Election Compliance Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://phoenixelectionprinting.com/blog/the-move-act-explained"
-  },
-  {
    "date": "2025-12-30",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://phoenixelectionprinting.com/blog/accessible-ballot-design"
-  },
-  {
-   "date": "2025-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "print solutions for smooth elections",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://phoenixelectionprinting.com/blog/print-solutions-for-smooth-elections"
   }
  ],
  "profile": {

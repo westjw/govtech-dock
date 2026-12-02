@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.argyle.com/blog/consumer-permissioned-verifications-what-they-are-why-they-matter"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Argyle operates a consumer-permissioned verification platform that lets consumers share income, employment, and asset data directly from payroll and bank sources. The platform is built for businesses to automate verification tasks and replace manual document collection with direct-source data. Customers include mortgage lenders, credit unions, a background check company, and a tenant screening service, who use Argyle to verify income and employment for loans, credit decisions, and screening.",
+   "NFM Lending, a multi-state mortgage banker, used Argyle to automate income and employment verification for borrowers during loan origination."
+  ],
+  "quote": {
+   "text": "The consumer-permissioned verification platform",
+   "url": "https://www.argyle.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.argyle.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.argyle.com/customers",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.argyle.com/customers/nfm-lending",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.argyle.com/customers/regional-finance",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.argyle.com/",
+    "https://www.argyle.com/customers"
+   ],
+   [
+    "https://www.argyle.com/customers/nfm-lending"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

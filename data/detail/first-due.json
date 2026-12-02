@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-23",
+   "date_source": "dateline",
+   "first_seen": "2026-11-30",
+   "headline": "First Due Named to Deloitte\u2019s 2026 Technology Fast 500\u2122 for the Second Consecutive Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.firstdue.com/news/first-due-named-to-deloittes-2026-technology-fast-500-tm-for-the-second-consecutive-year"
+  },
+  {
    "date": "2026-01-12",
    "date_source": "dateline",
    "first_seen": "2026-09-09",

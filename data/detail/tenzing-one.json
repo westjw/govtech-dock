@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tenzing One is a capital project management system built for capital project owners, bringing RFIs, change orders, documentation, punch lists, risks, budgets, and communication into one destination designed around the owner's process rather than a contractor's workflow. The platform centralizes documentation, RFIs, change orders, punch lists, and correspondence into a single source of truth, and tracks risks, budgets, approvals, and project status across an entire capital portfolio. It offers real-time portfolio dashboards covering cost, schedule, risk, and exposure, along with budgeting, forecasting, schedule oversight, and audit-ready logs for board packets and council meetings.",
+   "Tenzing One functions as a system of record so Owners Representatives can oversee healthcare facilities, K-12 programs, civil construction, sustainable construction, and data center construction from one environment. The platform was designed by experienced owner's representatives and is used in-house at CCS International, one of Chicagoland's owner's representative companies."
+  ],
+  "quote": {
+   "text": "Stop chasing project information. Start managing it.",
+   "url": "https://tenzingone.com"
+  },
+  "sources": [
+   {
+    "url": "https://tenzingone.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tenzingone.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tenzingone.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tenzingone.com/solutions/capital-project-management-system-for-owners-representatives/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tenzingone.com",
+    "https://tenzingone.com/solutions/capital-project-management-system-for-owners-representatives/"
+   ],
+   [
+    "https://tenzingone.com/solutions/capital-project-management-system-for-owners-representatives/",
+    "https://tenzingone.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

@@ -108,5 +108,43 @@
    "kind_rule": null,
    "url": "https://www.action1.com/blog/mean-time-to-patch/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Action1 provides autonomous patch management and vulnerability remediation for Windows, macOS, and Linux endpoints, deploying patches from the cloud without VPNs or on-prem infrastructure. The platform covers unified cross-OS and third-party patching, vulnerability detection and remediation, hardware and software inventory tracking, and browser-based remote desktop access. It also supports specific operating systems including Windows desktops, Apple devices, and Linux distributions such as Ubuntu, RHEL, CentOS and Debian.",
+   "Action1 describes itself as an autonomous endpoint management platform that is cloud-native, configurable in five minutes, and free for the first 200 endpoints with no functional limits."
+  ],
+  "quote": {
+   "text": "Autonomous patch management and vulnerability remediation for Windows, macOS, and Linux endpoints.",
+   "url": "https://www.action1.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.action1.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.action1.com/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.action1.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.action1.com/case-studies/ark-schools-ensure-equal-opportunities-for-safe-learning-for-every-child-with-action1/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.action1.com/"
+   ],
+   [
+    "https://www.action1.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

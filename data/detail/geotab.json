@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Solving for the way customers work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/minds-behind-the-miles-ana-villegas/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/how-to-start-a-trucking-business/"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "Geotab's Response to PHP Vulnerabilities (CVE-2026-109618, CVE-2026-109619)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/php-vulnerability-response-cve-2026-109618-109619/"
   }
  ],
  "profile": {

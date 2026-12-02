@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tikler is a document workflow platform designed to create process and efficiency around all aspects of paperwork within governments. The platform lets teams create templates that capture required information, apply rule-based organization to avoid clutter, and automate the archiving and retention process of documents. On the product page, the company describes building blocks for a system of record aimed at Public Sector & Higher Ed teams, including document requests, approval workflows, and audit logs.",
+   "The about page states the company works with professional development organizations and trade associations in public and private sectors to educate members on information management best practices. Testimonials on the about page come from Georgia State University and Mississippi Regional Housing V, pointing to higher education and public housing authority customers. The homepage separately quotes the Port Arthur Housing Authority describing how the tool streamlined their manual document processes."
+  ],
+  "quote": {
+   "text": "Tikler is a document workflow platform designed to create process and efficiency around all aspects of paperwork within governments.",
+   "url": "http://www.tikler.io"
+  },
+  "sources": [
+   {
+    "url": "http://www.tikler.io",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.tikler.io/product",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.tikler.io/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://www.tikler.io",
+    "http://www.tikler.io/product"
+   ],
+   [
+    "http://www.tikler.io/about-us",
+    "http://www.tikler.io"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

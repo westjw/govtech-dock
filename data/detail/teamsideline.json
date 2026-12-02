@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TeamSideline provides sports league management software for organizations running youth and adult sports programs. The platform covers registration, scheduling, communications, and facilities management for leagues and clubs. It offers automated game and practice scheduling along with customizable player and team registration tools.",
+   "The software is built to handle any sport registration, whether for youth or adult, team or individual programs. The company lists sports associations, national organizations, Catholic Youth Organizations, parks and recreation departments, and American Youth Football as types of users. Testimonials come from league officials and youth sports organizations describing their use of the registration and scheduling system."
+  ],
+  "quote": {
+   "text": "We simplify league management for sports organizations",
+   "url": "https://www.teamsideline.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.teamsideline.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.teamsideline.com"
+   ],
+   [
+    "https://www.teamsideline.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

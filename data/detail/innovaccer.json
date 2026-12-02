@@ -99,5 +99,40 @@
    "kind_rule": null,
    "url": "https://innovaccer.com/gravity/resources/stories/ai-co-pilot-vs-autonomous-agent-why-the-framing-determines-the-roi"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Innovaccer sells an integrated healthcare platform that combines data, insights, and AI agents across clinical and administrative workflows. The platform includes agents for prior authorization, coding and documentation, care management, scheduling, and gap closure for quality and risk programs. The company positions its work around value-based care contracts, from full risk to fee-for-service arrangements.",
+   "Innovaccer works with healthcare organizations to supercharge their existing software with data intelligence and connected digital experiences. Its case studies describe engagements with accountable care organizations seeking to embed quality reminders and close documentation gaps across many electronic medical record systems. The case-study page also lists Public Sector among the industries Innovaccer serves alongside Provider, Payer, and Life Sciences."
+  ],
+  "quote": {
+   "text": "One integrated platform that puts data, insights, and AI agents to work across every clinical and administrative workflow.",
+   "url": "https://innovaccer.com/"
+  },
+  "sources": [
+   {
+    "url": "https://innovaccer.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://innovaccer.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://innovaccer.com/"
+   ],
+   [
+    "https://innovaccer.com/about",
+    "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

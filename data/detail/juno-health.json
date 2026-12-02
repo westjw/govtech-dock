@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://www.junohealth.com/blog/winning-strategies-for-a-successful-ehr-implementation"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Juno Health builds a cloud-based electronic health record platform intended to support the continuum of patient care across different healthcare settings. The company states its solutions apply across a range of facility types, from rural clinics to acute care hospitals to behavioral health facilities. Juno EHR is offered in distinct configurations, including a version built for acute care and a version built for behavioral health that centralizes patient data for care teams.",
+   "Juno Health operates as a division of Document Storage Systems, Inc., alongside other brands focused on health care technology and services. The company positions itself as developing software shaped directly by clinicians to address workflow and documentation needs in clinical settings."
+  ],
+  "quote": {
+   "text": "LEGACY EHR VENDORS GOT LAZY. WE GOT TO WORK.",
+   "url": "https://www.junohealth.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.junohealth.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.junohealth.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.junohealth.com"
+   ],
+   [
+    "https://www.junohealth.com/about-us"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

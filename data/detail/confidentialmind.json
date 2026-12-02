@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://confidentialmind.com/blog/generative-ai-in-education-and-research"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ConfidentialMind offers a private AI platform that runs on-premises or in a private cloud, giving instant access to LLMs, RAG, agents and other AI systems without the data leaving the customer's environment. The platform includes deployment tools, multitenancy, data connectors, observability, and compute management so organizations can run their own AI cloud across multiple locations. It supports Nvidia and AMD GPUs and exposes all AI systems and models as OpenAI-compatible API endpoints for developers building AI applications.",
+   "Governments can operate LLM, RAG, and agent workloads on their own infrastructure to deliver citizen services while keeping citizen, tax, and judicial data within sovereign boundaries. Universities use the platform to give researchers, faculty, and students governed AI environments, offering OpenAI-compatible APIs while keeping research IP and student records within their own IT environment."
+  ],
+  "quote": {
+   "text": "Run your own AI cloud. No data leaves your environment",
+   "url": "https://confidentialmind.com/"
+  },
+  "sources": [
+   {
+    "url": "https://confidentialmind.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://confidentialmind.com/solutions/enterprise",
+    "fetched_on": null
+   },
+   {
+    "url": "https://confidentialmind.com/solutions/public-sector",
+    "fetched_on": null
+   },
+   {
+    "url": "https://confidentialmind.com/solutions/universities",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://confidentialmind.com/"
+   ],
+   [
+    "https://confidentialmind.com/solutions/public-sector",
+    "https://confidentialmind.com/solutions/universities"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

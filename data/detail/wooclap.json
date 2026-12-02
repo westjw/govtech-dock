@@ -12,15 +12,6 @@
   {
    "date": "2026-11-20",
    "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "Best Sales Presentation Software for Your Sales Team",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/sales-presentation-software/"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "index-text",
    "first_seen": "2026-11-29",
    "headline": "Teaching languages in the age of AI: what if the real challenge is preserving cognitive effort?",
    "kind": "press",
@@ -28,13 +19,13 @@
    "url": "https://www.wooclap.com/en/blog/teaching-languages-ai/"
   },
   {
-   "date": "2026-11-17",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Data-informed teaching in practice at Ghent University and the University of Strasbourg",
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-21",
+   "headline": "Best Sales Presentation Software for Your Sales Team",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/data-informed-teaching/"
+   "url": "https://www.wooclap.com/en/blog/sales-presentation-software/"
   },
   {
    "date": "2026-11-13",
@@ -55,17 +46,8 @@
    "url": "https://www.wooclap.com/en/blog/top-interactive-presentation-tools/"
   },
   {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-07",
-   "headline": "The Best AI Quiz Generators",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/top-quiz-ia/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "index-text",
+   "date": "2026-11-06",
+   "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "AI Training for Employees: How to close the Skill Gaps and Drive Performance",
    "kind": "press",
@@ -91,15 +73,6 @@
    "url": "https://www.wooclap.com/en/blog/wooflash-digital-ecosystem/"
   },
   {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Corporate training solutions: success stories from our partners",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wooclap.com/en/blog/corporate-training-solutions-success-stories/"
-  },
-  {
    "date": "2026-10-30",
    "date_source": "index-text",
    "first_seen": "2026-11-06",
@@ -107,6 +80,59 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wooclap.com/en/blog/digital-transformation-in-higher-education/"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "index-text",
+   "first_seen": "2026-11-22",
+   "headline": "Neuroscience and education: how brain science is reshaping modern teaching",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/neuroscience-education/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "index-text",
+   "first_seen": "2026-11-06",
+   "headline": "Creating Wooclap events for learners with cognition and learning disabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/wooclap-support-cognition-disabilities/"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "index-text",
+   "first_seen": "2026-09-11",
+   "headline": "Wooflash in action: The edtech solution educators actually use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wooclap.com/en/blog/edtech-solutions-wooflash/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Wooclap offers live classroom polling and interactive activities that let every learner respond in real time during a session. The platform provides more than twenty question types along with AI tools that help facilitators choose formats and generate questions from existing materials. It integrates with tools instructors and trainers already use, including presentation software, video meeting platforms, and learning management systems.",
+   "Wooclap is built for educators at institutions, supporting classroom sessions from individual classrooms up to entire campuses. It is also built for corporate Learning and Development departments that want to build training sessions and gather input from teams during onboarding, events, and workshops. The company addresses both small teams and large organizations seeking engagement during training and brainstorming sessions."
+  ],
+  "quote": {
+   "text": "Engage your audience. Make learning active .",
+   "url": "https://www.wooclap.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.wooclap.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wooclap.com"
+   ],
+   [
+    "https://www.wooclap.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

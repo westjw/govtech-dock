@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TextByChoice provides a text message notification and SMS marketing platform intended to help organizations communicate with their audiences. The company offers two-way texting, list management, and compliance-driven opt-in tools as part of its messaging platform. It also provides a turnkey partner portal and APIs so businesses can integrate text messaging capabilities into their own platforms.",
+   "The platform was built as a commercial texting engine offering instant, two-way communication between organizations and their audiences. It serves small and large businesses, including enterprise clients, with solutions scaled to their list size and existing tools."
+  ],
+  "quote": {
+   "text": "Our messaging platform uses SMS technology to create a direct connection with the intended audience in real time",
+   "url": "https://textbychoice.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://textbychoice.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://textbychoice.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://textbychoice.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://textbychoice.com",
+    "https://textbychoice.com/products/"
+   ],
+   [
+    "https://textbychoice.com/about-us/",
+    "https://textbychoice.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

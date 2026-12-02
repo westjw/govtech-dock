@@ -108,5 +108,39 @@
    "kind_rule": null,
    "url": "https://tripshot.com/blog/5-ways-to-prepare-for-a-successful-return-to-the-office"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TripShot provides a platform that manages, tracks, and optimizes transportation services and fleets. The platform covers fixed route scheduling, on-demand flexibility, and ridepooling through FlexRide. It includes customizable dashboards for monitoring service level agreements, maintenance alerts, on-time performance, and GPS playback in real time.",
+   "TripShot also collects parking usage data and offers planning and analysis tools along with a digital wallet for payments and boarding. Buyers include transportation operators managing fleets, drivers using a single app for check-ins and vehicle assignments, and riders who use the app to pay fares and track vehicles."
+  ],
+  "quote": {
+   "text": "TripShot is a simple, powerful platform that manages, tracks, and optimizes transportation services and fleets.",
+   "url": "https://tripshot.com"
+  },
+  "sources": [
+   {
+    "url": "https://tripshot.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tripshot.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tripshot.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tripshot.com"
+   ],
+   [
+    "https://tripshot.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

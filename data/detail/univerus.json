@@ -108,5 +108,31 @@
    "kind_rule": "Acquires",
    "url": "https://www.univerus.com/post/univerus-acquires-capital-networks-limited-to-strengthen-growing-media-portfolio"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Univerus delivers tailored, mission-critical software solutions for public and private sectors, helping organizations in Utilities, Education, and beyond. Its product portfolio spans asset and field management, waste and recycling, workforce and HCM, sport and recreation, and utilities and energy software. It also offers ERP products built for specific sectors, including local government, education, nonprofit, and utilities.",
+   "The company brings these products together through a shared platform called UNITY, which connects modular data with shared sign-on and reporting. Univerus describes its customer base as organizations across utilities, municipalities, education, and non-profits seeking to operate efficiently."
+  ],
+  "quote": {
+   "text": "Smarter Software. Stronger Communities.",
+   "url": "https://www.univerus.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.univerus.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.univerus.com"
+   ],
+   [
+    "https://www.univerus.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

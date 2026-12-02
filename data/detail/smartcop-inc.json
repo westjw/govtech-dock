@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SmartCOP offers a suite of public safety software products including computer aided dispatch, records management, jail management, mobile computing, analytics, and web-based public access portals. SmartCAD is dispatch software for managing emergency calls and resources, while SmartJAIL tracks and manages every part of an inmate's stay in a correctional facility. SmartRMS is a records management system built for capturing, indexing, storing, and tracking information in compliance with state and federal reporting standards.",
+   "These systems are built for public safety agencies including police departments, sheriff's offices, state agencies, tribal law enforcement, campus police, fire and rescue services, detention and corrections, and conservation agencies. The software can be deployed on-premise, cloud-based through AWS GovCloud, or in a hybrid configuration to meet agency needs."
+  ],
+  "quote": {
+   "text": "SmartCOP offers a full suite of Public Safety software products every law enforcement organization.",
+   "url": "https://www.smartcop.com/products/"
+  },
+  "sources": [
+   {
+    "url": "https://www.smartcop.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartcop.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartcop.com/products/smartcad/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartcop.com/products/smartrms-2/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.smartcop.com/products/"
+   ],
+   [
+    "https://www.smartcop.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

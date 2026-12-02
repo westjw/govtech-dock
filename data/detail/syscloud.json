@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SysCloud provides automated, immutable cloud backup for SaaS applications and identity and access management systems such as Microsoft Entra ID and Google Admin Console. The platform addresses ransomware recovery by inspecting backup snapshots to identify encrypted or malicious files and allowing admins to restore a clean version. It also offers compliance and security tools including eDiscovery search, data change tracking, and archiving of inactive data based on retention policies.",
+   "SysCloud began as a cloud data migration tool for Google Workspace before expanding into backup and security services. The company extended its backup support to Microsoft Office 365 and Google Classroom, and eventually to seven cloud platforms in total. SysCloud frames itself as a data protection platform built specifically for organizations relying on SaaS applications."
+  ],
+  "quote": {
+   "text": "Automated and immutable backup for all critical SaaS apps and identity management system for business continuity.",
+   "url": "https://www.syscloud.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.syscloud.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.syscloud.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.syscloud.com"
+   ],
+   [
+    "https://www.syscloud.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

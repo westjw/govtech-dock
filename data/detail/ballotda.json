@@ -9,5 +9,36 @@
    "kind_rule": "Update",
    "url": "https://www.ballotda.com/blog/georgia-sb-189-july-1-deadline-election-officials"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "BallotDA provides election management software built for county, municipal and state election offices to manage the full election lifecycle from one connected system. The platform is organized into an Operations Suite, Intelligence Suite and Communications Suite covering poll worker scheduling, asset logistics, absentee ballots and FOIA audit work.",
+   "It also includes AI tools such as a help desk for staff, a statute search engine, a voter-facing chatbot, and turnout insight dashboards. A Communications Suite adds conversational bots, accessibility audits, outreach texting and event planning tools aimed at public-facing voter engagement."
+  ],
+  "quote": {
+   "text": "Election management software built for election offices",
+   "url": "https://www.ballotda.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.ballotda.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ballotda.com/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ballotda.com/",
+    "https://www.ballotda.com/solutions"
+   ],
+   [
+    "https://www.ballotda.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

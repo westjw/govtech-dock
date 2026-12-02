@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://www.coreview.com/blog/sharepoint-item-level-permissions-best-practices-in-an-ai-world"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "CoreView is a SaaS platform for managing and securing Microsoft 365 tenants, addressing configuration drift and unauthorized changes. The platform aligns tenant configurations with security baselines and detects exposure points such as guest users and external sharing. It also provides backup and restore of tenant configurations along with a forensic audit trail of changes.",
+   "The company positions itself as a SaaS platform for Microsoft 365 Tenant Resilience. It automates processes with prebuilt workflow actions to reduce manual administration and ticket escalations. It also helps organizations optimize license usage to reduce costs and attack surface."
+  ],
+  "quote": {
+   "text": "We are the leading SaaS platform for Microsoft 365 Tenant Resilience.",
+   "url": "https://www.coreview.com/about-us"
+  },
+  "sources": [
+   {
+    "url": "https://www.coreview.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.coreview.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.coreview.com/"
+   ],
+   [
+    "https://www.coreview.com/about-us",
+    "https://www.coreview.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

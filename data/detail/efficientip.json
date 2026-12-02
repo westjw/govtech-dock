@@ -108,5 +108,41 @@
    "kind_rule": null,
    "url": "https://efficientip.com/blog/enhance-visibility-and-control-with-unified-asset-discovery/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "EfficientIP provides SOLIDserver, a DDI suite covering DNS, DHCP and IP Address Management, designed as a single, scalable platform across on-premises and cloud environments. The DDI appliances automate IPv4 and IPv6 address management and VLANs and VXLANs while supporting multi-vendor DNS and DHCP services including Microsoft, ISC BIND, AWS Route 53, Azure DNS and Google Cloud Platform. A dedicated product also integrates with Microsoft DNS, DHCP and Active Directory environments to unify orchestration for enterprise-scale Windows network infrastructure.",
+   "The homepage frames the offering around network control, network automation, and network security built on DDI technology. A university case is also referenced among the supporting content for the IPAM for Microsoft product."
+  ],
+  "quote": {
+   "text": "EfficientIP enables Network Automation and strengthens DNS Security with DDI Technology to control and secure anywhere access to your enterprise and cloud applications.",
+   "url": "https://efficientip.com/"
+  },
+  "sources": [
+   {
+    "url": "https://efficientip.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://efficientip.com/products/solidserver-ddi/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://efficientip.com/products/ipam-for-microsoft/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://efficientip.com/products/solidserver-ddi/",
+    "https://efficientip.com/products/ipam-for-microsoft/"
+   ],
+   [
+    "https://efficientip.com/",
+    "https://efficientip.com/products/ipam-for-microsoft/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

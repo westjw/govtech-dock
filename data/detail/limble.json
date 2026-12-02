@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Limble Ranks #1 for Usability, Implementation, and Results in G2's Winter 2027 Reports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/news/g2-winter-2027-reports"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Limble's Triple-Digit Revenue Growth Marks Next Phase of Global Expansion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/news/2026-deloitte-fast-500"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "74% of Teams Are One Resignation Away from Losing an Asset's History",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/one-resignation-away-from-losing-an-assets-history"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://limblecmms.com/blog/meet-the-finalists-2026-limble-maintenance-hero-awards"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Fabricated Metals Maintenance: How Shops Stop Losing Hours to Breakdowns",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/fabricated-metals-maintenance"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "What Actually Breaks When Your CMMS Can't Talk To Your Other Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/when-your-cmms-cant-talk-to-your-other-systems"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "Limble to Unveil New State of Maintenance Research at 2026 Maintenance Hero Summit",
-   "kind": "product",
-   "kind_rule": "Unveil",
-   "url": "https://limblecmms.com/news/limble-maintenance-research-at-2026-maintenance-hero-summit"
   }
  ],
  "profile": {

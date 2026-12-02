@@ -18,5 +18,44 @@
    "kind_rule": null,
    "url": "https://repay.com/blog/why-payment-reminders-alone-dont-fix-delinquency"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "REPAY sells payment technology that lets businesses accept customer payments and automate payments to vendors and suppliers. Its payment acceptance tools include debit and credit card processing, ACH, digital wallets, phone and IVR payment channels, a mobile app, text pay, and one-click bill payment.",
+   "On the vendor side, REPAY automates outbound accounts payable payments, including virtual cards and ACH, and integrates with existing accounting software or ERP systems. The vendor payment platform also handles vendor enrollment, payment data security, and fraud protection tools such as ACH validation and positive pay. REPAY also offers this vendor payment automation to banks and financial institutions to resell under their own brand as part of commercial banking relationships."
+  ],
+  "quote": {
+   "text": "REPAY's payment automation platform removes the headaches, security concerns, and manual processes associated with making accounts payable (AP) payments to vendors and individuals.",
+   "url": "https://repay.com/solutions/vendor-payment-automation/"
+  },
+  "sources": [
+   {
+    "url": "https://repay.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://repay.com/company__trashed/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://repay.com/solutions/payment-acceptance/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://repay.com/solutions/vendor-payment-automation/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://repay.com/",
+    "https://repay.com/solutions/payment-acceptance/"
+   ],
+   [
+    "https://repay.com/solutions/vendor-payment-automation/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.chmura.com/blog/talent-intelligence-platforms-and-what-corporate-teams-should-evaluate-before-buying"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Chmura offers JobsEQ, a labor market research software platform that provides labor market data alongside a workspace to build charts, maps, and reports. Chmura also provides consulting support from economists for custom studies and impact analysis alongside the software.",
+   "The company serves HR and talent acquisition teams, economic developers, workforce boards and planners, site selectors, higher education and CTE leaders, and staffing firms. Corporate HR, compensation, and workforce teams use JobsEQ Trident and Salary Sonar to plan hiring and set competitive pay."
+  ],
+  "quote": {
+   "text": "JobsEQ gives you one workspace to explore the data, build the charts and maps, and assemble the finished report.",
+   "url": "https://www.chmura.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.chmura.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.chmura.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.chmura.com/solutions/corporate",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.chmura.com/solutions/education",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.chmura.com/solutions",
+    "https://www.chmura.com"
+   ],
+   [
+    "https://www.chmura.com",
+    "https://www.chmura.com/solutions/corporate"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.sailpoint.com/blog/secure-any-identity-any-application"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "SailPoint sells identity security software that connects every identity, entitlement, and risk signal across an enterprise through a unified platform called Atlas. The platform covers both human and non-human identities through two core products, Human Fabric for workforce governance and Agentic Fabric for AI agents and machines.",
+   "Human Fabric specifically automates provisioning, access certifications, and just-in-time access to enforce least privilege continuously across an organization. The company positions its tools for large enterprises managing employees, contractors, third-party vendors, and machine identities across cloud and on-premises environments."
+  ],
+  "quote": {
+   "text": "Own every agent agent machine bot human agent agent identity.",
+   "url": "https://www.sailpoint.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.sailpoint.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sailpoint.com/products/atlas",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sailpoint.com/products/identity-security",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sailpoint.com/products/human-fabric",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sailpoint.com/products/atlas",
+    "https://www.sailpoint.com/products/identity-security"
+   ],
+   [
+    "https://www.sailpoint.com/products/human-fabric",
+    "https://www.sailpoint.com/products/identity-security"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

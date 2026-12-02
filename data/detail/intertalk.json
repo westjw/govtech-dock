@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-04-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q1 2026",
    "kind": "product",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-03-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "InterTalk Deploys P25 Cloud-Hosted Dispatch for MACC 911",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-03-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "How Radio Dispatch Consoles Unite Analog, Digital, and Cloud Technologies In 2026",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2025-12-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q4 2025",
    "kind": "product",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2025-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Celebrate International Control Room Week with InterTalk",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2025-09-29",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q3 2025",
    "kind": "product",
@@ -91,8 +91,8 @@
    "url": "https://intertalksystems.com/blog/enlite-feature-update-q3-2025/"
   },
   {
-   "date": "2025-09-17",
-   "date_source": "index-text",
+   "date": "2025-09-18",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "InterTalk & Logic Wireless Partner for ANZ Dispatch",
    "kind": "press",
@@ -100,13 +100,53 @@
    "url": "https://intertalksystems.com/blog/intertalk-logic-wireless-partner-for-anz-dispatch/"
   },
   {
-   "date": "2025-08-20",
-   "date_source": "index-text",
+   "date": "2025-08-21",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "NENA Ontario Conference & Workshop \u2013 Booth 100",
    "kind": "press",
    "kind_rule": null,
    "url": "https://intertalksystems.com/blog/nena-ontario-conference-workshop-booth-100/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "InterTalk provides dispatch console systems that act as a bridge between radio, telephony, analog, digital, and data communications so dispatchers can manage operations from a single interface. Its product line includes the Enlite cloud and on-premises dispatch platform, which connects radio, telephone, and data systems and can be deployed on desktop, laptop, tablet, or smartphone. InterTalk also sells the Sentinel IP Radio Gateway, which converts analog radio circuits to IP for remote-site connectivity and supports multiple digital radio protocols.",
+   "Dispatch console customers are described as including police and fire departments, railways, and business enterprises."
+  ],
+  "quote": {
+   "text": "Our custom console solutions are in use by police and fire departments, railways, and business enterprises, and we continue to be the two way radio console vendor of choice for public safety, utility, and transportation agencies across North America.",
+   "url": "https://intertalksystems.com/"
+  },
+  "sources": [
+   {
+    "url": "https://intertalksystems.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://intertalksystems.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://intertalksystems.com/products/enlite/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://intertalksystems.com/products/enlite/sentinel-ip-radio-gateway/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://intertalksystems.com/",
+    "https://intertalksystems.com/products/enlite/",
+    "https://intertalksystems.com/products/enlite/sentinel-ip-radio-gateway/"
+   ],
+   [
+    "https://intertalksystems.com/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

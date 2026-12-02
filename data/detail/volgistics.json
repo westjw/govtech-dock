@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-30",
+   "headline": "Use Floating Subtotals to Track Service for Custom Times",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.volgistics.com/blog/use-floating-subtotals-to-track-service-for-custom-times/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,32 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.volgistics.com/blog/use-email-codes-to-personalize-messages/"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Advanced Options Let You Fine Tune Searches",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.volgistics.com/blog/advanced-options-let-you-fine-tune-searches/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Volgistics provides software for managing volunteers through the full volunteer cycle, from online applications to tracking hours and awards. The system lets volunteers submit applications, view opportunities, check schedules, and post hours through an organization's own website, and supports touchscreen kiosk sign-in and automatic text or email reminders. It can be used at a single site or across multiple sites, with local operators seeing only their site's volunteers while headquarters sets standards for all locations.",
+   "Volgistics markets itself to a range of organizations that manage volunteers, including parks and recreation departments alongside health care facilities, animal shelters, and others. It positions itself as suited to groups managing volunteers for settings such as hospitals, community kitchens, or festivals."
+  ],
+  "quote": {
+   "text": "Rely on Volgistics like your most loyal volunteer.",
+   "url": "https://www.volgistics.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.volgistics.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.volgistics.com"
+   ],
+   [
+    "https://www.volgistics.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
 }

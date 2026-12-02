@@ -1,8 +1,62 @@
 {
  "news": [
   {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Facial recognition for retail loss prevention: questions to ask before you buy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://safience.io/2026/11/retail-facial-recognition-questions-to-ask/"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Airport badge-holder vetting: what the rules require and where they fall short",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://safience.io/2026/11/airport-badge-holder-vetting/"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "December 2026 facial recognition rules watch: Muncie, New Jersey, New York and the UK",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://safience.io/2026/11/facial-recognition-rules-watch-december-2026/"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Known-offender identification for hospitals: eight questions to ask before you buy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://safience.io/2026/11/hospital-known-offender-identification-questions/"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Facial recognition rules in November 2026: New York City, Morgantown, Mobile and the UK",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://safience.io/2026/11/facial-recognition-rules-november-2026/"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "A face match is a lead, not probable cause: what New Jersey\u2019s A5423 would require",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://safience.io/2026/11/new-jersey-a5423-face-match-probable-cause/"
+  },
+  {
    "date": "2026-10-26",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Alternatives to open-web face search: what to ask before you buy",
    "kind": "press",
@@ -11,7 +65,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Five questions a council should put in writing before it approves public-safety technology",
    "kind": "press",
@@ -20,7 +74,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "What the Apple Photos ruling says about keeping a face template",
    "kind": "press",
@@ -47,66 +101,12 @@
   },
   {
    "date": "2026-10-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Biometrica Systems now operates as Safience",
    "kind": "press",
    "kind_rule": null,
    "url": "https://safience.io/2026/10/biometrica-systems-now-operates-as-safience/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Clearview AI alternatives: what to ask before you buy face search",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://safience.io/2026/10/clearview-ai-alternatives/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "What residents are rejecting when a city cancels its plate readers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://safience.io/2026/10/why-cities-are-cancelling-license-plate-reader-contracts/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "What goes into UMbRA",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://safience.io/2026/10/where-umbra-records-come-from/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Biometrica Systems now operates as Safience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://safience.io/2022/04/state-of-the-tribal-courts-a-statistical-view/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Biometrica Systems now operates as Safience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://safience.io/2022/02/millions-of-americans-are-victims-of-stalking-each-year/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Biometrica Systems now operates as Safience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://safience.io/2021/12/examining-the-homeland-security-effort-against-trafficking-through-the-blue-campaign/"
   }
  ],
  "profile": {

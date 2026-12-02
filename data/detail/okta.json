@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Okta provides single sign-on that gives employees, partners, and AI agents access to the applications they need from a unified platform. The platform unifies existing directories into one control plane and connects to thousands of pre-built integrations without custom code. Okta also sells governance tools specifically for AI agents, giving each agent an identity, enforcing least-privilege policies, and allowing a kill switch to revoke access.",
+   "A separate product, Cross App Access, is an OAuth extension that lets software vendors and enterprises manage secure agent-to-app and app-to-app connections. Okta markets this to enterprise IT admins who need to manage what connects and to see what is accessed."
+  ],
+  "quote": {
+   "text": "Powering access for Fortune 100s, governments, global brands, & counting",
+   "url": "https://www.okta.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.okta.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.okta.com/products/govern-ai-agent-identity/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.okta.com/solutions/cross-app-access/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.okta.com/products/single-sign-on-workforce-identity/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.okta.com/products/single-sign-on-workforce-identity/",
+    "https://www.okta.com/products/govern-ai-agent-identity/"
+   ],
+   [
+    "https://www.okta.com/solutions/cross-app-access/"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

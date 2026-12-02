@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tribute Technology provides a combined website and management platform built specifically for the funeral profession. The platform bundles management software, AI tools, online payment options, eCommerce, and personalized products for families into a single system. A cloud-based digital whiteboard lets a business manage operations rather than just individual cases.",
+   "Tribute Technology also offers marketing services through a partner to help funeral businesses reach families and communities. The company describes itself as the operating system connecting funeral homes and cremation businesses to the families and neighborhoods they serve."
+  ],
+  "quote": {
+   "text": "Tribute Websites bring stunning, completely customizable designs onto a single platform created specifically for the funeral profession.",
+   "url": "https://www.tributetech.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.tributetech.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tributetech.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tributetech.com"
+   ],
+   [
+    "https://www.tributetech.com",
+    "https://www.tributetech.com/about"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

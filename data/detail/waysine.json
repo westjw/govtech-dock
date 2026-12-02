@@ -1,0 +1,39 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Way Sine provides real-time signage solutions for the public transit industry, aiming to enhance the commuting experience for passengers and streamline operations for transit authorities. The product portfolio includes solar-powered LED signs for shelters and poles, E-paper displays, on-bus LED and infotainment systems, and voice announcement systems. The company also offers custom signage design and electronics design, prototyping and manufacturing capabilities.",
+   "Products are designed to integrate with existing CAD/AVL systems or GTFS feeds, and are managed through a content management system. That management system can also be used to control products from other sign manufacturers alongside Way Sine equipment. Pole mounted signs are built for quick installation, with a typical setup time described on the homepage."
+  ],
+  "quote": {
+   "text": "REAL-TIME INFORMATION SIGNAGE FOR PUBLIC TRANSIT",
+   "url": "https://www.waysine.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.waysine.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.waysine.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.waysine.com/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.waysine.com",
+    "https://www.waysine.com/about",
+    "https://www.waysine.com/products"
+   ],
+   [
+    "https://www.waysine.com/about",
+    "https://www.waysine.com"
+   ]
+  ],
+  "written_on": "2026-12-01",
+  "by_kind": "site"
+ }
+}

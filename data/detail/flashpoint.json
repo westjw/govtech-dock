@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "2026 Holiday Threat Assessment: Physical Security, Civil Unrest, and Cyber Risks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/2026-holiday-threat-assessment/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/inside-the-retail-fraud-underground-the-schemes-targeting-retailers/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "DefenderKiller: How Vulnerable Drivers Are Being Abused to Disable Endpoint Security",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/defenderkiller-how-vulnerable-drivers-are-being-abused-to-disable-endpoint-security/"
   }
  ],
  "profile": {
