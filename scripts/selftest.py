@@ -24172,6 +24172,27 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
         refused("a feed cut short", MAIN[:len(MAIN) // 2])
         refused("junk after the feed", MAIN + "<x/>")
         refused("an entity XML does not define", _tk_feed(_tk_item(title="Role&nbsp;x")))
+        # a 429 is the gate's own failure of the day, as every sister reader raises it:
+        # RateLimited with the host held for Retry-After, never a plain refusal that the
+        # discovery log would call a refusal (blind verify, 2026-12-02)
+        keep_hold = dict(ats._HOST_NOT_BEFORE)
+        rows, exc = read({FEED: Resp(429, "", {"Retry-After": "120"})})
+        if rows is not None or not isinstance(exc, ats.RateLimited) \
+                or f"{SLUG}.hire.trakstar.com" not in ats._HOST_NOT_BEFORE:
+            errors += fail(f"trakstar: a 429 was not raised as RateLimited and honoured at the gate: {exc!r}")
+        ats._HOST_NOT_BEFORE.clear()
+        ats._HOST_NOT_BEFORE.update(keep_hold)
+
+        class Cut(Resp):
+            """An answer that gives its first bytes and then breaks, as a wire does."""
+            def iter_content(self, chunk_size=1):
+                yield b"<rss"
+                raise __import__("requests").exceptions.ChunkedEncodingError("cut")
+        rows, exc = read({FEED: Cut(200, "<rss", {"Content-Type": "application/rss+xml"})})
+        if rows is not None or type(exc) is not ats.AtsError or "network error" not in str(exc):
+            errors += fail(f"trakstar: the network failing in the middle of the body was not an "
+                           f"AtsError 'network error' (a raw requests error would crash a caller that "
+                           f"catches AtsError): {exc!r}")
 
         # ---- parsed safely, by name and by place --------------------------------------
         for why, head, items in (
@@ -24194,7 +24215,9 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
                                    f"{exc}, {[u for u, _kw in sent]}")
         team = f"<job:team>{PEOPLE[0]}</job:team><author>{PEOPLE[1]}</author>" \
                f'<x:note xmlns:x="urn:x">{PEOPLE[2]}<x:more>{PEOPLE[2]}</x:more></x:note>' \
-               "<job:closeDte>2026-12-31</job:closeDte>"
+               "<job:closeDte>2026-12-31</job:closeDte>" \
+               f'<job:note><x:y xmlns:x="urn:x"><title>{PEOPLE[2]}</title><guid>{PEOPLE[2]}</guid>' \
+               f"<description>{PEOPLE[2]}</description></x:y></job:note>"
         odd = _tk_feed(_tk_item(extra=team))
         feed = ats.trakstar_feed(odd)
         rows, exc = read(odd)
