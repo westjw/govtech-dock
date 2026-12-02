@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "IAM gets you to the door; who's watching the room?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://delinea.com/blog/iam-gets-you-to-the-door"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://delinea.com/blog/ai-agent-security-who-ran-that-query"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "A Binance laptop gets owned; what matters is what it can reach",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://delinea.com/blog/the-binance-breach-what-can-be-reached-and-why-it-matters"
   }
  ]
 }

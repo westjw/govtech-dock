@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "What is an agentic endpoint? A guide for IT leaders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/what-agentic-endpoint-guide-it-leaders/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/why-cost-cutting-falls-short-financial-services-it/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-21",
+   "headline": "Workspace ONE UEM 2610: What's new for your fleet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/workspace-one-uem-2610-whats-new-your-fleet/"
   },
   {
    "date": "2026-11-23",
@@ -20,16 +38,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "Workspace ONE UEM 2610: What's new for your fleet",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/workspace-one-uem-2610-whats-new-your-fleet/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "9 Workspace ONE challenges and how Accelerator solves them",
    "kind": "press",
@@ -67,7 +76,7 @@
    "date": "2026-11-09",
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
-   "headline": "Zero Trust for AI agents",
+   "headline": "Zero Trust for AI agents: Containing the agentic endpoint",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-zero-trust/"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/news/omnissa-one-safe-place-to-run-release/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Omnissa extends Sovereign Solution for Workspace ONE to servers and more countries",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-oss-expands-to-more-countries/"
   }
  ],
  "profile": {

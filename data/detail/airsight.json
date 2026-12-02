@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-30",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-01",
    "headline": "AirGuard Mobile App: From Drone Alert to Answers in One Tap",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "Sharing Live Drone Data Across Agencies With AirGuard",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "Mobile Drone Detection for Parades, Marathons, and LA28",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "Holiday and New Year\u2019s Eve Drone Security for Event Teams",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "Super Bowl LXI Drone Security: How Airspace Is Protected",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "FEMA Counter-UAS Award: A Six-Month Implementation Plan",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "Drone Detection for Data Centers: Protecting AI Sites",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "Remote ID Receivers: What They Show and How They Work",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "Drone Sightings: How to Tell Drones From Planes and Stars",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-21",
    "headline": "Drone Detection Software: What It Does & What to Look For",
    "kind": "press",

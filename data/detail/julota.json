@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "MIH-CP and the Opioid Crisis: Putting Settlement Money Where It Works",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/reducing-ems-transports-opioid-use-settlement-money/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/alternative-response-programs-five-models-how-to-choose/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "What Is a Tri-Agency Co-Responder Model? (And Why More Cities Are Adopting It)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/what-is-a-tri-agency-co-responder-model-and-why-more-cities-are-adopting-it/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "MAS Deployment Series: Installing OpenShift for Maximo in Restricted AWS GovCloud Environments with ccoctl",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.interlocsolutions.com/blog/mas-deployment-series-installing-openshift-for-maximo-in-restricted-aws-govcloud-environments-with-ccoctl"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -10,8 +19,8 @@
    "url": "https://www.interlocsolutions.com/company/news/interloc-solutions-achieves-final-cmmc-level-2-certification"
   },
   {
-   "date": "2026-11-12",
-   "date_source": "index-text",
+   "date": "2026-11-13",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "From Maintenance History to Asset Insights: Building Confidence in IBM Maximo APM",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-06",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Bring Your Own AI Agent: Exploring the IBM Maximo MCP Server",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "From Pilot to Fleet: Exploring IBM Maximo Monitor at Scale",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "From Failure Modes to Work Orders: Exploring IBM Maximo Reliability Strategies",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Maximo Application Suite Security Bulletins November 2026",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.interlocsolutions.com/blog/mas-deployment-series-automating-a-workaround-for-fips-140-2-sunset-on-mas-installations"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "index-text",
-   "first_seen": "2026-10-13",
-   "headline": "AI Assisted Technical Documentation with BOB",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.interlocsolutions.com/blog/ai-assisted-technical-documentation-with-bob"
   }
  ],
  "profile": {

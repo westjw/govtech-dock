@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Malware in, verdict out: Sophos at AVAR 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/malware-in-verdict-out-sophos-at-avar-2026"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Malware in, verdict out: Sophos at AVAR 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/blog/malware-in-verdict-out-sophos-at-avar-2026"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/blog/from-assistance-to-authority-a-ciso-playbook-on-ai-governance"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "The day the FAA halted departures nationwide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/the-day-the-faa-halted-departures-nationwide"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Your training data is boring: Anomaly detection with LLMs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/your-training-data-is-boring-anomaly-detection-with-llms"
   }
  ],
  "profile": {

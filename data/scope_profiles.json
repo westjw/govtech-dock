@@ -2095,5 +2095,1531 @@
   ],
   "read_on": "2026-11-30",
   "by": "agent:scope-profiles-2026-11-30"
+ },
+ "adp": {
+  "does": "Payroll, tax, HR, time and benefits services for employers of every size; also sells public-sector editions (Workforce Now for the Public Sector, Vantage HCM for Public Sector) to state and local governments and schools, mainly through a cooperative purchasing contract.",
+  "buyers_why": "Overwhelmingly a business vendor (its small-business outside-sales program targets clients and prospects with 1-49 employees), with a distinct government and education line sold through OMNIA Partners to state and local entities and schools in all 50 states. A bare ADP sales title is therefore not SLED by default; the seat has to say government, education or public sector.",
+  "generic_title_rule": "'Sales Representative (Entry-Level B2B)' is the small-business seat (payroll, tax, HR, benefits for businesses of 1-49 employees), not public sector. Any other bare title with no ad stays UNCLEAR; a SLED seat would say government, education or public sector in title or ad.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "government and education",
+   "public sector",
+   "OMNIA Partners",
+   "state and local government entities",
+   "Workforce Now for the Public Sector"
+  ],
+  "gov_markers": [
+   "Public Sector",
+   "Government",
+   "Education",
+   "State and Local",
+   "OMNIA",
+   "school district",
+   "county",
+   "city"
+  ],
+  "non_gov_markers": [
+   "B2B",
+   "Entry-Level B2B",
+   "small business",
+   "1-49 employees"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://adp.com/who-we-serve/by-industry/government-education.aspx",
+    "quote": "Available to state and local government entities and educational institutions in all 50 states."
+   },
+   {
+    "url": "https://jobs.adp.com/en/jobs/282539/sales-representative-entry-level-b2b-augusta/",
+    "quote": "clients and prospects with 1-49 employees; identify and sign new clients for payroll, tax, human resources, benefits, and more"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "agiloft": {
+  "does": "Contract lifecycle management (CLM) software with a no-code, AI-assisted platform, sold as 'Enterprise CLM' to legal and procurement teams.",
+  "buyers_why": "Its home page logo wall and stories are mostly private organizations (pharma, medical technology, a university medical center, a technology reseller, a nonprofit), and it lists Government and Education among nine industries. Its government page shows public customers such as a county, a city, a school district and a community college, so SLED is a real but minority segment.",
+  "generic_title_rule": "'Enterprise Sales Manager' and 'Enterprise Account Manager' titles are enterprise-segment seats and name no buyer; with no ad words naming government or education customers they stay UNCLEAR, never B2B.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Government",
+   "Education",
+   "public sector"
+  ],
+  "gov_markers": [
+   "Government",
+   "Public Sector",
+   "State and Local",
+   "Education",
+   "county",
+   "city",
+   "school district"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Legal",
+   "Procurement",
+   "Healthcare",
+   "Financial Services",
+   "Pharma and Biotech"
+  ],
+  "federal_markers": [
+   "Federal"
+  ],
+  "sources": [
+   {
+    "url": "https://agiloft.com",
+    "quote": "Enterprise CLM that adapts to your business."
+   },
+   {
+    "url": "https://www.agiloft.com/solutions/government",
+    "quote": "King County replaced an outdated vendor platform"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "axon": {
+  "does": "Makes TASER conducted energy weapons, body cameras, in-car and fixed license plate cameras (Vehicle Intelligence, Outpost, Lightpost), the Axon Evidence cloud, Fusus real-time crime centers, Axon Air drones (Skydio partner, Dedrone counter-drone), Axon 911 (Prepared, Carbyne) and Axon Justice software for prosecutors.",
+  "buyers_why": "Its 10-K calls U.S. federal, state and local law enforcement its largest customer vertical, and lists federal, state and local governments, international governments, commercial enterprises and consumers as core customers. The domestic field and inside teams (Small City, Mid City, Majors, CEW, Corrections, Justice, Air, Vehicle Intelligence, 911) sell to city and county police, sheriffs, state patrol, state corrections, prosecutors and 911 centers, which is SLED. Enterprise (retail, healthcare, venues, finance), Federal (DHS, VA, CBP) and international are separate seats.",
+  "generic_title_rule": "A US 'Account Executive' or 'Key Account Executive' with a size tier (Small City, Mid City, Majors) or a product or vertical (CEW, Air, Corrections, Justice, Vehicle Intelligence, Axon 911) reads SLED: law enforcement. A title or ad that says Enterprise, commercial, F500, retail, healthcare, Federal, or a foreign country is not SLED. A bare title with no ad stays UNCLEAR because Enterprise and Federal teams share the same titles.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "law enforcement",
+   "police departments",
+   "sheriff's offices",
+   "state patrol",
+   "highway patrol",
+   "state departments of corrections",
+   "Corrections",
+   "Justice",
+   "prosecutors",
+   "district attorneys",
+   "PSAPs",
+   "Axon 911",
+   "Small City",
+   "Mid City",
+   "Majors",
+   "Key Account",
+   "CEW",
+   "TASER",
+   "Axon Air",
+   "drone as first responder",
+   "Vehicle Intelligence",
+   "Outpost",
+   "Lightpost",
+   "Fusus",
+   "real-time crime center"
+  ],
+  "gov_markers": [
+   "law enforcement agencies",
+   "sworn officers",
+   "police and sheriff's departments",
+   "City, County, and State",
+   "state police",
+   "highway patrol",
+   "state correctional systems",
+   "state departments of corrections",
+   "judicial customers",
+   "Public Safety Answering Points",
+   "RFPs",
+   "TASER",
+   "Small City",
+   "Mid City",
+   "Majors"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "commercial markets",
+   "F500",
+   "retail",
+   "healthcare",
+   "critical infrastructure",
+   "venues and events",
+   "financial services",
+   "Axon Body Workforce",
+   "verticals outside of public safety"
+  ],
+  "federal_markers": [
+   "Federal",
+   "federal agencies",
+   "DHS",
+   "CBP",
+   "Department of Veterans Affairs",
+   "DoD",
+   "FedCloud",
+   "international governments"
+  ],
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026011360/axon-20251231.htm",
+    "quote": "Our core customers across the public and private sectors include U.S. federal, state, and local governments, international governmental entities, commercial enterprises, and consumers. ... Our largest customer vertical is U.S. federal, state and local law enforcement."
+   },
+   {
+    "url": "https://www.axon.com/industries/enterprise",
+    "quote": "Axon for Enterprise extends that mission across industries. (Industries listed: Retail, Healthcare, Critical Infrastructure, Technology, Venues & Events, Financial Services.)"
+   },
+   {
+    "url": "https://www.axon.com/newsroom/press-releases/axon-reports-significant-momentum-across-federal-sector-as-u-s-government-fiscal-year-closes",
+    "quote": "Axon (Nasdaq: AXON), the global public safety technology leader, today announced recent contract awards reflecting the growing adoption of its technology ecosystem across federal agencies."
+   },
+   {
+    "url": "https://www.axon.com/industries/corrections",
+    "quote": "How Body-Worn Cameras Support Safety & Accountability at Indiana DOC (page names Virginia, New Hampshire, North Carolina and Indiana state corrections departments)."
+   },
+   {
+    "url": "https://www.axon.com/industries/justice",
+    "quote": "helps prosecutors and defense attorneys save time, reduce stress, and focus on delivering justice and fair trials (testimonials from district attorneys and public defenders offices)."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "buspatrol": {
+  "does": "School bus stop-arm and safety cameras with AI, run as fully managed, violator-funded programs: the vendor covers equipment and operations and is paid out of fines on drivers who pass stopped buses.",
+  "buyers_why": "It says it partners with school districts, municipalities and law enforcement. Programs run at no cost to the city, district or taxpayers, and each violation is reviewed by municipal staff before a fine issues. Every buyer is a school district, city or county, and the enabling laws are state and local, so the whole business is SLED.",
+  "generic_title_rule": "Any sales, account or business-development title at BusPatrol sells to school districts and local governments and reads SLED. Government-affairs and strategic account roles support that same sale.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Strategic Account Manager",
+   "Government Affairs",
+   "school districts",
+   "municipalities",
+   "law enforcement"
+  ],
+  "gov_markers": [
+   "school district",
+   "municipal",
+   "local government",
+   "law enforcement",
+   "superintendent",
+   "city council",
+   "public-sector"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.buspatrol.com/",
+    "quote": "We partner with school districts, municipalities, and law enforcement"
+   },
+   {
+    "url": "https://www.schoolbusfleet.com/news/connecticut-district-launches-school-bus-safety-program-with-buspatrol",
+    "quote": "The BusPatrol program is provided at zero cost to the city, school district, and taxpayers."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "civicplus": {
+  "does": "Software for local government: websites, 311/CRM, agendas and meetings, mass notification, recreation, plus a PDF accessibility product (DocAccess) sold to special districts and agencies.",
+  "buyers_why": "Its own site cites 13K+ local government customers and segments Local Government, Special Districts, K-12 Education, Higher Education, State Government and Public Safety. There is no commercial line, so any CivicPlus sales seat is SLED.",
+  "generic_title_rule": "A bare 'Account Executive' at CivicPlus is SLED: every customer is a city, county, special district, school or other public body.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "local government",
+   "special districts",
+   "public servants",
+   "municipal",
+   "residents"
+  ],
+  "gov_markers": [
+   "Special Districts",
+   "Local Government",
+   "Municipal",
+   "K-12",
+   "Public Safety",
+   "DocAccess",
+   "PDF Accessibility",
+   "Government Websites"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.civicplus.com/",
+    "quote": "13K+ local government customers. Segments: Local Government, Special Districts, K-12 Education, Higher Education, State Government, and Public Safety."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "crashplan": {
+  "does": "Backup, recovery and data-governance software for endpoints, servers and SaaS (Microsoft 365, Google Workspace), sold directly, through resellers and Microsoft partners, and to the public sector through a public-sector distributor.",
+  "buyers_why": "Mixed. CrashPlan's own site says its customers are 'across all industries and size of business, from small business to the very largest enterprise'. A public-sector distributor page says federal, state and local agencies and Ivy League and other higher-education institutions use it, and the distributor lists state and local contract vehicles. Most of its business is commercial; SLED is one channel. The slice description calling it a state-and-local seller overstates it.",
+  "generic_title_rule": "'Enterprise Account Executive' plus a region, with no public-sector, SLED, state, local, education or university wording in the title or ad, is UNCLEAR, never B2B and never SLED. Only a title or ad that names public-sector, state and local or education buyers puts a seat on SLED.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector",
+   "State and Local",
+   "Higher Ed",
+   "Education"
+  ],
+  "gov_markers": [
+   "Public Sector",
+   "SLED",
+   "State and Local",
+   "Higher Ed",
+   "university",
+   "K-12",
+   "Carahsoft",
+   "NASPO"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "MSP",
+   "Channel",
+   "Microsoft partner",
+   "small business",
+   "commercial"
+  ],
+  "federal_markers": [
+   "Federal",
+   "NASA SEWP",
+   "DoD"
+  ],
+  "sources": [
+   {
+    "url": "https://www.crashplan.com/",
+    "quote": "CrashPlan has customers across all industries and size of business, from small business to the very largest enterprise."
+   },
+   {
+    "url": "https://www.carahsoft.com/crashplan",
+    "quote": "Federal, state, and local agencies rely on CrashPlan for backing up endpoints no matter where they are."
+   },
+   {
+    "url": "https://www.carahsoft.com/crashplan",
+    "quote": "Higher Education institutions including 7 of the 8 top Ivy League schools protect research and data"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "docusign-inc": {
+  "does": "Electronic signature, contract lifecycle management and AI agreement management (Intelligent Agreement Management) software.",
+  "buyers_why": "Its own ad says more than 1.8 million customers in over 180 countries, nearly all private businesses of every size. Government is a real but small side: its government page says it is trusted by over 5,500 government agencies across all 50 states and all 15 U.S. federal cabinet departments, with state-agency and county examples. It runs segmented sales teams (SMB, mid-market, enterprise) plus a public sector team.",
+  "generic_title_rule": "At Docusign a generic Account Executive title is commercial unless the title names Public Sector, Government, State and Local or SLED. Segment words (SMB, Commercial, Mid-Market, Enterprise, NewCo, Corporate) mean business buyers. A bare title with no ad stays UNCLEAR.",
+  "buyers": "business-first",
+  "confidence": "high",
+  "gov_line": [
+   "Public Sector",
+   "State and Local",
+   "Government",
+   "SLED"
+  ],
+  "gov_markers": [
+   "public sector",
+   "state and local",
+   "government",
+   "SLED",
+   "StateRAMP",
+   "FedRAMP"
+  ],
+  "non_gov_markers": [
+   "SMB",
+   "small and medium-sized businesses",
+   "NewCo",
+   "Commercial",
+   "Mid-Market",
+   "Corporate",
+   "Enterprise"
+  ],
+  "federal_markers": [
+   "Federal",
+   "Defense",
+   "Civilian"
+  ],
+  "sources": [
+   {
+    "url": "https://www.docusign.com/solutions/industries/government",
+    "quote": "trusted by over 5,500 government agencies across all 50 states"
+   },
+   {
+    "url": "https://www.docusign.com/solutions/industries/government/state-and-local",
+    "quote": "trusted by over 5,500 government agencies across all 50 states"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "flashpoint": {
+  "does": "Threat intelligence and OSINT platform (Flashpoint Ignite): cyber threat, vulnerability, fraud and physical-security intelligence.",
+  "buyers_why": "Sold to commercial enterprises (financial services, insurance, healthcare, retail, manufacturing) and to government, including federal civilian, intelligence community, law enforcement and public safety and state, local and tribal agencies, largely through resellers for the public sector. Enterprise acquisition seats are business; public-sector seats are named as such.",
+  "generic_title_rule": "'Enterprise Account Executive' at Flashpoint is a commercial-enterprise seat; its ad names Fortune 1000 or Global 2000 buyers. A SLED seat would name public sector, law enforcement, public safety or state and local in title or ad.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector",
+   "Law Enforcement and Public Safety",
+   "state, local, and tribal government",
+   "National Security"
+  ],
+  "gov_markers": [
+   "public sector",
+   "law enforcement",
+   "public safety",
+   "state and local",
+   "tribal"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Fortune 1000",
+   "Global 2000",
+   "financial services",
+   "insurance",
+   "CISOs",
+   "fraud"
+  ],
+  "federal_markers": [
+   "federal civilian",
+   "Intelligence Community",
+   "National Security",
+   "Federal"
+  ],
+  "sources": [
+   {
+    "url": "https://flashpoint.io/solutions/public-sector-and-government/",
+    "quote": "Federal, state and local government agencies rely on Flashpoint's combination of best-in-class cloud-based software"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "granicus": {
+  "does": "Government-technology vendor: resident communications (govDelivery), websites and CMS, meeting and agenda management, digital services and forms, permitting, public records. Since 2024 also sells destination-marketing software (Simpleview, now Granicus Destinations) to tourism bodies.",
+  "buyers_why": "Its own pages name local government, state government, federal government, education, special districts, destinations and elected officials as its markets, with 7,000+ public sector organizations. Almost all revenue is government. The one non-government-style line is Destinations, whose buyers are destination marketing organizations (DMOs), often tourism bureaus, not city departments.",
+  "generic_title_rule": "A bare Account Executive or Enterprise Account Executive at Granicus sells to local or state government and reads SLED. Words like 'B2B' or 'SaaS' in the requirements describe the candidate's background, not the buyer. Destinations / Simpleview / DMO / CVB / tourism seats are not plain SLED: read those separately.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Local Government sales team",
+   "State and Local Government (SLT)",
+   "Territory Manager",
+   "Enterprise Account Executive",
+   "Account Executive",
+   "client partners at the local municipality level"
+  ],
+  "gov_markers": [
+   "local government",
+   "state and local government",
+   "SLT",
+   "municipality",
+   "county",
+   "public sector",
+   "agencies"
+  ],
+  "non_gov_markers": [
+   "Destinations",
+   "Simpleview",
+   "DMO",
+   "CVB",
+   "tourism",
+   "destination marketing"
+  ],
+  "federal_markers": [
+   "Federal Experience Cloud",
+   "federal government",
+   "Federal"
+  ],
+  "sources": [
+   {
+    "url": "https://granicus.com/company/",
+    "quote": "more than 7,000 public sector organizations"
+   },
+   {
+    "url": "https://granicus.com/market/destinations/",
+    "quote": "the leading tourism management platform for destination marketing organizations (DMOs)"
+   },
+   {
+    "url": "https://granicus.com/blog/granicus-acquires-destination-marketing-leader-simpleview-to-expand-community-experience-capabilities/",
+    "quote": "governments and destination marketing organizations deliver personalized, meaningful digital experiences"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "harris": {
+  "does": "Harris Computer is a holding company (a Constellation Software group) of many separately run vertical-software businesses: local-government ERP, public safety, corrections, school and utility software, but also healthcare, insurance and private-sector units such as a corporate real estate and workplace platform.",
+  "buyers_why": "Mixed, by business unit. Harris's own site says it provides software and services for the Public Sector, Healthcare, Utilities and other markets, and its Solutions page tags Harris Local Government, Harris Govern, Harris School Solutions, Caliber Public Safety and Harris Corrections as public sector, and Apex42, ACCEO Retail and ACCEO SMB Solutions as private sector, with dozens of healthcare and insurance units. The company name alone settles nothing; the business unit named in the ad does.",
+  "generic_title_rule": "Read the business unit named in the ad. A unit tagged local government, public safety, corrections, schools or utilities is SLED; Apex42, ACCEO, healthcare, insurance or any 'B2B SaaS' framing is commercial. A bare 'Account Executive' with no unit named and no ad is UNCLEAR.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Harris Local Government",
+   "Harris Govern",
+   "Harris School Solutions",
+   "Caliber Public Safety",
+   "Harris Corrections",
+   "Harris Enterprise Resource Planning",
+   "CityView"
+  ],
+  "gov_markers": [
+   "Local Government",
+   "municipal",
+   "public safety",
+   "corrections",
+   "school district",
+   "utility billing",
+   "Harris Govern",
+   "CityView"
+  ],
+  "non_gov_markers": [
+   "Apex42",
+   "ACCEO",
+   "corporate real estate",
+   "healthcare",
+   "insurance",
+   "B2B SaaS",
+   "private sector"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://harriscomputer.com/solutions/",
+    "quote": "Harris provides mission critical software and service solutions for the Public Sector, Healthcare, Utilities"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "heron-power": {
+  "does": "Startup building solid-state transformers and medium-voltage power electronics (Heron Link) for the grid: connects large solar, storage and data-center loads.",
+  "buyers_why": "Press reports say data centers are about a third of the business and the rest is solar power and grid-scale batteries, i.e. private developers and operators; its utilities seat names investor-owned utilities, municipal utilities, public power agencies and cooperatives together. Public power is a named but small part of the buyer base.",
+  "generic_title_rule": "Heron titles name the market: 'Account Executive, Data Centers' sells to hyperscalers and colocation providers (business). 'Account Executive, Utilities' covers investor-owned, municipal and cooperative utilities in one territory, so at most MIXED and only on the ad's own words.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "public power agencies",
+   "municipal utilities"
+  ],
+  "gov_markers": [
+   "public power",
+   "municipal utilities",
+   "municipal",
+   "public utility commission"
+  ],
+  "non_gov_markers": [
+   "Data Centers",
+   "hyperscalers",
+   "colocation",
+   "neoclouds",
+   "investor-owned utilities",
+   "developers",
+   "EPCs",
+   "solar",
+   "storage"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://techcrunch.com/2026/02/18/heron-power-raises-140m-to-ramp-production-of-grid-altering-tech/",
+    "quote": "Data centers are only about a third of Heron Power's business currently. The remainder is split between solar power and grid-scale batteries."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "hyland": {
+  "does": "Enterprise content services, document and process automation software (OnBase and related products) sold across eight industries.",
+  "buyers_why": "Hyland's own site lists CPG and retail, education, financial services, government, healthcare, insurance, manufacturing and media as its industries, and counts 2,300+ government customers across all levels of government. Public sector is a large but not dominant share, so territory titles that name no industry (such as 'Cross Industry') do not place a seat in SLED.",
+  "generic_title_rule": "'Cross Industry' account executive titles cover all eight industries and name no buyer; without a government, education or public-sector word in the title or ad the seat is UNCLEAR (not B2B, not SLED). A SLED seat would say government, state and local, higher education or K-12.",
+  "buyers": "mixed",
+  "confidence": "high",
+  "gov_line": [
+   "Government",
+   "Education",
+   "K-12 and higher education institutions"
+  ],
+  "gov_markers": [
+   "Government",
+   "State and Local",
+   "Public Sector",
+   "Higher Education",
+   "K-12",
+   "county",
+   "city",
+   "courts"
+  ],
+  "non_gov_markers": [
+   "Healthcare",
+   "Financial Services",
+   "Insurance",
+   "Manufacturing",
+   "CPG and Retail",
+   "Media and Entertainment"
+  ],
+  "federal_markers": [
+   "Federal"
+  ],
+  "sources": [
+   {
+    "url": "https://www.hyland.com/en/industries",
+    "quote": "Industries listed: CPG and retail; Education (K-12 and higher education institutions); Financial services; Government; Healthcare; Insurance; Manufacturing; Media and entertainment."
+   },
+   {
+    "url": "https://www.hyland.com/en/solutions/industries/government",
+    "quote": "2,300+ Government customers"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "imagetrend": {
+  "does": "Software for EMS, fire, hospitals and public health: electronic patient care reports (ePCR), fire records, trauma and EMS state data repositories, community health.",
+  "buyers_why": "It serves more than 9,000 agencies across Fire, EMS and Hospital segments and says 43 state EMS repositories run on its software. Fire and EMS agencies are mostly municipal, county or fire-district bodies, and state EMS offices are state agencies. A hospital segment and some private ambulance services are commercial or nonprofit, so the base is mixed but leans public.",
+  "generic_title_rule": "At ImageTrend an Account Executive for Fire/EMS agencies, chiefs or state EMS offices reads SLED. Mid-Market and Enterprise are size tiers, not a switch to business buyers. A hospital or trauma seat is private or nonprofit health care: read the ad. A bare title with no ad: UNCLEAR.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Fire/EMS agencies",
+   "State EMS",
+   "Chiefs, Deputy Chiefs",
+   "Mid-Market Account Executive"
+  ],
+  "gov_markers": [
+   "Fire/EMS agencies",
+   "Chiefs",
+   "Deputy Chiefs",
+   "state EMS",
+   "fire department",
+   "state and federal reporting",
+   "public safety"
+  ],
+  "non_gov_markers": [
+   "hospital",
+   "hospitals",
+   "private ambulance",
+   "trauma registry"
+  ],
+  "federal_markers": [
+   "federal reporting"
+  ],
+  "sources": [
+   {
+    "url": "https://www.imagetrend.com/",
+    "quote": "43 state EMS repositories run on ImageTrend"
+   },
+   {
+    "url": "https://www.imagetrend.com/press-releases/iowa-community-health-support/",
+    "quote": "serves more than 9,000 agencies across Fire, Emergency Medical Services, and Hospital segments"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "irth": {
+  "does": "SaaS for damage prevention (811 ticket management), asset integrity, and stakeholder and land management (land rights, leases, right-of-way, siting).",
+  "buyers_why": "Irth says energy, utility and telecom companies across the U.S. and Canada use it, with logos of pipeline operators; it also lists a 'Municipalities' industry. The land-management product (Borealis, SLM) serves oil and gas, renewables and mining clients, which are private businesses.",
+  "generic_title_rule": "Account manager or sales titles tied to Borealis or SLM are business seats (oil and gas, renewables, mining). A generic Irth title with no ad stays UNCLEAR because the damage-prevention line also sells to municipalities; SLED needs the ad to name municipalities or public works.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Municipalities",
+   "811 one-call centers",
+   "public works"
+  ],
+  "gov_markers": [
+   "Municipalities",
+   "municipal",
+   "government",
+   "one-call center",
+   "public works"
+  ],
+  "non_gov_markers": [
+   "B2B",
+   "oil and gas",
+   "renewables",
+   "mining",
+   "pipeline",
+   "telecom",
+   "Borealis",
+   "SLM",
+   "land management"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.irthsolutions.com/",
+    "quote": "Energy, utility, and telecom companies across the U.S. and Canada trust Irth for damage prevention"
+   },
+   {
+    "url": "https://www.irthsolutions.com/",
+    "quote": "Municipalities: Keep your community's critical network infrastructure operational and protected while keeping costs low."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "lightcast": {
+  "does": "Labor-market data, analytics software and APIs (job postings, career profiles, skills) used by colleges and universities, workforce and economic-development agencies, and employers.",
+  "buyers_why": "Mixed. Its own site says it makes labor-market data useful 'for enterprise, education, and the public sector' and that it helps colleges, universities and education partners connect programs to the labor market. Customers include public workforce boards and economic-development bodies, colleges (public and private), and private employers. The one posting read live names only colleges and universities as buyers.",
+  "generic_title_rule": "'Associate Account Executive' or 'Account Executive' with no ad is UNCLEAR: the same title can sell to colleges, to workforce and government agencies, or to enterprises. Wording such as colleges and universities, workforce board, economic development, state agency or public sector marks a SLED or MIXED seat; enterprise, employer, talent acquisition or HR marks a commercial one.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Education",
+   "Workforce",
+   "Economic development",
+   "Public sector",
+   "colleges and universities"
+  ],
+  "gov_markers": [
+   "higher education",
+   "colleges and universities",
+   "workforce board",
+   "economic development",
+   "state agency",
+   "public sector",
+   "community college"
+  ],
+  "non_gov_markers": [
+   "enterprise",
+   "employers",
+   "talent acquisition",
+   "HR",
+   "recruiting",
+   "corporate"
+  ],
+  "federal_markers": [
+   "federal"
+  ],
+  "sources": [
+   {
+    "url": "https://lightcast.io/about",
+    "quote": "making labor market data accessible and useful for enterprise, education, and the public sector"
+   },
+   {
+    "url": "https://lightcast.io/use-cases/education",
+    "quote": "Lightcast helps colleges, universities, and education partners connect programs to the labor market,"
+   },
+   {
+    "url": "https://jobs.lever.co/economicmodeling/98ae412f-d8be-4653-ab35-9650f81eba57",
+    "quote": "ensuring colleges and universities can align academic programs with labor market demand"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "maintainx": {
+  "does": "Mobile-first work-execution and maintenance (CMMS / EAM) software for industrial and frontline teams: work orders, assets, preventive maintenance. Part of Autodesk from August 2026.",
+  "buyers_why": "Its ad lists McDonalds, Michaels, Cintas, Redimix and U.S. LBM among 15,000+ customers, and sells to factories, fleets, hospitals and campuses, so the base is commercial. It also has a government page naming housing authorities, fire departments, municipalities and public works, and is building a public sector team, so government is a growing second vertical.",
+  "generic_title_rule": "A generic Account Executive or sales-management title at MaintainX reads commercial (SMB, Emerging, Mid-Market, Enterprise) unless it names Public Sector, Government, State and Local, SLED or Federal. With no ad and no such word, UNCLEAR, never B2B.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector",
+   "government vertical",
+   "housing authorities",
+   "municipalities",
+   "public works"
+  ],
+  "gov_markers": [
+   "public sector",
+   "government",
+   "state and local",
+   "municipalities",
+   "public works",
+   "housing authorities",
+   "fire departments"
+  ],
+  "non_gov_markers": [
+   "Emerging",
+   "SMB",
+   "Mid-Market",
+   "Enterprise",
+   "B2B SaaS",
+   "industrial",
+   "frontline",
+   "CMMS",
+   "McDonalds",
+   "Cintas"
+  ],
+  "federal_markers": [
+   "Federal",
+   "GSA",
+   "SEWP",
+   "Air Force",
+   "FedRAMP"
+  ],
+  "sources": [
+   {
+    "url": "https://getmaintainx.com/industries/government",
+    "quote": "MaintainX is trusted across local, state, and federal government."
+   },
+   {
+    "url": "https://getmaintainx.com/industries/government",
+    "quote": "This includes housing authorities, fire departments, municipalities, and public works teams"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "metropolis": {
+  "does": "AI and computer-vision platform for checkout-free parking, and the operator of the largest U.S. parking network after taking SP+ private (aviation, commercial, hospitality and institutional clients).",
+  "buyers_why": "Customers and partners are parking-site owners and real-estate ownership groups plus aviation, hospitality, retail and quick-service verticals; its own site lists Parking, Aviation, Security, QSR and Fueling, Hospitality, Retail and Enterprise. Airport work exists through aviation but is a vertical, not the core buyer, and no city or municipal customers are named.",
+  "generic_title_rule": "Metropolis sales titles are business seats unless the ad names airports, cities or other public bodies. A territory AE selling to asset managers or real-estate ownership groups is B2B; a generic title with no ad is UNCLEAR.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Aviation",
+   "airports",
+   "institutional clients"
+  ],
+  "gov_markers": [
+   "airport",
+   "aviation",
+   "municipal",
+   "city",
+   "county",
+   "university"
+  ],
+  "non_gov_markers": [
+   "real estate",
+   "asset managers",
+   "ownership groups",
+   "proptech",
+   "hospitality",
+   "retail",
+   "QSR",
+   "enterprise"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.metropolis.io",
+    "quote": "For Business: Parking, Aviation, Security, QSR + Fueling, Hospitality, Retail, and Enterprise"
+   },
+   {
+    "url": "https://www.metropolis.io/newsroom/metropolis-closes-acquisition-of-sp-plus",
+    "quote": "provider of mobility services for aviation, commercial, hospitality and institutional clients"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "motorola-solutions": {
+  "does": "Two-way radios, 911 and command-center software, video security (Avigilon, Pelco), body-worn cameras and managed services. Public safety is the core, but it also sells business radios and video security to commercial and enterprise buyers, mostly through reseller channels.",
+  "buyers_why": "Its own page lists public safety (fire, EMS, law enforcement, corrections), U.S. federal and military, and commercial industries (healthcare, hospitality, manufacturing, retail, utilities, transportation). Its education page shows K-12 school districts as customers. Local public safety is the largest and best-known base, but Channel, Vertical and Commercial seats sell to businesses, and Canada seats sell abroad.",
+  "generic_title_rule": "A generic title at Motorola does not settle the buyer. Seats named Channel Sales, MOTOTRBO, Vertical (energy, industrial, retail, hospitality, technology) or Enterprise are commercial. Seats naming public safety, 911, CAD, state or local, or law enforcement are SLED. Federal seats are named Federal or Military. A Canada or Alberta location is a seat abroad. No ad and a generic title: UNCLEAR.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Safety",
+   "Law Enforcement",
+   "Fire & EMS",
+   "911",
+   "Command Center",
+   "State and Local"
+  ],
+  "gov_markers": [
+   "public safety",
+   "911",
+   "CAD",
+   "law enforcement",
+   "state and local",
+   "fire",
+   "EMS",
+   "school district",
+   "K-12",
+   "municipal"
+  ],
+  "non_gov_markers": [
+   "Channel Sales",
+   "MOTOTRBO",
+   "commercial",
+   "enterprise",
+   "Vertical Sales Executive",
+   "Energy, Industrial",
+   "Retail",
+   "Hospitality",
+   "Manufacturing"
+  ],
+  "federal_markers": [
+   "Federal",
+   "Military",
+   "DoD",
+   "Department of Defense"
+  ],
+  "sources": [
+   {
+    "url": "https://www.motorolasolutions.com/en_us/about.html",
+    "quote": "enabling critical collaboration between public safety agencies and enterprises."
+   },
+   {
+    "url": "https://www.motorolasolutions.com/en_us/solutions/education.html",
+    "quote": "Connected school security technology from K-12 to universities."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "nelnet-campus-commerce": {
+  "does": "Nelnet Business Services: Campus Commerce sells tuition payment plans, billing, refunds, cashiering and online storefronts to colleges and universities; sister FACTS lines serve K-12 schools and scholarship granting organizations (the Federal Scholarship Tax Credit, 'FSTC', platform) and grant and aid programs.",
+  "buyers_why": "Mixed, and the seat decides. Campus Commerce clients are colleges and universities (the page names a state college and a state-related university), some public and some private. The FACTS and FSTC lines serve K-12 schools (largely private tuition-management, not confirmed on the fetched pages) and scholarship granting organizations, which are nonprofits rather than governments. Account Manager roles here are post-sale client care and renewals, not new-business selling.",
+  "generic_title_rule": "'Account Manager' or 'Senior Account Manager' naming Higher Ed or Campus Commerce is a college seat (public colleges are SLED, private are not, so quote the institution type). Naming FACTS, K-12, FSTC, SGO, scholarship or tuition management is the school-choice/scholarship side, not SLED. A title with no product named and no ad is UNCLEAR.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [
+   "Campus Commerce",
+   "Higher Education",
+   "colleges and universities",
+   "Bursar"
+  ],
+  "gov_markers": [
+   "Campus Commerce",
+   "Higher Ed",
+   "colleges",
+   "universities",
+   "bursar",
+   "state college"
+  ],
+  "non_gov_markers": [
+   "FACTS",
+   "K-12",
+   "FSTC",
+   "SGO",
+   "scholarship granting",
+   "tuition management",
+   "Grant & Aid"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://nelnet.com/nbs/campus-commerce",
+    "quote": "From payment processing and refunds, to tuition payment plans and online storefronts,"
+   },
+   {
+    "url": "https://nelnet.com/nbs/campus-commerce",
+    "quote": "Bursar, Indian River State College"
+   },
+   {
+    "url": "https://www.webull.com/news/15754150725903361",
+    "quote": "administer the Federal Scholarship Tax Credit (FSTC)"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "netskope": {
+  "does": "Cloud security and networking (SASE / security service edge) platform: secure web gateway, CASB, zero trust, data loss prevention, delivered over its own NewEdge network.",
+  "buyers_why": "Main customer base is large enterprises: it says thousands of customers including more than 30 percent of the Fortune 100. It has a separate public sector line (a U.S. public sector sales head, a SLED director, a FedRAMP High government cloud, NASCIO membership) aimed at federal and SLED. Its vertical sales teams (healthcare, financial services and so on) sell to private enterprises. Public sector is a small slice of a business-first vendor.",
+  "generic_title_rule": "A generic regional or strategic sales title at Netskope reads commercial enterprise (Fortune 1000 and channel resellers) unless the title or ad says SLED, state and local, public sector or education. Healthcare, financial services or enterprise seats are commercial. With no ad and no public-sector word, UNCLEAR, never B2B.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "SLED",
+   "State and Local Government",
+   "Public Sector",
+   "NewEdge Government"
+  ],
+  "gov_markers": [
+   "SLED",
+   "state and local",
+   "public sector",
+   "state government",
+   "education",
+   "K-12",
+   "FedRAMP"
+  ],
+  "non_gov_markers": [
+   "Fortune 1,000",
+   "F1000",
+   "enterprise",
+   "Healthcare",
+   "channel partner",
+   "resellers",
+   "Financial Services",
+   "commercial"
+  ],
+  "federal_markers": [
+   "Federal",
+   "FedRAMP High",
+   "DoD",
+   "civilian agencies"
+  ],
+  "sources": [
+   {
+    "url": "https://finviz.com/news/333606/netskope-appoints-government-veteran-joseph-welsh-to-lead-us-public-sector-sales",
+    "quote": "Thousands of customers, including more than 30% of the Fortune 100, trust the Netskope One platform"
+   },
+   {
+    "url": "https://finviz.com/news/333606/netskope-appoints-government-veteran-joseph-welsh-to-lead-us-public-sector-sales",
+    "quote": "helping federal agencies and SLED organizations achieve zero trust"
+   },
+   {
+    "url": "https://www.nascio.org/member-directory/netskope/",
+    "quote": "helps State CIOs modernize security and protect critical government data."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "nutanix": {
+  "does": "Hyperconverged infrastructure, cloud and database software sold worldwide to enterprises, service providers and the public sector, with a dedicated SLED (state, local, education) sales organisation alongside commercial and federal teams.",
+  "buyers_why": "Mixed. Nutanix's state and local page names county, city, state emergency-services and transit-agency customers, and job postings show a SLED sales, engineering and capture team; but most of its business is enterprise IT sold in every region, and services-sales support roles can sit anywhere in the world. A SLED seat shows SLED in the title or ad.",
+  "generic_title_rule": "A generic or support title ('Services Sales Manager', 'Account Executive', 'Sales Desk') with no ad is UNCLEAR. SLED, state and local, K-12 or higher-education wording in the title or ad marks a SLED seat; EMEA, APJ, a non-US city, enterprise or commercial marks a non-SLED seat.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "SLED",
+   "State & Local",
+   "State government",
+   "Local government",
+   "Higher Education",
+   "K-12"
+  ],
+  "gov_markers": [
+   "SLED",
+   "State & Local",
+   "State Government",
+   "Local Government",
+   "Higher Education",
+   "K-12",
+   "Public Sector"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Commercial",
+   "EMEA",
+   "APJ",
+   "Global Accounts",
+   "Services Sales Desk"
+  ],
+  "federal_markers": [
+   "Federal",
+   "Fed",
+   "DoD"
+  ],
+  "sources": [
+   {
+    "url": "https://www.nutanix.com/en_gb/solutions/government-and-education/state-local",
+    "quote": "like San Mateo County, rely on Nutanix\u2019s HCI solutions to power a variety of workloads at any scale."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "playmetrics": {
+  "does": "Youth sports operations platform: registration, scheduling, payments, communication and team formation for clubs, leagues, tournaments and governing bodies. Merged with Stack Sports in 2025.",
+  "buyers_why": "Its own pages name clubs, leagues, tournaments, state associations and national governing bodies, and thousands of them. They are private or nonprofit sports organizations. No page I could read mentions parks and recreation departments, cities or schools as buyers. I found no government line, so it is a business-first vendor with no evidence of a SLED seat.",
+  "generic_title_rule": "A generic Account Executive at PlayMetrics sells to youth sports clubs, leagues and associations, not to government, unless the ad names parks and recreation, a city or a school district. With no ad the title alone cannot place the seat in a government: UNCLEAR.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "parks and recreation",
+   "municipal",
+   "city",
+   "school district",
+   "public sector"
+  ],
+  "non_gov_markers": [
+   "clubs",
+   "leagues",
+   "tournaments",
+   "governing bodies",
+   "state associations",
+   "youth sports"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://home.playmetrics.com/",
+    "quote": "PlayMetrics is purpose-built to simplify the unique complexities of running a club, league, tournament, or governing body."
+   },
+   {
+    "url": "https://home.playmetrics.com/blog/playmetrics-focuses-portfolio-with-latest-divestitures-reinforcing-investment-in-core-platform",
+    "quote": "thousands of clubs, leagues, tournaments, and governing bodies"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "portage-cybertech": {
+  "does": "Canadian digital-trust company (Gatineau and Montreal): CitizenOne citizen identity and access for governments, plus Notarius digital signatures for professional associations and regulated sectors.",
+  "buyers_why": "Its government-identity product is sold to governments, municipalities and public-sector organizations, with the Quebec privacy law and Quebec government financing as context; its Notarius line serves professional associations and regulated sectors. The sources I read do not show any US state or local government customer, so a Portage seat is Canadian public sector (outside this board) unless a role says otherwise.",
+  "generic_title_rule": "A generic or internal sales-management title at Portage stays UNCLEAR: the buyers are Canadian public bodies and regulated private bodies, and the live posting's location is Montreal, Quebec. Only an ad naming US state or local buyers would make a seat SLED.",
+  "buyers": "government-first",
+  "confidence": "low",
+  "gov_line": [
+   "governments",
+   "municipalities",
+   "public-sector organizations",
+   "citizens"
+  ],
+  "gov_markers": [
+   "CitizenOne",
+   "municipal",
+   "government",
+   "public sector",
+   "citizen"
+  ],
+  "non_gov_markers": [
+   "Notarius",
+   "professional associations",
+   "regulated sectors",
+   "enterprise"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "http://www.portagecybertech.com/en/solutions/government-ciam",
+    "quote": "CitizenOne powers digital transformation for governments, municipalities, and public-sector organizations of all sizes."
+   },
+   {
+    "url": "https://portagecybertech.bamboohr.com/careers/128/detail",
+    "quote": "Experience with enterprise and/or government and public-sector sales cycles"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "precisely": {
+  "does": "Data integrity software: data integration, quality, governance, address and location data, plus the EngageOne customer-communications platform; a FedRAMP-authorized suite is sold to federal, state and local agencies.",
+  "buyers_why": "Business-first. Precisely says it serves 'thousands of the world's most trusted brands' across sectors from financial services to utilities, and EngageOne is built for 'data-intensive, highly regulated industries' (its one named EngageOne customer story is a private insurer and agricultural group). Government is a real segment (its government page lists federal, state and local agencies) but no state or local EngageOne customer is named.",
+  "generic_title_rule": "Account Executive or Renewal Manager titles with no ad are UNCLEAR. An ad that names public-sector, state and local, or government customers places a seat in the public sector (say which level); an ad naming enterprise, financial services, insurance or utilities customers marks a commercial seat.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector",
+   "Government",
+   "state and local agencies"
+  ],
+  "gov_markers": [
+   "public sector",
+   "state and local",
+   "government",
+   "agency",
+   "municipal"
+  ],
+  "non_gov_markers": [
+   "enterprise",
+   "financial services",
+   "insurance",
+   "utilities",
+   "B2B"
+  ],
+  "federal_markers": [
+   "federal",
+   "FedRAMP"
+  ],
+  "sources": [
+   {
+    "url": "https://www.precisely.com/solution/government-solutions",
+    "quote": "All are available through the FedRAMP-certified Data Integrity Suite for federal, state, and local agencies."
+   },
+   {
+    "url": "https://www.precisely.com/press-release/michigan-farm-bureau-family/",
+    "quote": "built for data-intensive, highly regulated industries."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "routeware": {
+  "does": "Software and data for waste and recycling operations: route optimization, in-cab fleet technology, and resident-facing apps and communications for waste haulers and for municipal waste programs.",
+  "buyers_why": "Its homepage says solutions are designed to support hauler and government waste and recycling operations, with about 1,500 customers. It shows city logos (Atlanta, Denver, Austin) beside private haulers (Waste Pro, Casella). Its pages say built for haulers and municipalities, with a For Governments side. Municipal public works and private haulers both buy, so the base is mixed.",
+  "generic_title_rule": "At Routeware a title naming Municipalities, Government, City or Public Works is SLED. A title naming Hauler, Private, Commercial or Enterprise waste is business. A bare Account Executive is UNCLEAR until the ad names the buyer.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Municipalities",
+   "For Governments",
+   "City Officials",
+   "Public Works",
+   "SmartCity",
+   "ReCollect"
+  ],
+  "gov_markers": [
+   "municipalities",
+   "city officials",
+   "public works",
+   "government",
+   "municipal",
+   "RFP",
+   "public sector"
+  ],
+  "non_gov_markers": [
+   "haulers",
+   "private haulers",
+   "commercial",
+   "enterprise waste",
+   "Waste Pro",
+   "Casella"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "http://routeware.com/",
+    "quote": "designed to support hauler and government waste and recycling operations"
+   },
+   {
+    "url": "http://routeware.com/solutions/municipalities",
+    "quote": "Built for Haulers and Municipalities"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "sap-concur": {
+  "does": "SAP Concur sells travel, expense and invoice software; this board's SAP listing also carries SAP's wider sales roles (for example the Customer Experience suite), which are not Concur.",
+  "buyers_why": "Concur is sold chiefly to companies, with a public-sector offering for federal, state, local and school buyers (it markets state government, city and county, and K-12 district spend tools). The SAP Customer Experience seats are enterprise-suite sales with no vertical alignment. A public-sector word is needed to place any SAP seat in SLED.",
+  "generic_title_rule": "SAP titles naming a product line and region (for example 'Solution Sales Executive - Customer Experience (CX) - Midwest') sell enterprise suites to corporate accounts, not Concur public sector; with no ad they stay UNCLEAR. Only 'Public Sector', 'State and Local' or 'SLED' words place a seat in SLED.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "state, local, and regional organizations",
+   "state government",
+   "school district",
+   "Concur Cloud for Public Sector"
+  ],
+  "gov_markers": [
+   "Public Sector",
+   "State and Local",
+   "SLED",
+   "state government",
+   "K-12",
+   "school district",
+   "county",
+   "city"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Corporate",
+   "Commercial",
+   "Mid-Market",
+   "Customer Experience",
+   "CX",
+   "greenfield corporate"
+  ],
+  "federal_markers": [
+   "Federal",
+   "Defense",
+   "FedRAMP"
+  ],
+  "sources": [
+   {
+    "url": "https://www.concur.com/en-us/government",
+    "quote": "Simplify and track spend with state government solutions."
+   },
+   {
+    "url": "https://jobs.sap.com/en/jobs/744000164646359/solution-sales-executive-customer-experience-cx-midwest/",
+    "quote": "There is no current vertical alignment on the team, giving you a broad enterprise territory to shape and develop."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "teamdynamix": {
+  "does": "Sells a no-code SaaS platform for IT service management, IT asset management, enterprise service management, project portfolio management and integration (iPaaS), to mid-market and enterprise IT organizations.",
+  "buyers_why": "Began in higher education (Vanderbilt, Cornell, Texas A&M, Dartmouth, Elon, Saint Louis University logos, a mix of public and private) and now lists K-12 districts and a public sector page with named counties, cities and a state agency (Pima, Yolo, Tulsa, Philadelphia, Sunnyvale, Washington State Dept of Agriculture). It also says it serves 20+ industries including healthcare, financial services, hospitality, manufacturing and retail. Buyers are mixed; the public-sector share is not published.",
+  "generic_title_rule": "'Enterprise Sales Executive' does not say who buys: the ad's own list of buyers decides, and a title with no ad is UNCLEAR. This ad lists corporate, higher education, healthcare and state and local government together, so it is MIXED. Public sector, State Local and Education, K-12 or higher education wording marks a SLED seat; corporate, financial services or healthcare alone marks a commercial seat.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector",
+   "Higher Education",
+   "K12 Districts",
+   "state and local government"
+  ],
+  "gov_markers": [
+   "state & local government",
+   "State, Local, and Education",
+   "public sector",
+   "higher education",
+   "K-12",
+   "school district",
+   "county",
+   "city"
+  ],
+  "non_gov_markers": [
+   "corporate",
+   "healthcare",
+   "financial services",
+   "hospitality",
+   "manufacturing",
+   "retail"
+  ],
+  "federal_markers": [
+   "federal government"
+  ],
+  "sources": [
+   {
+    "url": "https://www.teamdynamix.com/",
+    "quote": "serves organizations across 20+ industries, including healthcare, financial services, hospitality, manufacturing, retail ... higher education, state and local government, and federal government."
+   },
+   {
+    "url": "https://www.teamdynamix.com/industries/public-sector/",
+    "quote": "serves the public sector community (logos include Pima County, Yolo County, Tulsa County, the City of Philadelphia, Sunnyvale, Washington State Department of Agriculture)."
+   },
+   {
+    "url": "https://www.teamdynamix.com/open-positions/",
+    "quote": "serves customers across a diverse range of industries including financial services, healthcare, retail, manufacturing, public sector and education."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "track-group": {
+  "does": "Electronic monitoring and supervision for criminal justice: GPS location-tracking bracelets, alcohol monitoring, offender-supervision and victim-notification software and monitoring-center services.",
+  "buyers_why": "Government-first. Customers are community corrections, probation, parole, courts, sheriffs and county or state corrections departments. It sits on a NASPO ValuePoint electronic-monitoring contract that state and local agencies can buy through, and a county community-corrections agency has been a client since 2008. Nearly every seat sells to these agencies.",
+  "generic_title_rule": "Even a bare 'Regional Sales Manager', 'Account Executive' or 'Account Manager' here is a SLED seat: the buyers are corrections, probation and court agencies. Only wording that names a foreign government or a federal agency moves a seat out of scope.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "corrections",
+   "probation",
+   "parole",
+   "courts",
+   "sheriff",
+   "county",
+   "community corrections",
+   "criminal justice"
+  ],
+  "gov_markers": [
+   "County",
+   "Corrections",
+   "Probation",
+   "Parole",
+   "Courts",
+   "Sheriff",
+   "criminal justice",
+   "Agencies",
+   "government procurement"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "Federal"
+  ],
+  "sources": [
+   {
+    "url": "https://www.naspovaluepoint.org/suppliers/track-group-inc/",
+    "quote": "all state and local government agencies and other eligible entities within the state"
+   },
+   {
+    "url": "https://prnewswire.com/news-releases/track-group-awarded-marion-county-community-corrections-monitoring-contract-300582085.html",
+    "quote": "a global leader in providing community corrections agencies with offender tracking and monitoring services"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "ukg": {
+  "does": "Workforce operating platform: HR, payroll, timekeeping, scheduling and workforce management software for frontline employers, with a dedicated public sector business and public safety scheduling products.",
+  "buyers_why": "Its ad says more than 80,000 organizations use it, most of them private employers in retail, healthcare, manufacturing and hospitality. It also has a separate Public Sector business, and cities, counties and transit authorities buy its products, including through cooperative contracts. So the vendor is mixed, and only seats named Public Sector, State and Local or SLED are government.",
+  "generic_title_rule": "At UKG a generic Account Executive (Strategic, Enterprise, Majors, Commercial, Mid-Market) is commercial unless the title or ad says Public Sector, State and Local, Government or SLED. A bare title with no ad stays UNCLEAR, never B2B.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector Account Executive",
+   "Public Sector East Enterprise",
+   "state and local government",
+   "Public Sector"
+  ],
+  "gov_markers": [
+   "Public Sector",
+   "state and local government",
+   "state agencies",
+   "cities, counties",
+   "SLED",
+   "sheriffs",
+   "governors' offices"
+  ],
+  "non_gov_markers": [
+   "Commercial",
+   "Mid-Market",
+   "Majors",
+   "Strategic Accounts",
+   "Enterprise",
+   "frontline",
+   "retail",
+   "healthcare"
+  ],
+  "federal_markers": [
+   "Federal",
+   "Defense"
+  ],
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/UKG",
+    "quote": "some governmental entities such as the cities of Cleveland, Springfield, Massachusetts."
+   },
+   {
+    "url": "https://www.rfpmart.com/750924-usa-tennessee-ukg-pro-workforce-management-implementation-rfp.html",
+    "quote": "Government Authority located in Tennessee; USA based organization."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "workday": {
+  "does": "Cloud HR, finance, planning and analytics software (HCM, ERP, Adaptive Planning) plus an AI and platform layer. Field sales is organised by segment (Large Enterprise, Medium Enterprise, FINS/FSI) and by vertical (for example Diversified Industries, Manufacturing); public-sector seats are titled by buyer, such as Local Government or State Government.",
+  "buyers_why": "Mixed. Workday says it signed more than 100 state and local governments in two years (cities, counties, states, courts, transit authorities), but most of its sales seats sell to commercial enterprises: the segment tracks and vertical names (FSI, Manufacturing, Diversified Industries, which postings describe as retail, tech, manufacturing, professional services). 'Large Enterprise' alone is NOT a commercial marker: a Local Government seat is also titled Large Enterprise.",
+  "generic_title_rule": "Read the segment or vertical in the title: Local Government, State Government, State & Local, K-12, Public Sector, Higher Education = SLED; FSI, FINS, Diversified Industries, Manufacturing, Retail, Technology, Medium Enterprise, DACH, EMEA = commercial. A bare 'Account Executive' with no vertical and no ad is UNCLEAR.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector",
+   "State Government",
+   "Local Government",
+   "State, Local, K-12",
+   "Higher Education"
+  ],
+  "gov_markers": [
+   "Local Government",
+   "State Government",
+   "State & Local",
+   "State, Local",
+   "K-12",
+   "Public Sector",
+   "Higher Education",
+   "SLED"
+  ],
+  "non_gov_markers": [
+   "Diversified Industries",
+   "FSI",
+   "FINS",
+   "Medium Enterprise",
+   "Manufacturing",
+   "Retail",
+   "Technology",
+   "Professional Services",
+   "DACH",
+   "EMEA"
+  ],
+  "federal_markers": [
+   "Federal"
+  ],
+  "sources": [
+   {
+    "url": "https://newsroom.workday.com/2026-09-02-Workday-Signs-a-New-State-or-Local-Government-Nearly-Every-Week-as-Agencies-Move-Off-of-Legacy-Systems",
+    "quote": "including more than 100 that selected Workday in just the past two years."
+   },
+   {
+    "url": "https://www.builtinchicago.org/job/large-enterprise-account-executive-local-government/9948657",
+    "quote": "Large Enterprise Account Executive - Local Government"
+   },
+   {
+    "url": "https://www.workday.com/en-ca/company/careers/sales-roles.html",
+    "quote": "Win mid-market business via consultative C-level SaaS sales, displacing legacy ERP with Workday in medium enterprises."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "zoll-medical": {
+  "does": "Makes defibrillators and monitors, AEDs, automated CPR, ventilators and EMS software (charting, billing, dispatch) for EMS, fire, police and hospitals. Its Cardiac Management Solutions (CMS) unit sells the LifeVest wearable defibrillator and cardiac diagnostics to physicians and hospitals.",
+  "buyers_why": "Mixed. The public-safety lines sell to EMS agencies, fire and police departments, many municipal or county and often grant- or government-funded; hospitals, physician offices and public-access sites (schools, workplaces) also buy, and there is a military line. The CMS/LifeVest sales team sells to physicians, cardiologists and hospitals: clinical healthcare, not SLED. Which unit a role sits in decides it.",
+  "generic_title_rule": "'Territory Manager' or 'Associate Territory Manager' whose ad names physicians, cardiologists, hospitals, LifeVest or 'ZOLL CMS' is a clinical B2B seat. Only EMS, fire, police, public-safety or data-systems (emsCharts, billing, dispatch) wording in the title or ad marks a SLED seat. A bare title with no ad is UNCLEAR.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "EMS and Fire",
+   "Public Safety",
+   "EMS agency",
+   "fire department",
+   "police",
+   "law enforcement",
+   "AED program",
+   "Public access"
+  ],
+  "gov_markers": [
+   "EMS",
+   "Fire",
+   "Public Safety",
+   "emsCharts",
+   "ZOLL Billing",
+   "ZOLL Dispatch",
+   "law enforcement",
+   "police",
+   "sheriff",
+   "AED program",
+   "municipal"
+  ],
+  "non_gov_markers": [
+   "ZOLL CMS",
+   "Cardiac Management",
+   "LifeVest",
+   "physicians",
+   "cardiologists",
+   "Health Care Professionals",
+   "hospital",
+   "clinical",
+   "medical device"
+  ],
+  "federal_markers": [
+   "military",
+   "Department of Defense",
+   "federal"
+  ],
+  "sources": [
+   {
+    "url": "https://www.zoll.com/about/grant-opportunities",
+    "quote": "Local, state, and federal government agencies often provide funding for fire, EMS and police departments,"
+   },
+   {
+    "url": "https://cardiac.zoll.com/medical-professionals/lifevest?hsLang=en",
+    "quote": "LifeVest is prescribed by a physician as part of the continuum of care for patients at risk for SCD."
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
+ },
+ "zscaler": {
+  "does": "Zero trust cloud security platform (Zscaler Internet Access and Private Access, FedRAMP and StateRAMP authorized options).",
+  "buyers_why": "Sells to commercial enterprises and to the public sector; its public-sector page covers federal, state and local, and education, with separate contract vehicles. Its sales teams are split by tier and segment: 'Commercial' roles target accounts of 750 to 5,000 employees, while public-sector seats carry 'SLED' in the title.",
+  "generic_title_rule": "At Zscaler 'Commercial' marks the commercial tier (one posting targets accounts of 750 to 5,000 employees) and SLED seats say 'SLED' (for example 'Account Executive - Commercial SLED'). A title with 'Commercial' and no SLED word is a business seat; a bare 'Account Executive' with no tier or SLED word is UNCLEAR.",
+  "buyers": "mixed",
+  "confidence": "high",
+  "gov_line": [
+   "SLED",
+   "State and Local",
+   "Education",
+   "StateRAMP",
+   "Public Sector"
+  ],
+  "gov_markers": [
+   "SLED",
+   "Commercial SLED",
+   "State and Local",
+   "Education",
+   "Public Sector",
+   "StateRAMP"
+  ],
+  "non_gov_markers": [
+   "Commercial",
+   "Enterprise",
+   "750 to 5,000 employees"
+  ],
+  "federal_markers": [
+   "Federal",
+   "FedRAMP",
+   "DoW IL5",
+   "GSA"
+  ],
+  "sources": [
+   {
+    "url": "https://www.zscaler.com/solutions/public-sector",
+    "quote": "Strengthen security, reduce costs and complexity, and improve user experiences with StateRAMP authorized solutions."
+   },
+   {
+    "url": "https://www.builtinaustin.com/job/commercial-account-executive/9111373",
+    "quote": "within accounts of 750 to 5,000 employees"
+   },
+   {
+    "url": "https://www.builtinaustin.com/job/commercial-account-executive-sled-texas/10086749",
+    "quote": "We are looking for an Account Executive - Commercial SLED in Texas"
+   }
+  ],
+  "read_on": "2026-12-02",
+  "by": "agent:scope-profiles-2026-12-02"
  }
 }

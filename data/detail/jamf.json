@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "AI Assistant is generally available in Jamf Protect",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jamf.com/blog/jamf-ai-assistant-apple-device-management-security/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "index-text",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/social-engineering-k12-schools-ai/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "From packaging to declaring: the next generation of Mac app deployment",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jamf.com/blog/declarative-mac-app-deployment-alme/"
   }
  ]
 }

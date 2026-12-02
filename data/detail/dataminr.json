@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
-   "date_source": "index-text",
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Eight Hours Before the Headline: How Commodities Trading Desks Gain Time on Market-Moving Events",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.dataminr.com/resources/blog/eight-hours-before-the-headline-how-commodities-trading-desks-gain-time-on-market-moving-events/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Credential leak monitoring: The warning comes early. The handoff is where the time goes.",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.dataminr.com/resources/blog/12-years-in-the-uk-why-dataminrs-committment-to-the-uk-runs-deep/"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Introducing Client-Tailored Threat Intelligence: Turning Threat Data Into Intelligence That Matters to You",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.dataminr.com/resources/blog/introducing-client-tailored-threat-intelligence/"
   }
  ],
  "profile": {

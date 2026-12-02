@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Kodex Product Update | November 2026",
+   "kind": "product",
+   "kind_rule": "Update",
+   "url": "https://www.kodexglobal.com/blog/kodex-product-update-november-2026"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.kodexglobal.com/blog/kodex-product-update-july-2026"
-  },
-  {
-   "date": "2026-06-30",
-   "date_source": "time",
-   "first_seen": "2026-09-09",
-   "headline": "The Infrastructure Behind Every Government Data Request",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kodexglobal.com/blog/kodex-builds-the-rails-for-government-data-requests"
   }
  ],
  "profile": {

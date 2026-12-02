@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "What the updated SS2/21 means for UK regulated financial institutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/ss2-21-reporting-requirements"
+  },
+  {
    "date": "2026-11-27",
    "date_source": "json-ld",
    "first_seen": "2026-11-27",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/fedramp-vdr-ver-compliance"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Nearly 60% of Legal Leaders Say AI Adoption is Outpacing Governance, Diligent Institute Report Finds",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/company/newsroom/gc-risk-index-reveals-ai-governance-gaps"
   }
  ]
 }

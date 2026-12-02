@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Cybersecurity For Healthcare Protects More Than Patient Records",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://vanishid.com/resources/blog/cybersecurity-for-healthcare-protects-more-than-patient-records/"
+  },
+  {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Family Targets, Deepfakes, and Reused Passwords: What 75 AI Leaders\u2019 Exposure Reveals",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Cybersecurity For Wealth Management Firms: Essential Steps To Reduce Risk And Protect Client Data",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://vanishid.com/resources/blog/what-is-digital-risk-protection/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Family Office Security and External Identity Security: Protecting High-Net-Worth Households",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://vanishid.com/resources/blog/family-office-security-and-external-identity-protection-protecting-high-net-worth-households/"
   }
  ],
  "profile": {

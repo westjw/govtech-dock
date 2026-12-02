@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Blog // December 1, 2026 CSR vs. ESG: How Sustainability Reporting Shifted from Storytelling to Auditable Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.locustec.com/blog/csr-vs-esg/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "Blog // October 27, 2026 How Electronic Data Deliverables (EDDs) Solve the Subsurface Puzzle",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.locustec.com/blog/sustainability-talk-verified-environmental-data/"
-  },
-  {
-   "date": "2026-08-27",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Blog // August 27, 2026 How Can Buyers Tell Whether Environmental Software Is Truly Proven?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.locustec.com/blog/how-can-buyers-tell-whether-environmental-software-is-truly-proven/"
   }
  ],
  "profile": {

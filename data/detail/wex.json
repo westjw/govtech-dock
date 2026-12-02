@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "5 tips to help employees with FSA spend down",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/5-tips-help-your-employees-with-fsa-spend-down/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "How to prepare your AP team for payment fraud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/6-tips-for-protecting-your-business-from-cyber-attacks/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "index-text",
    "first_seen": "2026-11-25",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/why-is-it-now-involved-in-b2b-payments-decisions/"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Voluntary benefits: A guide for your first-time enrollees",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/voluntary-benefits-first-time/"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Introducing the WEX Index: Real data for a complicated fuel economy",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.wexinc.com/resources/blog/introducing-the-wex-index-real-data-for-a-complicated-fuel-economy/"
   }
  ]
 }

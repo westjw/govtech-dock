@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "Differentiation That Delivers: Proven Practices from High-Growth Districts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.curriculumassociates.com/blog/differentiation-strategies-school-leaders-blog"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "time",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "leadership",
    "kind_rule": "Welcomes",
    "url": "https://www.curriculumassociates.com/about/press-releases/2026/10/extraordinary-educators-2027"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Middle School Core Science Curriculum Stile Wins Tech & Learning Awards of Excellence: Bac...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.curriculumassociates.com/about/press-releases/2026/9/stile-back-to-school-2026"
   }
  ],
  "profile": {

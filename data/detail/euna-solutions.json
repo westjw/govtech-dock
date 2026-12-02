@@ -10,6 +10,24 @@
    "url": "https://eunasolutions.com/resources/avivo-achieves-major-financial-turnaround-with-euna-budget/"
   },
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "BEAD Audit Readiness Checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/bead-audit-readiness-checklist/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "BEAD Pitfalls for State Governments Checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/bead-pitfalls-state-governments/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eunasolutions.com/resources/below-threshold-purchasing/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Parks and Recreation Payment Processing: How to Manage Registration, Fees, and Collections",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/parks-and-recreation-payment-processing/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Property Tax Payments Too Complicated? Make It Easier for Residents and Staff",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/how-to-improve-the-property-tax-payment-process/"
   }
  ],
  "profile": {

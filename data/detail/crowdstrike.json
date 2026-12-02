@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "Inside the Agents of Chaos Challenge: Winners, Insights, and Lessons Learned",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-agents-of-chaos-challenge-winners-and-findings/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "How Session Token Theft Works and How CrowdStrike Stops It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/how-session-token-theft-works-how-crowdstrike-stops-it/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "CrowdStrike Secures AI Agents and the AWS Workloads Behind Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-secures-ai-agents-and-aws-workloads/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "index-text",
    "first_seen": "2026-11-30",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/supply-chain-risk-from-backdoored-lora-models/"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "index-text",
-   "first_seen": "2026-11-14",
-   "headline": "Inside Falcon AI Gateway: One Control Point for AI Traffic",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/falcon-ai-gateway-one-control-point-for-ai-traffic/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-12",
-   "headline": "CrowdStrike Named a Leader in the 2026 IDC MarketScape for Worldwide Augmented Identity Security Solutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-leader-2026-idc-marketscape-worldwide-augmented-identity-security-solutions/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "How Adversaries Are Turning the Vulnerability Ecosystem Against Defenders",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/adversaries-turn-vulnerability-ecosystem-against-defenders/"
   }
  ],
  "profile": {

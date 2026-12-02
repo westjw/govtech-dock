@@ -53,6 +53,33 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.almaviva.it/it/chi-siamo/media/news/al-smart-city-expo-world-congress-2026"
+  },
+  {
+   "date": "2026-02-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Almaviva fra le Piazze AIL",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/almaviva-fra-le-piazze-ail"
+  },
+  {
+   "date": "2026-01-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Roberto Scaramella su MF",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/roberto-scaramella-su-mf"
+  },
+  {
+   "date": "2026-01-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "\u201cAmbasciatori dell\u2019Eccellenza Italiana nel Mondo\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/ambasciatori-delleccellenza-italiana-nel-mondo"
   }
  ]
 }

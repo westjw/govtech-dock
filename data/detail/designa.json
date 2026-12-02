@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "New training room in Krefeld: First Trainee Workshop for service technicians",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://designa.com/news/new-training-room-in-krefeld-first-trainee-workshop-for-service-technicians"
+  },
+  {
    "date": "2026-04-29",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://designa.com/news/designa-delivers-careparks-first-ticketless-parking-solution-in-adelaide-south-australia"
-  },
-  {
-   "date": "2025-09-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "DESIGNA and Arrive Launch Global Partnership",
-   "kind": "product",
-   "kind_rule": "Launch",
-   "url": "https://designa.com/news/en/news/designa-and-arrive-join-forces-internationally"
   }
  ],
  "profile": {

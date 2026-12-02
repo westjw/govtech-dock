@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "2027 DNS Security Predictions: A CISO\u2019s Outlook",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/2027-dns-security-predictions/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://efficientip.com/blog/ddi-observability-metrics/"
-  },
-  {
-   "date": "2025-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Enhance Visibility and Control with Unified Asset Discovery See all your assets in one place",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/enhance-visibility-and-control-with-unified-asset-discovery/"
   }
  ],
  "profile": {

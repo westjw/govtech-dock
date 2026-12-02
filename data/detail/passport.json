@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "The People Behind the Partnership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.passportinc.com/blog/the-people-behind-the-partnership/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -17,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/passport-named-legacy-modernization-platform-of-the-year-in-2026-govtech-breakthrough-awards/"
+  },
+  {
+   "date": "2026-11-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Built from the Sidewalk Up: Why the Best Parking Enforcement Tools Start with Understanding the People Who Use Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.passportinc.com/blog/built-from-the-sidewalk-up-why-the-best-parking-enforcement-tools-start-with-understanding-the-people-who-use-them/"
   },
   {
    "date": "2026-11-06",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.passportinc.com/blog/passport-data-shows-cities-see-urgent-need-to-modernize-both-enforcement-and-payments-processing-software-at-the-curb/"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Managing What\u2019s Next at the Curb",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.passportinc.com/blog/managing-whats-next-at-the-curb/"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "Posted By Passport News on July 9, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.passportinc.com/blog/driving-compliance-why-enforcement-is-the-foundation-of-parking-management/"
   }
  ],
  "profile": {

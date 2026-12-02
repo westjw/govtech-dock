@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Before and After the Termination Notice: Exemptions, Reapplication, and the Members Most at Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pearsuite.com/post/before-and-after-the-termination-notice-exemptions-reapplication-and-the-members-most-at-risk/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pearsuite.com/post/pear-suite-named-a-winner-in-hlth-foundations-2026-techquity-for-health-awards/"
-  },
-  {
-   "date": "2026-01-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Medicaid Reimbursement for CHW Social Services [2026 guide]",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.pearsuite.com/post/medicaid-reimbursement-for-chw-social-services-guide/"
   }
  ],
  "profile": {

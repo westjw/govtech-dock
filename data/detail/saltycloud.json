@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "When Spreadsheets Are the Best GRC Tool",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.saltycloud.com/blog/grc-spreadsheets/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "RAMP Vendor Review Checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.saltycloud.com/resources/ramp-vendor-review-checklist/"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.saltycloud.com/blog/cis-controls-v8/"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "CIS Benchmarks: Complete Guide [2026]",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.saltycloud.com/blog/cis-benchmarks/"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "CMMC 2.0, Rule & Timeline: Complete Guide [2026]",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.saltycloud.com/blog/cmmc-2-0/"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "NVIDIA Nemotron is now available in Elastic Inference Service (EIS)",
+   "kind": "product",
+   "kind_rule": "now available",
+   "url": "https://www.elastic.co/blog/nvidia-nemotron-elastic-inference-service"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Elastic Security\u2019s agentic AI for air-gapped SOCs with NVIDIA Nemotron",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.elastic.co/blog/elastic-security-alertzero-nvidia-nemotron-3-ultra"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "How security leaders see AI being used in the SOC",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.elastic.co/blog/how-security-leaders-see-ai-being-used-in-the-soc"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Elastic Stack 8.19.25 released",
-   "kind": "product",
-   "kind_rule": "released",
-   "url": "https://www.elastic.co/blog/elastic-stack-8-19-25-released"
   }
  ],
  "profile": {

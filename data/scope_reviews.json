@@ -687,10 +687,10 @@
  },
  "maintainx::Emerging Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Emerging-team AE; the 'defined market' is not named. Company customers named are private, but the ad also mentions 'hospitals and campuses'. Role-level buyer not settled.",
-  "quote": "you will have full ownership and accountability within a defined market at MaintainX",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "Emerging-team AE at a business-first vendor whose ad names industrial and frontline customers but no buyer for this seat; the ad also mentions hospitals and campuses. Left for a reader with a second look.",
+  "quote": null,
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  },
  "maintainx::Inside Sales Representative - Enterprise": {
   "verdict": "B2B",
@@ -1316,18 +1316,18 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "motorola-solutions::Regional Sales Manager - Pelco": {
-  "verdict": "MIXED",
-  "why": "Pelco cameras are sold through integrators into commercial and government sites alike; the first place listed is Alberta. Not read.",
+  "verdict": "UNCLEAR",
+  "why": "Pelco video security sold to enterprise customers across key markets; the ad names no public buyer for this Alberta-listed seat.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  },
  "motorola-solutions::Regional Sales Specialist - Access Control (Alta Access)": {
-  "verdict": "MIXED",
-  "why": "Alta access control is sold into commercial buildings and public sites alike. Not read.",
+  "verdict": "UNCLEAR",
+  "why": "Cloud access control sold to enterprise customers and channel teams across key commercial verticals; no public buyer named, so it stays waiting rather than being ruled B2B on one read.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  },
  "motorola-solutions::Senior Account Executive (Arizona)": {
   "verdict": "SLED",
@@ -1359,10 +1359,10 @@
  },
  "motorola-solutions::Senior Account Executive - Software (Northeast)": {
   "verdict": "SLED",
-  "why": "Now read: CAD/RMS/jail software for 'the Public Safety and Public Service markets'. The rep 'will be assigned to work with the largest cities and counties within the territory'.",
-  "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "CAD/911/311 public safety software sold to the largest cities and counties in the territory.",
+  "quote": "This role will be assigned to work with the largest cities and counties within the territory",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  },
  "motorola-solutions::Senior Account Manager (Northern California)": {
   "verdict": "SLED",
@@ -1568,18 +1568,18 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "samsara::Specialist Seller, Enterprise Core (AI Products)": {
-  "verdict": "MIXED",
-  "why": "Overlay for the Enterprise Core segment, which also has public-sector AEs ('Enterprise Core Account Executive - Public Sector'). Not read.",
+  "verdict": "UNCLEAR",
+  "why": "Samsara sells to public and private buyers; the board feed published no ad for this role and the B2B reader quoted the live posting, not the ad on file, so the B2B call has no quote a reviewer can check against the ad on file. UNCLEAR until the ad is read.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  },
  "samsara::Specialist Seller, Enterprise Core (Tracking Label)": {
-  "verdict": "MIXED",
-  "why": "Overlay for the Enterprise Core segment, which also has public-sector AEs. Not read.",
+  "verdict": "UNCLEAR",
+  "why": "Samsara sells to public and private buyers; the board feed published no ad for this role and the B2B reader quoted the live posting, not the ad on file, so the B2B call has no quote a reviewer can check against the ad on file. UNCLEAR until the ad is read.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  },
  "samsara::Specialist Seller, Enterprise Select (AI Products": {
   "verdict": "MIXED",
@@ -2934,10 +2934,10 @@
  },
  "hyland::Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Vertical not named; posting is Mexico City (a standing future-openings ad).",
-  "quote": "Demonstrated knowledge of sales practices within relevant technology solutions or assigned industry verticals",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "A standing future-openings ad for Mexico City: no buyer type or vertical named, and abroad.",
+  "quote": null,
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  },
  "hyland::Account Executive - Education": {
   "verdict": "SLED",
@@ -2976,10 +2976,10 @@
  },
  "hyland::Senior Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Role names no buyer type or vertical; posting is Remote, United Kingdom.",
-  "quote": "driving meaningful growth across the UK",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "Ottawa/Montreal remote seat with no buyer type or vertical named; abroad, and the ad names no buyers.",
+  "quote": null,
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  },
  "cellebrite::Account Executive, Enterprise Solutions": {
   "verdict": "B2B",
@@ -4012,10 +4012,10 @@
  },
  "zoll-medical::Territory Manager, Ventilation": {
   "verdict": "MIXED",
-  "why": "Ventilators sold to hospitals, EMS and military; Workday page unreadable to our crawler, so the territory's buyer mix is unknown.",
-  "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "Ventilators sold to the pre-hospital EMS market: fire departments (public) beside ambulance services and military bases.",
+  "quote": "to the pre-hospital (EMS) market, including fire departments, ambulance services, and Military bases",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  },
  "zoll-medical::Territory Manager- Home Sleep Testing": {
   "verdict": "B2B",
@@ -12052,5 +12052,572 @@
   "quote": "relationships with architects, designers, owners, developers, general contractors, glazing contractors, and fa\u00e7ade consultants",
   "on": "2026-11-30",
   "by": "agent:scope-review-2026-11-30"
+ },
+ "axon::Account Executive (Inside Sales)": {
+  "verdict": "SLED",
+  "why": "Ad places the role with law enforcement agencies (a defined inside-sales territory), in a public-safety company; no enterprise, federal or commercial wording. Public-safety police agencies are SLED.",
+  "quote": "Work directly with law enforcement customers, learning their needs and tailoring solutions",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Account Executive, CEW": {
+  "verdict": "SLED",
+  "why": "Sells TASER products to medium and large law enforcement agencies and covers major City/County/State accounts in the Midwest, which is state and local government.",
+  "quote": "Oversee and know all account activities for your major City/County/State accounts",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Account Executive, Corrections": {
+  "verdict": "SLED",
+  "why": "Corrections team seat selling to state departments of corrections across a multi-state Eastern Seaboard territory; state agencies and public-sector procurement named, nothing commercial or federal.",
+  "quote": "across state departments of corrections in the territory",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Account Executive, Lightpost/Outpost": {
+  "verdict": "SLED",
+  "why": "Seat is an ALPR product specialist supporting the East Small City inside sales team (a sales-support seat), but the ad says the demos are for law-enforcement use cases and public safety ALPR, so the buyers are police agencies; SLED stands. I replaced the reader's quote with a sharper one that names law enforcement.",
+  "quote": "Deliver compelling product demos (phone/web and on\u2011site) tailored to law\u2011enforcement use cases",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Account Executive, Mid City": {
+  "verdict": "SLED",
+  "why": "Northeast territory AE selling Axon products to established and new law enforcement customers in the Mid City tier (mid-sized city and county agencies).",
+  "quote": "selling and introducing products and services to established and new Law Enforcement customers",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Account Executive, Small City": {
+  "verdict": "SLED",
+  "why": "Owns the full sales cycle for small-city police and sheriff agencies of 16 to 40 sworn officers; a clear SLED book.",
+  "quote": "law enforcement agencies with 16\u201340 sworn officers",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Account Manager, Majors": {
+  "verdict": "SLED",
+  "why": "Territory of major city police departments, county sheriff's offices and state patrol agencies in Mountain West states; all state or local government.",
+  "quote": "Close new business and expansions across a territory of major city police departments and county sheriff\u2019s offices.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Air Account Executive": {
+  "verdict": "SLED",
+  "why": "Axon Air sells drone and counter-drone systems to police and sheriff's departments through RFP and procurement cycles in a multi-state territory.",
+  "quote": "Axon's Air team sells drone and counter-drone systems to police and sheriff's departments",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Enterprise Sales Development Representative": {
+  "verdict": "B2B",
+  "why": "Axon Enterprise start-up team generating leads in commercial markets and visiting Fortune 500 companies; the ad says its customers are outside public safety, so the buyers are private businesses.",
+  "quote": "Outbound lead creation for commercial markets",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Key Account Executive": {
+  "verdict": "SLED",
+  "why": "Southeast major-accounts seat at designated agencies; the ad names law enforcement and public safety experience and ride-alongs with police officers, and Axon's Key Account roles cover major law enforcement agencies. The ad never names city, county or state outright, so confidence is moderate.",
+  "quote": "Ride along with real police officers in real life situations, see them use technology, get inspired",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Regional Account Executive, Justice": {
+  "verdict": "SLED",
+  "why": "Axon Justice seat in a US Southeast territory selling to state and local judicial customers (city, county, state justice); nothing federal or commercial.",
+  "quote": "own and drive the strategic growth of large, high-impact state and local judicial customers across a defined territory",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Senior Account Executive, Vehicle Intelligence": {
+  "verdict": "SLED",
+  "why": "Fixed LPR camera specialist partnering with Key Account Leaders to sell to law enforcement agencies and public safety buyers through RFPs, budgets and grants (Southeast, Atlanta).",
+  "quote": "deliver cutting-edge, integrated LPR solutions to law enforcement agencies across the country",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Senior Field Account Executive, Axon 911 (Central Region)": {
+  "verdict": "SLED",
+  "why": "Axon 911 seat covering Indiana and Illinois, selling to PSAPs (county/city 911 centers) and public safety agencies through government procurement and RFPs.",
+  "quote": "Work through government procurement processes and RFPs, using creative thinking to keep deals moving.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Strategic Account Executive, Air Majors": {
+  "verdict": "SLED",
+  "why": "Axon Air majors seat building statewide drone-as-first-responder programs with state police and highway patrol agencies; state government buyers (territory is national but the buyers are state agencies).",
+  "quote": "driving adoption of DFR and low-altitude public safety solutions across state police and highway patrol agencies",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "axon::Strategic Account Executive, Corrections, Majors": {
+  "verdict": "SLED",
+  "why": "Corrections majors seat for a multi-state West territory (CA, WA, CO, UT) selling to state departments of corrections; state government buyers.",
+  "quote": "across state departments of corrections in the territory",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "teamdynamix::Enterprise Sales Executive": {
+  "verdict": "MIXED",
+  "why": "TeamDynamix has a mixed buyer base (profile: mixed). The ad itself says the seat sells to corporate, higher education, healthcare and state and local government organizations in one remote territory, so it is public and private together.",
+  "quote": "selling the company\u2019s portfolio of SaaS solutions to corporate, higher education, healthcare, and state & local government organizations",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "amazon-web-services::Principal AWS Account Executive, State of Tennessee, SLG/EDU": {
+  "verdict": "SLED",
+  "why": "AWS state-and-local seat: title names State of Tennessee and SLG/EDU, and the ad says the account base is Tennessee state agencies in the State and Local Government team of Worldwide Public Sector.",
+  "quote": "Your responsibilities will include growing and developing strategic customers within the State agencies of Tennessee.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "fiserv::Outside Sales Representative - DFW": {
+  "verdict": "B2B",
+  "why": "Fiserv Clover field seat: a 100% hunter role selling point-of-sale to restaurant and business owners inside Restaurant Depot stores. No government buyer is named.",
+  "quote": "Proactively engage with business owners & restauranteurs within Restaurant Depot, initiating face-to-face conversations to identify their needs and offer tailored solutions.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "fiserv::Outside Sales Representative-Long Beach, CA (Weekends)": {
+  "verdict": "B2B",
+  "why": "Fiserv Clover weekend field seat selling point-of-sale to restaurant and business owners inside Restaurant Depot stores; nothing in the ad names government.",
+  "quote": "Proactively engage with business owners & restauranteurs within Restaurant Depot, initiating face-to-face conversations to identify their needs and offer tailored solutions.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "fiserv::SC-Outside Sales Representative - Milwaukee": {
+  "verdict": "B2B",
+  "why": "Fiserv Sam's Club field team (SC): sells Clover point-of-sale to restaurant and business owners at Sam's Club locations; no government, school or utility buyer is named.",
+  "quote": "Proactively engage with business owners & restauranteurs within Sam's Club",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "fiserv::SC-Outside Sales Representative- Idaho Falls": {
+  "verdict": "B2B",
+  "why": "Fiserv Sam's Club field team (SC): sells Clover point-of-sale to restaurant and business owners at Sam's Club locations; no government, school or utility buyer is named.",
+  "quote": "Proactively engage with business owners & restauranteurs within Sam's Club",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "fiserv::SC-Outside Sales Representative- Las Vegas": {
+  "verdict": "B2B",
+  "why": "Fiserv Sam's Club field team (SC): sells Clover point-of-sale to restaurant and business owners at Sam's Club locations; no government, school or utility buyer is named.",
+  "quote": "Proactively engage with business owners & restauranteurs within Sam's Club",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "fiserv::SC-Outside Sales Representative- Los Angeles": {
+  "verdict": "B2B",
+  "why": "Fiserv Sam's Club field team (SC): sells Clover point-of-sale to restaurant and business owners at Sam's Club locations; no government, school or utility buyer is named.",
+  "quote": "Proactively engage with business owners & restauranteurs within Sam's Club",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "fiserv::SC-Outside Sales Representative- Sacramento": {
+  "verdict": "B2B",
+  "why": "Fiserv Sam's Club field team (SC): sells Clover point-of-sale to restaurant and business owners at Sam's Club locations; no government, school or utility buyer is named.",
+  "quote": "Proactively engage with business owners & restauranteurs within Sam's Club",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "fiserv::SC-Outside Sales Representative-Fort Collins": {
+  "verdict": "B2B",
+  "why": "Fiserv Sam's Club field team (SC): sells Clover point-of-sale to restaurant and business owners at Sam's Club locations; no government, school or utility buyer is named.",
+  "quote": "Proactively engage with business owners & restauranteurs within Sam's Club",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "oracle::Corporate Account Executive, Consumer Services \u2014 NetSuite - WEST": {
+  "verdict": "B2B",
+  "why": "NetSuite commercial seat selling ERP to private companies of about $20-50 million revenue in consumer-services industries (nonprofits there are private); no government buyer.",
+  "quote": "selling NetSuite\u2019s cloud business platform to organizations with approximately $20-50 million in annual revenue across industries such as Nonprofits, Financial Services, Real Estate, Cleaning and Repair Services, Field Services",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "oracle::Solution Sales Executive - HCM Agentic AI": {
+  "verdict": "B2B",
+  "why": "Oracle Agentic AI specialist for Retail organizations and their HCM needs; the ad's buyers are retail companies and their HR leaders, with no public-sector customer named.",
+  "quote": "This specialized sales role brings Agentic AI into customer conversations focused on the priorities of Retail organizations and their HCM business needs.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "palo-alto-networks::Major Account Manager - Financial Services": {
+  "verdict": "B2B",
+  "why": "Palo Alto Networks seat tagged Financial Services (the posting URL reads Telco and Financial Services), requiring Polish and English, so a commercial seat outside the US; no SLED word.",
+  "quote": "Major Account Manager - Financial Services",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "sysaid::NAM Channel Account Manager": {
+  "verdict": "B2B",
+  "why": "SysAid partner-channel seat: activating and recruiting resellers, VARs and MSPs to sell ITSM into 20-100 admin IT teams; the ad names no municipality, agency or other public buyer.",
+  "quote": "Experience with technology resellers, VARs, or MSPs in a B2B SaaS context",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "thomson-reuters::Account Executive, Global Trade": {
+  "verdict": "B2B",
+  "why": "Thomson Reuters Global Trade Management software sold to large commercial companies' trade-compliance and supply-chain executives, not to government.",
+  "quote": "Selling into large commercial entities with global operations, 500M in rev or >",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "thomson-reuters::Sales Manager, Sponsorship": {
+  "verdict": "B2B",
+  "why": "Ad is for a Hong Kong sponsorship seat in Legal Media Group (candidate must live and be allowed to work in Hong Kong), selling to companies in a B2B setting; not a US seat and no government buyer. I swapped the reader's quote (candidate background) for the ad's line about Asian customers in a B2B setting.",
+  "quote": "Advantageous to have worked closely Asian based customers in a B2B setting.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "thomson-reuters::Senior Sales Executive, Mid Law": {
+  "verdict": "B2B",
+  "why": "Sells Westlaw, Practical Law and CoCounsel to mid-sized law firms of 11 to 50 attorneys; private law-firm buyers.",
+  "quote": "sells and renews Westlaw, Practical Law, CoCounsel, and TR's generative AI solutions to mid-sized law firms of 11 to 50 attorneys within an assigned territory",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "valmont-industries::Territory Sales Manager": {
+  "verdict": "B2B",
+  "why": "Valley Irrigation seat in Queensland, Australia, working with growers and dealers; no US public buyer.",
+  "quote": "working closely with Australia's agricultural grower and dealer networks",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "zoll-medical::Associate Territory Manager - Bethlehem, PA": {
+  "verdict": "B2B",
+  "why": "ZOLL's Cardiac Management Solutions seat sells LifeVest to physicians and their office staff: clinical healthcare, not EMS, fire or police. At a mixed vendor (profile written this run) the ad names the buyers, so this is B2B.",
+  "quote": "persuading physicians, engaging, educating and empowering support staff via one-on-one discussions, group in-servicing, exhibits and conferences",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "zoll-medical::Associate Territory Manager - Oklahoma City": {
+  "verdict": "B2B",
+  "why": "ZOLL's Cardiac Management Solutions seat sells LifeVest to physicians and their office staff: clinical healthcare, not EMS, fire or police. At a mixed vendor (profile written this run) the ad names the buyers, so this is B2B.",
+  "quote": "persuading physicians, engaging, educating and empowering support staff via one-on-one discussions, group in-servicing, exhibits and conferences",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "zoll-medical::Territory Manager": {
+  "verdict": "B2B",
+  "why": "A ZOLL CMS (LifeVest wearable defibrillator) territory seat whose call points are physicians, cardiologists, hospitals and clinical staff: clinical healthcare, not a public-safety agency seat, so B2B.",
+  "quote": "Call points include: Physicians, (Cardiologists, Electrophysiologists, Hospitals, CT Surgeons, etc.), Nurse Practitioners, Physician Assistants, nurses, case managers and administrators.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "zoll-medical::Territory Manager - Indianapolis West": {
+  "verdict": "B2B",
+  "why": "A ZOLL CMS (LifeVest wearable defibrillator) territory seat whose call points are physicians, cardiologists, hospitals and clinical staff: clinical healthcare, not a public-safety agency seat, so B2B.",
+  "quote": "selling our non-invasive wearable cardiac defibrillator system, and other ZOLL products such as our portfolio of cardiac diagnostic services to Health Care Professionals in the hospital and out of hospital setting",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "zoll-medical::Territory Manager - Williamsport, PA": {
+  "verdict": "B2B",
+  "why": "A ZOLL CMS (LifeVest wearable defibrillator) territory seat whose call points are physicians, cardiologists, hospitals and clinical staff: clinical healthcare, not a public-safety agency seat, so B2B.",
+  "quote": "selling our non-invasive wearable cardiac defibrillator system, and other ZOLL products such as our portfolio of cardiac diagnostic services to Health Care Professionals in the hospital and out of hospital setting",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "workday::Account Executive Adaptive Planning": {
+  "verdict": "B2B",
+  "why": "A DACH-region (German and English) Planning and Analytics seat selling to enterprises: commercial buyers and outside the US, so not a US SLED role.",
+  "quote": "Proven track record selling into medium-to-large enterprise accounts across the DACH market.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "workday::Large Enterprise Account Executive, Platform - Diversified Industries": {
+  "verdict": "B2B",
+  "why": "Workday's Diversified Industries vertical is commercial (retail, tech, manufacturing, professional services) and public-sector seats there are titled Local or State Government instead; the ad sells platform and AI to the Office of the CIO at enterprise customers.",
+  "quote": "Large Enterprise Account Executive, Platform - Diversified Industries",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "workday::Medium Enterprise | Customer Base | Account Executive - FSI": {
+  "verdict": "B2B",
+  "why": "FSI is the financial services industry vertical, and the ad covers add-on and renewal business inside Medium Enterprise customers: commercial buyers, not government.",
+  "quote": "Medium Enterprise | Customer Base | Account Executive - FSI",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "nelnet-campus-commerce::Account Manager I": {
+  "verdict": "UNCLEAR",
+  "why": "Nelnet company profile: its Campus Commerce side sells to colleges, but this seat manages FSTC (Federal Scholarship Tax Credit) client groups, a scholarship-program line whose buyers the ad never names (likely scholarship organizations, not governments), and it is post-sale account care and renewals rather than new-business selling. Nothing in the ad settles SLED or B2B.",
+  "quote": "Manage a portfolio of assigned FSTC client accounts throughout the full relationship lifecycle.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "nelnet-campus-commerce::Senior Account Manager": {
+  "verdict": "UNCLEAR",
+  "why": "Same FSTC client-group portfolio as the Account Manager I seat: the ad names group administrators and financial decision-makers but never says whether the clients are colleges, schools, scholarship organizations or agencies; it is renewal and account growth care, not new business. Cannot be called SLED or B2B from the words.",
+  "quote": "Manage a portfolio of priority, high-value, or complex FSTC client groups as the primary relationship owner.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "crashplan::Enterprise Account Executive Central": {
+  "verdict": "UNCLEAR",
+  "why": "CrashPlan sells to businesses of every size and also to public-sector and education buyers through a distributor; this regional Enterprise Account Executive ad names no public-sector, education or private-sector buyer, only VP-IT, CIO and CISO titles and Microsoft and reseller partners.",
+  "quote": "solutions are trusted by entrepreneurs, professionals, and businesses of all sizes worldwide",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "harris::Account Executive, New Business Sales": {
+  "verdict": "B2B",
+  "why": "The ad is for Apex42, a Harris Computer unit that sells space-management software to corporate real estate and workplace leaders; Harris's own site tags Apex42 as private sector and the ad asks for B2B outbound sales experience.",
+  "quote": "Apex42 helps corporate real estate and workplace leaders manage space portfolios, improve data accuracy and governance, and make better business decisions.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "lightcast::Associate Account Executive - 1099": {
+  "verdict": "UNCLEAR",
+  "why": "No ad was supplied and the title is generic. The live Lever posting (read by the reader, not in the supplied ad) names only colleges and universities as the buyers of this on-site, 1099 seat in Moscow, ID, with no territory stated; Lightcast also sells to employers, so under the ad-null rule this stays UNCLEAR for a re-read with the ad.",
+  "quote": null,
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "nutanix::Services Sales Manager, Services Sales Desk": {
+  "verdict": "UNCLEAR",
+  "why": "No ad was supplied and the title is generic. The live Nutanix careers page (not in the supplied ad) shows a Bangalore-based services sales desk supporting the EMEA team, so it is almost certainly not a US SLED seat, but it names no buyers, so a B2B call has no quote to stand on.",
+  "quote": null,
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "precisely::Renewal Account Manager II": {
+  "verdict": "MIXED",
+  "why": "The renewal portfolio is stated to include both enterprise and public-sector customers, so it is mixed; the ad does not say whether the public-sector accounts are state and local or federal, and this is renewals and account management rather than new-business selling.",
+  "quote": "Own a high-volume portfolio of AMER renewal accounts, including strategic enterprise and public-sector customers, managing the entire renewal process from quote to close",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "track-group::Regional Sales Manager": {
+  "verdict": "SLED",
+  "why": "Track Group sells electronic monitoring to corrections, probation and court agencies; this regional seat supports county customers with on-site visits and prefers government procurement experience.",
+  "quote": "Daily on-site visits to all County entities.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "granicus::Account Executive - Illinois": {
+  "verdict": "SLED",
+  "why": "Granicus has no profile of record, so I profiled it as a government-first vendor. This ad puts the seat on the Local Government sales team, owning a book of government customers. The 'B2B' phrase is the candidate's background, not the buyer.",
+  "quote": "join our Local Government sales team",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "granicus::Account Executive - Texas & Oklahoma": {
+  "verdict": "SLED",
+  "why": "Seat is in the State and Local Government sales team, cross-selling to existing client partners at the local municipality level (small towns, cities, counties).",
+  "quote": "The Territory Manager will work within the State and Local Government (SLT) Sales Team",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "granicus::Enterprise Account Executive - LA/ San Diego": {
+  "verdict": "SLED",
+  "why": "Enterprise here is a tier of local government customers: the ad says to own and grow a portfolio of strategic local government customers. The 'Enterprise B2B' line is the candidate's experience, not the buyer.",
+  "quote": "own and grow a portfolio of strategic local government customers",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "granicus::Enterprise Account Executive - Seattle": {
+  "verdict": "SLED",
+  "why": "Ad says the seat owns a portfolio of strategic local government customers and builds relationships across government organizations; 'Enterprise B2B' is the candidate's background, not the buyer.",
+  "quote": "Granicus is looking for an Enterprise Account Executive to own and grow a portfolio of strategic local government customers.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "netskope::Director, Regional Sales - Healthcare West": {
+  "verdict": "B2B",
+  "why": "Healthcare-vertical director whose required track record is selling to the Fortune 1,000 through channel resellers; nothing names public hospitals, state or local government or SLED.",
+  "quote": "Successful track record selling security and networking technologies including network security technologies such as Proxies, Next Generation Firewalls, SSL/IPSec, VPN\u2019s, SSO, DLP and Encryption gateway to the Fortune 1,000.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "netskope::Regional Sales Manager - Healthcare": {
+  "verdict": "B2B",
+  "why": "Healthcare enterprise seat: the ad asks for consultative sales to C-level executives in F1000 accounts with channel resellers, with no state, local, public sector or education word.",
+  "quote": "consultative sales of complex enterprise software solutions to C-level executives in F1000 accounts",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "netskope::Strategic Sales Manager - Healthcare": {
+  "verdict": "B2B",
+  "why": "Healthcare enterprise seat requiring C-level selling into F1000 accounts with reseller relationships; no public-sector word anywhere.",
+  "quote": "Exceptional track record of success with consultative sales of complex enterprise software solutions to C-level executives in F1000 accounts",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "motorola-solutions::Channel Sales Executive - New England Area": {
+  "verdict": "MIXED",
+  "why": "Role grows MOTOTRBO business radios through authorized resellers in the commercial, enterprise and education markets. Motorola's education customers are public K-12 districts, so part of the territory is public, but most of it is business. It is not a public safety seat.",
+  "quote": "grow revenue of MOTOTRBO two-way radio subscribers, systems, and accessories in the commercial, enterprise, and education markets",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "motorola-solutions::Vertical Sales Executive - Energy, Industrial & Technology": {
+  "verdict": "B2B",
+  "why": "No ad was available. The title itself names the energy, industrial and technology verticals, which are commercial buyers, and the location is Alberta, so it is also a seat abroad, not a U.S. state or local one.",
+  "quote": "Vertical Sales Executive - Energy, Industrial & Technology",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "buspatrol::Strategic Account Manager - Southeast": {
+  "verdict": "SLED",
+  "why": "BusPatrol sells only to school districts, cities and police. This seat is a government-affairs and business-development role that supports the sales cycle with school districts and local government in the Southeast (NC and VA first).",
+  "quote": "navigating gatekeepers, influencers, and decision-makers in school districts and local government",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "docusign-inc::Account Executive, SMB NewCo": {
+  "verdict": "B2B",
+  "why": "Docusign has no profile of record. I profiled it as business-first. This is a small and medium-sized business seat reporting to an SMB Regional Vice President, selling to business buyers in HR, legal, procurement and operations.",
+  "quote": "drive revenue growth and market expansion across small and medium-sized businesses",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "imagetrend::Mid-Market Account Executive": {
+  "verdict": "SLED",
+  "why": "ImageTrend has no profile of record. I profiled it as mixed but public-safety leaning. This seat owns Fire/EMS agencies across several states and prospects fire chiefs and deputy chiefs, the local fire and EMS buyers. Mid-Market is an agency size tier.",
+  "quote": "own sales and growth objectives for Fire/EMS agencies across multiple states within an assigned territory",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "maintainx::Manager, Emerging Account Executive Team": {
+  "verdict": "B2B",
+  "why": "MaintainX has no profile of record. I profiled it as business-first with a growing government vertical. This is a people-manager seat over the Emerging (small account) AE team, and its ad names only commercial customers and no public sector. I did not find a government word in the role.",
+  "quote": "More than 15,000 customers, including McDonalds, Michaels, Cintas, Redimix, and U.S. LBM, use MaintainX",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "playmetrics::Account Executive": {
+  "verdict": "UNCLEAR",
+  "why": "No ad was available and the title is generic. PlayMetrics sells to youth sports clubs, leagues and associations, with no government line found, but a title alone gives no quote naming the buyers, so I do not call it B2B.",
+  "quote": null,
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "routeware::Account Executive - Municipalities (Northeast)": {
+  "verdict": "SLED",
+  "why": "Title says Municipalities, and the ad has the rep working with city officials and public works, running RFIs and RFPs, with public sector sales experience required. Routeware also sells to private haulers, but this seat is the municipal one.",
+  "quote": "Personally develop strong, long-term relationships and referrals with City Officials, Public Works Members, and key stakeholders within assigned territory",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "ukg::Public Sector Account Executive, Enterprise - Southeast": {
+  "verdict": "SLED",
+  "why": "Title and ad put the seat in UKG Public Sector winning state and local government customers (state agencies, cities, counties, sheriffs, RFPs). The ad's later Northeast line conflicts with Southeast, but both are state and local government.",
+  "quote": "UKG is growing its Public Sector business and seeking an accomplished enterprise seller to win new state and local government customers across the Southeast.",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "adp::Sales Representative (Entry-Level B2B) -Augusta": {
+  "verdict": "B2B",
+  "why": "ADP's 'Entry-Level B2B' title is its small-business outside-sales seat (live posting: payroll, tax, HR and benefits to clients and prospects with 1-49 employees, no government wording); no ad was supplied but the title itself names business buyers.",
+  "quote": "Entry-Level B2B",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "adp::Sales Representative (Entry-Level B2B) -Maitland": {
+  "verdict": "B2B",
+  "why": "ADP's 'Entry-Level B2B' title is its small-business outside-sales seat (live posting: payroll, tax, HR and benefits to clients and prospects with 1-49 employees, no government wording); no ad was supplied but the title itself names business buyers.",
+  "quote": "Entry-Level B2B",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "adp::Sales Representative (Entry-Level B2B) -Mt.Pleasant": {
+  "verdict": "B2B",
+  "why": "ADP's 'Entry-Level B2B' title is its small-business outside-sales seat (live posting: payroll, tax, HR and benefits to clients and prospects with 1-49 employees, no government wording); no ad was supplied but the title itself names business buyers.",
+  "quote": "Entry-Level B2B",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "hyland::Account Executive - Cross Industry (Midwest)": {
+  "verdict": "UNCLEAR",
+  "why": "Hyland sells to eight industries including government and education plus healthcare, finance and insurance; this 'Cross Industry' territory seat names no buyer, no public-sector team and no named public customer (its RFP mention is generic), so neither B2B nor SLED is shown.",
+  "quote": "Senior Account Executive - Cross Industry (Midwest Territory)",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "hyland::Account Executive- Cross Industry (West Territory)": {
+  "verdict": "UNCLEAR",
+  "why": "Hyland sells to eight industries including government and education plus healthcare, finance and insurance; this 'Cross Industry' territory seat names no buyer, no public-sector team and no named public customer (its RFP mention is generic), so neither B2B nor SLED is shown.",
+  "quote": "Account Executive - Cross Industry (West Territory)",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "hyland::Principal Account Executive - West Region": {
+  "verdict": "UNCLEAR",
+  "why": "Hyland sells to eight industries including government and education plus healthcare, finance and insurance; this 'Cross Industry' territory seat names no buyer, no public-sector team and no named public customer (its RFP mention is generic), so neither B2B nor SLED is shown.",
+  "quote": "Principal Account Executive - Cross Industry",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "heron-power::Account Executive, Data Centers": {
+  "verdict": "B2B",
+  "why": "Sells Heron's solid-state transformer to hyperscalers, colocation providers and neoclouds plus the engineers and contractors who build their campuses; all private buyers.",
+  "quote": "sell Heron Link, our solid-state transformer platform, to hyperscalers, colocation providers, neoclouds, and the partners who design and build their campuses",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "heron-power::Account Executive, Utilities": {
+  "verdict": "MIXED",
+  "why": "The territory is electric utilities of every ownership type: investor-owned (private) together with public power agencies and municipal utilities (public), plus cooperatives, in one seat; the ad also covers utility RFP and public utility commission context.",
+  "quote": "sell our solid-state transformer platform to electric utilities, including investor-owned utilities, public power agencies, and electric cooperatives",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "agiloft::Enterprise Sales Manager, Account Management": {
+  "verdict": "UNCLEAR",
+  "why": "An internal team-lead role over Enterprise Account Managers (expansion ARR, renewals, forecasting, coaching) at a CLM vendor whose customers are mostly private enterprises with a minority of public bodies; the ad names no buyers, so it is neither SLED nor provably B2B.",
+  "quote": "The Enterprise Sales Manager, Account Management leads the Enterprise Account Management team responsible for growing customer relationships",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "civicplus::Account Executive- PDF Accessibility": {
+  "verdict": "SLED",
+  "why": "The ad's customers are special districts (fire, water, parks) and other governmental agencies such as cities, counties and education; CivicPlus serves only local government.",
+  "quote": "you will work closely with hundreds of special districts (think: fire districts, water, utilities, parks, and other essential and community-owned utilities) and other governmental agencies (cities, counties, education, etc.)",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "flashpoint::Enterprise Account Executive - New England": {
+  "verdict": "B2B",
+  "why": "A net-new enterprise seat in New England whose account plan names financial services, insurance, healthcare, manufacturing and retail enterprises and Fortune 1000 and Global 2000 buyers; no public-sector buyer is named.",
+  "quote": "Build and run a target account plan across the region's financial services, insurance, healthcare and life sciences, manufacturing, and retail enterprises",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "irth::Account Manager (America)": {
+  "verdict": "B2B",
+  "why": "A farming seat over existing B2B clients in the US and Canada for the Borealis land-management product, with oil and gas, renewables or mining experience sought; it is not a municipal or damage-prevention seat.",
+  "quote": "Own and grow a portfolio of existing B2B clients across the US and Canada, with Borealis, our SLM product, as the main focus",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "metropolis::Associate Account Executive (Seattle)": {
+  "verdict": "B2B",
+  "why": "A regional new-business seat selling parking technology to asset managers, ownership groups and real estate partners (private owners); the ad names no airport, city or other public buyer.",
+  "quote": "Experience selling into asset managers, ownership groups, or other real estate partners; ideally within proptech, mobility, or related industries",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "portage-cybertech::Directeur(trice) des ventes / Sales Manager": {
+  "verdict": "UNCLEAR",
+  "why": "An internal sales-manager and operations role; the supplied ad text (cut off before the English version) names no buyers. The company sells to Canadian governments and municipalities and the live posting is in Montreal, Quebec, so it is probably out of scope, but no quote in the supplied ad shows FEDERAL or SLED.",
+  "quote": "Portage CyberTech recherche un gestionnaire des ventes et responsable des op\u00e9rations pragmatique pour diriger la gestion et l\u2019ex\u00e9cution quotidiennes de l\u2019\u00e9quipe des ventes",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "sap-concur::Solution Sales Executive - Customer Experience (CX) - Midwest": {
+  "verdict": "UNCLEAR",
+  "why": "No ad was supplied and the title is a generic SAP Customer Experience (CX) suite seat, not Concur. The live posting I read describes a broad enterprise territory with no vertical alignment and no government wording, but with no quote in the supplied text it stays UNCLEAR rather than B2B.",
+  "quote": "Solution Sales Executive - Customer Experience (CX) - Midwest",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
+ },
+ "zscaler::Account Executive, Commercial - Tampa": {
+  "verdict": "B2B",
+  "why": "The title carries Zscaler's 'Commercial' tier (accounts of 750 to 5,000 employees in its postings) and no SLED word, while Zscaler's public-sector seats say SLED in the title; the ad names no government buyer.",
+  "quote": "Account Executive, Commercial - Tampa",
+  "on": "2026-12-02",
+  "by": "agent:scope-review-2026-12-02"
  }
 }

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "TCLBanker: Inside a Sophisticated Banking Trojan Targeting Brazilian Financial Institutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/tclbanker-inside-a-sophisticated-banking-trojan/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/inside-btmob-how-a-source-code-leak-expanded-access-to-a-mobile-rat/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Inside the Retail Fraud Underground: The Schemes Targeting Retailers Ahead of the Holiday Season",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/inside-the-retail-fraud-underground-the-schemes-targeting-retailers/"
   }
  ],
  "profile": {

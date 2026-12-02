@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Looking Back, Running Forward: A Season of Allyship",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://learningally.org/resources/looking-back-running-forward-a-season-of-allyship/"
+  },
+  {
    "date": "2026-11-24",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Your Giving Tuesday and Year-End Giving Guide: 7 Ways to Maximize Your Impact",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Combating the Mid-Fall Slump: Simple Ways to Re-Engage Readers",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-10-23",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Beyond Reading: Understanding Your Child\u2019s Dyslexia Behaviors and How to Help",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-10-15",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Transform Lives in 90 Minutes: Join Learning Ally\u2019s Virtual Volunteer Experience",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-10-01",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Finding Ways to Learn, Connect, and Take Action this Dyslexia Awareness Month",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-09-18",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Go Beyond Screen Time: Learn to Navigate the K-12 Device Dilemma",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-09-08",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "The Power of Parent Advocacy for Children With Dyslexia",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-09-01",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "25 Years Later: Honoring 9/11 Through Memory, Poetry, and Accessible Storytelling",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://learningally.org/resources/proactively-resetting-literacy-leadership/"
-  },
-  {
-   "date": "2026-07-27",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Five Simple Ways to Help Your Child Return to School Ready to Read",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://learningally.org/resources/five-simple-ways-to-help-your-child-return-to-school-ready-to-read/"
   }
  ],
  "profile": {

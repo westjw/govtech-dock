@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "LeoSight and Skydio Integrate Autonomous Drone Intelligence to Strengthen Public Safety Response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.leosight.com/newsroom/leosight-skydio-integrate-autonomous-drone-intelligence"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -19,22 +28,22 @@
    "url": "https://www.leosight.com/blog/shaping-the-future-of-public-safety-technology"
   },
   {
-   "date": "2026-09-04",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "LeoSight and Axis Communications Unite Video and Sensor Intelligence for More Coordinated Public Safety Response",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.leosight.com/newsroom/leosight-axis-communications-unite-video-sensor-intelligence"
-  },
-  {
-   "date": "2026-08-24",
-   "date_source": "index-text",
+   "date": "2026-09-16",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "LeoSight Announces First Healthcare Partnership with Coosa Valley Medical Center",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.leosight.com/newsroom/leosight-first-healthcare-partnership-with-coosa-valley-medical-center"
+  },
+  {
+   "date": "2026-09-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-09",
+   "headline": "LeoSight and Axis Communications Unite Video and Sensor Intelligence for More Coordinated Public Safety Response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.leosight.com/newsroom/leosight-axis-communications-unite-video-sensor-intelligence"
   },
   {
    "date": "2026-07-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.leosight.com/blog/fire-tornado-agencies-coordinate-reponse-in-real-time"
-  },
-  {
-   "date": "2026-03-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "New Funding Available for Public Safety Technology, Drones, and Real-Time Operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.leosight.com/blog/doj-fy25-edward-byrne-memorial-justice-grant-program"
   }
  ],
  "profile": {

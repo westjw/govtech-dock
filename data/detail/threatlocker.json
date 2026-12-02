@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "What is continuous compliance, and how can organizations achieve it?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/what-is-continuous-compliance-and-how-can-organizations-achieve-it"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "card-date",
    "first_seen": "2026-11-25",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Why cybersecurity tool sprawl makes security harder to manage",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/binance-breach-why-it-highlights-the-importance-of-default-deny-controls"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "Why credential theft is only the beginning of an attack",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/why-credential-theft-is-only-the-beginning-of-an-attack"
   }
  ],
  "profile": {

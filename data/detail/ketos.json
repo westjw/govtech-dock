@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "The Week in Water: Before and After: Iowa\u2019s Lead Azide Blast (December 2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ketos.co/resources/the-week-in-water-before-and-after-iowas-lead-azide-blast-december-2026"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/the-week-in-water-parasite-outlasts-chlorine-october-2026"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "KETOS Quarterly Update: Q3 2026",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://ketos.co/resources/ketos-quarterly-update-q3-2026"
   }
  ],
  "profile": {

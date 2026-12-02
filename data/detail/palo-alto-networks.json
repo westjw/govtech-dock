@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "The Mythos moment is coming for Cryptography. Get ready for what\u2019s next.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/mythos-moment-coming-for-cryptography/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-10-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-24",
    "headline": "Palo Alto Networks Brings Continuous AI Defense and Prisma AIRS to the Open...",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paloaltonetworks.com/blog/2026/10/millions-of-php-instances-exposed-what-organizations-need-to-do-right-now/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Advancing Agentic AI Security with Palo Alto Networks and NVIDIA",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.paloaltonetworks.com/blog/2026/10/advancing-agentic-ai-security-with-palo-alto-networks-and-nvidia/"
   }
  ],
  "profile": {

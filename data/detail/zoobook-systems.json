@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Can one EHR run an OTP, a residential program and outpatient care?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zoobooksystems.com/blog/one-ehr-for-several-programs/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://zoobooksystems.com/blog/how-to-interpret-and-overturn-denials-faster/"
-  },
-  {
-   "date": "2026-01-30",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Digital Methadone Dose Charts: The Future of MAT Clinic Safety",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://zoobooksystems.com/blog/the-future-of-mat-clinic-safety/"
   }
  ],
  "profile": {

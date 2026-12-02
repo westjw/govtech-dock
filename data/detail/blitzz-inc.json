@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Jobsite Environmental Audit App Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/jobsite-environmental-audit-app-photo-documentation-audit-trail"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "How Agentic AI Changes the Remote Inspection Workflow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/how-agentic-ai-changes-the-remote-inspection-workflow"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/blog/ai-walkthrough-property-rentals"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Cut Truck Rolls for Mould Inspections and Document Every Report With Blitzz",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/cut-truck-rolls-for-mould-inspections-and-document-every-report-with-blitzz"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "How to Settle HVAC Callbacks and Disputes With Timestamped, GPS-Verified Photos",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/how-to-settle-hvac-callbacks-and-disputes-with-timestamped-gps-verified-photos"
   }
  ],
  "profile": {

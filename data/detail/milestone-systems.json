@@ -1,4 +1,78 @@
 {
+ "news": [
+  {
+   "date": "2026-11-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Developers use video AI to build practical agentic solutions at the Hafnia Hackathon",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.milestonesys.com/press-releases/developers-use-video-ai-hafnia-hackathon"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Milestone Arcules Selective Blur Wins SIW Readers\u2019 Choice Award for Protecting Personal Data in Video",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.milestonesys.com/press-releases/arcules-wins-siw-readers-choice-award"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Milestone brings together partners and developers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.milestonesys.com/press-releases/milestone-brings-together-partners-and-developers"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Milestone XProtect wins two industry awards in Central and Southeastern Europe",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.milestonesys.com/press-releases/milestone-xprotect-wins-two-industry-awards"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Milestone Systems ranked number one in combined video management software and cloud-based security market in Europe, the Middle East, and Africa",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.milestonesys.com/press-releases/milestone-systems-ranked-number-one"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Milestone brings greater video context and simpler management with XProtect 2026 R2 and Arcules",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.milestonesys.com/press-releases/xprotect-release-2026-r2"
+  },
+  {
+   "date": "2026-09-29",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Milestone XProtect delivers faster video investigations with Hanwha Vision Similarity Search plug-in",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.milestonesys.com/press-releases/faster-video-investigations"
+  },
+  {
+   "date": "2026-06-10",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Milestone strengthens executive leadership team with Mette Mai Maarup as Executive Vice President",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.milestonesys.com/press-releases/milestone-strengthens-executive-vice-president"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Milestone Systems makes video technology software, with a portfolio of XProtect video management software, the BriefCam analytics platform, and Arcules video surveillance as a service. The company puts its products in more than 500,000 customer sites worldwide, from corner stores to critical infrastructure. Milestone dates its work in video technology to 1998.",

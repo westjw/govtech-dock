@@ -37,13 +37,49 @@
    "url": "https://www.outsystems.com/blog/posts/eu-sovereign-cloud"
   },
   {
-   "date": "2026-11-20",
+   "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "EdgeIQ and OutSystems: Accelerating Industry 4.0 outcomes",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.outsystems.com/blog/posts/edgeiq-outsystems-alliance"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-28",
+   "headline": "The future of enterprise AI is Agentic Systems Engineering",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/enterprise-ai-future"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-28",
+   "headline": "A new generation of mobile development: Capacitor on ODC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/mobile-app-development-capacitor-odc"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-05",
+   "headline": "Using custom AI models with Ollama and OutSystems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/custom-ai-model-ollama/"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "ODC Gmail integration: APIs save the day",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsystems.com/blog/posts/gmail-apis-odc"
   },
   {
    "date": "2026-11-17",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.outsystems.com/blog/posts/cost-efficient-agentic-ai-architecture"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "OutSystems achieves TX-RAMP compliance certification",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/outsystems-tx-ramp-certification"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "IDC MarketScape OutSystems is a Leader in AI-Enabled Low-Code and No-Code Developer Technologies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/idc-marketscape-ai-low-code-leader"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "The shift to agentic systems is testing AI governance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/agentic-ai-sprawl-governance"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "How OutSystems is evolving to give enterprises leverage and digital sovereignty in the AI era",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsystems.com/blog/posts/outsystems-enterprise-agentic-ai-governance"
   }
  ],
  "profile": {

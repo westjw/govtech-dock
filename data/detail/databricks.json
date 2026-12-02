@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "cellcentric gets more teams building dashboards with Databricks AI/BI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/cellcentric-gets-more-teams-building-dashboards-databricks-aibi"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Make your agents experts with Databricks Marketplace skills",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Aurasell runs millisecond AI sales agents with Lakehouse//RT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/aurasell-runs-millisecond-ai-sales-agents-lakehousert"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Securing Coding Agents with OpenShell and Databricks Lakewatch",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Databricks wins five 2026 AWS Partner of the Year awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/databricks-wins-five-2026-aws-partner-year-awards"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -19,8 +64,17 @@
    "url": "https://www.databricks.com/blog/retention-context-trust-turning-observability-data-business-impact"
   },
   {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-01",
+   "headline": "Diagnosing serverless job performance: A practitioner's guide to query performance insights",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/diagnosing-serverless-job-performance-practitioners-guide-query-performance-insights"
+  },
+  {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-26",
    "headline": "Rethinking read replicas for the lakebase architecture",
    "kind": "press",
@@ -29,7 +83,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "Data Modeling Best Practices for an Agentic CDP, Part 1: The Data Foundation",
    "kind": "press",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/announcing-general-availability-native-lakebase-postgres-sink-spark-structured-streaming"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "What 5,400 Malicious npm Packages Reveal about Software Supply Chain Risk in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/what-5400-malicious-npm-packages-reveal-about-software-supply-chain-risk-2026"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "Interactive Databricks Reference Architectures Across 70 Industries",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/interactive-databricks-reference-architectures-across-70-industries"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Introducing Genie Migrate for Serverless",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.databricks.com/blog/introducing-genie-migrate-serverless"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Genie ZeroOps, now in public beta: An autonomous agent that fixes data pipelines, with lessons from 80,000 customer issues",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/genie-zeroops-now-public-beta-autonomous-agent-fixes-data-pipelines-lessons-80000-customer"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Genie One Accuracy: Why Curated Agents Need Governed Context",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/genie-one-accuracy-why-curated-agents-need-governed-context"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Four AI Architecture Patterns for Regulated Industries",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/ai-architecture-patterns-regulated-industries"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Why Disconnected Systems Are Costing Your City Time and Money",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eyeride.io/blog/why-disconnected-systems-are-costing-your-city-time-and-money/"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "index-text",
    "first_seen": "2026-11-26",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eyeride.io/blog/when-ai-stops-being-a-watchdog-and-starts-being-backup/"
-  },
-  {
-   "date": "2026-06-25",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Fleet Insurance Is Moving From Assumptions to Evidence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eyeride.io/blog/fleet-insurance-is-moving-from-assumptions-to-evidence/"
   }
  ],
  "profile": {

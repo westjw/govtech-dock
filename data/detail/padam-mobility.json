@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Blocage de routes : la fonctionnalit\u00e9 qui fiabilise le r\u00e9seau",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.padam-mobility.com/blog/blocage-de-routes-la-fonctionnalite-qui-fiabilise-le-reseau"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -10,7 +19,7 @@
    "url": "https://www.padam-mobility.com/blog/les-5-enseignements-de-yelo-flex"
   },
   {
-   "date": "2026-11-17",
+   "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Pr\u00e9carit\u00e9 mobilit\u00e9 : 17 millions de Fran\u00e7ais sans r\u00e9elle solution pour se d\u00e9placer",
@@ -19,7 +28,7 @@
    "url": "https://www.padam-mobility.com/blog/precarite-mobilite-17-millions-de-francais-sans-reelle-solution-pour-se-deplacer"
   },
   {
-   "date": "2026-10-22",
+   "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Retour de Chine : \u00ab Le v\u00e9hicule autonome est pr\u00eat. L\u2019enjeu maintenant, c\u2019est de l\u2019orchestrer. \u00bb",
@@ -28,7 +37,7 @@
    "url": "https://www.padam-mobility.com/blog/retour-de-chine-le-vehicule-autonome-est-pret-lenjeu-maintenant-cest-de-lorchestrer"
   },
   {
-   "date": "2026-10-05",
+   "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "V\u00e9hicules autonomes en Europe : une loi, vingt-sept r\u00e9alit\u00e9s - 1/3",
@@ -37,7 +46,7 @@
    "url": "https://www.padam-mobility.com/blog/vehicules-autonomes-en-europe-une-loi-vingt-sept-realites"
   },
   {
-   "date": "2026-10-05",
+   "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "V\u00e9hicules autonomes en Europe : le transport public ne doit pas rater son tournant - 3/3",
@@ -46,7 +55,7 @@
    "url": "https://www.padam-mobility.com/blog/vehicules-autonomes-en-europe-le-transport-public-ne-doit-pas-rater-son-tournant"
   },
   {
-   "date": "2026-10-05",
+   "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "V\u00e9hicules autonomes en Europe : ce que l'Allemagne, la Norv\u00e8ge et la France font diff\u00e9remment - 2/3",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.padam-mobility.com/en/blog/carbon-impact-of-demand-responsive-transport-drt-the-avoided-emissions-perspective"
-  },
-  {
-   "date": "2026-02-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Smarter Mobility for Burgenland: Padam Mobility and Hacon deliver software for the new BAST app",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.padam-mobility.com/en/blog/smarter-mobility-for-burgenland-padam-mobility-and-hacon-deliver-software-for-the-new-bast-app"
   }
  ],
  "profile": {

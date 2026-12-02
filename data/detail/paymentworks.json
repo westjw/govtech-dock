@@ -1,13 +1,31 @@
 {
  "news": [
   {
+   "date": "2026-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Supply Chain Complexity Outpacing Vendor Data Management Maturity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paymentworks.com/news/supply-chain-complexity-outpacing-vendor-data-management-maturity/"
+  },
+  {
    "date": "2026-11-05",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "PaymentWorks Pulse: The Scale and Complexity of Vendor Master Data Management Are Outpacing the Capabilities of Most Organizations",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paymentworks.com/news/press-release-paymentworks-pulse-the-scale-and-complexity-of-vendor-master-data-management-are-outpacing-the-capabilities-of-most-organizations/"
+  },
+  {
+   "date": "2026-11-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "AI Agents Are Testing the Limits of Payment Accountability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paymentworks.com/news/ai-agents-are-testing-the-limits-of-payment-accountability/"
   },
   {
    "date": "2026-08-05",

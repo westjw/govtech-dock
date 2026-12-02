@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "View ShadowDragon\u00ae Receives Frost and Sullivan\u2019s 2026 Global Transformational Innovation Leadership Recognition",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-13",
    "headline": "View How a metropolitan police department closed cases faster with OSINT investigation tools",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-22",
    "headline": "View OSINT for law enforcement: The complete guide",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-10-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-22",
    "headline": "View 10 top OSINT data sources and how to use them",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-14",
    "headline": "View OSINT for executive protection: reducing risk to executives",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-14",
    "headline": "View How to use OSINT for brand protection",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-10-06",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-06",
    "headline": "View 12 best OSINT username lookup tools for investigators",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-10-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "View The best OSINT browser extensions: 10 tools every investigator should know",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-09-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-06",
    "headline": "View 10 OSINT analysis techniques to accelerate investigations",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-08-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "View Google dorks: the ultimate list of search operators and commands",
    "kind": "press",

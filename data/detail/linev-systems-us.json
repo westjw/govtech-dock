@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Forensic X-Ray Systems for Medical Examiners: A Practical Guide to Postmortem Radiography",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "LINEV Systems at RSNA 2026: FOBOS XR and FLOWD 8020 in Chicago",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "Employee and Visitor Security Screening: How to Build an Efficient Workplace Checkpoint",
    "kind": "press",

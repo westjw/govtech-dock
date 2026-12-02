@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "Ethiad Rail and Citymapper partner to make end-to-end journey planning easier across the UAE",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/ethiad-rail-and-citymapper-partner-to-make-end-to-end-journey-planning-easier-across-the-uae"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "time",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/big-themes-from-apta-transform"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "time",
-   "first_seen": "2026-10-28",
-   "headline": "Rewriting the Rulebook on Fixed Route: your biggest questions, answered",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/rewriting-the-rulebook-on-fixed-route-your-biggest-questions-answered"
   }
  ],
  "profile": {

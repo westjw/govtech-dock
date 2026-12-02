@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-01",
+   "headline": "How to Create Audit-Ready Device Reports for K-12 Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.senturo.com/blog/school-device-audit-reports"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "near-h1",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.senturo.com/blog/senturo-missing-mode-live-location-tracking"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-22",
-   "headline": "How to Lock and Track a Lost Laptop Remotely",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.senturo.com/blog/how-to-remotely-lock-a-lost-laptop"
   }
  ],
  "profile": {

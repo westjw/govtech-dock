@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "card-date",
+   "first_seen": "2026-12-02",
+   "headline": "BC Transit handyDART Riders Across the Regional District of Nanaimo Get New Digital Booking with Spare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://spare.com/press-releases/bc-transit-handydart-riders-across-the-regional-district-of-nanaimo-get-new-digital-booking-with-spare"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "card-date",
    "first_seen": "2026-11-26",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Transit Partners with",
    "url": "https://spare.com/press-releases/bc-transit-partners-with-vancouver-based-spare-to-modernize-handydart-transportation-across-29-b-c-communities"
-  },
-  {
-   "date": "2026-01-02",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "TransLink Selects Vancouver-Based Spare to Modernize HandyDART Across Metro Vancouver",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://spare.com/press-releases/translink-selects-vancouver-based-spare-to-modernize-handydart-across-metro-vancouver"
   }
  ],
  "profile": {

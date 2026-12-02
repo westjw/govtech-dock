@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "The Impact of Collective Trauma and How Behavioral Health Organizations Can Help",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/collective-trauma"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.relias.com/blog/attract-direct-support-professionals"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "The Business Case for Physician Engagement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/the-business-case-for-physician-engagement"
   }
  ],
  "profile": {

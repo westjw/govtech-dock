@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-22",
+   "headline": "Four lessons from co-creating with caseworkers: how to drive meaningful modernization in health and human services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.curaminnovations.com/blog/4-lessons-from-co-creating-with-caseworkers"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "How Minnesota created a more connected health coverage experience for residents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.curaminnovations.com/blog/how-minnesota-created-a-more-connected-health-coverage-experience-for-residents"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -26,15 +44,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/oss-vulnerability-analysis-ai"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Four lessons from co-creating with caseworkers: how to drive meaningful modernization in health and human services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.curaminnovations.com/blog/4-lessons-from-co-creating-with-caseworkers"
   },
   {
    "date": "2026-09-28",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curaminnovations.com/blog/why-the-lowest-bid-is-often-the-highest-risk-in-ccwis-procurement"
-  },
-  {
-   "date": "2026-01-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Continuing 2025 momentum into the new year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.curaminnovations.com/blog/continuing-2025-momentum-into-the-new-year"
   }
  ],
  "profile": {

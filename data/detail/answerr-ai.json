@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-28",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-28",
    "headline": "Best AI skills assessment tools in 2026: an honest comparison by use case",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-28",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-28",
    "headline": "What is AI transformation, and how do you measure whether it is working?",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-28",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-28",
    "headline": "AI capability vs AI literacy vs AI fluency: what each means and how to measure it",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-28",
    "headline": "AI fluency frameworks compared: Zapier, Anthropic's 4Ds and capability-based assessment",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-28",
    "headline": "AI skills assessment vs cognitive aptitude test: what each tells you",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-28",
    "headline": "How AI hiring assessments work: what the candidate does and what you get",
    "kind": "press",

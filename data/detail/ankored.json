@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "time",
+   "first_seen": "2026-12-01",
+   "headline": "What Concussion Training Do Youth Sports Coaches Need?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ankored.com/blog/concussion-training-youth-sports-coach"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "time",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ankored.com/blog/youth-sports-coach-certifications"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "time",
-   "first_seen": "2026-10-27",
-   "headline": "Junior Volleyball Association Selects Ankored to Manage Background Screens and Coaches' Training",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.ankored.com/blog/junior-volleyball-association-selects-ankored-to-manage-background-screens-and-coaches-training"
   }
  ],
  "profile": {

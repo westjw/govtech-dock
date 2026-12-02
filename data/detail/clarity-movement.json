@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "Air quality monitoring subscription services: Cost vs. buying air monitoring equipment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clarity.io/blog/air-quality-monitoring-subscription-services-cost-vs-buying-air-monitoring-equipment"
+  },
+  {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Multi-pollutant and air toxics monitoring: Measuring many pollutants at once",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clarity.io/blog/the-economic-benefits-of-climate-and-clean-air-action-a-new-report-by-unep-and-ccac"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Methane monitoring 101: How to detect, measure, and mitigate emissions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clarity.io/blog/methane-monitoring-101-how-to-detect-measure-and-mitigate-emissions"
   }
  ]
 }

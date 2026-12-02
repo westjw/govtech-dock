@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "How Schools Can Reduce Screen Time and Keep Students Reading",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.beanstack.com/blog/reduce-screen-time-and-keep-students-reading"
+  },
+  {
    "date": "2026-11-12",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Student Reading Snapshot: Turning Reading Data Into Action",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-10-30",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-30",
    "headline": "Meet Book Talks with Benny",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "for Native American and Indigenous Heritage Month",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-10-20",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "7 Questions That Reveal Whether Your Reading Program Is Working",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-10-16",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-16",
    "headline": "Reading Challenges to Build Schoolwide Reading Culture",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.beanstack.com/blog/how-public-libraries-strengthen-communities-in-a-digital-world"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "card-date",
-   "first_seen": "2026-10-05",
-   "headline": "Beanstack Announces SOC 2 Compliance and Releases Public SOC 3 Security Report",
-   "kind": "product",
-   "kind_rule": "Releases",
-   "url": "https://www.beanstack.com/blog/beanstack-announces-soc-2-compliance-and-releases-public-soc-3-security-report"
   }
  ],
  "profile": {

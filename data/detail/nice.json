@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Everest Group\u2019s Conversational AI and AI Agents in Customer Experience Management Products PEAK Matrix\u00ae Assessment 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nice.com/resources/everest-groups-conversational-ai-and-ai-agents-in-customer-experience-management-products-peak-matrix-assessment-2026"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nice.com/resources/bluecrest-wellness-the-gamble-that-paid-for-the-rest-of-the-stack"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-19",
-   "headline": "Testimonials Student Loans Company: Building a Skills Culture on NiCE WFM",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nice.com/resources/student-loans-company-building-a-skills-culture-on-nice-wfm"
   }
  ],
  "profile": {

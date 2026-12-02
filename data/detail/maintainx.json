@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "The Knowledge We Never Documented",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/tribal-knowledge-maintenance"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "From Equipment Care to Career Growth: How Reliability Skills Can Open New Opportunities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/tpm-career-growth"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "G2\u2019s Winter 2027 Reports Recognize MaintainX as the #1 CMMS",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/g2-winter-2027-reports"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -22,7 +49,7 @@
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
-   "headline": "When Pressure Drives Your Actions, Culture Is Dead",
+   "headline": "When Pressure Drives your Actions, Culture is Dead",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/psychological-safety-why-teams-speak-up-under-pressure"
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/how-to-adopt-autonomous-maintenance-aligning-operations-and-maintenance"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "6S Audit Checklist: Get Your Free Template Now",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/6s-audit-checklist"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "DVIR Checklist: Get Your Free Template Now",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/dvir-checklist"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Clean in Place (CIP) Inspection Checklist: Get Your Free Template Now",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/clean-in-place-checklist"
   }
  ],
  "profile": {
