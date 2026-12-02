@@ -23898,6 +23898,452 @@ def check_comeet_reads_the_board_its_company_page_hands_out() -> int:
     return errors
 
 
+def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
+    """Trakstar Hire (2026-12-02): the reader of a tenant's RSS feed, and what the board
+    states about whose it is. Held to what was measured on three live tenants (RideCo 7
+    postings, Selerix 0, Focus School Software 0) before a line was written.
+
+    THE READ is ONE request, the tenant's feed on its own host, through the repo's page
+    fetch (robots.txt at every hop, the crawler's own name, the host gate): a hop off the
+    host is refused before it is asked, a 404, a 5xx and the network failing are errors.
+    It is parsed as XML by name and by place with a DOCTYPE or an ENTITY refused: nobody's
+    name in an element nobody asked for (the team), an <item> anywhere but directly under
+    the one <channel> an error, a field given twice or holding markup not read. A ROW is
+    the title, the public address (https, the tenant's lower-case host, /jobs/<id>, its
+    id the guid's last segment, which the link must name too), the ad as text, and the
+    place from the three separate elements - never a pubDate as a posted date (it is the
+    day of the last touch, at midnight +0530), never a mode, and a part that is a bare
+    two-letter code left out where the country is another's ('Toronto, ON, CA' is not
+    California). An item that is not a posting of THIS tenant is an error: a board is
+    never read in part. A ZERO is a zero only where the channel states whose it is: 'Jobs
+    at X' over 'Current open positions at X' - and that is in the body, so a feed
+    replayed from the HTTP cache (a 304 hands back the body alone) reads the same.
+
+    THE PROBE states that one name, only where the two agree, with no host and so no
+    verdict when it states none (the slug equals the company's domain on every tenant).
+    """
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import ats
+    import roles
+    import verify_boards as vb
+    errors = 0
+    SLUG = "acmegov"
+    FEED = f"https://{SLUG}.hire.trakstar.com/jobfeeds/{SLUG}"
+    PEOPLE = ("Pat Example", "Sam Sample", "Lee Placeholder")
+    sent, asked, gated, web = [], [], [], {}
+
+    class Resp:
+        def __init__(self, code, text="", headers=None):
+            self.status_code, self.url, self.text = code, "", text
+            self.headers = __import__("requests").structures.CaseInsensitiveDict(headers or {})
+            self.content, self.encoding = text.encode("utf-8"), "utf-8"
+
+        def json(self):
+            return json.loads(self.text)
+
+        def close(self):
+            pass
+
+    def get(url, **kw):
+        sent.append((url, kw))
+        v = web.get(url)
+        if isinstance(v, Exception):
+            raise v
+        if isinstance(v, Resp):
+            return v
+        return Resp(404) if v is None else Resp(200, v, {"Content-Type": "application/rss+xml; charset=utf-8"})
+
+    def serve(routes):
+        sent.clear(), asked.clear(), gated.clear(), web.clear()
+        web.update(routes if isinstance(routes, dict) else {FEED: routes})
+
+    def read(routes, ref=SLUG):
+        """(the rows as the crawler gets them, the error) of one read of the board `ref`."""
+        serve(routes)
+        try:
+            return ats.fetch({"type": "trakstar", "ref": ref}), None
+        except Exception as exc:                            # noqa: BLE001 - said by the pin
+            return None, exc
+
+    def refused(why, body, ref=SLUG):
+        nonlocal errors
+        rows, exc = read(body, ref)
+        if not isinstance(exc, ats.AtsError):
+            errors += fail(f"trakstar: {why} was read as a board, not refused as an error "
+                           f"({exc or len(rows or [])})")
+        return exc
+
+    held = (ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE, dict(ats._HOST_NOT_BEFORE))
+    try:
+        ats.requests.get, ats.ask_robots, ats.HTTP_CACHE = get, asked.append, None
+        ats._host_gate = gated.append
+
+        # ---- the read: one request, its manners, every field --------------------------
+        us = _tk_item("fk0zaaa", where="HQ", ad=(
+            '<h2 id="job_meta"><p>Location: HQ </p></h2><div id="job_description">'
+            "<p>Sell to counties &amp; cities.</p><ul><li>Base salary: $90,000 - $110,000 per year</li></ul>"
+            "</div>"))
+        ca = _tk_item("fk0zbbb", title="Sales Engineer", city="Waterloo", state="Ontario", country="Canada",
+                      ad="<div><p>Pay is $90,000 - $110,000 per year.</p></div>")
+        code = _tk_item("fk0zccc", title="Inside Sales Rep", city="Toronto", state="ON", country="CA")
+        codes = _tk_item("fk0zddd", title="Territory Manager", city="Phoenix", state="AZ", country="US")
+        bare = _tk_item("fk0zeee", title="Customer Success Lead", city="", state="", country="",
+                        host="ACMEGOV")
+        stateless = _tk_item("fk0zfff", title="Field Rep", city="Austin", state="TX", country="")
+        MAIN = _tk_feed(us, ca, code, codes, bare, stateless,
+                        _tk_item("fk0zaaa", title="Account Executive, State and Local (again)"))
+        WANT = [("Account Executive, State and Local", "Austin, Texas, United States", "fk0zaaa"),
+                ("Sales Engineer", "Waterloo, Ontario, Canada", "fk0zbbb"),
+                ("Inside Sales Rep", "Toronto", "fk0zccc"),
+                ("Territory Manager", "Phoenix, AZ, US", "fk0zddd"),
+                ("Customer Success Lead", "", "fk0zeee"),
+                ("Field Rep", "Austin, TX", "fk0zfff")]
+        rows, exc = read(MAIN)
+        got = [(r["title"], r["location"], r["url"]) for r in rows or []]
+        if exc or got != [(t, w, f"https://{SLUG}.hire.trakstar.com/jobs/{j}") for t, w, j in WANT]:
+            errors += fail(f"trakstar: the feed did not read as one row a posting, at its public "
+                           f"address, with its place from the three elements ({exc}): {got}")
+        if [u for u, _kw in sent] != [FEED] or asked != [FEED] or gated != [FEED]:
+            errors += fail(f"trakstar: one read asked {[u for u, _kw in sent]}, robots.txt of {asked} and "
+                           f"the gate for {gated}, not the feed once each")
+        kw = sent[0][1] if sent else {}
+        if kw.get("allow_redirects") is not False \
+                or (kw.get("headers") or {}).get("User-Agent") != ats.UA["User-Agent"]:
+            errors += fail(f"trakstar: the feed was not asked with redirects off, under the crawler's own "
+                           f"name: {kw}")
+        if any(r["posted"] is not None or r["mode"] is not None for r in rows or []):
+            errors += fail(f"trakstar: a posted date or a mode was published, which the feed does not "
+                           f"state (its pubDate is the day of the last touch, at midnight +0530): "
+                           f"{[(r['posted'], r['mode']) for r in rows or []]}")
+        one = (rows or [{}])[0]
+        if one.get("jd", "").splitlines()[:1] != ["Location: HQ"] or "Sell to counties & cities." not in one.get("jd", "") \
+                or "<" in one.get("jd", "") or "&lt;" in one.get("jd", "") or "&amp;" in one.get("jd", ""):
+            errors += fail(f"trakstar: a row's ad is not the posting's text with its markup and its "
+                           f"entities gone: {one.get('jd')!r}")
+        if len(rows or []) == 6 and ((rows[0].get("office_hint") or {}).get("state") != "TX"
+                                     or (rows[1].get("office_hint") or {}).get("country") != "Canada"
+                                     or rows[4].get("office_hint") is not None):
+            errors += fail(f"trakstar: a row's office hint is not its three elements read as the board "
+                           f"reads them (a US state only where the country is the US): "
+                           f"{[r.get('office_hint') for r in rows]}")
+        # the ad comes in the one answer, so it is read with the flag off too
+        # (ats.FETCH_DETAILS: "the boards that hand the description over in the list response
+        # we already make are always read"), at no request more - and ats' own table says so
+        keep_details = ats.FETCH_DETAILS
+        try:
+            ats.FETCH_DETAILS = True
+            rows_d, exc = read(MAIN)
+        finally:
+            ats.FETCH_DETAILS = keep_details
+        if exc or [r["jd"] for r in rows_d or []] != [r["jd"] for r in rows or []] or len(sent) != 1:
+            errors += fail(f"trakstar: with FETCH_DETAILS on a row's ad is not the one the feed gave, or it "
+                           f"cost a request more ({len(sent)} asked): {exc}")
+        table = (ats.__doc__ or "").split("one extra request per posting")
+        if "trakstar" not in table[0] or "trakstar" in "".join(table[1:]):
+            errors += fail("trakstar: ats.py's own table of where the ad lives does not list it among the "
+                           "boards that give it in the list response we already make")
+        # THE PLACE THE BOARD CAN READ: a code that roles.geography would read as a US state
+        # is left out where the country is another's, and the row is abroad
+        if len(rows or []) == 6:
+            if roles.geography(rows[2]["title"], rows[2]["location"])["territory"]["states"] \
+                    or not ats._abroad(rows[2]) or not ats._abroad(rows[1]) or ats._abroad(rows[3]):
+                errors += fail(f"trakstar: 'Toronto, ON, CA' reads as a US state or a row abroad as a US "
+                               f"one: {rows[2]['location']!r}, "
+                               f"{roles.geography(rows[2]['title'], rows[2]['location'])['territory']}")
+            if (rows[0].get("comp") or {}).get("min") != 90000 or rows[1].get("comp") is not None:
+                errors += fail(f"trakstar: the pay in a US ad was not read, or a '$' in an ad for a role "
+                               f"in Canada was read as US dollars: {rows[0].get('comp')}, {rows[1].get('comp')}")
+
+        # ---- the ref is a slug and nothing else, asked for nothing --------------------
+        for ref in (f"https://{SLUG}.hire.trakstar.com", f"{SLUG}.hire.trakstar.com", f"{SLUG}/jobs",
+                    "acme gov", "acme.gov", f"{SLUG}:8443", f"user@{SLUG}", "-acme", "www", "app", "",
+                    None, 7, [SLUG]):
+            rows, exc = read(MAIN, ref)
+            if not isinstance(exc, ats.AtsError) or sent:
+                errors += fail(f"trakstar: {ref!r} was taken as a tenant's slug ({exc}) or asked for "
+                               f"({sent[:1]})")
+        rows, exc = read({"https://acmegov.hire.trakstar.com/jobfeeds/acmegov": MAIN}, "AcmeGov")
+        if exc or len(rows or []) != 6 or [u for u, _kw in sent] != [FEED]:
+            errors += fail(f"trakstar: a slug in capitals was not read as the lower-case tenant "
+                           f"({exc}, asked {[u for u, _kw in sent]})")
+
+        # ---- the manners: never off the host, never a zero from a failure -------------
+        off = "https://www.trakstar.com/products/hire"
+        refused("a feed that redirects to Trakstar's own site", {FEED: Resp(302, "", {"Location": off})})
+        if off in [u for u, _kw in sent] or off in asked:
+            errors += fail(f"trakstar: a hop off the tenant's host was asked for, or asked of robots.txt: "
+                           f"{[u for u, _kw in sent]} {asked}")
+        refused("a feed that redirects to another tenant's", {FEED: Resp(
+            301, "", {"Location": "https://othergov.hire.trakstar.com/jobfeeds/othergov"})})
+        for why, answer in (("a 404 (a slug that is no tenant)", None), ("a 500", Resp(500, "boom")),
+                            ("the network failing", ats.AtsError("network error: down")),
+                            ("a 403", Resp(403, MAIN)), ("a challenge page", "<html><title>Just a moment</title></html>")):
+            refused(why, {FEED: answer})
+        refused("an empty answer", "")
+        refused("a feed cut short", MAIN[:len(MAIN) // 2])
+        refused("junk after the feed", MAIN + "<x/>")
+        refused("an entity XML does not define", _tk_feed(_tk_item(title="Role&nbsp;x")))
+
+        # ---- parsed safely, by name and by place --------------------------------------
+        for why, head, items in (
+                ("an entity declared and used", '<!DOCTYPE rss [<!ENTITY x "Evil Corp">]>\n',
+                 (_tk_item(title="Role &x;"),)),
+                ("a DOCTYPE and nothing in it", "<!DOCTYPE rss>\n", (_tk_item(),)),
+                ("an external entity", '<!DOCTYPE rss [<!ENTITY x SYSTEM "https://evil.example/x">]>\n',
+                 (_tk_item(title="Role &x;"),)),
+                ("a billion laughs", '<!DOCTYPE rss [<!ENTITY a "aaaaaaaaaa"><!ENTITY b "&a;&a;&a;&a;&a;&a;'
+                                     '&a;&a;"><!ENTITY c "&b;&b;&b;&b;&b;&b;&b;&b;">]>\n',
+                 (_tk_item(title="Role &c;"),))):
+            serve({FEED: _tk_feed(*items, head=head)})
+            try:
+                ats.fetch({"type": "trakstar", "ref": SLUG})
+                errors += fail(f"trakstar: {why} was read: a feed that declares a DOCTYPE or an ENTITY is "
+                               f"refused before anything it declares is read")
+            except ats.AtsError as exc:
+                if "DOCTYPE" not in str(exc) or [u for u, _kw in sent] != [FEED]:
+                    errors += fail(f"trakstar: {why} was refused for another reason, or asked for more: "
+                                   f"{exc}, {[u for u, _kw in sent]}")
+        team = f"<job:team>{PEOPLE[0]}</job:team><author>{PEOPLE[1]}</author>" \
+               f'<x:note xmlns:x="urn:x">{PEOPLE[2]}<x:more>{PEOPLE[2]}</x:more></x:note>' \
+               "<job:closeDte>2026-12-31</job:closeDte>"
+        odd = _tk_feed(_tk_item(extra=team))
+        feed = ats.trakstar_feed(odd)
+        rows, exc = read(odd)
+        said = repr(feed) + repr(rows) + repr(exc)
+        fields = {k for it in feed["items"] for k in it}
+        if exc or len(rows or []) != 1 or any(p in said for p in PEOPLE) \
+                or fields - {"title", "link", "guid", "description", "locationCity", "locationState",
+                             "locationCountry"} or set(feed) != {"title", "description", "items"}:
+            errors += fail(f"trakstar: a name held by an element nobody asked for (the team, an author, "
+                           f"a vendor's note) was kept, or the feed grew a field: {sorted(fields)}")
+        for why, item in (("a title that holds markup of its own", _tk_item().replace(
+                "<title>Account Executive, State and Local</title>", "<title>Role <b>x</b></title>")),
+                          ("a guid given twice", _tk_item(extra="<guid>http://AcmeGov.hire.trakstar.com/"
+                                                                "jobs/fk0zaab</guid>")),
+                          ("a title given twice", _tk_item(extra="<title>Another</title>"))):
+            refused(why, _tk_feed(item))
+        rows, exc = read(_tk_feed(_tk_item().replace(
+            "<description>", "<description><b>", 1).replace("</description>", "</b></description>", 1)))
+        if exc or len(rows or []) != 1 or rows[0]["jd"] != "":
+            errors += fail(f"trakstar: a description that holds markup of its own was read as the ad, "
+                           f"or cost the row ({exc}): {[r['jd'] for r in rows or []]}")
+        inner = _tk_item("fk0zaaa")
+        for why, body in (
+                ("an <item> inside another element of the channel",
+                 _tk_feed().replace("</channel>", f"<x>{inner}</x></channel>")),
+                ("an <item> inside an <item>", _tk_feed(_tk_item().replace("</item>", inner + "</item>"))),
+                ("an <item> directly under <rss>", _tk_feed().replace("</channel>", f"</channel>{inner}")),
+                ("two channels, each with its posting", _tk_feed(_tk_item()).replace(
+                    "</channel>", '</channel><channel xmlns:job="https://recruiterbox.com/rss/job/">'
+                    + _tk_item("fk0zbbb") + "</channel>")),
+                ("no channel", _tk_feed().replace("<channel", "<chan").replace("</channel>", "</chan>")),
+                ("an Atom feed", _tk_feed(_tk_item(), root='<feed xmlns="http://www.w3.org/2005/Atom">')
+                 .replace("</rss>", "</feed>")),
+                ("a root that is not <rss> but says version 2.0", _tk_feed(
+                    _tk_item(), root='<atom version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">').replace(
+                    "</rss>", "</atom>")),
+                ("RSS 0.91", MAIN.replace('version="2.0"', 'version="0.91"')),
+                ("an RSS feed with no version", MAIN.replace(' version="2.0"', ""))):
+            refused(why, body)
+
+        # ---- an item is a posting of THIS tenant, or the board is not read ------------
+        for why, item in (
+                ("a guid on another tenant's host", _tk_item(host="othergov")),
+                ("a guid on another site", _tk_item(guid="http://jobs.example/jobs/fk0zaaa")),
+                ("a guid with a path that is no posting", _tk_item(guid="http://AcmeGov.hire.trakstar.com/careers/1")),
+                ("a guid with a query", _tk_item(guid="http://AcmeGov.hire.trakstar.com/jobs/fk0zaaa?source=x")),
+                ("a guid with a user part", _tk_item(guid="http://u@AcmeGov.hire.trakstar.com/jobs/fk0zaaa")),
+                ("a guid in another scheme", _tk_item(guid="ftp://AcmeGov.hire.trakstar.com/jobs/fk0zaaa")),
+                ("a guid with a port", _tk_item(guid="http://AcmeGov.hire.trakstar.com:99/jobs/fk0zaaa")),
+                ("a guid with a port that is no port", _tk_item(guid="http://AcmeGov.hire.trakstar.com:x/jobs/a1b2")),
+                ("a link that names another posting", _tk_item(link="http://AcmeGov.hire.trakstar.com/jobs/fk0zzzz")),
+                ("a link on another host", _tk_item(link="http://jobs.example/jobs/fk0zaaa")),
+                ("an item with no guid", _tk_item(guid="", link="http://AcmeGov.hire.trakstar.com/jobs/fk0zaaa")),
+                ("an item with no title", _tk_item(title=""))):
+            refused(why, _tk_feed(_tk_item("fk0zbbb"), item))
+        rows, exc = read(_tk_feed(_tk_item(link="")))
+        if exc or [r["url"] for r in rows or []] != [f"https://{SLUG}.hire.trakstar.com/jobs/fk0zaaa"]:
+            errors += fail(f"trakstar: an item with a guid and no link was not read ({exc}): {rows}")
+        rows, exc = read(_tk_feed(_tk_item(guid="https://acmegov.hire.trakstar.com/jobs/fk0zaaa/")))
+        if exc or [r["url"] for r in rows or []] != [f"https://{SLUG}.hire.trakstar.com/jobs/fk0zaaa"]:
+            errors += fail(f"trakstar: a guid in the public form (https, lower case, a last slash) was not "
+                           f"read to the same address ({exc}): {rows}")
+
+        # ---- a zero is a zero only where the channel says whose it is ------------------
+        rows, exc = read(_ID_TRAKSTAR_EMPTY)
+        if exc or rows != []:
+            errors += fail(f"trakstar: a board with nothing open that states its employer was not a "
+                           f"confirmed empty board ({exc}): {rows}")
+        for why, body in (
+                ("an empty channel whose title is not 'Jobs at X'", _tk_feed(title="Acme Gov Systems")),
+                ("an empty channel with a title and no description", _tk_feed(blurb="")),
+                ("an empty channel with a description and no title", _tk_feed(title="")),
+                ("an empty channel whose title and description name two companies",
+                 _tk_feed(name="Acme Gov Systems", blurb="Current open positions at Beta Holdings")),
+                ("an empty channel whose title names nobody", _tk_feed(title="Jobs at ", blurb="Current open positions at ")),
+                ("an empty channel whose description is not the vendor's sentence",
+                 _tk_feed(blurb="Acme Gov Systems has openings")),
+                ("an empty channel with its title given twice",
+                 _tk_feed().replace("<title>Jobs at Acme Gov Systems</title>",
+                                    "<title>Jobs at Acme Gov Systems</title><title>Jobs at Acme Gov Systems</title>"))):
+            refused(why, body)
+        rows, exc = read(_tk_feed(_tk_item(), title="Acme Gov Systems"))
+        if exc or len(rows or []) != 1:
+            errors += fail(f"trakstar: a feed with postings and no stated employer was not read as the "
+                           f"postings it lists ({exc}): the name is the probe's, not the reader's")
+        feed = ats.trakstar_feed(_tk_feed(name="Smith &amp;amp; Sons", blurb="Current open positions at Smith &amp;amp; Sons"))
+        if ats.trakstar_name(feed) != "Smith & Sons":
+            errors += fail(f"trakstar: a name an entity is written in was not read as a person reads it: "
+                           f"{ats.trakstar_name(feed)!r}")
+
+        # ---- the probe: one name where the two agree, and no host without one ----------
+        def says(body, ref=SLUG):
+            serve({FEED: body})
+            return vb.board_says("trakstar", ref)
+        got = says(MAIN)
+        if got["names"] != ["Acme Gov Systems"] or got["stated"] is not True or got["n"] != 6 \
+                or got["hosts"] != {f"{SLUG}.hire.trakstar.com"} or "trakstar" not in got["how"] \
+                or [u for u, _kw in sent] != [FEED]:
+            errors += fail(f"trakstar: the probe did not read the one name the channel states, once: {got}")
+        empty = says(_ID_TRAKSTAR_EMPTY)
+        if empty["names"] != ["Acme Gov Systems"] or empty["stated"] is not True or empty["n"] != 0:
+            errors += fail(f"trakstar: a board with nothing open no longer states whose it is: {empty}")
+        co = {"name": "Acme Gov Systems", "website": "https://acmegov.example"}
+        if not vb.proven(co, got)["ok"] or vb.proven({"name": "Somebody Else"}, got)["ok"]:
+            errors += fail("trakstar: a board stating Acme Gov Systems was not proven that company's, or "
+                           "was proven another's")
+        for why, body in (("a title and a description that disagree", _tk_feed(
+                _tk_item(), name="Beta Holdings", blurb="Current open positions at Acme Gov Systems")),
+                          ("a title with no description", _tk_feed(_tk_item(), blurb="")),
+                          ("postings and a channel that names nobody", _tk_feed(_tk_item(), title="", blurb=""))):
+            quiet = says(body)
+            # (the slug, acmegov, is the company's own domain label here: a host handed over as
+            # an apply link would read as the company's own)
+            if quiet["names"] or quiet["stated"] or quiet["name"] is not None or quiet["hosts"] \
+                    or vb.proven(co, quiet)["ok"] or vb.judge(co, quiet)["verdict"] != "unknown" \
+                    or not quiet["how"] or quiet["n"] != 1:
+                errors += fail(f"trakstar: {why} stated a name, was proven, was given a host or was judged "
+                               f"anything but unknown: {quiet}, {vb.judge(co, quiet)}")
+        gone = says(None)
+        if gone["failed"] != "gone" or gone["names"]:
+            errors += fail(f"trakstar: a slug that is no tenant (a 404) did not read as gone: {gone}")
+
+        # ---- a cached answer keeps what vouches for an empty feed ----------------------
+        import tempfile
+
+        def answer(*seq):
+            seq = list(seq)
+
+            def cached_get(url, **kw):
+                sent.append(("cond" if (kw.get("headers") or {}).get("If-Modified-Since") else "plain", url))
+                return seq.pop(0) if seq else Resp(500)
+            return cached_get
+        with tempfile.TemporaryDirectory() as tmp:
+            ats.HTTP_CACHE = pathlib.Path(tmp)
+            for label, body, want in (("empty", _ID_TRAKSTAR_EMPTY, []), ("full", MAIN, WANT)):
+                for f in pathlib.Path(tmp).glob("*"):
+                    f.unlink()
+                first = Resp(200, body, {"Content-Type": "application/rss+xml; charset=utf-8",
+                                         "Last-Modified": "Mon, 30 Nov 2026 18:30:00 GMT"})
+                sent.clear()
+                ats.requests.get = answer(first, Resp(304))
+                one = ats.fetch({"type": "trakstar", "ref": SLUG})
+                try:
+                    two = ats.fetch({"type": "trakstar", "ref": SLUG})
+                except ats.AtsError as exc:
+                    two = [("the cached read raised", str(exc)[:80])]
+                if [k for k, _ in sent] != ["plain", "cond"] or one != two \
+                        or [(r.get("title"), r.get("location")) if isinstance(r, dict) else r
+                            for r in two] != [(t, w) for t, w, _j in want]:
+                    errors += fail(f"trakstar: the {label} feed read {one!r} and then, replayed from the "
+                                   f"cache by a 304 that carries nothing but its status, {two!r} "
+                                   f"({sent}): what vouches for a feed is in its body, never a header")
+            for f in pathlib.Path(tmp).glob("*"):
+                f.unlink()
+            nameless = _tk_feed(title="Acme Gov Systems")
+            ats.requests.get = answer(Resp(200, nameless, {"Last-Modified": "Mon, 30 Nov 2026 18:30:00 GMT"}),
+                                      Resp(304))
+            for n in (1, 2):
+                try:
+                    ats.fetch({"type": "trakstar", "ref": SLUG})
+                    errors += fail(f"trakstar: an empty feed that names nobody was a zero on read {n}"
+                                   f"{' from the cache' if n == 2 else ''}")
+                except ats.AtsError:
+                    pass
+    finally:
+        ats.requests.get, ats.ask_robots, ats._host_gate, ats.HTTP_CACHE = held[:4]
+        ats._HOST_NOT_BEFORE.clear()
+        ats._HOST_NOT_BEFORE.update(held[4])
+
+    # ---- every table that names a type, and the finder's other forms ------------------
+    import find_site_boards as fsb
+    import discover_ats
+    import acquisitions
+    import board_proposals as bp
+    import build_board as bb
+    import wire_found as wf
+    import admin as adm
+    import refresh
+    if ats.FETCHERS.get("trakstar") is not ats.fetch_trakstar or "trakstar" not in vb.NAMES_ITS_EMPLOYER \
+            or vb._PROBES.get("trakstar") is not vb._trakstar:
+        errors += fail("trakstar: the reader or its probe is missing from ats.FETCHERS or verify_boards")
+    for host in ("https://acmegov.hire.trakstar.com/", "https://acmegov.recruiterbox.com/"):
+        if not discover_ats.platform_host(host) or not vb.ATS_HOST.search(host):
+            errors += fail(f"trakstar: {host} is not a job platform's host to discovery or to the redirect "
+                           f"check: a careers link to it reads as a parent's site")
+    for name, hosts in (("admin.ATS_HOSTS", adm.ATS_HOSTS), ("build_board._PROMOTE_ATS_HOSTS", bb._PROMOTE_ATS_HOSTS),
+                        ("refresh._ATS_HOSTS", refresh._ATS_HOSTS)):
+        if not {"trakstar.com", "recruiterbox.com"} <= set(hosts):
+            errors += fail(f"trakstar: {name} lacks trakstar.com or recruiterbox.com: a board there reads as "
+                           f"another company's site")
+    owner = acquisitions.owner_by_domain({"id": "acme-gov", "name": "Acme Gov Systems",
+                                          "ats": {"type": "html", "ref": "https://acmegov.hire.trakstar.com/"}},
+                                         [("trakstar", {"id": "trakstar-inc"})])
+    if owner is not None:
+        errors += fail(f"trakstar: a board on hire.trakstar.com was read as owned by a company called "
+                       f"Trakstar: {owner}")
+    # discover_js (which needs Playwright, so it is read as source) reads the same forms as the finder
+    import ast as ast_lib
+    tree = ast_lib.parse((ROOT / "scripts" / "discover_js.py").read_text())
+    pats = next(ast_lib.literal_eval(n.value) for n in tree.body if isinstance(n, ast_lib.Assign)
+                and any(getattr(t, "id", "") == "ATS_URL_PATS" for t in n.targets))
+    mine = [p for k, p in pats if k == "trakstar"]
+    for markup, want in (('<a href="https://AcmeGov.hire.trakstar.com/jobs/fk0z6q2?source=">', ["acmegov"]),
+                         ('href="https://acmegov.recruiterbox.com/"', ["acmegov"]),
+                         ('href="https://www.recruiterbox.com/"', []),
+                         ('href="https://help.recruiterbox.com/"', []),
+                         ('href="https://acmegov.hire.trakstar.com.evil.example/"', []),
+                         ('href="https://a.b.hire.trakstar.com/"', []),
+                         ('href="https://www.trakstar.com/"', [])):
+        lifted = [next((g for g in m.groups() if g), "").lower() for m in re.finditer(mine[0], markup, re.I)] \
+            if len(mine) == 1 else None
+        if lifted != want:
+            errors += fail(f"trakstar: discover_js reads {lifted} out of {markup!r}, not {want}: its pattern "
+                           f"is not in step with the finder's")
+    here, home = "https://www.acmegov.example/careers", "https://www.acmegov.example"
+    for markup, board, other in (
+            ('<a href="https://acmegov.hire.trakstar.com/">Jobs</a>', True, False),
+            ('<a href="https://www.trakstar.com/products/hire">Hire</a>', False, True),
+            ('<script src="https://hire.trakstar.com/static/x.js"></script>', False, True),
+            ('<a href="https://www.recruiterbox.com/">x</a>', False, True)):
+        found, rest = fsb.sightings(markup, here, home)
+        if bool(found) != board or {r["vendor"] for r in rest} != ({"trakstar-other"} if other else set()):
+            errors += fail(f"trakstar finder: {markup[:60]!r} read as boards {[f['type'] for f in found]} and "
+                           f"forms {[r['vendor'] for r in rest]}")
+    if not wf.advertising("trakstar-other", "trakstar", "href") or wf.advertising("trakstar-other", "trakstar", "script") \
+            or wf.advertising("trakstar-other", "pinpoint", "href") or "trakstar-other" in {
+                v for v in fsb.TENANT_FORMS} or fsb._NO_BOARD_IN_IT.get("trakstar-other") != "trakstar":
+        errors += fail("trakstar finder/door: Trakstar's own site beside its board is not a note, or is a "
+                       "tenant form, or a Trakstar link names another platform's own forms")
+    for ref, want in (("acmegov", "https://acmegov.hire.trakstar.com/"), ("AcmeGov", "https://acmegov.hire.trakstar.com/"),
+                      ("https://acmegov.hire.trakstar.com/jobfeeds/acmegov", "https://site.example")):
+        got = bb.board_url({"ats": {"type": "trakstar", "ref": ref}, "website": "https://site.example"})
+        if got != want:
+            errors += fail(f"trakstar: build_board.board_url publishes {got!r} for {ref!r}, not {want!r} "
+                           f"(the tenant's page, never the feed, never a ref that is no slug)")
+    return errors
+
+
 def check_jobvite_reads_its_list_page_and_names_it_twice() -> int:
     """Jobvite (2026-11-21; rebuilt after the third blind review, 2026-11-22),
     driven through ats.requests so every hop and every robots.txt ask is seen.
@@ -86088,6 +86534,7 @@ def main() -> int:
     errors += check_pinpoint_reads_what_the_board_shows()
     errors += check_zoho_recruit_reads_only_the_open_jobs_its_page_carries()
     errors += check_comeet_reads_the_board_its_company_page_hands_out()
+    errors += check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed()
     errors += check_jobvite_reads_its_list_page_and_names_it_twice()
     errors += check_jobvite_feed_reads_one_row_a_job_and_no_person()
     errors += check_trinethire_reads_its_list_and_names_it_once()
