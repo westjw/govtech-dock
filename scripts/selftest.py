@@ -8179,6 +8179,19 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
                  title="Acme Gov Systems", blurb="Acme Gov Systems")}, None),
             ("trakstar: an empty feed with no channel title at all", "trakstar", "acmegov",
              {"https://acmegov.hire.trakstar.com/jobfeeds/acmegov": _tk_feed(title="", blurb="")}, None),
+            ("trakstar: an empty channel whose title opens with another sentence of the same length",
+             "trakstar", "acmegov",
+             {"https://acmegov.hire.trakstar.com/jobfeeds/acmegov": _tk_feed(
+                 title="Work at Acme Gov Systems")}, None),
+            ("trakstar: an empty channel whose description opens with another sentence of the same length",
+             "trakstar", "acmegov",
+             {"https://acmegov.hire.trakstar.com/jobfeeds/acmegov": _tk_feed(
+                 blurb="Come work with us here at Acme Gov Systems")}, None),
+            ("trakstar: a title and a description that stand beside the channel, not in it",
+             "trakstar", "acmegov",
+             {"https://acmegov.hire.trakstar.com/jobfeeds/acmegov": _tk_feed(title="", blurb="").replace(
+                 "<channel", "<x><title>Jobs at Acme Gov Systems</title><description>Current open "
+                 "positions at Acme Gov Systems</description></x><channel", 1)}, None),
             # a field of 5,000 characters is not a name, whatever it is called
             ("rippling: a companyName too long to be a name", "rippling", "codehs",
              {R_PAGE: _ID_RIPPLING.replace('"companyName":"CodeHS, Inc."',
@@ -24260,6 +24273,28 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
             errors += fail(f"trakstar: a posting with no place elements beside one that has them was not "
                            f"read with a blank place ({exc}): {[r['location'] for r in rows or []]}")
 
+        # ---- an <item> is an item in any namespace; a posting id is its own shape ------
+        refused("an <item> of another namespace under the channel, beside a board that names itself",
+                _tk_feed().replace("</channel>", '<x:item xmlns:x="urn:x"><x:title>Role</x:title></x:item>'
+                                                 "</channel>"))
+        refused("an <item> in a default namespace of its own under the channel",
+                _tk_feed().replace("</channel>", '<item xmlns="urn:x"><title>Role</title></item></channel>'))
+        for why, job in (("an id of two characters", "fk"), ("an id of 21 characters", "a" * 21),
+                         ("an id with a dash", "fk0-zaa"), ("an id with an underscore", "fk0_zaa"),
+                         ("an id with a dot", "fk0.zaa")):
+            refused(f"a posting with {why}", _tk_feed(_tk_item("fk0zbbb"), _tk_item(job)))
+        rows, exc = read(_tk_feed(_tk_item("abc"), _tk_item("a" * 20), _tk_item("Fk0Z9")))
+        if exc or [r["url"].rsplit("/", 1)[-1] for r in rows or []] != ["abc", "a" * 20, "Fk0Z9"]:
+            errors += fail(f"trakstar: ids of 3 and 20 characters, and one in capitals, were not read as "
+                           f"they are written ({exc}): {rows}")
+        # the channel's name is read from the channel and nowhere else
+        stray = ("<x><title>Jobs at Acme Gov Systems</title><description>Current open positions at "
+                 "Acme Gov Systems</description></x>")
+        refused("an empty channel naming nobody, beside a title and a description standing before it",
+                _tk_feed(title="", blurb="").replace("<channel", stray + "<channel", 1))
+        refused("an empty channel naming nobody, beside a title and a description standing after it",
+                _tk_feed(title="", blurb="").replace("</rss>", stray + "</rss>"))
+
         # ---- an item is a posting of THIS tenant, or the board is not read ------------
         for why, item in (
                 ("a guid on another tenant's host", _tk_item(host="othergov")),
@@ -24297,6 +24332,14 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
                 ("an empty channel whose title names nobody", _tk_feed(title="Jobs at ", blurb="Current open positions at ")),
                 ("an empty channel whose description is not the vendor's sentence",
                  _tk_feed(blurb="Acme Gov Systems has openings")),
+                # (the name is cut with a fixed length after each opening, so an opening of another
+                # sentence and the same length, over a tail that agrees, must still be refused:
+                # 'Work at ' is as long as 'Jobs at ', 'Come work with us here at ' as long as
+                # 'Current open positions at ')
+                ("an empty channel whose title opens with another sentence of the same length",
+                 _tk_feed(title="Work at Acme Gov Systems")),
+                ("an empty channel whose description opens with another sentence of the same length",
+                 _tk_feed(blurb="Come work with us here at Acme Gov Systems")),
                 ("an empty channel with its title given twice",
                  _tk_feed().replace("<title>Jobs at Acme Gov Systems</title>",
                                     "<title>Jobs at Acme Gov Systems</title><title>Jobs at Acme Gov Systems</title>"))):
