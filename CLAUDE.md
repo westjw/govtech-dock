@@ -6991,7 +6991,7 @@ proved by a deliberate breakage in place, restored byte for byte):
   stopped the nightly. With the three records wired in a private copy (ibm, amazon-web-services, oracle), the 34
   checks that scan the real company file and the readers' 24 ran clean after this.
 - **A streamed answer is bounded by a clock as well as its bytes** (`ats.ANSWER_SECONDS`, 60, in `_aj_get`,
-  `_ibmc_post` and `_ora_take`; `check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes`): the
+  `_ibmc_post`, `_ora_take` and, since 2026-12-02, `_trakstar_read`; `check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes`): the
   library's timeout is per socket read, so a host dripping 5 bytes a second would have held a worker for about 55
   hours. The clock is asked per RECEIVE (`ats._answer_chunks`: urllib3's read1; iter_content(N) yields only each N bytes, so a clock tested after its chunks was never tested during a drip, found 2026-11-30 and pinned over a socket pair by `check_a_real_dripping_answer_is_stopped_by_the_clock`). The older streamed readers (Phenom's, Workday's, the Jobvite and JobScore feeds) share the gap and are
   unchanged: use `_answer_chunks` where one is touched next.
@@ -7022,7 +7022,10 @@ postings, Selerix 0, Focus School Software 0. `ats.fetch_trakstar` reads the
 type `trakstar`. No record is wired or rewired by this work: that is the
 door's, after review. Ten requests were asked for it, two seconds apart, under
 the crawler's own name (robots.txt, the three feeds, an unknown tenant's feed,
-three forms of one posting's address, and two conditional asks).
+three forms of one posting's address, and two conditional asks); the review that
+followed asked six more, through the reader itself, to see that the three feeds
+answer in place and carry their place elements in the vendor's own namespace
+(three robots.txt, three feeds).
 
 - **The ref is the tenant's slug**, lowered (`ats.trakstar_slug`): one DNS
   label's shape and nothing else - never an address, a path, a port, a number
@@ -7032,37 +7035,69 @@ three forms of one posting's address, and two conditional asks).
   on its own host: gone, never empty.
 - **One request is the whole board: the feed.** GET
   `https://<slug>.hire.trakstar.com/jobfeeds/<slug>`, RSS 2.0, every open
-  posting with its whole ad, through `ats._page(..., same_host=True)`
-  (robots.txt at every hop, the crawler's own name, the host gate, the HTTP
-  cache); a hop off the tenant's host is refused before it is asked. robots.txt
-  allows it (it closes `/prepare*` and `/published_jobs_list_v2*`, the board's
-  own list endpoint, which is never asked). Unpaged as measured: one answer held
-  all 7 of RideCo's postings, as many as its page and its sitemap list. WHETHER
-  THE FEED CAPS A BOARD FAR LARGER THAN THAT IS NOT MEASURED. RideCo's feed,
-  asked with its own Last-Modified, answered a full 200, not a 304 (an empty
-  board's Last-Modified is the moment it was asked), so the cache saves nothing
-  here, and a replay would carry the body alone - which is why everything this reader believes is in the
-  body (`check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed` replays
-  a feed through a 304). Not in `NEVER_CACHED`: the feed names no person (the
-  team element was empty on every item, and is never read).
+  posting with its whole ad, as a BOUNDED STREAM THAT ANSWERS IN PLACE
+  (`ats._trakstar_read`, the shape of the Jobvite, JobScore and amazon.jobs
+  feeds): `follow(..., _one(u, stream=True))`, so robots.txt is asked at every
+  hop, under the crawler's own name and at the host gate; the body is pulled
+  chunk by chunk and refused past `TRAKSTAR_FEED_MAX` (16 MB, some 1,600
+  postings: RideCo's 7 are 65 KB) or `ANSWER_SECONDS` (never pulled down whole to
+  be refused, and a host that drips cannot hold a worker for hours: the feed
+  is in the two shared clock checks); and NO REDIRECT IS FOLLOWED - the feed
+  answers where it is asked (all three live feeds did, 2026-12-02), so a hop
+  anywhere (another host, another tenant, another port, http for https, the feed
+  itself again, which `follow()` would ask eleven times over) is refused before
+  it is asked anything, robots.txt included. robots.txt allows the feed (it
+  closes `/prepare*` and `/published_jobs_list_v2*`, the board's own list
+  endpoint, which is never asked). Unpaged as measured: one answer held all 7 of
+  RideCo's postings, as many as its page and its sitemap list. WHETHER THE FEED
+  CAPS A BOARD FAR LARGER THAN THAT IS NOT MEASURED, and nothing in an answer says
+  it was cut (no total, no page marker, no next link; Django's stock RSS
+  generator, which this resembles, is often sliced to a fixed number of items).
+  The two ways to know are one more request a board (the page's
+  `RB.init_data.total_jobs`, or the sitemap, both allowed by robots.txt), and
+  neither is built: measure a tenant with more than 50 postings first (the page
+  lists 25 a page by default), and compare. A guess at a cap - an error on a
+  round number of items - would fail honest boards. NEVER THE HTTP CACHE
+  (`_one` keeps nothing): RideCo's feed, asked with its own Last-Modified,
+  answered a full 200, not a 304 (an empty board's Last-Modified is the moment it
+  was asked), so the cache saved nothing, and everything this reader believes
+  is in the body (a 304 answering a plain ask is an error, never a board and
+  never a zero). Not in `NEVER_CACHED`: nothing here is asked through the cache
+  at all, and the feed names no person (the team element was empty on every
+  item, and is never read).
 - **Parsed as XML, by name and by place, and nothing else is read**
   (`ats.trakstar_feed`): expat with namespaces, a DOCTYPE or an ENTITY
   declaration refused before anything it declares is read (as the Jobvite and
   JobScore feeds are), the root `<rss version="2.0">` holding ONE `<channel>`,
   every `<item>` directly under it (one anywhere else, in any namespace, raises:
   its posting would have been lost while the rest were read). Of the channel its
-  `<title>` and `<description>`; of each item its `<title>`, `<link>`, `<guid>`,
-  `<description>` and the three elements of the vendor's own namespace
-  (`https://recruiterbox.com/rss/job/`) that say where it is. The characters of
-  every other element are dropped as the parser meets them (the team, the type,
-  the close date, the pubDate, an author, a vendor's note), and a field given
-  twice or holding markup of its own is not read.
+  `<title>` and `<description>`, as direct children of the channel and nowhere
+  else (a title standing beside it states nothing); of each item its `<title>`,
+  `<link>`, `<guid>`, `<description>` and the three elements of the vendor's own
+  namespace (`https://recruiterbox.com/rss/job/`, exactly) that say where it is.
+  The characters of every other element are dropped as the parser meets them
+  (the team, the type, the close date, the pubDate, an author, a vendor's note),
+  and a field given twice or holding markup of its own is not read.
+  A PLACE THAT DOES NOT READ IS AN ERROR, NEVER A BLANK. `ats._abroad` says a
+  place that says nothing is not abroad, so a posting in Canada read with no
+  place would be listed as one here, and nothing would say so. The vendor writes
+  all three elements on every item, empty when it has nothing to say (the
+  measured shape, `<job:closeDte/>` and all), so a feed with postings of which not
+  one carries any of them in the vendor's namespace (the namespace moved - the
+  channel's own link still names the old brand, so a rebrand is plausible - or the
+  elements were dropped or renamed) raises, and so does an item whose place
+  element is given twice or holds markup. An element that is there and empty is a
+  place that says nothing, and reads as one; an item with none of the three
+  beside items that have them reads with a blank place (the vendor changes its
+  generator for every item at once, and a false error would keep a good board
+  Unknown).
 - **A row**: the title; the url the PUBLIC one - https, the tenant's own
   lower-case host, `/jobs/<id>` with no trailing slash, which the vendor's own
   redirect lands on (the feed writes `http://RideCo.hire.trakstar.com/jobs/
   fk0zcqc`, the name's own capitals, and that answers 302 to the https lower-case
   form; both with and without a last slash answer 200) - its id the guid's last
-  path segment, which the link must name too (a link that names another posting,
+  path segment (3 to 20 letters and digits; measured ids are 7 characters),
+  which the link must name too (a link that names another posting,
   a guid on another tenant's host, off `/jobs/<id>`, with a query, a port or a
   user part: the board is not read in part); the ad the item's description,
   reduced to text as every reader does (its `job_meta` heading, 'Location: ...',
@@ -7088,7 +7123,10 @@ three forms of one posting's address, and two conditional asks).
 - **No zero without a name.** A channel with no item is a zero only where it
   says whose it is: `<title>Jobs at X</title>` over `<description>Current open
   positions at X</description>`, the same X, each given once (`ats.
-  trakstar_name`; Selerix's and Focus School Software's, 2026-12-02). Without
+  trakstar_name`; Selerix's and Focus School Software's, 2026-12-02; each
+  opening is exactly the vendor's own sentence, and the name is cut by length,
+  so an opening of another sentence and the same length is refused by its own
+  test). Without
   that - a title alone, a description alone, two names, a title of another shape
   - it raises: Unknown, never "None found". So does anything that does not read
   as the feed above (a page, a challenge, a feed cut short or with junk after
@@ -7122,7 +7160,10 @@ three forms of one posting's address, and two conditional asks).
   own labels (`www`, `help`, `blog`, `support`, ...) the shared furniture. Every
   other address of Trakstar's or Recruiterbox's is `trakstar-other`, a form of a
   platform we read that names no board (`_NO_BOARD_IN_IT`, `wire_found.OWN_FORMS`).
-  `discover_js` reads the same forms with the same guards, and `discover_ats.
+  `discover_js` (a read-only tool, printed for a person to verify) pins the host's
+  end the same way and its `fingerprint()` asks the finder's own `_furniture`
+  test and refuses the vendor's name, so it reads no slug the finder refuses (it
+  also leaves out a tenant named `hire`, which the finder reads); and `discover_ats.
   _PLATFORM_EXTRA` knows the host, so a careers link to a tenant is a job
   platform's and not a parent's site. No MARKERS entry: the newer readers are
   the finder's and the door's. A custom domain for a Trakstar board was not seen
@@ -7147,10 +7188,19 @@ three forms of one posting's address, and two conditional asks).
   zero and what it needs, a 304 replay, the place rule and the pay it keeps from
   Canada, the probe's one name and no host, the table of readers' hosts, the
   finder's other forms, discover_js, the public link), beside two rows (one with
-  nothing open) and four quiet ones in `check_a_board_is_proven_only_by_its_own_stated_name`, the type in
-  `check_a_stated_name_does_not_loosen_the_older_doors`, five forms and six
+  nothing open) and seven quiet ones in `check_a_board_is_proven_only_by_its_own_stated_name`, the type in
+  `check_a_stated_name_does_not_loosen_the_older_doors`, the feed's place in the
+  two clock checks (`check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes`,
+  `check_a_real_dripping_answer_is_stopped_by_the_clock`), five forms and eleven
   non-forms in SITE_BOARD_FORMS and SITE_BOARD_NOT_ONE, and the board_key rows.
-  Every rule was broken once, in memory, and the check failed.
+  The rules were broken one at a time, in memory, and a check failed for each
+  of them: the two name openings, the place rules (the vendor's namespace
+  exactly, none at all, twice or markup), every hop refused (host, tenant, port,
+  scheme, itself) and nothing asked of it, the byte cap and the stream, the
+  clock, the `<item>` in any namespace, the id's shape, the channel's own title,
+  the finder's three end-of-address guards and discover_js's. Not every line is
+  pinned: the XML parser's text buffering, the redundant ENTITY handler beside
+  the DOCTYPE refusal and its nesting bookkeeping change nothing a feed can show.
 
 ## Build order (owner, 2026-08-23)
 
