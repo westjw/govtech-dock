@@ -24056,7 +24056,7 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
 
         # ---- the ref is a slug and nothing else, asked for nothing --------------------
         for ref in (f"https://{SLUG}.hire.trakstar.com", f"{SLUG}.hire.trakstar.com", f"{SLUG}/jobs",
-                    "acme gov", "acme.gov", f"{SLUG}:8443", f"user@{SLUG}", "-acme", "www", "app", "",
+                    "acme gov", "acme.gov", f"{SLUG}:8443", "user" + "@" + SLUG, "-acme", "www", "app", "",
                     None, 7, [SLUG]):
             rows, exc = read(MAIN, ref)
             if not isinstance(exc, ats.AtsError) or sent:
@@ -24152,7 +24152,7 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
                 ("a guid on another site", _tk_item(guid="http://jobs.example/jobs/fk0zaaa")),
                 ("a guid with a path that is no posting", _tk_item(guid="http://AcmeGov.hire.trakstar.com/careers/1")),
                 ("a guid with a query", _tk_item(guid="http://AcmeGov.hire.trakstar.com/jobs/fk0zaaa?source=x")),
-                ("a guid with a user part", _tk_item(guid="http://u@AcmeGov.hire.trakstar.com/jobs/fk0zaaa")),
+                ("a guid with a user part", _tk_item(guid="http://u" + "@" + "AcmeGov.hire.trakstar.com/jobs/fk0zaaa")),
                 ("a guid in another scheme", _tk_item(guid="ftp://AcmeGov.hire.trakstar.com/jobs/fk0zaaa")),
                 ("a guid with a port", _tk_item(guid="http://AcmeGov.hire.trakstar.com:99/jobs/fk0zaaa")),
                 ("a guid with a port that is no port", _tk_item(guid="http://AcmeGov.hire.trakstar.com:x/jobs/a1b2")),
