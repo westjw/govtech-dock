@@ -272151,8 +272151,8 @@
     "category": "Operations & SIS",
     "description": "K-12 literacy, math and science curriculum plus mCLASS reading screening and intervention, sold to US school districts and state education agencies",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "ashby",
+      "ref": "amplify"
     },
     "hiring": {
       "status": "Unknown",
@@ -272163,7 +272163,8 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "ats_note": "wired 2026-12-01: amplify.com/careers links to the board (seen 3 times); the board names \"Amplify\"; 21 postings read"
   },
   {
     "id": "goodmaps",
@@ -272199,8 +272200,8 @@
     "category": "IT & Administration",
     "description": "Two-way texting, chat and AI agent platform for admissions, student success and advancement teams at colleges and universities",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "lever",
+      "ref": "hellomongoose"
     },
     "hiring": {
       "status": "Unknown",
@@ -272211,7 +272212,8 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "ats_note": "wired 2026-12-01: hellomongoose.com/careers redirects to the board; the board names \"Mongoose\"; 0 postings read (an empty list, confirmed: the board states their name; ruling of 2026-11-29)"
   },
   {
     "id": "turnitin",
@@ -272223,8 +272225,8 @@
     "category": "IT & Administration",
     "description": "Academic integrity software for colleges, universities and secondary schools covering similarity checking, AI-writing detection and the Clarity drafting workspace",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "smartrecruiters",
+      "ref": "TurnitinLLC"
     },
     "hiring": {
       "status": "Unknown",
@@ -272235,7 +272237,9 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "ats_note": "wired 2026-12-01: turnitin.com/about/careers links to the board (seen 2 times); the board names \"Turnitin, LLC\"; 40 postings read",
+    "board_owner": "Turnitin, LLC"
   },
   {
     "id": "xello",
@@ -272247,8 +272251,8 @@
     "category": "Operations & SIS",
     "description": "College and career readiness software for K-12 students, covering career exploration and planning portfolios, sold only to schools and school districts",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "jazzhr",
+      "ref": "xello"
     },
     "hiring": {
       "status": "Unknown",
@@ -272259,7 +272263,8 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "ats_note": "wired 2026-12-01: xello.world/en/careers links to the board (seen 2 times); the board names \"Xello\"; 5 postings read"
   },
   {
     "id": "xsight-systems",

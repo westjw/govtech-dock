@@ -7117,5 +7117,102 @@
    "read_at": "2026-11-30T23:01:29-05:00",
    "page": "https://www.axon.com/careers/job/8203642003"
   }
+ },
+ {
+  "id": "identiv",
+  "name": "Hirsch",
+  "was": "unknown",
+  "found": {
+   "type": "teamtailor",
+   "ref": "https://hirschgroup.teamtailor.com"
+  },
+  "saw": "https://hirschgroup.teamtailor.com/en-GB",
+  "times": 2,
+  "verified": "9 posting(s) readable",
+  "board_calls_itself": "Hirsch Group",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"Hirsch Group\", which is not \"Hirsch\" or any other name on file for them: one name only contains the other, and a name inside another name is never taken for the same company; their site points to more than one board: teamtailor/https://hirschgroup.teamtailor.com (seen 4 times) and teamtailor/https://hirschgroup-hirsch-usa.teamtailor.com (seen 2 times) and workable/hirsch (seen 2 times); a note about its board is already on file, and wiring would replace it: \"unwired 2026-12-01: that board belongs to the other company (Identiv), not this record\"; https://www.hirschsecure.com/us/en-us/careers loads the board (seen 2 times)",
+  "postings": 9,
+  "titles": [
+   "Ing\u00e9nieur D\u00e9veloppement Logiciel C#/.NET H/F",
+   "Ing\u00e9nieur D\u00e9veloppement Linux Embarqu\u00e9 H/F",
+   "Responsable Support IT & MCO H/F",
+   "Charg\u00e9(e) de Recouvrement (H/F)",
+   "Technicien de Production H/F",
+   "Testeur logiciel H/F",
+   "Delivery Engineer H/F",
+   "Ing\u00e9nieur Validation Logiciel Embarqu\u00e9 - Syst\u00e8mes de s\u00fbret\u00e9 connect\u00e9s H/F"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T19:00:06-05:00",
+   "read_at": "2026-12-01T18:58:33-05:00",
+   "page": "https://www.hirschsecure.com/us/en-us/careers"
+  }
+ },
+ {
+  "id": "imagine-learning",
+  "name": "Imagine Learning",
+  "was": "unknown",
+  "found": {
+   "type": "jobvitefeed",
+   "ref": "qHQaVfwm"
+  },
+  "saw": "https://app.jobvite.com/CompanyJobs/Careers.aspx?k=Apply&j=oDpezfwz&c=qHQaVfwm",
+  "times": 129,
+  "verified": "28 posting(s) readable",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "the board states no employer name (jobvitefeed: the feed names no employer (no row fills <company> or a company-name field)), so nothing on it says it is \"Imagine Learning\"; their own site also loads jobvite in a form that names no board (jobvite-other): a widget or a link of another account names none either, so which board they hire through today is not settled; https://www.imaginelearning.com/about/careers/ loads the board (seen 129 times)",
+  "postings": 28,
+  "titles": [
+   "Professional Learning Specialist",
+   "Account Executive",
+   "Inside Sales Account Executive",
+   "Inside Sales Associate",
+   "National Curriculum Consultant (STEM)",
+   "Sales Development Representative",
+   "Customer Success Manager",
+   "Academy Support Advisor"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T19:00:06-05:00",
+   "read_at": "2026-12-01T18:59:09-05:00",
+   "page": "https://www.imaginelearning.com/about/careers/"
+  }
+ },
+ {
+  "id": "renaissance",
+  "name": "Renaissance (Renaissance Learning, Inc.)",
+  "was": "unknown",
+  "found": {
+   "type": "greenhouse",
+   "ref": "renaissancelearning-emea"
+  },
+  "saw": "https://job-boards.greenhouse.io/renaissancelearning-emea",
+  "times": 2,
+  "verified": "6 posting(s) readable",
+  "board_calls_itself": "Renaissance Learning EMEA APAC",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"Renaissance Learning EMEA APAC\", which is not \"Renaissance (Renaissance Learning, Inc.)\": a different name, which is what a parent's, an operating entity's or another company's board looks like; their site points to more than one board: greenhouse/renaissancelearning-emea (seen 2 times) and greenhouse/renaissancelearning-nam (seen 2 times); https://www.renaissance.com/about-us/careers/ links to the board (seen 2 times)",
+  "postings": 6,
+  "titles": [
+   "Account Manager",
+   "Customer Success Manager (LATAM)",
+   "Director of Engineering",
+   "International Sales Consultant",
+   "Manager Bids and Tenders",
+   "Onboarding and Continuous Learning Partner (GTM)"
+  ],
+  "filed": {
+   "by": "agent:board-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T19:00:06-05:00",
+   "read_at": "2026-12-01T18:59:21-05:00",
+   "page": "https://www.renaissance.com/about-us/careers/"
+  }
  }
 ]
