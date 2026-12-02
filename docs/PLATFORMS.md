@@ -10,7 +10,7 @@ How a platform is met. find_site_boards.py reads a company's own website: an add
 
 measured_on lists the days the code or the research records a live measurement; a window (day..day) is a day within it that the research does not narrow down; unknown is none recorded. A form is a finder vendor id that belongs to the platform and names no board the wiring door can use.
 
-52 platforms: 35 read, 1 build, 3 skip, 13 seen.
+52 platforms: 36 read, 3 skip, 13 seen.
 
 | Status | Means |
 |---|---|
@@ -55,11 +55,11 @@ measured_on lists the days the code or the research records a live measurement; 
 | [SAP SuccessFactors (Career Site Builder)](#sap-successfactors-career-site-builder) | `successfactors` | read | `fetch_successfactors` | `_successfactors` | 2026-11-19..2026-11-23 |
 | [SmartRecruiters](#smartrecruiters) | `smartrecruiters` | read | `fetch_smartrecruiters` | `_smartrecruiters` | 2026-08-23, 2026-09-01 |
 | [Teamtailor](#teamtailor) | `teamtailor` | read | `fetch_teamtailor` | `_teamtailor` | 2026-11-19, 2026-11-21, 2026-11-22 |
+| [Trakstar Hire (formerly Recruiterbox)](#trakstar-hire-formerly-recruiterbox) | `trakstar` | read | `fetch_trakstar` | `_trakstar` | 2026-11-19..2026-11-21, 2026-12-02 |
 | [TriNet Hire](#trinet-hire) | `trinethire` | read | `fetch_trinethire` | `_trinethire` | 2026-11-23, 2026-11-24 |
 | [Workable](#workable) | `workable` | read | `fetch_workable` | `board_says` | 2026-08-23, 2026-11-01, 2026-11-19 |
 | [Workday](#workday) | `workday` | read | `fetch_workday` | `_workday` | 2026-08-23, 2026-09-01, 2026-11-16, 2026-11-18, 2026-11-27 |
 | [Zoho Recruit](#zoho-recruit) | `zohorecruit` | read | `fetch_zohorecruit` | `_zohorecruit` | 2026-11-19, 2026-11-21 |
-| [Trakstar Hire (formerly Recruiterbox)](#trakstar-hire-formerly-recruiterbox) | `trakstar` | build | - | - | 2026-11-19..2026-11-21 |
 | [Paycom](#paycom) | `paycom` | skip | - | - | 2026-11-19..2026-11-21 |
 | [Paycor Recruiting](#paycor-recruiting) | `paycor` | skip | - | - | 2026-11-19 |
 | [UKG Pro Recruiting (UltiPro)](#ukg-pro-recruiting-ultipro) | `ukg` | skip | - | - | 2026-11-19..2026-11-21 |
@@ -1120,6 +1120,49 @@ On file today: 10 companies (AM, Fonroche Lighting America, Gecko, Heimdall Powe
 
 <!-- /live -->
 
+### Trakstar Hire (formerly Recruiterbox)
+
+`trakstar` · **read** · researched as build · reader `ats.fetch_trakstar` · identity probe `verify_boards._trakstar` · measured 2026-11-19..2026-11-21, 2026-12-02
+
+**Why build.** Every tenant serves a public RSS 2.0 feed of the whole board that its own page links ('Jobs RSS Feed') and robots.txt allows: one request a company, with title, link, the full ad, pubDate and city, state and country as fields. The feed names the employer by the display name it set, which equalled the name on file on all four boards read, and a made-up slug answers a clean 404 on its own host, so a dead board cannot pass as an empty one. The payoff today is small: 4 companies, 11 postings, none of them a sales title.
+
+**How to spot it.** Tenants live at \<slug>.hire.trakstar.com; the old name's \<slug>.recruiterbox.com sends a browser on to it (the research of 2026-11-19..21, not measured again). The finder reads a tenant's slug, lower case, out of any address of its own on a company's page: the board's home, a posting with its ?source= or ?apply=, the feed, the old name's host, and the feed's own channel link, recruiterbox.com/jobfeeds/\<slug> (find_site_boards BOARDS, type trakstar). Reduce a posting link to its tenant and read the board, never the posting: Focus School Software's page links a posting that has closed (HTTP 404) while its board is live. trakstar.com and recruiterbox.com are on the vendor-host lists (build_board.\_PROMOTE_ATS_HOSTS, refresh.\_ATS_HOSTS, admin.ATS_HOSTS), and trakstar is in discover_ats.\_PLATFORM_EXTRA, so a careers link to a tenant is a job platform's and not a parent's site. A custom domain for a board was not seen and is not read. Hint: trakstar.
+
+**Forms the finder tallies apart** (`find_site_boards.ELSEWHERE`):
+
+- `trakstar-other`: Any address on trakstar.com or recruiterbox.com that names no tenant: Trakstar's own site (www.trakstar.com) and its help and support sites, hire.trakstar.com with no label in front of it, www.recruiterbox.com, an asset host.
+
+**How it publishes.** RSS 2.0, the whole board in one answer: GET https://\<slug>.hire.trakstar.com/jobfeeds/\<slug> (the path ignores case) -> \<rss version="2.0">\<channel xmlns:job="https://recruiterbox.com/rss/job/"> holding the channel's title 'Jobs at X' and description 'Current open positions at X', and one \<item> per open posting: title; link and guid (http://, on the tenant's host in the capitals its name was typed in); description (the whole ad as escaped HTML, opening with a job_meta heading 'Location: ...'); pubDate; job:locationCity, job:locationState and job:locationCountry (full names: Waterloo, Ontario, Canada); and job:closeDte, job:positionType and job:team (empty on every item read). Unpaged as measured (RideCo's 7 in one answer of 64,897 bytes, the page's own count and the sitemap's); whether a far larger board is capped is not measured. The reader asks nothing else: no posting page, no sitemap, never the board's list endpoint.
+
+**Public link** (`build_board.board_url`). The tenant's own careers page, https://\<slug>.hire.trakstar.com/ (ats.trakstar_page; admin.html's boardUrlFor opens the same): every opening on it, each linking its posting. Never the feed. A ref that is no slug links the company's website.
+
+**robots.txt.** Measured 2026-11-19..21 on four tenants and again 2026-12-02 on three (identical files): User-agent: \* / Disallow: /prepare\* / Disallow: /published_jobs_list_v2\* / Allow: /, and a Sitemap line. The board page, the feed, the postings and the sitemap are allowed; /published_jobs_list_v2, the board's own list endpoint, is closed and is never asked. The feed is asked as a page at every hop (ats.\_page), held to the tenant's host.
+
+**Where it names its employer.** Stated by the feed, twice, for a board with nothing open too (Selerix and Focus School Software, 2026-12-02): the channel's title 'Jobs at X' and its description 'Current open positions at X'. verify_boards.\_trakstar believes X only where the two agree (ats.trakstar_name), and a feed that states no one name states nothing and hands over no host: the tenant's host holds the slug, so the desk's judge() would read a slug equal to the company's domain label as an apply link on the company's own domain. Never the slug (focusschoolsoftware is Focus School Software), a posting's ad, or the channel's own link, which names the old host. The name is the display name the customer typed, not a legal entity's. The feed states no website.
+
+**Quirks.**
+
+- pubDate is midnight in +0530 and is not the day a posting went up: a posting whose sitemap lastmod and page JSON-LD datePosted both say 2026-10-30 carries a pubDate of 2026-12-01, and 4 of 9 compared differed, both ways. No posted date is read. The sitemap's lastmod agreed with datePosted every time and would cost one request a board: not built, and the owner's to say.
+- The feed's links and guids are http:// on the tenant's host in the capitals its name was typed in (http://RideCo.hire.trakstar.com/jobs/\<id>), which answers 302 to https://\<slug>.hire.trakstar.com/jobs/\<id>, lower case with no last slash (that form and one with a last slash both answer 200). The row's url is that https form, and its id the guid's last path segment, so posting ids stay stable.
+- roles.geography reads a trailing two-letter code as a US state, so where the feed's country is not the United States a part of the place that is a bare two-letter code is left out ('Toronto, ON, CA' is 'Toronto', never California) and the country goes to office_hint. All three elements measured were full names; how a US posting is written (state name or code, 'United States' or 'US') is not measured, and every spelling reads as written.
+- Pay is free text only, with no currency stated, and all 7 of RideCo's roles are in Ontario, where '$' means CAD: a '$' in the ad of a role abroad is no pay.
+- Remote and hybrid text ('Full-time | Hybrid') is on the board's page only, not in the feed: no mode is read.
+- RideCo's feed, asked with its own Last-Modified, answered a full 200 and not a 304 (an empty board's Last-Modified is the moment it was asked), so the HTTP cache saves nothing here, and a replay would carry the body alone: every vouch the reader believes is in the body.
+- The reader and the identity probe each ask the feed once, so a wiring plan asks it twice, as Teamtailor's, Pinpoint's and Comeet's are; the kept-read of the NEVER_CACHED feeds (ats.one_ask_a_board) is not built for it.
+- Posting pages' JSON-LD holds raw control characters, so ats.\_schema_posting (a strict json.loads) gets nothing from them; they are never read.
+- Careers pages carry stale posting links (Focus School Software's linked posting is a 404 while its board is live).
+- The channel's link and its atom self link name the old recruiterbox.com host, not the tenant's: never taken as the tenant's host.
+
+**Notes.**
+
+- The research said 'leave posted None, or take pubDate's calendar date with the owner's say-so': the code leaves it None. verify_boards.WEBSITE_COUNTS, the owner's ruling of 2026-11-29, names the families he ruled on and Trakstar is not one: widening it is his.
+
+<!-- live -->
+
+On file today: no company. The last sweep (2026-11-22): did not meet it.
+
+<!-- /live -->
+
 ### TriNet Hire
 
 `trinethire` · **read** · researched as build · reader `ats.fetch_trinethire` · identity probe `verify_boards._trinethire` · measured 2026-11-23, 2026-11-24
@@ -1255,36 +1298,6 @@ On file today: 45 companies, 33 of them with roles. The last sweep (2026-11-22):
 <!-- live -->
 
 On file today: 4 companies (Cantata Health Solutions, GOVEASE, NEXGEN Asset Management, RedMane Technology), 0 of them with roles. The last sweep (2026-11-22): 7 companies' own sites pointed to a board on it.
-
-<!-- /live -->
-
-## Researched: worth a reader, not built yet
-
-### Trakstar Hire (formerly Recruiterbox)
-
-`trakstar` · **build** · no reader · no identity probe · measured 2026-11-19..2026-11-21
-
-**Why build.** Every tenant serves a public RSS 2.0 feed of the whole board that its own page links ('Jobs RSS Feed') and robots.txt allows: one request a company, with title, link, the full ad, pubDate and city, state and country as fields. The feed names the employer by the display name it set, which equalled the name on file on all four boards read, and a made-up slug answers a clean 404 on its own host, so a dead board cannot pass as an empty one. The payoff today is small: 4 companies, 11 postings, none of them a sales title.
-
-**How to spot it.** Tenants live at \<slug>.hire.trakstar.com; legacy \<slug>.recruiterbox.com links 301 there. Nothing in the finder names either host, in BOARDS or in ELSEWHERE (a job frame from one is tallied as other:trakstar.com). trakstar.com, not recruiterbox.com, is on the vendor-host lists (build_board.\_PROMOTE_ATS_HOSTS, refresh.\_ATS_HOSTS, admin.ATS_HOSTS). Every form the research saw was a plain link: the board home, a posting with ?apply=true, a posting with ?source=. Reduce a posting link to its tenant and read the board, never the posting.
-
-**How it publishes.** RSS 2.0 with xmlns:job: GET https://\<slug>.hire.trakstar.com/jobfeeds/\<slug>, unpaged as far as measured (8 of 8 and 3 of 3 openings in one response): each item's title, link, description (the full ad as escaped HTML), pubDate, job:locationCity, job:locationState, job:locationCountry, job:positionType, job:team and job:closeDte. The board page, https://\<slug>.hire.trakstar.com/, is server-rendered and gives the count (RB.init_data.total_jobs), the identity statement and the work mode in one more request.
-
-**robots.txt.** Measured 2026-11-19..21 on four tenants (identical files): User-agent: \* / Disallow: /prepare\* / Disallow: /published_jobs_list_v2\* / Allow: /. The board page, the RSS feed, the postings and the sitemap are allowed; /published_jobs_list_v2, the board's own list endpoint, is closed and must never be used. The legacy recruiterbox.com host serves the same file and 301s to the tenant.
-
-**Where it names its employer.** Stated in the feed: \<channel>\<title>Jobs at {Name}\</title> and \<description>Current open positions at {Name}\</description>; also the board page's \<title> and h1, and each posting's JSON-LD hiringOrganization. A pattern statement, like Gusto's 'Careers at X': a probe should take X from 'Jobs at X' and require it to equal the X in 'Current open positions at X'. An empty board's feed still states its name (Selerix). No probe is written.
-
-**Quirks.**
-
-- Two dates that disagree: pubDate is RFC 822 at midnight +0530 (converting it to UTC moves it back a day), and a posting's JSON-LD datePosted differed from it on 4 of 9 postings compared, in both directions. Leave posted None, or take pubDate's calendar date with the owner's say-so.
-- Pay is free text only, with no currency stated, and 7 of RideCo's 8 roles are in Ontario, where '$' means CAD.
-- The feed's links are http:// with the stored client-name casing (RideCo.hire...); normalise them to https://\<slug, lowered>.hire.trakstar.com/jobs/\<id>/ so posting ids stay stable. The feed path ignores case, so store the slug lowered.
-- Posting pages' JSON-LD holds raw control characters, so ats.\_schema_posting (a strict json.loads) gets nothing from them.
-- Careers pages carry stale posting links (Focus School Software's linked posting is a 404 while its board is live).
-
-<!-- live -->
-
-On file today: no company. The last sweep (2026-11-22): did not meet it.
 
 <!-- /live -->
 

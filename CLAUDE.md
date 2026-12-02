@@ -3835,7 +3835,7 @@ found, and the rules below are the ones that review changed.
 
 The owner's rule for wiring a found board without him has two checks, and both must agree: the company's own website points to the board, and the board itself names that company as the employer. `scripts/verify_boards.py` is the second check and only the second. It wires nothing and writes nothing. (Its `main()` is the older audit and still writes `data/board_identity.json`; never run it for this.)
 
-**`board_says(kind, ref)` asks the board whose it is.** Thirty-two types state their employer (`NAMES_ITS_EMPLOYER`). Fifteen from 2026-11-18: greenhouse, workable, jibe, breezy, recruitee, smartrecruiters and gem in the feed the reader already reads; ashby, lever, bamboohr, rippling, jazzhr, gusto, paylocity and icims on the board's own hosted page. Seventeen more since: hirebridge, applicantpro, teamtailor, pinpoint, zohorecruit, comeet and jobvite (2026-11-21), successfactors (2026-11-22: the site's own title and description, and its postings' hiringOrganization; on a Unify site, since 2026-11-23, its postings' own titles; see "SAP SuccessFactors career sites" below), jobvitefeed (2026-11-23: a name the account's feed states on every row; see "A Jobvite account's XML feed" below), trinethire (2026-11-24: the list's own <title>, 'Open Jobs | {Company}'; see "TriNet Hire: the reader" below), jobscore (2026-11-24: the feed's own <subtitle>, agreeing with its <title> 'Careers at ...'; see "JobScore: the reader" below), clearcompany (2026-11-24: brandFullName, where the hosted page's <title> agrees; see "ClearCompany: the reader" below), phenom (2026-11-27: the unfiltered search page's og:site_name, agreeing with its <title> in a shape measured, or that title alone where it has no og:site_name; see "Phenom: the reader" below), eightfold (2026-11-27: the careers page's branding.companyName, where its <title> 'Careers at ...' agrees; see "Eightfold: the reader" below), workday (2026-11-27: per POSTING, on a sample, inside the wiring door only and judged by a rule of its own; see "Workday names its employer per posting" below), oracle (2026-11-29: the candidate site's own page, its og:site_name agreeing with its <title>, held to the ref's host and site number by its <base>; the feed names nobody; see "Oracle Recruiting Cloud: the reader" below), and amazonjobs (2026-11-29: every distinct company_name, the employing LEGAL ENTITY, the sales category's first page states - never the business tag, and `stated` only where that page is the whole search - so `proven()` holds AWS for the owner with its five entities quoted; see "Amazon Jobs (amazon.jobs): the reader for AWS" below). adp states no name and has a probe of its own for the employer's WEBSITE (`STATES_ITS_WEBSITE`, 2026-11-27; see "ADP: the website is the second check" below). html has no probe, answers "no identity probe written for <kind>", and can never pass. It never raises. Beside `name`, `hosts`, `n` and `how` it returns:
+**`board_says(kind, ref)` asks the board whose it is.** Thirty-three types state their employer (`NAMES_ITS_EMPLOYER`). Fifteen from 2026-11-18: greenhouse, workable, jibe, breezy, recruitee, smartrecruiters and gem in the feed the reader already reads; ashby, lever, bamboohr, rippling, jazzhr, gusto, paylocity and icims on the board's own hosted page. Eighteen more since: hirebridge, applicantpro, teamtailor, pinpoint, zohorecruit, comeet and jobvite (2026-11-21), successfactors (2026-11-22: the site's own title and description, and its postings' hiringOrganization; on a Unify site, since 2026-11-23, its postings' own titles; see "SAP SuccessFactors career sites" below), jobvitefeed (2026-11-23: a name the account's feed states on every row; see "A Jobvite account's XML feed" below), trinethire (2026-11-24: the list's own <title>, 'Open Jobs | {Company}'; see "TriNet Hire: the reader" below), jobscore (2026-11-24: the feed's own <subtitle>, agreeing with its <title> 'Careers at ...'; see "JobScore: the reader" below), clearcompany (2026-11-24: brandFullName, where the hosted page's <title> agrees; see "ClearCompany: the reader" below), phenom (2026-11-27: the unfiltered search page's og:site_name, agreeing with its <title> in a shape measured, or that title alone where it has no og:site_name; see "Phenom: the reader" below), eightfold (2026-11-27: the careers page's branding.companyName, where its <title> 'Careers at ...' agrees; see "Eightfold: the reader" below), workday (2026-11-27: per POSTING, on a sample, inside the wiring door only and judged by a rule of its own; see "Workday names its employer per posting" below), oracle (2026-11-29: the candidate site's own page, its og:site_name agreeing with its <title>, held to the ref's host and site number by its <base>; the feed names nobody; see "Oracle Recruiting Cloud: the reader" below), trakstar (2026-12-02: the channel's <title> 'Jobs at X', agreeing with its <description> 'Current open positions at X', stated with nothing open too, and handing over no host where it states nothing; see "Trakstar Hire: the reader" below), and amazonjobs (2026-11-29: every distinct company_name, the employing LEGAL ENTITY, the sales category's first page states - never the business tag, and `stated` only where that page is the whole search - so `proven()` holds AWS for the owner with its five entities quoted; see "Amazon Jobs (amazon.jobs): the reader for AWS" below). adp states no name and has a probe of its own for the employer's WEBSITE (`STATES_ITS_WEBSITE`, 2026-11-27; see "ADP: the website is the second check" below). html has no probe, answers "no identity probe written for <kind>", and can never pass. It never raises. Beside `name`, `hosts`, `n` and `how` it returns:
 
 - `names`: every distinct employer name the board states. `stated`: True only when the employer said it through the board itself AND over the whole board. A jibe site longer than the one page read keeps its names and is not `stated`.
 - `site`: the employer's website where the board gives one (ashby, jazzhr, clearcompany, adp). `site_stated`: True only where the board stated ONE website itself and no name - set by the adp probe and nothing else.
@@ -4636,7 +4636,11 @@ round.
   whether written
   `<UID>|<TOKEN>` or as the hosted board's address (those four were keyed on
   the whole ref until the test review of 2026-11-21; Hirebridge's number and
-  Pinpoint's slug need nothing). What is READ is the ref as the quoted page
+  Pinpoint's slug need nothing). Of a Trakstar Hire board it is its tenant's
+  slug, whether the ref is the slug or an address of the tenant's own
+  (`<slug>.hire.trakstar.com` in any path, the old name's
+  `<slug>.recruiterbox.com`, the feed's own channel link
+  `recruiterbox.com/jobfeeds/<slug>`; 2026-12-02). What is READ is the ref as the quoted page
   spelled it; SmartRecruiters minds case, and `caseco` answering empty says
   nothing about `CaseCo`.
 - **`apply` reads the frozen file and makes no request, but it asks the data
@@ -7009,6 +7013,145 @@ proved by a deliberate breakage in place, restored byte for byte):
   seller title (as it drops 'Sales Intern' and 'Sales Co-op'). Rule on it before IBM is wired; `giant_keeps` is
   the one function to change.
 
+## Trakstar Hire: the reader (2026-12-02)
+
+Trakstar Hire (formerly Recruiterbox) was researched 2026-11-19..21 as "worth a
+reader, not built yet" (data/platforms.json: four companies, eleven postings,
+none a sales title) and measured again on 2026-12-02 on three tenants: RideCo 7
+postings, Selerix 0, Focus School Software 0. `ats.fetch_trakstar` reads the
+type `trakstar`. No record is wired or rewired by this work: that is the
+door's, after review. Ten requests were asked for it, two seconds apart, under
+the crawler's own name (robots.txt, the three feeds, an unknown tenant's feed,
+three forms of one posting's address, and two conditional asks).
+
+- **The ref is the tenant's slug**, lowered (`ats.trakstar_slug`): one DNS
+  label's shape and nothing else - never an address, a path, a port, a number
+  or a list, and never `www`, `app` or `api` - because the feed's path ignores
+  case (`/jobfeeds/rideco` and `/jobfeeds/RideCo` were one 64,897-byte answer)
+  and a host is lower case. A slug that is no tenant answers 404, an HTML page
+  on its own host: gone, never empty.
+- **One request is the whole board: the feed.** GET
+  `https://<slug>.hire.trakstar.com/jobfeeds/<slug>`, RSS 2.0, every open
+  posting with its whole ad, through `ats._page(..., same_host=True)`
+  (robots.txt at every hop, the crawler's own name, the host gate, the HTTP
+  cache); a hop off the tenant's host is refused before it is asked. robots.txt
+  allows it (it closes `/prepare*` and `/published_jobs_list_v2*`, the board's
+  own list endpoint, which is never asked). Unpaged as measured: one answer held
+  all 7 of RideCo's postings, as many as its page and its sitemap list. WHETHER
+  THE FEED CAPS A BOARD FAR LARGER THAN THAT IS NOT MEASURED. RideCo's feed,
+  asked with its own Last-Modified, answered a full 200, not a 304 (an empty
+  board's Last-Modified is the moment it was asked), so the cache saves nothing
+  here, and a replay would carry the body alone - which is why everything this reader believes is in the
+  body (`check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed` replays
+  a feed through a 304). Not in `NEVER_CACHED`: the feed names no person (the
+  team element was empty on every item, and is never read).
+- **Parsed as XML, by name and by place, and nothing else is read**
+  (`ats.trakstar_feed`): expat with namespaces, a DOCTYPE or an ENTITY
+  declaration refused before anything it declares is read (as the Jobvite and
+  JobScore feeds are), the root `<rss version="2.0">` holding ONE `<channel>`,
+  every `<item>` directly under it (one anywhere else, in any namespace, raises:
+  its posting would have been lost while the rest were read). Of the channel its
+  `<title>` and `<description>`; of each item its `<title>`, `<link>`, `<guid>`,
+  `<description>` and the three elements of the vendor's own namespace
+  (`https://recruiterbox.com/rss/job/`) that say where it is. The characters of
+  every other element are dropped as the parser meets them (the team, the type,
+  the close date, the pubDate, an author, a vendor's note), and a field given
+  twice or holding markup of its own is not read.
+- **A row**: the title; the url the PUBLIC one - https, the tenant's own
+  lower-case host, `/jobs/<id>` with no trailing slash, which the vendor's own
+  redirect lands on (the feed writes `http://RideCo.hire.trakstar.com/jobs/
+  fk0zcqc`, the name's own capitals, and that answers 302 to the https lower-case
+  form; both with and without a last slash answer 200) - its id the guid's last
+  path segment, which the link must name too (a link that names another posting,
+  a guid on another tenant's host, off `/jobs/<id>`, with a query, a port or a
+  user part: the board is not read in part); the ad the item's description,
+  reduced to text as every reader does (its `job_meta` heading, 'Location: ...',
+  stays as the first line); the place from the three separate elements. No
+  mode (remote and hybrid text is on the board's page only), no pay field (a '$'
+  in the ad is read by `plain_rows`, and where the row is abroad it is no pay:
+  every one of RideCo's 7 is in Ontario). One row a posting id.
+- **No posted date.** `<pubDate>` is midnight in +0530, and it is not the day a
+  posting went up: a posting whose sitemap lastmod and page JSON-LD
+  `datePosted` both say 2026-10-30 carries a pubDate of 2026-12-01, and 4 of 9
+  compared differed, both ways. It is not read (the board keeps its
+  first-seen day, as for JobScore's and Comeet's rows). The sitemap's lastmod
+  agreed with datePosted in every case checked and would cost one request a
+  board: not built, and the owner's to say.
+- **A place the board can read.** `roles.geography` reads a trailing two-letter
+  code as a US state ('Toronto, ON, CA' is California), so where a country is
+  given and it is not the United States a part that is a bare two-letter code is
+  left out - 'Waterloo, Ontario, Canada' stays whole, 'Toronto, ON, CA' is
+  'Toronto' - and the country goes to `office_hint`, where it settles `is_us`
+  and what a '$' means (`ats.trakstar_place`). All three elements measured are
+  full names; how a US posting is written (state or code, 'United States' or
+  'US') is NOT measured, and every spelling of it reads as written.
+- **No zero without a name.** A channel with no item is a zero only where it
+  says whose it is: `<title>Jobs at X</title>` over `<description>Current open
+  positions at X</description>`, the same X, each given once (`ats.
+  trakstar_name`; Selerix's and Focus School Software's, 2026-12-02). Without
+  that - a title alone, a description alone, two names, a title of another shape
+  - it raises: Unknown, never "None found". So does anything that does not read
+  as the feed above (a page, a challenge, a feed cut short or with junk after
+  it, an entity XML does not define, a root that is not `<rss>`) and any answer
+  but a 200. A feed WITH items and no stated name is read as its postings: the
+  name is the probe's, not the reader's.
+- **Whose it is** (`verify_boards._trakstar`, through `ats.trakstar_board`: the
+  one request the reader makes): that one name, only where the title and the
+  description agree, and the same for a board with nothing open; never the slug
+  (`focusschoolsoftware` is Focus School Software), a posting's ad or the
+  channel's own link (`recruiterbox.com/jobfeeds/<slug>`, the legacy host). A
+  feed that states no one name states NOTHING and hands over NO HOST: the
+  tenant's host holds the slug by construction, so `judge()`, which reads an apply
+  host on the company's own domain as corroboration, would read a slug equal to
+  the company's domain label as a match. The two asks of one plan (the read and
+  the probe) are two requests, as for Teamtailor's, Pinpoint's and Comeet's; the
+  kept-read that `ats.one_ask_a_board` gives the NEVER_CACHED feeds is not built
+  for it (the cache cannot make the second a 304 here, so it is a second 65 KB
+  answer a plan: the owner's call, a small follow-up).
+- **The public link is the tenant's careers page**, `https://<slug>.hire.
+  trakstar.com/` (`ats.trakstar_page`, `build_board.board_url`, admin.html's
+  `boardUrlFor`); never the feed, never a ref that is no slug (their website).
+- **The finder** (`find_site_boards`) reads a tenant's slug out of any address
+  of its own on a company's page: `<slug>.hire.trakstar.com` (the board's home, a
+  posting with its `?source=` or `?apply=`, the feed - Focus School Software's
+  page links a posting that has closed, so the tenant is the host and the posting
+  is never asked), the old name's `<slug>.recruiterbox.com` (which the catalogue
+  says sends a browser on to the tenant's own; not re-measured), and the feed's
+  own channel link `recruiterbox.com/jobfeeds/<slug>`; lowered (`LOWERED`), the
+  host's end pinned (no `.com.evil.example`, no `a.b.` two labels deep), Trakstar's
+  own labels (`www`, `help`, `blog`, `support`, ...) the shared furniture. Every
+  other address of Trakstar's or Recruiterbox's is `trakstar-other`, a form of a
+  platform we read that names no board (`_NO_BOARD_IN_IT`, `wire_found.OWN_FORMS`).
+  `discover_js` reads the same forms with the same guards, and `discover_ats.
+  _PLATFORM_EXTRA` knows the host, so a careers link to a tenant is a job
+  platform's and not a parent's site. No MARKERS entry: the newer readers are
+  the finder's and the door's. A custom domain for a Trakstar board was not seen
+  and is not read.
+- **Not done, and why.** `verify_boards.WEBSITE_COUNTS` (the owner's ruling of
+  2026-11-29, one constant a person can delete) names the families he ruled on:
+  Trakstar is not one, and widening it is his. No shared gate
+  (`ats._SHARED_GATES`): every tenant is a host of its own, as Teamtailor's and
+  Pinpoint's are, and no 429 was seen in ten requests; Workday's is the case a
+  gate was made for. `build_board.RANKS_HARD` and `RANKS_SOFT` (Job Hunter's
+  ranking of what a board's rows can feed) list no Trakstar, so the type ranks
+  'none'.
+- **Nothing is on file on Trakstar yet** (the data read 2026-12-02: no record has
+  the type or a trakstar address). A company moved later from type `html` at
+  its hire.trakstar.com page to this reader may take new posting ids, since a
+  careers-page row and a feed row differ in address and place, which `build_board.
+  posting_id` hashes: JobScore's `posting_key` is the fix if that ever matters,
+  and `carry_first_seen` does not reach a switch whose rows change ids.
+- Guard: `check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed` (the
+  read and its manners, the ref, a hop off the host, DOCTYPE and ENTITY, the
+  fields nobody asked for, placement, each way an item is not this tenant's, the
+  zero and what it needs, a 304 replay, the place rule and the pay it keeps from
+  Canada, the probe's one name and no host, the table of readers' hosts, the
+  finder's other forms, discover_js, the public link), beside two rows (one with
+  nothing open) and four quiet ones in `check_a_board_is_proven_only_by_its_own_stated_name`, the type in
+  `check_a_stated_name_does_not_loosen_the_older_doors`, five forms and six
+  non-forms in SITE_BOARD_FORMS and SITE_BOARD_NOT_ONE, and the board_key rows.
+  Every rule was broken once, in memory, and the check failed.
+
 ## Build order (owner, 2026-08-23)
 
 This repo comes first, and inside it: front end, back end, data, admin. The
@@ -7901,12 +8044,13 @@ an icon the site declares.
 - `ats.type` ∈ ashby | greenhouse | lever | workable | recruitee | breezy |
   smartrecruiters | bamboohr | workday | rippling | jazzhr | icims | paylocity
   | oracle | jibe | adp | gusto | gem | hirebridge | applicantpro | teamtailor
-  | pinpoint | zohorecruit | comeet | jobvite | jobvitefeed | trinethire
-  | jobscore | successfactors | html | unknown (`ats.FETCHERS` is the list;
+  | pinpoint | zohorecruit | comeet | trakstar | jobvite | jobvitefeed
+  | trinethire | jobscore | successfactors | html | unknown (`ats.FETCHERS` is the list;
   the seven before successfactors were read from 2026-11-21 and had not been
   added here; jobvitefeed, a Jobvite account's XML feed, since 2026-11-23;
   trinethire, a TriNet Hire board's list, and jobscore, a JobScore board's
-  Atom feed, since 2026-11-24).
+  Atom feed, since 2026-11-24; trakstar, a Trakstar Hire tenant's RSS feed,
+  since 2026-12-02).
   Prefer structured API types; `html` is a last resort; `unknown` means
   "needs discovery" and is skipped by refresh. `coverage.py::STRUCTURED` is the
   list that decides what counts as a real API — add a new type in both places.
