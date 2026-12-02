@@ -273416,7 +273416,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Illuminex mounts FOD detection AI on existing airport inspection vehicles and plans pavement maintenance monitoring, the same airfield inspection job Airwai sells to airport operators.",
+        "source": {
+          "url": "https://fodnews.com/fod-ai-detection-pittsburgh-airport-illuminex/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "illuminex-ai"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "amplify",
@@ -273441,7 +273454,28 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
     "researched": true,
-    "ats_note": "wired 2026-12-01: amplify.com/careers links to the board (seen 3 times); the board names \"Amplify\"; 21 postings read"
+    "ats_note": "wired 2026-12-01: amplify.com/careers links to the board (seen 3 times); the board names \"Amplify\"; 21 postings read",
+    "competitors": [
+      {
+        "why": "i-Ready diagnostic and Ready Classroom core programs are weighed against mCLASS screening and Amplify core curriculum in the same K-8 district decisions.",
+        "source": {
+          "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "curriculum-associates-llc"
+      },
+      {
+        "why": "Imagine's Illustrative Math and ELA programs sit beside Amplify Desmos Math and CKLA on district adoption shortlists.",
+        "source": {
+          "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "imagine-learning"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "goodmaps",
@@ -273465,7 +273499,36 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "NaviLens sells accessible code signage and an app to transit agencies, and CapMetro tests it for blind and low-vision riders, the same buyers GoodMaps serves.",
+        "source": {
+          "url": "https://www.csun.edu/cod/conference/sessions/2023/index.php/public/presentations/view/1332.html",
+          "verified_on": "2026-12-02"
+        },
+        "id": "navilens"
+      },
+      {
+        "why": "Pointr sells indoor positioning and wayfinding to airports and was chosen by the Metropolitan Washington Airports Authority for Dulles and Reagan National, the same airport buyers GoodMaps targets.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/GoodMaps-vs-Pointr/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "pointr"
+      },
+      {
+        "why": "Mappedin sells indoor mapping and passenger wayfinding to airports, including a partnership with Pittsburgh International, and is compared against GoodMaps by software directories.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/GoodMaps-vs-Mappedin/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "mappedin"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "mongoose",
@@ -273490,7 +273553,44 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
     "researched": true,
-    "ats_note": "wired 2026-12-01: hellomongoose.com/careers redirects to the board; the board names \"Mongoose\"; 0 postings read (an empty list, confirmed: the board states their name; ruling of 2026-11-29)"
+    "ats_note": "wired 2026-12-01: hellomongoose.com/careers redirects to the board; the board names \"Mongoose\"; 0 postings read (an empty list, confirmed: the board states their name; ruling of 2026-11-29)",
+    "competitors": [
+      {
+        "why": "Signal Vine, now Modern Campus Message, is the longest-standing dedicated higher-ed conversational texting platform and the most frequent head-to-head alternative to Mongoose.",
+        "source": {
+          "url": "https://www.fullfabric.com/articles/higher-ed-texting-platforms",
+          "verified_on": "2026-12-02"
+        },
+        "id": "modern-campus"
+      },
+      {
+        "why": "Ocelot, now combined with Ivy under Gravyty, sells AI chatbot, live chat and text campaigns for student support and enrollment, directly overlapping Mongoose.",
+        "source": {
+          "url": "https://www.fullfabric.com/articles/higher-ed-texting-platforms",
+          "verified_on": "2026-12-02"
+        },
+        "id": "gravyty"
+      },
+      {
+        "why": "Element451 sells an AI-led CRM with student engagement and AI agent outreach to the same admissions and student success teams, so schools weigh it against Mongoose's texting and AI agents.",
+        "source": {
+          "url": "https://www.fullfabric.com/articles/higher-ed-texting-platforms",
+          "verified_on": "2026-12-02"
+        },
+        "id": "element451"
+      },
+      {
+        "why": "Gecko Engage (AI chatbot, live chat and texting for colleges) appears on a third-party directory as an alternative set that includes Cadence by Mongoose.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/product/Gecko-Engage/alternatives",
+          "verified_on": "2026-12-02"
+        },
+        "id": "gecko"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "turnitin",
@@ -273516,7 +273616,21 @@
     "source": "research pass: competitor research 2026-12-01",
     "researched": true,
     "ats_note": "wired 2026-12-01: turnitin.com/about/careers links to the board (seen 2 times); the board names \"Turnitin, LLC\"; 40 postings read",
-    "board_owner": "Turnitin, LLC"
+    "board_owner": "Turnitin, LLC",
+    "competitors": [
+      {
+        "why": "Copyleaks is the vendor US colleges name when they replace Turnitin: Utah Tech's help page says it now serves as a replacement to Turnitin, and City Colleges of Chicago and others made the same move.",
+        "source": {
+          "url": "https://help.utahtech.edu/kb/article/206-copyleaks-for-instructors",
+          "verified_on": "2026-12-02"
+        },
+        "awaiting": "Copyleaks",
+        "website": "https://copyleaks.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "xello",
@@ -273541,7 +273655,28 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
     "researched": true,
-    "ats_note": "wired 2026-12-01: xello.world/en/careers links to the board (seen 2 times); the board names \"Xello\"; 5 postings read"
+    "ats_note": "wired 2026-12-01: xello.world/en/careers links to the board (seen 2 times); the board names \"Xello\"; 5 postings read",
+    "competitors": [
+      {
+        "why": "Districts and state-level programs choose between SchooLinks and Xello for college, career and course planning, and some districts report evaluating both.",
+        "source": {
+          "url": "https://www.ncan.org/Web/News/Lessons-from-Florida-on-Adopting-Statewide-College-and-Career-Platforms.aspx",
+          "verified_on": "2026-12-02"
+        },
+        "id": "schoolinks"
+      },
+      {
+        "why": "Naviance is the incumbent college and career readiness platform that Xello is most often chosen to replace, and state education agencies list the two side by side.",
+        "source": {
+          "url": "https://www.in.gov/doe/students/college-and-career-navigation/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "powerschool"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "xsight-systems",
@@ -273565,7 +273700,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "DeTect sells MERLIN bird-strike avoidance radar to airports, the same bird-hazard job as Xsight's BirdWize.",
+        "source": {
+          "url": "https://www.futuremarketinsights.com/reports/bird-detection-system-for-airports-market",
+          "verified_on": "2026-12-02"
+        },
+        "id": "detect-inc"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "yellowdig",
@@ -273589,7 +273737,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Packback is an AI-supported course discussion platform that Penn State's guide presents beside Yellowdig as a discussion option for online courses.",
+        "source": {
+          "url": "https://cei.bd.psu.edu/2022/06/15/discussion-boards-in-online-courses-ed-tech-tools-to-enhance-engagement/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "packback"
+      },
+      {
+        "why": "The University of Michigan LSA page for Harmonize contrasts its threaded-card discussion layout with the single stream in Yellowdig, so instructors choose between the two inside Canvas.",
+        "source": {
+          "url": "https://prod.lsa.umich.edu/technology-services/services/learning-teaching-consulting/instructional-tools/harmonize.html",
+          "verified_on": "2026-12-02"
+        },
+        "id": "harmonize"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "accelerate-learning",
@@ -273613,7 +273782,20 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Amplify Science is the main elementary and middle school science alternative to STEMscopes in district and state adoptions.",
+        "source": {
+          "url": "https://blog.marketresearch.com/15-leading-publishers-of-k-12-scientific-instructional-materials",
+          "verified_on": "2026-12-02"
+        },
+        "id": "amplify"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "boss-solutions",
@@ -273689,7 +273871,45 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-trial20-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Irth sells 811 ticket management software (UtiliSphere) to utilities, municipalities and locators, the same job and buyers as BOSS811.",
+        "source": {
+          "url": "https://wifitalents.com/best/811-ticket-management-software/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "irth"
+      },
+      {
+        "why": "KorTerra sells 811 ticket and locate management software to utilities, municipalities and contract locators, the same customers as BOSS811.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/BOSS811-vs-KorTerra/",
+          "verified_on": "2026-12-02"
+        },
+        "awaiting": "KorTerra",
+        "website": "https://www.korterra.com"
+      },
+      {
+        "why": "SysAid sells IT service management and help desk software to government agencies and higher education, the same job as BOSSDesk, and a Clackamas County evaluation names it among the tools weighed.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/BOSSDesk-vs-SysAid/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "sysaid"
+      },
+      {
+        "why": "Jira Service Management is an IT service desk sold to state and local agencies and was one of the tools Clackamas County weighed, alongside the same help desk category as BOSSDesk.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/product/BOSSDesk/alternatives",
+          "verified_on": "2026-12-02"
+        },
+        "id": "atlassian"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "imagine-learning",
@@ -273713,7 +273933,36 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Edmentum courseware (Apex) is the main alternative to Imagine Edgenuity for initial credit and credit recovery, and Oklahoma's state vendor list shows the two side by side.",
+        "source": {
+          "url": "https://horizon.ok.gov/?p=14678",
+          "verified_on": "2026-12-02"
+        },
+        "id": "edmentum"
+      },
+      {
+        "why": "Amplify sells K-8 ELA, math, science and screening programs that districts compare directly with Imagine's core and supplemental programs.",
+        "source": {
+          "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "Lexia Core5 Reading is the closest alternative to Imagine Language & Literacy for K-5 reading intervention, and comparison sites pair the two.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/compare/Imagine-Learning-vs-Lexia-Core5-Reading",
+          "verified_on": "2026-12-02"
+        },
+        "id": "lexia"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
   },
   {
     "id": "renaissance",
@@ -273737,6 +273986,59 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
+    "researched": true,
+    "competitors": [
+      {
+        "why": "i-Ready Diagnostic is the main district alternative to Star for universal screening and benchmarking; the Massachusetts screening list reviews STAR and i-Ready side by side.",
+        "source": {
+          "url": "https://www.doe.mass.edu/instruction/screening-assessments/assessments.html",
+          "verified_on": "2026-12-02"
+        },
+        "id": "curriculum-associates-llc"
+      },
+      {
+        "why": "mCLASS DIBELS is the other early-reading screener districts pick instead of Star; Wyoming's education department reviewed Amplify mClass, FastBridge and STAR Early Literacy in the same K-3 screening review.",
+        "source": {
+          "url": "https://edu.wyoming.gov/sups-memo/05-22-2023-k-3-reading-screening-tool-review-and-approval/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "Amira merged with Istation in June 2024 and carries the ISIP reading screener that districts choose instead of Star; Massachusetts lists Amira beside STAR as a reading screening assessment.",
+        "source": {
+          "url": "https://www.doe.mass.edu/instruction/screening-assessments/assessments.html",
+          "verified_on": "2026-12-02"
+        },
+        "id": "amira-learning"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-02",
+    "competitors_none_found": false
+  },
+  {
+    "id": "edmentum",
+    "name": "Edmentum",
+    "website": "https://www.edmentum.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "K-12 online courseware, Exact Path adaptive instruction and virtual tutoring sold to US school districts and state education agencies",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
     "researched": true
   }
 ]

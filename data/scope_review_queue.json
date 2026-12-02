@@ -2383,6 +2383,22 @@
    "why": "workato.com/highered describes campus integrations (Ellucian Banner, Workday Student, Canvas, Blackboard) and preferred higher-ed pricing and shows a Gonzaga te Found as a competitor of Boomi in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
    "source_event": "competitor research 2026-12-01",
    "queued_on": "2026-12-01"
+  },
+  {
+   "name": "Copyleaks",
+   "website": "https://copyleaks.com",
+   "description": "",
+   "why": "Education evidence is real (Utah Education Network selected it for about 800,000 students; Utah Tech replaced Turnitin with it; recommended partner in Canvas),  Found as a competitor of Turnitin in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-02"
+  },
+  {
+   "name": "GPTZero",
+   "website": "https://gptzero.me",
+   "description": "",
+   "why": "Its site claims use in over 3,500 colleges and names Rutgers and University of Minnesota; the University of Louisiana System and Arkansas State use it through K Found as a competitor of Turnitin in the 2026-12-01 competitor research; two blind judges called it a horizontal vendor.",
+   "source_event": "competitor research 2026-12-01",
+   "queued_on": "2026-12-02"
   }
  ]
 }

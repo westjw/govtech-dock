@@ -514618,8 +514618,8 @@
   "sector": "K-12 Schools",
   "category": "Operations & SIS",
   "confidence": "medium",
-  "why": "Its own site says what it sells and to whom; found as a competitor of SchooLinks in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
-  "evidence": "offers a comprehensive solution for managing district-wide college and career readiness initiatives",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Xello in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Equipping Counselors for Student College and Career Planning.",
   "postings": null,
   "ats_type": null,
   "ats_ref": null,
@@ -514632,14 +514632,14 @@
   "paragraphs": null,
   "quote": null,
   "saw": {
-   "source_event": "competitor research 2026-12-01",
-   "url": "https://www.maialearning.com/what-we-do/school-district-platform",
-   "found_as": "competitor of SchooLinks"
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.maialearning.com",
+   "found_as": "competitor of Xello"
   },
   "title": null,
   "family": null,
   "verdict": "govtech",
-  "description": "College and career readiness software sold to school districts and state education agencies, with student planning tools for grades 6-12 and a district platform.",
+  "description": "College and career readiness platform sold to school counselors and K-12 districts, with a K-5 career exploration product called Pathfinders",
   "website": "https://www.maialearning.com",
   "field": null,
   "value": null,
@@ -514657,14 +514657,14 @@
   "edit": null,
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
-  "at": "2026-12-01T18:15:01-05:00",
+  "at": "2026-12-02T12:32:03-05:00",
   "status": "pending",
   "evidence_verified": true,
-  "evidence_why": "the quote is on https://www.maialearning.com/what-we-do/school-district-platform",
-  "evidence_checked_on": "2026-12-01",
+  "evidence_why": "the quote is on https://www.maialearning.com",
+  "evidence_checked_on": "2026-12-02",
   "second_read": {
    "verdict": "govtech",
-   "why": "The Arkansas Division of Elementary and Secondary Education lists MaiaLearning as one of six state-provided college and career readiness vendors for grades 8-12 (dese.ade.arkansas.gov), and ",
+   "why": "Its site has a School District Platform and quotes Riverside County Office of Education, and the Arkansas Department of Education publishes a page offering it to districts as a state college",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
   }
@@ -515143,8 +515143,8 @@
   "sector": "K-12 Schools",
   "category": "Operations & SIS",
   "confidence": "medium",
-  "why": "Its own site says what it sells and to whom; found as a competitor of SchooLinks in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
-  "evidence": "Manage performance, oversee goals, and easily collaborate with the schools in your district.",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Xello in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Seamlessly integrated, affordable systems for use across your district.",
   "postings": null,
   "ats_type": null,
   "ats_ref": null,
@@ -515157,14 +515157,14 @@
   "paragraphs": null,
   "quote": null,
   "saw": {
-   "source_event": "competitor research 2026-12-01",
-   "url": "https://www.scoir.com/high-schools/feature-districts",
-   "found_as": "competitor of SchooLinks"
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.scoir.com",
+   "found_as": "competitor of Xello"
   },
   "title": null,
   "family": null,
   "verdict": "govtech",
-  "description": "College and career readiness software sold to high schools and school districts, with student planning, counselor workflows and a district dashboard.",
+  "description": "College and career readiness software sold to high schools, school districts and colleges for counseling, applications and college recruiting",
   "website": "https://www.scoir.com",
   "field": null,
   "value": null,
@@ -515182,14 +515182,14 @@
   "edit": null,
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
-  "at": "2026-12-01T18:15:01-05:00",
+  "at": "2026-12-02T12:32:03-05:00",
   "status": "pending",
   "evidence_verified": true,
-  "evidence_why": "the quote is on https://www.scoir.com/high-schools/feature-districts",
-  "evidence_checked_on": "2026-12-01",
+  "evidence_why": "the quote is on https://www.scoir.com",
+  "evidence_checked_on": "2026-12-02",
   "second_read": {
    "verdict": "govtech",
-   "why": "Scoir's District Solutions page offers a district dashboard, CRM, curriculum and SIS integrations to school districts and names Orange County Public Schools and Miami-Dade County Public Scho",
+   "why": "Its site sells paid District Solutions to schools and districts (logos include Miami-Dade County Public Schools), and board records show Madison Public Schools (NJ), Newton Public Schools (M",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
   }
@@ -534993,5 +534993,1936 @@
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T11:43:48-05:00",
   "status": "pending"
+ },
+ "card:great-minds-pbc": {
+  "kind": "card",
+  "id": "great-minds-pbc",
+  "name": "Great Minds PBC",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Amplify, Imagine Learning in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "here to help you find the right fit for your school or district.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://greatminds.org",
+   "found_as": "competitor of Amplify, Imagine Learning"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "Nonprofit publisher of Eureka Math and Wit & Wisdom K-12 math and reading curriculum, with teacher training, sold to US school districts and schools",
+  "website": "https://greatminds.org",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://greatminds.org",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Its site sells Eureka Math and Wit & Wisdom to 'your school or district' with state editions, and independent school board records show purchases by Bartholomew Consolidated (IN, about $1.3M",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "card:mcgraw-hill": {
+  "kind": "card",
+  "id": "mcgraw-hill",
+  "name": "McGraw Hill",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Amplify, Accelerate Learning in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Explore print materials and curriculum for your school or district.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.mheducation.com/prek-12.html",
+   "found_as": "competitor of Amplify, Accelerate Learning"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "PreK-12 curriculum publisher (Reveal Math, Inspire Science, McGraw Hill Literacy) in print and digital, sold to US school districts; also sells higher education course materials",
+  "website": "https://www.mheducation.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://www.mheducation.com/prek-12.html",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Its PreK-12 page sells curriculum to 'your school or district' and board records show Texarkana (about $615K Reveal Math) and Hays CISD (up to $656,886) buying from it, with Texas state adop",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "card:savvas-learning-company": {
+  "kind": "card",
+  "id": "savvas-learning-company",
+  "name": "Savvas Learning Company",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Amplify, Accelerate Learning, Imagine Learning in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Savvas learning experts are ready to answer your questions and help your school or district.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.savvas.com",
+   "found_as": "competitor of Amplify, Accelerate Learning, Imagine Learning"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "K-12 core curriculum publisher (enVision math, myView literacy, Savvas Realize platform) sold to US school districts and approved on state adoption lists",
+  "website": "https://www.savvas.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://www.savvas.com",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Its homepage claims about 13,000 districts and names Birmingham City Schools (AL) and Colquitt County (GA), and its own releases plus Texas SBOE records show state adoptions in Texas, Alabam",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "card:houghton-mifflin-harcourt": {
+  "kind": "card",
+  "id": "houghton-mifflin-harcourt",
+  "name": "Houghton Mifflin Harcourt (HMH)",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Amplify, Accelerate Learning in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Learn how HMH can improve student growth in your district.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.hmhco.com",
+   "found_as": "competitor of Amplify, Accelerate Learning"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "K-12 curriculum publisher (Into Reading, Into Math, intervention and assessment) with teacher training, sold to US school districts and approved on state adoption lists",
+  "website": "https://www.hmhco.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": false,
+  "evidence_why": "the quote is not on the page the crawler reads at the cited page or the website",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Its site targets schools and districts (contact form asks for school ZIP and purchasing role) and names Milwaukee Public Schools; Savannah-Chatham County (GA) approved a $20.4M six-year Into",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "card:overgrad": {
+  "kind": "card",
+  "id": "overgrad",
+  "name": "Overgrad",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Xello in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Used by more than 1,000 schools and organizations, serving 250,000 students this school year",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.overgrad.com",
+   "found_as": "competitor of Xello"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "College and career planning software sold to school districts, charter networks and colleges, tracking applications, financial aid and post-graduation enrollment",
+  "website": "https://www.overgrad.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://www.overgrad.com",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Its district page sells to school districts and names NYC Public Schools and Houston Independent School District as customers (a NYC schools help page also lists it as a digital advising too",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "card:discovery-education": {
+  "kind": "card",
+  "id": "discovery-education",
+  "name": "Discovery Education",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Accelerate Learning in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Interested in Bringing Discovery Education to Your School or District?",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.discoveryeducation.com",
+   "found_as": "competitor of Accelerate Learning"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "K-12 digital curriculum (Science Techbook, math, literacy, social studies) sold to US school districts and approved for use by state boards of education",
+  "website": "https://www.discoveryeducation.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://www.discoveryeducation.com",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Its homepage sells to 'your school or district', and records show Texas, Oregon and South Carolina state board approvals plus district purchases by Albuquerque Public Schools (NM, $11.3M con",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "card:edmentum": {
+  "kind": "card",
+  "id": "edmentum",
+  "name": "Edmentum",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Imagine Learning in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Edmentum is built to the TEKS, predictive of STAAR, and approved for Texas students.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.edmentum.com",
+   "found_as": "competitor of Imagine Learning"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "K-12 online courseware, Exact Path adaptive instruction and virtual tutoring sold to US school districts and state education agencies",
+  "website": "https://www.edmentum.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "accepted",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://www.edmentum.com",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Its homepage lists state approvals (Texas TEKS, Ohio, Florida, Oklahoma, Arizona), and records show a Virginia Department of Education contract, a North Dakota statewide license, an OMNIA Pa",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  },
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "passed the card door: high confidence, evidence on the site, second reader agreed"
+ },
+ "card:acadience-learning": {
+  "kind": "card",
+  "id": "acadience-learning",
+  "name": "Acadience Learning",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Renaissance (Renaissance Learning, Inc.) in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Proven solutions based on decades of research, helping students, teachers and schools to improve outcomes.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://acadiencelearning.org",
+   "found_as": "competitor of Renaissance (Renaissance Learning, Inc.)"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "Acadience Reading and Math screening and progress-monitoring assessments, with training and a web data app, sold to K-6 schools and districts",
+  "website": "https://acadiencelearning.org",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://acadiencelearning.org",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Its site sells Acadience Reading, Acadience Math and the Acadience Learning Online data app to schools; Ohio's 2025-26 approved-assessment list names Acadience Reading K-6 and Wyoming's educ",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "card:piazza": {
+  "kind": "card",
+  "id": "piazza",
+  "name": "Piazza",
+  "sector": "Higher Education",
+  "category": "IT & Administration",
+  "confidence": "medium",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Yellowdig in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Millions of students in thousands of universities in 90 countries are using Piazza.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.piazza.com",
+   "found_as": "competitor of Yellowdig"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "Course question-and-answer discussion forum for professors, TAs and students, licensed to universities and departments",
+  "website": "https://piazza.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://www.piazza.com",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Homepage says over 100,000 professors at 1,500 schools and lists Arizona State, Boston University, Georgia Tech and Johns Hopkins; UCLA's and University of Michigan's IT pages say the univer",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "card:accipiter-radar-technologies": {
+  "kind": "card",
+  "id": "accipiter-radar-technologies",
+  "name": "Accipiter Radar Technologies",
+  "sector": "Airports & Aviation",
+  "category": "Airfield & Operations",
+  "confidence": "medium",
+  "why": "Its own site says what it sells and to whom; found as a competitor of Xsight Systems in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Surveillance-based, decision support provides alerts to bird hazards on and off the airport",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://www.accipiterradar.com",
+   "found_as": "competitor of Xsight Systems"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "Avian radar and airfield surveillance systems that alert airport operations staff to bird hazards, in use at Seattle-Tacoma and Sacramento airports",
+  "website": "https://www.accipiterradar.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://www.accipiterradar.com",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Airports are its first-listed and flagship industry; Port of Seattle's page says Sea-Tac runs three Accipiter radars, and Sacramento International Airport awarded it a radar-as-a-service con",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "card:waymap": {
+  "kind": "card",
+  "id": "waymap",
+  "name": "Waymap",
+  "sector": "Transit & Parking",
+  "category": "Rider Experience",
+  "confidence": "medium",
+  "why": "Its own site says what it sells and to whom; found as a competitor of GoodMaps in sourced research, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Waymap is a navigation platform powered by proprietary algorithms.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-02",
+   "url": "https://waymapnav.com/",
+   "found_as": "competitor of GoodMaps"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "Audio turn-by-turn navigation app for blind and low-vision riders, licensed to transit agencies and venues and free to riders",
+  "website": "https://waymapnav.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:03-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://waymapnav.com/",
+  "evidence_checked_on": "2026-12-02",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Site says venues license Waymap and riders use it free; it lists LA Metro, CapMetro and WMATA, and WMATA announced the platform live across its whole rail and bus system. Venue customers suc",
+   "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
+   "agree": true
+  }
+ },
+ "rivweb:accelerate-learning": {
+  "kind": "rival",
+  "id": "accelerate-learning",
+  "name": "Accelerate Learning",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "Accelerate Learning sells STEMscopes science and math to districts, so its rivals are the other K-12 science curriculum publishers that appear together in state adoption lists and publisher roundups.",
+  "evidence": "blog.marketresearch.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://acceleratelearning.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Amplify",
+    "website": "https://amplify.com",
+    "why": "Amplify Science is the main elementary and middle school science alternative to STEMscopes in district and state adoptions.",
+    "source": {
+     "url": "https://blog.marketresearch.com/15-leading-publishers-of-k-12-scientific-instructional-materials",
+     "quote": "Amplify Learning offers programs for K-12 students in more than 4,000 school districts in all 50 states"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "STEMscopes alternatives competitors science curriculum districts",
+    "hits": 0
+   },
+   {
+    "q": "science curriculum adoption committee recommendation STEMscopes Amplify Science OpenSciEd Inspire Science Savvas board packet",
+    "hits": 0
+   },
+   {
+    "q": "\"STEMscopes\" \"Amplify Science\" \"Twig Science\" \"Inspire Science\" district science adoption review committee",
+    "hits": 0
+   },
+   {
+    "q": "most widely used elementary science curriculum teachers survey STEMscopes Amplify Science Savvas Mystery Science Inspire",
+    "hits": 0
+   },
+   {
+    "q": "STEMscopes vs Amplify Science district pilot teachers chose science curriculum school board adopts",
+    "hits": 0
+   },
+   {
+    "q": "Texas IMRA science instructional materials approved list STEMscopes Amplify Savvas McGraw Hill Discovery Education Accelerate Learning",
+    "hits": 0
+   },
+   {
+    "q": "Accelerate Learning STEMscopes competitors Discovery Education Science Techbook Savvas McGraw Hill Inspire district chose",
+    "hits": 1
+   },
+   {
+    "q": "New Mexico PED science instructional materials adoption K-5 Savvas McGraw Hill Twig Amplify STEMscopes teachers choose",
+    "hits": 0
+   },
+   {
+    "q": "\"Math Nation\" \"STEMscopes Math\" vs Imagine Math Zearn i-Ready Carnegie district adoption comparison",
+    "hits": 0
+   },
+   {
+    "q": "\"Twig Science\" \"STEMscopes\" district elementary science pilot adoption teachers recommendation",
+    "hits": 0
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:airwai-inc": {
+  "kind": "rival",
+  "id": "airwai-inc",
+  "name": "Airwai, Inc.",
+  "sector": null,
+  "category": null,
+  "confidence": "low",
+  "why": "Airwai sells vehicle-mounted AI airfield and pavement inspection to airport operators, and the only sourced like-for-like rival is Illuminex AI, which mounts FOD and inspection AI on airport vehicles; no independent comparison naming both was found.",
+  "evidence": "fodnews.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.airwai.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Illuminex AI",
+    "website": "https://www.illuminex.ai",
+    "why": "Illuminex mounts FOD detection AI on existing airport inspection vehicles and plans pavement maintenance monitoring, the same airfield inspection job Airwai sells to airport operators.",
+    "source": {
+     "url": "https://fodnews.com/fod-ai-detection-pittsburgh-airport-illuminex/",
+     "quote": "Illuminex AI began testing its FOD-AI system at Pittsburgh International (PIT) in April"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Airwai airport pavement inspection AI competitors alternatives airfield inspection vehicle-mounted",
+    "hits": 2
+   },
+   {
+    "q": "airport runway AI pavement crack detection vehicle-mounted camera airport authority contract vendors Pavemetrics Illuminex Airwai LAIRA",
+    "hits": 1
+   },
+   {
+    "q": "AI airfield pavement inspection technology airports Airfield AI OR InspectEx OR LAIRA OR AIrport Inspector Part 139 inspection automation",
+    "hits": 1
+   },
+   {
+    "q": "Illuminex AI competitors alternatives airfield inspection FOD detection AI startups airports",
+    "hits": 1
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:amplify": {
+  "kind": "rival",
+  "id": "amplify",
+  "name": "Amplify",
+  "sector": null,
+  "category": null,
+  "confidence": "high",
+  "why": "Amplify sells K-12 core ELA (CKLA), math (Desmos), science and mCLASS screening to districts, so its rivals are the other full-curriculum publishers that appear on the same district shortlists and state screener lists.",
+  "evidence": "tytonpartners.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://amplify.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Curriculum Associates, LLC",
+    "website": "https://www.curriculumassociates.com/",
+    "why": "i-Ready diagnostic and Ready Classroom core programs are weighed against mCLASS screening and Amplify core curriculum in the same K-8 district decisions.",
+    "source": {
+     "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+     "quote": "Amplify, Cambium Learning, Curriculum Associates, Imagine Learning, and Renaissance are all selling K-12 curriculum programs"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Imagine Learning",
+    "website": "https://www.imaginelearning.com",
+    "why": "Imagine's Illustrative Math and ELA programs sit beside Amplify Desmos Math and CKLA on district adoption shortlists.",
+    "source": {
+     "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+     "quote": "Amplify, Cambium Learning, Curriculum Associates, Imagine Learning, and Renaissance are all selling K-12 curriculum programs"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Amplify competitors K-12 curriculum mCLASS alternatives",
+    "hits": 0
+   },
+   {
+    "q": "Amplify CKLA vs Wit & Wisdom vs Into Reading vs Amplify ELA school district adoption comparison",
+    "hits": 1
+   },
+   {
+    "q": "science curriculum adoption committee recommendation STEMscopes Amplify Science OpenSciEd Inspire Science Savvas board packet",
+    "hits": 0
+   },
+   {
+    "q": "\"Amplify Desmos Math\" \"Illustrative Mathematics\" \"Imagine Learning\" \"Eureka Math\" district math adoption",
+    "hits": 1
+   },
+   {
+    "q": "K-3 literacy screener mCLASS DIBELS i-Ready Amira Istation district board comparison early literacy assessment vendors",
+    "hits": 1
+   },
+   {
+    "q": "K-12 core curriculum publishers market share Savvas McGraw Hill HMH Amplify Imagine Learning Great Minds Curriculum Associates analysis districts",
+    "hits": 2
+   },
+   {
+    "q": "\"Great Minds\" \"Wit & Wisdom\" \"Amplify\" CKLA district ELA curriculum adoption committee narrowed finalists",
+    "hits": 1
+   },
+   {
+    "q": "Accelerate Learning STEMscopes competitors Discovery Education Science Techbook Savvas McGraw Hill Inspire district chose",
+    "hits": 1
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:boss-solutions": {
+  "kind": "rival",
+  "id": "boss-solutions",
+  "name": "BOSS Solutions",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "BOSS Solutions sells two products to local government: an IT help desk (BOSSDesk), whose rivals are the general IT service desk tools city and county IT teams evaluate, and 811 ticket software (BOSS811), whose rivals are the other 811 ticket and locate management vendors.",
+  "evidence": "slashdot.org; sourceforge.net; wifitalents.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.boss-solutions.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Irth",
+    "website": "https://irthsolutions.com/",
+    "why": "Irth sells 811 ticket management software (UtiliSphere) to utilities, municipalities and locators, the same job and buyers as BOSS811.",
+    "source": {
+     "url": "https://wifitalents.com/best/811-ticket-management-software/",
+     "quote": "Irth implements 811 locate ticket management workflows used by utility locate teams and excavators"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "KorTerra",
+    "website": "https://www.korterra.com",
+    "why": "KorTerra sells 811 ticket and locate management software to utilities, municipalities and contract locators, the same customers as BOSS811.",
+    "source": {
+     "url": "https://slashdot.org/software/comparison/BOSS811-vs-KorTerra/",
+     "quote": "Compare BOSS811 vs. KorTerra"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "SysAid",
+    "website": "https://www.sysaid.com/",
+    "why": "SysAid sells IT service management and help desk software to government agencies and higher education, the same job as BOSSDesk, and a Clackamas County evaluation names it among the tools weighed.",
+    "source": {
+     "url": "https://slashdot.org/software/comparison/BOSSDesk-vs-SysAid/",
+     "quote": "Compare BOSSDesk vs. SysAid"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Atlassian",
+    "website": "https://www.atlassian.com/",
+    "why": "Jira Service Management is an IT service desk sold to state and local agencies and was one of the tools Clackamas County weighed, alongside the same help desk category as BOSSDesk.",
+    "source": {
+     "url": "https://www.sourceforge.net/software/product/BOSSDesk/alternatives",
+     "quote": "Jira Service Management"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "BOSSDesk help desk software alternatives competitors government IT help desk city county",
+    "hits": 2
+   },
+   {
+    "q": "BOSS811 ticket management software competitors Irth UtiliSphere Pelican Exactix GeoCall 811 locate ticket software",
+    "hits": 3
+   },
+   {
+    "q": "BOSS811 KorTerra UtiliSphere ticket management software utilities municipalities",
+    "hits": 2
+   },
+   {
+    "q": "city municipality 811 locate ticket management software contract KorTerra UtiliSphere BOSS811 council agenda",
+    "hits": 1
+   },
+   {
+    "q": "BOSSDesk city OR county help desk software purchase council agenda proposals SysAid ManageEngine Freshservice",
+    "hits": 1
+   },
+   {
+    "q": "IT help desk ticketing software for local government cities counties comparison SysAid Freshservice ServiceNow Jira Service Management ManageEngine municipalities",
+    "hits": 2
+   },
+   {
+    "q": "county board approves help desk ticketing software proposals received SysAid ManageEngine ServiceDesk Plus Freshservice BOSSDesk Issuetrak evaluation scoring",
+    "hits": 1
+   },
+   {
+    "q": "ManageEngine ServiceDesk Plus state and local government agencies counties cities customers help desk",
+    "hits": 3
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:goodmaps": {
+  "kind": "rival",
+  "id": "goodmaps",
+  "name": "GoodMaps",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "GoodMaps sells accessible indoor navigation to airports and transit agencies, so its rivals are the other accessible wayfinding tools those buyers pilot (NaviLens codes, Waymap) and the indoor-mapping platforms airports buy for passenger navigation (Pointr, Mappedin).",
+  "evidence": "csun.edu; slashdot.org",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.goodmaps.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "NaviLens",
+    "website": "https://www.navilens.com/",
+    "why": "NaviLens sells accessible code signage and an app to transit agencies, and CapMetro tests it for blind and low-vision riders, the same buyers GoodMaps serves.",
+    "source": {
+     "url": "https://www.csun.edu/cod/conference/sessions/2023/index.php/public/presentations/view/1332.html",
+     "quote": "The core technologies that will be considered and evaluated include AIRA, NaviLens, GoodMaps, WayMap and MyEyes."
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Pointr",
+    "website": "https://www.pointr.tech",
+    "why": "Pointr sells indoor positioning and wayfinding to airports and was chosen by the Metropolitan Washington Airports Authority for Dulles and Reagan National, the same airport buyers GoodMaps targets.",
+    "source": {
+     "url": "https://slashdot.org/software/comparison/GoodMaps-vs-Pointr/",
+     "quote": "difference between GoodMaps and Pointr"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Mappedin",
+    "website": "https://www.mappedin.com/",
+    "why": "Mappedin sells indoor mapping and passenger wayfinding to airports, including a partnership with Pittsburgh International, and is compared against GoodMaps by software directories.",
+    "source": {
+     "url": "https://slashdot.org/software/comparison/GoodMaps-vs-Mappedin/",
+     "quote": "Compare GoodMaps vs. Mappedin"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "GoodMaps competitors alternatives indoor navigation blind low vision airports transit Waymap NaviLens",
+    "hits": 2
+   },
+   {
+    "q": "accessible indoor wayfinding blind airport transit station Waymap NaviLens GoodMaps Aira Wayfinder airport adopts",
+    "hits": 3
+   },
+   {
+    "q": "airport indoor navigation app vendors Pointr Mapsted Mappedin Navigine Locus Labs airport wayfinding comparison GoodMaps",
+    "hits": 1
+   },
+   {
+    "q": "CapMetro piloting NaviLens and Waymap blind low-vision customers",
+    "hits": 2
+   },
+   {
+    "q": "transit agency accessible wayfinding blind riders stations GoodMaps Waymap NaviLens pilot board report",
+    "hits": 1
+   },
+   {
+    "q": "GoodMaps Waymap indoor navigation blind transit airport",
+    "hits": 1
+   },
+   {
+    "q": "airport authority board indoor navigation wayfinding app RFP proposers GoodMaps Mappedin Pointr Atrius contract award",
+    "hits": 2
+   },
+   {
+    "q": "GoodMaps vs Waymap vs NaviLens vs Aira review accessible navigation blind users comparison",
+    "hits": 1
+   },
+   {
+    "q": "airports digital wayfinding apps accessibility GoodMaps Pointr Mappedin Atrius LocusLabs which airports use indoor mapping article",
+    "hits": 2
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:imagine-learning": {
+  "kind": "rival",
+  "id": "imagine-learning",
+  "name": "Imagine Learning",
+  "sector": null,
+  "category": null,
+  "confidence": "high",
+  "why": "Imagine Learning sells K-12 core curriculum, courseware, intervention and assessment to districts, so its rivals are the other core publishers on district math and ELA shortlists plus the online-course and literacy-intervention vendors on state vendor lists.",
+  "evidence": "horizon.ok.gov; marketbrief.edweek.org; sourceforge.net; tytonpartners.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.imaginelearning.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Edmentum",
+    "website": "https://www.edmentum.com",
+    "why": "Edmentum courseware (Apex) is the main alternative to Imagine Edgenuity for initial credit and credit recovery, and Oklahoma's state vendor list shows the two side by side.",
+    "source": {
+     "url": "https://horizon.ok.gov/?p=14678",
+     "quote": "Edmentum provides comprehensive K\u201312 learning solutions"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Amplify",
+    "website": "https://amplify.com",
+    "why": "Amplify sells K-8 ELA, math, science and screening programs that districts compare directly with Imagine's core and supplemental programs.",
+    "source": {
+     "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+     "quote": "Amplify, Cambium Learning, Curriculum Associates, Imagine Learning, and Renaissance are all selling K-12 curriculum programs"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Lexia",
+    "website": "https://www.lexialearning.com/",
+    "why": "Lexia Core5 Reading is the closest alternative to Imagine Language & Literacy for K-5 reading intervention, and comparison sites pair the two.",
+    "source": {
+     "url": "https://www.sourceforge.net/software/compare/Imagine-Learning-vs-Lexia-Core5-Reading",
+     "quote": "Lexia\u00ae Core5\u00ae Reading is an adaptive blended learning program that accelerates the development of literacy skills"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Imagine Learning competitors alternatives Edgenuity Edmentum Apex",
+    "hits": 0
+   },
+   {
+    "q": "credit recovery online courses district board approves Edgenuity Edmentum Apex Learning Imagine Learning vendors",
+    "hits": 1
+   },
+   {
+    "q": "\"Imagine Learning\" \"StudySync\" \"Amplify\" \"Savvas\" \"McGraw Hill\" ELA adoption board agenda",
+    "hits": 0
+   },
+   {
+    "q": "\"Amplify Desmos Math\" \"Illustrative Mathematics\" \"Imagine Learning\" \"Eureka Math\" district math adoption",
+    "hits": 1
+   },
+   {
+    "q": "K-12 core curriculum publishers market share Savvas McGraw Hill HMH Amplify Imagine Learning Great Minds Curriculum Associates analysis districts",
+    "hits": 2
+   },
+   {
+    "q": "\"Imagine Language & Literacy\" \"Lexia\" Core5 district reading intervention program comparison board",
+    "hits": 1
+   },
+   {
+    "q": "\"Twig Science\" \"STEMscopes\" district elementary science pilot adoption teachers recommendation",
+    "hits": 0
+   },
+   {
+    "q": "\"Math Nation\" \"STEMscopes Math\" vs Imagine Math Zearn i-Ready Carnegie district adoption comparison",
+    "hits": 1
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:mongoose": {
+  "kind": "rival",
+  "id": "mongoose",
+  "name": "Mongoose",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "Mongoose competes with other higher-ed text and AI engagement platforms for admissions and student success teams, chiefly Modern Campus Message (Signal Vine), Mainstay, Ocelot, Gecko and Element451, which a third-party higher-ed texting buyer's guide compares side by side.",
+  "evidence": "fullfabric.com; sourceforge.net",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://hellomongoose.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Modern Campus (Modern Campus Message, formerly Signal Vine)",
+    "website": "https://www.moderncampus.com",
+    "why": "Signal Vine, now Modern Campus Message, is the longest-standing dedicated higher-ed conversational texting platform and the most frequent head-to-head alternative to Mongoose.",
+    "source": {
+     "url": "https://www.fullfabric.com/articles/higher-ed-texting-platforms",
+     "quote": "Modern Campus Message, formerly Signal Vine, is a conversational text messaging platform"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Gravyty (Ivy & Ocelot)",
+    "website": "https://gravyty.com",
+    "why": "Ocelot, now combined with Ivy under Gravyty, sells AI chatbot, live chat and text campaigns for student support and enrollment, directly overlapping Mongoose.",
+    "source": {
+     "url": "https://www.fullfabric.com/articles/higher-ed-texting-platforms",
+     "quote": "Ivy & Ocelot is Gravyty's student engagement and support product"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Element451",
+    "website": "https://www.element451.com",
+    "why": "Element451 sells an AI-led CRM with student engagement and AI agent outreach to the same admissions and student success teams, so schools weigh it against Mongoose's texting and AI agents.",
+    "source": {
+     "url": "https://www.fullfabric.com/articles/higher-ed-texting-platforms",
+     "quote": "Element451 is an AI-focused CRM and student engagement platform for higher education."
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Gecko",
+    "website": "https://www.geckoengage.com",
+    "why": "Gecko Engage (AI chatbot, live chat and texting for colleges) appears on a third-party directory as an alternative set that includes Cadence by Mongoose.",
+    "source": {
+     "url": "https://www.sourceforge.net/software/product/Gecko-Engage/alternatives",
+     "quote": "Compare Gecko Engage alternatives for your business or organization using the curated list below."
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Mongoose Campus texting competitors alternatives higher education",
+    "hits": 2
+   },
+   {
+    "q": "community college board of trustees agenda contract Mongoose Cadence text messaging student engagement platform vendor selected Signal Vine",
+    "hits": 1
+   },
+   {
+    "q": "university RFP two-way texting student engagement platform proposals received Mongoose Modern Campus Message Mainstay Gecko Ocelot",
+    "hits": 0
+   },
+   {
+    "q": "Gecko Engage vs Mongoose vs Halda higher education chatbot texting student engagement alternatives",
+    "hits": 2
+   },
+   {
+    "q": "Mainstay Mongoose Modern Campus Message Ocelot student engagement texting AI chatbot colleges comparison",
+    "hits": 1
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:renaissance": {
+  "kind": "rival",
+  "id": "renaissance",
+  "name": "Renaissance (Renaissance Learning, Inc.)",
+  "sector": null,
+  "category": null,
+  "confidence": "high",
+  "why": "Star Assessments and Accelerated Reader compete in the K-12 universal screener and benchmark market, where state education departments and districts weigh i-Ready, MAP Growth, mCLASS DIBELS, Amira ISIP and Acadience side by side.",
+  "evidence": "doe.mass.edu; edu.wyoming.gov",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.renaissance.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Curriculum Associates, LLC",
+    "website": "https://www.curriculumassociates.com/",
+    "why": "i-Ready Diagnostic is the main district alternative to Star for universal screening and benchmarking; the Massachusetts screening list reviews STAR and i-Ready side by side.",
+    "source": {
+     "url": "https://www.doe.mass.edu/instruction/screening-assessments/assessments.html",
+     "quote": "i-Ready from Curriculum Associates"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Amplify",
+    "website": "https://amplify.com",
+    "why": "mCLASS DIBELS is the other early-reading screener districts pick instead of Star; Wyoming's education department reviewed Amplify mClass, FastBridge and STAR Early Literacy in the same K-3 screening review.",
+    "source": {
+     "url": "https://edu.wyoming.gov/sups-memo/05-22-2023-k-3-reading-screening-tool-review-and-approval/",
+     "quote": "Screening tools that have been tentatively approved include, DIBELS 8, Acadience Learning, Amplify mClass, and FastBridge."
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Amira Learning (Istation)",
+    "website": "https://www.amiralearning.com",
+    "why": "Amira merged with Istation in June 2024 and carries the ISIP reading screener that districts choose instead of Star; Massachusetts lists Amira beside STAR as a reading screening assessment.",
+    "source": {
+     "url": "https://www.doe.mass.edu/instruction/screening-assessments/assessments.html",
+     "quote": "Amira from Amira Learning"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Renaissance Star Assessments competitors alternatives NWEA MAP i-Ready district",
+    "hits": 2
+   },
+   {
+    "q": "school board agenda universal screener Star Renaissance versus i-Ready versus NWEA MAP Growth adopt benchmark assessment district",
+    "hits": 1
+   },
+   {
+    "q": "state approved universal screeners list reading Renaissance Star Early Literacy, i-Ready Diagnostic, MAP Growth, Amplify mCLASS, Istation, Acadience",
+    "hits": 2
+   },
+   {
+    "q": "Istation acquired by Imagine Learning OR Istation owner ISIP reading assessment",
+    "hits": 0
+   },
+   {
+    "q": "Accelerated Reader alternatives Scholastic Reading Counts myON school district replace Accelerated Reader",
+    "hits": 0
+   },
+   {
+    "q": "district switching from Renaissance STAR to i-Ready diagnostic board approves contract replaces STAR assessments",
+    "hits": 1
+   },
+   {
+    "q": "K-12 benchmark assessment market Renaissance Learning NWEA Curriculum Associates Amplify competitors analyst",
+    "hits": 1
+   },
+   {
+    "q": "approved K-3 universal reading screeners Amplify mCLASS DIBELS 8th Edition, Renaissance Star Early Literacy, Amira ISIP, Acadience, i-Ready department of education approved list",
+    "hits": 3
+   },
+   {
+    "q": "Amira Learning Istation merger K-12 universal screener ISIP districts competitors Renaissance Star",
+    "hits": 2
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:turnitin": {
+  "kind": "rival",
+  "id": "turnitin",
+  "name": "Turnitin",
+  "sector": null,
+  "category": null,
+  "confidence": "high",
+  "why": "Turnitin's similarity checking and AI-writing detection compete with Copyleaks (which public colleges have swapped in for Turnitin), GPTZero and Pangram, all sold to universities through LMS integrations.",
+  "evidence": "help.utahtech.edu; kb.astate.edu",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.turnitin.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Copyleaks",
+    "website": "https://copyleaks.com",
+    "why": "Copyleaks is the vendor US colleges name when they replace Turnitin: Utah Tech's help page says it now serves as a replacement to Turnitin, and City Colleges of Chicago and others made the same move.",
+    "source": {
+     "url": "https://help.utahtech.edu/kb/article/206-copyleaks-for-instructors",
+     "quote": "Copyleaks, a robust plagiarism and generative AI detector that now serves as a replacement to Turnitin"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Turnitin competitors alternatives universities Copyleaks GPTZero Originality",
+    "hits": 1
+   },
+   {
+    "q": "university RFP plagiarism detection software vendors responded Turnitin Copyleaks Unicheck award contract board of regents",
+    "hits": 0
+   },
+   {
+    "q": "university library guide AI detection tools comparison Turnitin Copyleaks GPTZero Originality institution license",
+    "hits": 1
+   },
+   {
+    "q": "college switches from Turnitin to Copyleaks OR GPTZero campus-wide license announcement",
+    "hits": 2
+   },
+   {
+    "q": "Turnitin Copyleaks GPTZero Pangram higher education AI detection market EdSurge OR Inside Higher Ed OR Chronicle institutions license",
+    "hits": 1
+   },
+   {
+    "q": "university adopts GPTZero institutional license faculty Canvas integration announcement",
+    "hits": 2
+   },
+   {
+    "q": "Pangram Labs university partnership institutional AI detection college license",
+    "hits": 2
+   },
+   {
+    "q": "Turnitin Clarity alternatives writing process authorship verification Grammarly Authorship OKhuman Rumi universities",
+    "hits": 0
+   },
+   {
+    "q": "Copyleaks education universities LMS integration Canvas Moodle Brightspace plagiarism AI detector for institutions",
+    "hits": 1
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:xello": {
+  "kind": "rival",
+  "id": "xello",
+  "name": "Xello",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "Xello sells K-12 college and career readiness and planning software only to schools and districts, so its rivals are the other counselor-facing planning platforms that districts and state agencies compare when they pick or replace one.",
+  "evidence": "in.gov; ncan.org",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://xello.world",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "SchooLinks",
+    "website": "https://www.schoolinks.com",
+    "why": "Districts and state-level programs choose between SchooLinks and Xello for college, career and course planning, and some districts report evaluating both.",
+    "source": {
+     "url": "https://www.ncan.org/Web/News/Lessons-from-Florida-on-Adopting-Statewide-College-and-Career-Platforms.aspx",
+     "quote": "districts use SchoolLinks as part of a statewide strategy to help students fulfill their High School and Beyond plans."
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "PowerSchool (Naviance)",
+    "website": "https://www.powerschool.com",
+    "why": "Naviance is the incumbent college and career readiness platform that Xello is most often chosen to replace, and state education agencies list the two side by side.",
+    "source": {
+     "url": "https://www.in.gov/doe/students/college-and-career-navigation/",
+     "quote": "Naviance is a comprehensive college, career, and life readiness (CCLR) platform"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Xello competitors alternatives career readiness K-12 Naviance SchooLinks",
+    "hits": 0
+   },
+   {
+    "q": "school board K-12 ICAP career planning platform comparison Xello Naviance SchooLinks MajorClarity district selected",
+    "hits": 1
+   },
+   {
+    "q": "district \"Xello\" \"Naviance\" \"SchooLinks\" \"Scoir\" board approves college career readiness platform RFP proposals received",
+    "hits": 2
+   },
+   {
+    "q": "school board votes replace Naviance with Xello career planning software district news",
+    "hits": 1
+   },
+   {
+    "q": "school board approves SchooLinks instead of Xello Naviance college career readiness contract",
+    "hits": 0
+   },
+   {
+    "q": "MajorClarity Xello Naviance SchooLinks Scoir comparison college career readiness software districts",
+    "hits": 0
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:xsight-systems": {
+  "kind": "rival",
+  "id": "xsight-systems",
+  "name": "Xsight Systems",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "Xsight sells automated runway FOD detection plus a bird-hazard add-on to airports, so its rivals are the other FOD detection radar/optical vendors the FAA and market reports name, and the avian-radar vendors airports buy for bird hazards.",
+  "evidence": "futuremarketinsights.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://xsightsys.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "DeTect Inc",
+    "website": "https://detect-inc.com",
+    "why": "DeTect sells MERLIN bird-strike avoidance radar to airports, the same bird-hazard job as Xsight's BirdWize.",
+    "source": {
+     "url": "https://www.futuremarketinsights.com/reports/bird-detection-system-for-airports-market",
+     "quote": "XSIGHT System, OIS Advanced Technology Pvt. Ltd., Detect, Accipiter Radar, Robin Radar Systems"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Xsight Systems FODetect competitors runway FOD detection systems Tarsier iFerret FODFinder",
+    "hits": 2
+   },
+   {
+    "q": "automated FOD detection airport vendors Xsight Stratech iFerret Trex FODFinder QinetiQ Tarsier comparison airports",
+    "hits": 2
+   },
+   {
+    "q": "FAA FOD detection systems evaluated Boston Logan Seattle-Tacoma Xsight Stratech Trex Moog Tarsier airport board approves contract",
+    "hits": 2
+   },
+   {
+    "q": "foreign object debris detection system airport market key players Xsight Systems Stratech QinetiQ Trex Enterprises Moog Illuminex Pavemetrics Robin Radar",
+    "hits": 2
+   },
+   {
+    "q": "Moog Tarsier radar FOD detection airports acquired QinetiQ",
+    "hits": 1
+   },
+   {
+    "q": "Trex Aviation Systems FODFinder airport FOD detection US airports",
+    "hits": 2
+   },
+   {
+    "q": "airport bird detection radar vendors DeTect MERLIN Robin Radar IRIS Xsight BirdWize Accipiter comparison airports",
+    "hits": 1
+   },
+   {
+    "q": "Xsight BirdWize bird radar airports Robin Radar DeTect Accipiter competing",
+    "hits": 2
+   },
+   {
+    "q": "Illuminex InspectEx FOD detection airport vs Xsight FODetect",
+    "hits": 0
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "rivweb:yellowdig": {
+  "kind": "rival",
+  "id": "yellowdig",
+  "name": "Yellowdig",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "Yellowdig competes with other course discussion platforms that universities add to Canvas, namely Packback, Harmonize and Piazza, which university teaching centers present as options for the same discussion job.",
+  "evidence": "cei.bd.psu.edu; prod.lsa.umich.edu",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://yellowdig.co",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-2026-12-01",
+  "at": "2026-12-02T12:32:24-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Packback",
+    "website": "https://packback.co",
+    "why": "Packback is an AI-supported course discussion platform that Penn State's guide presents beside Yellowdig as a discussion option for online courses.",
+    "source": {
+     "url": "https://cei.bd.psu.edu/2022/06/15/discussion-boards-in-online-courses-ed-tech-tools-to-enhance-engagement/",
+     "quote": "Information about Yellowdig, Piazza, and Packback can be found below."
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Harmonize",
+    "website": "https://harmonizelearning.com",
+    "why": "The University of Michigan LSA page for Harmonize contrasts its threaded-card discussion layout with the single stream in Yellowdig, so instructors choose between the two inside Canvas.",
+    "source": {
+     "url": "https://prod.lsa.umich.edu/technology-services/services/learning-teaching-consulting/instructional-tools/harmonize.html",
+     "quote": "Harmonize is a discussion tool in which students respond to a top-level prompt"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Yellowdig competitors alternatives student community discussion platform",
+    "hits": 1
+   },
+   {
+    "q": "Yellowdig vs Packback vs Harmonize vs Campuswire online discussion tools university comparison LMS",
+    "hits": 1
+   },
+   {
+    "q": "university teaching center discussion tools Yellowdig Piazza Campuswire Ed Discussion Packback compare learning management system integration",
+    "hits": 1
+   },
+   {
+    "q": "\"Yellowdig\" \"Harmonize\" discussion tools university instructional technology Canvas options",
+    "hits": 1
+   },
+   {
+    "q": "\"Yellowdig\" \"Campuswire\" OR \"Ed Discussion\" OR \"Piazza\" university recommended discussion platforms faculty guide",
+    "hits": 0
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 (card answer \"Research the 12\"): the 12 companies added since the last round were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
  }
 }
