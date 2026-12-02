@@ -535041,7 +535041,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://greatminds.org",
   "evidence_checked_on": "2026-12-02",
@@ -535050,7 +535050,10 @@
    "why": "Its site sells Eureka Math and Wit & Wisdom to 'your school or district' with state editions, and independent school board records show purchases by Bartholomew Consolidated (IN, about $1.3M",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-force-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'force the 4 high cards'. Each passed the card door (high confidence, evidence quote found on the company's own site by script, blind second reader agreed); the 'shares a distinctive word' check fired on a different company ('Agents of Discovery', 'Casebook PBC', 'Lightbox Learning') and the owner ruled them separate."
  },
  "card:mcgraw-hill": {
   "kind": "card",
@@ -535099,7 +535102,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.mheducation.com/prek-12.html",
   "evidence_checked_on": "2026-12-02",
@@ -535108,7 +535111,10 @@
    "why": "Its PreK-12 page sells curriculum to 'your school or district' and board records show Texarkana (about $615K Reveal Math) and Hays CISD (up to $656,886) buying from it, with Texas state adop",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-force-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'force the 4 high cards'. Each passed the card door (high confidence, evidence quote found on the company's own site by script, blind second reader agreed); the 'shares a distinctive word' check fired on a different company ('Agents of Discovery', 'Casebook PBC', 'Lightbox Learning') and the owner ruled them separate."
  },
  "card:savvas-learning-company": {
   "kind": "card",
@@ -535157,7 +535163,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.savvas.com",
   "evidence_checked_on": "2026-12-02",
@@ -535166,7 +535172,10 @@
    "why": "Its homepage claims about 13,000 districts and names Birmingham City Schools (AL) and Colquitt County (GA), and its own releases plus Texas SBOE records show state adoptions in Texas, Alabam",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-force-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'force the 4 high cards'. Each passed the card door (high confidence, evidence quote found on the company's own site by script, blind second reader agreed); the 'shares a distinctive word' check fired on a different company ('Agents of Discovery', 'Casebook PBC', 'Lightbox Learning') and the owner ruled them separate."
  },
  "card:houghton-mifflin-harcourt": {
   "kind": "card",
@@ -535331,7 +535340,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.discoveryeducation.com",
   "evidence_checked_on": "2026-12-02",
@@ -535340,7 +535349,10 @@
    "why": "Its homepage sells to 'your school or district', and records show Texas, Oregon and South Carolina state board approvals plus district purchases by Albuquerque Public Schools (NM, $11.3M con",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-force-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'force the 4 high cards'. Each passed the card door (high confidence, evidence quote found on the company's own site by script, blind second reader agreed); the 'shares a distinctive word' check fired on a different company ('Agents of Discovery', 'Casebook PBC', 'Lightbox Learning') and the owner ruled them separate."
  },
  "card:edmentum": {
   "kind": "card",
@@ -563537,5 +563549,324 @@
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:51:49-05:00",
   "status": "pending"
+ },
+ "rivweb:accelerate-learning:2": {
+  "kind": "rival",
+  "id": "accelerate-learning",
+  "name": "Accelerate Learning",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "Accelerate Learning sells STEMscopes science and math to districts, so its rivals are the other K-12 science curriculum publishers that appear together in state adoption lists and publisher roundups.",
+  "evidence": "blog.marketresearch.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://acceleratelearning.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-12-2026-12-02",
+  "at": "2026-12-02T14:14:50-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Discovery Education",
+    "website": "https://www.discoveryeducation.com",
+    "why": "Science Techbook is a K-12 digital science curriculum sold to districts against STEMscopes and appears beside it in Texas high school science lists.",
+    "source": {
+     "url": "https://blog.marketresearch.com/15-leading-publishers-of-k-12-scientific-instructional-materials",
+     "quote": "Discovery Education\u2019s online science program includes Science Techbook for grades K-12"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "McGraw Hill",
+    "website": "https://www.mheducation.com",
+    "why": "Inspire Science is McGraw Hill's K-12 science program, reviewed beside STEMscopes in state science adoptions such as Texas and New Mexico.",
+    "source": {
+     "url": "https://blog.marketresearch.com/15-leading-publishers-of-k-12-scientific-instructional-materials",
+     "quote": "McGraw Hill\u2019s brands for science including Inspire Science, available at the elementary, middle, and high school level"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "STEMscopes alternatives competitors science curriculum districts",
+    "hits": 0
+   },
+   {
+    "q": "science curriculum adoption committee recommendation STEMscopes Amplify Science OpenSciEd Inspire Science Savvas board packet",
+    "hits": 0
+   },
+   {
+    "q": "\"STEMscopes\" \"Amplify Science\" \"Twig Science\" \"Inspire Science\" district science adoption review committee",
+    "hits": 0
+   },
+   {
+    "q": "most widely used elementary science curriculum teachers survey STEMscopes Amplify Science Savvas Mystery Science Inspire",
+    "hits": 0
+   },
+   {
+    "q": "STEMscopes vs Amplify Science district pilot teachers chose science curriculum school board adopts",
+    "hits": 0
+   },
+   {
+    "q": "Texas IMRA science instructional materials approved list STEMscopes Amplify Savvas McGraw Hill Discovery Education Accelerate Learning",
+    "hits": 0
+   },
+   {
+    "q": "Accelerate Learning STEMscopes competitors Discovery Education Science Techbook Savvas McGraw Hill Inspire district chose",
+    "hits": 1
+   },
+   {
+    "q": "New Mexico PED science instructional materials adoption K-5 Savvas McGraw Hill Twig Amplify STEMscopes teachers choose",
+    "hits": 0
+   },
+   {
+    "q": "\"Math Nation\" \"STEMscopes Math\" vs Imagine Math Zearn i-Ready Carnegie district adoption comparison",
+    "hits": 0
+   },
+   {
+    "q": "\"Twig Science\" \"STEMscopes\" district elementary science pilot adoption teachers recommendation",
+    "hits": 0
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 ('force the 4 high cards'): the edges the competitor research found toward Discovery Education, Great Minds, McGraw Hill and Savvas, held until those companies were on the board. Each edge was checked by two blind verifiers (source lens and buyer lens) and its cited quote fetched and found on the page by script."
+ },
+ "rivweb:amplify:2": {
+  "kind": "rival",
+  "id": "amplify",
+  "name": "Amplify",
+  "sector": null,
+  "category": null,
+  "confidence": "high",
+  "why": "Amplify sells K-12 core ELA (CKLA), math (Desmos), science and mCLASS screening to districts, so its rivals are the other full-curriculum publishers that appear on the same district shortlists and state screener lists.",
+  "evidence": "seattleschools.org; sites.google.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://amplify.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-12-2026-12-02",
+  "at": "2026-12-02T14:14:50-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "McGraw Hill",
+    "website": "https://www.mheducation.com",
+    "why": "McGraw Hill Emerge! was the K-5 ELA finalist chosen over Amplify CKLA by Seattle Public Schools, showing the two compete for the same district core adoption.",
+    "source": {
+     "url": "https://www.seattleschools.org/departments/language-arts/grades-k-5-english-language-arts-ela-instructional-materials-adoption-2025-2026/",
+     "quote": "McGraw Hill Emerge! Formally Approved for Adoption by School Board"
+    },
+    "verified_on": "2026-12-02"
+   },
+   {
+    "name": "Savvas Learning Company",
+    "website": "https://www.savvas.com",
+    "why": "Savvas Experience Math was shortlisted next to Amplify Desmos Math in San Diego Unified's elementary math adoption.",
+    "source": {
+     "url": "https://sites.google.com/sandi.net/sdusdmathematics/elementary-adoption-updates",
+     "quote": "Savvas - Experience Math"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Amplify competitors K-12 curriculum mCLASS alternatives",
+    "hits": 0
+   },
+   {
+    "q": "Amplify CKLA vs Wit & Wisdom vs Into Reading vs Amplify ELA school district adoption comparison",
+    "hits": 1
+   },
+   {
+    "q": "science curriculum adoption committee recommendation STEMscopes Amplify Science OpenSciEd Inspire Science Savvas board packet",
+    "hits": 0
+   },
+   {
+    "q": "\"Amplify Desmos Math\" \"Illustrative Mathematics\" \"Imagine Learning\" \"Eureka Math\" district math adoption",
+    "hits": 1
+   },
+   {
+    "q": "K-3 literacy screener mCLASS DIBELS i-Ready Amira Istation district board comparison early literacy assessment vendors",
+    "hits": 1
+   },
+   {
+    "q": "K-12 core curriculum publishers market share Savvas McGraw Hill HMH Amplify Imagine Learning Great Minds Curriculum Associates analysis districts",
+    "hits": 2
+   },
+   {
+    "q": "\"Great Minds\" \"Wit & Wisdom\" \"Amplify\" CKLA district ELA curriculum adoption committee narrowed finalists",
+    "hits": 1
+   },
+   {
+    "q": "Accelerate Learning STEMscopes competitors Discovery Education Science Techbook Savvas McGraw Hill Inspire district chose",
+    "hits": 1
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 ('force the 4 high cards'): the edges the competitor research found toward Discovery Education, Great Minds, McGraw Hill and Savvas, held until those companies were on the board. Each edge was checked by two blind verifiers (source lens and buyer lens) and its cited quote fetched and found on the page by script."
+ },
+ "rivweb:imagine-learning:2": {
+  "kind": "rival",
+  "id": "imagine-learning",
+  "name": "Imagine Learning",
+  "sector": null,
+  "category": null,
+  "confidence": "high",
+  "why": "Imagine Learning sells K-12 core curriculum, courseware, intervention and assessment to districts, so its rivals are the other core publishers on district math and ELA shortlists plus the online-course and literacy-intervention vendors on state vendor lists.",
+  "evidence": "marketbrief.edweek.org; sites.google.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.imaginelearning.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-12-2026-12-02",
+  "at": "2026-12-02T14:14:50-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Savvas Learning Company",
+    "website": "https://www.savvas.com",
+    "why": "Savvas Experience Math was shortlisted beside Imagine Learning Illustrative Math in San Diego Unified's elementary math adoption.",
+    "source": {
+     "url": "https://sites.google.com/sandi.net/sdusdmathematics/elementary-adoption-updates",
+     "quote": "Savvas - Experience Math"
+    },
+    "verified_on": "2026-12-02"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Imagine Learning competitors alternatives Edgenuity Edmentum Apex",
+    "hits": 0
+   },
+   {
+    "q": "credit recovery online courses district board approves Edgenuity Edmentum Apex Learning Imagine Learning vendors",
+    "hits": 1
+   },
+   {
+    "q": "\"Imagine Learning\" \"StudySync\" \"Amplify\" \"Savvas\" \"McGraw Hill\" ELA adoption board agenda",
+    "hits": 0
+   },
+   {
+    "q": "\"Amplify Desmos Math\" \"Illustrative Mathematics\" \"Imagine Learning\" \"Eureka Math\" district math adoption",
+    "hits": 1
+   },
+   {
+    "q": "K-12 core curriculum publishers market share Savvas McGraw Hill HMH Amplify Imagine Learning Great Minds Curriculum Associates analysis districts",
+    "hits": 2
+   },
+   {
+    "q": "\"Imagine Language & Literacy\" \"Lexia\" Core5 district reading intervention program comparison board",
+    "hits": 1
+   },
+   {
+    "q": "\"Twig Science\" \"STEMscopes\" district elementary science pilot adoption teachers recommendation",
+    "hits": 0
+   },
+   {
+    "q": "\"Math Nation\" \"STEMscopes Math\" vs Imagine Math Zearn i-Ready Carnegie district adoption comparison",
+    "hits": 1
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-12-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02 ('force the 4 high cards'): the edges the competitor research found toward Discovery Education, Great Minds, McGraw Hill and Savvas, held until those companies were on the board. Each edge was checked by two blind verifiers (source lens and buyer lens) and its cited quote fetched and found on the page by script."
  }
 }

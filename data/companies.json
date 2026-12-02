@@ -281515,6 +281515,22 @@
           "verified_on": "2026-12-02"
         },
         "id": "imagine-learning"
+      },
+      {
+        "why": "McGraw Hill Emerge! was the K-5 ELA finalist chosen over Amplify CKLA by Seattle Public Schools, showing the two compete for the same district core adoption.",
+        "source": {
+          "url": "https://www.seattleschools.org/departments/language-arts/grades-k-5-english-language-arts-ela-instructional-materials-adoption-2025-2026/",
+          "verified_on": "2026-12-02"
+        },
+        "id": "mcgraw-hill"
+      },
+      {
+        "why": "Savvas Experience Math was shortlisted next to Amplify Desmos Math in San Diego Unified's elementary math adoption.",
+        "source": {
+          "url": "https://sites.google.com/sandi.net/sdusdmathematics/elementary-adoption-updates",
+          "verified_on": "2026-12-02"
+        },
+        "id": "savvas-learning-company"
       }
     ],
     "competitors_method": "web",
@@ -282145,6 +282161,22 @@
           "verified_on": "2026-12-02"
         },
         "id": "amplify"
+      },
+      {
+        "why": "Science Techbook is a K-12 digital science curriculum sold to districts against STEMscopes and appears beside it in Texas high school science lists.",
+        "source": {
+          "url": "https://blog.marketresearch.com/15-leading-publishers-of-k-12-scientific-instructional-materials",
+          "verified_on": "2026-12-02"
+        },
+        "id": "discovery-education"
+      },
+      {
+        "why": "Inspire Science is McGraw Hill's K-12 science program, reviewed beside STEMscopes in state science adoptions such as Texas and New Mexico.",
+        "source": {
+          "url": "https://blog.marketresearch.com/15-leading-publishers-of-k-12-scientific-instructional-materials",
+          "verified_on": "2026-12-02"
+        },
+        "id": "mcgraw-hill"
       }
     ],
     "competitors_method": "web",
@@ -282386,6 +282418,14 @@
           "verified_on": "2026-12-02"
         },
         "id": "lexia"
+      },
+      {
+        "why": "Savvas Experience Math was shortlisted beside Imagine Learning Illustrative Math in San Diego Unified's elementary math adoption.",
+        "source": {
+          "url": "https://sites.google.com/sandi.net/sdusdmathematics/elementary-adoption-updates",
+          "verified_on": "2026-12-02"
+        },
+        "id": "savvas-learning-company"
       }
     ],
     "competitors_method": "web",
@@ -282528,6 +282568,102 @@
     "sector": "K-12 Schools",
     "category": "Operations & SIS",
     "description": "K-12 online courseware, Exact Path adaptive instruction and virtual tutoring sold to US school districts and state education agencies",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "discovery-education",
+    "name": "Discovery Education",
+    "website": "https://www.discoveryeducation.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "K-12 digital curriculum (Science Techbook, math, literacy, social studies) sold to US school districts and approved for use by state boards of education",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "great-minds-pbc",
+    "name": "Great Minds PBC",
+    "website": "https://greatminds.org",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "Nonprofit publisher of Eureka Math and Wit & Wisdom K-12 math and reading curriculum, with teacher training, sold to US school districts and schools",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "mcgraw-hill",
+    "name": "McGraw Hill",
+    "website": "https://www.mheducation.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "PreK-12 curriculum publisher (Reveal Math, Inspire Science, McGraw Hill Literacy) in print and digital, sold to US school districts; also sells higher education course materials",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "savvas-learning-company",
+    "name": "Savvas Learning Company",
+    "website": "https://www.savvas.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "K-12 core curriculum publisher (enVision math, myView literacy, Savvas Realize platform) sold to US school districts and approved on state adoption lists",
     "ats": {
       "type": "unknown",
       "ref": null

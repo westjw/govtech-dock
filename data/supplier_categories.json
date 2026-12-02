@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-11-16",
+ "generated": "2026-12-02",
  "note": "Suppliers in the govtech sectors and categories (data/schema.json). Every assignment quotes its source; status follows the owner's rule that nothing is published without a confirmed website.",
  "sectors": [
   {
@@ -28356,12 +28356,6 @@
    "name": "Marshall Furniture Inc.",
    "status": "held",
    "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "mcgraw-hill",
-   "name": "McGraw Hill",
-   "status": "held",
-   "held": "website unread (homepage: HTTP 403 for http://www.mheducation.com)"
   },
   {
    "supplier_id": "meter",
@@ -100992,15 +100986,6 @@
    "source": {
     "url": "https://educause26.smallworldlabs.com/exhibitors",
     "quote": "Marshall Furniture Inc."
-   }
-  },
-  {
-   "supplier_id": "mcgraw-hill",
-   "industry": "higher-education/it-and-administration",
-   "basis": "conference",
-   "source": {
-    "url": "https://educause26.smallworldlabs.com/exhibitors",
-    "quote": "McGraw Hill"
    }
   },
   {

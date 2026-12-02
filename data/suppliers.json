@@ -104521,26 +104521,6 @@
   }
  },
  {
-  "id": "mcgraw-hill",
-  "name": "McGraw Hill",
-  "website": "http://www.mheducation.com",
-  "location": null,
-  "year_founded": null,
-  "sector": "Higher Education",
-  "category": "Suppliers & Services",
-  "description": "Educational publisher and courseware - exhibited at EDUCAUSE 2026",
-  "ats": {
-   "type": "unknown",
-   "ref": null
-  },
-  "hiring": {
-   "status": "Unknown",
-   "note": "not researched",
-   "roles": [],
-   "checked": null
-  }
- },
- {
   "id": "meter",
   "name": "Meter",
   "website": "http://meter.com/",
