@@ -633,5 +633,173 @@
   "by": "agent:board-wiring-2026-11-30",
   "on": "2026-12-01",
   "at": "2026-12-01T00:04:09-05:00"
+ },
+ "leotech": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:23:06-05:00"
+ },
+ "orijin": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:23:26-05:00"
+ },
+ "blr": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:23:29-05:00"
+ },
+ "gps-insight": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:23:32-05:00"
+ },
+ "cloudlabs-by-spektra-systems": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:23:37-05:00"
+ },
+ "proofpoint-inc": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:23:48-05:00"
+ },
+ "vanderlande": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:23:53-05:00"
+ },
+ "eset-llc": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:23:59-05:00"
+ },
+ "etap-operation-technology": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:04-05:00"
+ },
+ "repay": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:07-05:00"
+ },
+ "boldyn-networks": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:10-05:00"
+ },
+ "blackberry": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:15-05:00"
+ },
+ "modivcare": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:18-05:00"
+ },
+ "qualifacts": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:21-05:00"
+ },
+ "gitlab": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:23-05:00"
+ },
+ "adobe": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:27-05:00"
+ },
+ "ninjaone": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:29-05:00"
+ },
+ "coursedog": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:30-05:00"
+ },
+ "nira-dynamics": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:32-05:00"
+ },
+ "copenhagen-optimization": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:34-05:00"
+ },
+ "weave-grid-inc": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:36-05:00"
+ },
+ "crowdriff": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:38-05:00"
+ },
+ "benchmark-analytics": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A+C+F in Boards we found: wire the rows whose board names the company (own legal name / own Workday tenant / the other named board is a widget or a second board of the same company)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:40-05:00"
+ },
+ "fmx": {
+  "accept": true,
+  "why": "owner 2026-12-02 ruled A in Boards we found: the board is the company's own, under its longer legal name (FMX = Facilities Management Express, gofmx.com careers page links it)",
+  "by": "agent:boards-found-rulings-2026-12-02",
+  "on": "2026-12-02",
+  "at": "2026-12-02T12:24:48-05:00"
  }
 }

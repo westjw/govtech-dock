@@ -24636,8 +24636,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "Cloud CMMS: work orders and preventive maintenance for K-12, local gov, and park & rec facilities - exhibited at NACUBO 2026, GFOA 2026, GMIS International 2026, NRPA 2026, ASBO School Business 2026, Washington Recreation and Park Association 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.gofmx.com/careers"
+      "type": "workable",
+      "ref": "fmx"
     },
     "hiring": {
       "status": "Unknown",
@@ -24793,7 +24793,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "board_owner": "Facilities Management Express"
   },
   {
     "id": "govdeals",
@@ -40168,8 +40169,8 @@
     "category": "Streets",
     "description": "Road surface condition data crowdsourced from connected cars for road authorities (VW Group) - exhibited at TRB 2027",
     "ats": {
-      "type": "html",
-      "ref": "https://www.niradynamics.com/careers"
+      "type": "teamtailor",
+      "ref": "https://niradynamics.teamtailor.com"
     },
     "hiring": {
       "status": "Unknown",
@@ -48883,8 +48884,8 @@
     "category": "Police",
     "description": "Officer performance management and research-based early intervention (First Sign)",
     "ats": {
-      "type": "html",
-      "ref": "https://www.benchmarkanalytics.com/careers"
+      "type": "ashby",
+      "ref": "Benchmark Analytics"
     },
     "hiring": {
       "status": "Unknown",
@@ -56502,8 +56503,8 @@
     "category": "Corrections",
     "description": "Secure tablet-based education, workforce training, and reentry platform in 300+ facilities (ex-APDS) - exhibited at ACA Congress 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "lever",
+      "ref": "orijin"
     },
     "hiring": {
       "status": "Unknown",
@@ -56533,7 +56534,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "board_owner": "Orijin, a public benefit corporation"
   },
   {
     "id": "turnkey-corrections",
@@ -56944,8 +56946,8 @@
     "category": "Corrections",
     "description": "Verus AI platform transcribing and analyzing inmate calls for threat and contraband investigations - exhibited at ACA Congress 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://leotechnologies.com/careers"
+      "type": "paylocity",
+      "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/5ce08591-7d2d-42a3-bff8-3ee7d5d0e018/LeoTech-Engineering-Career-Page"
     },
     "hiring": {
       "status": "Unknown",
@@ -57060,7 +57062,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "board_owner": "LeoTech Engineering Career Page"
   },
   {
     "id": "4sight-labs",
@@ -74781,8 +74784,8 @@
     "category": "Suppliers & Services",
     "description": "Document, creative and digital experience software - exhibited at NACo 2026, NASCIO 2026, NCSEA 2026, CoSN 2026, APHSA 2026, EDUCAUSE 2026, Healthcare IT Connect 2026, MESC 2026, NCSEA Policy Forum 2027",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.adobe.com/us/en/search-results/careers"
+      "type": "phenom",
+      "ref": "https://careers.adobe.com/us/en/"
     },
     "hiring": {
       "status": "Unknown",
@@ -86311,8 +86314,8 @@
     "category": "Suppliers & Services",
     "description": "Endpoint management and IT automation software - exhibited at NSA 2026, GMIS International 2026, EDUCAUSE 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.ninjaone.com/careers"
+      "type": "greenhouse",
+      "ref": "ninjaone"
     },
     "hiring": {
       "status": "Sales (non-AE)",
@@ -90237,8 +90240,12 @@
     "category": "Suppliers & Services",
     "description": "Email security and cybersecurity software - exhibited at NACo 2026, EDUCAUSE 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.proofpoint.com/us/careers"
+      "type": "workday",
+      "ref": [
+        "proofpoint",
+        "wd5",
+        "proofpointcareers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -132051,8 +132058,8 @@
     "category": "Destination Marketing & Tourism",
     "description": "Visual content and UGC management for destination marketing organizations",
     "ats": {
-      "type": "html",
-      "ref": "https://crowdriff.com/careers"
+      "type": "lever",
+      "ref": "crowdriff"
     },
     "hiring": {
       "status": "Yes",
@@ -136230,8 +136237,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "Fleet tracking and field service management for local government fleets",
     "ats": {
-      "type": "html",
-      "ref": "https://www.gpsinsight.com/careers"
+      "type": "applicantpro",
+      "ref": "gpsinsight.isolvedhire.com"
     },
     "hiring": {
       "status": "Unknown",
@@ -142363,8 +142370,12 @@
     "category": "Behavioral Health",
     "description": "Behavioral health EHR for county and state-funded provider agencies - exhibited at NatCon 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://qualifacts.com/about/careers"
+      "type": "workday",
+      "ref": [
+        "qualifacts",
+        "wd5",
+        "Qualifacts_External_Careers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -142865,8 +142876,12 @@
     "category": "Benefits & Medicaid Systems",
     "description": "Non-emergency medical transportation brokerage for state Medicaid agencies",
     "ats": {
-      "type": "html",
-      "ref": "https://www.modivcare.com/company/careers"
+      "type": "workday",
+      "ref": [
+        "modivcare",
+        "wd1",
+        "careers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -167059,7 +167074,7 @@
     "category": "Terminal & Passenger Experience",
     "description": "Better Airport forecasting and capacity planning for airport terminals",
     "ats": {
-      "type": "html",
+      "type": "teamtailor",
       "ref": "https://copenhagenoptimization.teamtailor.com"
     },
     "hiring": {
@@ -167439,8 +167454,12 @@
     "category": "Terminal & Passenger Experience",
     "description": "Baggage handling systems and terminal logistics for airports",
     "ats": {
-      "type": "html",
-      "ref": "https://careers.vanderlande.com/all-jobs"
+      "type": "workday",
+      "ref": [
+        "vanderlande",
+        "wd3",
+        "careers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -192239,8 +192258,12 @@
     "category": "Broadband & Connectivity",
     "description": "Neutral-host wireless and fiber networks for transit authorities and cities - exhibited at NACUBO 2026, EDUCAUSE 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "workday",
+      "ref": [
+        "baicommunications",
+        "wd3",
+        "External"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -224885,8 +224908,8 @@
     "category": "IT & Administration",
     "description": "Academic operations platform for colleges and universities covering curriculum management, catalog, course and event scheduling, faculty workload and assessment - exhibited at EDUCAUSE 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "workable",
+      "ref": "coursedog-1"
     },
     "hiring": {
       "status": "Unknown",
@@ -239559,8 +239582,8 @@
     "category": "HR & Workforce",
     "description": "HR and EHS compliance software, online training courses and a learning management system sold to employers including government agencies and municipalities - exhibited at PRIMA 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "jazzhr",
+      "ref": "simplifycompliance"
     },
     "hiring": {
       "status": "Unknown",
@@ -239659,7 +239682,8 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "board_owner": "BLR | Leadership Platforms | CCMI"
   },
   {
     "id": "canva",
@@ -240140,8 +240164,8 @@
     "category": "IT & Administration",
     "description": "Sells CloudLabs, a hosted hands-on cloud lab platform for IT courses, to universities, colleges and training providers, and marketplace and billing software to software vendors - exhibited at EDUCAUSE 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "zohorecruit",
+      "ref": "https://spektrasystems.zohorecruit.com/jobs/Careers"
     },
     "hiring": {
       "status": "Unknown",
@@ -240218,7 +240242,8 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "board_owner": "Spektra Systems LLC"
   },
   {
     "id": "commvault",
@@ -244127,8 +244152,12 @@
     "category": "IT & Administration",
     "description": "ESET sells endpoint protection and other cybersecurity software to schools, universities, governments and businesses - exhibited at EDUCAUSE 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.eset.com/us/about/careers/"
+      "type": "workday",
+      "ref": [
+        "eset",
+        "wd3",
+        "ESET_External"
+      ]
     },
     "hiring": {
       "status": "Yes",
@@ -244240,8 +244269,8 @@
     "category": "IT & AI Platforms",
     "description": "GitLab sells a DevSecOps platform for source code, CI/CD, security testing and AI agents to state and local government agencies - exhibited at EDUCAUSE 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://about.gitlab.com/jobs/"
+      "type": "greenhouse",
+      "ref": "gitlab"
     },
     "hiring": {
       "status": "Unknown",
@@ -249306,8 +249335,12 @@
     "category": "Procurement & Payments",
     "description": "REPAY sells payment processing and accounts payable automation software, including vendor payment platforms for government and municipal finance teams - exhibited at GFOA 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "workday",
+      "ref": [
+        "repay",
+        "wd115",
+        "REPAYCareers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -262579,8 +262612,12 @@
     "category": "Emergency Mgmt",
     "description": "BlackBerry AtHoc critical event management and mass notification platform for state and local government and public safety agencies - exhibited at IAEM 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "workday",
+      "ref": [
+        "bb",
+        "wd3",
+        "BlackBerry"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -269039,8 +269076,12 @@
     "category": "Grid & Energy",
     "description": "Electrical digital twin software for power system design, analysis, ADMS and SCADA, used by distribution utilities, co-ops, rail and industry - exhibited at DISTRIBUTECH 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "workday",
+      "ref": [
+        "aveva",
+        "wd3",
+        "ETAP_Careers"
+      ]
     },
     "hiring": {
       "status": "Unknown",
@@ -269220,8 +269261,8 @@
     "category": "Grid & Energy",
     "description": "Grid-edge orchestration software that manages EV charging and home batteries for electric utilities and cooperatives - exhibited at DISTRIBUTECH 2026",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "ashby",
+      "ref": "weave-grid"
     },
     "hiring": {
       "status": "Unknown",
@@ -269248,7 +269289,8 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "board_owner": "WeaveGrid, Inc."
   },
   {
     "id": "alpine-software-corp",
