@@ -7214,5 +7214,53 @@
    "read_at": "2026-12-01T18:59:21-05:00",
    "page": "https://www.renaissance.com/about-us/careers/"
   }
+ },
+ {
+  "id": "focus-school-software",
+  "name": "Focus School Software",
+  "was": "html",
+  "found": {
+   "type": "trakstar",
+   "ref": "focusschoolsoftware"
+  },
+  "saw": "https://focusschoolsoftware.hire.trakstar.com/jobs/fk0z6q2?source=",
+  "times": 2,
+  "verified": "0 posting(s) readable",
+  "board_calls_itself": "Focus School Software",
+  "identity": "unknown",
+  "identity_why": "the board names \"Focus School Software\", which is this company, but the board read no postings, so nothing shows it is the board they hire through today; https://focusschoolsoftware.com/company/careers/ links to the board (seen 2 times)",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:trakstar-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T21:08:23-05:00",
+   "read_at": "2026-12-01T21:07:46-05:00",
+   "page": "https://focusschoolsoftware.com/company/careers/"
+  }
+ },
+ {
+  "id": "selerix",
+  "name": "Selerix",
+  "was": "html",
+  "found": {
+   "type": "trakstar",
+   "ref": "selerix"
+  },
+  "saw": "https://selerix.hire.trakstar.com/",
+  "times": 3,
+  "verified": "0 posting(s) readable",
+  "board_calls_itself": "Selerix",
+  "identity": "unknown",
+  "identity_why": "the board names \"Selerix\", which is this company, but the board read no postings, so nothing shows it is the board they hire through today; https://selerix.com/careers-slx/ links to the board (seen 3 times)",
+  "postings": 0,
+  "titles": [],
+  "filed": {
+   "by": "agent:trakstar-wiring-2026-12-01",
+   "on": "2026-12-01",
+   "at": "2026-12-01T21:08:23-05:00",
+   "read_at": "2026-12-01T21:07:48-05:00",
+   "page": "https://selerix.com/careers-slx/"
+  }
  }
 ]

@@ -71409,8 +71409,8 @@
     "category": "Demand-Response & AV",
     "description": "On-demand microtransit software with rider/driver apps and AI dispatch for large agencies - exhibited at CTAA EXPO 2026, APTA 2026",
     "ats": {
-      "type": "html",
-      "ref": "https://www.rideco.com/careers"
+      "type": "trakstar",
+      "ref": "rideco"
     },
     "hiring": {
       "status": "Yes",
@@ -71559,7 +71559,8 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "ats_note": "wired 2026-12-01: rideco.com/careers links to the board (seen 4 times); the board names \"RideCo\"; 7 postings read"
   },
   {
     "id": "the-routing-company",
