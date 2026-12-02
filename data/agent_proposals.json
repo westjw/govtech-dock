@@ -563868,5 +563868,625 @@
   "ruled_by": "agent:competitor-research-12-2026-12-02",
   "ruled_on": "2026-12-02",
   "ruled_why": "Owner 2026-12-02 ('force the 4 high cards'): the edges the competitor research found toward Discovery Education, Great Minds, McGraw Hill and Savvas, held until those companies were on the board. Each edge was checked by two blind verifiers (source lens and buyer lens) and its cited quote fetched and found on the page by script."
+ },
+ "profile:great-minds-pbc": {
+  "kind": "profile",
+  "id": "great-minds-pbc",
+  "name": "Great Minds PBC",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The homepage and about page describe specific curriculum products and their grade ranges, but no page gives enrollment numbers, prices, or district names buying directly, so claims stay general.",
+  "evidence": "https://greatminds.org",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Great Minds produces curriculum materials for schools, including a math curriculum spanning early grades through Algebra I.",
+     "url": "https://greatminds.org",
+     "quote": "A PK\u2013Algebra I math curriculum that sparks curiosity and aha moments to build deep conceptual understanding"
+    },
+    {
+     "text": "It also publishes an ELA curriculum and a literacy curriculum that combines books and art.",
+     "url": "https://greatminds.org",
+     "quote": "A groundbreaking K\u20138 ELA curriculum that lays the foundation for deeper learning across topics through a skills-based approach"
+    },
+    {
+     "text": "The company additionally offers early-grade books meant to build foundational reading skills ahead of more complex texts.",
+     "url": "https://greatminds.org",
+     "quote": "K\u20133 books that provide foundational skills practice, develop content knowledge, and prepare students to access grade-level, complex texts with confidence"
+    }
+   ],
+   [
+    {
+     "text": "Beyond materials, Great Minds provides professional learning support such as workshops and coaching to the educators who use its curricula.",
+     "url": "https://greatminds.org",
+     "quote": "Workshops, coaching, and on-demand learning tools can work together to create a cycle of continuous growth."
+    },
+    {
+     "text": "Great Minds PBC is organized as a public benefit corporation founded by education leaders to create instructional materials.",
+     "url": "https://greatminds.org/about",
+     "quote": "Great Minds PBC is a public benefit corporation."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Every Child is Capable",
+   "url": "https://greatminds.org"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://greatminds.org",
+     "sha": "9c15c6384e77ec8b"
+    },
+    {
+     "url": "https://greatminds.org/case-studies",
+     "sha": "fdf48d42cd48ff2a"
+    },
+    {
+     "url": "https://greatminds.org/about",
+     "sha": "e040e19674a79b16"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T16:15:25-05:00",
+  "status": "pending"
+ },
+ "profile:mcgraw-hill": {
+  "kind": "profile",
+  "id": "mcgraw-hill",
+  "name": "McGraw Hill",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The homepage shows separate PreK-12 and Higher Ed product lines and platforms but gives little descriptive detail about specific curriculum content.",
+  "evidence": "https://www.mheducation.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "McGraw Hill operates a PreK-12 site offering programs organized by subject, along with intervention and supplemental materials and Advanced Placement and elective options.",
+     "url": "https://www.mheducation.com",
+     "quote": "Advanced Placement & Electives"
+    },
+    {
+     "text": "The company highlights its Science of Literacy approach, which builds on the Science of Reading by incorporating writing instruction.",
+     "url": "https://www.mheducation.com",
+     "quote": "You may be familiar with the Science of Reading. The Science of Literacy takes it further by bringing writing into the equation."
+    },
+    {
+     "text": "It also offers a K-12 literacy screener and a mobile app alongside its print and digital programs.",
+     "url": "https://www.mheducation.com",
+     "quote": "K\u201312 Literacy Screener (ROAR)"
+    }
+   ],
+   [
+    {
+     "text": "McGraw Hill also runs a Higher Ed site organized by academic discipline, covering fields such as biology, business statistics, and computer and information technology.",
+     "url": "https://www.mheducation.com",
+     "quote": "Business Statistics & Analytics"
+    },
+    {
+     "text": "For higher education, it provides platforms including ALEKS for placement and learning, an eBook and ReadAnywhere app, and learning management system integration.",
+     "url": "https://www.mheducation.com",
+     "quote": "ALEKS\u00ae Placement, Preparation, and Learning"
+    },
+    {
+     "text": "It offers exam preparation tools for medical students, including Access, First Aid Forward, and Boards & Beyond, aimed at helping them master board exams.",
+     "url": "https://www.mheducation.com",
+     "quote": "McGraw Hill\u2019s Access\u00ae mobile app, First Aid Forward\u2122 platform, and Clinical Confidence empower medical students to master board exams like USMLE and COMLEX."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "You may be familiar with the Science of Reading. The Science of Literacy takes it further by bringing writing into the equation.",
+   "url": "https://www.mheducation.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.mheducation.com",
+     "sha": "45b58f6da85702e4"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T16:15:25-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-4cards-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:savvas-learning-company": {
+  "kind": "profile",
+  "id": "savvas-learning-company",
+  "name": "Savvas Learning Company",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The homepage and the Three Cheers for Pre-K page describe curriculum programs and a digital platform but give no pricing, no adoption list details, and limited explicit buyer language.",
+  "evidence": "https://www.savvas.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Savvas offers K-12 learning solutions spanning Early Childhood, Middle School, and High School, including adaptive technology and instructional materials aligned to standards.",
+     "url": "https://www.savvas.com",
+     "quote": "Adaptive technology that delivers personalized instruction."
+    },
+    {
+     "text": "The company's Savvas Realize platform delivers digital content with classroom management tools such as auto-rostering, single sign-on, and integrations with learning management systems.",
+     "url": "https://www.savvas.com",
+     "quote": "Savvas Realize brings our award-winning content to life in an exciting digital experience that students love. For teachers and admins, it includes valuable classroom-management tools like auto-rostering, single-sign-on, and available integrations with many top K-12 LMSs."
+    },
+    {
+     "text": "Savvas also offers a preschool curriculum called Three Cheers for Pre-K, which uses themed kits, trade books, and activity cards to build literacy and social-emotional skills ahead of Kindergarten.",
+     "url": "https://www.savvas.com/solutions/literacy/core-programs/three-cheers-for-pre-k",
+     "quote": "Three Cheers for Pre-K helps you get young children ready for Grade K! Skills-based experiences and purposeful play initiate learning around quality children\u2019s literature."
+    }
+   ],
+   [
+    {
+     "text": "The company states it serves districts and students, pointing to case studies involving named school districts across several states.",
+     "url": "https://www.savvas.com",
+     "quote": "Number of Districts We Serve"
+    },
+    {
+     "text": "Case studies reference specific districts such as Birmingham City Schools, Mount Olive Township School District, Houston County Public Schools, and Colquitt County School District as users of its programs.",
+     "url": "https://www.savvas.com",
+     "quote": "Birmingham City Schools"
+    },
+    {
+     "text": "The Pre-K curriculum page notes the product includes a Teacher's Guide and training resources aimed at classroom teachers implementing the program.",
+     "url": "https://www.savvas.com/solutions/literacy/core-programs/three-cheers-for-pre-k",
+     "quote": "Our tutorials on My Savvas Training help to set you on the right path."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Savvas Realize brings our award-winning content to life in an exciting digital experience that students love.",
+   "url": "https://www.savvas.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.savvas.com",
+     "sha": "6f8744f8fa1efcb0"
+    },
+    {
+     "url": "https://www.savvas.com/solutions/literacy/core-programs/three-cheers-for-pre-k",
+     "sha": "236a1283ae4c8a0d"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T16:15:25-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-4cards-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "buyer:discovery-education": {
+  "kind": "buyer",
+  "id": "discovery-education",
+  "name": "Discovery Education",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The pages repeatedly reference districts and schools adopting these products, including named public school districts, which establishes a government buyer, though no non-government buyer is explicitly distinguished.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.discoveryeducation.com",
+     "sha": "4bdd2c8b44c3ea8e"
+    },
+    {
+     "url": "https://www.discoveryeducation.com/solutions/experience/",
+     "sha": "abf59622d9cb6294"
+    },
+    {
+     "url": "https://www.discoveryeducation.com/solutions/science/",
+     "sha": "dd8085dc6a52bdf6"
+    },
+    {
+     "url": "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+     "sha": "753ae692b103ce47"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages describe school districts and schools, including named public districts like Sahuarita Unified School District and Prince George County Public Schools, as the buyers and users of these products.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "unclear",
+  "buyer_quote": "Learn how Prince George County Public Schools uses Discovery Education Science Solutions to connect math, literacy, and writing to support science learning.",
+  "buyer_url": "https://www.discoveryeducation.com/solutions/science/",
+  "other_quote": "Discovery Education and Trane Technologies have partnered to present Sustainable Futures",
+  "other_url": "https://www.discoveryeducation.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T16:18:10-05:00",
+  "status": "pending"
+ },
+ "buyer:great-minds-pbc": {
+  "kind": "buyer",
+  "id": "great-minds-pbc",
+  "name": "Great Minds PBC",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "Case studies name specific public school districts as users of the curriculum, which supports a government buyer, though no page explicitly states a sales or procurement relationship with named non-government institutions.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://greatminds.org",
+     "sha": "9c15c6384e77ec8b"
+    },
+    {
+     "url": "https://greatminds.org/case-studies",
+     "sha": "fdf48d42cd48ff2a"
+    },
+    {
+     "url": "https://greatminds.org/about",
+     "sha": "e040e19674a79b16"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Public school districts such as St. Charles Parish Public Schools, Bentonville, Santa Barbara Unified, Park City School District, and Dublin Unified use the curriculum.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "St. Charles Parish Public Schools empowers students through targeted Tier 3..",
+  "buyer_url": "https://greatminds.org/case-studies",
+  "other_quote": "Discover how LEARN Charter Network fosters a mission-driven community focused..",
+  "other_url": "https://greatminds.org/case-studies",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T16:15:26-05:00",
+  "status": "pending"
+ },
+ "buyer:mcgraw-hill": {
+  "kind": "buyer",
+  "id": "mcgraw-hill",
+  "name": "McGraw Hill",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "low",
+  "why": "The page lists educator- and student-facing products and platforms but never names a specific government entity or institution as the purchasing party.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.mheducation.com",
+     "sha": "45b58f6da85702e4"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The page addresses educators, instructors, and students across PreK-12 and Higher Ed, without naming a specific purchasing entity.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "unclear",
+  "buyer_quote": "",
+  "buyer_url": "https://www.mheducation.com",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T16:15:26-05:00",
+  "status": "pending"
+ },
+ "buyer:savvas-learning-company": {
+  "kind": "buyer",
+  "id": "savvas-learning-company",
+  "name": "Savvas Learning Company",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The homepage names school districts as case-study examples, which supports a government-buyer reading, but no page explicitly states that districts purchase or procure the product.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.savvas.com",
+     "sha": "6f8744f8fa1efcb0"
+    },
+    {
+     "url": "https://www.savvas.com/solutions/literacy/core-programs/three-cheers-for-pre-k",
+     "sha": "236a1283ae4c8a0d"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "School districts such as Birmingham City Schools, Mount Olive Township School District, Houston County Public Schools, and Colquitt County School District, which are public school systems.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "The Rebirth of Birmingham City Schools",
+  "buyer_url": "https://www.savvas.com",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T16:15:26-05:00",
+  "status": "pending"
+ },
+ "profile:discovery-education": {
+  "kind": "profile",
+  "id": "discovery-education",
+  "name": "Discovery Education",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "The pages describe specific K-12 curriculum products across science, ELA, math, and social studies, and explain how they are used by districts and teachers.",
+  "evidence": "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Discovery Education provides digital curriculum solutions for K-12 classrooms, including core science curriculum, supplemental resources, and cross-curricular tools for ELA, math, science, and social studies.",
+     "url": "https://www.discoveryeducation.com/solutions/experience/",
+     "quote": "Everything connects directly to the programs teachers are already using and supports how they actually teach across ELA, math, science, and social studies."
+    },
+    {
+     "text": "Its Science Techbook product is a K-12 core science curriculum built around standards-aligned, three-dimensional learning delivered through ready-to-teach lessons and hands-on activities.",
+     "url": "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+     "quote": "Science Techbook is a K-12 core science curriculum built for impact from day one. Standards-aligned, three-dimensional learning comes to life through ready-to-teach lessons and hands-on activities proven to boost student achievement."
+    },
+    {
+     "text": "The broader science offering combines Science Techbook with supplementary programs such as Mystery Science, Discovery Education Experience, and Pivot Interactives to build a districtwide science solution.",
+     "url": "https://www.discoveryeducation.com/solutions/science/",
+     "quote": "Build a districtwide science solution that inspires K\u201312 learners with core curriculum like Science Techbook and engaging supplements like Mystery Science, Discovery Education Experience, and Pivot Interactives."
+    }
+   ],
+   [
+    {
+     "text": "Discovery Education Experience is a supplemental Tier 1 instructional tool offering ready-to-teach lessons, vetted videos, and research-based strategies for teachers across subjects.",
+     "url": "https://www.discoveryeducation.com/solutions/experience/",
+     "quote": "Packed with\u00a0ready-to-teach lessons, vetted content like educational videos, and McREL-grounded strategies, Experience \u00a0gives K\u201312 educators the resources they need to accelerate learning for every student."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "A science textbook, but so much more. A phenomena-based core science curriculum for K\u201312 classrooms that brings science to life through teacher-led instruction, interactive content, hands-on investigations, and time-saving teaching and assessment tools.",
+   "url": "https://www.discoveryeducation.com/solutions/science/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.discoveryeducation.com",
+     "sha": "4bdd2c8b44c3ea8e"
+    },
+    {
+     "url": "https://www.discoveryeducation.com/solutions/experience/",
+     "sha": "abf59622d9cb6294"
+    },
+    {
+     "url": "https://www.discoveryeducation.com/solutions/science/",
+     "sha": "dd8085dc6a52bdf6"
+    },
+    {
+     "url": "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+     "sha": "753ae692b103ce47"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T16:18:08-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 4,
+     "text": "These products are aimed at districts, schools, and the educators within them, including curriculum directors, principals, and teachers responsible for classroom instruction."
+    }
+   ],
+   "by": "agent:writeup-4cards-2026-12-02",
+   "on": "2026-12-02"
+  },
+  "ruled_by": "agent:writeup-4cards-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
  }
 }

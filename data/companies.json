@@ -282605,7 +282605,69 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Discovery Education provides digital curriculum solutions for K-12 classrooms, including core science curriculum, supplemental resources, and cross-curricular tools for ELA, math, science, and social studies. Its Science Techbook product is a K-12 core science curriculum built around standards-aligned, three-dimensional learning delivered through ready-to-teach lessons and hands-on activities. The broader science offering combines Science Techbook with supplementary programs such as Mystery Science, Discovery Education Experience, and Pivot Interactives to build a districtwide science solution.",
+        "Discovery Education Experience is a supplemental Tier 1 instructional tool offering ready-to-teach lessons, vetted videos, and research-based strategies for teachers across subjects."
+      ],
+      "quote": {
+        "text": "A science textbook, but so much more. A phenomena-based core science curriculum for K\u201312 classrooms that brings science to life through teacher-led instruction, interactive content, hands-on investigations, and time-saving teaching and assessment tools.",
+        "url": "https://www.discoveryeducation.com/solutions/science/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.discoveryeducation.com/solutions/experience/",
+          "quote": "Everything connects directly to the programs teachers are already using and supports how they actually teach across ELA, math, science, and social studies."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+          "quote": "Science Techbook is a K-12 core science curriculum built for impact from day one. Standards-aligned, three-dimensional learning comes to life through ready-to-teach lessons and hands-on activities proven to boost student achievement."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.discoveryeducation.com/solutions/science/",
+          "quote": "Build a districtwide science solution that inspires K\u201312 learners with core curriculum like Science Techbook and engaging supplements like Mystery Science, Discovery Education Experience, and Pivot Interactives."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.discoveryeducation.com/solutions/experience/",
+          "quote": "Packed with\u00a0ready-to-teach lessons, vetted content like educational videos, and McREL-grounded strategies, Experience \u00a0gives K\u201312 educators the resources they need to accelerate learning for every student."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.discoveryeducation.com",
+          "sha": "4bdd2c8b44c3ea8e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.discoveryeducation.com/solutions/experience/",
+          "sha": "abf59622d9cb6294",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.discoveryeducation.com/solutions/science/",
+          "sha": "dd8085dc6a52bdf6",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+          "sha": "753ae692b103ce47",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-4cards-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "great-minds-pbc",
@@ -282653,7 +282715,66 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "McGraw Hill operates a PreK-12 site offering programs organized by subject, along with intervention and supplemental materials and Advanced Placement and elective options. The company highlights its Science of Literacy approach, which builds on the Science of Reading by incorporating writing instruction. It also offers a K-12 literacy screener and a mobile app alongside its print and digital programs.",
+        "McGraw Hill also runs a Higher Ed site organized by academic discipline, covering fields such as biology, business statistics, and computer and information technology. For higher education, it provides platforms including ALEKS for placement and learning, an eBook and ReadAnywhere app, and learning management system integration. It offers exam preparation tools for medical students, including Access, First Aid Forward, and Boards & Beyond, aimed at helping them master board exams."
+      ],
+      "quote": {
+        "text": "You may be familiar with the Science of Reading. The Science of Literacy takes it further by bringing writing into the equation.",
+        "url": "https://www.mheducation.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.mheducation.com",
+          "quote": "Advanced Placement & Electives"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.mheducation.com",
+          "quote": "You may be familiar with the Science of Reading. The Science of Literacy takes it further by bringing writing into the equation."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.mheducation.com",
+          "quote": "K\u201312 Literacy Screener (ROAR)"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.mheducation.com",
+          "quote": "Business Statistics & Analytics"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.mheducation.com",
+          "quote": "ALEKS\u00ae Placement, Preparation, and Learning"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.mheducation.com",
+          "quote": "McGraw Hill\u2019s Access\u00ae mobile app, First Aid Forward\u2122 platform, and Clinical Confidence empower medical students to master board exams like USMLE and COMLEX."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mheducation.com",
+          "sha": "45b58f6da85702e4",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-4cards-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "savvas-learning-company",
@@ -282677,6 +282798,70 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Savvas offers K-12 learning solutions spanning Early Childhood, Middle School, and High School, including adaptive technology and instructional materials aligned to standards. The company's Savvas Realize platform delivers digital content with classroom management tools such as auto-rostering, single sign-on, and integrations with learning management systems. Savvas also offers a preschool curriculum called Three Cheers for Pre-K, which uses themed kits, trade books, and activity cards to build literacy and social-emotional skills ahead of Kindergarten.",
+        "The company states it serves districts and students, pointing to case studies involving named school districts across several states. Case studies reference specific districts such as Birmingham City Schools, Mount Olive Township School District, Houston County Public Schools, and Colquitt County School District as users of its programs. The Pre-K curriculum page notes the product includes a Teacher's Guide and training resources aimed at classroom teachers implementing the program."
+      ],
+      "quote": {
+        "text": "Savvas Realize brings our award-winning content to life in an exciting digital experience that students love.",
+        "url": "https://www.savvas.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.savvas.com",
+          "quote": "Adaptive technology that delivers personalized instruction."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.savvas.com",
+          "quote": "Savvas Realize brings our award-winning content to life in an exciting digital experience that students love. For teachers and admins, it includes valuable classroom-management tools like auto-rostering, single-sign-on, and available integrations with many top K-12 LMSs."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.savvas.com/solutions/literacy/core-programs/three-cheers-for-pre-k",
+          "quote": "Three Cheers for Pre-K helps you get young children ready for Grade K! Skills-based experiences and purposeful play initiate learning around quality children\u2019s literature."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.savvas.com",
+          "quote": "Number of Districts We Serve"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.savvas.com",
+          "quote": "Birmingham City Schools"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.savvas.com/solutions/literacy/core-programs/three-cheers-for-pre-k",
+          "quote": "Our tutorials on My Savvas Training help to set you on the right path."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.savvas.com",
+          "sha": "6f8744f8fa1efcb0",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.savvas.com/solutions/literacy/core-programs/three-cheers-for-pre-k",
+          "sha": "236a1283ae4c8a0d",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-4cards-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   }
 ]
