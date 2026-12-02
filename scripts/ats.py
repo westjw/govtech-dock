@@ -124,7 +124,7 @@ UA = {"User-Agent": "Mozilla/5.0 (compatible; govtech-dock/1.0; "
                     "+https://github.com/westjw/govtech-dock)"}
 TIMEOUT = 20
 # THE WHOLE OF A STREAMED ANSWER MUST ARRIVE IN THIS MANY SECONDS - the amazon.jobs, IBM and Oracle
-# readers (review of 2026-11-29). TIMEOUT is per socket read, so a host that drips a few bytes every
+# readers (review of 2026-11-29), and Trakstar's (2026-12-02). TIMEOUT is per socket read, so a host that drips a few bytes every
 # few seconds keeps a reader that stops only at its byte cap for hours: 5 bytes a second would take
 # IBM's 1 MB about 55 hours, holding one of build_board's ten workers or refresh.py's only one. The
 # clock is asked per receive (_answer_chunks), so an answer that is slow is read and one that does not finish is an
@@ -4758,26 +4758,37 @@ def fetch_comeet(ref) -> list[dict]:
 # all 7 of RideCo's postings, as many as its page and its sitemap list. Whether
 # the feed caps a board far larger than that is not measured.
 #
+# ASKED AS A BOUNDED STREAM THAT ANSWERS IN PLACE, as the Jobvite, JobScore and
+# amazon.jobs feeds are (_trakstar_read): robots.txt at every hop (follow), the
+# crawler's own name and the host gate (_one), the body pulled chunk by chunk
+# and refused past TRAKSTAR_FEED_MAX bytes or ANSWER_SECONDS (never pulled down
+# whole to be refused, and a host that drips cannot hold a worker for hours),
+# and NO REDIRECT FOLLOWED: the feed answers where it is asked, so a hop
+# anywhere - another host, another tenant, another port, the same host in
+# http, or the feed itself again (which follow() would ask eleven times over) -
+# is refused before it is asked anything. Never the HTTP cache: the vendor
+# does not answer a conditional ask with a 304 (measured, below), so the cache
+# saved nothing, and everything this reader believes is in the body.
+#
 # THE REF IS THE TENANT'S SLUG, lowered (a host is lower case, and the feed's
 # path ignores case: /jobfeeds/rideco and /jobfeeds/RideCo are one answer), one
 # DNS label's shape and nothing else - never an address. The feed is asked on
-# the tenant's own host through _page (robots.txt at every hop, the crawler's
-# own name, the host gate, the HTTP cache), and a hop off that host is refused
-# before it is asked. RideCo's feed, asked with its own Last-Modified, answered a
-# full 200 and not a 304 (2026-12-02; an empty board's Last-Modified is the
-# moment it was asked), so the cache saves nothing here, and what it would
-# replay is the body alone: everything this reader believes is in the body.
+# the tenant's own host, which no hop may leave. RideCo's feed, asked with its
+# own Last-Modified, answered a full 200 and not a 304 (2026-12-02; an empty
+# board's Last-Modified is the moment it was asked), which is why nothing is
+# cached.
 #
 # PARSED AS XML, BY NAME AND BY PLACE, AND NOTHING ELSE IS READ: expat with
 # namespaces, a DOCTYPE or an ENTITY declaration refused before anything it
 # declares is read, the root <rss version="2.0">, one <channel>, every <item>
-# directly under it. Of the channel its <title> and <description>; of each
-# item its <title>, <link>, <guid>, <description> and the three elements of the
-# vendor's own namespace (https://recruiterbox.com/rss/job/) that say where it
-# is: locationCity, locationState, locationCountry. The characters of every
-# other element are dropped as the parser meets them (the posting's team, its
-# type, its close date, the pubDate), and a field given twice or holding markup
-# of its own is not read.
+# directly under it. Of the channel its <title> and <description>, as a direct
+# child of the channel and nowhere else; of each item its <title>, <link>,
+# <guid>, <description> and the three elements of the vendor's own namespace
+# (https://recruiterbox.com/rss/job/) that say where it is: locationCity,
+# locationState, locationCountry. The characters of every other element are
+# dropped as the parser meets them (the posting's team, its type, its close
+# date, the pubDate), and a field given twice or holding markup of its own is
+# not read - and for a PLACE that is an error, not a blank (below).
 #
 # A ROW: the title; the url the public one - https, the tenant's own lower-case
 # host, /jobs/<id> with no trailing slash, the address the vendor's own
@@ -4805,20 +4816,36 @@ def fetch_comeet(ref) -> list[dict]:
 # how a US posting is written (state or code, 'United States' or 'US') is not
 # measured, and every spelling of it reads as it is.
 #
+# A PLACE THAT DOES NOT READ IS AN ERROR, NEVER A BLANK. ats._abroad says that
+# a place that says nothing is not abroad, so a Canadian posting whose place
+# the reader could not read would be listed as a US one, and nothing would
+# say so. The vendor writes the three elements on every item, empty when it
+# has nothing to say (measured: <job:closeDte/>, <job:team/>, and a place
+# given in full), so a feed with postings of which not one carries any of
+# them in the vendor's namespace (the namespace moved, the elements were
+# dropped or renamed) is an error, and so is an item whose place element is
+# given twice or holds markup of its own. An element that is there and empty is
+# a place that says nothing, and reads as one.
+#
 # AN EMPTY FEED IS A ZERO ONLY WHEN IT SAYS WHOSE IT IS: a channel with no item
 # whose title does not read 'Jobs at X' over a description that says 'Current
 # open positions at X' (the same X) is an error, never a zero - and so is
 # anything that does not read as the feed above (a page, a challenge, a feed
 # cut short, a root that is not <rss>), an <item> anywhere but directly under
 # the channel, an item that does not read as a posting of THIS tenant (no
-# title, no guid on its host, a link that names another posting), and any
-# answer but a 200 (a slug that is not a tenant answers 404: gone). A board is
-# never read in part.
+# title, no guid on its host, a link that names another posting), any answer
+# but a 200 (a slug that is not a tenant answers 404: gone), a redirect, and
+# an answer past the cap. A board is never read in part.
 TRAKSTAR_HOST = "hire.trakstar.com"
 TRAKSTAR_FEED = "https://{slug}.hire.trakstar.com/jobfeeds/{slug}"
 TRAKSTAR_PAGE = "https://{slug}.hire.trakstar.com/"
 TRAKSTAR_NS = "https://recruiterbox.com/rss/job/|"
 TRAKSTAR_TITLE, TRAKSTAR_BLURB = "Jobs at ", "Current open positions at "
+# Bytes of a feed read; more is refused, never read in part. A posting is 6 to
+# 10 KB of feed (RideCo's 7 are 64,897 bytes), so this is some 1,600 postings -
+# far past any board measured (JobScore's, which is the same shape, is held at
+# the same 16 MB, past the owner's giants of about 500).
+TRAKSTAR_FEED_MAX = 16_000_000
 _TRAKSTAR_SLUG = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
 _TRAKSTAR_PLACE_FIELDS = ("locationCity", "locationState", "locationCountry")
 # a posting's id: the last segment of /jobs/<id> (fk0zcqc, fk0zirt, fk0zn9d)
@@ -4847,7 +4874,7 @@ def trakstar_page(ref) -> str:
     return TRAKSTAR_PAGE.format(slug=trakstar_slug(ref))
 
 
-def trakstar_feed(text: str, url: str = "the feed") -> dict:
+def trakstar_feed(text: str | bytes, url: str = "the feed") -> dict:
     """What a feed says in the places this reader reads, and nothing else:
     {"title", "description", "items"}, each item {"title", "link", "guid",
     "description", "locationCity", "locationState", "locationCountry"}. A
@@ -4986,6 +5013,11 @@ def trakstar_rows(feed: dict, slug: str, url: str = "the feed") -> list[dict]:
     posting of this tenant: the feed is the board, so an item it cannot read
     is never left out of a board published as whole."""
     rows, ids = [], set()
+    if feed["items"] and not any(k in item for item in feed["items"] for k in _TRAKSTAR_PLACE_FIELDS):
+        raise AtsError(f"{url} lists {len(feed['items'])} postings and not one carries a place in the "
+                       f"vendor's own elements (locationCity, locationState, locationCountry of "
+                       f"{TRAKSTAR_NS[:-1]}): the feed has changed shape, and a posting abroad read "
+                       f"with no place would be listed as one here, so the board is not read")
     for item in feed["items"]:
         title = _text(_js_one(item, "title"))
         job = trakstar_posting(_js_one(item, "guid"), slug)
@@ -4997,6 +5029,11 @@ def trakstar_rows(feed: dict, slug: str, url: str = "the feed") -> list[dict]:
         if job in ids:                                  # one posting listed twice is one posting
             continue
         ids.add(job)
+        for k in _TRAKSTAR_PLACE_FIELDS:
+            if k in item and _js_one(item, k) is None:     # given twice, or markup of its own
+                raise AtsError(f"{url}: posting {job} gives its {k} twice or with markup in it, so its "
+                               f"place does not read, and a place that says nothing is not abroad: "
+                               f"the board is not read in part")
         city, state, country = (_text(_js_one(item, k)) for k in _TRAKSTAR_PLACE_FIELDS)
         rows.append({"title": title,
                      "location": trakstar_place(city, state, country),
@@ -5009,12 +5046,59 @@ def trakstar_rows(feed: dict, slug: str, url: str = "the feed") -> list[dict]:
     return rows
 
 
+def _trakstar_read(url: str) -> bytes:
+    """The feed's bytes, asked once: robots.txt at every hop (follow), the
+    crawler's own name and the host gate (_one); no redirect followed - the
+    feed answers in place, so a hop anywhere (another host, another tenant,
+    another port, http for https, the feed itself again) is refused before it
+    is asked anything. Read as a stream, refused past TRAKSTAR_FEED_MAX bytes
+    or ANSWER_SECONDS - never read in part, and never pulled down whole to be
+    refused. A 429 is honoured at the gate and raised as RateLimited; any other
+    answer but a 200 is an error (a slug that is not a tenant answers 404:
+    gone); the network failing on the way, mid-body included, is a network
+    error. Never the HTTP cache: _one keeps nothing."""
+    hops: list[str] = []
+
+    def stay(u: str):
+        hops.append(u)
+        if u != url or len(hops) > 1:
+            raise AtsError(f"{url} leads off to {str(u)[:160]}, which is not this tenant's own feed "
+                           f"(the feed answers in place), so it is not read as a board with nothing "
+                           f"open")
+    resp = follow(url, lambda u: _one(u, stream=True), may=stay)
+    try:
+        status = getattr(resp, "status_code", None)
+        if status == 429:
+            _back_off(url, resp)
+        if status != 200:
+            raise AtsError(f"HTTP {status} for {url}")
+        raw = bytearray()
+        quit_at = time.monotonic() + ANSWER_SECONDS
+        try:
+            for chunk in _answer_chunks(resp):
+                raw += chunk
+                if len(raw) > TRAKSTAR_FEED_MAX:
+                    raise AtsError(f"more than {TRAKSTAR_FEED_MAX:,} bytes, this reader's cap: it is "
+                                   f"not read, and never read in part ({url})")
+                if time.monotonic() > quit_at:
+                    raise AtsError(f"no whole answer in {ANSWER_SECONDS} seconds, this reader's limit: "
+                                   f"it is not read, and never read in part ({url})")
+        except requests.RequestException as exc:
+            raise AtsError(f"network error: {exc}") from exc
+    finally:
+        try:
+            resp.close()
+        except Exception:                          # noqa: BLE001
+            pass
+    return bytes(raw)
+
+
 def trakstar_board(ref) -> tuple[str, str, list[dict]]:
     """(the feed's address, the employer it states or "", its rows), or
     AtsError: one request, which the identity probe makes the same way."""
     slug = trakstar_slug(ref)
     url = TRAKSTAR_FEED.format(slug=slug)
-    feed = trakstar_feed(_page(url, same_host=True).text or "", url)
+    feed = trakstar_feed(_trakstar_read(url), url)
     name, rows = trakstar_name(feed), trakstar_rows(feed, slug, url)
     if not rows and not name:
         raise AtsError(f"{url} lists no posting and does not state whose board it is ('Jobs at X' "

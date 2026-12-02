@@ -23903,21 +23903,31 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
     states about whose it is. Held to what was measured on three live tenants (RideCo 7
     postings, Selerix 0, Focus School Software 0) before a line was written.
 
-    THE READ is ONE request, the tenant's feed on its own host, through the repo's page
-    fetch (robots.txt at every hop, the crawler's own name, the host gate): a hop off the
-    host is refused before it is asked, a 404, a 5xx and the network failing are errors.
+    THE READ is ONE request, the tenant's feed on its own host, as a bounded stream that
+    answers in place (as the Jobvite, JobScore and amazon.jobs feeds are read): robots.txt
+    at every hop, the crawler's own name, the host gate, redirects off, the body refused past
+    ats.TRAKSTAR_FEED_MAX as it arrives (and, with the shared clock checks, past
+    ats.ANSWER_SECONDS), and NO redirect followed - not to another host or tenant, not to
+    the same host on another port or in http, not to the feed itself again (which was asked
+    eleven times) - each refused before it is asked anything; a 404, a 5xx and the network
+    failing are errors; nothing is ever written to the HTTP cache or asked with a validator.
     It is parsed as XML by name and by place with a DOCTYPE or an ENTITY refused: nobody's
     name in an element nobody asked for (the team), an <item> anywhere but directly under
-    the one <channel> an error, a field given twice or holding markup not read. A ROW is
-    the title, the public address (https, the tenant's lower-case host, /jobs/<id>, its
-    id the guid's last segment, which the link must name too), the ad as text, and the
-    place from the three separate elements - never a pubDate as a posted date (it is the
-    day of the last touch, at midnight +0530), never a mode, and a part that is a bare
-    two-letter code left out where the country is another's ('Toronto, ON, CA' is not
-    California). An item that is not a posting of THIS tenant is an error: a board is
+    the one <channel> (in any namespace) an error, the channel's own title and description
+    read from the channel and nowhere else, a field given twice or holding markup not read.
+    A ROW is the title, the public address (https, the tenant's lower-case host, /jobs/<id>
+    with an id of 3 to 20 letters and digits, the guid's last segment, which the link must
+    name too), the ad as text, and the place from the three separate elements, which must
+    be there in the vendor's own namespace (postings and not one place element is an error,
+    and so is one given twice or holding markup: a place that says nothing is not abroad,
+    so a posting abroad read with none would pass as a US one) - never a pubDate as a posted
+    date (it is the day of the last touch, at midnight +0530), never a mode, and a part that
+    is a bare two-letter code left out where the country is another's ('Toronto, ON, CA' is
+    not California). An item that is not a posting of THIS tenant is an error: a board is
     never read in part. A ZERO is a zero only where the channel states whose it is: 'Jobs
-    at X' over 'Current open positions at X' - and that is in the body, so a feed
-    replayed from the HTTP cache (a 304 hands back the body alone) reads the same.
+    at X' over 'Current open positions at X', each opening exactly the vendor's own sentence
+    (the name is cut by length, so an opening of another sentence and the same length is
+    refused on its own) - and that is in the body, which is all the reader believes.
 
     THE PROBE states that one name, only where the two agree, with no host and so no
     verdict when it states none (the slug equals the company's domain on every tenant).
@@ -23938,10 +23948,43 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
             self.headers = __import__("requests").structures.CaseInsensitiveDict(headers or {})
             self.content, self.encoding = text.encode("utf-8"), "utf-8"
 
+        def iter_content(self, chunk_size=1):
+            for i in range(0, len(self.content), chunk_size):
+                yield self.content[i:i + chunk_size]
+
         def json(self):
             return json.loads(self.text)
 
         def close(self):
+            pass
+
+    class Endless(Resp):
+        """An answer far past the cap, sent in chunks as a wire sends it: a reader that takes
+        .content pulls every chunk down before it can refuse it, as requests does."""
+        def __init__(self, chunks=1000, size=65536):
+            self.pulled = 0
+            super().__init__(200, "", {"Content-Type": "application/rss+xml; charset=utf-8"})
+            self.chunks, self.size = chunks, size
+
+        def iter_content(self, chunk_size=1):
+            for _ in range(self.chunks):
+                self.pulled += 1
+                yield b"<rss>" + b" " * (self.size - 5)
+
+        @property
+        def content(self):
+            return b"".join(self.iter_content())
+
+        @content.setter
+        def content(self, _value):
+            pass
+
+        @property
+        def text(self):
+            return self.content.decode("utf-8")
+
+        @text.setter
+        def text(self, _value):
             pass
 
     def get(url, **kw):
@@ -24007,10 +24050,11 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
             errors += fail(f"trakstar: one read asked {[u for u, _kw in sent]}, robots.txt of {asked} and "
                            f"the gate for {gated}, not the feed once each")
         kw = sent[0][1] if sent else {}
-        if kw.get("allow_redirects") is not False \
+        if kw.get("allow_redirects") is not False or kw.get("stream") is not True \
                 or (kw.get("headers") or {}).get("User-Agent") != ats.UA["User-Agent"]:
-            errors += fail(f"trakstar: the feed was not asked with redirects off, under the crawler's own "
-                           f"name: {kw}")
+            errors += fail(f"trakstar: the feed was not asked with redirects off, as a stream (a body "
+                           f"requests pulls down whole is past any cap before it is looked at), under "
+                           f"the crawler's own name: {kw}")
         if any(r["posted"] is not None or r["mode"] is not None for r in rows or []):
             errors += fail(f"trakstar: a posted date or a mode was published, which the feed does not "
                            f"state (its pubDate is the day of the last touch, at midnight +0530): "
@@ -24068,13 +24112,45 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
                            f"({exc}, asked {[u for u, _kw in sent]})")
 
         # ---- the manners: never off the host, never a zero from a failure -------------
-        off = "https://www.trakstar.com/products/hire"
-        refused("a feed that redirects to Trakstar's own site", {FEED: Resp(302, "", {"Location": off})})
-        if off in [u for u, _kw in sent] or off in asked:
-            errors += fail(f"trakstar: a hop off the tenant's host was asked for, or asked of robots.txt: "
-                           f"{[u for u, _kw in sent]} {asked}")
-        refused("a feed that redirects to another tenant's", {FEED: Resp(
-            301, "", {"Location": "https://othergov.hire.trakstar.com/jobfeeds/othergov"})})
+        # THE FEED ANSWERS IN PLACE: a redirect to anywhere at all - Trakstar's own site, another
+        # tenant, the feed itself again (follow() asked that eleven times over), the same host on
+        # another port or in http, the tenant's own page - is an error, refused before the place it
+        # names is asked anything, robots.txt included. One request is all it costs.
+        for why, code, where in (
+                ("Trakstar's own site", 302, "https://www.trakstar.com/products/hire"),
+                ("another tenant's feed", 301, "https://othergov.hire.trakstar.com/jobfeeds/othergov"),
+                ("the feed itself again", 302, FEED),
+                ("the feed in other capitals", 301, "https://acmegov.hire.trakstar.com/jobfeeds/AcmeGov"),
+                ("the same host on another port", 301, "https://acmegov.hire.trakstar.com:8443/jobfeeds/acmegov"),
+                ("the same host in http", 301, "http://acmegov.hire.trakstar.com/jobfeeds/acmegov"),
+                ("the tenant's own page", 307, "https://acmegov.hire.trakstar.com/"),
+                ("a path on the same host", 308, "/jobfeeds/other")):
+            refused(f"a feed that redirects to {why}", {FEED: Resp(code, "", {"Location": where})})
+            if [u for u, _kw in sent] != [FEED] or asked != [FEED] or gated != [FEED]:
+                errors += fail(f"trakstar: a feed redirecting to {why} was followed, or its target was asked "
+                               f"for or asked of robots.txt: asked {[u for u, _kw in sent]}, robots.txt "
+                               f"{asked}, the gate {gated}: it is one request, and the hop is refused first")
+        # THE CAP: a feed of exactly the cap is read, one byte more is refused, and an answer far past
+        # it is stopped as it arrives, never pulled down whole to be refused
+        keep_cap = ats.TRAKSTAR_FEED_MAX
+        try:
+            size = len(MAIN.encode("utf-8"))
+            ats.TRAKSTAR_FEED_MAX = size
+            rows, exc = read(MAIN)
+            if exc or len(rows or []) != 6:
+                errors += fail(f"trakstar: a feed of exactly the cap ({size} bytes) was not read ({exc})")
+            ats.TRAKSTAR_FEED_MAX = size - 1
+            exc = refused("a feed one byte past the cap", MAIN)
+            if "bytes, this reader's cap" not in str(exc):
+                errors += fail(f"trakstar: a feed past the cap was refused for another reason: {exc}")
+            ats.TRAKSTAR_FEED_MAX = 100_000
+            wire = Endless()
+            refused("an answer far past the cap", {FEED: wire})
+            if wire.pulled > 3:
+                errors += fail(f"trakstar: an endless answer was pulled down {wire.pulled} chunks of 64 KB "
+                               f"before it was refused: a body past the cap is stopped as it arrives")
+        finally:
+            ats.TRAKSTAR_FEED_MAX = keep_cap
         for why, answer in (("a 404 (a slug that is no tenant)", None), ("a 500", Resp(500, "boom")),
                             ("the network failing", ats.AtsError("network error: down")),
                             ("a 403", Resp(403, MAIN)), ("a challenge page", "<html><title>Just a moment</title></html>")):
@@ -24145,6 +24221,44 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
                 ("RSS 0.91", MAIN.replace('version="2.0"', 'version="0.91"')),
                 ("an RSS feed with no version", MAIN.replace(' version="2.0"', ""))):
             refused(why, body)
+
+        # ---- a place that does not read is an error, never a blank ---------------------
+        # (a posting abroad read with no place is not abroad: ats._abroad, and it would be listed as
+        # a US one) - the three elements are the vendor's own, in its namespace, exactly
+        two_items = _tk_feed(_tk_item(), _tk_item("fk0zbbb"))
+        for why, body in (
+                ("the vendor's namespace moved to another address",
+                 two_items.replace("https://recruiterbox.com/rss/job/", "https://hire.trakstar.com/rss/job/")),
+                ("the vendor's namespace with no last slash",
+                 two_items.replace("https://recruiterbox.com/rss/job/", "https://recruiterbox.com/rss/job")),
+                ("the vendor's namespace in other capitals",
+                 two_items.replace("https://recruiterbox.com/rss/job/", "https://Recruiterbox.com/rss/job/")),
+                ("the three elements with no namespace at all",
+                 two_items.replace(' xmlns:job="https://recruiterbox.com/rss/job/"', "").replace("job:", "")),
+                ("the three elements renamed",
+                 two_items.replace("job:locationCity", "job:city").replace("job:locationState", "job:state")
+                 .replace("job:locationCountry", "job:country")),
+                ("the three elements dropped", re.sub(r"<job:location(?:City|State|Country)>[^<]*</job:location"
+                                                      r"(?:City|State|Country)>", "", two_items))):
+            refused(f"postings and {why}", body)
+        item = _tk_item()
+        for why, body in (
+                ("a place element given twice",
+                 _tk_feed(_tk_item(extra="<job:locationCountry>Canada</job:locationCountry>"))),
+                ("a place element that holds markup of its own",
+                 _tk_feed(item.replace("<job:locationCountry>United States</job:locationCountry>",
+                                       "<job:locationCountry>United <b>States</b></job:locationCountry>"))),
+                ("a place element given twice and empty",
+                 _tk_feed(_tk_item(extra="<job:locationCity/>")))):
+            refused(f"a posting with {why}", body)
+        # (an element there and empty is a place that says nothing, and reads as one; a feed whose
+        # postings carry them in part is read, as measured: the vendor writes all three on every item)
+        rows, exc = read(_tk_feed(_tk_item(), re.sub(
+            r"<job:location(?:City|State|Country)>[^<]*</job:location(?:City|State|Country)>", "",
+            _tk_item("fk0zbbb"))))
+        if exc or [r["location"] for r in rows or []] != ["Austin, Texas, United States", ""]:
+            errors += fail(f"trakstar: a posting with no place elements beside one that has them was not "
+                           f"read with a blank place ({exc}): {[r['location'] for r in rows or []]}")
 
         # ---- an item is a posting of THIS tenant, or the board is not read ------------
         for why, item in (
@@ -24228,46 +24342,49 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
         if gone["failed"] != "gone" or gone["names"]:
             errors += fail(f"trakstar: a slug that is no tenant (a 404) did not read as gone: {gone}")
 
-        # ---- a cached answer keeps what vouches for an empty feed ----------------------
+        # ---- never the HTTP cache: what vouches for an empty feed is in its body -------
         import tempfile
 
         def answer(*seq):
             seq = list(seq)
 
-            def cached_get(url, **kw):
-                sent.append(("cond" if (kw.get("headers") or {}).get("If-Modified-Since") else "plain", url))
+            def served_get(url, **kw):
+                heads = kw.get("headers") or {}
+                sent.append(("cond" if heads.get("If-Modified-Since") or heads.get("If-None-Match")
+                             else "plain", url))
                 return seq.pop(0) if seq else Resp(500)
-            return cached_get
+            return served_get
         with tempfile.TemporaryDirectory() as tmp:
             ats.HTTP_CACHE = pathlib.Path(tmp)
+            said = {"Content-Type": "application/rss+xml; charset=utf-8",
+                    "Last-Modified": "Mon, 30 Nov 2026 18:30:00 GMT", "ETag": 'W/"0a1b2c"'}
             for label, body, want in (("empty", _ID_TRAKSTAR_EMPTY, []), ("full", MAIN, WANT)):
                 for f in pathlib.Path(tmp).glob("*"):
                     f.unlink()
-                first = Resp(200, body, {"Content-Type": "application/rss+xml; charset=utf-8",
-                                         "Last-Modified": "Mon, 30 Nov 2026 18:30:00 GMT"})
                 sent.clear()
-                ats.requests.get = answer(first, Resp(304))
+                ats.requests.get = answer(Resp(200, body, said), Resp(200, body, said))
                 one = ats.fetch({"type": "trakstar", "ref": SLUG})
-                try:
-                    two = ats.fetch({"type": "trakstar", "ref": SLUG})
-                except ats.AtsError as exc:
-                    two = [("the cached read raised", str(exc)[:80])]
-                if [k for k, _ in sent] != ["plain", "cond"] or one != two \
-                        or [(r.get("title"), r.get("location")) if isinstance(r, dict) else r
-                            for r in two] != [(t, w) for t, w, _j in want]:
-                    errors += fail(f"trakstar: the {label} feed read {one!r} and then, replayed from the "
-                                   f"cache by a 304 that carries nothing but its status, {two!r} "
-                                   f"({sent}): what vouches for a feed is in its body, never a header")
-            for f in pathlib.Path(tmp).glob("*"):
-                f.unlink()
+                two = ats.fetch({"type": "trakstar", "ref": SLUG})
+                if [k for k, _ in sent] != ["plain", "plain"] or one != two or any(pathlib.Path(tmp).iterdir()) \
+                        or [(r.get("title"), r.get("location")) for r in two] != [(t, w) for t, w, _j in want]:
+                    errors += fail(f"trakstar: the {label} feed was cached, or asked with a validator, or did "
+                                   f"not read the same twice ({sent}, {[f.name for f in pathlib.Path(tmp).iterdir()]}"
+                                   f"): the reader asks plainly each time and keeps nothing")
+            # a 304 nobody asked for (no validator was sent, so none can be answered) is an error,
+            # never the board and never a zero
+            sent.clear()
+            ats.requests.get = answer(Resp(304))
+            try:
+                got = ats.fetch({"type": "trakstar", "ref": SLUG})
+                errors += fail(f"trakstar: a 304 answering a plain ask was read as a board: {got!r}")
+            except ats.AtsError:
+                pass
             nameless = _tk_feed(title="Acme Gov Systems")
-            ats.requests.get = answer(Resp(200, nameless, {"Last-Modified": "Mon, 30 Nov 2026 18:30:00 GMT"}),
-                                      Resp(304))
             for n in (1, 2):
+                ats.requests.get = answer(Resp(200, nameless, said))
                 try:
                     ats.fetch({"type": "trakstar", "ref": SLUG})
-                    errors += fail(f"trakstar: an empty feed that names nobody was a zero on read {n}"
-                                   f"{' from the cache' if n == 2 else ''}")
+                    errors += fail(f"trakstar: an empty feed that names nobody was a zero on read {n}")
                 except ats.AtsError:
                     pass
     finally:
@@ -29657,7 +29774,7 @@ def check_ibmcareers_reads_the_sales_area_whole_and_proves_its_filter() -> int:
 
 
 def check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes() -> int:
-    """The amazon.jobs, IBM and Oracle readers read an answer as a stream, refused past a byte cap as it
+    """The amazon.jobs, IBM, Oracle and Trakstar readers read an answer as a stream, refused past a byte cap as it
     arrives. requests' timeout is per socket read, so a host that drips a few bytes every few seconds
     kept such a reader for hours (5 bytes a second would take IBM's 1 MB about 55 hours, holding one of
     build_board's ten workers or refresh.py's only one): the whole answer must also arrive within
@@ -29698,7 +29815,8 @@ def check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes() -> int:
 
     helpers = (("amazon.jobs", lambda: ats._aj_get("https://www.amazon.jobs/en/search.json?x=1")),
                ("IBM", lambda: ats._ibmc_post({"size": 1})),
-               ("Oracle", lambda: ats._ora_take("https://acme.fa.us2.oraclecloud.com/x", 3_000_000)))
+               ("Oracle", lambda: ats._ora_take("https://acme.fa.us2.oraclecloud.com/x", 3_000_000)),
+               ("Trakstar", lambda: ats._trakstar_read("https://acmegov.hire.trakstar.com/jobfeeds/acmegov")))
     held = (ats.follow, ats.time)
     try:
         ats.time = types.SimpleNamespace(monotonic=lambda: clock["t"], sleep=lambda s: None)
@@ -29725,7 +29843,8 @@ def check_a_streamed_read_is_bounded_by_the_clock_as_well_as_its_bytes() -> int:
                 got, exc = call(), None
             except ats.AtsError as e:
                 got, exc = None, e
-            ok = exc is None and (got[0] == b'{"ok":1}' if what == "Oracle" else got == {"ok": 1})
+            ok = exc is None and (got[0] == b'{"ok":1}' if what == "Oracle"
+                                  else got == b'{"ok":1}' if what == "Trakstar" else got == {"ok": 1})
             if not ok:
                 errors += fail(f"{what}: a slow answer that finished in 50 seconds was not read whole "
                                f"(the limit is not a hair trigger): {exc or got!r}")
@@ -29799,7 +29918,8 @@ def check_a_real_dripping_answer_is_stopped_by_the_clock() -> int:
 
     helpers = (("amazon.jobs", lambda: ats._aj_get("https://www.amazon.jobs/en/search.json?x=1")),
                ("IBM", lambda: ats._ibmc_post({"size": 1})),
-               ("Oracle", lambda: ats._ora_take("https://acme.fa.us2.oraclecloud.com/x", 3_000_000)))
+               ("Oracle", lambda: ats._ora_take("https://acme.fa.us2.oraclecloud.com/x", 3_000_000)),
+               ("Trakstar", lambda: ats._trakstar_read("https://acmegov.hire.trakstar.com/jobfeeds/acmegov")))
     held = (ats.follow, ats.ANSWER_SECONDS)
     try:
         ats.ANSWER_SECONDS = 1
