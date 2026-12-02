@@ -103,7 +103,7 @@ _PROMOTE_ATS_HOSTS = (
     "jobscore.com", "comeet.com", "teamtailor.com", "trinethire.com",
     "applicantpro.com", "hirehive.com", "hrmdirect.com", "ttcportals.com",
     "jobvite.com", "dayforcehcm.com", "adp.com", "gnahiring.com", "trakstar.com",
-    "oraclecloud.com", "paycomonline.net",
+    "recruiterbox.com", "oraclecloud.com", "paycomonline.net",
     "hirebridge.com",
     "isolvedhire.com",
     "pinpointhq.com",
@@ -460,6 +460,15 @@ def board_url(c: dict) -> str | None:
         # website
         try:
             return ats.jobscore_page(ref)
+        except ats.AtsError:
+            return c.get("website")
+    if kind == "trakstar":
+        # the tenant's own careers page, <slug>.hire.trakstar.com: every opening
+        # on it, each linking its posting - never the feed, which is for
+        # programs, and never a ref that is no slug (an address would have been
+        # published as it stood): their website
+        try:
+            return ats.trakstar_page(ref)
         except ats.AtsError:
             return c.get("website")
     if kind == "clearcompany":

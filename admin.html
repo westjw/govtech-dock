@@ -5169,6 +5169,13 @@ function boardUrlFor(f, c){
   if (f.type === 'jobscore')
     return (typeof r === 'string' && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(r.trim()))
       ? 'https://careers.jobscore.com/careers/' + r.trim() : '#';
+  // a Trakstar Hire board is its tenant's slug (lower case); a person opens the
+  // tenant's careers page (as build_board.board_url links it), never the feed,
+  // which is for programs
+  if (f.type === 'trakstar')
+    return (typeof r === 'string' && /^[A-Za-z0-9](?:[A-Za-z0-9-]{0,61}[A-Za-z0-9])?$/.test(r.trim())
+            && !/^(?:www|app|api)$/i.test(r.trim()))
+      ? 'https://' + r.trim().toLowerCase() + '.hire.trakstar.com/' : '#';
   // a ClearCompany board is its hosted site's slug; a person opens the hosted
   // site (as build_board.board_url links it), never the tenant host, which
   // robots.txt closes; 'internal' is no board

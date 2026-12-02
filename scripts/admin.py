@@ -949,7 +949,7 @@ ATS_HOSTS = (
     "jobscore.com", "comeet.com", "teamtailor.com", "trinethire.com",
     "applicantpro.com", "hirehive.com", "hrmdirect.com", "ttcportals.com",
     "jobvite.com", "dayforcehcm.com", "adp.com", "ycombinator.com",
-    "gnahiring.com", "trakstar.com", "oraclecloud.com", "paycomonline.net",
+    "gnahiring.com", "trakstar.com", "recruiterbox.com", "oraclecloud.com", "paycomonline.net",
     "gem.com",
     "hirebridge.com",
     "isolvedhire.com",
@@ -5913,7 +5913,7 @@ def sweep_gaps(c: dict, board_org: dict | None, news: dict,
 STRUCTURED_ATS = {"ashby", "greenhouse", "lever", "workable", "recruitee",
                   "breezy", "smartrecruiters", "bamboohr", "workday",
                   "rippling", "jazzhr", "icims", "paylocity", "oracle",
-                  "jibe", "adp", "gusto", "gem", "hirebridge", "applicantpro", "teamtailor", "pinpoint", "zohorecruit", "comeet", "jobvite", "jobvitefeed", "trinethire", "jobscore", "clearcompany", "phenom", "eightfold", "successfactors", "amazonjobs", "ibmcareers"}
+                  "jibe", "adp", "gusto", "gem", "hirebridge", "applicantpro", "teamtailor", "pinpoint", "zohorecruit", "comeet", "trakstar", "jobvite", "jobvitefeed", "trinethire", "jobscore", "clearcompany", "phenom", "eightfold", "successfactors", "amazonjobs", "ibmcareers"}
 
 
 def q_sweep(companies, board, category: str | None = None,

@@ -70,7 +70,7 @@ _ATS_HOSTS = (
     "jobscore.com", "comeet.com", "teamtailor.com", "trinethire.com",
     "applicantpro.com", "hirehive.com", "hrmdirect.com", "ttcportals.com",
     "jobvite.com", "dayforcehcm.com", "adp.com", "ycombinator.com",
-    "gnahiring.com", "trakstar.com", "oraclecloud.com", "paycomonline.net",
+    "gnahiring.com", "trakstar.com", "recruiterbox.com", "oraclecloud.com", "paycomonline.net",
     "gem.com",
     "hirebridge.com",
     "isolvedhire.com",

@@ -40,6 +40,8 @@ Where the description lives, per board (measured, 2026-08-23):
                  this is "not seen yet", not "does not happen".
     jobvitefeed  description, every job's whole ad, in the account's one feed:
                  always each row's jd, flag or no flag (2026-11-23)
+    trakstar     description, every posting's whole ad, in the tenant's one RSS
+                 feed: always each row's jd, flag or no flag (2026-12-02)
 
   one extra request per posting (behind FETCH_DETAILS, off by default)
     bamboohr     /careers/<id>/detail  -> description + a compensation field
@@ -4741,6 +4743,287 @@ def fetch_comeet(ref) -> list[dict]:
                     "jd": "\n\n".join(p for p in (plain_html(d.get("value") or "") for d in details)
                                        if p)})
     return out
+
+# ---- trakstar: Trakstar Hire (formerly Recruiterbox), <slug>.hire.trakstar.com
+#
+# Every tenant serves a plain public RSS 2.0 feed of its whole board at
+# https://<slug>.hire.trakstar.com/jobfeeds/<slug>: each posting's title, its
+# whole ad (escaped HTML), and its place as three separate elements, the
+# employer's own name in the channel's title ('Jobs at X') and description
+# ('Current open positions at X') even when nothing is open. Measured
+# 2026-12-02 on three tenants (RideCo 7, Selerix 0, Focus School Software 0):
+# robots.txt allows the feed (it closes /prepare* and /published_jobs_list_v2*,
+# the board's own list endpoint, which is NEVER asked), and nothing needed a
+# cookie, a token or a script. One request is the whole board: one answer held
+# all 7 of RideCo's postings, as many as its page and its sitemap list. Whether
+# the feed caps a board far larger than that is not measured.
+#
+# THE REF IS THE TENANT'S SLUG, lowered (a host is lower case, and the feed's
+# path ignores case: /jobfeeds/rideco and /jobfeeds/RideCo are one answer), one
+# DNS label's shape and nothing else - never an address. The feed is asked on
+# the tenant's own host through _page (robots.txt at every hop, the crawler's
+# own name, the host gate, the HTTP cache), and a hop off that host is refused
+# before it is asked. RideCo's feed, asked with its own Last-Modified, answered a
+# full 200 and not a 304 (2026-12-02; an empty board's Last-Modified is the
+# moment it was asked), so the cache saves nothing here, and what it would
+# replay is the body alone: everything this reader believes is in the body.
+#
+# PARSED AS XML, BY NAME AND BY PLACE, AND NOTHING ELSE IS READ: expat with
+# namespaces, a DOCTYPE or an ENTITY declaration refused before anything it
+# declares is read, the root <rss version="2.0">, one <channel>, every <item>
+# directly under it. Of the channel its <title> and <description>; of each
+# item its <title>, <link>, <guid>, <description> and the three elements of the
+# vendor's own namespace (https://recruiterbox.com/rss/job/) that say where it
+# is: locationCity, locationState, locationCountry. The characters of every
+# other element are dropped as the parser meets them (the posting's team, its
+# type, its close date, the pubDate), and a field given twice or holding markup
+# of its own is not read.
+#
+# A ROW: the title; the url the public one - https, the tenant's own lower-case
+# host, /jobs/<id> with no trailing slash, the address the vendor's own
+# redirect lands on (the feed writes http:// and the name's own capitals:
+# http://RideCo.hire.trakstar.com/jobs/fk0zcqc answers 302 to
+# https://rideco.hire.trakstar.com/jobs/fk0zcqc) - its id the guid's last path
+# segment, which the link must name too; the ad the item's description, reduced
+# to text as every reader does; the place the three elements, joined (below).
+# No mode (remote and hybrid are on the board's page only, never in the feed),
+# no pay field (a '$' in the ad's text is read by plain_rows, and where the row
+# is abroad it is no pay: 7 of RideCo's 7 are in Ontario).
+#
+# NO POSTED DATE. <pubDate> is midnight in +0530, and it is not the day a job
+# was posted: a posting whose sitemap lastmod and page JSON-LD both say 2026-10-30
+# carries a pubDate of 2026-12-01 (the day it was last touched, it reads like),
+# and a day later than it was posted would put a stale job in this week's
+# list. It is not read, so the board keeps its first-seen day.
+#
+# A PLACE THE BOARD CAN READ. roles.geography reads a trailing two-letter code
+# as a US state ('Toronto, ON, CA' is California), so where the country is not
+# the United States a part that is a bare two-letter code is left out - the
+# city and what is spelt out stay ('Waterloo, Ontario, Canada') - and the
+# country goes to office_hint, where it settles is_us and what a '$' means.
+# All three elements measured are full names (Waterloo / Ontario / Canada);
+# how a US posting is written (state or code, 'United States' or 'US') is not
+# measured, and every spelling of it reads as it is.
+#
+# AN EMPTY FEED IS A ZERO ONLY WHEN IT SAYS WHOSE IT IS: a channel with no item
+# whose title does not read 'Jobs at X' over a description that says 'Current
+# open positions at X' (the same X) is an error, never a zero - and so is
+# anything that does not read as the feed above (a page, a challenge, a feed
+# cut short, a root that is not <rss>), an <item> anywhere but directly under
+# the channel, an item that does not read as a posting of THIS tenant (no
+# title, no guid on its host, a link that names another posting), and any
+# answer but a 200 (a slug that is not a tenant answers 404: gone). A board is
+# never read in part.
+TRAKSTAR_HOST = "hire.trakstar.com"
+TRAKSTAR_FEED = "https://{slug}.hire.trakstar.com/jobfeeds/{slug}"
+TRAKSTAR_PAGE = "https://{slug}.hire.trakstar.com/"
+TRAKSTAR_NS = "https://recruiterbox.com/rss/job/|"
+TRAKSTAR_TITLE, TRAKSTAR_BLURB = "Jobs at ", "Current open positions at "
+_TRAKSTAR_SLUG = re.compile(r"[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?")
+_TRAKSTAR_PLACE_FIELDS = ("locationCity", "locationState", "locationCountry")
+# a posting's id: the last segment of /jobs/<id> (fk0zcqc, fk0zirt, fk0zn9d)
+_TRAKSTAR_POSTING = re.compile(r"/jobs/([A-Za-z0-9]{3,20})/?")
+
+
+class _TrakstarRefused(Exception):
+    """A feed the parser stops reading at once (a DOCTYPE or an ENTITY, a root
+    that is not <rss>, an <item> out of place), raised out of an expat handler."""
+
+
+def trakstar_slug(ref) -> str:
+    """The tenant a ref names, lowered, or AtsError (for anything that is not
+    one DNS label: an address, a path, a number, a list - a ref is text)."""
+    slug = _text(ref).lower() if isinstance(ref, str) else ""
+    if not _TRAKSTAR_SLUG.fullmatch(slug) or slug in ("www", "app", "api"):
+        raise AtsError(f"not a trakstar board: {ref!r} (a Trakstar Hire board is its tenant's "
+                       f"slug, as <slug>.{TRAKSTAR_HOST} names it)")
+    return slug
+
+
+def trakstar_page(ref) -> str:
+    """The board's own careers page, where a person looks (build_board.
+    board_url): every opening on it, each linking its posting. Never the feed
+    (it is for programs) and never read by this reader."""
+    return TRAKSTAR_PAGE.format(slug=trakstar_slug(ref))
+
+
+def trakstar_feed(text: str, url: str = "the feed") -> dict:
+    """What a feed says in the places this reader reads, and nothing else:
+    {"title", "description", "items"}, each item {"title", "link", "guid",
+    "description", "locationCity", "locationState", "locationCountry"}. A
+    field is a list holding what it said each time it appeared (_MARKUP where
+    it held markup of its own).
+
+    The characters of every element not named here are never kept: the parser
+    drops them as it meets them. AtsError for a feed that declares a DOCTYPE
+    or an ENTITY, does not read as XML (cut short, a bare '&', an entity XML
+    does not define, junk after it), whose root is not <rss version="2.0">
+    holding one <channel>, or that holds an element named item anywhere but
+    directly under that channel (a posting wrapped in another element would be
+    lost while the rest were read)."""
+    feed: dict = {"title": [], "description": [], "items": []}
+    stack: list[str] = []
+    here: dict = {"item": None, "into": None, "key": None, "depth": 0, "channels": 0}
+
+    def refuse(*_args):
+        raise _TrakstarRefused("declares a DOCTYPE or an ENTITY")
+
+    def begin(into: dict, key: str):
+        into.setdefault(key, []).append([])
+        here.update(into=into, key=key, depth=len(stack))
+
+    def start(name, attrs):
+        stack.append(name)
+        depth = len(stack)
+        if depth > 1 and name.rsplit("|", 1)[-1] == "item" \
+                and (depth != 3 or name != "item" or stack[1] != "channel"):
+            raise _TrakstarRefused(f"holds an <item> other than directly under its <channel> "
+                                   f"(<{name[-60:]}> at depth {depth}), whose posting would be lost")
+        if here["into"] is not None:
+            # markup inside a field this reads: that field is not read
+            here["into"][here["key"]][-1] = _MARKUP
+            return
+        if depth == 1:
+            if name != "rss" or attrs.get("version") != "2.0":
+                raise _TrakstarRefused(f"is not an RSS 2.0 feed (its root is <{name[-60:]}>, "
+                                       f"version {str(attrs.get('version'))[:20]!r})")
+        elif depth == 2:
+            if name == "channel":
+                here["channels"] += 1
+        elif depth == 3 and stack[1] == "channel":
+            if name == "item":
+                here["item"] = {}
+            elif name in ("title", "description"):
+                begin(feed, name)
+        elif depth == 4 and here["item"] is not None and stack[2] == "item":
+            if name in ("title", "link", "guid", "description"):
+                begin(here["item"], name)
+            elif name.startswith(TRAKSTAR_NS) and name[len(TRAKSTAR_NS):] in _TRAKSTAR_PLACE_FIELDS:
+                begin(here["item"], name[len(TRAKSTAR_NS):])
+
+    def end(name):
+        depth = len(stack)
+        if here["into"] is not None and depth == here["depth"]:
+            parts = here["into"][here["key"]]
+            if isinstance(parts[-1], list):
+                parts[-1] = "".join(parts[-1])
+            here["into"] = None
+        elif depth == 3 and name == "item" and here["item"] is not None:
+            feed["items"].append(here["item"])
+            here["item"] = None
+        stack.pop()
+
+    def chars(data):
+        into = here["into"]
+        if into is not None and len(stack) == here["depth"] and isinstance(into[here["key"]][-1], list):
+            into[here["key"]][-1].append(data)
+
+    p = xml.parsers.expat.ParserCreate(namespace_separator="|")
+    p.buffer_text = True
+    p.StartDoctypeDeclHandler = refuse
+    p.EntityDeclHandler = refuse
+    p.UnparsedEntityDeclHandler = refuse
+    p.NotationDeclHandler = refuse
+    p.SetParamEntityParsing(xml.parsers.expat.XML_PARAM_ENTITY_PARSING_NEVER)
+    p.StartElementHandler, p.EndElementHandler, p.CharacterDataHandler = start, end, chars
+    try:
+        p.Parse(text, True)
+    except _TrakstarRefused as exc:
+        raise AtsError(f"{url} {exc}: refused, and nothing it lists is read") from None
+    except xml.parsers.expat.ExpatError as exc:
+        raise AtsError(f"{url} does not read as XML ({exc}): a feed cut short, a page or not a "
+                       f"feed, and never read in part") from None
+    if here["channels"] != 1:
+        raise AtsError(f"{url} holds {here['channels']} channels, not the one a Trakstar Hire "
+                       f"feed is: it is not read")
+    return feed
+
+
+def trakstar_name(feed: dict) -> str:
+    """The employer a feed states, or "": its channel's <title> reading 'Jobs
+    at X' over a <description> reading 'Current open positions at X', the same
+    X, each given once. Both must agree; either alone, or two that differ,
+    states nobody."""
+    title = _text(html_lib.unescape(_js_one(feed, "title") or ""))
+    blurb = _text(html_lib.unescape(_js_one(feed, "description") or ""))
+    if not title.startswith(TRAKSTAR_TITLE) or not blurb.startswith(TRAKSTAR_BLURB):
+        return ""
+    name = title[len(TRAKSTAR_TITLE):]
+    return name if name and name == blurb[len(TRAKSTAR_BLURB):] else ""
+
+
+def trakstar_posting(href, slug: str) -> str | None:
+    """The id a posting's address names - http or https, the tenant's own host
+    in any capitals, /jobs/<id> with or without a last slash, no query - on
+    board `slug`; or None for any other address."""
+    try:
+        parts = urllib.parse.urlsplit(_text(href))
+        port = parts.port
+    except ValueError:
+        return None
+    m = _TRAKSTAR_POSTING.fullmatch(parts.path or "")
+    if (parts.scheme not in ("http", "https") or (parts.hostname or "").lower() != f"{slug}.{TRAKSTAR_HOST}"
+            or port or "@" in parts.netloc or parts.query or parts.fragment or not m):
+        return None
+    return m.group(1)
+
+
+def trakstar_place(city: str, state: str, country: str) -> str:
+    """A place as the board shows it: the city, the state and the country the
+    three elements gave, joined - except that where a country is given and it
+    is not the United States, no part that is a bare two-letter code stays,
+    which roles.geography reads as a US state (see A PLACE THE BOARD CAN READ
+    above). Where the country is the United States, or none is given, every
+    part stays as written."""
+    parts = [p for p in (city, state, country) if p]
+    if country and country.lower().replace(".", "") not in _US_COUNTRY:
+        parts = [p for p in parts if not re.fullmatch(r"[A-Za-z]{2}", p)]
+    return ", ".join(parts)
+
+
+def trakstar_rows(feed: dict, slug: str, url: str = "the feed") -> list[dict]:
+    """One row a posting, or AtsError for an item that does not read as a
+    posting of this tenant: the feed is the board, so an item it cannot read
+    is never left out of a board published as whole."""
+    rows, ids = [], set()
+    for item in feed["items"]:
+        title = _text(_js_one(item, "title"))
+        job = trakstar_posting(_js_one(item, "guid"), slug)
+        link = _js_one(item, "link")
+        if not title or job is None or (link is not None and trakstar_posting(link, slug) != job):
+            raise AtsError(f"{url}: an item does not read as a posting of {slug}.{TRAKSTAR_HOST} (a "
+                           f"title, a guid on its host, and a link that names the same posting), "
+                           f"so the board is not read in part")
+        if job in ids:                                  # one posting listed twice is one posting
+            continue
+        ids.add(job)
+        city, state, country = (_text(_js_one(item, k)) for k in _TRAKSTAR_PLACE_FIELDS)
+        rows.append({"title": title,
+                     "location": trakstar_place(city, state, country),
+                     "url": f"https://{slug}.{TRAKSTAR_HOST}/jobs/{job}",
+                     "posted": None,
+                     "mode": None,
+                     "office_hint": office_hint(city or None, state or None, country or None),
+                     # (the ad is in the answer already downloaded: always read)
+                     "jd": plain_html(_js_one(item, "description") or "")})
+    return rows
+
+
+def trakstar_board(ref) -> tuple[str, str, list[dict]]:
+    """(the feed's address, the employer it states or "", its rows), or
+    AtsError: one request, which the identity probe makes the same way."""
+    slug = trakstar_slug(ref)
+    url = TRAKSTAR_FEED.format(slug=slug)
+    feed = trakstar_feed(_page(url, same_host=True).text or "", url)
+    name, rows = trakstar_name(feed), trakstar_rows(feed, slug, url)
+    if not rows and not name:
+        raise AtsError(f"{url} lists no posting and does not state whose board it is ('Jobs at X' "
+                       f"over 'Current open positions at X'), so the zero is not known")
+    return url, name, rows
+
+
+def fetch_trakstar(ref) -> list[dict]:
+    return trakstar_board(ref)[2]
 
 # ---- jobvite: jobs.jobvite.com/<slug>
 #
@@ -10657,6 +10940,7 @@ FETCHERS = {
     "pinpoint": fetch_pinpoint,
     "zohorecruit": fetch_zohorecruit,
     "comeet": fetch_comeet,
+    "trakstar": fetch_trakstar,
     "jobvite": fetch_jobvite,
     "jobvitefeed": fetch_jobvitefeed,
     "trinethire": fetch_trinethire,

@@ -1129,6 +1129,12 @@ def proven(company: dict, said: dict) -> dict:
 #                                                'Careers at X' (the feed is the
 #                                                whole board in one answer;
 #                                                2026-11-24)
+#     trakstar         the feed's channel <title> 'Jobs at X', agreeing with its
+#                                                <description> 'Current open
+#                                                positions at X' (the feed is the
+#                                                whole board in one answer, and
+#                                                states it with nothing open;
+#                                                2026-12-02)
 #     clearcompany     settings brandFullName, agreeing with the hosted
 #                                                page's <title> 'X - Careers'
 #                                                (and its brand filter's brands,
@@ -1986,6 +1992,28 @@ def _zohorecruit(ref, out: dict) -> None:
         out["site"] = site or None
     else:
         out["how"] = "zohorecruit page states no company name"
+
+
+def _trakstar(ref, out: dict) -> None:
+    # The feed the reader reads states its employer twice, as its channel's
+    # <title> ('Jobs at X') and <description> ('Current open positions at X'),
+    # and X is believed only where the two agree (as gusto's title and heading
+    # are, and pinpoint's) - even for a board with nothing open (Selerix,
+    # Focus School Software, 2026-12-02). A feed that states no one name
+    # names nobody, and then says so: never the slug (focusschoolsoftware is
+    # Focus School Software), never a posting's ad, and never the tenant's
+    # host as a stand-in - it holds the slug by construction, so the desk's
+    # judge() would read a slug equal to the company's domain as an apply
+    # link on the company's own domain. The host is handed over only with a
+    # name. Nothing here asks more than the feed the reader asks: one request.
+    url, name, rows = ats.trakstar_board(ref)
+    out["n"] = len(rows)
+    if not _state(out, [name], "trakstar feed's channel title ('Jobs at X'), agreeing with its "
+                               "description ('Current open positions at X'), stated by the board"):
+        out["how"] = ("trakstar feed states no one employer name (its title and description do not "
+                      "read 'Jobs at X' over 'Current open positions at X')")
+        return
+    out["hosts"] = {host_of(url)}
 
 
 def _comeet(ref, out: dict) -> None:
@@ -3192,7 +3220,8 @@ _PROBES = {"breezy": _breezy, "recruitee": _recruitee,
            "gusto": _gusto, "paylocity": _paylocity, "icims": _icims,
            "hirebridge": _hirebridge, "applicantpro": _applicantpro,
            "teamtailor": _teamtailor, "pinpoint": _pinpoint,
-           "zohorecruit": _zohorecruit, "comeet": _comeet, "jobvite": _jobvite,
+           "zohorecruit": _zohorecruit, "comeet": _comeet, "trakstar": _trakstar,
+           "jobvite": _jobvite,
            "jobvitefeed": _jobvitefeed, "trinethire": _trinethire,
            "jobscore": _jobscore, "clearcompany": _clearcompany,
            "phenom": _phenom, "eightfold": _eightfold, "successfactors": _successfactors,
@@ -3551,7 +3580,7 @@ def redirect_tell(c: dict) -> dict | None:
 ATS_HOST = re.compile(
     r"(greenhouse|lever|ashbyhq|workable|bamboohr|myworkday|recruitee|breezy|"
     r"smartrecruiters|applytojob|paylocity|rippling|icims|jobvite|teamtailor|"
-    r"workday|oraclecloud|taleo|successfactors|jazzhr)", re.I)
+    r"trakstar|recruiterbox|workday|oraclecloud|taleo|successfactors|jazzhr)", re.I)
 
 
 def slug_tell(c: dict) -> dict | None:

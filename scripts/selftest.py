@@ -7119,6 +7119,43 @@ _ID_TEAMTAILOR = json.dumps({
                "_jobposting": {"hiringOrganization": {"name": "Fonroche Lighting America",
                                                       "sameAs": "https://fonrochelightingamerica"
                                                                 ".na.teamtailor.com"}}}]})
+def _tk_item(job="fk0zaaa", title="Account Executive, State and Local", city="Austin", state="Texas",
+             country="United States", ad=None, host="AcmeGov", link=None, guid=None, extra="",
+             where="HQ", pub="Tue, 01 Dec 2026 00:00:00 +0530"):
+    """One <item> of a Trakstar Hire feed in the shape measured on 2026-12-02: the
+    title, an http:// link and guid on the tenant's host in the capitals its name was
+    typed in, the ad as escaped HTML opening with its job_meta heading, a pubDate at
+    midnight +0530, and the vendor's own elements. (An invented company and ad.)"""
+    ad = (f'<h2 id="job_meta">\n\t<p>Location: {where} </p>\n</h2>\n<div id="job_description">\n'
+          f'<p dir="ltr">Sell to counties &amp; cities.</p>\n</div>\n') if ad is None else ad
+    guid = f"http://{host}.hire.trakstar.com/jobs/{job}" if guid is None else guid
+    link = guid if link is None else link
+    return (f"<item><title>{title}</title>" + (f"<link>{link}</link>" if link else "")
+            + f"<description>{html.escape(ad, quote=False)}</description><pubDate>{pub}</pubDate>"
+            + (f"<guid>{guid}</guid>" if guid else "")
+            + f"<job:locationCity>{city}</job:locationCity><job:locationState>{state}</job:locationState>"
+              f"<job:locationCountry>{country}</job:locationCountry><job:closeDte></job:closeDte>"
+              f"<job:positionType>full_time</job:positionType><job:team></job:team>{extra}</item>")
+
+
+def _tk_feed(*items, name="Acme Gov Systems", slug="AcmeGov", title=None, blurb=None, head="",
+             root='<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">'):
+    """A whole Trakstar Hire feed: the channel states its employer twice ('Jobs at X',
+    'Current open positions at X'), links the legacy host, and holds the items."""
+    title = f"Jobs at {name}" if title is None else title
+    blurb = f"Current open positions at {name}" if blurb is None else blurb
+    return ('<?xml version="1.0" encoding="utf-8"?>\n' + head + root
+            + '<channel xmlns:job="https://recruiterbox.com/rss/job/">'
+            + (f"<title>{title}</title>" if title else "")
+            + f"<link>http://recruiterbox.com/jobfeeds/{slug}</link>"
+            + (f"<description>{blurb}</description>" if blurb else "")
+            + f'<atom:link href="http://recruiterbox.com/jobfeeds/{slug.lower()}" rel="self"></atom:link>'
+              "<language>en-us</language><lastBuildDate>Tue, 01 Dec 2026 00:00:00 +0530</lastBuildDate>"
+            + "".join(items) + "</channel></rss>")
+
+
+_ID_TRAKSTAR = _tk_feed(_tk_item())
+_ID_TRAKSTAR_EMPTY = _tk_feed()
 _ID_APPLICANTPRO_PAGE = (
     "<script>if(typeof mountingData.courierCurrentRouteData === 'undefined') {\n"
     'mountingData.courierCurrentRouteData = {"domain_id":"1431","career_site_name":"Caselle",'
@@ -7502,6 +7539,7 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
     PP = "https://clearview.pinpointhq.com"
     ZR = "https://redmane.zohorecruit.com/jobs/Careers"
     CM = "https://www.comeet.com/jobs/bondsports/F7.009"
+    TK = "https://acmegov.hire.trakstar.com/jobfeeds/acmegov"
     JV, JV_POST = "https://jobs.jobvite.com/gigamon/jobs", "https://jobs.jobvite.com/gigamon/job/o3YVAfwg"
     CM_API = ("https://www.comeet.co/careers-api/2.0/company/F7.009/positions"
               f"?token={_CM_TOKEN}&details=true")
@@ -7574,6 +7612,13 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
         ("zohorecruit", ZR, "RedMane Technology", {ZR: _ID_ZOHO}, None, ["RedMane Technology"], 1, ZR),
         ("comeet", CM, "Bond Sports", {CM: _ID_COMEET_PAGE, CM_API: _ID_COMEET_FEED}, None,
          ["Bond Sports"], 1, CM),
+        # (the channel's <title> 'Jobs at X' agreeing with its <description>, 'Current open
+        # positions at X', in the one feed the reader reads - and a board with nothing open
+        # still states it)
+        ("trakstar", "acmegov", "Acme Gov Systems", {TK: _ID_TRAKSTAR}, None,
+         ["Acme Gov Systems"], 1, TK),
+        ("trakstar", "AcmeGov", "Acme Gov Systems", {TK: _ID_TRAKSTAR_EMPTY}, None,
+         ["Acme Gov Systems"], 0, TK),
         ("jobvite", "gigamon", "Gigamon", {JV: _ID_JOBVITE_LIST, JV_POST: _ID_JOBVITE_POSTING}, None,
          ["Gigamon"], 1, JV_POST),
         ("jobvitefeed", "q6NaVfwI", "Tyler Technologies", {_ID_JVX: _ID_JVX_FEED}, None,
@@ -8119,6 +8164,21 @@ def check_a_board_is_proven_only_by_its_own_stated_name() -> int:
                  "/careers/acmegov", "/careers/acmegovsystems").replace(
                  "Careers at Acme Gov Systems", "Careers at Beta Holdings").replace(
                  "Acme Gov HR", "Acme Gov Systems")}, None),
+            # ...nor Trakstar's: its <title> and <description> disagree here, and the
+            # slug spells the company; a title with no description, a description
+            # with no 'Jobs at' title, and an empty feed that names nobody state nothing
+            ("trakstar: a title and a description that disagree, beside a slug that names the "
+             "company", "trakstar", "acmegovsystems",
+             {"https://acmegovsystems.hire.trakstar.com/jobfeeds/acmegovsystems": _tk_feed(
+                 _tk_item(host="acmegovsystems"), name="Beta Holdings",
+                 blurb="Current open positions at Acme Gov Systems")}, None),
+            ("trakstar: a title and no description", "trakstar", "acmegov",
+             {"https://acmegov.hire.trakstar.com/jobfeeds/acmegov": _tk_feed(_tk_item(), blurb="")}, None),
+            ("trakstar: an empty channel whose title is not 'Jobs at X'", "trakstar", "acmegov",
+             {"https://acmegov.hire.trakstar.com/jobfeeds/acmegov": _tk_feed(
+                 title="Acme Gov Systems", blurb="Acme Gov Systems")}, None),
+            ("trakstar: an empty feed with no channel title at all", "trakstar", "acmegov",
+             {"https://acmegov.hire.trakstar.com/jobfeeds/acmegov": _tk_feed(title="", blurb="")}, None),
             # a field of 5,000 characters is not a name, whatever it is called
             ("rippling: a companyName too long to be a name", "rippling", "codehs",
              {R_PAGE: _ID_RIPPLING.replace('"companyName":"CodeHS, Inc."',
@@ -10148,6 +10208,7 @@ def check_a_stated_name_does_not_loosen_the_older_doors() -> int:
                    "phenom", "eightfold",                                                     # 2026-11-27
                    "amazonjobs",                                                     # 2026-11-29
                    "oracle",                                                                  # 2026-11-29
+                   "trakstar",                                                                # 2026-12-02
                    "workday"}                          # 2026-11-27: on a sample, the door's alone
     if vb._ALWAYS_NAMED != {"greenhouse", "workable", "jibe"} or set(new) != named_since:
         errors += fail(f"the types judge() is forgiving on have changed: "
@@ -34287,7 +34348,7 @@ def check_what_the_second_review_of_the_new_readers_found_stays_fixed() -> int:
                     "recruitee": "acme", "workable": "acme", "jazzhr": "acme", "bamboohr": "acme",
                     "rippling": "acme", "smartrecruiters": "Acme", "icims": "careers-acme",
                     "hirebridge": "7724", "applicantpro": "acme.applicantpro.com",
-                    "pinpoint": "acme", "jobvite": "acme", "jobvitefeed": "qAcmefwX",
+                    "pinpoint": "acme", "trakstar": "acme", "jobvite": "acme", "jobvitefeed": "qAcmefwX",
                     "trinethire": "41234-acme-gov", "jobscore": "acmegov", "clearcompany": "acmegov",
                     "phenom": "https://careers.acmegov.example/us/en/",
                     "teamtailor": "https://acme.teamtailor.com",
@@ -34306,6 +34367,7 @@ def check_what_the_second_review_of_the_new_readers_found_stays_fixed() -> int:
     exact_links = {
         "hirebridge": "https://recruit.hirebridge.com/v3/jobs/list.aspx?cid=7724",
         "applicantpro": "https://acme.applicantpro.com/jobs/", "pinpoint": "https://acme.pinpointhq.com",
+        "trakstar": "https://acme.hire.trakstar.com/",
         "jobvite": "https://jobs.jobvite.com/acme/jobs", "teamtailor": "https://acme.teamtailor.com",
         "eightfold": "https://careers.acme.example/careers?domain=acme.example",
         "ibmcareers": "https://www.ibm.com/careers/search",
@@ -59627,7 +59689,7 @@ def check_the_boards_found_card_opens_what_it_names() -> int:
         "paylocity": PAY, "oracle": "acme.fa.us2.oraclecloud.com",
         "adp": "cbabd1ae-568b-4f70-933b-3f462f76c1b5", "gusto": "acme-c850a9b3",
         "gem": "acme", "hirebridge": "7724", "applicantpro": "casellejobs.applicantpro.com",
-        "teamtailor": "https://acme.teamtailor.com", "pinpoint": "acme",
+        "teamtailor": "https://acme.teamtailor.com", "pinpoint": "acme", "trakstar": "acme",
         "zohorecruit": "https://acme.zohorecruit.com/jobs/Careers",
         "comeet": "https://www.comeet.com/jobs/acme/F7.009", "jobvite": "acme",
         "jobvitefeed": "qAcmefwX", "trinethire": "41234-acme-gov", "jobscore": "acmegov", "clearcompany": "acmegov",
@@ -59669,6 +59731,12 @@ def check_the_boards_found_card_opens_what_it_names() -> int:
         # anything that is no slug opens nothing)
         "jobscore in capitals": {"type": "jobscore", "ref": "AcmeGov"},
         "jobscore, no slug": {"type": "jobscore", "ref": "acme/gov"},
+        # (a Trakstar Hire board is its tenant's slug and opens the tenant's careers page, lower
+        # case; an address - the feed's among them, which is for programs - opens nothing)
+        "trakstar in capitals": {"type": "trakstar", "ref": "AcmeGov"},
+        "trakstar, the feed's address": {"type": "trakstar",
+                                         "ref": "https://acme.hire.trakstar.com/jobfeeds/acme"},
+        "trakstar, the vendor's own label": {"type": "trakstar", "ref": "www"},
         # (a Phenom board is its site's baseUrl and opens its search page; an
         # address that is no baseUrl - no last slash, a row's apply address -
         # opens nothing)
@@ -59765,6 +59833,9 @@ console.log(JSON.stringify(out));"""
         ("jobscore", "https://careers.jobscore.com/careers/acmegov"),
         ("jobscore in capitals", "https://careers.jobscore.com/careers/AcmeGov"),
         ("jobscore, no slug", "#"),
+        ("trakstar", "https://acme.hire.trakstar.com/"),
+        ("trakstar in capitals", "https://acmegov.hire.trakstar.com/"),
+        ("trakstar, the feed's address", "#"), ("trakstar, the vendor's own label", "#"),
         ("clearcompany", "https://apply.clearcompany.com/acmegov"),
         ("eightfold", "https://careers.acme.test/careers?domain=acme.test"),
         ("eightfold over http", "#"),
