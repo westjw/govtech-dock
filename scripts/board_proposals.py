@@ -392,6 +392,12 @@ _ZOHO = re.compile(r"([^/?#]+\.zohorecruit\.[a-z]+)/jobs/([^/?#]+)")
 # "<UID>|<TOKEN>" or the hosted board comeet.com/jobs/<slug>/<UID> - and a
 # posting under the hosted board is the same board
 _COMEET = re.compile(r"(?:^|comeet\.com/jobs/[^/?#]+/)([0-9a-f]{2}\.[0-9a-f]{3})(?=$|[|/?#])")
+# a Trakstar Hire board is its tenant's slug, whichever address names it: the
+# slug alone, any address on <slug>.hire.trakstar.com (home, posting, feed) or
+# on the old name's <slug>.recruiterbox.com, or the feed's channel link
+# recruiterbox.com/jobfeeds/<slug> (2026-12-02)
+_TRAKSTAR = re.compile(r"(?:([a-z0-9][a-z0-9-]*)\.(?:hire\.trakstar|recruiterbox)\.com"
+                       r"|recruiterbox\.com/jobfeeds/([a-z0-9][a-z0-9-]*))(?=$|[/?#:])")
 # a TriNet Hire board is its company number, which alone selects it: one
 # board is found as 5502-fraudscope and as 5502-codoxo (2026-11-23)
 _TRINETHIRE = re.compile(r"(?:app\.trinethire\.com/companies/)?0*([0-9]{1,12})(?=$|[-/?#])")
@@ -444,7 +450,9 @@ def board_key(kind, ref) -> str:
     one host are two boards; a bare host is the old form, its own key); a Zoho Recruit career site is its host and its page's
     name (a posting's address is under it); a Comeet board is its company
     uid, whether the ref is "<UID>|<TOKEN>" or the hosted board's address;
-    a TriNet Hire board is its company number, whatever slug follows it; an
+    a Trakstar Hire board is its tenant's slug, whether the ref is the slug or
+    an address on the tenant's host (2026-12-02); a TriNet Hire board is its
+    company number, whatever slug follows it; an
     Eightfold board is its group, on the employer's own host or the shared
     one (2026-11-27); an ADP board is its career centre (its cid and ccId,
     the default where the ref names none) in any language (2026-11-27).
@@ -477,6 +485,9 @@ def board_key(kind, ref) -> str:
     elif kind == "comeet":
         m = _COMEET.search(r)
         r = m.group(1) if m else r
+    elif kind == "trakstar":
+        m = _TRAKSTAR.match(r)
+        r = (m.group(1) or m.group(2)) if m else r
     elif kind == "trinethire":
         m = _TRINETHIRE.match(r)
         r = (m.group(1) or "0") if m else r

@@ -414,7 +414,7 @@ NO_OPENINGS = re.compile(r"no (current |open |available )?(vacanc|opening|positi
 
 
 # Hosts that are a job platform's without the platform's name leading them.
-_PLATFORM_EXTRA = frozenset({"gusto", "zohorecruit", "trinethire", "comeet", "jobscore",
+_PLATFORM_EXTRA = frozenset({"gusto", "zohorecruit", "trinethire", "comeet", "jobscore", "trakstar",
                              "hirebridge", "eightfold", "phenompeople", "successfactors",
                              "sapsf", "ukg", "paycor", "paycom", "jobvite", "workday",
                              # (a tenant's page on one of these was a "careers link to

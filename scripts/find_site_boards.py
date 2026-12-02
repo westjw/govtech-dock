@@ -328,6 +328,7 @@ HINTS = {
     "pinpoint": ("pinpointhq.com",),
     "zohorecruit": ("zohorecruit.",),
     "comeet": ("comeet.",),
+    "trakstar": ("trakstar.com", "recruiterbox.com"),
     "jobvite": ("jobvite.com",),
     "jobvitefeed": ("jobvite.com",),
     "trinethire": ("trinethire.com",),
@@ -354,7 +355,7 @@ JIBE_MARK = "jibecdn.com"
 # answered 404 and /jobs/finalsite/feed.atom is the board - so a JobScore
 # slug is kept as spelled (it was lowered here at first; blind review of
 # 2026-11-24).
-LOWERED = {"recruitee", "breezy", "bamboohr", "jazzhr", "icims", "pinpoint"}
+LOWERED = {"recruitee", "breezy", "bamboohr", "jazzhr", "icims", "pinpoint", "trakstar"}
 
 # The vendor's own furniture, never a customer. Three tables' worth, joined
 # rather than copied, plus what turned up here: Workable's /j/ short links,
@@ -799,6 +800,20 @@ BOARDS: list[_Pat] = (
                             r"\.teamtailor\.com(?![a-z0-9-])", _teamtailor_hosted),
         _here("pinpoint", r"(?<![a-z0-9.-])([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)"
                           r"\.pinpointhq\.com(?![a-z0-9-])"),
+        # A TRAKSTAR HIRE BOARD, by its tenant's slug (lower case: a host is, and
+        # the feed's path ignores case - LOWERED) in any address of its own:
+        # <slug>.hire.trakstar.com (the board's home, a posting with its
+        # ?source= or ?apply=, the feed), the old name's <slug>.recruiterbox.com
+        # (which sends a browser on to the tenant's own), and the feed's own
+        # channel link, recruiterbox.com/jobfeeds/<slug>. The host's end is
+        # pinned: .com followed by another label (trakstar.com.evil.example) is
+        # no Trakstar. Trakstar's own labels (www, help, blog, support...) are
+        # the shared furniture, never a tenant, and every other address of
+        # Trakstar's is trakstar-other
+        _here("trakstar", r"(?<![a-z0-9.-])([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)"
+                          r"\.(?:hire\.trakstar|recruiterbox)\.com(?![a-z0-9-])(?!\.[a-z0-9])"),
+        _here("trakstar", r"(?<![a-z0-9.-])(?:www\.)?recruiterbox\.com/jobfeeds/"
+                          r"([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(?![a-z0-9_-])"),
         _here("zohorecruit", r"(?<![a-z0-9.-])https?://([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?"
                              r"\.zohorecruit\.(?:com|eu|in))/jobs/([A-Za-z0-9_-]{1,80})"
                              r"(?![A-Za-z0-9_-])", _zoho_link),
@@ -1042,6 +1057,11 @@ ELSEWHERE: list[tuple[str, str, "re.Pattern"]] = [
         ("comeet-tenant", "comeet.",
          r"comeet\.(?:co|com)/jobs/(?:[A-Za-z0-9_-]{1,80}/)?[0-9A-F]{2}\.[0-9A-F]{3}(?![0-9A-F])"),
         ("comeet-other", "comeet.", _B + r"comeet\.(?:co|com)(?![a-z0-9-])"),
+        # any address of Trakstar Hire's or its old name's that names no tenant
+        # (its marketing site, a help page, hire.trakstar.com with no label in
+        # front of it): a platform we read, naming no board
+        ("trakstar-other", "trakstar.com", _B + r"trakstar\.com"),
+        ("trakstar-other", "recruiterbox.com", _B + r"recruiterbox\.com"),
         # EIGHTFOLD (2026-11-27), beside its board's shared-host address
         # (BOARDS) and its own-host career site (eightfold_own_site): a
         # tenant's own label on eightfold.ai, whose group the address does not
@@ -1264,6 +1284,7 @@ _NO_BOARD_IN_IT = {"workday-no-site": "workday", "gusto-posting": "gusto",
                    "greenhouse-shortlink": "greenhouse", "teamtailor-other": "teamtailor",
                    "applicantpro-other": "applicantpro", "pinpoint-other": "pinpoint",
                    "zohorecruit-other": "zohorecruit", "comeet-other": "comeet",
+                   "trakstar-other": "trakstar",
                    "jobvite-other": "jobvite", "successfactors-other": "successfactors",
                    "trinethire-other": "trinethire", "jobscore-other": "jobscore",
                    "clearcompany-other": "clearcompany", "phenom-other": "phenom", "eightfold-other": "eightfold"}

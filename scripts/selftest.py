@@ -34238,6 +34238,8 @@ def check_what_the_second_review_of_the_new_readers_found_stays_fixed() -> int:
              '<a href="https://www.applicantpro.com/">Powered by ApplicantPro</a>'),
             ("pinpoint", '<a href="https://clearview.pinpointhq.com/">Jobs</a>',
              '<script src="https://app.pinpointhq.com/widget.js"></script>'),
+            ("trakstar", '<a href="https://acmegov.hire.trakstar.com/">Jobs</a>',
+             '<a href="https://www.trakstar.com/">Powered by Trakstar Hire</a>'),
             ("comeet", '<a href="https://www.comeet.com/jobs/acme/F7.009">Jobs</a>',
              '<script src="//www.comeet.co/careers-api/api.js"></script>'),
             ("jobvite", '<a href="https://jobs.jobvite.com/acmegov/jobs">Jobs</a>',
@@ -41217,6 +41219,21 @@ SITE_BOARD_FORMS = [
     # Clearview and Pathify link their Pinpoint boards (seen 2026-11-19)
     ('<a href="https://clearview.pinpointhq.com/">Careers</a>',
      "pinpoint", "clearview", "https://clearview.pinpointhq.com/postings.json"),
+    # a Trakstar Hire tenant, linked as its board's home, as one posting with the ?source= a
+    # careers page adds (Focus School Software's, 2026-12-02: the posting is closed and the
+    # board is not, so the tenant is the host), as its feed, by the old name's host, and by
+    # the feed's own channel link; the slug is lower case, and the feed is asked on the
+    # tenant's own host
+    ('<a href="https://AcmeGov.hire.trakstar.com/">Careers</a>',
+     "trakstar", "acmegov", "https://acmegov.hire.trakstar.com/jobfeeds/acmegov"),
+    ('<a href="https://acmegov.hire.trakstar.com/jobs/fk0z6q2?source=">Account Executive</a>',
+     "trakstar", "acmegov", "https://acmegov.hire.trakstar.com/jobfeeds/acmegov"),
+    ('<link rel="alternate" type="application/rss+xml" href="https://acmegov.hire.trakstar.com/'
+     'jobfeeds/AcmeGov">', "trakstar", "acmegov", "https://acmegov.hire.trakstar.com/jobfeeds/acmegov"),
+    ('<a href="https://acmegov.recruiterbox.com/jobs/fk0z6q2/?apply=true">Apply</a>',
+     "trakstar", "acmegov", "https://acmegov.hire.trakstar.com/jobfeeds/acmegov"),
+    ('<a href="http://recruiterbox.com/jobfeeds/AcmeGov">Jobs RSS Feed</a>',
+     "trakstar", "acmegov", "https://acmegov.hire.trakstar.com/jobfeeds/acmegov"),
     # Cantata links its postings; NEXGEN embeds Zoho's widget (seen 2026-11-19)
     ('<a href="https://cantatahealth.zohorecruit.com/jobs/Careers/764831000011456817/'
      'Clinical-Implementation-Specialist?source=CareerSite">Learn More</a>',
@@ -41346,6 +41363,12 @@ SITE_BOARD_NOT_ONE = [
     '<a href="//tt.teamtailor.com/auth/linkedin?company=vodaai&connect=1">in</a>',  # vendor's
     '<a href="https://app.teamtailor.com/companies/YfyrsSdTav0@eu/dashboard">x</a>',  # vendor's
     '<a href="https://app.pinpointhq.com/">Pinpoint</a>',             # the vendor's app
+    '<a href="https://www.trakstar.com/products/hire">Trakstar Hire</a>',  # the vendor's own site
+    '<a href="https://hire.trakstar.com/">Trakstar Hire</a>',            # the platform's host, no tenant
+    '<a href="https://www.recruiterbox.com/">Recruiterbox</a>',          # the old name's own site
+    '<a href="https://help.recruiterbox.com/hc/en-us">Help</a>',         # its help site
+    '<a href="https://acmegov.hire.trakstar.com.evil.example/jobs">x</a>',  # not Trakstar's host
+    '<a href="https://a.b.hire.trakstar.com/">x</a>',                    # no tenant is two labels deep
     '<a href="https://nexgenam.zohorecruit.com">Jobs</a>',            # a host with no page name
     '<script src="//www.comeet.co/careers-api/api.js"></script>',     # the widget's script
     '<script src="https://jobs.jobvite.com/__assets__/scripts/careersite/public/iframe.js"></script>',
@@ -51287,6 +51310,17 @@ def check_a_found_board_is_held_for_every_doubt() -> int:
         ("trinethire", "41234-acme-gov", "412340-acme-gov", False),
         ("trinethire", "41234-acme-gov", "4123-acme-gov", False),
         ("pinpoint", "acme", "ACME", True),
+        # a Trakstar Hire board is its tenant's slug, whichever address names it: the slug, any
+        # address on the tenant's host (home, posting, feed), the old name's host, and the feed's
+        # own channel link (2026-12-02); never a host that merely starts like one
+        ("trakstar", "acme", "ACME", True),
+        ("trakstar", "acme", "https://Acme.hire.trakstar.com/jobs/fk0zcqc", True),
+        ("trakstar", "acme", "https://acme.hire.trakstar.com/jobfeeds/acme", True),
+        ("trakstar", "acme", "https://acme.recruiterbox.com/jobs/fk0zcqc/?apply=true", True),
+        ("trakstar", "acme", "http://recruiterbox.com/jobfeeds/Acme", True),
+        ("trakstar", "acme", "acmeco", False),
+        ("trakstar", "acme", "https://acme.hire.trakstar.com.evil.example/", False),
+        ("trakstar", "acme", "https://acmeco.hire.trakstar.com/", False),
         ("icims", "careers-acme", "https://careers-acme.icims.com/jobs/search?ss=1", True),
         ("icims", "careers-acme", "careers-acmeco", False),
         ("jibe", "careers.acme.test", "https://careers.acme.test/api/jobs", True),

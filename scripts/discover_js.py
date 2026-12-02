@@ -41,6 +41,12 @@ ATS_URL_PATS = [
     ("pinpoint", r"([a-z0-9-]+)\.pinpointhq\.com"),
     ("dover",   r"app\.dover\.io/([A-Za-z0-9-]+)"),
     ("teamtailor", r"([a-z0-9-]+)\.teamtailor\.com"),
+    # (a tenant's slug in any address of its own, <slug>.hire.trakstar.com or
+    # the old <slug>.recruiterbox.com, the host's end pinned and a label of
+    # Trakstar's own never taken: the finder's rule, find_site_boards)
+    ("trakstar", r"(?<![a-z0-9.-])(?!(?:www|app|api|hire|blog|help|support|learn|status|go|info|mail)\."
+                 r"(?:hire\.trakstar|recruiterbox)\.com)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)"
+                 r"\.(?:hire\.trakstar|recruiterbox)\.com(?![a-z0-9-])(?!\.[a-z0-9])"),
     ("personio", r"([a-z0-9-]+)\.jobs\.personio\.(?:de|com)"),
     ("hrmdirect", r"([a-z0-9-]+)\.hrmdirect\.com"),
     ("adp",     r"workforcenow\.adp\.com/mascsr/default/mdf/recruitment/recruitment\.html\?cid=([a-f0-9-]+)"),
