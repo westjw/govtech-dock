@@ -24473,6 +24473,8 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
                          ('href="https://www.recruiterbox.com/"', []),
                          ('href="https://help.recruiterbox.com/"', []),
                          ('href="https://acmegov.hire.trakstar.com.evil.example/"', []),
+                         ('href="https://acmegov.hire.trakstar.com-evil.example/"', []),
+                         ('href="https://acmegov.hire.trakstar.comx/"', []),
                          ('href="https://a.b.hire.trakstar.com/"', []),
                          ('href="https://www.trakstar.com/"', [])):
         lifted = [next((g for g in m.groups() if g), "").lower() for m in re.finditer(mine[0], markup, re.I)] \
@@ -24480,6 +24482,32 @@ def check_trakstar_reads_its_feed_whole_and_names_it_from_the_feed() -> int:
         if lifted != want:
             errors += fail(f"trakstar: discover_js reads {lifted} out of {markup!r}, not {want}: its pattern "
                            f"is not in step with the finder's")
+    # ...and its fingerprint() never takes a slug the finder refuses: it asks the finder's own furniture
+    # test, so a vendor's cdn, docs or login host is no tenant there either - and the first label of that
+    # kind never stands in for the tenant that follows it on the same page
+    with _fake_playwright(None):
+        sys.modules.pop("discover_js", None)
+        import discover_js as dj
+    try:
+        wrong = []
+        for label in ("cdn", "static", "assets", "docs", "developers", "community", "partners", "resources",
+                      "marketing", "signup", "login", "my", "secure", "sso", "auth", "account", "accounts",
+                      "email", "files", "trakstar", "cdn2", "images"):
+            for host in ("hire.trakstar.com", "recruiterbox.com"):
+                markup = f'<a href="https://{label}.{host}/x">x</a>'
+                found, _ = fsb.sightings(markup, "https://www.acmegov.example/careers", "https://www.acmegov.example")
+                if dj.fingerprint(markup).get("trakstar") and not found:
+                    wrong.append(f"{label}.{host}")
+        if wrong:
+            errors += fail(f"trakstar: discover_js's fingerprint() reads {wrong} as tenants, which the finder "
+                           f"refuses as the vendor's own furniture: it must ask the finder's own test")
+        page = ('<script src="https://cdn.recruiterbox.com/x.js"></script>'
+                '<a href="https://AcmeGov.hire.trakstar.com/jobs/fk0z6q2?source=">x</a>')
+        if str(dj.fingerprint(page).get("trakstar")).lower() != "acmegov":
+            errors += fail(f"trakstar: discover_js's fingerprint() took {dj.fingerprint(page).get('trakstar')!r} "
+                           f"for the tenant on a page whose first address is the vendor's cdn")
+    finally:
+        sys.modules.pop("discover_js", None)
     here, home = "https://www.acmegov.example/careers", "https://www.acmegov.example"
     for markup, board, other in (
             ('<a href="https://acmegov.hire.trakstar.com/">Jobs</a>', True, False),
@@ -41978,6 +42006,11 @@ SITE_BOARD_NOT_ONE = [
     '<a href="https://help.recruiterbox.com/hc/en-us">Help</a>',         # its help site
     '<a href="https://acmegov.hire.trakstar.com.evil.example/jobs">x</a>',  # not Trakstar's host
     '<a href="https://a.b.hire.trakstar.com/">x</a>',                    # no tenant is two labels deep
+    '<a href="https://acmegov.hire.trakstar.com-evil.example/jobs">x</a>',  # the host runs on into another name
+    '<a href="https://acmegov.hire.trakstar.comx/jobs">x</a>',          # ...or into more letters
+    '<a href="https://evilrecruiterbox.com/jobfeeds/acmegov">x</a>',    # the feed's path on a host that only ends so
+    '<a href="https://recruiterbox.com/jobfeeds/acmegov_x">x</a>',      # a slug that runs on past its end...
+    '<a href="https://recruiterbox.com/jobfeeds/acmegov-">x</a>',       # ...or ends in a dash
     '<a href="https://nexgenam.zohorecruit.com">Jobs</a>',            # a host with no page name
     '<script src="//www.comeet.co/careers-api/api.js"></script>',     # the widget's script
     '<script src="https://jobs.jobvite.com/__assets__/scripts/careersite/public/iframe.js"></script>',

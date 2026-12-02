@@ -42,8 +42,11 @@ ATS_URL_PATS = [
     ("dover",   r"app\.dover\.io/([A-Za-z0-9-]+)"),
     ("teamtailor", r"([a-z0-9-]+)\.teamtailor\.com"),
     # (a tenant's slug in any address of its own, <slug>.hire.trakstar.com or
-    # the old <slug>.recruiterbox.com, the host's end pinned and a label of
-    # Trakstar's own never taken: the finder's rule, find_site_boards)
+    # the old <slug>.recruiterbox.com, the host's end pinned as the finder
+    # pins it; a label of the vendor's own is left out here for the few it
+    # names and, in fingerprint(), by the finder's own test of what a vendor's
+    # furniture is (find_site_boards._furniture), so this never reads a slug
+    # the finder would refuse - and, for a tenant named 'hire', reads less)
     ("trakstar", r"(?<![a-z0-9.-])(?!(?:www|app|api|hire|blog|help|support|learn|status|go|info|mail)\."
                  r"(?:hire\.trakstar|recruiterbox)\.com)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)"
                  r"\.(?:hire\.trakstar|recruiterbox)\.com(?![a-z0-9-])(?!\.[a-z0-9])"),
@@ -88,6 +91,16 @@ NOISE = re.compile(r"userway|google|linkedin|facebook|doubleclick|hubspot|segmen
 CAREER_LINK = re.compile(r"career|job|opening|position|join|work-with|we-are-hiring", re.I)
 
 
+def vendor_furniture(slug):
+    """True for a label that is a vendor's own host and no customer (cdn,
+    static, docs, login, ...), by the finder's own table: one list of what
+    that is, kept in find_site_boards, not a second one here."""
+    if REPO + "/scripts" not in sys.path:
+        sys.path.insert(0, REPO + "/scripts")
+    import find_site_boards
+    return find_site_boards._furniture(slug)
+
+
 def fingerprint(text):
     hits = {}
     for name, pat in ATS_URL_PATS:
@@ -96,6 +109,11 @@ def fingerprint(text):
                 continue
             slug = next((g for g in m.groups() if g), "")
             if slug and slug not in ("www", "jobs", "careers", "api", "apply"):
+                # (a Trakstar Hire tenant's slug is one label of an address of the
+                # vendor's own, so a label of the vendor's furniture is no tenant,
+                # nor is the vendor's own name: the finder's two refusals, _slug's)
+                if name == "trakstar" and (slug.lower() == name or vendor_furniture(slug)):
+                    continue
                 hits.setdefault(name, slug)
     return hits
 
