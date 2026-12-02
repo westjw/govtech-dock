@@ -27329,7 +27329,76 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Tolemi builds data integration, spatial insights, and workflow automation software for state and local governments to help them manage property data. The platform integrates siloed municipal data covering ownership, sales, police and fire, code enforcement, permits, 311 complaints, utilities, and business licenses. Tolemi offers three modular products: Slate for workflow automation, BuildingBlocks for property data integration and insights, and PubliCity for public-facing property listing and transparency.",
+        "Slate replaces spreadsheets and generic case management systems with workflows tied to parcels for tracking properties, tasks, and deadlines. Governments use these tools for long-term and short-term rental registration, vacant and foreclosure registries, code enforcement, and redevelopment workflows. PubliCity broadcasts property information to residents, developers, and buyers through a map-based portal with digital application workflows."
+      ],
+      "quote": {
+        "text": "Tolemi (tol-uh-mee) is named after Ptolemy, the Greek polymath and father of modern cartography who layered mathematic, geometric, and astronomical principles to map the world.",
+        "url": "https://www.tolemi.com/about"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.tolemi.com",
+          "quote": "Tolemi is a civic technology company that builds data integration, spatial insights, and workflow automation software for state and local governments."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.tolemi.com",
+          "quote": "Ownership, sales, police & fire, code enforcement, permits, 311 complaints, utilities, business licenses, all connected across every department & agency."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.tolemi.com",
+          "quote": "Slate BuildingBlocks PubliCity"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.tolemi.com",
+          "quote": "Slate replaces disconnected spreadsheets and generic case management systems with purpose-built workflows tied directly to parcels, so your team can track every property, task, and deadline in one place."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.tolemi.com",
+          "quote": "Launch permit or licensing programs quickly with configurable intake forms, payments, and automated renewals."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.tolemi.com",
+          "quote": "PubliCity broadcasts property information on a user-friendly map and kicks off workflows with digital applications."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.tolemi.com",
+          "sha": "11193083b5b4c42d",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.tolemi.com/blog/case-studies",
+          "sha": "a85895d040a37e7a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.tolemi.com/about",
+          "sha": "8c9e4590533bc2b6",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "zencity",
@@ -39232,7 +39301,69 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "AtlasView is a software platform that helps organizations plan, prioritize, and manage infrastructure assets, covering inventory, condition data, budgets, and work plans on a single map.",
+        "AtlasView frames itself around teams that manage physical infrastructure, including city public works and engineering departments, counties, and transportation agencies. It also serves homeowner associations, property management firms, commercial real estate owners, facilities management teams, universities, hospitals, smart city programs, and infrastructure consultancies. The company describes its customer base as cities, regional agencies, and consulting partners across the United States and Mexico."
+      ],
+      "quote": {
+        "text": "Infrastructure asset management software has historically been sold to the largest agencies with the largest budgets.",
+        "url": "https://atlasview.co/about"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://atlasview.co/product",
+          "quote": "AtlasView brings your inventory, condition data, budgets and work plans onto a single map."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://atlasview.co/solutions",
+          "quote": "City public works and engineering departments"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://atlasview.co/solutions",
+          "quote": "Manage roads, parking, sidewalks and common-area amenities like the small city your HOA really is."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://atlasview.co/about",
+          "quote": "Today AtlasView is used by cities, regional agencies and consulting partners across the United States and Mexico"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://atlasview.co",
+          "sha": "10977c99f5b8d53b",
+          "fetched_on": null
+        },
+        {
+          "url": "https://atlasview.co/product",
+          "sha": "bbe92ef0d9d8801a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://atlasview.co/solutions",
+          "sha": "6ee82c5971240127",
+          "fetched_on": null
+        },
+        {
+          "url": "https://atlasview.co/about",
+          "sha": "f6530fae378c293f",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "atomai-solutions",
@@ -94830,7 +94961,65 @@
     "ats_note": "website cleared 2026-08-24: vocalis.net is 'Vocalis - Telecommunication wholesale services', a dead HTTrack mirror of voip.hr from 2019, and belongs to a different company. Real URL not yet found.",
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "Vocalis provides AI-powered voice risk intelligence designed to support investigative, security, and risk assessment processes. The platform identifies behavioural risk indicators such as stress, cognitive load, and potential deception, and surfaces threat pattern recognition to support investigative decision-making. It is built to generate objective insights for investigative, security, and screening environments, and lists insurance and fraud as well as security and screening as application areas.",
+        "The platform works by analyzing vocal patterns in recorded or real-time speech to provide objective insights that enhance decision-making in high-stakes environments. It is powered by Nemesysco's Layered Voice Analysis technology and is designed to support professionals operating in complex, high-pressure situations."
+      ],
+      "quote": {
+        "text": "Transforming Voice Into Actionable Risk Intelligence",
+        "url": "https://www.vocalis.tech/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.vocalis.tech/",
+          "quote": "AI-powered voice risk intelligence designed to support investigative, security, and risk assessment processes."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.vocalis.tech/",
+          "quote": "Identify indicators of stress, cognitive load, and potential deception."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.vocalis.tech/",
+          "quote": "Generate objective insights for investigative, security, and screening environments."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.vocalis.tech/about",
+          "quote": "By analyzing vocal patterns in recorded or real-time speech, Vocalis provides objective insights that enhance decision-making in high-stakes environments."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.vocalis.tech/about",
+          "quote": "Powered by Nemesysco\u2019s Layered Voice Analysis (LVA) technology, Vocalis is designed to support professionals operating in complex, high-pressure situations where behavioural insight and risk assessment matter."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vocalis.tech/",
+          "sha": "de7287f8b6d9ea7e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.vocalis.tech/about",
+          "sha": "5602941c0b73619a",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "wavepoint-solutions-llc",
@@ -123510,7 +123699,65 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Robis Elections provides the AskED product suite, which includes an electronic poll book, a help desk management tool, an election asset tracking system, and an application for monitoring voting locations. The company describes the ePollbook as a tool to accurately process voters, the help desk module to manage issues quickly, the materials tracker to track complete history of election assets, and the universal remote app to monitor voting locations.",
+        "Robis Elections was established in 1991 and has built its business around solving Election Day issues on-site and off-site for election officials. The company states that the AskED product suite tracks and eliminates problems while showing what is happening at every voting location in real time. Robis Elections partners with jurisdictions across the United States, each with their own requirements, including transitions from precincts to vote centers."
+      ],
+      "quote": {
+        "text": "jurisdictions can track and eliminate problems while seeing exactly what\u2019s happening at every location in real-time.",
+        "url": "https://www.robiselections.com/company"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.robiselections.com",
+          "quote": "The Ultimate Electronic Pollbook"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.robiselections.com",
+          "quote": "\u203a Accurately process voters"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.robiselections.com/company",
+          "quote": "Established in 1991 by David Davoust, Robis has built a reputation of providing the highest level of support and service to its customers so that elections run more smoothly than ever."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.robiselections.com/company",
+          "quote": "jurisdictions can track and eliminate problems while seeing exactly what\u2019s happening at every location in real-time."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.robiselections.com/company",
+          "quote": "Our AskED products give them what they need today with flexibility for the future (such as transitioning from precincts to vote centers)."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.robiselections.com",
+          "sha": "39233f0c8a47c4d1",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.robiselections.com/company",
+          "sha": "309aecc7da52c19e",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "platinum-technology-resource",
@@ -137853,7 +138100,64 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "GeoComm provides location data and mapping products built for emergency response, including continuously maintained GIS data and interactive indoor maps that guide responders through buildings during emergencies. The company also produces outdoor maps intended to help responders locate incidents and navigate communities, alongside campus maps meant to improve coordination between schools and first responders. GeoComm positions its data and maps as embeddable within other platforms, extending its location intelligence beyond its own direct customers.",
+        "The company describes itself as serving public safety and school safety since its founding, with a stated reach across communities nationwide."
+      ],
+      "quote": {
+        "text": "Public safety grade location data & maps",
+        "url": "https://www.geocomm.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.geocomm.com",
+          "quote": "Continuously maintained GIS data supporting emergency response systems."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.geocomm.com",
+          "quote": "Detailed outdoor maps that help responders locate incidents and navigate communities."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.geocomm.com",
+          "quote": "Embed public-safety-grade location data and maps within your platform."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.geocomm.com/company/",
+          "quote": "Since our founding in 1995, we\u2019ve grown to serve communities nationwide, ensuring the safety of over 100 million people."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.geocomm.com",
+          "sha": "4b19626ef1bbdfc5",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.geocomm.com/category/case-studies/",
+          "sha": "053277bbe84c41a1",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.geocomm.com/company/",
+          "sha": "73492b53802e7480",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "comtech",
@@ -221454,7 +221758,76 @@
     "competitors_none_found": false,
     "also_known_as": [
       "Delta Bravo Artificial Intelligence"
-    ]
+    ],
+    "profile": {
+      "paragraphs": [
+        "Delta Bravo builds AI infrastructure intended to help governments and utilities move faster and operate smarter in regulated work. One product, PermitPro, is aimed at modernizing permit processes and cutting draft times for permit approvals. A second product, Aquaspec, is positioned for water utility management, aiming to reduce operational costs and simplify management.",
+        "Case studies show Aquaspec used by water and wastewater utility operators to find cost savings and pass EPA inspections. A municipal wastewater operation adopted Aquaspec to address Combined Sewer Overflows. PermitPro was deployed by a state environmental agency to cut permit drafting time."
+      ],
+      "quote": {
+        "text": "We build AI infrastructure that helps governments and utilities move faster, operate smarter, and support responsible growth.",
+        "url": "https://deltabravo.ai"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://deltabravo.ai",
+          "quote": "We build AI infrastructure that helps governments and utilities move faster, operate smarter, and support responsible growth."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://deltabravo.ai",
+          "quote": "PermitPro slashes permit draft times by more than 75%, supporting faster approvals without ever compromising rigor or public trust."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://deltabravo.ai",
+          "quote": "NSF Phase II funded and ImagineH2O 2026 selected, Aquaspec is secure AI infrastructure that reduces operational costs and simplifies management for water utilities."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://deltabravo.ai/case-studies",
+          "quote": "In 45 unscripted minutes, utility operators from Pennsylvania and Illinois showed how Aquaspec uncovered up to $150K in savings, aced an EPA inspection and replaced a $60,000 vendor quote."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://deltabravo.ai/case-studies",
+          "quote": "AI helps eliminate Combined Sewer Overflows (CSOs), achieves 3X ROI in first month of use."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://deltabravo.ai/case-studies",
+          "quote": "South Carolina's Department of Environmental Services partnered with Delta Bravo to deploy PermitPro, cutting permit draft time by 95% and delivering a 4X return on investment through AI-powered workflow automation\u2014without replacing a single system or compromising regulatory oversight."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://deltabravo.ai",
+          "sha": "c148bb0f47dd7df4",
+          "fetched_on": null
+        },
+        {
+          "url": "https://deltabravo.ai/about",
+          "sha": "750dd11813be0edf",
+          "fetched_on": null
+        },
+        {
+          "url": "https://deltabravo.ai/case-studies",
+          "sha": "57f1737d9417ecba",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "kloudgin",
@@ -268077,7 +268450,81 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Mappedin sells VenueOS, an indoor operating platform that ties every system, sensor and space across a building to one live indoor map. The platform turns floor plans into interactive maps that power wayfinding, digital signage, operations, security and analytics. It connects to building systems such as BMS, IoT sensors, BIM and CAD models, cameras and work-order tools so different teams share one source of truth.",
+        "The platform is built for airports, malls, stadiums, hospitals, casinos and campuses, each tuned to how that property type works. VenueOS includes apps for wayfinding, leasing, security, route planning, analytics chat, and custom dashboards built on the same live map. Mappedin also offers a Maker tool for building indoor maps quickly and SDKs and APIs to put location data into existing tools."
+      ],
+      "quote": {
+        "text": "VenueOS is the Mappedin platform for running a venue from one live indoor map.",
+        "url": "https://www.mappedin.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.mappedin.com/",
+          "quote": "Every system, sensor and space across your properties, tied to one live indoor map."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.mappedin.com/",
+          "quote": "Indoor mapping software turns floor plans into an interactive, searchable indoor map of a building."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.mappedin.com/",
+          "quote": "It pulls in data from your BMS, IoT sensors, BIM and CAD models, cameras and work-order tools, so guest experience, facilities, security and leasing teams share one ground truth."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.mappedin.com/",
+          "quote": "Airports, malls, stadiums, hospitals, casinos and campuses run on the same platform, tuned for how each one works."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.mappedin.com/platform/",
+          "quote": "Custom Dashboards Wayfinding Transit Leasing Security Safety Route Planner Map Editor Analytics Chat"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.mappedin.com/",
+          "quote": "Maker Map any building in weeks, not years"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.mappedin.com/",
+          "sha": "e979ea8f15e0ea98",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.mappedin.com/platform/",
+          "sha": "0ad3fb101ec03a63",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.mappedin.com/resources/case-study/lumen-field/",
+          "sha": "1d28047f73fd5fbf",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.mappedin.com/resources/case-study/st-louis-city-sc-interactive-map-case-study/",
+          "sha": "80cac2e03b208599",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "respondermap",
@@ -268287,7 +268734,76 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Utilismart Corporation provides advanced meter data management driven analytics along with a range of Advanced Metering Infrastructure software solutions and data services for utilities, municipalities, industrial, commercial and residential customers. The company assists small and medium-sized utilities with system reliability, operational efficiency and reducing distribution system management costs, covering meter data management, outage management, engineering analysis, billing, asset management, grid visualization, rate analysis and energy management. Products run on a secure, cloud-based Meter Data Management System operated by the company along with a range of AMI data services.",
+        "Specific offerings include SmartMAP, a geographic analysis tool for medium voltage distribution systems that combines smart meter, wholesale meter point and sensor data into a simulation of the distribution system. Energy Manager collects, analyzes and reports data for business decisions on energy efficiency, while Residential Energy Manager and C&I Energy Manager give residential, commercial and industrial customers portals to track their own energy bills and usage. Utility Settlement Manager rounds out the lineup as a turnkey metering and settlement solution for power distribution utilities."
+      ],
+      "quote": {
+        "text": "Utilismart Corporation provides advanced MDM-driven analytics, along with a wide range of Advanced Metering Infrastructure (AMI) software solutions and data services for Utilities, Municipalities, Industrial, Commercial and Residential customers.",
+        "url": "https://www.utilismartcorp.com/about-us/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.utilismartcorp.com/",
+          "quote": "Utilismart Corporation provides advanced meter data management (MDM) driven analytics, along with a wide range of Advanced Metering Infrastructure (AMI) software solutions and data services for Utilities, Municipalities, Industrial, Commercial and Residential customers."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.utilismartcorp.com/about-us/",
+          "quote": "The company assists small and medium-sized utilities in improving system reliability, driving operational efficiencies and reducing distribution system management costs."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.utilismartcorp.com/",
+          "quote": "Utilismart has created and operates its own secure, cloud-based Meter Data Management System,\u00a0along with a wide range of AMI\u00a0data services, for Utilities, Municipalities, Industrial, Commercial and Residential consumers."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.utilismartcorp.com/solutions/",
+          "quote": "Provides the engineering and operational groups at an electric utility with a geographic analysis tool of their medium voltage distribution system."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.utilismartcorp.com/solutions/",
+          "quote": "The secure web-based Energy Manager product \u00a0collects, analyzes and reports the information needed to make business decisions about energy efficiency."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.utilismartcorp.com/solutions/",
+          "quote": "Settlement Manager provides a turnkey metering and settlement solution for power distribution utilities."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.utilismartcorp.com/",
+          "sha": "4b2c4cdac76b9597",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.utilismartcorp.com/about-us/",
+          "sha": "d468d697647165d4",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.utilismartcorp.com/solutions/",
+          "sha": "9902dbd9532e5250",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "4m-analytics",
@@ -268624,7 +269140,75 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Smart Energy Water provides a connected platform for energy, water, and gas utilities that brings together customer, operations, grid, and workforce functions. Its Customer Experience platform covers digital billing, outage management, eMobility, and smart home technology for utility customers. A separate Payment Experience offering modernizes the utility payment journey as part of the same ecosystem.",
+        "The Workforce Experience platform, SmartWX, is built to serve energy, water, gas, and telecom providers by streamlining field service scheduling, dispatching, and asset management. It is used by managers, dispatchers, customer service staff, field agents, and contractors."
+      ],
+      "quote": {
+        "text": "SEW.AI isn\u2019t just technology \u2014 it\u2019s the Connected OS for the new energy-water era, a vertical AI backbone for every utility, worker, and customer.",
+        "url": "https://www.sew.ai/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.sew.ai/",
+          "quote": "SEW.AI\u2019s Intelligent, Connected Vertical AI Platform is purpose-built for the energy and utility industry."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.sew.ai/platform/smartcx",
+          "quote": "SmartCX\u2122 provides scalable Vertical AI and self-service for energy and utilities, covering billing, outages, eMobility, and smart home tech."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.sew.ai/",
+          "quote": "SEW.AI modernizes the utility payment journey through a fully integrated, omnichannel digital payment experience, powered by Vertical AI and purpose-built for energy and water utilities."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.sew.ai/platform/smartwx",
+          "quote": "SmartWX\u2122 is the leading AI Workforce Experience (WX) platform built to serve energy, water, gas, and telecom providers."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.sew.ai/platform/smartwx",
+          "quote": "Built for users including managers, dispatchers, customer service, field agents, and contractors."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sew.ai/",
+          "sha": "becc5600f6637e5a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sew.ai/platform/smartcx",
+          "sha": "0b5a6e12a5f845b4",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sew.ai/platform/smartwx",
+          "sha": "1ccaeed86f40eeed",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sew.ai/platform/smartix",
+          "sha": "f5c633f0bda9e7f0",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "weave-grid-inc",
@@ -269580,7 +270164,76 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: APCO 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "JPS designs communications infrastructure products, having invented Radio over IP technology to expand Land Mobile Radio capabilities. The company also makes gateways that bridge push-to-talk over cellular solutions with radio systems. Its devices connect different communications technologies together regardless of the systems in use.",
+        "RoIP works by translating radio audio into a digital format so it can be sent over a network to other devices such as smartphones, computers, or VoIP phones. JPS positions its products for wide area communications, LMR coverage expansion, leased line replacement, and remote dispatch. The company notes that many industries require remote dispatchers, and some adapted that requirement due to the COVID-19 pandemic."
+      ],
+      "quote": {
+        "text": "JPS invented Radio over IP (RoIP) technology in the 1990\u2019s and has pioneered the world standard in RoIP gateways .",
+        "url": "https://jps.com/solutions/radio-over-ip/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://jps.com/",
+          "quote": "JPS invented Radio over IP (RoIP) to provide a secure, cost-effective means of enhancing Land Mobile Radio capabilities."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://jps.com/",
+          "quote": "Push-to-Talk over Cellular (PoC)\u00a0is an alternative to radio. JPS gateways provide a bridging interface \u00a0between radio systems and PoC solutions ."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://jps.com/",
+          "quote": "JPS devices bridge technology gaps to facilitate seamless communications, regardless of systems or technologies in use."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://jps.com/solutions/radio-over-ip/",
+          "quote": "Once on a network, the audio can be sent to any number of device types, or it can be retranslated back to radio audio and retransmitted over a second radio system \u2013 even one halfway around the world!"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://jps.com/solutions/",
+          "quote": "LMR COVERAGE EXPANSION"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://jps.com/solutions/",
+          "quote": "Many industries require remote dispatchers by default; others adapted due to the COVID-19 pandemic."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://jps.com/",
+          "sha": "40c51367aba64e7a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://jps.com/solutions/",
+          "sha": "e6cf7c28297037a1",
+          "fetched_on": null
+        },
+        {
+          "url": "https://jps.com/solutions/radio-over-ip/",
+          "sha": "5c66d179000c7c2c",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "halcyon",
@@ -269646,7 +270299,75 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Halcyon sells an anti-ransomware technology platform combined with a 24/7 managed ransomware response service. The platform defends across every stage of an attack, from an endpoint agent that blocks known threats to data exfiltration protection and key material capture for decryption. A Ransomware Operations Center staffs the service around the clock, handling detection, response and recovery on the customer's behalf at no extra cost.",
+        "The company states its mission is to deliver anti-ransomware solutions that eliminate ransom payments and protect businesses from data extortion. Halcyon also offers a ransomware warranty providing expert-led incident response if an attack bypasses its defenses."
+      ],
+      "quote": {
+        "text": "Ransomware will come for your business. Halcyon makes sure it doesn\u2019t win.",
+        "url": "https://www.halcyon.ai/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.halcyon.ai/platform/overview",
+          "quote": "The Halcyon platform combines our anti-ransomware technology, 24/7 managed service, and ransomware warranty to eliminate the risk of ransomware to your business."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.halcyon.ai/platform/how-it-works",
+          "quote": "Halcyon uses AI and behavioral engines to proactively disrupt ransomware and rapidly isolate attacks, capturing encryption keys to recover data."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.halcyon.ai/platform/overview",
+          "quote": "A team of ransomware experts monitors your environment 24/7/365 as part of our included ROC service."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.halcyon.ai/our-story",
+          "quote": "We are on a mission to deliver dedicated anti-ransomware solutions that eliminate the need for ransom payments, ensure operational continuity, and protect businesses from data extortion."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.halcyon.ai/platform/overview",
+          "quote": "If an attack bypasses Halcyon\u2019s defenses, we provide expert-led incident response and recovery services at no extra charge, helping your business get back on track quickly."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.halcyon.ai/",
+          "sha": "2f63277a8305b7fe",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.halcyon.ai/our-story",
+          "sha": "19cee87a16a361ab",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.halcyon.ai/platform/overview",
+          "sha": "5d20fd91eda9a909",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.halcyon.ai/platform/how-it-works",
+          "sha": "9b0c7cd3562ba00c",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "knowbe4",
@@ -270480,7 +271201,66 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "NaviLens makes a code-based signage system that is read by a phone camera from a distance and in motion, unlike a standard QR code. The codes can be detected at distances beyond 30 meters and read aloud in one of 42 supported languages through the device. The company offers two free apps that read the same codes: NaviLens, built for people with visual impairments using audio and haptic guidance, and NaviLens GO, which overlays augmented-reality information for the general public.",
+        "Deployments cited on the page include the Jay Street subway station in New York, where codes guide visually impaired riders with augmented-reality arrows and real-time information. The Barcelona metro operator has installed the codes along its L9 line and H12 stops to deliver arrival and incident information instantly. Codes also guide travelers between platforms, entrances and services at the Atocha train station in Spain."
+      ],
+      "quote": {
+        "text": "Decode the World.",
+        "url": "https://www.navilens.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.navilens.com/",
+          "quote": "Lectura instant\u00e1nea hasta 12 veces m\u00e1s lejos que un QR. Sin necesidad de enfocar, en cualquier condici\u00f3n de luz, en \u00e1ngulos de hasta 160\u00b0. Y sin perder precisi\u00f3n."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.navilens.com/",
+          "quote": "Distancia de lectura +30 m"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.navilens.com/",
+          "quote": "Guiado accesible mediante se\u00f1ales auditivas y vibraci\u00f3n h\u00e1ptica. Dise\u00f1ada para personas con discapacidad visual."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.navilens.com/",
+          "quote": "Cien c\u00f3digos NaviLens en la estaci\u00f3n de Jay Street gu\u00edan a las personas con discapacidad visual mediante flechas en realidad aumentada e informaci\u00f3n en tiempo real, en 42 idiomas."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.navilens.com/",
+          "quote": "La l\u00ednea L9 de metro y todas las paradas de la H12 incorporan c\u00f3digos NaviLens. Informaci\u00f3n de paso, incidencias y orientaci\u00f3n, instant\u00e1nea, en cualquier dispositivo."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.navilens.com/",
+          "quote": "C\u00f3digos NaviLens gu\u00edan a viajeros con discapacidad visual entre andenes, accesos y servicios de la estaci\u00f3n m\u00e1s transitada de Espa\u00f1a."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.navilens.com/",
+          "sha": "724b17c35a823b31",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "routeward",
@@ -270634,7 +271414,70 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: ICC 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "GovPath offers subscription-based products for permitting and licensing that integrate with existing government technology. The permitting and licensing offerings include AI-driven guidance to route applicants to the correct permit, tools for digital signatures, SMS notifications, and automated inspection scheduling. Additional add-ons cover payment processor integration, electronic plan review through ePermitHub and DigEplan, document consolidation, and a connector linking Laserfiche with Accela.",
+        "The company positions these tools as support for back office operations, billing, permitting, and inspections at agencies. GovPath's history ties to Accela-focused product development and implementation work for government clients."
+      ],
+      "quote": {
+        "text": "Our subscription-based products integrate seamlessly with existing government technology to bridge product gaps, enhance functionality, and help you modernize \u2013without overhauling everything from scratch.",
+        "url": "https://www.govpath.tech/products"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.govpath.tech/products",
+          "quote": "Our subscription-based products integrate seamlessly with existing government technology to bridge product gaps, enhance functionality, and help you modernize \u2013without overhauling everything from scratch."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.govpath.tech/products",
+          "quote": "Fast-track the permit application process by guiding constituents and businesses to the right permit or license quickly using AI-driven decision trees."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.govpath.tech/products",
+          "quote": "Simplify payment processing by securely integrating your existing payment system with a seamless, PCI-compliant solution."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.govpath.tech/",
+          "quote": "Our purpose-built solutions and tailored services are designed to take the hassle out of back office operations, billing, permitting, inspections, and so much more."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.govpath.tech/about",
+          "quote": "Gray Quarter offered innovative product development and implementation, led by former Accela professionals who knew the technology and agency challenges firsthand."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.govpath.tech/",
+          "sha": "0529e74beb0d8029",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.govpath.tech/about",
+          "sha": "a8db23ee869a5eca",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.govpath.tech/products",
+          "sha": "b235ab9e344a9b0d",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "selectron-technologies",
@@ -270855,7 +271698,71 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: ASBO School Business 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "BoosterHub offers an all-in-one app meant to replace many separate tools used by booster clubs and PTOs. The platform includes tools for messaging, email, chat, calendars, file storage and volunteer sign-up. It also provides commerce tools such as an online store, payment plans, ticketing and concession sales support.",
+        "Financial oversight features include integrated accounting, cash accountability tools and digital document trails for running a nonprofit responsibly. Clients described on the site include athletic booster clubs, band and music boosters, and multi-sport booster organizations at individual schools. A case studies page also highlights booster club fundraising strategies and organizational practices shared across schools and teams."
+      ],
+      "quote": {
+        "text": "Replace 18+ Apps with an All-In-One Solution",
+        "url": "https://www.boosterhub.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.boosterhub.com/",
+          "quote": "Replace 18+ Apps with an All-In-One Solution"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.boosterhub.com/",
+          "quote": "Build beautiful Emails to keep members and your community informed. No more messy BCCs!"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.boosterhub.com/",
+          "quote": "Build an Online Store to sell sponsorships, collect dues and sell items"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.boosterhub.com/",
+          "quote": "Integrated Accounting, eliminating data entry"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.boosterhub.com/",
+          "quote": "Enloe Athletic Booster Club manages fundraising and financial support for 38 athletic teams at one of North Carolina's largest high schools."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.boosterhub.com/booster-club-academy/case-studies",
+          "quote": "Real booster club examples and success stories showing proven fundraising strategies and organizational best practices for teams, bands, and school programs."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.boosterhub.com/",
+          "sha": "5c495235062d388f",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.boosterhub.com/booster-club-academy/case-studies",
+          "sha": "51c76cf7edba7add",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "intellinetics",
@@ -271205,7 +272112,69 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "DeepMatrix fuses geospatial, operational, and enterprise data into a single AI-powered layer, transforming fragmented workflows into real-time, automated decisions. The platform adapts to critical sectors including power corridors, open-pit mines, and urban growth zones to optimize field operations and scale predictive visibility. For telecom infrastructure, it unifies multi-source inspection data, ERP workflows, and geospatial signals to enable predictive maintenance and rollout orchestration across networks.",
+        "For transmission infrastructure, it integrates multi-source inspection data, structural diagnostics, and terrain-aware models to orchestrate predictive maintenance across corridors."
+      ],
+      "quote": {
+        "text": "DeepMatrix fuses geospatial, operational, and enterprise data into a single AI-powered layer, transforming fragmented workflows into real-time, automated decisions.",
+        "url": "https://deepmatrix.io/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://deepmatrix.io/",
+          "quote": "DeepMatrix fuses geospatial, operational, and enterprise data into a single AI-powered layer, transforming fragmented workflows into real-time, automated decisions."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://deepmatrix.io/",
+          "quote": "From power corridors to open-pit mines and urban growth zones, DeepMatrix applies AI to optimize field operations, enable predictive visibility, and scale intelligence across complex infrastructures."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://deepmatrix.io/solutions/telecom",
+          "quote": "DeepMatrix unifies multi-source inspection data, ERP workflows, and geospatial signals into a real-time AI layer, enabling predictive maintenance, asset visibility, and seamless rollout orchestration across telecom networks."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://deepmatrix.io/solutions/transmission",
+          "quote": "DeepMatrix delivers grid-scale intelligence for transmission lines by integrating multi-source inspection data, structural diagnostics, and terrain-aware models to orchestrate predictive maintenance and optimize corridor performance at scale"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://deepmatrix.io/",
+          "sha": "ac53bb1eb8eccc08",
+          "fetched_on": null
+        },
+        {
+          "url": "https://deepmatrix.io/solutions/telecom",
+          "sha": "daecb99086b93928",
+          "fetched_on": null
+        },
+        {
+          "url": "https://deepmatrix.io/solutions/transmission",
+          "sha": "0f26d7d7ed27a419",
+          "fetched_on": null
+        },
+        {
+          "url": "https://deepmatrix.io/solutions/transit",
+          "sha": "0122ed4783f64aaa",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "iceye",
@@ -271673,7 +272642,75 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Labster provides immersive virtual science lab simulations intended to give every student opportunities to experiment, practice, and master STEM subjects. The platform integrates directly with learning management systems so educators can assign labs, track results, and sync grades without leaving their existing course tools.",
+        "Labster frames its mission around STEM education, describing itself as an immersive learning platform for STEM and, through its UbiSim product, nursing simulation. Its customers are educational institutions such as colleges and universities that adopt the labs to support course outcomes. Case studies from colleges and universities are used to show the platform's effect on completion and pass rates in online and in-person science courses."
+      ],
+      "quote": {
+        "text": "Give every student opportunities to experiment, practice, and master STEM with immersive virtual labs.",
+        "url": "https://www.labster.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.labster.com",
+          "quote": "Give every student opportunities to experiment, practice, and master STEM with immersive virtual labs."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.labster.com",
+          "quote": "Labster connects with the systems educators and institutions already rely on. We partner with LMS platforms and leading digital and campus-managed bookstores."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.labster.com/about-us",
+          "quote": "Labster\u2019s immersive learning platforms for STEM education and nursing simulation allow students to engage in real-world scenarios safely and repeatedly, building confidence and competence in a safe space."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.labster.com/case-studies/yavapai-college-boosted-online-completion-rates",
+          "quote": "Yavapai College, a rural community college in Northern Arizona, was facing a significant gap in completion rates between its online and face-to-face microbiology course, BIO 205."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.labster.com/case-studies",
+          "quote": "See how educators worldwide are transforming science education through improved engagement, expanded access, measurable ROI, and stronger student outcomes with Labster virtual labs."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.labster.com",
+          "sha": "f0b0ff1fcebb3567",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.labster.com/about-us",
+          "sha": "535eae0f835ebaa9",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.labster.com/case-studies/yavapai-college-boosted-online-completion-rates",
+          "sha": "405c4893df2b1cde",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.labster.com/case-studies",
+          "sha": "7d0fc79a2271ecdf",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "nectir",
@@ -272558,7 +273595,59 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-01",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "BOSSDesk includes a help desk ticketing system, incident, change and problem management, a service catalog, asset management and a self-service portal, offered cloud-hosted or on-premise. BOSS811 covers call-before-you-dig ticket management with One Call Center integration, risk identification, damage investigation tools, map views of tickets, and mobile apps for locators in the field.",
+        "BOSSDesk is built for internal service management such as IT help desks, facilities and HR, while BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities and locators. The products serve a range of organizations, including city and county governments, utilities, universities and enterprises, from IT departments managing service requests to utility companies tracking dig tickets."
+      ],
+      "quote": {
+        "text": "BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities, and locators.",
+        "url": "https://www.boss-solutions.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.boss-solutions.com",
+          "quote": "Cloud-Hosted and On-Premise in One Platform"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.boss-solutions.com",
+          "quote": "Call Before You Dig Ticket Management"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.boss-solutions.com",
+          "quote": "BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities, and locators."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.boss-solutions.com",
+          "quote": "Our solutions serve a wide range of organizations, including city and county governments, utilities, universities, and enterprises."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.boss-solutions.com",
+          "sha": "9bae297befb78ffb",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.boss-solutions.com/about-us",
+          "sha": "febfe2a396997672",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-trial20-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "imagine-learning",

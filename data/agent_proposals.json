@@ -531828,5 +531828,3170 @@
   "ruled_by": "agent:competitor-research-2026-12-01",
   "ruled_on": "2026-12-01",
   "ruled_why": "Owner 2026-12-01: 'accept the competitor lists ... double check and do research again'. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was fetched and found on the page by script."
+ },
+ "profile:checkr": {
+  "kind": "profile",
+  "id": "checkr",
+  "name": "Checkr",
+  "sector": "Health & Human Services",
+  "category": "Benefits & Medicaid Systems",
+  "confidence": "high",
+  "why": "The pages describe a verification platform covering background checks, income/employment verification for lenders, tenant screening, and risk intelligence, with state agencies explicitly named as buyers for eligibility verification.",
+  "evidence": "https://checkr.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Checkr operates an AI-powered verification platform that combines AI with human experts to produce background check reports for hiring decisions.",
+     "url": "https://checkr.com/",
+     "quote": "Checkr combines AI with human experts to ensure your reports are accurate, fast, and compliant every time."
+    },
+    {
+     "text": "The platform also automates income, employment, and asset verification for mortgage lenders, and provides state agencies with real-time wage, self-employed, gig, education, and volunteer data for eligibility verification.",
+     "url": "https://checkr.com/",
+     "quote": "Checkr provides state agencies real-time wage, self-employed, gig, education, and volunteer data at a fraction of legacy costs, improving accuracy, lowering risk, and empowering applicants."
+    },
+    {
+     "text": "Checkr additionally offers tenant screening, risk intelligence for insurance and platform companies, and a product called Continuous Checks that monitors workers' criminal and driving records on an ongoing basis.",
+     "url": "https://checkr.com/products/continuous-checks",
+     "quote": "Continuous Checks run in the background and notify you of reportable changes to your workers' records in real time"
+    }
+   ],
+   [
+    {
+     "text": "Checkr's verifications support use cases across hiring, lending, leasing, and risk intelligence.",
+     "url": "https://checkr.com/company",
+     "quote": "Checkr verifications support customers across multiple use cases."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "The AI-powered verification platform for high-stakes decisions.",
+   "url": "https://checkr.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://checkr.com/",
+     "sha": "ae69633caaaaeeab"
+    },
+    {
+     "url": "https://checkr.com/company",
+     "sha": "4354f9a6d4825ada"
+    },
+    {
+     "url": "https://checkr.com/products/continuous-checks",
+     "sha": "d79a3aeecb761ae5"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "pending"
+ },
+ "profile:halcyon": {
+  "kind": "profile",
+  "id": "halcyon",
+  "name": "Halcyon",
+  "sector": "General Gov",
+  "category": "IT & AI Platforms",
+  "confidence": "high",
+  "why": "The pages describe in detail what Halcyon's anti-ransomware platform does and how it works, but none of them name a specific customer or buyer sector.",
+  "evidence": "https://www.halcyon.ai/platform/overview",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Halcyon sells an anti-ransomware technology platform combined with a 24/7 managed ransomware response service.",
+     "url": "https://www.halcyon.ai/platform/overview",
+     "quote": "The Halcyon platform combines our anti-ransomware technology, 24/7 managed service, and ransomware warranty to eliminate the risk of ransomware to your business."
+    },
+    {
+     "text": "The platform defends across every stage of an attack, from an endpoint agent that blocks known threats to data exfiltration protection and key material capture for decryption.",
+     "url": "https://www.halcyon.ai/platform/how-it-works",
+     "quote": "Halcyon uses AI and behavioral engines to proactively disrupt ransomware and rapidly isolate attacks, capturing encryption keys to recover data."
+    },
+    {
+     "text": "A Ransomware Operations Center staffs the service around the clock, handling detection, response and recovery on the customer's behalf at no extra cost.",
+     "url": "https://www.halcyon.ai/platform/overview",
+     "quote": "A team of ransomware experts monitors your environment 24/7/365 as part of our included ROC service."
+    }
+   ],
+   [
+    {
+     "text": "The company states its mission is to deliver anti-ransomware solutions that eliminate ransom payments and protect businesses from data extortion.",
+     "url": "https://www.halcyon.ai/our-story",
+     "quote": "We are on a mission to deliver dedicated anti-ransomware solutions that eliminate the need for ransom payments, ensure operational continuity, and protect businesses from data extortion."
+    },
+    {
+     "text": "Halcyon also offers a ransomware warranty providing expert-led incident response if an attack bypasses its defenses.",
+     "url": "https://www.halcyon.ai/platform/overview",
+     "quote": "If an attack bypasses Halcyon\u2019s defenses, we provide expert-led incident response and recovery services at no extra charge, helping your business get back on track quickly."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Ransomware will come for your business. Halcyon makes sure it doesn\u2019t win.",
+   "url": "https://www.halcyon.ai/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.halcyon.ai/",
+     "sha": "2f63277a8305b7fe"
+    },
+    {
+     "url": "https://www.halcyon.ai/our-story",
+     "sha": "19cee87a16a361ab"
+    },
+    {
+     "url": "https://www.halcyon.ai/platform/overview",
+     "sha": "5d20fd91eda9a909"
+    },
+    {
+     "url": "https://www.halcyon.ai/platform/how-it-works",
+     "sha": "9b0c7cd3562ba00c"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:sentient-energy": {
+  "kind": "profile",
+  "id": "sentient-energy",
+  "name": "Sentient Energy (Koch Engineered Solutions)",
+  "sector": "Utilities & Energy",
+  "category": "Grid & Energy",
+  "confidence": "high",
+  "why": "The pages describe the company's grid sensing and analytics products in detail and explicitly state the buyer is utilities.",
+  "evidence": "https://www.sentient-energy.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Sentient Energy provides grid modernization solutions and services that enable data-driven decisions, helping utilities address power delivery challenges.",
+     "url": "https://www.sentient-energy.com",
+     "quote": "Sentient Energy is a provider of grid modernization solutions and services that enable data-driven decisions, helping utilities safely and reliably address power delivery challenges while meeting the clean energy electrification and customer needs of a transformed distribution grid."
+    },
+    {
+     "text": "Its MM3ai System combines line sensors, advanced analytics, and cloud-based software to deliver reports on impending outages, harmonics levels, abnormal faults, and distance-to-fault estimates.",
+     "url": "https://www.sentient-energy.com/products/mm3ai-system/",
+     "quote": "The system combines advanced analytics, line sensors, and cloud-based software to provide utilities with reports containing predictive indicators of impending outages, detection of elevated harmonics levels, abnormal fault conditions, and automated distance to fault estimates."
+    },
+    {
+     "text": "The Ample platform serves as the central software component, offering device fleet management, data integration, and grid monitoring for line sensor and VAR compensator deployments.",
+     "url": "https://www.sentient-energy.com/products/ample-analytics-platform/",
+     "quote": "Ample is the central software platform for Sentient Energy\u2019s grid analytics solutions. Ample enables utilities to maximize the value from their line sensor and VAR compensator deployments by providing device fleet management, data integration, and grid monitoring capabilities."
+    }
+   ],
+   [
+    {
+     "text": "A dedicated harmonics solution uses line sensing with advanced analytics as a cost-effective way to measure feeder-level harmonics compared to substation-based approaches.",
+     "url": "https://www.sentient-energy.com/solutions/harmonics/",
+     "quote": "Harmonic solutions at substations help but line sensing with advanced analytics offers a new cost- effective, easier to deploy approach for measuring harmonics along feeders."
+    },
+    {
+     "text": "These solutions target the segment of the grid from the distribution substation to the last transformer, an area where utilities often lack visibility, data, and control.",
+     "url": "https://www.sentient-energy.com",
+     "quote": "Sentient Energy\u2019s solutions target a key segment of the grid \u2013 from distribution substation to the last transformer. This span of critical infrastructure is host to numerous and complex challenges, yet it\u2019s where many utilities have the least visibility, data, and control."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Sentient Energy\u2019s grid transformation solutions are used globally by utilities of various sizes",
+   "url": "https://www.sentient-energy.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.sentient-energy.com",
+     "sha": "582d413fef6ca936"
+    },
+    {
+     "url": "https://www.sentient-energy.com/solutions/harmonics/",
+     "sha": "dd4bc72d3462ea67"
+    },
+    {
+     "url": "https://www.sentient-energy.com/products/ample-analytics-platform/",
+     "sha": "4612f9986ce0c3f0"
+    },
+    {
+     "url": "https://www.sentient-energy.com/products/mm3ai-system/",
+     "sha": "6499d50b7dc0fbea"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "pending"
+ },
+ "profile:carto": {
+  "kind": "profile",
+  "id": "carto",
+  "name": "CARTO",
+  "sector": "General Gov",
+  "category": "IT & AI Platforms",
+  "confidence": "medium",
+  "why": "The homepage describes a cloud-native GIS and spatial analysis platform with use cases listed by industry, but does not elaborate in full sentences on specific government functionality, so the write-up stays general.",
+  "evidence": "https://carto.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "The company offers a cloud-native geospatial analysis platform intended to replace traditional GIS systems.",
+     "url": "https://carto.com/",
+     "quote": "The only 100% cloud-native GIS platform: no silos, no ETL, no governance compromises."
+    },
+    {
+     "text": "The platform includes low-code tools for automated spatial analysis and prebuilt analytical components.",
+     "url": "https://carto.com/",
+     "quote": "Automated analysis with drag-and-drop interface"
+    },
+    {
+     "text": "It also provides AI agents that let users ask questions of their data and get answers without needing to be data analysts.",
+     "url": "https://carto.com/",
+     "quote": "With CARTO's AI Agents, predictive growth insights move beyond data analysts and into the hands of every decision-maker."
+    }
+   ],
+   [
+    {
+     "text": "The platform is positioned for use across multiple industries, including insurance, financial services, retail, and transport and logistics, in addition to government.",
+     "url": "https://carto.com/",
+     "quote": "Optimizing fleets and planning mobility at scale is complex and resource-intensive."
+    },
+    {
+     "text": "Customers cited on the page include an insurance division, a real estate advisory firm, an investment firm, and an automotive manufacturer's network development team.",
+     "url": "https://carto.com/",
+     "quote": "CARTO has allowed us to move away from disparate solutions to one single app to understand site performance across our dealership network in Europe, which has enabled us to be more data-driven & increase sales."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Beyond traditional GIS: scalable spatial analysis for all teams",
+   "url": "https://carto.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://carto.com/",
+     "sha": "65466cf337f62638"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "pending"
+ },
+ "profile:atlasview": {
+  "kind": "profile",
+  "id": "atlasview",
+  "name": "AtlasView",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "high",
+  "why": "The product, solutions, and about pages together describe a configurable infrastructure asset management platform, its modules, and the range of organization types it serves.",
+  "evidence": "https://atlasview.co/product",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "AtlasView is a software platform that helps organizations plan, prioritize, and manage infrastructure assets, covering inventory, condition data, budgets, and work plans on a single map.",
+     "url": "https://atlasview.co/product",
+     "quote": "AtlasView brings your inventory, condition data, budgets and work plans onto a single map."
+    }
+   ],
+   [
+    {
+     "text": "AtlasView frames itself around teams that manage physical infrastructure, including city public works and engineering departments, counties, and transportation agencies.",
+     "url": "https://atlasview.co/solutions",
+     "quote": "City public works and engineering departments"
+    },
+    {
+     "text": "It also serves homeowner associations, property management firms, commercial real estate owners, facilities management teams, universities, hospitals, smart city programs, and infrastructure consultancies.",
+     "url": "https://atlasview.co/solutions",
+     "quote": "Manage roads, parking, sidewalks and common-area amenities like the small city your HOA really is."
+    },
+    {
+     "text": "The company describes its customer base as cities, regional agencies, and consulting partners across the United States and Mexico.",
+     "url": "https://atlasview.co/about",
+     "quote": "Today AtlasView is used by cities, regional agencies and consulting partners across the United States and Mexico"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Infrastructure asset management software has historically been sold to the largest agencies with the largest budgets.",
+   "url": "https://atlasview.co/about"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://atlasview.co",
+     "sha": "10977c99f5b8d53b"
+    },
+    {
+     "url": "https://atlasview.co/product",
+     "sha": "bbe92ef0d9d8801a"
+    },
+    {
+     "url": "https://atlasview.co/solutions",
+     "sha": "6ee82c5971240127"
+    },
+    {
+     "url": "https://atlasview.co/about",
+     "sha": "f6530fae378c293f"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 1,
+     "text": "The platform is built around configurable modules covering pavement, sidewalks, curbs, curb ramps, parking lots, stormwater assets, signage, streetlights, parks, and custom asset types."
+    },
+    {
+     "n": 2,
+     "text": "It also includes dashboards, analytics, and a public dashboard for publishing road conditions, along with GIS integration and data migration support."
+    }
+   ],
+   "by": "agent:writeup-trial20-2026-12-02",
+   "on": "2026-12-02"
+  },
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:boosterhub": {
+  "kind": "profile",
+  "id": "boosterhub",
+  "name": "BoosterHub",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "The homepage clearly describes an all-in-one software platform for booster clubs and PTOs covering communication, fundraising, and financial management, so the write-up rests on direct quotes.",
+  "evidence": "https://www.boosterhub.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "BoosterHub offers an all-in-one app meant to replace many separate tools used by booster clubs and PTOs.",
+     "url": "https://www.boosterhub.com/",
+     "quote": "Replace 18+ Apps with an All-In-One Solution"
+    },
+    {
+     "text": "The platform includes tools for messaging, email, chat, calendars, file storage and volunteer sign-up.",
+     "url": "https://www.boosterhub.com/",
+     "quote": "Build beautiful Emails to keep members and your community informed. No more messy BCCs!"
+    },
+    {
+     "text": "It also provides commerce tools such as an online store, payment plans, ticketing and concession sales support.",
+     "url": "https://www.boosterhub.com/",
+     "quote": "Build an Online Store to sell sponsorships, collect dues and sell items"
+    }
+   ],
+   [
+    {
+     "text": "Financial oversight features include integrated accounting, cash accountability tools and digital document trails for running a nonprofit responsibly.",
+     "url": "https://www.boosterhub.com/",
+     "quote": "Integrated Accounting, eliminating data entry"
+    },
+    {
+     "text": "Clients described on the site include athletic booster clubs, band and music boosters, and multi-sport booster organizations at individual schools.",
+     "url": "https://www.boosterhub.com/",
+     "quote": "Enloe Athletic Booster Club manages fundraising and financial support for 38 athletic teams at one of North Carolina's largest high schools."
+    },
+    {
+     "text": "A case studies page also highlights booster club fundraising strategies and organizational practices shared across schools and teams.",
+     "url": "https://www.boosterhub.com/booster-club-academy/case-studies",
+     "quote": "Real booster club examples and success stories showing proven fundraising strategies and organizational best practices for teams, bands, and school programs."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Replace 18+ Apps with an All-In-One Solution",
+   "url": "https://www.boosterhub.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.boosterhub.com/",
+     "sha": "5c495235062d388f"
+    },
+    {
+     "url": "https://www.boosterhub.com/booster-club-academy/case-studies",
+     "sha": "51c76cf7edba7add"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:boss-solutions": {
+  "kind": "profile",
+  "id": "boss-solutions",
+  "name": "BOSS Solutions",
+  "sector": "General Gov",
+  "category": "IT & AI Platforms",
+  "confidence": "high",
+  "why": "The homepage clearly describes the two core products, their features, and the types of organizations served, with a FAQ section directly naming the customer base.",
+  "evidence": "https://www.boss-solutions.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "BOSSDesk includes a help desk ticketing system, incident, change and problem management, a service catalog, asset management and a self-service portal, offered cloud-hosted or on-premise.",
+     "url": "https://www.boss-solutions.com",
+     "quote": "Cloud-Hosted and On-Premise in One Platform"
+    },
+    {
+     "text": "BOSS811 covers call-before-you-dig ticket management with One Call Center integration, risk identification, damage investigation tools, map views of tickets, and mobile apps for locators in the field.",
+     "url": "https://www.boss-solutions.com",
+     "quote": "Call Before You Dig Ticket Management"
+    }
+   ],
+   [
+    {
+     "text": "BOSSDesk is built for internal service management such as IT help desks, facilities and HR, while BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities and locators.",
+     "url": "https://www.boss-solutions.com",
+     "quote": "BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities, and locators."
+    },
+    {
+     "text": "The products serve a range of organizations, including city and county governments, utilities, universities and enterprises, from IT departments managing service requests to utility companies tracking dig tickets.",
+     "url": "https://www.boss-solutions.com",
+     "quote": "Our solutions serve a wide range of organizations, including city and county governments, utilities, universities, and enterprises."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities, and locators.",
+   "url": "https://www.boss-solutions.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.boss-solutions.com",
+     "sha": "9bae297befb78ffb"
+    },
+    {
+     "url": "https://www.boss-solutions.com/about-us",
+     "sha": "febfe2a396997672"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 0,
+     "text": "BOSS Solutions provides software for IT management and damage prevention, including BOSSDesk for IT Service Management and help desk automation, BOSS811 for One-Call ticket management and utility protection, and BOSSDig for 811 ticket management built for excavators and contractors."
+    }
+   ],
+   "by": "agent:writeup-trial20-2026-12-02",
+   "on": "2026-12-02"
+  },
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:deepmatrix": {
+  "kind": "profile",
+  "id": "deepmatrix",
+  "name": "DeepMatrix",
+  "sector": "Transit & Parking",
+  "category": "Fleet & Operations",
+  "confidence": "high",
+  "why": "The pages describe an AI geospatial platform applied across transit, transmission/grid, telecom, mining and urban development, with specific solution pages for transit, transmission and telecom.",
+  "evidence": "https://deepmatrix.io/solutions/transit",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "DeepMatrix fuses geospatial, operational, and enterprise data into a single AI-powered layer, transforming fragmented workflows into real-time, automated decisions.",
+     "url": "https://deepmatrix.io/",
+     "quote": "DeepMatrix fuses geospatial, operational, and enterprise data into a single AI-powered layer, transforming fragmented workflows into real-time, automated decisions."
+    },
+    {
+     "text": "The platform adapts to critical sectors including power corridors, open-pit mines, and urban growth zones to optimize field operations and scale predictive visibility.",
+     "url": "https://deepmatrix.io/",
+     "quote": "From power corridors to open-pit mines and urban growth zones, DeepMatrix applies AI to optimize field operations, enable predictive visibility, and scale intelligence across complex infrastructures."
+    },
+    {
+     "text": "For telecom infrastructure, it unifies multi-source inspection data, ERP workflows, and geospatial signals to enable predictive maintenance and rollout orchestration across networks.",
+     "url": "https://deepmatrix.io/solutions/telecom",
+     "quote": "DeepMatrix unifies multi-source inspection data, ERP workflows, and geospatial signals into a real-time AI layer, enabling predictive maintenance, asset visibility, and seamless rollout orchestration across telecom networks."
+    }
+   ],
+   [
+    {
+     "text": "For transmission infrastructure, it integrates multi-source inspection data, structural diagnostics, and terrain-aware models to orchestrate predictive maintenance across corridors.",
+     "url": "https://deepmatrix.io/solutions/transmission",
+     "quote": "DeepMatrix delivers grid-scale intelligence for transmission lines by integrating multi-source inspection data, structural diagnostics, and terrain-aware models to orchestrate predictive maintenance and optimize corridor performance at scale"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "DeepMatrix fuses geospatial, operational, and enterprise data into a single AI-powered layer, transforming fragmented workflows into real-time, automated decisions.",
+   "url": "https://deepmatrix.io/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://deepmatrix.io/",
+     "sha": "ac53bb1eb8eccc08"
+    },
+    {
+     "url": "https://deepmatrix.io/solutions/telecom",
+     "sha": "daecb99086b93928"
+    },
+    {
+     "url": "https://deepmatrix.io/solutions/transmission",
+     "sha": "0f26d7d7ed27a419"
+    },
+    {
+     "url": "https://deepmatrix.io/solutions/transit",
+     "sha": "0122ed4783f64aaa"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 4,
+     "text": "For public transit, it turns LiDAR, video, inspections, and asset data into a single AI-powered safety layer for corridor-level prioritization and compliance."
+    },
+    {
+     "n": 5,
+     "text": "It also supports right-of-way hazard detection, clearance monitoring, and vegetation risk assessment for transit corridors."
+    }
+   ],
+   "by": "agent:writeup-trial20-2026-12-02",
+   "on": "2026-12-02"
+  },
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:delta-bravo-ai": {
+  "kind": "profile",
+  "id": "delta-bravo-ai",
+  "name": "Delta Bravo AI",
+  "sector": "Public Works",
+  "category": "Water",
+  "confidence": "medium",
+  "why": "The homepage and case studies describe two named products with clear functions and regulated-sector buyers, though the pages give sparse detail beyond short marketing descriptions.",
+  "evidence": "https://deltabravo.ai",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Delta Bravo builds AI infrastructure intended to help governments and utilities move faster and operate smarter in regulated work.",
+     "url": "https://deltabravo.ai",
+     "quote": "We build AI infrastructure that helps governments and utilities move faster, operate smarter, and support responsible growth."
+    },
+    {
+     "text": "One product, PermitPro, is aimed at modernizing permit processes and cutting draft times for permit approvals.",
+     "url": "https://deltabravo.ai",
+     "quote": "PermitPro slashes permit draft times by more than 75%, supporting faster approvals without ever compromising rigor or public trust."
+    },
+    {
+     "text": "A second product, Aquaspec, is positioned for water utility management, aiming to reduce operational costs and simplify management.",
+     "url": "https://deltabravo.ai",
+     "quote": "NSF Phase II funded and ImagineH2O 2026 selected, Aquaspec is secure AI infrastructure that reduces operational costs and simplifies management for water utilities."
+    }
+   ],
+   [
+    {
+     "text": "Case studies show Aquaspec used by water and wastewater utility operators to find cost savings and pass EPA inspections.",
+     "url": "https://deltabravo.ai/case-studies",
+     "quote": "In 45 unscripted minutes, utility operators from Pennsylvania and Illinois showed how Aquaspec uncovered up to $150K in savings, aced an EPA inspection and replaced a $60,000 vendor quote."
+    },
+    {
+     "text": "A municipal wastewater operation adopted Aquaspec to address Combined Sewer Overflows.",
+     "url": "https://deltabravo.ai/case-studies",
+     "quote": "AI helps eliminate Combined Sewer Overflows (CSOs), achieves 3X ROI in first month of use."
+    },
+    {
+     "text": "PermitPro was deployed by a state environmental agency to cut permit drafting time.",
+     "url": "https://deltabravo.ai/case-studies",
+     "quote": "South Carolina's Department of Environmental Services partnered with Delta Bravo to deploy PermitPro, cutting permit draft time by 95% and delivering a 4X return on investment through AI-powered workflow automation\u2014without replacing a single system or compromising regulatory oversight."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "We build AI infrastructure that helps governments and utilities move faster, operate smarter, and support responsible growth.",
+   "url": "https://deltabravo.ai"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://deltabravo.ai",
+     "sha": "c148bb0f47dd7df4"
+    },
+    {
+     "url": "https://deltabravo.ai/about",
+     "sha": "750dd11813be0edf"
+    },
+    {
+     "url": "https://deltabravo.ai/case-studies",
+     "sha": "57f1737d9417ecba"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:geocomm": {
+  "kind": "profile",
+  "id": "geocomm",
+  "name": "GeoComm",
+  "sector": "Public Safety",
+  "category": "EMS",
+  "confidence": "medium",
+  "why": "The pages describe GIS data, indoor and outdoor mapping, and location services for public safety and schools, but give little technical or commercial detail beyond case studies and taglines.",
+  "evidence": "https://www.geocomm.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "GeoComm provides location data and mapping products built for emergency response, including continuously maintained GIS data and interactive indoor maps that guide responders through buildings during emergencies.",
+     "url": "https://www.geocomm.com",
+     "quote": "Continuously maintained GIS data supporting emergency response systems."
+    },
+    {
+     "text": "The company also produces outdoor maps intended to help responders locate incidents and navigate communities, alongside campus maps meant to improve coordination between schools and first responders.",
+     "url": "https://www.geocomm.com",
+     "quote": "Detailed outdoor maps that help responders locate incidents and navigate communities."
+    },
+    {
+     "text": "GeoComm positions its data and maps as embeddable within other platforms, extending its location intelligence beyond its own direct customers.",
+     "url": "https://www.geocomm.com",
+     "quote": "Embed public-safety-grade location data and maps within your platform."
+    }
+   ],
+   [
+    {
+     "text": "The company describes itself as serving public safety and school safety since its founding, with a stated reach across communities nationwide.",
+     "url": "https://www.geocomm.com/company/",
+     "quote": "Since our founding in 1995, we\u2019ve grown to serve communities nationwide, ensuring the safety of over 100 million people."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Public safety grade location data & maps",
+   "url": "https://www.geocomm.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.geocomm.com",
+     "sha": "4b19626ef1bbdfc5"
+    },
+    {
+     "url": "https://www.geocomm.com/category/case-studies/",
+     "sha": "053277bbe84c41a1"
+    },
+    {
+     "url": "https://www.geocomm.com/company/",
+     "sha": "73492b53802e7480"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 3,
+     "text": "Case studies describe specific projects such as indoor mapping for a 9-1-1 district and a statewide school safety initiative using critical incident mapping."
+    }
+   ],
+   "by": "agent:writeup-trial20-2026-12-02",
+   "on": "2026-12-02"
+  },
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:govpath": {
+  "kind": "profile",
+  "id": "govpath",
+  "name": "GovPath",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The products page lists subscription add-ons for permitting, licensing, inspections, and plan review, and the homepage and about page describe the buyer as state and local government agencies.",
+  "evidence": "https://www.govpath.tech/products",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "GovPath offers subscription-based products for permitting and licensing that integrate with existing government technology.",
+     "url": "https://www.govpath.tech/products",
+     "quote": "Our subscription-based products integrate seamlessly with existing government technology to bridge product gaps, enhance functionality, and help you modernize \u2013without overhauling everything from scratch."
+    },
+    {
+     "text": "The permitting and licensing offerings include AI-driven guidance to route applicants to the correct permit, tools for digital signatures, SMS notifications, and automated inspection scheduling.",
+     "url": "https://www.govpath.tech/products",
+     "quote": "Fast-track the permit application process by guiding constituents and businesses to the right permit or license quickly using AI-driven decision trees."
+    },
+    {
+     "text": "Additional add-ons cover payment processor integration, electronic plan review through ePermitHub and DigEplan, document consolidation, and a connector linking Laserfiche with Accela.",
+     "url": "https://www.govpath.tech/products",
+     "quote": "Simplify payment processing by securely integrating your existing payment system with a seamless, PCI-compliant solution."
+    }
+   ],
+   [
+    {
+     "text": "The company positions these tools as support for back office operations, billing, permitting, and inspections at agencies.",
+     "url": "https://www.govpath.tech/",
+     "quote": "Our purpose-built solutions and tailored services are designed to take the hassle out of back office operations, billing, permitting, inspections, and so much more."
+    },
+    {
+     "text": "GovPath's history ties to Accela-focused product development and implementation work for government clients.",
+     "url": "https://www.govpath.tech/about",
+     "quote": "Gray Quarter offered innovative product development and implementation, led by former Accela professionals who knew the technology and agency challenges firsthand."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Our subscription-based products integrate seamlessly with existing government technology to bridge product gaps, enhance functionality, and help you modernize \u2013without overhauling everything from scratch.",
+   "url": "https://www.govpath.tech/products"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.govpath.tech/",
+     "sha": "0529e74beb0d8029"
+    },
+    {
+     "url": "https://www.govpath.tech/about",
+     "sha": "a8db23ee869a5eca"
+    },
+    {
+     "url": "https://www.govpath.tech/products",
+     "sha": "b235ab9e344a9b0d"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:jps-interoperability-solutions-inc": {
+  "kind": "profile",
+  "id": "jps-interoperability-solutions-inc",
+  "name": "JPS Interoperability Solutions, Inc.",
+  "sector": "Public Safety",
+  "category": "Emergency Mgmt",
+  "confidence": "medium",
+  "why": "The pages describe RoIP and PTT-over-Cellular products and their technical use cases in detail but never name a specific customer type or industry buyer.",
+  "evidence": "https://jps.com/solutions/radio-over-ip/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "JPS designs communications infrastructure products, having invented Radio over IP technology to expand Land Mobile Radio capabilities.",
+     "url": "https://jps.com/",
+     "quote": "JPS invented Radio over IP (RoIP) to provide a secure, cost-effective means of enhancing Land Mobile Radio capabilities."
+    },
+    {
+     "text": "The company also makes gateways that bridge push-to-talk over cellular solutions with radio systems.",
+     "url": "https://jps.com/",
+     "quote": "Push-to-Talk over Cellular (PoC)\u00a0is an alternative to radio. JPS gateways provide a bridging interface \u00a0between radio systems and PoC solutions ."
+    },
+    {
+     "text": "Its devices connect different communications technologies together regardless of the systems in use.",
+     "url": "https://jps.com/",
+     "quote": "JPS devices bridge technology gaps to facilitate seamless communications, regardless of systems or technologies in use."
+    }
+   ],
+   [
+    {
+     "text": "RoIP works by translating radio audio into a digital format so it can be sent over a network to other devices such as smartphones, computers, or VoIP phones.",
+     "url": "https://jps.com/solutions/radio-over-ip/",
+     "quote": "Once on a network, the audio can be sent to any number of device types, or it can be retranslated back to radio audio and retransmitted over a second radio system \u2013 even one halfway around the world!"
+    },
+    {
+     "text": "JPS positions its products for wide area communications, LMR coverage expansion, leased line replacement, and remote dispatch.",
+     "url": "https://jps.com/solutions/",
+     "quote": "LMR COVERAGE EXPANSION"
+    },
+    {
+     "text": "The company notes that many industries require remote dispatchers, and some adapted that requirement due to the COVID-19 pandemic.",
+     "url": "https://jps.com/solutions/",
+     "quote": "Many industries require remote dispatchers by default; others adapted due to the COVID-19 pandemic."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "JPS invented Radio over IP (RoIP) technology in the 1990\u2019s and has pioneered the world standard in RoIP gateways .",
+   "url": "https://jps.com/solutions/radio-over-ip/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://jps.com/",
+     "sha": "40c51367aba64e7a"
+    },
+    {
+     "url": "https://jps.com/solutions/",
+     "sha": "e6cf7c28297037a1"
+    },
+    {
+     "url": "https://jps.com/solutions/radio-over-ip/",
+     "sha": "5c66d179000c7c2c"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:labster": {
+  "kind": "profile",
+  "id": "labster",
+  "name": "Labster",
+  "sector": "Higher Education",
+  "category": "IT & Administration",
+  "confidence": "high",
+  "why": "The pages describe virtual science lab simulations for STEM courses with institutional adoption examples, sufficient for a confident write-up.",
+  "evidence": "https://www.labster.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Labster provides immersive virtual science lab simulations intended to give every student opportunities to experiment, practice, and master STEM subjects.",
+     "url": "https://www.labster.com",
+     "quote": "Give every student opportunities to experiment, practice, and master STEM with immersive virtual labs."
+    },
+    {
+     "text": "The platform integrates directly with learning management systems so educators can assign labs, track results, and sync grades without leaving their existing course tools.",
+     "url": "https://www.labster.com",
+     "quote": "Labster connects with the systems educators and institutions already rely on. We partner with LMS platforms and leading digital and campus-managed bookstores."
+    }
+   ],
+   [
+    {
+     "text": "Labster frames its mission around STEM education, describing itself as an immersive learning platform for STEM and, through its UbiSim product, nursing simulation.",
+     "url": "https://www.labster.com/about-us",
+     "quote": "Labster\u2019s immersive learning platforms for STEM education and nursing simulation allow students to engage in real-world scenarios safely and repeatedly, building confidence and competence in a safe space."
+    },
+    {
+     "text": "Its customers are educational institutions such as colleges and universities that adopt the labs to support course outcomes.",
+     "url": "https://www.labster.com/case-studies/yavapai-college-boosted-online-completion-rates",
+     "quote": "Yavapai College, a rural community college in Northern Arizona, was facing a significant gap in completion rates between its online and face-to-face microbiology course, BIO 205."
+    },
+    {
+     "text": "Case studies from colleges and universities are used to show the platform's effect on completion and pass rates in online and in-person science courses.",
+     "url": "https://www.labster.com/case-studies",
+     "quote": "See how educators worldwide are transforming science education through improved engagement, expanded access, measurable ROI, and stronger student outcomes with Labster virtual labs."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Give every student opportunities to experiment, practice, and master STEM with immersive virtual labs.",
+   "url": "https://www.labster.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.labster.com",
+     "sha": "f0b0ff1fcebb3567"
+    },
+    {
+     "url": "https://www.labster.com/about-us",
+     "sha": "535eae0f835ebaa9"
+    },
+    {
+     "url": "https://www.labster.com/case-studies/yavapai-college-boosted-online-completion-rates",
+     "sha": "405c4893df2b1cde"
+    },
+    {
+     "url": "https://www.labster.com/case-studies",
+     "sha": "7d0fc79a2271ecdf"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 1,
+     "text": "The catalog includes over 300 simulations that students can access with unlimited play attempts."
+    }
+   ],
+   "by": "agent:writeup-trial20-2026-12-02",
+   "on": "2026-12-02"
+  },
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:mappedin": {
+  "kind": "profile",
+  "id": "mappedin",
+  "name": "Mappedin",
+  "sector": "Public Safety",
+  "category": "Fire",
+  "confidence": "high",
+  "why": "The pages describe Mappedin's VenueOS platform and indoor mapping product in detail, naming the venue types and customers it serves.",
+  "evidence": "https://www.mappedin.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Mappedin sells VenueOS, an indoor operating platform that ties every system, sensor and space across a building to one live indoor map.",
+     "url": "https://www.mappedin.com/",
+     "quote": "Every system, sensor and space across your properties, tied to one live indoor map."
+    },
+    {
+     "text": "The platform turns floor plans into interactive maps that power wayfinding, digital signage, operations, security and analytics.",
+     "url": "https://www.mappedin.com/",
+     "quote": "Indoor mapping software turns floor plans into an interactive, searchable indoor map of a building."
+    },
+    {
+     "text": "It connects to building systems such as BMS, IoT sensors, BIM and CAD models, cameras and work-order tools so different teams share one source of truth.",
+     "url": "https://www.mappedin.com/",
+     "quote": "It pulls in data from your BMS, IoT sensors, BIM and CAD models, cameras and work-order tools, so guest experience, facilities, security and leasing teams share one ground truth."
+    }
+   ],
+   [
+    {
+     "text": "The platform is built for airports, malls, stadiums, hospitals, casinos and campuses, each tuned to how that property type works.",
+     "url": "https://www.mappedin.com/",
+     "quote": "Airports, malls, stadiums, hospitals, casinos and campuses run on the same platform, tuned for how each one works."
+    },
+    {
+     "text": "VenueOS includes apps for wayfinding, leasing, security, route planning, analytics chat, and custom dashboards built on the same live map.",
+     "url": "https://www.mappedin.com/platform/",
+     "quote": "Custom Dashboards Wayfinding Transit Leasing Security Safety Route Planner Map Editor Analytics Chat"
+    },
+    {
+     "text": "Mappedin also offers a Maker tool for building indoor maps quickly and SDKs and APIs to put location data into existing tools.",
+     "url": "https://www.mappedin.com/",
+     "quote": "Maker Map any building in weeks, not years"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "VenueOS is the Mappedin platform for running a venue from one live indoor map.",
+   "url": "https://www.mappedin.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.mappedin.com/",
+     "sha": "e979ea8f15e0ea98"
+    },
+    {
+     "url": "https://www.mappedin.com/platform/",
+     "sha": "0ad3fb101ec03a63"
+    },
+    {
+     "url": "https://www.mappedin.com/resources/case-study/lumen-field/",
+     "sha": "1d28047f73fd5fbf"
+    },
+    {
+     "url": "https://www.mappedin.com/resources/case-study/st-louis-city-sc-interactive-map-case-study/",
+     "sha": "80cac2e03b208599"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:navilens": {
+  "kind": "profile",
+  "id": "navilens",
+  "name": "NaviLens",
+  "sector": "Transit & Parking",
+  "category": "Rider Experience",
+  "confidence": "high",
+  "why": "The homepage describes the NaviLens signage system, its apps, technical specifications and transit deployments in enough detail to support a write-up, with every sentence backed by a verbatim quote.",
+  "evidence": "https://www.navilens.com/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "NaviLens makes a code-based signage system that is read by a phone camera from a distance and in motion, unlike a standard QR code.",
+     "url": "https://www.navilens.com/",
+     "quote": "Lectura instant\u00e1nea hasta 12 veces m\u00e1s lejos que un QR. Sin necesidad de enfocar, en cualquier condici\u00f3n de luz, en \u00e1ngulos de hasta 160\u00b0. Y sin perder precisi\u00f3n."
+    },
+    {
+     "text": "The codes can be detected at distances beyond 30 meters and read aloud in one of 42 supported languages through the device.",
+     "url": "https://www.navilens.com/",
+     "quote": "Distancia de lectura +30 m"
+    },
+    {
+     "text": "The company offers two free apps that read the same codes: NaviLens, built for people with visual impairments using audio and haptic guidance, and NaviLens GO, which overlays augmented-reality information for the general public.",
+     "url": "https://www.navilens.com/",
+     "quote": "Guiado accesible mediante se\u00f1ales auditivas y vibraci\u00f3n h\u00e1ptica. Dise\u00f1ada para personas con discapacidad visual."
+    }
+   ],
+   [
+    {
+     "text": "Deployments cited on the page include the Jay Street subway station in New York, where codes guide visually impaired riders with augmented-reality arrows and real-time information.",
+     "url": "https://www.navilens.com/",
+     "quote": "Cien c\u00f3digos NaviLens en la estaci\u00f3n de Jay Street gu\u00edan a las personas con discapacidad visual mediante flechas en realidad aumentada e informaci\u00f3n en tiempo real, en 42 idiomas."
+    },
+    {
+     "text": "The Barcelona metro operator has installed the codes along its L9 line and H12 stops to deliver arrival and incident information instantly.",
+     "url": "https://www.navilens.com/",
+     "quote": "La l\u00ednea L9 de metro y todas las paradas de la H12 incorporan c\u00f3digos NaviLens. Informaci\u00f3n de paso, incidencias y orientaci\u00f3n, instant\u00e1nea, en cualquier dispositivo."
+    },
+    {
+     "text": "Codes also guide travelers between platforms, entrances and services at the Atocha train station in Spain.",
+     "url": "https://www.navilens.com/",
+     "quote": "C\u00f3digos NaviLens gu\u00edan a viajeros con discapacidad visual entre andenes, accesos y servicios de la estaci\u00f3n m\u00e1s transitada de Espa\u00f1a."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Decode the World.",
+   "url": "https://www.navilens.com/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.navilens.com/",
+     "sha": "724b17c35a823b31"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:robis-elections": {
+  "kind": "profile",
+  "id": "robis-elections",
+  "name": "Robis Elections",
+  "sector": "General Gov",
+  "category": "Elections",
+  "confidence": "medium",
+  "why": "The pages describe the AskED product suite and its components clearly but give few details about each product's function or the breadth of the company's offerings beyond marketing language.",
+  "evidence": "https://www.robiselections.com/company",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Robis Elections provides the AskED product suite, which includes an electronic poll book, a help desk management tool, an election asset tracking system, and an application for monitoring voting locations.",
+     "url": "https://www.robiselections.com",
+     "quote": "The Ultimate Electronic Pollbook"
+    },
+    {
+     "text": "The company describes the ePollbook as a tool to accurately process voters, the help desk module to manage issues quickly, the materials tracker to track complete history of election assets, and the universal remote app to monitor voting locations.",
+     "url": "https://www.robiselections.com",
+     "quote": "\u203a Accurately process voters"
+    }
+   ],
+   [
+    {
+     "text": "Robis Elections was established in 1991 and has built its business around solving Election Day issues on-site and off-site for election officials.",
+     "url": "https://www.robiselections.com/company",
+     "quote": "Established in 1991 by David Davoust, Robis has built a reputation of providing the highest level of support and service to its customers so that elections run more smoothly than ever."
+    },
+    {
+     "text": "The company states that the AskED product suite tracks and eliminates problems while showing what is happening at every voting location in real time.",
+     "url": "https://www.robiselections.com/company",
+     "quote": "jurisdictions can track and eliminate problems while seeing exactly what\u2019s happening at every location in real-time."
+    },
+    {
+     "text": "Robis Elections partners with jurisdictions across the United States, each with their own requirements, including transitions from precincts to vote centers.",
+     "url": "https://www.robiselections.com/company",
+     "quote": "Our AskED products give them what they need today with flexibility for the future (such as transitioning from precincts to vote centers)."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "jurisdictions can track and eliminate problems while seeing exactly what\u2019s happening at every location in real-time.",
+   "url": "https://www.robiselections.com/company"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.robiselections.com",
+     "sha": "39233f0c8a47c4d1"
+    },
+    {
+     "url": "https://www.robiselections.com/company",
+     "sha": "309aecc7da52c19e"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:smart-energy-water": {
+  "kind": "profile",
+  "id": "smart-energy-water",
+  "name": "Smart Energy Water",
+  "sector": "Utilities & Energy",
+  "category": "Billing & Customer Systems",
+  "confidence": "high",
+  "why": "The pages describe a Vertical AI platform for energy and water utilities covering customer experience, workforce, payments and analytics, with enough detail to support a write-up without inventing specifics.",
+  "evidence": "https://www.sew.ai/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Smart Energy Water provides a connected platform for energy, water, and gas utilities that brings together customer, operations, grid, and workforce functions.",
+     "url": "https://www.sew.ai/",
+     "quote": "SEW.AI\u2019s Intelligent, Connected Vertical AI Platform is purpose-built for the energy and utility industry."
+    },
+    {
+     "text": "Its Customer Experience platform covers digital billing, outage management, eMobility, and smart home technology for utility customers.",
+     "url": "https://www.sew.ai/platform/smartcx",
+     "quote": "SmartCX\u2122 provides scalable Vertical AI and self-service for energy and utilities, covering billing, outages, eMobility, and smart home tech."
+    },
+    {
+     "text": "A separate Payment Experience offering modernizes the utility payment journey as part of the same ecosystem.",
+     "url": "https://www.sew.ai/",
+     "quote": "SEW.AI modernizes the utility payment journey through a fully integrated, omnichannel digital payment experience, powered by Vertical AI and purpose-built for energy and water utilities."
+    }
+   ],
+   [
+    {
+     "text": "The Workforce Experience platform, SmartWX, is built to serve energy, water, gas, and telecom providers by streamlining field service scheduling, dispatching, and asset management.",
+     "url": "https://www.sew.ai/platform/smartwx",
+     "quote": "SmartWX\u2122 is the leading AI Workforce Experience (WX) platform built to serve energy, water, gas, and telecom providers."
+    },
+    {
+     "text": "It is used by managers, dispatchers, customer service staff, field agents, and contractors.",
+     "url": "https://www.sew.ai/platform/smartwx",
+     "quote": "Built for users including managers, dispatchers, customer service, field agents, and contractors."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "SEW.AI isn\u2019t just technology \u2014 it\u2019s the Connected OS for the new energy-water era, a vertical AI backbone for every utility, worker, and customer.",
+   "url": "https://www.sew.ai/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.sew.ai/",
+     "sha": "becc5600f6637e5a"
+    },
+    {
+     "url": "https://www.sew.ai/platform/smartcx",
+     "sha": "0b5a6e12a5f845b4"
+    },
+    {
+     "url": "https://www.sew.ai/platform/smartwx",
+     "sha": "1ccaeed86f40eeed"
+    },
+    {
+     "url": "https://www.sew.ai/platform/smartix",
+     "sha": "f5c633f0bda9e7f0"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 5,
+     "text": "The Intelligent Experience platform, SmartiX, delivers AI and IoT-based analytics on customer and workforce behavior to help utilities with conservation and operational efficiency."
+    }
+   ],
+   "by": "agent:writeup-trial20-2026-12-02",
+   "on": "2026-12-02"
+  },
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:tolemi": {
+  "kind": "profile",
+  "id": "tolemi",
+  "name": "Tolemi",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The homepage and about page describe a civic technology platform with specific modules (Slate, BuildingBlocks, PubliCity) sold to state and local governments for property data, workflow automation, and public engagement.",
+  "evidence": "https://www.tolemi.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Tolemi builds data integration, spatial insights, and workflow automation software for state and local governments to help them manage property data.",
+     "url": "https://www.tolemi.com",
+     "quote": "Tolemi is a civic technology company that builds data integration, spatial insights, and workflow automation software for state and local governments."
+    },
+    {
+     "text": "The platform integrates siloed municipal data covering ownership, sales, police and fire, code enforcement, permits, 311 complaints, utilities, and business licenses.",
+     "url": "https://www.tolemi.com",
+     "quote": "Ownership, sales, police & fire, code enforcement, permits, 311 complaints, utilities, business licenses, all connected across every department & agency."
+    },
+    {
+     "text": "Tolemi offers three modular products: Slate for workflow automation, BuildingBlocks for property data integration and insights, and PubliCity for public-facing property listing and transparency.",
+     "url": "https://www.tolemi.com",
+     "quote": "Slate BuildingBlocks PubliCity"
+    }
+   ],
+   [
+    {
+     "text": "Slate replaces spreadsheets and generic case management systems with workflows tied to parcels for tracking properties, tasks, and deadlines.",
+     "url": "https://www.tolemi.com",
+     "quote": "Slate replaces disconnected spreadsheets and generic case management systems with purpose-built workflows tied directly to parcels, so your team can track every property, task, and deadline in one place."
+    },
+    {
+     "text": "Governments use these tools for long-term and short-term rental registration, vacant and foreclosure registries, code enforcement, and redevelopment workflows.",
+     "url": "https://www.tolemi.com",
+     "quote": "Launch permit or licensing programs quickly with configurable intake forms, payments, and automated renewals."
+    },
+    {
+     "text": "PubliCity broadcasts property information to residents, developers, and buyers through a map-based portal with digital application workflows.",
+     "url": "https://www.tolemi.com",
+     "quote": "PubliCity broadcasts property information on a user-friendly map and kicks off workflows with digital applications."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Tolemi (tol-uh-mee) is named after Ptolemy, the Greek polymath and father of modern cartography who layered mathematic, geometric, and astronomical principles to map the world.",
+   "url": "https://www.tolemi.com/about"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.tolemi.com",
+     "sha": "11193083b5b4c42d"
+    },
+    {
+     "url": "https://www.tolemi.com/blog/case-studies",
+     "sha": "a85895d040a37e7a"
+    },
+    {
+     "url": "https://www.tolemi.com/about",
+     "sha": "8c9e4590533bc2b6"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:utilismart-corporation": {
+  "kind": "profile",
+  "id": "utilismart-corporation",
+  "name": "Utilismart Corporation",
+  "sector": "Utilities & Energy",
+  "category": "Billing & Customer Systems",
+  "confidence": "high",
+  "why": "The pages describe meter data management and AMI software products in detail and state who the company serves, supporting a full write-up without invented facts.",
+  "evidence": "https://www.utilismartcorp.com/about-us/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Utilismart Corporation provides advanced meter data management driven analytics along with a range of Advanced Metering Infrastructure software solutions and data services for utilities, municipalities, industrial, commercial and residential customers.",
+     "url": "https://www.utilismartcorp.com/",
+     "quote": "Utilismart Corporation provides advanced meter data management (MDM) driven analytics, along with a wide range of Advanced Metering Infrastructure (AMI) software solutions and data services for Utilities, Municipalities, Industrial, Commercial and Residential customers."
+    },
+    {
+     "text": "The company assists small and medium-sized utilities with system reliability, operational efficiency and reducing distribution system management costs, covering meter data management, outage management, engineering analysis, billing, asset management, grid visualization, rate analysis and energy management.",
+     "url": "https://www.utilismartcorp.com/about-us/",
+     "quote": "The company assists small and medium-sized utilities in improving system reliability, driving operational efficiencies and reducing distribution system management costs."
+    },
+    {
+     "text": "Products run on a secure, cloud-based Meter Data Management System operated by the company along with a range of AMI data services.",
+     "url": "https://www.utilismartcorp.com/",
+     "quote": "Utilismart has created and operates its own secure, cloud-based Meter Data Management System,\u00a0along with a wide range of AMI\u00a0data services, for Utilities, Municipalities, Industrial, Commercial and Residential consumers."
+    }
+   ],
+   [
+    {
+     "text": "Specific offerings include SmartMAP, a geographic analysis tool for medium voltage distribution systems that combines smart meter, wholesale meter point and sensor data into a simulation of the distribution system.",
+     "url": "https://www.utilismartcorp.com/solutions/",
+     "quote": "Provides the engineering and operational groups at an electric utility with a geographic analysis tool of their medium voltage distribution system."
+    },
+    {
+     "text": "Energy Manager collects, analyzes and reports data for business decisions on energy efficiency, while Residential Energy Manager and C&I Energy Manager give residential, commercial and industrial customers portals to track their own energy bills and usage.",
+     "url": "https://www.utilismartcorp.com/solutions/",
+     "quote": "The secure web-based Energy Manager product \u00a0collects, analyzes and reports the information needed to make business decisions about energy efficiency."
+    },
+    {
+     "text": "Utility Settlement Manager rounds out the lineup as a turnkey metering and settlement solution for power distribution utilities.",
+     "url": "https://www.utilismartcorp.com/solutions/",
+     "quote": "Settlement Manager provides a turnkey metering and settlement solution for power distribution utilities."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Utilismart Corporation provides advanced MDM-driven analytics, along with a wide range of Advanced Metering Infrastructure (AMI) software solutions and data services for Utilities, Municipalities, Industrial, Commercial and Residential customers.",
+   "url": "https://www.utilismartcorp.com/about-us/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.utilismartcorp.com/",
+     "sha": "4b2c4cdac76b9597"
+    },
+    {
+     "url": "https://www.utilismartcorp.com/about-us/",
+     "sha": "d468d697647165d4"
+    },
+    {
+     "url": "https://www.utilismartcorp.com/solutions/",
+     "sha": "9902dbd9532e5250"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:vocalis": {
+  "kind": "profile",
+  "id": "vocalis",
+  "name": "Vocalis",
+  "sector": "Public Safety",
+  "category": "Suppliers & Services",
+  "confidence": "medium",
+  "why": "The pages clearly describe a voice analysis platform for investigative and security risk assessment, but do not name any specific buyer or customer, government or otherwise.",
+  "evidence": "https://www.vocalis.tech/about",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Vocalis provides AI-powered voice risk intelligence designed to support investigative, security, and risk assessment processes.",
+     "url": "https://www.vocalis.tech/",
+     "quote": "AI-powered voice risk intelligence designed to support investigative, security, and risk assessment processes."
+    },
+    {
+     "text": "The platform identifies behavioural risk indicators such as stress, cognitive load, and potential deception, and surfaces threat pattern recognition to support investigative decision-making.",
+     "url": "https://www.vocalis.tech/",
+     "quote": "Identify indicators of stress, cognitive load, and potential deception."
+    },
+    {
+     "text": "It is built to generate objective insights for investigative, security, and screening environments, and lists insurance and fraud as well as security and screening as application areas.",
+     "url": "https://www.vocalis.tech/",
+     "quote": "Generate objective insights for investigative, security, and screening environments."
+    }
+   ],
+   [
+    {
+     "text": "The platform works by analyzing vocal patterns in recorded or real-time speech to provide objective insights that enhance decision-making in high-stakes environments.",
+     "url": "https://www.vocalis.tech/about",
+     "quote": "By analyzing vocal patterns in recorded or real-time speech, Vocalis provides objective insights that enhance decision-making in high-stakes environments."
+    },
+    {
+     "text": "It is powered by Nemesysco's Layered Voice Analysis technology and is designed to support professionals operating in complex, high-pressure situations.",
+     "url": "https://www.vocalis.tech/about",
+     "quote": "Powered by Nemesysco\u2019s Layered Voice Analysis (LVA) technology, Vocalis is designed to support professionals operating in complex, high-pressure situations where behavioural insight and risk assessment matter."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Transforming Voice Into Actionable Risk Intelligence",
+   "url": "https://www.vocalis.tech/"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.vocalis.tech/",
+     "sha": "de7287f8b6d9ea7e"
+    },
+    {
+     "url": "https://www.vocalis.tech/about",
+     "sha": "5602941c0b73619a"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:47-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-trial20-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "buyer:checkr": {
+  "kind": "buyer",
+  "id": "checkr",
+  "name": "Checkr",
+  "sector": "Health & Human Services",
+  "category": "Benefits & Medicaid Systems",
+  "confidence": "medium",
+  "why": "The homepage explicitly names state agencies as buyers for eligibility verification, and also names employers, lenders, insurance carriers, and property managers as customers, though without specific company names tied to government use.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://checkr.com/",
+     "sha": "ae69633caaaaeeab"
+    },
+    {
+     "url": "https://checkr.com/company",
+     "sha": "4354f9a6d4825ada"
+    },
+    {
+     "url": "https://checkr.com/products/continuous-checks",
+     "sha": "d79a3aeecb761ae5"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "State agencies verifying eligibility, alongside employers, mortgage lenders, insurance carriers, car rental operators, and property managers screening tenants.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Checkr provides state agencies real-time wage, self-employed, gig, education, and volunteer data at a fraction of legacy costs, improving accuracy, lowering risk, and empowering applicants.",
+  "buyer_url": "https://checkr.com/",
+  "other_quote": "Lenders who switch save up to 50% on verification costs.",
+  "other_url": "https://checkr.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:halcyon": {
+  "kind": "buyer",
+  "id": "halcyon",
+  "name": "Halcyon",
+  "sector": "General Gov",
+  "category": "IT & AI Platforms",
+  "confidence": "low",
+  "why": "None of the provided pages name a specific government, school, or commercial customer, so buyer identity cannot be settled from these pages alone.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.halcyon.ai/",
+     "sha": "2f63277a8305b7fe"
+    },
+    {
+     "url": "https://www.halcyon.ai/our-story",
+     "sha": "19cee87a16a361ab"
+    },
+    {
+     "url": "https://www.halcyon.ai/platform/overview",
+     "sha": "5d20fd91eda9a909"
+    },
+    {
+     "url": "https://www.halcyon.ai/platform/how-it-works",
+     "sha": "9b0c7cd3562ba00c"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages only refer generically to 'your business' or 'organizations' and do not name a specific buyer type.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "unclear",
+  "buyer_quote": "",
+  "buyer_url": "",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:sentient-energy": {
+  "kind": "buyer",
+  "id": "sentient-energy",
+  "name": "Sentient Energy (Koch Engineered Solutions)",
+  "sector": "Utilities & Energy",
+  "category": "Grid & Energy",
+  "confidence": "medium",
+  "why": "The homepage repeatedly identifies utilities as the buyer and customer, but no specific government entity is named on these pages.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.sentient-energy.com",
+     "sha": "582d413fef6ca936"
+    },
+    {
+     "url": "https://www.sentient-energy.com/solutions/harmonics/",
+     "sha": "dd4bc72d3462ea67"
+    },
+    {
+     "url": "https://www.sentient-energy.com/products/ample-analytics-platform/",
+     "sha": "4612f9986ce0c3f0"
+    },
+    {
+     "url": "https://www.sentient-energy.com/products/mm3ai-system/",
+     "sha": "6499d50b7dc0fbea"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages say utilities of various sizes, deployed across large utilities in North America, are the buyers.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "yes",
+  "buyer_quote": "",
+  "buyer_url": "https://www.sentient-energy.com",
+  "other_quote": "Sentient Energy\u2019s grid transformation solutions are used globally by utilities of various sizes \u2013 and deployed in over 25 of North America\u2019s largest utilities.",
+  "other_url": "https://www.sentient-energy.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:carto": {
+  "kind": "buyer",
+  "id": "carto",
+  "name": "CARTO",
+  "status": "refused",
+  "refused_why": "5. buyer_quote must be at least 20 characters, got 19: 'Cities & Government'.",
+  "confidence": "medium",
+  "why": "The page lists Cities & Government as a named use case and includes customer quotes from private companies, which together support both a government and non-government buyer, though no specific agency or company is confirmed as an actual paying customer beyond the quoted roles.",
+  "proposal": {
+   "confidence": "medium",
+   "why": "The page lists Cities & Government as a named use case and includes customer quotes from private companies, which together support both a government and non-government buyer, though no specific agency or company is confirmed as an actual paying customer beyond the quoted roles.",
+   "sells_to_gov": "yes",
+   "buyer": "The page lists Cities & Government as one of its use cases, alongside companies in insurance, real estate, investment, retail, and automotive sectors.",
+   "buyer_url": "https://carto.com/",
+   "buyer_quote": "Cities & Government",
+   "names_other_buyers": "yes",
+   "other_url": "https://carto.com/",
+   "other_quote": "Data Scientist at EQT",
+   "id": "carto",
+   "kind": "buyer",
+   "key": "buyer:carto",
+   "name": "CARTO",
+   "sector": "General Gov",
+   "category": "IT & AI Platforms",
+   "saw": {
+    "pages": [
+     {
+      "url": "https://carto.com/",
+      "sha": "65466cf337f62638"
+     }
+    ]
+   }
+  },
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00"
+ },
+ "buyer:atlasview": {
+  "kind": "buyer",
+  "id": "atlasview",
+  "name": "AtlasView",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "high",
+  "why": "The solutions and about pages explicitly name city, county, and regional government agencies as buyers alongside HOAs, property management firms, and consultancies.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://atlasview.co",
+     "sha": "10977c99f5b8d53b"
+    },
+    {
+     "url": "https://atlasview.co/product",
+     "sha": "bbe92ef0d9d8801a"
+    },
+    {
+     "url": "https://atlasview.co/solutions",
+     "sha": "6ee82c5971240127"
+    },
+    {
+     "url": "https://atlasview.co/about",
+     "sha": "f6530fae378c293f"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Cities, counties, regional and state transportation agencies, and government public works and engineering departments, alongside HOAs, property managers, CRE firms, facilities teams, universities, hospitals, and consultancies.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "County engineers, road departments and public works",
+  "buyer_url": "https://atlasview.co/solutions",
+  "other_quote": "HOA boards, managers and reserve planners",
+  "other_url": "https://atlasview.co/solutions",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:boosterhub": {
+  "kind": "buyer",
+  "id": "boosterhub",
+  "name": "BoosterHub",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The pages name booster clubs, PTOs, and school-affiliated support organizations as buyers, but no page explicitly identifies a government entity such as a school district as the purchaser of BoosterHub.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.boosterhub.com/",
+     "sha": "5c495235062d388f"
+    },
+    {
+     "url": "https://www.boosterhub.com/booster-club-academy/case-studies",
+     "sha": "51c76cf7edba7add"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Booster clubs, PTOs, and parent-run nonprofit support organizations at individual schools, such as athletic, band, and music boosters.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "yes",
+  "buyer_quote": "",
+  "buyer_url": "https://www.boosterhub.com/",
+  "other_quote": "Enloe Athletic Booster Club manages fundraising and financial support for 38 athletic teams at one of North Carolina's largest high schools.",
+  "other_url": "https://www.boosterhub.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:boss-solutions": {
+  "kind": "buyer",
+  "id": "boss-solutions",
+  "name": "BOSS Solutions",
+  "sector": "General Gov",
+  "category": "IT & AI Platforms",
+  "confidence": "high",
+  "why": "The FAQ on the homepage explicitly names city and county governments, along with utilities, universities and enterprises, as users of the products.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.boss-solutions.com",
+     "sha": "9bae297befb78ffb"
+    },
+    {
+     "url": "https://www.boss-solutions.com/about-us",
+     "sha": "febfe2a396997672"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "City and county governments, utilities, universities, and enterprises, plus excavators and contractors in the field.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Our solutions serve a wide range of organizations, including city and county governments, utilities, universities, and enterprises.",
+  "buyer_url": "https://www.boss-solutions.com",
+  "other_quote": "Our solutions serve a wide range of organizations, including city and county governments, utilities, universities, and enterprises.",
+  "other_url": "https://www.boss-solutions.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:deepmatrix": {
+  "kind": "buyer",
+  "id": "deepmatrix",
+  "name": "DeepMatrix",
+  "sector": "Transit & Parking",
+  "category": "Fleet & Operations",
+  "confidence": "medium",
+  "why": "The transit solutions page names transit agencies as a direct buyer, while the telecom page distinguishes private and public telecom infrastructure operators without naming a specific commercial company.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://deepmatrix.io/",
+     "sha": "ac53bb1eb8eccc08"
+    },
+    {
+     "url": "https://deepmatrix.io/solutions/telecom",
+     "sha": "daecb99086b93928"
+    },
+    {
+     "url": "https://deepmatrix.io/solutions/transmission",
+     "sha": "0f26d7d7ed27a419"
+    },
+    {
+     "url": "https://deepmatrix.io/solutions/transit",
+     "sha": "0122ed4783f64aaa"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Transit agencies, and operators of telecom, transmission/utility, and mining infrastructure.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "DeepMatrix helps transit agencies reduce incidents and improve right-of-way safety by turning LiDAR, video, inspections, and asset data into a single, AI-powered safety layer",
+  "buyer_url": "https://deepmatrix.io/solutions/transit",
+  "other_quote": "We support both institutional rollouts and private network operators, aligning with varied governance and compliance structures.",
+  "other_url": "https://deepmatrix.io/solutions/telecom",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:delta-bravo-ai": {
+  "kind": "buyer",
+  "id": "delta-bravo-ai",
+  "name": "Delta Bravo AI",
+  "sector": "Public Works",
+  "category": "Water",
+  "confidence": "medium",
+  "why": "The case studies page names a state environmental agency and municipal wastewater operation as buyers, and also names manufacturing companies as users of other Delta Bravo products, settling both the government and non-government buyer questions.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://deltabravo.ai",
+     "sha": "c148bb0f47dd7df4"
+    },
+    {
+     "url": "https://deltabravo.ai/about",
+     "sha": "750dd11813be0edf"
+    },
+    {
+     "url": "https://deltabravo.ai/case-studies",
+     "sha": "57f1737d9417ecba"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Water and wastewater utility operators and a state environmental agency (South Carolina's Department of Environmental Services) use Delta Bravo's Aquaspec and PermitPro products.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "South Carolina's Department of Environmental Services partnered with Delta Bravo to deploy PermitPro, cutting permit draft time by 95% and delivering a 4X return on investment through AI-powered workflow automation\u2014without replacing a single system or compromising regulatory oversight.",
+  "buyer_url": "https://deltabravo.ai/case-studies",
+  "other_quote": "Since 2021, Nucor Corporation, the largest recycler and steel manufacturer in North America, partnered with Delta Bravo to address rising material costs and improve operational efficiency.",
+  "other_url": "https://deltabravo.ai/case-studies",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:geocomm": {
+  "kind": "buyer",
+  "id": "geocomm",
+  "name": "GeoComm",
+  "sector": "Public Safety",
+  "category": "EMS",
+  "confidence": "medium",
+  "why": "Case studies explicitly name 9-1-1 districts, a council of governments, and a state department of education as buyers, while a school district official and a police chief are quoted as customers on the homepage.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.geocomm.com",
+     "sha": "4b19626ef1bbdfc5"
+    },
+    {
+     "url": "https://www.geocomm.com/category/case-studies/",
+     "sha": "053277bbe84c41a1"
+    },
+    {
+     "url": "https://www.geocomm.com/company/",
+     "sha": "73492b53802e7480"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "9-1-1 emergency communications districts, a council of governments, a state department of education, school districts, and a police department.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "GeoComm partnered with the Iowa Department of Education to implement Critical Incident Mapping (CIM) for more than 1,400 schools statewide.",
+  "buyer_url": "https://www.geocomm.com/category/case-studies/",
+  "other_quote": "Union North United School Corporation at Lakeville, Indiana \u2013 Director of Safety & Student Services",
+  "other_url": "https://www.geocomm.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:govpath": {
+  "kind": "buyer",
+  "id": "govpath",
+  "name": "GovPath",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The homepage and products page explicitly name state and local government agencies and specific cities and counties as buyers, with no non-government buyer named.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.govpath.tech/",
+     "sha": "0529e74beb0d8029"
+    },
+    {
+     "url": "https://www.govpath.tech/about",
+     "sha": "a8db23ee869a5eca"
+    },
+    {
+     "url": "https://www.govpath.tech/products",
+     "sha": "b235ab9e344a9b0d"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "State and local government agencies, including cities and counties like Moreno Valley CA, Solano County CA, Culver City CA, and Buncombe County NC.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "At GovPath, we help state and local agencies modernize operations, unify systems, and improve public access so your team can focus on serving the community, not fighting software.",
+  "buyer_url": "https://www.govpath.tech/",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:jps-interoperability-solutions-inc": {
+  "kind": "buyer",
+  "id": "jps-interoperability-solutions-inc",
+  "name": "JPS Interoperability Solutions, Inc.",
+  "sector": "Public Safety",
+  "category": "Emergency Mgmt",
+  "confidence": "low",
+  "why": "The pages describe emergency responders and remote dispatch needs generally but do not name any specific government entity or named commercial customer.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://jps.com/",
+     "sha": "40c51367aba64e7a"
+    },
+    {
+     "url": "https://jps.com/solutions/",
+     "sha": "e6cf7c28297037a1"
+    },
+    {
+     "url": "https://jps.com/solutions/radio-over-ip/",
+     "sha": "5c66d179000c7c2c"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages refer broadly to emergency responders and unspecified industries needing remote dispatch, without naming a specific buyer.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "unclear",
+  "buyer_quote": "",
+  "buyer_url": "https://jps.com/solutions/",
+  "other_quote": "",
+  "other_url": "https://jps.com/solutions/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:labster": {
+  "kind": "buyer",
+  "id": "labster",
+  "name": "Labster",
+  "sector": "Higher Education",
+  "category": "IT & Administration",
+  "confidence": "medium",
+  "why": "The pages repeatedly name colleges and universities as adopters of Labster, but no government agency is mentioned as a distinct buyer type.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.labster.com",
+     "sha": "f0b0ff1fcebb3567"
+    },
+    {
+     "url": "https://www.labster.com/about-us",
+     "sha": "535eae0f835ebaa9"
+    },
+    {
+     "url": "https://www.labster.com/case-studies/yavapai-college-boosted-online-completion-rates",
+     "sha": "405c4893df2b1cde"
+    },
+    {
+     "url": "https://www.labster.com/case-studies",
+     "sha": "7d0fc79a2271ecdf"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Colleges and universities, including community colleges, adopt Labster virtual labs for STEM courses.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "yes",
+  "buyer_quote": "",
+  "buyer_url": "https://www.labster.com/case-studies/yavapai-college-boosted-online-completion-rates",
+  "other_quote": "Yavapai College, a rural community college in Northern Arizona, was facing a significant gap in completion rates between its online and face-to-face microbiology course, BIO 205.",
+  "other_url": "https://www.labster.com/case-studies/yavapai-college-boosted-online-completion-rates",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:mappedin": {
+  "kind": "buyer",
+  "id": "mappedin",
+  "name": "Mappedin",
+  "sector": "Public Safety",
+  "category": "Fire",
+  "confidence": "medium",
+  "why": "The pages name airport, mall, stadium, hospital, casino and higher education operators as customers but do not name any government agency as a buyer.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.mappedin.com/",
+     "sha": "e979ea8f15e0ea98"
+    },
+    {
+     "url": "https://www.mappedin.com/platform/",
+     "sha": "0ad3fb101ec03a63"
+    },
+    {
+     "url": "https://www.mappedin.com/resources/case-study/lumen-field/",
+     "sha": "1d28047f73fd5fbf"
+    },
+    {
+     "url": "https://www.mappedin.com/resources/case-study/st-louis-city-sc-interactive-map-case-study/",
+     "sha": "80cac2e03b208599"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Operators of airports, malls, stadiums, hospitals, casinos and college campuses, such as Simon Property Group and Lumen Field.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Airport operators, mall owners, stadiums and hospitals trust Mappedin to guide their visitors and run their buildings.",
+  "buyer_url": "https://www.mappedin.com/",
+  "other_quote": "Mappedin is Simon\u2019s choice provider for all things indoor mapping.",
+  "other_url": "https://www.mappedin.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:navilens": {
+  "kind": "buyer",
+  "id": "navilens",
+  "name": "NaviLens",
+  "sector": "Transit & Parking",
+  "category": "Rider Experience",
+  "confidence": "medium",
+  "why": "The page names transit agencies (MTA, TMB, Atocha station) as deployers of the signage system, supporting a 'yes' for government buyers, though no explicit purchasing/procurement language is given.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.navilens.com/",
+     "sha": "724b17c35a823b31"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Transit agencies and station operators such as New York's MTA, Barcelona's TMB, and Madrid's Atocha station deploy NaviLens codes in their stations.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "MTA \u2014 Metropolitan Transportation Authority",
+  "buyer_url": "https://www.navilens.com/",
+  "other_quote": "Farmac\u00e9utica y salud",
+  "other_url": "https://www.navilens.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:robis-elections": {
+  "kind": "buyer",
+  "id": "robis-elections",
+  "name": "Robis Elections",
+  "sector": "General Gov",
+  "category": "Elections",
+  "confidence": "medium",
+  "why": "The company page names specific jurisdictions as users of its products, which establishes a government buyer, though it does not describe any non-government customers.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.robiselections.com",
+     "sha": "39233f0c8a47c4d1"
+    },
+    {
+     "url": "https://www.robiselections.com/company",
+     "sha": "309aecc7da52c19e"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Election jurisdictions such as Los Angeles, Dallas, and Chicago, described as clients using AskED products.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "Los Angeles. Dallas. Chicago. These are just a few of the clients using AskED\u00ae products.",
+  "buyer_url": "https://www.robiselections.com/company",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:smart-energy-water": {
+  "kind": "buyer",
+  "id": "smart-energy-water",
+  "name": "Smart Energy Water",
+  "sector": "Utilities & Energy",
+  "category": "Billing & Customer Systems",
+  "confidence": "medium",
+  "why": "The pages state the platforms are built for utilities and municipalities, and one page names a specific utility, Arizona Public Service, as a customer; no city or agency is named as a direct government buyer though utilities serve public functions.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.sew.ai/",
+     "sha": "becc5600f6637e5a"
+    },
+    {
+     "url": "https://www.sew.ai/platform/smartcx",
+     "sha": "0b5a6e12a5f845b4"
+    },
+    {
+     "url": "https://www.sew.ai/platform/smartwx",
+     "sha": "1ccaeed86f40eeed"
+    },
+    {
+     "url": "https://www.sew.ai/platform/smartix",
+     "sha": "f5c633f0bda9e7f0"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Energy, water, gas, and telecom utilities, including investor-owned and public utility providers, use these platforms.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "yes",
+  "buyer_quote": "",
+  "buyer_url": "https://www.sew.ai/platform/smartwx",
+  "other_quote": "Partnering with SEW to implement the SmartWX\u2122 platform has been transformative for Arizona Public Service.",
+  "other_url": "https://www.sew.ai/platform/smartwx",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:tolemi": {
+  "kind": "buyer",
+  "id": "tolemi",
+  "name": "Tolemi",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The about page and case studies page name specific city governments as deployed partners, establishing government as the buyer.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.tolemi.com",
+     "sha": "11193083b5b4c42d"
+    },
+    {
+     "url": "https://www.tolemi.com/blog/case-studies",
+     "sha": "a85895d040a37e7a"
+    },
+    {
+     "url": "https://www.tolemi.com/about",
+     "sha": "8c9e4590533bc2b6"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "State and local governments, including named cities such as Buffalo, Lakewood, Louisville, Monterey, Racine, Scranton, Mesquite, San Jose, and the State of Rhode Island.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "Tolemi has deployed solutions to local partners as diverse as Mesquite, TX; the State of Rhode Island, and San Jos\u00e9, CA; and across every region in the US.",
+  "buyer_url": "https://www.tolemi.com/about",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:utilismart-corporation": {
+  "kind": "buyer",
+  "id": "utilismart-corporation",
+  "name": "Utilismart Corporation",
+  "sector": "Utilities & Energy",
+  "category": "Billing & Customer Systems",
+  "confidence": "high",
+  "why": "The homepage includes testimonials naming a municipal utility director and a city electric department as customers, directly establishing government buyers.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.utilismartcorp.com/",
+     "sha": "4b2c4cdac76b9597"
+    },
+    {
+     "url": "https://www.utilismartcorp.com/about-us/",
+     "sha": "d468d697647165d4"
+    },
+    {
+     "url": "https://www.utilismartcorp.com/solutions/",
+     "sha": "9902dbd9532e5250"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Utilities, municipalities (such as the City of St. John and City of Kirkwood), and industrial, commercial and residential customers.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Director, Electric Department - City of Kirkwood",
+  "buyer_url": "https://www.utilismartcorp.com/",
+  "other_quote": "Utilismart Corporation provides advanced meter data management (MDM) driven analytics, along with a wide range of Advanced Metering Infrastructure (AMI) software solutions and data services for Utilities, Municipalities, Industrial, Commercial and Residential customers.",
+  "other_url": "https://www.utilismartcorp.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
+ },
+ "buyer:vocalis": {
+  "kind": "buyer",
+  "id": "vocalis",
+  "name": "Vocalis",
+  "sector": "Public Safety",
+  "category": "Suppliers & Services",
+  "confidence": "low",
+  "why": "Neither page names a specific customer or sector of buyer; use cases like insurance, fraud, security, and screening are listed, but no actual purchaser is identified.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.vocalis.tech/",
+     "sha": "de7287f8b6d9ea7e"
+    },
+    {
+     "url": "https://www.vocalis.tech/about",
+     "sha": "5602941c0b73619a"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages describe use cases in insurance, fraud, security, and screening, and mention leadership experience in law enforcement, but do not name a specific buyer.",
+  "sells_to_gov": "unclear",
+  "names_other_buyers": "unclear",
+  "buyer_quote": "",
+  "buyer_url": "",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-02T11:43:48-05:00",
+  "status": "pending"
  }
 }
