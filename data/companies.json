@@ -285345,7 +285345,12 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-03",
-    "researched": true
+    "researched": true,
+    "buyer": "Utilities, pipeline operators, telecommunications providers, municipalities, contract locators, and cities such as Fort Wayne and Saint Paul.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://korterra.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name municipalities and public utilities as users alongside private pipeline, telecom, and locating companies, directly supporting a government buyer and also naming non-government buyers."
   },
   {
     "id": "topodot",
@@ -285369,7 +285374,12 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-03",
-    "researched": true
+    "researched": true,
+    "buyer": "The pages name engineering/surveying firms (e.g. R.E.Y. Engineers, Halff) and a Caltrans employee describing use of TopoDOT training and tools.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.topodot.com/solutions/consulting",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "A Caltrans employee quote on the consulting page indicates a state transportation agency uses TopoDOT training and workflows, while engineering and GIS firms are also named as users."
   },
   {
     "id": "prepass",
@@ -285441,6 +285451,11 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-03",
-    "researched": true
+    "researched": true,
+    "buyer": "State departments of transportation and traffic-related agencies, based on staff experience managing state DOT traffic monitoring and federal reporting.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://hdtraf.com/about/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "A team member's prior role names a State DOT in a context that implies departments of transportation are the buyer, though no page explicitly states who purchases Jackalope."
   }
 ]

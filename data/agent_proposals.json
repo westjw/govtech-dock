@@ -567164,7 +567164,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-03T12:12:24-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03b",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land KorTerra, TopoDOT and High Desert Traffic as yes'. Each answer passed the buyer door (quotes on the company's own pages) and was read at the gate: all three say they sell to government (medium confidence). PrePass (fleets pay; states are partners) is held back and Exodigo has no answer (its site rate-limits the crawler)."
  },
  "buyer:korterra": {
   "kind": "buyer",
@@ -567224,7 +567227,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-03T12:12:24-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03b",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land KorTerra, TopoDOT and High Desert Traffic as yes'. Each answer passed the buyer door (quotes on the company's own pages) and was read at the gate: all three say they sell to government (medium confidence). PrePass (fleets pay; states are partners) is held back and Exodigo has no answer (its site rate-limits the crawler)."
  },
  "buyer:prepass": {
   "kind": "buyer",
@@ -567344,6 +567350,9 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-03T12:12:24-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03b",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land KorTerra, TopoDOT and High Desert Traffic as yes'. Each answer passed the buyer door (quotes on the company's own pages) and was read at the gate: all three say they sell to government (medium confidence). PrePass (fleets pay; states are partners) is held back and Exodigo has no answer (its site rate-limits the crawler)."
  }
 }
