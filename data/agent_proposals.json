@@ -564235,7 +564235,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T16:18:10-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "buyer:great-minds-pbc": {
   "kind": "buyer",
@@ -564295,7 +564298,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T16:15:26-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "buyer:mcgraw-hill": {
   "kind": "buyer",
@@ -564347,7 +564353,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T16:15:26-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "buyer:savvas-learning-company": {
   "kind": "buyer",
@@ -564403,7 +564412,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T16:15:26-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "profile:discovery-education": {
   "kind": "profile",
@@ -565144,7 +565156,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T23:24:40-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "buyer:accipiter-radar-technologies": {
   "kind": "buyer",
@@ -565204,7 +565219,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T23:24:40-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "buyer:houghton-mifflin-harcourt": {
   "kind": "buyer",
@@ -565256,7 +565274,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T23:25:16-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "buyer:maialearning": {
   "kind": "buyer",
@@ -565312,7 +565333,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T23:24:40-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "buyer:overgrad": {
   "kind": "buyer",
@@ -565376,7 +565400,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T23:24:40-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "buyer:scoir": {
   "kind": "buyer",
@@ -565432,7 +565459,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T23:24:40-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  },
  "buyer:waymap": {
   "kind": "buyer",
@@ -565492,6 +565522,9 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T23:24:40-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
  }
 }

@@ -283312,7 +283312,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-4cards-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The pages describe school districts and schools, including named public districts like Sahuarita Unified School District and Prince George County Public Schools, as the buyers and users of these products.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.discoveryeducation.com/solutions/science/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages repeatedly reference districts and schools adopting these products, including named public school districts, which establishes a government buyer, though no non-government buyer is explicitly distinguished."
   },
   {
     "id": "great-minds-pbc",
@@ -283336,7 +283341,12 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "buyer": "Public school districts such as St. Charles Parish Public Schools, Bentonville, Santa Barbara Unified, Park City School District, and Dublin Unified use the curriculum.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://greatminds.org/case-studies",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "Case studies name specific public school districts as users of the curriculum, which supports a government buyer, though no page explicitly states a sales or procurement relationship with named non-government institutions."
   },
   {
     "id": "mcgraw-hill",
@@ -283419,7 +283429,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-4cards-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The page addresses educators, instructors, and students across PreK-12 and Higher Ed, without naming a specific purchasing entity.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.mheducation.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page lists educator- and student-facing products and platforms but never names a specific government entity or institution as the purchasing party."
   },
   {
     "id": "savvas-learning-company",
@@ -283507,7 +283522,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-4cards-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "School districts such as Birmingham City Schools, Mount Olive Township School District, Houston County Public Schools, and Colquitt County School District, which are public school systems.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.savvas.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names school districts as case-study examples, which supports a government-buyer reading, but no page explicitly states that districts purchase or procure the product."
   },
   {
     "id": "scoir",
@@ -283583,7 +283603,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-7cards-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The pages describe middle schools, high schools, and colleges as users of the platform, alongside students and families.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.scoir.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe schools, colleges, and students using the network, but do not specify whether schools are public, private, or district-run, so no explicit government entity is named."
   },
   {
     "id": "maialearning",
@@ -283665,7 +283690,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-7cards-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Schools, districts, counselors, students, families, colleges and universities, and the State of California.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.maialearning.com/about",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The about page explicitly names the State of California as a selected customer, and the homepage names schools, counselors, students, and colleges as users, which settles both parts of the question with direct quotes."
   },
   {
     "id": "overgrad",
@@ -283757,7 +283787,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-7cards-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "School districts, charter networks like KIPP and Noble Schools, NYC DOE, community organizations, and colleges/universities.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.overgrad.com/solutions/schools",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The schools solutions page names a public school district buyer directly with a quote from an NYC DOE official, and other pages name charter networks and community organizations as non-government buyers."
   },
   {
     "id": "waymap",
@@ -283850,7 +283885,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-7cards-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Venues such as hospitals, stadiums, retail stores, and workplaces that license Waymap for their visitors; no specific government body is named.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://waymapnav.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names hospitals, cricket grounds, retail, and transit-type venues as the kind of organizations that license Waymap, but no specific government entity is named as a buyer."
   },
   {
     "id": "houghton-mifflin-harcourt",
@@ -283874,7 +283914,12 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "buyer": "The pages do not state who buys these curriculum products.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.hmhco.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page is a navigation menu of products and does not name any purchaser, government or otherwise."
   },
   {
     "id": "acadience-learning",
@@ -283951,7 +283996,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-7cards-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The page implies educators and assessors use the products, but does not explicitly identify the purchasing entity.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://acadiencelearning.org",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page discusses educators and assessors using the tools but does not explicitly name schools, districts, or any government entity as the buyer."
   },
   {
     "id": "accipiter-radar-technologies",
@@ -284038,6 +284088,11 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-7cards-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Airports (including Vancouver International Airport and Nairobi's Jomo Kenyatta International Airport), a Hellenic Air Force project, and the Windsor Port Authority are named as buyers.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.accipiterradar.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names specific government-linked airport and port authority customers, while subscription page names non-government sectors like schools and venues as target markets."
   }
 ]
