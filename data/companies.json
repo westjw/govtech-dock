@@ -282886,7 +282886,59 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Scoir operates a network connecting students, supporters, middle schools, high schools, and colleges to expand college and career access and improve student outcomes. For middle and high schools, the platform helps counselors connect with students and families, maintain records, and simplify the college application process through electronic document delivery. For students, the platform offers tools to build a college list, explore careers matched to skills and interests, and connect with a support network, including a mobile app.",
+        "For colleges, Scoir provides recruiting tools that let admissions teams message interested students and receive data to inform enrollment strategy."
+      ],
+      "quote": {
+        "text": "Access is essential; Scoir is the most affordable College & Career Readiness solution available.",
+        "url": "https://www.scoir.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.scoir.com",
+          "quote": "Scoir is a Network connecting students, supporters, middle schools, high schools, and colleges to expand college and career access and improve student outcomes."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.scoir.com",
+          "quote": "Use our electronic document delivery system that combines data and intelligence to save time, reduce stress, and improve accuracy."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.scoir.com",
+          "quote": "Students can download our mobile app and stay connected to the Scoir Network anywhere."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.scoir.com",
+          "quote": "Message interested students and receive actionable insights to fuel admission and marketing strategies."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.scoir.com",
+          "sha": "da3fbfc7d83be993",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.scoir.com/about-us",
+          "sha": "07b6d7cd83ab680d",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-7cards-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "maialearning",
@@ -282910,7 +282962,65 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "MaiaLearning offers a college and career readiness platform that provides students with personalized resources for education and career planning, including support for college applications, resume building, financial aid guidance, and academic planning tools. For schools and districts, the platform equips counselors with tools to track students and connects them with colleges and universities through virtual events. A related product called Pathfinders extends the offering into early career exploration for younger students.",
+        "Colleges and universities use the platform to consolidate admissions and recruitment, reach students, and integrate with high schools. The company built a customized college and career readiness solution for the State of California after being selected in 2016, which went live in 2017."
+      ],
+      "quote": {
+        "text": "I knew there had to be a better option. I wanted to provide students, counselors and families with the best tools. So, I created MaiaLearning.",
+        "url": "https://www.maialearning.com/about"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.maialearning.com",
+          "quote": "Help students to unlock their future by providing personalized resources for education and career planning. Offer comprehensive support for college applications, resume building, financial aid guidance, and academic planning tools, tailored to each student's needs."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.maialearning.com",
+          "quote": "Equipping Counselors for Student College and Career Planning."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.maialearning.com",
+          "quote": "Give Your Students a Head Start With Early Career Learning. Ask about Pathfinders K-5 Career Exploration by MaiaLearning"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.maialearning.com",
+          "quote": "Consolidate your college admissions and recruitment with access to students, efficient communication, and data analytics. Seamlessly integrate with high schools for a data-informed approach to admissions."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.maialearning.com/about",
+          "quote": "In 2016 the State of California was looking for a customized college and career readiness solution that could handle millions of students."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.maialearning.com",
+          "sha": "80356b5a0828840a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.maialearning.com/about",
+          "sha": "26f996003c5d67ba",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-7cards-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "overgrad",
@@ -282934,7 +283044,75 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Overgrad is a college and career readiness platform that helps students build plans for college, trades, careers, the military, and apprenticeships. It lets counselors manage applications, financial aid, and deadlines, and verifies enrollment and persistence after graduation through the National Student Clearinghouse. The platform is sold to districts and networks, community organizations, and colleges and universities, each described as a distinct audience on the site.",
+        "For district leaders and network directors, Overgrad provides one dashboard to see every student across all schools, standardize workflows, and produce board-ready reporting. For college access organizations, scholarship programs, and TRIO programs, it keeps one record per student across dozens of high schools and colleges, verified through the Clearinghouse."
+      ],
+      "quote": {
+        "text": "Most tools stop at graduation. We don't.",
+        "url": "https://www.overgrad.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.overgrad.com",
+          "quote": "The college and career readiness platform, built by counselors, tailored to you."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.overgrad.com",
+          "quote": "Build every student's plan, manage applications, and verify enrollment and persistence after graduation. See what worked. Do more of it."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.overgrad.com",
+          "quote": "Built for the people who guide students to what comes next"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.overgrad.com/solutions/schools",
+          "quote": "See every student across all schools in one dashboard. Pull board-ready reports in minutes."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.overgrad.com/solutions/community-organizations",
+          "quote": "Your students are scattered across dozens of high schools and hundreds of colleges. Overgrad keeps one record for each of them, verified through the National Student Clearinghouse, so you see who needs help now and where they land."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.overgrad.com",
+          "sha": "cab3030a8aa55203",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.overgrad.com/solutions/schools",
+          "sha": "bea6697db38604bd",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.overgrad.com/solutions/community-organizations",
+          "sha": "b289669930efcc25",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.overgrad.com/solutions/universities",
+          "sha": "563a6c2eb62b802b",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-7cards-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "waymap",
@@ -282958,7 +283136,76 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Waymap is a navigation platform that venues license to provide audio turn-by-turn wayfinding through buildings, stations, and campuses, indoors, outdoors, and underground. The system works without beacons, WiFi, or other fixed infrastructure, and is always free for the people using it to navigate. It operates on a SaaS model in which the venue pays for the license while riders and visitors navigate at no cost.",
+        "Waymap offers two product tiers, Core and Pro, differing in positioning precision and deployment complexity. Core uses motion-based positioning and can work directly from existing CAD drawings without further mapping, while Pro adds a Visual Positioning System and LiDAR scanning for centimeter-level precision in complex multi-level environments. Both tiers can be deployed through the Waymap app, embedded into a venue's own branded app, or accessed through a browser without requiring a download."
+      ],
+      "quote": {
+        "text": "Waymap guides people precisely through any building, station, or campus \u2014 indoors, outdoors, underground.",
+        "url": "https://waymapnav.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://waymapnav.com",
+          "quote": "Waymap is a navigation platform powered by proprietary algorithms. Venues license it to deliver"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://waymapnav.com",
+          "quote": "No beacons. No WiFi. Always free for end users."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://waymapnav.com",
+          "quote": "SaaS model \u2014 venue pays, users navigate free"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://waymapnav.com/products",
+          "quote": "Choose the Waymap product that fits your venue, timeline and budget."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://waymapnav.com/products",
+          "quote": "Core uses our AI-powered SmartStep motion-based positioning to deliver accurate step-by-step navigation. Where CAD drawings are available, no further mapping is often needed."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://waymapnav.com/products",
+          "quote": "Embed Waymap's AI navigation engine into your existing branded app. Full Waymap functionality under your brand."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://waymapnav.com",
+          "sha": "4fac0579d0f820cd",
+          "fetched_on": null
+        },
+        {
+          "url": "https://waymapnav.com/products",
+          "sha": "3585bd814a148cfb",
+          "fetched_on": null
+        },
+        {
+          "url": "https://waymapnav.com/about-us",
+          "sha": "0a2534c44714d9f1",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-7cards-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "houghton-mifflin-harcourt",
@@ -283006,7 +283253,60 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Acadience Learning provides reading and math assessments used to identify students who may be at risk. These assessments are intended to help educators make decisions at the student and systems level. The company also offers a web application, ALO, that lets assessors enter results and view them through a dashboard and reports.",
+        "The product line includes Acadience Reading and Acadience Math, offered in multiple languages. A Mentors' Network and Resource Hub are part of the company's support structure around implementing these assessments."
+      ],
+      "quote": {
+        "text": "Quickly identify students who may be at risk for reading and/or math difficulties, and monitor their progress over time.",
+        "url": "https://acadiencelearning.org"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://acadiencelearning.org",
+          "quote": "Quickly identify students who may be at risk for reading and/or math difficulties, and monitor their progress over time."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://acadiencelearning.org",
+          "quote": "Valid and reliable assessments that support educators to make informed decisions, at both a student and systems level."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://acadiencelearning.org",
+          "quote": "Our award-winning app offers assessors the ability to quickly assess students and view immediate results. With the aid of an interactive dashboard and custom reports, users can take informed action on student data, improving student outcomes."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://acadiencelearning.org",
+          "quote": "(english, spanish, french)"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://acadiencelearning.org",
+          "quote": "If you've wondered what's involved in becoming an Acadience Mentor take a look at this overview."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://acadiencelearning.org",
+          "sha": "44ddfdbf532d11a1",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-7cards-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   },
   {
     "id": "accipiter-radar-technologies",
@@ -283030,6 +283330,69 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Accipiter sells avian radar systems that track birds in 2D or 3D for airports and energy sites. The company also builds radar-activated deterrent systems that automatically trigger devices to persuade birds away from tailings ponds. Beyond birds, Accipiter provides drone and airspace surveillance systems, including radar, ADS-B, and Remote ID sensors for detecting and tracking drones and aircraft.",
+        "Accipiter also offers subscription-based surveillance services such as AirView for drones, which provides real-time and historical situational awareness of drone activity. These subscription tools are aimed at users monitoring airports, military airbases, law enforcement and border regions, ports, schools, and large public events."
+      ],
+      "quote": {
+        "text": "TARGETING A SAFER WORLD\u00ae WITH SMART SURVEILLANCE SOLUTIONS",
+        "url": "https://www.accipiterradar.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.accipiterradar.com/solutions/systems",
+          "quote": "Affordable surveillance provides 3D trajectories with latitude, longitude, altitude versus time for each tracked bird"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.accipiterradar.com/solutions/systems",
+          "quote": "Sophisticated processing alerts to birds on dangerous flight profiles and automatically triggers subsets of floating and/or land-based deterrents to deter birds without habituation"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.accipiterradar.com/solutions/systems",
+          "quote": "Mechanically rotating and fixed-panel, electronic-scanning 3D drone detection radars specially designed to detect dark, non-broadcasting drones, and all airborne targets"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.accipiterradar.com/solutions/subscriptions",
+          "quote": "AirView\u2122 for drones is Accipiter\u2019s latest surveillance subscription service that provides security and safety practitioners with easy-to-access, real-time Cloud Surveillance\u00ae situational awareness as well as analytical/historical Cloud Intelligence\u00ae situational understanding, enabling them to respond to drone threats in their local or regional areas of responsibility."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.accipiterradar.com/solutions/subscriptions",
+          "quote": "Airports & Military Airbases"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.accipiterradar.com",
+          "sha": "53589a96a7edc4d3",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.accipiterradar.com/solutions/systems",
+          "sha": "a43aaa6cd66e65dd",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.accipiterradar.com/solutions/subscriptions",
+          "sha": "dbbeb604bccbf185",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-02",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-7cards-2026-12-02",
+      "ruled_on": "2026-12-02"
+    }
   }
 ]
