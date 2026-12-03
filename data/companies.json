@@ -9538,7 +9538,75 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Xylem works across the water cycle, supporting utilities that must provide water that is clean via intake, treatment, distribution, metering and analytics. The company also serves food and beverage plants that depend on water for product quality and secondary processes. Power plants are another market, requiring reliable flows for cooling water, raw water intakes, condensation, and makeup water.",
+        "Municipal wastewater is a core area, since proper transport and treatment of wastewater supports community and environmental health. Healthcare facilities also rely on Xylem, since water quality plays a critical role in medical procedures, clinical diagnostics and medical research."
+      ],
+      "quote": {
+        "text": "Building a more water-secure world",
+        "url": "https://www.xylem.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.xylem.com",
+          "quote": "Water utilities are challenged to provide water that is clean via intake, treatment, distribution, metering and analytics."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.xylem.com",
+          "quote": "Water is critical for every food and beverage plant\u2014for the safest quality product and to support secondary processes."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.xylem.com",
+          "quote": "Power plants require reliable flows for cooling water, raw water intakes, condensation, auxiliary and makeup water."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.xylem.com",
+          "quote": "Proper transport and treatment of wastewater plays a critical role in the health of local communities and the environment."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.xylem.com",
+          "quote": "Water quality plays a critical role in medical procedures, clinical diagnostics and medical research."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.xylem.com",
+          "sha": "326c84457e16668e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.xylem.com/en-us/resources/case-studies/",
+          "sha": "3909aee460f23d28",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.xylem.com/en-us/about/watermark/",
+          "sha": "aa1e1d0af6e7dd3f",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.xylem.com/en-us/about/sustainability/",
+          "sha": "1296565043a17ade",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-pw-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "badger-meter",
@@ -38136,7 +38204,71 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Fleetio provides a platform to manage fleet maintenance whether performed in-house, outsourced, or both. The product tracks maintenance across any size or type of fleet, including trucking and freight operations. It claims to power a large number of fleet assets for its customer base.",
+        "The fleet maintenance solution covers work orders, parts inventory, technician assignments, and preventive maintenance scheduling. It also includes digital inspections and issue escalation through a mobile tool for drivers and operators. The system connects fleets to a network of outside maintenance shops as an alternative or complement to in-house service."
+      ],
+      "quote": {
+        "text": "One place to run fleet maintenance",
+        "url": "https://www.fleetio.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.fleetio.com",
+          "quote": "Manage maintenance in-house, outsourced or both with the data and intelligence you need to stay ahead of issues, control costs and keep every aspect of your fleet moving."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.fleetio.com",
+          "quote": "Any industry, any size fleet"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.fleetio.com",
+          "quote": "Powering 1,300,000+ fleet assets 1,000,000 + powered assets One place to run fleet maintenance"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+          "quote": "Manage work orders, parts, tech assignments and PM scheduling with features built for busy shops."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+          "quote": "Use Fleetio Go for DVIRs, trigger alerts on failed items and let operators log issues from the field."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+          "quote": "Tap a trusted Maintenance Shop Network, approve repairs with a click and streamline vendor payments."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.fleetio.com",
+          "sha": "1e803ee6edfb9970",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+          "sha": "302e73206872f80e",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-pw-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "motive",
@@ -40506,7 +40638,65 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.vialytics.com/about-us",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "Both pages explicitly describe municipalities and public works departments as the customers, and no non-government buyer is named."
+    "scope_note": "Both pages explicitly describe municipalities and public works departments as the customers, and no non-government buyer is named.",
+    "profile": {
+      "paragraphs": [
+        "vialytics offers an AI system that automatically photographs and analyzes road conditions as municipal staff drive, logging each image with GPS data and timestamps to detect pavement issues. The system also identifies road assets such as signs, manholes, drains, and markings, producing a complete digital view of the road network. Results are delivered through a map-based web dashboard where public works teams can review pavement damage, assets, and priorities and assign work orders.",
+        "The company was founded in Stuttgart, Germany to bring intelligent road management technology to municipalities facing labor shortages and manual road safety obligations. It describes its customers as cities and municipalities, citing growth to more than 1,000 partner municipalities and expansion into the US market."
+      ],
+      "quote": {
+        "text": "vialytics transforms scattered inspections into continuous insight - helping you plan ahead and build better roads for less.",
+        "url": "https://www.vialytics.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.vialytics.com",
+          "quote": "While you drive, vialytics automatically photographs the road every 10 feet . The system logs each image with GPS data and timestamps, then uses AI to detect pavement issues like cracking, patches, potholes, and surface wear."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.vialytics.com",
+          "quote": "vialytics also recognizes key assets \u2014 signs, manholes, drains, markings \u2014 creating a complete digital view of your network."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.vialytics.com",
+          "quote": "Manage your entire road network in one simple, map-based dashboard . Within hours of collecting data, vialytics processes your results and displays pavement damage, assets, and priorities directly in your browser ."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.vialytics.com/about-us",
+          "quote": "Our company was founded in Stuttgart, Germany with a mission to bring this technology to the world!"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.vialytics.com/about-us",
+          "quote": "Today, more than 1,000 partner municipalities use our system."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vialytics.com",
+          "sha": "b491de3246cf1512",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.vialytics.com/about-us",
+          "sha": "f742219ba81a496b",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-pw-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "blyncsy",
@@ -128213,7 +128403,71 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.sensysgatso.com",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The homepage describes partnership with governments and authorities but does not explicitly name a distinct non-government commercial buyer."
+    "scope_note": "The homepage describes partnership with governments and authorities but does not explicitly name a distinct non-government commercial buyer.",
+    "profile": {
+      "paragraphs": [
+        "Sensys Gatso Group builds automated traffic enforcement systems, including fixed, mobile and in-vehicle speed cameras, intersection cameras for red-light running, average-speed enforcement, automatic plate recognition and systems for managing low-emission zones. The company also runs the back-office processing chain, turning camera captures into cases through its Puls and Xilium software. A newer product, Motiva, is described as a mobile speed enforcement solution built for rapid deployment and vehicle-to-vehicle enforcement.",
+        "Buyers named on these pages are road authorities and government bodies, such as a Canadian contract to supply and maintain in-vehicle and intersection safety cameras. A separate contract covers school zone speed enforcement services for the city of Amsterdam, NY. The heritage page traces decades of contracts with the Swedish Transport Administration and Swedish National Police, showing a long pattern of selling to transport and police authorities."
+      ],
+      "quote": {
+        "text": "More than 3,500 people die on the world's roads every day.",
+        "url": "https://www.sensysgatso.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.sensysgatso.com",
+          "quote": "Fixed, mobile and in-vehicle systems that keep speeds, and risk, down."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.sensysgatso.com",
+          "quote": "Roadside systems, Puls and Xilium turn captures into processed, court-ready cases."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.sensysgatso.com",
+          "quote": "designed around rapid deployment, officer safety, vehicle-to-vehicle enforcement and reliable high-precision data."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.sensysgatso.com",
+          "quote": "has signed a Services contract in Canada to supply, install, and maintain In-vehicle and Intersection Safety Cameras."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.sensysgatso.com",
+          "quote": "has signed a contract with Amsterdam, NY to provide automated school zone speed enforcement Services."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.sensysgatso.com/about/our-heritage",
+          "quote": "they have been supplying systems to the Swedish Transport Administration ever since."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sensysgatso.com",
+          "sha": "b521bb7239300aec",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sensysgatso.com/about/our-heritage",
+          "sha": "ba43a02259316e36",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-pw-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "goodvision",
@@ -138591,7 +138845,76 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "GPS Insight provides a fleet and field service platform covering GPS tracking, dash cams, and ELD compliance. The GPS tracking solution addresses visibility into vehicle and asset operations, fuel, labor and operating costs, and unexpected maintenance issues. A smart camera product called Driveri uses an AI-powered processor to give feedback on driver behavior and protect against false claims.",
+        "Field service management software is offered to connect office staff with a mobile workforce for scheduling, dispatching and invoicing. A compliance management solution offers ELD and DVIR products to help with FMCSA-mandated Hours of Service monitoring. The company also operates related brands covering fleet tracking across North America, including Titan GPS and ClearPathGPS."
+      ],
+      "quote": {
+        "text": "Government mandates can be challenging. With GPS Insight Compliance Management solutions, you\u2019ll find easy-to-use ELD and DVIR products that fit your needs.",
+        "url": "https://www.gpsinsight.com/solutions/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.gpsinsight.com",
+          "quote": "A Fleet and Field Service Platform Covering GPS Tracking, Dash Cams, and ELD Compliance"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.gpsinsight.com/solutions/",
+          "quote": "Lack of visibility into vehicle and asset operations"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.gpsinsight.com/solutions/",
+          "quote": "Its AI-powered processor provides helpful, fact-based feedback that will make your drivers safer than ever before, making your organization proactive rather than reactive."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.gpsinsight.com/solutions/",
+          "quote": "Field service management software is that solution to connect your office and your mobile workforce, leading to more productive employees and happier customers."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.gpsinsight.com/solutions/",
+          "quote": "Complying with FMCSA-mandated Hours of Service monitoring and tracking"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.gpsinsight.com/resources/about/",
+          "quote": "Titan GPS offers a full range of fleet management solutions and support to thousands of fleet operators across Canada and\u202fthe United States."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.gpsinsight.com",
+          "sha": "835b60e8ad746660",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.gpsinsight.com/solutions/",
+          "sha": "4faf97428e6247da",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.gpsinsight.com/resources/about/",
+          "sha": "614dc18ab76d53a1",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-pw-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "eptura",
@@ -139213,7 +139536,65 @@
     "competitors_none_found": false,
     "also_known_as": [
       "VertiGIS GmbH"
-    ]
+    ],
+    "profile": {
+      "paragraphs": [
+        "VertiGIS provides geospatial software and solutions designed to manage assets, optimize workflows, and support data-driven decisions. The platforms are built to enhance Esri's ArcGIS and support the full asset lifecycle from planning and design through operations and maintenance. Solutions are organized around specific industries including public sector, telecom, utilities, industry and commercial real estate, oil and gas, transportation, and architecture, engineering, and construction.",
+        "For the public sector specifically, the solutions support smart cities and digital government services, improving transparency and citizen engagement. Utility customers use the solutions for network management, outage response, and spatial planning across electric, gas, water, and wastewater systems."
+      ],
+      "quote": {
+        "text": "VertiGIS empowers organizations with advanced geospatial software and solutions to manage assets, optimize workflows, and make smarter, data-driven decisions.",
+        "url": "https://www.vertigis.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.vertigis.com",
+          "quote": "VertiGIS empowers organizations with advanced geospatial software and solutions to manage assets, optimize workflows, and make smarter, data-driven decisions."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.vertigis.com",
+          "quote": "Designed to enhance Esri\u2019s ArcGIS, our platforms support every stage of the asset lifecycle, from planning and design to operations and maintenance, and are tailored for utilities, telecommunications, public sector, and transportation industries."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.vertigis.com",
+          "quote": "Public Sector Telecom Utilities Industry & Commercial Real Estate Oil & Gas Transportation AEC"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.vertigis.com",
+          "quote": "Solutions for smart cities and digital government services Improve transparency, efficiency, and citizen engagement with secure, accessible geospatial tools."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.vertigis.com",
+          "quote": "Industry-specific solutions for electric, gas, water, and wastewater"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.vertigis.com",
+          "sha": "e08998abe35c205d",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.vertigis.com/customers/",
+          "sha": "11883d6b75b190a9",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-pw-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "traumasoft",
@@ -249309,7 +249690,71 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.hyfi.io/",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The homepage names several municipal and county government bodies as users, supporting a yes verdict, though no clearly private-sector buyer is named with a qualifying quote."
+    "scope_note": "The homepage names several municipal and county government bodies as users, supporting a yes verdict, though no clearly private-sector buyer is named with a qualifying quote.",
+    "profile": {
+      "paragraphs": [
+        "Hyfi provides wireless water level monitors and tools to help manage stormwater assets, close roads promptly, and alert residents. The system detects flooding at roadways and intersections so staff can reroute traffic around hazards using real-time data services. Dispatchers and first responders use a simplified app interface to send crews to problem areas while avoiding blocked routes.",
+        "Drain commissioners use the monitors and public dashboards to keep lakes at legal levels and speed up regulatory compliance reporting. State DOTs can use the real-time water level data to guide bridge inspections and detect scour critical levels. Agencies also use the tools for long-term master planning, calibrating stormwater models and tracking restoration project performance over time."
+      ],
+      "quote": {
+        "text": "AI and analytics to transform data into actionable insights.",
+        "url": "https://www.hyfi.io/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.hyfi.io/",
+          "quote": "Hyfi comes with advanced tools and wireless monitors to help you manage stormwater assets, close roads promptly, and alert residents."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.hyfi.io/",
+          "quote": "Detect flooding at critical roadways and intersections. Close roads or route motorists around hazards using popular traffic apps."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.hyfi.io/",
+          "quote": "Send crews to problem areas, while avoiding blocked routes."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.hyfi.io/",
+          "quote": "Keeps lakes at legal levels while informing residents and regulators."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.hyfi.io/",
+          "quote": "State DOTs can use Hyfi\u2019s real-time water level to guide bride inspections."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.hyfi.io/",
+          "quote": "Use long-term data to more confidently calibrate stormwater models and plan for the future."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.hyfi.io/",
+          "sha": "d319d98d5280bab6",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.hyfi.io/about",
+          "sha": "a38f943557000da7",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-pw-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "hyland",

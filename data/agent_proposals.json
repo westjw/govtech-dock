@@ -27132,105 +27132,98 @@
   "kind": "profile",
   "id": "fleetio",
   "name": "Fleetio",
-  "status": "refused",
-  "refused_why": "4. quote 'Automate maintenance programs based on O' is not on https://www.fleetio.com.",
-  "confidence": "medium",
-  "why": "One home page, but it describes the product areas, the maintenance workflow, the shop network and the company's own volume and review claims.",
-  "proposal": {
-   "id": "fleetio",
-   "confidence": "medium",
-   "why": "One home page, but it describes the product areas, the maintenance workflow, the shop network and the company's own volume and review claims.",
-   "quote": {
-    "text": "Reduce manual entry so your team can focus on decisions, not data cleanup.",
-    "url": "https://www.fleetio.com"
-   },
-   "paragraphs": [
-    [
-     {
-      "text": "Fleetio makes software for organizations that operate vehicles and equipment, covering maintenance, compliance and spend in one place.",
-      "url": "https://www.fleetio.com",
-      "quote": "Everything you need to manage vehicles, maintenance, compliance and spend"
-     },
-     {
-      "text": "The pitch is to run a fleet reliably and repair assets quickly across vehicles, drivers, fuel, equipment and parts.",
-      "url": "https://www.fleetio.com",
-      "quote": "Run your fleet reliably, repair your assets quickly and optimize every aspect of your operation: vehicles, drivers, fuel, equipment, parts and more."
-     }
-    ],
-    [
-     {
-      "text": "Telematics integrations can start the maintenance process automatically.",
-      "url": "https://www.fleetio.com",
-      "quote": "Use telematics integrations to automatically start the maintenance process"
-     },
-     {
-      "text": "Fuel card data is gathered so fuel costs can be monitored and reported on.",
-      "url": "https://www.fleetio.com",
-      "quote": "Gather data from fuel cards to monitor and report on fuel costs"
-     },
-     {
-      "text": "Data from invoices and inspection forms is captured through an upload tool rather than typed in.",
-      "url": "https://www.fleetio.com",
-      "quote": "Instantly capture data from invoices and inspection forms with Smart Uploads"
-     },
-     {
-      "text": "Maintenance programs can be automated against manufacturer guidelines, and assets imported by VIN pull in more than ninety vehicle specifications.",
-      "url": "https://www.fleetio.com",
-      "quote": "Automate maintenance programs based on OEM guidelines\nImport assets by VIN to capture 90+ vehicle specs"
-     },
-     {
-      "text": "Work sent to outside shops can be approved through a network the company describes as more than 80,000 shops.",
-      "url": "https://www.fleetio.com",
-      "quote": "Approve outsourced maintenance tasks through our network of 80,000+ shops"
-     },
-     {
-      "text": "A service advisor feature evaluates repair orders and flags exceptions so approvals stay inside set guardrails.",
-      "url": "https://www.fleetio.com",
-      "quote": "AI Service Advisor is there to help you evaluates repair orders, flags exceptions and keep approvals in your guardrails."
-     }
-    ],
-    [
-     {
-      "text": "The company says the product powers more than a million fleet assets.",
-      "url": "https://www.fleetio.com",
-      "quote": "Powering 1,000,000+ Fleet Assets"
-     },
-     {
-      "text": "Government fleet management is one of the markets named in the site's own navigation.",
-      "url": "https://www.fleetio.com",
-      "quote": "Government Fleet Management"
-     },
-     {
-      "text": "It cites a rating of 4.8 out of 5 based on more than a thousand reviews.",
-      "url": "https://www.fleetio.com",
-      "quote": "4.8/5 based on > 1,000 reviews"
-     },
-     {
-      "text": "The site is operated by Rarestep, Inc.",
-      "url": "https://www.fleetio.com",
-      "quote": "\u00a9 2026 Rarestep, Inc."
-     }
-    ]
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "high",
+  "why": "The pages describe a fleet maintenance software platform covering work orders, preventive maintenance, inspections and parts inventory, sold across industries and fleet sizes.",
+  "evidence": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Fleetio provides a platform to manage fleet maintenance whether performed in-house, outsourced, or both.",
+     "url": "https://www.fleetio.com",
+     "quote": "Manage maintenance in-house, outsourced or both with the data and intelligence you need to stay ahead of issues, control costs and keep every aspect of your fleet moving."
+    },
+    {
+     "text": "The product tracks maintenance across any size or type of fleet, including trucking and freight operations.",
+     "url": "https://www.fleetio.com",
+     "quote": "Any industry, any size fleet"
+    },
+    {
+     "text": "It claims to power a large number of fleet assets for its customer base.",
+     "url": "https://www.fleetio.com",
+     "quote": "Powering 1,300,000+ fleet assets 1,000,000 + powered assets One place to run fleet maintenance"
+    }
    ],
-   "name": "Fleetio",
-   "company": {
-    "name": "Fleetio",
-    "also_known_as": [],
-    "sector": "Public Works",
-    "category": "Fleet & Asset Mgmt"
-   },
-   "saw": {
-    "pages": [
-     {
-      "url": "https://www.fleetio.com",
-      "sha": "42d811ea9a53f4c5",
-      "fetched_on": "2026-09-03"
-     }
-    ]
-   }
+   [
+    {
+     "text": "The fleet maintenance solution covers work orders, parts inventory, technician assignments, and preventive maintenance scheduling.",
+     "url": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+     "quote": "Manage work orders, parts, tech assignments and PM scheduling with features built for busy shops."
+    },
+    {
+     "text": "It also includes digital inspections and issue escalation through a mobile tool for drivers and operators.",
+     "url": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+     "quote": "Use Fleetio Go for DVIRs, trigger alerts on failed items and let operators log issues from the field."
+    },
+    {
+     "text": "The system connects fleets to a network of outside maintenance shops as an alternative or complement to in-house service.",
+     "url": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+     "quote": "Tap a trusted Maintenance Shop Network, approve repairs with a click and streamline vendor payments."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "One place to run fleet maintenance",
+   "url": "https://www.fleetio.com"
   },
-  "by": "agent:descriptions-00",
-  "at": "2026-09-03T19:25:31-04:00"
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.fleetio.com",
+     "sha": "1e803ee6edfb9970"
+    },
+    {
+     "url": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+     "sha": "302e73206872f80e"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T10:54:52-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
  },
  "profile:aidkit": {
   "kind": "profile",
@@ -44993,110 +44986,98 @@
   "kind": "profile",
   "id": "sensys-gatso-group",
   "name": "Sensys Gatso Group",
-  "status": "refused",
-  "refused_why": "4. quote 'Red Light Enforcement\\nRoad Safety in Sch' is not on https://www.sensysgatso.com.",
-  "confidence": "medium",
-  "why": "A single page carried the mission, the solution list, client stories and named executives, but there was no second page to confirm scale, contracts or company history.",
-  "proposal": {
-   "id": "sensys-gatso-group",
-   "confidence": "medium",
-   "why": "A single page carried the mission, the solution list, client stories and named executives, but there was no second page to confirm scale, contracts or company history.",
-   "quote": {
-    "text": "Every day, more than 3,500 people lose their lives in traffic crashes.",
-    "url": "https://www.sensysgatso.com"
-   },
-   "paragraphs": [
-    [
-     {
-      "text": "Sensys Gatso Group supplies automated traffic enforcement systems, working with governments and other authorities on road safety programs.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "Sensys Gatso is the leading provider of automated traffic enforcement solutions with a strong global presence."
-     },
-     {
-      "text": "The stated mission is saving lives by changing the driving behavior of motorists.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "Our mission is saving lives by changing the driving behavior of motorists."
-     },
-     {
-      "text": "What it sells is a package of hardware, software, and service rather than cameras alone.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "combining highly reliable hardware, intelligent software, and unmatched service"
-     }
-    ],
-    [
-     {
-      "text": "Named solutions cover red light enforcement, road safety in school zones, vehicle access control, and back-office software.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "Red Light Enforcement\nRoad Safety in School Zones\nVehicle Access Control\nBack-Office Software Solutions"
-     },
-     {
-      "text": "An authority that would rather not run a program itself can buy enforcement as a managed service.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "Managed Services - Traffic Enforcement as a Service"
-     },
-     {
-      "text": "Offerings also extend to work described as supporting sustainable cities, smoother traffic flow, and customized enforcement strategies.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "From turnkey enforcement programs that make roads safer, to advanced solutions that support sustainable cities, smoother traffic flow, and fully customized enforcement strategies"
-     },
-     {
-      "text": "The company ties itself to Vision Zero, the approach to eliminating traffic fatalities and serious injuries.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "It\u2019s why we stand behind Vision Zero: a proven approach to eliminating traffic fatalities and serious injuries"
-     }
-    ],
-    [
-     {
-      "text": "Client stories on the site include managed services for Cedar Rapids, Iowa.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "Managed Services for Cedar Rapids, Iowa"
-     },
-     {
-      "text": "Others describe a low emission zone and pollution levels in Amsterdam.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "How Sensys Gatso\u2019s Low Emission Zone changed pollution levels in Amsterdam"
-     },
-     {
-      "text": "A third takes up intersection safety in Hong Kong.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "Meeting the intersection safety challenges of Hong Kong"
-     },
-     {
-      "text": "The business publishes investor updates alongside its product pages.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "Check our last investor updates"
-     },
-     {
-      "text": "Lew Miller is chief executive and Simon Mulder chief financial officer.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "Sensys Gatso Group CEO, Lew Miller, and CFO, Simon Mulder"
-     },
-     {
-      "text": "Johan Norrman was appointed chief technology officer.",
-      "url": "https://www.sensysgatso.com",
-      "quote": "Sensys Gatso Appoints Johan Norrman as Chief Technology Officer"
-     }
-    ]
+  "sector": "Public Works",
+  "category": "Streets",
+  "confidence": "high",
+  "why": "The homepage and heritage page together describe specific automated traffic enforcement products and the road authorities that buy them, giving enough material for a sound write-up.",
+  "evidence": "https://www.sensysgatso.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Sensys Gatso Group builds automated traffic enforcement systems, including fixed, mobile and in-vehicle speed cameras, intersection cameras for red-light running, average-speed enforcement, automatic plate recognition and systems for managing low-emission zones.",
+     "url": "https://www.sensysgatso.com",
+     "quote": "Fixed, mobile and in-vehicle systems that keep speeds, and risk, down."
+    },
+    {
+     "text": "The company also runs the back-office processing chain, turning camera captures into cases through its Puls and Xilium software.",
+     "url": "https://www.sensysgatso.com",
+     "quote": "Roadside systems, Puls and Xilium turn captures into processed, court-ready cases."
+    },
+    {
+     "text": "A newer product, Motiva, is described as a mobile speed enforcement solution built for rapid deployment and vehicle-to-vehicle enforcement.",
+     "url": "https://www.sensysgatso.com",
+     "quote": "designed around rapid deployment, officer safety, vehicle-to-vehicle enforcement and reliable high-precision data."
+    }
    ],
-   "name": "Sensys Gatso Group",
-   "company": {
-    "name": "Sensys Gatso Group",
-    "also_known_as": [],
-    "sector": "Public Works",
-    "category": "Streets"
-   },
-   "saw": {
-    "pages": [
-     {
-      "url": "https://www.sensysgatso.com",
-      "sha": "9441b3104702f127",
-      "fetched_on": "2026-09-03"
-     }
-    ]
-   }
+   [
+    {
+     "text": "Buyers named on these pages are road authorities and government bodies, such as a Canadian contract to supply and maintain in-vehicle and intersection safety cameras.",
+     "url": "https://www.sensysgatso.com",
+     "quote": "has signed a Services contract in Canada to supply, install, and maintain In-vehicle and Intersection Safety Cameras."
+    },
+    {
+     "text": "A separate contract covers school zone speed enforcement services for the city of Amsterdam, NY.",
+     "url": "https://www.sensysgatso.com",
+     "quote": "has signed a contract with Amsterdam, NY to provide automated school zone speed enforcement Services."
+    },
+    {
+     "text": "The heritage page traces decades of contracts with the Swedish Transport Administration and Swedish National Police, showing a long pattern of selling to transport and police authorities.",
+     "url": "https://www.sensysgatso.com/about/our-heritage",
+     "quote": "they have been supplying systems to the Swedish Transport Administration ever since."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "More than 3,500 people die on the world's roads every day.",
+   "url": "https://www.sensysgatso.com"
   },
-  "by": "agent:descriptions-02",
-  "at": "2026-09-03T20:13:34-04:00"
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.sensysgatso.com",
+     "sha": "b521bb7239300aec"
+    },
+    {
+     "url": "https://www.sensysgatso.com/about/our-heritage",
+     "sha": "ba43a02259316e36"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T10:54:52-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
  },
  "profile:swiftly": {
   "kind": "profile",
@@ -51633,101 +51614,93 @@
   "kind": "profile",
   "id": "vertigis",
   "name": "VertiGIS",
-  "status": "refused",
-  "refused_why": "5. 'SOC' is not on any of their pages.",
-  "confidence": "medium",
-  "why": "Only two pages, a marketing homepage and a short company page, so the write-up sticks to the stated industries, deployment options, partner count and certification claim.",
-  "proposal": {
-   "id": "vertigis",
-   "confidence": "medium",
-   "why": "Only two pages, a marketing homepage and a short company page, so the write-up sticks to the stated industries, deployment options, partner count and certification claim.",
-   "quote": {
-    "text": "Serving the world\u2019s critical infrastructure through verticalized geospatial solutions.",
-    "url": "https://www.vertigis.com"
-   },
-   "evidence": "Homepage: ArcGIS extension, industry list, public sector and utility bullets, AI features, cloud and on-prem, ISO & SOC2 II certified; company page: customer range and 80+ partners.",
-   "paragraphs": [
-    [
-     {
-      "text": "VertiGIS sells geospatial software that organizations use to manage assets and the work around them.",
-      "url": "https://www.vertigis.com",
-      "quote": "VertiGIS empowers organizations with advanced geospatial software and solutions to manage assets, optimize workflows"
-     },
-     {
-      "text": "The products are built to extend Esri's ArcGIS across the asset lifecycle, from planning and design through operations and maintenance.",
-      "url": "https://www.vertigis.com",
-      "quote": "Designed to enhance Esri\u2019s ArcGIS, our platforms support every stage of the asset lifecycle, from planning and design to operations and maintenance"
-     },
-     {
-      "text": "The industries named are utilities, telecommunications, the public sector and transportation.",
-      "url": "https://www.vertigis.com",
-      "quote": "tailored for utilities, telecommunications, public sector, and transportation industries"
-     }
-    ],
-    [
-     {
-      "text": "Public sector work includes dashboards that publish open data.",
-      "url": "https://www.vertigis.com",
-      "quote": "Public-facing dashboards for open data and transparency"
-     },
-     {
-      "text": "Utility customers are offered versions shaped for electric, gas, water and wastewater networks.",
-      "url": "https://www.vertigis.com",
-      "quote": "Industry-specific solutions for electric, gas, water, and wastewater"
-     },
-     {
-      "text": "AI features described on the site include checklist generation, document processing and configuring an application in plain language.",
-      "url": "https://www.vertigis.com",
-      "quote": "From intelligent checklist generation and automated document processing to natural-language app configuration"
-     },
-     {
-      "text": "The software runs on cloud infrastructure and is also offered as an on-premises deployment.",
-      "url": "https://www.vertigis.com",
-      "quote": "scalable, secure cloud infrastructure that grows with your needs. Also available as on-prem deployment."
-     }
-    ],
-    [
-     {
-      "text": "The company describes customers ranging from multinational corporations to small local governments.",
-      "url": "https://www.vertigis.com/about-us/our-company/",
-      "quote": "From large, multi-national corporations to small, local governments"
-     },
-     {
-      "text": "It counts more than 80 partner organizations worldwide.",
-      "url": "https://www.vertigis.com/about-us/our-company/",
-      "quote": "More than 80 organizations worldwide partner with VertiGIS"
-     },
-     {
-      "text": "The homepage states ISO and SOC 2 Type II certification.",
-      "url": "https://www.vertigis.com",
-      "quote": "ISO & SOC2 II Certified"
-     }
-    ]
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "high",
+  "why": "The homepage clearly describes VertiGIS's geospatial software products, the industries they serve, and the asset management workflows they support.",
+  "evidence": "https://www.vertigis.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "VertiGIS provides geospatial software and solutions designed to manage assets, optimize workflows, and support data-driven decisions.",
+     "url": "https://www.vertigis.com",
+     "quote": "VertiGIS empowers organizations with advanced geospatial software and solutions to manage assets, optimize workflows, and make smarter, data-driven decisions."
+    },
+    {
+     "text": "The platforms are built to enhance Esri's ArcGIS and support the full asset lifecycle from planning and design through operations and maintenance.",
+     "url": "https://www.vertigis.com",
+     "quote": "Designed to enhance Esri\u2019s ArcGIS, our platforms support every stage of the asset lifecycle, from planning and design to operations and maintenance, and are tailored for utilities, telecommunications, public sector, and transportation industries."
+    },
+    {
+     "text": "Solutions are organized around specific industries including public sector, telecom, utilities, industry and commercial real estate, oil and gas, transportation, and architecture, engineering, and construction.",
+     "url": "https://www.vertigis.com",
+     "quote": "Public Sector Telecom Utilities Industry & Commercial Real Estate Oil & Gas Transportation AEC"
+    }
    ],
-   "name": "VertiGIS",
-   "company": {
-    "name": "VertiGIS",
-    "also_known_as": [],
-    "sector": "Public Works",
-    "category": "Fleet & Asset Mgmt"
-   },
-   "saw": {
-    "pages": [
-     {
-      "url": "https://www.vertigis.com",
-      "sha": "a7447ed58352d812",
-      "fetched_on": "2026-09-03"
-     },
-     {
-      "url": "https://www.vertigis.com/about-us/our-company/",
-      "sha": "ef0dc455f78c688f",
-      "fetched_on": "2026-09-03"
-     }
-    ]
-   }
+   [
+    {
+     "text": "For the public sector specifically, the solutions support smart cities and digital government services, improving transparency and citizen engagement.",
+     "url": "https://www.vertigis.com",
+     "quote": "Solutions for smart cities and digital government services Improve transparency, efficiency, and citizen engagement with secure, accessible geospatial tools."
+    },
+    {
+     "text": "Utility customers use the solutions for network management, outage response, and spatial planning across electric, gas, water, and wastewater systems.",
+     "url": "https://www.vertigis.com",
+     "quote": "Industry-specific solutions for electric, gas, water, and wastewater"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "VertiGIS empowers organizations with advanced geospatial software and solutions to manage assets, optimize workflows, and make smarter, data-driven decisions.",
+   "url": "https://www.vertigis.com"
   },
-  "by": "agent:descriptions-02",
-  "at": "2026-09-03T20:13:34-04:00"
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.vertigis.com",
+     "sha": "e08998abe35c205d"
+    },
+    {
+     "url": "https://www.vertigis.com/customers/",
+     "sha": "11883d6b75b190a9"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T10:54:52-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
  },
  "profile:workday": {
   "kind": "profile",
@@ -53931,112 +53904,111 @@
   "kind": "profile",
   "id": "xylem",
   "name": "Xylem",
-  "status": "refused",
-  "refused_why": "5. 'Stock' is not on any of their pages.",
-  "confidence": "high",
-  "why": "The homepage and sustainability page state the scope of the business and its public company facts, and the case study index shows the markets and equipment categories it covers.",
-  "proposal": {
-   "id": "xylem",
-   "confidence": "high",
-   "why": "The homepage and sustainability page state the scope of the business and its public company facts, and the case study index shows the markets and equipment categories it covers.",
-   "quote": {
-    "url": "https://www.xylem.com/en-us/about/sustainability/",
-    "text": "to help customers and communities build a more water-secure world"
-   },
-   "paragraphs": [
-    [
-     {
-      "text": "Xylem sells water technology and services covering the full arc of a water system, from moving and treating water to measuring it and keeping the system running.",
-      "url": "https://www.xylem.com/en-us/about/sustainability/",
-      "quote": "from moving, treating, and measuring water to optimizing and maintaining the water systems that sustain communities and industries"
-     },
-     {
-      "text": "Water utilities are the core market, across intake, treatment, distribution, metering and analytics.",
-      "url": "https://www.xylem.com",
-      "quote": "Water utilities are challenged to provide water that is clean via intake, treatment, distribution, metering and analytics."
-     },
-     {
-      "text": "Municipal wastewater is the other half of that public works business.",
-      "url": "https://www.xylem.com",
-      "quote": "Proper transport and treatment of wastewater plays a critical role in the health of local communities and the environment."
-     }
-    ],
-    [
-     {
-      "text": "The published work runs from equipment to software: one customer story has a utility cutting combined sewer overflow volume by 80 percent with smart sewer technology.",
-      "url": "https://www.xylem.com",
-      "quote": "Utility reduces CSO volume by 80%"
-     },
-     {
-      "text": "That result came from predictive monitoring and automated control of combined sewer operations, which deferred a large capital project.",
-      "url": "https://www.xylem.com",
-      "quote": "Predictive monitoring and automated control optimized combined sewer operations, reducing overflow volumes and deferring major capital infrastructure investment."
-     },
-     {
-      "text": "The case study library is indexed by market and by equipment line, with 150 entries filed under municipal wastewater.",
-      "url": "https://www.xylem.com/en-us/resources/case-studies/",
-      "quote": "Municipal Wastewater (150)"
-     }
-    ],
-    [
-     {
-      "text": "Industrial markets sit alongside the municipal ones, with food and beverage plants named among them.",
-      "url": "https://www.xylem.com",
-      "quote": "Water is critical for every food and beverage plant"
-     },
-     {
-      "text": "Xylem is a public company trading on the New York Stock Exchange under the ticker XYL.",
-      "url": "https://www.xylem.com",
-      "quote": "Xylem Inc. (NYSE: XYL)"
-     },
-     {
-      "text": "It runs a corporate social responsibility program called Watermark, focused on access to water, sanitation and hygiene.",
-      "url": "https://www.xylem.com/en-us/about/watermark/",
-      "quote": "Watermark is Xylem\u2019s corporate social responsibility program."
-     },
-     {
-      "text": "The company reports being ranked among the Global 100 Most Sustainable Corporations by Corporate Knights for 2026.",
-      "url": "https://www.xylem.com/en-us/about/sustainability/",
-      "quote": "Ranked among the Global 100 Most Sustainable Corporations by Corporate Knights (2026)"
-     }
-    ]
+  "sector": "Public Works",
+  "category": "Water",
+  "confidence": "medium",
+  "why": "The pages describe Xylem's water infrastructure focus and list market sectors served, but no single product-brand sentence could be supported with a qualifying quote, so that sentence was dropped.",
+  "evidence": "https://www.xylem.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Xylem works across the water cycle, supporting utilities that must provide water that is clean via intake, treatment, distribution, metering and analytics.",
+     "url": "https://www.xylem.com",
+     "quote": "Water utilities are challenged to provide water that is clean via intake, treatment, distribution, metering and analytics."
+    },
+    {
+     "text": "The company also serves food and beverage plants that depend on water for product quality and secondary processes.",
+     "url": "https://www.xylem.com",
+     "quote": "Water is critical for every food and beverage plant\u2014for the safest quality product and to support secondary processes."
+    },
+    {
+     "text": "Power plants are another market, requiring reliable flows for cooling water, raw water intakes, condensation, and makeup water.",
+     "url": "https://www.xylem.com",
+     "quote": "Power plants require reliable flows for cooling water, raw water intakes, condensation, auxiliary and makeup water."
+    }
    ],
-   "name": "Xylem",
-   "company": {
-    "name": "Xylem",
-    "also_known_as": [
-     "Xylem Vue"
-    ],
-    "sector": "Public Works",
-    "category": "Water"
-   },
-   "saw": {
-    "pages": [
-     {
-      "url": "https://www.xylem.com",
-      "sha": "406a598ab9817414",
-      "fetched_on": "2026-09-03"
-     },
-     {
-      "url": "https://www.xylem.com/en-us/resources/case-studies/",
-      "sha": "263a43cfefe30736",
-      "fetched_on": "2026-09-03"
-     },
-     {
-      "url": "https://www.xylem.com/en-us/about/watermark/",
-      "sha": "53dc8d5ef5c4044d",
-      "fetched_on": "2026-09-03"
-     },
-     {
-      "url": "https://www.xylem.com/en-us/about/sustainability/",
-      "sha": "ca5bf1751cd037fc",
-      "fetched_on": "2026-09-03"
-     }
-    ]
-   }
+   [
+    {
+     "text": "Municipal wastewater is a core area, since proper transport and treatment of wastewater supports community and environmental health.",
+     "url": "https://www.xylem.com",
+     "quote": "Proper transport and treatment of wastewater plays a critical role in the health of local communities and the environment."
+    },
+    {
+     "text": "Healthcare facilities also rely on Xylem, since water quality plays a critical role in medical procedures, clinical diagnostics and medical research.",
+     "url": "https://www.xylem.com",
+     "quote": "Water quality plays a critical role in medical procedures, clinical diagnostics and medical research."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Building a more water-secure world",
+   "url": "https://www.xylem.com"
   },
-  "by": "agent:descriptions-02",
-  "at": "2026-09-03T20:13:34-04:00"
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.xylem.com",
+     "sha": "326c84457e16668e"
+    },
+    {
+     "url": "https://www.xylem.com/en-us/resources/case-studies/",
+     "sha": "3909aee460f23d28"
+    },
+    {
+     "url": "https://www.xylem.com/en-us/about/watermark/",
+     "sha": "aa1e1d0af6e7dd3f"
+    },
+    {
+     "url": "https://www.xylem.com/en-us/about/sustainability/",
+     "sha": "1296565043a17ade"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T10:54:52-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 4,
+     "text": "Xylem's case study library spans sectors including municipal drinking water, municipal wastewater, food and beverage, energy and power generation, and data centers."
+    }
+   ],
+   "by": "agent:writeup-pw-2026-12-03",
+   "on": "2026-12-03"
+  },
+  "ruled_by": "agent:writeup-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
  },
  "profile:iworq-systems": {
   "kind": "profile",
@@ -83755,95 +83727,81 @@
   "kind": "profile",
   "id": "cartegraph",
   "name": "Cartegraph",
-  "status": "refused",
-  "refused_why": "5. \"OpenGov's Public Service Platform\" is not on any of their pages.",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
   "confidence": "medium",
-  "why": "The single page carries no mention of Cartegraph at all; every word of evidence is OpenGov product copy for enterprise asset management served at this address.",
-  "proposal": {
-   "id": "cartegraph",
-   "confidence": "medium",
-   "why": "The single page carries no mention of Cartegraph at all; every word of evidence is OpenGov product copy for enterprise asset management served at this address.",
-   "quote": {
-    "text": "Your infrastructure cannot afford to fail",
-    "url": "https://www.cartegraph.com"
-   },
-   "paragraphs": [
-    [
-     {
-      "text": "The site at this address presents OpenGov's Public Service Platform, pitched as one system spanning every government department rather than a separate tool per office.",
-      "url": "https://www.cartegraph.com",
-      "quote": "One unified platform powering every product, connecting every department, serving every resident."
-     },
-     {
-      "text": "The asset management piece is sold to state and local governments, and specifically to public works, utilities and capital planning teams.",
-      "url": "https://www.cartegraph.com",
-      "quote": "OpenGov Enterprise Asset Management helps state and local governments track infrastructure, plan maintenance, and extend asset life in one connected system built for public works, utilities, and capital planning teams."
-     }
-    ],
-    [
-     {
-      "text": "The argument for it is that agencies otherwise scatter records across spreadsheets, legacy systems and field notes, and end up reacting to failures instead of preventing them.",
-      "url": "https://www.cartegraph.com",
-      "quote": "When information lives in spreadsheets, legacy systems, and field notes, teams end up reacting to problems instead of preventing them."
-     },
-     {
-      "text": "One system is meant to carry the work from daily work orders through long-term capital planning.",
-      "url": "https://www.cartegraph.com",
-      "quote": "a single system to manage infrastructure from daily work orders to long-term capital planning"
-     },
-     {
-      "text": "GIS integration records not only where an asset sits but its condition, cost and work history.",
-      "url": "https://www.cartegraph.com",
-      "quote": "you can track not just locations but also asset conditions, costs, and work history"
-     },
-     {
-      "text": "A mobile app lets crews update work orders and asset records without returning to a desk.",
-      "url": "https://www.cartegraph.com",
-      "quote": "your team can track work orders, update asset information, and capture data on the go"
-     },
-     {
-      "text": "A tool called Scenario Builder forecasts and prioritizes capital improvement plans against real condition data.",
-      "url": "https://www.cartegraph.com",
-      "quote": "you can forecast, prioritize, and build your capital improvement plans based on real data"
-     }
-    ],
-    [
-     {
-      "text": "The stated customer base is municipalities, counties, state agencies and special districts across all 50 states.",
-      "url": "https://www.cartegraph.com",
-      "quote": "Our platform serves municipalities, counties, state agencies, and special districts across all 50 states."
-     },
-     {
-      "text": "On compliance, the page claims SOC 2 Type II certification, alignment with FedRAMP controls and support for CJIS requirements.",
-      "url": "https://www.cartegraph.com",
-      "quote": "We maintain SOC 2 Type II certification, align with FedRAMP controls, and support CJIS compliance requirements."
-     },
-     {
-      "text": "Recruiting copy on the same page puts the reach at more than 2,000 communities.",
-      "url": "https://www.cartegraph.com",
-      "quote": "your work helps modernize government for 2,000+ communities and counting"
-     }
-    ]
+  "why": "The page describes an asset management platform for government departments with specific features but gives no customer names, dates, or figures beyond one quoted testimonial, which limits the depth of what can be said.",
+  "evidence": "https://www.cartegraph.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "The platform brings public works, utilities, parks, and facilities departments onto one system rather than separate ones, combining asset records with work orders in a single view.",
+     "url": "https://www.cartegraph.com",
+     "quote": "Public works, utilities, parks, and facilities don\u2019t have to run on separate systems. Bring every department\u2019s assets and their work orders into one view."
+    },
+    {
+     "text": "It covers civic and land assets such as roads and recreation facilities, as well as water and wastewater network systems, giving teams a way to monitor, inspect, and maintain infrastructure.",
+     "url": "https://www.cartegraph.com",
+     "quote": "From road repairs to recreation facilities, manage every surface-level asset your community depends on."
+    },
+    {
+     "text": "The system includes GIS integration to track asset locations, conditions, costs, and work history, a mobile app for field crews to update work orders without paperwork, and a Scenario Builder tool for forecasting and capital improvement planning.",
+     "url": "https://www.cartegraph.com",
+     "quote": "With built-in GIS integration, you can track not just locations but also asset conditions, costs, and work history."
+    }
    ],
-   "name": "Cartegraph",
-   "company": {
-    "name": "Cartegraph",
-    "also_known_as": [],
-    "sector": "Public Works",
-    "category": "Fleet & Asset Mgmt"
-   },
-   "saw": {
-    "pages": [
-     {
-      "url": "https://www.cartegraph.com",
-      "sha": "8bbe434e0dcc0e73",
-      "fetched_on": "2026-09-03"
-     }
-    ]
-   }
+   [
+    {
+     "text": "State and local governments are given as the intended users, with the stated purpose of managing infrastructure from daily work orders to long-term capital planning.",
+     "url": "https://www.cartegraph.com",
+     "quote": "OpenGov Enterprise Asset Management gives state and local governments a single system to manage infrastructure from daily work orders to long-term capital planning, so teams can make better decisions and spend less time chasing information."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Public works, utilities, parks, and facilities don\u2019t have to run on separate systems. Bring every department\u2019s assets and their work orders into one view.",
+   "url": "https://www.cartegraph.com"
   },
-  "by": "agent:descriptions-05",
-  "at": "2026-09-03T21:07:10-04:00"
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.cartegraph.com",
+     "sha": "02cac66103339e29"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T10:54:52-05:00",
+  "status": "pending"
  },
  "profile:centegix": {
   "kind": "profile",
@@ -104618,116 +104576,102 @@
   "kind": "profile",
   "id": "gps-insight",
   "name": "GPS Insight",
-  "status": "refused",
-  "refused_why": "5. 'Separate ELD' is not on any of their pages.",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
   "confidence": "high",
-  "why": "The homepage, solutions page and about page name the product lines, the in-app capabilities, the founding year and the brands gathered under the company.",
-  "proposal": {
-   "id": "gps-insight",
-   "confidence": "high",
-   "why": "The homepage, solutions page and about page name the product lines, the in-app capabilities, the founding year and the brands gathered under the company.",
-   "evidence": "gpsinsight.com homepage, /solutions/, /resources/about/",
-   "quote": {
-    "text": "Manage Your Entire Fleet Through One Solution",
-    "url": "https://www.gpsinsight.com"
-   },
-   "paragraphs": [
-    [
-     {
-      "text": "GPS Insight sells a fleet and field service platform covering GPS tracking, dash cams and ELD compliance.",
-      "url": "https://www.gpsinsight.com",
-      "quote": "A Fleet and Field Service Platform Covering GPS Tracking, Dash Cams, and ELD Compliance"
-     },
-     {
-      "text": "The buyers are fleet and field service teams chasing operational efficiency.",
-      "url": "https://www.gpsinsight.com/solutions/",
-      "quote": "Transforming the way fleet and field service teams achieve operational efficiency and drive customer success."
-     },
-     {
-      "text": "The problems it names are theft, downtime, thin fleet visibility and excessive fuel costs.",
-      "url": "https://www.gpsinsight.com",
-      "quote": "Theft, Downtime, Lack of Fleet Visibility and Excessive Fuel Costs"
-     }
-    ],
-    [
-     {
-      "text": "Inside the software, managers configure more than 25 types of alerts.",
-      "url": "https://www.gpsinsight.com",
-      "quote": "You can configure and manage 25+ different types of alerts from the Alerts page."
-     },
-     {
-      "text": "More than 60 reports can be run on the fly or scheduled for automatic delivery.",
-      "url": "https://www.gpsinsight.com",
-      "quote": "Increase your visibility into your operations with 60+ available reports, which can be run on the fly, or you can schedule a report for automatic delivery."
-     },
-     {
-      "text": "Scheduled and completed vehicle maintenance tasks sit in a single view.",
-      "url": "https://www.gpsinsight.com",
-      "quote": "All scheduled and completed vehicle maintenance tasks are available in a single view from the Maintenance Page."
-     },
-     {
-      "text": "The Driveri camera system handles incident detection, fault determination and automated reporting.",
-      "url": "https://www.gpsinsight.com/resources/about/",
-      "quote": "With real-time incident detection, the ability to determine who\u2019s at fault, and intelligent automated reporting, the Driveri fleet camera system is making drivers safer and reducing costs."
-     },
-     {
-      "text": "Separate ELD and DVIR products address FMCSA and DOT compliance and the paperwork around it.",
-      "url": "https://www.gpsinsight.com/resources/about/",
-      "quote": "Protect your business, help with FMCSA and DOT compliance, and eliminate paperwork with flexible ELD and DVIR solutions."
-     }
-    ],
-    [
-     {
-      "text": "FieldAware, one of its brands, speeds scheduling, dispatching and invoicing between office staff and field technicians.",
-      "url": "https://www.gpsinsight.com/resources/about/",
-      "quote": "FieldAware allows users to expedite scheduling, dispatching, and invoicing to bring together office staff and field technicians in real-time."
-     },
-     {
-      "text": "GPS Insight was created in 2004 for the trucking industry.",
-      "url": "https://www.gpsinsight.com/resources/about/",
-      "quote": "GPS Insight was created in 2004 when the trucking industry needed a solution."
-     },
-     {
-      "text": "Titan GPS, another brand in the family, is described as supporting thousands of fleet operators.",
-      "url": "https://www.gpsinsight.com/resources/about/",
-      "quote": "Titan GPS offers a full range of fleet management solutions and support to thousands of fleet operators"
-     },
-     {
-      "text": "A customer story on the site covers Parks & Sons, which the page says has grown substantially over the past ten years.",
-      "url": "https://www.gpsinsight.com",
-      "quote": "Over the past 10 years, Parks & Sons has experienced substantial"
-     }
-    ]
+  "why": "The pages describe a fleet and field service management platform with GPS tracking, smart cameras, field service management, and compliance tools, so a write-up is well supported.",
+  "evidence": "https://www.gpsinsight.com/solutions/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "GPS Insight provides a fleet and field service platform covering GPS tracking, dash cams, and ELD compliance.",
+     "url": "https://www.gpsinsight.com",
+     "quote": "A Fleet and Field Service Platform Covering GPS Tracking, Dash Cams, and ELD Compliance"
+    },
+    {
+     "text": "The GPS tracking solution addresses visibility into vehicle and asset operations, fuel, labor and operating costs, and unexpected maintenance issues.",
+     "url": "https://www.gpsinsight.com/solutions/",
+     "quote": "Lack of visibility into vehicle and asset operations"
+    },
+    {
+     "text": "A smart camera product called Driveri uses an AI-powered processor to give feedback on driver behavior and protect against false claims.",
+     "url": "https://www.gpsinsight.com/solutions/",
+     "quote": "Its AI-powered processor provides helpful, fact-based feedback that will make your drivers safer than ever before, making your organization proactive rather than reactive."
+    }
    ],
-   "name": "GPS Insight",
-   "company": {
-    "name": "GPS Insight",
-    "also_known_as": [],
-    "sector": "Public Works",
-    "category": "Fleet & Asset Mgmt"
-   },
-   "saw": {
-    "pages": [
-     {
-      "url": "https://www.gpsinsight.com",
-      "sha": "1f903e2e10155da6",
-      "fetched_on": "2026-09-03"
-     },
-     {
-      "url": "https://www.gpsinsight.com/solutions/",
-      "sha": "167c820cb5eb3c2c",
-      "fetched_on": "2026-09-03"
-     },
-     {
-      "url": "https://www.gpsinsight.com/resources/about/",
-      "sha": "2fcc8945d081168f",
-      "fetched_on": "2026-09-03"
-     }
-    ]
-   }
+   [
+    {
+     "text": "Field service management software is offered to connect office staff with a mobile workforce for scheduling, dispatching and invoicing.",
+     "url": "https://www.gpsinsight.com/solutions/",
+     "quote": "Field service management software is that solution to connect your office and your mobile workforce, leading to more productive employees and happier customers."
+    },
+    {
+     "text": "A compliance management solution offers ELD and DVIR products to help with FMCSA-mandated Hours of Service monitoring.",
+     "url": "https://www.gpsinsight.com/solutions/",
+     "quote": "Complying with FMCSA-mandated Hours of Service monitoring and tracking"
+    },
+    {
+     "text": "The company also operates related brands covering fleet tracking across North America, including Titan GPS and ClearPathGPS.",
+     "url": "https://www.gpsinsight.com/resources/about/",
+     "quote": "Titan GPS offers a full range of fleet management solutions and support to thousands of fleet operators across Canada and\u202fthe United States."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Government mandates can be challenging. With GPS Insight Compliance Management solutions, you\u2019ll find easy-to-use ELD and DVIR products that fit your needs.",
+   "url": "https://www.gpsinsight.com/solutions/"
   },
-  "by": "agent:descriptions-07",
-  "at": "2026-09-03T21:45:26-04:00"
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.gpsinsight.com",
+     "sha": "835b60e8ad746660"
+    },
+    {
+     "url": "https://www.gpsinsight.com/solutions/",
+     "sha": "4faf97428e6247da"
+    },
+    {
+     "url": "https://www.gpsinsight.com/resources/about/",
+     "sha": "614dc18ab76d53a1"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T10:54:52-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
  },
  "profile:elucd": {
   "kind": "profile",
@@ -443229,7 +443173,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:03-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:writeup-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
  },
  "profile:vibrant-planet": {
   "kind": "profile",
@@ -465303,7 +465250,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:37:13-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:writeup-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
  },
  "profile:igel": {
   "kind": "profile",
@@ -555526,67 +555476,98 @@
   "kind": "profile",
   "id": "here-technologies",
   "name": "HERE Technologies",
-  "status": "refused",
-  "refused_why": "3. a profile is 2 to 3 paragraphs, got 1.",
+  "sector": "Public Works",
+  "category": "Streets",
   "confidence": "medium",
-  "why": "The pages describe HERE's location intelligence, mapping, routing, and AI/geospatial products in detail but say nothing about state or local transportation agencies or city planning despite the profile description naming them as buyers.",
-  "proposal": {
-   "id": "here-technologies",
-   "confidence": "medium",
-   "why": "The pages describe HERE's location intelligence, mapping, routing, and AI/geospatial products in detail but say nothing about state or local transportation agencies or city planning despite the profile description naming them as buyers.",
-   "evidence": "https://www.here.com/solutions",
-   "paragraphs": [
-    [
-     {
-      "text": "HERE Technologies builds mapping and location data products, including a unified map, real-time traffic information and routing tools for fleets and connected vehicles.",
-      "url": "https://www.here.com",
-      "quote": "From real-time map updates to predictive routing, our scalable solutions empower you to optimize fleets and enable autonomous decisions, giving confidence and control to drivers."
-     },
-     {
-      "text": "The company also sells HERE Location Reasoning, a geospatial intelligence service built on AWS that connects AI agents to map data, live traffic, geocoding, place discovery, route optimization and EV charging intelligence.",
-      "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws",
-      "quote": "HLR connects AI systems to the reasoning needed for real-world applications, including high-quality map data, live traffic, geocoding, place discovery, passenger and commercial vehicle route optimization and EV charging intelligence."
-     },
-     {
-      "text": "Solutions listed on the company's site cover assisted and automated driving systems, digital navigation for vehicle cockpits, EV routing and charging, fleet tour planning, asset tracking and professional driver navigation and safety information.",
-      "url": "https://www.here.com/solutions",
-      "quote": "Deploy electric and mixed fleets for middle-mile and last-mile operations with a fleet solution that includes EV-aware routing and charge point predictions."
-     }
-    ]
+  "why": "The pages describe HERE's map data, location reasoning, and navigation products and their use in automotive and AI applications, but do not mention state and local transportation agencies or city planning as described in the profile summary.",
+  "evidence": "https://www.here.com/solutions",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "HERE Technologies provides mapping and location data, including real-time map updates and predictive routing, used to power navigation and fleet operations.",
+     "url": "https://www.here.com",
+     "quote": "From real-time map updates to predictive routing, our scalable solutions empower you to optimize fleets and enable autonomous decisions, giving confidence and control to drivers."
+    },
+    {
+     "text": "The company offers solutions for software defined vehicles, EV routing and charging, fleet tour planning, asset tracking, and navigation and safety information for professional drivers.",
+     "url": "https://www.here.com/solutions",
+     "quote": "Create quality experiences for software defined vehicles (including EVs), enhance companion apps, provide commercial drivers with real-time information for safe and efficient navigation, and more."
+    },
+    {
+     "text": "HERE also offers HERE Location Reasoning, a geospatial intelligence service built on AWS that gives developers location data, live traffic, geocoding and route optimization for AI agent applications.",
+     "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws",
+     "quote": "HLR connects AI systems to the reasoning needed for real-world applications, including high-quality map data, live traffic, geocoding, place discovery, passenger and commercial vehicle route optimization and EV charging intelligence."
+    }
    ],
-   "quote": {
-    "text": "HLR connects an agent's intent to HERE geospatial intelligence.",
-    "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws"
-   },
-   "kind": "profile",
-   "key": "profile:here-technologies",
-   "also_known_as": [],
-   "name": "HERE Technologies",
-   "sector": "Public Works",
-   "category": "Streets",
-   "saw": {
-    "pages": [
-     {
-      "url": "https://www.here.com",
-      "sha": "c2798a618db884ac"
-     },
-     {
-      "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws",
-      "sha": "3c0e0cad7b139927"
-     },
-     {
-      "url": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
-      "sha": "e6fe86519641d40e"
-     },
-     {
-      "url": "https://www.here.com/solutions",
-      "sha": "b4d10302ed3aa7d3"
-     }
-    ]
-   }
+   [
+    {
+     "text": "HERE supplies automakers with map data and navigation technology for vehicle lineups, as shown by its collaboration with NIO on European models.",
+     "url": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
+     "quote": "the expanded collaboration now extends beyond Firefly to NIO\u2019s entire European vehicle lineup, including the ET5, ET7, EL6, EL7 and EL8"
+    },
+    {
+     "text": "This includes streaming map capabilities that deliver continuous updates on road network changes, traffic regulations and points of interest to support navigation experiences.",
+     "url": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
+     "quote": "By providing continuous updates on road network changes, traffic regulations and points of interest, HERE helps NIO ensure drivers benefit from more accurate, reliable and up-to-date navigation experiences."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "HERE is the global leader in mapping and location technology.",
+   "url": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences"
   },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.here.com",
+     "sha": "c2798a618db884ac"
+    },
+    {
+     "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws",
+     "sha": "3c0e0cad7b139927"
+    },
+    {
+     "url": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
+     "sha": "e6fe86519641d40e"
+    },
+    {
+     "url": "https://www.here.com/solutions",
+     "sha": "b4d10302ed3aa7d3"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
-  "at": "2026-12-02T12:51:45-05:00"
+  "at": "2026-12-03T10:54:52-05:00",
+  "status": "pending"
  },
  "profile:oati": {
   "kind": "profile",
