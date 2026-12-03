@@ -84,6 +84,13 @@ import find_event_directories as fed                    # noqa: E402
 # rest. One table, because the owner's rule is one sentence.
 CADENCE = ((90, 7), (180, 30), (None, 90))
 DEFAULT_LIMIT = 30
+# PAST EDITIONS (owner, 2026-12-03: "we gotta run past conferences too"). A list is
+# often taken down, or rolled over to next year, soon after the show, so the
+# edition just held is the one to capture NOW: asked every 30 days for 180 days
+# after it started, then never (an old floor is static; the dates engine owns the
+# row). A past edition whose floor is already staged with names is done.
+HELD_WINDOW = 180
+HELD_EVERY = 30
 MAX_CANDIDATES = 3
 
 # The words an organiser puts on a link to its floor, and the anchor reader, are
@@ -114,6 +121,18 @@ def _day(s) -> dt.date | None:
         return None
 
 
+def floor_staged(tag: str | None) -> bool:
+    """This event already has a staged floor holding names."""
+    if not tag:
+        return False
+    safe = re.sub(r"[^A-Za-z0-9]+", "_", str(tag)).strip("_")
+    try:
+        d = json.loads((sweep.DATA / f"exhibitors_{safe}.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        return False
+    return bool(d.get("found") and d.get("exhibitors"))
+
+
 def key(c: dict) -> str:
     return str(c.get("event_tag") or c.get("conference") or "")
 
@@ -124,11 +143,17 @@ def plan(conferences: list, today: dt.date) -> dict:
     due        floors to ask about now, nearest event first
     waiting    asked recently enough; each with the day it falls due
     browser    has an address, but a browser or a reader must open it (<= 90 days)
-    held       the edition has started or passed - the dates engine's
+    held_done  an edition already held whose floor is staged with names: captured
+    held_old   held more than 180 days ago: the dates engine's
     undated    no date we can read - the dates engine's
     never      ruled never swept by the owner
+
+    A due row is "due" whether its event is ahead or just behind: an edition
+    held within the last 180 days is asked every 30 days until its floor is
+    staged, and the list is ordered by distance from today on either side.
     """
-    out = {"due": [], "waiting": [], "browser": [], "held": [], "undated": [], "never": []}
+    out = {"due": [], "waiting": [], "browser": [], "held_done": [], "held_old": [],
+           "undated": [], "never": []}
     for c in conferences:
         if sweep.never_swept(c):
             out["never"].append(c)
@@ -139,9 +164,15 @@ def plan(conferences: list, today: dt.date) -> dict:
             continue
         days_out = (start - today).days
         if days_out < 0:
-            out["held"].append(c)
-            continue
-        gap = every(days_out)
+            if -days_out > HELD_WINDOW:
+                out["held_old"].append(c)
+                continue
+            if floor_staged(c.get("event_tag")):
+                out["held_done"].append(c)
+                continue
+            gap = HELD_EVERY
+        else:
+            gap = every(days_out)
         last = _day(c.get("floor_checked_on"))
         row = {"conf": c, "start": start, "days_out": days_out, "every": gap,
                "last": last, "next_due": (last + dt.timedelta(days=gap)) if last else today}
@@ -153,9 +184,9 @@ def plan(conferences: list, today: dt.date) -> dict:
             out["due"].append(row)
         else:
             out["waiting"].append(row)
-    out["due"].sort(key=lambda r: (r["days_out"], key(r["conf"])))
+    out["due"].sort(key=lambda r: (abs(r["days_out"]), key(r["conf"])))
     out["waiting"].sort(key=lambda r: r["next_due"])
-    out["browser"].sort(key=lambda r: r["days_out"])
+    out["browser"].sort(key=lambda r: abs(r["days_out"]))
     return out
 
 
@@ -183,6 +214,12 @@ def _other_year(text: str, url: str, years: set) -> str | None:
         if y not in years:
             return y
     return None
+
+
+def _shows_year(text: str, url: str, years: set) -> bool:
+    """The link's words or address name one of this edition's years."""
+    found = re.findall(r"(?<!\d)(20\d\d)(?!\d)", f"{text} {up.unquote(url)}")
+    return any(y in years for y in found)
 
 
 def candidates(page: str, base: str) -> list:
@@ -226,6 +263,7 @@ def check(c: dict, today: dt.date) -> dict:
      "exhibitor_url" / "exhibitor_url_source" (only on floor_found)}
     """
     start = cd.parsed(c.get("dates") or "") or today
+    ended = start < today
     held = c.get("exhibitor_url")
 
     if held:
@@ -279,6 +317,14 @@ def check(c: dict, today: dt.date) -> dict:
         grade, why = sweep.quality(names)
         if grade == "good" and other:
             person = person or f"{href} is a list of {len(names)} names but its link says {other}, not this edition ({'/'.join(sorted(years))})"
+            continue
+        if grade == "good" and ended and not _shows_year(text, href, years):
+            # AN EDITION THAT HAS ENDED: a list whose link names no year may be
+            # this year's list rolled over in place to the next edition, and
+            # filing it under the edition that was held would credit next
+            # year's exhibitors with this year's show.
+            person = person or (f"{href} is a list of {len(names)} names but nothing in its link "
+                                f"says which year; this edition ended {start.isoformat()}")
             continue
         if grade == "good":
             st = sweep.sweep({**c, "exhibitor_url": href})
@@ -357,8 +403,9 @@ def _show(p: dict, today: dt.date, limit: int) -> None:
         return (f"  {r['days_out']:4}d  every {r['every']:2}d  last {last:10}  "
                 f"{key(c)[:30]:30} {'url' if c.get('exhibitor_url') else 'NO URL'}")
     print(f"floor recheck, {today.isoformat()}: {len(p['due'])} due, {len(p['waiting'])} not yet, "
-          f"{len(p['browser'])} for a browser, {len(p['held'])} held or past (dates engine), "
-          f"{len(p['undated'])} undated (dates engine), {len(p['never'])} never swept")
+          f"{len(p['browser'])} for a browser, {len(p['held_done'])} past editions already captured, "
+          f"{len(p['held_old'])} held over {HELD_WINDOW} days ago and {len(p['undated'])} undated "
+          f"(dates engine), {len(p['never'])} never swept")
     if p["due"]:
         print(f"\nDUE, nearest first (a run takes {limit}):")
         for r in p["due"][:60]:

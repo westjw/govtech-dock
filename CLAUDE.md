@@ -2704,8 +2704,15 @@ completed a run (the 11-29 run died on its first command, a permission prompt).
 `scripts/floor_recheck.py` is the clock. How often a floor is asked about
 depends on the days until the START of the edition the row's `dates` describe:
 **90 days or less: every 7 days; 91 to 180: every 30; more than 180: every
-90.** Nearest event first, `--limit` 30 a run. An edition that has started and
-a row with no readable date belong to the dates engine and are only counted.
+90.** Closest to today first, on either side, `--limit` 30 a run. **Past
+editions too** (owner: "we gotta run past conferences too"): a list is often
+taken down or rolled over to next year soon after the show, so an edition
+held within the last 180 days is asked every 30 days until its floor is staged
+with names (then it is `held_done`); older than that, and rows with no readable
+date, belong to the dates engine and are only counted. A list found for a
+past edition is filed only when its link or address names the edition's year -
+one that names none may be this year's list rolled over to the next, which
+must not be credited to the edition that was held.
 A row ruled never swept (`sled: false` or `harvest: false`) is skipped by the
 same test the sweep and the intake use.
 

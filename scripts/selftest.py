@@ -41288,17 +41288,29 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
         row("Mid-stale", "May 2, 2027", last=31),                  # 121d, 31d ago: due
         row("Far-fresh", "June 1, 2028", last=60),                 # 517d, 60d ago: waiting
         row("Far-stale", "June 2, 2028", last=91),                 # due
-        row("Past", "October 1, 2026"),                            # held
+        row("Past", "October 1, 2026"),                            # 92 days ago, no floor: due
+        row("Past-captured", "December 1, 2026"),                  # held, floor staged: done
+        row("Past-old", "January 5, 2026"),                        # held 361 days ago: the dates engine's
         row("Undated", "to be announced"),                         # undated
         row("Never-harvest", "February 2, 2027", harvest=False),   # owner: never swept (SNA)
         row("Never-sled", "February 3, 2027", sled=False),
         row("Walled-near", "February 4, 2027", exhibitor_url="https://w.test/x", fetchability="js-walled"),
         row("Walled-far", "August 4, 2027", exhibitor_url="https://w.test/y", fetchability="js-walled"),
     ]
-    p = fr.plan(rows, today)
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-plan-"))
+    saved_plan_data = sw.DATA
+    try:
+        sw.DATA = tmp
+        (tmp / "exhibitors_Past_captured.json").write_text(json.dumps(
+            {"event_tag": "Past-captured", "found": True, "exhibitors": [{"name": "Alder Systems Inc"}]}))
+        p = fr.plan(rows, today)
+    finally:
+        sw.DATA = saved_plan_data
+        shutil.rmtree(tmp, ignore_errors=True)
     got = {k: [fr.key(r["conf"] if isinstance(r, dict) and "conf" in r else r) for r in v] for k, v in p.items()}
-    want = {"due": ["Near-new", "Near-stale", "Mid-stale", "Far-stale"],
-            "waiting": None, "browser": ["Walled-near"], "held": ["Past"],
+    want = {"due": ["Near-new", "Near-stale", "Past", "Mid-stale", "Far-stale"],
+            "waiting": None, "browser": ["Walled-near"], "held_done": ["Past-captured"],
+            "held_old": ["Past-old"],
             "undated": ["Undated"], "never": ["Never-harvest", "Never-sled"]}
     for k, w in want.items():
         if w is not None and got[k] != w:
@@ -41335,6 +41347,12 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
         "https://onfile.test/floor": good,
         "https://onfile-menu.test/floor": menu,
         "https://pdf.test/2027": '<a href="/prospectus.pdf">Exhibit prospectus</a>',
+        "https://past.test/e": '<a href="/exhibitors-2026">Exhibitors</a>',
+        "https://past.test/exhibitors-2026": good,
+        "https://noyear.test/e": '<a href="/exhibitors">Exhibitor List</a>',
+        "https://noyear.test/exhibitors": good,
+        "https://next.test/e": '<a href="/exhibitors-2027">2027 Exhibitors</a>',
+        "https://next.test/exhibitors-2027": good,
     }
     class R:
         def __init__(self, t): self.text = t
@@ -41369,6 +41387,21 @@ def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
         c = fr.check({**base, "url": "https://gone.test/2027"}, today)
         if c["kind"] != "unreadable":
             errors += fail(f"a page that did not answer reads {c['kind']}, not unreadable")
+        # AN EDITION THAT HAS ENDED asks for proof of the year: a list rolled over in
+        # place to the next edition must not be filed under the one that was held
+        gone = {"conference": "G", "event_tag": "G 2026", "dates": "October 1, 2026"}
+        c = fr.check({**gone, "url": "https://past.test/e"}, today)
+        if c["kind"] != "floor_found":
+            errors += fail(f"a past edition's list whose address says 2026 was not found: {c['kind']} {c['note']}")
+        c = fr.check({**gone, "url": "https://noyear.test/e"}, today)
+        if c["kind"] != "needs_person" or c.get("exhibitor_url"):
+            errors += fail(f"a list that names no year was filed under an edition that ended: {c['kind']}")
+        c = fr.check({**gone, "url": "https://next.test/e"}, today)
+        if c["kind"] != "needs_person" or c.get("exhibitor_url"):
+            errors += fail(f"next year's list was filed under the edition that ended: {c['kind']}")
+        c = fr.check({**base, "url": "https://noyear.test/e"}, today)
+        if c["kind"] != "floor_found":
+            errors += fail(f"an upcoming edition's list that names no year was refused: {c['kind']}")
         c = fr.check({**base}, today)
         if c["kind"] != "no_event_page":
             errors += fail(f"a row with no event page reads {c['kind']}")
