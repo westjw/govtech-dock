@@ -5223,5 +5223,58 @@
   ],
   "read_on": "2026-12-03",
   "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "fmx": {
+  "does": "Cloud facilities and maintenance management software (a CMMS): work orders, preventive maintenance, equipment tracking, capital planning and reporting, with separate vehicle and space products. Sold by subscription to organizations that run buildings and grounds.",
+  "buyers_why": "Pages say FMX serves thousands of customers (over 2,600 schools, universities, municipalities and other facilities) across education, manufacturing, government, healthcare and property management. K-12 is the core (its pages cite 1,300+ school districts, a K-12 edition and K-12 pricing), with local government and parks and recreation products beside it. A K-12 sales ad covers public districts, charter networks and private schools and prefers state or local government selling experience. The public share is a majority but is not shown to pass three quarters; manufacturing, healthcare and property management are named private lines of unknown size. The company site could not be read, so this rests on a press page and a job ad.",
+  "generic_title_rule": "A generic Account Executive, Account Manager or Strategic Account Manager at FMX reads UNCLEAR: the buyer can be a school district or a manufacturing, healthcare or property-management facility. Titles naming K-12, School District, Higher Ed, Local Government, Municipal or Public Sector read SLED (example: Account Executive, K-12 Sales). Manufacturing, Property Management, Healthcare or Commercial read private. An ad naming districts, cities or counties places the seat in SLED.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "K-12",
+   "School Districts",
+   "Higher Education",
+   "Local Government",
+   "Municipalities",
+   "Parks and Recreation",
+   "Government Asset Management"
+  ],
+  "gov_markers": [
+   "K-12",
+   "School District",
+   "Schools",
+   "Education",
+   "Higher Ed",
+   "Local Government",
+   "Municipal",
+   "Public Sector",
+   "Government",
+   "Parks and Recreation",
+   "State and Local",
+   "SLED",
+   "Public Works"
+  ],
+  "non_gov_markers": [
+   "Manufacturing",
+   "Property Management",
+   "Healthcare",
+   "Commercial",
+   "Church",
+   "Private School",
+   "Corporate"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.williamblair.com/News/FMX-and-Luminate-Capital-Partners-transaction",
+    "quote": "serves thousands of customers across education, manufacturing, government, healthcare, and property management industries"
+   },
+   {
+    "url": "https://jobs.workable.com/jobs/e7de66fb-1460-46c3-bea6-114ad116de57.md",
+    "quote": "general public sector experience in State or Local Government or Higher Education is highly preferred"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-fmx-2026-12-03"
  }
 }

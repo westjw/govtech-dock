@@ -1016,6 +1016,45 @@
    "source": "ats"
   },
   {
+   "id": "fmx::Account Executive::72df5fe7",
+   "opening_id": "fmx::Account Executive",
+   "company": "FMX",
+   "company_id": "fmx",
+   "title": "Account Executive",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "",
+   "url": "https://apply.workable.com/j/11A8F6995F",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "fmx::Account Manager::dfc68c57",
+   "opening_id": "fmx::Account Manager",
+   "company": "FMX",
+   "company_id": "fmx",
+   "title": "Account Manager",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "",
+   "url": "https://apply.workable.com/j/2B3755AB8F",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "fmx::Strategic Account Manager::e9ed3b03",
+   "opening_id": "fmx::Strategic Account Manager",
+   "company": "FMX",
+   "company_id": "fmx",
+   "title": "Strategic Account Manager",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "",
+   "url": "https://apply.workable.com/j/96BC3AAFFB",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
    "id": "genesys::Account Executive Commercial::643e891f",
    "opening_id": "genesys::Account Executive Commercial",
    "company": "GENESYS",

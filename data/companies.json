@@ -274728,8 +274728,7 @@
           "url": "https://sdtruckinfo.sd.gov/rules-regulations/motor-carrier-handbook/chap-9-electronic-screening/",
           "verified_on": "2026-12-03"
         },
-        "awaiting": "PrePass",
-        "website": "https://prepass.com/"
+        "id": "prepass"
       }
     ],
     "competitors_method": "web",
@@ -274845,8 +274844,7 @@
           "url": "https://transportation.libguides.com/c.php?g=962768&p=6953677",
           "verified_on": "2026-12-03"
         },
-        "awaiting": "High Desert Traffic",
-        "website": "https://hdtraf.com/"
+        "id": "high-desert-traffic"
       }
     ],
     "competitors_method": "web",
@@ -275282,8 +275280,7 @@
           "url": "https://www.thebrief.news/en/standard/article/16295/civilgrid-raises-26m-series-a-to-map-whats-underground",
           "verified_on": "2026-12-03"
         },
-        "awaiting": "Exodigo",
-        "website": "https://www.exodigo.com"
+        "id": "exodigo"
       }
     ],
     "competitors_method": "web",
@@ -285335,6 +285332,102 @@
     "sector": "Public Works",
     "category": "Fleet & Asset Mgmt",
     "description": "Cloud 811 ticket management software that utilities, municipalities and contract locators use to screen, route, document and respond to locate requests",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-03",
+    "researched": true
+  },
+  {
+    "id": "topodot",
+    "name": "TopoDOT",
+    "website": "https://www.topodot.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Works",
+    "category": "Fleet & Asset Mgmt",
+    "description": "Point cloud processing and feature extraction software for roadway, rail and utility survey data, used by state transportation departments",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-03",
+    "researched": true
+  },
+  {
+    "id": "prepass",
+    "name": "PrePass",
+    "website": "https://prepass.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Works",
+    "category": "Streets",
+    "description": "Weigh station bypass and toll payment service for trucking fleets, plus bypass-site infrastructure and screening tools for state enforcement agencies",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-03",
+    "researched": true
+  },
+  {
+    "id": "exodigo",
+    "name": "Exodigo",
+    "website": "https://www.exodigo.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Works",
+    "category": "Streets",
+    "description": "AI-based underground utility mapping that combines records with multi-sensor scans, sold to transit agencies, state DOTs, municipalities and utilities",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-03",
+    "researched": true
+  },
+  {
+    "id": "high-desert-traffic",
+    "name": "High Desert Traffic",
+    "website": "https://hdtraf.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Works",
+    "category": "Streets",
+    "description": "Jackalope traffic data management software for volume, speed and weigh-in-motion data, hosted by the vendor or by the state DOT",
     "ats": {
       "type": "unknown",
       "ref": null

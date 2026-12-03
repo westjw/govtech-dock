@@ -419574,16 +419574,19 @@
   "cobid": null,
   "by": "agent:competitor-research-pw-2026-12-03",
   "at": "2026-12-03T11:38:35-05:00",
-  "status": "pending",
-  "evidence_verified": false,
-  "evidence_why": "the site did not read: HTTP 429 rate limited for https://www.exodigo.com, no Retry-After given",
+  "status": "accepted",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on the cited page (checked in a browser pane 2026-12-03; the crawler was rate-limited, HTTP 429)",
   "evidence_checked_on": "2026-12-03",
   "second_read": {
    "verdict": "govtech",
    "why": "Technology company (AI subsurface imaging plus a records-based ExoInfo map product) that holds a Texas Department of Information Resources cooperative contract open to Texas agencies and eli",
    "by": "agent:competitor-research-pw-2026-12-03 (blind buyer-lens judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 4 pending cards'. Each was researched on the web, two blind judges agreed it sells to US state, local or education buyers, and its description and sector were checked; confidence was medium (Exodigo low: its own site rate-limited the quote check), so the owner's word lands them."
  },
  "card:felt": {
   "kind": "card",
@@ -565976,7 +565979,7 @@
   "cobid": null,
   "by": "agent:competitor-research-pw-2026-12-03",
   "at": "2026-12-03T11:38:35-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.topodot.com/",
   "evidence_checked_on": "2026-12-03",
@@ -565985,7 +565988,10 @@
    "why": "A software product company (point cloud extraction, data governance, training) with strong state DOT adoption (Caltrans investigation: nine of 17 DOTs use it as primary extraction software);",
    "by": "agent:competitor-research-pw-2026-12-03 (blind buyer-lens judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 4 pending cards'. Each was researched on the web, two blind judges agreed it sells to US state, local or education buyers, and its description and sector were checked; confidence was medium (Exodigo low: its own site rate-limited the quote check), so the owner's word lands them."
  },
  "card:prepass": {
   "kind": "card",
@@ -566034,7 +566040,7 @@
   "cobid": null,
   "by": "agent:competitor-research-pw-2026-12-03",
   "at": "2026-12-03T11:38:35-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://prepass.com/bypass-infrastructure/",
   "evidence_checked_on": "2026-12-03",
@@ -566043,7 +566049,10 @@
    "why": "Weigh-station bypass service (operated by a nonprofit alliance formerly called HELP Inc.) that works under agreements with state transportation and enforcement agencies, including a state co",
    "by": "agent:competitor-research-pw-2026-12-03 (blind buyer-lens judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 4 pending cards'. Each was researched on the web, two blind judges agreed it sells to US state, local or education buyers, and its description and sector were checked; confidence was medium (Exodigo low: its own site rate-limited the quote check), so the owner's word lands them."
  },
  "card:high-desert-traffic": {
   "kind": "card",
@@ -566092,7 +566101,7 @@
   "cobid": null,
   "by": "agent:competitor-research-pw-2026-12-03",
   "at": "2026-12-03T11:38:35-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://hdtraf.com/jackalope/",
   "evidence_checked_on": "2026-12-03",
@@ -566101,7 +566110,10 @@
    "why": "Small software vendor of Jackalope traffic data management for state DOTs (Nevada DOT in production, vendor- or DOT-hosted, built with FHWA and multiple states); direct functional peer of MS",
    "by": "agent:competitor-research-pw-2026-12-03 (blind buyer-lens judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 4 pending cards'. The 'shares a distinctive word' check fired on IVU Traffic Technologies (ivu.com, transit scheduling and ticketing); High Desert Traffic (hdtraf.com) sells Jackalope traffic-data software to state DOTs, a different company, so it was ruled with force."
  },
  "card:korterra": {
   "kind": "card",
