@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Delta Bravo builds AI infrastructure intended to help governments and utilities move faster and operate smarter in regulated work. One product, PermitPro, is aimed at modernizing permit processes and cutting draft times for permit approvals. A second product, Aquaspec, is positioned for water utility management, aiming to reduce operational costs and simplify management.",
+   "Case studies show Aquaspec used by water and wastewater utility operators to find cost savings and pass EPA inspections. A municipal wastewater operation adopted Aquaspec to address Combined Sewer Overflows. PermitPro was deployed by a state environmental agency to cut permit drafting time."
+  ],
+  "quote": {
+   "text": "We build AI infrastructure that helps governments and utilities move faster, operate smarter, and support responsible growth.",
+   "url": "https://deltabravo.ai"
+  },
+  "sources": [
+   {
+    "url": "https://deltabravo.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deltabravo.ai/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deltabravo.ai/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://deltabravo.ai"
+   ],
+   [
+    "https://deltabravo.ai/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

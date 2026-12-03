@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Mappedin sells VenueOS, an indoor operating platform that ties every system, sensor and space across a building to one live indoor map. The platform turns floor plans into interactive maps that power wayfinding, digital signage, operations, security and analytics. It connects to building systems such as BMS, IoT sensors, BIM and CAD models, cameras and work-order tools so different teams share one source of truth.",
+   "The platform is built for airports, malls, stadiums, hospitals, casinos and campuses, each tuned to how that property type works. VenueOS includes apps for wayfinding, leasing, security, route planning, analytics chat, and custom dashboards built on the same live map. Mappedin also offers a Maker tool for building indoor maps quickly and SDKs and APIs to put location data into existing tools."
+  ],
+  "quote": {
+   "text": "VenueOS is the Mappedin platform for running a venue from one live indoor map.",
+   "url": "https://www.mappedin.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.mappedin.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mappedin.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mappedin.com/resources/case-study/lumen-field/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mappedin.com/resources/case-study/st-louis-city-sc-interactive-map-case-study/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.mappedin.com/"
+   ],
+   [
+    "https://www.mappedin.com/",
+    "https://www.mappedin.com/platform/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

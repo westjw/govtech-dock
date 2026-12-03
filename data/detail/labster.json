@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Labster provides immersive virtual science lab simulations intended to give every student opportunities to experiment, practice, and master STEM subjects. The platform integrates directly with learning management systems so educators can assign labs, track results, and sync grades without leaving their existing course tools.",
+   "Labster frames its mission around STEM education, describing itself as an immersive learning platform for STEM and, through its UbiSim product, nursing simulation. Its customers are educational institutions such as colleges and universities that adopt the labs to support course outcomes. Case studies from colleges and universities are used to show the platform's effect on completion and pass rates in online and in-person science courses."
+  ],
+  "quote": {
+   "text": "Give every student opportunities to experiment, practice, and master STEM with immersive virtual labs.",
+   "url": "https://www.labster.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.labster.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.labster.com/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.labster.com/case-studies/yavapai-college-boosted-online-completion-rates",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.labster.com/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.labster.com"
+   ],
+   [
+    "https://www.labster.com/about-us",
+    "https://www.labster.com/case-studies/yavapai-college-boosted-online-completion-rates",
+    "https://www.labster.com/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

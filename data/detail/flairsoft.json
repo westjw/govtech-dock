@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Flairsoft offers a wide range of solutions for specific industries including transportation, energy, utilities, pipeline, and for various local, state and federal government agencies. Its flagship product is Flairdocs, a right of way, real estate and permitting solution, which includes the EnviroTrack module covering environmental compliance and NEPA clearance processes. The company also lists application development, big data and analytics, business process and document management, ERP and COTS implementation, network and cloud engineering, and IV&V and quality assurance among its products and services.",
+   "Flairsoft positions itself as an enterprise software and solutions firm specializing in e-Business, systems integration, business process management and professional services for government and commercial clients."
+  ],
+  "quote": {
+   "text": "EnviroTrack engages all environmental disciplines in one application",
+   "url": "https://flairsoft.net/product/envirotrack/"
+  },
+  "sources": [
+   {
+    "url": "https://flairsoft.net/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://flairsoft.net/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://flairsoft.net/product/envirotrack/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://flairsoft.net/",
+    "https://flairsoft.net/product/envirotrack/"
+   ],
+   [
+    "https://flairsoft.net/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

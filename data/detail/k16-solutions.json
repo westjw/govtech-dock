@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Business Continuity Planning Has a Data Gap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.k16solutions.com/blog/business-continuity-planning-has-a-data-gap"
+  },
+  {
    "date": "2026-09-22",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "University of Louisiana System Expands Scaffold DataX to Five Additional Campuses",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.k16solutions.com/news/higher-ed-visionaries-paul-leblanc-and-jim-milton-invest-in-k16-solutions-leblanc-joins-board"
-  },
-  {
-   "date": "2025-02-18",
-   "date_source": "card-date",
-   "first_seen": "2026-09-09",
-   "headline": "San Diego State Improves Student Engagement and Attendance Tracking with Scaffold DataX by K16 Solutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.k16solutions.com/news/san-diego-state-improves-student-engagement-and-attendance-tracking-with-scaffold-datax-by-k16-solutions"
   }
  ],
  "profile": {

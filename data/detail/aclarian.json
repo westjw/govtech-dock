@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Aclarian is a cloud-native financial ERP built specifically for local government, including cities, counties, clerks, tax collectors, special districts, and regional authorities. The platform brings together general ledger, payments and accounts payable, purchasing and procurement, budgeting, billing and accounts receivable, treasury management, capital assets, and projects and grants into one connected system. The general ledger module supports a multi-fund chart of accounts, interfund transfers, and GASB-compliant journal entries built strictly for public administration.",
+   "The payments and accounts payable module uses document intelligence and learned GL coding to process invoices, route approvals, and manage vendor records."
+  ],
+  "quote": {
+   "text": "Fund accounting that finally works the way your government does",
+   "url": "https://aclarian.com"
+  },
+  "sources": [
+   {
+    "url": "https://aclarian.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://aclarian.com/products/general-ledger/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://aclarian.com/products/payments-ap/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://aclarian.com/products/purchasing-procurement/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://aclarian.com",
+    "https://aclarian.com/products/general-ledger/"
+   ],
+   [
+    "https://aclarian.com/products/payments-ap/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

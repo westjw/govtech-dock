@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CodeHS offers a computer science platform for K-12 schools covering coding, cybersecurity, artificial intelligence, and digital literacy. The platform includes over 100 customizable, standards-aligned courses spanning elementary lessons through AP and certification prep. Students code directly in a browser-based IDE that supports more than ten languages including Python, Java, JavaScript, and C++.",
+   "Teachers get dashboards to monitor student progress, autograding, and grading tools to review a class's code in one sitting. Certification prep is built into courses, with a teacher-proctored exam delivered on the platform leading to an industry-recognized credential. Teachers can create and organize assignments by mixing and matching CodeHS course content, and plans are offered for classrooms, schools, and districts."
+  ],
+  "quote": {
+   "text": "One Partner for K-12 Computer Science",
+   "url": "https://codehs.com"
+  },
+  "sources": [
+   {
+    "url": "https://codehs.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://codehs.com/info/platform/assignments",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://codehs.com"
+   ],
+   [
+    "https://codehs.com",
+    "https://codehs.com/info/platform/assignments"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

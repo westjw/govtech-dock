@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Why Human Services Organizations Struggle With Data Silos",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://caseworthy.com/articles/why-human-services-organizations-struggle-with-data-silos/"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
@@ -98,15 +107,6 @@
    "kind": "funding",
    "kind_rule": "Acquires",
    "url": "https://caseworthy.com/news/caseworthy-inc-acquires-adjacent-social-and-human-services-software-company-eccovia/"
-  },
-  {
-   "date": "2024-11-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "CaseWorthy\u2019s MediSked Application Achieves HITRUST Recertification",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://caseworthy.com/news/caseworthys-medisked-platform-achieves-hitrust-recertification/"
   }
  ],
  "profile": {

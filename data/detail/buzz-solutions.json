@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Buzz Solutions sells PowerAI, a visual intelligence platform that turns drone and camera imagery of grid infrastructure into operational insights. The platform processes large volumes of inspection images quickly and comes with pre-trained detection models ready to use. It covers multiple asset types including transmission towers, distribution poles, substations, and solar installations.",
+   "For transmission assets, the system detects insulator, paint, and hardware issues across large structure inventories. For distribution networks, it is used to reduce environmental risk from storms and wildfires by flagging defects in drone imagery. For solar sites, the platform flags hotspots, string outages, and cracks found in drone imagery to support operations and maintenance."
+  ],
+  "quote": {
+   "text": "You can eliminate 90% of failing components before a storm ever gets there.",
+   "url": "https://www.buzzsolutions.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.buzzsolutions.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.buzzsolutions.com/"
+   ],
+   [
+    "https://www.buzzsolutions.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

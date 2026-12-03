@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Utilismart Corporation provides advanced meter data management driven analytics along with a range of Advanced Metering Infrastructure software solutions and data services for utilities, municipalities, industrial, commercial and residential customers. The company assists small and medium-sized utilities with system reliability, operational efficiency and reducing distribution system management costs, covering meter data management, outage management, engineering analysis, billing, asset management, grid visualization, rate analysis and energy management. Products run on a secure, cloud-based Meter Data Management System operated by the company along with a range of AMI data services.",
+   "Specific offerings include SmartMAP, a geographic analysis tool for medium voltage distribution systems that combines smart meter, wholesale meter point and sensor data into a simulation of the distribution system. Energy Manager collects, analyzes and reports data for business decisions on energy efficiency, while Residential Energy Manager and C&I Energy Manager give residential, commercial and industrial customers portals to track their own energy bills and usage. Utility Settlement Manager rounds out the lineup as a turnkey metering and settlement solution for power distribution utilities."
+  ],
+  "quote": {
+   "text": "Utilismart Corporation provides advanced MDM-driven analytics, along with a wide range of Advanced Metering Infrastructure (AMI) software solutions and data services for Utilities, Municipalities, Industrial, Commercial and Residential customers.",
+   "url": "https://www.utilismartcorp.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://www.utilismartcorp.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.utilismartcorp.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.utilismartcorp.com/solutions/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.utilismartcorp.com/",
+    "https://www.utilismartcorp.com/about-us/"
+   ],
+   [
+    "https://www.utilismartcorp.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

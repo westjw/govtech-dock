@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Dynatrace sells an AI-powered observability platform that turns data into decisions and automated actions for enterprise technology operations. The platform covers application performance monitoring, distributed tracing, infrastructure observability, log analytics, digital experience monitoring, and application security. It also provides threat protection and automated forensic response for software environments.",
+   "A dedicated solution extends this observability to generative AI applications, large language models, and autonomous agents. This solution monitors performance, cost, quality, and compliance from the user experience layer through orchestration down to the model and infrastructure."
+  ],
+  "quote": {
+   "text": "Observability built for the age of AI",
+   "url": "https://www.dynatrace.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.dynatrace.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dynatrace.com/customers/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dynatrace.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dynatrace.com/solutions/ai-observability/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.dynatrace.com/"
+   ],
+   [
+    "https://www.dynatrace.com/solutions/ai-observability/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

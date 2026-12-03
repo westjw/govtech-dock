@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "OATI builds software that runs the power grid, spanning distributed energy resource management, microgrid and asset controls, transmission and reliability tools, energy markets and risk software, and smart metering. The company also offers an energy-native AI platform intended to improve processing speed and situational awareness for grid operators. Its DERMS and asset controller technology is used to enable frequency response and dispatchable reserves from residential and commercial distributed energy resources.",
+   "OATI serves utilities, grid operators, transmission owners, energy traders, cooperatives, cities and tribes, and project developers. Its customers include reliability organizations and grid operators across North America and utilities internationally. Specific deployments include transmission providers using its ratings solution, an energy trading company using its trading and compliance suite, and small municipal utilities using its metering infrastructure."
+  ],
+  "quote": {
+   "text": "Software that runs the grid.",
+   "url": "https://www.oati.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.oati.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.oati.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.oati.com/"
+   ],
+   [
+    "https://www.oati.com/about/",
+    "https://www.oati.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

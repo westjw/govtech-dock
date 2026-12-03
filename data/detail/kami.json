@@ -1,0 +1,44 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Kami offers a family of classroom products including Kami App, Kami Companion, Book Creator, and Kami Coach, each addressing a different part of instruction, access, and expression. Kami App turns teaching materials such as PDFs, worksheets, and slides into interactive lessons with built-in accessibility and real-time engagement. Kami Companion is a separate learning accessibility product that removes barriers to web-based learning with scaffolds like read aloud, translation, and voice typing.",
+   "These products connect with systems schools already use, including Google Classroom, Schoology, Canvas, and Microsoft Teams, rather than replacing them. The tools are built for a wide range of school roles, from classroom teachers and instructional coaches to special education leaders and multilingual learner specialists. Kami Companion supports accommodations and language access needs, including real-time translation into over 240 languages for multilingual learners."
+  ],
+  "quote": {
+   "text": "Kami App turns the materials teachers already use, district-provided, curriculum-aligned, classroom-tested, into interactive lessons with built-in accessibility and real-time engagement for every student.",
+   "url": "https://www.kamiapp.com/products/kami-app/"
+  },
+  "sources": [
+   {
+    "url": "https://www.kamiapp.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kamiapp.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kamiapp.com/products/kami-app/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kamiapp.com/products/kami-companion/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kamiapp.com/products/",
+    "https://www.kamiapp.com/products/kami-app/",
+    "https://www.kamiapp.com/products/kami-companion/"
+   ],
+   [
+    "https://www.kamiapp.com/products/kami-app/",
+    "https://www.kamiapp.com",
+    "https://www.kamiapp.com/products/kami-companion/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

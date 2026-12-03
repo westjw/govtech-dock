@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "StreetWise makes tablet-based response software built specifically for fire and EMS departments. The suite takes departments from the firehouse to the scene and back with call alerting, customizable maps, live traffic, hydrant locations, tactical waypoints, live unit tracking, and preplan management.",
+   "StreetWise CADlink is marketed as real software for apparatus mobile use, usable as a standalone MDT or integrated with records management and CAD systems. CADuceus is positioned as a web-based dispatch solution for small departments or private providers who cannot yet afford a full traditional CAD system. The software also integrates live with Emergency Reporting records management software to auto-create NFIRS incident reports."
+  ],
+  "quote": {
+   "text": "StreetWise\u00ae Tablet Based Fire & EMS Response",
+   "url": "https://www.streetwisecadlink.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.streetwisecadlink.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.streetwisecadlink.com/products/all-in-one-solution",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.streetwisecadlink.com/products/feature-comparison-table",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.streetwisecadlink.com/products/tablet-mdt",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.streetwisecadlink.com/"
+   ],
+   [
+    "https://www.streetwisecadlink.com/products/tablet-mdt",
+    "https://www.streetwisecadlink.com/",
+    "https://www.streetwisecadlink.com/products/all-in-one-solution"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

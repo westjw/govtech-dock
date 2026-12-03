@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "DeepMatrix fuses geospatial, operational, and enterprise data into a single AI-powered layer, transforming fragmented workflows into real-time, automated decisions. The platform adapts to critical sectors including power corridors, open-pit mines, and urban growth zones to optimize field operations and scale predictive visibility. For telecom infrastructure, it unifies multi-source inspection data, ERP workflows, and geospatial signals to enable predictive maintenance and rollout orchestration across networks.",
+   "For transmission infrastructure, it integrates multi-source inspection data, structural diagnostics, and terrain-aware models to orchestrate predictive maintenance across corridors."
+  ],
+  "quote": {
+   "text": "DeepMatrix fuses geospatial, operational, and enterprise data into a single AI-powered layer, transforming fragmented workflows into real-time, automated decisions.",
+   "url": "https://deepmatrix.io/"
+  },
+  "sources": [
+   {
+    "url": "https://deepmatrix.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deepmatrix.io/solutions/telecom",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deepmatrix.io/solutions/transmission",
+    "fetched_on": null
+   },
+   {
+    "url": "https://deepmatrix.io/solutions/transit",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://deepmatrix.io/",
+    "https://deepmatrix.io/solutions/telecom"
+   ],
+   [
+    "https://deepmatrix.io/solutions/transmission"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

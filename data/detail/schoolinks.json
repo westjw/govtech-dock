@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SchooLinks offers a college and career readiness platform built for K-12 districts, combining exploration, planning, compliance tracking and reporting into one system. The platform helps counselors manage their caseloads by flagging students with incomplete milestones and recommending next actions. It also provides real-time dashboards to help districts track federal and state compliance measures across multiple frameworks.",
+   "Beyond compliance, SchooLinks connects students to employers through an industry partner portal and opportunity matching tools for work-based learning. The platform also includes elementary-level career planning tools tied to a school's own identity. Additional tools cover college application management, scholarship tracking, alumni engagement and survey building for students, families and alumni."
+  ],
+  "quote": {
+   "text": "SchooLinks is an all-in-one college and career readiness platform built for K-12 districts.",
+   "url": "https://www.schoolinks.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.schoolinks.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.schoolinks.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.schoolinks.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.schoolinks.com"
+   ],
+   [
+    "https://www.schoolinks.com",
+    "https://www.schoolinks.com/platform"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

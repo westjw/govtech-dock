@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SpedSync is scheduling software built for coordinating IEP meetings, matching the availability of special education team members and allowing parents to book a time themselves. The product checks team members' work hours, calendars, recurring blocks, and buffers automatically to find times that work for everyone on an IEP team. It also tracks deadlines and keeps scheduling records in support of IEP compliance, and maintains a timestamped history of meeting activity and parent communication.",
+   "The tool is designed specifically for special education scheduling, distinguishing itself from generic scheduling software by combining IEP meeting scheduling, deadlines, parent communication, and documentation in one place. It integrates with existing calendar systems used by school staff, connecting to Google Calendar and Microsoft Outlook. The page states the product serves settings ranging from a single school to an entire district."
+  ],
+  "quote": {
+   "text": "Book every IEP meeting in minutes",
+   "url": "https://spedsync.io/"
+  },
+  "sources": [
+   {
+    "url": "https://spedsync.io/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://spedsync.io/"
+   ],
+   [
+    "https://spedsync.io/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-09-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-11",
    "headline": "Commemorating the 25th anniversary of 9/11 Sep 2026",
    "kind": "press",

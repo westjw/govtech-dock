@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Mend provides software that automates scheduling, patient outreach, and intake for behavioral health organizations, sitting on top of existing EHR systems rather than replacing them.",
+   "Mend states it is built specifically for behavioral health organizations rather than as a general healthcare platform. It names Certified Community Behavioral Health Clinics with FUH compliance and Measurement-Based Care mandates, Community Mental Health Centers serving high-acuity populations, and outpatient mental health and substance use disorder organizations as the organizations it works with. Mend also describes working with organizations such as Jefferson Center, Therapeutic Solutions, and Henry J Austin Health Center, as reflected in their testimonials."
+  ],
+  "quote": {
+   "text": "Behavioral Health's Operations Partner",
+   "url": "https://mend.com"
+  },
+  "sources": [
+   {
+    "url": "https://mend.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://mend.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://mend.com"
+   ],
+   [
+    "https://mend.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

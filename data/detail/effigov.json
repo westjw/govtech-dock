@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-30",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "City of McMinnville Extends City Hall Services to Nights and Weekends, by Call and by Text, With EffiGov",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-10-28",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "City of Weston Goes Live 24/7 With EffiGov Voice AI, Connected to Accela",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-09-25",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Recording Available: How Sumter County Handles 12,000+ Resident Calls Per Month with Voice AI",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-07-27",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Real-Time Oversight: How Voice AI Catches a Wrong Answer Mid-Call",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-07-24",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "One Number, Every Department: What Citywide Voice AI Actually Looks Like",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-07-22",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "The Self-Improving Phone Line: How Voice AI Closes Its Own Gaps",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-07-20",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "A Recording Is a Paper Trail, Not a Guardrail",
    "kind": "press",

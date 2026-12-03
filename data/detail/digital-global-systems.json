@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Digital Global Systems develops AI-driven RF awareness and spectrum optimization technology, sold under the CLEARSITE name, that gives continuous visibility into radio frequency activity across a facility or network. CLEARSITE detects, classifies and geolocates interference, correlates RF conditions with network performance, and flags rogue transmitters or jamming attempts. It is built for telecom carriers, enterprises running private wireless networks, government and defense organizations, public safety agencies, transportation hubs and smart city programs.",
+   "The company's second product, CLEARSKY, is an RF sensing and alerting platform aimed at detecting drones, jammers and covert communications around facilities. It identifies drone control and video links, locates jamming or spoofing sources, and detects unauthorized cellular devices in restricted areas. CLEARSKY is deployed at commercial airports, seaports, border and coastal sites, correctional facilities, and government and defense installations."
+  ],
+  "quote": {
+   "text": "CLEARSITE\u2122 operates where interference actually originates \u2014 the physical layer.",
+   "url": "https://www.digitalglobalsystems.com/solutions/clearsite/"
+  },
+  "sources": [
+   {
+    "url": "https://www.digitalglobalsystems.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.digitalglobalsystems.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.digitalglobalsystems.com/solutions/clearsite/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.digitalglobalsystems.com/solutions/clearsky/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.digitalglobalsystems.com/solutions/clearsite/"
+   ],
+   [
+    "https://www.digitalglobalsystems.com/solutions/clearsky/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

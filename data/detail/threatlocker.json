@@ -1,8 +1,26 @@
 {
  "news": [
   {
-   "date": "2026-12-01",
+   "date": "2026-12-02",
    "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "ThreatLocker Threat Intelligence discovers unknown malware \"CookieMorpher\"",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/threatlocker-threat-intelligence-discovers-unknown-malware-cookiemorpher"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "ARTEX and other AI penetration testing frameworks and their abuse",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/ai-penetration-testing-frameworks-and-their-abuse"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "card-date",
    "first_seen": "2026-12-01",
    "headline": "What is continuous compliance, and how can organizations achieve it?",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-24",
    "headline": "Why cybersecurity tool sprawl makes security harder to manage",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/what-is-an-mcp-server-and-what-are-the-security-risks"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "What is agentic AI security, and how does it work?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/what-is-agentic-ai-security-and-how-does-it-work"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "Binance breach: Why it highlights the importance of default deny controls",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/binance-breach-why-it-highlights-the-importance-of-default-deny-controls"
   }
  ],
  "profile": {

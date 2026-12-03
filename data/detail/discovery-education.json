@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Discovery Education provides digital curriculum solutions for K-12 classrooms, including core science curriculum, supplemental resources, and cross-curricular tools for ELA, math, science, and social studies. Its Science Techbook product is a K-12 core science curriculum built around standards-aligned, three-dimensional learning delivered through ready-to-teach lessons and hands-on activities. The broader science offering combines Science Techbook with supplementary programs such as Mystery Science, Discovery Education Experience, and Pivot Interactives to build a districtwide science solution.",
+   "Discovery Education Experience is a supplemental Tier 1 instructional tool offering ready-to-teach lessons, vetted videos, and research-based strategies for teachers across subjects."
+  ],
+  "quote": {
+   "text": "A science textbook, but so much more. A phenomena-based core science curriculum for K\u201312 classrooms that brings science to life through teacher-led instruction, interactive content, hands-on investigations, and time-saving teaching and assessment tools.",
+   "url": "https://www.discoveryeducation.com/solutions/science/"
+  },
+  "sources": [
+   {
+    "url": "https://www.discoveryeducation.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.discoveryeducation.com/solutions/experience/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.discoveryeducation.com/solutions/science/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.discoveryeducation.com/solutions/experience/",
+    "https://www.discoveryeducation.com/solutions/science/science-techbook/",
+    "https://www.discoveryeducation.com/solutions/science/"
+   ],
+   [
+    "https://www.discoveryeducation.com/solutions/experience/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

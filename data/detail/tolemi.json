@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tolemi builds data integration, spatial insights, and workflow automation software for state and local governments to help them manage property data. The platform integrates siloed municipal data covering ownership, sales, police and fire, code enforcement, permits, 311 complaints, utilities, and business licenses. Tolemi offers three modular products: Slate for workflow automation, BuildingBlocks for property data integration and insights, and PubliCity for public-facing property listing and transparency.",
+   "Slate replaces spreadsheets and generic case management systems with workflows tied to parcels for tracking properties, tasks, and deadlines. Governments use these tools for long-term and short-term rental registration, vacant and foreclosure registries, code enforcement, and redevelopment workflows. PubliCity broadcasts property information to residents, developers, and buyers through a map-based portal with digital application workflows."
+  ],
+  "quote": {
+   "text": "Tolemi (tol-uh-mee) is named after Ptolemy, the Greek polymath and father of modern cartography who layered mathematic, geometric, and astronomical principles to map the world.",
+   "url": "https://www.tolemi.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.tolemi.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tolemi.com/blog/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tolemi.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tolemi.com"
+   ],
+   [
+    "https://www.tolemi.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

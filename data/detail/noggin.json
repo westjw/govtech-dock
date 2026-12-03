@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Operational Risk Management vs. Strategic Risk Management: What's the difference?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.noggin.io/blog/operational-risk-management-vs-strategic-risk-management-whats-the-difference"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.noggin.io/blog/the-deferred-maintenance-crisis-on-higher-education-campuses"
-  },
-  {
-   "date": "2026-05-31",
-   "date_source": "index-text",
-   "first_seen": "2026-09-09",
-   "headline": "Principles for Operational Resilience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.noggin.io/blog/how-banks-can-strengthen-adoption-of-basel-principles-for-operational-resilience?hsLang=en"
   }
  ],
  "profile": {

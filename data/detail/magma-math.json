@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Magma Math is a math platform designed to support teachers with ready-to-use math lessons that surface student thinking and guide instructional decisions. Students write out their solutions on a digital canvas as they would on paper, with every step visible in real time to open up richer classroom conversation. Once students complete work on the canvas, the platform automatically grades typed and handwritten answers and produces a heat map showing attempts, common errors, and patterns in understanding.",
+   "The platform offers a full K-12 curriculum content library pre-uploaded and aligned to district math standards. It also provides translation into many languages and audible instructions to support students with language or learning differences. Progress Insights track student progress through a district's full scope and sequence, giving teachers and district leaders standards-aligned data on where students stand."
+  ],
+  "quote": {
+   "text": "The K-12 math platform to advance student learning",
+   "url": "https://www.magmamath.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.magmamath.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.magmamath.com/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.magmamath.com/case-study",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.magmamath.com/about/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.magmamath.com",
+    "https://www.magmamath.com/product"
+   ],
+   [
+    "https://www.magmamath.com/product"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

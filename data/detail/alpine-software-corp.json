@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Alpine Software builds RedAlert, an all-in-one fire records management system covering incident reporting, alerting, scheduling, inspections, and LOSAP tracking for fire departments. The platform includes NERIS and NFIRS reporting tools built in rather than sold separately, along with a migration path for departments still filing NFIRS by hand. RedAlert replaces separate alerting apps, spreadsheets, and inventory tools with one platform sharing a single set of data across the department.",
+   "The system is modular, letting departments add components such as Desktop, Responder, Kiosk, MDT, or Station Board depending on how they operate. Alpine Software has sold exclusively to the fire service since 1994, running the software for more than a thousand fire departments nationwide."
+  ],
+  "quote": {
+   "text": "RedAlert is the true all-in-one records management system, built around the way your department actually runs",
+   "url": "https://alpinesoftware.com/"
+  },
+  "sources": [
+   {
+    "url": "https://alpinesoftware.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://alpinesoftware.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://alpinesoftware.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://alpinesoftware.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://alpinesoftware.com/"
+   ],
+   [
+    "https://alpinesoftware.com/platform/",
+    "https://alpinesoftware.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "How CrowdStrike SafeMind Decision Models Catch Malicious Prompts at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-safemind-decision-models-catch-malicious-prompts/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "index-text",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-leader-2026-gartner-mq-siem/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "Hidden in the Weights: Supply Chain Risk from Backdoored LoRA Models",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/supply-chain-risk-from-backdoored-lora-models/"
   }
  ],
  "profile": {

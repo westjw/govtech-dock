@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Kevala provides a cloud-based platform that uses energy data analytics to support investment decisions in electrical grid infrastructure. The platform combines modeling with data science, engineering and economics to produce insights for grid planning. Core capabilities include searching grid data on an interactive map, analyzing distributed energy resource adoption trends, locating development sites, running power flow analyses, and determining locational carbon intensity.",
+   "For utilities, the platform forecasts and plans for distributed energy resources, capacity expansion and electrification while helping communicate plans to decision makers. It also supports rate design and evaluation and tracking of building and transportation electrification for utility planning teams."
+  ],
+  "quote": {
+   "text": "Grid Intelligence Delivered",
+   "url": "https://www.kevala.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.kevala.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kevala.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kevala.com/customers/utilities",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kevala.com/customers/regulators-government",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kevala.com/",
+    "https://www.kevala.com/platform"
+   ],
+   [
+    "https://www.kevala.com/customers/utilities"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

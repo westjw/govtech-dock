@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "EdSights offers an AI-powered chatbot and SMS communication platform that engages students directly to surface concerns and support retention. The platform generates real-time insights and flags interventions based on student responses, acting as a bridge between students and staff. It also includes a benchmark called the Student Voice Score for comparing student satisfaction across institutions.",
+   "The product is sold to colleges and universities seeking to improve enrollment and retention outcomes. Case studies describe institutions such as Gannon University and Northern Illinois University using the platform to identify at-risk students and raise retention rates. Other case studies show the chatbot integrated with systems like Salesforce and Starfish to support admissions and retention workflows."
+  ],
+  "quote": {
+   "text": "Where the student voice drives success",
+   "url": "https://www.edsights.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.edsights.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edsights.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edsights.com/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.edsights.com"
+   ],
+   [
+    "https://www.edsights.com",
+    "https://www.edsights.com/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

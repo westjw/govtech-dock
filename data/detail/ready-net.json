@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Ready provides software and physical infrastructure for managing broadband and critical infrastructure programs. Its BOSS platform covers program management functions including challenge processes, mapping, compliance and performance tracking. A hardware offering called Hypercube deploys local compute, storage and connectivity near the systems that depend on them.",
+   "A third offering, Ready Portals, places managed access points for telehealth, workforce and other services inside existing institutions. The company states that broadband offices, utilities and state programs use its software to plan, deliver, and protect connectivity services."
+  ],
+  "quote": {
+   "text": "Plan, deploy, and operate critical infrastructure.",
+   "url": "https://ready.net"
+  },
+  "sources": [
+   {
+    "url": "https://ready.net",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://ready.net"
+   ],
+   [
+    "https://ready.net"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

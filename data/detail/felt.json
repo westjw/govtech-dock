@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Felt provides browser-based GIS mapping that brings asset records, live databases, and field reports onto one shared map. The platform includes an AI assistant that runs spatial analysis from plain-language questions and answers them as a map. A companion field app lets crews collect inspections, photos and notes offline and sync them back to the shared map.",
+   "Felt supports site selection work, screening and scoring candidate sites for criteria like flood zones, wetlands and transmission access. It is used for retail site selection, solar and renewable siting, and data center site selection, each with its own relevant data layers. For field operations, Felt keeps asset maps and work orders on crews' phones for energy and utility inspection work, and supports emergency and public operations mapping."
+  ],
+  "quote": {
+   "text": "The spatial infrastructure your business runs on",
+   "url": "https://felt.com"
+  },
+  "sources": [
+   {
+    "url": "https://felt.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://felt.com/platform/site-selection",
+    "fetched_on": null
+   },
+   {
+    "url": "https://felt.com/platform/field-operations",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://felt.com"
+   ],
+   [
+    "https://felt.com/platform/site-selection",
+    "https://felt.com/platform/field-operations"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

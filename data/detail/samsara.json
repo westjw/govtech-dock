@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-02",
+   "headline": "Nine quarters at No. 1: Samsara leads G2 in both customer satisfaction and momentum",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.samsara.com/blog/g2-winter-2027"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "near-h1",
    "first_seen": "2026-11-18",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.samsara.com/blog/compounding-risk-report"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Hats off to drivers: Why we\u2019re celebrating professional drivers for an entire month",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.samsara.com/blog/hats-off-to-drivers"
   }
  ],
  "profile": {

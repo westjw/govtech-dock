@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "BoosterHub offers an all-in-one app meant to replace many separate tools used by booster clubs and PTOs. The platform includes tools for messaging, email, chat, calendars, file storage and volunteer sign-up. It also provides commerce tools such as an online store, payment plans, ticketing and concession sales support.",
+   "Financial oversight features include integrated accounting, cash accountability tools and digital document trails for running a nonprofit responsibly. Clients described on the site include athletic booster clubs, band and music boosters, and multi-sport booster organizations at individual schools. A case studies page also highlights booster club fundraising strategies and organizational practices shared across schools and teams."
+  ],
+  "quote": {
+   "text": "Replace 18+ Apps with an All-In-One Solution",
+   "url": "https://www.boosterhub.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.boosterhub.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.boosterhub.com/booster-club-academy/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.boosterhub.com/"
+   ],
+   [
+    "https://www.boosterhub.com/",
+    "https://www.boosterhub.com/booster-club-academy/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

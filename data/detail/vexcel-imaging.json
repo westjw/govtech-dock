@@ -10,6 +10,24 @@
    "url": "https://www.vexcel-imaging.com/news/master-thesis-richer-building-data-urban-noise-mapping/"
   },
   {
+   "date": "2026-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "We\u2019re exhibiting: GeoSmart India",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vexcel-imaging.com/news/were-exhibiting-geosmart-india/"
+  },
+  {
+   "date": "2026-11-16",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-16",
+   "headline": "Night-time aerial data collection",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vexcel-imaging.com/news/night-time-aerial-data-collection-with-ultracam-and-ultramap/"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
@@ -83,30 +101,12 @@
   },
   {
    "date": "2026-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "Night-time aerial data collection",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vexcel-imaging.com/news/night-time-aerial-data-collection-with-ultracam-and-ultramap/"
-  },
-  {
-   "date": "2026-09-15",
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Discover the new system",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vexcel-imaging.com/news/introducing-ultracam-condor-5-0/"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "New UltraMap reconstruction pipeline",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vexcel-imaging.com/news/ultramap-new-reconstruction-pipeline/"
   }
  ],
  "profile": {

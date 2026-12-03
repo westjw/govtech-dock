@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Tell us about your season!",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.teamsnap.com/blog/news/state-of-youth-sports-survey"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Now Available",
    "url": "https://www.teamsnap.com/blog/news/teamsnap-xbotgo-integrated-live-streaming-experience-now-available"
-  },
-  {
-   "date": "2026-08-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Introducing: Street Lacrosse By: TeamSnap New on TeamSnap: Street Lacrosse, from the Premier Lacrosse League (PLL). Street Lacrosse is the easiest way to play the game. A fast-paced, 5-on-5 format pla",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.teamsnap.com/blog/announcements/introducing-street-lacrosse"
   }
  ],
  "profile": {

@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Yellowdig is a student community platform that runs inside a college's learning management system for course, program and campus discussion. Inside a community, students post questions, vote, react and reply with text, video or images, and earn points when classmates respond to their posts. The platform also gives faculty an Action Center to review and join conversations and gives student success staff a way to search student conversations for themes.",
+   "The company states it has partnerships across more than 130 educational institutions worldwide."
+  ],
+  "quote": {
+   "text": "Yellowdig is a student community platform. Course, program and campus communities, inside your LMS.",
+   "url": "https://yellowdig.co"
+  },
+  "sources": [
+   {
+    "url": "https://yellowdig.co",
+    "fetched_on": null
+   },
+   {
+    "url": "https://yellowdig.co/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://yellowdig.co/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://yellowdig.co"
+   ],
+   [
+    "https://yellowdig.co/about/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

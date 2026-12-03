@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Top Hat offers a platform that transforms lectures with interactive polls, quizzes and activities to spark discussion and participation. The platform also extends engagement beyond class through personalized or custom interactive textbooks and built-in assessments. It includes an AI-powered assistant for study support and a student insights tool that tracks attendance, engagement and assessment data.",
+   "Top Hat describes itself as a comprehensive education technology platform connecting instructors and students throughout a course. It drives engagement for students across subjects at colleges and universities in North America. The company also connects its courseware to an institution's learning management system for navigation and synced grades."
+  ],
+  "quote": {
+   "text": "Transform lectures with interactive polls, quizzes and activities.",
+   "url": "https://tophat.com"
+  },
+  "sources": [
+   {
+    "url": "https://tophat.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tophat.com/company/top-hat-story/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tophat.com/company/meet-the-team/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tophat.com/company/news/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tophat.com"
+   ],
+   [
+    "https://tophat.com/company/top-hat-story/",
+    "https://tophat.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

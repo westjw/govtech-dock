@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Boomi sells an enterprise platform that connects applications, data, and AI agents through integration, API management, and automation tools. The platform includes prebuilt connectors, API design and publishing tools, data integration and hub products, and file transfer and B2B/EDI exchange capabilities. It also offers agent-building tools such as Agentstudio and an AI Gateway that observes and governs AI model and tool interactions.",
+   "A newer offering, Boomi Autopilot, uses specialized AI agents to build, test, deploy, monitor, and secure a customer's integration environment. The platform runs across cloud, on-premises, and hybrid environments, including deployment behind a customer's firewall. Boomi states it supports security and compliance standards including FedRAMP, SOC 1/2, ISO 27001/42001, StateRAMP, and HIPAA."
+  ],
+  "quote": {
+   "text": "Intelligence is abundant. Control is scarce.",
+   "url": "https://boomi.com/platform/"
+  },
+  "sources": [
+   {
+    "url": "https://boomi.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://boomi.com/company/contact-sales/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://boomi.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://boomi.com/platform/autopilot/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://boomi.com/"
+   ],
+   [
+    "https://boomi.com/platform/autopilot/",
+    "https://boomi.com/platform/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

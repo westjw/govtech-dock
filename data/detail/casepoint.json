@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Casepoint Announces GivingTuesday Sponsorship of Wounded Warrior Project",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casepoint.com/press/casepoint-announces-giving-tuesday-sponsorship-of-wounded-warrior-project/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casepoint.com/blog/foia-technology-gap-five-pressures-agencies/"
-  },
-  {
-   "date": "2026-08-27",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The Hidden Cost of Fragmented Data Discovery Workflows in Defense Agencies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casepoint.com/blog/fragmented-data-discovery-workflows-defense-agencies/"
   }
  ],
  "profile": {

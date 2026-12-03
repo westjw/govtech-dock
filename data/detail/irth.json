@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Irth sells software for 811 ticket management as the foundation of its damage prevention offering, alongside tools for remote monitoring, standbys, locate audits, locator training, and locate performance evaluation. It also provides a stakeholder and land management solution that centralizes agreements, engagement, and compliance obligations for land and stakeholder managers. For pipeline operators, Irth offers asset integrity software covering asset planning and analysis, dig management, and threat monitoring using machine learning and data science.",
+   "A case study describes a large North American utility implementing Irth Stakeholder and Land Management to unify land rights, agreements, workflows, and stakeholder records in one platform. The company describes its customers as owners and operators of critical network infrastructure across energy, utility, and telecom sectors."
+  ],
+  "quote": {
+   "text": "Leverage technology, data, and automation at all points of infrastructure development and management",
+   "url": "https://irthsolutions.com/"
+  },
+  "sources": [
+   {
+    "url": "https://irthsolutions.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://irthsolutions.com/case-study/unified-land-management-north-american-utility?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://irthsolutions.com/about?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://irthsolutions.com/"
+   ],
+   [
+    "https://irthsolutions.com/case-study/unified-land-management-north-american-utility?hsLang=en",
+    "https://irthsolutions.com/about?hsLang=en"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

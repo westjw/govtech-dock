@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "JPS designs communications infrastructure products, having invented Radio over IP technology to expand Land Mobile Radio capabilities. The company also makes gateways that bridge push-to-talk over cellular solutions with radio systems. Its devices connect different communications technologies together regardless of the systems in use.",
+   "RoIP works by translating radio audio into a digital format so it can be sent over a network to other devices such as smartphones, computers, or VoIP phones. JPS positions its products for wide area communications, LMR coverage expansion, leased line replacement, and remote dispatch. The company notes that many industries require remote dispatchers, and some adapted that requirement due to the COVID-19 pandemic."
+  ],
+  "quote": {
+   "text": "JPS invented Radio over IP (RoIP) technology in the 1990\u2019s and has pioneered the world standard in RoIP gateways .",
+   "url": "https://jps.com/solutions/radio-over-ip/"
+  },
+  "sources": [
+   {
+    "url": "https://jps.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://jps.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://jps.com/solutions/radio-over-ip/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://jps.com/"
+   ],
+   [
+    "https://jps.com/solutions/radio-over-ip/",
+    "https://jps.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "The AI Governance Checklist for Behavioral Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.qualifacts.com/resources/the-ai-governance-checklist-for-behavioral-health/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.qualifacts.com/resources/centerpointe-named-winner-of-2026-qualifacts-community-impact-through-innovation-award/"
-  },
-  {
-   "date": "2026-09-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Best Practices & Checklist for Successful AI Adoption in Behavioral Health",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.qualifacts.com/resources/best-practices-checklist-for-successful-ai-adoption-in-behavioral-health/"
   }
  ],
  "profile": {

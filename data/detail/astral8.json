@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Astral8 is an operational platform for fire departments that connects incidents, personnel, equipment, and response activity into one system. The platform includes digital checklists for apparatus checks and daily station routines, replacing paper-based tracking. It also covers equipment and inventory management, tracking gear such as SCBA and medical kits across stations and apparatus.",
+   "The system is built specifically for fire service workflows rather than adapted from general office software. It is designed to serve both volunteer and career fire departments without requiring extensive training."
+  ],
+  "quote": {
+   "text": "Operational Intelligence for Emergency Response",
+   "url": "https://astral8.io"
+  },
+  "sources": [
+   {
+    "url": "https://astral8.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://astral8.io/product/checklists",
+    "fetched_on": null
+   },
+   {
+    "url": "https://astral8.io/product/equipment-inventory",
+    "fetched_on": null
+   },
+   {
+    "url": "https://astral8.io/product/tasks-issues",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://astral8.io",
+    "https://astral8.io/product/checklists",
+    "https://astral8.io/product/equipment-inventory"
+   ],
+   [
+    "https://astral8.io/product/checklists"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

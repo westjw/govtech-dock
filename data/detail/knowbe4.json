@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "KnowBe4 sells a platform that simulates attacks, trains employees, stops email threats, and secures AI agents under one unified Risk Score. The platform includes AI-driven security awareness training with simulations for deepfakes, phishing, vishing, and multi-channel scams, paired with real-time coaching after risky clicks. It also extends security across email and collaboration tools and offers governance for AI agents, including a centralized agent inventory and detection of unauthorized Shadow AI.",
+   "The security awareness training product delivers content in many languages, tailored by role, risk level, and behavior, backed by years of threat intelligence. The training also includes real-world phishing and vishing simulations designed to expose vulnerabilities before attackers exploit them."
+  ],
+  "quote": {
+   "text": "Simulate attacks, train employees, stop email threats, and secure AI agents.",
+   "url": "https://www.knowbe4.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.knowbe4.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.knowbe4.com/products/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.knowbe4.com/products/aida",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.knowbe4.com/products/security-awareness-training/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.knowbe4.com/"
+   ],
+   [
+    "https://www.knowbe4.com/products/security-awareness-training/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

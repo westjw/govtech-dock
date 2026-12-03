@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Blumira offers a cloud SIEM and XDR security operations platform built to help IT teams detect and respond to threats without requiring a full in-house security team. The platform combines log ingestion from dozens of integrations, pre-built threat detection rules, automated response actions, and guided playbooks, backed by a 24/7 security operations team.",
+   "The platform is cloud-native, requiring no on-prem servers, with deployment that can take as little as thirty minutes for cloud log sources. Pricing is flat-rate based on employee count with unlimited data ingestion, distinguishing it from SIEM tools priced by data volume."
+  ],
+  "quote": {
+   "text": "Blumira is a cloud SIEM and XDR platform built for mid-market organizations and managed service providers.",
+   "url": "https://www.blumira.com/product"
+  },
+  "sources": [
+   {
+    "url": "https://www.blumira.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.blumira.com/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.blumira.com/product/cloud-siem",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.blumira.com/product/honeypots",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.blumira.com/product"
+   ],
+   [
+    "https://www.blumira.com/product/cloud-siem",
+    "https://www.blumira.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

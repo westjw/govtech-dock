@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "5 Ways Amilia\u2019s HubSpot Integration Helps Community Organizations Grow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/blog/amilia-hubspot-partner-announcement-how-to-help-organizations-grow"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.amilia.com/blog/ai-governance-in-practice-how-to-evaluate-a-tool-and-which-type-of-account-to-run-it-on"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Amilia listed in The Globe and Mail's Top Growing Companies List for Second Consecutive Year",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/newsroom/amilia-top-ranked-company-globe-and-mail-technology-category"
   }
  ],
  "profile": {

@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Shelterluv provides a mobile-friendly platform covering intake, adoptions, medical records, microchips, fosters, donations, and reporting for animal shelters and rescues. The platform includes an automatic to-do list that updates animal records as tasks are completed, and medical features with custom forms and templates for vaccines, treatments, and physical exams. It also offers Field & Community Services tools to record and track cases from a mobile phone and assign activity on a map.",
+   "The service is aimed at non-profit shelters and animal control and shelter operations of varying sizes, with free integrations to sites such as Adopt-a-Pet, Petfinder, and Chewy."
+  ],
+  "quote": {
+   "text": "The all-in-one platform for modern animal welfare organizations",
+   "url": "https://www.shelterluv.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.shelterluv.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.shelterluv.com/product/savings-calculator",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.shelterluv.com/product/non-profit-shelters",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.shelterluv.com/product/non-profit-shelters",
+    "https://www.shelterluv.com"
+   ],
+   [
+    "https://www.shelterluv.com/product/non-profit-shelters"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

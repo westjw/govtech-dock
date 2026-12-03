@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Line Mobility sells elevated, automated, personalized rapid transit that moves passengers along non-stop, custom routes. The system runs on prefabricated steel guideway segments assembled on site rather than the cast-in-place concrete and civil works used by traditional rail. Vehicles are fully ADA-compliant with level boarding and can accommodate wheelchairs, caregivers, bicycles, and scooters.",
+   "The company positions Line for cities seeking to move more people without expanding roads, at lower cost than rail. It also targets universities, airports, healthcare facilities, office parks and mixed-use developments, and theme parks. The team includes a head of sales who specializes in government and university partnerships and complex RFP processes."
+  ],
+  "quote": {
+   "text": "Transit that lifts you higher has arrived.",
+   "url": "https://linemobility.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://linemobility.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://linemobility.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://linemobility.com"
+   ],
+   [
+    "https://linemobility.com",
+    "https://linemobility.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

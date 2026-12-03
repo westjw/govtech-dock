@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "WeVideo offers a cloud-based interactive video platform that lets users create, collaborate, and share videos, GIFs, and podcasts with a full suite of editing tools. The platform allows interactive elements to be layered onto video content and includes analytics to measure performance along with tools to organize, store, and manage video libraries.",
+   "WeVideo serves schools looking to boost student engagement and develop skills, higher education institutions building scalable courses, workplace trainers, and content creators. The company also offers versions of its product tailored to higher education and corporate training audiences. Its products are used by a large share of major United States school districts as well as schools and universities internationally."
+  ],
+  "quote": {
+   "text": "WeVideo's products are used by two-thirds of the Top 100 U.S. school districts and hundreds of schools & universities around the world.",
+   "url": "https://www.wevideo.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.wevideo.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wevideo.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wevideo.com"
+   ],
+   [
+    "https://www.wevideo.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -64,6 +64,15 @@
    "url": "https://www.alteryx.com/blog/capacity-not-consumption-a-different-way-to-price-ai"
   },
   {
+   "date": "2026-07-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "VURA: A Framework for Trustworthy AI at Scale",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.alteryx.com/blog/vura-a-framework-for-trustworthy-ai-at-scale"
+  },
+  {
    "date": "2026-05-05",
    "date_source": "json-ld",
    "first_seen": "2026-10-22",

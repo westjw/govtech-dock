@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Intterra builds the Aware platform, which helps public safety agencies securely connect their data, operations, and communications. The platform includes an Intel Hub that unifies and visualizes data for decision support, and a Field app for first responders with two-way communications and authenticated logins. Aware also powers community-facing mobile apps such as AwareCA, which deliver real-time alerts and situational awareness drawn from participating agencies.",
+   "The solutions page describes a Common Operating Platform, community mobile applications, and partner support offered to public safety leaders. Intterra states it serves chief officers and command points across public safety at the regional, state, and federal levels."
+  ],
+  "quote": {
+   "text": "Aware unifies authoritative information across command points and communities.",
+   "url": "https://www.intterra.io"
+  },
+  "sources": [
+   {
+    "url": "https://www.intterra.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.intterra.io/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.intterra.io"
+   ],
+   [
+    "https://www.intterra.io/solutions"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

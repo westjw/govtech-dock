@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Accipiter sells avian radar systems that track birds in 2D or 3D for airports and energy sites. The company also builds radar-activated deterrent systems that automatically trigger devices to persuade birds away from tailings ponds. Beyond birds, Accipiter provides drone and airspace surveillance systems, including radar, ADS-B, and Remote ID sensors for detecting and tracking drones and aircraft.",
+   "Accipiter also offers subscription-based surveillance services such as AirView for drones, which provides real-time and historical situational awareness of drone activity. These subscription tools are aimed at users monitoring airports, military airbases, law enforcement and border regions, ports, schools, and large public events."
+  ],
+  "quote": {
+   "text": "TARGETING A SAFER WORLD\u00ae WITH SMART SURVEILLANCE SOLUTIONS",
+   "url": "https://www.accipiterradar.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.accipiterradar.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.accipiterradar.com/solutions/systems",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.accipiterradar.com/solutions/subscriptions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.accipiterradar.com/solutions/systems"
+   ],
+   [
+    "https://www.accipiterradar.com/solutions/subscriptions"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

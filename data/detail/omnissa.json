@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-24",
    "headline": "Why cost cutting falls short in financial services IT",
    "kind": "press",
@@ -19,17 +19,8 @@
    "url": "https://www.omnissa.com/newsroom/blog/why-cost-cutting-falls-short-financial-services-it/"
   },
   {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Workspace ONE UEM 2610: What's new for your fleet",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/workspace-one-uem-2610-whats-new-your-fleet/"
-  },
-  {
    "date": "2026-11-23",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "What major IT outages reveal about digital resilience",
    "kind": "press",
@@ -38,7 +29,16 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "card-date",
+   "first_seen": "2026-11-21",
+   "headline": "Workspace ONE UEM 2610: What's new for your fleet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/workspace-one-uem-2610-whats-new-your-fleet/"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "card-date",
    "first_seen": "2026-11-19",
    "headline": "9 Workspace ONE challenges and how Accelerator solves them",
    "kind": "press",

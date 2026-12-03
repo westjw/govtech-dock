@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Intellinetics provides a SaaS platform that connects documents, workflows, financial processes, and personnel records into a single digital ecosystem. Its solutions span document management, intelligent document processing, AP automation, and budget visibility tools. A dedicated budget analytics tool, FiscalVue, sits on top of fund accounting systems to translate ERP financial data into usable insight.",
+   "Beyond software, Intellinetics offers document scanning, conversion, and records preservation services for organizations with large volumes of paper and legacy files. It also provides digital mailroom and business process outsourcing, plus secure storage for physical records and microfilm."
+  ],
+  "quote": {
+   "text": "FiscalVue is an AI-powered budget visibility and analytics tool that sits on top of fund accounting systems and transforms complex financial ERP data into clear, actionable insights everyone can use, especially non-finance people.",
+   "url": "https://intellinetics.com/solutions/saas-solutions"
+  },
+  "sources": [
+   {
+    "url": "https://intellinetics.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://intellinetics.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://intellinetics.com/solutions/saas-solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://intellinetics.com/solutions/document-management",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://intellinetics.com/",
+    "https://intellinetics.com/solutions/saas-solutions"
+   ],
+   [
+    "https://intellinetics.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

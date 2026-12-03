@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Five Questions I Wish I'd Asked Before We Built Our Own Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/five-questions-i-wish-id-asked-before-we-built-our-own-platform"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-12",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "6 key takeaways from the 2027 Attractions Industry Benchmark Report",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "WWA Show 2026 Recap",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.roller.software/blog/we-rock-the-spectrum"
-  },
-  {
-   "date": "2026-08-21",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "What the 1 October Australian surcharge ban means for your venue and your card acceptance costs",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/what-the-1-october-2026-surcharge-ban-means-for-your-venue"
   }
  ],
  "profile": {

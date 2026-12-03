@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Wrangler.ai sells AI-powered fleet and asset management software that tracks, maintains and manages vehicles, equipment and facilities in one system. The platform replaces paper work orders, spreadsheets and separate vendor tools with preventive maintenance, inspections, GPS and dashcams, compliance tracking and team chat in a single place. A mobile field app lets technicians and staff clock in, inspect vehicles, scan receipts, check manuals and chat with teammates.",
+   "The platform includes asset operations for maintenance, inspections, parts and purchase orders, as well as field operations for GPS tracking and fuel management. It also covers risk operations such as AI dashcam events and driver safety scoring, and people operations like team chat and a knowledge hub. Mobile inspection forms can be built by AI from a prompt or an uploaded paper form, and failed inspection items automatically become work orders."
+  ],
+  "quote": {
+   "text": "Track, maintain and manage your vehicles, equipment and facilities, and keep your team connected. All in one easy system.",
+   "url": "https://www.wrangler.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://www.wrangler.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wrangler.ai/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wrangler.ai/platform/fleet-asset-maintenance",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wrangler.ai/platform/inspections",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wrangler.ai/"
+   ],
+   [
+    "https://www.wrangler.ai/platform",
+    "https://www.wrangler.ai/platform/inspections"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

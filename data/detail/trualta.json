@@ -1,6 +1,78 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Activities For Grandchildren And Grandparents With Dementia",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/activities-for-dementia-patients-their-grandchildren/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Best Activities For Dementia Patients To Stay Engaged",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/best-activities-for-dementia-patients-to-stay-engaged/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Rocker Knives: Cutting Food With One Hand",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/rocker-knife-cutting-food-hand/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "How Much Do Family Members Get Paid For Caregiving?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/how-much-do-family-members-get-paid-for-caregiving/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Grief Quotes For Caregivers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/grief-quotes-for-caregivers/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Anoxic Brain Injury: How Long Does Recovery Take?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/anoxic-brain-injury-how-long-does-recovery-take/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Grief Counseling Near Me: A Caregiver\u2019s Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/grief-counseling-near-me-caregivers-guide/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Fidget Rings And Sensory Items For Dementia",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/fidget-rings-sensory-items-dementia/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -35,78 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/grab-bars-covered-by-insurance/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "Quad Cane Vs Standard Cane: Which One And How To Use It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/quad-cane-vs-standard-cane-which-one-how-use/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Adaptive Clothing For Women: What To Look For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/adaptive-clothing-for-women/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Morning Routine For People Who Hate Mornings: A Caregiver\u2019s Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/a-morning-routine-for-people-who-hate-mornings/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Occupational Therapy Near Me: A Caregiver\u2019s Secret Weapon",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/occupational-therapy-near-me-a-caregivers/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Adult Day Care Centers Near Me: How To Find And Choose One",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/adult-day-care-centers-near-me-how-to-find-the-best/"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "Two Wheel Walkers: When They Are The Right Choice",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/two-wheel-walkers-they-are-right-choice/"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-26",
-   "headline": "Sock Aids: Putting Socks On Without Bending",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/sock-aid-putting-socks-without-bending/"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-26",
-   "headline": "Gait Belts: How To Use One Safely",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/gait-belt-how-to-use-safety/"
   }
  ],
  "profile": {

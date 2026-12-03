@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Small team, quick win: How Silcoates School closed its junior school MFA gap without adding IT overhead",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clever.com/blog/2026/12/silcoates-school"
+  },
+  {
    "date": "2026-10-08",
    "date_source": "index-text",
    "first_seen": "2026-10-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.clever.com/blog/2026/03/the-infrastructure-of-trust-winning-the-us-k12-market"
-  },
-  {
-   "date": "2025-10-17",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Cracking the K-12 Code: Where Corporations Stumble",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clever.com/blog/2025/09/cracking-the-k-12-code-where-corporations-stumble"
   }
  ],
  "profile": {

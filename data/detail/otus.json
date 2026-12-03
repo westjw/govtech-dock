@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Otus brings together data, assessment, progress monitoring, and grading for K-12 educators. The platform unifies student data from state assessments, national benchmarks, attendance, and behavior to reveal trends across classrooms and schools. It also tracks progress toward learning standards through a gradebook and supports custom plans for academic, behavior, and attendance support.",
+   "On the platform page, Otus is described as an all-in-one assessment, grading, data, and progress monitoring solution with AI-driven insights. The assessments section lets schools use pre-built standards-aligned assessments or build their own with AI-powered question generation and auto-scoring."
+  ],
+  "quote": {
+   "text": "Otus brings data, assessment, progress monitoring, and grading together, with AI that helps educators understand every learner and act with confidence.",
+   "url": "https://otus.com"
+  },
+  "sources": [
+   {
+    "url": "https://otus.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://otus.com/platform?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://otus.com/platform/assessments?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://otus.com/platform/grading-reporting?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://otus.com"
+   ],
+   [
+    "https://otus.com/platform?hsLang=en",
+    "https://otus.com/platform/assessments?hsLang=en"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

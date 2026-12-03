@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Acendre provides recruitment software for employers operating in complex, regulated hiring environments where process, compliance and security matter. Its flagship platform, Acendre Recruit, manages the full hiring journey from request to recruit through to onboarding, covering job creation and approval, advertising, assessment and selection, and offer and onboarding. The platform is IRAP assessed to the PROTECTED level and certified to ISO/IEC 27001, supporting secure handling of sensitive candidate data.",
+   "Acendre supports employers across government, healthcare, education and other regulated sectors through recruitment technology built for their needs. Acendre Recruit is one of the most widely adopted recruitment platforms across the Australian Public Service, supporting government departments, healthcare providers, universities and regulated enterprises. The company operates from Australia with Australian-hosted infrastructure, serving customers who need confidence that recruitment data is managed in line with government and industry expectations."
+  ],
+  "quote": {
+   "text": "Recruitment software for employers where process, compliance and security matter.",
+   "url": "https://www.acendre.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.acendre.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.acendre.com/product/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.acendre.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.acendre.com",
+    "https://www.acendre.com/product/"
+   ],
+   [
+    "https://www.acendre.com",
+    "https://www.acendre.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

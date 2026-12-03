@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Class sells a virtual classroom platform that integrates with a customer's LMS and is built for Microsoft Teams and Zoom. The platform includes course templates, breakout room monitoring, interactive recordings, engagement analytics, attendance and ID verification, and LMS data passback. It is marketed across education and corporate markets, with messaging aimed at improving learner engagement, expanding access to instruction, and building community in remote or hybrid settings.",
+   "The company addresses four named markets on its site: business, government, higher education, and K-12. For government, it positions the product around training at scale and compliance with a FedRAMP-certified platform. For higher education and K-12, it emphasizes flexible, engaging online learning environments that can serve more students."
+  ],
+  "quote": {
+   "text": "The virtual classroom for learning & development",
+   "url": "https://www.class.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.class.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.class.com/solutions/drive-learner-engagement/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.class.com/solutions/scale-access-quality-instruction/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.class.com/solutions/foster-community-connection/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.class.com",
+    "https://www.class.com/solutions/drive-learner-engagement/"
+   ],
+   [
+    "https://www.class.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

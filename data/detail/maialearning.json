@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "MaiaLearning offers a college and career readiness platform that provides students with personalized resources for education and career planning, including support for college applications, resume building, financial aid guidance, and academic planning tools. For schools and districts, the platform equips counselors with tools to track students and connects them with colleges and universities through virtual events. A related product called Pathfinders extends the offering into early career exploration for younger students.",
+   "Colleges and universities use the platform to consolidate admissions and recruitment, reach students, and integrate with high schools. The company built a customized college and career readiness solution for the State of California after being selected in 2016, which went live in 2017."
+  ],
+  "quote": {
+   "text": "I knew there had to be a better option. I wanted to provide students, counselors and families with the best tools. So, I created MaiaLearning.",
+   "url": "https://www.maialearning.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.maialearning.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.maialearning.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.maialearning.com"
+   ],
+   [
+    "https://www.maialearning.com",
+    "https://www.maialearning.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

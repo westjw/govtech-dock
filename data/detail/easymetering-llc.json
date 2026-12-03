@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Easymetering offers an AMI 2.0 software and edge AI platform for grid management, covering grid operations, energy loss detection, DER orchestration, and smart meters.",
+   "The company serves Investor-Owned Utilities, Municipalities, and Co-ops that need real-time energy loss detection, grid edge intelligence, and transformer monitoring. It also serves energy suppliers and independent power producers that need smart meters to measure, settle, and sell generated power to the grid. A third segment is commercial real estate, industrial parks, and multi-tenant facilities seeking revenue-grade metering, automated billing, and load management."
+  ],
+  "quote": {
+   "text": "Revolutionizing the Grid with Edge AI",
+   "url": "https://www.easymetering.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.easymetering.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.easymetering.com"
+   ],
+   [
+    "https://www.easymetering.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

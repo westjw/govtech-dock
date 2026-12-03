@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "What NFC chip verification adds to identity checks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/blog/what-nfc-chip-verification-adds-to-identity-checks/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/blog/incode-identity-verification-jira-service-management-help-desk-fraud/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Incode wins 27 G2 badges, leading identity verification in Fall 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/newsroom/incode-g2-winter-2027-badges/"
   },
   {
    "date": "2026-11-25",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-18",
    "headline": "Incode Extends Fraud Protection to AI Agents With Biometric Liveness",
    "kind": "press",
@@ -65,7 +83,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
    "kind": "product",
@@ -74,7 +92,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
    "kind": "product",
@@ -83,30 +101,12 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "Incode Launches 'Know Your Agent' to Secure the $1 Trillion Agentic Commerce Market",
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://incode.com/press/merchants-eye-incode-know-your-agent-launch/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/morningstar-incode-know-your-agent-trusted-record/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/tmcnet-incode-know-your-agent-customer-access/"
   }
  ]
 }

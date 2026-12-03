@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Halcyon sells an anti-ransomware technology platform combined with a 24/7 managed ransomware response service. The platform defends across every stage of an attack, from an endpoint agent that blocks known threats to data exfiltration protection and key material capture for decryption. A Ransomware Operations Center staffs the service around the clock, handling detection, response and recovery on the customer's behalf at no extra cost.",
+   "The company states its mission is to deliver anti-ransomware solutions that eliminate ransom payments and protect businesses from data extortion. Halcyon also offers a ransomware warranty providing expert-led incident response if an attack bypasses its defenses."
+  ],
+  "quote": {
+   "text": "Ransomware will come for your business. Halcyon makes sure it doesn\u2019t win.",
+   "url": "https://www.halcyon.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://www.halcyon.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.halcyon.ai/our-story",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.halcyon.ai/platform/overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.halcyon.ai/platform/how-it-works",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.halcyon.ai/platform/overview",
+    "https://www.halcyon.ai/platform/how-it-works"
+   ],
+   [
+    "https://www.halcyon.ai/our-story",
+    "https://www.halcyon.ai/platform/overview"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

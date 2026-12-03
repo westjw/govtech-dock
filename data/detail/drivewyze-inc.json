@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Drivewyze provides weigh station bypass services that let commercial trucks skip scales at sites across North America. The service works with existing in-cab hardware through partnerships with telematics and ELD providers, requiring minimal setup. Drivewyze PreClear is the exclusive bypass provider in several states and provinces, offering expanded coverage over competitors.",
+   "Some of these alerts are sponsored by state transportation agencies through a program built for government participation. The company also sells a premium coaching product and a fleet management hub to help carriers track safety performance."
+  ],
+  "quote": {
+   "text": "North America\u2019s only free safety service for commercial vehicles",
+   "url": "https://drivewyze.com/products/free/"
+  },
+  "sources": [
+   {
+    "url": "https://drivewyze.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://drivewyze.com/solutions/driver/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://drivewyze.com/products/preclear/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://drivewyze.com/products/free/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://drivewyze.com/products/preclear/"
+   ],
+   [
+    "https://drivewyze.com/products/free/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

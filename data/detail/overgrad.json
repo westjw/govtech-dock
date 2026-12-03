@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Overgrad is a college and career readiness platform that helps students build plans for college, trades, careers, the military, and apprenticeships. It lets counselors manage applications, financial aid, and deadlines, and verifies enrollment and persistence after graduation through the National Student Clearinghouse. The platform is sold to districts and networks, community organizations, and colleges and universities, each described as a distinct audience on the site.",
+   "For district leaders and network directors, Overgrad provides one dashboard to see every student across all schools, standardize workflows, and produce board-ready reporting. For college access organizations, scholarship programs, and TRIO programs, it keeps one record per student across dozens of high schools and colleges, verified through the Clearinghouse."
+  ],
+  "quote": {
+   "text": "Most tools stop at graduation. We don't.",
+   "url": "https://www.overgrad.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.overgrad.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.overgrad.com/solutions/schools",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.overgrad.com/solutions/community-organizations",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.overgrad.com/solutions/universities",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.overgrad.com"
+   ],
+   [
+    "https://www.overgrad.com/solutions/schools",
+    "https://www.overgrad.com/solutions/community-organizations"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

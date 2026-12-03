@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Decision Lens sells a decision intelligence platform that helps government organizations make resource and funding decisions by applying AI-based analysis and optimization within a structured planning framework. The platform relies on a decision analytic framework of value, cost, risk, and balance to structure inputs and produce prioritized lists that align spending with strategic goals. It also supports budget construction, scenario planning, and tracking of planned versus actual spend so leaders can monitor execution against approved budgets.",
+   "A project planning director at a state department of transportation described using the software to prioritize hundreds of statewide projects."
+  ],
+  "quote": {
+   "text": "Make Consequential Government Decisions Better and Faster.",
+   "url": "https://www.decisionlens.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.decisionlens.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.decisionlens.com/platform/overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.decisionlens.com/platform/hosting-security",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.decisionlens.com/customers/training",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.decisionlens.com/platform/overview",
+    "https://www.decisionlens.com"
+   ],
+   [
+    "https://www.decisionlens.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

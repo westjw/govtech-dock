@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "How to Roll Out Agentic AI Across Your Inspection Team Without Disrupting Workflows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/how-to-roll-out-agentic-ai-across-your-inspection-team-without-disrupting-workflows"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "How Insurance Adjusters Use Agentic AI to Close Claims Faster",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/how-insurance-adjusters-use-agentic-ai-to-close-claims-faster"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/why-ai-photo-tagging-is-important-for-contractors"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Remote Video Inspection With Chat: Breaking the Language Barrier",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/remote-video-inspection-with-chat-breaking-the-language-barrier"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "AI Walkthrough for Property Rentals",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/blog/ai-walkthrough-property-rentals"
   }
  ],
  "profile": {

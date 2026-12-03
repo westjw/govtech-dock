@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "BMP Performance Monitoring Software for Post-Installation Challenges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/bmp-performance-monitoring-software-for-post-installation-challenges/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -17,6 +26,51 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/reduce-ms4-reporting-workload-with-better-record-systems/"
+  },
+  {
+   "date": "2026-11-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Troubleshoot Stormwater Reporting Data for Accurate Records",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/troubleshoot-stormwater-reporting-data-for-accurate-records/"
+  },
+  {
+   "date": "2026-11-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "How to Optimize Stormwater Data Dashboards for Better Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/how-to-optimize-stormwater-data-dashboards-for-better-decisions/"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Stormwater Compliance Dashboard Features for Permit Tracking",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/stormwater-compliance-dashboard-features-for-permit-tracking/"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Stormwater Scenario Planning Software for Comparing Results",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/stormwater-scenario-planning-software-for-comparing-results/"
+  },
+  {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "GIS software for MS4 permits: examples linking inspections to assets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/gis-software-for-ms4-permits-examples-linking-inspections-to-assets/"
   },
   {
    "date": "2026-10-19",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/stormwater-software-alternatives-compare-tools-by-workflow-and-fit/"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "How to Prepare for an MS4 Audit: A 2026 Readiness Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/how-to-prepare-for-an-ms4-audit-a-2026-readiness-checklist/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Stormwater Reporting Mistakes to Avoid: 2026 Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-reporting-mistakes-to-avoid-2026-guide/"
-  },
-  {
-   "date": "2026-10-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "MS4 Reporting Documentation Checklist: Build a Defensible Evidence File",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ms4-reporting-documentation-checklist-build-a-defensible-evidence-file/"
-  },
-  {
-   "date": "2026-10-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "MS4 Annual Report Requirements: A Practical Guide for 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ms4-annual-report-requirements-a-practical-guide-for-2026/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-09",
-   "headline": "Stormwater Compliance Data Challenges: Causes, Risks, and Practical Solutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-compliance-data-challenges-causes-risks-and-practical-solutions/"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "MS4 Compliance Tracking Tools: Compare Workflows, Not Just Features",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ms4-compliance-tracking-tools-compare-workflows-not-just-features/"
   }
  ],
  "profile": {

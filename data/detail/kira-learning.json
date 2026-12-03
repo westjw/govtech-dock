@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Kira runs instruction, assessment, and intervention as one connected system, intended to replace the tool sprawl that keeps educators from focusing on what actually works. The platform connects planning, teaching, assessment, and insight into one continuous loop, eliminating handoffs between tools and teams. It covers curriculum and course creation, assessment and mastery tracking, intervention and MTSS, multilingual and special populations support, and career and workforce pathways.",
+   "Districts are described as the organizational buyer, since the product is pitched as reducing redundant subscriptions and operational overhead at the district level. The system is built to work alongside existing learning management systems and district infrastructure rather than replace them outright. Student data protections are framed around district control and compliance with education privacy laws."
+  ],
+  "quote": {
+   "text": "The AI operating system for education",
+   "url": "https://www.kira-learning.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.kira-learning.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kira-learning.com"
+   ],
+   [
+    "https://www.kira-learning.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CGI is a technology and professional services company that has served clients for nearly 50 years, combining global insights with local experts to deliver IT services and solutions. One offering, CGI All Payments, is a modular, cloud-proven platform that powers real-time, high-value, and bulk payments with support for schemes including FedNow, TCH RTP, SEPA Instant, Swift and CHAPS.",
+   "CGI Credit Studio is a cloud-native, event-driven credit management software suite covering loan origination, decisioning, collections and recovery for banks and lenders."
+  ],
+  "quote": {
+   "text": "With $21T in daily flows supported and decades of operational experience, we understand how banks move money\u2014and the cost of getting it wrong.",
+   "url": "https://www.cgi.com/us/en-us/solutions/all-payments"
+  },
+  "sources": [
+   {
+    "url": "https://www.cgi.com/us/en-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cgi.com/us/en-us/case-study/federal-government/solving-complex-efficiency-challenges-subsidized-housing",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cgi.com/us/en-us/solutions/all-payments",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cgi.com/us/en-us/solutions/credit-studio",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cgi.com/us/en-us",
+    "https://www.cgi.com/us/en-us/solutions/all-payments"
+   ],
+   [
+    "https://www.cgi.com/us/en-us/solutions/credit-studio"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

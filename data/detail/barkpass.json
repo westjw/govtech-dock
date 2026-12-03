@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Beyond the \"Wild West\": How Permitted Dog Parks Become Self-Sustaining Community Assets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.barkpass.com/post/permitted-dog-parks-playbook"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.barkpass.com/post/the-resident-experience-why-the-first-30-seconds-of-pet-registration-matters"
-  },
-  {
-   "date": "2026-05-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Animals First Strategic Partnership Announcement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.barkpass.com/post/animals-first-strategic-partnership-announcement"
   }
  ],
  "profile": {

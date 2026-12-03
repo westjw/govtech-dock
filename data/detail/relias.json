@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Autism Social Skills Training: Evidence-Based Strategies and Examples",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/autism-social-skills-training"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Help Your Clients Get the Most Out of ABA Parent Training",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/aba-parent-training"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.relias.com/blog/4-rs-trauma-informed-care"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "7 Dimensions of Applied Behavior Analysis (ABA)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/dimensions-of-aba"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "How to Attract and Retain Direct Support Professionals",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/attract-direct-support-professionals"
   }
  ],
  "profile": {

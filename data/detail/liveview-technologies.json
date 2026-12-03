@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-18",
+   "headline": "Auto Tracking Spotlight: Intelligent Targeting and Active Deterrence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/auto-tracking-spotlight-intelligent-targeting-active-deterrence"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Snipes Security That Sells and Deterred Crime",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/snipes-security-that-sells-and-deterred-crime"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "LVT Strengthens Seattle-Area Footprint, Hiring Technology Talent to Accelerate Product Innovations in Physical AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/press/lvt-strengthens-seattle-area-footprint"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -49,15 +76,6 @@
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
-   "headline": "Auto Tracking Spotlight: Intelligent Targeting and Active Deterrence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/auto-tracking-spotlight-intelligent-targeting-active-deterrence"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
    "headline": "Personalized Deterrence With Intelligent Safety",
    "kind": "press",
    "kind_rule": null,
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/blog/you-can-bank-on-it-a-guide-to-better-bank-security-systems"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "LVT Joins ONVIF to Scale Integrations with Open Ecosystem Security Solutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/press/lvt-joins-onvif-to-scale-integrations"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "How Sprouts Elevated Security Operations With LVT",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/how-sprouts-elevated-security-operations-with-lvt"
   }
  ],
  "profile": {

@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Oracle offers cloud government solutions aimed at state and local agencies, covering back office functions and citizen-facing services. Its product set includes Oracle Government Cloud infrastructure built with FedRAMP regions, along with Oracle Fusion Cloud ERP for financial data and Oracle Fusion Cloud HCM for recruiting and retaining staff. Oracle also provides tools for budgeting and planning, supply chain management for items like fleet vehicles, and permitting, licensing, and constituent engagement systems.",
+   "These offerings are pitched directly at government back-office modernization, from finance to human capital management."
+  ],
+  "quote": {
+   "text": "State and Local Government Solutions",
+   "url": "https://www.oracle.com/government/state-local/"
+  },
+  "sources": [
+   {
+    "url": "https://www.oracle.com/government/state-local/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.oracle.com/government/state-local/"
+   ],
+   [
+    "https://www.oracle.com/government/state-local/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "5 Signs It's Time to Reevaluate Your Server Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trafera.com/blog/five-sings-to-reevaluate-server-infrastructure"
+  },
+  {
    "date": "2026-10-26",
    "date_source": "index-text",
    "first_seen": "2026-10-27",

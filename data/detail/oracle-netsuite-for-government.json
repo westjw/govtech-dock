@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Oracle NetSuite for Government is a cloud ERP solution built on NetSuite designed for state and local governments moving to the cloud for improved security and modernized infrastructure. The platform covers core fund accounting with a general ledger, accounts receivable, accounts payable, cash management, and real-time financial reporting designed for government use. It also includes requisitions and procurement tools for tracking purchase orders and encumbrances, planning and budgeting capabilities, human resource and payroll management, and utility billing functionality.",
+   "A built-in reporting and dashboard solution gives role-based metrics, KPIs, and analytics to help local governments gain operational and financial insights across departments."
+  ],
+  "quote": {
+   "text": "Oracle NetSuite for Government provides a comprehensive solution built on NetSuite, the world\u2019s #1 cloud ERP.",
+   "url": "https://www.oracle.com/government/state-local/netsuite-for-government/"
+  },
+  "sources": [
+   {
+    "url": "https://www.oracle.com/government/state-local/netsuite-for-government/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.oracle.com/government/state-local/netsuite-for-government/"
+   ],
+   [
+    "https://www.oracle.com/government/state-local/netsuite-for-government/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "GovPath offers subscription-based products for permitting and licensing that integrate with existing government technology. The permitting and licensing offerings include AI-driven guidance to route applicants to the correct permit, tools for digital signatures, SMS notifications, and automated inspection scheduling. Additional add-ons cover payment processor integration, electronic plan review through ePermitHub and DigEplan, document consolidation, and a connector linking Laserfiche with Accela.",
+   "The company positions these tools as support for back office operations, billing, permitting, and inspections at agencies. GovPath's history ties to Accela-focused product development and implementation work for government clients."
+  ],
+  "quote": {
+   "text": "Our subscription-based products integrate seamlessly with existing government technology to bridge product gaps, enhance functionality, and help you modernize \u2013without overhauling everything from scratch.",
+   "url": "https://www.govpath.tech/products"
+  },
+  "sources": [
+   {
+    "url": "https://www.govpath.tech/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.govpath.tech/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.govpath.tech/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.govpath.tech/products"
+   ],
+   [
+    "https://www.govpath.tech/",
+    "https://www.govpath.tech/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

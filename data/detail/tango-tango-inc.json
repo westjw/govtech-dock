@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tango Tango offers a response platform that lets teams receive alerts the moment an incident occurs and talk using phones and two-way radios on a unified network, with a live map showing relevant information. The platform works across iOS, Android, and web, and is positioned as a replacement for pagers and a complement to existing radios, with features such as CAD alerts, push-to-talk, GPS tracking, and hydrant locations. Plans range from a base tier with alerts and phone-to-phone push-to-talk up to tiers with radio channel integration, LTE radios, multiple alert feeds, live weather, and transcription of push-to-talk traffic.",
+   "Tango Tango also sells the BKR 9000, a P25 radio built by BK Technologies, described as rugged and backed by a 5-year warranty. The radio supports VHF, UHF, and 700/800 MHz bands with trunking and conventional modes, and is built with glove-friendly controls and an oversized emergency button for first responders. Tango Tango positions itself as able to offer traditional radio, cellular, and IP-based push-to-talk depending on what solves the customer's problem."
+  ],
+  "quote": {
+   "text": "From first alert to last transmission.",
+   "url": "https://tangotango.net/"
+  },
+  "sources": [
+   {
+    "url": "https://tangotango.net/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tangotango.net/products/p25-radios",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tangotango.net/"
+   ],
+   [
+    "https://tangotango.net/products/p25-radios"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Prairie Robotics provides a smart camera platform installed on waste collection trucks that automatically captures data from each home or business serviced. The platform identifies contamination in recycling and organics streams and feeds that information into an education pipeline that sends postcards and escalated notices to residents. It also helps reduce missed collection disputes by giving back office staff photo evidence of service, and it can identify pay-as-you-throw bag compliance.",
+   "Prairie Robotics has worked with municipalities such as the City of Leduc, where it ran tens of thousands of automated audits and sent personalized educational postcards."
+  ],
+  "quote": {
+   "text": "Don't just measure contamination, reduce it.",
+   "url": "https://www.prairierobotics.com/platform"
+  },
+  "sources": [
+   {
+    "url": "https://www.prairierobotics.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.prairierobotics.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.prairierobotics.com/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.prairierobotics.com/case-studies/leduc",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.prairierobotics.com/platform",
+    "https://www.prairierobotics.com"
+   ],
+   [
+    "https://www.prairierobotics.com/case-studies/leduc"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

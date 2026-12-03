@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Nectir provides custom AI assistants built from a school's own content, paired with a support team that trains and assists staff. For higher education, the assistants include Course Assistants, Career Coaches, and campus support tools tied to course material and the learning management system. For high schools, the product is an AI Assistant for every class, built by teachers and shaped by the school's own standards and values.",
+   "At St. Joseph by-the-Sea, a Catholic high school, teachers built Assistants used as exam prep partners, study companions, and college guidance assistants, all grounded in school materials. At Kennedy Catholic Preparatory School, staff built a branded assistant called the Gael Guide for every class, from core subjects to electives and theology. The system is built around data protections, with student and institutional data never used to train AI models and infrastructure designed to meet federal student-privacy law."
+  ],
+  "quote": {
+   "text": "An AI Assistant for every class built by your teachers and guided by your school's standards and values.",
+   "url": "https://www.nectir.io"
+  },
+  "sources": [
+   {
+    "url": "https://www.nectir.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.nectir.io/case-studies",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.nectir.io/case-studies/st-joseph-by-the-sea",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.nectir.io/case-studies/kennedy-catholic-prep",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.nectir.io"
+   ],
+   [
+    "https://www.nectir.io/case-studies/st-joseph-by-the-sea",
+    "https://www.nectir.io/case-studies/kennedy-catholic-prep",
+    "https://www.nectir.io"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

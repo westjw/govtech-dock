@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Abre provides a data intelligence platform that helps school districts connect data across systems and turn it into coordinated action. Its analytics solution connects student, staff, program, operational, and financial data and uses an agent called Vera to let users ask plain-language questions and generate charts. The platform also offers role-aware dashboards and 360-degree views so different users see the data relevant to their role.",
+   "A finance and operations solution helps leaders connect spending, staffing, tools, and outcomes to see where resources are working or being wasted."
+  ],
+  "quote": {
+   "text": "Dashboards are dead. Meet the new way to decide.",
+   "url": "https://abre.com"
+  },
+  "sources": [
+   {
+    "url": "https://abre.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://abre.com/solutions/analytics/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://abre.com/solutions/finance-and-operations/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://abre.com/solutions/growth-and-support/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://abre.com",
+    "https://abre.com/solutions/analytics/"
+   ],
+   [
+    "https://abre.com/solutions/finance-and-operations/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

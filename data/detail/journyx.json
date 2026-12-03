@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Journyx provides time tracking software for businesses that need both simple employee time entry and sophisticated analysis of costs, profitability, and payroll. The product supports project time tracking as well as time and attendance for payroll, with flexible entry methods including web, mobile, badge swipe, and biometric time clocks. It streamlines employee time tracking, project cost accounting, and client billing so organizations can see where time and money are being spent.",
+   "For finance and accounting teams, Journyx collects time, expense, and equipment data to support project accounting, budgeting, and compliance reporting. The software is built to integrate with ERP systems such as Microsoft Dynamics 365 Business Central, Sage Intacct, and Oracle NetSuite. For payroll professionals, the system integrates employee time data with payroll and accounting systems to reduce manual entry and timesheet errors."
+  ],
+  "quote": {
+   "text": "Simple time tracking for complex businesses",
+   "url": "https://journyx.com/"
+  },
+  "sources": [
+   {
+    "url": "https://journyx.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://journyx.com/solutions/finance-accounting/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://journyx.com/solutions/project-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://journyx.com/solutions/payroll/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://journyx.com/"
+   ],
+   [
+    "https://journyx.com/solutions/finance-accounting/",
+    "https://journyx.com/solutions/payroll/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

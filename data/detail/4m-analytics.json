@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "4M compiles millions of scattered public utility records into a single map that users can access throughout planning, design, and pre-construction. The platform shows utility owner and line details, above-ground utility objects, and site context such as land ownership and floodplains. Data is collected from GIS servers, as-builts, permits, and satellite imagery, then conflated into one map and validated through AI object detection and geospatial experts.",
+   "4M supports project teams at concept planning, preliminary design, and field readiness stages, with exports into GIS and CAD formats. The platform also detects above-ground utility objects such as manholes, valves, and poles to aid field mobilization and QA/QC."
+  ],
+  "quote": {
+   "text": "4M is America's Subsurface Model.",
+   "url": "https://www.4manalytics.com/product"
+  },
+  "sources": [
+   {
+    "url": "https://www.4manalytics.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.4manalytics.com/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.4manalytics.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.4manalytics.com/",
+    "https://www.4manalytics.com/product"
+   ],
+   [
+    "https://www.4manalytics.com/product"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

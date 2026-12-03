@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Command Established provides software to run fire department operations from a single platform, covering incidents, apparatus, personnel, training, hydrants and pre-plans. The platform logs incidents with detail, imports from CAD systems, and produces reports aligned to the national reporting standard. It is built as a set of modules sharing one login, including fleet maintenance tracking and SOP publishing with acknowledgement tracking.",
+   "The software is designed for interoperability with national fire data standards. It includes a unified search across incidents, apparatus, hydrants, personnel and inventory records, and an append-only audit log of every change. The company describes itself as built in partnership with fire departments that use the platform."
+  ],
+  "quote": {
+   "text": "Run your whole department from one screen.",
+   "url": "https://commandestablished.com"
+  },
+  "sources": [
+   {
+    "url": "https://commandestablished.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://commandestablished.com"
+   ],
+   [
+    "https://commandestablished.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

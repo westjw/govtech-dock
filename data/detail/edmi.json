@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "EDMI provides smart metering and control products for electricity, gas and water, combined with communications and software offerings. Its flagship offering is the Neos Solution, an electricity grid platform combining metering, communications and software technology. It also offers SMETS2-compliant electricity and gas devices and a multi-utility solution for unified fleet management across electricity, gas and water.",
+   "EDMI serves utilities, metering services providers, dual fuel utilities and water utilities. The company states its comprehensive, scalable energy solutions are designed for utilities, governments, and businesses. It recently completed its first US installation with a rural electric cooperative in Oklahoma."
+  ],
+  "quote": {
+   "text": "The Neos Solution is EDMI\u2019s flagship electricity grid platform",
+   "url": "https://www.edmi-meters.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.edmi-meters.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edmi-meters.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edmi-meters.com/about/sustainability-governance/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edmi-meters.com/about/sustainability-governance/accreditations/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.edmi-meters.com/about/",
+    "https://www.edmi-meters.com"
+   ],
+   [
+    "https://www.edmi-meters.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

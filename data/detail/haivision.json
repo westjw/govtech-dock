@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Haivision makes video encoders, decoders, and mobile transmitters that carry live video over networks for broadcast and other demanding applications. Its Makito product line includes encoders and decoders supporting 4K UHD and HD video with HEVC and H.264 codecs, used for live production and remote broadcast workflows. The Makito ONE platform offers configurable dual-channel encoding and decoding with SDI and ST 2110 interfaces for multi-camera production workflows.",
+   "Portable and rack-mountable video processors are marketed to field-based teams needing a common operating picture in mission-critical environments."
+  ],
+  "quote": {
+   "text": "Mission-Critical Video Solutions",
+   "url": "https://www.haivision.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.haivision.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.haivision.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.haivision.com/products/makito-one-video-transport-platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.haivision.com/products/makito-x4-video-encoder/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.haivision.com/products/",
+    "https://www.haivision.com/products/makito-x4-video-encoder/",
+    "https://www.haivision.com/products/makito-one-video-transport-platform/"
+   ],
+   [
+    "https://www.haivision.com/products/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

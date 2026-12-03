@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Turnitin sells software for academic integrity, covering plagiarism and similarity checking, AI-writing detection, and secure assessment delivery. The AI writing detector identifies how much of a student submission is human-written versus likely AI-generated or AI-paraphrased text. Alongside integrity checking, Turnitin offers grading and assessment tools such as Gradescope and ExamSoft to support feedback and secure exams.",
+   "These solutions are purpose-built for higher and secondary education, as well as certification and licensure programs and researchers and publishers. Turnitin also addresses corporate and government needs around originality and review processes in professional output."
+  ],
+  "quote": {
+   "text": "Turnitin Similarity protects against plagiarism and student collusion to safeguard your institution\u2019s reputation and teach the value of original writing.",
+   "url": "https://www.turnitin.com/solutions/academic-integrity"
+  },
+  "sources": [
+   {
+    "url": "https://www.turnitin.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.turnitin.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.turnitin.com/solutions/academic-integrity",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.turnitin.com/solutions/course-assessment",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.turnitin.com/solutions/academic-integrity",
+    "https://www.turnitin.com/solutions/course-assessment"
+   ],
+   [
+    "https://www.turnitin.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

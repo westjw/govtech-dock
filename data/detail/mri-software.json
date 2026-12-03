@@ -10,6 +10,15 @@
    "url": "https://www.mrisoftware.com/blog/black-friday-brings-the-crowds-heres-how-us-retailers-can-make-the-most-of-them/"
   },
   {
+   "date": "2026-11-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Read the Case Study",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/resources/1200-properties-validated-in-four-weeks-how-a-nationwide-automotive-retailer-strengthened-audit-readiness-at-scale/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mrisoftware.com/blog/facility-management-kpis/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "time",
-   "first_seen": "2026-11-06",
-   "headline": "Resident retention in multifamily: Strategies, metrics and the real cost of turnover",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/what-is-resident-retention/"
   }
  ],
  "profile": {

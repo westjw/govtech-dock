@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Griffeye provides a product suite for investigators to analyze large volumes of digital images and video in order to surface critical evidence. The platform applies AI-powered media analysis to categorize and prioritize content, match faces to identify persons of interest, and surface high-value evidence across massive case files. It also uses hash intelligence from recognized child protection organizations to identify known child sexual abuse material and prioritize first-generation content for victim identification.",
+   "The tool includes built-in safeguards such as grayscale viewing and image masking to reduce investigator exposure to harmful material during review. Griffeye also connects investigations across teams and jurisdictions through a shared intelligence repository and collaborative workspace."
+  ],
+  "quote": {
+   "text": "Magnet Griffeye\u00ae\u2019s product suite helps teams uncover and share critical media evidence with confidence.",
+   "url": "https://www.griffeye.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.griffeye.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.griffeye.com"
+   ],
+   [
+    "https://www.griffeye.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

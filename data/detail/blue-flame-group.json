@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Blue Flame Group's 8AI platform gives public housing authorities automation across waitlist management, eligibility, recertification, and landlord operations. The platform is organized around four pillars covering communications, customer service, compliance, and cost savings. It is built for housing authorities operating HCV and PBV programs under HUD rules.",
+   "Specific workflows covered include eligibility and waiting list intake, income recertification, rent reasonableness checks, and landlord-facing self-service. The system is designed as a secure, multi-tenant portal that serves multiple agencies with per-tenant isolation. It is engineered to align with HUD regulations and the controls needed to protect SEMAP scores, and it connects to existing housing management systems."
+  ],
+  "quote": {
+   "text": "Purpose-built AI for the work public housing actually runs on.",
+   "url": "https://www.blueflamegroup.ai"
+  },
+  "sources": [
+   {
+    "url": "https://www.blueflamegroup.ai",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.blueflamegroup.ai"
+   ],
+   [
+    "https://www.blueflamegroup.ai"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Sansio provides MobileTouch EMS and MobileTouch Fire, software built for documentation, data management, and reporting for emergency response agencies. MobileTouch EMS offers ePCR and charting designed for paramedics, while MobileTouch Fire provides charting for fire crews on the same underlying platform. Agencies configure users, protocols, and workflows through HealthEMS Manager before crews document calls in the field using MobileTouch.",
+   "The software is built for EMS agencies, fire departments, and combination agencies that run both services under one roof. The platform is described as NEMSIS compliant and NERIS compatible, with integrations such as OneDose and Handtevy."
+  ],
+  "quote": {
+   "text": "ePCR and charting built for paramedics \u2014 documentation that keeps pace with the call, not the other way around.",
+   "url": "https://sansio.com/"
+  },
+  "sources": [
+   {
+    "url": "https://sansio.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://sansio.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://sansio.com/"
+   ],
+   [
+    "https://sansio.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TomTom builds location intelligence from mapped road data, real-time traffic information and navigation software, offered through APIs and developer tools. Its road analytics products include tools built on historical and real-time traffic data collected from trip data covering a portion of vehicles on the road. These analytics are used by road authorities, mobility providers, transport agencies and traffic management centers to build mobility solutions.",
+   "TomTom also supplies full stack navigation technology to automakers for in-vehicle systems, including maps, traffic, connected services and navigation software. Services delivered to automotive partners include navigation, EV charging station data with real-time availability, and fuel price information."
+  ],
+  "quote": {
+   "text": "Give your AI tech the context to understand the real world.",
+   "url": "https://www.tomtom.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.tomtom.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tomtom.com/customers/microsoft-azure-maps/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tomtom.com/customers/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tomtom.com/customers/groupe-psa/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tomtom.com",
+    "https://www.tomtom.com/customers/microsoft-azure-maps/"
+   ],
+   [
+    "https://www.tomtom.com/customers/groupe-psa/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

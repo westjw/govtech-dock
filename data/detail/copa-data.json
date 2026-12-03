@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "COPA-DATA develops the zenon software platform, which supports engineering and automated operation of manufacturing and infrastructure equipment. The platform is compliant with ISO, ISA, IEEE and IEC standards and is used for substation automation, renewable energy, storage systems and public transportation. COPA-DATA also offers the straton soft PLC, a modular programming tool for OEMs that is used in industrial automation, utilities and embedded systems.",
+   "zenon provides data recording, visualization, control, analytics, reporting and engineering functions in one platform for both manufacturing and energy operations. It serves decision makers, engineers and operators in manufacturing companies and in energy distribution. The software is applied across energy and infrastructure, food and beverage, life sciences, pharmaceutical manufacturing, automotive, and mechanical and equipment engineering."
+  ],
+  "quote": {
+   "text": "zenon is a software platform that makes the engineering and automated operation of manufacturing and infrastructure equipment incredibly easy.",
+   "url": "https://www.copadata.com/en/"
+  },
+  "sources": [
+   {
+    "url": "https://www.copadata.com/en/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.copadata.com/en/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.copadata.com/en/products/zenon-software-platform-for-industrial-automation-energy-automation/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.copadata.com/en/products/zenon-software-platform-for-industrial-automation-energy-automation/zenon-as-ai-enabler/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.copadata.com/en/",
+    "https://www.copadata.com/en/products/"
+   ],
+   [
+    "https://www.copadata.com/en/products/zenon-software-platform-for-industrial-automation-energy-automation/",
+    "https://www.copadata.com/en/products/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

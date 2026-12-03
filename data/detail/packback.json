@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Packback provides an inquiry-based student discussion platform with AI coaching that helps students develop questions and responses. The company also offers a writing platform that delivers real-time AI feedback on grammar, structure, research quality, and citations while giving instructors grading support. An Originality tool is positioned as a plagiarism prevention solution that lets students revise before submission rather than simply flagging violations.",
+   "These tools are marketed to higher education leaders, faculty, and K-12 district leaders seeking to adopt AI responsibly."
+  ],
+  "quote": {
+   "text": "Trusted by educators and administrators at over 600 higher education and K-12 institutions.",
+   "url": "https://packback.co"
+  },
+  "sources": [
+   {
+    "url": "https://packback.co",
+    "fetched_on": null
+   },
+   {
+    "url": "https://packback.co/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://packback.co/platform/discussions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://packback.co/platform/writing/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://packback.co/platform/discussions/",
+    "https://packback.co/platform/writing/",
+    "https://packback.co"
+   ],
+   [
+    "https://packback.co"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

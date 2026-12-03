@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "From Budget to Forecast: A Practical Guide to Financial Planning for Nonprofits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.blackbaud.com/industry-insights/resources/from-budget-to-forecast-a-practical-guide-to-financial-planning-for-nonprofits"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.blackbaud.com/industry-insights/resources/end-of-year-fundraising-toolkit"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "7 Tips for Smooth AI Agent Onboarding",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.blackbaud.com/industry-insights/resources/7-tips-for-smooth-ai-agent-onboarding"
   }
  ]
 }

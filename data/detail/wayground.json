@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Wayground turns curriculum and other teaching materials into interactive activities that students can complete and that show teachers, schools, and districts what each student needs next. Teachers can run one activity live, at a student's own pace, as homework, as a game, or as a locked-down test, with 20+ question types including formats that mirror state tests.",
+   "Wayground also supports device-free classrooms, letting teachers scan paper worksheets, bubble sheets, and Q-cards with a Teacher App that drafts grades and syncs results into digital reports."
+  ],
+  "quote": {
+   "text": "Activate every lesson. Know every learner.",
+   "url": "https://wayground.com"
+  },
+  "sources": [
+   {
+    "url": "https://wayground.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wayground.com/solutions/wayground-official-library?source=top_nav_v2&ctaSource=top_nav_v2&ref=header_tab_v2&webflow_referrer=webflow&lng=en&fromPage=/&lang=en&cta_id=nav-sd-official_library",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wayground.com/solutions/device-free-classrooms?source=top_nav_v2&ctaSource=top_nav_v2&ref=header_tab_v2&webflow_referrer=webflow&lng=en&fromPage=/&lang=en&cta_id=nav-sd-device_free_classrooms",
+    "fetched_on": null
+   },
+   {
+    "url": "https://wayground.com/solutions/cte-certification-prep?source=top_nav_v2&ctaSource=top_nav_v2&ref=header_tab_v2&webflow_referrer=webflow&lng=en&fromPage=/&lang=en&cta_id=nav-sd-cte",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://wayground.com"
+   ],
+   [
+    "https://wayground.com/solutions/device-free-classrooms?source=top_nav_v2&ctaSource=top_nav_v2&ref=header_tab_v2&webflow_referrer=webflow&lng=en&fromPage=/&lang=en&cta_id=nav-sd-device_free_classrooms"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

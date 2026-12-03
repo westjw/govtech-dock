@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company offers software for mobilizing teams and coordinating incident response efforts around scheduled events or emergencies. The software gives incident commanders and responders mobile access to detailed response checklists to keep plans clear and consistently actioned. It also lets users invite additional resources into a response plan on short notice and track their status and location in real time.",
+   "A command board map provides location-based information during incidents, including deployed resources, traffic conditions, activity logs, and camera footage. Users can toggle layers of information such as weather and officer locations to focus on what is needed moment to moment. The page also separately mentions asset forfeiture software built for law enforcement to create a more consistent forfeiture program."
+  ],
+  "quote": {
+   "text": "Failing to plan is planning to fail, especially in event security.",
+   "url": "https://www.irtsoftware.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.irtsoftware.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.irtsoftware.com"
+   ],
+   [
+    "https://www.irtsoftware.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

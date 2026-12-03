@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Aurionpro provides fare collection and ticketing systems for urban transit, including Automated Fare Collection technology and hardware such as validators, ticket readers, and automatic gates. Its fare collection solutions run on open-loop and closed-loop EMV ticketing architecture aligned with global payment standards and, in India, with NCMC norms. The company also offers a unified digital platform covering ticketing, payments, reservations, and operations for transit authorities.",
+   "Beyond fare systems, Aurionpro builds fleet tracking and route planning tools, EV charging infrastructure, and airport passenger processing systems. Its EV charging offering is designed for residential, commercial, and public settings. The company describes itself as building partnerships with transit agencies and operators, banks, system integrators, and payment companies."
+  ],
+  "quote": {
+   "text": "From Cashless Ticketing to Platform Screen Gates \u2014 Designed in India, Built for the World",
+   "url": "https://www.aurionpro.com/transit-smart-mobility/"
+  },
+  "sources": [
+   {
+    "url": "https://www.aurionpro.com/transit-smart-mobility/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.aurionpro.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.aurionpro.com/transit-smart-mobility/"
+   ],
+   [
+    "https://www.aurionpro.com/transit-smart-mobility/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Single audit checklist for community health centers: building the grant audit trail",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/single-audit-readiness-community-health-center-grant-audit-trail-checklist/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-25",
    "headline": "Financial management software for multi-site behavioral health: what to ask",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/mid-market-erp-evaluation/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "card-date",
-   "first_seen": "2026-11-16",
-   "headline": "2027 home health final rule: what changes in your forecast",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/2027-home-health-final-rule-forecast/"
   }
  ]
 }

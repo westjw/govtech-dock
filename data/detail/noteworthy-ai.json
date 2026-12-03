@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Noteworthy AI mounts smart cameras on existing fleet vehicles to automatically identify pole defects and inventory components. The core offering, Noteworthy Inspect, evaluates the condition of the distribution grid at scale using vehicle-mounted cameras and artificial intelligence software. The system can geolocate and inventory pole-top assets, digitize asset tags and ratings, and identify idle transformers, as well as detect pole conditions such as crossarm damage, deteriorating pole tops, leaning poles, and double poles.",
+   "A dedicated lighting audit application geolocates lighting assets, identifies fixture types, and digitizes wattages and serial numbers. It can classify light types such as LED or high-pressure sodium and catalog fixture types including cobra heads, area lights, and floodlights. The asset inspection application also flags high-priority defects automatically and can integrate with existing work order systems through an API."
+  ],
+  "quote": {
+   "text": "Mount AI-powered smart cameras on existing fleet vehicles to automatically identify pole defects, inventory components & more.",
+   "url": "https://www.noteworthy.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://www.noteworthy.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noteworthy.ai/solutions/asset-inventory",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noteworthy.ai/solutions/asset-inspection",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noteworthy.ai/solutions/lighting-audits",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.noteworthy.ai/"
+   ],
+   [
+    "https://www.noteworthy.ai/solutions/lighting-audits",
+    "https://www.noteworthy.ai/solutions/asset-inspection"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

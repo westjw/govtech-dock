@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Verizon and Boldyn Networks expand 5G connectivity across critical New York City Subway tunnels",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/news/verizon-and-boldyn-networks-expand-5g-connectivity-across-critical-new-york-city-subway-tunnels"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Charlotte Hornets scale cellular 5G connectivity across Spectrum Center and new Novant Health Performance Center with Boldyn Networks",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Viterbo chooses Boldyn Networks to monitor the environment and plan the city of the future",
    "kind": "contract",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Army expands high-speed barracks Wi-Fi at Fort Riley and Fort Wainwright",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "86% of students face campus connectivity issues, but just one in five report problems to IT",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "Smart City Roma appoints Brendan O\u2019Reilly as Chairman of the Board",
    "kind": "leadership",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.boldyn.com/news/southern-californias-most-popular-airport-scales-for-the-future-with-boldyn-networks-advanced-private-wireless-network"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "NYRA chooses Boldyn Networks as connectivity partner for the Belmont Park redevelopment project",
-   "kind": "contract",
-   "kind_rule": "chooses",
-   "url": "https://www.boldyn.com/news/nyra-chooses-boldyn-networks-as-connectivity-partner-for-the-belmont-park-redevelopment-project"
   }
  ],
  "profile": {

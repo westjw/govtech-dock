@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Civix provides software for election management, including a module that simplifies polling station setup, voting, and reporting. The platform also empowers election officials to accumulate, report, and securely share election results in real time, and supports voter registration activities including absentee ballot functionality and voter portals. Civix integrates GIS to manage registered voters through a spatially-enabled street file.",
+   "Civix also offers ethics administration software covering campaign finance, lobbyist management and analytics, and statements of financial interest. The lobbyist module provides an electronic solution for lobbyist registration and reporting while offering access to records for the public. The statements of financial interest tool automates disclosure filing and reporting for officials using centralized online financial interest forms and sources of income statements."
+  ],
+  "quote": {
+   "text": "Our real-world tested applications are used by a majority of states to ensure the integrity of voter and election-related data",
+   "url": "https://gocivix.com/solutions/election-management/"
+  },
+  "sources": [
+   {
+    "url": "https://gocivix.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://gocivix.com/solutions/election-management/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://gocivix.com/solutions/ethics-administration/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://gocivix.com/solutions/election-management/"
+   ],
+   [
+    "https://gocivix.com/solutions/ethics-administration/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

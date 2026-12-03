@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "eBridge provides full-service reverse auctions where vendors compete in real time online and can see where they rank during the negotiation. The company positions this as a no-cost, no-software way for buyers to get market value on purchases while cutting costs. Founded in 2007, the company combines reverse auctions with procurement consulting to create efficiencies and savings for customers.",
+   "Staff handle the operational side of the auctions, including supplier notification and training, sourcing, running the online event, and tabulating results."
+  ],
+  "quote": {
+   "text": "Vendors compete real time, online.",
+   "url": "https://www.ebridgeprocurement.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.ebridgeprocurement.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ebridgeprocurement.com/about/testimonials",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ebridgeprocurement.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ebridgeprocurement.com/about/leadership",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ebridgeprocurement.com/",
+    "https://www.ebridgeprocurement.com/about"
+   ],
+   [
+    "https://www.ebridgeprocurement.com/about/testimonials"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

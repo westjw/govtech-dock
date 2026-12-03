@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Clean Power Research provides software for utilities and energy agencies covering energy program automation, distributed energy resource planning, customer engagement and solar data. Its offerings include tools to automate workflow processes, provide DER data for grid planning, and deliver global solar irradiance data for resource assessment and forecasting. The company also exposes its data through APIs that customers can use to build custom applications.",
+   "The company describes its work as energy program digitization and automation, scalable DER insights for distribution system planning and grid operations, customer engagement and enrollment, and solar assessment and performance management. It states it builds and operates cloud software that utility and energy enterprises have relied on for over two decades. The company says it supports more than 80 electric utilities, including 14 of the top 15, along with over 200 solar industry developers, operators and financiers."
+  ],
+  "quote": {
+   "text": "Supporting the energy transition and grid modernization with solutions for customer engagement and process automation for DERs and beyond.",
+   "url": "https://www.cleanpower.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.cleanpower.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cleanpower.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cleanpower.com/"
+   ],
+   [
+    "https://www.cleanpower.com/about/",
+    "https://www.cleanpower.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "MS2 provides a cloud-based Transportation Data Management System made up of multiple software modules for managing transportation data. The Traffic Count Database System module maps, manages, analyzes and visualizes vehicle traffic count data, importing data from equipment such as Diamond, HiStar, JAMAR, Miovision, Peek/Oriux, and Wavetronix. Other modules cover turning movement counts, nonmotorized data, highway performance monitoring, crash location analysis, equipment status tracking, traffic signal management, road sign management, and work order tracking.",
+   "More than 260 agencies across 31 US States and 3 Canadian Provinces, including 28 state Departments of Transportation, use MS2 software to manage transportation data. The Highway Performance Monitoring System module helps DOTs prepare annual traffic statistics submissions required by the Federal Highway Administration. The Equipment Status Tracking System module manages field and warehouse equipment inventories in compliance with FAST/MAP-21 asset management requirements."
+  ],
+  "quote": {
+   "text": "We pioneered the cloud-based Transportation Data Management System that is becoming the standard for traffic data management and analysis in the US.",
+   "url": "https://www.ms2soft.com/products/products-overview/"
+  },
+  "sources": [
+   {
+    "url": "https://www.ms2soft.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ms2soft.com/products/products-overview/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ms2soft.com/products/ests-equipment-status/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ms2soft.com/products/hpms-highway-performance/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ms2soft.com/products/products-overview/"
+   ],
+   [
+    "https://www.ms2soft.com/products/products-overview/",
+    "https://www.ms2soft.com/products/hpms-highway-performance/",
+    "https://www.ms2soft.com/products/ests-equipment-status/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

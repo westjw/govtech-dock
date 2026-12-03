@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Guard1 is a proof of presence platform offered with four modules that work with correctional agencies, behavioral healthcare facilities, and security teams. One module, The PIPE, is a wand system that requires touching the tip of The PIPE to a metal memory button on the wall to document that rounds were completed by staff. Other modules cover electronic safety checks via mobile devices, staff and visitor duress wearables that transmit real-time location, and individual and asset tracking wristbands and beacon tags.",
+   "The Correctional Safety Check System, The PIPE, lets officers start a tour with an officer identifier button, perform the tour, record observations, and download data for reporting. A separate Mobile RFID Inmate Tracking System is built for line staff at adult correctional facilities to electronically log rounds and offender activity, including special watch checks, headcounts, movement, meal pass, and med pass."
+  ],
+  "quote": {
+   "text": "Guard1 and The PIPE have been the guard tour gold standard since 1990, serving over 100,000 customers.",
+   "url": "https://www.guard1.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.guard1.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.guard1.com/solutions/correctional-safety-check-system/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.guard1.com/solutions/mobile-rfid-inmate-tracking-system/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.guard1.com/"
+   ],
+   [
+    "https://www.guard1.com/solutions/correctional-safety-check-system/",
+    "https://www.guard1.com/solutions/mobile-rfid-inmate-tracking-system/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

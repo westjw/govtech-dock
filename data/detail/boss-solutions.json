@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "BOSSDesk includes a help desk ticketing system, incident, change and problem management, a service catalog, asset management and a self-service portal, offered cloud-hosted or on-premise. BOSS811 covers call-before-you-dig ticket management with One Call Center integration, risk identification, damage investigation tools, map views of tickets, and mobile apps for locators in the field.",
+   "BOSSDesk is built for internal service management such as IT help desks, facilities and HR, while BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities and locators. The products serve a range of organizations, including city and county governments, utilities, universities and enterprises, from IT departments managing service requests to utility companies tracking dig tickets."
+  ],
+  "quote": {
+   "text": "BOSS811 is designed for managing 811 dig tickets and preventing utility damage for municipalities, utilities, and locators.",
+   "url": "https://www.boss-solutions.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.boss-solutions.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.boss-solutions.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.boss-solutions.com"
+   ],
+   [
+    "https://www.boss-solutions.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

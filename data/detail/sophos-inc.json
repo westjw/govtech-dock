@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-24",
+   "headline": "Sophos named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Integrated Security Operations Center Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/sophos-named-leader-2026-gartner-magic-quadrant-for-integrated-security-operations-center-systems"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Sophos Named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Integrated Security Operations Center Systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/press/press-releases/2026/11/sophos-named-a-leader-in-the-2026-gartner-mq-for-isoc-systems"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Access granted: Backstage at an ARTEX financial campaign",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Access granted: Backstage at an ARTEX financial campaign",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/backstage-at-an-artex-financial-campaign"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -57,15 +93,6 @@
   {
    "date": "2026-11-17",
    "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Sophos named a Leader in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Integrated Security Operations Center Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/sophos-named-leader-2026-gartner-magic-quadrant-for-integrated-security-operations-center-systems"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Hijacked Optimizely snippets served malicious code on major websites",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/blog/hijacked-optimizely-snippets-served-malicious-code"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "'Java4Shell' vulnerability (CVE-2026-114938) could allow remote code execution",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/java4shell-could-allow-remote-code-execution"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "'Java4Shell' vulnerability (CVE-2026-114938) could allow remote code execution",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/java4shell-could-allow-remote-code-execution"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "From assistance to authority: A CISO playbook on AI governance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/from-assistance-to-authority-a-ciso-playbook-on-ai-governance"
   }
  ],
  "profile": {

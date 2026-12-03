@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "LexisNexis Risk Solutions provides government agencies with technology, artificial intelligence, identity intelligence, and analytics intended to support faster workflows and informed decisions. Its government solutions span business risk assessment, criminal investigations and analysis, data quality management, fraud detection and prevention, identity assessment and assurance, payment processing, and vital records solutions. The company also offers products such as Accurint for Government, Accurint for Law Enforcement, Accurint Virtual Crime Center, and Community Crime Map, accessed through product sign-in portals.",
+   "These offerings are positioned to help agencies detect fraud, modernize citizen services, safeguard sensitive data, and support public trust and transparency. The company states its solutions are used across federal, state and local government to protect identities, safeguard resources and deliver services."
+  ],
+  "quote": {
+   "text": "We provide agencies with access to critical information, advanced analytics and linking technology to make data-driven decisions.",
+   "url": "https://risk.lexisnexis.com/en-us/government/solutions"
+  },
+  "sources": [
+   {
+    "url": "https://risk.lexisnexis.com/government",
+    "fetched_on": null
+   },
+   {
+    "url": "https://risk.lexisnexis.com/en-us/government/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://risk.lexisnexis.com/government",
+    "https://risk.lexisnexis.com/en-us/government/solutions"
+   ],
+   [
+    "https://risk.lexisnexis.com/government"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

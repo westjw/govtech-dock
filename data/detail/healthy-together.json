@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Healthy Together builds AI and automation tools aimed at modernizing government service delivery, including an AI Doc Extraction tool, an AI Business Rules Engine, an AI Voice Agent, and an AI Caseworker Assistant. The company positions these tools as a replacement for aging infrastructure that is slow to adapt to policy changes. Its AI and automation tools run on a platform called Polycore, described as a certified platform of shared services and modular components, and are meant to automate manual tasks and guide staff through complex processes.",
+   "The company states its technology serves government agencies working on government and benefit programs. It specifically describes its offering as being for government missions and agencies seeking faster service delivery."
+  ],
+  "quote": {
+   "text": "AI & digital transformation for immediate government impact.",
+   "url": "https://healthytogether.io"
+  },
+  "sources": [
+   {
+    "url": "https://healthytogether.io",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://healthytogether.io"
+   ],
+   [
+    "https://healthytogether.io"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

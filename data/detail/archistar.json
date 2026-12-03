@@ -28,6 +28,51 @@
    "url": "https://www.archistar.ai/blog/award-winning-planning-innovation/"
   },
   {
+   "date": "2026-10-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "What is the Archistar Digital AI Permitting Transformation (ADAPT) Framework?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/digital-ai-permitting/"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Why Building Departments Should Push AI Adoption Decisions \u201cTo the Edge\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/ai-adoption-in-building-departments/"
+  },
+  {
+   "date": "2026-09-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Shadow AI: Why Uploading Submission Documents into ChatGPT Is a Bad Idea",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/shadow-ai/"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Already Zoned: Australia\u2019s \u201cMiddle-Ring\u201d Suburbs Can Take 3.6 Million More Housing Units",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/missing-middle-housing-australia/"
+  },
+  {
+   "date": "2026-09-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "The City of Markham, Ontario, Launches AI-Powered Zoning Review for Building Permits",
+   "kind": "contract",
+   "kind_rule": "City of Markham, Ontario, Launches",
+   "url": "https://www.archistar.ai/blog/markham-building-permits/"
+  },
+  {
    "date": "2026-09-01",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -53,6 +98,15 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.archistar.ai/blog/harris-county-permitting/"
+  },
+  {
+   "date": "2026-08-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "How To Address the Causes and Costs of Permitting Delays Before the \u201cShot Clock\u201d Runs Out",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/reduce-permitting-delays-with-ai/"
   }
  ],
  "profile": {

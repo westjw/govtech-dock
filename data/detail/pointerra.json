@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Pointerra's platform, Pointerra3D, stores, processes, manages, analyzes, extracts, visualizes and shares insights from large 3D data sets. The platform uses AI-driven algorithms and cloud processing to turn massive 3D datasets into analytics that answer physical asset management questions. It is aimed at organizations in survey and mapping, architecture and engineering, utilities, transport, mining, oil and gas, and defense and intelligence.",
+   "Pointerra3D is built from three components, Core, Analytics and Answers, which can be bundled depending on a company's requirements. The platform supports creating and maintaining digital twins, predicting future performance, and remote inspection and management of assets."
+  ],
+  "quote": {
+   "text": "Pointerra3D has three components, each with a different suite of features and capabilities.",
+   "url": "https://www.pointerra.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.pointerra.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pointerra.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.pointerra.com/about/",
+    "https://www.pointerra.com/"
+   ],
+   [
+    "https://www.pointerra.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

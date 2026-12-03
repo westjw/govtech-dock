@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "GridMatrix is a cloud-based software platform compatible with any existing roadway sensor, turning it into a continuous stream of data on congestion, signal performance, emissions, and safety. The software is built for traffic engineers and designed to help them solve common and challenging problems in managing roadways.",
+   "The platform uses data from existing sensors as well as cloud based sources to help cities accelerate their transportation goals. GridMatrix aims to be a long term partner to cities, helping them prepare their infrastructure across autonomous, connected, electric, and technology verticals. Its solution integrates edge data from any sensor with cloud based data sources to deliver real time insights at city-wide scale."
+  ],
+  "quote": {
+   "text": "GridMatrix aims to be a long term Partner to cities, helping them prepare their infrastructure for next 50 years across the autonomous, connected, electric, and technology verticals.",
+   "url": "https://www.gridmatrix.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.gridmatrix.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.gridmatrix.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.gridmatrix.com/"
+   ],
+   [
+    "https://www.gridmatrix.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

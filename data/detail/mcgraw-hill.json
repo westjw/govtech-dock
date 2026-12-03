@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "McGraw Hill operates a PreK-12 site offering programs organized by subject, along with intervention and supplemental materials and Advanced Placement and elective options. The company highlights its Science of Literacy approach, which builds on the Science of Reading by incorporating writing instruction. It also offers a K-12 literacy screener and a mobile app alongside its print and digital programs.",
+   "McGraw Hill also runs a Higher Ed site organized by academic discipline, covering fields such as biology, business statistics, and computer and information technology. For higher education, it provides platforms including ALEKS for placement and learning, an eBook and ReadAnywhere app, and learning management system integration. It offers exam preparation tools for medical students, including Access, First Aid Forward, and Boards & Beyond, aimed at helping them master board exams."
+  ],
+  "quote": {
+   "text": "You may be familiar with the Science of Reading. The Science of Literacy takes it further by bringing writing into the equation.",
+   "url": "https://www.mheducation.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.mheducation.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.mheducation.com"
+   ],
+   [
+    "https://www.mheducation.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

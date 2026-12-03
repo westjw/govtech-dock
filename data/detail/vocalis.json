@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Vocalis provides AI-powered voice risk intelligence designed to support investigative, security, and risk assessment processes. The platform identifies behavioural risk indicators such as stress, cognitive load, and potential deception, and surfaces threat pattern recognition to support investigative decision-making. It is built to generate objective insights for investigative, security, and screening environments, and lists insurance and fraud as well as security and screening as application areas.",
+   "The platform works by analyzing vocal patterns in recorded or real-time speech to provide objective insights that enhance decision-making in high-stakes environments. It is powered by Nemesysco's Layered Voice Analysis technology and is designed to support professionals operating in complex, high-pressure situations."
+  ],
+  "quote": {
+   "text": "Transforming Voice Into Actionable Risk Intelligence",
+   "url": "https://www.vocalis.tech/"
+  },
+  "sources": [
+   {
+    "url": "https://www.vocalis.tech/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vocalis.tech/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vocalis.tech/"
+   ],
+   [
+    "https://www.vocalis.tech/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

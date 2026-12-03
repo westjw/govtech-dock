@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Rhizome provides a grid planning platform built on forward-looking climate modeling and asset-level investment prioritization, intended for utilities facing aging infrastructure and escalating climate threats. The platform, called Aspen, brings together grid, climate models, asset data, and equity metrics into one adaptive system so utilities can see what is coming and prioritize investments. Aspen depicts asset risk through machine learning modeling to identify vulnerabilities from extreme weather and incorporates high resolution weather and climate data sets to characterize hazards.",
+   "The platform also uses public data sets to determine vulnerability of specific communities to extreme weather hazards and power outage risks, and integrates with asset management, enterprise resource management, and investment planning tools. Rhizome states its mission is to protect society from the impacts of climate change through intelligent planning, combining utility expertise, AI technology, and climate science to help utilities build resilient grids."
+  ],
+  "quote": {
+   "text": "Every outage tells a story. Aspen makes sense of it.",
+   "url": "https://www.rhizomedata.com/platform"
+  },
+  "sources": [
+   {
+    "url": "https://www.rhizomedata.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.rhizomedata.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.rhizomedata.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.rhizomedata.com",
+    "https://www.rhizomedata.com/platform"
+   ],
+   [
+    "https://www.rhizomedata.com/platform",
+    "https://www.rhizomedata.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

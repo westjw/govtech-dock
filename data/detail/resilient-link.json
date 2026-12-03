@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Resilient Link provides an Incident Data Exchange built on NENA's EIDO standard that analyzes call flows, flags mobile carrier disruptions, and shares incident data across PSAPs and outside agencies. The platform keeps a live, shared picture of each incident and delivers the right data to the right agency according to each agency's own sharing policies, working alongside existing CAD and call handling equipment rather than replacing it. Beyond the exchange itself, the company offers 911 disruption detection, automated outside-agency notifications, and call-flow analytics that can run independently or on top of the IDX.",
+   "It is built for public safety 911 and emergency communications centers to exchange incidents with neighboring PSAPs for transfers and mutual aid. It also serves electric, gas and water utilities by bridging the gap between utilities and emergency response and notifying them when an incident affects their infrastructure. Local government preparedness and emergency operations teams, as well as enterprise infrastructure and risk teams, are also named as served sectors."
+  ],
+  "quote": {
+   "text": "Built on EIDO. Standards-native IDX and intelligence that goes beyond CAD-to-CAD.",
+   "url": "https://resilientlink.com/"
+  },
+  "sources": [
+   {
+    "url": "https://resilientlink.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://resilientlink.com/"
+   ],
+   [
+    "https://resilientlink.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

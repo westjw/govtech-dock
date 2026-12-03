@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Giving Tuesday: Turning One Day of Generosity Into Year-Round Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://learn.givepulse.com/blog/giving-tuesday-turning-one-day-of-generosity-into-year-round-support"
+  },
+  {
    "date": "2026-11-06",
    "date_source": "json-ld",
    "first_seen": "2026-11-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://learn.givepulse.com/blog/need-to-know-about-the-new-medicaid-work-requirements-coming-in-2027"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Your Volunteer Hours, Documented: A GivePulse Guide for Medicaid and SNAP",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://learn.givepulse.com/blog/givepulse-guide-for-medicaid-and-snap"
   }
  ]
 }

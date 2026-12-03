@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Aequitas Solutions offers Q Student Information System, built to put students at the center of a district's operations. The system centralizes attendance, grades, scheduling, and records, and includes modules for applications and lotteries, forms and surveys, data insights, and intervention coordination. It also includes support for school choice processes and nutrition program management.",
+   "The platform connects to other district tools through APIs, OneRoster 1.2, and secure file exchange. Districts can add modules to a core SIS platform with transparent pricing. Case studies describe the system, under the names Q SIS and MISTAR-Q, in use at public school districts for enrollment, attendance, scheduling, forms management, and reporting."
+  ],
+  "quote": {
+   "text": "Q Student Information System puts students at the center of your district\u2019s operations, so educators spend less time managing systems and more time supporting every learner.",
+   "url": "https://www.myaequitas.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.myaequitas.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.myaequitas.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.myaequitas.com"
+   ],
+   [
+    "https://www.myaequitas.com",
+    "https://www.myaequitas.com/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

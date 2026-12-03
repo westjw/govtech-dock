@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "What Is Travel Tuesday? - How You Can Score a Deal This Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/what-is-travel-tuesday"
+  },
+  {
    "date": "2026-11-27",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-27",
    "headline": "Flying With Thanksgiving Leftovers: What You Can Bring",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "How to Handle Holiday Flight Delays and Cancellations",
    "kind": "press",
@@ -20,21 +29,12 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "Thanksgiving Travel Checklist: Plan From Home to Gate",
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/thanksgiving-travel-checklist"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "CLEAR and Disney\u2019s \u201cHexed\u201d Team Up to Help Families Enjoy the Magic of Stress-Free Holiday Travel",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/clear-disney-hexed-family-travel"
   },
   {
    "date": "2026-11-23",
@@ -76,6 +76,15 @@
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
+   "headline": "CLEAR and Disney\u2019s \u201cHexed\u201d Team Up to Help Families Enjoy the Magic of Stress-Free Holiday Travel",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/clear-disney-hexed-family-travel"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-19",
    "headline": "When Is the Best Time to Buy Plane Tickets?",
    "kind": "press",
    "kind_rule": null,
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Introducing the Updated CLEAR App",
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://clearme.com/blog/updated-clear-app"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "Great Holiday Travel Does Exist with CLEAR",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/great-holiday-travel-does-exist-with-clear"
   }
  ],
  "profile": {

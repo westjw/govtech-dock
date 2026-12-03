@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Smart Energy Water provides a connected platform for energy, water, and gas utilities that brings together customer, operations, grid, and workforce functions. Its Customer Experience platform covers digital billing, outage management, eMobility, and smart home technology for utility customers. A separate Payment Experience offering modernizes the utility payment journey as part of the same ecosystem.",
+   "The Workforce Experience platform, SmartWX, is built to serve energy, water, gas, and telecom providers by streamlining field service scheduling, dispatching, and asset management. It is used by managers, dispatchers, customer service staff, field agents, and contractors."
+  ],
+  "quote": {
+   "text": "SEW.AI isn\u2019t just technology \u2014 it\u2019s the Connected OS for the new energy-water era, a vertical AI backbone for every utility, worker, and customer.",
+   "url": "https://www.sew.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://www.sew.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sew.ai/platform/smartcx",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sew.ai/platform/smartwx",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sew.ai/platform/smartix",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sew.ai/",
+    "https://www.sew.ai/platform/smartcx"
+   ],
+   [
+    "https://www.sew.ai/platform/smartwx"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

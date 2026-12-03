@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Eightfold builds a talent intelligence platform that combines enterprise data, market trends, and work signals to model skills, capabilities, and aspirations across a workforce. On top of that platform the company offers products spanning talent acquisition, talent management, workforce exchange, and resource management.",
+   "The AI Interviewer product conducts interviews at scale, working with an organization's existing applicant tracking system to summarize candidates for recruiters. The Candidate Agent handles candidate interactions across SMS, WhatsApp, web, and voice, guiding applicants from matching roles through to a job offer. The AI Career Advisor operates inside Career Hub to help employees understand their skills and plan career moves within an organization."
+  ],
+  "quote": {
+   "text": "Talent intelligence, human-led.",
+   "url": "https://eightfold.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://eightfold.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://eightfold.ai/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://eightfold.ai/products/talent-agents/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://eightfold.ai/products/ai-interviewer/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://eightfold.ai/products/"
+   ],
+   [
+    "https://eightfold.ai/products/ai-interviewer/",
+    "https://eightfold.ai/products/talent-agents/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "iTouch Biometrics offers fingerprint, palm-print, major-case, and AFIS identification solutions to law enforcement, federal, and civilian agencies. The company's hardware includes live scan devices, booking cabinets, portable all-in-one units, mobile ID devices, and iris scanners. Software offerings include Accurate-ID, iMatch, a biometric command center, scheduling software, and AFIS and ABIS integrations.",
+   "Livescan technology captures and transmits fingerprint data to agencies such as State Police and the FBI, replacing traditional ink-and-paper methods. The company says it has certified installations across the United States and has served state, county, and local agencies."
+  ],
+  "quote": {
+   "text": "Livescan is a digital, inkless fingerprinting technology that captures and transmits fingerprint data quickly and accurately to agencies such as State Police and the FBI.",
+   "url": "https://itouchbiometrics.com"
+  },
+  "sources": [
+   {
+    "url": "https://itouchbiometrics.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://itouchbiometrics.com"
+   ],
+   [
+    "https://itouchbiometrics.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

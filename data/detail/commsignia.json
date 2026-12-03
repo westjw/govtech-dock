@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Commsignia builds a platform for roadway intelligence that connects road users and road operators through V2X and cloud connectivity. Its Roadway Intelligence Suite fuses sensor, camera, and V2X data into one operational picture delivered through the Commsignia Portal. The company also sells a V2X Roadside Unit, an edge computing device, along with software to configure, monitor and manage those units and other ITS equipment.",
+   "The Emergency Safety Suite fuses V2X with cloud network intelligence to grant coordinated signal priority across transit corridors for emergency vehicles. It also broadcasts digital alerts to civilian dashboards to prompt drivers to clear lanes and warns crews of hidden hazards before they are visible."
+  ],
+  "quote": {
+   "text": "One Screen. One Truth. Zero Blind Spots.",
+   "url": "https://commsignia.com/"
+  },
+  "sources": [
+   {
+    "url": "https://commsignia.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://commsignia.com/solutions/roadway-intelligence-suite",
+    "fetched_on": null
+   },
+   {
+    "url": "https://commsignia.com/solutions/emergency-safety-suite",
+    "fetched_on": null
+   },
+   {
+    "url": "https://commsignia.com/solutions/fleet-suite",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://commsignia.com/",
+    "https://commsignia.com/solutions/roadway-intelligence-suite"
+   ],
+   [
+    "https://commsignia.com/solutions/emergency-safety-suite"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

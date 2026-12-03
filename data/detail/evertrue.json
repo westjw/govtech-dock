@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Donor Communication: Why It Matters + Best Practices",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "How to Build & Prioritize a Campaign Prospect List",
    "kind": "press",
@@ -28,8 +28,17 @@
    "url": "https://www.evertrue.com/blog/campaign-prospect-list/"
   },
   {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "A Comprehensive Guide to Planned Gifts for Nonprofits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evertrue.com/blog/planned-gifts-complete-guide/"
+  },
+  {
    "date": "2026-11-19",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "Nonprofit Dashboards: A Quick FAQ Guide for Fundraisers",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "Why Crypto Fundraising Matters & How to Get Started",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "What Is a Donor RFM Score? FAQ Guide for Fundraisers",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "Top Tips for Conducting a Successful Donor Discovery Call",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "How to Leverage Generative AI Fundraising at Your Nonprofit",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "How to Get Started With Responsible AI for Nonprofits",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evertrue.com/blog/donor-fatigue/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "How To Create and Share Winning Donor Thank-You Videos",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evertrue.com/blog/donor-thank-you-videos/"
   }
  ],
  "profile": {

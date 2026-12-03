@@ -1,0 +1,39 @@
+{
+ "profile": {
+  "paragraphs": [
+   "WPS Parking Solutions provides cloud-based parking management technology for operators of parking facilities. Its ParkID system is a subscription-based, cloud-hosted software that runs on the company's own ParkAdvance hardware or on third-party equipment. The company offers paperless and ticketed parking options, including debit card or license plate entry, barcode tickets, and automatic number plate recognition.",
+   "A web-based operator interface lets staff manage payments, subscriptions, intercoms and license plate recognition across one or multiple parking facilities. A Marketplace adds third-party software solutions and operator services onto the platform to extend what owners and operators can offer. Recent projects include replacing a car park system at a shopping centre and modernizing a truck parking facility and recreation area parking operations."
+  ],
+  "quote": {
+   "text": "The WPS Parking Platform is the new standard for operating and managing parking spaces successfully, while adapting to ever changing customer needs.",
+   "url": "https://www.wpsparking.com/en"
+  },
+  "sources": [
+   {
+    "url": "https://www.wpsparking.com/en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wpsparking.com/en/solutions/wps-marketplace",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wpsparking.com/en/solutions/parkid",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wpsparking.com/en",
+    "https://www.wpsparking.com/en/solutions/parkid"
+   ],
+   [
+    "https://www.wpsparking.com/en/solutions/parkid",
+    "https://www.wpsparking.com/en/solutions/wps-marketplace",
+    "https://www.wpsparking.com/en"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

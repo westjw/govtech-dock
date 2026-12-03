@@ -10,6 +10,15 @@
    "url": "https://www.absolute.com/blog/best-zero-trust-networking-platforms-in-2026"
   },
   {
+   "date": "2026-11-13",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "What Does FedRAMP Certification Mean?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/what-does-fedramp-certification-mean"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/what-is-cyber-security-awareness-month-2026-guide"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Embedded AI Control Drives Greater Resilience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/embedded-ai-control-drives-greater-resilience"
   }
  ]
 }

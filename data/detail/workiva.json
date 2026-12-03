@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "2027 Finance Trends: CFO Insights on the Future of Finance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.workiva.com/resources/finance-trends-2027"
+  },
+  {
    "date": "2026-09-14",
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.workiva.com/resources/ipo-process-steps"
-  },
-  {
-   "date": "2023-04-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Introduction to the CSRD",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.workiva.com/resources/intro-to-csrd-corporate-sustainability-reporting-directive"
   }
  ],
  "profile": {

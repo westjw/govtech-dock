@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "ResponderMap provides real-time updates on road closures and hazards, connecting emergency services with citizens. The app links multiple departments within a municipality so that road closure and hazard information can be shared instantly across them. It was designed to connect Fire, EMS, Police, Dispatch, Maintenance, Parks, and City Government onto the same information during severe weather events or other road-closing incidents.",
+   "The app was originally built for first responders but is now also offered to citizens, who can follow their municipality to receive the same closure and hazard alerts. Citizens who follow a participating municipality receive the same real time information so they can avoid closures and hazards."
+  ],
+  "quote": {
+   "text": "bring all city departments, Fire & EMS, Police, Dispatch, Maintenance, Parks, and City Government onto the same page during severe weather events, natural disasters or any event that closes roads or presents hazards to the community.",
+   "url": "https://www.respondermap.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.respondermap.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.respondermap.com/"
+   ],
+   [
+    "https://www.respondermap.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

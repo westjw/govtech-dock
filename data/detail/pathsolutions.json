@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "PathSolutions offers TotalView, a network operations intelligence platform built to understand the entire on-premises network and give IT teams total network visibility. The platform tracks error counters, quality of service, configuration, and performance data, and provides plain-English diagnostics for root-cause troubleshooting of VoIP, UC, and video quality problems. It also covers network performance management, cloud and SD-WAN performance management, and automated generation of network diagrams and path mapping.",
+   "A component called TotalView Security Operations Manager functions as a security orchestration, automation, and response solution that speeds up attack surface management and SIEM event response. It identifies rogue IT devices, tracks IoT devices, monitors communications policy violations, and detects infrastructure vulnerabilities through daily checks against the NIST vulnerability database. The company also provides server monitoring tools that automatically detect new servers joining a domain and track CPU, RAM, disk space, and service status for both Windows and Linux servers."
+  ],
+  "quote": {
+   "text": "Stop Monitoring the Network. Start Understanding It.",
+   "url": "https://www.pathsolutions.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.pathsolutions.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pathsolutions.com/solutions/network-security-awareness",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pathsolutions.com/solutions/server-monitoring",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.pathsolutions.com/"
+   ],
+   [
+    "https://www.pathsolutions.com/solutions/network-security-awareness",
+    "https://www.pathsolutions.com/solutions/server-monitoring"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Reel-Scout provides a platform built only for film offices, used by film commissions to manage locations, productions and contacts. The system includes a public locations gallery, a searchable hub across offices, and tools for sending location packages and reporting on economic impact.",
+   "The platform also serves studio and streamer location teams through a private workspace with visibility into film office locations. Different roles such as location scouts, producers, directors and directors of photography each use parts of the system suited to their work."
+  ],
+  "quote": {
+   "text": "The platform film offices run on.",
+   "url": "https://www.reel-scout.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.reel-scout.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.reel-scout.com"
+   ],
+   [
+    "https://www.reel-scout.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Orijin provides a secure, tablet- and laptop-compatible learning platform built for correctional facilities, combining education, reentry tools, and employer connections in one continuum. The platform also gives staff tools for managing programs, including role-based access, assignment and progress monitoring, secure messaging, and certificate and transcript management.",
+   "The platform runs on allow-listed content with no open internet exposure and is delivered on facility-issued or approved devices already in use. Orijin also provides data and reporting tools meant to satisfy grant compliance, board updates, and state reporting requirements. Following its acquisition of Honest Jobs, Orijin connects justice-involved learners to employers actively hiring after release."
+  ],
+  "quote": {
+   "text": "Orijin combines learning, reentry, and employment in one continuum \u2014 preparing people inside facilities and connecting them to real jobs at release.",
+   "url": "https://orijin.works"
+  },
+  "sources": [
+   {
+    "url": "https://orijin.works",
+    "fetched_on": null
+   },
+   {
+    "url": "https://orijin.works/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://orijin.works/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://orijin.works",
+    "https://orijin.works/platform"
+   ],
+   [
+    "https://orijin.works/platform",
+    "https://orijin.works"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

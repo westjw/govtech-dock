@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Canonical offers Ubuntu as a foundational open source operating system for building infrastructure and applications. It provides a composable approach to application modernization, giving customers artifacts to build, deploy, and operate containerized apps. Canonical also delivers solutions for accelerating AI and data-driven workflows, including a data and MLOps portfolio.",
+   "The company extends its offerings to IoT and edge devices, helping customers build, secure, and scale device fleets throughout their lifecycle. Canonical also sells Ubuntu Pro for Devices, a subscription offering long-term security maintenance and compliance automation tools for manufacturers facing the EU Cyber Resilience Act. Solutions are organized by category, covering cloud and infrastructure, data and AI, and devices and IoT, and are marketed across industries including public services."
+  ],
+  "quote": {
+   "text": "Meet stringent compliance requirements and deliver better public services with open source.",
+   "url": "https://canonical.com/solutions"
+  },
+  "sources": [
+   {
+    "url": "https://canonical.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canonical.com/solutions/open-source-security/cyber-resilience-act",
+    "fetched_on": null
+   },
+   {
+    "url": "https://canonical.com/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://canonical.com/"
+   ],
+   [
+    "https://canonical.com/",
+    "https://canonical.com/solutions/open-source-security/cyber-resilience-act",
+    "https://canonical.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

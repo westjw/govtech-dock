@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TOMRA provides sensor-based sorting equipment for waste and metal recycling, developing sensors, mechanics and software in-house. The company automates recovery of materials from scrap metal and waste streams to improve recycling rates and reduce emissions. Its AUTOSORT machine is a multifunctional sorting system used across plastics, paper, municipal solid waste, textiles, wood, construction and demolition waste, and e-scrap applications.",
+   "TOMRA also works on resource recovery across food production, metal recycling and reusable packaging systems for cities and venues. The company supports a national plastic sorting facility in Norway through a joint venture that processes mixed plastic waste."
+  ],
+  "quote": {
+   "text": "The world-renowned AUTOSORT\u2122 offers legendary sorting performance that stands the test of time",
+   "url": "https://www.tomra.com/waste-metal-recycling/products/machines/autosort"
+  },
+  "sources": [
+   {
+    "url": "https://www.tomra.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tomra.com/waste-metal-recycling/products/machines",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tomra.com/waste-metal-recycling/products/machines/autosort",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tomra.com/waste-metal-recycling/products/machines",
+    "https://www.tomra.com/waste-metal-recycling/products/machines/autosort"
+   ],
+   [
+    "https://www.tomra.com"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

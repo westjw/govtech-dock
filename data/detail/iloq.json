@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Digital keys and key fobs can now fetch updated accesses via iLOQ Online readers in the iLOQ 5 Series+ platform",
+   "kind": "product",
+   "kind_rule": "updated",
+   "url": "https://www.iloq.com/en/news/digital-keys-and-key-fobs-can-now-fetch-updated-accesses-via-iloq-online-readers-in-the-iloq-5-series-platform/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.iloq.com/en/news/iloq-ecosystem-receives-honorable-mention-in-fast-companys-2026-innovation-by-design-awards/"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "What is a smart door reader and how do you choose the right one?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.iloq.com/en/insights/what-is-a-smart-door-reader-and-how-do-you-choose-the-right-one/"
   }
  ],
  "profile": {

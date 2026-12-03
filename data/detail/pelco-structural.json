@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Pelco Structural designs, fabricates and manufactures custom steel poles built around customer needs. The company produces tubular steel transmission poles suited for high strength and height requirements, available in multi-section, tapered designs for voltages up to 765kV. Steel is sourced near the Tulsa Port of Catoosa and poles are fabricated, galvanized or finished, inspected and pre-fitted before delivery.",
+   "Pelco operates as a licensed private carrier and delivers poles directly to installation sites at requested dates and times to avoid delays. Pelco describes serving companies across fields including communications and utilities, leveraging that experience across its projects."
+  ],
+  "quote": {
+   "text": "Strength and safety. Delivered.",
+   "url": "https://www.pelcostructural.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.pelcostructural.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pelcostructural.com/company/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.pelcostructural.com/products/utility/transmission/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.pelcostructural.com",
+    "https://www.pelcostructural.com/products/utility/transmission/"
+   ],
+   [
+    "https://www.pelcostructural.com/products/utility/transmission/",
+    "https://www.pelcostructural.com/company/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

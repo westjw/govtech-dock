@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Userful offers the Infinity Platform, a software-based system for managing video walls, operator workstations, and data sources in control rooms and operations centers. The platform includes applications such as Decisions for monitoring multiple data sources on canvases, and uConduct, a soft-KVM tool allowing operators to control multiple sources from a single workstation without proprietary hardware. It can be scaled from small control rooms to large, multi-site Global Security Operations Centers, and supports deployment on-premise, in virtual machines, or in the cloud.",
+   "The uConduct application is used by operators in manufacturing, mining, and healthcare settings to interact with live data sources in real time."
+  ],
+  "quote": {
+   "text": "One Platform. Infinite Possibilities.",
+   "url": "https://www.userful.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.userful.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.userful.com/solutions/control-rooms?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.userful.com/platform/decisions?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.userful.com/platform/uconduct?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.userful.com/solutions/control-rooms?hsLang=en",
+    "https://www.userful.com/platform/decisions?hsLang=en"
+   ],
+   [
+    "https://www.userful.com/platform/uconduct?hsLang=en"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

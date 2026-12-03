@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SYTIS builds continuous thermal monitoring systems that pair embedded thermal cameras with AI-driven analytics to detect temperature anomalies before failures occur. The product line includes the TC-90 thermal camera for electrical cabinets and switchgear, the GridSafe skid system for substations and remote power sites, and a fire detection system for early wildfire spotting. All systems feed into the InfraSpec software dashboard, which turns thermal data into alerts and reports for operators.",
+   "These technologies are deployed across utilities, renewable energy and fire response settings, as shown by named projects on the homepage. A municipal fire department is also using fixed thermal monitoring, with mobile and vehicle-mounted systems planned."
+  ],
+  "quote": {
+   "text": "Thermal monitoring built for utilities, renewables and fire detection.",
+   "url": "https://sytis.com/"
+  },
+  "sources": [
+   {
+    "url": "https://sytis.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://sytis.com/solutions/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://sytis.com/",
+    "https://sytis.com/solutions/"
+   ],
+   [
+    "https://sytis.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

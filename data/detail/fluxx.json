@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Understanding Federal Grant Compliance Requirements",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fluxx.io/blog/federal-grant-compliance-requirements"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fluxx.io/blog/25-years-of-911-day-with-jay-winuk"
-  },
-  {
-   "date": "2026-09-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Why You Should Replace Your Grant Tracking Template",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fluxx.io/blog/replace-grant-tracking-template"
   }
  ],
  "profile": {

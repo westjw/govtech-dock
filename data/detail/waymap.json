@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Waymap is a navigation platform that venues license to provide audio turn-by-turn wayfinding through buildings, stations, and campuses, indoors, outdoors, and underground. The system works without beacons, WiFi, or other fixed infrastructure, and is always free for the people using it to navigate. It operates on a SaaS model in which the venue pays for the license while riders and visitors navigate at no cost.",
+   "Waymap offers two product tiers, Core and Pro, differing in positioning precision and deployment complexity. Core uses motion-based positioning and can work directly from existing CAD drawings without further mapping, while Pro adds a Visual Positioning System and LiDAR scanning for centimeter-level precision in complex multi-level environments. Both tiers can be deployed through the Waymap app, embedded into a venue's own branded app, or accessed through a browser without requiring a download."
+  ],
+  "quote": {
+   "text": "Waymap guides people precisely through any building, station, or campus \u2014 indoors, outdoors, underground.",
+   "url": "https://waymapnav.com"
+  },
+  "sources": [
+   {
+    "url": "https://waymapnav.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://waymapnav.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://waymapnav.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://waymapnav.com"
+   ],
+   [
+    "https://waymapnav.com/products"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

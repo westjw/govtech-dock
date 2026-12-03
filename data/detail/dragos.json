@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Dragos makes a cybersecurity platform for Extended Operational Technology, giving customers visibility, monitoring, and threat management for the OT, IT, and IoT assets within industrial environments. The platform includes asset inventory and network monitoring, risk-based vulnerability prioritization, and threat detection and response with playbooks and expert insights. It also includes an anonymized threat intelligence sharing network for the ICS and critical infrastructure community.",
+   "Case studies span electric, water and wastewater, manufacturing, metals and mining, oil and gas, and transportation sectors. Named customers in these materials include utilities, a beverage manufacturer, mining and industrial conglomerates, and an airport. A Community Defense Program offers free technology to smaller water, electric, and natural gas providers, and a Public Sector subsidiary addresses government agency needs."
+  ],
+  "quote": {
+   "text": "SECURING THE SYSTEMS THAT MOVE THE WORLD",
+   "url": "https://www.dragos.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.dragos.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dragos.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.dragos.com/resources/case-study",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.dragos.com/about",
+    "https://www.dragos.com/"
+   ],
+   [
+    "https://www.dragos.com/resources/case-study",
+    "https://www.dragos.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

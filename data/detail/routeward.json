@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Routeward provides fleet management solutions that connect vehicles, operators, control centres, supervisors and passenger information systems into a more coordinated operational picture. The products bring together information from across the operating environment so teams can understand service as it happens and respond when conditions change. These products can work together as a connected environment or address specific operational needs, letting information flow from vehicles to the control centre and dispatch decisions reach operators.",
+   "The company's fleet management solutions support public transit and state agency customers and their vehicle fleets across the U.S. and internationally."
+  ],
+  "quote": {
+   "text": "Routeward brings technology, information and transportation expertise together around those realities.",
+   "url": "https://www.routeward.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.routeward.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.routeward.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.routeward.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.routeward.com/products"
+   ],
+   [
+    "https://www.routeward.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

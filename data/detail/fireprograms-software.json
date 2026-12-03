@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "FirePrograms offers a fire records management platform that unifies incident reporting, inspections, personnel, training, assets and analytics into one connected workspace. The platform supports NERIS-compliant incident reporting, occupancy and inspection tracking, scheduling, training and certifications, asset and equipment records, and flow testing for hydrants. It also offers analytics and automatic scheduled reporting across modules.",
+   "The company sells packaged pricing tiers, starting with an incident reporting package and a more comprehensive station manager package, plus custom configurations. A more complete tier covers incident reporting, personnel, training, assets, operations and analytics together. The platform is offered in both cloud-hosted and locally managed deployment models so departments can choose based on IT and security requirements."
+  ],
+  "quote": {
+   "text": "Reporting, inspections, staffing, training, hydrants and equipment in one workspace",
+   "url": "https://fireprograms.com/"
+  },
+  "sources": [
+   {
+    "url": "https://fireprograms.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://fireprograms.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://fireprograms.com/platform/integrations/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://fireprograms.com/platform/deployment-options-cloud-vs-local/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://fireprograms.com/"
+   ],
+   [
+    "https://fireprograms.com/",
+    "https://fireprograms.com/platform/deployment-options-cloud-vs-local/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

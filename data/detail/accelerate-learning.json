@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Accelerate Learning offers STEM curriculum and professional development programs for PreK-12 classrooms, including science, engineering, math, and early childhood offerings. Its math programs span grades K through Algebra 1 and include video tutorials, interactive tools, and personalized learning resources. The company also offers an early childhood STEM program built around imaginative play and hands-on exploration.",
+   "The company began as STEMscopes Science, developed with Rice University, and has since expanded into a broader portfolio. It later acquired Study Edge, the company behind Math Nation, which provides interactive math resources for grades 6-12. A South Carolina school district adopted Math Nation as its core math curriculum for grades 6 through Algebra 2 after using it as a supplemental program."
+  ],
+  "quote": {
+   "text": "Ignite Curiosity, Accelerate Learning",
+   "url": "https://acceleratelearning.com"
+  },
+  "sources": [
+   {
+    "url": "https://acceleratelearning.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://acceleratelearning.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://info.acceleratelearning.com/case-studies/stemscopes-math-boosts-grades-4-5-staar-scores-report-by-lxd-research",
+    "fetched_on": null
+   },
+   {
+    "url": "https://info.acceleratelearning.com/case-studies/improving-algebra-1-performance-in-south-carolina-with-math-nation",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://acceleratelearning.com"
+   ],
+   [
+    "https://acceleratelearning.com/about",
+    "https://info.acceleratelearning.com/case-studies/improving-algebra-1-performance-in-south-carolina-with-math-nation"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

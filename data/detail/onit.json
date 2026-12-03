@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "The January Pile-Up: Why the Best Time to Run Your Outside Counsel RFPs Is Before the Year Ends",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onit.com/blog/q4-outside-counsel-rfp-timing/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "og:published",
+   "first_seen": "2026-12-02",
+   "headline": "Onit ELM Earns Nine G2 Winter 2027 Badges",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onit.com/blog/onit-elm-g2-winter-2027-badges/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "json-ld",
+   "date_source": "og:published",
    "first_seen": "2026-11-10",
    "headline": "Three Things Legal Ops Won\u2019t Stop Talking About This Year",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onit.com/blog/the-hidden-cost-of-disconnected-legal-ops/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Demo - From Notice to Resolution: Simplify Legal Holds with Unity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.onit.com/resources/simplify-legal-holds-with-unity/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "og:published",
-   "first_seen": "2026-10-21",
-   "headline": "What Is a Legal Hold, and Why a Defensible Process Matters More Than Ever",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.onit.com/blog/what-is-a-legal-hold/"
   }
  ],
  "profile": {

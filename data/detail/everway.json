@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Everway builds curriculum and instruction tools that give teachers resources to create differentiated learning experiences for students with diverse needs. Its catalog includes a standards-aligned special education core curriculum, a multi-sensory math curriculum, an intervention curriculum for struggling students, and accessible novels and plays for middle and high school students. The company also sells inclusive tools such as literacy support software for diverse and multi-lingual learners, an equation editor, a PDF reader and editor, and a collaborative IEP solution for compliance and planning.",
+   "Beyond K-12 classrooms, Everway positions its tools for use in workplaces to support employee communication and focus. The company states it supports learners from early years through higher education as well as organizations seeking neuroinclusive workplaces. Products are also offered to providers of online learning and assessments to make their content more accessible."
+  ],
+  "quote": {
+   "text": "Technology designed for every kind of mind",
+   "url": "https://www.everway.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.everway.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.everway.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.everway.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.everway.com/products/all/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.everway.com/products/"
+   ],
+   [
+    "https://www.everway.com/products/",
+    "https://www.everway.com/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

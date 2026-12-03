@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Helping states strengthen clinical assessments through CMS-certified expertise",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://maximus.com/news/us-services-cms-qio-like-entity-certification"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-11",
-   "headline": "Extending our partnership as California's enrollment broker",
+   "headline": "Maximus partners with California to advance member-centered support for Medi-Cal members",
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/news/california-health-care-options-partnership"
@@ -31,9 +40,9 @@
    "date": "2026-09-17",
    "date_source": "json-ld",
    "first_seen": "2026-10-05",
-   "headline": "Maximus Foundation awards $2M+ in nonprofit grants",
-   "kind": "contract",
-   "kind_rule": "awards $2M+ in nonprofit grants",
+   "headline": "Maximus Foundation awards more than $2 Million to nonprofits nationwide",
+   "kind": "press",
+   "kind_rule": null,
    "url": "https://maximus.com/news/2026-foundation-grantees"
   },
   {
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://maximus.com/insights/snap-eligibility-accuracy"
-  },
-  {
-   "date": "2026-07-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "AI-Driven digital modernization for patient-centered care and improved outcomes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://maximus.com/insights/ai-digital-modernization-federal-health-outcomes"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Air quality monitoring subscription services: Cost vs. buying air monitoring equipment",
    "kind": "press",

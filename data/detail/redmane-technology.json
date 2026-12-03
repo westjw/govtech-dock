@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "RedMane provides software solutions and systems integration services for human services organizations, covering eligibility, child support, child welfare and case management systems. The company builds modern case management tools intended to help caseworkers serve vulnerable children and families. It also offers analytics solutions aimed at helping organizations reduce costs, increase revenue and improve service.",
+   "RedMane's mCase case management solution was selected by Virginia to give caseworkers access to child and family data in the office and the field. The company describes itself as serving both public sector and commercial clients from its headquarters and other offices."
+  ],
+  "quote": {
+   "text": "What caseworkers need to help vulnerable children.",
+   "url": "https://www.redmane.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.redmane.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.redmane.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.redmane.com"
+   ],
+   [
+    "https://www.redmane.com",
+    "https://www.redmane.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

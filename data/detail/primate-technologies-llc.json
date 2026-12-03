@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Primate delivers control room software that turns complex grid data into interactive, wall-scale visualizations for operators managing critical infrastructure. The platform aggregates data from SCADA, EMS, OMS, GIS, historian, security, weather and other external sources into a single operational picture shown across video walls, desktops and remote workstations.",
+   "Its data integration software, GridGuardian, connects systems such as SCADA, EMS, GMS, OMS and ADMS into one platform with real-time processing and custom calculations. The company serves transmission, distribution and generation grid operations centers as well as gas and pipeline operations managing flow, safety and regulatory compliance. It is software-only and hardware agnostic, built to run on existing video walls and workstations rather than selling its own hardware."
+  ],
+  "quote": {
+   "text": "Primate doesn\u2019t sell hardware or resell dashboards.",
+   "url": "https://www.primate-tech.com/solutions"
+  },
+  "sources": [
+   {
+    "url": "https://www.primate-tech.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.primate-tech.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.primate-tech.com/solutions/data-integration-software",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.primate-tech.com/solutions/data-visualization-software",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.primate-tech.com/",
+    "https://www.primate-tech.com/solutions"
+   ],
+   [
+    "https://www.primate-tech.com/solutions/data-integration-software",
+    "https://www.primate-tech.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Zscaler operates a cloud native Zero Trust Exchange platform that secures connections between users, devices, and applications in any location. The platform sits inline on every connection, limiting each entity to only what it is authorized to reach so the attack surface disappears. It also extends to securing AI agents and models alongside users and data, aiming to help security operations centers respond to threats quickly.",
+   "Zscaler serves large, established companies across sectors such as financial services, manufacturing, and transportation. Its stated purpose is to help businesses move away from legacy network infrastructure toward modern workplace enablement and infrastructure modernization. The company also provides secure access for IoT and operational technology devices as part of its offering."
+  ],
+  "quote": {
+   "text": "Zero trust architecture beats AI threats.",
+   "url": "https://www.zscaler.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.zscaler.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zscaler.com/company/about-zscaler",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.zscaler.com/company/leadership",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.zscaler.com/company/about-zscaler",
+    "https://www.zscaler.com"
+   ],
+   [
+    "https://www.zscaler.com",
+    "https://www.zscaler.com/company/about-zscaler"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

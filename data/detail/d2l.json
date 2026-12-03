@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Talisis selects D2L Brightspace to transform learning across its higher education institutions",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://www.d2l.com/newsroom/talisis-selects-d2l-brightspace-to-transform-learning-across-its-higher-education-institutions/"
+  },
+  {
    "date": "2026-11-25",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "D2L named to 2027 GSV 150 as a Transformational Growth Company in Workforce Learning",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "D2L named one of Canada\u2019s Most Admired Corporate Cultures\u2122 for 2026",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "BCNET expands access to AI-powered learning with D2L Brightspace",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/who-decides-why-ai-choices-belong-to-schools/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Research Minute: How Automated Messages Help Students Feel Connected",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/research-minute-how-automated-messages-help-students-feel-connected/"
   }
  ],
  "profile": {

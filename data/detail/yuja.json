@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Northern Wyoming Community College District Selects YuJa Panorama to Support Accessible Digital Content Creation December 1, 2026 | < 1 min read",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.yuja.com/blog/news/northern-wyoming-community-college-district-yuja-panorama/"
+  },
+  {
    "date": "2026-11-27",
    "date_source": "index-text",
    "first_seen": "2026-11-27",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "YuJa Lumina v26.8.0 Release \u2013 A New Interactive Live Video Player, Advanced Replay Capabilities, Streamlined Software Capture Setup, and More",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "YuJa EqualGround v26.8.0 Release \u2013 Expanded LiveFix Capabilities, A New Office Add-In, and More\u2026",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Chooses",
    "url": "https://www.yuja.com/blog/news/oakland-community-college-yuja-panorama/"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "og:published",
-   "first_seen": "2026-11-10",
-   "headline": "Why Continuous Monitoring Needs To Replace One-Time Accessibility Audits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.yuja.com/blog/why-continuous-monitoring-needs-to-replace-one-time-accessibility-audits/"
   }
  ],
  "profile": {

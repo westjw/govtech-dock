@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Cavnue builds digital and physical road infrastructure intended to enable safe, efficient, and automated transportation of goods and people. The product relies on dense sensor networks that provide continuous roadway coverage and artificial intelligence that identifies real-time hazards and emerging risks. The system also delivers real-time insights to road users and operators and shifts road management toward proactively identifying and mitigating emerging risks.",
+   "The company also describes supporting connected and automated trucking, aiming to make freight movement more predictable and efficient along high-risk highways and drayage routes. Cavnue states it collaborates with public and private stakeholders to develop roadways that provide real-time data and advisories to vehicles, transportation agencies, and emergency services."
+  ],
+  "quote": {
+   "text": "Smarter roads are safer roads",
+   "url": "https://www.cavnue.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.cavnue.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cavnue.com/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.cavnue.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.cavnue.com/",
+    "https://www.cavnue.com/product"
+   ],
+   [
+    "https://www.cavnue.com/about"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

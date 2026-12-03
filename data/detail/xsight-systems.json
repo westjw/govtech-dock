@@ -1,0 +1,34 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Xsight Systems develops runway hazard detection solutions based on AI and remote sensing for airports and military airbases. The system uses a multi-layered sensor approach to continuously monitor the runway surface, automatically distinguishing and classifying foreign object debris and birds. The company builds its own camera and radar hardware, combining them into a hybrid radar-optical sensing system for day and night detection.",
+   "The solutions address foreign object debris, bird and wildlife hazards, and accumulated runway contaminants such as snow and ice that threaten aircraft during takeoff and landing. The FOD detection technology is described as exceeding FAA specifications and compliant with FAA advisory circulars on airport foreign object debris."
+  ],
+  "quote": {
+   "text": "Runway Safety is identified by the International Civil Aviation Organization (ICAO) as the #1 safety-related risk category.",
+   "url": "https://xsightsys.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://xsightsys.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://xsightsys.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://xsightsys.com/about-us/",
+    "https://xsightsys.com"
+   ],
+   [
+    "https://xsightsys.com",
+    "https://xsightsys.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Check4Tech sells Frontline, an operational readiness platform for EMS and fire departments to manage rig checks, apparatus checks, inventory, narcotics, and maintenance logs. Crews complete daily and periodic checks, scan stock, restock shortages, sign narcotics pouches, and log maintenance from the field, including while offline. Administrators can see due work, expirations, permissions, statistics, and audit history in one place.",
+   "The platform covers narcotics and controlled substance tracking with pouches, safes, lot numbers, expiration dates, and chain-of-custody documentation, including New York State controlled-substance documentation. It also supports LOSAP tracking, training, meetings, custom forms and quizzes, and station or substation inspections for multi-station agencies."
+  ],
+  "quote": {
+   "text": "One platform for rig checks, station checks, inventory, narcotics, maintenance, LOSAP, forms, and fleet reporting",
+   "url": "https://check4tech.net/"
+  },
+  "sources": [
+   {
+    "url": "https://check4tech.net/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://check4tech.net/"
+   ],
+   [
+    "https://check4tech.net/"
+   ]
+  ],
+  "written_on": "2026-12-02",
+  "by_kind": "site"
+ }
+}

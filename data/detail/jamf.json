@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "SoundCloud: From Manual Mac Setup to Zero-Touch Deployment with Jamf",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jamf.com/blog/soundcloud-mac-onboarding-jamf/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "index-text",
    "first_seen": "2026-12-01",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/jamf-ai-assistant-apple-device-management-security/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "index-text",
+   "first_seen": "2026-12-02",
+   "headline": "Legislation limits screen time. But is \u201ctime\u201d the best measure?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jamf.com/blog/screen-time-legislation-for-schools/"
   },
   {
    "date": "2026-11-25",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/the-bluetooth-trust-problem-we-carry-in-our-ears/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-11-07",
-   "headline": "New and updated Jamf 100 Course released",
-   "kind": "product",
-   "kind_rule": "updated",
-   "url": "https://www.jamf.com/blog/jamf-100-updates/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "Social engineering in K-12 in the age of AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jamf.com/blog/social-engineering-k12-schools-ai/"
   }
  ]
 }
