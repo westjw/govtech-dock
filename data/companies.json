@@ -285457,5 +285457,29 @@
     "buyer_source": "https://hdtraf.com/about/",
     "buyer_checked_on": "2026-12-03",
     "scope_note": "A team member's prior role names a State DOT in a context that implies departments of transportation are the buyer, though no page explicitly states who purchases Jackalope."
+  },
+  {
+    "id": "piazza",
+    "name": "Piazza",
+    "website": "https://piazza.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Higher Education",
+    "category": "IT & Administration",
+    "description": "Course question-and-answer discussion forum for professors, TAs and students, licensed to universities and departments",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
   }
 ]

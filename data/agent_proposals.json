@@ -535852,7 +535852,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.piazza.com",
   "evidence_checked_on": "2026-12-02",
@@ -535861,7 +535861,10 @@
    "why": "Homepage says over 100,000 professors at 1,500 schools and lists Arizona State, Boston University, Georgia Tech and Johns Hopkins; UCLA's and University of Michigan's IT pages say the univer",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'do the one-off exception for Piazza'. Piazza (piazza.com) is a course Q&A forum licensed to universities; its quote is on its own site and a blind second reader agreed. The name check matched it to the unrelated supplier row 'S.A. Piazza & Assoc. LLC' (pizza and breadsticks, sapiazza.com), which stays as it is."
  },
  "card:accipiter-radar-technologies": {
   "kind": "card",
