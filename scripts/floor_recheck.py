@@ -1,0 +1,435 @@
+#!/usr/bin/env python3
+"""Look for each conference's exhibitor floor again, as its date comes closer.
+
+    python3 scripts/floor_recheck.py                  # what is due today; no network
+    python3 scripts/floor_recheck.py --run            # check the due ones (nearest first), look only
+    python3 scripts/floor_recheck.py --run --write    # and stage floors, stamp the rows
+    python3 scripts/floor_recheck.py --run --tag "NAFA I&E 2027" --write
+    python3 scripts/floor_recheck.py --json out.json  # the plan, for the scrub's report
+
+WHY THIS EXISTS (owner, 2026-12-03: "some dont post new expo halls or exhibitor
+lists until closer to the conferences"). An exhibitor list is not there when a
+conference is announced. Organisers post it two to four months out and keep
+adding to it until the doors open. So "we looked in October and found nothing"
+is a statement about October, and the catalogue had no way to say so: a row with
+no exhibitor_url was never looked at again (13 of the 15 upcoming events inside
+150 days that had no floor had no address on file, last checked Oct 15-28), and
+a row with one was re-swept every week alike, a conference 18 months away costing
+the same fetch as one three weeks away.
+
+THE CLOCK. How often a floor is asked about depends on how close its event is,
+counted from the START of the edition the row's dates describe:
+
+    90 days or less     every 7 days     (lists are filling; new names weekly)
+    91 to 180 days      every 30 days    (lists begin to appear)
+    more than 180       every 90 days    (rarely anything yet)
+
+Nearest first, and --limit (30) per run, so the first run after a long gap takes
+the closest events and the rest catch up on the next. An edition that has
+started, or a row with no date we can read, is NOT this script's: that is the
+dates engine (conference_dates, apply_conference_reads), and it is counted here
+and left alone. A row the owner ruled never swept (`sled: false` or
+`harvest: false`: the SNA food floor) is skipped, by the same test the sweep and
+the intake use.
+
+WHAT A CHECK DOES, AND WHAT IT WILL NOT SAY.
+  - A row WITH an exhibitor_url is re-swept (sweep_exhibitors.sweep) and the
+    result staged through sweep_exhibitors' own rules: a re-read ADDS names and
+    never replaces a find, and a refusal never overwrites one.
+  - A row WITHOUT one has its own event page read for a link to an exhibitor
+    list (the words find_event_directories already uses), and each such page is
+    asked whether it is a list of companies by the sweep's own harvest and
+    quality. Only a page graded `good` is taken, and only when the year its link
+    shows is the edition's. A `mixed` one is not taken: it is named in the note
+    for a person. A list for another year is not taken either.
+  - What a check records on the row is `floor_checked_on`, `floor_check` and
+    `floor_check_note` - and `floor_check` is one of:
+        floor_read       the address on file answered with names (staged)
+        floor_found      a list of companies was found and its address filed
+        not_found_yet    the pages we could read have no list of companies
+                         YET. It is a statement about today, never "there is
+                         none": the next check is when it is due again.
+        needs_person     a page that might be a list, which a program may not rule
+        not_a_floor      the address on file answered but is not a list today
+        unreadable       we could not fetch a page; we learned nothing
+        no_event_page    the row has no event page to look at
+  - It writes nothing to companies.json, and no name reaches the board from
+    here: a staged floor goes on through the reader and intake exactly as it
+    did (read_floor.py, conference_intake.py).
+
+Rows whose floor is a browser's to read (fetchability js-walled, image, picture,
+pdf) AND already carry an address are not fetched: a fetch of them learns
+nothing. Inside 90 days they are listed for a browser or a reader to open.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import json
+import pathlib
+import re
+import sys
+import urllib.parse as up
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT / "scripts"))
+
+import ats                                              # noqa: E402
+import conference_dates as cd                           # noqa: E402
+import sweep_exhibitors as sweep                        # noqa: E402
+import find_event_directories as fed                    # noqa: E402
+
+# (days out, up to and including) -> days between checks. The last row is the
+# rest. One table, because the owner's rule is one sentence.
+CADENCE = ((90, 7), (180, 30), (None, 90))
+DEFAULT_LIMIT = 30
+MAX_CANDIDATES = 3
+
+# The words an organiser puts on a link to its floor, and the anchor reader, are
+# find_event_directories' own (it found the chapter events' floors with them).
+DIRECTORY_LINK = fed.DIRECTORY_LINK
+
+# Fetching these learns nothing: the list is drawn by a script, an image or a PDF.
+BROWSER_ONLY = {"js-walled", "image", "picture", "pdf"}
+
+KINDS = ("floor_read", "floor_found", "not_found_yet", "needs_person",
+         "not_a_floor", "unreadable", "no_event_page")
+
+
+# ---------------------------------------------------------------- the clock
+
+def every(days_out: int) -> int:
+    """Days between checks for an event this many days away."""
+    for upto, gap in CADENCE:
+        if upto is None or days_out <= upto:
+            return gap
+    return CADENCE[-1][1]
+
+
+def _day(s) -> dt.date | None:
+    try:
+        return dt.date.fromisoformat(str(s)[:10])
+    except (TypeError, ValueError):
+        return None
+
+
+def key(c: dict) -> str:
+    return str(c.get("event_tag") or c.get("conference") or "")
+
+
+def plan(conferences: list, today: dt.date) -> dict:
+    """Sort every conference into the one place it belongs today. No network.
+
+    due        floors to ask about now, nearest event first
+    waiting    asked recently enough; each with the day it falls due
+    browser    has an address, but a browser or a reader must open it (<= 90 days)
+    held       the edition has started or passed - the dates engine's
+    undated    no date we can read - the dates engine's
+    never      ruled never swept by the owner
+    """
+    out = {"due": [], "waiting": [], "browser": [], "held": [], "undated": [], "never": []}
+    for c in conferences:
+        if sweep.never_swept(c):
+            out["never"].append(c)
+            continue
+        start = cd.parsed(c.get("dates") or "")
+        if start is None:
+            out["undated"].append(c)
+            continue
+        days_out = (start - today).days
+        if days_out < 0:
+            out["held"].append(c)
+            continue
+        gap = every(days_out)
+        last = _day(c.get("floor_checked_on"))
+        row = {"conf": c, "start": start, "days_out": days_out, "every": gap,
+               "last": last, "next_due": (last + dt.timedelta(days=gap)) if last else today}
+        if c.get("exhibitor_url") and c.get("fetchability") in BROWSER_ONLY:
+            if days_out <= CADENCE[0][0]:
+                out["browser"].append(row)
+            continue
+        if last is None or (today - last).days >= gap:
+            out["due"].append(row)
+        else:
+            out["waiting"].append(row)
+    out["due"].sort(key=lambda r: (r["days_out"], key(r["conf"])))
+    out["waiting"].sort(key=lambda r: r["next_due"])
+    out["browser"].sort(key=lambda r: r["days_out"])
+    return out
+
+
+# ------------------------------------------------------------------ a check
+
+def _text(url: str) -> str | None:
+    try:
+        return ats._page(url).text
+    except Exception:                                   # noqa: BLE001
+        return None
+
+
+def _years(c: dict, start: dt.date) -> set:
+    """The editions a list may honestly belong to for this row: the year its
+    dates describe, and the year its tag carries (a row tagged `ICMA 2026` whose
+    dates are 2027's carries both)."""
+    ys = {str(start.year)}
+    ys.update(re.findall(r"\b(20\d\d)\b", str(c.get("event_tag") or "")))
+    return ys
+
+
+def _other_year(text: str, url: str, years: set) -> str | None:
+    """A year in the link's words or address that is not this edition's."""
+    for y in re.findall(r"(?<!\d)(20\d\d)(?!\d)", f"{text} {up.unquote(url)}"):
+        if y not in years:
+            return y
+    return None
+
+
+def candidates(page: str, base: str) -> list:
+    """Links on the event's own page that look like a way to its floor."""
+    seen, out = set(), []
+    for text, href in fed.links(page, base):
+        if href.lower().split("?")[0].endswith((".pdf", ".doc", ".docx", ".zip")):
+            continue
+        if not (DIRECTORY_LINK.search(text) or DIRECTORY_LINK.search(href)):
+            continue
+        norm = href.rstrip("/")
+        if norm in seen or norm == base.rstrip("/"):
+            continue
+        seen.add(norm)
+        out.append((text, href))
+    return out[:MAX_CANDIDATES]
+
+
+def ruled_not_a_floor(tag: str | None) -> bool:
+    """A reader read the floor staged for `tag` and found nothing real on it
+    (read_floor.apply writes found: false with a "reader: ..." why). The same
+    test as apply_conference_reads._ruled_not_a_floor, which is not imported
+    because it brings the whole admin with it."""
+    if not tag:
+        return False
+    safe = re.sub(r"[^A-Za-z0-9]+", "_", str(tag)).strip("_")
+    try:
+        d = json.loads((sweep.DATA / f"exhibitors_{safe}.json").read_text())
+    except (OSError, json.JSONDecodeError):
+        return False
+    return d.get("found") is False and str(d.get("why") or "").startswith("reader:")
+
+
+_FETCH_FAIL = re.compile(r"^\w*(Error|Exception|Timeout|Warning)\b")
+
+
+def check(c: dict, today: dt.date) -> dict:
+    """One conference, asked once. Returns the outcome; writes nothing.
+
+    {"kind", "note", "staged" (a sweep result or None),
+     "exhibitor_url" / "exhibitor_url_source" (only on floor_found)}
+    """
+    start = cd.parsed(c.get("dates") or "") or today
+    held = c.get("exhibitor_url")
+
+    if held:
+        st = sweep.sweep(c)
+        if st.get("found"):
+            # A READER'S "THIS PAGE IS NOT A FLOOR" STANDS UNLESS THE PAGE NOW
+            # READS AS COMPANIES. merge_into lets a re-read over that ruling stage
+            # the names the reader never dropped - right for a menu that grew a
+            # floor (Government Fleet Expo), wrong for a job board, whose "names"
+            # are new every week: ACCG's marketplace page, ruled a job board, was
+            # re-staged as 9 county job titles by this script's first run
+            # (2026-12-03, undone). Only a list graded `good` reopens the ruling.
+            if ruled_not_a_floor(c.get("event_tag")) and st.get("quality") != "good":
+                return {"kind": "not_a_floor", "staged": None,
+                        "note": (f"a reader ruled this page not a floor; today it reads "
+                                 f"{len(st['exhibitors'])} name(s) graded {st.get('quality')}, "
+                                 f"not a list of companies - the ruling stands")}
+            return {"kind": "floor_read", "staged": st,
+                    "note": f"{len(st['exhibitors'])} name(s) read from the address on file"}
+        why = str(st.get("why") or "")
+        kind = "unreadable" if _FETCH_FAIL.match(why) else "not_a_floor"
+        return {"kind": kind, "staged": None,
+                "note": (why or "the address on file answered with no list")[:190]}
+
+    url = c.get("url")
+    if not url:
+        return {"kind": "no_event_page", "staged": None,
+                "note": "the row has no event page to read for a link to its floor"}
+    page = _text(url)
+    if page is None:
+        return {"kind": "unreadable", "staged": None,
+                "note": f"could not read the event page {url}"[:190]}
+
+    cands = candidates(page, url)
+    if not cands:
+        return {"kind": "not_found_yet", "staged": None,
+                "note": f"no link to an exhibitor list on {url}"[:190]}
+
+    years = _years(c, start)
+    notes, person = [], None
+    for text, href in cands:
+        other = _other_year(text, href, years)
+        sub = _text(href)
+        if sub is None:
+            notes.append(f"{href} did not answer")
+            continue
+        names = sweep.harvest(sub, sweep.host_of(c.get("event_tag")))
+        if sweep.suspicious(names) or sweep.reads_as_a_menu(names):
+            notes.append(f"{href} reads as the site's own pages")
+            continue
+        grade, why = sweep.quality(names)
+        if grade == "good" and other:
+            person = person or f"{href} is a list of {len(names)} names but its link says {other}, not this edition ({'/'.join(sorted(years))})"
+            continue
+        if grade == "good":
+            st = sweep.sweep({**c, "exhibitor_url": href})
+            if st.get("found"):
+                return {"kind": "floor_found", "staged": st, "exhibitor_url": href,
+                        "exhibitor_url_source": (
+                            f"found {today.isoformat()} by scripts/floor_recheck.py: a link "
+                            f"'{text[:60]}' on the event's own page {url}; "
+                            f"{len(st['exhibitors'])} company names, graded good"),
+                        "note": f"{len(st['exhibitors'])} name(s) at {href}"}
+            notes.append(f"{href} did not stage")
+            continue
+        if grade == "mixed" and len(names) >= sweep.MIN_NAMES:
+            person = person or f"{href} may be a list ({len(names)} names, mixed) - worth a look"
+            continue
+        notes.append(f"{href} graded {grade}")
+    if person:
+        return {"kind": "needs_person", "staged": None, "note": person[:190]}
+    return {"kind": "not_found_yet", "staged": None,
+            "note": (f"{len(cands)} exhibitor-looking link(s) on the event page, none a list "
+                     f"of companies today: " + "; ".join(notes))[:190]}
+
+
+# ------------------------------------------------------------------ writing
+
+def apply_outcomes(rows: list, outcomes: dict, today: dt.date) -> list:
+    """Stamp each checked row, in place. Returns what changed, one line each.
+
+    A row is touched only if it was checked. An address is filed only on a
+    floor_found and only where the row has none (a found list never replaces
+    an address a person or a reader put there).
+    """
+    changed = []
+    for c in rows:
+        o = outcomes.get(key(c))
+        if not o:
+            continue
+        c["floor_checked_on"] = today.isoformat()
+        c["floor_check"] = o["kind"]
+        c["floor_check_note"] = o["note"]
+        line = f"{o['kind']:13} {key(c)[:34]:34} {o['note'][:70]}"
+        if o["kind"] == "floor_found" and not c.get("exhibitor_url"):
+            c["exhibitor_url"] = o["exhibitor_url"]
+            c["exhibitor_url_source"] = o["exhibitor_url_source"]
+        changed.append(line)
+    return changed
+
+
+def _dump(doc) -> str:
+    return json.dumps(doc, indent=1, ensure_ascii=False) + "\n"
+
+
+def write(outcomes: dict, today: dt.date, path: pathlib.Path | None = None) -> list:
+    """Re-read the catalogue, stamp only the checked rows, write it atomically.
+
+    Read again here, not carried from the start of the run: a run can take
+    minutes and another stage may have written the file meanwhile.
+    """
+    path = path or DATA / "conferences.json"
+    doc = json.loads(path.read_text())
+    rows = doc["conferences"] if isinstance(doc, dict) else doc
+    changed = apply_outcomes(rows, outcomes, today)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(_dump(doc))
+    json.loads(tmp.read_text())                         # it parses or nothing moves
+    tmp.replace(path)
+    return changed
+
+
+# --------------------------------------------------------------------- CLI
+
+def _show(p: dict, today: dt.date, limit: int) -> None:
+    def line(r):
+        c = r["conf"]
+        last = r["last"].isoformat() if r["last"] else "never"
+        return (f"  {r['days_out']:4}d  every {r['every']:2}d  last {last:10}  "
+                f"{key(c)[:30]:30} {'url' if c.get('exhibitor_url') else 'NO URL'}")
+    print(f"floor recheck, {today.isoformat()}: {len(p['due'])} due, {len(p['waiting'])} not yet, "
+          f"{len(p['browser'])} for a browser, {len(p['held'])} held or past (dates engine), "
+          f"{len(p['undated'])} undated (dates engine), {len(p['never'])} never swept")
+    if p["due"]:
+        print(f"\nDUE, nearest first (a run takes {limit}):")
+        for r in p["due"][:60]:
+            print(line(r))
+    if p["browser"]:
+        print("\nNEEDS A BROWSER OR READER (address on file, the list is not in the page's text):")
+        for r in p["browser"]:
+            print(f"  {r['days_out']:4}d  {key(r['conf'])[:30]:30} {r['conf'].get('exhibitor_url')}")
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--run", action="store_true", help="check the due floors (network)")
+    ap.add_argument("--write", action="store_true", help="stage floors and stamp the rows")
+    ap.add_argument("--tag", help="one event tag, due or not")
+    ap.add_argument("--limit", type=int, default=DEFAULT_LIMIT)
+    ap.add_argument("--today", help="YYYY-MM-DD, for a dry look at another day")
+    ap.add_argument("--json", help="write the plan and outcomes here")
+    a = ap.parse_args()
+
+    today = _day(a.today) or dt.date.today()
+    conf = json.loads((DATA / "conferences.json").read_text())["conferences"]
+    p = plan(conf, today)
+    _show(p, today, a.limit)
+
+    todo = p["due"]
+    if a.tag:
+        todo = [r for r in p["due"] + p["waiting"] if (r["conf"].get("event_tag") or "") == a.tag]
+        if not todo:
+            print(f"\n  {a.tag!r} is not a live conference with a date to come.")
+            return 1
+    todo = todo[:a.limit]
+
+    outcomes: dict = {}
+    if a.run:
+        print(f"\nchecking {len(todo)}:")
+        for r in todo:
+            c = r["conf"]
+            o = check(c, today)
+            outcomes[key(c)] = o
+            print(f"  {o['kind']:13} {key(c)[:30]:30} {o['note'][:80]}")
+        tally = {k: sum(1 for o in outcomes.values() if o["kind"] == k) for k in KINDS}
+        print("\n  " + ", ".join(f"{n} {k}" for k, n in tally.items() if n))
+        if a.write:
+            staged = 0
+            for o in outcomes.values():
+                if o.get("staged") and sweep.stage_write(o["staged"], o["staged"].get("event_tag")
+                                                         or o["staged"].get("conference")):
+                    staged += 1
+            changed = write(outcomes, today)
+            print(f"  stamped {len(changed)} row(s) in conferences.json; {staged} floor(s) staged "
+                  f"in data/exhibitors_*.json. NOTHING has reached the board: read the "
+                  f"staged floors (read_floor.py brief) and run conference_intake.py as before.")
+        else:
+            print("  LOOKED ONLY. --write to stage floors and stamp the rows.")
+    elif a.write:
+        print("\n  --write needs --run.")
+        return 2
+
+    if a.json:
+        pathlib.Path(a.json).write_text(json.dumps({
+            "today": today.isoformat(),
+            "due": [{"event_tag": key(r["conf"]), "days_out": r["days_out"], "every": r["every"]}
+                    for r in p["due"]],
+            "browser": [{"event_tag": key(r["conf"]), "url": r["conf"].get("exhibitor_url"),
+                         "days_out": r["days_out"]} for r in p["browser"]],
+            "outcomes": {k: {"kind": o["kind"], "note": o["note"],
+                             "exhibitor_url": o.get("exhibitor_url")} for k, o in outcomes.items()},
+        }, indent=1) + "\n")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

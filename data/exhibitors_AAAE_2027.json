@@ -3,7 +3,7 @@
  "conference": "AAAE Annual",
  "found": true,
  "source_url": "https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm",
- "source_note": "Read from https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm by scripts/sweep_exhibitors.py. 141 name(s), 0 with a website the page itself linked. Quality: good (52% carry a corporate marker, 0% name a site section, 1% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one.",
+ "source_note": "Read from https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm by scripts/sweep_exhibitors.py. 141 name(s), 0 with a website the page itself linked. Quality: good (52% carry a corporate marker, 0% name a site section, 1% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 9 name(s) re-swept from https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm by scripts/sweep_exhibitors.py on 2026-12-03; 5 a reader had dropped stayed dropped.",
  "exhibitors": [
   {
    "name": "33 ALERTS",
@@ -11,6 +11,10 @@
   },
   {
    "name": "ABM",
+   "website": null
+  },
+  {
+   "name": "Ace Parking Management, Inc.",
    "website": null
   },
   {
@@ -35,6 +39,10 @@
   },
   {
    "name": "Aerosimple, LLC",
+   "website": null
+  },
+  {
+   "name": "Aerosweep North America",
    "website": null
   },
   {
@@ -87,6 +95,10 @@
   },
   {
    "name": "Arconas",
+   "website": null
+  },
+  {
+   "name": "Argus Consulting, Inc.",
    "website": null
   },
   {
@@ -145,6 +157,10 @@
    }
   },
   {
+   "name": "Capital Signs, Inc.",
+   "website": null
+  },
+  {
    "name": "Chargerback Lost and Found Solutions",
    "website": null,
    "is_govtech": true,
@@ -178,6 +194,10 @@
   },
   {
    "name": "D.S. Brown Company",
+   "website": null
+  },
+  {
+   "name": "Daifuku",
    "website": null
   },
   {
@@ -253,6 +273,10 @@
    "website": null
   },
   {
+   "name": "Geopro Consultants, LLC",
+   "website": null
+  },
+  {
    "name": "Gibraltar Perimeter Security, LP",
    "website": null
   },
@@ -278,6 +302,14 @@
   },
   {
    "name": "HOG Technologies",
+   "website": null
+  },
+  {
+   "name": "Hounder",
+   "website": null
+  },
+  {
+   "name": "HUB Parking Technology USA, Inc.",
    "website": null
   },
   {
@@ -365,7 +397,7 @@
    "website": null
   },
   {
-   "name": "Nashville International Airport®",
+   "name": "Nashville International Airport\u00ae",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "reader: Public airport authority, government entity",
@@ -486,6 +518,10 @@
   },
   {
    "name": "RS&H",
+   "website": null
+  },
+  {
+   "name": "Rubbermaid Commercial Products",
    "website": null
   },
   {

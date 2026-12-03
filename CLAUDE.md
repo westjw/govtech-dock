@@ -2690,6 +2690,53 @@ only when the organisation's own page states them.
   and it passed on three reruns. Not understood; written down so the next
   failure is read as the second, not the first.
 
+## The floor recheck clock (owner, 2026-12-03)
+
+The owner: "some dont post new expo halls or exhibitor lists until closer to
+the conferences." So "no exhibitor list found" is a fact about the day it was
+looked for, and the catalogue now says so. Before this, a row with no
+`exhibitor_url` was never looked at again (13 of the 15 upcoming events inside
+150 days that had no floor had no address on file, last checked Oct 15-28), a
+row with one was re-swept every week whether its event was three weeks or
+eighteen months away, and the weekly scrub that was meant to do both had not
+completed a run (the 11-29 run died on its first command, a permission prompt).
+
+`scripts/floor_recheck.py` is the clock. How often a floor is asked about
+depends on the days until the START of the edition the row's `dates` describe:
+**90 days or less: every 7 days; 91 to 180: every 30; more than 180: every
+90.** Nearest event first, `--limit` 30 a run. An edition that has started and
+a row with no readable date belong to the dates engine and are only counted.
+A row ruled never swept (`sled: false` or `harvest: false`) is skipped by the
+same test the sweep and the intake use.
+
+- **With an `exhibitor_url`** the address is re-swept and staged through
+  `sweep_exhibitors.stage_write` (the write half of the sweep, split out so
+  both callers stage by one set of rules: a re-read ADDS names, a refusal never
+  overwrites a find). **Without one**, the event's own page is read for a link
+  to an exhibitor list (find_event_directories' words) and each linked page is
+  asked, by the sweep's own `harvest` and `quality`, whether it is a list of
+  companies. Only `good` is taken, only when the year in its link is the
+  edition's (the year its dates describe or its tag carries); `mixed` is named
+  for a person and a list for another year is never taken.
+- **What it records on the row:** `floor_checked_on`, `floor_check` and
+  `floor_check_note`. `floor_check` is `floor_read`, `floor_found` (the
+  address is filed with its source), `not_found_yet` (the pages we could read
+  have no list YET; never "there is none"), `needs_person`, `not_a_floor`,
+  `unreadable` (we learned nothing) or `no_event_page`. An address is filed
+  only where the row has none.
+- **What it will not do:** write to the board's companies, name a company
+  govtech, or fetch a floor drawn by a script, an image or a PDF (rows with
+  `fetchability` js-walled / image / picture / pdf and an address are listed
+  for a browser or reader inside 90 days). A staged floor goes on through
+  `read_floor.py` and `conference_intake.py` exactly as before.
+- **Not covered:** the staged chapter registries (state_events.json,
+  national_events.json) - `find_event_directories.py` owns those.
+
+`python3 scripts/floor_recheck.py` prints what is due (no network);
+`--run` checks the due ones, `--run --write` stages and stamps. The weekly
+scrub's task file (outside the repo) is to call it in Stage C in place of
+`sweep_exhibitors.py --all`; that edit waits on the owner's word.
+
 ## For exhibitors: what a seller needs to get on a floor (owner, 2026-10-27)
 
 "What other info can we take and include on the page? including links to
@@ -8908,6 +8955,9 @@ wait above, the takeover and the companies left off, across two redraws.
   from schema.json, find their ATS (try the API URL patterns in
   `scripts/ats.py` docstrings), append to companies.json, run selftest, run
   `refresh.py --company <id>`, then `export_xlsx.py`.
+- **Look for floors that are due (the date-aware recheck):** `python3 scripts/floor_recheck.py`
+  lists them, `--run --write` checks and stages them (nearest event first, 30 a
+  run). See "The floor recheck clock".
 - **Read a floor before filing it:** `python3 scripts/read_floor.py brief --out brief.json`
   → agents judge (vendor / supplier / agency / not_a_company / unsure: a
   government body that buys is `agency`, one that sells to government is a

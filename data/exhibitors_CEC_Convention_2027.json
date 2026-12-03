@@ -3,7 +3,7 @@
  "conference": "CEC Convention",
  "found": true,
  "source_url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
- "source_note": "Read from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py. 109 name(s), 5 with a website the page itself linked. Quality: good (18% carry a corporate marker, 0% name a site section, 6% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one.",
+ "source_note": "Read from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py. 109 name(s), 5 with a website the page itself linked. Quality: good (18% carry a corporate marker, 0% name a site section, 6% use the words a site names itself with). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 29 name(s) re-swept from https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318 by scripts/sweep_exhibitors.py on 2026-12-03; 25 a reader had dropped stayed dropped.",
  "exhibitors": [
   {
    "name": "A Rifkin Co-Fitness on the job division",
@@ -100,6 +100,14 @@
     "by": "agent:reader",
     "on": "2026-10-16"
    }
+  },
+  {
+   "name": "Bloomsbury Academic",
+   "website": null
+  },
+  {
+   "name": "Brigham Young University",
+   "website": null
   },
   {
    "name": "Brighter Balance",
@@ -271,6 +279,10 @@
    }
   },
   {
+   "name": "Department of War Education Activity (DoWEA)",
+   "website": null
+  },
+  {
    "name": "Diffit for Teachers",
    "website": null,
    "is_govtech": true,
@@ -371,7 +383,7 @@
    }
   },
   {
-   "name": "Guided Hands® by ImaginAble Solutions",
+   "name": "Guided Hands\u00ae by ImaginAble Solutions",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "reader: Guided Hands assistive writing device; hardware only",
@@ -489,6 +501,10 @@
    "is_govtech": null
   },
   {
+   "name": "Kent State University",
+   "website": null
+  },
+  {
    "name": "Kid Spark Education",
    "website": null,
    "is_govtech": false,
@@ -499,6 +515,10 @@
     "by": "agent:reader",
     "on": "2026-10-16"
    }
+  },
+  {
+   "name": "Kids Thrive",
+   "website": null
   },
   {
    "name": "Lakeshore Learning Materials",
@@ -561,6 +581,14 @@
    }
   },
   {
+   "name": "LifeCourse Nexus",
+   "website": null
+  },
+  {
+   "name": "Mastermind Cognitive Training",
+   "website": null
+  },
+  {
    "name": "Math Teachers Press, Inc.",
    "website": null,
    "is_govtech": false,
@@ -583,6 +611,18 @@
     "by": "agent:reader",
     "on": "2026-10-16"
    }
+  },
+  {
+   "name": "McGraw Hill",
+   "website": null
+  },
+  {
+   "name": "Miami University",
+   "website": null
+  },
+  {
+   "name": "Michigan Association of Administrators of Special Education (MAASE)",
+   "website": null
   },
   {
    "name": "Montana School Recruitment Project",
@@ -619,6 +659,14 @@
     "by": "agent:reader",
     "on": "2026-10-16"
    }
+  },
+  {
+   "name": "National Professional Resources, Inc.",
+   "website": null
+  },
+  {
+   "name": "Nevada General Curriculum Access Center (UNLV)",
+   "website": null
   },
   {
    "name": "New Story",
@@ -679,6 +727,10 @@
    "is_govtech": null
   },
   {
+   "name": "OAPSA",
+   "website": null
+  },
+  {
    "name": "OATECA",
    "website": null,
    "read": {
@@ -702,6 +754,10 @@
    }
   },
   {
+   "name": "Ori Learning",
+   "website": null
+  },
+  {
    "name": "Ozzystory",
    "website": null,
    "read": {
@@ -711,6 +767,10 @@
     "on": "2026-10-16"
    },
    "is_govtech": null
+  },
+  {
+   "name": "Paxton/Patterson",
+   "website": null
   },
   {
    "name": "Plural Publishing",
@@ -725,6 +785,10 @@
    }
   },
   {
+   "name": "Positive Education Program",
+   "website": null
+  },
+  {
    "name": "PRC-Saltillo",
    "website": null,
    "is_govtech": true,
@@ -735,6 +799,10 @@
     "by": "agent:reader",
     "on": "2026-10-16"
    }
+  },
+  {
+   "name": "Provia Education Workforce Solutions",
+   "website": null
   },
   {
    "name": "PSI",
@@ -760,6 +828,10 @@
    }
   },
   {
+   "name": "Reading Horizons",
+   "website": null
+  },
+  {
    "name": "Real OT Solutions",
    "website": null,
    "is_govtech": false,
@@ -770,6 +842,14 @@
     "by": "agent:reader",
     "on": "2026-10-16"
    }
+  },
+  {
+   "name": "Rethink Ed",
+   "website": null
+  },
+  {
+   "name": "Safety-Care by QBS",
+   "website": null
   },
   {
    "name": "Salt Creek Learning",
@@ -844,6 +924,14 @@
    }
   },
   {
+   "name": "Southern Methodist University: SCALE-UP",
+   "website": null
+  },
+  {
+   "name": "Specialized Education Services, Inc",
+   "website": null
+  },
+  {
    "name": "SpedSync",
    "website": null,
    "is_govtech": true,
@@ -880,6 +968,14 @@
    }
   },
   {
+   "name": "Student Run Enterprises",
+   "website": null
+  },
+  {
+   "name": "Tally100",
+   "website": null
+  },
+  {
    "name": "Tandem",
    "website": null,
    "read": {
@@ -903,6 +999,14 @@
    }
   },
   {
+   "name": "TFH Special Need Toys",
+   "website": null
+  },
+  {
+   "name": "TORSH",
+   "website": null
+  },
+  {
    "name": "TouchMath",
    "website": null,
    "is_govtech": false,
@@ -913,6 +1017,10 @@
     "by": "agent:reader",
     "on": "2026-10-16"
    }
+  },
+  {
+   "name": "Ukeru Systems (Grafton Integrated Health Network)",
+   "website": null
   },
   {
    "name": "University of Florida Literacy Institute (UFLI)",
@@ -952,6 +1060,14 @@
   },
   {
    "name": "Vasco Electronics LLC",
+   "website": null
+  },
+  {
+   "name": "Wellness Pavilion",
+   "website": null
+  },
+  {
+   "name": "Whole Selves",
    "website": null
   },
   {

@@ -41241,6 +41241,245 @@ CONF_DATE_CASES = [
 ]
 
 
+def check_floor_recheck_follows_the_date_and_never_calls_absence_final() -> int:
+    """An exhibitor list is looked for again as its event comes close.
+
+    THE OWNER'S WORD, 2026-12-03: "some dont post new expo halls or exhibitor
+    lists until closer to the conferences". The catalogue had no way to say
+    "we looked in October and the list was not up": 13 of the 15 upcoming
+    events inside 150 days with no floor had no address on file at all, last
+    looked at Oct 15-28, and nothing asked again. scripts/floor_recheck.py puts
+    each floor on a clock set by the days until its event (7 / 30 / 90) and
+    records what it found as a statement about TODAY.
+
+    The failures this pins: a clock that treats a far event like a near one
+    (cost) or a near one like a far one (the list is missed for months); a
+    check that turns "no list on the pages we could read" into "no list"; a
+    list for another year taken as this edition's; a menu or a sponsorship
+    page taken as a floor; a found address replacing one a person put there;
+    a write that touches a row nobody checked or reformats the catalogue; and
+    anything from here reaching companies.json.
+    """
+    import floor_recheck as fr
+    import find_event_directories as fed
+    import sweep_exhibitors as sw
+    errors = 0
+    D = dt.date
+
+    # ---- the clock
+    for days, want in ((0, 7), (90, 7), (91, 30), (180, 30), (181, 90), (700, 90)):
+        if fr.every(days) != want:
+            errors += fail(f"floor_recheck.every({days}) = {fr.every(days)}, expected {want}")
+    if fr.DIRECTORY_LINK is not fed.DIRECTORY_LINK:
+        errors += fail("floor_recheck copies the directory-link words instead of using find_event_directories'")
+
+    today = D(2027, 1, 1)
+    def row(tag, dates, last=None, **kw):
+        r = {"conference": tag, "event_tag": tag, "dates": dates, "url": f"https://{tag.lower()}.test/"}
+        if last is not None:
+            r["floor_checked_on"] = (today - dt.timedelta(days=last)).isoformat()
+        r.update(kw)
+        return r
+    rows = [
+        row("Near-new", "February 1, 2027"),                       # 31d, never asked: due
+        row("Near-fresh", "March 1, 2027", last=3),                # 59d, asked 3d ago: waiting
+        row("Near-stale", "March 2, 2027", last=8),                # 60d, asked 8d ago: due
+        row("Mid-fresh", "May 1, 2027", last=20),                  # 120d, 20d ago: waiting
+        row("Mid-stale", "May 2, 2027", last=31),                  # 121d, 31d ago: due
+        row("Far-fresh", "June 1, 2028", last=60),                 # 517d, 60d ago: waiting
+        row("Far-stale", "June 2, 2028", last=91),                 # due
+        row("Past", "October 1, 2026"),                            # held
+        row("Undated", "to be announced"),                         # undated
+        row("Never-harvest", "February 2, 2027", harvest=False),   # owner: never swept (SNA)
+        row("Never-sled", "February 3, 2027", sled=False),
+        row("Walled-near", "February 4, 2027", exhibitor_url="https://w.test/x", fetchability="js-walled"),
+        row("Walled-far", "August 4, 2027", exhibitor_url="https://w.test/y", fetchability="js-walled"),
+    ]
+    p = fr.plan(rows, today)
+    got = {k: [fr.key(r["conf"] if isinstance(r, dict) and "conf" in r else r) for r in v] for k, v in p.items()}
+    want = {"due": ["Near-new", "Near-stale", "Mid-stale", "Far-stale"],
+            "waiting": None, "browser": ["Walled-near"], "held": ["Past"],
+            "undated": ["Undated"], "never": ["Never-harvest", "Never-sled"]}
+    for k, w in want.items():
+        if w is not None and got[k] != w:
+            errors += fail(f"floor_recheck.plan: {k} = {got[k]}, expected {w}")
+    if sorted(got["waiting"]) != ["Far-fresh", "Mid-fresh", "Near-fresh"]:
+        errors += fail(f"floor_recheck.plan: waiting = {got['waiting']}")
+    if "Walled-far" in got["due"] + got["waiting"] + got["browser"]:
+        errors += fail("a browser-only floor more than 90 days out is listed for a browser")
+    if sum(len(v) for v in got.values()) != len(rows) - 1:           # Walled-far is in no list
+        errors += fail("floor_recheck.plan lost or doubled a conference")
+
+    # ---- a check, against pages that are not real
+    names = ["Alder Systems Inc", "Birch Water Technologies LLC", "Cedar Fleet Solutions Inc",
+             "Dune Analytics Corp", "Elm Traffic Systems Inc", "Fir Permitting Software LLC",
+             "Gum Records Inc", "Hazel Utility Billing Corp", "Ivy Paving Co", "Juniper GIS Inc",
+             "Kauri Courts Software LLC", "Larch Transit Systems Inc", "Maple Telematics Inc",
+             "Neem Waste Technologies LLC", "Oak Radio Corp", "Pine Parking Solutions Inc",
+             "Quince Assessors Inc", "Rowan Permit Systems LLC", "Spruce 911 Technologies Inc",
+             "Teak Sensors Corp"]
+    good = "<h1>Exhibitors</h1>" + "".join(
+        f'<a href="https://x{i}.example.com">{n}</a>' for i, n in enumerate(names))
+    menu = "".join(f'<a href="/p{i}">{n}</a>' for i, n in enumerate(
+        ["About Us Overview", "Back to Home", "Contact Us", "Board of Directors", "Member Login",
+         "Resources Overview", "Events Overview", "News Overview", "Sponsors Overview",
+         "Advocacy Overview", "Careers Overview", "Press Overview"]))
+    pages = {
+        "https://ev.test/2027": '<a href="/exhibitor-list-2027">Exhibitor List 2027</a><a href="/about">About</a>',
+        "https://ev.test/exhibitor-list-2027": good,
+        "https://old.test/2027": '<a href="/exhibitors-2025">2025 Exhibitors</a>',
+        "https://old.test/exhibitors-2025": good,
+        "https://spon.test/2027": '<a href="/sponsorship">Sponsorship opportunities</a>',
+        "https://spon.test/sponsorship": menu,
+        "https://bare.test/2027": '<a href="/about">About</a><a href="/hotel">Hotel</a>',
+        "https://onfile.test/floor": good,
+        "https://onfile-menu.test/floor": menu,
+        "https://pdf.test/2027": '<a href="/prospectus.pdf">Exhibit prospectus</a>',
+    }
+    class R:
+        def __init__(self, t): self.text = t
+    def fake_page(url, **k):
+        if url not in pages:
+            raise OSError("no answer")
+        return R(pages[url])
+    saved = fr.ats._page
+    fr.ats._page = fake_page
+    try:
+        base = {"conference": "X", "event_tag": "X 2027", "dates": "April 5, 2027"}
+        c = fr.check({**base, "url": "https://ev.test/2027"}, today)
+        if c["kind"] != "floor_found" or c.get("exhibitor_url") != "https://ev.test/exhibitor-list-2027" \
+                or not (c["staged"] or {}).get("found") or len(c["staged"]["exhibitors"]) != 20:
+            errors += fail(f"a good list linked from the event's own page was not found: {c['kind']} {c['note']}")
+        if "found" not in c.get("exhibitor_url_source", ""):
+            errors += fail("a found address carries no source")
+        c = fr.check({**base, "url": "https://old.test/2027"}, today)
+        if c["kind"] != "needs_person" or c.get("exhibitor_url"):
+            errors += fail(f"a list for 2025 was taken for the 2027 edition: {c['kind']}")
+        c = fr.check({**base, "url": "https://spon.test/2027"}, today)
+        if c["kind"] != "not_found_yet":
+            errors += fail(f"a sponsorship menu was taken as a floor: {c['kind']}")
+        c = fr.check({**base, "url": "https://bare.test/2027"}, today)
+        if c["kind"] != "not_found_yet" or "no link" not in c["note"]:
+            errors += fail(f"an event page with no exhibitor link reads {c['kind']}: {c['note']}")
+        if "there is none" in c["note"].lower() or "no exhibitors" in c["note"].lower():
+            errors += fail("not_found_yet says there is no list; it may only say none was found")
+        c = fr.check({**base, "url": "https://pdf.test/2027"}, today)
+        if c["kind"] != "not_found_yet":
+            errors += fail(f"a prospectus PDF was fetched as a floor: {c['kind']}")
+        c = fr.check({**base, "url": "https://gone.test/2027"}, today)
+        if c["kind"] != "unreadable":
+            errors += fail(f"a page that did not answer reads {c['kind']}, not unreadable")
+        c = fr.check({**base}, today)
+        if c["kind"] != "no_event_page":
+            errors += fail(f"a row with no event page reads {c['kind']}")
+        c = fr.check({**base, "exhibitor_url": "https://onfile.test/floor"}, today)
+        if c["kind"] != "floor_read" or not (c["staged"] or {}).get("found"):
+            errors += fail(f"the address on file, answering with names, reads {c['kind']}")
+        c = fr.check({**base, "exhibitor_url": "https://onfile-menu.test/floor"}, today)
+        if c["kind"] != "not_a_floor":
+            errors += fail(f"the address on file, answering with a menu, reads {c['kind']}")
+        c = fr.check({**base, "exhibitor_url": "https://gone.test/floor"}, today)
+        if c["kind"] != "unreadable":
+            errors += fail(f"the address on file, not answering, reads {c['kind']}, not unreadable")
+    finally:
+        fr.ats._page = saved
+
+    # ---- a reader's "not a floor" ruling stands against a page that is not a list of companies
+    # (ACCG's marketplace page is a county job board: this script's first run re-staged 9 job titles)
+    titles = ["Activity Planner Coordinator (FT)", "Administrative Assistant - Road",
+              "Airport Superintendent (FT)", "Chief of Police", "EMT Firefighter (FT)",
+              "Financial Analyst - Finance", "Plant Maintenance Manager - Water System",
+              "Transfer Station Maintenance Operator", "Water Protection Assistant Manager",
+              "Dunn Paving Services Inc"]
+    jobs = "".join(f'<a href="/j{i}">{t}</a>' for i, t in enumerate(titles))
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-ruled-"))
+    saved_data, saved = sw.DATA, fr.ats._page
+    try:
+        sw.DATA = tmp
+        (tmp / "exhibitors_Jobs_2027.json").write_text(json.dumps(
+            {"event_tag": "Jobs 2027", "found": False, "exhibitors": [],
+             "why": "reader: every one of the 4 names was the site's own text, not an exhibitor; this page is not a floor"}))
+        fr.ats._page = lambda url, **k: R({"https://jobs.test/m": jobs, "https://jobs.test/good": good}[url])
+        jc = {"conference": "Jobs", "event_tag": "Jobs 2027", "dates": "April 5, 2027"}
+        c = fr.check({**jc, "exhibitor_url": "https://jobs.test/m"}, today)
+        if c["kind"] != "not_a_floor" or c["staged"] is not None:
+            errors += fail(f"a job board a reader ruled not a floor was re-staged: {c['kind']}")
+        c = fr.check({**jc, "exhibitor_url": "https://jobs.test/good"}, today)
+        if c["kind"] != "floor_read":
+            errors += fail(f"a ruled page that now reads as a list of companies stayed ruled: {c['kind']}")
+        c = fr.check({"conference": "Fresh", "event_tag": "Fresh 2027", "dates": "April 5, 2027",
+                      "exhibitor_url": "https://jobs.test/m"}, today)
+        if c["kind"] == "not_a_floor" and "ruled" in c["note"]:
+            errors += fail("a page nobody ruled on was held to a ruling")
+    finally:
+        sw.DATA, fr.ats._page = saved_data, saved
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # ---- writing: only checked rows, a found address never replaces one on file
+    a = row("Checked", "April 5, 2027", exhibitor_url="https://kept.test/list")
+    b = row("Unchecked", "April 6, 2027")
+    d = row("Found", "April 7, 2027")
+    outs = {"Checked": {"kind": "floor_found", "note": "n", "exhibitor_url": "https://other.test/x",
+                        "exhibitor_url_source": "s"},
+            "Found": {"kind": "floor_found", "note": "n", "exhibitor_url": "https://new.test/x",
+                      "exhibitor_url_source": "s"}}
+    before = json.dumps(b, sort_keys=True)
+    fr.apply_outcomes([a, b, d], outs, today)
+    if a["exhibitor_url"] != "https://kept.test/list":
+        errors += fail("a found address replaced the one already on file")
+    if d.get("exhibitor_url") != "https://new.test/x" or d.get("floor_checked_on") != "2027-01-01":
+        errors += fail("a found address was not filed on a row that had none")
+    if json.dumps(b, sort_keys=True) != before:
+        errors += fail("apply_outcomes touched a row nobody checked")
+
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-recheck-"))
+    try:
+        f = tmp / "conferences.json"
+        f.write_text(fr._dump({"conferences": [row("Ünï", "April 5, 2027"), row("Other", "April 6, 2027")]}))
+        fr.write({"Ünï": {"kind": "not_found_yet", "note": "none yet"}}, today, f)
+        out = json.loads(f.read_text())["conferences"]
+        if out[0].get("floor_check") != "not_found_yet" or "floor_check" in out[1]:
+            errors += fail("write() stamped the wrong rows")
+        if "Ünï" not in f.read_text():
+            errors += fail("write() escaped non-ASCII in the catalogue")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # the catalogue as committed must survive its own writer byte for byte, or
+    # the first --write is a diff of every row
+    raw = (DATA / "conferences.json").read_text()
+    if fr._dump(json.loads(raw)) != raw:
+        errors += fail("floor_recheck would reformat data/conferences.json on its first write")
+
+    # ---- the staging half of the sweep, now shared: a find is never replaced by a refusal
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-stage-"))
+    saved_data = sw.DATA
+    try:
+        sw.DATA = tmp
+        found = {"event_tag": "T 2027", "conference": "T", "found": True, "source_url": "https://t.test/",
+                 "source_note": "", "exhibitors": [{"name": "Alder Systems Inc", "website": None}], "why": None,
+                 "quality": "good"}
+        refused = {**found, "found": False, "exhibitors": [], "why": "HTTPError: 403"}
+        if not sw.stage_write(found, "T 2027"):
+            errors += fail("sweep_exhibitors.stage_write wrote nothing for a find")
+        before = (tmp / "exhibitors_T_2027.json").read_text()
+        sw.stage_write(refused, "T 2027")
+        if (tmp / "exhibitors_T_2027.json").read_text() != before:
+            errors += fail("a refusal overwrote a staged find through stage_write")
+    finally:
+        sw.DATA = saved_data
+        shutil.rmtree(tmp, ignore_errors=True)
+
+    # nothing here reaches the board's companies, and it fetches only through ats
+    src = re.sub(r'""".*?"""', "", (ROOT / "scripts" / "floor_recheck.py").read_text(), flags=re.S)
+    src = re.sub(r"#.*$", "", src, flags=re.M)
+    if "companies.json" in src or "save_decisions" in src or "write_companies" in src:
+        errors += fail("floor_recheck reaches the companies file")
+    if re.search(r"\brequests\b|urllib\.request|urlopen", src):
+        errors += fail("floor_recheck fetches a page by a way other than ats._page")
+    return errors
+
+
 def _import_conference_dates():
     sys.path.insert(0, str(ROOT / "scripts"))
     import conference_dates
@@ -86627,6 +86866,7 @@ def main() -> int:
     errors += check_active_badge_is_shipped_honestly()
     errors += check_conference_dates_engine()
     errors += check_the_date_report_keeps_its_confirmations()
+    errors += check_floor_recheck_follows_the_date_and_never_calls_absence_final()
     errors += check_acquisition_bands_cover_every_strength()
     errors += check_board_stated_mode_and_office()
     errors += check_alert_preview_matches_the_digest()

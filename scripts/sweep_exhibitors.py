@@ -937,6 +937,31 @@ def sweep(conf: dict) -> dict:
     return staged
 
 
+def stage_write(st: dict, tag) -> bool:
+    """Put one swept result into its staged file, through merge_into.
+
+    The write half of the sweep, on its own so that a second caller
+    (scripts/floor_recheck.py) stages a floor by exactly the same rules - a
+    re-read ADDS names and never replaces a find, a refusal never overwrites a
+    find - instead of by a copy of them. True when a file was written.
+    """
+    safe = re.sub(r"[^A-Za-z0-9]+", "_", str(tag)).strip("_")
+    out = DATA / f"exhibitors_{safe}.json"
+    st = merge_into(st, out)
+    if st is None:
+        return False
+    tmp = out.with_suffix(".tmp")
+    tmp.write_text(json.dumps(st, indent=1) + "\n")
+    try:
+        json.loads(tmp.read_text())
+    except json.JSONDecodeError:
+        tmp.unlink(missing_ok=True)
+        print(f"        refused: {out.name} did not parse", file=sys.stderr)
+        return False
+    tmp.replace(out)
+    return True
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--list", action="store_true", help="what is ready to sweep")
@@ -984,20 +1009,7 @@ def main() -> int:
             missed += 1
             print(f"  {'refused':9} {str(tag)[:24]:26} {str(st['why'])[:58]}")
         if a.write:
-            safe = re.sub(r"[^A-Za-z0-9]+", "_", str(tag)).strip("_")
-            out = DATA / f"exhibitors_{safe}.json"
-            st = merge_into(st, out)
-            if st is None:
-                continue
-            tmp = out.with_suffix(".tmp")
-            tmp.write_text(json.dumps(st, indent=1) + "\n")
-            try:
-                json.loads(tmp.read_text())
-            except json.JSONDecodeError:
-                tmp.unlink(missing_ok=True)
-                print(f"        refused: {out.name} did not parse", file=sys.stderr)
-                continue
-            tmp.replace(out)
+            stage_write(st, tag)
 
     print(f"\n  {found} directory(ies) read, {missed} not")
     if a.write:

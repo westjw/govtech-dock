@@ -3,7 +3,7 @@
  "conference": "TRB Annual",
  "found": true,
  "source_url": "https://trb27.myexpoonline.com/exhibitors",
- "source_note": "Read from https://trb27.myexpoonline.com/exhibitors and its offset pages by scripts/sweep_exhibitors.py's sweep(), one page at a time, merged by name: https://trb27.myexpoonline.com/exhibitors: 57; https://trb27.myexpoonline.com/exhibitors?offset=50: 40; https://trb27.myexpoonline.com/exhibitors?offset=100: 55; https://trb27.myexpoonline.com/exhibitors?offset=150: 24; https://trb27.myexpoonline.com/exhibitors?offset=200: 14. 162 name(s). Quality: good (44% carry a corporate marker, 0% name a site section, 3% use the words a site names itself with). Names only.",
+ "source_note": "Read from https://trb27.myexpoonline.com/exhibitors and its offset pages by scripts/sweep_exhibitors.py's sweep(), one page at a time, merged by name: https://trb27.myexpoonline.com/exhibitors: 57; https://trb27.myexpoonline.com/exhibitors?offset=50: 40; https://trb27.myexpoonline.com/exhibitors?offset=100: 55; https://trb27.myexpoonline.com/exhibitors?offset=150: 24; https://trb27.myexpoonline.com/exhibitors?offset=200: 14. 162 name(s). Quality: good (44% carry a corporate marker, 0% name a site section, 3% use the words a site names itself with). Names only. Added 6 name(s) re-swept from https://trb27.myexpoonline.com/exhibitors by scripts/sweep_exhibitors.py on 2026-12-03; 9 a reader had dropped stayed dropped.",
  "exhibitors": [
   {
    "name": "AASHTO",
@@ -153,6 +153,10 @@
    "website": null
   },
   {
+   "name": "ARPA-I",
+   "website": null
+  },
+  {
    "name": "ARRB Systems",
    "website": null,
    "is_govtech": true,
@@ -255,6 +259,18 @@
    }
   },
   {
+   "name": "BTS",
+   "website": null
+  },
+  {
+   "name": "BUYBOARD",
+   "website": null
+  },
+  {
+   "name": "Career Fair Participant List",
+   "website": "https://events.jspargo.com/TRB27/Public/Content.aspx?ID=127032&amp;sortMenu=106002"
+  },
+  {
    "name": "CATT Laboratory",
    "website": null,
    "is_govtech": null,
@@ -276,6 +292,10 @@
     "by": "agent:reader",
     "on": "2026-10-26"
    }
+  },
+  {
+   "name": "Civil Engineering Sciences, a Science Partner Journal",
+   "website": null
   },
   {
    "name": "CM Labs Simulations",
@@ -373,6 +393,10 @@
   },
   {
    "name": "Design-Build Institute of America",
+   "website": null
+  },
+  {
+   "name": "District Department of Transportation",
    "website": null
   },
   {
@@ -880,7 +904,7 @@
    "is_govtech": null
   },
   {
-   "name": "miniSim™ Driving Simulator",
+   "name": "miniSim\u2122 Driving Simulator",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "reader: a public body or school that sells programmes or training to government is a supplier (owner's ruling, 2026-10-23); re-sorted from 'not a company' (2026-10-26)",
