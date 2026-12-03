@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How Lancaster ISD brought board governance into public view with Diligent Community",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/lancaster-isd-case-study"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "IN-DEPTH: Perquisite disclosures would drop sharply under SEC plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/in-depth-perquisite-disclosures-would-drop-sharply-under-sec-plan"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/london-stewardship-series-reflects-on-europes-evolving-activism-landscape"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "How Tripadvisor built a trusted speak-up culture with Diligent Speak Up Manager",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/tripadvisor-case-study"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Why the Elizabeth Holmes documentary wants your board to reconsider the word 'can'",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/elizabeth-holmes-theranos-ai-governance"
   }
  ]
 }

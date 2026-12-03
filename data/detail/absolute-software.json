@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Truly Autonomous Vulnerability & Patch Management, Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/truly-autonomous-vulnerability-patch-management-explained"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/october-2026-patch-tuesday-1404-fixes-and-an-exploited-motw-bypass"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-28",
-   "headline": "What Is Cyber Security Awareness Month? 2026 Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/what-is-cyber-security-awareness-month-2026-guide"
   }
  ]
 }

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Detect Privileged Misuse in Microsoft Sentinel Faster",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://delinea.com/blog/what-your-soc-should-see-after-a-privileged-identity-signs-in"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://delinea.com/blog/ai-agents-are-outpacing-access-governance-in-business-applications"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "AI agent security: Who ran that query?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://delinea.com/blog/ai-agent-security-who-ran-that-query"
   }
  ]
 }

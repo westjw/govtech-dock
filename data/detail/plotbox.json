@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "5 Hidden Costs of Fragmented Deathcare Operations | PlotBox",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://plotbox.com/blog/true-cost-of-fragmented-deathcare-operations"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://plotbox.com/blog/why-enterprise-cemetery-operations-outgrow-legacy-technology"
-  },
-  {
-   "date": "2026-01-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Built-on vs on Purpose-built Cemetery Software: The Right Option for You",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://plotbox.com/blog/built-on-vs-on-purpose-built-cemetery-software"
   }
  ],
  "profile": {

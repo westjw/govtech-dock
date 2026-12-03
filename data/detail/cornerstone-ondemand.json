@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "AI Is Making Workers Feel More Capable; New Cornerstone Research Raises Questions About Whether Their Skills Are Keeping Pace",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cornerstoneondemand.com/company/news-room/press-releases/i-is-making-workers-feel-more-capable-new-cornerstone-research-raises-questions-about-whether-their-skills-are-keeping-pace/"
+  },
+  {
    "date": "2026-10-19",
    "date_source": "index-text",
    "first_seen": "2026-10-21",

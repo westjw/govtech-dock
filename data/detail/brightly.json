@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Managing high-volume healthcare inspections without sacrificing traceability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brightlysoftware.com/blog/managing-high-volume-healthcare-inspections-without-sacrificing-traceability"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -91,22 +100,13 @@
    "url": "https://www.brightlysoftware.com/blog/the-property-tax-squeeze-why-scenario-modeling-is-no-longer-optional"
   },
   {
-   "date": "2026-09-28",
-   "date_source": "time",
+   "date": "2026-09-30",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
-   "headline": "Rethinking healthcare\u2019s approach to infrastructure investment",
+   "headline": "The property tax squeeze: Why scenario modeling is no longer optional",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brightlysoftware.com/blog/ai-aspirations-vs-operational-reality-overcoming-implementation-anxieties"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Rethinking healthcare\u2019s approach to infrastructure investment",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brightlysoftware.com/blog/rethinking-healthcares-approach-to-infrastructure-investment"
   }
  ],
  "profile": {

@@ -622,5 +622,29 @@
   "why": "Likely Wheeler timber bridges; materials/construction, not a tech product",
   "by": "agent:reader",
   "on": "2026-10-15"
+ },
+ {
+  "file": "exhibitors_NACE_2026.json",
+  "name": "2027 Spouse and Guest Program",
+  "verdict": "not_a_company",
+  "why": "association's own programme item (spouse and guest program), not a company",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_NACE_2026.json",
+  "name": "[email protected]",
+  "verdict": "not_a_company",
+  "why": "an obscured email-address placeholder from the page, not a company",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_NACE_2026.json",
+  "name": "Delegate Pricing",
+  "verdict": "not_a_company",
+  "why": "association's own registration page (delegate pricing), not a company",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
  }
 ]

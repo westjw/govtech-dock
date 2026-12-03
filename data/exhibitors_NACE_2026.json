@@ -6,14 +6,6 @@
  "source_note": "Read from https://www.countyengineers.org/2025/12/22/2026-exhibitor-list/ by scripts/sweep_exhibitors.py. 102 name(s), 49 with a website the page itself linked. Quality: menu (29% carry a corporate marker, 6% name a site section, 32% use the words a site names itself with - this reads as the association's own navigation rather than a floor). Names only - nothing here decides whether a company is govtech, and no website was inferred where the page did not give one. Added 3 name(s) re-swept from https://www.countyengineers.org/2025/12/22/2026-exhibitor-list/ by scripts/sweep_exhibitors.py on 2026-12-03; 55 a reader had dropped stayed dropped.",
  "exhibitors": [
   {
-   "name": "2027 Spouse and Guest Program",
-   "website": "https://www.countyengineers.org/2026-spouse-and-guest-program-copy/"
-  },
-  {
-   "name": "[email protected]",
-   "website": null
-  },
-  {
    "name": "Acrow Bridge",
    "website": null,
    "is_govtech": false,
@@ -116,10 +108,6 @@
   {
    "name": "Dareesoft Inc.",
    "website": null
-  },
-  {
-   "name": "Delegate Pricing",
-   "website": "https://www.countyengineers.org/delegate-pricing-2/"
   },
   {
    "name": "Diversified Computer Service, LLC",
@@ -270,7 +258,7 @@
    "website": null
   },
   {
-   "name": "RockAsphalt\u2122",
+   "name": "RockAsphalt™",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "reader: Asphalt paving material product",
@@ -371,6 +359,6 @@
  ],
  "why": null,
  "quality": "read",
- "read_dropped": 56,
+ "read_dropped": 59,
  "quality_was": "menu"
 }

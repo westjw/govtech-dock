@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Best solar-powered air quality sensors for outdoor use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.clarity.io/blog/best-solar-powered-air-quality-sensors-for-outdoor-use"
+  },
+  {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Air quality monitoring subscription services: Cost vs. buying air monitoring equipment",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "update",
    "url": "https://www.clarity.io/blog/webinar-recap-built-for-fire-season-wildfire-smoke-monitoring-product-update"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "The economic benefits of climate and clean air action: A new report by UNEP and CCAC",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.clarity.io/blog/the-economic-benefits-of-climate-and-clean-air-action-a-new-report-by-unep-and-ccac"
   }
  ]
 }

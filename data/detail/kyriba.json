@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "2027 treasury and finance predictions: from visibility to governed, real-time execution",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/treasury-finance-predictions-2027/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kyriba.com/blog/taxonomy-false-confidence-cybersecurity-cfo-attention/"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Before an AI agent moves money, treasury needs to govern its authority",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/govern-ai-agent-payment-authority/"
   }
  ],
  "profile": {

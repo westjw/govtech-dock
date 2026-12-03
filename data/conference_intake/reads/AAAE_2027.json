@@ -135,5 +135,61 @@
   "why": "Page navigation anchor",
   "by": "agent:reader",
   "on": "2026-10-15"
+ },
+ {
+  "file": "exhibitors_AAAE_2027.json",
+  "name": "Ace Parking Management, Inc.",
+  "verdict": "supplier",
+  "why": "airport parking management services company, not a technology product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_AAAE_2027.json",
+  "name": "Aerosweep North America",
+  "verdict": "supplier",
+  "why": "sells runway and airfield sweeping equipment, not a technology product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_AAAE_2027.json",
+  "name": "Argus Consulting, Inc.",
+  "verdict": "supplier",
+  "why": "consulting firm, a professional service rather than a technology product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_AAAE_2027.json",
+  "name": "Capital Signs, Inc.",
+  "verdict": "supplier",
+  "why": "makes and installs signage, a physical-goods supplier",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_AAAE_2027.json",
+  "name": "Daifuku",
+  "verdict": "supplier",
+  "why": "material-handling and baggage-system equipment maker, hardware rather than a software or data product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_AAAE_2027.json",
+  "name": "Geopro Consultants, LLC",
+  "verdict": "supplier",
+  "why": "geotechnical and engineering consultancy, a professional service",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_AAAE_2027.json",
+  "name": "Rubbermaid Commercial Products",
+  "verdict": "supplier",
+  "why": "maker of cleaning and facility products, consumer and commercial goods",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
  }
 ]

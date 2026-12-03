@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "2026 Tax Season Prep with The Mortgage Office",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.themortgageoffice.com/resources/2026-tax-season-prep-with-the-mortgage-office/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",

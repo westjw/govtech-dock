@@ -1028,5 +1028,809 @@
   },
   "read_on": "2026-10-27",
   "by": "agent:conf-facts-2026-10-27"
+ },
+ "3CMA 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [],
+  "deadlines": [],
+  "audience": {
+   "attendance": "over 500 communication and marketing professionals",
+   "who": "communication and marketing professionals from across the country, representing over 40 states",
+   "organiser": "City-County Communications & Marketing Association (3CMA)",
+   "quote": "Sponsoring the Annual Conference provides premium exposure to over 500 communication and marketing professionals from across the country ... With less than 40 competitors in attendance ... attendees representing over 40 states",
+   "source": "https://3cma.org/1027/About-Sponsorship"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "AAAE 2027": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "Booth, 10' x 10' (100 sq. ft.), AAAE member pricing",
+    "amount": "$5,969",
+    "quote": "10' \u00d7 10' Booth 100 sq. ft. Pipe & Drape and Identification Sign 2 $5,969 $8,069",
+    "source": "https://aaae.org/aaaephx/exhibits"
+   },
+   {
+    "what": "Booth, 10' x 10' (100 sq. ft.), non-member pricing",
+    "amount": "$8,069",
+    "quote": "10' \u00d7 10' Booth 100 sq. ft. Pipe & Drape and Identification Sign 2 $5,969 $8,069",
+    "source": "https://aaae.org/aaaephx/exhibits"
+   },
+   {
+    "what": "Corner fee per corner, added to booth price",
+    "amount": "$500",
+    "quote": "Corner fees apply when applicable for $500 per corner.",
+    "source": "https://aaae.org/aaaephx/exhibits"
+   },
+   {
+    "what": "Start-Up Zone kiosk, Basic Package (company must meet the Start-Up Zone criteria)",
+    "amount": "$4,200",
+    "quote": "Basic Package Kiosk 1 product category, 1 standard 5 amp electrical connection and power strip, 1 literature rack, 1 stool, listing in Start-Up Zone section of printed program 1 $4,200",
+    "source": "https://aaae.org/aaaephx/exhibits"
+   },
+   {
+    "what": "Exhibit & Sponsorship Package 4 (1 corner 10'x10' booth, Silver Wings Sponsor)",
+    "amount": "$10,000",
+    "quote": "Package 4 Total Value ($11,969.00) - 1 Corner 10'x10' booth - 1 Floor Decal & Meterboard in High- Traffic Area - Recognition as Silver Wings Sponsor $10,000.00",
+    "source": "https://aaae.org/aaaephx/exhibits"
+   },
+   {
+    "what": "Sponsorship, Notepads and Pens, exclusive (Bronze Wings)",
+    "amount": "$5,000",
+    "quote": "Notepads and Pens* Sponsor Level Benefits: Bronze Wings Exclusive Sponsorship: $5,000",
+    "source": "https://aaae.org/aaaephx/sponsorship"
+   },
+   {
+    "what": "Attendee registration, Corporate Member full conference, early bird",
+    "amount": "$1,160",
+    "quote": "Corporate Member Full Conference $1,160 $1,435",
+    "source": "https://aaae.org/annual"
+   },
+   {
+    "what": "Attendee registration, Corporate Non-Member full conference, early bird",
+    "amount": "$2,255",
+    "quote": "Corporate Non-Member Full Conference $2,255 $2,530",
+    "source": "https://aaae.org/annual"
+   },
+   {
+    "what": "Registration, Exhibitor Additional Personnel, early bird",
+    "amount": "$675",
+    "quote": "Exhibitor Additional Personnel $675 $775",
+    "source": "https://aaae.org/annual"
+   },
+   {
+    "what": "Registration, U.S. Federal Government, early bird",
+    "amount": "$495",
+    "quote": "U.S. Federal Government $495 $595",
+    "source": "https://aaae.org/annual"
+   }
+  ],
+  "links": [
+   {
+    "kind": "booth",
+    "url": "https://s2.goeshow.com/aaae/annual/2027/exhibit_sales.cfm",
+    "source": "https://aaae.org/aaaephx/exhibits"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://maps.goeshow.com/aaae/annual/2027",
+    "source": "https://aaae.org/aaaephx/exhibits"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://aaae.org/hubfs/260501E_Annual%20Exhibits%20Packages%20Contract_Fillable.pdf?hsLang=en",
+    "source": "https://aaae.org/aaaephx/exhibits"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://aaae.org/hubfs/270501S_Annual%20Sponsorship%20Contract_Fillable.pdf?hsLang=en",
+    "source": "https://aaae.org/aaaephx/sponsorship"
+   },
+   {
+    "kind": "registration",
+    "url": "https://s2.goeshow.com/aaae/annual/2027/index.cfm",
+    "source": "https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Early bird registration rates end",
+    "date": "2027-03-26",
+    "quote": "Early bird deadline: March 26, 2027",
+    "source": "https://aaae.org/annual"
+   }
+  ],
+  "audience": {
+   "attendance": "more than 2,700 airport and aviation professionals onsite, including 680+ airport attendees representing 265 unique airports",
+   "who": "airport and aviation professionals",
+   "organiser": "AAAE",
+   "quote": "Connect with more than 2,700 airport and aviation professionals onsite, including 680+ airport attendees representing 265 unique airports. Showcase your brand alongside 230+ exhibitors",
+   "source": "https://aaae.org/aaaephx/exhibits"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "AAMVA 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.aamva.org/about/contact-us?contactid=cabe5622-bd1a-4bbc-9366-b887115221e9",
+    "source": "https://www.aamva.org/events-education/marketing-at-aamva-events"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "who": "key decision makers from motor vehicle and law enforcement agencies across North America; chief administrators and key personnel",
+   "organiser": "American Association of Motor Vehicle Administrators (AAMVA)",
+   "quote": "AAMVA hosts numerous conferences, meetings, and events each year that bring together key decision makers from motor vehicle and law enforcement agencies across North America.",
+   "source": "https://www.aamva.org/events-education/marketing-at-aamva-events"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "AASA 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "Booth, 10x10 inline",
+    "amount": "$2,450",
+    "quote": "10x10 Inline Booth $2,450 (1) Inline",
+    "source": "https://nce.aasa.org/become-an-exhibitor/"
+   },
+   {
+    "what": "Booth, 10x10 corner",
+    "amount": "$2,650",
+    "quote": "10x10 Corner Booth $2,650 (1) Corner",
+    "source": "https://nce.aasa.org/become-an-exhibitor/"
+   },
+   {
+    "what": "Booth, 10x20 double inline",
+    "amount": "$4,900",
+    "quote": "10x20 Double Inline Booth $4,900 (2) Inline",
+    "source": "https://nce.aasa.org/become-an-exhibitor/"
+   },
+   {
+    "what": "Booth, 20x20 island",
+    "amount": "$10,600",
+    "quote": "20x20 Island $10,600 (4) Corners",
+    "source": "https://nce.aasa.org/become-an-exhibitor/"
+   },
+   {
+    "what": "Attendee registration, member, regular rate (register by January 15)",
+    "amount": "$900",
+    "quote": "Member Attendee* Early (Register by October 31): $795 Regular (Register by January 15): $900 Late (Register after January 15): $1,005",
+    "source": "https://nce.aasa.org/registration-fees/"
+   },
+   {
+    "what": "Attendee registration, nonmember, regular rate (register by January 15)",
+    "amount": "$1,130",
+    "quote": "Nonmember Attendee* Early (Register by October 31): $1,025 Regular (Register by January 15): $1,130 Late (Register after January 15): $1,240",
+    "source": "https://nce.aasa.org/registration-fees/"
+   }
+  ],
+  "links": [
+   {
+    "kind": "floor_plan",
+    "url": "https://nce.aasa.org/2027ncefloorplan",
+    "source": "https://nce.aasa.org/become-an-exhibitor/"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://nce.aasa.org/2027nceexhibitorprospectus",
+    "source": "https://nce.aasa.org/become-an-exhibitor/"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://nce.aasa.org/2027ncesponsorprospectus",
+    "source": "https://nce.aasa.org/become-an-exhibitor/"
+   },
+   {
+    "kind": "booth",
+    "url": "https://nce.aasa.org/2027nceexhibitorcontract",
+    "source": "https://nce.aasa.org/become-an-exhibitor/"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://nce.aasa.org/become-an-exhibitor/",
+    "source": "https://nce.aasa.org/"
+   },
+   {
+    "kind": "registration",
+    "url": "https://corereg.cmrus.com/aasa2027/",
+    "source": "https://nce.aasa.org/"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Cancellation with refund (less $100 fee) ends",
+    "date": "2026-12-11",
+    "quote": "Cancellation requests received by Friday, December 11, 2026 will receive a refund minus a $100 cancellation fee.",
+    "source": "https://nce.aasa.org/registration-fees/"
+   }
+  ],
+  "audience": {
+   "who": "high-level school superintendents from all 50 states, who make and influence major purchasing decisions in public education",
+   "organiser": "AASA, The School Superintendents Association",
+   "quote": "you will have face-time with high-level school superintendents from all 50 states, who make and influence major purchasing decisions in public education",
+   "source": "https://nce.aasa.org/become-an-exhibitor/"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "ACA Congress 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "prospectus",
+    "url": "https://user-3IMepYw.cld.bz/American-Correctional-Association-2027-Marketing-Kit",
+    "source": "https://www.aca.org/conferences/advertising-opportunities"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.aca.org/conferences/advertising-opportunities",
+    "source": "https://www.aca.org/conferences"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "attendance": "thousands of corrections professionals",
+   "who": "corrections officials from the county, state and federal levels, as well as from probation and parole and community corrections agencies",
+   "organiser": "American Correctional Association (ACA)",
+   "quote": "As an exhibitor your products and services will be seen by thousands of corrections professionals during the summer Congress and Winter Conference. ... attract corrections officials from the county, state and federal levels",
+   "source": "https://www.aca.org/conferences/advertising-opportunities"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "AJA 2027": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "Booth, 10' x 10' inline",
+    "amount": "$2,100",
+    "quote": "10' \u00d7 10' Inline $2,100",
+    "source": "https://www.americanjail.org/exhibit2027"
+   },
+   {
+    "what": "Booth, 10' x 10' corner (1 corner)",
+    "amount": "$2,800",
+    "quote": "10' \u00d7 10' Corner \u2014 1 Corner $2,800",
+    "source": "https://www.americanjail.org/exhibit2027"
+   },
+   {
+    "what": "Booth, 10' x 20' inline",
+    "amount": "$4,100",
+    "quote": "10' \u00d7 20' Inline $4,100",
+    "source": "https://www.americanjail.org/exhibit2027"
+   },
+   {
+    "what": "Booth, 20' x 20' island (4 corners)",
+    "amount": "$12,200",
+    "quote": "20' \u00d7 20' Island \u2014 4 Corners $12,200",
+    "source": "https://www.americanjail.org/exhibit2027"
+   },
+   {
+    "what": "Professional registration, member, early bird (through 1/18)",
+    "amount": "$395",
+    "quote": "Early Bird (Through 1/18) Advance (1/18\u20134/5) Regular / Onsite (4/6\u20135/6 & Onsite) Member $395 $440 $485",
+    "source": "https://www.americanjail.org/registration_2027"
+   },
+   {
+    "what": "Professional registration, nonmember, early bird (through 1/18)",
+    "amount": "$525",
+    "quote": "Nonmember $525 $575 $625",
+    "source": "https://www.americanjail.org/registration_2027"
+   },
+   {
+    "what": "Sponsorship, Opening Plenary with Keynote Speaker (Platinum)",
+    "amount": "$20,000",
+    "quote": "Opening Plenary with Keynote Speaker $20,000",
+    "source": "https://www.americanjail.org/27_sponsorships"
+   },
+   {
+    "what": "Sponsorship, Exhibitor Registration Booth Logo (Silver, 4 available)",
+    "amount": "$1,500",
+    "quote": "Exhibitor Registration Booth Logo | 4 Available $1,500",
+    "source": "https://www.americanjail.org/27_sponsorships"
+   }
+  ],
+  "links": [
+   {
+    "kind": "floor_plan",
+    "url": "https://aja2027.mapyourshow.com/8_0/exhview/index.cfm",
+    "source": "https://www.americanjail.org/exhibit2027"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://www.americanjail.org/27_sponsorships",
+    "source": "https://www.americanjail.org/exhibit2027"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.americanjail.org/exhibit2027",
+    "source": "https://www.americanjail.org/conference-2027"
+   },
+   {
+    "kind": "registration",
+    "url": "https://www.americanjail.org/registration_2027",
+    "source": "https://www.americanjail.org/conference-2027"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Early bird registration ends",
+    "date": "2027-01-18",
+    "quote": "May 22\u201326, 2027 | Spokane, Washington ... Early Bird (Through 1/18)",
+    "source": "https://www.americanjail.org/registration_2027"
+   }
+  ],
+  "audience": {
+   "who": "corrections professionals from across the country: jail leaders, administrators, sheriffs, command staff, healthcare professionals, and correctional personnel",
+   "vendors": "a Non-Exhibiting Company Registration is offered for company staff who provide products or services to the corrections industry and will not be exhibiting",
+   "organiser": "American Jail Association (AJA)",
+   "quote": "Join corrections professionals from across the country in Spokane, Washington ... Non-Exhibiting Company Registration For individuals who work for a company that provides products or services to the corrections industry and will not be exhibiting",
+   "source": "https://www.americanjail.org/registration_2027"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "Animal Care Expo 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "exhibit_contact",
+    "url": "https://humanepro.org/expo/exhibit-information",
+    "source": "https://humanepro.org/expo"
+   },
+   {
+    "kind": "registration",
+    "url": "https://humanepro.org/expo/rates",
+    "source": "https://humanepro.org/expo"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "attendance": "more than 2,800 attendees expected",
+   "who": "animal welfare professionals and volunteers",
+   "organiser": "Humane World for Animals (HumanePro)",
+   "quote": "Animal Care Expo is the largest international educational conference and trade show for animal welfare professionals and volunteers. ... where we expect to welcome more than 2,800 attendees.",
+   "source": "https://humanepro.org/expo"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "APA Planning 2026": {
+  "edition": "2027",
+  "costs": [],
+  "links": [
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.planning.org/conference/sponsors/",
+    "source": "https://www.planning.org/conference/"
+   },
+   {
+    "kind": "registration",
+    "url": "https://www.planning.org/conference/register/",
+    "source": "https://www.planning.org/conference/"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "attendance": "4,000+ conference attendees",
+   "who": "planners, government officials, and other professionals; attendees directly purchase, recommend, or influence the purchase of services and solutions",
+   "organiser": "American Planning Association (APA)",
+   "quote": "Connect onsite with 4,000+ conference attendees and get access to thousands more planners from large and small communities across the country.",
+   "source": "https://www.planning.org/conference/sponsors/"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "APCO 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "Exhibit space per sq. ft., rate through December 31, 2026",
+    "amount": "$28",
+    "quote": "$28 per sq. ft. (ends December 31, 2026.)",
+    "source": "https://apco2027.org/exhibit/exhibitor-faqs/"
+   },
+   {
+    "what": "Exhibit space per sq. ft., rate from January 1, 2027",
+    "amount": "$31",
+    "quote": "$31 per sq. ft. (begins January 1, 2027.)",
+    "source": "https://apco2027.org/exhibit/exhibitor-faqs/"
+   },
+   {
+    "what": "Open corner premium, per corner",
+    "amount": "$100",
+    "quote": "Open Corner Premium: $100 per corner, $400 Island fee.",
+    "source": "https://apco2027.org/exhibit/exhibitor-faqs/"
+   },
+   {
+    "what": "Island fee",
+    "amount": "$400",
+    "quote": "Open Corner Premium: $100 per corner, $400 Island fee.",
+    "source": "https://apco2027.org/exhibit/exhibitor-faqs/"
+   },
+   {
+    "what": "Exhibit Hall Only booth staff badge upgrade to full access, regular rate (May 1 - July 23)",
+    "amount": "$175",
+    "quote": "Upgrade Fee: Regular Rate (May 1 \u2013 July 23) - $175",
+    "source": "https://apco2027.org/exhibit/exhibitor-faqs/"
+   }
+  ],
+  "links": [
+   {
+    "kind": "booth",
+    "url": "https://www.conferenceharvester.com/harvester2expw/login.asp?EventKey=CRBXFXBH&UserEmail=&UserPassword=&User=&BoothNumber=",
+    "source": "https://apco2027.org/exhibit/"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://www.conferenceharvester.com/floorplan/v2/index.asp?EventKey=CRBXFXBH",
+    "source": "https://apco2027.org/exhibit/"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://apco2027.org/exhibit/exhibitor-prospectus/",
+    "source": "https://apco2027.org/"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://apco2027.org/exhibit/sponsorship-advertising/",
+    "source": "https://apco2027.org/"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Exhibit space rate of $28 per sq. ft. ends (rises to $31 on January 1, 2027)",
+    "date": "2026-12-31",
+    "quote": "$28 per sq. ft. (ends December 31, 2026.) $31 per sq. ft. (begins January 1, 2027.)",
+    "source": "https://apco2027.org/exhibit/exhibitor-faqs/"
+   }
+  ],
+  "audience": {
+   "attendance": "more than 5,000 + attendees and exhibitors, including more than 3,100+ public safety communications professionals",
+   "who": "9-1-1 coordinators, public safety telecommunicators, city/county/state and federal officials, directors/C-level, sworn officers, consultants",
+   "organiser": "APCO International",
+   "quote": "Attracting more than 5,000 + attendees and exhibitors, including more than 3,100+ public safety communications professionals, APCO\u2019s Annual Conference & Expo is the largest gathering in the U.S.",
+   "source": "https://apco2027.org/exhibit/"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "APPA Public Power 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "Registration, member, early bird (register by May 7)",
+    "amount": "$1,295",
+    "quote": "Early Bird Register By May 7 $1,295 Members $2,590 Non-members",
+    "source": "https://www.publicpower.org/national-conference/registration"
+   },
+   {
+    "what": "Registration, non-member, early bird (register by May 7)",
+    "amount": "$2,590",
+    "quote": "Early Bird Register By May 7 $1,295 Members $2,590 Non-members",
+    "source": "https://www.publicpower.org/national-conference/registration"
+   },
+   {
+    "what": "Registration, member, register by June 20",
+    "amount": "$1,395",
+    "quote": "Register By June 20 $1,395 Members $2,690 Non-members",
+    "source": "https://www.publicpower.org/national-conference/registration"
+   },
+   {
+    "what": "Registration, non-member, register by June 20",
+    "amount": "$2,690",
+    "quote": "Register By June 20 $1,395 Members $2,690 Non-members",
+    "source": "https://www.publicpower.org/national-conference/registration"
+   },
+   {
+    "what": "Preconference seminars, members and non-members",
+    "amount": "$450",
+    "quote": "Preconference Seminars $450 Members & Non-members",
+    "source": "https://www.publicpower.org/national-conference/registration"
+   }
+  ],
+  "links": [
+   {
+    "kind": "registration",
+    "url": "https://www.publicpower.org/national-conference/registration",
+    "source": "https://www.publicpower.org/national-conference"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.publicpower.org/national-conference",
+    "source": "https://www.publicpower.org/national-conference"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Early bird registration ends",
+    "date": "2027-05-07",
+    "quote": "June 18 - 23, 2027 ... Early Bird Register By May 7",
+    "source": "https://www.publicpower.org/national-conference/registration"
+   },
+   {
+    "what": "Last day to cancel in writing for a refund (less $100 fee)",
+    "date": "2027-06-14",
+    "quote": "Registrants who cancel in writing by the deadline (June 14, 2027) are entitled to a refund of their registration fee, minus a $100 cancellation fee.",
+    "source": "https://www.publicpower.org/national-conference/registration"
+   }
+  ],
+  "audience": {
+   "attendance": "more than 1,200 utility CEOs, senior executives, and policymakers at the Industry Innovations Expo",
+   "who": "utility CEOs, senior executives, and policymakers",
+   "organiser": "American Public Power Association",
+   "quote": "The Industry Innovations Expo brings together vendors and partners with more than 1,200 utility CEOs, senior executives, and policymakers.",
+   "source": "https://www.publicpower.org/national-conference"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "APPA Probation 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "2027 Winter Training Institute, in-person, individual member",
+    "amount": "$695",
+    "quote": "In-Person Rates TRAINING INSTITUTE Student Member: $200 Individual Member: $695 Individual Non-member: $755 Agency Member: $710",
+    "source": "https://www.appa-net.org/eweb/DynamicPage.aspx?webcode=EventInfo&Reg_evt_key=1d633608-582e-45b4-8c76-26710a5c8a9e"
+   },
+   {
+    "what": "2027 Winter Training Institute, in-person, individual non-member",
+    "amount": "$755",
+    "quote": "In-Person Rates TRAINING INSTITUTE Student Member: $200 Individual Member: $695 Individual Non-member: $755 Agency Member: $710",
+    "source": "https://www.appa-net.org/eweb/DynamicPage.aspx?webcode=EventInfo&Reg_evt_key=1d633608-582e-45b4-8c76-26710a5c8a9e"
+   },
+   {
+    "what": "2027 Winter Training Institute, in-person, agency member",
+    "amount": "$710",
+    "quote": "In-Person Rates TRAINING INSTITUTE Student Member: $200 Individual Member: $695 Individual Non-member: $755 Agency Member: $710",
+    "source": "https://www.appa-net.org/eweb/DynamicPage.aspx?webcode=EventInfo&Reg_evt_key=1d633608-582e-45b4-8c76-26710a5c8a9e"
+   }
+  ],
+  "links": [
+   {
+    "kind": "prospectus",
+    "url": "https://www.appa-net.org/institutes/2027-NOLA/files/NOLA_Institute_2027_Sponsorship_Deck.pdf",
+    "source": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://www.appa-net.org/institutes/2027-NOLA/files/NOLA_Institute_2027_Exhibitor-Kit.pdf",
+    "source": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html"
+   },
+   {
+    "kind": "booth",
+    "url": "https://form.jotform.com/appaforms/2027-NOLA-Exhibitors-Reservation",
+    "source": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html#map",
+    "source": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html"
+   },
+   {
+    "kind": "registration",
+    "url": "https://www.appa-net.org/eweb/DynamicPage.aspx?webcode=EventInfo&Reg_evt_key=1d633608-582e-45b4-8c76-26710a5c8a9e",
+    "source": "https://www.appa-net.org/institutes/2027-NOLA/"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "attendance": "more than 1,000 attendees expected",
+   "who": "agency directors, leaders at every level, line and support staff, and key system partners; pretrial, probation, parole, treatment professionals, and more",
+   "organiser": "American Probation and Parole Association (APPA)",
+   "quote": "With more than 1,000 attendees expected, this dynamic event brings together agency directors, leaders at every level, line and support staff, and key system partners from across the field.",
+   "source": "https://www.appa-net.org/institutes/2027-NOLA/exhibitor.html"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "CTAA EXPO 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "CTAA Corporate Partner membership, required to exhibit and advertise year-round",
+    "amount": "$1,000",
+    "quote": "Companies that exhibit and have opportunities to advertise year-round must join as a CTAA Corporate Partner ($1,000).",
+    "source": "https://ctaa.org/ctaa-events/"
+   }
+  ],
+  "links": [
+   {
+    "kind": "booth",
+    "url": "https://shows.map-dynamics.com/ctaaexpo2027/?register",
+    "source": "https://ctaa.org/expo-2027/"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://homebase.map-dynamics.com/ctaaexpo2027/floorplan",
+    "source": "https://ctaa.org/expo-2027/"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://ctaa.org/wp-content/uploads/2026/08/CTAA-EXPO-2027-Sponsorship-Prospectus-1-1.pdf",
+    "source": "https://ctaa.org/expo-2027/"
+   },
+   {
+    "kind": "prospectus",
+    "url": "https://ctaa.org/wp-content/uploads/2026/06/2027-CTAA-EXPO-Fact-Sheet-and-Budget-Planner_rev1.pdf",
+    "source": "https://ctaa.org/expo-2027/"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://ctaa.org/expo-2027/",
+    "source": "https://ctaa.org/ctaa-events/"
+   }
+  ],
+  "deadlines": [],
+  "audience": {
+   "who": "community and public transportation professionals",
+   "organiser": "Community Transportation Association of America (CTAA)",
+   "quote": "CTAA EXPO is the annual conference and largest trade show in community transportation, with intensives, workshops and the National Roadeo. EXPO 2027 is June 6\u20139 in Atlantic City, NJ",
+   "source": "https://ctaa.org/ctaa-events/"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "Election Center 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "42nd Annual National Conference registration, member, early rate (April 12 to April 27, 2027)",
+    "amount": "$649.00",
+    "quote": "Early Registration Rate - $649.00 for members, $849.00 for non-members. Rate available April 12 to April 27, 2027.",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   },
+   {
+    "what": "42nd Annual National Conference registration, non-member, early rate (April 12 to April 27, 2027)",
+    "amount": "$849.00",
+    "quote": "Early Registration Rate - $649.00 for members, $849.00 for non-members. Rate available April 12 to April 27, 2027.",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   },
+   {
+    "what": "42nd Annual National Conference registration, member, regular rate (April 28 to August 6, 2027)",
+    "amount": "$699",
+    "quote": "Regular Registration Rate - $699 for members, $899 for non-members. Rate available April 28 to August 6, 2027.",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   },
+   {
+    "what": "42nd Annual National Conference registration, non-member, regular rate (April 28 to August 6, 2027)",
+    "amount": "$899",
+    "quote": "Regular Registration Rate - $699 for members, $899 for non-members. Rate available April 28 to August 6, 2027.",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   },
+   {
+    "what": "Late fee for registrations received after August 6, 2027",
+    "amount": "$100",
+    "quote": "Registrations received after August 6, 2027 will incur a $100 late fee.",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   },
+   {
+    "what": "CERA course add-on (members only)",
+    "amount": "$549.00",
+    "quote": "CERA Course Rate - $549.00 for members. Not available for non-members.",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   }
+  ],
+  "links": [
+   {
+    "kind": "registration",
+    "url": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827",
+    "source": "https://electioncenter.org/events-courses/"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Registration opens",
+    "date": "2027-04-12",
+    "quote": "Registration begins 4/12/2027",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   },
+   {
+    "what": "Early registration rate ends",
+    "date": "2027-04-27",
+    "quote": "Early Registration Rate - $649.00 for members, $849.00 for non-members. Rate available April 12 to April 27, 2027.",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   },
+   {
+    "what": "Discounted host hotel room rate ends",
+    "date": "2027-08-03",
+    "quote": "The discounted room rate will be available until August 3, 2027.",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   },
+   {
+    "what": "Regular registration rate ends (late fee after)",
+    "date": "2027-08-06",
+    "quote": "Rate available April 28 to August 6, 2027. Registrations received after August 6, 2027 will incur a $100 late fee.",
+    "source": "https://portal.electioncenter.org/EventDetail?EventKey=EVNT0827"
+   }
+  ],
+  "audience": {
+   "who": "election professionals; plenary sessions, breakout sessions and an exhibit hall",
+   "organiser": "Election Center",
+   "quote": "August (Open to Nonmembers): The Annual Conference ... Plenary sessions, numerous tracks of breakout sessions, and an exhibit hall provide content relevant to election professionals no matter where you are on your career path.",
+   "source": "https://electioncenter.org/"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
+ },
+ "Esri UC 2026": {
+  "edition": "2027",
+  "costs": [
+   {
+    "what": "Sponsorship item, Headshot Experience Sponsor (exclusive)",
+    "amount": "$15,000",
+    "quote": "Headshot Experience Sponsor $15,000 Give attendees a professional headshot they\u2019ll value while putting your brand front and center in a high-traffic location. EXCLUSIVE",
+    "source": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor"
+   },
+   {
+    "what": "Sponsorship item, 30-Minute Partner Presentation",
+    "amount": "$12,500",
+    "quote": "30-Minute Partner Presentation $12,500 Showcase your expertise and real-world solutions with a presentation in the Partner Presentation Theater.",
+    "source": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor"
+   },
+   {
+    "what": "Sponsorship item, Esri UC Wellness Sponsor",
+    "amount": "$12,000",
+    "quote": "Esri UC Wellness Sponsor $12,000 Keep your brand visible throughout the week with prominent recognition at morning yoga sessions and the annual 5K walk/run.",
+    "source": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor"
+   },
+   {
+    "what": "Sponsorship item, Symposium Contributor (limited; no presentation opportunity)",
+    "amount": "$8,000",
+    "quote": "Symposium Contributor $8,000 Align your brand with a targeted audience via prominent recognition at a symposium of your choice. Does not include a presentation opportunity. LIMITED",
+    "source": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor"
+   }
+  ],
+  "links": [
+   {
+    "kind": "prospectus",
+    "url": "https://www.esri.com/content/dam/esrisites/en-us/events/exhibits-team-prospectus/2027-esri-uc-prospectus.pdf",
+    "source": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor"
+   },
+   {
+    "kind": "floor_plan",
+    "url": "https://www.esri.com/content/dam/esrisites/en-us/events/exhibits-team-expo-floorplans/2027-esri-uc-floorplan.png",
+    "source": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor"
+   },
+   {
+    "kind": "booth",
+    "url": "https://registration.esri.com/flow/esri/27uc/exhpresale",
+    "source": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor"
+   },
+   {
+    "kind": "exhibit_contact",
+    "url": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor",
+    "source": "https://www.esri.com/en-us/about/events/uc/overview"
+   }
+  ],
+  "deadlines": [
+   {
+    "what": "Application deadline to become a sponsor or exhibitor (open only to Esri Partner Network members)",
+    "date": "2027-04-09",
+    "quote": "Deadline to apply is April 9, 2027",
+    "source": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor"
+   }
+  ],
+  "audience": {
+   "attendance": "thousands of geospatial professionals, business owners, and decision-makers",
+   "who": "geospatial professionals, business owners, and decision-makers across sectors, from IT to state and local government",
+   "organiser": "Esri",
+   "quote": "Put your brand in front of thousands of geospatial professionals, business owners, and decision-makers at the world\u2019s largest GIS event.",
+   "source": "https://www.esri.com/en-us/about/events/uc/get-involved/become-sponsor-exhibitor"
+  },
+  "read_on": "2026-12-03",
+  "by": "agent:conf-scrub-2026-12-03"
  }
 }

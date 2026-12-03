@@ -154,7 +154,16 @@
   },
   {
    "name": "ARPA-I",
-   "website": null
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: US DOT Advanced Research Projects Agency-Infrastructure, a federal body",
+   "read": {
+    "verdict": "agency",
+    "why": "US DOT Advanced Research Projects Agency-Infrastructure, a federal body",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "not_a_supplier": "reader: US DOT Advanced Research Projects Agency-Infrastructure, a federal body"
   },
   {
    "name": "ARRB Systems",
@@ -260,15 +269,28 @@
   },
   {
    "name": "BTS",
-   "website": null
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: US DOT Bureau of Transportation Statistics, a federal body",
+   "read": {
+    "verdict": "agency",
+    "why": "US DOT Bureau of Transportation Statistics, a federal body",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "not_a_supplier": "reader: US DOT Bureau of Transportation Statistics, a federal body"
   },
   {
    "name": "BUYBOARD",
-   "website": null
-  },
-  {
-   "name": "Career Fair Participant List",
-   "website": "https://events.jspargo.com/TRB27/Public/Content.aspx?ID=127032&amp;sortMenu=106002"
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: BuyBoard is a cooperative purchasing programme for governments, not a technology product",
+   "read": {
+    "verdict": "supplier",
+    "why": "BuyBoard is a cooperative purchasing programme for governments, not a technology product",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
   },
   {
    "name": "CATT Laboratory",
@@ -295,7 +317,15 @@
   },
   {
    "name": "Civil Engineering Sciences, a Science Partner Journal",
-   "website": null
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: academic journal publisher exhibiting at a transportation conference, not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "academic journal publisher exhibiting at a transportation conference, not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
   },
   {
    "name": "CM Labs Simulations",
@@ -397,7 +427,16 @@
   },
   {
    "name": "District Department of Transportation",
-   "website": null
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: District of Columbia Department of Transportation, a city government agency",
+   "read": {
+    "verdict": "agency",
+    "why": "District of Columbia Department of Transportation, a city government agency",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "not_a_supplier": "reader: District of Columbia Department of Transportation, a city government agency"
   },
   {
    "name": "Drivewyze, Inc.",
@@ -904,7 +943,7 @@
    "is_govtech": null
   },
   {
-   "name": "miniSim\u2122 Driving Simulator",
+   "name": "miniSim™ Driving Simulator",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "reader: a public body or school that sells programmes or training to government is a supplier (owner's ruling, 2026-10-23); re-sorted from 'not a company' (2026-10-26)",
@@ -1346,6 +1385,6 @@
  ],
  "why": null,
  "quality": "read",
- "read_dropped": 24,
+ "read_dropped": 25,
  "quality_was": "good"
 }

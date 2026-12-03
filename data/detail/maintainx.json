@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Jaw Crusher Maintenance Checklist: Get Your Free Template Now",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/jaw-crusher-maintenance-checklist"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "PPE Inspection Checklist for Maintenance Teams: Get Your Template",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/ppe-inspection-checklist"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Confined Space Permit Checklist: Get Your Free Template Now",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.getmaintainx.com/blog/confined-space-permit-checklist"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.getmaintainx.com/blog/reliability-centered-maintenance-data-centers"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "How to Stop Alarm Fatigue from Killing Your Predictive Maintenance Program",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/stop-alarm-fatigue-from-killing-your-predictive-maintenance-program"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "10 Ways to Get Operators Involved in Maintenance: A guide to operator-led and operator-assisted maintenance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/how-to-involve-operators-involved-in-maintenance"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "A Playbook For Aligning Operations and Maintenance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.getmaintainx.com/blog/how-to-adopt-autonomous-maintenance-aligning-operations-and-maintenance"
   }
  ],
  "profile": {

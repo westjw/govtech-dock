@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "AI and cryptography: What we know, what we don't, and what to do next",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/ai-and-cryptography-what-we-know-what-to-do"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/en-us/blog/hijacked-optimizely-snippets-served-malicious-code"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Hijacked Optimizely snippets served malicious code on major websites",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/hijacked-optimizely-snippets-served-malicious-code"
   }
  ],
  "profile": {

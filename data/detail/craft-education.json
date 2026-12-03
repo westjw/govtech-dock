@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-03",
+   "headline": "Texas Nurse Apprenticeships: What a $500,000 Rider Bought",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crafteducation.com/post/texas-nurse-apprenticeships-what-a-500-000-rider-bought"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "near-h1",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/healthcare-will-add-3-5-million-jobs-by-2035"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-16",
-   "headline": "LiveText Alternative for Work-Based Learning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crafteducation.com/post/livetext-alternative-for-work-based-learning"
   }
  ],
  "profile": {

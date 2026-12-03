@@ -1,0 +1,112 @@
+{
+ "news": [
+  {
+   "date": "2026-10-14",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "AI for Librarians: Where to Start and 5 Real Use Cases",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/blog/ai-for-librarians-use-cases/"
+  },
+  {
+   "date": "2026-09-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "RFID in Libraries: What Changes After Conversion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/blog/rfid-in-libraries-conversion/"
+  },
+  {
+   "date": "2026-08-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "The Last Ten Feet: Security, Privacy, and Access at the Library Door",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/blog/library-security-gates-privacy/"
+  },
+  {
+   "date": "2026-08-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Inside Mesa Gateway, the World\u2019s Best New Public Library",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/blog/mesa-gateway-library-award/"
+  },
+  {
+   "date": "2026-08-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Bibliotheca Becomes Exclusive Global Distributor of IFLA Award-Winning Technology",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/news/digital-book-kiosk-exclusive-global-distribution/"
+  },
+  {
+   "date": "2026-07-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Writing an AI Policy: What Worked at Two Libraries",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/blog/library-ai-policy-examples/"
+  },
+  {
+   "date": "2026-07-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Bibliotheca to Exhibit at IFLA WLIC 2026 in Busan, South Korea",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/news/bibliotheca-ifla-wlic-2026/"
+  },
+  {
+   "date": "2026-07-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Inside ALA 2026: What We Saw and Heard in Chicago",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/blog/ala-2026-recap/"
+  },
+  {
+   "date": "2026-07-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Building Community Before the Challenge Arrives",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/blog/community-groups-book-challenges-freedom-to-read/"
+  },
+  {
+   "date": "2026-06-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Koha RFID Integration: Faster Circulation Workflows at the Library Desk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/blog/koha-rfid-integration-circulation-workflows/"
+  },
+  {
+   "date": "2026-06-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Bibliotheca Integrates Library Market\u2019s LibraryCalendar with quickConnect",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/news/librarycalendar-quickconnect-integration/"
+  },
+  {
+   "date": "2026-06-15",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Bibliotheca to Host Library Access Sessions at ALA 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bibliotheca.com/news/ala-2026-library-access/"
+  }
+ ]
+}

@@ -28,6 +28,15 @@
    "url": "https://www.lvt.com/press/lvt-strengthens-seattle-area-footprint"
   },
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "The Auto-Tracking Spotlight: A Deterrent That Follows Bad Actors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/auto-tracking-spotlight-follows-bad-actors"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/resources/intelligent-deterrence"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "You Can Bank on It: A Guide to Better Bank Security Systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/you-can-bank-on-it-a-guide-to-better-bank-security-systems"
   }
  ],
  "profile": {

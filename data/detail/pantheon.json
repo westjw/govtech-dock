@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "The AI Realist\u2019s Take on Cybersecurity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/blog/ai-realists-take-cybersecurity"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/site-performance-insights-drilling-deeper-your-traffic"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "The Web Is an Iceberg: Why Context Matters More Than Frictionless Experiences",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/blog/web-is-iceberg-why-context-matters"
   }
  ]
 }

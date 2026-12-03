@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Operation Broken Ledger: Scrambaiters Take on Cybercrime",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/operation-broken-ledger"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "M365 Device Code Phishing Campaign Leads to Hundreds of Rogue Entra ID Registrations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/what-bec-looks-like"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Huntress Delivers 24/7 Response for Microsoft Defender Incidents Across Endpoints and Microsoft 365",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/huntress-response-for-microsoft-defender-incidents-across-endpoints-and-microsoft-365"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "CVE-2026-84869 in ScreenConnect Exploited to Run Malicious Files on MSP Technician Accounts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/cve-2026-84869-screenconnect-technician-exploitation"
   }
  ],
  "profile": {

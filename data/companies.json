@@ -101429,7 +101429,7 @@
     "year_founded": 2011,
     "sector": "Airports & Aviation",
     "category": "Parking & Ground Transport",
-    "description": "Parking access and revenue control systems (PARCS) - gates, pay stations, license plate recognition and parking management software; US arm of Italy's FAAC Group.",
+    "description": "Parking access and revenue control systems (PARCS) - gates, pay stations, license plate recognition and parking management software; US arm of Italy's FAAC Group. - exhibited at AAAE 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -101443,7 +101443,7 @@
     "govtech": true,
     "researched": true,
     "vendor_type": "GovTech Product",
-    "source": "AAAE 2026",
+    "source": "AAAE 2026; AAAE 2027",
     "profile": {
       "paragraphs": [
         "HUB Parking Technology develops, manufactures, installs and services smart parking systems, and handles after-sales support for them. It is the brand of FAAC Technologies dedicated to the parking and mobility industries. Its customers are operators running anything from single facilities to global networks.",
@@ -278272,7 +278272,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "IT & AI Platforms",
-    "description": "Sells video meetings, phone, chat and contact center software, with a Zoom for Government edition for federal, state and local agencies - exhibited at EDUCAUSE 2026, CoSN 2026",
+    "description": "Sells video meetings, phone, chat and contact center software, with a Zoom for Government edition for federal, state and local agencies - exhibited at EDUCAUSE 2026, CoSN 2026, NLC City Summit 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.careers.zoom.us/"
@@ -278285,7 +278285,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: EDUCAUSE 2026; CoSN 2026",
+    "source": "conference sweep: EDUCAUSE 2026; CoSN 2026; NLC City Summit 2026",
     "researched": true,
     "also_known_as": [
       "Zoom Communications"
@@ -284584,7 +284584,7 @@
     "year_founded": null,
     "sector": "K-12 Schools",
     "category": "Operations & SIS",
-    "description": "PreK-12 curriculum publisher (Reveal Math, Inspire Science, McGraw Hill Literacy) in print and digital, sold to US school districts; also sells higher education course materials",
+    "description": "PreK-12 curriculum publisher (Reveal Math, Inspire Science, McGraw Hill Literacy) in print and digital, sold to US school districts; also sells higher education course materials - exhibited at CEC Convention 2027",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -284597,7 +284597,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "research pass: competitor research 2026-12-02",
+    "source": "research pass: competitor research 2026-12-02; CEC Convention 2027",
     "researched": true,
     "profile": {
       "paragraphs": [

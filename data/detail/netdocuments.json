@@ -19,6 +19,15 @@
    "url": "https://www.netdocuments.com/blog/inspire-emea-2026-scaling-the-value-of-legal-ai/"
   },
   {
+   "date": "2026-10-28",
+   "date_source": "time",
+   "first_seen": "2026-12-03",
+   "headline": "Claude for Legal and NetDocuments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.netdocuments.com/blog/claude-for-legal-and-netdocuments/"
+  },
+  {
    "date": "2026-10-23",
    "date_source": "time",
    "first_seen": "2026-10-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.netdocuments.com/blog/context-changes-everything-legal-ais-next-chapter/"
-  },
-  {
-   "date": "2026-08-26",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "NetDocuments Expands Its MCP Ecosystem \u2014 Giving Every AI Tool Better Legal Context",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.netdocuments.com/blog/netdocuments-expands-mcp-ecosystem-legal-ai-context/"
   }
  ],
  "profile": {

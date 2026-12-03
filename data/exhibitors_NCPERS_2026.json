@@ -42,7 +42,7 @@
    }
   },
   {
-   "name": "BenefitsIQ\u2122 by Deloitte",
+   "name": "BenefitsIQ™ by Deloitte",
    "website": "https://www.deloitte.com/us/en/industries/government-public/about/benefitsiq-employee-benefits-management.html",
    "is_govtech": true,
    "is_govtech_why": "reader: site: AI-driven SaaS platform for pension/benefits admin, government",
@@ -88,14 +88,6 @@
     "by": "agent:reader",
     "on": "2026-10-20"
    }
-  },
-  {
-   "name": "Event Registration",
-   "website": null
-  },
-  {
-   "name": "Future In-Person Events",
-   "website": null
   },
   {
    "name": "Gallagher Benefit Services, Inc.",
@@ -280,6 +272,6 @@
  ],
  "why": null,
  "quality": "read",
- "read_dropped": 69,
+ "read_dropped": 71,
  "quality_was": "menu"
 }

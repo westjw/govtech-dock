@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "og:published",
    "first_seen": "2026-11-24",
    "headline": "What $71.9M in Outside Counsel Invoices Reveals About Billing Guideline Compliance",
    "kind": "press",

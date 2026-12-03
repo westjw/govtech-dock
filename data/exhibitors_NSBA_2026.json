@@ -210,7 +210,7 @@
    }
   },
   {
-   "name": "Champions\u00ae Before- and After-School Programs",
+   "name": "Champions® Before- and After-School Programs",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "reader: Before/after-school childcare services",
@@ -235,7 +235,15 @@
   },
   {
    "name": "Church & Dwight",
-   "website": null
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: consumer-products manufacturer (household and personal care), not a technology vendor",
+   "read": {
+    "verdict": "supplier",
+    "why": "consumer-products manufacturer (household and personal care), not a technology vendor",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
   },
   {
    "name": "Church &amp; Dwight",
@@ -358,7 +366,7 @@
    "website": null
   },
   {
-   "name": "FieldTurf \u2013 Beynon Sports \u2013 Tarkett Sports",
+   "name": "FieldTurf – Beynon Sports – Tarkett Sports",
    "website": null,
    "is_govtech": false,
    "is_govtech_why": "reader: Sports surfaces and turf, physical goods",

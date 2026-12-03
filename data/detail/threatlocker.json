@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to detect and stop a rogue AI agent",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/how-to-detect-and-stop-a-rogue-ai-agent"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-02",
    "headline": "ARTEX and other AI penetration testing frameworks and their abuse",
    "kind": "press",
@@ -22,7 +31,7 @@
    "date": "2026-12-01",
    "date_source": "card-date",
    "first_seen": "2026-12-01",
-   "headline": "What is continuous compliance, and how can organizations achieve it?",
+   "headline": "Compliance and cybersecurity frameworks",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/what-is-continuous-compliance-and-how-can-organizations-achieve-it"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/what-is-a-consentfix-attack-and-how-does-it-differ-from-clickfix"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "card-date",
-   "first_seen": "2026-11-14",
-   "headline": "What is an MCP server, and what are the security risks?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/what-is-an-mcp-server-and-what-are-the-security-risks"
   }
  ],
  "profile": {

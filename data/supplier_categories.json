@@ -1,6 +1,6 @@
 {
  "v": 1,
- "generated": "2026-12-02",
+ "generated": "2026-12-03",
  "note": "Suppliers in the govtech sectors and categories (data/schema.json). Every assignment quotes its source; status follows the owner's rule that nothing is published without a confirmed website.",
  "sectors": [
   {
@@ -54751,6 +54751,194 @@
    "name": "WDM USA",
    "status": "publish",
    "website": "https://www.wdm-int.com"
+  },
+  {
+   "supplier_id": "ace-parking-management-inc",
+   "name": "Ace Parking Management, Inc.",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "aerosweep-north-america",
+   "name": "Aerosweep North America",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "argus-consulting-inc",
+   "name": "Argus Consulting, Inc.",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "capital-signs-inc",
+   "name": "Capital Signs, Inc.",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "daifuku",
+   "name": "Daifuku",
+   "status": "publish",
+   "website": "https://www.daifuku.com"
+  },
+  {
+   "supplier_id": "geopro-consultants-llc",
+   "name": "Geopro Consultants, LLC",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "rubbermaid-commercial-products",
+   "name": "Rubbermaid Commercial Products",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "bloomsbury-academic",
+   "name": "Bloomsbury Academic",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "brigham-young-university",
+   "name": "Brigham Young University",
+   "status": "publish",
+   "website": "https://www.byu.edu"
+  },
+  {
+   "supplier_id": "department-of-war-education-activity-dowea",
+   "name": "Department of War Education Activity (DoWEA)",
+   "status": "not_a_company"
+  },
+  {
+   "supplier_id": "kent-state-university",
+   "name": "Kent State University",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "lifecourse-nexus",
+   "name": "LifeCourse Nexus",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "miami-university",
+   "name": "Miami University",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "michigan-association-of-administrators-of-special-education-maase",
+   "name": "Michigan Association of Administrators of Special Education (MAASE)",
+   "status": "publish",
+   "website": "https://www.maase.org"
+  },
+  {
+   "supplier_id": "national-professional-resources-inc",
+   "name": "National Professional Resources, Inc.",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "nevada-general-curriculum-access-center-unlv",
+   "name": "Nevada General Curriculum Access Center (UNLV)",
+   "status": "publish",
+   "website": "https://www.unlv.edu"
+  },
+  {
+   "supplier_id": "oapsa",
+   "name": "OAPSA",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "paxton-patterson",
+   "name": "Paxton/Patterson",
+   "status": "publish",
+   "website": "https://www.paxtonpatterson.com"
+  },
+  {
+   "supplier_id": "positive-education-program",
+   "name": "Positive Education Program",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "provia-education-workforce-solutions",
+   "name": "Provia Education Workforce Solutions",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "southern-methodist-university-scale-up",
+   "name": "Southern Methodist University: SCALE-UP",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "specialized-education-services-inc",
+   "name": "Specialized Education Services, Inc",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "student-run-enterprises",
+   "name": "Student Run Enterprises",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "tfh-special-need-toys",
+   "name": "TFH Special Need Toys",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "ukeru-systems-grafton-integrated-health-network",
+   "name": "Ukeru Systems (Grafton Integrated Health Network)",
+   "status": "publish",
+   "website": "https://www.ukerusystems.com"
+  },
+  {
+   "supplier_id": "church-dwight",
+   "name": "Church & Dwight",
+   "status": "held",
+   "held": "website not confirmed by what it sells"
+  },
+  {
+   "supplier_id": "arpa-i",
+   "name": "ARPA-I",
+   "status": "not_a_company"
+  },
+  {
+   "supplier_id": "bts",
+   "name": "BTS",
+   "status": "not_a_company"
+  },
+  {
+   "supplier_id": "civil-engineering-sciences-a-science-partner-journal",
+   "name": "Civil Engineering Sciences, a Science Partner Journal",
+   "status": "held",
+   "held": "no website"
+  },
+  {
+   "supplier_id": "district-department-of-transportation",
+   "name": "District Department of Transportation",
+   "status": "not_a_company"
+  },
+  {
+   "supplier_id": "battery-network-the",
+   "name": "Battery Network, The",
+   "status": "publish",
+   "website": "https://batterynetwork.org"
+  },
+  {
+   "supplier_id": "beicad-plasma-molecular-disintegrator",
+   "name": "BEICAD Plasma Molecular Disintegrator",
+   "status": "held",
+   "held": "no website"
   },
   {
    "supplier_id": "telephone-town-hall-meeting",
@@ -125199,6 +125387,15 @@
    }
   },
   {
+   "supplier_id": "buyboard",
+   "industry": "public-works/streets",
+   "basis": "conference",
+   "source": {
+    "url": "https://trb27.myexpoonline.com/exhibitors",
+    "quote": "BUYBOARD"
+   }
+  },
+  {
    "supplier_id": "eastern-kentucky-university",
    "industry": "public-safety/fire",
    "basis": "conference",
@@ -138484,11 +138681,263 @@
   },
   {
    "supplier_id": "wdm-usa",
-   "industry": "general-gov/strategy-and-performance",
+   "industry": "public-works/streets",
+   "basis": "conference",
+   "source": {
+    "url": "https://trb27.myexpoonline.com/exhibitors",
+    "quote": "WDM USA"
+   }
+  },
+  {
+   "supplier_id": "ace-parking-management-inc",
+   "industry": "airports-aviation/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm",
+    "quote": "Ace Parking Management, Inc."
+   }
+  },
+  {
+   "supplier_id": "aerosweep-north-america",
+   "industry": "airports-aviation/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm",
+    "quote": "Aerosweep North America"
+   }
+  },
+  {
+   "supplier_id": "argus-consulting-inc",
+   "industry": "airports-aviation/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm",
+    "quote": "Argus Consulting, Inc."
+   }
+  },
+  {
+   "supplier_id": "capital-signs-inc",
+   "industry": "airports-aviation/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm",
+    "quote": "Capital Signs, Inc."
+   }
+  },
+  {
+   "supplier_id": "daifuku",
+   "industry": "airports-aviation/terminal-and-passenger-experience",
    "basis": "own_site",
    "source": {
-    "url": "https://www.wdm-int.com/about/",
-    "quote": "We offer a complete suite of pavement safety performance tools and data integration and data management services to support proactive performance management across the asset lifecycle.."
+    "url": "https://www.daifuku.com",
+    "quote": "Discover how Daifuku Airport Technologies can support your business and passengers."
+   }
+  },
+  {
+   "supplier_id": "geopro-consultants-llc",
+   "industry": "airports-aviation/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm",
+    "quote": "Geopro Consultants, LLC"
+   }
+  },
+  {
+   "supplier_id": "rubbermaid-commercial-products",
+   "industry": "airports-aviation/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s2.goeshow.com/aaae/annual/2027/exhibit_list.cfm",
+    "quote": "Rubbermaid Commercial Products"
+   }
+  },
+  {
+   "supplier_id": "bloomsbury-academic",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Bloomsbury Academic"
+   }
+  },
+  {
+   "supplier_id": "brigham-young-university",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Brigham Young University"
+   }
+  },
+  {
+   "supplier_id": "kent-state-university",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Kent State University"
+   }
+  },
+  {
+   "supplier_id": "lifecourse-nexus",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "LifeCourse Nexus"
+   }
+  },
+  {
+   "supplier_id": "miami-university",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Miami University"
+   }
+  },
+  {
+   "supplier_id": "michigan-association-of-administrators-of-special-education-maase",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Michigan Association of Administrators of Special Education (MAASE)"
+   }
+  },
+  {
+   "supplier_id": "national-professional-resources-inc",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "National Professional Resources, Inc."
+   }
+  },
+  {
+   "supplier_id": "nevada-general-curriculum-access-center-unlv",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Nevada General Curriculum Access Center (UNLV)"
+   }
+  },
+  {
+   "supplier_id": "oapsa",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "OAPSA"
+   }
+  },
+  {
+   "supplier_id": "paxton-patterson",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Paxton/Patterson"
+   }
+  },
+  {
+   "supplier_id": "positive-education-program",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Positive Education Program"
+   }
+  },
+  {
+   "supplier_id": "provia-education-workforce-solutions",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Provia Education Workforce Solutions"
+   }
+  },
+  {
+   "supplier_id": "southern-methodist-university-scale-up",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Southern Methodist University: SCALE-UP"
+   }
+  },
+  {
+   "supplier_id": "specialized-education-services-inc",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Specialized Education Services, Inc"
+   }
+  },
+  {
+   "supplier_id": "student-run-enterprises",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Student Run Enterprises"
+   }
+  },
+  {
+   "supplier_id": "tfh-special-need-toys",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "TFH Special Need Toys"
+   }
+  },
+  {
+   "supplier_id": "ukeru-systems-grafton-integrated-health-network",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/CEC/cecc2027/Public/EventMap.aspx?shMode=E&ID=318",
+    "quote": "Ukeru Systems (Grafton Integrated Health Network)"
+   }
+  },
+  {
+   "supplier_id": "church-dwight",
+   "industry": "k12-schools/suppliers-and-services",
+   "basis": "conference",
+   "source": {
+    "url": "https://s36.a2zinc.net/clients/NSBA/ac2026/Public/EventMap.aspx?sortMenu=104002",
+    "quote": "Church & Dwight"
+   }
+  },
+  {
+   "supplier_id": "civil-engineering-sciences-a-science-partner-journal",
+   "industry": "public-works/streets",
+   "basis": "conference",
+   "source": {
+    "url": "https://trb27.myexpoonline.com/exhibitors",
+    "quote": "Civil Engineering Sciences, a Science Partner Journal"
+   }
+  },
+  {
+   "supplier_id": "battery-network-the",
+   "industry": "public-works/waste-and-recycling",
+   "basis": "own_site",
+   "source": {
+    "url": "https://batterynetwork.org",
+    "quote": "The Battery Network is leading the charge to turn used batteries into tomorrow\u2019s power\u2014making safe, responsible battery recycling the easy choice for everyone."
+   }
+  },
+  {
+   "supplier_id": "beicad-plasma-molecular-disintegrator",
+   "industry": "public-works/waste-and-recycling",
+   "basis": "conference",
+   "source": {
+    "url": "https://wasteexpo2027.smallworldlabs.com/exhibitors",
+    "quote": "BEICAD Plasma Molecular Disintegrator"
    }
   }
  ]

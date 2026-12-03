@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "How to Prepare Your Campground for a Successful 2027 Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://software.camplife.com/blog/how-to-prepare-your-campground-for-a-successful-2027-season"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://software.camplife.com/blog/how-to-plan-seasonal-email-marketing-for-your-campground"
-  },
-  {
-   "date": "2026-05-21",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Beyond the Booking: Improving Guest Communication",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://software.camplife.com/blog/beyond-the-booking-improving-guest-communication"
   }
  ]
 }

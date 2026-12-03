@@ -373,7 +373,15 @@
   },
   {
    "name": "Battery Network, The",
-   "website": null
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: battery collection and recycling service, not a technology product",
+   "read": {
+    "verdict": "supplier",
+    "why": "battery collection and recycling service, not a technology product",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
   },
   {
    "name": "BATTLE MOTORS",
@@ -393,7 +401,15 @@
   },
   {
    "name": "BEICAD Plasma Molecular Disintegrator",
-   "website": null
+   "website": null,
+   "is_govtech": false,
+   "is_govtech_why": "reader: plasma waste-disintegration equipment, treatment hardware rather than a software or data product",
+   "read": {
+    "verdict": "supplier",
+    "why": "plasma waste-disintegration equipment, treatment hardware rather than a software or data product",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   }
   },
   {
    "name": "Bektra Corp",

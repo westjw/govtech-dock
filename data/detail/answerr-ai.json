@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to measure the ROI of AI upskilling",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-to-measure-ai-upskilling-roi"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to test if candidates blindly use AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-to-test-if-candidates-blindly-use-ai"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "AI skills assessment questions for hiring: 25 sample questions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-assessment-questions-for-hiring"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "AI skills assessment formats: quiz vs scenario vs simulation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-assessment-formats"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to Assess AI Skills for Non-Technical Roles (With Sample Tasks)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-to-assess-ai-skills-non-technical-roles"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "AI skills test examples: sample tasks for 8 roles",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-test-examples"
+  },
+  {
    "date": "2026-11-28",
    "date_source": "index-text",
    "first_seen": "2026-11-28",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/how-ai-hiring-assessments-work"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "index-text",
-   "first_seen": "2026-11-23",
-   "headline": "The AI skills employers want in 2027, and how they test for them",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-employers-want"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "index-text",
-   "first_seen": "2026-11-23",
-   "headline": "How to measure AI fluency: a practical method for teams and hiring",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-measure-ai-fluency"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "index-text",
-   "first_seen": "2026-11-23",
-   "headline": "AI readiness assessment questions: 30 questions for teams, leaders and individuals",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-readiness-assessment-questions"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "AI talent assessment: how to evaluate how people work with AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-talent-assessment"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Technology capability assessment: what it covers and where AI capability fits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/technology-capability-assessment"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "AI in hiring: what changes when every candidate uses AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-in-hiring"
   }
  ],
  "profile": {

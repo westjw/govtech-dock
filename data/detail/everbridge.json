@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "The EU Cyber Resilience Act: From reporting obligations to supply-chain resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/the-eu-cyber-resilience-act-from-reporting-obligations-to-supply-chain-resilience/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/everbridge-security-operations-team-earns-a-perfect-100-net-promoter-score/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Why 12 European countries put their trust in Everbridge for public warning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/how-12-european-countries-are-strengthening-public-warning-with-everbridge/"
   }
  ],
  "profile": {

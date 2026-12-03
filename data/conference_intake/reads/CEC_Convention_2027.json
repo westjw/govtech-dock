@@ -1215,5 +1215,229 @@
   "why": "Teacher staffing marketplace (staffing)",
   "by": "agent:reader",
   "on": "2026-10-16"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Bloomsbury Academic",
+  "verdict": "supplier",
+  "why": "academic book publisher, not a technology vendor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Brigham Young University",
+  "verdict": "supplier",
+  "why": "university exhibiting an education programme, not a technology vendor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Department of War Education Activity (DoWEA)",
+  "verdict": "agency",
+  "why": "federal defense department schools system, a government body that buys",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Kent State University",
+  "verdict": "supplier",
+  "why": "university exhibiting an education programme, not a technology vendor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Kids Thrive",
+  "verdict": "unsure",
+  "why": "name alone does not say what Kids Thrive sells; no website given",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "LifeCourse Nexus",
+  "verdict": "supplier",
+  "why": "university-based supports-framework programme (Charting the LifeCourse), not a software product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Mastermind Cognitive Training",
+  "verdict": "unsure",
+  "why": "cognitive-training offering; cannot tell whether it is a software product or a service; no website given",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Miami University",
+  "verdict": "supplier",
+  "why": "university exhibiting an education programme, not a technology vendor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Michigan Association of Administrators of Special Education (MAASE)",
+  "verdict": "supplier",
+  "why": "state association of special-education administrators, a trade body",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "National Professional Resources, Inc.",
+  "verdict": "supplier",
+  "why": "educational resources and professional-development publisher, not a technology vendor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Nevada General Curriculum Access Center (UNLV)",
+  "verdict": "supplier",
+  "why": "university-run curriculum access programme, not a technology vendor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "OAPSA",
+  "verdict": "supplier",
+  "why": "Ohio association of pupil-services administrators, a trade body",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Ori Learning",
+  "verdict": "unsure",
+  "why": "name alone does not say what Ori Learning sells; no website given",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Paxton/Patterson",
+  "verdict": "supplier",
+  "why": "sells career-and-technical-education lab equipment and curriculum, hardware and training rather than software",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Positive Education Program",
+  "verdict": "supplier",
+  "why": "nonprofit providing special-education and mental-health services to schools, a service provider",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Provia Education Workforce Solutions",
+  "verdict": "supplier",
+  "why": "education staffing and workforce services, not a technology product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Reading Horizons",
+  "verdict": "vendor",
+  "why": "sells literacy instruction software to school districts",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Rethink Ed",
+  "verdict": "vendor",
+  "why": "sells special-education, behavior and social-emotional learning software platform to school districts",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Safety-Care by QBS",
+  "verdict": "supplier",
+  "why": "behavior-safety and crisis-intervention training provider, a training service",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Southern Methodist University: SCALE-UP",
+  "verdict": "supplier",
+  "why": "university programme (SMU SCALE-UP), not a technology vendor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Specialized Education Services, Inc",
+  "verdict": "supplier",
+  "why": "provides special-education schools and services to districts, a service provider",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Student Run Enterprises",
+  "verdict": "supplier",
+  "why": "school-based student-run business programme and curriculum, not a software product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Tally100",
+  "verdict": "unsure",
+  "why": "name alone does not say what Tally100 sells; no website given",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "TFH Special Need Toys",
+  "verdict": "supplier",
+  "why": "sells toys and sensory products for special needs, physical goods",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "TORSH",
+  "verdict": "vendor",
+  "why": "sells a video-based teacher coaching and professional-learning software platform to school districts",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Ukeru Systems (Grafton Integrated Health Network)",
+  "verdict": "supplier",
+  "why": "crisis-prevention training and padded-equipment programme from a health network, not a software product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Wellness Pavilion",
+  "verdict": "not_a_company",
+  "why": "a conference programme area (wellness pavilion), not an exhibitor company",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_CEC_Convention_2027.json",
+  "name": "Whole Selves",
+  "verdict": "unsure",
+  "why": "name alone does not say what Whole Selves sells; no website given",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
  }
 ]

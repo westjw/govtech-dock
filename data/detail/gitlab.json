@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "GitLab named a Leader in The Forrester Wave: DevOps Platforms, Q4 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/gitlab-forrester-devops-wave-2026/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.gitlab.com/blog/gitlab-transcend-hackathon-life-after-code/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "What CISA\u2019s new cyber strategy means for how you ship software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/cisa-2030-cyber-strategy/"
   }
  ],
  "profile": {

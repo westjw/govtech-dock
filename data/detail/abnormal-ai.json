@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-03",
+   "headline": "2026 Gartner \u00ae Magic Quadrant\u2122 for Email Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://abnormal.ai/blog/leader-2026-gartner-magic-quadrant-for-email-security"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "near-h1",
    "first_seen": "2026-11-13",

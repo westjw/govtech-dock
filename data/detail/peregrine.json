@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Peregrine Technologies to support the Court Services and Offender Supervision Agency in its work to reduce recidivism and advance public safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peregrine.io/resources/peregrine-technologies-to-support-the-court-services-and-offender-supervision-agency-in-its-work-to-reduce-recidivism-and-advance-public-safety"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -31,7 +40,7 @@
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
-   "headline": "Company & Product Live from Slush: Peregrine CEO, Nick Noone, on etn",
+   "headline": "Live from Slush: Peregrine CEO, Nick Noone, on etn Nov 2026",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/live-from-slush-peregrine-ceo-on-etn"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/commemorating-the-25th-anniversary-of-911"
-  },
-  {
-   "date": "2026-09-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Hobbs Police Department: Turning unclear questions into instant, reliable answers with Peregrine",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.peregrine.io/resources/hobbs-police-department-turning-unclear-questions-into-instant-reliable-answers-with-peregrine"
   }
  ],
  "profile": {

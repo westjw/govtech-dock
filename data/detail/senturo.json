@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-03",
+   "headline": "How Screenshots Help Schools Recover Lost or Stolen Devices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.senturo.com/blog/how-screenshots-help-recover-lost-school-devices"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "near-h1",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Updates",
    "url": "https://www.senturo.com/blog/blog-senturo-broadcasting-device-messages"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-22",
-   "headline": "Track Missing Devices in Real Time With Senturo Missing Mode",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.senturo.com/blog/senturo-missing-mode-live-location-tracking"
   }
  ],
  "profile": {

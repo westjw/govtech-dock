@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Workbrew joins the Jamf App Catalog!",
+   "kind": "leadership",
+   "kind_rule": "joins the",
+   "url": "https://www.jamf.com/blog/command-line-tools-now-in-the-jamf-app-catalog/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "index-text",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/okta-jamf-ai-agent-governance-identity-device/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-11-07",
-   "headline": "The bluetooth trust problem we carry in our ears",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jamf.com/blog/the-bluetooth-trust-problem-we-carry-in-our-ears/"
   }
  ]
 }

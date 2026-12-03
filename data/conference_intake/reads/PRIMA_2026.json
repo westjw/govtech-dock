@@ -214,5 +214,69 @@
   "why": "conference logistics",
   "by": "agent:reader+skeptic",
   "on": "2026-10-10"
+ },
+ {
+  "file": "exhibitors_PRIMA_2026.json",
+  "name": "- All Events & Sessions",
+  "verdict": "not_a_company",
+  "why": "conference navigation item (all events and sessions)",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_PRIMA_2026.json",
+  "name": "- Visit New Orleans",
+  "verdict": "not_a_company",
+  "why": "link to the host city's tourism page, not an exhibitor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_PRIMA_2026.json",
+  "name": "Digital Exhibitor Prospectus",
+  "verdict": "not_a_company",
+  "why": "conference prospectus document link, not a company",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_PRIMA_2026.json",
+  "name": "Exhibit Booth Sales Form",
+  "verdict": "not_a_company",
+  "why": "conference booth-sales form link, not a company",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_PRIMA_2026.json",
+  "name": "Exhibits & Sponsors",
+  "verdict": "not_a_company",
+  "why": "conference navigation heading (exhibits and sponsors)",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_PRIMA_2026.json",
+  "name": "General Information",
+  "verdict": "not_a_company",
+  "why": "conference navigation heading (general information)",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_PRIMA_2026.json",
+  "name": "PRIMA 2027 Mobile App",
+  "verdict": "not_a_company",
+  "why": "the conference's own mobile app, a programme item",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_PRIMA_2026.json",
+  "name": "Public Risk Management Association",
+  "verdict": "not_a_company",
+  "why": "the host association's own name on its conference site, not an exhibitor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
  }
 ]

@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Pet screening for apartments: How it works, what\u2019s legal, and the top providers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/pet-screening-for-apartments/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Security deposits: A property manager\u2019s guide to laws, deductions and refunds",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/rental-security-deposit-laws-deductions-returns-amounts/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Recognizing what matters sooner: The value of connected retail data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/recognizing-what-matters-sooner-the-value-of-connected-retail-data/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to find property management patterns before they decrease your NOI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/can-you-see-a-problem-early-enough-to-change-the-outcome/"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to find tenants for rental property: A 9-step process for leasing teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/how-to-find-tenants-for-rental-property/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -13,7 +58,7 @@
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
-   "headline": "Read the Case Study",
+   "headline": "1,200 properties validated in four weeks: How a nationwide automotive retailer strengthened audit readiness at scale",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mrisoftware.com/resources/1200-properties-validated-in-four-weeks-how-a-nationwide-automotive-retailer-strengthened-audit-readiness-at-scale/"
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mrisoftware.com/resources/downtowns-gain-momentum-as-malls-await-the-holiday-shopping-surge/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "What does a successful AI-powered leasing journey look like?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/what-does-a-successful-ai-powered-leasing-journey-look-like/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "6 Best lease accounting software solutions for 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/best-lease-accounting-software-solutions/"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "MRI Software celebrates technology innovators with 2026 RE:Visionary Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/news/mri-software-celebrates-technology-innovators-with-2026-revisionary-awards/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "time",
-   "first_seen": "2026-11-10",
-   "headline": "Growth vs. complexity: Rethinking the multifamily operating model",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/growth-vs-complexity-rethinking-the-multifamily-operating-model/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "time",
-   "first_seen": "2026-11-10",
-   "headline": "10 Important facility management KPIs to track in 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/blog/facility-management-kpis/"
   }
  ],
  "profile": {

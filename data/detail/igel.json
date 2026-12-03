@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "AI, leadership and listening at FIT-Congress 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.igel.com/blog/fit-congress-2026-ai-leadership-listening/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "index-text",
    "first_seen": "2026-11-30",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "The FAA Disruption Is a Warning: America Must Engineer for Cyber Survivability",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-12",
    "headline": "The NCSC Annual Review 2026, the patch wave and Gartner\u2019s WISE",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.igel.com/blog/when-cyberattacks-reach-the-physical-world-protecting-legacy-infrastructure-without-replacing-it/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Clinical Continuity, AI, and the Endpoint Recovery Gap: A Q&A with Jason Mafera",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.igel.com/blog/healthcare-endpoint-recovery-clinical-continuity/"
   }
  ],
  "profile": {

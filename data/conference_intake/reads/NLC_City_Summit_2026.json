@@ -334,5 +334,13 @@
   "why": "Waste Management, waste hauling services",
   "by": "agent:reader",
   "on": "2026-10-16"
+ },
+ {
+  "file": "exhibitors_NLC_City_Summit_2026.json",
+  "name": "BeWith",
+  "verdict": "unsure",
+  "why": "name alone does not say what BeWith sells; no website given",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
  }
 ]

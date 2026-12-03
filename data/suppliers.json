@@ -64042,7 +64042,7 @@
   "year_founded": null,
   "sector": "Airports & Aviation",
   "category": "Suppliers & Services",
-  "description": "Digital agency for websites, apps and marketing - exhibited at AAAE 2026, EDUCAUSE 2026",
+  "description": "Digital agency for websites, apps and marketing - exhibited at AAAE 2026, EDUCAUSE 2026, AAAE 2027",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -64056,7 +64056,7 @@
   "govtech": false,
   "researched": false,
   "vendor_type": "Services (non-tech)",
-  "source": "AAAE 2026"
+  "source": "AAAE 2026; AAAE 2027"
  },
  {
   "id": "impact-recovery-systems-inc",
@@ -143648,7 +143648,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: AAAE 2027"
  },
  {
   "id": "belanger-inc",
@@ -143668,7 +143669,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: AAAE 2027"
  },
  {
   "id": "nashville-international-airport",
@@ -143689,7 +143691,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "Run by the Metropolitan Nashville Airport Authority, a public authority like a port; it is exported today and should come out. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)"
+  "not_a_supplier": "Run by the Metropolitan Nashville Airport Authority, a public authority like a port; it is exported today and should come out. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)",
+  "source": "conference sweep: AAAE 2027"
  },
  {
   "id": "parabit-systems",
@@ -143709,7 +143712,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: AAAE 2027"
  },
  {
   "id": "psm-squared-inc",
@@ -143729,7 +143733,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: AAAE 2027"
  },
  {
   "id": "sundt-construction",
@@ -143749,7 +143754,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: AAAE 2027"
  },
  {
   "id": "adako-usa",
@@ -145108,7 +145114,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "american-heart-association",
@@ -145129,7 +145136,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: FDIC International 2026; FDIC International 2027"
+  "source": "conference sweep: FDIC International 2026; FDIC International 2027; NSBA 2026"
  },
  {
   "id": "americans-united-for-separation-of-church-and-state",
@@ -145149,7 +145156,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "army-rotc",
@@ -145170,7 +145178,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "A U.S. Army programme, federal government. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)"
+  "not_a_supplier": "A U.S. Army programme, federal government. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)",
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "asvab-career-exploration-program",
@@ -145191,7 +145200,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "A Department of Defense programme offered free to schools. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)"
+  "not_a_supplier": "A Department of Defense programme offered free to schools. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)",
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "botvin-lifeskills-training",
@@ -145211,7 +145221,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "carpenters-international-training-fund",
@@ -145231,7 +145242,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "carthage-bridge-builders",
@@ -145251,7 +145263,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "champions-before-and-after-school-programs",
@@ -145271,7 +145284,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "chartwells-k12",
@@ -145292,7 +145306,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: ASBO School Business 2026"
+  "source": "conference sweep: ASBO School Business 2026; NSBA 2026"
  },
  {
   "id": "church-amp-dwight",
@@ -145312,7 +145326,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "clinic-to-classroom-consulting-llc",
@@ -145332,7 +145347,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "dea-drug-enforcement-administration",
@@ -145353,7 +145369,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "A federal law-enforcement agency. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)"
+  "not_a_supplier": "A federal law-enforcement agency. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)",
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "ekadence-learning-foundation",
@@ -145373,7 +145390,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "elior-school-dining",
@@ -145394,7 +145412,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: ASBO School Business 2026"
+  "source": "conference sweep: ASBO School Business 2026; NSBA 2026"
  },
  {
   "id": "ess",
@@ -145414,7 +145432,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "farmer-s-fridge",
@@ -145434,7 +145453,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "fieldturf-beynon-sports-tarkett-sports",
@@ -145454,7 +145474,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "first-student-inc-cincinnati-oh",
@@ -145474,7 +145495,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "freedom-from-religion-foundation",
@@ -145494,7 +145516,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "geneva-jones-associates-pllc",
@@ -145514,7 +145537,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "greenheart-international",
@@ -145534,7 +145558,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "growth-mindset-collaborative",
@@ -145554,7 +145579,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "heytutor",
@@ -145574,7 +145600,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "hya",
@@ -145594,7 +145621,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "ignite-reading",
@@ -145614,7 +145642,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "international-training-institute",
@@ -145634,7 +145663,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "local-142-plumbers-pipefitters-union",
@@ -145654,7 +145684,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "masba-school-board-members-for-latino-equity",
@@ -145674,7 +145705,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "mcpherson-jacobson-llc",
@@ -145694,7 +145726,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "national-education-association",
@@ -145714,7 +145747,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "national-school-public-relations-association",
@@ -145735,7 +145769,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: ASBO School Business 2026"
+  "source": "conference sweep: ASBO School Business 2026; NSBA 2026"
  },
  {
   "id": "navajo-jewelry-and-crafts",
@@ -145755,7 +145789,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "naylor-wentworth-lund-architects",
@@ -145775,7 +145810,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "neca-ibew-powering-america",
@@ -145795,7 +145831,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "operation-parent",
@@ -145815,7 +145852,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "proximity-learning",
@@ -145835,7 +145873,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "rexel-usa",
@@ -145855,7 +145894,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "right-at-school",
@@ -145875,7 +145915,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "rti-international",
@@ -145896,7 +145937,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: PTI 2026"
+  "source": "conference sweep: PTI 2026; NSBA 2026"
  },
  {
   "id": "safe-haven-defense-us",
@@ -145916,7 +145957,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "safety-care-by-qbs",
@@ -145926,7 +145968,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at NSBA 2026",
+  "description": "exhibited at NSBA 2026, CEC Convention 2027",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -145936,7 +145978,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027; NSBA 2026"
  },
  {
   "id": "sandy-hook-promise",
@@ -145956,7 +145999,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "school-safety-solution",
@@ -145976,7 +146020,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "school-social-work-association-of-america-sswaa",
@@ -145996,7 +146041,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "society-for-public-health-education",
@@ -146016,7 +146062,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "sodexo",
@@ -146036,7 +146083,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "spectraturf",
@@ -146056,7 +146104,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "strong-mind-performance-inc",
@@ -146076,7 +146125,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "ultrafill",
@@ -146096,7 +146146,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "unitedhealthcare",
@@ -146117,7 +146168,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: ASBO School Business 2026"
+  "source": "conference sweep: ASBO School Business 2026; NSBA 2026"
  },
  {
   "id": "win-elements-llc",
@@ -146137,7 +146188,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "yondr-phone-free-schools",
@@ -146157,7 +146209,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NSBA 2026"
  },
  {
   "id": "genesys-health-alliance",
@@ -151317,7 +151370,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "albion-center-for-professional-development",
@@ -151337,7 +151391,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "american-institutes-for-research",
@@ -151358,7 +151413,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NCSL Legislative Summit 2026"
+  "source": "conference sweep: NCSL Legislative Summit 2026; CEC Convention 2027"
  },
  {
   "id": "attain-therapies",
@@ -151378,7 +151433,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "attainment-company-inc",
@@ -151398,7 +151454,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "aya-education",
@@ -151418,7 +151475,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "brookes-publishing",
@@ -151438,7 +151496,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "carestaff-partners",
@@ -151458,7 +151517,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "ceedar-center",
@@ -151478,7 +151538,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "central-institute-for-the-deaf",
@@ -151498,7 +151559,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "clark-county-school-district",
@@ -151519,7 +151581,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "A school district is pulled either way. The website on file also looks wrong: the ccsd.edu homepage mentions NYSSMA and ENL, which suggests a New York district, not Clark County, Nevada."
+  "not_a_supplier": "A school district is pulled either way. The website on file also looks wrong: the ccsd.edu homepage mentions NYSSMA and ENL, which suggests a New York district, not Clark County, Nevada.",
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "council-of-administrators-of-special-education",
@@ -151539,7 +151602,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "dadd-division-on-autism-and-developmental-disabilities",
@@ -151559,7 +151623,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "davidson-institute",
@@ -151579,7 +151644,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "dcdt-lce",
@@ -151599,7 +151665,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "eluma",
@@ -151619,7 +151686,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "fairbanks-north-star-borough-school-district",
@@ -151640,7 +151708,8 @@
    "roles": [],
    "checked": null
   },
-  "not_a_supplier": "A public school district, which the rule names as pulled. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)"
+  "not_a_supplier": "A public school district, which the rule names as pulled. (floor reader and skeptic agreed, 2026-10-28 sweep of every floor)",
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "florida-tech",
@@ -151660,7 +151729,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "friends-on-the-block",
@@ -151680,7 +151750,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "gillem-staffing",
@@ -151700,7 +151771,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "guided-hands-by-imaginable-solutions",
@@ -151720,7 +151792,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "handle-with-care",
@@ -151740,7 +151813,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "hands-on-english-with-linking-blocks",
@@ -151760,7 +151834,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "imse-institute-for-multi-sensory-education",
@@ -151780,7 +151855,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "iris-center",
@@ -151800,7 +151876,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "jkm-training-inc-safe-crisis-management-training-programs",
@@ -151820,7 +151897,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "kid-spark-education",
@@ -151840,7 +151918,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "lakeshore-learning-materials",
@@ -151860,7 +151939,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "letterland",
@@ -151880,7 +151960,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "math-teachers-press-inc",
@@ -151900,7 +151981,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "maxim-healthcare-services",
@@ -151920,7 +152002,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "montana-school-recruitment-project",
@@ -151940,7 +152023,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "national-center-on-academic-interventions",
@@ -151960,7 +152044,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "national-down-syndrome-society",
@@ -151980,7 +152065,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "new-story",
@@ -152000,7 +152086,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "next-level-speech-therapy-p-c",
@@ -152020,7 +152107,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "ohana-student-services",
@@ -152040,7 +152128,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "plural-publishing",
@@ -152060,7 +152149,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "purpose-driven-educator-entrepreneurs",
@@ -152080,7 +152170,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "real-ot-solutions",
@@ -152100,7 +152191,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "salt-creek-learning",
@@ -152120,7 +152212,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "scanning-pens-inc",
@@ -152140,7 +152233,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "school-outfitters",
@@ -152160,7 +152254,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "slippery-rock-university",
@@ -152180,7 +152275,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "star-autism-support",
@@ -152200,7 +152296,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "teach-love-autism",
@@ -152220,7 +152317,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "touchmath",
@@ -152240,7 +152338,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "university-of-florida-literacy-institute-ufli",
@@ -152260,7 +152359,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "university-of-oregon-center-on-teaching-and-learning",
@@ -152280,7 +152380,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "university-of-wyoming",
@@ -152300,7 +152401,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "wilson-language-training-corp",
@@ -152320,7 +152422,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "zen-educate",
@@ -152340,7 +152443,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: CEC Convention 2027"
  },
  {
   "id": "columbia-southern-university-nacvso",
@@ -152863,7 +152967,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "arizona-state-university-school-of-public-affairs",
@@ -152883,7 +152988,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "automotive-international-valugard",
@@ -152903,7 +153009,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "climate-accountability-action-fund",
@@ -152923,7 +153030,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "council-on-foreign-relations",
@@ -152944,7 +153052,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NCSL Legislative Summit 2026"
+  "source": "conference sweep: NCSL Legislative Summit 2026; NLC City Summit 2026"
  },
  {
   "id": "enbridge-gas",
@@ -152964,7 +153072,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "enzo-s-cleaning-solutions",
@@ -152984,7 +153093,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "govsourcing",
@@ -153004,7 +153114,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "houseal-lavigne",
@@ -153025,7 +153136,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: APA California Chapter 2026; APA - Illinois Chapter 2026; APA Wisconsin Chapter 2026"
+  "source": "conference sweep: APA California Chapter 2026; APA - Illinois Chapter 2026; APA Wisconsin Chapter 2026; NLC City Summit 2026"
  },
  {
   "id": "image-access",
@@ -153045,7 +153156,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "in-telecom",
@@ -153065,7 +153177,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "international-town-gown-association",
@@ -153085,7 +153198,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "neighborhood-bridges",
@@ -153105,7 +153219,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "unicef-usa",
@@ -153125,7 +153240,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "union-pacific-railroad",
@@ -153145,7 +153261,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "wm",
@@ -153165,7 +153282,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NLC City Summit 2026"
  },
  {
   "id": "catalyst-solutions-group",
@@ -156372,7 +156490,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "alliance-for-prosperity-and-a-secure-retirement",
@@ -156392,7 +156511,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "amova-asset-management",
@@ -156412,7 +156532,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "bernstein-litowitz-berger-grossmann-blb-g",
@@ -156432,7 +156553,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "calamos-investments",
@@ -156452,7 +156574,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "dividex-management-llc",
@@ -156472,7 +156595,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "gallagher-benefit-services-inc",
@@ -156492,7 +156616,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "goldentree-asset-management",
@@ -156512,7 +156637,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "investment-performance-services-ips",
@@ -156532,7 +156658,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "j-p-morgan-asset-management",
@@ -156552,7 +156679,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "long-arc-capital",
@@ -156572,7 +156700,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "mesirow-investments",
@@ -156592,7 +156721,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "nepc",
@@ -156612,7 +156742,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "nisa-investment-advisors",
@@ -156632,7 +156763,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "nuveen",
@@ -156652,7 +156784,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "robbins-geller-rudman-dowd",
@@ -156672,7 +156805,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "state-street",
@@ -156692,7 +156826,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "william-blair",
@@ -156712,7 +156847,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "wolf-popper",
@@ -156732,7 +156868,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: NCPERS 2026"
  },
  {
   "id": "aerwave",
@@ -164219,7 +164356,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "exhibited at NRPA 2026, NSBA 2026, FDIC International 2027",
+  "description": "exhibited at NRPA 2026, NSBA 2026, FDIC International 2027, TRB 2027",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -164230,7 +164367,7 @@
    "roles": [],
    "checked": null
   },
-  "source": "conference sweep: NSBA 2026; FDIC International 2027"
+  "source": "conference sweep: NSBA 2026; FDIC International 2027; TRB 2027"
  },
  {
   "id": "eastern-kentucky-university",
@@ -186852,7 +186989,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "acrow-corporation-of-america",
@@ -186872,7 +187010,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "advanced-infrastructure-design-inc",
@@ -186892,7 +187031,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "american-galvanizers-association",
@@ -186912,7 +187052,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "american-public-transportation-association",
@@ -186932,7 +187073,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "ames-engineering-inc",
@@ -186952,7 +187094,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "applied-research-associates-inc",
@@ -186972,7 +187115,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "artba",
@@ -186992,7 +187136,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "atssa",
@@ -187012,7 +187157,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "bdi",
@@ -187032,7 +187178,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "brifen-usa",
@@ -187052,7 +187199,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "coded-radar",
@@ -187072,7 +187220,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "controls-inc",
@@ -187092,7 +187241,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "cts-cement-mfg-co",
@@ -187112,7 +187262,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "elsevier",
@@ -187132,7 +187283,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "expanded-shale-clay-and-slate-institute",
@@ -187152,7 +187304,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "fatzer-ag",
@@ -187172,7 +187325,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "geokon-inc",
@@ -187192,7 +187346,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "gilson-company-inc",
@@ -187212,7 +187367,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "greenwood-engineering-a-s",
@@ -187232,7 +187388,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "gregory-highway-products",
@@ -187252,7 +187409,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "gssi",
@@ -187272,7 +187430,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "hanson-professional-services-inc",
@@ -187292,7 +187451,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "hill-smith-inc",
@@ -187312,7 +187472,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "ieee-inc",
@@ -187332,7 +187493,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "infrasense",
@@ -187352,7 +187514,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "infratest-usa",
@@ -187372,7 +187535,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "ingios-geotechnics",
@@ -187392,7 +187556,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "instrotek-inc",
@@ -187412,7 +187577,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "intercomp-company",
@@ -187432,7 +187598,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "ite-and-tpcb",
@@ -187452,7 +187619,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "jacobs-engineering",
@@ -187472,7 +187640,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "johns-hopkins-university-engineering-for-professionals",
@@ -187492,7 +187661,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "kessler-soils-engineering-products-inc",
@@ -187512,7 +187682,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "lanelight-traffic-technologies",
@@ -187532,7 +187703,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "lindsay",
@@ -187552,7 +187724,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "matest-spa",
@@ -187572,7 +187745,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "minisim-driving-simulator",
@@ -187592,7 +187766,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "nexco-west-usa-inc",
@@ -187612,7 +187787,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "pelco-solutions",
@@ -187632,7 +187808,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "rebloc-inc",
@@ -187652,7 +187829,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "roadrunner-consulting-llc",
@@ -187672,7 +187850,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "school-of-pe",
@@ -187692,7 +187871,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "sol-solution",
@@ -187712,7 +187892,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "stronggo-industries",
@@ -187732,7 +187913,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "surface-systems-instruments-inc",
@@ -187752,7 +187934,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "texas-a-m-transportation-institute",
@@ -187772,7 +187955,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "traffix-devices-inc",
@@ -187792,7 +187976,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "troxler-electronic-laboratories-inc",
@@ -187812,7 +187997,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "utest-material-testing-equipment-llc",
@@ -187832,7 +188018,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "vector-corrosion-technologies",
@@ -187852,7 +188039,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "versilis-moovop",
@@ -187872,7 +188060,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "wasion-americas-inc",
@@ -195658,7 +195847,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Road condition data collection vehicles and equipment (Hawkeye, Roughometer, iPAVe), survey services and data viewing software for road authorities",
+  "description": "Road condition data collection vehicles and equipment (Hawkeye, Roughometer, iPAVe), survey services and data viewing software for road authorities - exhibited at TRB 2027",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -195668,7 +195857,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "dynatest-us-inc",
@@ -195678,7 +195868,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Pavement testing equipment such as falling weight deflectometers and profilers, with ELMOD and other analysis software, for road and airport owners",
+  "description": "Pavement testing equipment such as falling weight deflectometers and profilers, with ELMOD and other analysis software, for road and airport owners - exhibited at TRB 2027",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -195688,7 +195878,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "pathway-services-inc",
@@ -195698,7 +195889,7 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "Automated pavement condition and road asset data collection vehicles, LiDAR and survey services, with data viewing software, for state agencies",
+  "description": "Automated pavement condition and road asset data collection vehicles, LiDAR and survey services, with data viewing software, for state agencies - exhibited at TRB 2027",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -195708,7 +195899,8 @@
    "note": "not researched",
    "roles": [],
    "checked": null
-  }
+  },
+  "source": "conference sweep: TRB 2027"
  },
  {
   "id": "pavemetrics-systems",
@@ -195718,7 +195910,49 @@
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "3D laser inspection systems (LCMS, LRAIL, LTSS, LFOD) measuring cracks, rutting and defects on roads, runways, rail and tunnels",
+  "description": "3D laser inspection systems (LCMS, LRAIL, LTSS, LFOD) measuring cracks, rutting and defects on roads, runways, rail and tunnels - exhibited at TRB 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "source": "conference sweep: TRB 2027"
+ },
+ {
+  "id": "wdm-usa",
+  "name": "WDM USA",
+  "website": "https://www.wdm-int.com",
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "SCRIM friction and TM2 texture survey vehicles, road survey services and friction data analytics for highway agencies - exhibited at TRB 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "source": "conference sweep: TRB 2027"
+ },
+ {
+  "id": "ace-parking-management-inc",
+  "name": "Ace Parking Management, Inc.",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at AAAE 2027",
   "ats": {
    "type": "unknown",
    "ref": null
@@ -195731,14 +195965,618 @@
   }
  },
  {
-  "id": "wdm-usa",
-  "name": "WDM USA",
-  "website": "https://www.wdm-int.com",
+  "id": "aerosweep-north-america",
+  "name": "Aerosweep North America",
+  "website": null,
   "location": null,
   "year_founded": null,
   "sector": "General Gov",
   "category": "Suppliers & Services",
-  "description": "SCRIM friction and TM2 texture survey vehicles, road survey services and friction data analytics for highway agencies",
+  "description": "exhibited at AAAE 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "argus-consulting-inc",
+  "name": "Argus Consulting, Inc.",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at AAAE 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "capital-signs-inc",
+  "name": "Capital Signs, Inc.",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at AAAE 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "daifuku",
+  "name": "Daifuku",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at AAAE 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "geopro-consultants-llc",
+  "name": "Geopro Consultants, LLC",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at AAAE 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "rubbermaid-commercial-products",
+  "name": "Rubbermaid Commercial Products",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at AAAE 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "bloomsbury-academic",
+  "name": "Bloomsbury Academic",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "brigham-young-university",
+  "name": "Brigham Young University",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "department-of-war-education-activity-dowea",
+  "name": "Department of War Education Activity (DoWEA)",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "not_a_supplier": "reader: federal defense department schools system, a government body that buys"
+ },
+ {
+  "id": "kent-state-university",
+  "name": "Kent State University",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "lifecourse-nexus",
+  "name": "LifeCourse Nexus",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "miami-university",
+  "name": "Miami University",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "michigan-association-of-administrators-of-special-education-maase",
+  "name": "Michigan Association of Administrators of Special Education (MAASE)",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "national-professional-resources-inc",
+  "name": "National Professional Resources, Inc.",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "nevada-general-curriculum-access-center-unlv",
+  "name": "Nevada General Curriculum Access Center (UNLV)",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "oapsa",
+  "name": "OAPSA",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "paxton-patterson",
+  "name": "Paxton/Patterson",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "positive-education-program",
+  "name": "Positive Education Program",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "provia-education-workforce-solutions",
+  "name": "Provia Education Workforce Solutions",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "southern-methodist-university-scale-up",
+  "name": "Southern Methodist University: SCALE-UP",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "specialized-education-services-inc",
+  "name": "Specialized Education Services, Inc",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "student-run-enterprises",
+  "name": "Student Run Enterprises",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "tfh-special-need-toys",
+  "name": "TFH Special Need Toys",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "ukeru-systems-grafton-integrated-health-network",
+  "name": "Ukeru Systems (Grafton Integrated Health Network)",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at CEC Convention 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "church-dwight",
+  "name": "Church & Dwight",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at NSBA 2026",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "arpa-i",
+  "name": "ARPA-I",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at TRB 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "not_a_supplier": "reader: US DOT Advanced Research Projects Agency-Infrastructure, a federal body"
+ },
+ {
+  "id": "bts",
+  "name": "BTS",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at TRB 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "not_a_supplier": "reader: US DOT Bureau of Transportation Statistics, a federal body"
+ },
+ {
+  "id": "civil-engineering-sciences-a-science-partner-journal",
+  "name": "Civil Engineering Sciences, a Science Partner Journal",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at TRB 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "district-department-of-transportation",
+  "name": "District Department of Transportation",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at TRB 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  },
+  "not_a_supplier": "reader: District of Columbia Department of Transportation, a city government agency"
+ },
+ {
+  "id": "battery-network-the",
+  "name": "Battery Network, The",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at WasteExpo 2027",
+  "ats": {
+   "type": "unknown",
+   "ref": null
+  },
+  "hiring": {
+   "status": "Unknown",
+   "note": "not researched",
+   "roles": [],
+   "checked": null
+  }
+ },
+ {
+  "id": "beicad-plasma-molecular-disintegrator",
+  "name": "BEICAD Plasma Molecular Disintegrator",
+  "website": null,
+  "location": null,
+  "year_founded": null,
+  "sector": "General Gov",
+  "category": "Suppliers & Services",
+  "description": "exhibited at WasteExpo 2027",
   "ats": {
    "type": "unknown",
    "ref": null

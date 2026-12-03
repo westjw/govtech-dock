@@ -147,7 +147,14 @@
   },
   {
    "name": "BeWith",
-   "website": null
+   "website": null,
+   "read": {
+    "verdict": "unsure",
+    "why": "name alone does not say what BeWith sells; no website given",
+    "by": "agent:conf-scrub-2026-12-03",
+    "on": "2026-12-03"
+   },
+   "is_govtech": null
   },
   {
    "name": "Big Top",

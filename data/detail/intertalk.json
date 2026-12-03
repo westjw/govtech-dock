@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "NG9-1-1 in Canada: Is Your Dispatch Centre Ready for March 2027?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://intertalksystems.com/blog/ng911-canada-deadline-dispatch-checklist/"
+  },
+  {
    "date": "2026-07-03",
    "date_source": "json-ld",
    "first_seen": "2026-10-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://intertalksystems.com/blog/intertalk-logic-wireless-partner-for-anz-dispatch/"
-  },
-  {
-   "date": "2025-08-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "NENA Ontario Conference & Workshop \u2013 Booth 100",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://intertalksystems.com/blog/nena-ontario-conference-workshop-booth-100/"
   }
  ],
  "profile": {

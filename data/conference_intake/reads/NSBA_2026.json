@@ -775,5 +775,13 @@
   "why": "Phone-locking pouches, physical goods",
   "by": "agent:reader",
   "on": "2026-10-15"
+ },
+ {
+  "file": "exhibitors_NSBA_2026.json",
+  "name": "Church & Dwight",
+  "verdict": "supplier",
+  "why": "consumer-products manufacturer (household and personal care), not a technology vendor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
  }
 ]

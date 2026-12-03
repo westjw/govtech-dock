@@ -966,5 +966,53 @@
   "why": "Woods & Poole: economic/demographic projection data for MPOs, states",
   "by": "agent:reader",
   "on": "2026-10-26"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "name": "ARPA-I",
+  "verdict": "agency",
+  "why": "US DOT Advanced Research Projects Agency-Infrastructure, a federal body",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "name": "BTS",
+  "verdict": "agency",
+  "why": "US DOT Bureau of Transportation Statistics, a federal body",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "name": "BUYBOARD",
+  "verdict": "supplier",
+  "why": "BuyBoard is a cooperative purchasing programme for governments, not a technology product",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "name": "Career Fair Participant List",
+  "verdict": "not_a_company",
+  "why": "conference career-fair list page, not a company",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "name": "Civil Engineering Sciences, a Science Partner Journal",
+  "verdict": "supplier",
+  "why": "academic journal publisher exhibiting at a transportation conference, not a technology vendor",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
+ },
+ {
+  "file": "exhibitors_TRB_2027.json",
+  "name": "District Department of Transportation",
+  "verdict": "agency",
+  "why": "District of Columbia Department of Transportation, a city government agency",
+  "by": "agent:conf-scrub-2026-12-03",
+  "on": "2026-12-03"
  }
 ]

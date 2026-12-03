@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Senior living accounting: does billed revenue match census each month?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/senior-living-accounting-census-billed-revenue-reconciliation/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-27",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-27",
    "headline": "Labor cost per visit: how home care finance teams control overtime by branch",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/ai-accounting/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "card-date",
-   "first_seen": "2026-11-18",
-   "headline": "ERP evaluation checklist: How to choose the right system",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/mid-market-erp-evaluation/"
   }
  ]
 }

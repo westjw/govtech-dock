@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-16T18:28:31-05:00",
+ "generated": "2026-12-03T16:25:59-05:00",
  "verdicts": {
   "theirs": "the website on file names them",
   "unconfirmed": "the website on file answers but does not state their full name - usually an acronym, brand or parent; likely theirs, not confirmed",
@@ -92039,6 +92039,249 @@
    "verdict": "theirs",
    "checked_on": "2026-11-16",
    "website_was": "https://phii.org/"
+  },
+  "rubbermaid-commercial-products": {
+   "url": "https://www.rubbermaidcommercialproducts.com",
+   "says": "Rubbermaid Products | Rubbermaid Waste Containers | Janitorial Supplies Rubbermaid Commercial Products specializes in AL",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "lifecourse-nexus": {
+   "url": "https://lifecoursenexus.org",
+   "says": "Charting the LifeCourse | LifeCourse Nexus Explore Charting the LifeCourse tools, resources, training, and supports that",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "geopro-consultants-llc": {
+   "verdict": "not_found",
+   "tried": 20,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "brigham-young-university": {
+   "url": "https://www.byu.edu",
+   "says": "Home - BYU BYU 150 Close BYU Home Site The official website of Brigham Young University | Provo, UT",
+   "tried": 4,
+   "verdict": "found",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "capital-signs-inc": {
+   "url": "https://www.capitalsigns.com",
+   "says": "Capital Signs | Architectural and Digital Signage | 5380 Webb Parkway Northwest, Lilburn, GA USA Capital Signs is the pr",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "bloomsbury-academic": {
+   "verdict": "not_found",
+   "tried": 21,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "aerosweep-north-america": {
+   "verdict": "not_found",
+   "tried": 26,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "kent-state-university": {
+   "verdict": "not_found",
+   "tried": 26,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "department-of-war-education-activity-dowea": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "daifuku": {
+   "url": "https://www.daifuku.com",
+   "says": "DAIFUKU Daifuku is the world DAIFUKU DAIFUKU",
+   "tried": 7,
+   "verdict": "found",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "ace-parking-management-inc": {
+   "verdict": "not_found",
+   "tried": 20,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "national-professional-resources-inc": {
+   "verdict": "not_found",
+   "tried": 25,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "paxton-patterson": {
+   "url": "https://www.paxtonpatterson.com",
+   "says": "Paxton/Patterson College & Career Ready Labs: STEM\u2502Health Science\u2502CTE Programs Paxton/Patterson provides the Best Colleg",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "argus-consulting-inc": {
+   "verdict": "not_found",
+   "tried": 18,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "church-dwight": {
+   "url": "https://churchdwight.com",
+   "says": "Church and Dwight | Consumer Goods | Home and Personal Care Products\r\n Church and Dwight has brought you many products f",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "positive-education-program": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "bts": {
+   "url": "https://bts.com",
+   "says": "BTS | Strategy made personal Arrow Right Arrow Right Strategy made  personal.",
+   "tried": 1,
+   "verdict": "found_review",
+   "why": "the name is too short to be sure",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "ukeru-systems-grafton-integrated-health-network": {
+   "url": "https://www.ukerusystems.com",
+   "says": "Trauma Informed Care, Restraint Free Approach - Ukeru Systems\u00ae Ukeru Systems\u00ae is a national crisis intervention program ",
+   "tried": 12,
+   "verdict": "found_review",
+   "matched_on": "Ukeru Systems",
+   "why": "the page names part of their listed name",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "provia-education-workforce-solutions": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "battery-network-the": {
+   "url": "https://batterynetwork.org",
+   "says": "Home - The Battery Network Explore how recycling batteries is vital for powering a sustainable future one battery at a t",
+   "tried": 1,
+   "verdict": "found",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "michigan-association-of-administrators-of-special-education-maase": {
+   "url": "https://www.maase.org",
+   "says": "Michigan Association of Administrators of Special Education | MAASE  MAASE is a statewide professional educational organ",
+   "tried": 3,
+   "verdict": "found",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "specialized-education-services-inc": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "civil-engineering-sciences-a-science-partner-journal": {
+   "verdict": "not_found",
+   "tried": 18,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "arpa-i": {
+   "url": "https://www.arpa.net",
+   "says": "ARPA.NET",
+   "tried": 10,
+   "verdict": "found_review",
+   "why": "the name is too short to be sure",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "beicad-plasma-molecular-disintegrator": {
+   "verdict": "not_found",
+   "tried": 27,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "tfh-special-need-toys": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "southern-methodist-university-scale-up": {
+   "verdict": "not_found",
+   "tried": 27,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "miami-university": {
+   "verdict": "not_found",
+   "tried": 24,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "oapsa": {
+   "verdict": "not_found",
+   "tried": 12,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "district-department-of-transportation": {
+   "verdict": "not_found",
+   "tried": 27,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "student-run-enterprises": {
+   "verdict": "not_found",
+   "tried": 26,
+   "why": "no guessed domain named them",
+   "checked_on": "2026-12-03",
+   "website_was": null
+  },
+  "nevada-general-curriculum-access-center-unlv": {
+   "url": "https://www.unlv.edu",
+   "says": "University of Nevada, Las Vegas | UNLV University of Nevada, Las Vegas is a premier, top tier metropolitan research univ",
+   "tried": 11,
+   "verdict": "found_review",
+   "matched_on": "UNLV",
+   "why": "the page names part of their listed name",
+   "checked_on": "2026-12-03",
+   "website_was": null
   }
  }
 }
