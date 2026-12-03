@@ -566774,5 +566774,576 @@
   "ruled_by": "agent:competitor-research-pw-2026-12-03",
   "ruled_on": "2026-12-03",
   "ruled_why": "Owner 2026-12-03 ('profile the 31 and research the 9 competitors'): the Public Works companies with no competitor list were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote fetched and found on the page by script."
+ },
+ "profile:high-desert-traffic": {
+  "kind": "profile",
+  "id": "high-desert-traffic",
+  "name": "High Desert Traffic",
+  "status": "refused",
+  "refused_why": "5. 'Highway' is not on any of their pages.",
+  "confidence": "medium",
+  "why": "The pages describe Jackalope as a traffic data management system and support service with references to FHWA compliance, but do not spell out pricing, deployment detail, or a named customer list.",
+  "proposal": {
+   "id": "high-desert-traffic",
+   "confidence": "medium",
+   "why": "The pages describe Jackalope as a traffic data management system and support service with references to FHWA compliance, but do not spell out pricing, deployment detail, or a named customer list.",
+   "evidence": "https://hdtraf.com/",
+   "paragraphs": [
+    [
+     {
+      "text": "High Desert Traffic provides expert support and maintenance for traffic data management systems, helping teams regardless of what system they currently use.",
+      "url": "https://hdtraf.com/",
+      "quote": "No matter what system you\u2019re using now, we can help. We fill in the gaps and help your team do what they do, even better."
+     },
+     {
+      "text": "Their core offering is Jackalope, a traffic data management system built from decades of experience and direct input from the Federal Highway Administration, intended to make getting accurate data easier.",
+      "url": "https://hdtraf.com/",
+      "quote": "Built on 25 years\u2019 experience, direct input from FHWA, and ongoing feedback from users across many states, Jackalope makes it easier to get the information you need faster."
+     },
+     {
+      "text": "The company frames the product as a way to avoid costly reporting errors that can affect departments relying on accurate traffic data.",
+      "url": "https://hdtraf.com/",
+      "quote": "Incorrect reporting can have serious consequences for FHWA, other departments, and businesses that rely on accurate data to make critical decisions."
+     }
+    ],
+    [
+     {
+      "text": "Jackalope was developed as a successor to an earlier program called TRADAS, aiming to reinvent traffic data management.",
+      "url": "https://hdtraf.com/about/",
+      "quote": "Building on decades of industry experience and lessons learned from TRADAS, we\u2019ve reinvented traffic data management using a simple guiding principle: It doesn\u2019t need to be a headache."
+     },
+     {
+      "text": "Staff experience includes work on federal reporting to FHWA and prior roles on a State DOT leadership team handling transportation roadway inventory and traffic monitoring.",
+      "url": "https://hdtraf.com/about/",
+      "quote": "His traffic experience has made him a valuable resource in federal reporting (FHWA)."
+     }
+    ]
+   ],
+   "quote": {
+    "text": "Jackalope makes it easier to get the information you need faster.",
+    "url": "https://hdtraf.com/"
+   },
+   "kind": "profile",
+   "key": "profile:high-desert-traffic",
+   "also_known_as": [],
+   "name": "High Desert Traffic",
+   "sector": "Public Works",
+   "category": "Streets",
+   "saw": {
+    "pages": [
+     {
+      "url": "https://hdtraf.com/",
+      "sha": "c6407a2524e86a1b"
+     },
+     {
+      "url": "https://hdtraf.com/about/",
+      "sha": "f27d63e136bcb997"
+     }
+    ]
+   }
+  },
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T12:12:22-05:00"
+ },
+ "profile:korterra": {
+  "kind": "profile",
+  "id": "korterra",
+  "name": "KorTerra",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "high",
+  "why": "The pages clearly describe the product, its core functions, and the named categories of organizations that use it.",
+  "evidence": "https://korterra.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "KorTerra provides cloud-based damage prevention software that manages the 811 ticket lifecycle for organizations responsible for underground infrastructure.",
+     "url": "https://korterra.com",
+     "quote": "KorTerra is cloud-based damage prevention software that helps utilities, pipeline operators, telecommunications providers, municipalities, and contract locators manage the 811 ticket lifecycle"
+    },
+    {
+     "text": "The platform screens, routes, documents, and completes locate tickets, combining field productivity tools with risk controls and reporting.",
+     "url": "https://korterra.com",
+     "quote": "The platform combines ticket workflows, field productivity, risk controls, and reporting to reduce late locates, unnecessary truck rolls, and excavation risk."
+    },
+    {
+     "text": "A Field App lets locators work tickets even with spotty connectivity, while a separate Risk Management capability tags high-risk tickets near critical assets for closer review.",
+     "url": "https://korterra.com/products",
+     "quote": "KorTerra Risk Management identifies and tags high-risk tickets so your team can respond with the right level of attention."
+    }
+   ],
+   [
+    {
+     "text": "Utilities, pipeline operators, telecommunications providers, municipalities, and contract locators use the platform to manage locate requests from intake through completion.",
+     "url": "https://korterra.com",
+     "quote": "Utilities, pipeline operators, telecommunications providers, municipalities, and contract locators use KorTerra to manage the 811 ticket lifecycle."
+    },
+    {
+     "text": "The system is centralized and cloud-based, receiving tickets from One Call Centers across North America regardless of state or province.",
+     "url": "https://korterra.com",
+     "quote": "KorTerra is a centralized, cloud-based system that receives tickets from One Call Centers across North America and adapts to each center's ticket formats and transmission protocols."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "KorTerra's solution is being used to prevent millions in asset damages across North America.",
+   "url": "https://korterra.com/products"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://korterra.com",
+     "sha": "8e42d6924e22d362"
+    },
+    {
+     "url": "https://korterra.com/products",
+     "sha": "905b19a64fb1ae7d"
+    },
+    {
+     "url": "https://korterra.com/products/locate-management",
+     "sha": "0a50db9b8eaae805"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T12:12:22-05:00",
+  "status": "pending"
+ },
+ "profile:prepass": {
+  "kind": "profile",
+  "id": "prepass",
+  "name": "PrePass",
+  "status": "refused",
+  "refused_why": "3. a profile is 80 to 240 words in total, got 75.",
+  "confidence": "high",
+  "why": "Both pages describe weigh station bypass, toll payment, and compliance services for trucking fleets, plus infrastructure and data sharing built in partnership with state agencies and enforcement.",
+  "proposal": {
+   "id": "prepass",
+   "confidence": "high",
+   "why": "Both pages describe weigh station bypass, toll payment, and compliance services for trucking fleets, plus infrastructure and data sharing built in partnership with state agencies and enforcement.",
+   "evidence": "https://prepass.com/",
+   "paragraphs": [
+    [
+     {
+      "text": "PrePass provides weigh station bypass and toll payment service for trucking fleets of all sizes.",
+      "url": "https://prepass.com/",
+      "quote": "We are North America\u2019s most comprehensive and widely used weigh station bypass, and toll payment service."
+     },
+     {
+      "text": "The company serves private fleets, for-hire carriers, and owner-operators with tailored solutions.",
+      "url": "https://prepass.com/",
+      "quote": "Whether you're a private fleet, for-hire carrier, or owner-operator, we have a solution tailored to your needs."
+     },
+     {
+      "text": "Its offerings include toll management, compliance and safety tools, and electronic pre-screening of vehicles.",
+      "url": "https://prepass.com/",
+      "quote": "Pre-screen vehicles electronically to ensure safety."
+     }
+    ],
+    [
+     {
+      "text": "PrePass also builds and maintains bypass infrastructure for states at no cost and partners with government and transportation entities.",
+      "url": "https://prepass.com/about/",
+      "quote": "We bring new and innovative solutions to the industry, build and maintain bypass infrastructure at no cost to states, and partner with transportation and government entities to optimize cutting-edge technologies."
+     },
+     {
+      "text": "Through the PrePass Safety Alliance, state agencies gain safety data and screening technology for enforcement.",
+      "url": "https://prepass.com/about/",
+      "quote": "State agencies gain"
+     }
+    ]
+   ],
+   "quote": {
+    "text": "We bring new and innovative solutions to the industry, build and maintain bypass infrastructure at no cost to states, and partner with transportation and government entities to optimize cutting-edge technologies.",
+    "url": "https://prepass.com/about/"
+   },
+   "kind": "profile",
+   "key": "profile:prepass",
+   "also_known_as": [],
+   "name": "PrePass",
+   "sector": "Public Works",
+   "category": "Streets",
+   "saw": {
+    "pages": [
+     {
+      "url": "https://prepass.com/",
+      "sha": "4412f61120995ae9"
+     },
+     {
+      "url": "https://prepass.com/about/",
+      "sha": "bf867ab505a051ba"
+     }
+    ]
+   }
+  },
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T12:12:22-05:00"
+ },
+ "profile:topodot": {
+  "kind": "profile",
+  "id": "topodot",
+  "name": "TopoDOT",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "high",
+  "why": "The pages describe TopoDOT's point cloud processing software, TopoShare governance platform, and consulting services in detail, along with specific use cases for roadway, rail, and utility infrastructure.",
+  "evidence": "https://www.topodot.com/solutions/topodot",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "TopoDOT provides point cloud processing software that helps production teams extract deliverables from survey data for infrastructure projects.",
+     "url": "https://www.topodot.com/solutions/topodot",
+     "quote": "Industry-leading point cloud processing software built with the right balance of automation and control to move faster, deliver accurately, and scale production."
+    },
+    {
+     "text": "The software is applied to transportation corridor data, railway projects, and utility corridors, extracting features such as pavement, rail and catenary systems, and transmission towers.",
+     "url": "https://www.topodot.com/solutions/topodot",
+     "quote": "Transform your transportation corridor data into high-quality digital twins. TopoDOT balances AI automation with precision, enabling your team to quickly extract accurate topographic deliverables and GIS assets from point clouds."
+    },
+    {
+     "text": "A separate tool called TopoShare organizes and governs survey data across acquisition methods including mobile mapping, terrestrial scanning, and UAV capture.",
+     "url": "https://www.topodot.com/solutions/toposhare",
+     "quote": "Eliminate siloed workflows across MLS, TLS, UAV, and other acquisition methods by organizing all project data within a single, governed system."
+    }
+   ],
+   [
+    {
+     "text": "TopoDOT also offers consulting services to help organizations adopt its software and governance tools without disrupting active production work.",
+     "url": "https://www.topodot.com/solutions/consulting",
+     "quote": "Roll out TopoDOT workflows, TopoShare governance, and team standards while active production keeps moving."
+    },
+    {
+     "text": "The consulting work spans data organization, governance administration, deliverable production, and ongoing collaboration between survey and operations teams.",
+     "url": "https://www.topodot.com/solutions/consulting",
+     "quote": "Standardize how incoming raw survey data is organized, tiled, and quality-assessed across governance and production so each project is ready for extraction work."
+    },
+    {
+     "text": "Together the software, governance platform, and consulting form an ecosystem intended to take survey data from acquisition through delivery.",
+     "url": "https://www.topodot.com/",
+     "quote": "TopoDOT Solutions brings together software, governance, and expert support to help organizations create, manage, and sustain stronger geospatial operations."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "For any LiDAR that we get, no matter what, we use TopoDOT for extraction, end product results, and deliverables.",
+   "url": "https://www.topodot.com/solutions/topodot"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.topodot.com/",
+     "sha": "13bbaf7973e316c3"
+    },
+    {
+     "url": "https://www.topodot.com/solutions/topodot",
+     "sha": "0581f3b85f018aca"
+    },
+    {
+     "url": "https://www.topodot.com/solutions/toposhare",
+     "sha": "3ab7f67f0c8e1e62"
+    },
+    {
+     "url": "https://www.topodot.com/solutions/consulting",
+     "sha": "4530222569527038"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T12:12:22-05:00",
+  "status": "pending"
+ },
+ "buyer:high-desert-traffic": {
+  "kind": "buyer",
+  "id": "high-desert-traffic",
+  "name": "High Desert Traffic",
+  "sector": "Public Works",
+  "category": "Streets",
+  "confidence": "medium",
+  "why": "A team member's prior role names a State DOT in a context that implies departments of transportation are the buyer, though no page explicitly states who purchases Jackalope.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://hdtraf.com/",
+     "sha": "c6407a2524e86a1b"
+    },
+    {
+     "url": "https://hdtraf.com/about/",
+     "sha": "f27d63e136bcb997"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "State departments of transportation and traffic-related agencies, based on staff experience managing state DOT traffic monitoring and federal reporting.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "Prior to joining High Desert, she was a former member of a State DOT leadership team with responsibilities managing transportation roadway inventory, traffic monitoring for state and federal policy administration",
+  "buyer_url": "https://hdtraf.com/about/",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T12:12:24-05:00",
+  "status": "pending"
+ },
+ "buyer:korterra": {
+  "kind": "buyer",
+  "id": "korterra",
+  "name": "KorTerra",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "medium",
+  "why": "The pages name municipalities and public utilities as users alongside private pipeline, telecom, and locating companies, directly supporting a government buyer and also naming non-government buyers.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://korterra.com",
+     "sha": "8e42d6924e22d362"
+    },
+    {
+     "url": "https://korterra.com/products",
+     "sha": "905b19a64fb1ae7d"
+    },
+    {
+     "url": "https://korterra.com/products/locate-management",
+     "sha": "0a50db9b8eaae805"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Utilities, pipeline operators, telecommunications providers, municipalities, contract locators, and cities such as Fort Wayne and Saint Paul.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Utilities, pipeline operators, telecommunications providers, municipalities, and contract locators use KorTerra to manage the 811 ticket lifecycle.",
+  "buyer_url": "https://korterra.com",
+  "other_quote": "Magellan Midstream Partners has experienced the full benefits of established uniformity and streamlined processes throughout their organization.",
+  "other_url": "https://korterra.com/products/locate-management",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T12:12:24-05:00",
+  "status": "pending"
+ },
+ "buyer:prepass": {
+  "kind": "buyer",
+  "id": "prepass",
+  "name": "PrePass",
+  "sector": "Public Works",
+  "category": "Streets",
+  "confidence": "medium",
+  "why": "The about page names state agencies and enforcement as partners who gain tools and infrastructure, while fleets and owner-operators are named as paying users on the homepage.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://prepass.com/",
+     "sha": "4412f61120995ae9"
+    },
+    {
+     "url": "https://prepass.com/about/",
+     "sha": "bf867ab505a051ba"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages describe fleets, for-hire carriers, and owner-operators as users, with state agencies and law enforcement as partners who gain safety data and screening infrastructure.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Stronger infrastructure for states operated in",
+  "buyer_url": "https://prepass.com/about/",
+  "other_quote": "Whether you're a private fleet, for-hire carrier, or owner-operator, we have a solution tailored to your needs.",
+  "other_url": "https://prepass.com/",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T12:12:24-05:00",
+  "status": "pending"
+ },
+ "buyer:topodot": {
+  "kind": "buyer",
+  "id": "topodot",
+  "name": "TopoDOT",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "medium",
+  "why": "A Caltrans employee quote on the consulting page indicates a state transportation agency uses TopoDOT training and workflows, while engineering and GIS firms are also named as users.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.topodot.com/",
+     "sha": "13bbaf7973e316c3"
+    },
+    {
+     "url": "https://www.topodot.com/solutions/topodot",
+     "sha": "0581f3b85f018aca"
+    },
+    {
+     "url": "https://www.topodot.com/solutions/toposhare",
+     "sha": "3ab7f67f0c8e1e62"
+    },
+    {
+     "url": "https://www.topodot.com/solutions/consulting",
+     "sha": "4530222569527038"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The pages name engineering/surveying firms (e.g. R.E.Y. Engineers, Halff) and a Caltrans employee describing use of TopoDOT training and tools.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Timothy Hajda, PLS | CALTRANS",
+  "buyer_url": "https://www.topodot.com/solutions/consulting",
+  "other_quote": "Daniel Clark | R.E.Y. Engineers, inc.",
+  "other_url": "https://www.topodot.com/solutions/topodot",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T12:12:24-05:00",
+  "status": "pending"
  }
 }
