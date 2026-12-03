@@ -29441,26 +29441,6 @@
    "checked_on": "2026-10-03",
    "website_was": "https://affinitysales.com/foodservice-channel/"
   },
-  "albie-s-food-products-llc": {
-   "url": "http://www.albies.com",
-   "final": "https://www.albies.com",
-   "says": "Albie's Foods - Bring yum to the table You can\u2019t live a full life on an empty stomach\u2014so we\u2019re here to fill you up with ",
-   "present": [
-    "albie",
-    "food"
-   ],
-   "missing": [
-    "products"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Albie's Foods",
-    "Bring yum to the table"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.albies.com"
-  },
   "aeritek": {
    "url": "http://www.continentalrefrigerator.com",
    "final": "https://continentalrefrigerator.com",
@@ -29493,40 +29473,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.amtab.com"
-  },
-  "amazing-fruit-products-us": {
-   "verdict": "unreadable",
-   "url": "http://www.amazingfruitproducts.com",
-   "why": "AtsError: HTTP 202 for http://www.amazingfruitproducts.com",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.amazingfruitproducts.com"
-  },
-  "arctic-apples": {
-   "url": "https://arcticapples.com/k-12-universities/",
-   "final": "https://arcticapples.com/k-12-universities",
-   "says": "K-12/C&U - Arctic Apples Foodservice in an educational environment presents a unique set of challenges and opportunities",
-   "present": [
-    "arctic",
-    "apples"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://arcticapples.com/k-12-universities/"
-  },
-  "apple-eve": {
-   "url": "http://www.appleandeve.com",
-   "final": "https://appleandeve.com",
-   "says": "Apple & Eve: Organic Juice, Organic Apple Juice Apple & Eve puts a whole 'lotta love into crafting delicious juices to h",
-   "present": [
-    "apple",
-    "eve"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.appleandeve.com"
   },
   "ameripak": {
    "url": "http://www.ameripak.com",
@@ -29585,27 +29531,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.alphatechsusa.com"
   },
-  "aspire-bakeries-otis-spunkmeyer": {
-   "url": "http://www.aspirebakeries.com",
-   "final": "https://www.aspirebakeries.com",
-   "says": "Home - Aspire Bakeries At Aspire Bakeries we put our customers and our people first, as we aspire to be the best all-aro",
-   "present": [
-    "aspire",
-    "bakeries"
-   ],
-   "missing": [
-    "otis",
-    "spunkmeyer"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Aspire Bakeries",
-    "Aspire Bakeries Rising Together"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.aspirebakeries.com"
-  },
   "atlas-metal-industries": {
    "verdict": "unreadable",
    "url": "http://www.atlasfoodserv.com",
@@ -29613,37 +29538,6 @@
    "home_tried": true,
    "checked_on": "2026-10-03",
    "website_was": "http://www.atlasfoodserv.com"
-  },
-  "arlington-valley-farms": {
-   "url": "http://www.arlingtonvalleyfarms.com",
-   "final": "https://www.arlingtonvalleyfarms.com",
-   "says": "Arlington Valley Farms Arlington Valley Farms Arlington Valley Farms Arlington Valley Farms is the creator of Snack",
-   "present": [
-    "arlington",
-    "valley",
-    "farms"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.arlingtonvalleyfarms.com"
-  },
-  "blendology": {
-   "url": "http://www.bigeasyblends.com",
-   "final": "https://www.bigeasyblends.com",
-   "says": "Big Easy Blends\n Big Easy Blends Big Easy Blends The National Leader in  Flexible Pouch Innovation  & Manufacturing",
-   "present": [],
-   "missing": [
-    "blendology"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Big Easy Blends",
-    "ICEE"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.bigeasyblends.com"
   },
   "atosa-usa": {
    "url": "http://www.AtosaUSA.com",
@@ -29663,34 +29557,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.AtosaUSA.com"
   },
-  "basic-american-foods": {
-   "url": "https://www.baffoodservice.com/",
-   "final": "https://www.baffoodservice.com",
-   "says": "Home - Basic American Foods - Foodservice\t Home - Basic American Foods - Foodservice Serve up delicious meals and keep y",
-   "present": [
-    "basic",
-    "american",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://www.baffoodservice.com/"
-  },
-  "bongards-premium-cheese": {
-   "url": "http://www.bongards.com",
-   "final": "https://www.bongards.com",
-   "says": "Bongards Premium Cheese Partner | Trusted Cheese Supplier At Bongards, we are your trusted cheese partner. Discover how ",
-   "present": [
-    "bongards",
-    "premium",
-    "cheese"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.bongards.com"
-  },
   "bridgford-foods": {
    "url": "http://www.bridgford.com/school",
    "final": "https://www.bridgford.com/school",
@@ -29703,38 +29569,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.bridgford.com/school"
-  },
-  "barfresh-food-group": {
-   "url": "http://www.barfresh.com",
-   "final": "https://www.barfresh.com",
-   "says": "Barfresh \u2013 Premeasured | Prepackaged | Perfection \u2013 Whirl Class Blended Drinks THE LEADER IN READY-TO-BLEND AND READY-TO",
-   "present": [
-    "barfresh"
-   ],
-   "missing": [
-    "food"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Barfresh",
-    "Premeasured"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.barfresh.com"
-  },
-  "brookwood-farms-inc": {
-   "url": "http://brookwoodfarms.com",
-   "final": "https://brookwoodfarms.com",
-   "says": "Brookwood Farms | Real Pit-Cooked Barbeque",
-   "present": [
-    "brookwood",
-    "farms"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://brookwoodfarms.com"
   },
   "blodgett-ovens": {
    "url": "http://www.blodgett.com",
@@ -29765,38 +29599,6 @@
    "checked_on": "2026-10-03",
    "website_was": "https://www.gfoa.org/rcc"
   },
-  "burry-foods": {
-   "url": "http://www.burryfoods.com",
-   "final": "https://www.burryfoods.com",
-   "says": "Home | Burry Foods Home | Burry Foods Burry Foods",
-   "present": [
-    "burry",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.burryfoods.com"
-  },
-  "brakebush-brothers-inc": {
-   "url": "http://www.brakebush.com",
-   "final": "https://www.brakebush.com",
-   "says": "Home - Brakebush Home Brakebush CHICKEN TO IMPRESS.  PEOPLE WHO HELP.",
-   "present": [
-    "brakebush"
-   ],
-   "missing": [
-    "brothers"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Brakebush",
-    "Brakebush Brothers LLC"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.brakebush.com"
-  },
   "cambro-manufacturing": {
    "url": "http://www.cambro.com/schools",
    "final": "https://www.cambro.com/schools",
@@ -29816,32 +29618,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.cambro.com/schools"
   },
-  "buddy-fruits": {
-   "url": "http://www.buddyfruits.com",
-   "final": "https://buddyfruits.com",
-   "says": "Buddy Fruits\n We are a healthy plant-based snack with a great taste! We believe that sometimes the best things are the s",
-   "present": [
-    "buddy",
-    "fruits"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.buddyfruits.com"
-  },
-  "campbell-soup-company": {
-   "url": "http://www.campbellsfoodservice.com",
-   "final": "https://www.campbellsfoodservice.com",
-   "says": "Campbell's Foodservice | Your Recipe for Success Campbell's Foodservice is your partner for a full line of chef-crafted ",
-   "present": [
-    "campbell",
-    "soup"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.campbellsfoodservice.com"
-  },
   "cargill": {
    "verdict": "unreadable",
    "url": "http://www.cargill.com",
@@ -29850,171 +29626,12 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.cargill.com"
   },
-  "buena-vista-foods": {
-   "url": "http://www.bvfoods.com",
-   "final": "https://bvfoods.com",
-   "says": "Buena Vista Foods - All-natural ingredient baked goods It goes without saying that baked goods should taste good. And we",
-   "present": [
-    "buena",
-    "vista",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.bvfoods.com"
-  },
-  "cebev-llc-juicebowl": {
-   "url": "http://www.juicebowl.com",
-   "final": "https://gro-juice.com",
-   "says": "Healthy Hydration Drinks | Cebev Cebev brings healthy hydration drinks rooted in plant-based nutrition to fuel our bodie",
-   "present": [
-    "cebev"
-   ],
-   "missing": [
-    "juicebowl"
-   ],
-   "moved_to": "gro-juice.com",
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Cebev",
-    "GoDaddy Web Design"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.juicebowl.com"
-  },
-  "cavendish-farms-corp": {
-   "url": "http://www.cavendishfarms.com",
-   "final": "http://www.cavendishfarms.com",
-   "says": "Growing Our Best | Frozen Potato Products | Cavendish Farms Cavendish Farms exists to make people fall in love with thei",
-   "present": [
-    "cavendish",
-    "farms"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.cavendishfarms.com"
-  },
-  "bush-s-best-beans": {
-   "url": "https://bushbeansfoodservice.com/k12",
-   "final": "https://www.bushbeansfoodservice.com/k12",
-   "says": "K-12 Schools & Education | BUSH\u2019S\u00ae Beans Food Service Create trays students won\u2019t want to trade. Bush\u2019s\u00ae Beans deliver g",
-   "present": [
-    "bush",
-    "beans"
-   ],
-   "missing": [
-    "best"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "BUSH\u2019S\u00ae Beans Food Service",
-    "Bush Brothers & Company"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "https://bushbeansfoodservice.com/k12"
-  },
-  "cherry-central-cooperative": {
-   "verdict": "unreadable",
-   "url": "http://www.cherrycental.com",
-   "why": "AtsError: network error: HTTPConnectionPool(host='www.cherrycental.com', port=80): Max retries exceeded with url: / (Caused by Nam",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.cherrycental.com"
-  },
-  "chef-s-corner-foods": {
-   "url": "http://www.chefscornerfoods.com",
-   "final": "https://chefscornerfoods.com",
-   "says": "Chefs Corner Foods \u2013 K12 Pan Asian Cuisine",
-   "present": [
-    "chef",
-    "corner",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.chefscornerfoods.com"
-  },
-  "butterball-foodservice": {
-   "verdict": "unreadable",
-   "url": "https://www.butterballfoodservice.com/",
-   "why": "AtsError: HTTP 403 for https://www.butterballfoodservice.com/",
-   "home_tried": true,
-   "checked_on": "2026-11-16",
-   "website_was": "https://www.butterballfoodservice.com/"
-  },
   "young-living-essential-oils": {
    "verdict": "not_found",
    "tried": 25,
    "why": "no guessed domain named them",
    "checked_on": "2026-10-03",
    "website_was": ""
-  },
-  "classic-delight-inc": {
-   "url": "http://www.classicdelight.com",
-   "final": "https://classicdelight.com",
-   "says": "Classic Delight \u2014 Quality Sandwiches Classic Delight Inc. produces quality sandwiches for a variety of purposes, includi",
-   "present": [
-    "classic",
-    "delight"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.classicdelight.com"
-  },
-  "cj-schwan-s-food-service-inc": {
-   "url": "http://www.schwansfoodservice.com",
-   "final": "https://www.schwansfoodservice.com",
-   "says": "CJ Schwan's | Chef-Inspired Foodservice Products Foodservice solutions made from quality ingredients that save on labor ",
-   "present": [
-    "cj",
-    "schwan",
-    "food",
-    "service"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.schwansfoodservice.com"
-  },
-  "conagra-foodservice": {
-   "url": "http://www.conagrafoodservice.com",
-   "final": "https://www.conagrafoodservice.com",
-   "says": "Conagra Foodservice | Culinary Services and Solutions Explore Conagra Foodservice's diverse range of culinary solutions.",
-   "present": [
-    "conagra",
-    "foodservice"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.conagrafoodservice.com"
-  },
-  "butter-buds-foodservice": {
-   "url": "http://www.butterbuds.com",
-   "final": "https://bbuds.com",
-   "says": "Butter Buds\u00ae Dairy Concentrates Experience richer, fuller flavor with real dairy taste from Butter Buds\u00ae dairy concentra",
-   "present": [
-    "butter",
-    "buds"
-   ],
-   "missing": [
-    "foodservice"
-   ],
-   "moved_to": "bbuds.com",
-   "verdict": "unconfirmed",
-   "page_names": [
-    "butter buds logo",
-    "Butter Buds\u00ae Dairy Concentrates"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.butterbuds.com"
   },
   "cook-s-direct": {
    "verdict": "unreadable",
@@ -30023,19 +29640,6 @@
    "home_tried": true,
    "checked_on": "2026-10-03",
    "website_was": "https://www.cooksdirect.com/"
-  },
-  "chobani": {
-   "url": "http://www.chobani.com/chobani-foodservice",
-   "final": "https://www.chobani.com",
-   "deep_link_dead": true,
-   "says": "Chobani\u00ae Chobani\u00ae is America's number one Greek Yogurt made the right way and not genetically modified (no GMO ingredien",
-   "present": [
-    "chobani"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.chobani.com/chobani-foodservice"
   },
   "beverage-air-victory": {
    "url": "https://beverage-air.com",
@@ -30046,19 +29650,6 @@
    "why": "the page names part of their listed name",
    "checked_on": "2026-10-03",
    "website_was": ""
-  },
-  "champion-foodservice-llc": {
-   "url": "http://www.championfoodservice.com",
-   "final": "https://www.championfoodservice.com",
-   "says": "Champion Foodservice | USDA-Compliant Shelf-Stable School Meal Solutio Champion Foodservice provides USDA-compliant, she",
-   "present": [
-    "champion",
-    "foodservice"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.championfoodservice.com"
   },
   "cool-school-cafe": {
    "url": "http://www.coolschoolcafe.com",
@@ -30074,48 +29665,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.coolschoolcafe.com"
   },
-  "dave-s-baking-company": {
-   "url": "http://www.davesbaking.com",
-   "final": "https://www.davesbaking.com",
-   "says": "Quality Baked Goods | Davesbaking Dave\u2019s Baking Co. has been family owned and operated since it was established in 1960.",
-   "present": [
-    "dave",
-    "baking"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.davesbaking.com"
-  },
-  "david-s-cookies": {
-   "url": "https://foodservice.davidscookies.com",
-   "final": "https://foodservice.davidscookies.com",
-   "says": "",
-   "present": [],
-   "missing": [
-    "david",
-    "cookies"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "https://foodservice.davidscookies.com"
-  },
-  "del-real-foods": {
-   "url": "http://delrealfoods.com",
-   "final": "https://delrealfoods.com",
-   "says": "Del Real Foods | Authentic Recipes, Real Ingredients\n Inspired by the native dishes of Jalisco, our traditional Mexican ",
-   "present": [
-    "del",
-    "real",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://delrealfoods.com"
-  },
   "cres-cor": {
    "url": "http://www.crescor.com",
    "final": "https://www.crescor.com",
@@ -30128,65 +29677,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.crescor.com"
-  },
-  "consolidated-catfish-llc": {
-   "url": "http://www.deltapride.com",
-   "final": "https://deltapride.com",
-   "says": "Home - Delta Pride At Delta Pride, we are Every Day Fresh. We start every day harvesting the freshest, most succulent ca",
-   "present": [
-    "catfish"
-   ],
-   "missing": [
-    "consolidated"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Delta Pride"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.deltapride.com"
-  },
-  "diversified-foods-inc": {
-   "url": "http://www.diversifiedfoods.com",
-   "final": "https://www.diversifiedfoods.com",
-   "says": "diversified foods inc diversified foods inc diversified foods inc",
-   "present": [
-    "diversified",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.diversifiedfoods.com"
-  },
-  "danone-north-america": {
-   "url": "http://www.danonenorthamerica.com",
-   "final": "https://www.danonenorthamerica.com",
-   "says": "Danone North America - Bringing Health Through Food Through our brands and our service, Danone North America proudly car",
-   "present": [
-    "danone",
-    "north",
-    "america"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.danonenorthamerica.com"
-  },
-  "daiya-foods": {
-   "url": "https://daiyafoods.com/pages/food-service",
-   "final": "https://daiyafoods.com",
-   "deep_link_dead": true,
-   "says": "Daiya Foods Daiya is a pioneer of plant-based, delicious, dairy-free products since 2008. Our growing line of premium, p",
-   "present": [
-    "daiya",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://daiyafoods.com/pages/food-service"
   },
   "descon-signage-solutions": {
    "url": "http://www.desconinc.com",
@@ -30201,43 +29691,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.desconinc.com"
   },
-  "dr-praeger-s-sensible-foods": {
-   "url": "http://www.drpraegers.com/food-service",
-   "final": "http://www.drpraegers.com/food-service",
-   "says": "Foodservice | Dr Praeger's\n  \r\n   phone icon Enjoy delicious veggie options for kids & adults. Quick meals & snacks awai",
-   "present": [
-    "dr",
-    "praeger",
-    "foods"
-   ],
-   "missing": [
-    "sensible"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Dr Praeger's",
-    "Foodservice"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.drpraegers.com/food-service"
-  },
-  "drinksy-inc-dba-fermenta": {
-   "url": "http://www.fermenta.com",
-   "final": "http://www.fermenta.com",
-   "says": "",
-   "present": [],
-   "missing": [
-    "drinksy",
-    "dba",
-    "fermenta"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.fermenta.com"
-  },
   "douglas-equipment": {
    "url": "https://douglasequipment.com",
    "says": "Industrial Casters & Material Handling | Douglas Equipment Miami distributor of industrial casters and material handling",
@@ -30245,63 +29698,6 @@
    "verdict": "found",
    "checked_on": "2026-10-03",
    "website_was": ""
-  },
-  "e-s-foods": {
-   "url": "http://www.esfoods.com",
-   "final": "http://www.esfoods.com",
-   "says": "ESFoods \u2013 Nourishing Our Future Facebook",
-   "present": [
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.esfoods.com"
-  },
-  "dole-packaged-foods": {
-   "url": "http://www.dolefoodservice.com",
-   "final": "https://www.dolefoodservice.com",
-   "says": "Dole Foodservice SUNSHINE YOU CAN TASTE",
-   "present": [
-    "dole",
-    "foods"
-   ],
-   "missing": [
-    "packaged"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Dole Foodservice",
-    "Dole Foodservice Logo"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.dolefoodservice.com"
-  },
-  "dewafelbakkers-llc": {
-   "url": "http://www.dewafelbakkers.com",
-   "final": "https://dewafelbakkers.com",
-   "says": "Home - De Wafelbakkers Home - De Wafelbakkers De Wafelbakkers \n    \t\t\t\t\tOur pancakes go from freezer to table in a minut",
-   "present": [
-    "dewafelbakkers"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.dewafelbakkers.com"
-  },
-  "darlington-snacks": {
-   "url": "http://www.darlingtonsnacks.com",
-   "final": "https://darlingtonsnacks.com",
-   "says": "Darlington Snacks \u2013 Happy Snacking! Our Snacks \nWe develop each of our recipes to align with just what you\u2019re looking fo",
-   "present": [
-    "darlington",
-    "snacks"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.darlingtonsnacks.com"
   },
   "eagle-group": {
    "url": "https://eaglegrp.com/",
@@ -30315,14 +29711,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "https://eaglegrp.com/"
-  },
-  "domino-s-pizza": {
-   "verdict": "unreadable",
-   "url": "http://www.schoollunch.dominos.com",
-   "why": "AtsError: network error: HTTPSConnectionPool(host='www.schoollunch.dominos.com', port=443): Max retries exceeded with url: / (Caus",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.schoollunch.dominos.com"
   },
   "educational-biometric-technology": {
    "url": "http://www.fingerid.net",
@@ -30349,20 +29737,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.dukemfg.com"
-  },
-  "don-lee-farms": {
-   "url": "http://www.donleefarms.com",
-   "final": "https://www.donleefarms.com",
-   "says": "Don Lee Farms\u00ae \u00b7 Family Made. Crispy, Flame-Grilled or Slow-Cooked. A family food company\u2014makers of burgers, bowls, and ",
-   "present": [
-    "don",
-    "lee",
-    "farms"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.donleefarms.com"
   },
   "northern-trust": {
    "verdict": "unreadable",
@@ -30420,55 +29794,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.ekonopac.com"
   },
-  "envy-foods": {
-   "url": "http://www.drinkenvy.com",
-   "final": "https://drinkenvy.com",
-   "says": "Envy - Premium Juice Products Envy sparkling and non-carbonated 100% fruit juice beverages are the best tasting alternat",
-   "present": [
-    "envy"
-   ],
-   "missing": [
-    "foods"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Premium Juice Products",
-    "Envy Brands"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.drinkenvy.com"
-  },
-  "fatcat-bakery": {
-   "url": "http://www.fatcatbakery.com",
-   "final": "http://fatcatbakery.com",
-   "says": "FatCat Bakery FatCat Bakery FatCat Bakery     FatCat Bakery Artisan Pastries",
-   "present": [
-    "fatcat",
-    "bakery"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.fatcatbakery.com"
-  },
-  "flowers-bakeries-foodservice": {
-   "url": "http://www.flowerfoods.com",
-   "final": "http://flowerfoods.com",
-   "deep_link_dead": true,
-   "says": "",
-   "present": [],
-   "missing": [
-    "flowers",
-    "bakeries",
-    "foodservice"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.flowerfoods.com"
-  },
   "e-control-systems-inc": {
    "url": "http://www.econtrolsystems.com",
    "final": "https://econtrolsystems.com",
@@ -30481,14 +29806,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.econtrolsystems.com"
-  },
-  "foster-farms": {
-   "verdict": "unreadable",
-   "url": "http://www.fosterfarmsfoodservice.com",
-   "why": "AtsError: HTTP 202 for http://www.fosterfarmsfoodservice.com",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.fosterfarmsfoodservice.com"
   },
   "foodservice-design-professionals-llc": {
    "url": "http://www.fdp.org",
@@ -30504,21 +29821,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.fdp.org"
-  },
-  "fresh-start-healthy-meals": {
-   "url": "http://www.fshealthymeals.com",
-   "final": "https://www.fshealthymeals.com",
-   "says": "Fresh Start | K12 Healthy School Meals , Distributor, Vendor, & Food Manufacturing Indulge in Fresh Start Healthy Meals ",
-   "present": [
-    "fresh",
-    "start",
-    "healthy",
-    "meals"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.fshealthymeals.com"
   },
   "g-a-systems": {
    "url": "http://www.gasystemsmfg.com",
@@ -30544,20 +29846,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.forkfarms.com"
-  },
-  "elysium-food-group": {
-   "url": "https://elysiumfood.com",
-   "final": "https://elysiumfood.com",
-   "says": "Elysium Food | Luxury Food, Beverages & Culinary Products Elysium Food sources the finest luxury food, beverages & culin",
-   "present": [
-    "elysium",
-    "food"
-   ],
-   "missing": [],
-   "verdict": "unconfirmed",
-   "why": "the page names them but mentions nothing the record says they sell",
-   "checked_on": "2026-10-03",
-   "website_was": "https://elysiumfood.com"
   },
   "gardyn-for-schools": {
    "url": "https://mygardyn.com/school-gardens/",
@@ -30592,56 +29880,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.fs-sustainability.com"
   },
-  "frazil": {
-   "url": "http://www.frazil.com",
-   "final": "https://frazil.com/frazil",
-   "says": "Homepage - Frazil Find a location, check out our Frazil flavors, find new mixes and more. Interested in becoming a retai",
-   "present": [
-    "frazil"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.frazil.com"
-  },
-  "general-mills-foodservice": {
-   "url": "http://www.generalmillscf.com",
-   "final": "https://www.generalmillsfoodservice.com",
-   "says": "Products, Recipes & Tools | General Mills Foodservice Serving K-12, hospitals, pizzerias, restaurants, bakeries, & colle",
-   "present": [
-    "general",
-    "mills",
-    "foodservice"
-   ],
-   "missing": [],
-   "moved_to": "generalmillsfoodservice.com",
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.generalmillscf.com"
-  },
-  "gold-kist-farms-pilgrim-s-pride": {
-   "url": "http://www.goldkistfarms.com",
-   "final": "https://pilgrimsfoodservice.com",
-   "says": "Home - Pilgrim's Foodservice Pilgrim's\u00ae Foodservice goes all in on easy prep, outstanding versatility, and always-delici",
-   "present": [
-    "pilgrim"
-   ],
-   "missing": [
-    "gold",
-    "kist",
-    "farms",
-    "pride"
-   ],
-   "moved_to": "pilgrimsfoodservice.com",
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Pilgrim\\'s Foodservice",
-    "Pilgrim\\\\'s Foodservice"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.goldkistfarms.com"
-  },
   "genovation": {
    "url": "http://www.genovation.com",
    "final": "https://www.genovation.com",
@@ -30654,46 +29892,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.genovation.com"
   },
-  "gossner-foods-inc": {
-   "url": "http://www.gossner.com",
-   "final": "https://www.gossner.com",
-   "says": "Gossner Foods | Dairy Gossner Foods is a family owned business with three locations across the western United States. Wi",
-   "present": [
-    "gossner",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.gossner.com"
-  },
-  "gold-creek-foods": {
-   "url": "http://www.goldcreekfoods.com",
-   "final": "https://www.goldcreekfoods.com",
-   "says": "Home | Gold Creek Foods One of the nation\u2019s largest full-service chicken processors. We combine expertise and innovation",
-   "present": [
-    "gold",
-    "creek",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.goldcreekfoods.com"
-  },
-  "hadley-farms-inc": {
-   "url": "http://www.hadleyfarms.com",
-   "final": "https://www.hadleyfarms.com",
-   "says": "Hadley Farms Bakery Hadley Farms Bakery Hadley Farms Bakery  Hadley Farms Bakery   Hadley Farms Bakery  Home",
-   "present": [
-    "hadley",
-    "farms"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.hadleyfarms.com"
-  },
   "food-for-good-pepsico-foundation": {
    "verdict": "unreadable",
    "url": "http://www.foodforgoodmealsolutions.com",
@@ -30701,26 +29899,6 @@
    "home_tried": true,
    "checked_on": "2026-10-03",
    "website_was": "http://www.foodforgoodmealsolutions.com"
-  },
-  "harvest-hill-beverages": {
-   "url": "http://www.harvesthill.com",
-   "final": "https://harvesthill.com",
-   "says": "Home - Harvest Hill Learn more about our beverage portfolio, including Juicy Juice, Daily\u2019s Cocktails\u00ae, Little Hug, Big ",
-   "present": [
-    "harvest",
-    "hill"
-   ],
-   "missing": [
-    "beverages"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Harvest Hill",
-    "Logo"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.harvesthill.com"
   },
   "fwe-a-hatco-co": {
    "url": "http://www.fwe.com",
@@ -30740,139 +29918,6 @@
    "why": "the page does not state their full name",
    "checked_on": "2026-10-03",
    "website_was": "http://www.fwe.com"
-  },
-  "high-liner-foods": {
-   "url": "http://www.highlinerfoodservice.com",
-   "final": "https://www.highlinerfoodservice.com",
-   "says": "High Liner Foodservice Offering quality guarantee frozen fish and seafood for your menu needs for over one hundred years",
-   "present": [
-    "high",
-    "liner",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.highlinerfoodservice.com"
-  },
-  "goverden-us": {
-   "url": "https://www.goverden.com/",
-   "final": "https://www.goverden.com",
-   "says": "GoVerden l Fresh Guacamole ready to-go Ready-made guac for a delicious time. Explore our products and recipes so you can",
-   "present": [
-    "goverden",
-    "us"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://www.goverden.com/"
-  },
-  "gordon-food-service": {
-   "url": "http://www.gfs.com",
-   "final": "https://gfs.com/en-us",
-   "says": "Gordon Food Service | Food Distributor for Restaurants, Hospitals, Schools Gordon Food Service is a prominent family-own",
-   "present": [
-    "gordon",
-    "food",
-    "service"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.gfs.com"
-  },
-  "hiland-dairy-prairie-farms-dairy": {
-   "url": "http://www.prairiefarms.com",
-   "final": "https://www.prairiefarms.com",
-   "says": "Dedicated Farmers. Happy Cows. Real Milk. - Prairie Farms Dairy, Inc. Prairie Farms Dairy - farmer owned and locally pro",
-   "present": [
-    "dairy",
-    "prairie",
-    "farms",
-    "dairy"
-   ],
-   "missing": [
-    "hiland"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Prairie Farms"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.prairiefarms.com"
-  },
-  "highland-beef-farms": {
-   "url": "http://www.hbfpowersnacks.com",
-   "final": "http://www.hbfpowersnacks.com",
-   "says": "Domain Not Valid",
-   "present": [],
-   "missing": [
-    "highland",
-    "beef",
-    "farms"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Domain Not Valid"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.hbfpowersnacks.com"
-  },
-  "healthy-crunch": {
-   "url": "http://www.healthycrunch.com",
-   "final": "https://healthycrunch.com",
-   "says": "Healthy Crunch: Made in Canada, Better-for-you Foods! Healthy Crunch z At Healthy Crunch we're on a mission to create be",
-   "present": [
-    "healthy",
-    "crunch"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.healthycrunch.com"
-  },
-  "hormel-jennie-o-turkey-store": {
-   "url": "http://www.jennieofoodservice.com/k12",
-   "final": "https://www.hormelfoodservice.com/k12",
-   "says": "K12 \u2022 Hormel Foodservice Proteins Made forK12 Menus Discover the ingredients, tools and ideas to help make it easy for y",
-   "present": [
-    "hormel"
-   ],
-   "missing": [
-    "jennie",
-    "turkey",
-    "store"
-   ],
-   "moved_to": "hormelfoodservice.com",
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Hormel Foodservice",
-    "Hormel Food Service"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.jennieofoodservice.com/k12"
-  },
-  "gregory-packaging-inc": {
-   "url": "http://www.suncupjuice.com",
-   "final": "https://www.suncupjuice.com",
-   "says": "SunCup Juice | Organic, Natural & Healthy Fruit Juice Ever wondered what sunshine and magic taste like? Discover SunCup'",
-   "present": [],
-   "missing": [
-    "gregory",
-    "packaging"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "SunCup",
-    "SunCup Juice"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.suncupjuice.com"
   },
   "hubert-company": {
    "url": "http://www.hubert.com",
@@ -30905,21 +29950,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.formplastics.com"
   },
-  "home-market-foods": {
-   "url": "http://www.hmffoodservice.com",
-   "final": "https://www.homemarketfoods.com",
-   "says": "Home Market Foods\u00ae | Wholesale Food & Snack Distributors Home Market Foods\u00ae | Wholesale Food & Snack Distributors Home M",
-   "present": [
-    "home",
-    "market",
-    "foods"
-   ],
-   "missing": [],
-   "moved_to": "homemarketfoods.com",
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.hmffoodservice.com"
-  },
   "imaginate-your-space": {
    "url": "https://imaginateyourspace.com/",
    "final": "https://imaginateyourspace.com",
@@ -30940,19 +29970,6 @@
    "why": "no guessed domain named them",
    "checked_on": "2026-10-03",
    "website_was": ""
-  },
-  "idahoan-foods": {
-   "url": "https://idahoanfoodservice.com/k12",
-   "final": "https://www.idahoanfoodservice.com/k12",
-   "says": "K12 New - Idahoan\u00ae Foods - Foodservice K12 New K12 New - Idahoan\u00ae Foods - Foodservice Idahoan\u00ae Foods - Foodservice Idaho",
-   "present": [
-    "idahoan",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://idahoanfoodservice.com/k12"
   },
   "huhtamaki-inc": {
    "url": "https://www.huhtamaki.com/schools",
@@ -30984,20 +30001,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.innoseal.com"
   },
-  "international-food-solutions": {
-   "url": "http://www.internationalfoodsolutions.com",
-   "final": "https://internationalfoodsolutions.com",
-   "says": "International Food Solutions Tasty fresh ingredients in our Asian, Latin, and Indian meals - heat & serve! Meals are sol",
-   "present": [
-    "international",
-    "food",
-    "solutions"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.internationalfoodsolutions.com"
-  },
   "itw-feg-vulcan-hobart-baxter-traulsen": {
    "url": "http://www.hobartcorp.com",
    "final": "https://www.hobartcorp.com",
@@ -31020,40 +30023,6 @@
    "why": "the page does not state their full name",
    "checked_on": "2026-10-03",
    "website_was": "http://www.hobartcorp.com"
-  },
-  "j-j-snack-foods-corp": {
-   "url": "http://www.jjsnackfoodservice.com",
-   "final": "https://www.jjsnackfoodservice.com",
-   "says": "Home - J&J Snack Foods Corp. Home - J&J Snack Foods Corp. J&J Snack Foods Corp. WE ARE EVERYWHERE THE FUN IS!",
-   "present": [
-    "snack",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.jjsnackfoodservice.com"
-  },
-  "impossible-foods": {
-   "url": "http://www.impossiblefoods.com",
-   "final": "https://impossiblefoods.com",
-   "says": "Impossible Foods  Home page | Impossible Foods Impossible Foods  Our mission is to make delicious meat that\u2019s packed wit",
-   "present": [
-    "impossible",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.impossiblefoods.com"
-  },
-  "j-t-m-food-group": {
-   "verdict": "unreadable",
-   "url": "http://www.jtmfoodgroup.com",
-   "why": "AtsError: HTTP 202 for http://www.jtmfoodgroup.com",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.jtmfoodgroup.com"
   },
   "hps-purchasing-group": {
    "url": "https://hpsgpo.com",
@@ -31118,63 +30087,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.jacksonwws.com"
   },
-  "java-house-cold-brew-coffee": {
-   "url": "https://javahouse.com/pages/high-schools",
-   "final": "https://javahouse.com/pages/java-house-for-schools-k-12",
-   "says": "Java House for Schools K-12\n Amazon American Express Java House Java House for Schools K-12",
-   "present": [
-    "java",
-    "house"
-   ],
-   "missing": [
-    "cold",
-    "brew",
-    "coffee"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Java House",
-    "Java House for Schools K-12"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "https://javahouse.com/pages/high-schools"
-  },
-  "j-m-smucker-company": {
-   "url": "http://www.smuckerawayfromhome.com/channels/K-12-Schools",
-   "final": "https://www.smuckerawayfromhome.com",
-   "deep_link_dead": true,
-   "says": "Smucker Away From Home Smucker Away From Home J.M. Smucker Co.",
-   "present": [
-    "smucker"
-   ],
-   "missing": [
-    "company"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Smucker Away From Home",
-    "/assets"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.smuckerawayfromhome.com/channels/K-12-Schools"
-  },
-  "jack-link-s-protein-snacks": {
-   "url": "http://www.jacklinks.com",
-   "final": "https://www.jacklinks.com",
-   "says": "Beef Sticks, Jerky, & Other Beef Protein Snacks | Jack Link's\n Jacklinks Beef Sticks, Jerky, & Other Beef Protein Snacks",
-   "present": [
-    "jack",
-    "link",
-    "protein",
-    "snacks"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.jacklinks.com"
-  },
   "ips-rebates": {
    "url": "http://www.ipsrebates.com",
    "final": "https://goips.com",
@@ -31188,138 +30100,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.ipsrebates.com"
-  },
-  "integrated-food-service": {
-   "url": "http://www.integratedfoodservice.com",
-   "final": "https://integratedfoodservice.com",
-   "says": "Integrated Food Service - Hot off the Grill Whether you need grab-and-go convenience with IW products or prefer portioni",
-   "present": [
-    "integrated",
-    "food",
-    "service"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.integratedfoodservice.com"
-  },
-  "ken-s-foods-inc": {
-   "url": "http://www.kensfoodservice.com",
-   "final": "https://www.kensfoodservice.com:443",
-   "says": "",
-   "present": [],
-   "missing": [
-    "ken",
-    "foods"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.kensfoodservice.com"
-  },
-  "kikkoman-sales-usa": {
-   "url": "https://kikkomanusa.com/foodservice",
-   "final": "https://kikkomanusa.com/foodservice",
-   "says": "Kikkoman Foodservice Solutions & Products | Kikkoman Explore Kikkoman foodservice products and recipes designed to enhan",
-   "present": [
-    "kikkoman"
-   ],
-   "missing": [
-    "sales"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Food Services",
-    "Kikkoman Foodservice Solutions & Products"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "https://kikkomanusa.com/foodservice"
-  },
-  "jones-dairy-farm": {
-   "url": "http://www.jonesdairyfarmfoodservice.com",
-   "final": "https://www.jonesdairyfarm.com",
-   "says": "Jones Dairy Farm | All Natural Breakfast Sausage, Bacon, & Ham Jones Dairy Farm is a family-owned business located in Fo",
-   "present": [
-    "jones",
-    "dairy",
-    "farm"
-   ],
-   "missing": [],
-   "moved_to": "jonesdairyfarm.com",
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.jonesdairyfarmfoodservice.com"
-  },
-  "jonnypops-llc": {
-   "verdict": "unreadable",
-   "url": "http://www.jonnypop.com/food-service",
-   "why": "AtsError: HTTP 403 for http://www.jonnypop.com/food-service",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.jonnypop.com/food-service"
-  },
-  "hershey-creamery-company": {
-   "url": "http://www.hersheyicecream.com/smartsnacksinschools",
-   "final": "https://hersheyicecream.com",
-   "deep_link_dead": true,
-   "says": "Home - Hershey's\u00ae Ice Cream Home - Hershey's\u00ae Ice Cream Hershey's\u00ae Ice Cream",
-   "present": [
-    "hershey"
-   ],
-   "missing": [
-    "creamery"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Hershey's\u00ae Ice Cream"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.hersheyicecream.com/smartsnacksinschools"
-  },
-  "lamb-weston": {
-   "url": "https://www.lambweston.com",
-   "says": "Premier frozen potato & fries company  | Lamb Weston As a premier potato & fries company, we manufacture innovative froz",
-   "tried": 1,
-   "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "lacroix-sparkling-water": {
-   "verdict": "unreadable",
-   "url": "http://www.lacroixwater.com",
-   "why": "RateLimited: HTTP 429 rate limited for http://www.lacroixwater.com, no Retry-After given",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.lacroixwater.com"
-  },
-  "ja-foodservice-corporation": {
-   "url": "http://www.packagedmealkit.com",
-   "final": "https://www.packagedmealkit.com",
-   "says": "Best Shelf Stable Meals - Meal Delivery Kit | Packaged Meal Kit Buy best quality shelf stable meals from packaged meal k",
-   "present": [],
-   "missing": [
-    "ja",
-    "foodservice"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Packaged Meal Kit",
-    "Packaged Meal Kit Logo"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.packagedmealkit.com"
-  },
-  "kellanova": {
-   "verdict": "unreadable",
-   "url": "https://www.kellanovaawayfromhome.com/en-us/home.html",
-   "why": "AtsError: HTTP 405 for https://www.kellanovaawayfromhome.com/en-us/home.html",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "https://www.kellanovaawayfromhome.com/en-us/home.html"
   },
   "lakeside-manufacturing-inc": {
    "url": "http://www.elakeside.com/foodservice",
@@ -31340,88 +30120,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.elakeside.com/foodservice"
   },
-  "lunch-bunch": {
-   "url": "https://www.lunchbunch.com",
-   "says": "Lunch Bunch \u2014 K-12 Meals & Culinary Programs Lunch Bunch Lunch Bunch \u2014 K-12 Meals & Culinary Programs At Lunch Bunch, we",
-   "tried": 1,
-   "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "lactalis-yoplait": {
-   "url": "https://www.lactalis.com/fr",
-   "says": "Lactalis\n                \n                     Lactalis Lactalis Bienvenue sur le site du Groupe Lactalis, premier Group",
-   "tried": 7,
-   "verdict": "found_review",
-   "matched_on": "Lactalis",
-   "why": "the page names part of their listed name",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "kayfoods": {
-   "url": "https://www.kayfoods.co",
-   "says": "Kayfoods - Innovating K12, Foodservice & Retail Better Brands (Copy) Kayfoods - Innovating K12, Foodservice & Retail We\u2019",
-   "tried": 4,
-   "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "lesaffre-yeast-corporation": {
-   "url": "https://lesaffrebaking.com",
-   "final": "https://lesaffrebaking.com",
-   "says": "Home - Lesaffre Lesaffre helps commercial baking get quickly from line to shelf, partnering with you from start to finis",
-   "present": [
-    "lesaffre",
-    "yeast"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://lesaffrebaking.com"
-  },
-  "madegood-foods": {
-   "url": "https://www.madegoodfoods.com",
-   "final": "https://www.madegoodfoods.com",
-   "says": "Welcome to MadeGood - United States\n \u2013 MadeGoodFoods-USA Follow us on Instagram Follow us on Facebook Discover MadeGood,",
-   "present": [
-    "madegood",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://www.madegoodfoods.com"
-  },
-  "magic-seasoning-blends": {
-   "url": "http://www.magicseasoningblends.com",
-   "final": "https://www.magicseasoningblends.com",
-   "says": "Magic Seasoning Blends Magic Seasoning Blends make it easy to create enchanting meals at home. Discover all you can do w",
-   "present": [
-    "magic",
-    "seasoning",
-    "blends"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.magicseasoningblends.com"
-  },
-  "land-o-lakes-dairy-foods": {
-   "url": "http://www.landolakesfoodservices.com",
-   "final": "https://www.landolakesfoodservice.com",
-   "says": "Land O\u2019Lakes Foodservice: Leader in Quality Dairy Products  | Land O'Lakes Foodservice A valuable partner in your  ki tc",
-   "present": [
-    "land",
-    "lakes",
-    "dairy",
-    "foods"
-   ],
-   "missing": [],
-   "moved_to": "landolakesfoodservice.com",
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.landolakesfoodservices.com"
-  },
   "master-grade": {
    "url": "https://mastergrade.net",
    "says": "Home Page - Master Grade     Home Page - Master Grade Master Grade Contact us THE CUTTING EDGE  \r\nOF ENGINEERING",
@@ -31430,21 +30128,6 @@
    "why": "the page names them but mentions nothing the record says they sell",
    "checked_on": "2026-10-03",
    "website_was": ""
-  },
-  "maid-rite-specialty-foods-llc": {
-   "url": "http://www.mr-specialty.com",
-   "final": "https://www.mr-specialty.com",
-   "says": "Superior Portioned Meats| United States | Maid Rite Specialty Foods Carefully sourced and frozen beef, turkey, chicken, ",
-   "present": [
-    "maid",
-    "rite",
-    "specialty",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.mr-specialty.com"
   },
   "mars-air-systems": {
    "url": "http://www.marsair.com",
@@ -31458,39 +30141,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.marsair.com"
-  },
-  "mbc-companies-bakecrafters-nardone-alpha": {
-   "url": "http://www.bakecrafters.com",
-   "final": "https://bakecrafters.com",
-   "says": "Wholesale baked goods | K12, healthcare, military, restaurants  \nDelicious Solutions for\n All Industries! \n K12! \n Foods",
-   "present": [],
-   "missing": [
-    "mbc",
-    "companies",
-    "bakecrafters",
-    "nardone",
-    "alpha"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Wholesale baked goods",
-    "K12, healthcare, military, restaurants"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.bakecrafters.com"
-  },
-  "m-b-products-inc": {
-   "url": "http://www.mbproducts.com",
-   "final": "http://www.mbproducts.com",
-   "says": "M&B Products",
-   "present": [
-    "products"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.mbproducts.com"
   },
   "lti-inc": {
    "url": "http://www.lowtempind.com",
@@ -31563,61 +30213,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.mjmmarketing.com"
   },
-  "lotus-lifestyle-llc": {
-   "url": "https://lotus-lifestyle.com",
-   "says": "Lotus Lifestyle Lotus Lifestyle Lotus Lifestyle Harmony in Every Moment Harmony in Every Moment",
-   "tried": 5,
-   "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "monsoon-kitchens": {
-   "url": "https://www.monsoonkitchens.com",
-   "says": "Monsoon Kitchens | Ready to cook meals & appetizers full of flavor. Ready to cook meals & appetizers full of flavor. Mon",
-   "tried": 1,
-   "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "michael-foods-inc": {
-   "url": "http://www.michaelfoods.com",
-   "final": "https://www.michaelfoods.com",
-   "says": "Michael Foods | Foodservice Egg & Potato Food Manufacturing Solutions Explore Papetti\u2019s\u00ae pasteurized eggs, Simply Potato",
-   "present": [
-    "michael",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.michaelfoods.com"
-  },
-  "mic-food": {
-   "url": "http://www.micfood.com",
-   "final": "https://micfood.com",
-   "says": "MIC Food | Quality Food Solutions You Can Depend On! - MIC Food MIC Food | Quality Food Solutions You Can Depend On! - M",
-   "present": [
-    "mic",
-    "food"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.micfood.com"
-  },
-  "mccain-foods-usa": {
-   "url": "http://www.mccainusafoodservice.com/channels/k-12/k12tool",
-   "final": "https://mccainusafoodservice.com/channels/k-12/k12tool",
-   "says": "K12Tool | McCain Foods K12Tool | McCain Foods mccainusafoodservice.com Potato Power Tools",
-   "present": [
-    "mccain",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.mccainusafoodservice.com/channels/k-12/k12tool"
-  },
   "national-dairy-council": {
    "url": "http://www.usdairy.com",
    "final": "https://www.usdairy.com",
@@ -31652,25 +30247,6 @@
    "checked_on": "2026-10-03",
    "website_was": "https://www.nationalpublicseating.com/"
   },
-  "mci-foods-inc": {
-   "url": "http://www.loscabosmexicanfoods.com",
-   "final": "https://www.loscabosmexicanfoods.com",
-   "says": "Home Page - Los Cabos Mexican Foods Los Cabos is more than good\u00a0foodnnHey there! At Los Cabos\u00ae Mexican Foods, we're all ",
-   "present": [
-    "foods"
-   ],
-   "missing": [
-    "mci"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Los Cabos Mexican Foods",
-    "Image"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.loscabosmexicanfoods.com"
-  },
   "next-robot": {
    "url": "https://nextrobot.com/",
    "final": "https://nextrobot.com",
@@ -31683,25 +30259,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "https://nextrobot.com/"
-  },
-  "mondelez-international": {
-   "url": "http://www.mondelezinternationalfoodservice.com",
-   "final": "https://www.mondelezawayfromhome.com",
-   "says": "Welcome to Mondel\u0113z International, the source for culinary pros seeking the world's top snack and dessert brands, plus r",
-   "present": [
-    "international"
-   ],
-   "missing": [
-    "mondelez"
-   ],
-   "moved_to": "mondelezawayfromhome.com",
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Mondel\u0113z International Away From Home"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.mondelezinternationalfoodservice.com"
   },
   "novolex": {
    "url": "https://novolex.com",
@@ -31732,20 +30289,6 @@
    "verdict": "found",
    "checked_on": "2026-10-03",
    "website_was": ""
-  },
-  "national-food-group": {
-   "url": "http://www.nationalfoodgroup.com",
-   "final": "https://nationalfoodgroup.com",
-   "says": "Home Follow us on Facebook Follow us on LinkedIn National Food Group, your partner in innovative food solutions. We prov",
-   "present": [
-    "national",
-    "food"
-   ],
-   "missing": [],
-   "verdict": "unconfirmed",
-   "why": "the page names them but mentions nothing the record says they sell",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.nationalfoodgroup.com"
   },
   "national-pork-board": {
    "url": "https://www.pork.org/porkandpartners/",
@@ -31803,26 +30346,6 @@
    "checked_on": "2026-10-03",
    "website_was": "https://nppgov.com"
   },
-  "ocean-spray-cranberries": {
-   "url": "http://www.oceanspray.com",
-   "final": "https://www.oceanspray.com",
-   "says": "Born Tart Raised Bold\u00ae | Ocean Spray\u00ae Ocean Spray\u00ae Ocean Spray\u00ae Juicy. Tart. Radically refreshing. We dream in full-on f",
-   "present": [
-    "ocean",
-    "spray"
-   ],
-   "missing": [
-    "cranberries"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Ocean Spray\u00ae",
-    "Born Tart Raised Bold\u00ae"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.oceanspray.com"
-  },
   "palmer-hamilton-llc": {
    "url": "http://www.palmerhamilton.com",
    "final": "https://palmerhamilton.com",
@@ -31835,18 +30358,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.palmerhamilton.com"
-  },
-  "muffintown": {
-   "url": "http://www.muffintown.com",
-   "final": "https://muffintown.com",
-   "says": "Muffin Town \u2013 America's Premium Value Bakery \u2013 America's Premium Value Bakery Introducing our New Muffin Bars (Blueberry",
-   "present": [
-    "muffintown"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.muffintown.com"
   },
   "omnia-formerly-premier-inc": {
    "url": "http://www.uscommunities.org/suppliers/premier-k-12-food",
@@ -31869,34 +30380,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.uscommunities.org/suppliers/premier-k-12-food"
   },
-  "pacific-coast-producers": {
-   "url": "https://pacificcoastproducers.com",
-   "final": "https://pacificcoastproducers.com",
-   "says": "Pacific Coast Producers | Canned Fruits & Canned Tomatoes Pacific Coast Producers is an Agricultural Cooperative in Cali",
-   "present": [
-    "pacific",
-    "coast",
-    "producers"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://pacificcoastproducers.com"
-  },
-  "pepsico-foodservice": {
-   "url": "https://pepsicoschoolsource.com",
-   "final": "https://www.pepsico.com/away-from-home-foodservice/k-12",
-   "says": "K-12 | Resources for School | PepsiCo PepsiCo provides K-12 food service directors with nutritious products, recipes and",
-   "present": [
-    "pepsico",
-    "foodservice"
-   ],
-   "missing": [],
-   "moved_to": "pepsico.com",
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://pepsicoschoolsource.com"
-  },
   "plant-powered-meals-coalition": {
    "verdict": "unreadable",
    "url": "http://forkidsandplanet.org",
@@ -31904,49 +30387,6 @@
    "home_tried": true,
    "checked_on": "2026-10-03",
    "website_was": "http://forkidsandplanet.org"
-  },
-  "playr1-llc": {
-   "url": "https://playr1.com",
-   "says": "PLAYR1 \u2014 M.A.D. Science\u2122. Multi-Action Drink. Just D1fferent.\u2122 More than an energy drink \u2014 a Multi-Action Drink.\u2122 One ca",
-   "tried": 1,
-   "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "pacific-northwest-canned-pears": {
-   "url": "http://www.eatcannedpears.com",
-   "final": "https://eatcannedpears.com",
-   "says": "Home | Pacific Northwest Canned Pear Service Always ripe and always ready, sweet and tasty Pacific Northwest Canned Bart",
-   "present": [
-    "pacific",
-    "northwest",
-    "canned",
-    "pears"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.eatcannedpears.com"
-  },
-  "peterson-farms-fresh-inc": {
-   "url": "http://www.petersonfarmsinc.com/k-12",
-   "final": "https://www.petersonfarmsinc.com/markets/k-12",
-   "says": "K-12 - Peterson Farms K-12 - Peterson Farms Peterson Farms K-12 Schools",
-   "present": [
-    "peterson",
-    "farms"
-   ],
-   "missing": [
-    "fresh"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Peterson Farms",
-    "K-12"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.petersonfarmsinc.com/k-12"
   },
   "preferred-packaging": {
    "url": "http://www.prefpkg.com",
@@ -31961,19 +30401,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.prefpkg.com"
   },
-  "optimum-foods": {
-   "url": "http://www.optimumfoods.com",
-   "final": "https://www.optimumfoods.com",
-   "says": "Home | Optimum Foods",
-   "present": [
-    "optimum",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.optimumfoods.com"
-  },
   "pansaver": {
    "url": "http://www.pansaver.com",
    "final": "https://www.pansaver.com",
@@ -31986,20 +30413,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.pansaver.com"
   },
-  "post-consumer-brands": {
-   "url": "http://www.postconsumerbrands.com/food-service",
-   "final": "https://www.postconsumerbrands.com/food-service",
-   "says": "Cereal & Peanut Butter Foodservice | Post Consumer Brands Our wide foodservice cereal distribution network offers servic",
-   "present": [
-    "post",
-    "consumer",
-    "brands"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.postconsumerbrands.com/food-service"
-  },
   "piper-products-a-cfs-brands-company": {
    "verdict": "unreadable",
    "url": "http://www.piperonline.com",
@@ -32007,19 +30420,6 @@
    "home_tried": true,
    "checked_on": "2026-10-03",
    "website_was": "http://www.piperonline.com"
-  },
-  "primo-brands": {
-   "url": "http://www.primobrands.com",
-   "final": "https://www.primobrands.com",
-   "says": "Home - Primo Brands Primo Brands boasts an unrivaled portfolio of branded beverages offering sustainable solutions to co",
-   "present": [
-    "primo",
-    "brands"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.primobrands.com"
   },
   "pro-team-foodservice-advisors": {
    "url": "http://www.proteamadvisors.com.",
@@ -32036,39 +30436,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.proteamadvisors.com."
   },
-  "promotion-in-motion-companies": {
-   "url": "http://www.pimbrands.com",
-   "final": "https://pimbrands.com",
-   "says": "PIM Brands, Inc. | We Make The Brands You Love\u00ae At Promotion In Motion, our goal is simple: We bring joy to peoples' day",
-   "present": [
-    "promotion",
-    "in",
-    "motion"
-   ],
-   "missing": [
-    "companies"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "logo"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.pimbrands.com"
-  },
-  "rebellyous-foods": {
-   "url": "http://www.rebellyous.com",
-   "final": "https://www.rebellyous.com",
-   "says": "Rebellyous Foods - Plant-Based Chicken\n  \r\n   Our delish nuggets, patties, and tenders are made with love, care, and no ",
-   "present": [
-    "rebellyous",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.rebellyous.com"
-  },
   "polar-king-international": {
    "url": "http://www.polarking.com",
    "final": "https://polarking.com",
@@ -32081,25 +30448,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.polarking.com"
-  },
-  "red-gold-llc": {
-   "url": "http://www.redgoldfoodservice.com",
-   "final": "https://www.redgoldtomatoes.com/redgoldfoodservice",
-   "says": "Foodservice | Red Gold Tomatoes Red Gold is a brand you can trust for extraordinary quality and value. Discover numerous",
-   "present": [
-    "red",
-    "gold"
-   ],
-   "missing": [],
-   "moved_to": "redgoldtomatoes.com",
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Red Gold Tomatoes",
-    "Red Gold Quality Since 1942"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.redgoldfoodservice.com"
   },
   "rational-usa": {
    "url": "http://www.rational-usa.com",
@@ -32119,20 +30467,6 @@
    "why": "the page does not state their full name",
    "checked_on": "2026-10-03",
    "website_was": "http://www.rational-usa.com"
-  },
-  "push-beverages": {
-   "url": "http://www.pushbeverages.com/SimplyPush",
-   "final": "https://www.pushbeverages.com",
-   "deep_link_dead": true,
-   "says": "Push Beverages Full line of premium beverages including Push, PUSH-2-O, Arctic Rain, Chu-Chi Juices and Tribe Tea. Push ",
-   "present": [
-    "push",
-    "beverages"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.pushbeverages.com/SimplyPush"
   },
   "revolution-consumer-solutions": {
    "url": "https://www.revolutioncompany.com",
@@ -32166,14 +30500,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.rdtonline.com"
   },
-  "raisels-national-raisin": {
-   "verdict": "unreadable",
-   "url": "http://www.raisels.com",
-   "why": "AtsError: network error: HTTPSConnectionPool(host='www.raisels.com', port=443): Max retries exceeded with url: / (Caused by SSLErr",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.raisels.com"
-  },
   "retigo-usa": {
    "url": "http://www.retigo.us",
    "final": "https://www.retigo.us",
@@ -32191,73 +30517,6 @@
    "why": "the page does not state their full name",
    "checked_on": "2026-10-03",
    "website_was": "http://www.retigo.us"
-  },
-  "reser-s-fine-foods-inc": {
-   "url": "http://www.resersfoodservice.com",
-   "final": "https://resersfoodservice.com",
-   "says": "Reser's Foodservice \u2013 We make it from scratch so you don't have to.\u00ae Reser's Foodservice Reser\u2019s Foodservice \u2013 We make i",
-   "present": [
-    "reser",
-    "foods"
-   ],
-   "missing": [
-    "fine"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Reser's Foodservice"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.resersfoodservice.com"
-  },
-  "rich-chicks-llc": {
-   "url": "http://www.richchicks.com",
-   "final": "https://richchicks.com",
-   "says": "Home - Rich Chicks LLC Home - Rich Chicks LLC Rich Chicks LLC",
-   "present": [
-    "rich",
-    "chicks"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.richchicks.com"
-  },
-  "rico-s-products-co": {
-   "url": "https://ricos.com/",
-   "final": "https://ricos.com",
-   "says": "Ricos Nacho Cheese Sauce | Tortilla Chips | Concession Food 72722131-46C4-4287-87C0-7E9A5AAF4319 72722131-46C4-4287-87C0",
-   "present": [
-    "rico"
-   ],
-   "missing": [
-    "products"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Ricos",
-    "Ricos Nacho Cheese Sauce"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "https://ricos.com/"
-  },
-  "rosina-food-products-inc": {
-   "url": "https://www.rosina.com",
-   "says": "Italian Style Frozen Meatball Manufacturer | Rosina Food Products Manufacturer of frozen Italian specialties including m",
-   "tried": 1,
-   "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "quantum-foods": {
-   "url": "https://quantum-foods.com",
-   "says": "quantum-foods.com Your Business Your Business \u200c\u200cPr\u00f3ximo lanzamiento \u200c\u200cPr\u00f3ximo lanzamiento",
-   "tried": 5,
-   "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
   },
   "san-aire-inc": {
    "url": "https://www.san-aire.com",
@@ -32289,23 +30548,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.sealevelsocialmedia.com"
-  },
-  "rich-products-corporation": {
-   "verdict": "unreadable",
-   "url": "http://www.richsk12.com",
-   "why": "AtsError: HTTP 403 for http://www.richsk12.com",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.richsk12.com"
-  },
-  "san-j-international-inc": {
-   "url": "https://saninternational.net",
-   "says": "San International  At SAN INTERNATIONAL, we take pride in being a leading force in the manufacturing and exporting indus",
-   "tried": 3,
-   "verdict": "found_review",
-   "why": "the page names them but mentions nothing the record says they sell",
-   "checked_on": "2026-10-03",
-   "website_was": ""
   },
   "sfspac-food-service-sanitation-systems": {
    "url": "http://www.sfspac.com",
@@ -32343,51 +30585,12 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.shoesforcrews.com"
   },
-  "s-a-piazza-assoc-llc": {
-   "url": "http://www.sapiazza.com",
-   "final": "https://www.wildmikesultimatepizza.com",
-   "says": "The No Artificial Anything Pizza Wild Mike's products are proudly crafted with no artificial anything, including our zes",
-   "present": [],
-   "missing": [
-    "piazza",
-    "assoc"
-   ],
-   "moved_to": "wildmikesultimatepizza.com",
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Wild Mike's Ultimate Pizza",
-    "logo"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.sapiazza.com"
-  },
   "merco-products": {
    "verdict": "not_found",
    "tried": 21,
    "why": "no guessed domain named them",
    "checked_on": "2026-10-03",
    "website_was": ""
-  },
-  "simplot-company": {
-   "url": "http://www.simplotfoods.com",
-   "final": "https://www.simplotfood.com",
-   "says": "Foodservice Solutions | Simplot Food - USA Foodservice Solutions | Simplot Food - USA From chef-driven foodservice produ",
-   "present": [
-    "simplot"
-   ],
-   "missing": [
-    "company"
-   ],
-   "moved_to": "simplotfood.com",
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Simplot Food",
-    "Foodservice Solutions"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.simplotfoods.com"
   },
   "singer-equipment": {
    "verdict": "unreadable",
@@ -32415,63 +30618,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.smart-temps.com"
   },
-  "sky-blue-foods": {
-   "url": "https://www.SkyBlueFoods.com",
-   "final": "https://skybluefoods.com",
-   "says": "SKYBLUE FOODS SKY BLUE FOODS  SKYBLUE FOODS",
-   "present": [
-    "sky",
-    "blue",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "https://www.SkyBlueFoods.com"
-  },
-  "snap-gourmet-foods-miss-olive-s-meals": {
-   "url": "http://www.snapgourmetfoods.com",
-   "final": "https://www.snapgourmetfoods.com",
-   "says": "Packaged Meals | Snapgourmetfoods | Cleveland SNAPGOURMETFOODS is a USDA inspected facility that provides packaged food ",
-   "present": [
-    "snap",
-    "gourmet",
-    "foods",
-    "meals"
-   ],
-   "missing": [
-    "miss",
-    "olive"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Snapgourmetfoods",
-    "Snap-Foods-Logo_noTag.png"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.snapgourmetfoods.com"
-  },
-  "smart-mouth-foods": {
-   "url": "http://www.smartmouthfoods.com",
-   "final": "https://smartmouthfoods.com",
-   "says": "Smart Mouth Pizza | The Pizza that's Changing Your School Lunch Smart Mouth Pizza | The Pizza that's Changing Your Schoo",
-   "present": [
-    "smart",
-    "mouth"
-   ],
-   "missing": [
-    "foods"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Smart Mouth",
-    "Smart Mouth Pizza"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.smartmouthfoods.com"
-  },
   "sonicu": {
    "url": "http://www.sonicu.com",
    "final": "https://www.sonicu.com",
@@ -32483,18 +30629,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.sonicu.com"
-  },
-  "solely-inc": {
-   "url": "http://www.solely.com",
-   "final": "https://solely.com",
-   "says": "Solely Fruit Snacks \u2013 Clean. Craveable. Convenient. Visa Mastercard A new way to think about the food we eat. Snacks mad",
-   "present": [
-    "solely"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.solely.com"
   },
   "medefy": {
    "verdict": "unreadable",
@@ -32537,19 +30671,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.sunkistequipment.com"
   },
-  "super-bakery-inc": {
-   "url": "http://www.superbakery.com",
-   "final": "https://www.superbakery.com",
-   "says": "Home | Super Bakery For over three decades, we at Super Bakery have remain faithful to our mission, of providing Better ",
-   "present": [
-    "super",
-    "bakery"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.superbakery.com"
-  },
   "sr-max-slip-resistant-shoes": {
    "url": "http://www.srmax.com",
    "final": "https://www.srmax.com",
@@ -32566,18 +30687,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.srmax.com"
   },
-  "sunbutter-llc": {
-   "url": "http://www.sunbutterfoodservice.com",
-   "final": "https://sunbutterfoodservice.com",
-   "says": "SunButter\u00ae Foodservice\n \u2013 Sunbutter Foodservice For all foodservice occassions. Anywhere you need worry-free menus, SunB",
-   "present": [
-    "sunbutter"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.sunbutterfoodservice.com"
-  },
   "swift-sensors": {
    "url": "https://www.swiftsensors.com",
    "says": "Wireless Sensors for Remote Monitoring - Swift Sensors Wireless sensor solutions for real-time remote monitoring of 30+ ",
@@ -32585,32 +30694,6 @@
    "verdict": "found",
    "checked_on": "2026-10-03",
    "website_was": ""
-  },
-  "tabatchnick-fine-foods-inc": {
-   "url": "http://www.tabatchnick.com",
-   "final": "https://www.tabatchnick.com",
-   "says": "Tabatchnick Fine Foods | Great Tasting Soups | United States Tabatchnick Fine Foods is proud to offer great tasting, han",
-   "present": [
-    "tabatchnick",
-    "fine",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.tabatchnick.com"
-  },
-  "sysco": {
-   "url": "http://www.sysco.com",
-   "final": "https://www.sysco.com",
-   "says": "Sysco | Wholesale Restaurant Food Distributor Sysco lives at the heart of food and service. We are passionately committe",
-   "present": [
-    "sysco"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.sysco.com"
   },
   "sterno": {
    "url": "http://www.sternodelivery.com",
@@ -32637,163 +30720,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.tabletkiosk.com"
   },
-  "tajin-international-corp-mexilink": {
-   "url": "http://www.tajin.com",
-   "final": "https://www.tajin.com/us",
-   "says": "TAJIN - A Unique Blend of Mild Chile Peppers, Lime and Sea Salt Official site of Taj\u00edn, the #1 Chile/Lime seasoning in t",
-   "present": [
-    "tajin"
-   ],
-   "missing": [
-    "mexilink"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "TAJIN"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.tajin.com"
-  },
-  "tarrier-foods-corporation-rockin-ola": {
-   "url": "http://www.rockinola.com",
-   "final": "https://www.rockinola.com",
-   "says": "Rockin'ola \n \u2013 Rockin'ola  Rockin'ola  Rockin'ola",
-   "present": [
-    "rockin",
-    "ola"
-   ],
-   "missing": [
-    "tarrier",
-    "foods"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Rockin'ola",
-    "Rockin\\u0026#39;ola"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.rockinola.com"
-  },
-  "sun-maid-growers-of-california": {
-   "url": "http://www.sunmaid.com",
-   "final": "https://www.sunmaid.com",
-   "says": "Homepage - SUN-MAID Sun-Maid is the timeless and trusted go-to snack that\u2019s simple, healthy and versatile. Remember the ",
-   "present": [
-    "sun",
-    "maid"
-   ],
-   "missing": [
-    "growers",
-    "of",
-    "california"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "SUN-MAID",
-    "logo"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.sunmaid.com"
-  },
-  "tasty-brands-proview-foods": {
-   "url": "http://www.tastybrandsk12.com",
-   "final": "https://tastybrandsk12.com",
-   "says": "K12 School Menu Options - Tastybrands - Expect More Tasty Brands provides K12 school menu options to diversify your serv",
-   "present": [
-    "tasty",
-    "brands"
-   ],
-   "missing": [
-    "proview",
-    "foods"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Tastybrands",
-    "Tastybrands - Expect More"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.tastybrandsk12.com"
-  },
-  "talkingrain-beverage": {
-   "url": "http://www.sparklingice.com",
-   "final": "https://www.sparklingice.com",
-   "says": "Flavorful Sparkling Water | Sparkling Ice Experience the bold flavors of Sparkling Ice, the refreshing, zero-sugar spark",
-   "present": [],
-   "missing": [
-    "talkingrain",
-    "beverage"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Sparkling Ice",
-    "Flavorful Sparkling Water"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.sparklingice.com"
-  },
-  "tabasco-a-mcilhenny-company": {
-   "url": "http://www.tabasco.com",
-   "final": "https://www.tabasco.com",
-   "says": "#1 Hot Sauce Asked For By Name | TABASCO\u00ae Brand Pepper Sauce YouTube Flavor Your World with TABASCO\u00ae Brand sauces \u2013 from",
-   "present": [
-    "tabasco"
-   ],
-   "missing": [
-    "mcilhenny"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "TABASCO\u00ae Brand",
-    "TABASCO\u00ae Brand Pepper Sauce"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.tabasco.com"
-  },
-  "th-foods": {
-   "url": "http://www.crunchmaster.com",
-   "final": "https://crunchmaster.com",
-   "says": "Home - Crunchmaster We believe the health of a community and its Airport are ONE. We\u2019re proudly in the business of growi",
-   "present": [
-    "th"
-   ],
-   "missing": [
-    "foods"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Crunchmaster"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.crunchmaster.com"
-  },
-  "texas-pete-hot-sauce": {
-   "url": "http://www.texaspetefoodservice.com",
-   "final": "https://texaspetefoodservice.com",
-   "says": "Texas Pete Foodservice \u2013 Texas Pete Foodservice Texas Pete Foodservice Bold Flavor. Proven Performance.",
-   "present": [
-    "texas",
-    "pete"
-   ],
-   "missing": [
-    "hot",
-    "sauce"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Texas Pete Foodservice"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.texaspetefoodservice.com"
-  },
   "tekvisions-inc": {
    "url": "http://www.tekvisions.com",
    "final": "https://tekvisions.com",
@@ -32813,19 +30739,6 @@
    "home_tried": true,
    "checked_on": "2026-10-03",
    "website_was": "http://www.delfield.com"
-  },
-  "the-amazing-chickpea": {
-   "url": "http://www.chickpeabutterfoodservice.com",
-   "final": "https://chickpeabutterfoodservice.com",
-   "says": "The Amazing Chickpea\n\u2013 The Amazing Chickpea Butter Food Service American Express Apple Pay Chickpea Butter spread - Nut ",
-   "present": [
-    "amazing",
-    "chickpea"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.chickpeabutterfoodservice.com"
   },
   "thermo-kool-mid-south-industries-inc": {
    "url": "http://www.thermokool.com",
@@ -32849,32 +30762,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.thermokool.com"
   },
-  "tidewater-grain-company": {
-   "url": "https://www.tidewatergrain.com",
-   "says": "Tidewater Grain Co. Tidewater Grain Co. Tidewater Grain Co. Tidewater Grain Company is a sustainable, family and farmer-",
-   "tried": 1,
-   "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "tree-top-inc": {
-   "url": "http://foodservice.treetop.com",
-   "final": "https://foodservice.treetop.com",
-   "says": "Tree Top - Foodservice | Fresh Tastes That Keep Customers Coming Back From grab-and-go snacks to custom in-house special",
-   "present": [
-    "tree",
-    "top"
-   ],
-   "missing": [],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Tree Top - Foodservice",
-    "Tree Top \u2013 Foodservice"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://foodservice.treetop.com"
-  },
   "the-montague-company": {
    "url": "http://www.montaguecompany.com",
    "final": "https://www.montaguecompany.com",
@@ -32887,28 +30774,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "http://www.montaguecompany.com"
-  },
-  "trident-seafoods": {
-   "verdict": "unreadable",
-   "url": "http://www.tridentseafoods.com",
-   "why": "AtsError: HTTP 404 for http://www.tridentseafoods.com",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.tridentseafoods.com"
-  },
-  "tyson-foods-inc": {
-   "url": "http://www.tysonfoodservice.com/k-12",
-   "final": "https://www.tysonfoodservice.com",
-   "deep_link_dead": true,
-   "says": "Tyson Foodservice Tyson Foodservice offers quality food service products and menu solutions for schools, colleges and he",
-   "present": [
-    "tyson",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.tysonfoodservice.com/k-12"
   },
   "udderly-cold-milk-systems": {
    "url": "http://www.consultantsontap.net",
@@ -32928,13 +30793,6 @@
    "why": "the page does not state their full name",
    "checked_on": "2026-10-03",
    "website_was": "http://www.consultantsontap.net"
-  },
-  "dairy-farmers-of-america-dfa": {
-   "verdict": "not_found",
-   "tried": 28,
-   "why": "no guessed domain named them",
-   "checked_on": "2026-10-03",
-   "website_was": ""
   },
   "unox-inc": {
    "url": "http://www.unox.com",
@@ -32996,35 +30854,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.vollrathfoodservice.com"
   },
-  "upstate-farms": {
-   "url": "http://www.upstatefarmsfs.com",
-   "final": "https://uncdairy.com",
-   "says": "Home | UNC Dairy With over 60 years of dedication, Upstate Niagara Cooperative, Inc., is a large dairy farm cooperative ",
-   "present": [
-    "upstate",
-    "farms"
-   ],
-   "missing": [],
-   "moved_to": "uncdairy.com",
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.upstatefarmsfs.com"
-  },
-  "ventura-foods": {
-   "verdict": "unreadable",
-   "url": "http://www.dymabrand.com",
-   "why": "AtsError: network error: HTTPConnectionPool(host='www.dymabrand.com', port=80): Max retries exceeded with url: / (Caused by NameRe",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.dymabrand.com"
-  },
-  "taylor-farms-schoolservice": {
-   "verdict": "not_found",
-   "tried": 26,
-   "why": "no guessed domain named them",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
   "welbilt": {
    "url": "https://www.welbilt.com",
    "final": "https://www.welbilt.com",
@@ -33036,43 +30865,6 @@
    "verdict": "theirs",
    "checked_on": "2026-10-03",
    "website_was": "https://www.welbilt.com"
-  },
-  "woodles-palmetto-gourmet-food": {
-   "url": "http://www.palmettogf.com",
-   "final": "https://www.palmettogf.com",
-   "says": "Welcome to Palmetto Gourmet Foods Welcome to Palmetto Gourmet Foods Palmetto  Welcome to Palmetto Gourmet Foods      Con",
-   "present": [
-    "palmetto",
-    "gourmet",
-    "food"
-   ],
-   "missing": [
-    "woodles"
-   ],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Palmetto",
-    "Logo-BorealisFoods-Color.png"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.palmettogf.com"
-  },
-  "yangs": {
-   "url": "http://www.yangs5thtaste.com",
-   "final": "https://www.yangs5thtaste.com",
-   "says": "Yangs Yangs Yangs Established in 2002, Yangs is an all-American company that provides authentic versions of popular Asia",
-   "present": [
-    "yangs"
-   ],
-   "missing": [],
-   "verdict": "unconfirmed",
-   "page_names": [
-    "Yangs"
-   ],
-   "why": "the page does not state their full name",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.yangs5thtaste.com"
   },
   "the-legacy-companies": {
    "verdict": "not_found",
@@ -33132,20 +30924,6 @@
    "checked_on": "2026-10-03",
    "website_was": "https://www.irby.com"
   },
-  "wawona-frozen-foods": {
-   "url": "http://www.wawona.com",
-   "final": "https://wawona.com",
-   "says": "Wawona Frozen Foods | Fresh Frozen Fruit Since 1963 Accessibility Tools Increase Text Wawona Frozen Foods grows and proc",
-   "present": [
-    "wawona",
-    "frozen",
-    "foods"
-   ],
-   "missing": [],
-   "verdict": "theirs",
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.wawona.com"
-  },
   "utility-financial-solutions-ufs": {
    "url": "https://ufsweb.com",
    "final": "https://ufsweb.com",
@@ -33179,14 +30957,6 @@
    "why": "the page does not state their full name",
    "checked_on": "2026-10-03",
    "website_was": "https://www.buildcbs.com"
-  },
-  "wk-kellogg-co": {
-   "verdict": "unreadable",
-   "url": "http://www.kelloggsawayfrom home.com/en_US/segments/K12.html",
-   "why": "AtsError: network error: HTTPConnectionPool(host='www.kelloggsawayfrom%20home.com', port=80): Max retries exceeded with url: /en_U",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.kelloggsawayfrom home.com/en_US/segments/K12.html"
   },
   "alpha-generation": {
    "url": "https://www.alphagen.com",
@@ -33320,14 +31090,6 @@
    "checked_on": "2026-10-03",
    "website_was": "http://www.engagemilepost.com"
   },
-  "pizza-hut-inc": {
-   "verdict": "unreadable",
-   "url": "http://www.pizzahut.com/schoollunch",
-   "why": "AtsError: network error: HTTPConnectionPool(host='www.pizzahut.com', port=80): Read timed out. (read timeout=20)",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.pizzahut.com/schoollunch"
-  },
   "hometown-connections": {
    "url": "http://www.hometownconnections.com",
    "final": "https://www.hometownconnections.com",
@@ -33387,13 +31149,6 @@
    "why": "the page does not state their full name",
    "checked_on": "2026-10-03",
    "website_was": "https://www.rwe.com/en/the-group/rwe-clean-energy/"
-  },
-  "that-s-it-nutrition-llc": {
-   "verdict": "not_found",
-   "tried": 24,
-   "why": "no guessed domain named them",
-   "checked_on": "2026-10-03",
-   "website_was": ""
   },
   "nfront-consulting": {
    "url": "http://www.nfrontconsulting.com",
@@ -33674,14 +31429,6 @@
    "checked_on": "2026-10-03",
    "website_was": ""
   },
-  "global-food-solutions-right-start-foods": {
-   "verdict": "unreadable",
-   "url": "http://www.globalfoodsolutions.com",
-   "why": "AtsError: network error: HTTPConnectionPool(host='www.globalfoodsolutions.com', port=80): Max retries exceeded with url: / (Caused",
-   "home_tried": true,
-   "checked_on": "2026-10-03",
-   "website_was": "http://www.globalfoodsolutions.com"
-  },
   "stag-liuzza": {
    "url": "https://stagliuzza.com",
    "says": "Environmental & Personal Injury | New Orleans | Stag Liuzza Stag Liuzza is a New Orleans law firm. Stag Liuzza has repre",
@@ -33710,13 +31457,6 @@
    "says": "Arcadis. Improving quality of life | Home | Arcadis  Arcadis is the leading global design & consultancy organization for",
    "tried": 1,
    "verdict": "found",
-   "checked_on": "2026-10-03",
-   "website_was": ""
-  },
-  "true-natural-foods-edibowls": {
-   "verdict": "not_found",
-   "tried": 33,
-   "why": "no guessed domain named them",
    "checked_on": "2026-10-03",
    "website_was": ""
   },
@@ -34206,13 +31946,6 @@
    "why": "AtsError: HTTP 202 for https://options-lab.com/",
    "checked_on": "2026-10-03",
    "website_was": "https://options-lab.com/"
-  },
-  "savannah-food-company": {
-   "verdict": "not_found",
-   "tried": 22,
-   "why": "no guessed domain named them",
-   "checked_on": "2026-10-03",
-   "website_was": ""
   },
   "endur-id": {
    "url": "https://endurid.com/",
@@ -77264,22 +74997,6 @@
    "checked_on": "2026-10-19",
    "website_was": null
   },
-  "barcel-usa": {
-   "url": "https://barcel-usa.com",
-   "says": "Corn Snacks, Chips, Popcorn, Candy & Syrups | Barcel Icons / Line Arrow Right Icons / Line Arrow Right At Barcel USA, we",
-   "tried": 5,
-   "verdict": "found",
-   "checked_on": "2026-10-19",
-   "website_was": null
-  },
-  "cahoon-farms": {
-   "url": "https://cahoonfarms.com",
-   "says": "Cahoon Farms | Wolcott, NY | Fresh Apples and Cherries | Family-owned | Juices | Sauce | Dryhouse Here at Cahoon Farms, ",
-   "tried": 1,
-   "verdict": "found",
-   "checked_on": "2026-10-19",
-   "website_was": null
-  },
   "international-town-gown-association": {
    "url": "https://itga.org",
    "says": "The International Town and Gown Association itga.org",
@@ -77291,14 +75008,6 @@
   "nippon-shokken-usa": {
    "url": "https://www.nipponshokken.com",
    "says": "Nippon Shokken U.S.A. - Delicious, High-Quality Sauces & Seasonings Across America Since 1988, Nippon Shokken U.S.A. has",
-   "tried": 1,
-   "verdict": "found",
-   "checked_on": "2026-10-19",
-   "website_was": null
-  },
-  "wow-bao": {
-   "url": "https://www.wowbao.com",
-   "says": "Wow Bao delivered hot to your door or from your local grocery store Craving delicious bao, soup dumplings, and potsticke",
    "tried": 1,
    "verdict": "found",
    "checked_on": "2026-10-19",

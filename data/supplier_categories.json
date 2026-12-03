@@ -20198,12 +20198,6 @@
    "website": "https://affinitysales.com/foodservice-channel/"
   },
   {
-   "supplier_id": "albie-s-food-products-llc",
-   "name": "Albie's Food Products, LLC",
-   "status": "publish",
-   "website": "http://www.albies.com"
-  },
-  {
    "supplier_id": "alphatechs-usa",
    "name": "AlphaTechs USA",
    "status": "publish",
@@ -20214,12 +20208,6 @@
    "name": "Alto Shaam Inc.",
    "status": "publish",
    "website": "http://www.alto-shaam.com"
-  },
-  {
-   "supplier_id": "amazing-fruit-products-us",
-   "name": "Amazing Fruit Products - US",
-   "status": "held",
-   "held": "website unread (not read)"
   },
   {
    "supplier_id": "ameripak",
@@ -20234,34 +20222,10 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "apple-eve",
-   "name": "Apple & Eve",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "arctic-apples",
-   "name": "Arctic Apples",
-   "status": "publish",
-   "website": "https://arcticapples.com/k-12-universities/"
-  },
-  {
    "supplier_id": "arctic-industries",
    "name": "Arctic Industries",
    "status": "publish",
    "website": "https://arcticwalkins.com/"
-  },
-  {
-   "supplier_id": "arlington-valley-farms",
-   "name": "Arlington Valley Farms",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "aspire-bakeries-otis-spunkmeyer",
-   "name": "Aspire Bakeries \u2013 Otis Spunkmeyer",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
   },
   {
    "supplier_id": "atlas-metal-industries",
@@ -20276,44 +20240,14 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "barfresh-food-group",
-   "name": "Barfresh Food Group",
-   "status": "publish",
-   "website": "http://www.barfresh.com"
-  },
-  {
-   "supplier_id": "basic-american-foods",
-   "name": "Basic American Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "beverage-air-victory",
    "name": "Beverage Air / Victory",
    "status": "held",
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "blendology",
-   "name": "Blendology",
-   "status": "publish",
-   "website": "http://www.bigeasyblends.com"
-  },
-  {
    "supplier_id": "blodgett-ovens",
    "name": "Blodgett Ovens",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "bongards-premium-cheese",
-   "name": "Bongards Premium Cheese",
-   "status": "publish",
-   "website": "http://www.bongards.com"
-  },
-  {
-   "supplier_id": "brakebush-brothers-inc",
-   "name": "Brakebush Brothers, Inc.",
    "status": "held",
    "held": "website not confirmed by what it sells"
   },
@@ -20324,124 +20258,16 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "brookwood-farms-inc",
-   "name": "Brookwood Farms, Inc",
-   "status": "publish",
-   "website": "http://brookwoodfarms.com"
-  },
-  {
-   "supplier_id": "buddy-fruits",
-   "name": "Buddy Fruits",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "buena-vista-foods",
-   "name": "Buena Vista Foods",
-   "status": "publish",
-   "website": "http://www.bvfoods.com"
-  },
-  {
-   "supplier_id": "burry-foods",
-   "name": "Burry Foods",
-   "status": "held",
-   "held": "website unread (homepage: HTTP 522 for http://www.burryfoods.com)"
-  },
-  {
-   "supplier_id": "bush-s-best-beans",
-   "name": "Bush's Best Beans",
-   "status": "publish",
-   "website": "https://bushbeansfoodservice.com/k12"
-  },
-  {
-   "supplier_id": "butter-buds-foodservice",
-   "name": "Butter Buds Foodservice",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "butterball-foodservice",
-   "name": "Butterball Foodservice",
-   "status": "held",
-   "held": "website unread (pages read from bushbeansfoodservice.com, not the website on file)"
-  },
-  {
    "supplier_id": "cambro-manufacturing",
    "name": "Cambro Manufacturing",
    "status": "held",
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "campbell-soup-company",
-   "name": "Campbell Soup Company",
-   "status": "publish",
-   "website": "http://www.campbellsfoodservice.com"
-  },
-  {
    "supplier_id": "cargill",
    "name": "Cargill",
    "status": "held",
    "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "cavendish-farms-corp",
-   "name": "Cavendish Farms Corp.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "cebev-llc-juicebowl",
-   "name": "Cebev, LLC /Juicebowl",
-   "status": "publish",
-   "website": "http://www.juicebowl.com"
-  },
-  {
-   "supplier_id": "champion-foodservice-llc",
-   "name": "Champion Foodservice, LLC.",
-   "status": "publish",
-   "website": "http://www.championfoodservice.com"
-  },
-  {
-   "supplier_id": "chef-s-corner-foods",
-   "name": "Chef's Corner Foods",
-   "status": "publish",
-   "website": "http://www.chefscornerfoods.com"
-  },
-  {
-   "supplier_id": "cherry-central-cooperative",
-   "name": "Cherry Central Cooperative",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "chobani",
-   "name": "Chobani",
-   "status": "held",
-   "held": "website unread (homepage: HTTP 404 for http://www.chobani.com/chobani-foodservice)"
-  },
-  {
-   "supplier_id": "cj-schwan-s-food-service-inc",
-   "name": "CJ Schwan's Food Service, Inc.",
-   "status": "publish",
-   "website": "http://www.schwansfoodservice.com"
-  },
-  {
-   "supplier_id": "classic-delight-inc",
-   "name": "Classic Delight, Inc.",
-   "status": "publish",
-   "website": "http://www.classicdelight.com"
-  },
-  {
-   "supplier_id": "conagra-foodservice",
-   "name": "ConAgra Foodservice",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "consolidated-catfish-llc",
-   "name": "Consolidated Catfish, LLC",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
   },
   {
    "supplier_id": "cook-s-direct",
@@ -20462,82 +20288,10 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "dairy-farmers-of-america-dfa",
-   "name": "Dairy Farmers of America (DFA)",
-   "status": "held",
-   "held": "no website"
-  },
-  {
-   "supplier_id": "daiya-foods",
-   "name": "Daiya Foods",
-   "status": "held",
-   "held": "website unread (homepage: HTTP 404 for https://daiyafoods.com/pages/food-service)"
-  },
-  {
-   "supplier_id": "danone-north-america",
-   "name": "Danone North America",
-   "status": "publish",
-   "website": "http://www.danonenorthamerica.com"
-  },
-  {
-   "supplier_id": "darlington-snacks",
-   "name": "Darlington Snacks",
-   "status": "publish",
-   "website": "http://www.darlingtonsnacks.com"
-  },
-  {
-   "supplier_id": "dave-s-baking-company",
-   "name": "Dave's Baking Company",
-   "status": "publish",
-   "website": "http://www.davesbaking.com"
-  },
-  {
-   "supplier_id": "david-s-cookies",
-   "name": "David's Cookies",
-   "status": "held",
-   "held": "website unread (homepage: only 0 chars of text)"
-  },
-  {
-   "supplier_id": "del-real-foods",
-   "name": "Del Real Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "descon-signage-solutions",
    "name": "Descon Signage Solutions",
    "status": "publish",
    "website": "http://www.desconinc.com"
-  },
-  {
-   "supplier_id": "dewafelbakkers-llc",
-   "name": "DeWafelBakkers, LLC",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "diversified-foods-inc",
-   "name": "Diversified Foods, Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "dole-packaged-foods",
-   "name": "Dole Packaged Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "domino-s-pizza",
-   "name": "Domino's Pizza",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "don-lee-farms",
-   "name": "Don Lee Farms",
-   "status": "publish",
-   "website": "http://www.donleefarms.com"
   },
   {
    "supplier_id": "douglas-equipment",
@@ -20546,28 +20300,10 @@
    "website": "https://douglasequipment.com"
   },
   {
-   "supplier_id": "dr-praeger-s-sensible-foods",
-   "name": "Dr. Praeger's Sensible Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "drinksy-inc-dba-fermenta",
-   "name": "Drinksy, Inc (dba Fermenta)",
-   "status": "held",
-   "held": "website unread (homepage: only 0 chars of text)"
-  },
-  {
    "supplier_id": "duke-manufacturing",
    "name": "Duke Manufacturing",
    "status": "held",
    "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "e-s-foods",
-   "name": "E S Foods",
-   "status": "publish",
-   "website": "http://www.esfoods.com"
   },
   {
    "supplier_id": "eagle-group",
@@ -20600,34 +20336,10 @@
    "website": "http://www.ekonopac.com"
   },
   {
-   "supplier_id": "elysium-food-group",
-   "name": "Elysium Food Group",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "envy-foods",
-   "name": "Envy Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "fatcat-bakery",
-   "name": "FatCat Bakery",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "fermod-inc",
    "name": "Fermod, Inc.",
    "status": "held",
    "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "flowers-bakeries-foodservice",
-   "name": "Flowers Bakeries Foodservice",
-   "status": "held",
-   "held": "website unread (homepage: network error: HTTPConnectionPool(host='www.flowerfoods.com', port=80): Max retries exceeded with url: / (Caused by Name)"
   },
   {
    "supplier_id": "food-for-good-pepsico-foundation",
@@ -20660,24 +20372,6 @@
    "website": "http://www.formplastics.com"
   },
   {
-   "supplier_id": "foster-farms",
-   "name": "Foster Farms",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "frazil",
-   "name": "Frazil",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "fresh-start-healthy-meals",
-   "name": "Fresh Start Healthy Meals",
-   "status": "publish",
-   "website": "http://www.fshealthymeals.com"
-  },
-  {
    "supplier_id": "fwe-a-hatco-co",
    "name": "FWE, a Hatco Co.",
    "status": "held",
@@ -20696,112 +20390,10 @@
    "website": "https://mygardyn.com/school-gardens/"
   },
   {
-   "supplier_id": "general-mills-foodservice",
-   "name": "General Mills Foodservice",
-   "status": "publish",
-   "website": "http://www.generalmillscf.com"
-  },
-  {
    "supplier_id": "genovation",
    "name": "Genovation",
    "status": "publish",
    "website": "http://www.genovation.com"
-  },
-  {
-   "supplier_id": "global-food-solutions-right-start-foods",
-   "name": "Global Food Solutions - Right Start Foods",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "gold-creek-foods",
-   "name": "Gold Creek Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "gold-kist-farms-pilgrim-s-pride",
-   "name": "Gold Kist Farms / Pilgrim's Pride",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "gordon-food-service",
-   "name": "Gordon Food Service",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "gossner-foods-inc",
-   "name": "Gossner Foods, Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "goverden-us",
-   "name": "GoVerden US",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "gregory-packaging-inc",
-   "name": "Gregory Packaging, Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "hadley-farms-inc",
-   "name": "Hadley Farms, Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "harvest-hill-beverages",
-   "name": "Harvest Hill Beverages",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "healthy-crunch",
-   "name": "Healthy Crunch",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "hershey-creamery-company",
-   "name": "Hershey Creamery Company",
-   "status": "held",
-   "held": "website unread (homepage: network error: HTTPSConnectionPool(host='www.hersheyicecream.com', port=443): Read timed out. (read timeout=20))"
-  },
-  {
-   "supplier_id": "high-liner-foods",
-   "name": "High Liner Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "highland-beef-farms",
-   "name": "Highland Beef Farms",
-   "status": "held",
-   "held": "website unread (homepage: only 68 chars of text)"
-  },
-  {
-   "supplier_id": "hiland-dairy-prairie-farms-dairy",
-   "name": "Hiland Dairy / Prairie Farms Dairy",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "home-market-foods",
-   "name": "Home Market Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "hormel-jennie-o-turkey-store",
-   "name": "Hormel - Jennie-O Turkey Store",
-   "status": "publish",
-   "website": "http://www.jennieofoodservice.com/k12"
   },
   {
    "supplier_id": "hps-purchasing-group",
@@ -20822,12 +20414,6 @@
    "website": "https://www.huhtamaki.com/schools"
   },
   {
-   "supplier_id": "idahoan-foods",
-   "name": "Idahoan Foods",
-   "status": "publish",
-   "website": "https://idahoanfoodservice.com/k12"
-  },
-  {
    "supplier_id": "imaginate-your-space",
    "name": "Imaginate Your Space",
    "status": "publish",
@@ -20840,28 +20426,10 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "impossible-foods",
-   "name": "Impossible Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "innoseal-systems-inc",
    "name": "Innoseal Systems, Inc.",
    "status": "held",
    "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "integrated-food-service",
-   "name": "Integrated Food Service",
-   "status": "publish",
-   "website": "http://www.integratedfoodservice.com"
-  },
-  {
-   "supplier_id": "international-food-solutions",
-   "name": "International Food Solutions",
-   "status": "publish",
-   "website": "http://www.internationalfoodsolutions.com"
   },
   {
    "supplier_id": "ips-rebates",
@@ -20882,92 +20450,8 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "j-j-snack-foods-corp",
-   "name": "J & J Snack Foods Corp",
-   "status": "publish",
-   "website": "http://www.jjsnackfoodservice.com"
-  },
-  {
-   "supplier_id": "j-m-smucker-company",
-   "name": "J.M. Smucker Company",
-   "status": "held",
-   "held": "website unread (homepage: HTTP 404 for http://www.smuckerawayfromhome.com/channels/K-12-Schools)"
-  },
-  {
-   "supplier_id": "j-t-m-food-group",
-   "name": "J.T.M. Food Group",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "ja-foodservice-corporation",
-   "name": "JA Foodservice Corporation",
-   "status": "publish",
-   "website": "http://www.packagedmealkit.com"
-  },
-  {
-   "supplier_id": "jack-link-s-protein-snacks",
-   "name": "Jack Link's Protein Snacks",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "jackson-warewashing-systems",
    "name": "Jackson Warewashing Systems",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "java-house-cold-brew-coffee",
-   "name": "Java House Cold Brew Coffee",
-   "status": "publish",
-   "website": "https://javahouse.com/pages/high-schools"
-  },
-  {
-   "supplier_id": "jones-dairy-farm",
-   "name": "Jones Dairy Farm",
-   "status": "publish",
-   "website": "http://www.jonesdairyfarmfoodservice.com"
-  },
-  {
-   "supplier_id": "jonnypops-llc",
-   "name": "JonnyPops, LLC",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "kayfoods",
-   "name": "Kayfoods",
-   "status": "publish",
-   "website": "https://www.kayfoods.co"
-  },
-  {
-   "supplier_id": "kellanova",
-   "name": "Kellanova",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "ken-s-foods-inc",
-   "name": "Ken's Foods, Inc.",
-   "status": "held",
-   "held": "website unread (homepage: only 0 chars of text)"
-  },
-  {
-   "supplier_id": "kikkoman-sales-usa",
-   "name": "Kikkoman Sales USA",
-   "status": "publish",
-   "website": "https://kikkomanusa.com/foodservice"
-  },
-  {
-   "supplier_id": "lacroix-sparkling-water",
-   "name": "LaCroix Sparkling Water",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "lactalis-yoplait",
-   "name": "Lactalis - Yoplait",
    "status": "held",
    "held": "website not confirmed by what it sells"
   },
@@ -20978,64 +20462,10 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "lamb-weston",
-   "name": "Lamb Weston",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "land-o-lakes-dairy-foods",
-   "name": "Land O' Lakes Dairy Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "lesaffre-yeast-corporation",
-   "name": "Lesaffre Yeast Corporation",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "lotus-lifestyle-llc",
-   "name": "Lotus Lifestyle, LLC",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "lti-inc",
    "name": "LTI, Inc.",
    "status": "publish",
    "website": "http://www.lowtempind.com"
-  },
-  {
-   "supplier_id": "lunch-bunch",
-   "name": "Lunch Bunch",
-   "status": "publish",
-   "website": "https://www.lunchbunch.com"
-  },
-  {
-   "supplier_id": "m-b-products-inc",
-   "name": "M & B Products, Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "madegood-foods",
-   "name": "MadeGood Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "magic-seasoning-blends",
-   "name": "Magic Seasoning Blends",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "maid-rite-specialty-foods-llc",
-   "name": "Maid-Rite Specialty Foods, LLC.",
-   "status": "publish",
-   "website": "http://www.mr-specialty.com"
   },
   {
    "supplier_id": "mars-air-systems",
@@ -21048,24 +20478,6 @@
    "name": "Master Grade",
    "status": "publish",
    "website": "https://mastergrade.net"
-  },
-  {
-   "supplier_id": "mbc-companies-bakecrafters-nardone-alpha",
-   "name": "MBC Companies - BakeCrafters/Nardone/Alpha",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "mccain-foods-usa",
-   "name": "McCain Foods, USA",
-   "status": "publish",
-   "website": "http://www.mccainusafoodservice.com/channels/k-12/k12tool"
-  },
-  {
-   "supplier_id": "mci-foods-inc",
-   "name": "MCI Foods, Inc.",
-   "status": "publish",
-   "website": "http://www.loscabosmexicanfoods.com"
   },
   {
    "supplier_id": "meiko",
@@ -21086,18 +20498,6 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "mic-food",
-   "name": "MIC Food",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "michael-foods-inc",
-   "name": "Michael Foods, Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "mission-nutrition",
    "name": "Mission Nutrition",
    "status": "publish",
@@ -21110,34 +20510,10 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "mondelez-international",
-   "name": "Mondelez International",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "monsoon-kitchens",
-   "name": "Monsoon Kitchens",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "muffintown",
-   "name": "MuffinTown",
-   "status": "publish",
-   "website": "http://www.muffintown.com"
-  },
-  {
    "supplier_id": "national-dairy-council",
    "name": "National Dairy Council",
    "status": "held",
    "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "national-food-group",
-   "name": "National Food Group",
-   "status": "publish",
-   "website": "http://www.nationalfoodgroup.com"
   },
   {
    "supplier_id": "national-pork-board",
@@ -21176,12 +20552,6 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "ocean-spray-cranberries",
-   "name": "Ocean Spray Cranberries",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "oliver-packaging-equipment-company",
    "name": "Oliver Packaging & Equipment Company",
    "status": "publish",
@@ -21192,24 +20562,6 @@
    "name": "OMNIA, formerly Premier, Inc.",
    "status": "publish",
    "website": "http://www.uscommunities.org/suppliers/premier-k-12-food"
-  },
-  {
-   "supplier_id": "optimum-foods",
-   "name": "Optimum Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "pacific-coast-producers",
-   "name": "Pacific Coast Producers",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "pacific-northwest-canned-pears",
-   "name": "Pacific Northwest Canned Pears",
-   "status": "publish",
-   "website": "http://www.eatcannedpears.com"
   },
   {
    "supplier_id": "palmer-hamilton-llc",
@@ -21224,26 +20576,8 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "pepsico-foodservice",
-   "name": "PepsiCo Foodservice",
-   "status": "publish",
-   "website": "https://pepsicoschoolsource.com"
-  },
-  {
-   "supplier_id": "peterson-farms-fresh-inc",
-   "name": "Peterson Farms Fresh, Inc.",
-   "status": "publish",
-   "website": "http://www.petersonfarmsinc.com/k-12"
-  },
-  {
    "supplier_id": "piper-products-a-cfs-brands-company",
    "name": "Piper Products, a CFS Brands Company",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "pizza-hut-inc",
-   "name": "Pizza Hut, Inc.",
    "status": "held",
    "held": "website unread (not read)"
   },
@@ -21254,22 +20588,10 @@
    "held": "website unread (not read)"
   },
   {
-   "supplier_id": "playr1-llc",
-   "name": "Playr1 LLC",
-   "status": "publish",
-   "website": "https://playr1.com"
-  },
-  {
    "supplier_id": "polar-king-international",
    "name": "Polar King International",
    "status": "publish",
    "website": "http://www.polarking.com"
-  },
-  {
-   "supplier_id": "post-consumer-brands",
-   "name": "Post Consumer Brands",
-   "status": "publish",
-   "website": "http://www.postconsumerbrands.com/food-service"
   },
   {
    "supplier_id": "preferred-packaging",
@@ -21278,40 +20600,10 @@
    "website": "http://www.prefpkg.com"
   },
   {
-   "supplier_id": "primo-brands",
-   "name": "Primo Brands",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "promotion-in-motion-companies",
-   "name": "Promotion In Motion Companies",
-   "status": "publish",
-   "website": "http://www.pimbrands.com"
-  },
-  {
    "supplier_id": "pro-team-foodservice-advisors",
    "name": "Pro-Team Foodservice Advisors",
    "status": "publish",
    "website": "http://www.proteamadvisors.com."
-  },
-  {
-   "supplier_id": "push-beverages",
-   "name": "Push Beverages",
-   "status": "held",
-   "held": "website unread (homepage: HTTP 404 for http://www.pushbeverages.com/SimplyPush)"
-  },
-  {
-   "supplier_id": "quantum-foods",
-   "name": "Quantum Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "raisels-national-raisin",
-   "name": "Raisels",
-   "status": "held",
-   "held": "website unread (not read)"
   },
   {
    "supplier_id": "rational-usa",
@@ -21320,28 +20612,10 @@
    "website": "http://www.rational-usa.com"
   },
   {
-   "supplier_id": "rebellyous-foods",
-   "name": "Rebellyous Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "red-gold-llc",
-   "name": "Red Gold, LLC",
-   "status": "publish",
-   "website": "http://www.redgoldfoodservice.com"
-  },
-  {
    "supplier_id": "refrigeration-design-technologies",
    "name": "Refrigeration Design Technologies",
    "status": "publish",
    "website": "http://www.rdtonline.com"
-  },
-  {
-   "supplier_id": "reser-s-fine-foods-inc",
-   "name": "Reser's Fine Foods, Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
   },
   {
    "supplier_id": "retigo-usa",
@@ -21356,58 +20630,16 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "rich-chicks-llc",
-   "name": "Rich Chicks, LLC",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "rich-products-corporation",
-   "name": "Rich Products Corporation",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "rico-s-products-co",
-   "name": "Rico's Products Co.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "robot-coupe",
    "name": "Robot Coupe",
    "status": "held",
    "held": "website unread (homepage: HTTP 404 for http://www.robotcoupeusa.com)"
   },
   {
-   "supplier_id": "rosina-food-products-inc",
-   "name": "Rosina Food Products, Inc",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "s-a-piazza-assoc-llc",
-   "name": "S.A. Piazza & Assoc. LLC",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "san-aire-inc",
    "name": "San-Aire, Inc.",
    "status": "held",
    "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "san-j-international-inc",
-   "name": "San-J International, Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "savannah-food-company",
-   "name": "Savannah Food Company",
-   "status": "held",
-   "held": "no website"
   },
   {
    "supplier_id": "sea-level-social",
@@ -21434,12 +20666,6 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "simplot-company",
-   "name": "Simplot Company",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "singer-equipment",
    "name": "Singer Equipment",
    "status": "held",
@@ -21452,34 +20678,10 @@
    "held": "website unread (homepage: only 0 chars of text)"
   },
   {
-   "supplier_id": "sky-blue-foods",
-   "name": "Sky Blue Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "smart-mouth-foods",
-   "name": "Smart Mouth Foods",
-   "status": "publish",
-   "website": "http://www.smartmouthfoods.com"
-  },
-  {
    "supplier_id": "smartsense-by-digi",
    "name": "SmartSense by Digi",
    "status": "held",
    "held": "website unread (homepage: only 0 chars of text)"
-  },
-  {
-   "supplier_id": "snap-gourmet-foods-miss-olive-s-meals",
-   "name": "SNAP Gourmet Foods - Miss Olive\u2019s Meals",
-   "status": "publish",
-   "website": "http://www.snapgourmetfoods.com"
-  },
-  {
-   "supplier_id": "solely-inc",
-   "name": "Solely, Inc",
-   "status": "publish",
-   "website": "http://www.solely.com"
   },
   {
    "supplier_id": "sonicu",
@@ -21500,28 +20702,10 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "sunbutter-llc",
-   "name": "SunButter LLC",
-   "status": "publish",
-   "website": "http://www.sunbutterfoodservice.com"
-  },
-  {
    "supplier_id": "sunkist-hamilton-beach",
    "name": "Sunkist-Hamilton Beach",
    "status": "held",
    "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "sun-maid-growers-of-california",
-   "name": "Sun-Maid Growers of California",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "super-bakery-inc",
-   "name": "Super Bakery, Inc.",
-   "status": "publish",
-   "website": "http://www.superbakery.com"
   },
   {
    "supplier_id": "swift-sensors",
@@ -21530,88 +20714,16 @@
    "website": "https://www.swiftsensors.com"
   },
   {
-   "supplier_id": "sysco",
-   "name": "Sysco",
-   "status": "held",
-   "held": "website unread (homepage: only 0 chars of text)"
-  },
-  {
-   "supplier_id": "tabasco-a-mcilhenny-company",
-   "name": "Tabasco, a McIlhenny Company",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "tabatchnick-fine-foods-inc",
-   "name": "Tabatchnick Fine Foods Inc",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "tabletkiosk",
    "name": "TabletKiosk",
    "status": "publish",
    "website": "http://www.tabletkiosk.com"
   },
   {
-   "supplier_id": "tajin-international-corp-mexilink",
-   "name": "Tajin International Corp. (Mexilink)",
-   "status": "publish",
-   "website": "http://www.tajin.com"
-  },
-  {
-   "supplier_id": "talkingrain-beverage",
-   "name": "TalkingRain Beverage",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "tarrier-foods-corporation-rockin-ola",
-   "name": "Tarrier Foods Corporation (Rockin'ola)",
-   "status": "publish",
-   "website": "http://www.rockinola.com"
-  },
-  {
-   "supplier_id": "tasty-brands-proview-foods",
-   "name": "Tasty Brands & ProView Foods",
-   "status": "publish",
-   "website": "http://www.tastybrandsk12.com"
-  },
-  {
-   "supplier_id": "taylor-farms-schoolservice",
-   "name": "Taylor Farms Schoolservice",
-   "status": "held",
-   "held": "no website"
-  },
-  {
    "supplier_id": "tekvisions-inc",
    "name": "TekVisions, Inc.",
    "status": "publish",
    "website": "http://www.tekvisions.com"
-  },
-  {
-   "supplier_id": "texas-pete-hot-sauce",
-   "name": "Texas Pete Hot Sauce",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "th-foods",
-   "name": "TH Foods",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "that-s-it-nutrition-llc",
-   "name": "That's It Nutrition, LLC",
-   "status": "held",
-   "held": "no website"
-  },
-  {
-   "supplier_id": "the-amazing-chickpea",
-   "name": "The Amazing Chickpea",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
   },
   {
    "supplier_id": "the-delfield-company",
@@ -21644,36 +20756,6 @@
    "held": "no website"
   },
   {
-   "supplier_id": "tidewater-grain-company",
-   "name": "Tidewater Grain Company",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "tree-top-inc",
-   "name": "Tree Top, Inc.",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "trident-seafoods",
-   "name": "Trident Seafoods",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "true-natural-foods-edibowls",
-   "name": "True Natural Foods / Edibowls",
-   "status": "held",
-   "held": "no website"
-  },
-  {
-   "supplier_id": "tyson-foods-inc",
-   "name": "Tyson Foods, Inc.",
-   "status": "held",
-   "held": "website unread (homepage: HTTP 404 for http://www.tysonfoodservice.com/k-12)"
-  },
-  {
    "supplier_id": "udderly-cold-milk-systems",
    "name": "Udderly Cold Milk Systems",
    "status": "held",
@@ -21686,34 +20768,16 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "upstate-farms",
-   "name": "Upstate Farms",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "vend-ucation",
    "name": "Vend-ucation",
    "status": "publish",
    "website": "http://www.venducation.com"
   },
   {
-   "supplier_id": "ventura-foods",
-   "name": "Ventura Foods",
-   "status": "held",
-   "held": "website unread (not read)"
-  },
-  {
    "supplier_id": "vollrath-company",
    "name": "Vollrath Company",
    "status": "held",
    "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "wawona-frozen-foods",
-   "name": "Wawona Frozen Foods",
-   "status": "publish",
-   "website": "http://www.wawona.com"
   },
   {
    "supplier_id": "welbilt",
@@ -21726,24 +20790,6 @@
    "name": "Winston Foodservice",
    "status": "held",
    "held": "website unread (not read)"
-  },
-  {
-   "supplier_id": "wk-kellogg-co",
-   "name": "WK Kellogg Co.",
-   "status": "held",
-   "held": "website unread (the address on file is not a web address)"
-  },
-  {
-   "supplier_id": "woodles-palmetto-gourmet-food",
-   "name": "Woodles - Palmetto Gourmet Food",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "yangs",
-   "name": "Yangs",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
   },
   {
    "supplier_id": "irby",
@@ -43209,18 +42255,6 @@
    "held": "website not confirmed by what it sells"
   },
   {
-   "supplier_id": "barcel-usa",
-   "name": "Barcel USA",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "cahoon-farms",
-   "name": "Cahoon Farms",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
    "supplier_id": "california-dried-fruit-coalition",
    "name": "California Dried Fruit Coalition",
    "status": "held",
@@ -43229,12 +42263,6 @@
   {
    "supplier_id": "nippon-shokken-usa",
    "name": "Nippon Shokken USA",
-   "status": "held",
-   "held": "website not confirmed by what it sells"
-  },
-  {
-   "supplier_id": "wow-bao",
-   "name": "Wow Bao",
    "status": "held",
    "held": "website not confirmed by what it sells"
   },
@@ -88623,15 +87651,6 @@
    }
   },
   {
-   "supplier_id": "albie-s-food-products-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Albie's Food Products, LLC"
-   }
-  },
-  {
    "supplier_id": "alphatechs-usa",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -88647,15 +87666,6 @@
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Alto Shaam Inc."
-   }
-  },
-  {
-   "supplier_id": "amazing-fruit-products-us",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Amazing Fruit Products - US"
    }
   },
   {
@@ -88677,48 +87687,12 @@
    }
   },
   {
-   "supplier_id": "apple-eve",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Apple & Eve"
-   }
-  },
-  {
-   "supplier_id": "arctic-apples",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Arctic Apples"
-   }
-  },
-  {
    "supplier_id": "arctic-industries",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Arctic Industries"
-   }
-  },
-  {
-   "supplier_id": "arlington-valley-farms",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Arlington Valley Farms"
-   }
-  },
-  {
-   "supplier_id": "aspire-bakeries-otis-spunkmeyer",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Aspire Bakeries \u2013 Otis Spunkmeyer"
    }
   },
   {
@@ -88740,24 +87714,6 @@
    }
   },
   {
-   "supplier_id": "barfresh-food-group",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Barfresh Food Group"
-   }
-  },
-  {
-   "supplier_id": "basic-american-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Basic American Foods"
-   }
-  },
-  {
    "supplier_id": "beverage-air-victory",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -88767,39 +87723,12 @@
    }
   },
   {
-   "supplier_id": "blendology",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Blendology"
-   }
-  },
-  {
    "supplier_id": "blodgett-ovens",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Blodgett Ovens"
-   }
-  },
-  {
-   "supplier_id": "bongards-premium-cheese",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Bongards Premium Cheese"
-   }
-  },
-  {
-   "supplier_id": "brakebush-brothers-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Brakebush Brothers, Inc."
    }
   },
   {
@@ -88821,84 +87750,12 @@
    }
   },
   {
-   "supplier_id": "brookwood-farms-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Brookwood Farms, Inc"
-   }
-  },
-  {
-   "supplier_id": "buddy-fruits",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Buddy Fruits"
-   }
-  },
-  {
-   "supplier_id": "buena-vista-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Buena Vista Foods"
-   }
-  },
-  {
-   "supplier_id": "burry-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Burry Foods"
-   }
-  },
-  {
-   "supplier_id": "bush-s-best-beans",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Bush's Best Beans"
-   }
-  },
-  {
-   "supplier_id": "butter-buds-foodservice",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Butter Buds Foodservice"
-   }
-  },
-  {
-   "supplier_id": "butterball-foodservice",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Butterball Foodservice"
-   }
-  },
-  {
    "supplier_id": "cambro-manufacturing",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Cambro Manufacturing"
-   }
-  },
-  {
-   "supplier_id": "campbell-soup-company",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Campbell Soup Company"
    }
   },
   {
@@ -88926,96 +87783,6 @@
    "source": {
     "url": "https://dt2027.mapyourshow.com/8_0/explore/exhibitor-alphalist.cfm",
     "quote": "Cargill"
-   }
-  },
-  {
-   "supplier_id": "cavendish-farms-corp",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Cavendish Farms Corp."
-   }
-  },
-  {
-   "supplier_id": "cebev-llc-juicebowl",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Cebev, LLC /Juicebowl"
-   }
-  },
-  {
-   "supplier_id": "champion-foodservice-llc",
-   "industry": "k12-schools/operations-and-sis",
-   "basis": "own_site",
-   "source": {
-    "url": "http://www.championfoodservice.com",
-    "quote": "School nutrition professionals face increasing challenges from staffing shortages and rising food costs to changing regulations and growing demand."
-   }
-  },
-  {
-   "supplier_id": "chef-s-corner-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Chef's Corner Foods"
-   }
-  },
-  {
-   "supplier_id": "cherry-central-cooperative",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Cherry Central Cooperative"
-   }
-  },
-  {
-   "supplier_id": "chobani",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Chobani"
-   }
-  },
-  {
-   "supplier_id": "cj-schwan-s-food-service-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "CJ Schwan's Food Service, Inc."
-   }
-  },
-  {
-   "supplier_id": "classic-delight-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Classic Delight, Inc."
-   }
-  },
-  {
-   "supplier_id": "conagra-foodservice",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "ConAgra Foodservice"
-   }
-  },
-  {
-   "supplier_id": "consolidated-catfish-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Consolidated Catfish, LLC"
    }
   },
   {
@@ -89064,120 +87831,12 @@
    }
   },
   {
-   "supplier_id": "dairy-farmers-of-america-dfa",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Dairy Farmers of America (DFA)"
-   }
-  },
-  {
-   "supplier_id": "daiya-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Daiya Foods"
-   }
-  },
-  {
-   "supplier_id": "danone-north-america",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Danone North America"
-   }
-  },
-  {
-   "supplier_id": "darlington-snacks",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Darlington Snacks"
-   }
-  },
-  {
-   "supplier_id": "dave-s-baking-company",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Dave's Baking Company"
-   }
-  },
-  {
-   "supplier_id": "david-s-cookies",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "David's Cookies"
-   }
-  },
-  {
-   "supplier_id": "del-real-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Del Real Foods"
-   }
-  },
-  {
    "supplier_id": "descon-signage-solutions",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Descon Signage Solutions"
-   }
-  },
-  {
-   "supplier_id": "dewafelbakkers-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "DeWafelBakkers, LLC"
-   }
-  },
-  {
-   "supplier_id": "diversified-foods-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Diversified Foods, Inc."
-   }
-  },
-  {
-   "supplier_id": "dole-packaged-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Dole Packaged Foods"
-   }
-  },
-  {
-   "supplier_id": "domino-s-pizza",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Domino's Pizza"
-   }
-  },
-  {
-   "supplier_id": "don-lee-farms",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Don Lee Farms"
    }
   },
   {
@@ -89190,39 +87849,12 @@
    }
   },
   {
-   "supplier_id": "dr-praeger-s-sensible-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Dr. Praeger's Sensible Foods"
-   }
-  },
-  {
-   "supplier_id": "drinksy-inc-dba-fermenta",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Drinksy, Inc (dba Fermenta)"
-   }
-  },
-  {
    "supplier_id": "duke-manufacturing",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Duke Manufacturing"
-   }
-  },
-  {
-   "supplier_id": "e-s-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "E S Foods"
    }
   },
   {
@@ -89271,48 +87903,12 @@
    }
   },
   {
-   "supplier_id": "elysium-food-group",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Elysium Food Group"
-   }
-  },
-  {
-   "supplier_id": "envy-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Envy Foods"
-   }
-  },
-  {
-   "supplier_id": "fatcat-bakery",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "FatCat Bakery"
-   }
-  },
-  {
    "supplier_id": "fermod-inc",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Fermod, Inc."
-   }
-  },
-  {
-   "supplier_id": "flowers-bakeries-foodservice",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Flowers Bakeries Foodservice"
    }
   },
   {
@@ -89361,33 +87957,6 @@
    }
   },
   {
-   "supplier_id": "foster-farms",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Foster Farms"
-   }
-  },
-  {
-   "supplier_id": "frazil",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Frazil"
-   }
-  },
-  {
-   "supplier_id": "fresh-start-healthy-meals",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Fresh Start Healthy Meals"
-   }
-  },
-  {
    "supplier_id": "fwe-a-hatco-co",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -89415,15 +87984,6 @@
    }
   },
   {
-   "supplier_id": "general-mills-foodservice",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "General Mills Foodservice"
-   }
-  },
-  {
    "supplier_id": "genovation",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -89439,150 +87999,6 @@
    "source": {
     "url": "https://apco2026.eventscribe.net/exhibitors/floorplan/floorplan.asp",
     "quote": "Genovation"
-   }
-  },
-  {
-   "supplier_id": "global-food-solutions-right-start-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Global Food Solutions - Right Start Foods"
-   }
-  },
-  {
-   "supplier_id": "gold-creek-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Gold Creek Foods"
-   }
-  },
-  {
-   "supplier_id": "gold-kist-farms-pilgrim-s-pride",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Gold Kist Farms / Pilgrim's Pride"
-   }
-  },
-  {
-   "supplier_id": "gordon-food-service",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Gordon Food Service"
-   }
-  },
-  {
-   "supplier_id": "gossner-foods-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Gossner Foods, Inc."
-   }
-  },
-  {
-   "supplier_id": "goverden-us",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "GoVerden US"
-   }
-  },
-  {
-   "supplier_id": "gregory-packaging-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Gregory Packaging, Inc."
-   }
-  },
-  {
-   "supplier_id": "hadley-farms-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Hadley Farms, Inc."
-   }
-  },
-  {
-   "supplier_id": "harvest-hill-beverages",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Harvest Hill Beverages"
-   }
-  },
-  {
-   "supplier_id": "healthy-crunch",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Healthy Crunch"
-   }
-  },
-  {
-   "supplier_id": "hershey-creamery-company",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Hershey Creamery Company"
-   }
-  },
-  {
-   "supplier_id": "high-liner-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "High Liner Foods"
-   }
-  },
-  {
-   "supplier_id": "highland-beef-farms",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Highland Beef Farms"
-   }
-  },
-  {
-   "supplier_id": "hiland-dairy-prairie-farms-dairy",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Hiland Dairy / Prairie Farms Dairy"
-   }
-  },
-  {
-   "supplier_id": "home-market-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Home Market Foods"
-   }
-  },
-  {
-   "supplier_id": "hormel-jennie-o-turkey-store",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Hormel - Jennie-O Turkey Store"
    }
   },
   {
@@ -89613,15 +88029,6 @@
    }
   },
   {
-   "supplier_id": "idahoan-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Idahoan Foods"
-   }
-  },
-  {
    "supplier_id": "imaginate-your-space",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -89640,39 +88047,12 @@
    }
   },
   {
-   "supplier_id": "impossible-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Impossible Foods"
-   }
-  },
-  {
    "supplier_id": "innoseal-systems-inc",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Innoseal Systems, Inc."
-   }
-  },
-  {
-   "supplier_id": "integrated-food-service",
-   "industry": "k12-schools/operations-and-sis",
-   "basis": "own_site",
-   "source": {
-    "url": "https://integratedfoodservice.com/about-us/",
-    "quote": "These family values shaped IFS\u2019s commitment to reliability, consistency, and long-term partnership with school food service teams."
-   }
-  },
-  {
-   "supplier_id": "international-food-solutions",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "International Food Solutions"
    }
   },
   {
@@ -89703,138 +88083,12 @@
    }
   },
   {
-   "supplier_id": "j-j-snack-foods-corp",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "J & J Snack Foods Corp"
-   }
-  },
-  {
-   "supplier_id": "j-m-smucker-company",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "J.M. Smucker Company"
-   }
-  },
-  {
-   "supplier_id": "j-t-m-food-group",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "J.T.M. Food Group"
-   }
-  },
-  {
-   "supplier_id": "ja-foodservice-corporation",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "JA Foodservice Corporation"
-   }
-  },
-  {
-   "supplier_id": "jack-link-s-protein-snacks",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Jack Link's Protein Snacks"
-   }
-  },
-  {
    "supplier_id": "jackson-warewashing-systems",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Jackson Warewashing Systems"
-   }
-  },
-  {
-   "supplier_id": "java-house-cold-brew-coffee",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Java House Cold Brew Coffee"
-   }
-  },
-  {
-   "supplier_id": "jones-dairy-farm",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Jones Dairy Farm"
-   }
-  },
-  {
-   "supplier_id": "jonnypops-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "JonnyPops, LLC"
-   }
-  },
-  {
-   "supplier_id": "kayfoods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Kayfoods"
-   }
-  },
-  {
-   "supplier_id": "kellanova",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Kellanova"
-   }
-  },
-  {
-   "supplier_id": "ken-s-foods-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Ken's Foods, Inc."
-   }
-  },
-  {
-   "supplier_id": "kikkoman-sales-usa",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Kikkoman Sales USA"
-   }
-  },
-  {
-   "supplier_id": "lacroix-sparkling-water",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "LaCroix Sparkling Water"
-   }
-  },
-  {
-   "supplier_id": "lactalis-yoplait",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Lactalis - Yoplait"
    }
   },
   {
@@ -89847,93 +88101,12 @@
    }
   },
   {
-   "supplier_id": "lamb-weston",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Lamb Weston"
-   }
-  },
-  {
-   "supplier_id": "land-o-lakes-dairy-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Land O' Lakes Dairy Foods"
-   }
-  },
-  {
-   "supplier_id": "lesaffre-yeast-corporation",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Lesaffre Yeast Corporation"
-   }
-  },
-  {
-   "supplier_id": "lotus-lifestyle-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Lotus Lifestyle, LLC"
-   }
-  },
-  {
    "supplier_id": "lti-inc",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "LTI, Inc."
-   }
-  },
-  {
-   "supplier_id": "lunch-bunch",
-   "industry": "k12-schools/operations-and-sis",
-   "basis": "own_site",
-   "source": {
-    "url": "https://www.lunchbunch.com",
-    "quote": "Our Apple Pie Hand Pies are crafted to bring the warmth of home-style baking right into the school cafeteria."
-   }
-  },
-  {
-   "supplier_id": "m-b-products-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "M & B Products, Inc."
-   }
-  },
-  {
-   "supplier_id": "madegood-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "MadeGood Foods"
-   }
-  },
-  {
-   "supplier_id": "magic-seasoning-blends",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Magic Seasoning Blends"
-   }
-  },
-  {
-   "supplier_id": "maid-rite-specialty-foods-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Maid-Rite Specialty Foods, LLC."
    }
   },
   {
@@ -89952,33 +88125,6 @@
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Master Grade"
-   }
-  },
-  {
-   "supplier_id": "mbc-companies-bakecrafters-nardone-alpha",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "MBC Companies - BakeCrafters/Nardone/Alpha"
-   }
-  },
-  {
-   "supplier_id": "mccain-foods-usa",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "McCain Foods, USA"
-   }
-  },
-  {
-   "supplier_id": "mci-foods-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "MCI Foods, Inc."
    }
   },
   {
@@ -90018,24 +88164,6 @@
    }
   },
   {
-   "supplier_id": "mic-food",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "MIC Food"
-   }
-  },
-  {
-   "supplier_id": "michael-foods-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Michael Foods, Inc."
-   }
-  },
-  {
    "supplier_id": "mission-nutrition",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -90054,48 +88182,12 @@
    }
   },
   {
-   "supplier_id": "mondelez-international",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Mondelez International"
-   }
-  },
-  {
-   "supplier_id": "monsoon-kitchens",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Monsoon Kitchens"
-   }
-  },
-  {
-   "supplier_id": "muffintown",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "MuffinTown"
-   }
-  },
-  {
    "supplier_id": "national-dairy-council",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "National Dairy Council"
-   }
-  },
-  {
-   "supplier_id": "national-food-group",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "National Food Group"
    }
   },
   {
@@ -90153,15 +88245,6 @@
    }
   },
   {
-   "supplier_id": "ocean-spray-cranberries",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Ocean Spray Cranberries"
-   }
-  },
-  {
    "supplier_id": "oliver-packaging-equipment-company",
    "industry": "k12-schools/operations-and-sis",
    "basis": "own_site",
@@ -90177,33 +88260,6 @@
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "OMNIA, formerly Premier, Inc."
-   }
-  },
-  {
-   "supplier_id": "optimum-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Optimum Foods"
-   }
-  },
-  {
-   "supplier_id": "pacific-coast-producers",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Pacific Coast Producers"
-   }
-  },
-  {
-   "supplier_id": "pacific-northwest-canned-pears",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Pacific Northwest Canned Pears"
    }
   },
   {
@@ -90225,39 +88281,12 @@
    }
   },
   {
-   "supplier_id": "pepsico-foodservice",
-   "industry": "k12-schools/operations-and-sis",
-   "basis": "own_site",
-   "source": {
-    "url": "https://pepsicoschoolsource.com",
-    "quote": "We\u2019re PepsiCo, and we are delighted to work alongside K-12 foodservice professionals to offer our iconic brands, known and trusted by students, and tailored to deliver on USDA child nutrition guidelines."
-   }
-  },
-  {
-   "supplier_id": "peterson-farms-fresh-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Peterson Farms Fresh, Inc."
-   }
-  },
-  {
    "supplier_id": "piper-products-a-cfs-brands-company",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Piper Products, a CFS Brands Company"
-   }
-  },
-  {
-   "supplier_id": "pizza-hut-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Pizza Hut, Inc."
    }
   },
   {
@@ -90270,30 +88299,12 @@
    }
   },
   {
-   "supplier_id": "playr1-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Playr1 LLC"
-   }
-  },
-  {
    "supplier_id": "polar-king-international",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Polar King International"
-   }
-  },
-  {
-   "supplier_id": "post-consumer-brands",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Post Consumer Brands"
    }
   },
   {
@@ -90306,57 +88317,12 @@
    }
   },
   {
-   "supplier_id": "primo-brands",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Primo Brands"
-   }
-  },
-  {
-   "supplier_id": "promotion-in-motion-companies",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Promotion In Motion Companies"
-   }
-  },
-  {
    "supplier_id": "pro-team-foodservice-advisors",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Pro-Team Foodservice Advisors"
-   }
-  },
-  {
-   "supplier_id": "push-beverages",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Push Beverages"
-   }
-  },
-  {
-   "supplier_id": "quantum-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Quantum Foods"
-   }
-  },
-  {
-   "supplier_id": "raisels-national-raisin",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Raisels - National Raisin"
    }
   },
   {
@@ -90369,39 +88335,12 @@
    }
   },
   {
-   "supplier_id": "rebellyous-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Rebellyous Foods"
-   }
-  },
-  {
-   "supplier_id": "red-gold-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Red Gold, LLC"
-   }
-  },
-  {
    "supplier_id": "refrigeration-design-technologies",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Refrigeration Design Technologies"
-   }
-  },
-  {
-   "supplier_id": "reser-s-fine-foods-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Reser's Fine Foods, Inc."
    }
   },
   {
@@ -90423,33 +88362,6 @@
    }
   },
   {
-   "supplier_id": "rich-chicks-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Rich Chicks, LLC"
-   }
-  },
-  {
-   "supplier_id": "rich-products-corporation",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Rich Products Corporation"
-   }
-  },
-  {
-   "supplier_id": "rico-s-products-co",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Rico's Products Co."
-   }
-  },
-  {
    "supplier_id": "robot-coupe",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -90459,48 +88371,12 @@
    }
   },
   {
-   "supplier_id": "rosina-food-products-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Rosina Food Products, Inc"
-   }
-  },
-  {
-   "supplier_id": "s-a-piazza-assoc-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "S.A. Piazza & Assoc. LLC"
-   }
-  },
-  {
    "supplier_id": "san-aire-inc",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "San-Aire, Inc."
-   }
-  },
-  {
-   "supplier_id": "san-j-international-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "San-J International, Inc."
-   }
-  },
-  {
-   "supplier_id": "savannah-food-company",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Savannah Food Company"
    }
   },
   {
@@ -90540,15 +88416,6 @@
    }
   },
   {
-   "supplier_id": "simplot-company",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Simplot Company"
-   }
-  },
-  {
    "supplier_id": "singer-equipment",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -90567,48 +88434,12 @@
    }
   },
   {
-   "supplier_id": "sky-blue-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Sky Blue Foods"
-   }
-  },
-  {
-   "supplier_id": "smart-mouth-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Smart Mouth Foods"
-   }
-  },
-  {
    "supplier_id": "smartsense-by-digi",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "SmartSense by Digi"
-   }
-  },
-  {
-   "supplier_id": "snap-gourmet-foods-miss-olive-s-meals",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "SNAP Gourmet Foods - Miss Olive\u2019s Meals"
-   }
-  },
-  {
-   "supplier_id": "solely-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Solely, Inc"
    }
   },
   {
@@ -90639,39 +88470,12 @@
    }
   },
   {
-   "supplier_id": "sunbutter-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "SunButter LLC"
-   }
-  },
-  {
    "supplier_id": "sunkist-hamilton-beach",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Sunkist-Hamilton Beach"
-   }
-  },
-  {
-   "supplier_id": "sun-maid-growers-of-california",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Sun-Maid Growers of California"
-   }
-  },
-  {
-   "supplier_id": "super-bakery-inc",
-   "industry": "k12-schools/operations-and-sis",
-   "basis": "own_site",
-   "source": {
-    "url": "http://www.superbakery.com",
-    "quote": "At the time, both products credited as a grain/fruit component in the school nutrition program because they were (and still are) functionally fortified with minerals, vitamins and protein."
    }
   },
   {
@@ -90684,33 +88488,6 @@
    }
   },
   {
-   "supplier_id": "sysco",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Sysco"
-   }
-  },
-  {
-   "supplier_id": "tabasco-a-mcilhenny-company",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Tabasco, a McIlhenny Company"
-   }
-  },
-  {
-   "supplier_id": "tabatchnick-fine-foods-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Tabatchnick Fine Foods Inc"
-   }
-  },
-  {
    "supplier_id": "tabletkiosk",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -90720,93 +88497,12 @@
    }
   },
   {
-   "supplier_id": "tajin-international-corp-mexilink",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Tajin International Corp. (Mexilink)"
-   }
-  },
-  {
-   "supplier_id": "talkingrain-beverage",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "TalkingRain Beverage"
-   }
-  },
-  {
-   "supplier_id": "tarrier-foods-corporation-rockin-ola",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Tarrier Foods Corporation (Rockin'ola)"
-   }
-  },
-  {
-   "supplier_id": "tasty-brands-proview-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Tasty Brands & ProView Foods"
-   }
-  },
-  {
-   "supplier_id": "taylor-farms-schoolservice",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Taylor Farms Schoolservice"
-   }
-  },
-  {
    "supplier_id": "tekvisions-inc",
    "industry": "k12-schools/operations-and-sis",
    "basis": "own_site",
    "source": {
     "url": "http://www.tekvisions.com",
     "quote": "DIRECTOR, CHILD NUTRITION"
-   }
-  },
-  {
-   "supplier_id": "texas-pete-hot-sauce",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Texas Pete Hot Sauce"
-   }
-  },
-  {
-   "supplier_id": "th-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "TH Foods"
-   }
-  },
-  {
-   "supplier_id": "that-s-it-nutrition-llc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "That's It Nutrition, LLC"
-   }
-  },
-  {
-   "supplier_id": "the-amazing-chickpea",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "The Amazing Chickpea"
    }
   },
   {
@@ -90855,51 +88551,6 @@
    }
   },
   {
-   "supplier_id": "tidewater-grain-company",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Tidewater Grain Company"
-   }
-  },
-  {
-   "supplier_id": "tree-top-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Tree Top, Inc."
-   }
-  },
-  {
-   "supplier_id": "trident-seafoods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Trident Seafoods"
-   }
-  },
-  {
-   "supplier_id": "true-natural-foods-edibowls",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "True Natural Foods / Edibowls"
-   }
-  },
-  {
-   "supplier_id": "tyson-foods-inc",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Tyson Foods, Inc."
-   }
-  },
-  {
    "supplier_id": "udderly-cold-milk-systems",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -90918,15 +88569,6 @@
    }
   },
   {
-   "supplier_id": "upstate-farms",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Upstate Farms"
-   }
-  },
-  {
    "supplier_id": "vend-ucation",
    "industry": "k12-schools/operations-and-sis",
    "basis": "own_site",
@@ -90936,30 +88578,12 @@
    }
   },
   {
-   "supplier_id": "ventura-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Ventura Foods"
-   }
-  },
-  {
    "supplier_id": "vollrath-company",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Vollrath Company"
-   }
-  },
-  {
-   "supplier_id": "wawona-frozen-foods",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Wawona Frozen Foods"
    }
   },
   {
@@ -90978,33 +88602,6 @@
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Winston Foodservice"
-   }
-  },
-  {
-   "supplier_id": "wk-kellogg-co",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "WK Kellogg Co."
-   }
-  },
-  {
-   "supplier_id": "woodles-palmetto-gourmet-food",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Woodles - Palmetto Gourmet Food"
-   }
-  },
-  {
-   "supplier_id": "yangs",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Yangs"
    }
   },
   {
@@ -122724,24 +120321,6 @@
    }
   },
   {
-   "supplier_id": "barcel-usa",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Barcel USA"
-   }
-  },
-  {
-   "supplier_id": "cahoon-farms",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Cahoon Farms"
-   }
-  },
-  {
    "supplier_id": "california-dried-fruit-coalition",
    "industry": "k12-schools/suppliers-and-services",
    "basis": "conference",
@@ -122757,15 +120336,6 @@
    "source": {
     "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
     "quote": "Nippon Shokken USA"
-   }
-  },
-  {
-   "supplier_id": "wow-bao",
-   "industry": "k12-schools/suppliers-and-services",
-   "basis": "conference",
-   "source": {
-    "url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
-    "quote": "Wow Bao"
    }
   },
   {
