@@ -2293,6 +2293,8 @@
    "conference": "SNA ANC",
    "flagship": true,
    "swept": false,
+   "harvest": false,
+   "harvest_note": "School-nutrition floor: food and beverage vendors, not govtech or SLED suppliers. Its 162 food rows were purged from suppliers.json on 2026-12-03 and a re-run of the intake on this floor would add them back; listed on the tab, never swept (owner, 2026-12-03: 'set harvest false on SNA').",
    "exhibitor_url": "https://fp37.a2zinc.net/clients/fpSNA10/ANC2027/Public/EventMap.aspx?shMode=E",
    "fetchability": "js-walled",
    "platform": "a2z (a2zinc.net / Personify A2Z Events)",
