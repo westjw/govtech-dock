@@ -514658,7 +514658,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.maialearning.com",
   "evidence_checked_on": "2026-12-02",
@@ -514667,7 +514667,10 @@
    "why": "Its site has a School District Platform and quotes Riverside County Office of Education, and the Arkansas Department of Education publishes a page offering it to districts as a state college",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-rulings-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'accept all 7 and force HMH'. Medium-confidence card; evidence quote found on the company's own site by script, blind second reader said govtech, found as a competitor of a company already on the board."
  },
  "card:mindex": {
   "kind": "card",
@@ -515183,7 +515186,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.scoir.com",
   "evidence_checked_on": "2026-12-02",
@@ -515192,7 +515195,10 @@
    "why": "Its site sells paid District Solutions to schools and districts (logos include Miami-Dade County Public Schools), and board records show Madison Public Schools (NJ), Newton Public Schools (M",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-rulings-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'accept all 7 and force HMH'. Medium-confidence card; evidence quote found on the company's own site by script, blind second reader said govtech, found as a competitor of a company already on the board."
  },
  "card:shelter-pro-software": {
   "kind": "card",
@@ -535224,7 +535230,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": false,
   "evidence_why": "the quote is not on the page the crawler reads at the cited page or the website",
   "evidence_checked_on": "2026-12-02",
@@ -535233,7 +535239,10 @@
    "why": "Its site targets schools and districts (contact form asks for school ZIP and purchasing role) and names Milwaukee Public Schools; Savannah-Chatham County (GA) approved a $20.4M six-year Into",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-rulings-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'accept all 7 and force HMH'. High confidence and the blind second reader said govtech (names Milwaukee Public Schools and a Savannah-Chatham County GA award), but the evidence quote is not on the page the crawler reads; the owner ruled to force it past that."
  },
  "card:overgrad": {
   "kind": "card",
@@ -535282,7 +535291,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.overgrad.com",
   "evidence_checked_on": "2026-12-02",
@@ -535291,7 +535300,10 @@
    "why": "Its district page sells to school districts and names NYC Public Schools and Houston Independent School District as customers (a NYC schools help page also lists it as a digital advising too",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-rulings-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'accept all 7 and force HMH'. Medium-confidence card; evidence quote found on the company's own site by script, blind second reader said govtech, found as a competitor of a company already on the board."
  },
  "card:discovery-education": {
   "kind": "card",
@@ -535462,7 +535474,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://acadiencelearning.org",
   "evidence_checked_on": "2026-12-02",
@@ -535471,7 +535483,10 @@
    "why": "Its site sells Acadience Reading, Acadience Math and the Acadience Learning Online data app to schools; Ohio's 2025-26 approved-assessment list names Acadience Reading K-6 and Wyoming's educ",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-rulings-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'accept all 7'. Medium-confidence card, evidence quote found on the company's own site by script, blind second reader said govtech. The door held it on a shared name word; checked and separate: 'Lightbox Learning' (openlightbox.com, ebook collections) shares only the word 'Learning'; Acadience sells reading and math screening assessments."
  },
  "card:piazza": {
   "kind": "card",
@@ -535578,7 +535593,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.accipiterradar.com",
   "evidence_checked_on": "2026-12-02",
@@ -535587,7 +535602,10 @@
    "why": "Airports are its first-listed and flagship industry; Port of Seattle's page says Sea-Tac runs three Accipiter radars, and Sacramento International Airport awarded it a radar-as-a-service con",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-rulings-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'accept all 7'. Medium-confidence card, evidence quote found on the company's own site by script, blind second reader said govtech. The door held it on a shared name word; checked and separate: 'Robin Radar Systems' (robinradar.com) shares only the word 'Radar'; the two are rival avian-radar makers, not one company."
  },
  "card:waymap": {
   "kind": "card",
@@ -535636,7 +535654,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-01",
   "at": "2026-12-02T12:32:03-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://waymapnav.com/",
   "evidence_checked_on": "2026-12-02",
@@ -535645,7 +535663,10 @@
    "why": "Site says venues license Waymap and riders use it free; it lists LA Metro, CapMetro and WMATA, and WMATA announced the platform live across its whole rail and bus system. Venue customers suc",
    "by": "agent:competitor-research-2026-12-01 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-rulings-2026-12-02",
+  "ruled_on": "2026-12-02",
+  "ruled_why": "Owner 2026-12-02: 'accept all 7 and force HMH'. Medium-confidence card; evidence quote found on the company's own site by script, blind second reader said govtech, found as a competitor of a company already on the board."
  },
  "rivweb:accelerate-learning": {
   "kind": "rival",

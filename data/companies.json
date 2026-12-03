@@ -282863,5 +282863,173 @@
       "ruled_by": "agent:writeup-4cards-2026-12-02",
       "ruled_on": "2026-12-02"
     }
+  },
+  {
+    "id": "scoir",
+    "name": "Scoir",
+    "website": "https://www.scoir.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "College and career readiness software sold to high schools, school districts and colleges for counseling, applications and college recruiting",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "maialearning",
+    "name": "MaiaLearning",
+    "website": "https://www.maialearning.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "College and career readiness platform sold to school counselors and K-12 districts, with a K-5 career exploration product called Pathfinders",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "overgrad",
+    "name": "Overgrad",
+    "website": "https://www.overgrad.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "College and career planning software sold to school districts, charter networks and colleges, tracking applications, financial aid and post-graduation enrollment",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "waymap",
+    "name": "Waymap",
+    "website": "https://waymapnav.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Transit & Parking",
+    "category": "Rider Experience",
+    "description": "Audio turn-by-turn navigation app for blind and low-vision riders, licensed to transit agencies and venues and free to riders",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "houghton-mifflin-harcourt",
+    "name": "Houghton Mifflin Harcourt (HMH)",
+    "website": "https://www.hmhco.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "K-12 curriculum publisher (Into Reading, Into Math, intervention and assessment) with teacher training, sold to US school districts and approved on state adoption lists",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "acadience-learning",
+    "name": "Acadience Learning",
+    "website": "https://acadiencelearning.org",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "Acadience Reading and Math screening and progress-monitoring assessments, with training and a web data app, sold to K-6 schools and districts",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "accipiter-radar-technologies",
+    "name": "Accipiter Radar Technologies",
+    "website": "https://www.accipiterradar.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Airports & Aviation",
+    "category": "Airfield & Operations",
+    "description": "Avian radar and airfield surveillance systems that alert airport operations staff to bird hazards, in use at Seattle-Tacoma and Sacramento airports",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-02",
+    "researched": true
   }
 ]
