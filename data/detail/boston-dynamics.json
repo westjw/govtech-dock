@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Boston Dynamics Stretch Robots Have Autonomously Unloaded 50 Million Boxes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bostondynamics.com/news/boston-dynamics-stretch-robots-have-autonomously-unloaded-50-million-boxes/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "50 Million Boxes Unloaded and Counting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bostondynamics.com/blog/50-million-boxes-unloaded-and-counting/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How DARPA Challenged Teams to Bring Robots Into Disaster Triage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bostondynamics.com/news/how-darpa-challenged-teams-to-bring-robots-into-disaster-triage/"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Nestle Eyes Autonomous Factory Lines and Looks to Google, Microsoft as Partners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://bostondynamics.com/news/nestle-eyes-autonomous-factory-lines-and-looks-to-google-microsoft-as-partners/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Ask a Roboticist: Meet Diane",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://bostondynamics.com/blog/ask-a-roboticist-meet-diane/"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Boston Dynamics Opens Robotics Metaplant Application Center to Train Humanoid Robots for Manufacturing Tasks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://bostondynamics.com/news/boston-dynamics-opens-robotics-metaplant-application-center-to-train-humanoid-robots-for-manufacturing-tasks/"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Police Demonstrate Robot Dog Used in Critical Incidents",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://bostondynamics.com/news/police-demonstrate-robot-dog-used-in-critical-incidents/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Boston Dynamics Joins DoW SkillBridge Program",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://bostondynamics.com/blog/boston-dynamics-joins-dow-skillbridge-program/"
   }
  ],
  "profile": {

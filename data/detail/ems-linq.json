@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to Avoid Missed School Payments Over the Holiday Break",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.linq.com/blog/how-to-avoid-missed-school-payments-over-the-holiday-break/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/national-school-lunch-week-2026-the-magic-behind-the-cafeteria-circus/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Back from NC ASBO: What North Carolina LEAs Teach Us",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.linq.com/blog/back-from-nc-asbo-what-north-carolina-leas-teach-us/"
   }
  ],
  "profile": {

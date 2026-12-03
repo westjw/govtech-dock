@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Leidos to boost Pentagon\u2019s GPS-denied navigation by mapping Earth\u2019s magnetic field",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/leidos-boost-pentagons-gps-denied-navigation-mapping-earths-magnetic-field"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://leidos.com/insights/leidos-mobilizes-supply-chain-scale-production-thousands-us-cruise-missiles"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "Keeping the power on and the mission moving",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leidos.com/insights/keeping-power-and-mission-moving"
   }
  ]
 }

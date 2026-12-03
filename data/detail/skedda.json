@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Features & Updates November 2026 Release Roundup",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://www.skedda.com/blog/november-2026-release-roundup"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -22,7 +31,7 @@
    "date": "2026-11-04",
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
-   "headline": "Features & Updates October 2026 Release Roundup",
+   "headline": "Features & Updates Nov 4, 2026",
    "kind": "product",
    "kind_rule": "Updates",
    "url": "https://www.skedda.com/blog/october-2026-release-roundup"
@@ -82,8 +91,8 @@
    "url": "https://www.skedda.com/blog/september-2026-release-roundup"
   },
   {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
+   "date": "2026-10-07",
+   "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Features & Updates Sep 23, 2026",
    "kind": "product",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Updates",
    "url": "https://www.skedda.com/blog/august-2026-release-roundup"
-  },
-  {
-   "date": "2026-08-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Bookings Aren't Attendance: Meet Occupancy Insights",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.skedda.com/blog/occupancy-insights"
   }
  ],
  "profile": {

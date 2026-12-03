@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Understanding CIPA Compliance for K-12 Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/the-k-12-guide-to-cipa-compliant-content-filters/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "What K\u201312 IT Leaders Really Need From a Web Filter",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/k12-web-filtering-it-leaders/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/stop-an-internal-breach-from-compromised-accounts-at-your-school/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "Phishing Incident Response for K\u201312 Schools: What to Do After You Detect an Account Takeover",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/phishing-incident-response-for-k-12-schools/"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "index-text",
-   "first_seen": "2026-10-09",
-   "headline": "How to Block Distracting Websites and Improve Student Focus in the Classroom",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/how-to-block-distracting-websites-in-the-classroom/"
   }
  ],
  "profile": {

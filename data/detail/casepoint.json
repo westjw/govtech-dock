@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Can You Get the Records Your Fintech Partner Holds?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casepoint.com/blog/can-you-get-the-records-your-fintech-partner-holds/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "How Much Review Work Will AI Actually Save?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casepoint.com/blog/how-much-review-work-will-ai-actually-save/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "AI Is Changing Where Human Judgment Happens in Document Review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casepoint.com/blog/ai-is-changing-where-human-judgment-happens-in-document-review/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casepoint.com/blog/when-pdf-centric-foia-workflows-start-to-break-down/"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Casepoint Expands Casepoint IQ With First Purpose-Built AI Agents",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casepoint.com/press/casepoint-expands-casepoint-iq-with-purpose-built-ai-agents/"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "5 Security Standards That Reveal the FOIA Market Gap [Infographic]",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casepoint.com/blog/foia-technology-security-standards-market-gap/"
-  },
-  {
-   "date": "2026-08-27",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "FOIA Technology Gap Infographic: 5 Pressures Agencies Should Act On",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casepoint.com/blog/foia-technology-gap-five-pressures-agencies/"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Pointr Named Maps & Wayfinding Partner of Choice for Legends Global",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pointr.tech/blog/pointr-maps-wayfinding-partner-legends-global"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Physical AI needs a shared map",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.pointr.tech/blog/physical-ai-needs-a-shared-map"
+  },
+  {
    "date": "2026-11-09",
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.pointr.tech/blog/mapscale-galileo"
-  },
-  {
-   "date": "2026-06-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Pointr\u2019s June Demo Day Recap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.pointr.tech/blog/june-demo-day-recap"
-  },
-  {
-   "date": "2026-05-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Workplace Indoor Mapping & Wayfinding RFP Playbook: How to Ask the Key Questions for Success",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.pointr.tech/blog/workplace-indoor-mapping-wayfinding-rfp-playbook-key-questions"
   }
  ],
  "profile": {

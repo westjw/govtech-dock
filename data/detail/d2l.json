@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Defining the future of member learning: The final word from the industry\u2019s leading advisors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/defining-the-future-of-member-learning-the-final-word-from-the-industrys-leading-advisors/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Talisis selects D2L Brightspace to transform learning across its higher education institutions",
    "kind": "contract",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-25",
    "headline": "D2L named to 2027 GSV 150 as a Transformational Growth Company in Workforce Learning",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "D2L named one of Canada\u2019s Most Admired Corporate Cultures\u2122 for 2026",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-23",
    "headline": "BCNET expands access to AI-powered learning with D2L Brightspace",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/how-to-choose-an-lms-for-hipaa-compliance-training/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Who decides? Why AI choices belong to schools",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/who-decides-why-ai-choices-belong-to-schools/"
   }
  ],
  "profile": {

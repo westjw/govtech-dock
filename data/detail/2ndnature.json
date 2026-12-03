@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to Track BMP Performance and Measure Progress",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/how-to-track-bmp-performance-and-measure-progress/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/stormwater-compliance-software-onboarding-a-municipal-checklist/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-14",
-   "headline": "Stormwater Software Alternatives: Compare Tools by Workflow and Fit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-software-alternatives-compare-tools-by-workflow-and-fit/"
   }
  ],
  "profile": {

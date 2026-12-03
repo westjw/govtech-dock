@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Playbook December 1, 2026 Building the business case for a government sales intelligence platform Build the business case for a government sales intelligence platform: a worksheet that turns rep hours",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://starbridge.ai/blog/government-sales-intelligence-business-case"
+  },
+  {
    "date": "2026-11-25",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-26",
    "headline": "Playbook November 25, 2026 Local government procurement: the vendor's guide Each city and county sets its own bid threshold, so the number that decides your deal changes from town to town. Here is how",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Playbook November 23, 2026 How to calculate TAM from purchase order data Discover how to use purchase orders to size a government and education market from real dollars instead of an estimated deal si",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Playbook November 20, 2026 Follow-up emails after a government trade show What to write to a public sector lead after a conference: enrich the badge list, find the buying indicator, then send the emai",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Playbook November 19, 2026 How many colleges are in the US? Build your TAM Federal data counts 5,711 Title IV colleges in the US, plus 68 system offices. Here is what each sector holds and which ones ",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Playbook November 19, 2026 Territory planning for government and education How to turn a government and education TAM into assigned territories, then rank each one so a rep knows which accounts to wor",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Playbook November 17, 2026 How many counties are in the US, and how to turn that count into a TAM The Census Bureau counts 3,031 counties and 91,729 local governments in 2026. Here is what the other 8",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Playbook November 17, 2026 ICP template for government and education sales Discover an ICP template for government and education sales. The actual attributes in a customer that predict a deal and wher",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Playbook November 13, 2026 How many school districts are in the US, and how to turn that count into a TAM The Census counts 12,535 independent school district governments and NCES counts 13,289 operat",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Playbook November 12, 2026 Read government job postings for buying intent A government job posting is normally a position that was funded before anyone could advertise it. Learn which fields predict a",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "Playbook November 11, 2026 Bond elections: the K-12 signal vendors miss A passed school bond is a public list of the projects a district plans to fund. Here is how to read one, and when to act.",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://starbridge.ai/blog/new-superintendent-playbook"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "Playbook November 4, 2026 How to enter public sector sales as a first-time vendor Most advice about becoming a government vendor is federal. Here is how a first-time vendor actually wins a first state",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://starbridge.ai/blog/public-sector-sales-first-time-vendor"
   }
  ],
  "profile": {

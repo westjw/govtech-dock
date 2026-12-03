@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "We Built Our Own Document Parser. Here's How It Stacks Up.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brain.co/blog/we-built-our-own-document-parser"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://brain.co/blog/sessiongrep-a-local-first-memory-layer-for-cli-agents"
-  },
-  {
-   "date": "2026-05-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Deployed at Brain Co.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://brain.co/blog/deployed-at-brain-co"
   }
  ],
  "profile": {

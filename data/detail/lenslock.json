@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Preparing Body Cameras For Holiday Impaired Driving Enforcement: The Two Weeks That Test Your Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lenslock.com/post/preparing-body-cameras-holiday-dui-enforcement"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lenslock.com/post/body-camera-data-ownership"
-  },
-  {
-   "date": "2026-09-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "The Body Camera Council Presentation: A Chief\u2019s Plain-English Budget Defense Packet for FY 2027",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lenslock.com/post/body-camera-council-presentation"
   }
  ],
  "profile": {

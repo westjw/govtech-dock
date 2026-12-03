@@ -116878,7 +116878,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:30-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:campspot": {
   "kind": "buyer",
@@ -117056,7 +117059,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T10:07:54-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:agiloft": {
   "kind": "buyer",
@@ -117292,7 +117298,10 @@
   "sled_eligible": true,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:30-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:grant-street-group": {
   "kind": "buyer",
@@ -118158,7 +118167,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:30-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:modern-campus": {
   "kind": "buyer",
@@ -118572,7 +118584,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:30-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:code-four": {
   "kind": "buyer",
@@ -119194,7 +119209,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:handtevy": {
   "kind": "buyer",
@@ -119530,7 +119548,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:symbium": {
   "kind": "buyer",
@@ -119692,7 +119713,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:accesso-technology-group": {
   "kind": "buyer",
@@ -120690,7 +120714,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:iqgeo": {
   "kind": "buyer",
@@ -120802,7 +120829,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:jaggaer": {
   "kind": "buyer",
@@ -120976,7 +121006,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:leotech": {
   "kind": "buyer",
@@ -121394,7 +121427,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:regroup-mass-notification": {
   "kind": "buyer",
@@ -122310,7 +122346,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:daupler": {
   "kind": "buyer",
@@ -122368,7 +122407,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:31-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:dimonoff": {
   "kind": "buyer",
@@ -123670,7 +123712,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:32-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:skyward": {
   "kind": "buyer",
@@ -124052,7 +124097,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:32-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:veovo": {
   "kind": "buyer",
@@ -124238,7 +124286,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:32-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:xtract-one-technologies": {
   "kind": "buyer",
@@ -124636,7 +124687,10 @@
   "sled_eligible": false,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-09-12T22:25:32-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:boostlingo": {
   "kind": "buyer",
@@ -125865,7 +125919,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T10:07:54-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:simplyanalytics": {
   "kind": "buyer",
@@ -134945,7 +135002,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T11:08:47-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:epermithub": {
   "kind": "buyer",
@@ -135397,7 +135457,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T11:08:47-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:i3-verticals": {
   "kind": "buyer",
@@ -135815,7 +135878,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T11:08:47-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:infrahub": {
   "kind": "buyer",
@@ -135865,7 +135931,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T11:08:47-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:inhance-utilities-solutions": {
   "kind": "buyer",
@@ -135981,7 +136050,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T11:08:47-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:innosoft-canada": {
   "kind": "buyer",
@@ -136951,7 +137023,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T11:08:49-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:itopia": {
   "kind": "buyer",
@@ -137125,7 +137200,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T11:08:49-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:jailcore": {
   "kind": "buyer",
@@ -137303,7 +137381,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T11:08:49-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:jenzabar": {
   "kind": "buyer",
@@ -143982,7 +144063,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T12:16:18-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:kajeet": {
   "kind": "buyer",
@@ -144218,7 +144302,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T12:16:18-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:kanso": {
   "kind": "buyer",
@@ -144326,7 +144413,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T12:16:18-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:karda-inc": {
   "kind": "buyer",
@@ -144662,7 +144752,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T12:16:18-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:kinotek-inc": {
   "kind": "buyer",
@@ -144786,7 +144879,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T12:16:18-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:knaq": {
   "kind": "buyer",
@@ -145868,7 +145964,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T12:16:19-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:learnwise-ai": {
   "kind": "buyer",
@@ -153379,7 +153478,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T12:53:09-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:maintstar": {
   "kind": "buyer",
@@ -153429,7 +153531,10 @@
   "sled_eligible": true,
   "by": "agent:write-profiles",
   "at": "2026-09-13T12:53:09-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:manage-my-market": {
   "kind": "buyer",
@@ -153773,7 +153878,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T12:53:09-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:matawan": {
   "kind": "buyer",
@@ -159595,7 +159703,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T13:38:23-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:mdf-commerce": {
   "kind": "buyer",
@@ -160811,7 +160922,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T13:38:23-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:modivcare": {
   "kind": "buyer",
@@ -161440,7 +161554,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T13:38:23-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:munibit": {
   "kind": "buyer",
@@ -168331,7 +168448,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:00-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:netacent": {
   "kind": "buyer",
@@ -168737,7 +168857,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:00-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:newcom-technologies": {
   "kind": "buyer",
@@ -168899,7 +169022,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:00-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:next-chapter-technology-inc": {
   "kind": "buyer",
@@ -169251,7 +169377,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:00-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:nisc": {
   "kind": "buyer",
@@ -169367,7 +169496,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:00-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:nobel-systems-inc": {
   "kind": "buyer",
@@ -169421,7 +169553,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:00-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:noble-software-group": {
   "kind": "buyer",
@@ -169641,7 +169776,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:00-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:norix-group": {
   "kind": "buyer",
@@ -169919,7 +170057,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:00-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:notlost": {
   "kind": "buyer",
@@ -170019,7 +170160,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:01-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:novo-solutions": {
   "kind": "buyer",
@@ -170139,7 +170283,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:01-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:novotx": {
   "kind": "buyer",
@@ -170201,7 +170348,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:25:01-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:nuegov": {
   "kind": "buyer",
@@ -176292,7 +176442,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:59:33-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:od-security-north-america": {
   "kind": "buyer",
@@ -177602,7 +177755,10 @@
   "sled_eligible": true,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:59:33-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:opusxenta": {
   "kind": "buyer",
@@ -177992,7 +178148,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:59:33-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:outdoorlink": {
   "kind": "buyer",
@@ -178270,7 +178429,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:59:33-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:oxa": {
   "kind": "buyer",
@@ -178502,7 +178664,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T14:59:34-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:panorama-education": {
   "kind": "buyer",
@@ -186098,7 +186263,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T15:34:33-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:placer-ai": {
   "kind": "buyer",
@@ -187338,7 +187506,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T15:34:34-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:premium-parking": {
   "kind": "buyer",
@@ -193775,7 +193946,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:11:38-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:psyrin": {
   "kind": "buyer",
@@ -194355,7 +194529,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:11:38-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:q2i": {
   "kind": "buyer",
@@ -194881,7 +195058,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:11:38-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:questcdn": {
   "kind": "buyer",
@@ -195549,7 +195729,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:11:39-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:rapiddeploy": {
   "kind": "buyer",
@@ -201571,7 +201754,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:recycleye": {
   "kind": "buyer",
@@ -201629,7 +201815,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:redstone-technologies-llc": {
   "kind": "buyer",
@@ -201745,7 +201934,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:regrid": {
   "kind": "buyer",
@@ -201857,7 +202049,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:render-networks": {
   "kind": "buyer",
@@ -202745,7 +202940,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:ridecell": {
   "kind": "buyer",
@@ -202973,7 +203171,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:roadbotics": {
   "kind": "buyer",
@@ -203023,7 +203224,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:roadway-management-technologies": {
   "kind": "buyer",
@@ -203085,7 +203289,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:rok-brothers": {
   "kind": "buyer",
@@ -203251,7 +203458,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:routesmart-technologies": {
   "kind": "buyer",
@@ -203313,7 +203523,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:36-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:rta-fleet-management": {
   "kind": "buyer",
@@ -203433,7 +203646,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:37-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:rubicon": {
   "kind": "buyer",
@@ -203495,7 +203711,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:37-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:runwaystats": {
   "kind": "buyer",
@@ -203835,7 +204054,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T16:49:37-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:safestop": {
   "kind": "buyer",
@@ -209583,7 +209805,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T18:50:58-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:schedule-express-by-safecities": {
   "kind": "buyer",
@@ -210581,7 +210806,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T18:50:58-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:sentinelone": {
   "kind": "buyer",
@@ -210809,7 +211037,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T18:50:58-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:shadowtrack-technologies": {
   "kind": "buyer",
@@ -218102,7 +218333,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T19:27:53-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:smartdocs": {
   "kind": "buyer",
@@ -218454,7 +218688,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T19:27:53-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:softdocs": {
   "kind": "buyer",
@@ -218968,7 +219205,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T19:27:53-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:speridian": {
   "kind": "buyer",
@@ -219404,7 +219644,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T19:27:53-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:springbrook-software": {
   "kind": "buyer",
@@ -226273,7 +226516,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T20:07:01-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:streamline": {
   "kind": "buyer",
@@ -226443,7 +226689,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T20:07:01-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:streetsaver": {
   "kind": "buyer",
@@ -226497,7 +226746,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T20:07:01-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:student-transportation-of-america": {
   "kind": "buyer",
@@ -226915,7 +227167,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T20:07:01-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:swiftgov": {
   "kind": "buyer",
@@ -227421,7 +227676,10 @@
   "sled_eligible": false,
   "by": "agent:write-profiles",
   "at": "2026-09-13T20:07:01-04:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:syscon-justice-systems": {
   "kind": "buyer",
@@ -433901,7 +434159,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T22:21:41-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "profile:ukg": {
   "kind": "profile",
@@ -447783,7 +448044,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:05-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:uplight": {
   "kind": "buyer",
@@ -448083,7 +448347,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:05-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:vitruvi-software": {
   "kind": "buyer",
@@ -448207,7 +448474,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:05-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:tempest": {
   "kind": "buyer",
@@ -449011,7 +449281,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:05-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:terminalfour": {
   "kind": "buyer",
@@ -449127,7 +449400,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:05-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:textbehind": {
   "kind": "buyer",
@@ -450319,7 +450595,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:06-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:transit-systems": {
   "kind": "buyer",
@@ -450663,7 +450942,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:06-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:trimble": {
   "kind": "buyer",
@@ -450779,7 +451061,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:06-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:tripshot": {
   "kind": "buyer",
@@ -452875,7 +453160,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:07-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:vetted-holdings": {
   "kind": "buyer",
@@ -453051,7 +453339,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:07-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:vibrant-planet": {
   "kind": "buyer",
@@ -453283,7 +453574,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:07-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:visionaire-lighting": {
   "kind": "buyer",
@@ -453671,7 +453965,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:07-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:voatz": {
   "kind": "buyer",
@@ -454175,7 +454472,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:07-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:waterly-inc": {
   "kind": "buyer",
@@ -454235,7 +454535,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:07-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:watersmart-software": {
   "kind": "buyer",
@@ -454287,7 +454590,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:08-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:way-com": {
   "kind": "buyer",
@@ -454875,7 +455181,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:08-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:with": {
   "kind": "buyer",
@@ -455319,7 +455628,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:08-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:zactax": {
   "kind": "buyer",
@@ -455495,7 +455807,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:11:08-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:zeptive": {
   "kind": "buyer",
@@ -473189,7 +473504,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:37:18-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:am-quartex": {
   "kind": "buyer",
@@ -475841,7 +476159,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:37:19-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:igel": {
   "kind": "buyer",
@@ -477093,7 +477414,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:37:19-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:relias": {
   "kind": "buyer",
@@ -477509,7 +477833,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:37:19-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:siteimprove": {
   "kind": "buyer",
@@ -478049,7 +478376,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:37:20-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:thinkverse": {
   "kind": "buyer",
@@ -478725,7 +479055,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:37:20-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:wi-plat-co-ltd": {
   "kind": "buyer",
@@ -478781,7 +479114,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-11-30T23:37:20-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:willetts-technology": {
   "kind": "buyer",
@@ -495022,7 +495358,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-01T00:02:50-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:ballotda": {
   "kind": "buyer",
@@ -497658,7 +497997,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-01T00:02:52-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:infinitii-ai": {
   "kind": "buyer",
@@ -497710,7 +498052,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-01T00:02:52-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:intersystems": {
   "kind": "buyer",
@@ -497954,7 +498299,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-01T00:02:52-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:let-s-go-learn": {
   "kind": "buyer",
@@ -498478,7 +498826,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-01T00:02:52-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:noteactive": {
   "kind": "buyer",
@@ -498590,7 +498941,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-01T00:02:52-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:omnitronics-inc": {
   "kind": "buyer",
@@ -498894,7 +499248,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-01T00:02:52-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:patagonia-health": {
   "kind": "buyer",
@@ -534106,7 +534463,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T11:43:48-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:boosterhub": {
   "kind": "buyer",
@@ -534342,7 +534702,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T11:43:48-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:geocomm": {
   "kind": "buyer",
@@ -543468,7 +543831,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:30:58-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:class-technologies": {
   "kind": "buyer",
@@ -543596,7 +543962,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:30:58-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:copa-data": {
   "kind": "buyer",
@@ -544176,7 +544545,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:30:58-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:honeywell-smart-energy": {
   "kind": "buyer",
@@ -544704,7 +545076,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:30:58-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:otus": {
   "kind": "buyer",
@@ -545056,7 +545431,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:30:59-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:projectmates": {
   "kind": "buyer",
@@ -545108,7 +545486,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:30:59-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:pulse-transit-software": {
   "kind": "buyer",
@@ -545512,7 +545893,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:30:59-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:tomtom-international": {
   "kind": "buyer",
@@ -545576,7 +545960,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:30:59-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:ukg-telestaff": {
   "kind": "buyer",
@@ -551696,7 +552083,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:41:24-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:codehs": {
   "kind": "buyer",
@@ -552932,7 +553322,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:41:24-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:cgi-technologies-and-solutions-inc": {
   "kind": "buyer",
@@ -553468,7 +553861,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:41:24-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:journyx": {
   "kind": "buyer",
@@ -554656,7 +555052,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:41:25-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:yellowdig": {
   "kind": "buyer",
@@ -560465,7 +560864,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:51:48-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:here-technologies": {
   "kind": "buyer",
@@ -560529,7 +560931,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:51:48-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:oati": {
   "kind": "buyer",
@@ -560825,7 +561230,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:51:48-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:newsela": {
   "kind": "buyer",
@@ -561797,7 +562205,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:51:48-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:easymetering-llc": {
   "kind": "buyer",
@@ -562725,7 +563136,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:51:49-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:noredink": {
   "kind": "buyer",
@@ -562841,7 +563255,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:51:49-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:park-assist": {
   "kind": "buyer",
@@ -563017,7 +563434,10 @@
   "cobid": null,
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-02T12:51:49-05:00",
-  "status": "pending"
+  "status": "accepted",
+  "ruled_by": "agent:buyer-landing-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03: 'land the 3 no's and the other buyer answers' (Public Works, after the buyer gate showed him the 3 no's: Nexar, Recycleye, Rubicon). Each answer passed the buyer door (a yes carries a quote off the company's own page). A no records the answer and removes nothing; an unclear is recorded only; a yes adds the sled tag."
  },
  "buyer:reel-scout": {
   "kind": "buyer",

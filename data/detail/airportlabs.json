@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Community App Forum 2026: What Airports From 14 Countries Shared at Lisbon Airport",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airportlabs.com/post/airport-community-app-forum-2026-lisbon-airport"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "index-text",
    "first_seen": "2026-11-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airportlabs.com/post/fids-resilience-what-happens-to-your-screens-when-one-component-fails"
-  },
-  {
-   "date": "2026-08-07",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "The Architecture Of A Connected Airport: What Real-Time Data Integration Looks Like In Practice",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airportlabs.com/post/the-architecture-of-a-connected-airport-what-real-time-data-integration-looks-like-in-practice-7a811"
   }
  ],
  "profile": {

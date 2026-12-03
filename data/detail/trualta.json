@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "\u201cI Need To Vent\u201d: Where Caregivers Can Talk Honestly",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/i-need-to-vent-caregivers-talk-honestly/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "\u201cI Don\u2019t Want To Be A Caregiver Anymore\u201d",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/i-dont-want-to-be-a-caregiver-anymore/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Equipment For Stroke Patients At Home",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/equipment-for-stroke-patients-at-home/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Trualta Caregiver Forum: Support, Advice & Community",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/trualta-caregiver-forum-support-advice-community/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Nature-Inspired Sensory Activities For Dementia",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/nature-inspired-sensory-activities-for-dementia/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How To Track Dementia Behaviors And Find The Trigger",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/how-to-track-dementia-behavior-find-trigger/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/anoxic-brain-injury-how-long-does-recovery-take/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Grief Counseling Near Me: A Caregiver\u2019s Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/grief-counseling-near-me-caregivers-guide/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Fidget Rings And Sensory Items For Dementia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/fidget-rings-sensory-items-dementia/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "World Down Syndrome Day: What It Is And Why It Matters To Caregivers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/world-down-syndrome-day-caregiver/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "GPS Tracking For Seniors: Is It Worth It?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/gps-tracking-for-seniors-worth-it/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "Grab Bars: Where To Install Them And How To Choose",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/grab-bars-where-to-install-and-how-choose/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "Are Grab Bars Covered By Insurance?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/grab-bars-covered-by-insurance/"
   }
  ],
  "profile": {

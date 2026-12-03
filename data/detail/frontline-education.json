@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Early Warning Indicators Can Flag At-Risk Students Quickly. Why Does Support Take Weeks?",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "5 Substitute Staffing Tips from Gwinnett County Public Schools for Stronger Fill Rates",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Student Engagement and Chronic Absenteeism: What School Clinic Data Reveals",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-10-22",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-22",
    "headline": "Why K-12 AP Teams Can\u2019t Catch Up on Invoices",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "The Sub Shortage Got Better. So Why Doesn\u2019t It Feel Like It?",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-20",
    "headline": "Teacher Retention and Leadership Development Aren\u2019t Two Problems. They\u2019re One.",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-10-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-19",
    "headline": "Prepare for Flu Season: How School Nurses Can Stay Ahead",
    "kind": "press",

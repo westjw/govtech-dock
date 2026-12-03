@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "What the Attacher Side Sees in Your Joint Use Program",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.katapultengineering.com/blog/what-the-attacher-side-sees-in-your-joint-use-program"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "10 Ways To Use Katapult Pro Like The Team That Built It",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Democratizing Pole Loading: Why Every Designer Needs Access to PLA",
    "kind": "press",
@@ -28,8 +37,8 @@
    "url": "https://www.katapultengineering.com/blog/democratizing-pole-loading"
   },
   {
-   "date": "2026-11-05",
-   "date_source": "index-text",
+   "date": "2026-11-06",
+   "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Hiring For The Big Picture",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Make Ready Process Guide",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-26",
    "headline": "Pole Data Collection Scopes: Matching the Field Work to the Deliverable, and the Price",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-09-28",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Extending Katapult Pro: An Interview With Samer Romise",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-09-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Beautiful Tension: Culture, Profit, And Fulfillment At Katapult",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-09-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Why \"Close Enough\" Isn\u2019t Good Enough: Defensible Data in Utility Pole Engineering",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.katapultengineering.com/blog/bead-non-deployment-funds"
-  },
-  {
-   "date": "2026-08-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Defensible Data Readiness Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.katapultengineering.com/blog/defensible-data-readiness"
   }
  ],
  "profile": {

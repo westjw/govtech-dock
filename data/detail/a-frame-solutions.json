@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-15",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-15",
    "headline": "ArcSuite AI Is Now A-Frame One",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-09-30",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-06",
    "headline": "A-Frame One Added to A-Frame Solutions\u2019 GSA Multiple Award Schedule",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-09-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-06",
    "headline": "Product Feature September 30, 2026",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-09-28",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-06",
    "headline": "A-Frame Solutions Awarded State of Montana Contract to Provide A-Frame One to State Agencies",
    "kind": "contract",

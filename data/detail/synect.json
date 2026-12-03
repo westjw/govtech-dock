@@ -1,0 +1,40 @@
+{
+ "news": [
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Synect's Work with TSA, MCO, and BUR Named Finalists for the 2027 Digital Signage Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.synectmedia.com/post/synect-s-work-with-tsa-mco-and-bur-named-finalists-for-the-2027-digital-signage-awards"
+  },
+  {
+   "date": "2026-10-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How Airports Can Increase Checkpoint Throughput",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.synectmedia.com/post/how-airports-can-increase-checkpoint-throughput"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Hollywood Burbank Airport's New Terminal Digital Signage Proves the Power of Content Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.synectmedia.com/post/hollywood-burbank-airport-s-new-terminal-digital-signage-proves-the-power-of-content-strategy"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "The Checkpoint Has Changed: What Airports Need to Know After FTE Global 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.synectmedia.com/post/the-checkpoint-has-changed-what-airports-need-to-know-after-fte-global-2026"
+  }
+ ]
+}

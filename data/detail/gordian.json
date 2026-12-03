@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "og:published",
+   "first_seen": "2026-12-03",
+   "headline": "How Florida Builds Better Communities With Gordian\u2019s Job Order Contr...",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gordian.com/resources/florida-builds-better-communities-with-joc/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "og:published",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gordian.com/resources/indiana-schools-revamp-running-tracks/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "og:published",
-   "first_seen": "2026-11-03",
-   "headline": "Download the New Report: Turning Capital Plans Into Completed School F...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gordian.com/resources/turning-capital-plans-into-completed-school-facilities-projects/"
   }
  ],
  "profile": {

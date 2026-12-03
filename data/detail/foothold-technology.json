@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Intensive Case Management for Behavioral Health (Definition + Guide)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://footholdtechnology.com/news/intensive-case-management/"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://footholdtechnology.com/news/new-york-telehealth-updates-residential/"
-  },
-  {
-   "date": "2025-04-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Residential Mental Health vs. Inpatient Care EHRs: What\u2019s the Difference?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://footholdtechnology.com/news/residential-mental-health-facilities-vs-inpatient-care/"
   }
  ],
  "profile": {

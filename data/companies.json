@@ -6116,7 +6116,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say customers range from national brands to households, and name enterprises, small and independent businesses, contractors, DIYers and home remodelers; no government buyer appears among them.",
+    "sells_to_gov": "no",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages state who they serve in their own terms, businesses of all sizes down to households and contractors, and name no city, county, state, district or agency anywhere on them."
   },
   {
     "id": "routeware",
@@ -6742,7 +6747,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "MRFs (material recovery facilities) and brands are named as the buyers/partners for Glacier's robots and AI data.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe Glacier selling recycling robots and AI data to MRFs (material recovery facilities) and brands, but no government entity is named as a buyer."
   },
   {
     "id": "greyparrot",
@@ -6887,7 +6897,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The pages name materials recovery facilities, reprocessors, recyclers, brands/packaging producers, and OEM/machinery partners as buyers.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe Greyparrot's customers as materials recovery facilities, reprocessors, recyclers, brands and packaging producers, naming companies like Unilever, Amcor, L'Or\u00e9al, Kenvue, Suez, Veolia, and Bollegraaf, but no government entity is named as a buyer."
   },
   {
     "id": "sensoneo",
@@ -7018,7 +7033,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name the City of Prague, a school district in Ohio, USA, one of the largest American housing agencies, a global agriculture machinery manufacturer, and used cooking oil collectors as users of Sensoneo products.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.sensoneo.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name a city, a school district and private companies using the products, but do not describe contracts or purchasing terms."
   },
   {
     "id": "ecube-labs",
@@ -7288,7 +7308,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The pages name municipality and waste hauler customers, including municipalities and private waste haulers for container tracking software.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.rehrigpacific.com/about/history",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage and history page explicitly name municipalities and waste haulers as customers for carts, containers, and tracking software."
   },
   {
     "id": "recycle-track-systems",
@@ -7413,7 +7438,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say the company builds waste collection, recycling and sustainability plans for businesses, and name universities, stadiums, campuses and event locales, plus the Javits Center, the Baltimore Ravens and the Washington Nationals.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name the markets and several organizations the service runs for, but none of those pages says that a city, county, state, district, agency or other public body is a buyer."
   },
   {
     "id": "econolite",
@@ -7877,7 +7907,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the buyers are customers in both the government and commercial sectors, with clients described as ranging from engineering firms to government agencies, and with transportation, government agencies, law enforcement, engineering and commercial business listed as industries served.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.rekor.ai/about",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names customers in the government and commercial sectors and the about page names clients from engineering firms to government agencies, though no individual buyer is named."
   },
   {
     "id": "miovision",
@@ -8160,7 +8195,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "owner",
       "ruled_on": "2026-11-09"
-    }
+    },
+    "buyer": "These pages say agencies and cities buy it, with testimonials from the Mayor of Arlington, a Traffic Operations Manager in Huntsville, Alabama, and a City Traffic Engineer in Sugar Land, TX.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.notraffic.tech",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page names agencies as the customer and carries testimonials from a mayor and a city traffic engineer, but the only other market it names is universities, which it does not settle as a separate non-government buyer."
   },
   {
     "id": "hayden-ai",
@@ -8723,7 +8763,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Cities, counties, and police/public safety departments such as city public works departments and police departments.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.urbansdk.com/solutions/traffic-calming",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "Multiple city public works and police department testimonials on the traffic calming page explicitly name government agencies as buyers and users of the platform."
   },
   {
     "id": "roadbotics",
@@ -8784,7 +8829,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name no buyer: the one page mentions customers and a partnership in general terms without naming any city, agency, department, company or other purchaser.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The single page is a discontinuation notice that refers to customers and a partnership only in general terms, so it settles nothing about who buys and names no purchaser of any kind."
   },
   {
     "id": "quarterhill",
@@ -8910,7 +8960,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say solutions are provided for government agencies, toll operators, and private sectors, and separately name Departments of Transportation, local governments, law enforcement agencies, logistics providers, and toll authorities in the United States.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.quarterhill.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names the markets served in the company's own words, including government agencies and Departments of Transportation, and also names non-government buyers, though no individual customer is named anywhere on these pages."
   },
   {
     "id": "conduent",
@@ -9209,7 +9264,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Cities, towns, counties, and public agencies/public works departments buy CYVL's sensor and software platform for street, sidewalk, and asset data.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.cyvl.com/solutions",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages explicitly describe cities, towns, counties, and public agencies as the buyers of CYVL's pavement/sidewalk/asset scanning platform, with named examples like Atlanta, Buffalo, Takoma Park, and Casa Grande, AZ."
   },
   {
     "id": "roundabout-technologies",
@@ -10079,7 +10139,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Water and wastewater utilities such as Southern Nevada Water Authority, Halifax Water, SCV Water, and Macon Water Authority buy Klir's compliance software.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.klir.com/about-us",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "Pages describe Klir's water utility customers, including Southern Nevada Water Authority, Halifax Water, SCV Water, and Macon Water Authority, all of which are government/public utility entities, but pages do not explicitly frame 'government' as a market category."
   },
   {
     "id": "voda-ai",
@@ -10226,7 +10291,12 @@
     ],
     "competitors_checked_on": "2026-10-20",
     "competitors_none_found": false,
-    "ats_note": "wired 2026-11-21: careers.voda.ai/jobs links to the board; the board names \"VODA.ai\"; 1 posting read"
+    "ats_note": "wired 2026-11-21: careers.voda.ai/jobs links to the board; the board names \"VODA.ai\"; 1 posting read",
+    "buyer": "Municipal and regional water utilities and districts (e.g., Eastern Municipal Water District, Las Vegas Valley Water District, City of Tucson) buy VODA.ai's software.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.voda.ai",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name water utilities (municipal water districts) as customers via testimonials and case studies, which counts as government buyers, but no single quoted line reaches 20 characters naming just 'City Of Tucson' alone, so a longer surrounding quote is used instead."
   },
   {
     "id": "ketos",
@@ -10349,7 +10419,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name cities and businesses as the buyers, with municipal, industrial and energy, and agricultural each given an average customer rating, alongside a Fortune 500 consumer goods manufacturer and a KETOS SHIELD installation at SNWA.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.ketos.co",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names cities as a market it saves hours for and reports an average municipal customer rating, and it also names a Fortune 500 manufacturer as a customer, so both a government and a non-government buyer are stated, though no individual agency is named in full."
   },
   {
     "id": "asterra",
@@ -10800,7 +10875,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the buyers are municipalities and agencies, large and small, along with asset managers, contractors, and regional and national engineering firms across North America.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://redzone.com/company/employment/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The employment and company pages both name who buys, and one of them names municipalities and agencies outright, though neither page names an individual customer contract."
   },
   {
     "id": "esri",
@@ -21789,7 +21869,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say cities and counties buy, through departments the site names as Public Works & Roadways, Code Enforcement, Neighborhood Revitalization and Emergency Management.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.placemetry.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage states plainly that the data is sold to cities and counties and their departments, and it names no buyer outside government, though that absence rests on this single page."
   },
   {
     "id": "terrago-technologies",
@@ -21825,7 +21910,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Cities and utilities, including the City of Chicago and Jamaica Public Service, are named as buyers and users of the platform.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://terragotech.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names the City of Chicago and Georgia Power as users of TerraGo's platform, supporting a government buyer and a utility buyer."
   },
   {
     "id": "govai",
@@ -24817,7 +24907,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Cities, municipalities, BIDs, and other public entities like the City of Philadelphia, as well as universities, airports, parks, transit systems, amusement parks, and restaurants.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://bigbelly.com/solutions/municipal",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe municipal customers including a named city case study (Philadelphia), as well as other sectors like universities, airports, parks, transit, amusement parks, and restaurants."
   },
   {
     "id": "assetworks",
@@ -32684,7 +32779,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the buyers are municipalities and public sector organizations, including local governments, utilities, water and wastewater authorities, and parks and conservation authorities.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.psdcitywide.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage states the market in its own words, so the government half is settled by quote, but the pages do not settle whether any buyer they name sits outside government."
   },
   {
     "id": "cityreporter",
@@ -32943,7 +33043,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The pages describe capital project owners managing K-12 programs, campuses, bond programs, infrastructure assets, and council meetings, indicating public and institutional owners as buyers.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://tenzingone.com/solutions/capital-project-management-system-for-owners-representatives/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe oversight of healthcare facilities, K-12 programs, civil construction and infrastructure, and mention campuses, bond programs, and council meetings, which implies public sector buyers though no specific government entity is named as a direct customer."
   },
   {
     "id": "eagleview",
@@ -37658,7 +37763,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The pages say the company serves county and municipal public works agencies and pavement maintenance service providers.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://i-probe-inc.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page lists who the company serves, and that list names public works agencies of counties and municipalities alongside a non-government group, so both questions are settled by the page itself."
   },
   {
     "id": "aurigo-software",
@@ -38524,7 +38634,12 @@
     ],
     "competitors_checked_on": "2026-10-20",
     "competitors_none_found": false,
-    "ats_note": "wired 2026-11-21: careers.powerfleet.com links to the board; the board names \"Powerfleet\"; 47 postings read"
+    "ats_note": "wired 2026-11-21: careers.powerfleet.com links to the board; the board names \"Powerfleet\"; 47 postings read",
+    "buyer": "The pages name enterprise fleet and warehouse customers such as PepsiCo, Wincanton, and Continental Tire.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe fleet, safety, compliance, and sustainability solutions and name PepsiCo, Wincanton, and Continental Tire as customers, but no government entity is named as a buyer."
   },
   {
     "id": "forward-thinking-systems",
@@ -39091,7 +39206,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the software suites are built for mid-to-large population public sector organizations, with systems purpose-built for government.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.maintstar.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage states in the company's own words that the suites are built for mid-to-large population public sector organizations and for government, and no page given here names a buyer outside that sector."
   },
   {
     "id": "maintainx",
@@ -39343,7 +39463,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name maintenance and facilities buyers at companies including Cintas, Michaels and Redimix, plus a facilities manager at the Cayman Islands Public Works Department.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.getmaintainx.com/case-studies",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The case study index attributes a testimonial to a facilities manager at the Cayman Islands Public Works Department and names company buyers by role, but no page states a public sector market or how any buyer purchases."
   },
   {
     "id": "novotx",
@@ -39489,7 +39614,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say local governments and utilities buy Elements XS, and they name County of Kauai, HI, City of Orem, UT, Sunriver Utilities, OR, and Lake Apopka Natural Gas District, FL as customers.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://novotx.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names local governments and utilities as the buyers and lists county and city customers by name, while the partners page names city and county agencies, so the government half is settled; the pages do not say how many customers there are or what any of them pay."
   },
   {
     "id": "vueworks",
@@ -39660,7 +39790,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the buyers are agencies and owners, including local agencies, LPAs, MPOs and DOTs, alongside contractors and engineering consultants.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.infotechinc.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names the groups the software is sold to and the case studies page names individual public agencies, so who buys is settled, while how they buy, on what terms, is not stated."
   },
   {
     "id": "rtvision",
@@ -39784,7 +39919,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name government buyers including Ramsey County, Marion County, St. Louis County, Sherburne County and Clark Regional Wastewater District, and list the markets as Transportation, Government, Water & Utilities and Consultants.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://rtvision.com/case-studies/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The case studies page names counties and a wastewater district as customers and the homepage lists government beside consultants as markets, so both verdicts rest on quoted lines; the pages do not break customers down by size or contract."
   },
   {
     "id": "atlasview",
@@ -39882,7 +40022,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-trial20-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Cities, counties, regional and state transportation agencies, and government public works and engineering departments, alongside HOAs, property managers, CRE firms, facilities teams, universities, hospitals, and consultancies.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://atlasview.co/solutions",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The solutions and about pages explicitly name city, county, and regional government agencies as buyers alongside HOAs, property management firms, and consultancies."
   },
   {
     "id": "atomai-solutions",
@@ -40108,7 +40253,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Government agencies, healthcare providers, higher education and K-12 institutions, retail developers, and real estate developers are named as users.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.projectmates.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage lists government agencies as an industry served and names specific institutional customers in testimonials, supporting both a government and non-government buyer base."
   },
   {
     "id": "causeway-one-network",
@@ -40351,7 +40501,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Cities, counties, and municipal public works departments buy and use vialytics for road condition assessment.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.vialytics.com/about-us",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "Both pages explicitly describe municipalities and public works departments as the customers, and no non-government buyer is named."
   },
   {
     "id": "blyncsy",
@@ -40865,7 +41020,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages name car manufacturers as a group the products serve and road owners and operators as the users of Winter Road Insights, without naming a government body or any individual customer.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names car manufacturers, and road owners and operators as the users of Winter Road Insights, but no page in this set names a city, county, state, agency or any other public buyer, and none names an individual customer."
   },
   {
     "id": "citylogix",
@@ -41253,7 +41413,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The home page says the software is for cities, counties, and private institutions managing pavements, roadways, and other infrastructure assets.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.streetsaver.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The home page names cities and counties alongside private institutions as who the software is for, so both halves of the question are settled on the page, though the pages name no individual customer and give no split between them."
   },
   {
     "id": "edgital",
@@ -41587,7 +41752,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Councils, cities, utilities, and municipalities that own and manage sewer and stormwater pipe networks.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://vapar.co/product",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages repeatedly name councils, cities, and utilities as the users and intended organizations for the software, which settles the government side but no private company is named as a buyer."
   },
   {
     "id": "civilgrid",
@@ -41703,7 +41873,12 @@
     },
     "competitors": [],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "buyer": "Civil engineers, utility operators, and construction/engineering firms such as PG&E, San Jose Water, Mark Thomas, and Underwood & Rosenblum, Inc.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe engineers, utility operators, construction teams, and named companies (PG&E, San Jose Water, Mark Thomas, Underwood & Rosenblum) as customers, but no city, county, state agency, or other government body is explicitly named as a buyer."
   },
   {
     "id": "routesmart-technologies",
@@ -41841,7 +42016,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the buyers are commercial and municipal Public Works clients, utilities such as Southern California Gas Company, postal organizations including the U.S. Postal Service, and newspaper distributors such as the Wall Street Journal and the New York Times.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.routesmart.com/about/our-story/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The our-story page names buyers directly, including municipal Public Works clients and clients in the postal, utility and newspaper sectors, so who buys is stated rather than inferred."
   },
   {
     "id": "greehill",
@@ -51264,7 +51444,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name city governments and police as the buyers, including Belle Isle, Florida, the City of Orlando, Tacoma Police Department and the City of Murfreesboro.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://novoaglobal.com/category/solutions/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The solutions category page names the City of Belle Isle and the City of Orlando as recipients of these systems and the homepage testimonials are attributed to a police department and a city transportation director, while no page names a private customer plainly enough to read as a buyer."
   },
   {
     "id": "jenoptik-smart-mobility",
@@ -51316,7 +51501,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages address the buyer as an OEM and as a partner in semiconductor equipment manufacturing, and they name no government body as a buyer of the traffic law enforcement solutions the homepage mentions.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages address an OEM buyer and a partner in semiconductor equipment manufacturing, but they never name a city, agency or department that buys the traffic law enforcement solutions they mention."
   },
   {
     "id": "autura",
@@ -55476,7 +55666,12 @@
     },
     "competitors": [],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "buyer": "These pages say the buyers are Education, Government, Defense, Aerospace, Research, IT, and Data Center customers, with the about page also naming Manufacturing and other organizations.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.inlogic.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names Government among the customer industries the platform is sold for, and the same sentence names industries that are not government, but no individual buying agency or organization is named on either page."
   },
   {
     "id": "black-creek-integrated-systems",
@@ -63050,7 +63245,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The homepage names the buyers as civil engineering inspection teams, public agencies, and contractors, with the agencies described as overseeing project delivery across firms.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.addoversite.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names the three groups the platform is for and one of them is public agencies, which settles the government question; the pages name no individual customer."
   },
   {
     "id": "modelve",
@@ -63164,7 +63364,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages name councils as the buyers, including Bass Coast Shire Council, Inner West Council and Maribyrnong City Council, and describe infrastructure teams across Australia and North America.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.modelve.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "Councils are named as customers in the testimonials and the case studies, which settles the government question, while the pages do not settle whether Parramatta Square Precinct or the strata industry listing is a buyer outside government."
   },
   {
     "id": "precision-kiosk-technologies",
@@ -73911,7 +74116,12 @@
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
     },
-    "ats_note": "wired 2026-11-23 on the owner's word (2026-11-23: \"yes, build the sitemap reader for those three\", Aurigo, Esri Canada and Octave): octave.com/careers leads to careers.octave.com, its own SAP SuccessFactors Unify career site, read from its sitemap; the board names \"Octave\" in its postings' titles; 131 postings read (more than the door's probe reads whole)"
+    "ats_note": "wired 2026-11-23 on the owner's word (2026-11-23: \"yes, build the sitemap reader for those three\", Aurigo, Esri Canada and Octave): octave.com/careers leads to careers.octave.com, its own SAP SuccessFactors Unify career site, read from its sitemap; the board names \"Octave\" in its postings' titles; 131 postings read (more than the door's probe reads whole)",
+    "buyer": "These pages say the buyers are companies that design and build large projects, owners and operators of complex systems, and Global Fortune 500 companies, with Government and Public Sector listed among the industries served.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.octave.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names its customers only in general terms and lists Government and Public Sector among the industries it serves, so the public sector is named as a market but no individual government buyer is."
   },
   {
     "id": "govstream-ai",
@@ -74304,7 +74514,12 @@
     },
     "competitors": [],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "buyer": "These pages name public bodies as buyers, including the Central Utah Water Conservancy District and the Orange County Transportation Authority, alongside private clients such as Tilt Renewables, and they name transportation agencies and planners as users of StreetLight.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.jacobs.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names a water conservancy district and a county transportation authority as bodies that selected Jacobs, which settles that governments buy, while the pages do not set out the full mix of who else buys."
   },
   {
     "id": "8a-payments",
@@ -84255,7 +84470,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name State DOTs, City and County DOTs, Municipal DOTs, DPWs, and MPOs, Civil Engineering Firms, and Regional TPOs as the groups served.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.infrahub.ai",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The who we serve section names State DOTs, City and County DOTs, Municipal DOTs, DPWs, and MPOs beside Civil Engineering Firms and Regional TPOs, so the pages settle which segments are served while naming no individual customer."
   },
   {
     "id": "inseer-inc",
@@ -87483,7 +87703,12 @@
     "researched": false,
     "competitors": [],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "buyer": "These pages say the product is for product teams, with a free workspace for side projects and prototypes and paid plans for a product in production, and they name no customer, sector or government buyer.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page names product teams and side projects as who the plans are for, and names no customer, no sector and no government body, so whether a government buys is not settled by these pages."
   },
   {
     "id": "nuegov",
@@ -88083,7 +88308,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The pages do not identify a specific buyer, only that the product installs into racks alongside liquid-cooled hardware and connects to a facility's building management system.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.omen.ai",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page describes the product's installation into a rack and facility BMS but never names who purchases or operates it, such as a company, data center operator, or agency."
   },
   {
     "id": "onward-health",
@@ -91278,7 +91508,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages name fleet managers and on and off road commercial fleets as who the devices are for, and address the reader as a fleet operation, but they do not name any government buyer.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The devices page names fleet managers and on and off road commercial fleets as who the units are for, and no page given names a city, county, state, district, agency or department as a buyer."
   },
   {
     "id": "procore",
@@ -92726,7 +92961,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say government agencies and engineering firms are who the company provides its roadway and infrastructure management solution to, with hardware mounted on city- or county-owned vehicles.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://roadman.tech",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage states in one sentence who the company provides its solution to, naming government agencies and engineering firms, and the solution pages describe equipping city- or county-owned vehicles."
   },
   {
     "id": "route4me",
@@ -92817,7 +93057,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say the platform is available to Route4Me API Users and Retail End-Users and enables dispatchers and field-service personnel, and they name no customer, sector or government body.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page says the platform is available to Route4Me API Users and Retail End-Users and addresses business use, but it names no customer and no government body, so whether a government buys is not settled here."
   },
   {
     "id": "sap-concur",
@@ -95252,7 +95497,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The pages reference construction, medical, and engineering case studies and mention public sector and state agency workflow guides, but do not clearly state who purchases the product.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://trackvia.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "A blog headline references public sector teams and state agencies, suggesting government buyers, but no specific government entity or contract is named with a buying quote."
   },
   {
     "id": "tracwire-inc",
@@ -96112,7 +96362,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Government and public safety agencies, along with construction, transportation, utility, services, and agricultural fleets, plus companies like Fiber Optic Solutions, J&M Contracting, and RM Trucking.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.verizonconnect.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names government and public safety as an industry served, and separate pages quote specific commercial customers, so both government and non-government buyers are supported."
   },
   {
     "id": "vetted-holdings",
@@ -96244,7 +96499,12 @@
     ],
     "competitors": [],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "buyer": "Cities, counties, and public agencies, including public works and engineering departments as shown in testimonials from Rocklin, San Jose, and Temecula, CA.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.virtual-pm.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage explicitly names cities, counties, and agencies as users and includes testimonials from public works staff, but gives no other buyer type."
   },
   {
     "id": "visionations-crimepad",
@@ -97100,7 +97360,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The pages name a commercial kitchen service business as a customer, alongside general references to 'fleet' and 'teams' managing vehicles, equipment and facilities.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.wrangler.ai/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe one commercial customer story but never mention a government entity as a buyer, so government use cannot be confirmed or ruled out."
   },
   {
     "id": "xplor-recreation",
@@ -98287,7 +98552,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say public agencies buy, naming city and state transportation agencies and public transportation agencies, alongside commercial enterprises and private-sector enterprises focused on mobility.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.iteris.com/company/esg-commitment",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The ESG and homepage lines name city and state transportation agencies as buyers, and the about-us line names private-sector enterprises alongside them, though the pages do not name individual accounts."
   },
   {
     "id": "munibit",
@@ -98979,7 +99249,12 @@
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
     },
-    "ats_note": "wired 2026-11-19: mastermeter.com/company/careers/open-positions loads the board; the board names \"Master Meter\"; 5 postings read"
+    "ats_note": "wired 2026-11-19: mastermeter.com/company/careers/open-positions loads the board; the board names \"Master Meter\"; 5 postings read",
+    "buyer": "These pages name utilities as who the products are for, citing AMI benefits for the challenges of each utility and support for utilities across the Hawaiian Islands, without saying whether those utilities are public or private.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages say the products serve utilities and name two distributors, but they never say whether any of those utilities is a public body, so who signs for the product is not settled."
   },
   {
     "id": "33-alerts",
@@ -126040,7 +126315,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say the products are deployed for transportation operators and that the Dynamic software family helps agencies, without naming any buyer or saying whether those agencies are public.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages say the products are deployed for transportation operators and agencies, but no page names a city, county, state, transit agency, or the public sector as a buyer, so who buys is not settled here."
   },
   {
     "id": "kapsch-trafficcom",
@@ -126166,7 +126446,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "The pages name road and traffic authorities as buyers: the Waka Kotahi NZ Transport Agency awarded three tolling projects, San Bernardino County is extending an express lanes network, and the city of Le\u00f3n is modernising its traffic management with the company.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.kapsch.net/ktc",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page names a national transport agency, a county and a city as the parties whose projects it won, but it never says whether any non-government party also buys, so that half is unsettled."
   },
   {
     "id": "yunex-traffic",
@@ -126360,7 +126645,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The pages describe airports, road agencies, and general road/bike lane infrastructure as application areas, but do not explicitly name a buyer entity.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe SWARCO's road marking and ITS products and mention airport and road applications, but no page explicitly names a specific customer such as a city, agency, or private company making a purchase."
   },
   {
     "id": "rhythm-engineering",
@@ -126472,7 +126762,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say In|Sync has been installed in 31 states and by 140 public agencies, and the homepage testimonials are given by a City Council Member and by traffic engineers at named cities and counties.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://rhythmtraffic.com/about-us/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The about page states that In|Sync has been installed in 31 states and by 140 public agencies, which names the public sector as the buyer, but neither page says whether anyone outside the public sector buys it."
   },
   {
     "id": "sensys-networks",
@@ -126672,7 +126967,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name the City of Peterborough as running a pilot with the signal control systems, point buyers to Sourcewell Procurement and Canoe Procurement, and describe V2X solutions for fleet and OEM.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.rapidflowtech.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "A case study line names a city as the customer of the signal control systems, and a product line names fleet and OEM, but the pages carry no other customer list."
   },
   {
     "id": "derq",
@@ -127009,7 +127309,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Transportation agencies, cities, and rural transportation departments, as well as companies like BMW and Burger King.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://inrix.com/products/mission-control/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages explicitly mention transportation agencies, cities, and rural transportation departments as users of Mission Control, and separately name BMW as a non-government customer example."
   },
   {
     "id": "streetlight-data",
@@ -127130,7 +127435,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the platform is used by hundreds of DOTs and engineering firms across North America, and the site sells by industry to government, business, consultants and academics.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.streetlightdata.com/about-us/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The about page names DOTs and engineering firms as the organizations the platform works with, and the site sells by industry section, but no individual agency or company is named as a customer."
   },
   {
     "id": "replica",
@@ -127835,7 +128145,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Road authorities and organizations managing traffic enforcement and infrastructure appear to be buyers.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.vitronic.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page references road authorities and enforcement programs, implying government buyers, though it never explicitly names a specific government agency as a customer."
   },
   {
     "id": "sensys-gatso-group",
@@ -127893,7 +128208,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Governments and other authorities worldwide, described as partners in road safety enforcement programs.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.sensysgatso.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage describes partnership with governments and authorities but does not explicitly name a distinct non-government commercial buyer."
   },
   {
     "id": "goodvision",
@@ -128131,7 +128451,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name private drivers as the buyers: casual drivers, rideshare and delivery drivers, parents with kids in the back seat, daily commuters, and owners of newer or higher-value cars.",
+    "sells_to_gov": "no",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "Each camera page carries a list of who the model is for and every entry is a private driver, so the pages settle that drivers buy and settle nothing about any public agency, which none of them mentions as a buyer."
   },
   {
     "id": "compass-iot",
@@ -138037,7 +138362,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Pages name private companies across car wash, restaurant, farming, HVAC, airport retail, and manufacturing sectors, plus a university campus facilities team, as buyers.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.upkeep.com/solutions/maintenance-teams",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "One page names a university campus facilities team as a customer, which counts as a quasi-government or public institution buyer, while several other pages clearly name private-sector companies as buyers."
   },
   {
     "id": "emaint",
@@ -138164,7 +138494,12 @@
     "competitors_checked_on": "2026-10-20",
     "competitors_none_found": false,
     "ats_note": "unwired 2026-11-29: the html board 'https://careers.fortive.com/' is Fortive's, not eMaint (Fluke Reliability)'s - emaint.com About: \"Fluke Electronics Corporation, its subsidiary eMaint Enterprises, LLC\" | emaint.com footer: Careers -> careers.fortive.com | page title \"Careers at Fortive\"",
-    "board_owner": "Fortive"
+    "board_owner": "Fortive",
+    "buyer": "These pages name customers in manufacturing, food production, automotive and beverage packaging, and the industries menu lists Government, described as public sector compliance and procurement.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.emaint.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names company customers and its industries menu lists Government, but neither page names a particular government body as a customer."
   },
   {
     "id": "fiix",
@@ -138810,7 +139145,12 @@
     },
     "competitors": [],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "buyer": "These pages say fleets in all 50 states buy the analytics, and the named testimonials are public fleets: an energy engineer for Denver Public Schools and a fleet supervisor with a municipal water district agency.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.sawatchlabs.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage testimonials name public fleet customers outright, so the government half is settled, but no page states whether any named customer is outside government."
   },
   {
     "id": "vertigis",
@@ -165922,7 +166262,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say water utilities buy the metering system, and the water meters page names thousands of utility customers across North America, without saying whether any of those utilities is a government body.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name water utilities and utility customers across North America as the buyers, but never say whether any of those utilities is a government body or a private company, so neither verdict can be read off them."
   },
   {
     "id": "kamstrup",
@@ -166649,7 +166994,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Municipal water utilities and districts, such as the City of Bullhead, East Bay Municipal Utility District, and City of Pocatello.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.watersmart.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page names specific municipal and utility district customers through testimonials, which establishes government buyers, but no clearly non-government commercial buyer is named outside the utility/retailer space."
   },
   {
     "id": "gutermann",
@@ -167157,7 +167507,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The page says Badger Meter serves water utilities, municipalities and commercial and industrial customers worldwide, and names the City of Galveston upgrading its water meters.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.syrinix.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page states plainly who its customers are, including municipalities, but it does so in Badger Meter's name and never names Syrinix, so the buyers are settled for the operator of this site and not for the Syrinix brand."
   },
   {
     "id": "electro-scan",
@@ -167652,7 +168007,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Cities, municipalities, utility providers, and contractors/service providers in the wastewater industry.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.wincan.com/solutions/infrastructure-management/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name municipalities and utility providers as buyers of sewer inspection and management software, which settles a government-sector connection but does not quote a specific named agency."
   },
   {
     "id": "smartcover-systems",
@@ -167790,7 +168150,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say utility customers and utilities buy it, and name the City of Kelowna, whose other city departments also use it.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://smartcoversystems.com/case-studies/smartcover-innovations-city-of-kelowna/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The case study names the City of Kelowna and its other city departments as users, while the pages name no non-government buyer by name."
   },
   {
     "id": "ads-environmental-services",
@@ -168356,7 +168721,12 @@
     "competitors_none_found": false,
     "also_known_as": [
       "Pani"
-    ]
+    ],
+    "buyer": "These pages say the buyers are water and wastewater plant operators, including a county water treatment plant and a 280 MLD municipal wastewater plant in Washington State, alongside industrial, food and beverage, desalination and reuse plants.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.pani.global/case-studies",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The case studies page names a county water treatment plant and a municipal wastewater plant in Washington State among the plants running Pani, and it also names plants that are not government, so both halves are settled; the pages do not name the contracting entities themselves."
   },
   {
     "id": "transcend",
@@ -168457,7 +168827,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The pages name Dhaka WASA (a water and sewer authority) and the Asian Development Bank as users, alongside utilities, engineering firms, and OEMs.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://transcendinfra.com/case-studies/adb-dhaka-case-study/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "A case study names a development bank and a municipal water and sewer authority as users of the software, which supports a government buyer, while other case studies name private firms and manufacturers as buyers."
   },
   {
     "id": "kisters",
@@ -168570,7 +168945,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say the buyers are North American clients, energy market participants buying SaaS or enterprise software, energy customers running renewable generation assets, and hydro operators using the RTO web platform; no buying organisation is named.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name buyers only in industry terms, energy customers, hydro operators and North American clients, and never name a city, county, state, agency or the public sector as a buyer, so whether a government is among them is not settled here."
   },
   {
     "id": "watchtower-robotics",
@@ -168710,7 +169090,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The page lists industries served, such as water and wastewater, oil and gas, power generation, and food and beverage, without naming specific buyers.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.vtscada.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page lists industries VTScada is used in, including water and wastewater, but does not name a specific government entity or non-government company as a buyer."
   },
   {
     "id": "blueconduit",
@@ -168852,7 +169237,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Cities and municipal water utilities/departments such as South Bend, Detroit, Des Moines, Mobile, Toledo, and Trenton buy BlueConduit's predictive modeling tools.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://blueconduit.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name cities and water utilities (South Bend, Detroit, Des Moines, Mobile, Halifax, Cary, Toledo, Trenton, Flint) as customers, directly establishing government buyers."
   },
   {
     "id": "trinnex",
@@ -168950,7 +169340,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Water and wastewater utility leaders, operators, and their teams who manage infrastructure, compliance, and crews.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.trinnex.io",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages repeatedly address water and wastewater utility leaders and operators as the intended users and buyers, which includes public utilities, but no specific government entity is named with a direct quote proving purchase."
   },
   {
     "id": "opti",
@@ -169070,7 +169465,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name the City of Albany and Albany Water Supply as a featured project and say Opti was helping cities like Albany, NY, reduce sewage overflows; every other party they name appears as a partner.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://optirtc.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The home page names a city and its water department as a featured project and carries that department's own words, while the three pages name Aliaxis, Oldcastle and AEC Partners as partners rather than as buyers."
   },
   {
     "id": "2ndnature",
@@ -181966,7 +182366,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The pages reference sorting for municipal solid waste and systems for cities and venues, but do not explicitly name a government purchaser.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.tomra.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe applications like municipal solid waste and mention cities and venues but do not name a specific government entity as a buyer with a verbatim quote tying purchase to a government body."
   },
   {
     "id": "machinex",
@@ -182014,7 +182419,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The page does not identify who buys Machinex's equipment.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page only shows a contact/inquiry form and equipment categories with no named customers or sectors described as buyers."
   },
   {
     "id": "van-dyk-recycling-solutions",
@@ -182154,7 +182564,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The pages describe buyers as 'recyclers and waste processors' who operate MRFs, without explicitly naming government entities as purchasers.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page describes selling MRF and sorting equipment to recyclers and waste processors generally, mentioning municipal solid waste as a material stream, but does not explicitly name a government entity as a customer."
   },
   {
     "id": "bulk-handling-systems",
@@ -182448,7 +182863,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The page refers generally to waste operators and clients involved in the circular economy, without naming specific government or private entities.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://zenrobotics.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page only refers to 'operators' and 'clients' without naming any specific government or private buyer."
   },
   {
     "id": "recycleye",
@@ -182590,7 +183010,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the buyers are waste management businesses globally, with case studies naming FCC Environment, Panda Ireland and Bryson Recycling as clients, and no government named among them.",
+    "sells_to_gov": "no",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name the market they sell to as waste management businesses and name three case study clients, none of which is a government, and no page names a city, county, state, transit agency or the public sector as a buyer."
   },
   {
     "id": "everestlabs",
@@ -182898,7 +183323,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Recycling facilities and companies such as Altriom 2.0, Eco-Captation, Randy's Sanitation (Republic), Millennium Recycling, and Midwest Recycling Service.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name several private recycling company customers and testimonials but do not mention any city, county, or government agency as a direct buyer, though robots are deployed in French cities' co-collection programs."
   },
   {
     "id": "prairie-robotics",
@@ -183000,7 +183430,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Municipalities and cities running waste and recycling collection programs, as shown by named city case studies and platform references to city partners.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.prairierobotics.com/case-studies/leduc",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "Case studies and platform language repeatedly name cities and municipal partners as the buyers, though no private commercial customer is identified."
   },
   {
     "id": "nordsense",
@@ -183133,7 +183568,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the solution is offered for cities, municipalities, waste operators, collectors, haulers, facility management, and campuses in Europe, Israel, and North America.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://nordsense.com/about-us/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The about page names cities and municipalities among the markets the solution is offered to, which settles the government question, and the same sentence names waste operators, haulers and campuses as buyers that are not governments; the pages name no contracts."
   },
   {
     "id": "enevo",
@@ -183520,7 +183960,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The pages name municipalities, city companies, and haulers/private operators as buyers of WasteOS.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://wastehero.io",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage explicitly names municipalities and city companies alongside haulers as buyers of the platform."
   },
   {
     "id": "recycle-coach",
@@ -183651,7 +184096,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the buyers are cities, municipalities, haulers, businesses and workplaces, with the partnerships page naming the City of Kelowna as one municipal customer.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://recyclecoach.com/solutions/home",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The solutions page names cities, haulers and organizations as who these products are sold to, and the homepage names municipalities, haulers and businesses, though the pages give no contract terms."
   },
   {
     "id": "emerge-knowledge",
@@ -183872,7 +184322,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The pages list a city among customers and describe hospitals, universities, companies, jurisdictions, haulers and consultants as users of the platform.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://zabbleinc.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage lists a city as part of its customer list, which settles government sales, while also naming universities as users, though not explicitly as paying customers."
   },
   {
     "id": "soft-pak",
@@ -184001,7 +184456,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say waste haulers buy it, from a small, privately-owned garbage company to a large corporate waste company or roll-off hauler, and they also address a municipal operation and attribute a testimonial to City of Glenndale, CA.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.soft-pak.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage addresses a municipal operation as one of the operations the software can manage and attributes a testimonial to City of Glenndale, CA, and it also names private haulers, but it lists no buyers beyond those."
   },
   {
     "id": "ivy-computer",
@@ -184041,7 +184501,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The pages do not name any specific buyer of Ivy Computer's products.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page describes Ivy Computer generically as a technology company but never states who purchases its Trash Flow product, despite the sector/category metadata suggesting municipal waste departments."
   },
   {
     "id": "3rd-eye",
@@ -184368,7 +184833,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say only that valued customers buy steel and non-ferrous metal products, and they name no government, industry or company as a buyer.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe steel and non-ferrous metal products in detail but name no buyer beyond valued customers, so they do not settle whether a government is among them."
   },
   {
     "id": "labrie-group",
@@ -184499,7 +184969,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the buyers run from private entrepreneurs in the waste hauling sector and national waste management service providers to hundreds of small towns and counties and to major municipalities and cities.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://labriegroup.com/about-us",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The about page states its own customer base in one sentence, naming both private waste haulers and towns, counties, municipalities and cities, though it names no individual customer."
   },
   {
     "id": "new-way-trucks",
@@ -184630,7 +185105,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name solid waste haulers and fleet managers as the people running the trucks, and name distributors, private and public waste haulers, and municipal sanitation departments as the groups the company works closely with.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.newwaytrucks.com/blog/confidence-in-stocking-part-1-a-smart-approach-to-spare-parts-inventory/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "A blog post names municipal sanitation departments and public waste haulers among the groups the company works closely with, which is the only place a page names a public buyer; no page records a sale or names an individual customer."
   },
   {
     "id": "battle-motors",
@@ -184670,7 +185150,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The pages only describe industries served, such as refuse and recycling, infrastructure, ground support, agriculture, and oil and gas, without naming specific buyers.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://battlemotors.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page lists industries served by these trucks but does not name any specific buyer, government or otherwise."
   },
   {
     "id": "curbtender",
@@ -184819,7 +185304,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The pages describe products designed for refuse collection routes (rural, urban, HOAs) but do not explicitly name specific buyers such as cities or private companies.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe Curbtender's refuse truck products for 'municipal public works fleets' in the sector/category metadata and describe route types like HOAs and urban areas, but no page explicitly names a specific government buyer or non-government buyer with a direct quote."
   },
   {
     "id": "wastequip",
@@ -185090,7 +185580,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say OTTO partners with businesses, corporations, municipalities and manufacturers, and name no individual customer.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://otto-usa.com/about-us/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The about page names municipalities alongside businesses, corporations and manufacturers as the partnerships it claims, but no individual city, agency or company is named on any page."
   },
   {
     "id": "sonrai-systems",
@@ -185393,7 +185888,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages do not name anyone who buys; the about page refers only to real customers and names none of them, and no city, agency, plant operator or other purchaser appears on either page.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages say what the company builds and that it has customers, but they name no purchaser at all, so neither a government buyer nor a non-government one is settled by them."
   },
   {
     "id": "balancing-act",
@@ -196481,7 +196981,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say Muni-Link serves cities, towns, municipal and regional governments, municipal utilities, utility authorities, water districts, regulated utilities, trash and garbage authorities, and flat-rate service providers.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://muni-link.com/company/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name cities, towns and municipal and regional governments among those served, but they do not say whether the regulated utilities and flat-rate service providers they also name are government or private."
   },
   {
     "id": "univerus",
@@ -197518,7 +198023,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name the City of Phoenix and the City of Peoria as customer stories, and otherwise describe buyers only as utilities nationwide and organizations of all sizes.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.njbsoft.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names the City of Phoenix and the City of Peoria as customer stories, which settles that a government buys, but the pages otherwise describe the market only as utilities nationwide and organizations of all sizes, so whether they name a buyer that is not a government is not settled."
   },
   {
     "id": "silverblaze",
@@ -202971,7 +203481,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say the platform is for local government utilities and private entities, and the products page offers the software to utility companies worldwide.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.nobel-systems.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage states in one sentence who GeoViewer is for, naming both local government utilities and private entities, though neither page names an individual customer."
   },
   {
     "id": "smartworks",
@@ -207916,7 +208431,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say the buyers are water and wastewater utilities, named as Houston Water, Mustang Special Utility District, the City of Chattanooga, Kempner WSC and Aqua WSC.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.specificenergy.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page names its customers in testimonials and case studies, including a city, a special utility district and two water supply corporations, but it does not say how any of them buy."
   },
   {
     "id": "farragut",
@@ -214194,7 +214714,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say Kahua is bought by owners and delivery teams, including civilian and defense agencies, municipalities and public works teams, transit authorities, school districts, and also healthcare, commercial real estate, utilities, and oil and gas owners.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.kahua.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names the markets it sells into, and those include government buyers as well as private ones, though the pages do not break down how much of the business each market is."
   },
   {
     "id": "professional-computer-solutions-llc",
@@ -214469,7 +214994,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say utilities buy the product, and the customer banner names top utility companies and cities as the ones using it.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.spoutservices.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names cities alongside utility companies in its customer banner, which settles that a government buyer is claimed, but it names no individual city, county or utility and shows no customer logos."
   },
   {
     "id": "waterly-inc",
@@ -214566,7 +215096,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Village utility departments, sanitary districts, county public works departments, and large water utility companies like American Water.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.waterly.com/why-us",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The why-us page names specific government entities, such as a village and a county public works department, as well as a private water utility, settling both parts of the buyer question."
   },
   {
     "id": "career-team",
@@ -219612,7 +220147,12 @@
     },
     "competitors": [],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "buyer": "Public works departments, water/sewer/electric utilities, and government entities like the Unified Government of Wyandotte County and Kansas City, KS buy Daupler's response management software.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://daupler.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages quote a named government client (The Unified Government of Wyandotte County and Kansas City, KS) and also reference water/sewer/electric utilities and public works departments as customers, though not all named buyers are clearly private entities."
   },
   {
     "id": "kando",
@@ -219734,7 +220274,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages name water utilities and public water agencies as Kando's clients, among them El Paso Water, the Metropolitan Sewer District of Greater Cincinnati, the City of Phoenix Water Services Department, Northern Ireland Water, and VEOLIA EAU.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.kando.eco/clients/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The clients page names the organizations Kando calls clients, including a city water services department and a sewer district, but it never states what any of them bought or names a market Kando sells into."
   },
   {
     "id": "rl-core-technologies",
@@ -219778,7 +220323,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages do not name who buys; the text is navigation, a newsletter signup and footer links, with no customer, market or sector named anywhere on it.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page names no customer, market or sector of any kind, so it settles neither whether a government buys nor whether anyone else does."
   },
   {
     "id": "streametric",
@@ -219897,7 +220447,12 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "buyer": "These pages say the software is for utilities of all sizes and for operators providing water and wastewater services, and they name no individual customer and do not say whether those utilities are public or private.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name the market as utilities of all sizes and operators, but they name no customer and never say whether any of those utilities is government owned, so who buys is not settled here."
   },
   {
     "id": "watura",
@@ -219982,7 +220537,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Water and wastewater utilities across the US, including teams and operations staff managed by someone overseeing compliance.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.watura.us",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage states the platform is used by water and wastewater utilities across the US and mentions managers training operations staff, but no specific government entity is named."
   },
   {
     "id": "craft-education",
@@ -224651,7 +225211,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-trial20-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Water and wastewater utility operators and a state environmental agency (South Carolina's Department of Environmental Services) use Delta Bravo's Aquaspec and PermitPro products.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://deltabravo.ai/case-studies",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The case studies page names a state environmental agency and municipal wastewater operation as buyers, and also names manufacturing companies as users of other Delta Bravo products, settling both the government and non-government buyer questions."
   },
   {
     "id": "kloudgin",
@@ -224947,7 +225512,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say municipal water and wastewater utilities, public works departments, and water/sewer districts use it, with customers including cities and counties such as Houston, Atlanta, Fort Worth, Charlotte Water, Dallas, Tampa, and Honolulu.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.swiftcomply.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage states who uses the software and names cities and counties as customers, which settles the government question; it does not clearly name a non-government buyer, since testers are described as paying a per-test fee rather than buying the software."
   },
   {
     "id": "wi-plat-co-ltd",
@@ -225049,7 +225619,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Municipal water utilities, city water authorities (PDAMs), and a county government in Korea, per project and case-study listings.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://wiplat.com/pr-center/case-studies/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name municipal water utilities, a county, and a government-linked program as recipients of its systems, supporting a government buyer, while no clearly private-sector buyer is named."
   },
   {
     "id": "futurefit-ai",
@@ -230643,7 +231218,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say LeakZon serves the whole water ecosystem and name utilities and water service providers as the segments it works with, without saying whether any of those utilities is a public body.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name the segments LeakZon works with, utilities and water service providers, but never say whether any of those utilities is a city, county, district or other public body."
   },
   {
     "id": "sand",
@@ -230860,7 +231440,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The page addresses 'utility and facility operators' and their management teams generally, without naming a specific buyer organization.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://teamsolve.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page describes features aimed at utility and facility operators but does not name any specific government agency, municipality, or company as a buyer."
   },
   {
     "id": "valuebase",
@@ -236206,7 +236791,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "These pages say the buyers are 80+ clients across North America and the Caribbean described as cities and local governments, along with water, gas, electric, fiber and sanitation utilities.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://servicelinksoftware.com/about",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The about page names the clients as cities and local governments, which settles the government question, while the pages do not say whether the utilities they also name are government owned or private."
   },
   {
     "id": "tova-earth",
@@ -248136,7 +248726,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Municipal water and wastewater operators, managers, engineers, and system integrators",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://simpliscada.com/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage explicitly names municipal water and wastewater operators as the intended audience, but no other buyer type is identified across these pages."
   },
   {
     "id": "smartcop-inc",
@@ -248709,7 +249304,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "Cities, counties, drain districts, and state/federal agencies including public works departments and the US Army Corps of Engineers.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.hyfi.io/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names several municipal and county government bodies as users, supporting a yes verdict, though no clearly private-sector buyer is named with a qualifying quote."
   },
   {
     "id": "hyland",
@@ -249991,7 +250591,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Government entities including national laboratories, a port authority, and municipal water departments, alongside private companies like oil and chemical firms.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.locustec.com/customers/testimonials/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "Testimonials and case studies name specific government entities such as national laboratories and municipal utilities alongside private companies, directly settling both parts of the buyer question."
   },
   {
     "id": "logicmonitor",
@@ -252491,7 +253096,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The pages describe buyers as large enterprises and small businesses across industries, without naming a specific government customer.",
+    "sells_to_gov": "unclear",
+    "buyer_source": null,
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "These pages describe enterprise and small business buyers in general terms but do not name a specific government entity as a buyer, so sells_to_gov cannot be confirmed from this set."
   },
   {
     "id": "relias",
@@ -258133,7 +258743,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The pages say inCTRL has partnered with utilities, consultants, researchers, operators, engineers, and managers across North America, Europe, and Asia.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://inctrl.com/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names utilities as partners and clients but does not identify a specific government entity such as a named city or municipal agency, so the government link is implied rather than explicit."
   },
   {
     "id": "infinitii-ai",
@@ -258234,7 +258849,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The City of Los Angeles is named as a customer since 2014, indicating municipal water/wastewater utilities are buyers.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.infinitii.ai/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The page names the City of Los Angeles as a customer, establishing a government buyer, but does not name any non-government buyer."
   },
   {
     "id": "intersystems",
@@ -258588,7 +259208,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Government organizations are named as customers alongside global industry companies, and the Association of Public Health Laboratories (serving public health labs in the US and globally) is named as a partner organization.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.labware.com",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The partners page names the Association of Public Health Laboratories, a body tied to public health labs, and the homepage mentions government organizations as a customer type, though neither gives a fully explicit municipal purchase statement with much detail."
   },
   {
     "id": "lawvu",
@@ -258964,7 +259589,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Government bodies such as the Department for Environment and Water and the Australian Defence Force, plus commercial partners like Grundfos and Taggle Systems.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://myriota.com/category/case-studies/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "A case study page names a government department and the Australian Defence Force as users, and the homepage names Grundfos and Taggle Systems as partners working with Myriota's technology for their customers."
   },
   {
     "id": "netdocuments",
@@ -259455,7 +260085,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "The pages reference clients mapped by state and province in the US and Canada, described generically as operations at landfills, transfer stations, and recycling centers, without naming specific organizations.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.paradigmsoftware.com/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages show maps of US and Canadian clients by state and province but never name a specific government entity or any specific non-government company as a buyer."
   },
   {
     "id": "patagonia-health",
@@ -262173,7 +262808,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "State and local Departments of Transportation (DOTs) are named as deploying the company's technology.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.aiwaysion.com/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage explicitly states the product is deployed with state and local DOTs, naming a government buyer, but no non-government buyer is named on these pages."
   },
   {
     "id": "givebacks",
@@ -264225,7 +264865,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "buyer": "Municipalities, transportation agencies/DOTs, and public-safety/first-responder teams, per the site's described data subscriptions and dashboard access.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://oculusrail.com/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages explicitly name municipalities, DOTs, and transportation agencies as recipients of data subscriptions, which supports a government buyer, while no non-government buyer is named beyond general drivers who use a free app."
   },
   {
     "id": "hotb-software-solutions",
@@ -270573,7 +271218,12 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "buyer": "The pages name automotive OEMs such as NIO, and enterprise/logistics, automotive and AI developer customers using HERE's map, routing and AI platform products.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name automotive manufacturers and cloud/AI platform partners as buyers or collaborators but do not mention any government agency, city, county or transportation department as a customer."
   },
   {
     "id": "arcos-inc",
@@ -272093,7 +272743,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Energy, utility, and telecom companies, including a large North American utility described in a case study, are named as buyers.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://irthsolutions.com/about?hsLang=en",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name utilities and a case study utility as buyers, but no page names a city, county, or other government agency as a direct customer."
   },
   {
     "id": "journyx",
@@ -272689,7 +273344,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The pages name Main Roads WA, a state road transport authority, along with transit systems like SEPTA and Sydney Trains, as users of Pointerra3D.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.pointerra.com/about/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "A case study title names a state transport authority as a user of the platform, while other case studies name private firms and utilities, so some government buying is indicated but not described in detail."
   },
   {
     "id": "primate-technologies-llc",
@@ -273611,7 +274271,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Commercial fleets, carriers, and truck drivers/owner-operators buy the services, while state DOTs and government agencies sponsor alerts through the Smart Roadways program.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://drivewyze.com/products/free/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages clearly name commercial fleets, carriers and owner-operators as buyers, and describe a government-sponsored alert program though without an explicit statement that government agencies are direct purchasers."
   },
   {
     "id": "ms2",
@@ -273709,7 +274374,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "State Departments of Transportation and transportation agencies (including local agencies, MPOs, and Canadian provincial agencies) use MS2 software.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.ms2soft.com/products/products-overview/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages explicitly name state DOTs and transportation agencies as users, settling that government bodies buy, but no non-government buyer is named on these pages."
   },
   {
     "id": "tomtom-international",
@@ -273801,7 +274471,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Road authorities, mobility providers, transport agencies and traffic management centers buy TomTom's road analytics, while carmakers like Stellantis buy navigation technology.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.tomtom.com/customers/microsoft-azure-maps/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages name road authorities, transport agencies and traffic management centers as buyers of traffic analytics, and carmakers such as Stellantis as buyers of navigation technology."
   },
   {
     "id": "userful-corporation",
@@ -274093,7 +274768,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "State departments of transportation such as Georgia DOT, as well as engineering and construction firms like MasTec, Halff, and Woolpert.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.4manalytics.com/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names a state DOT customer story and civil engineering firms as users, supporting both government and private-sector buyers."
   },
   {
     "id": "buzz-solutions",
@@ -277739,7 +278419,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "City water/utility departments and water agencies, such as the City of Santa Monica and Mojave Water Agency, buy MentorAPM.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://mentorapm.com/",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The homepage names a city water department and a water agency as customers, establishing government buyers, while other quoted customers are utility-type organizations whose government status is unclear."
   },
   {
     "id": "sansio",
@@ -278643,7 +279328,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The pages describe road operators and transportation agencies as the parties who use and collaborate on Cavnue's smart road platform.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.cavnue.com/about",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The about page names transportation agencies and road operators as collaborators and recipients of the platform's data, which supports a government buyer, but no page explicitly states a contract or purchase relationship with a named agency."
   },
   {
     "id": "commsignia",
@@ -278756,7 +279446,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "The pages describe infrastructure operators, emergency responders, and public transit and municipal maintenance fleets as the intended users of Commsignia's solutions.",
+    "sells_to_gov": "unclear",
+    "buyer_source": "https://commsignia.com/solutions/fleet-suite",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The pages describe products built for infrastructure operators, emergency vehicles, and transit/municipal fleets, which implies government buyers, but no page explicitly names a city, county, or agency as the purchaser."
   },
   {
     "id": "gridmatrix",
@@ -278867,7 +279562,12 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "buyer": "Cities, described as long term partners that GridMatrix helps with transportation goals and infrastructure planning.",
+    "sells_to_gov": "yes",
+    "buyer_source": "https://www.gridmatrix.com/about",
+    "buyer_checked_on": "2026-12-03",
+    "scope_note": "The about page repeatedly refers to cities as the party GridMatrix partners with and helps, which supports a government buyer, though no specific agency or contract is named."
   },
   {
     "id": "boosterhub",

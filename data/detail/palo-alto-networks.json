@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-10-23",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "Palo Alto Networks Brings Continuous AI Defense and Prisma AIRS to the Open...",
    "kind": "press",

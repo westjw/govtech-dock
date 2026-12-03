@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Same Software, New Name: Meet Transoft Civil Solutions 2027.1",
+   "kind": "leadership",
+   "kind_rule": "Name",
+   "url": "https://www.transoftsolutions.com/civil-and-transportation/resources/blog/same-software-new-name-meet-transoft-civil-solutions-2027-1/"
+  },
+  {
    "date": "2026-11-27",
    "date_source": "json-ld",
    "first_seen": "2026-11-28",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "now available",
    "url": "https://www.transoftsolutions.com/au/news/guidesign-2026-is-now-available/"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "GuideSIGN 2026 is now available",
-   "kind": "product",
-   "kind_rule": "now available",
-   "url": "https://www.transoftsolutions.com/fr-ca/news/guidesign-2026-is-now-available/"
   }
  ],
  "profile": {

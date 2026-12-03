@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Make Your Zoning Code Machine-Readable for Best Results with Automated Review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.archistar.ai/blog/machine-readable-zoning-code/"
+  },
+  {
    "date": "2026-11-11",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-09-25",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "Shadow AI: Why Uploading Submission Documents into ChatGPT Is a Bad Idea",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.archistar.ai/blog/harris-county-permitting/"
-  },
-  {
-   "date": "2026-08-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "How To Address the Causes and Costs of Permitting Delays Before the \u201cShot Clock\u201d Runs Out",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.archistar.ai/blog/reduce-permitting-delays-with-ai/"
   }
  ],
  "profile": {

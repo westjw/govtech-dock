@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Scattergood Foundation Funds Philadelphia Pilot Testing Eleos Health\u2019s AI to Support Behavioral Health Workforce",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eleos.health/press-releases/scattergood-foundation-philadelphia-behavioral-health-ai-pilot/"
+  },
+  {
    "date": "2026-04-22",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",

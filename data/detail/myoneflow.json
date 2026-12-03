@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/connecting-colorado-workforce-modernization"
-  },
-  {
-   "date": "2026-07-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Apprenticeship Compliance Software: What to Look For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/apprenticeship-compliance-software"
   }
  ],
  "profile": {

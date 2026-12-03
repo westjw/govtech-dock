@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Beyond the Technology: Deep Analysis on ILINX and the ImageSource Client Experience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagesourceinc.com/resources/beyond-the-technology-deep-analysis-on-ilinx-and-the-imagesource-client-experience/"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Modernizing SNAP Means Improving the Experience",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-09-29",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "The Six Advantages of AP Automation",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-07-23",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "The Process Automation Maturity Path: From Systems of Record to Systems of Action",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imagesourceinc.com/resources/ilinx-9-7-demo-global-search/"
-  },
-  {
-   "date": "2026-07-22",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "ILINX 9.7 Demo: eForms",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagesourceinc.com/resources/ilinx-9-7-demo-eforms/"
   }
  ]
 }

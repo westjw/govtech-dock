@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Town of Bethel Partners with EffiGov to Enhance Resident Services and Staff Efficiency with New 24/7 AI Phone Assistant",
+   "kind": "contract",
+   "kind_rule": "Town of Bethel Partners with",
+   "url": "https://www.effigov.com/news/bethel-ct-launch-2026"
+  },
+  {
    "date": "2026-11-30",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-30",
    "headline": "City of McMinnville Extends City Hall Services to Nights and Weekends, by Call and by Text, With EffiGov",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-10-28",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-28",
    "headline": "City of Weston Goes Live 24/7 With EffiGov Voice AI, Connected to Accela",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-09-25",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-28",
    "headline": "Recording Available: How Sumter County Handles 12,000+ Resident Calls Per Month with Voice AI",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-07-27",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "Real-Time Oversight: How Voice AI Catches a Wrong Answer Mid-Call",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-07-24",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "One Number, Every Department: What Citywide Voice AI Actually Looks Like",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-07-22",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "The Self-Improving Phone Line: How Voice AI Closes Its Own Gaps",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-07-20",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-05",
    "headline": "A Recording Is a Paper Trail, Not a Guardrail",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.effigov.com/blog/evaluating-voice-ai-oversight-procurement"
-  },
-  {
-   "date": "2026-07-09",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "The 90-Day Countywide Voice AI Rollout, Department by Department",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.effigov.com/blog/countywide-voice-ai-rollout-plan"
   }
  ],
  "profile": {

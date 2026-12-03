@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How to manage cell and gene therapy operational growth",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/blog/how-to-manage-cell-and-gene-therapy-operational-growth/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "What is outsourced revenue cycle management for DME?",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://wellsky.com/blog/a-technology-partner-who-evolves-as-your-needs-change-how-stonegate-senior-living-transform-its-clinical-workflow-with-wellsky/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "340B webinar recap: What covered entities need to know",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/340b-webinar-recap-what-covered-entities-need-to-know/"
   }
  ],
  "profile": {

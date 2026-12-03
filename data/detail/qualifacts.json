@@ -10,6 +10,15 @@
    "url": "https://www.qualifacts.com/resources/the-ai-governance-checklist-for-behavioral-health/"
   },
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Build, Buy, or Both? A Decision Framework for Revenue Cycle Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.qualifacts.com/resources/co-sourced-revenue-cycle-management-centerpointe/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.qualifacts.com/resources/hr-1-medicaid-changes-behavioral-health-providers/"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "CenterPointe Named Winner of 2026 Qualifacts Community Impact Through Innovation Award",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.qualifacts.com/resources/centerpointe-named-winner-of-2026-qualifacts-community-impact-through-innovation-award/"
   }
  ],
  "profile": {

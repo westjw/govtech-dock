@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Meredith College Adopts YuJa EqualGround to Enhance Web Content Accessibility December 2, 2026 | < 1 min read",
+   "kind": "contract",
+   "kind_rule": "Adopts",
+   "url": "https://www.yuja.com/blog/news/meredith-college-yuja-equalground/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "index-text",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Adopts",
    "url": "https://www.yuja.com/blog/news/new-mexico-state-university-yuja-panorama/"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Oakland Community College Chooses YuJa Panorama to Streamline Accessibility Workflows Across LMS Content November 11, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Chooses",
-   "url": "https://www.yuja.com/blog/news/oakland-community-college-yuja-panorama/"
   }
  ],
  "profile": {

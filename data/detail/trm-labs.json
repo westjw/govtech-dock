@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Inside the Wildlife Trafficking Economy, Up 1,570% from 2024 to 2026: A Myawaddy Telegram Vendor",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/inside-the-wildlife-trafficking-economy-up-1570-from-2024-to-2026-a-myawaddy-telegram-vendor"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "November 2026 Product and Blockchain Intelligence Releases",
+   "kind": "product",
+   "kind_rule": "Releases",
+   "url": "https://www.trmlabs.com/resources/blog/november-2026-product-and-blockchain-intelligence-releases"
+  },
+  {
    "date": "2026-11-30",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Building Trust in the AI Economy",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.trmlabs.com/resources/blog/binance-hack-update-north-korea-launders-proceeds-through-self-minted-tokens-and-chained-bridges"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "time",
-   "first_seen": "2026-12-01",
-   "headline": "Events In-person conferences and workshops",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/events"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "North Korea Steals USD 6.36 Billion From Binance in the Largest Hack in History",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/north-korea-steals-usd-6-36-billion-from-binance-in-the-largest-hack-in-history"
   }
  ],
  "profile": {

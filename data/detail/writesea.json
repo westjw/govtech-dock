@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How Universities Can Measure Student Career Readiness Before Graduation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://writesea.com/blog/measure-student-career-readiness/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-26",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://writesea.com/blog/how-universities-can-measure-ai-readiness-across-campus/"
-  },
-  {
-   "date": "2026-09-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "AI Skills Every Graduate Should Have Before Leaving University",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://writesea.com/blog/ai-skills-every-graduate-should-have-before-leaving-university/"
   }
  ],
  "profile": {

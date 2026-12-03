@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "EarthDaily Recognized for Data Analytics Excellence 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://earthdaily.com/blog/earthdaily-recognized-for-data-analytics-excellence-2026"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Awarded $3 Million NASA Task Order",
    "url": "https://earthdaily.com/blog/earthdaily-awarded-3-million-nasa-task-order-to-advance-commercial-earth-observation-integration-with-landsat"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "SynMax Expands EarthDaily Constellation Subscription to Support Energy Analytics",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://earthdaily.com/blog/synmax-expands-earthdaily-constellation-subscription-to-support-energy-analytics"
   }
  ],
  "profile": {

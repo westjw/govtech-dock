@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "An Important Update on Our Team",
    "kind": "product",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-23",
    "headline": "How One San Diego Neighborhood Broke a 10-Year Streak of Hate Crimes",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "Desert Hot Springs Police Recover $50,000 Stolen Generator Using Flock",
    "kind": "press",

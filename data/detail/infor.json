@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How global manufacturer Oglaend System is building a standardized, intelligent operation with Infor Velocity Suite",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/oglaend-system-intelligent-operations-infor-velocity-suite"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Infor Named a Gartner\u00ae Magic Quadrant\u2122 Leader for the Sixth Year. Here's Why the Core Matters in the Age of ERX.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/infor-gartner-magic-quadrant-leader-erx"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/blog/population-health-trust-the-numbers"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Real-time credit intelligence for distributors, now inside Infor CloudSuite Distribution",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/blog/wholesail-infor-cloudsuite-distribution"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "AI built for your industry",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/resources/when-ai-understands-your-industry"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Sports League Management Software Reviews: TeamLinkt Ranks in the Top 1% on G2",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://teamlinkt.com/blog/sports-league-management-software-reviews-g2"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://teamlinkt.com/blog/humboldt-minor-hockey-easy-to-use-software"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "time",
-   "first_seen": "2026-09-28",
-   "headline": "How Humboldt Minor Hockey Stopped Juggling Logins with TeamLinkt",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://teamlinkt.com/blog/blog/humboldt-minor-hockey-easy-to-use-software"
   }
  ],
  "profile": {

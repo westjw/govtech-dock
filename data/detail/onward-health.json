@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "What's the Difference Between Paratransit, Microtransit, Dial-a-Ride, and NEMT?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onwardrides.com/post/paratransit-vs-microtransit-vs-dial-a-ride-vs-nemt"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How is Same-Day WAV Funded?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onwardrides.com/post/how-to-fund-same-day-wav"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How Onward\u2019s Access for All Same-Day Wheelchair Van Program Works in Marin, Alameda, Santa Clara, and San Mateo Counties",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onwardrides.com/post/california-access-for-all-same-day-wheelchair-van"
+  },
+  {
+   "date": "2026-11-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "The City of Hayward\u2019s HOP Program Gives Wheelchair bound riders a Same-Day Option",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onwardrides.com/post/hayward-same-day-wav-case-study"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "json-ld",
    "first_seen": "2026-11-05",

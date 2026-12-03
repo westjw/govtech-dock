@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "DOT Proposes Removing Railroad Crossing Stop Requirements: What It Means for Fleet Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gpsinsight.com/blog/dot-railroad-crossing-rule-change-fleet-safety/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gpsinsight.com/blog/california-clean-truck-check-what-fleets-need-to-know-about-carb-compliance/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "AI Telematics Features That Actually Save Fleet Managers Time",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gpsinsight.com/blog/ai-telematics-features-that-actually-save-fleet-managers-time/"
   }
  ]
 }

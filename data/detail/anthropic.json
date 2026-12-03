@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-10-21",
+   "headline": "Joint statement on transition to post-quantum cryptography",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/security"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Joint statement on transition to post-quantum cryptography",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/joint-statement-post-quantum-cryptography"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -74,7 +92,7 @@
   },
   {
    "date": "2026-10-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-24",
    "headline": "Donating Agent Skills to the Agentic AI Foundation",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/product"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-24",
-   "headline": "Open call for guest investigators in the life sciences",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/open-call-guest-investigators-life-sciences"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "Physicist Christopher Stubbs joins Anthropic's Long-Term Benefit Trust",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/christopher-stubbs-joins-long-term-benefit-trust"
   }
  ],
  "profile": {

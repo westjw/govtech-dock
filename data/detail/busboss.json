@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Everything to Know About School Transportation Data Sync",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/everything-to-know-about-school-transportation-data-sync"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/how-to-govern-student-ridership-verification-data"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "What Causes Ridership Verification Drift in Districts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/what-causes-ridership-verification-drift-in-districts"
   }
  ],
  "profile": {

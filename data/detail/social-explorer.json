@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-10-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-09",
    "headline": "Census Navigating ZIP Codes and ZCTAs in Neighborhood Analysis with Social Explorer What\u2019s the difference between ZIP codes and ZIP Code Tabulation Areas (ZCTAs)? Learn how ZCTAs support neighborhood ",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-10-06",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-06",
    "headline": "Demographics Southern New England American Planning Association Conference Preview October 6, 2026",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-09-29",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Census Neighborhood by Neighborhood: Understanding and Using Census Tract Data with Social Explorer September 29, 2026",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-09-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "Demographics New school year, old salary story: Post-COVID teacher pay badly lagged inflation September 14, 2026",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-08-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Housing Homeowners Insurance and Climate Risk August 21, 2026",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-08-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Economics Business Formation Figures Show Smaller-Than-Expected Improvement Since 2020 August 17, 2026",
    "kind": "press",
