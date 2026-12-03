@@ -33717,7 +33717,7 @@
     "year_founded": 2011,
     "sector": "General Gov",
     "category": "Permitting & Licensing",
-    "description": "Permitting and code enforcement platform licensed to local govs by quasi-governmental SCPDC (commission est. 1968) - exhibited at ICC 2026",
+    "description": "Permitting and code enforcement platform licensed to local govs by quasi-governmental SCPDC (commission est. 1968) - exhibited at ICC 2026, Georgia Planning Association 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -33730,7 +33730,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "direct add; ICC 2026",
+    "source": "direct add; ICC 2026; Georgia Planning Association 2026",
     "researched": true,
     "also": [
       {
@@ -33773,7 +33773,10 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "also_known_as": [
+      "MGO MyGovernmentOnline"
+    ]
   },
   {
     "id": "swiftgov",
@@ -127514,7 +127517,7 @@
     "year_founded": 2011,
     "sector": "Public Works",
     "category": "Streets",
-    "description": "Mobility and travel-pattern analytics for DOTs, MPOs and cities - exhibited at TRB 2027",
+    "description": "Mobility and travel-pattern analytics for DOTs, MPOs and cities - exhibited at TRB 2027, APA California Chapter 2026, APA Quad State Conference 2026",
     "ats": {
       "type": "html",
       "ref": "https://www.streetlightdata.com/careers/"
@@ -127528,7 +127531,7 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep; TRB 2027",
+    "source": "competitor sweep; TRB 2027; APA California Chapter 2026; APA Quad State Conference 2026",
     "profile": {
       "paragraphs": [
         "StreetLight sells transportation analytics built on a big data platform rather than on field counts. The platform covers roadway volumes, transportation modeling, congestion management and safety studies, with AADT and origin-destination metrics. Delivery runs three ways: self-serve software, bulk data through an API, and custom services from a data science team.",
@@ -127630,7 +127633,11 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.streetlightdata.com/about-us/",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The about page names DOTs and engineering firms as the organizations the platform works with, and the site sells by industry section, but no individual agency or company is named as a customer."
+    "scope_note": "The about page names DOTs and engineering firms as the organizations the platform works with, and the site sells by industry section, but no individual agency or company is named as a customer.",
+    "also_known_as": [
+      "StreetLight",
+      "StreetLight A Jacobs Company"
+    ]
   },
   {
     "id": "replica",
@@ -167380,7 +167387,10 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.watersmart.com",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The page names specific municipal and utility district customers through testimonials, which establishes government buyers, but no clearly non-government commercial buyer is named outside the utility/retailer space."
+    "scope_note": "The page names specific municipal and utility district customers through testimonials, which establishes government buyers, but no clearly non-government commercial buyer is named outside the utility/retailer space.",
+    "also_known_as": [
+      "VertexOne"
+    ]
   },
   {
     "id": "gutermann",
@@ -237493,7 +237503,7 @@
     "year_founded": null,
     "sector": "General Gov",
     "category": "Citizen Services",
-    "description": "Social media management, community engagement surveys and public-records archiving for government communications teams - exhibited at 3CMA 2026",
+    "description": "Social media management, community engagement surveys and public-records archiving for government communications teams - exhibited at 3CMA 2026, APA Quad State Conference 2026",
     "ats": {
       "type": "unknown",
       "ref": null
@@ -237506,7 +237516,7 @@
     },
     "govtech": true,
     "vendor_type": "GovTech Product",
-    "source": "conference sweep: 3CMA 2026",
+    "source": "conference sweep: 3CMA 2026; APA Quad State Conference 2026",
     "researched": true,
     "profile": {
       "paragraphs": [
@@ -237601,7 +237611,10 @@
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
     "ats_note": "unwired 2026-11-29: the html board 'https://socialassurance.com/join-our-team/saci-careers-page/' is Social Assurance's, not MindMixer's - mindmixer.com: \"Social Assurance for Government is now MindMixer by Social Assurance\" and \"MindMixer by Social Assurance's social media management and archiving software\"; its Careers link goes to socialassurance.com/join-our-team/saci-careers-page/ titled \"Ca",
-    "board_owner": "Social Assurance"
+    "board_owner": "Social Assurance",
+    "also_known_as": [
+      "MindMixer by Social Assurance"
+    ]
   },
   {
     "id": "identity-automation",
@@ -285485,6 +285498,102 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
+    "researched": true
+  },
+  {
+    "id": "govaxle",
+    "name": "GovAxle",
+    "website": "https://www.govaxle.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "Permitting & Licensing",
+    "description": "Permitting, licensing and code compliance platform with an inspector iPad app and AI plan review, sold to city and county building departments - exhibited at APA California Chapter 2026",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "conference sweep: APA California Chapter 2026",
+    "researched": true
+  },
+  {
+    "id": "opencivic",
+    "name": "OpenCivic",
+    "website": "https://www.opencivic.io",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "Permitting & Licensing",
+    "description": "Planning and zoning answer assistant, parcel maps and staff workspace citing the local ordinance, sold by subscription to city and county planning departments - exhibited at APA California Chapter 2026",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "conference sweep: APA California Chapter 2026",
+    "researched": true
+  },
+  {
+    "id": "autositu",
+    "name": "AutoSitu",
+    "website": "https://autositu.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "Permitting & Licensing",
+    "description": "AI plan-review software for city and county planning, building and fire departments: completeness and code checks on development submittals - exhibited at Michigan Association of Planning 2026",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "conference sweep: Michigan Association of Planning 2026",
+    "researched": true
+  },
+  {
+    "id": "torsh",
+    "name": "TORSH",
+    "website": "https://www.torsh.co",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "Video-based teacher observation, coaching and professional learning platform sold to school districts and education agencies - exhibited at CEC Convention 2027",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "conference sweep: CEC Convention 2027",
     "researched": true
   }
 ]
