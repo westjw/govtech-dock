@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://www.sensysgatso.com/news/sensys-gatso-group-celebrates-successful-week-at-intertraffic-amsterdam"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Sensys Gatso Group builds automated traffic enforcement systems, including fixed, mobile and in-vehicle speed cameras, intersection cameras for red-light running, average-speed enforcement, automatic plate recognition and systems for managing low-emission zones. The company also runs the back-office processing chain, turning camera captures into cases through its Puls and Xilium software. A newer product, Motiva, is described as a mobile speed enforcement solution built for rapid deployment and vehicle-to-vehicle enforcement.",
+   "Buyers named on these pages are road authorities and government bodies, such as a Canadian contract to supply and maintain in-vehicle and intersection safety cameras. A separate contract covers school zone speed enforcement services for the city of Amsterdam, NY. The heritage page traces decades of contracts with the Swedish Transport Administration and Swedish National Police, showing a long pattern of selling to transport and police authorities."
+  ],
+  "quote": {
+   "text": "More than 3,500 people die on the world's roads every day.",
+   "url": "https://www.sensysgatso.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.sensysgatso.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sensysgatso.com/about/our-heritage",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sensysgatso.com"
+   ],
+   [
+    "https://www.sensysgatso.com",
+    "https://www.sensysgatso.com/about/our-heritage"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

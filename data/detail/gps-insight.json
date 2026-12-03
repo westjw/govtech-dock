@@ -108,5 +108,41 @@
    "kind_rule": null,
    "url": "https://www.gpsinsight.com/blog/california-clean-truck-check-what-fleets-need-to-know-about-carb-compliance/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "GPS Insight provides a fleet and field service platform covering GPS tracking, dash cams, and ELD compliance. The GPS tracking solution addresses visibility into vehicle and asset operations, fuel, labor and operating costs, and unexpected maintenance issues. A smart camera product called Driveri uses an AI-powered processor to give feedback on driver behavior and protect against false claims.",
+   "Field service management software is offered to connect office staff with a mobile workforce for scheduling, dispatching and invoicing. A compliance management solution offers ELD and DVIR products to help with FMCSA-mandated Hours of Service monitoring. The company also operates related brands covering fleet tracking across North America, including Titan GPS and ClearPathGPS."
+  ],
+  "quote": {
+   "text": "Government mandates can be challenging. With GPS Insight Compliance Management solutions, you\u2019ll find easy-to-use ELD and DVIR products that fit your needs.",
+   "url": "https://www.gpsinsight.com/solutions/"
+  },
+  "sources": [
+   {
+    "url": "https://www.gpsinsight.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.gpsinsight.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.gpsinsight.com/resources/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.gpsinsight.com",
+    "https://www.gpsinsight.com/solutions/"
+   ],
+   [
+    "https://www.gpsinsight.com/solutions/",
+    "https://www.gpsinsight.com/resources/about/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

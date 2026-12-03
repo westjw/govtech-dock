@@ -3621,5 +3621,1607 @@
   ],
   "read_on": "2026-12-02",
   "by": "agent:scope-profiles-2026-12-02"
+ },
+ "amcs-group": {
+  "does": "Software for waste, recycling and transport operators, sold as the AMCS Platform: customer management, route and fleet optimization, scales and contracts, mobile workforce, billing and analytics. A separate municipal edition covers waste collection, street cleaning and winter maintenance for councils and cities.",
+  "buyers_why": "Private haulers, recyclers and industrial operators are the core; the US customer spotlights on the site are Garbage Gone, RAD Curbside, plus Recology, Miller Waste Systems and Acadiana Waste Services among success stories. A real municipal line exists: 8 of the first 20 success stories are Australian councils, and the US public examples found are the City of Berkeley (Zero Waste Commission) and the Municipality of Anchorage. The pages give no customer split or US municipal count, so the public share is real but smaller than commercial.",
+  "generic_title_rule": "An untitled Account Executive or Account Manager at AMCS reads commercial (private haulers, recyclers, transport operators) unless the title or ad names Municipal, Municipalities, Local Government, Council, Public Sector or Public Administration. The board's seats (Expansion, Enterprise, Mid-Market, plain Account Executive in the US, Australia, Denmark) carry no public word. With no ad and no such word, UNCLEAR, never assumed SLED.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "AMCS Platform for Municipalities",
+   "Municipal Waste Software",
+   "Municipal waste",
+   "Municipal service providers",
+   "Local governments"
+  ],
+  "gov_markers": [
+   "Municipal",
+   "Municipality",
+   "Municipalities",
+   "Council",
+   "Local Government",
+   "Public Sector",
+   "Public Administration",
+   "Public Works",
+   "Street Cleansing",
+   "Zero Waste"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Mid-Market",
+   "Expansion",
+   "Commercial & Industrial",
+   "Hauler",
+   "Recycling",
+   "Recycler",
+   "Transport",
+   "Trucking",
+   "Construction & Demolition",
+   "Fuel Distribution"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.amcsgroup.com/about-us/",
+    "quote": "including municipalities, haulers, recyclers, and industrial organizations"
+   },
+   {
+    "url": "https://www.amcsgroup.com/industries/municipal-waste/",
+    "quote": "AMCS Platform for Municipalities helps you drive efficiency, maximize sustainability, and deliver more for residents."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "aurigo-software": {
+  "does": "Capital program management software. Masterworks covers capital planning, estimating and bidding, construction project management, right of way, grants and federal aid reimbursement, and asset condition for public owners; Masterworks Primus is a version for private facility owners. Sold as a cloud subscription.",
+  "buyers_why": "The home page says Masterworks is for federal, state and local agencies and MPOs, shows a state DOT testimonial, and says 'Trusted by 300+ customers'. A business-press article puts it at about 160 agency customers, mostly large state DOTs, cities, counties and water authorities; other pages name Nevada DOT and Tampa Bay Water. Primus targets data centers, life sciences, manufacturing and energy and utilities, a newer private line whose size is not stated. Federal agencies are also customers.",
+  "generic_title_rule": "'Account Manager, Renewals and Expansion' at Aurigo works the installed base, which is mostly state DOTs, cities, counties and water authorities, so a generic Account Manager or Executive reads SLED. Titles naming Primus, Facility Owners, Data Center, Life Sciences, Manufacturing or Energy read private; Federal or FHWA reads federal.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Public Sector",
+   "State DOTs",
+   "Cities and Counties",
+   "Water Utilities",
+   "Transportation",
+   "MPOs",
+   "Masterworks"
+  ],
+  "gov_markers": [
+   "Masterworks",
+   "Public Sector",
+   "Government",
+   "State and Local",
+   "SLED",
+   "DOT",
+   "Transportation",
+   "Municipal",
+   "City",
+   "County",
+   "Water",
+   "MPO",
+   "Public Agency"
+  ],
+  "non_gov_markers": [
+   "Primus",
+   "Facility Owners",
+   "Data Center",
+   "Life Sciences",
+   "Manufacturing",
+   "Energy",
+   "Commercial",
+   "Private Sector"
+  ],
+  "federal_markers": [
+   "Federal",
+   "FHWA"
+  ],
+  "sources": [
+   {
+    "url": "https://www.aurigo.com",
+    "quote": "For Federal, state, and local agencies, MPOs who need to manage capital infrastructure programs of all sizes"
+   },
+   {
+    "url": "https://www.govtech.com/biz/state-contracts-mount-for-aurigos-capital-project-software.html",
+    "quote": "most of which are large state departments of transportation, cities, counties or water authorities"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "banyan-water": {
+  "does": "Banyan Water sells water-management software with IoT sensors and controllers (Irrigation Insight, Indoor Insight, Construction Insight, Cooling Insight) that monitor irrigation and building water use, flag leaks, shut off irrigation automatically, and support tenant submetering and billback.",
+  "buyers_why": "The site says it is installed at over 1,000 properties across multifamily, office, retail, hospitality and mixed use, and serves commercial enterprises and campuses. Named customers are HIT REIT and logos such as Hilton, Brookfield Properties, HP, Sobrato, TA Realty, Link Logistics and Nuveen. No municipal, city, K-12 or university customer is named on its pages or in the coverage I found; the one school-type logo looks like a private school. The directory blurb about municipal grounds is not supported by the pages.",
+  "generic_title_rule": "An Enterprise Sales Director at Banyan reads commercial real estate (REITs, multifamily, hospitality, office portfolios) unless it names Municipal, Government, Public Sector, Education or University. 'Enterprise' here means large property portfolios, not government. With no ad and no such word, UNCLEAR, never SLED.",
+  "buyers": "business-first",
+  "confidence": "high",
+  "gov_line": [],
+  "gov_markers": [
+   "Municipal",
+   "Government",
+   "Public Sector",
+   "State and Local",
+   "SLED",
+   "University",
+   "K-12",
+   "Education"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Multifamily",
+   "Office",
+   "Retail",
+   "Hospitality",
+   "Mixed Use",
+   "Commercial Real Estate",
+   "REIT",
+   "Property Management",
+   "Construction",
+   "Industrial"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://banyanwater.com",
+    "quote": "Installed by over 1,000 Properties Across the US, including Multifamily, Office, Retail, Hospitality, and Mixed Use"
+   },
+   {
+    "url": "https://banyanwater.com/about",
+    "quote": "Our solutions help commercial enterprises and campuses lower costs while improving sustainability."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "bigbelly": {
+  "does": "Makes and leases solar-powered compacting trash and recycling bins, smart bins with fullness sensors and compost bins, with CLEAN software that reports fill levels and collection data, for public spaces.",
+  "buyers_why": "Its solutions pages name municipalities (small towns, BIDs and major metropolitan areas), parks, transit, universities, airports, amusement parks and zoos, food service and multifamily residential. A Midwest announcement lists cities (Cincinnati, Dayton, Ann Arbor, Iowa City), parks departments, Ohio EPA and public and private universities beside Cedar Point, Wrigley Field and Allison Transmission. Cities, parks, transit and airports are public buyers; universities split; the commercial side is real. No split is published, so the public share is inferred, likely over half.",
+  "generic_title_rule": "A Regional Sales Manager at Bigbelly (board seat: South Central US) sells to cities, parks, transit, campuses and airports in a territory, but the same title also sells to amusement parks, food service and corporate sites, so the title alone is UNCLEAR. Municipal, Government, Parks, Transit, University or Airport in the title or ad marks SLED; Commercial, Food Service, Amusement or Corporate marks private. With no ad, UNCLEAR, not B2B.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Municipalities",
+   "BIDs",
+   "Parks",
+   "Transit",
+   "Universities",
+   "Airports"
+  ],
+  "gov_markers": [
+   "Municipal",
+   "Municipality",
+   "Government",
+   "City",
+   "BID",
+   "Parks",
+   "Transit",
+   "University",
+   "Campus",
+   "Airport",
+   "Public Space"
+  ],
+  "non_gov_markers": [
+   "Commercial",
+   "Food Service",
+   "Amusement Parks",
+   "Zoos",
+   "Corporate",
+   "Retail",
+   "Multi-Family",
+   "Sports Venue"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://bigbelly.com/solutions",
+    "quote": "From small towns, to BIDs, to major metropolitan areas, Bigbelly is transforming communities"
+   },
+   {
+    "url": "https://bigbelly.com/solutions",
+    "quote": "Bigbelly enables colleges and universities to elevate their spaces for a better on-campus experience."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "conduent": {
+  "does": "Business process outsourcing and technology: customer-experience, finance, HR and document-processing services and health-claims automation for companies; for governments, child support, eligibility and enrollment, Medicaid, payments and disbursements, tolling and road-usage charging, and transit fare collection. Sold as multi-year service contracts.",
+  "buyers_why": "FY2025 10-K: Commercial is 49.7 percent of revenue ($1,511M), Government 30.3 percent ($922M, serving U.S. federal, state, local and foreign governments), Transportation 20.0 percent ($609M, serving government agencies and transportation authorities). Roughly half of revenue is public agencies and half commercial and healthcare. Pages name Minnesota state work and State Medicaid claims. No split between state and local and federal is given; the tolling unit is being sold to Quarterhill.",
+  "generic_title_rule": "A generic Sales Executive at Conduent reads commercial or healthcare unless the title names Government, State & Local, Public Sector, Transportation, Transit, Child Support or Medicaid, as the board's 'Senior Sales Executive - State & Local Government' does. A bare title with no ad is UNCLEAR, not SLED. Commercial, Healthcare, Payer, Enterprise and Customer Experience mark commercial seats; Federal, DoD or Veterans Affairs mark federal ones.",
+  "buyers": "mixed",
+  "confidence": "high",
+  "gov_line": [
+   "Government segment",
+   "State & Local Government",
+   "Transportation segment",
+   "Child support",
+   "Eligibility and enrollment",
+   "Payments and disbursements",
+   "Road usage charging",
+   "Transit fare collection",
+   "Medicaid"
+  ],
+  "gov_markers": [
+   "Government",
+   "State & Local",
+   "State and Local",
+   "SLED",
+   "Public Sector",
+   "Transportation",
+   "Transit",
+   "Tolling",
+   "Child Support",
+   "Medicaid",
+   "Eligibility",
+   "Public Health"
+  ],
+  "non_gov_markers": [
+   "Commercial",
+   "Healthcare",
+   "Payer",
+   "Health Plan",
+   "Enterprise",
+   "Customer Experience"
+  ],
+  "federal_markers": [
+   "Federal",
+   "DoD",
+   "Veterans Affairs"
+  ],
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1677703/000167770326000024/cndt-20251231.htm",
+    "quote": "Our Government segment revenue for 2025 was $922 million, representing 30.3% of our total revenues excluding divestitures."
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1677703/000167770326000024/cndt-20251231.htm",
+    "quote": "Our Commercial segment is our largest segment, with segment revenue for 2025 of $1,511 million,"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1677703/000167770326000024/cndt-20251231.htm",
+    "quote": "Transportation segment revenue for 2025 was $609 million, representing 20.0% of our total revenues excluding divestitures."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "cyclomedia": {
+  "does": "Street-level 360-degree imagery, lidar point clouds and aerial data captured by vehicle and aircraft, with automated analysis (pavement defects, surface types) and a browser-based viewer, Street Smart, for measuring and inspecting public space. Sold as data, software and integrations with GIS and asset-management systems.",
+  "buyers_why": "Public authorities are named as a core market (streets, buildings, public assets), beside utility and energy providers, infrastructure owners, telecom, insurance, and construction and engineering firms. The company is Dutch with nationwide Netherlands coverage, the site frames its content around Europe, and its US office is in Middleton, Wisconsin. US local-government customers found in press: the City of Las Vegas (right-of-way assets) and Johnson County, Kansas (appraisal). No customer counts or revenue split are on the pages. The two board seats are in the Netherlands and Poland.",
+  "generic_title_rule": "Account Manager at Cyclomedia reads mixed: one seat can cover municipalities and provinces, or utilities, telecom, insurance and construction. The board's titles name only a country (Netherlands, Poland), which says nothing about the buyer and places them in Europe. Only a title or ad naming Government, Public Sector, Municipal, Local Government, City, County or Smart City makes it public; Utilities, Telecom, Insurance, Construction, Engineering mark commercial. With no ad, UNCLEAR.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Government",
+   "Public authorities",
+   "Public sector",
+   "Smart city",
+   "Tax assessment"
+  ],
+  "gov_markers": [
+   "Government",
+   "Public Sector",
+   "Public Authorities",
+   "Municipal",
+   "Local Government",
+   "City",
+   "County",
+   "Smart City",
+   "Tax Assessment",
+   "Provincial"
+  ],
+  "non_gov_markers": [
+   "Utilities",
+   "Energy",
+   "Telecom",
+   "Telecommunications",
+   "Insurance",
+   "Construction",
+   "Engineering"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.cyclomedia.com/us",
+    "quote": "Public authorities use Cyclomedia to manage streets, buildings, and public assets more efficiently."
+   },
+   {
+    "url": "https://www.cyclomedia.com/us",
+    "quote": "Utility and energy providers use Cyclomedia to plan, inspect, and manage networks more effectively."
+   },
+   {
+    "url": "https://route-fifty.com/digital-government/2022/10/street-level-imagery-makes-data-collection-snap/378960",
+    "quote": "The city recently awarded a contract to CycloMedia"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "daupler": {
+  "does": "Response management software (Daupler RMS) for service requests and emergencies: AI-assisted call intake and dispatch, automated crew callouts, event detection, customer notifications and analytics, plus a staffed 24/7 after-hours answering service. Sold by subscription.",
+  "buyers_why": "The company says over 200 municipalities and service organizations use it, and describes users as public works, utilities and other service providers. Its industry tabs are water, sewer, electric, multi-utility, public works and trash collection. Named customers include the Unified Government of Wyandotte County and Kansas City, KS, Vallejo Water Department, Ottawa Utilities, Berea Municipal Utilities and Albemarle, NC. A public power association also lists it as a vendor for utilities and co-ops, so some electric buyers may be co-ops or investor-owned (private). Public share is not stated.",
+  "generic_title_rule": "A generic Account Manager at Daupler reads public works and utility (water, sewer, municipal electric), so SLED, since the product is built for them. Words that flag a private buyer: Cooperative, Co-op, Investor-Owned, Telecom. Titles naming Public Works, Municipal, Water, Sewer, City or County confirm SLED. With no ad and no such word, lean SLED.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Works",
+   "Water",
+   "Sewer",
+   "Electric",
+   "Multi-Utility",
+   "Trash Collections",
+   "Municipal Utilities"
+  ],
+  "gov_markers": [
+   "Public Works",
+   "Municipal",
+   "Water",
+   "Sewer",
+   "Utilities",
+   "Public Power",
+   "City",
+   "County",
+   "Government",
+   "SLED",
+   "Public Sector",
+   "State and Local"
+  ],
+  "non_gov_markers": [
+   "Cooperative",
+   "Co-op",
+   "Investor-Owned",
+   "Private",
+   "Telecom"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://daupler.com/about-us/company-overview",
+    "quote": "Today, over 200 municipalities and service organizations use Daupler's technology."
+   },
+   {
+    "url": "https://daupler.com/",
+    "quote": "Discover why public works, utilities, and service organizations of all sizes use Daupler for response management."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "eptura": {
+  "does": "Eptura sells workplace, facility and asset software: enterprise asset management and maintenance (Asset), workplace experience and space booking (Engage), space and real-estate operations (Workplace), visitor management, and the Archibus and Serraview real-estate platforms, with an AI layer. Offered as cloud and on-premise software.",
+  "buyers_why": "Pages list industries (Business Services, Education, Energy & Transport, Government, Healthcare, Manufacturing, Software & Tech) and name enterprise customers (AMD, Comcast, Starbucks, Kellogg's); the company says it powers 50% of the Fortune 500. Its government page says more than 600 government institutions in 11 countries use it, with a federal emphasis (FedRAMP, NOAA). An education page cites a University of Tennessee Archibus user, and a reseller page lists state contract vehicles. No state and local count is given; the one listed seat is in London.",
+  "generic_title_rule": "A generic Account Executive at Eptura reads commercial (enterprise workplace, real estate, facilities teams) unless it names Government, Public Sector, State and Local, SLED, Education or University. Federal, FedRAMP or GSA marks a federal seat, not SLED. The one listed seat, Account Executive in London, UK, has no public-sector word: UNCLEAR, never SLED.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Eptura for Government",
+   "Archibus for Government",
+   "Education"
+  ],
+  "gov_markers": [
+   "Government",
+   "Public Sector",
+   "State and Local",
+   "SLED",
+   "Education",
+   "Higher Education",
+   "University",
+   "Archibus for Government"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Corporate",
+   "Commercial",
+   "Workplace",
+   "Real Estate",
+   "Strategic",
+   "Mid-Market",
+   "SMB",
+   "Visitor",
+   "Healthcare",
+   "Manufacturing",
+   "EMEA",
+   "UK"
+  ],
+  "federal_markers": [
+   "Federal",
+   "FedRAMP",
+   "GSA",
+   "DoD",
+   "NOAA"
+  ],
+  "sources": [
+   {
+    "url": "https://eptura.com/resource/eptura-history/",
+    "quote": "It serves 25 million users in over 115 countries and powers 50% of Fortune 500 companies."
+   },
+   {
+    "url": "https://eptura.com/resource/eptura-history/",
+    "quote": "More than 600 government institutions across 11 countries leverage Eptura solutions to optimize their infrastructure"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "fleetio": {
+  "does": "Fleet maintenance software: work orders, parts inventory, technician assignments, preventive maintenance, digital inspections, fuel and fleet data, plus a network of outside repair shops. Sold by subscription for fleets of any size.",
+  "buyers_why": "The home page names four segments (service providers, construction, trucking and freight, government) and says the product fits any industry and any size fleet. Government has its own page: town, city, county and state fleets, police and fire, K-12 school bus and campus fleets, with named customers such as Farmers Branch, Harris County, Franklin County and Sandy Springs, and a state of Oklahoma page names it the system of record for state fleet management. A job ad says it is growing a public sector team. Public share is not stated; the other segments are commercial fleets, so it reads as a real government line beside a larger commercial base.",
+  "generic_title_rule": "A generic Account Executive or Regional Sales Manager at Fleetio reads commercial: both listed seats carry Mid-Market, and the home page leads with service providers, construction and trucking. Only titles naming Government, Public Sector, State and Local, Municipal, K-12 or SLED read public. With no ad and no such word, UNCLEAR.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Government",
+   "Government Fleets",
+   "Public Fleets",
+   "Education Fleets",
+   "School Bus Fleets"
+  ],
+  "gov_markers": [
+   "Government",
+   "Public Sector",
+   "State and Local",
+   "SLED",
+   "Municipal",
+   "K-12",
+   "Education",
+   "Public Fleets",
+   "Public Works",
+   "School Bus"
+  ],
+  "non_gov_markers": [
+   "Mid-Market",
+   "SMB",
+   "Enterprise",
+   "Commercial",
+   "Strategic",
+   "Service Providers",
+   "Construction",
+   "Trucking",
+   "Freight",
+   "Logistics",
+   "Transportation"
+  ],
+  "federal_markers": [
+   "Federal",
+   "GSA"
+  ],
+  "sources": [
+   {
+    "url": "https://www.fleetio.com",
+    "quote": "Any industry, any size fleet"
+   },
+   {
+    "url": "https://www.fleetio.com/industries/government-fleet-software",
+    "quote": "Trusted by government and education fleets across the U.S."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "forerunner": {
+  "does": "Cloud software and mobile field tools for floodplain, stormwater, public utilities, public works and asset management, code enforcement, permitting, grants and emergency management, built on a map of assets, permits and violations with AI-assisted workflows.",
+  "buyers_why": "The homepage says Forerunner is the geospatial intelligence layer for governments. Its public utilities page shows dozens of named city, county and parish customers (Corpus Christi, Stockton, Hoboken, Harris County, Lincoln NE, Tampa) and two state agencies, and no private customer. The site title also says regulated industries, and the write-up on file mentions energy operators, but I found no named energy or private customer or product page; construction appears only as a slide label.",
+  "generic_title_rule": "A generic Account Executive at Forerunner (board seat: Account Executive, Portland ME) sells to local government: counties, cities, floodplain, stormwater, code enforcement and public works departments, so it reads SLED. Only a title naming Energy, Construction or Regulated Industries would read commercial; none of the board titles does.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Local government",
+   "Floodplain management",
+   "Stormwater",
+   "Public works",
+   "Public utilities",
+   "Code enforcement",
+   "Emergency management",
+   "Environmental compliance"
+  ],
+  "gov_markers": [
+   "Government",
+   "Local Government",
+   "Municipal",
+   "County",
+   "City",
+   "Public Sector",
+   "Floodplain",
+   "Stormwater",
+   "Public Works",
+   "Code Enforcement",
+   "Emergency Management"
+  ],
+  "non_gov_markers": [
+   "Energy",
+   "Regulated Industries",
+   "Construction",
+   "Commercial",
+   "Private Sector",
+   "Enterprise"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://withforerunner.com",
+    "quote": "Forerunner is the geospatial intelligence layer for governments."
+   },
+   {
+    "url": "https://withforerunner.com/solution/public-utilities",
+    "quote": "whether your team manages stormwater, wastewater, water distribution, or all three"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "geotab": {
+  "does": "Fleet telematics: a plug-in vehicle tracking device (Geotab GO), AI dash cams and asset trackers that feed MyGeotab cloud software for location, driver safety, maintenance, compliance and EV analytics. Sold by subscription, largely through resellers and partners.",
+  "buyers_why": "Mostly commercial fleets: its pages list transportation and logistics, truckload, last-mile delivery, rental and leasing, construction, utilities, oil and gas and more, and the about page cites over 100,000 customers and about six million vehicles and assets. Public sector is a real, structured line (state and local government, public works, student transportation, police pages; state and cooperative contracts): 2,000+ North American government agencies with 250,000+ vehicle assets, roughly 2 percent of customers and 4 percent of vehicles. Named public customers: City of Raleigh, City of Austin, Arlington County, State of Utah. Federal is also sold.",
+  "generic_title_rule": "Partner Account Manager at Geotab manages a portfolio of resellers (channel), not government accounts, and the board's seat is UK&I, so it reads commercial channel. A public-sector seat would say Public Sector, Government, State and Local, SLED or Federal in the title; commercial seats name Enterprise, Carrier, Fleet, Strategic, Channel or Partner. With no ad and no such word, UNCLEAR, never SLED.",
+  "buyers": "business-first",
+  "confidence": "high",
+  "gov_line": [
+   "Public Sector",
+   "State and Local Government",
+   "Public Works",
+   "Student Transportation",
+   "Police & First Responders",
+   "Motorpool",
+   "Smart City",
+   "Government fleets"
+  ],
+  "gov_markers": [
+   "Public Sector",
+   "Government",
+   "State and Local",
+   "SLED",
+   "Public Works",
+   "Student Transportation",
+   "Police",
+   "Motorpool",
+   "Smart City",
+   "Municipal"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Carrier",
+   "EFM",
+   "Partner",
+   "Reseller",
+   "Channel",
+   "Strategic",
+   "Commercial",
+   "Fleet",
+   "Mid-Market",
+   "SMB",
+   "Field Services",
+   "Construction"
+  ],
+  "federal_markers": [
+   "Federal",
+   "Federal Government",
+   "GSA",
+   "DHS"
+  ],
+  "sources": [
+   {
+    "url": "https://www.geotab.com/about/",
+    "quote": "Geotab supports more than 100,000 customers worldwide, connects approximately six million vehicles and assets"
+   },
+   {
+    "url": "https://www.geotab.com/blog/geotab-government-customers",
+    "quote": "more than 2,000 government agencies in North America now rely on our solutions to help monitor and manage their vehicles."
+   },
+   {
+    "url": "https://www.geotab.com",
+    "quote": "Geotab serves businesses and public sector organizations of all sizes across the globe."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "here-technologies": {
+  "does": "HERE licenses digital map data, real-time traffic, routing, location services and traffic analytics through a platform and APIs. Buyers are mainly automakers and enterprise and logistics users; a smaller public-sector line sells traffic data and analytics to state transportation agencies.",
+  "buyers_why": "HERE's own site returned 403, so this rests on third-party pages. Wikipedia says licensing to other businesses is the core of the firm, names automotive makers (BMW, Mercedes, Volkswagen, Toyota) and many enterprise customers, and lists government and GIS clients too; it is majority-owned by a consortium of German automakers. Trade press names state transportation departments (North Carolina, Georgia, Michigan) buying real-time traffic data. One seat is titled State & Local Government, so a public line is real but looks small. Share not stated.",
+  "generic_title_rule": "A generic Account Executive, Sales Representative or Digital Sales Representative (DSR) at HERE reads commercial (automotive OEM, transport and logistics, enterprise, developer self-serve) unless the title names State & Local Government, Public Sector, State DOT or Transportation Agency. 'Lead Account Executive, State & Local Government' is SLED. With no ad and no such word, UNCLEAR, never SLED. Some HERE ads mix an automotive account with a state line: read the ad.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "State & Local Government",
+   "State DOT",
+   "Public Sector",
+   "Traffic Analytics for transportation agencies"
+  ],
+  "gov_markers": [
+   "State & Local",
+   "State and Local",
+   "SLED",
+   "Government",
+   "Public Sector",
+   "State DOT",
+   "DOT",
+   "Transportation Agency",
+   "Smart City"
+  ],
+  "non_gov_markers": [
+   "Automotive",
+   "OEM",
+   "Enterprise",
+   "Transport and Logistics",
+   "Logistics",
+   "Digital Sales",
+   "DSR",
+   "Developer",
+   "Retail",
+   "Telecom",
+   "Fleet",
+   "Tier 1"
+  ],
+  "federal_markers": [
+   "Federal",
+   "Defense",
+   "DoD",
+   "Intelligence"
+  ],
+  "sources": [
+   {
+    "url": "https://en.wikipedia.org/wiki/Here_Technologies",
+    "quote": "It is majority-owned by a consortium of German automotive companies"
+   },
+   {
+    "url": "https://www.roadsbridges.com/transportation-management/intelligent-transportation-systems-its/news/10648691/traffic-management-ncdot-selects-here-to-manage-traffic-congestion",
+    "quote": "North Carolina is now the eighth state along the eastern seaboard to utilize HERE Real-Time Traffic services."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "ifs": {
+  "does": "Enterprise software sold by subscription: IFS Cloud (ERP, enterprise asset management, field service, project management) for asset-heavy industries, plus Ultimo (asset management for midsize organizations) and Copperleaf (asset investment planning for utilities, transport and similar infrastructure owners).",
+  "buyers_why": "IFS lists aerospace and defense, energy utilities and resources, construction and engineering, manufacturing, transportation and telecommunications; there is no public-sector or SLED line. Ultimo's page names Fissler, London Gatwick Airport, DACHSER and VTTI; Copperleaf names electric, gas, oil and gas, rail and transit, airport and water segments and says it is deployed in government among others. Municipal and public-utility buyers exist but are a small share; the board roles are mostly European commercial seats. The IFS site itself blocked reading (HTTP 429).",
+  "generic_title_rule": "A generic Account Executive or Sales Director at IFS reads commercial (Manufacturing, Installed Base, Net New, Strategic Accounts, Enterprise) and is mostly European. A utilities title (Utilities Install Base, Copperleaf, AIP) sells to electric, gas and water utilities, largely private or mixed, so it stays UNCLEAR unless the ad says public, municipal or water district. Public Sector, Government, Municipal or State and Local in a title marks SLED. Defense or A&D marks a government seat. With no ad and no such word, UNCLEAR, never SLED.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Water and Wastewater",
+   "Rail and Transit",
+   "Airport"
+  ],
+  "gov_markers": [
+   "Public Sector",
+   "Government",
+   "Municipal",
+   "Local Government",
+   "State and Local",
+   "Water Utility"
+  ],
+  "non_gov_markers": [
+   "Manufacturing",
+   "Installed Base",
+   "Install Base",
+   "Net New",
+   "Enterprise",
+   "Commercial",
+   "Strategic Accounts",
+   "Benelux",
+   "Europe",
+   "Nordics",
+   "Aerospace",
+   "Construction",
+   "Telecommunications",
+   "Oil and Gas",
+   "Healthcare",
+   "Logistics"
+  ],
+  "federal_markers": [
+   "Defense",
+   "Defence",
+   "A&D"
+  ],
+  "sources": [
+   {
+    "url": "https://www.ultimo.com/about-us",
+    "quote": "Fissler GmbH, London Gatwick Airport, DACHSER Intelligent Logistics and VTTI"
+   },
+   {
+    "url": "https://www.copperleaf.com/industries-we-serve/",
+    "quote": "IFS Copperleaf is deployed in roads and highways, telecommunications, chemicals, government, and mining."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "locus-technologies": {
+  "does": "Cloud software for environmental, health and safety compliance, ESG reporting and water-quality data: a configurable platform with ready-made apps for lab data, water, air, waste and safety, mobile field collection, GIS and no-code app building. Sold by subscription; Locus Water is a suite aimed at water utilities.",
+  "buyers_why": "The home page lists 13 industries: water and wastewater utilities and government/public sector beside energy, oil and gas, chemicals, manufacturing, mining, life sciences, food and beverage, agribusiness, construction, pulp and paper, tech and transportation. Testimonial labels include a US Department of Energy site, a national research laboratory, the Port of Seattle, an oil field services company and a waste collection operator. Press shows a city water department (Hillsboro, Oregon) and an investor-owned water company (San Jose Water). Public share is not stated, and part of the government side is federal labs.",
+  "generic_title_rule": "'Sales Account Executive (S2)' carries no segment word. At Locus a generic Account Executive can sell to industrial EHS teams (energy, chemicals, manufacturing) or to water utilities and government. Titles naming Water, Wastewater, Government, Public Sector, Municipal or SLED read SLED; a commercial vertical reads private; DOE or national laboratory reads federal. With no ad and no such word, UNCLEAR.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Government/Public Sector",
+   "Water & Wastewater Utilities",
+   "Locus Water"
+  ],
+  "gov_markers": [
+   "Government",
+   "Public Sector",
+   "Water",
+   "Wastewater",
+   "Water Utilities",
+   "Municipal",
+   "State and Local",
+   "SLED",
+   "Port",
+   "City"
+  ],
+  "non_gov_markers": [
+   "Energy",
+   "Oil & Gas",
+   "Chemicals",
+   "Manufacturing",
+   "Mining & Metals",
+   "Life Sciences",
+   "Food & Beverage",
+   "Agribusiness",
+   "Construction & Engineering",
+   "Pulp, Paper & Packaging",
+   "Tech & Electronics",
+   "Transportation & Logistics"
+  ],
+  "federal_markers": [
+   "Federal",
+   "DOE",
+   "Department of Energy",
+   "National Laboratory"
+  ],
+  "sources": [
+   {
+    "url": "https://www.locustec.com/",
+    "quote": "Water and wastewater utilities, industrial facilities, and government agencies all manage compliance under the Clean Water Act, Safe Drinking Water Act, or both."
+   },
+   {
+    "url": "https://www.locustec.com/",
+    "quote": "From government agencies to Fortune 500 companies, organizations trust Locus Technologies to run critical environmental and compliance operations."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "master-meter": {
+  "does": "Water meters (ultrasonic Octave and Sonata, multi-jet brass), Allegro AMI networks (cellular, licensed and mobile reading), Harmony meter data management software and submeters, sold to water utilities directly and through distributors.",
+  "buyers_why": "The company's own pages say only 'utilities' and name distributors (Honua Waterworks, ETNA Supply) as channel partners. Its case studies and third-party council records show city water departments: San Juan Bautista CA, West Jordan UT, Washington City UT, Nutter Fort WV, Mansfield TX; Elizabethton TN's council approved a Master Meter AMI system and an Austin TX council item lists a Master Meter contract. US water systems are mostly public, but investor-owned utilities and private submetering are also served; no share is published.",
+  "generic_title_rule": "A Regional Sales Manager - Territory at Master Meter sells meters, AMI and meter data software to water utilities in that territory, mostly city and district utilities, often through distributors, so a plain territory title reads as a water-utility (public) seat; the ad should confirm. Submetering, Multifamily, Industrial, OEM or Investor-owned in a title or ad marks a private seat. Both board roles are plain territory titles (MN/WI; OH, IN, MI).",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Utilities",
+   "Small rural populations to major metropolitan areas"
+  ],
+  "gov_markers": [
+   "Utility",
+   "Utilities",
+   "Water",
+   "Municipal",
+   "Public Works",
+   "Water District"
+  ],
+  "non_gov_markers": [
+   "Submetering",
+   "Multifamily",
+   "Industrial",
+   "Commercial",
+   "OEM",
+   "Investor-owned",
+   "Private Utility"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://elizabethton.com/?p=599185",
+    "quote": "to install an advanced metering infrastructure (AMI) system using the Master Meter system"
+   },
+   {
+    "url": "https://www.wateronline.com/ecommcenter/master-meter",
+    "quote": "The City of San Juan Bautista, California, also known as the City of History"
+   },
+   {
+    "url": "https://www.mastermeter.com",
+    "quote": "for the unique challenges of each utility"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "miovision": {
+  "does": "Traffic signal and intersection technology: video and radar detection, Opticom emergency-vehicle and transit signal priority, signal retiming and optimization software, and portable and permanent traffic data collection (vehicle, pedestrian and bike counts). Sold as hardware, software and data services.",
+  "buyers_why": "Home page examples are all public: Detroit (600+ intersections), a police department, a light-rail transit system, and fire crews using emergency vehicle preemption. The traffic-studies page groups data-collection customers as Data Collectors, Engineering Firms and DOTs and States, so that line sells to private counting contractors and consultants who work for agencies, as well as to DOTs directly. Fleets and automakers appear only for connected-vehicle (V2X) work. Public share is not stated; inferred from the product set (signals, preemption) and the agency logos. The customers page was not found.",
+  "generic_title_rule": "Account Executive titles here carry a product. Opticom, detection and signal seats sell to cities, fire, EMS and transit agencies, so they read SLED; 'Enterprise' in 'Enterprise Account Executive, Opticom' is a seniority tier, not a commercial segment. Data Collection and Traffic Studies seats sell to consultants, engineering firms and data collectors as well as DOTs, so read the ad before treating them as SLED. OEM, V2X or Fleet titles read private.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Opticom",
+   "Emergency Vehicle Preemption",
+   "Transit Signal Priority",
+   "Traffic Signal Management",
+   "DOTs & States",
+   "Traffic Operations/Public Works",
+   "Smart Cities",
+   "Fire, Police and EMS"
+  ],
+  "gov_markers": [
+   "Opticom",
+   "Emergency Vehicle",
+   "Preemption",
+   "Transit",
+   "Traffic Signal",
+   "Intersection",
+   "DOT",
+   "Department of Transportation",
+   "Municipal",
+   "City",
+   "Public Sector",
+   "Government",
+   "State and Local",
+   "Smart Cities",
+   "Public Works",
+   "Fire",
+   "EMS",
+   "Police"
+  ],
+  "non_gov_markers": [
+   "Data Collectors",
+   "Engineering Firms",
+   "Consultants",
+   "Partner",
+   "OEM",
+   "V2X",
+   "Fleet"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://miovision.com",
+    "quote": "Detroit partnered with Miovision to upgrade over 600 intersections"
+   },
+   {
+    "url": "https://miovision.com",
+    "quote": "Emergency Vehicle Preemption (EVP) clears intersections before fire crews arrive"
+   },
+   {
+    "url": "https://miovision.com",
+    "quote": "the San Rafael Police Department turned to Miovision for a smarter solution."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "motive": {
+  "does": "Fleet and equipment software and hardware sold as one platform: AI dashcams, GPS tracking, electronic logs and compliance, maintenance, equipment monitoring and a fleet spend card. Sold on subscription to fleets of every size.",
+  "buyers_why": "Nearly 100,000 customers, from small businesses to Fortune 500 enterprises, in trucking and logistics, construction, oil and gas, field service, food and beverage, agriculture, delivery, waste, utilities and telecom. Public Sector is one of about a dozen listed segments (public works, mass and university transit, sanitation, emergency services, general administration), backed by a Sourcewell cooperative purchasing contract; the Sourcewell release names Madison Suburban Utility District as a customer. Public share is not stated; it reads as a real but smaller, growing line beside a mostly commercial base.",
+  "generic_title_rule": "A generic Account Executive at Motive reads commercial: titles carry SMB, Mid-Market, Strategic, Enterprise or Commercial, and most listed seats sit in Mexico, Canada, the UK and Pakistan. Only titles naming PubSec, Public Sector, Government, SLED, State and Local or Municipal read SLED (example: Mid-Market PubSec Account Executive, Texas). With no ad and no such word, UNCLEAR.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector",
+   "PubSec",
+   "Government & Public Sector",
+   "Public Works",
+   "Mass & University Transit",
+   "Sanitation",
+   "Emergency Services",
+   "General Administration"
+  ],
+  "gov_markers": [
+   "PubSec",
+   "Public Sector",
+   "Government",
+   "SLED",
+   "State and Local",
+   "Municipal",
+   "Public Works",
+   "Public Safety",
+   "Mass Transit",
+   "K-12",
+   "Education",
+   "Sourcewell"
+  ],
+  "non_gov_markers": [
+   "SMB",
+   "Mid-Market",
+   "MM",
+   "Strategic",
+   "Enterprise",
+   "ENT",
+   "Commercial",
+   "CMRL",
+   "New Logo",
+   "Trucking",
+   "Logistics",
+   "Construction",
+   "Oil and Gas",
+   "Field Service",
+   "Food and Beverage",
+   "Agriculture",
+   "Delivery"
+  ],
+  "federal_markers": [
+   "Federal",
+   "GSA",
+   "DoD"
+  ],
+  "sources": [
+   {
+    "url": "https://gomotive.com/motive-awarded-sourcewell-cooperative-purchasing-contract-expanding-public-sector-access/",
+    "quote": "Motive serves nearly 100,000 customers from small businesses to Fortune 500 enterprises"
+   },
+   {
+    "url": "https://gomotive.com/motive-awarded-sourcewell-cooperative-purchasing-contract-expanding-public-sector-access/",
+    "quote": "Motive supports government fleets including public works, administration, public transportation, and emergency services."
+   },
+   {
+    "url": "https://gomotive.com",
+    "quote": "From waste services to construction, get complete visibility and automate your operations with custom AI solutions."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "mueller-water-products": {
+  "does": "Mueller Water Products makes fire hydrants, valves and pipe-repair products for water and gas systems, plus water metering and acoustic leak-detection technology and a Sentryx data platform. Most products are sold through waterworks distributors; the metering line also sells direct to municipalities.",
+  "buyers_why": "Its 10-K lists end users as municipalities, water and wastewater utilities, gas utilities, and fire protection and construction contractors, and says its primary end markets are repair and replacement of water infrastructure driven by municipal spending; the metering line sells directly to municipalities. The homepage also names industrial and commercial water and gas systems. An investor-deck summary suggested roughly 60-65% of sales is repair and replacement, about 10% gas utilities and industrial, and the rest new construction (not confirmed; the 10-K I read is FY2020). Leans public but short of three quarters.",
+  "generic_title_rule": "A generic Infrastructure Territory Manager, Sales Representative or Regional Account Manager at Mueller sells hydrants, valves and repair products to waterworks distributors and municipal or utility water systems, so it reads SLED-leaning when the ad names municipalities, water utilities, water districts, waterworks or public works. Gas Products reads private gas utility; Industrial, Commercial, Construction or Gas mark non-SLED. With no ad and no such word, UNCLEAR, never B2B.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Infrastructure",
+   "Waterworks",
+   "Municipal",
+   "Water Utilities",
+   "Technologies (metering, leak detection)"
+  ],
+  "gov_markers": [
+   "Municipal",
+   "Municipalities",
+   "Waterworks",
+   "Water Utility",
+   "Water District",
+   "Public Works",
+   "Water and Wastewater",
+   "Leak Detection",
+   "Metering",
+   "Hydrant",
+   "Infrastructure"
+  ],
+  "non_gov_markers": [
+   "Gas",
+   "Gas Products",
+   "Natural Gas",
+   "Industrial",
+   "Commercial",
+   "Residential",
+   "Construction",
+   "Contractor",
+   "Canada"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1350593/000135059320000066/mwa-20200930.htm",
+    "quote": "Our primary end markets are repair and replacement of water infrastructure, driven by municipal spending."
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1350593/000135059320000066/mwa-20200930.htm",
+    "quote": "Technologies sells its water metering systems, products and services directly to municipalities."
+   },
+   {
+    "url": "https://www.muellerwaterproducts.com",
+    "quote": "For utilities and industrial and commercial water and gas infrastructure systems that rely on flow control and monitoring"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "obvio": {
+  "does": "Obvio sells AI traffic-enforcement cameras (fixed poles, trailers, vehicle mounts) under its LetsDriveSafer program. They detect stop-sign running, school-zone speeding, red-light and crosswalk violations, and send suspected-violation video to local police for review. The pitch to cities is no upfront cost, funded by violators.",
+  "buyers_why": "The homepage addresses 'your city' and its schools, and its testimonials come from town police chiefs, a town manager and a county council member in Maryland. Coverage names Morningside and Colmar Manor (Prince George's County towns) running the cameras, with Bowie piloting and Cheverly testing. Every buyer found is a municipal government or its police department; no private, commercial or federal customer appears on the pages or in coverage.",
+  "generic_title_rule": "An Account Executive at Obvio sells to cities, towns, counties and police departments, so a plain Account Executive reads SLED. Only an explicit private word (private property, campus, HOA, commercial) would change that. With no ad, treat as SLED.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Cities and towns",
+   "Police departments",
+   "School zones",
+   "Municipal governments",
+   "Counties"
+  ],
+  "gov_markers": [
+   "City",
+   "Town",
+   "Municipal",
+   "Municipality",
+   "County",
+   "Police",
+   "Public Safety",
+   "School Zone",
+   "Government",
+   "Traffic Safety",
+   "SLED"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.obvio.ai",
+    "quote": "$0 upfront cost to your city, fully funded by violators"
+   },
+   {
+    "url": "https://www.obvio.ai",
+    "quote": "We partner with your city, schools, and residents from the first traffic study through long after go-live."
+   },
+   {
+    "url": "https://www.route-fifty.com/emerging-tech/2025/04/ai-backed-stop-sign-cameras-help-slow-down-drivers/404197",
+    "quote": "Both places have implemented the LetsDriveSafer initiative, powered by Obvio, a maker of traffic cameras that use AI."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "powerfleet": {
+  "does": "Powerfleet sells connected devices and its Unity software platform that track vehicles, trailers, forklifts and other equipment, covering compliance records, video safety, fuel and emissions reporting and warehouse operations. Most revenue is recurring service fees from fleet and warehouse operators.",
+  "buyers_why": "The homepage lists about 17 industries, of which Government & Municipal is one (others include Manufacturing, Oil & Gas, Food & Beverage, Construction & Heavy Equipment, Transportation, Waste & Recycling). Named customers are PepsiCo, Caterpillar, Xerox, Wincanton, Toyota, British American Tobacco and Flexivan. The only public buyers named are Israel Police and South African government fleets, plus one US school district on the Fleet Complete site. Company releases cite tens of thousands of customers. No state and local share is stated, and the three listed seats are in Europe and Latin America.",
+  "generic_title_rule": "A generic Key Account Manager or Account Manager at Powerfleet reads commercial (enterprise fleets, logistics, warehouses, OEM and carrier channels) unless it names Government, Municipal, Public Sector, Emergency Services or Public Transport. The listed seats carry only country names (Estonia, Netherlands, Brazil). With no ad and no such word, UNCLEAR, never SLED.",
+  "buyers": "business-first",
+  "confidence": "high",
+  "gov_line": [
+   "Government & Municipal",
+   "Emergency Services",
+   "Public Transport"
+  ],
+  "gov_markers": [
+   "Government",
+   "Municipal",
+   "Public Sector",
+   "State and Local",
+   "Emergency Services",
+   "Public Safety",
+   "Public Transport",
+   "Police",
+   "Fire"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Key Account",
+   "Logistics",
+   "Warehouse",
+   "Transportation",
+   "Construction",
+   "Heavy Equipment",
+   "Oil & Gas",
+   "Mining",
+   "Manufacturing",
+   "Food & Beverage",
+   "Retail",
+   "Automotive",
+   "OEM",
+   "Channel",
+   "Carrier",
+   "Agriculture",
+   "Car Rental"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.powerfleet.com/us/",
+    "quote": "PepsiCo runs over 18,000 forklifts across hundreds of warehouses in North America."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "psd-citywide": {
+  "does": "Cloud (SaaS) software for local governments: asset management, maintenance work orders, GIS mapping, permitting and licensing, planning, budgeting and building and space management in one platform, plus advisory services for asset management programs.",
+  "buyers_why": "The homepage calls it an enterprise SaaS solution for municipalities and public sector organizations and says it partners with local governments, water and wastewater authorities and parks and conservation bodies. The About page says it exists to help local governments and names Public Works crews, finance officers, building officials and facility managers; its only named customer there is the City of Port Coquitlam (Canada). No commercial or industrial segment appears on the pages read.",
+  "generic_title_rule": "At PSD Citywide an untitled Account Executive sells to municipalities and local governments, so it reads SLED. The board roles are plain Account Executive titles by US city (Dallas, New York, Newark, Oklahoma City, Kansas City) with no commercial segment words. Only a title naming Commercial, Corporate or Private Sector would change that; no page names a commercial segment.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Municipalities",
+   "Local governments",
+   "Public sector organizations",
+   "Water and wastewater authorities",
+   "Parks and conservation authorities",
+   "Public works",
+   "Building and permitting"
+  ],
+  "gov_markers": [
+   "Municipal",
+   "Local Government",
+   "Public Sector",
+   "Public Works",
+   "Water",
+   "Wastewater",
+   "City",
+   "County"
+  ],
+  "non_gov_markers": [
+   "Commercial",
+   "Private Sector",
+   "Corporate"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.psdcitywide.com",
+    "quote": "PSD Citywide is an enterprise SaaS solution for municipalities and public sector organizations."
+   },
+   {
+    "url": "https://www.psdcitywide.com/about-us",
+    "quote": "PSD Citywide exists for one reason: to help local governments serve their communities better."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "rehrig-pacific": {
+  "does": "Makes plastic roll-out carts, commercial containers, public litter containers and recycling bins for waste and recycling programs, with tracking and work-order software, and separately returnable plastic pallets, crates and totes for supply chain and direct-store delivery customers.",
+  "buyers_why": "The Waste & Recycling line says it serves its 'municipality and waste hauler customers'; Rehrig holds a Sourcewell cooperative contract (120324-REH) for carts and container services. The other lines sell returnable plastic pallets and crates to dairy, retail and grocery, foodservice, beverage and bakery customers; the homepage shows Walmart, Anheuser-Busch, McLane, Coke Southwest and Pepsi Bottling Ventures logos. Municipal cart programs are a real but minority part of a private company with a large commercial supply-chain business; no split is published.",
+  "generic_title_rule": "A Territory Sales Manager - Environmental at Rehrig sells in the Waste & Recycling line (carts and containers to municipalities and waste haulers), so Environmental, Waste, Recycling, Municipal or Cart in a title points to the public line, though haulers are private and the ad should say municipal. Supply Chain, Beverage, Dairy, Retail, Grocery, Bakery, Pallet or Direct Store Delivery marks a commercial seat. A bare Account Executive or Sales Manager is UNCLEAR, never SLED.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Municipalities",
+   "Waste and Recycling",
+   "Environmental",
+   "Sourcewell contract"
+  ],
+  "gov_markers": [
+   "Municipal",
+   "Municipality",
+   "Environmental",
+   "Waste & Recycling",
+   "Recycling",
+   "Cart",
+   "Public Works",
+   "Sourcewell"
+  ],
+  "non_gov_markers": [
+   "Supply Chain",
+   "Beverage",
+   "Dairy",
+   "Retail",
+   "Grocery",
+   "Foodservice",
+   "Bakery",
+   "Pallet",
+   "Direct Store Delivery",
+   "Hauler",
+   "Pharmaceutical",
+   "Agriculture"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.rehrigpacific.com",
+    "quote": "Comprehensive and sustainable solutions that empower our municipality and waste hauler customers to do more."
+   },
+   {
+    "url": "https://www.sourcewell-mn.gov/cooperative-purchasing/120324-REH",
+    "quote": "Sourcewell contract 120324-REH gives access to the following types of goods and services:"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "sensys-gatso-group": {
+  "does": "Automated traffic enforcement: fixed, mobile and in-vehicle speed cameras, red-light and average-speed enforcement, plate recognition and low-emission-zone enforcement, with back-office case software and managed services that run the program for the customer under multi-year contracts.",
+  "buyers_why": "Buyers are road authorities, cities and police. In the US, the subsidiary Sensys Gatso USA holds city and village contracts, including Grinnell and other Iowa cities (13 Iowa programs per a press release), Amsterdam and Albany NY, Cedar Rapids, Pawtucket RI, Parma Heights OH, Lake Zurich IL and Longmont CO. Elsewhere: the Swedish Transport Administration, Bochum in Germany, Victoria in Australia, Saudi Arabia. No private buyers are named on the pages. The board seat is a Dutch-market Area Sales Manager in the Netherlands.",
+  "generic_title_rule": "Sales Manager at Sensys Gatso sells enforcement programs to road authorities, cities and police, so even an untitled Area Sales Manager reads public sector. The board's seat is Dutch, English and German speaking, so it covers European authorities, not US SLED. Words that would change it: Fleet, Private, Parking, Access Control (the company also sells vehicle monitoring and access control), or Federal.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Road authorities",
+   "Local and national authorities",
+   "Cities and municipalities",
+   "School-zone enforcement",
+   "Traffic Enforcement as a Service"
+  ],
+  "gov_markers": [
+   "Authorities",
+   "Road Authority",
+   "Municipal",
+   "City",
+   "Police",
+   "Government",
+   "Traffic Safety",
+   "Enforcement"
+  ],
+  "non_gov_markers": [
+   "Fleet",
+   "Private",
+   "Parking",
+   "Access Control"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://news.cision.com/sensys-gatso-group-ab/r/sensys-gatso-receives-traas-contract-for-traffic-safety-in-grinnell--ia--worth-sek-15-million-and-co,c3905554",
+    "quote": "Sensys Gatso USA now has 13 contracted automated traffic enforcement programs in the state."
+   },
+   {
+    "url": "https://news.cision.com/sensys-gatso-group-ab/r/sensys-gatso-receives-traas-contract-for-traffic-safety-in-grinnell--ia--worth-sek-15-million-and-co,c3905554",
+    "quote": "has executed a five-year base-term automated speed enforcement contract with the City of Grinnell, IA."
+   },
+   {
+    "url": "https://www.sensysgatso.com",
+    "quote": "in close partnership with local and national authorities around the world"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "sewerai": {
+  "does": "Software for sewer and underground pipe inspection: AutoCode reads CCTV inspection video and assigns NASSCO PACP, LACP and MACP defect codes; PIONEER holds inspection records, asset history and compliance documents and builds capital plans on a map. Sold by subscription to utilities, contractors and engineers.",
+  "buyers_why": "Its home page says 'trusted by 2,000+ cities nationwide' and names utilities, contractors and engineers as audiences. The customer-stories page lists nine municipal or utility customers (Houston, Phoenix, Mesa, Madison, DELCORA, Macomb County, Sonoma County Water, Village of Schaumburg, plus PG&E, an investor-owned utility and so a private buyer) and four contractors or engineering firms that serve municipalities. Contractors and engineering firms are a second, private buyer group whose size is not stated. The only listed ad is titled Municipal.",
+  "generic_title_rule": "An Account Executive at SewerAI reads municipal and utility by default (the listed seat is 'Account Executive, Municipal'). Titles naming Contractor, Engineering Firm, Partner or Channel sell to private firms and read private, even though that work is done for cities; investor-owned utility seats are private. With no ad and no such word, lean SLED, with contractors as the exception to check.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Municipal",
+   "Utilities",
+   "Water Utilities",
+   "Cities and Counties",
+   "Public Utility"
+  ],
+  "gov_markers": [
+   "Municipal",
+   "Municipality",
+   "Utility",
+   "Utilities",
+   "Water",
+   "Wastewater",
+   "Sewer",
+   "City",
+   "County",
+   "Public Sector",
+   "Government",
+   "SLED",
+   "State and Local"
+  ],
+  "non_gov_markers": [
+   "Contractor",
+   "Engineering Firm",
+   "Engineering",
+   "Implementation Partner",
+   "Partner",
+   "Channel",
+   "Investor-Owned"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.sewerai.com/customers",
+    "quote": "From mid-size municipalities to the largest water systems in the US and Canada"
+   },
+   {
+    "url": "https://www.sewerai.com",
+    "quote": "TRUSTED BY 2,000+ CITIES NATIONWIDE"
+   },
+   {
+    "url": "https://www.sewerai.com/customers",
+    "quote": "HK Solutions Group serves municipalities across the U.S."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "urban-sdk": {
+  "does": "Subscription software and data giving public agencies road-level speed, volume, travel-time, congestion and collision-risk figures without hardware, plus tools for traffic-calming requests, speeding and crash hotspots, police enforcement case management and emergency response planning.",
+  "buyers_why": "Customers are public agencies: police, sheriffs and highway patrols; city and county public works and public safety; state DOTs and planning organizations; transit agencies and school districts. The homepage claims 300+ communities in North America, 50+ Florida organizations and a growing number of Georgia customers, and names Hendry County, Athens-Clarke County, Nevada DOT and Santa Fe MPO. Third-party pages add Florida DOT, Florida Highway Patrol and North Florida TPO. The only private customer found is one rail operator; no revenue split is stated.",
+  "generic_title_rule": "Account Executive and Account Manager at Urban SDK sell geospatial SaaS to government agencies (cities, counties, DOTs, MPOs, police), so an untitled seat reads SLED; job ads found describe long GovTech buying cycles, Vision Zero and Safe Streets for All work. A title naming Enterprise, Commercial, Private Sector or Federal would change that. With no ad, lean SLED.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Public Works",
+   "Public Safety",
+   "Public Transit",
+   "School Districts",
+   "Emergency Management",
+   "State DOT",
+   "Public Sector"
+  ],
+  "gov_markers": [
+   "Public Works",
+   "Public Safety",
+   "Police",
+   "Sheriff",
+   "DOT",
+   "MPO",
+   "County",
+   "Municipal",
+   "Public Sector",
+   "GovTech",
+   "Government",
+   "Transit",
+   "School District"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Commercial",
+   "Private Sector"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.urbansdk.com",
+    "quote": "Empowering police, sheriffs, and highway patrols with proactive traffic enforcement case management tools."
+   },
+   {
+    "url": "https://www.urbansdk.com",
+    "quote": "See how public sector leaders succeed with Urban SDK."
+   },
+   {
+    "url": "https://www.urbansdk.com",
+    "quote": "Hendry joins 50+ Florida organizations utilizing Urban SDK's platform"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "vertigis": {
+  "does": "Geospatial software built on Esri ArcGIS: network management for utilities (VertiGIS Networks), a web app builder (Studio), facility management and products for public works, permitting and citizen engagement, sold with support, services and training.",
+  "buyers_why": "Industry pages cover public sector (smart cities, digital government), telecommunications, utilities (electric, gas, water, wastewater), industry and commercial, real estate, oil and gas, transportation, and architecture, engineering and construction; public safety and mining also appear in the menu. Public-sector customer stories name cities and councils (Houston, Austin, Brooklyn Park, Troy), police forces and water or sanitary districts (Central Contra Costa Sanitary District). A real public line sits beside larger private utility, telecom and enterprise lines; no split is published and many named public customers are outside the US.",
+  "generic_title_rule": "A generic Account Executive or Inside Sales Representative at VertiGIS does not settle itself: the buyer could be a city, a utility, a telecom, oil and gas or an enterprise. Account Executive, Utilities sells to electric, gas and water network operators, a private and public mix, so it is UNCLEAR without the ad. Public Sector, Government, Municipal or Local Government in a title marks SLED. The three board seats are Homeoffice roles, one German-language. With no ad and no such word, UNCLEAR, not B2B.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector",
+   "Smart cities and digital government services",
+   "Public Safety"
+  ],
+  "gov_markers": [
+   "Public Sector",
+   "Government",
+   "Municipal",
+   "Local Government",
+   "City",
+   "Smart City",
+   "Public Safety",
+   "Water",
+   "Wastewater"
+  ],
+  "non_gov_markers": [
+   "Telecom",
+   "Telecommunications",
+   "Oil & Gas",
+   "Enterprise",
+   "Commercial",
+   "Real Estate",
+   "Mining",
+   "AEC",
+   "Construction",
+   "Industry"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.vertigis.com/industries/public-sector/",
+    "quote": "Build trust through citizen engagement and transparent, community-focused policies."
+   },
+   {
+    "url": "https://www.vertigis.com",
+    "quote": "Industry-specific solutions for electric, gas, water, and wastewater"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "voda-ai": {
+  "does": "VODA.ai sells decision-support software that applies machine learning to a water utility's own pipe, break, work-order and meter records to flag the pipes and meters most likely to fail. Uses include main replacement planning, leak-logger placement, capital planning, condition assessment and lead service line programs.",
+  "buyers_why": "The site says it serves water utilities and organizations responsible for water infrastructure and is deployed by utilities in 31 states. Named customers are public: Las Vegas Valley Water District, Tucson Water, City of Plano, Eastern Municipal Water District, Southern Nevada Water Authority, Rock Hill. Veolia and engineering firms (Arcadis, HDR, Brown & Caldwell) appear as logos only, with no relationship stated. Job postings say public and private water utilities; no investor-owned utility is named.",
+  "generic_title_rule": "An Account Executive at VODA.ai sells software to water utilities, nearly all municipal or district-owned, so it reads SLED even with no public-sector word. Region words (East, West, Southeast, Central, Great Lakes) and cities do not change that. Only a title naming Private, Consulting, Partner or Channel would read non-SLED. With no ad, treat as SLED.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Water Utilities",
+   "Municipal and regional water utilities",
+   "Water districts",
+   "Public Works"
+  ],
+  "gov_markers": [
+   "Water Utility",
+   "Water Utilities",
+   "Municipal",
+   "Water District",
+   "Public Works",
+   "Utility",
+   "Utilities",
+   "Water"
+  ],
+  "non_gov_markers": [
+   "Private",
+   "Consulting",
+   "Engineering Firm",
+   "Partner",
+   "Channel",
+   "Veolia"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.voda.ai",
+    "quote": "VODA.ai serves water utilities and organizations responsible for water infrastructure."
+   },
+   {
+    "url": "https://www.voda.ai",
+    "quote": "VODA.ai is a decision support software for water utilities."
+   },
+   {
+    "url": "https://www.voda.ai/about",
+    "quote": "100+ utility executives from 78 water utilities at the Smart Water Summit selected VODA.ai as the Best Smart Water Solution."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "wastequip": {
+  "does": "Makes and sells waste-handling equipment: compactors, balers, front- and rear-load dumpsters, roll-off containers, self-dumping hoppers, trash cans and roll-out carts, plus trucks, trailers, parts, service and financing, under about 12 brands (Wastequip, Toter, Galbreath, Amrep, ConFab, Mountain Tarp and others).",
+  "buyers_why": "Its About page says it has strong partnerships with waste haulers, municipalities, and industrial, commercial and institutional clients across North America. Haulers, industrial sites and commercial properties are private buyers; municipalities buy carts and containers, and Wastequip holds Sourcewell cooperative-purchasing contracts (010825-WQI for containers, dumpsters and roll-offs; a Toter roll-out cart contract) that public agencies can use. No split of public versus private sales is published.",
+  "generic_title_rule": "An Outside Sales Representative at Wastequip (the board seat lists 4 locations) reads as a commercial seat selling dumpsters, compactors, containers and parts to haulers, dealers and commercial and industrial accounts. Only words like Municipal, Government, Cart, Toter, Sourcewell or Public Works place a seat in the public line. With no ad and no such word, UNCLEAR, never SLED.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Municipalities",
+   "Sourcewell cooperative contract",
+   "Institutional clients"
+  ],
+  "gov_markers": [
+   "Municipal",
+   "Municipality",
+   "Government",
+   "Local Government",
+   "Public Works",
+   "Sourcewell",
+   "Toter",
+   "Cart"
+  ],
+  "non_gov_markers": [
+   "Hauler",
+   "Waste Hauler",
+   "Industrial",
+   "Commercial",
+   "Dealer",
+   "Roll-Off",
+   "Compactor",
+   "Dumpster",
+   "Environmental"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.wastequip.com/about-us",
+    "quote": "strong partnerships with waste haulers, municipalities, and various industrial"
+   },
+   {
+    "url": "https://www.sourcewell-mn.gov/cooperative-purchasing/010825-WQI",
+    "quote": "Sourcewell contract 010825-WQI gives access to the following types of goods and services:"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "wavetronix": {
+  "does": "Radar sensors and software that detect and count vehicles at signalized intersections and on motorways: stop-bar detectors, a dilemma-zone safety system, motorway and midblock data systems, and the TimingGuide signal-timing add-on. Sold as hardware with software for traffic signal and highway operations.",
+  "buyers_why": "Buyers are transportation agencies. The homepage carries testimonials from Delaware DOT, Montana DOT and the City of Lehi, Utah, plus a row of state and country logos, and its motorway system is described as letting agencies share data. A regional sales-manager ad says the team works with traffic engineers, transportation agencies, consultants and industry leaders; consultants and signal contractors may be a channel, but the end user is the agency. It also sells abroad (UK, Poland, UAE, Singapore logos). The pages give no revenue split or private-buyer line.",
+  "generic_title_rule": "Sales Manager at Wavetronix is a regional technical-sales seat named by territory (Great Lakes, TN, Upper Midwest) selling traffic detection to transportation agencies and the engineers and consultants who specify for them, so a plain Sales Manager reads SLED. Words that change it: Federal, International, Export, Distributor, OEM or a non-US country. With no ad, lean SLED, but read the ad for a private-only or export territory.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Transportation agencies",
+   "State DOTs",
+   "Traffic managers and engineers",
+   "Agencies"
+  ],
+  "gov_markers": [
+   "DOT",
+   "Department of Transportation",
+   "Transportation Agency",
+   "Traffic Engineer",
+   "County",
+   "Municipal",
+   "City",
+   "Public Agency"
+  ],
+  "non_gov_markers": [
+   "Integrator",
+   "Distributor",
+   "Consultant",
+   "OEM",
+   "Channel",
+   "International",
+   "Export"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.wavetronix.com",
+    "quote": "Share data with multiple agencies."
+   },
+   {
+    "url": "https://www.wavetronix.com",
+    "quote": "The detection system that was there just wasn't handling the amount of truck traffic, so we needed another solution."
+   },
+   {
+    "url": "https://www.builtinchicago.org/job/sales-manager-upper-midwest/11013567",
+    "quote": "including traffic engineers, transportation agencies, consultants, and industry leaders."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
+ },
+ "xylem": {
+  "does": "Xylem makes and sells water technology: pumps, treatment and filtration equipment, smart water meters and networks (Sensus), and analytics software and services. Products go into water and wastewater utilities, industrial plants, commercial buildings and homes.",
+  "buyers_why": "The site names utility markets (Municipal Drinking Water, Municipal Wastewater, Utility Infrastructure, Water Reuse) beside industrial and commercial ones (Buildings & Facilities, Data Centers, Food & Beverage, Healthcare, Metals & Mining, Oil & Gas, Pharmaceutical). Its 10-K says the utility market includes public, private and public-private entities and that Applied Water serves commercial, residential and industrial customers. A search summary of its 2024 investor-day slide put utilities near 45% of revenue and industrial near 45% (not confirmed). US municipal share is not stated.",
+  "generic_title_rule": "A generic Sales Representative, Territory Manager or Executive Sales Representative at Xylem reads commercial or industrial (Applied Water, dewatering, building services, industrial treatment) unless it names Utility, Municipal, Water Infrastructure, Wastewater, Sensus, Smart Water or Metering. Most listed titles carry only a city. With no ad and no such word, UNCLEAR, never SLED by default. Treatment and Aftermarket can be municipal or industrial: read the ad.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Municipal Drinking Water",
+   "Municipal Wastewater",
+   "Utility Infrastructure",
+   "Water Reuse",
+   "Water Infrastructure",
+   "Utilities"
+  ],
+  "gov_markers": [
+   "Utility",
+   "Utilities",
+   "Municipal",
+   "Water Infrastructure",
+   "Wastewater",
+   "Sensus",
+   "Smart Water",
+   "Metering",
+   "Water Utility",
+   "Public Works"
+  ],
+  "non_gov_markers": [
+   "Industrial",
+   "Applied Water",
+   "Building Services",
+   "Commercial",
+   "Residential",
+   "Dewatering",
+   "Rental",
+   "Food & Beverage",
+   "Pharmaceutical",
+   "Mining",
+   "Oil & Gas",
+   "Data Center",
+   "Pools",
+   "Aquatics",
+   "Agriculture",
+   "Evoqua",
+   "OEM",
+   "Inside Sales"
+  ],
+  "federal_markers": [
+   "Federal",
+   "DoD",
+   "Navy",
+   "Military"
+  ],
+  "sources": [
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1524472/000152447221000008/xyl-20201231.htm",
+    "quote": "The utility market includes public, private and public-private entities"
+   },
+   {
+    "url": "https://www.sec.gov/Archives/edgar/data/1524472/000152447221000008/xyl-20201231.htm",
+    "quote": "The industrial market includes customers who require similar water and wastewater infrastructure networks"
+   },
+   {
+    "url": "https://www.xylem.com/en-us/about-xylem/",
+    "quote": "across utility, industrial, commercial, and residential markets worldwide"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-pw-2026-12-03"
  }
 }

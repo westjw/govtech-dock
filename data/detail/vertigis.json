@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://www.vertigis.com/news/vertigis-neo-enters-its-next-phase-powering-real-time-ai-driven-geospatial-workflows/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VertiGIS provides geospatial software and solutions designed to manage assets, optimize workflows, and support data-driven decisions. The platforms are built to enhance Esri's ArcGIS and support the full asset lifecycle from planning and design through operations and maintenance. Solutions are organized around specific industries including public sector, telecom, utilities, industry and commercial real estate, oil and gas, transportation, and architecture, engineering, and construction.",
+   "For the public sector specifically, the solutions support smart cities and digital government services, improving transparency and citizen engagement. Utility customers use the solutions for network management, outage response, and spatial planning across electric, gas, water, and wastewater systems."
+  ],
+  "quote": {
+   "text": "VertiGIS empowers organizations with advanced geospatial software and solutions to manage assets, optimize workflows, and make smarter, data-driven decisions.",
+   "url": "https://www.vertigis.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vertigis.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vertigis.com/customers/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vertigis.com"
+   ],
+   [
+    "https://www.vertigis.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

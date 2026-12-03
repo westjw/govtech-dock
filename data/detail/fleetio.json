@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Fleetio provides a platform to manage fleet maintenance whether performed in-house, outsourced, or both. The product tracks maintenance across any size or type of fleet, including trucking and freight operations. It claims to power a large number of fleet assets for its customer base.",
+   "The fleet maintenance solution covers work orders, parts inventory, technician assignments, and preventive maintenance scheduling. It also includes digital inspections and issue escalation through a mobile tool for drivers and operators. The system connects fleets to a network of outside maintenance shops as an alternative or complement to in-house service."
+  ],
+  "quote": {
+   "text": "One place to run fleet maintenance",
+   "url": "https://www.fleetio.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.fleetio.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.fleetio.com/solutions/fleet-maintenance-software",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.fleetio.com"
+   ],
+   [
+    "https://www.fleetio.com/solutions/fleet-maintenance-software"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}
