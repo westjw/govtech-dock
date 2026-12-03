@@ -285333,8 +285333,8 @@
     "category": "Fleet & Asset Mgmt",
     "description": "Cloud 811 ticket management software that utilities, municipalities and contract locators use to screen, route, document and respond to locate requests",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "paylocity",
+      "ref": "https://recruiting.paylocity.com/recruiting/jobs/All/e59abee0-efc3-46c6-a3e3-a6ff4612cbdd/Korterra-Inc"
     },
     "hiring": {
       "status": "Unknown",
@@ -285350,7 +285350,9 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://korterra.com",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages name municipalities and public utilities as users alongside private pipeline, telecom, and locating companies, directly supporting a government buyer and also naming non-government buyers."
+    "scope_note": "The pages name municipalities and public utilities as users alongside private pipeline, telecom, and locating companies, directly supporting a government buyer and also naming non-government buyers.",
+    "ats_note": "wired 2026-12-03: korterra.com/about/careers links to the board (seen 2 times); the board names \"Korterra Inc\"; 1 posting read",
+    "board_owner": "Korterra Inc"
   },
   {
     "id": "topodot",
@@ -285391,8 +285393,8 @@
     "category": "Streets",
     "description": "Weigh station bypass and toll payment service for trucking fleets, plus bypass-site infrastructure and screening tools for state enforcement agencies",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "workable",
+      "ref": "prepass"
     },
     "hiring": {
       "status": "Unknown",
@@ -285403,7 +285405,8 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-03",
-    "researched": true
+    "researched": true,
+    "ats_note": "wired 2026-12-03: prepass.com/careers links to the board (seen 3 times); the board names \"PrePass\"; 21 postings read"
   },
   {
     "id": "exodigo",

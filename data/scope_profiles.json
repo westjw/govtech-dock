@@ -5276,5 +5276,52 @@
   ],
   "read_on": "2026-12-03",
   "by": "agent:scope-profiles-fmx-2026-12-03"
+ },
+ "prepass": {
+  "does": "PrePass (Phoenix, AZ; part of HELP Inc.) runs North America's largest weigh station bypass and toll payment service for trucking fleets, plus compliance products, safety alerts, and bypass-site infrastructure and screening tools it builds and maintains for state enforcement agencies at no cost to the states.",
+  "buyers_why": "Its customers who pay are fleets, for-hire carriers and owner-operators (its own home page lists them). States and enforcement agencies are partners who receive bypass infrastructure and safety data at no cost to them, so government is a partner rather than a buyer and its sales seats sell to trucking companies.",
+  "generic_title_rule": "At PrePass a bare 'Account Executive', 'Sales Manager' or 'Business Development' seat sells bypass and toll services to fleets and carriers, a private trucking sale. Do not place it on the public side. Read it as SLED or MIXED only when the title or ad names state agencies, DOTs, enforcement, or government partnerships; otherwise B2B or UNCLEAR.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Government Solutions (bypass infrastructure and 360 SmartView safety alerts for ",
+   "state enforcement agencies and DOTs as infrastructure partners"
+  ],
+  "gov_markers": [
+   "state agencies",
+   "enforcement",
+   "government partners",
+   "Government Solutions",
+   "bypass infrastructure",
+   "DOT",
+   "public agencies"
+  ],
+  "non_gov_markers": [
+   "fleet",
+   "carrier",
+   "owner-operator",
+   "for-hire",
+   "toll management",
+   "PrePass Plus",
+   "driver",
+   "trucking"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://prepass.com/about/",
+    "quote": "build and maintain bypass infrastructure at no cost to states"
+   },
+   {
+    "url": "https://prepass.com/",
+    "quote": "Whether you're a private fleet, for-hire carrier, or owner-operator, we have a solution tailored to your needs."
+   },
+   {
+    "url": "https://prepass.com/about/",
+    "quote": "we exist to empower fleets and public agencies"
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-2026-12-03"
  }
 }
