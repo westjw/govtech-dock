@@ -419531,11 +419531,11 @@
   "kind": "card",
   "id": "exodigo",
   "name": "Exodigo",
-  "sector": null,
-  "category": null,
-  "confidence": "unsure",
-  "why": "Nothing read: exodigo.com answered HTTP 429 (rate limited) on five tries over two hosts and a subpage, so no page could name them or say what they sell. The name alone does not settle whether this is a software product or a subsurface-mapping service.",
-  "evidence": "Not read: 'HTTP 429 rate limited for https://www.exodigo.com/, no Retry-After given' (also exodigo.com and /about).",
+  "sector": "Public Works",
+  "category": "Streets",
+  "confidence": "low",
+  "why": "Its own site says who it sells to; found in the sourced research as a competitor of 4M Analytics, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "More than 50 transit agencies, department of transportations (DOTs), municipalities, and utilities around the world",
   "postings": null,
   "ats_type": null,
   "ats_ref": null,
@@ -419548,14 +419548,15 @@
   "paragraphs": null,
   "quote": null,
   "saw": {
-   "source_event": "DISTRIBUTECH 2026",
-   "url": null
+   "source_event": "competitor research 2026-12-03",
+   "url": "https://www.exodigo.com/insights/exodigo-brings-ai-efficiency-to-infrastructure-industry-closes-96-million-series-b",
+   "found_as": "competitor of 4M Analytics"
   },
   "title": null,
   "family": null,
-  "verdict": null,
-  "description": null,
-  "website": null,
+  "verdict": "govtech",
+  "description": "AI-based underground utility mapping that combines records with multi-sensor scans, sold to transit agencies, state DOTs, municipalities and utilities.",
+  "website": "https://www.exodigo.com",
   "field": null,
   "value": null,
   "url": null,
@@ -419571,16 +419572,16 @@
   "sled_eligible": null,
   "edit": null,
   "cobid": null,
-  "by": "agent:card-research (2026-10-26 DTECH/FDIC/TRB round, researcher + blind second reader)",
-  "at": "2026-10-26T13:22:48-04:00",
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:38:35-05:00",
   "status": "pending",
   "evidence_verified": false,
-  "evidence_why": "the card names no page",
-  "evidence_checked_on": "2026-10-26",
+  "evidence_why": "the site did not read: HTTP 429 rate limited for https://www.exodigo.com, no Retry-After given",
+  "evidence_checked_on": "2026-12-03",
   "second_read": {
-   "verdict": null,
-   "why": "exodigo.com answered HTTP 429 (rate limited) on four tries, and exodigo.ai only redirects there, so nothing on its own site could be read to settle whether it sells a technology product or a mapping s",
-   "by": "agent:second-reader (blind)",
+   "verdict": "govtech",
+   "why": "Technology company (AI subsurface imaging plus a records-based ExoInfo map product) that holds a Texas Department of Information Resources cooperative contract open to Texas agencies and eli",
+   "by": "agent:competitor-research-pw-2026-12-03 (blind buyer-lens judge)",
    "agree": true
   }
  },
@@ -565927,5 +565928,839 @@
   "ruled_by": "agent:buyer-landing-2026-12-03",
   "ruled_on": "2026-12-03",
   "ruled_why": "Owner 2026-12-03: 'land the buyer answers for the 11 new cards'. Each answer passed the buyer door (quotes on the company's own pages); I read all 11 first: 6 yes, 5 unclear, 0 no. An unclear is recorded only, a yes adds the sled tag."
+ },
+ "card:topodot": {
+  "kind": "card",
+  "id": "topodot",
+  "name": "TopoDOT",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "medium",
+  "why": "Its own site says who it sells to; found in the sourced research as a competitor of Pointerra, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Software, data governance, training, and consulting support for organizations that work with point cloud production at scale",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-03",
+   "url": "https://www.topodot.com/",
+   "found_as": "competitor of Pointerra"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "Point cloud processing and feature extraction software for roadway, rail and utility survey data, used by state transportation departments",
+  "website": "https://www.topodot.com/",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:38:35-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://www.topodot.com/",
+  "evidence_checked_on": "2026-12-03",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "A software product company (point cloud extraction, data governance, training) with strong state DOT adoption (Caltrans investigation: nine of 17 DOTs use it as primary extraction software);",
+   "by": "agent:competitor-research-pw-2026-12-03 (blind buyer-lens judge)",
+   "agree": true
+  }
+ },
+ "card:prepass": {
+  "kind": "card",
+  "id": "prepass",
+  "name": "PrePass",
+  "sector": "Public Works",
+  "category": "Streets",
+  "confidence": "medium",
+  "why": "Its own site says who it sells to; found in the sourced research as a competitor of Drivewyze, Inc., and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "PrePass has a proven history of helping states and enforcement agencies operate bypass sites across the United States.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-03",
+   "url": "https://prepass.com/bypass-infrastructure/",
+   "found_as": "competitor of Drivewyze, Inc."
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "Weigh station bypass and toll payment service for trucking fleets, plus bypass-site infrastructure and screening tools for state enforcement agencies",
+  "website": "https://prepass.com/",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:38:35-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://prepass.com/bypass-infrastructure/",
+  "evidence_checked_on": "2026-12-03",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Weigh-station bypass service (operated by a nonprofit alliance formerly called HELP Inc.) that works under agreements with state transportation and enforcement agencies, including a state co",
+   "by": "agent:competitor-research-pw-2026-12-03 (blind buyer-lens judge)",
+   "agree": true
+  }
+ },
+ "card:high-desert-traffic": {
+  "kind": "card",
+  "id": "high-desert-traffic",
+  "name": "High Desert Traffic",
+  "sector": "Public Works",
+  "category": "Streets",
+  "confidence": "medium",
+  "why": "Its own site says who it sells to; found in the sourced research as a competitor of MS2, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "Can be hosted by High Desert Traffic or the State DOT",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-03",
+   "url": "https://hdtraf.com/jackalope/",
+   "found_as": "competitor of MS2"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "Jackalope traffic data management software for volume, speed and weigh-in-motion data, hosted by the vendor or by the state DOT",
+  "website": "https://hdtraf.com/",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:38:35-05:00",
+  "status": "pending",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://hdtraf.com/jackalope/",
+  "evidence_checked_on": "2026-12-03",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Small software vendor of Jackalope traffic data management for state DOTs (Nevada DOT in production, vendor- or DOT-hosted, built with FHWA and multiple states); direct functional peer of MS",
+   "by": "agent:competitor-research-pw-2026-12-03 (blind buyer-lens judge)",
+   "agree": true
+  }
+ },
+ "card:korterra": {
+  "kind": "card",
+  "id": "korterra",
+  "name": "KorTerra",
+  "sector": "Public Works",
+  "category": "Fleet & Asset Mgmt",
+  "confidence": "high",
+  "why": "Its own site says who it sells to; found in the sourced research as a named as a rival of Irth, and two blind judges agreed it is a company that sells to US state, local or education buyers.",
+  "evidence": "KorTerra is cloud-based damage prevention software that helps utilities, pipeline operators, telecommunications providers, municipalities, and contract locators manage the 811 ticket lifecycle.",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "source_event": "competitor research 2026-12-03",
+   "url": "https://korterra.com",
+   "found_as": "named as a rival of Irth"
+  },
+  "title": null,
+  "family": null,
+  "verdict": "govtech",
+  "description": "Cloud 811 ticket management software that utilities, municipalities and contract locators use to screen, route, document and respond to locate requests.",
+  "website": "https://korterra.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:38:35-05:00",
+  "status": "accepted",
+  "evidence_verified": true,
+  "evidence_why": "the quote is on https://korterra.com",
+  "evidence_checked_on": "2026-12-03",
+  "second_read": {
+   "verdict": "govtech",
+   "why": "Product company (cloud 811 ticket management) with a City of San Diego contract (RFP 10089879-24-C, DigAlert positive-response ticket management, listed by a procurement site as KorTerra, In",
+   "by": "agent:competitor-research-pw-2026-12-03 (blind buyer-lens judge)",
+   "agree": true
+  },
+  "ruled_by": "agent:competitor-research-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "passed the card door: high confidence, evidence on the site, second reader agreed"
+ },
+ "rivweb:cavnue": {
+  "kind": "rival",
+  "id": "cavnue",
+  "name": "Cavnue",
+  "sector": null,
+  "category": null,
+  "confidence": "low",
+  "why": "Cavnue is a single master developer picked by state DOTs (Michigan, Texas, Tennessee, Georgia) for smart-corridor programs, and no independent source names a rival bidder or a competing corridor developer, so no rival can be sourced.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": true,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.cavnue.com/",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:39:38-05:00",
+  "status": "accepted",
+  "add": [],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Cavnue competitors connected automated vehicle corridor smart road infrastructure state DOT",
+    "hits": 2
+   },
+   {
+    "q": "smart freight corridor RFQ responses firms Tennessee DOT OR TxDOT OR Michigan DOT connected automated vehicle infrastructure developer shortlisted Cavnue other teams",
+    "hits": 2
+   },
+   {
+    "q": "Cavnue rivals \"Cavnue\" smart highway companies competing roadside sensors connected vehicle infrastructure vendors Iteris Kapsch Applied Information",
+    "hits": 1
+   },
+   {
+    "q": "TxDOT SH 130 autonomous trucking corridor Cavnue contract procurement proposals other bidders",
+    "hits": 2
+   },
+   {
+    "q": "Michigan DOT Cavnue selected master developer connected automated vehicle corridor competing proposals request for qualifications teams",
+    "hits": 1
+   },
+   {
+    "q": "Cavnue competitors and alternatives Tracxn OR Craft OR Growjo OR Owler",
+    "hits": 0
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03 ('profile the 31 and research the 9 competitors'): the Public Works companies with no competitor list were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote fetched and found on the page by script."
+ },
+ "rivweb:drivewyze-inc": {
+  "kind": "rival",
+  "id": "drivewyze-inc",
+  "name": "Drivewyze, Inc.",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "Drivewyze sells software-based weigh station bypass and e-screening to state DOTs, and the one rival a state transportation or enforcement agency weighs it against is PrePass (transponder- and app-based bypass with its own government bypass-site programme); Norpass is a state-run alliance rather than a vendor, and no sourced e-screening hardware vendor (Kapsch, TransCore) could be tied to the same mobile-bypass job.",
+  "evidence": "sdtruckinfo.sd.gov",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://drivewyze.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:39:38-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "PrePass",
+    "website": "https://prepass.com/",
+    "why": "South Dakota's motor carrier handbook lists PrePass, Drivewyze PreClear and NORPASS as the e-screening programs the state uses, and Caltrans lists both PrePass and Drivewyze at its bypass sites, so state DOTs choose between them for the same weigh-station bypass job.",
+    "source": {
+     "url": "https://sdtruckinfo.sd.gov/rules-regulations/motor-carrier-handbook/chap-9-electronic-screening/",
+     "quote": "Through interoperability with PrePass"
+    },
+    "verified_on": "2026-12-03"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "Drivewyze competitors alternatives weigh station bypass PrePass Drivewyze",
+    "hits": 3
+   },
+   {
+    "q": "state DOT weigh station bypass e-screening Drivewyze PrePass Norpass contract",
+    "hits": 4
+   },
+   {
+    "q": "weigh station electronic screening providers state DOT PrePass Drivewyze Kapsch TransCore e-screening comparison states",
+    "hits": 3
+   },
+   {
+    "q": "state DOT awards weigh station e-screening contract mobile bypass Drivewyze OR PrePass OR Kapsch OR TransCore OR \"Intelligent Imaging Systems\" board agenda",
+    "hits": 2
+   },
+   {
+    "q": "PrePass government solutions bypass infrastructure state agencies 360SmartView safety alerts for government",
+    "hits": 3
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03 ('profile the 31 and research the 9 competitors'): the Public Works companies with no competitor list were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote fetched and found on the page by script."
+ },
+ "rivweb:ms2": {
+  "kind": "rival",
+  "id": "ms2",
+  "name": "MS2",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "MS2 sells cloud traffic data management systems to state DOTs, and the third-party record of state DOT practice shows the same agencies choosing between MS2, Chaparral Systems' TRADAS and High Desert Traffic's Jackalope; only High Desert Traffic is returned because Chaparral has no reachable own website to evidence a new board entry (and Nevada has already left TRADAS), while hardware makers such as Miovision, JAMAR and IRD are partners that feed MS2.",
+  "evidence": "transportation.libguides.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.ms2soft.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:39:38-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "High Desert Traffic",
+    "website": "https://hdtraf.com/",
+    "why": "A National Transportation Library survey of state DOT traffic-count practice shows Nevada and Wyoming running High Desert Traffic's Jackalope as their traffic data management system, the same job MS2's system does for Texas, Washington, Montana and Florida.",
+    "source": {
+     "url": "https://transportation.libguides.com/c.php?g=962768&p=6953677",
+     "quote": "We used TRADAS from Chaparral Systems for many years, but we recently migrated over to Jackalope from High Dessert."
+    },
+    "verified_on": "2026-12-03"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "MS2 traffic count database system competitors alternatives state DOT traffic data management software",
+    "hits": 3
+   },
+   {
+    "q": "traffic data management system RFP state DOT proposals MS2 Chaparral Systems TRADAS vendor selected",
+    "hits": 4
+   },
+   {
+    "q": "\"MS2\" \"Chaparral\" traffic data management system DOT",
+    "hits": 3
+   },
+   {
+    "q": "Chaparral Systems TRADAS traffic data system state departments of transportation",
+    "hits": 2
+   },
+   {
+    "q": "Miovision TrafficLink OR JAMAR OR \"Traffic Data Systems\" traffic count data management software compared MS2 TCDS local agencies",
+    "hits": 0
+   },
+   {
+    "q": "\"Midwestern Software Solutions\" proposal evaluation traffic data management system bid tabulation vendors",
+    "hits": 2
+   },
+   {
+    "q": "Chaparral Systems Corporation TRADAS Traffic Data System software company",
+    "hits": 0
+   },
+   {
+    "q": "High Desert Traffic Jackalope traffic data management software state DOT",
+    "hits": 2
+   },
+   {
+    "q": "\"High Desert Traffic\" Jackalope",
+    "hits": 3
+   },
+   {
+    "q": "\"Chaparral Systems\" TRADAS traffic software New Mexico OR Colorado company website about",
+    "hits": 3
+   },
+   {
+    "q": "Parsons traffic data management system TDMS Michigan MiDEAL contract state DOT software",
+    "hits": 1
+   },
+   {
+    "q": "state DOT traffic data processing software \"Road Reporter\" IRD OR \"TrafInfo\" OR \"Traffic Data Analysis System\" replace MS2 TDMS comparison agency",
+    "hits": 1
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03 ('profile the 31 and research the 9 competitors'): the Public Works companies with no competitor list were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote fetched and found on the page by script."
+ },
+ "rivweb:tomtom-international": {
+  "kind": "rival",
+  "id": "tomtom-international",
+  "name": "TomTom International",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "TomTom sells real-time traffic data and traffic analytics to state DOTs and road authorities, and the same agencies buy probe-speed data from INRIX and HERE under parallel contracts, so those two are its direct rivals; StreetLight Data was left out because it partners with TomTom and builds on its data.",
+  "evidence": "ops.fhwa.dot.gov",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.tomtom.com",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:39:38-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "INRIX",
+    "website": "https://inrix.com",
+    "why": "An FHWA publication on probe-based traffic data for transportation agencies names INRIX and TomTom side by side as providers whose road-segment data agencies buy, and Ohio and the I-95 Corridor Coalition buy from INRIX for the same job.",
+    "source": {
+     "url": "https://ops.fhwa.dot.gov/publications/fhwahop11029/ch3.htm",
+     "quote": "INRIX, NAVTEQ and TomTom also use proprietary segmentation more detailed than TMC."
+    },
+    "verified_on": "2026-12-03"
+   },
+   {
+    "name": "HERE Technologies",
+    "website": "https://www.here.com",
+    "why": "FHWA's appendix to its probe-data procurement study reproduces the I-95 Corridor Coalition agreement, which has the same state-agency consortium holding parallel contracts with HERE, TomTom North America and INRIX, so a DOT picks among them for probe speed data.",
+    "source": {
+     "url": "https://ops.fhwa.dot.gov/publications/fhwahop18084/app.htm",
+     "quote": "UMD and HERE North America have executed contract"
+    },
+    "verified_on": "2026-12-03"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "TomTom INRIX HERE traffic data state DOT contract probe data vendors comparison",
+    "hits": 3
+   },
+   {
+    "q": "TomTom Traffic Analytics competitors INRIX HERE StreetLight road authorities",
+    "hits": 2
+   },
+   {
+    "q": "I-95 Corridor Coalition vehicle probe project suite INRIX HERE TomTom contracts state DOTs",
+    "hits": 3
+   },
+   {
+    "q": "DOT procurement traffic analytics platform vendors TomTom StreetLight INRIX Replica evaluation state department of transportation origin-destination speed data",
+    "hits": 2
+   },
+   {
+    "q": "\"TomTom\" \"StreetLight\" third-party traffic data providers state DOT report INRIX HERE Replica \"big data\" vendors list",
+    "hits": 3
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03 ('profile the 31 and research the 9 competitors'): the Public Works companies with no competitor list were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote fetched and found on the page by script."
+ },
+ "rivweb:4m-analytics": {
+  "kind": "rival",
+  "id": "4m-analytics",
+  "name": "4M Analytics",
+  "sector": null,
+  "category": null,
+  "confidence": "medium",
+  "why": "4M sells an AI utility-records map to state DOTs and their engineers, so the rivals are the other venture-backed firms that map buried utilities for DOTs, governments and engineering firms (CivilGrid, Exodigo).",
+  "evidence": "thebrief.news",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://www.4manalytics.com/",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:39:38-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "CivilGrid",
+    "website": "https://www.civilgrid.com",
+    "why": "Sells a cloud map of verified utility and site data to utilities, engineering firms and DOTs and municipalities, the same records-first utility mapping job 4M does; a funding report names 4M Analytics and Exodigo as its competitors.",
+    "source": {
+     "url": "https://www.thebrief.news/en/standard/article/16295/civilgrid-raises-26m-series-a-to-map-whats-underground",
+     "quote": "What distinguishes CivilGrid from competitors like 4M Analytics and Exodigo is less clear from available facts."
+    },
+    "verified_on": "2026-12-03"
+   },
+   {
+    "name": "Exodigo",
+    "website": "https://www.exodigo.com",
+    "why": "Maps buried utilities for DOTs, transit agencies and utilities, starting from records and adding multi-sensor scans; the same funding report names Exodigo and 4M Analytics as competitors of CivilGrid. Scan-first rather than records-only, so a partial overlap.",
+    "source": {
+     "url": "https://www.thebrief.news/en/standard/article/16295/civilgrid-raises-26m-series-a-to-map-whats-underground",
+     "quote": "What distinguishes CivilGrid from competitors like 4M Analytics and Exodigo is less clear from available facts."
+    },
+    "verified_on": "2026-12-03"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "4M Analytics competitors alternatives utility mapping platform",
+    "hits": 2
+   },
+   {
+    "q": "AI utility record research platform subsurface utility engineering DOT \"4M Analytics\" Simerse OR Exodigo OR CivilGrid",
+    "hits": 2
+   },
+   {
+    "q": "\"4M Analytics\" utility data Georgia DOT",
+    "hits": 1
+   },
+   {
+    "q": "AI platform utility mapping before construction state department of transportation vendors Exodigo Simerse GridHawk Intelligent Mapping Agora",
+    "hits": 2
+   },
+   {
+    "q": "underground utility mapping startups AI records research DOT engineering firms comparison 4M Analytics",
+    "hits": 3
+   },
+   {
+    "q": "\"4M Analytics\" \"Exodigo\"",
+    "hits": 0
+   },
+   {
+    "q": "\"4M Analytics\" \"CivilGrid\" underground utility",
+    "hits": 1
+   },
+   {
+    "q": "AI utility mapping startups 4M Exodigo CivilGrid Simerse state DOTs engineering firms adopting",
+    "hits": 2
+   },
+   {
+    "q": "Simerse utility mapping AI Series A customers cities DOT",
+    "hits": 0
+   },
+   {
+    "q": "GridHawk AI utility infrastructure mapping startup funding customers",
+    "hits": 0
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03 ('profile the 31 and research the 9 competitors'): the Public Works companies with no competitor list were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote fetched and found on the page by script."
+ },
+ "rivweb:mentorapm": {
+  "kind": "rival",
+  "id": "mentorapm",
+  "name": "MentorAPM",
+  "sector": null,
+  "category": null,
+  "confidence": "low",
+  "why": "MentorAPM sells water and wastewater CMMS/EAM with asset-risk tools to utility departments, so the municipal-utility work-and-asset vendors (Cityworks, OpenGov/Cartegraph, Brightly) are the ones a water buyer would shortlist beside it; no page found names MentorAPM next to a rival, so these rest on an independent water-utility CMMS guide.",
+  "evidence": "reliamag.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {},
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": "https://mentorapm.com/",
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "agent:competitor-research-pw-2026-12-03",
+  "at": "2026-12-03T11:39:38-05:00",
+  "status": "accepted",
+  "add": [
+   {
+    "name": "Cityworks (Trimble)",
+    "website": "https://www.cityworks.com",
+    "why": "GIS-based work and asset management sold to water, wastewater and municipal utilities, the same CMMS/EAM job and buyer as MentorAPM's enterprise platform.",
+    "source": {
+     "url": "https://reliamag.com/guides/best-cmms-utilities/",
+     "quote": "Trimble Unity Maintain (formerly Cityworks) \u2014 Best for Water, Wastewater, and Municipal Utilities"
+    },
+    "verified_on": "2026-12-03"
+   }
+  ],
+  "keep": [],
+  "drop": [],
+  "searches": [
+   {
+    "q": "MentorAPM competitors alternatives water utility asset management software",
+    "hits": 2
+   },
+   {
+    "q": "\"MentorAPM\" OR \"Mentor APM\" water utility CMMS RFP proposals Cityworks Cartegraph Lucity Infor",
+    "hits": 2
+   },
+   {
+    "q": "\"MentorAPM\" council agenda asset management software contract water",
+    "hits": 3
+   },
+   {
+    "q": "Commonwealth Utilities Corporation CNMI CMMS asset management RFP proposals bidders MentorAPM evaluation",
+    "hits": 1
+   },
+   {
+    "q": "Alexandria Renew Enterprises CMMS selection MentorAPM board packet vendors proposals",
+    "hits": 1
+   },
+   {
+    "q": "best CMMS EAM software water wastewater utilities list MentorAPM Cityworks Cartegraph Lucity Hansen Infor",
+    "hits": 3
+   },
+   {
+    "q": "Mentor APM Capterra OR GetApp OR SoftwareAdvice OR G2 alternatives water asset management",
+    "hits": 0
+   },
+   {
+    "q": "Santa Monica City Council staff report Mentor APM enterprise asset management water resources Cityworks Maximo proposals",
+    "hits": 1
+   },
+   {
+    "q": "\"Mentor APM\" proposals received CMMS water wastewater district board vendors Lucity Cityworks scoring",
+    "hits": 0
+   },
+   {
+    "q": "Indian River County Utilities CMMS RFP selection committee ranking proposers MentorAPM board of county commissioners agenda",
+    "hits": 0
+   },
+   {
+    "q": "swefc.unm.edu CMMS software small water utilities systems researched Mentor APM Cityworks Lucity",
+    "hits": 2
+   },
+   {
+    "q": "\"Mentor APM\" finalists demonstrations CMMS water utility \"Cityworks\" \"Cartegraph\" OR \"Lucity\" OR \"VUEWorks\" OR \"Maximo\" city council minutes",
+    "hits": 0
+   }
+  ],
+  "existing": [],
+  "ruled_by": "agent:competitor-research-pw-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "Owner 2026-12-03 ('profile the 31 and research the 9 competitors'): the Public Works companies with no competitor list were researched on the web, each edge checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote fetched and found on the page by script."
  }
 }

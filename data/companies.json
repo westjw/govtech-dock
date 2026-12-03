@@ -273102,8 +273102,7 @@
           "url": "https://zipdo.co/best/811-ticket-management-software/",
           "verified_on": "2026-12-01"
         },
-        "awaiting": "KorTerra",
-        "website": "https://korterra.com"
+        "id": "korterra"
       },
       {
         "why": "BOSS811 is one-call locate ticket management marketed to municipalities, water and sewer utilities and locators, and is offered through a Texas state cooperative (DIR) contract; a one-call center lists it next to Irth for member utilities.",
@@ -274721,7 +274720,21 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://drivewyze.com/products/free/",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages clearly name commercial fleets, carriers and owner-operators as buyers, and describe a government-sponsored alert program though without an explicit statement that government agencies are direct purchasers."
+    "scope_note": "The pages clearly name commercial fleets, carriers and owner-operators as buyers, and describe a government-sponsored alert program though without an explicit statement that government agencies are direct purchasers.",
+    "competitors": [
+      {
+        "why": "South Dakota's motor carrier handbook lists PrePass, Drivewyze PreClear and NORPASS as the e-screening programs the state uses, and Caltrans lists both PrePass and Drivewyze at its bypass sites, so state DOTs choose between them for the same weigh-station bypass job.",
+        "source": {
+          "url": "https://sdtruckinfo.sd.gov/rules-regulations/motor-carrier-handbook/chap-9-electronic-screening/",
+          "verified_on": "2026-12-03"
+        },
+        "awaiting": "PrePass",
+        "website": "https://prepass.com/"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-03",
+    "competitors_none_found": false
   },
   {
     "id": "ms2",
@@ -274824,7 +274837,21 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.ms2soft.com/products/products-overview/",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages explicitly name state DOTs and transportation agencies as users, settling that government bodies buy, but no non-government buyer is named on these pages."
+    "scope_note": "The pages explicitly name state DOTs and transportation agencies as users, settling that government bodies buy, but no non-government buyer is named on these pages.",
+    "competitors": [
+      {
+        "why": "A National Transportation Library survey of state DOT traffic-count practice shows Nevada and Wyoming running High Desert Traffic's Jackalope as their traffic data management system, the same job MS2's system does for Texas, Washington, Montana and Florida.",
+        "source": {
+          "url": "https://transportation.libguides.com/c.php?g=962768&p=6953677",
+          "verified_on": "2026-12-03"
+        },
+        "awaiting": "High Desert Traffic",
+        "website": "https://hdtraf.com/"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-03",
+    "competitors_none_found": false
   },
   {
     "id": "tomtom-international",
@@ -274921,7 +274948,28 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.tomtom.com/customers/microsoft-azure-maps/",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages name road authorities, transport agencies and traffic management centers as buyers of traffic analytics, and carmakers such as Stellantis as buyers of navigation technology."
+    "scope_note": "The pages name road authorities, transport agencies and traffic management centers as buyers of traffic analytics, and carmakers such as Stellantis as buyers of navigation technology.",
+    "competitors": [
+      {
+        "why": "An FHWA publication on probe-based traffic data for transportation agencies names INRIX and TomTom side by side as providers whose road-segment data agencies buy, and Ohio and the I-95 Corridor Coalition buy from INRIX for the same job.",
+        "source": {
+          "url": "https://ops.fhwa.dot.gov/publications/fhwahop11029/ch3.htm",
+          "verified_on": "2026-12-03"
+        },
+        "id": "inrix"
+      },
+      {
+        "why": "FHWA's appendix to its probe-data procurement study reproduces the I-95 Corridor Coalition agreement, which has the same state-agency consortium holding parallel contracts with HERE, TomTom North America and INRIX, so a DOT picks among them for probe speed data.",
+        "source": {
+          "url": "https://ops.fhwa.dot.gov/publications/fhwahop18084/app.htm",
+          "verified_on": "2026-12-03"
+        },
+        "id": "here-technologies"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-03",
+    "competitors_none_found": false
   },
   {
     "id": "userful-corporation",
@@ -275218,7 +275266,29 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.4manalytics.com/",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The homepage names a state DOT customer story and civil engineering firms as users, supporting both government and private-sector buyers."
+    "scope_note": "The homepage names a state DOT customer story and civil engineering firms as users, supporting both government and private-sector buyers.",
+    "competitors": [
+      {
+        "why": "Sells a cloud map of verified utility and site data to utilities, engineering firms and DOTs and municipalities, the same records-first utility mapping job 4M does; a funding report names 4M Analytics and Exodigo as its competitors.",
+        "source": {
+          "url": "https://www.thebrief.news/en/standard/article/16295/civilgrid-raises-26m-series-a-to-map-whats-underground",
+          "verified_on": "2026-12-03"
+        },
+        "id": "civilgrid"
+      },
+      {
+        "why": "Maps buried utilities for DOTs, transit agencies and utilities, starting from records and adding multi-sensor scans; the same funding report names Exodigo and 4M Analytics as competitors of CivilGrid. Scan-first rather than records-only, so a partial overlap.",
+        "source": {
+          "url": "https://www.thebrief.news/en/standard/article/16295/civilgrid-raises-26m-series-a-to-map-whats-underground",
+          "verified_on": "2026-12-03"
+        },
+        "awaiting": "Exodigo",
+        "website": "https://www.exodigo.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-03",
+    "competitors_none_found": false
   },
   {
     "id": "buzz-solutions",
@@ -278869,7 +278939,20 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://mentorapm.com/",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The homepage names a city water department and a water agency as customers, establishing government buyers, while other quoted customers are utility-type organizations whose government status is unclear."
+    "scope_note": "The homepage names a city water department and a water agency as customers, establishing government buyers, while other quoted customers are utility-type organizations whose government status is unclear.",
+    "competitors": [
+      {
+        "why": "GIS-based work and asset management sold to water, wastewater and municipal utilities, the same CMMS/EAM job and buyer as MentorAPM's enterprise platform.",
+        "source": {
+          "url": "https://reliamag.com/guides/best-cmms-utilities/",
+          "verified_on": "2026-12-03"
+        },
+        "id": "cityworks"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-03",
+    "competitors_none_found": false
   },
   {
     "id": "sansio",
@@ -279778,7 +279861,11 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.cavnue.com/about",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The about page names transportation agencies and road operators as collaborators and recipients of the platform's data, which supports a government buyer, but no page explicitly states a contract or purchase relationship with a named agency."
+    "scope_note": "The about page names transportation agencies and road operators as collaborators and recipients of the platform's data, which supports a government buyer, but no page explicitly states a contract or purchase relationship with a named agency.",
+    "competitors": [],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-03",
+    "competitors_none_found": true
   },
   {
     "id": "commsignia",
@@ -284137,8 +284224,7 @@
           "url": "https://slashdot.org/software/comparison/BOSS811-vs-KorTerra/",
           "verified_on": "2026-12-02"
         },
-        "awaiting": "KorTerra",
-        "website": "https://www.korterra.com"
+        "id": "korterra"
       },
       {
         "why": "SysAid sells IT service management and help desk software to government agencies and higher education, the same job as BOSSDesk, and a Clackamas County evaluation names it among the tools weighed.",
@@ -285239,5 +285325,29 @@
     "buyer_source": "https://www.accipiterradar.com",
     "buyer_checked_on": "2026-12-03",
     "scope_note": "The homepage names specific government-linked airport and port authority customers, while subscription page names non-government sectors like schools and venues as target markets."
+  },
+  {
+    "id": "korterra",
+    "name": "KorTerra",
+    "website": "https://korterra.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Works",
+    "category": "Fleet & Asset Mgmt",
+    "description": "Cloud 811 ticket management software that utilities, municipalities and contract locators use to screen, route, document and respond to locate requests",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-03",
+    "researched": true
   }
 ]
