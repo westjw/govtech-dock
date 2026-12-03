@@ -5323,5 +5323,50 @@
   ],
   "read_on": "2026-12-03",
   "by": "agent:scope-profiles-2026-12-03"
+ },
+ "exodigo": {
+  "does": "Exodigo (founded in Israel, with US offices in San Jose, New York, Atlanta, Austin, Boston and Miami) maps utilities, foundations and geotechnical conditions underground without digging, using multi-sensor fusion and AI, and sells that subsurface data, design and utility-coordination work to infrastructure projects. It recently acquired the California civil engineering firm V&A Inc.",
+  "buyers_why": "Its own markets page lists who it serves: infrastructure owners, engineering and design firms, and contractors, across transportation, utilities and energy. It names government agencies as one of several customer kinds (a line of 'trusted by leading owners, government agencies, architecture companies, engineering firms, and contractors'), so a public-agency sale exists but sits beside private utilities, engineering firms and contractors, and its sales seats are one US team rather than a government one.",
+  "generic_title_rule": "At Exodigo a bare 'Account Executive' or 'Sales' seat (six Account Executive openings, one per US city) sells to owners, utilities, engineering firms and contractors alike, so a generic title is NOT placed on the public side by the profile; leave it UNCLEAR unless the title or ad names agencies, DOTs, transit, municipal or public-sector work. 'Government Contracting Finance Specialist' is a finance seat, not a sales seat.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "government agencies among its customers",
+   "transportation owners: airports, roads and highways, bridges and tunnels, rail t",
+   "municipal and public-agency infrastructure owners"
+  ],
+  "gov_markers": [
+   "government agencies",
+   "DOT",
+   "transit",
+   "airport",
+   "municipal",
+   "public agency",
+   "highway",
+   "city of",
+   "public works"
+  ],
+  "non_gov_markers": [
+   "engineering firms",
+   "contractors",
+   "architecture",
+   "utilities and energy providers",
+   "EV infrastructure",
+   "renewable energy",
+   "battery storage"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.exodigo.com/industries-clients",
+    "quote": "Trusted by leading owners, government agencies, architecture companies, engineering firms, and contractors across industries"
+   },
+   {
+    "url": "https://www.exodigo.com/industries-clients",
+    "quote": "Engineering & Design Firms Design with confidence instead of assumptions."
+   }
+  ],
+  "read_on": "2026-12-03",
+  "by": "agent:scope-profiles-2026-12-03"
  }
 }

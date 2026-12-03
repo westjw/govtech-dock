@@ -285418,8 +285418,8 @@
     "category": "Streets",
     "description": "AI-based underground utility mapping that combines records with multi-sensor scans, sold to transit agencies, state DOTs, municipalities and utilities",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "comeet",
+      "ref": "https://www.comeet.com/jobs/exodigo/89.005"
     },
     "hiring": {
       "status": "Unknown",
@@ -285430,7 +285430,9 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-03",
-    "researched": true
+    "researched": true,
+    "board_owner": "Exodigo",
+    "ats_note": "wired 2026-12-03 on the owner's word ('wire Exodigo's Comeet board'): exodigo.com/open-roles lists the board's postings (seen in a browser read; the crawler is blocked on that site); the board names \"Exodigo\" at exodigo.com; 25 postings read"
   },
   {
     "id": "high-desert-traffic",
