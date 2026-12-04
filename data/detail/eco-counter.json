@@ -108,5 +108,39 @@
    "kind_rule": null,
    "url": "https://www.eco-counter.com/blog/velo-city-2026-rimini-our-lookback"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Eco-Counter makes pedestrian and bike counting hardware deployed in urban and natural areas, along with other solutions for e-scooters, vehicles, speed, and direction detection. Its product line includes radar traffic counters, AI-based multimodal traffic counters, foot traffic counters, multi-user trail counters, bike counters, and real-time count displays.",
+   "Every counter connects to Eco-Visio, an online data analysis platform that lets users view, manage, and analyze count data from any device. Eco-Visio provides hourly, daily, and monthly profiles, volume comparisons, mode share analysis, weather effects analysis, and a four-day traffic prediction feature. The company positions these tools for planning urban spaces and managing outdoor recreation sites."
+  ],
+  "quote": {
+   "text": "We have deployed over 20,000 counters to inform the decisions of more than 5,000 local authorities in 55 different countries.",
+   "url": "https://www.eco-counter.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.eco-counter.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eco-counter.com/solutions/counting-solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eco-counter.com/solutions/data-analysis-platform-eco-visio",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.eco-counter.com/solutions/counting-solutions"
+   ],
+   [
+    "https://www.eco-counter.com/solutions/data-analysis-platform-eco-visio"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

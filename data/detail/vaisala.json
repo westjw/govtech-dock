@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Vaisala positions itself as a company in measurement instruments and intelligence for climate action. Its measurements turn into data intended to support decisions by authorities, industries, and innovators operating in demanding environments. The company has recently expanded into AI-driven meteorology through an acquisition aimed at covering the full span from sensor to insight.",
+   "Vaisala's work extends into road weather monitoring, with hybrid observation networks described as supporting winter road maintenance planning. The company also confirmed an airport weather modernization project in Indonesia, indicating activity in airport-related weather infrastructure. Temperature and humidity sensors from Vaisala are also used by automotive painting workshops to help maintain manufacturing quality."
+  ],
+  "quote": {
+   "text": "Global leader in measurement instruments and intelligence for climate action.",
+   "url": "https://www.vaisala.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vaisala.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vaisala.com"
+   ],
+   [
+    "https://www.vaisala.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

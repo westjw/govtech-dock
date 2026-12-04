@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Vulcan Technologies builds JUSTINIAN, an AI agent for government knowledge workers, powered by a database and knowledge graph of American laws, regulations, court cases, fiscal line items, enforcement records, health data, and other nonpublic data. This data is made accessible through JUSTINIAN's platform, email account, Slack profile, and Teams account.",
+   "The company also builds TRAJAN, a public-facing AI concierge hosted on a government website that helps businesses and citizens complete permits, licenses, and applications and answer regulatory and legal questions. The site describes a government offering for agencies, executive offices, and legislative counsel, and a commercial offering for law firms, in-house counsel, and policy teams."
+  ],
+  "quote": {
+   "text": "VULCAN strengthens America's social contract by safely shepherding frontier AI to government.",
+   "url": "https://vulcan.ai"
+  },
+  "sources": [
+   {
+    "url": "https://vulcan.ai",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vulcan.ai"
+   ],
+   [
+    "https://vulcan.ai"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

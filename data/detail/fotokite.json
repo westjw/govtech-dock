@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Fotokite sells actively tethered drones designed for public safety teams, providing situational awareness from elevated perspectives. The system launches, flies, and lands with a single button press and requires no piloting, and it includes a camera system with wide, zoom, and thermal sensors mounted on a gimbal. The Sigma is available in a Transport Case configuration that can move between vehicles and a Rooftop Box configuration built for integration into SUVs and heavy apparatus vehicles.",
+   "The native Fotokite Live software runs on a rugged tablet so responders can view mission-critical situational awareness continuously. The product is used by fire departments for live fire responses and search and rescue missions, and it can integrate with Axon Evidence.com and stream through Axon Respond."
+  ],
+  "quote": {
+   "text": "Fotokite. Launch and forget.",
+   "url": "https://fotokite.com"
+  },
+  "sources": [
+   {
+    "url": "https://fotokite.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://fotokite.com"
+   ],
+   [
+    "https://fotokite.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

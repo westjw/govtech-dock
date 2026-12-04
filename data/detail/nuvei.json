@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Europe is tightening the rules on marketplaces. Here's how to get seller payouts right",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nuvei.com/posts/europe-is-tightening-the-rules-on-marketplaces-heres-how-to-get-seller-payouts-right"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Why payments are becoming a CRM conversation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nuvei.com/posts/why-payments-are-becoming-a-crm-conversation"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -89,24 +107,32 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nuvei.com/posts/how-europe-pays-the-real-cost-of-one-size-fits-all-payments-webinar"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "The payment visibility paradox: Why more data doesn't always offer clearer answers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nuvei.com/posts/the-payment-visibility-paradox-why-more-data-doesnt-always-offer-clearer-answers"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "How to improve payment approval rates across the entire transaction lifecycle",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nuvei.com/posts/how-to-improve-payment-approval-rates-across-the-entire-transaction-lifecycle"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Nuvei provides omnichannel payment solutions covering international payment acceptance, bank-to-bank transactions, and instantaneous transaction processing. Its platform includes fraud and risk management, dispute and refund handling, currency exchange management, and automated payment reconciliation, alongside physical or virtual payment cards and embedded finance tools. The company also offers crypto and digital asset services built on blockchain payment technologies, plus solutions for recurring payments and digital content subscriptions.",
+   "Nuvei markets its solutions to a range of sectors including ecommerce, travel and mobility, online gaming, finance, and crypto platforms and exchanges. It also serves business to business payment facilitation, the public sector, independent software vendors, and small and medium sized businesses. Regional bank transfer products are built for specific markets, such as Canada, the UK, and the EU, supporting instant and faster payment networks in each region."
+  ],
+  "quote": {
+   "text": "Public sector payment solutions",
+   "url": "https://www.nuvei.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.nuvei.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.nuvei.com"
+   ],
+   [
+    "https://www.nuvei.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Piazza offers a Q&A platform where anyone in a class can ask and answer questions, with wiki-style editing that produces a single community-built answer. The platform gives students anonymity options and lets instructors endorse good questions and answers to steer the class. Instructors can also manage announcements, course information, syllabi and resources on a course page, and the product integrates with learning management systems.",
+   "Piazza is used by professors, TAs and students across many universities, with the company stating it is used in thousands of campuses worldwide. Specific schools named as using Piazza include a range of public and private universities."
+  ],
+  "quote": {
+   "text": "The incredibly easy, incredibly engaging Q&A platform",
+   "url": "https://piazza.com"
+  },
+  "sources": [
+   {
+    "url": "https://piazza.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://piazza.com/product/overview",
+    "fetched_on": null
+   },
+   {
+    "url": "https://piazza.com/about/story",
+    "fetched_on": null
+   },
+   {
+    "url": "https://piazza.com/about/investors",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://piazza.com/product/overview",
+    "https://piazza.com"
+   ],
+   [
+    "https://piazza.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

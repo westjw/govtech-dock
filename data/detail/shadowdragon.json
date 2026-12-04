@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://shadowdragon.io/resources/google-dorks/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ShadowDragon sells an enterprise open-source intelligence platform called Horizon that turns public data into actionable intelligence for investigators. The platform automates data collection and analysis across billions of public sources to reduce investigation time, and applies correlation, enrichment, and link analysis to surface relevant signals. It includes components such as Horizon Identity for verifying digital identities, Horizon Investigate for link analysis and network visualization, Horizon Monitor for tracking suspects or topics over time, and SocialNet as the underlying OSINT API engine.",
+   "The platform is positioned to support investigators across criminal investigations, threat assessments, and intelligence operations. It is also framed around public safety, regulatory oversight, fraud detection, insider risk, brand protection, and threat hunting for incident response. ShadowDragon states its enterprise OSINT software meets security requirements with controls designed for government and enterprise investigations."
+  ],
+  "quote": {
+   "text": "Investigations in seconds, not weeks.",
+   "url": "https://shadowdragon.io"
+  },
+  "sources": [
+   {
+    "url": "https://shadowdragon.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://shadowdragon.io/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://shadowdragon.io/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://shadowdragon.io/about/contact-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://shadowdragon.io",
+    "https://shadowdragon.io/platform/"
+   ],
+   [
+    "https://shadowdragon.io/platform/",
+    "https://shadowdragon.io"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

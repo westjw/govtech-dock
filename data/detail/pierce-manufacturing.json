@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://www.piercemfg.com/pierce/blog/blog/hershey-volunteer-fire-company-case-study?hsLang=en-us"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Pierce Manufacturing offers fire apparatus including aerial trucks, pumpers, and tankers. The company also offers commercial and custom tanker options as well as high flow industrial apparatus.",
+   "Pierce also makes electric fire trucks under its Volterra line, paired with technology such as independent suspension and collision mitigation systems. The company provides a configuration tool for buyers to build apparatus to their specifications. A featured example on the site is an aerial apparatus delivered to a fire department in Oklahoma City."
+  ],
+  "quote": {
+   "text": "Pierce \u00ae \u00a0Volterra \u00ae",
+   "url": "https://www.piercemfg.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.piercemfg.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.piercemfg.com"
+   ],
+   [
+    "https://www.piercemfg.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

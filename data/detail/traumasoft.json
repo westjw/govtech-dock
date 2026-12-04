@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Traumasoft provides a cloud-native platform that unites CAD, ePCR, billing, and crew management for EMS operations. The platform validates charts before billing to reduce denied claims and accelerate reimbursement cycles.",
+   "The company describes its offering as a complete, integrated EMS management system built to replace fragmented acquired software products with one common dataset. It covers dispatch, ePCR, billing, scheduling, reporting, fleet, GPS, and QA/QI within one connected system for agencies. The software also includes natural language processing for auto-billing from ePCR documentation and real-time routing for non-emergency transport."
+  ],
+  "quote": {
+   "text": "providing a common dataset with one version of the truth and modules that automatically update one another",
+   "url": "https://traumasoft.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://www.traumasoft.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://traumasoft.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://traumasoft.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.traumasoft.com"
+   ],
+   [
+    "https://traumasoft.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

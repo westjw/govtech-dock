@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Playbook December 3, 2026 Selling to special districts: who decides, and what moves them Special districts are 44% of all local governments and the only type still growing. Most target lists miss them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://starbridge.ai/blog/selling-to-special-districts"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Playbook December 3, 2026 Selling to public libraries: funding, consortia and who signs Selling to public libraries? Their money is local and many buy through a consortium. See where the funding comes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://starbridge.ai/blog/selling-to-public-libraries"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Playbook December 2, 2026 When a public sector GTM platform wins A horizontal platform is right for most B2B sales. For government and education, a public sector GTM platform often wins. Here is how t",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://starbridge.ai/blog/public-sector-vs-horizontal-gtm-platform"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -74,39 +101,12 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "Playbook November 13, 2026 How many school districts are in the US, and how to turn that count into a TAM The Census counts 12,535 independent school district governments and NCES counts 13,289 operat",
    "kind": "press",
    "kind_rule": null,
    "url": "https://starbridge.ai/blog/how-many-school-districts-k12-tam"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Playbook November 12, 2026 Read government job postings for buying intent A government job posting is normally a position that was funded before anyone could advertise it. Learn which fields predict a",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://starbridge.ai/blog/government-job-postings-buying-intent"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "Playbook November 11, 2026 Bond elections: the K-12 signal vendors miss A passed school bond is a public list of the projects a district plans to fund. Here is how to read one, and when to act.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://starbridge.ai/blog/school-bond-elections-k12-buying-signal"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-06",
-   "headline": "Playbook November 5, 2026 New superintendent playbook: the first meeting A new superintendent reviews the contracts they inherited. Here is how a vendor earns the first meeting before that window clos",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://starbridge.ai/blog/new-superintendent-playbook"
   }
  ],
  "profile": {

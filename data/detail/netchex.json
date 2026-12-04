@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "5 Best Complete Payroll Services Alternatives for Arkansas Businesses in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/best-complete-payroll-services-alternatives/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Moving Payroll History to a New Provider: What to Get and When",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/move-payroll-history-new-provider/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Netchex vs. Complete Payroll Services: Which HR and Payroll Platform Is Right for Your Business in 2026?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/netchex-vs-complete-payroll-services/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -47,7 +74,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Netchex vs. Primepoint: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -56,7 +83,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-26",
    "headline": "5 Best Ahola Alternatives for Ohio Small Businesses in 2026",
    "kind": "press",
@@ -65,7 +92,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-26",
    "headline": "Netchex vs. Ahola: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/netchex-vs-atlashr/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-26",
-   "headline": "5 Best AtlasHR Alternatives for Nonprofits and YMCAs in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/best-atlashr-alternatives/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "index-text",
-   "first_seen": "2026-11-24",
-   "headline": "Netchex vs. TruPay: Which HR and Payroll Platform Is Right for Your Business in 2026?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/netchex-vs-trupay/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "index-text",
-   "first_seen": "2026-11-25",
-   "headline": "5 Best TruPay Alternatives for Indiana and Michigan Businesses in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/best-trupay-alternatives/"
   }
  ],
  "profile": {

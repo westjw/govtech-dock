@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Emphasys Software provides business software for public housing authorities dealing with complex HUD programs. Its product suite automates voucher issuance, tracks increment funding, and submits required HUD forms. A Property Management Suite handles housing offers, unit matching, rent runs, correspondence tracking, and certifications.",
+   "The company also offers an accounting suite covering General Ledger, Accounts Payable, Accounts Receivable, Bank Book, Procurement, Fixed Assets, and Inventory. Additional offerings include resident and landlord self-service portals, mobile inspection and work order tools, payroll and human resources software, and a program for housing homeless individuals with disabilities. The company states it has served the public and affordable housing sector since 1976."
+  ],
+  "quote": {
+   "text": "Public Housing Agencies",
+   "url": "https://emphasyspha.com"
+  },
+  "sources": [
+   {
+    "url": "https://emphasyspha.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://emphasyspha.com/company/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://emphasyspha.com/products/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://emphasyspha.com/company/",
+    "https://emphasyspha.com/products/"
+   ],
+   [
+    "https://emphasyspha.com/products/",
+    "https://emphasyspha.com/company/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

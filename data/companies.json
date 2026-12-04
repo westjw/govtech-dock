@@ -290487,8 +290487,8 @@
     "category": "Operations & SIS",
     "description": "K-12 online courseware, Exact Path adaptive instruction and virtual tutoring sold to US school districts and state education agencies",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "greenhouse",
+      "ref": "edmentum"
     },
     "hiring": {
       "status": "Unknown",
@@ -290499,7 +290499,8 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "ats_note": "wired 2026-12-03: edmentum.com/about/careers links to the board; the board names \"Edmentum\"; 45 postings read"
   },
   {
     "id": "discovery-education",
@@ -290602,8 +290603,8 @@
     "category": "Operations & SIS",
     "description": "Nonprofit publisher of Eureka Math and Wit & Wisdom K-12 math and reading curriculum, with teacher training, sold to US school districts and schools",
     "ats": {
-      "type": "unknown",
-      "ref": null
+      "type": "greenhouse",
+      "ref": "greatminds"
     },
     "hiring": {
       "status": "Unknown",
@@ -290619,7 +290620,12 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://greatminds.org/case-studies",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "Case studies name specific public school districts as users of the curriculum, which supports a government buyer, though no page explicitly states a sales or procurement relationship with named non-government institutions."
+    "scope_note": "Case studies name specific public school districts as users of the curriculum, which supports a government buyer, though no page explicitly states a sales or procurement relationship with named non-government institutions.",
+    "ats_note": "wired 2026-12-03: greatminds.org/careers loads the board; the board names \"Great Minds\", the company's name in another form (legal-form; recorded as another of its names: owner, 2026-11-29); 13 postings read",
+    "board_owner": "Great Minds",
+    "also_known_as": [
+      "Great Minds"
+    ]
   },
   {
     "id": "mcgraw-hill",
@@ -291530,7 +291536,75 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Piazza offers a Q&A platform where anyone in a class can ask and answer questions, with wiki-style editing that produces a single community-built answer. The platform gives students anonymity options and lets instructors endorse good questions and answers to steer the class. Instructors can also manage announcements, course information, syllabi and resources on a course page, and the product integrates with learning management systems.",
+        "Piazza is used by professors, TAs and students across many universities, with the company stating it is used in thousands of campuses worldwide. Specific schools named as using Piazza include a range of public and private universities."
+      ],
+      "quote": {
+        "text": "The incredibly easy, incredibly engaging Q&A platform",
+        "url": "https://piazza.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://piazza.com/product/overview",
+          "quote": "Anyone can ask and answer questions on Piazza. With students teaching students, conversations on Piazza can continue long after office hours are over."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://piazza.com",
+          "quote": "Instructors endorse answers to keep the class on track"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://piazza.com/product/overview",
+          "quote": "Your course page is the place to manage announcements, course information and syllabi, and course resources."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://piazza.com",
+          "quote": "Over 100,000 professors have chosen Piazza. Millions of students in thousands of universities in 90 countries are using Piazza."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://piazza.com",
+          "quote": "Arizona State University"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://piazza.com",
+          "sha": "6900ce7328e162fa",
+          "fetched_on": null
+        },
+        {
+          "url": "https://piazza.com/product/overview",
+          "sha": "c2dcc2525f68e094",
+          "fetched_on": null
+        },
+        {
+          "url": "https://piazza.com/about/story",
+          "sha": "f90d0ff1d3126453",
+          "fetched_on": null
+        },
+        {
+          "url": "https://piazza.com/about/investors",
+          "sha": "a14619e42d53c47b",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-3-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "govaxle",
@@ -291554,7 +291628,60 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: APA California Chapter 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "GovAxle sells a configurable platform for permitting, licensing and code compliance built specifically for local government building departments. The platform covers the full permitting lifecycle, from intake and plan review through corrections, payments, scheduling, inspections, and issuance, with admins able to configure forms and workflows without engineering support. It includes a code compliance module and an offline-capable iPad app for inspectors, along with automatic generation of notices and invoices from case activity.",
+        "GovAxle also applies AI to permitting operations, flagging incomplete applications, assisting with plan review markup, and routing submissions to reviewers. The system is designed to integrate with existing government technology stacks, including GIS, payment processors, document review tools, and identity systems."
+      ],
+      "quote": {
+        "text": "Designed for city and county building departments, not retrofitted.",
+        "url": "https://www.govaxle.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.govaxle.com",
+          "quote": "Built for local government Designed for city and county building departments, not retrofitted."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.govaxle.com",
+          "quote": "Admins configure forms, routing, roles, and templates so the same stages fit how your department works, with no"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.govaxle.com",
+          "quote": "iPad app with offline capabilities Inspectors work in the field with no connection, and"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.govaxle.com",
+          "quote": "GovAxle uses AI to flag incomplete applications, speed up plan checks, and route submissions to the right"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.govaxle.com",
+          "quote": "GovAxle connects your permitting workflows to GIS, payments, document review, and identity systems without"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.govaxle.com",
+          "sha": "e5d0eab30c9d2d5d",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-3-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "opencivic",
@@ -291578,7 +291705,70 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: APA California Chapter 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "OpenCivic offers two linked products for planning and zoning: Vantage, which answers applicants, and Planalyze, which runs the department's internal workspace. Vantage lets anyone open a parcel map and ask a plain-English zoning question, with answers cited to the jurisdiction's own ordinance section by section. The platform also includes permit history read live from existing systems, a line-item fee estimate, and staff modules covering site plan review, CEQA screening, resident alerts, and accessibility checks.",
+        "The product is sold by subscription to city and county planning departments, each getting its own configured deployment. OpenCivic describes itself as a civic-technology partner built specifically for government planning work rather than a general enterprise vendor."
+      ],
+      "quote": {
+        "text": "Vantage answers the applicant. Planalyze runs the department.",
+        "url": "https://www.opencivic.io/products"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.opencivic.io/products",
+          "quote": "Vantage answers the applicant. Planalyze runs the department. Both read the same parcel record and the same ordinance, so the two sides of the counter cannot disagree."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.opencivic.io/products",
+          "quote": "Plain-English zoning answers, cited to your own ordinance section by section."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.opencivic.io/products",
+          "quote": "Permit history, read live from the permit system you already run. Read only \u2014 nothing is written back."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.opencivic.io",
+          "quote": "Each jurisdiction gets its own map layers, ordinance, branding and approved answers on one shared system."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.opencivic.io/about",
+          "quote": "We partner with county and city planning departments to put grounded, cited answers in the hands of staff and the public"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.opencivic.io",
+          "sha": "f0a4b736fafcd8e7",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.opencivic.io/products",
+          "sha": "be24139ccf9f3518",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.opencivic.io/about",
+          "sha": "7463d8391ae2b07d",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-3-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   },
   {
     "id": "autositu",
@@ -291626,6 +291816,59 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: CEC Convention 2027",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "TORSH sells a professional learning and coaching platform called TORSH Talent, covering video observation, feedback, structured coaching cycles and collaboration tools. The platform centralizes coaching tools, documentation and communication, and provides data on impact, progress and outcomes for coaching programs. It also supports program-specific partnerships such as DEC Recommended Practices, multilingual and English learner coaching, and science of reading instruction.",
+        "The platform is positioned for early childhood and Pre-K programs, K-12 schools and districts, and higher education and workforce development organizations. It is also marketed to state, regional, and local government agencies as well as educational service and support centers."
+      ],
+      "quote": {
+        "text": "TORSH Talent is your complete coaching platform - from observations to data-driven insights",
+        "url": "https://www.torsh.co"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.torsh.co",
+          "quote": "TORSH Talent is your complete coaching platform - from observations to data-driven insights"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.torsh.co",
+          "quote": "Centralize your coaching tools, documentation, and communication in one platform."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.torsh.co",
+          "quote": "DEC Recommended Practices (DEC Certify)"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.torsh.co",
+          "quote": "Early Childhood & Pre-K"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.torsh.co",
+          "quote": "State, Regional, and Local Government Agencies"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.torsh.co",
+          "sha": "1359e52033174ca7",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-03",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-3-2026-12-03",
+      "ruled_on": "2026-12-03"
+    }
   }
 ]

@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://www.bcgeng.com/blog/after-action-report-template-how-to-capture-lessons-learned"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Buffalo Computer Graphics builds software for emergency response and maritime simulation, operating as one company with two platforms. The DLAN platform is incident management software for emergency managers, responders, hospitals, and utilities, while a separate maritime line offers radar, communications, and navigation training tools. DLAN itself is described as a secure, web-based platform that integrates the tools needed to manage incidents of any size.",
+   "The incident management division covers the full emergency lifecycle, from preparedness and planning through mitigation and reporting. Features include real-time dashboards, mobile and offline access, and integration with 911, weather, and GIS systems."
+  ],
+  "quote": {
+   "text": "DLAN is our secure, web-based platform integrating all tools needed to manage incidents of any size.",
+   "url": "https://www.bcgeng.com/im/products"
+  },
+  "sources": [
+   {
+    "url": "https://www.bcgeng.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.bcgeng.com/im/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.bcgeng.com",
+    "https://www.bcgeng.com/im/products"
+   ],
+   [
+    "https://www.bcgeng.com/im/products"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

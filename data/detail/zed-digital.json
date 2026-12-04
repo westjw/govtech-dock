@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "ZED Digital offers the ZIG Platform, an AI-powered hands-free ticketing and validation system for mobility networks and venues. The platform covers digital ticketing and fares, fare verification, passenger counting and vehicle location tracking, and parking and toll validation. It also offers multi-purpose validators supporting ticket validation, fare payment, and access control from a single device.",
+   "ZED Digital builds its offering for transit platforms, stadium gates, cities and municipalities, and retail and access control settings. The company positions ZIG for mobility operators managing public transit, for venues launching digital ticketing and cashless access, and for adding sponsor-funded fast lanes to existing ticketing systems. ZED Digital describes itself as an Ohio-based corporation providing smart environment solutions using Internet of Things technology for public venues."
+  ],
+  "quote": {
+   "text": "ZIG Platform is an AI-powered hands-free ticketing and validation system for mobility networks and venues.",
+   "url": "https://zed.digital/"
+  },
+  "sources": [
+   {
+    "url": "https://zed.digital/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://zed.digital/who-we-are/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://zed.digital/"
+   ],
+   [
+    "https://zed.digital/",
+    "https://zed.digital/who-we-are/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

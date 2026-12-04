@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://get.vitalsource.com/blog/smart-tools-human-touch-how-ai-helps-campus-stores-today"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VitalSource sells digital textbooks through its Bookshelf reader platform, offering access to a large library of titles. The platform provides offline access and study tools such as annotation, bookmarking, and search across book content. A newer feature called CoachMe is positioned as a study and practice tool within Bookshelf.",
+   "Specific titles sold through the platform include clinical and reference works such as the DSM-5-TR from American Psychiatric Association Publishing. It also sells academic style guides such as the Publication Manual of the American Psychological Association."
+  ],
+  "quote": {
+   "text": "Impact learning with the world's #1 digital content platform.",
+   "url": "https://www.vitalsource.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.vitalsource.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vitalsource.com/products/diagnostic-and-statistical-manual-of-mental-v9780890425770",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vitalsource.com/products/publication-manual-of-the-american-psychological-v9781433832185",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vitalsource.com/products/bates-39-guide-to-physical-examination-and-history-lynn-s-bickley-peter-g-v9781975216061",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vitalsource.com"
+   ],
+   [
+    "https://www.vitalsource.com/products/diagnostic-and-statistical-manual-of-mental-v9780890425770",
+    "https://www.vitalsource.com/products/publication-manual-of-the-american-psychological-v9781433832185"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

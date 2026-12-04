@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "EDGITAL supports cities, municipalities, counties and civil engineering departments with digital road data collection, objective condition assessment and strategic infrastructure planning, done simply through an app and automated analysis. Road data is captured continuously using camera technology on regular municipal vehicles rather than through costly one-time surveys with specialized sensor vehicles.",
+   "The company is also developing applications for waste disposal operators, where vehicles automatically capture image and metadata during their regular routes to detect contamination, bulky waste and other irregularities for planning, documentation and operations. EDGITAL is a wholly owned subsidiary of HOCHTIEF AG, combining practical infrastructure expertise with data science for municipal needs."
+  ],
+  "quote": {
+   "text": "Bessere Stra\u00dfen mit KI",
+   "url": "https://edgital.io"
+  },
+  "sources": [
+   {
+    "url": "https://edgital.io",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://edgital.io"
+   ],
+   [
+    "https://edgital.io"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

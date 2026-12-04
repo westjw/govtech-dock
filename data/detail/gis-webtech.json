@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "GIS WebTech builds technology for economic development and site selection on the Esri ArcGIS platform. Its GURU platform combines GIS technology with data to simplify site searches and showcase community advantages, including 3D building experiences, virtual tours, mapping tools and property analytics. GURU gives organizations tools to attract investment through immersive building experiences and interactive mapping.",
+   "GURU Site Selection supports economic development workflows such as staging properties, adding local data layers, and giving site selectors one-click access to prepared use cases. The platform lets users embed links to staged properties in proposals and marketing campaigns and view analytics on prospect engagement. Customers include economic development organizations and departments of commerce that use GURU to market properties to companies and site selectors."
+  ],
+  "quote": {
+   "text": "GURU is the next-generation platform for economic development, site selection, and property management.",
+   "url": "https://giswebtech.com"
+  },
+  "sources": [
+   {
+    "url": "https://giswebtech.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://giswebtech.com/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://giswebtech.com"
+   ],
+   [
+    "https://giswebtech.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

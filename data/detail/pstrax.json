@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-06-24",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "On-Demand Webinar: How EMS Agencies Are Simplifying Supply Management.",
    "kind": "press",
@@ -101,9 +101,9 @@
   },
   {
    "date": "2026-05-25",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
-   "headline": "A Mental Readiness Program Your Agency Can Actually Run: Where to Start.",
+   "headline": "Building a Mental Readiness Program",
    "kind": "press",
    "kind_rule": null,
    "url": "https://pstrax.com/news/building-a-mental-readiness-program"

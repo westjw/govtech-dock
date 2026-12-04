@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Orchestry sells Microsoft 365 governance and management software that gives IT teams control over Teams and SharePoint sprawl, storage, and security. The platform provisions and templates workspaces, automates cleanup and archival, and fixes oversharing and permission issues at scale. It also covers guest and user management, automation and delegation of recurring reviews, and governance of AI agents and Copilot within a Microsoft 365 tenant.",
+   "Orchestry inventories every agent in a tenant and assigns a risk score built from governance signals."
+  ],
+  "quote": {
+   "text": "Microsoft 365 Governance & Management",
+   "url": "https://www.orchestry.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.orchestry.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.orchestry.com/platform/microsoft-365-ai-agents?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.orchestry.com/platform/microsoft-365-automation-delegation?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.orchestry.com/platform/microsoft-365-guest-user-management?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.orchestry.com/",
+    "https://www.orchestry.com/platform/microsoft-365-guest-user-management?hsLang=en"
+   ],
+   [
+    "https://www.orchestry.com/platform/microsoft-365-ai-agents?hsLang=en"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

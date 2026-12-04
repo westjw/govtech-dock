@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Writing quantum code with generative AI",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "Celebrating the future of computing on the Genesis Mission's first anniversary",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "IBM, AMD advance quantum error correction decoding at scale",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "People Behind the Data: Felippe Reis on Reading the Season Ahead",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://earthdaily.com/blog/people-behind-the-data-felippe-reis-on-reading-the-season-ahead"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://earthdaily.com/blog/earthdaily-recognized-as-top-science-grade-satellite-data-solution-in-canada-2026"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "EarthDaily Awarded $3 Million NASA Task Order to Advance Commercial Earth Observation Integration with Landsat",
-   "kind": "contract",
-   "kind_rule": "Awarded $3 Million NASA Task Order",
-   "url": "https://earthdaily.com/blog/earthdaily-awarded-3-million-nasa-task-order-to-advance-commercial-earth-observation-integration-with-landsat"
   }
  ],
  "profile": {

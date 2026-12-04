@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://software.camplife.com/blog/how-to-plan-seasonal-email-marketing-for-your-campground"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "CampLife provides campground management software covering reservations and guest communications, accounting and payment processing, and point of sale and activities management. The system includes e-signature and document storage, remote and mass meter reading, point of sale, custom retail packages, cash and accrual accounting, and custom business rules for pricing and availability. Onboarding coaches work with parks to configure rate structures, import existing reservations and guest data, and test the setup before a park goes live in the system.",
+   "The company built one of the first real-time, rules-based reservation systems with interactive maps, later added automated dynamic pricing, an integrated gate system, text messaging, a point of sale, and email marketing. West Virginia State Parks adopted CampLife after a vetting process, and the company now powers dozens of campground and point of sale locations across that state park system."
+  ],
+  "quote": {
+   "text": "One size fits all may work for backpacks and sleeping bags, but for reservation software, not so much.",
+   "url": "https://software.camplife.com"
+  },
+  "sources": [
+   {
+    "url": "https://software.camplife.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://software.camplife.com/our-story",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://software.camplife.com"
+   ],
+   [
+    "https://software.camplife.com/our-story"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

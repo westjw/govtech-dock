@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/resources/licensing-auto-renew-increase-continuous-licensure-and-reduce-gaps-between-license-purchases/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Brandt sells licensing software for hunting permits, fishing licenses, game tags, quota draws, and harvest reporting, built on pre-built business rules that administrators can edit in real time. The company also offers durable hard card licenses as a waterproof alternative to paper licenses, customizable with agency branding. A separate product handles vehicle and vessel registration and titling, including electronic title management and waterproof hard cards for vessel registration.",
+   "Brandt also provides reservation management software for campgrounds, cabins, marinas, lodges, rentals, tours, and event spaces, including dynamic pricing and point of sale tools."
+  ],
+  "quote": {
+   "text": "Simplified access to outdoor spaces for everyone who wants to enjoy them.",
+   "url": "https://www.brandtinfo.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.brandtinfo.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.brandtinfo.com/solutions/licensing/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.brandtinfo.com/solutions/registrations/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.brandtinfo.com/solutions/reservations/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.brandtinfo.com/solutions/licensing/",
+    "https://www.brandtinfo.com/solutions/registrations/"
+   ],
+   [
+    "https://www.brandtinfo.com/solutions/reservations/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

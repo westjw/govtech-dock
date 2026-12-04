@@ -45,5 +45,35 @@
    "kind_rule": null,
    "url": "https://www.trueroll.io/post/texas-sb-1801-homestead-audit-compliance"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TrueRoll builds AI-powered workflow software for county assessment offices, covering document intake, homestead eligibility verification, monitoring, and property transfer automation. The platform digitizes and extracts data from paper and digital documents and verifies application data and eligibility using automated checks. A product called Application Vetter automates new homestead application processing, and Proactive Monitoring identifies eligibility changes, with investigators available for complex cases.",
+   "TrueRoll was founded to automate homestead administration and help governments deliver services, having grown from a single-purpose homestead monitoring tool into a connected workflow platform for tax assessor offices."
+  ],
+  "quote": {
+   "text": "One AI-powered System of Action",
+   "url": "https://www.trueroll.io"
+  },
+  "sources": [
+   {
+    "url": "https://www.trueroll.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.trueroll.io/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.trueroll.io"
+   ],
+   [
+    "https://www.trueroll.io/about-us"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

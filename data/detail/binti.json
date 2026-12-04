@@ -18,5 +18,35 @@
    "kind_rule": null,
    "url": "https://binti.com/blog/tech-can-radically-improve-government/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Binti builds software that helps child welfare agencies manage the foster care and adoption process, covering everything from prevention to placement. The product line includes modules for caregiver licensing and resource management, family finding, service referral management, case management, eligibility and payments, and federal reporting, which can be purchased individually or bundled. A Service Referral Management module connects vulnerable families with community resources and providers before crises escalate, and a Family Finding module helps discover extended family and build support networks.",
+   "Binti is a technology company focused on foster care and adoption, aiming to help address the shortage of foster families through streamlined, user-friendly tools."
+  ],
+  "quote": {
+   "text": "Less paperwork. More social work.",
+   "url": "https://binti.com"
+  },
+  "sources": [
+   {
+    "url": "https://binti.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://binti.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://binti.com"
+   ],
+   [
+    "https://binti.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

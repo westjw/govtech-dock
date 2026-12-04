@@ -72,5 +72,31 @@
    "kind_rule": null,
    "url": "https://www.adastec.com/post/how-the-automated-bus-works"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ADASTEC develops an SAE Level-4 Automated Driving Software Platform that enables OEMs to build automated, shared, and connected commercial vehicles. The platform, called flowride.ai, has been deployed on the Autonomous ATAK Electric bus built by KARSAN. The system is positioned as ready for real world transit applications, with the ability to handle mixed traffic and bus stops.",
+   "The automation stack relies on a sensor suite that includes five Ouster LiDARs, six cameras, high precision GNSS, automotive radar, and all around ultrasonic sensors. Its operating design domains cover mixed traffic conditions, full autonomous operation along a route, rain or hazy conditions, and a controllable maximum speed of 35 miles per hour with no safety driver required."
+  ],
+  "quote": {
+   "text": "Automated Transportation Platform Ready To Deploy",
+   "url": "https://www.adastec.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.adastec.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.adastec.com"
+   ],
+   [
+    "https://www.adastec.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

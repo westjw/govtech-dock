@@ -108,5 +108,44 @@
    "kind_rule": "Launches",
    "url": "https://incode.com/press/centurylink-incode-know-your-agent-customer-control/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Incode offers identity verification software that confirms a person is real, who they claim to be, and safe to transact with, combining document verification, biometric liveness, and matching against government systems of record. The platform reads thousands of ID document types across many countries and matches a live selfie against state DMV and other government systems of record. It also runs Know Your Customer and anti-money-laundering screening and verifies businesses and their ultimate beneficial owners in the same flow.",
+   "A dedicated product, GovFaceMatch, matches a live selfie against the issuing state's DMV record in real time without requiring document capture. This product is aimed at banking, lending, iGaming and telecom platforms that need government-grade identity assurance without the drop-off caused by document capture. Incode also offers TrustGraph, a privacy-preserving network that lets institutions detect repeat fraud across the network without pooling customer data."
+  ],
+  "quote": {
+   "text": "GovFaceMatch verifies a live selfie against the issuing state\u2019s DMV record in real time, with no document capture.",
+   "url": "https://incode.com/products/govfacematch/"
+  },
+  "sources": [
+   {
+    "url": "https://incode.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://incode.com/platform/trustgraph/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://incode.com/products/govfacematch/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://incode.com/products/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://incode.com/"
+   ],
+   [
+    "https://incode.com/products/govfacematch/",
+    "https://incode.com/platform/trustgraph/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

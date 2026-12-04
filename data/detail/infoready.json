@@ -108,5 +108,43 @@
    "kind_rule": null,
    "url": "https://blog.inforeadycorp.com/post/research-development-with-small-teams"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "InfoReady is a platform higher education teams use to manage decisions for internal funding, awards, and recognition programs from start to finish. It brings applications, submissions, reviews, and decisions into one secure system covering internal funding, limited submissions, recognition programs and fellowships. Administrators can build forms, routing and reports without IT support, while automated notifications and tracking move competitions and award processes forward.",
+   "Provost offices use the platform for faculty awards, strategic funding decisions, seed and pilot grants, and student academic nominations and awards."
+  ],
+  "quote": {
+   "text": "InfoReady is the platform higher education teams use to make decisions for internal funding, awards, and recognition programs from start to finish.",
+   "url": "https://www.inforeadycorp.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.inforeadycorp.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inforeadycorp.com/solutions?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inforeadycorp.com/solutions/research-office?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://inforeadycorp.com/solutions/provost-office?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.inforeadycorp.com"
+   ],
+   [
+    "https://inforeadycorp.com/solutions/provost-office?hsLang=en"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

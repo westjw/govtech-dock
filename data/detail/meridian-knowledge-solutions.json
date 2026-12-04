@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "LMS Buying for Regulated Industries Is Different",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://meridianks.com/blog/lms-buying-for-regulated-industries-is-different/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://meridianks.com/blog/federal-lms-procurement-requirements/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Year-End Training Compliance: 7 Gaps State & Local Agencies Should Resolve Before Closeout",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://meridianks.com/blog/year-end-state-local-government-training-compliance/"
   }
  ],
  "profile": {

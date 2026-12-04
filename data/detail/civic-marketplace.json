@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "When the applicant is an AI agent: identifying and authorizing AI agents in government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/when-the-applicant-is-an-ai-agent-identifying-and-authorizing-ai-agents-in-government"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/stand-out-to-government-buyers-takeaways-from-the-txshare-office-hours-session"
-  },
-  {
-   "date": "2026-08-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Civic Marketplace Connectors Bring Local Government Procurement Into Claude, ChatGPT, and Copilot",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/civic-marketplace-connectors-bring-local-government-procurement-into-claude-chatgpt-and-copilot"
   }
  ],
  "profile": {

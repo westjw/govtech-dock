@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "iWorQ Systems provides web-based software applications that help local government departments manage permitting, code enforcement, licensing, and public works operations. Its catalog includes Permit Management, Code Enforcement, Business License, Rental Licensing, Planning & Zoning, Fire Inspection, Work Management, Fleet Management, Asset Management, Facility Management, Cross Connection Management, Stormwater Management, Pavement Management, and Citizen Engagement Reporting software. The applications are designed to be used from any device, including in the field, and the software is hosted on AWS GovCloud.",
+   "iWorQ describes itself as a SaaS company serving city and county governments and was the first to offer a SaaS solution to them in 2001. The company's software supports agencies managing infrastructure, permitting, licensing, inspections, and fleet and fuel tracking across many jurisdiction types. Its solutions serve independent departments within counties, cities, towns, townships, boroughs, villages, and tribes."
+  ],
+  "quote": {
+   "text": "iWorQ's Web-Based Management Software provides solutions for entire local government agencies to independent departments within Counties, Cities, Towns, Townships, Boroughs, Villages, and Tribes.",
+   "url": "https://iworq.com/case-studies/"
+  },
+  "sources": [
+   {
+    "url": "https://iworq.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://iworq.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://iworq.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://iworq.com"
+   ],
+   [
+    "https://iworq.com/about/",
+    "https://iworq.com/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

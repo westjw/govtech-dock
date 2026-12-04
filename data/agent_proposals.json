@@ -570289,5 +570289,1173 @@
   "by": "claude-sonnet-5:write-profiles",
   "at": "2026-12-03T21:34:23-05:00",
   "status": "pending"
+ },
+ "profile:autositu": {
+  "kind": "profile",
+  "id": "autositu",
+  "name": "AutoSitu",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "medium",
+  "why": "The pages describe an AI system that tracks a real estate project from feasibility through construction with compliance and QA/QC checks, but give little detail on pricing or specific deliverables beyond this narrative.",
+  "evidence": "https://autositu.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "AutoSitu builds a connected intelligence layer that follows a development project from site feasibility through design review, code compliance, quantity takeoff, and scope gap analysis.",
+     "url": "https://autositu.com",
+     "quote": "Connected intelligence from feasibility to construction \u2014 bringing site feasibility, design review & QA/QC, code compliance, quantity takeoff, and scope gap analysis into one system."
+    },
+    {
+     "text": "The system reads a parcel's boundaries, zoning district, setbacks, height envelope, density, easements and utilities to establish constraints before design begins.",
+     "url": "https://autositu.com",
+     "quote": "AutoSitu reads the parcel the way an entitlement attorney would \u2014 boundaries, zoning district, setbacks, height envelope, density, easements and utilities become structured constraints before a single line is drawn."
+    }
+   ],
+   [
+    {
+     "text": "As a project progresses, the platform continuously checks coordination, constructability, and compliance as massing becomes architecture.",
+     "url": "https://autositu.com/about",
+     "quote": "As massing becomes architecture, it continuously checks QA/QC, coordination, constructability, and compliance."
+    },
+    {
+     "text": "It also tracks the physical project's systems, quantities, scopes, and risks as drawings become construction documents.",
+     "url": "https://autositu.com/about",
+     "quote": "As drawings become construction documents, it understands the physical project inside them \u2014 its systems, quantities, scopes, and risks."
+    },
+    {
+     "text": "The company describes itself as building the AI operating system for real estate development, serving as a shared intelligence layer across the project lifecycle.",
+     "url": "https://autositu.com/about",
+     "quote": "AutoSitu is building the AI operating system for real estate development."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "It kind of feels like a second brain for the company.",
+   "url": "https://autositu.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://autositu.com",
+     "sha": "60d144311ebc44b4"
+    },
+    {
+     "url": "https://autositu.com/about",
+     "sha": "9296ca1f15b9e9ab"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:40-05:00",
+  "status": "pending"
+ },
+ "profile:edmentum": {
+  "kind": "profile",
+  "id": "edmentum",
+  "name": "Edmentum",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "The pages describe specific K-12 products (Courseware, Exact Path, virtual tutoring, MajorClarity) and the student and district needs they address, though pricing and contract details are absent.",
+  "evidence": "https://www.edmentum.com/solutions/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Edmentum provides K-12 curricula, assessments, and instructional services designed to meet school program goals.",
+     "url": "https://www.edmentum.com/solutions/",
+     "quote": "We offer award-winning, K\u201312 curricula, assessments, and instructional services to meet your program goals."
+    },
+    {
+     "text": "Its core offerings include Courseware for credit-bearing digital coursework, Exact Path for adaptive diagnostic instruction, and virtual tutoring to close learning gaps.",
+     "url": "https://www.edmentum.com/solutions/accelerating-student-achievement/",
+     "quote": "Our intensive, K\u201312 virtual tutoring closes learning gaps and propels academic growth with program flexibility to target and support unique student needs."
+    },
+    {
+     "text": "A separate planning tool, MajorClarity, connects career exploration, academic planning, and coursework into a single platform for students and districts.",
+     "url": "https://www.edmentum.com/solutions/expanding-college-career-readiness/",
+     "quote": "From early career exploration to academic planning to postsecondary decision-making, MajorClarity helps students move forward with confidence \u2014 while giving districts the insights to design programs effectively."
+    }
+   ],
+   [
+    {
+     "text": "The products are built to align with individual state academic standards and are approved by multiple state education agencies.",
+     "url": "https://www.edmentum.com",
+     "quote": "Edmentum is built to the TEKS, predictive of STAAR, and approved for Texas students."
+    },
+    {
+     "text": "Districts use these tools to address enrollment pressure, teacher shortages, and credit recovery needs.",
+     "url": "https://www.edmentum.com/solutions/",
+     "quote": "Districts are regularly navigating enrollment and budget strain. Edmentum delivers flexible, standards-aligned digital courses\u2014supported by your educators or our virtual teachers\u2014to keep every student on track for graduation."
+    },
+    {
+     "text": "Edmentum also supports multilingual learners with curriculum correlated to WIDA standards.",
+     "url": "https://www.edmentum.com/solutions/",
+     "quote": "About one in five students are multilingual learners (MLLs), also referred to as English language learners (ELLs). Edmentum offers supportive, WIDA-correlated curriculum to help unlock academic success."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Edmentum\u2019s K\u201312 solutions accelerate growth and achievement, from foundational learning to college and career readiness.",
+   "url": "https://www.edmentum.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.edmentum.com",
+     "sha": "dead23b2ed58f7de"
+    },
+    {
+     "url": "https://www.edmentum.com/solutions/",
+     "sha": "ea755383accd6599"
+    },
+    {
+     "url": "https://www.edmentum.com/solutions/expanding-college-career-readiness/",
+     "sha": "1760a6eed833f46f"
+    },
+    {
+     "url": "https://www.edmentum.com/solutions/accelerating-student-achievement/",
+     "sha": "19ace405ba998896"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:40-05:00",
+  "status": "pending"
+ },
+ "profile:govaxle": {
+  "kind": "profile",
+  "id": "govaxle",
+  "name": "GovAxle",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The homepage describes a permitting, licensing and code compliance platform with specific features and explicitly names its intended users as city and county building departments.",
+  "evidence": "https://www.govaxle.com",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "GovAxle sells a configurable platform for permitting, licensing and code compliance built specifically for local government building departments.",
+     "url": "https://www.govaxle.com",
+     "quote": "Built for local government Designed for city and county building departments, not retrofitted."
+    },
+    {
+     "text": "The platform covers the full permitting lifecycle, from intake and plan review through corrections, payments, scheduling, inspections, and issuance, with admins able to configure forms and workflows without engineering support.",
+     "url": "https://www.govaxle.com",
+     "quote": "Admins configure forms, routing, roles, and templates so the same stages fit how your department works, with no"
+    },
+    {
+     "text": "It includes a code compliance module and an offline-capable iPad app for inspectors, along with automatic generation of notices and invoices from case activity.",
+     "url": "https://www.govaxle.com",
+     "quote": "iPad app with offline capabilities Inspectors work in the field with no connection, and"
+    }
+   ],
+   [
+    {
+     "text": "GovAxle also applies AI to permitting operations, flagging incomplete applications, assisting with plan review markup, and routing submissions to reviewers.",
+     "url": "https://www.govaxle.com",
+     "quote": "GovAxle uses AI to flag incomplete applications, speed up plan checks, and route submissions to the right"
+    },
+    {
+     "text": "The system is designed to integrate with existing government technology stacks, including GIS, payment processors, document review tools, and identity systems.",
+     "url": "https://www.govaxle.com",
+     "quote": "GovAxle connects your permitting workflows to GIS, payments, document review, and identity systems without"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Designed for city and county building departments, not retrofitted.",
+   "url": "https://www.govaxle.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.govaxle.com",
+     "sha": "e5d0eab30c9d2d5d"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:40-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-3-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:houghton-mifflin-harcourt": {
+  "kind": "profile",
+  "id": "houghton-mifflin-harcourt",
+  "name": "Houghton Mifflin Harcourt (HMH)",
+  "status": "refused",
+  "refused_why": "4. every sentence needs a quote of at least 20 characters from its page: 'The company organizes its literacy offer'.",
+  "confidence": "medium",
+  "why": "The homepage navigation lists product lines across literacy, math, science, social studies, and professional development with grade ranges, but it contains no sentences describing a buyer or customer.",
+  "proposal": {
+   "id": "houghton-mifflin-harcourt",
+   "confidence": "medium",
+   "why": "The homepage navigation lists product lines across literacy, math, science, social studies, and professional development with grade ranges, but it contains no sentences describing a buyer or customer.",
+   "evidence": "https://www.hmhco.com",
+   "paragraphs": [
+    [
+     {
+      "text": "The company organizes its literacy offerings into core curriculum, intervention, and supplemental categories, including a K-6 reading program and a 3-12 reading intervention program.",
+      "url": "https://www.hmhco.com",
+      "quote": "Into Reading, K-6"
+     },
+     {
+      "text": "It also offers a reading intervention program spanning grades 3 through 12.",
+      "url": "https://www.hmhco.com",
+      "quote": "Read 180, 3-12"
+     },
+     {
+      "text": "English language development is addressed through a dedicated program.",
+      "url": "https://www.hmhco.com",
+      "quote": "Literacy > English Language Development > English 3D"
+     }
+    ],
+    [
+     {
+      "text": "In mathematics, the company lists core curriculum programs spanning kindergarten through algebra and geometry, plus a math intervention program for grades 3-12.",
+      "url": "https://www.hmhco.com",
+      "quote": "Into Math, K-Algebra 1"
+     },
+     {
+      "text": "A separate program covers math instruction from kindergarten through grade 8.",
+      "url": "https://www.hmhco.com",
+      "quote": "Math in Focus, K-8"
+     },
+     {
+      "text": "Science offerings include core curriculum programs for elementary, middle, and a K-12 program, alongside social studies curriculum for grades 6-12 and professional development resources for teachers.",
+      "url": "https://www.hmhco.com",
+      "quote": "HMH Social Studies, 6-12"
+     }
+    ]
+   ],
+   "quote": {
+    "text": "Into Reading, K-6",
+    "url": "https://www.hmhco.com"
+   },
+   "kind": "profile",
+   "key": "profile:houghton-mifflin-harcourt",
+   "also_known_as": [],
+   "name": "Houghton Mifflin Harcourt (HMH)",
+   "sector": "K-12 Schools",
+   "category": "Operations & SIS",
+   "saw": {
+    "pages": [
+     {
+      "url": "https://www.hmhco.com",
+      "sha": "a85909ce510bb9e0"
+     }
+    ]
+   }
+  },
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:40-05:00"
+ },
+ "profile:opencivic": {
+  "kind": "profile",
+  "id": "opencivic",
+  "name": "OpenCivic",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The pages describe two named products, their capabilities, and the planning-department buyer in clear detail with direct quotes.",
+  "evidence": "https://www.opencivic.io/products",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "OpenCivic offers two linked products for planning and zoning: Vantage, which answers applicants, and Planalyze, which runs the department's internal workspace.",
+     "url": "https://www.opencivic.io/products",
+     "quote": "Vantage answers the applicant. Planalyze runs the department. Both read the same parcel record and the same ordinance, so the two sides of the counter cannot disagree."
+    },
+    {
+     "text": "Vantage lets anyone open a parcel map and ask a plain-English zoning question, with answers cited to the jurisdiction's own ordinance section by section.",
+     "url": "https://www.opencivic.io/products",
+     "quote": "Plain-English zoning answers, cited to your own ordinance section by section."
+    },
+    {
+     "text": "The platform also includes permit history read live from existing systems, a line-item fee estimate, and staff modules covering site plan review, CEQA screening, resident alerts, and accessibility checks.",
+     "url": "https://www.opencivic.io/products",
+     "quote": "Permit history, read live from the permit system you already run. Read only \u2014 nothing is written back."
+    }
+   ],
+   [
+    {
+     "text": "The product is sold by subscription to city and county planning departments, each getting its own configured deployment.",
+     "url": "https://www.opencivic.io",
+     "quote": "Each jurisdiction gets its own map layers, ordinance, branding and approved answers on one shared system."
+    },
+    {
+     "text": "OpenCivic describes itself as a civic-technology partner built specifically for government planning work rather than a general enterprise vendor.",
+     "url": "https://www.opencivic.io/about",
+     "quote": "We partner with county and city planning departments to put grounded, cited answers in the hands of staff and the public"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Vantage answers the applicant. Planalyze runs the department.",
+   "url": "https://www.opencivic.io/products"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.opencivic.io",
+     "sha": "f0a4b736fafcd8e7"
+    },
+    {
+     "url": "https://www.opencivic.io/products",
+     "sha": "be24139ccf9f3518"
+    },
+    {
+     "url": "https://www.opencivic.io/about",
+     "sha": "7463d8391ae2b07d"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:40-05:00",
+  "status": "accepted",
+  "ruled_by": "agent:writeup-3-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:piazza": {
+  "kind": "profile",
+  "id": "piazza",
+  "name": "Piazza",
+  "sector": "Higher Education",
+  "category": "IT & Administration",
+  "confidence": "high",
+  "why": "The pages describe a Q&A platform for classes with features for students and instructors, and name universities as the institutions using it.",
+  "evidence": "https://piazza.com/product/overview",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Piazza offers a Q&A platform where anyone in a class can ask and answer questions, with wiki-style editing that produces a single community-built answer.",
+     "url": "https://piazza.com/product/overview",
+     "quote": "Anyone can ask and answer questions on Piazza. With students teaching students, conversations on Piazza can continue long after office hours are over."
+    },
+    {
+     "text": "The platform gives students anonymity options and lets instructors endorse good questions and answers to steer the class.",
+     "url": "https://piazza.com",
+     "quote": "Instructors endorse answers to keep the class on track"
+    },
+    {
+     "text": "Instructors can also manage announcements, course information, syllabi and resources on a course page, and the product integrates with learning management systems.",
+     "url": "https://piazza.com/product/overview",
+     "quote": "Your course page is the place to manage announcements, course information and syllabi, and course resources."
+    }
+   ],
+   [
+    {
+     "text": "Piazza is used by professors, TAs and students across many universities, with the company stating it is used in thousands of campuses worldwide.",
+     "url": "https://piazza.com",
+     "quote": "Over 100,000 professors have chosen Piazza. Millions of students in thousands of universities in 90 countries are using Piazza."
+    },
+    {
+     "text": "Specific schools named as using Piazza include a range of public and private universities.",
+     "url": "https://piazza.com",
+     "quote": "Arizona State University"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "The incredibly easy, incredibly engaging Q&A platform",
+   "url": "https://piazza.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://piazza.com",
+     "sha": "6900ce7328e162fa"
+    },
+    {
+     "url": "https://piazza.com/product/overview",
+     "sha": "c2dcc2525f68e094"
+    },
+    {
+     "url": "https://piazza.com/about/story",
+     "sha": "f90d0ff1d3126453"
+    },
+    {
+     "url": "https://piazza.com/about/investors",
+     "sha": "a14619e42d53c47b"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:40-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 5,
+     "text": "The founder describes the product as designed to connect students, TAs and professors so every student can get help when needed."
+    }
+   ],
+   "by": "agent:writeup-3-2026-12-03",
+   "on": "2026-12-03"
+  },
+  "ruled_by": "agent:writeup-3-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "profile:renaissance": {
+  "kind": "profile",
+  "id": "renaissance",
+  "name": "Renaissance (Renaissance Learning, Inc.)",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "The pages describe a suite of pre-K-12 assessment, screening, and instructional data products sold to schools and districts, with enough detail across the homepage, assessment overview, DnA, and FastBridge pages to support a solid write-up.",
+  "evidence": "https://www.renaissance.com/products/assessment/",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "Renaissance provides a unified system of assessment and instruction software for pre-K through grade 12 schools.",
+     "url": "https://www.renaissance.com",
+     "quote": "As the global leader in assessment and reading and math solutions for pre-K\u201312 schools, our research-backed assessments are renowned for their psychometric accuracy and proven effectiveness."
+    },
+    {
+     "text": "Its assessment line spans multiple tools that identify student needs and track growth over time, including DnA, SchoolCity, Star Assessments, FastBridge, Star Preschool, myIGDIs, SAEBRS, Fundamentals, and Star Phonics.",
+     "url": "https://www.renaissance.com/products/assessment/",
+     "quote": "Identify students who need extra support to meet learning goals considering academic and non-academic factors."
+    },
+    {
+     "text": "DnA lets educators build standards-based assessments and turn results into insights for instruction and district decisions, drawing on a large bank of items across core subjects.",
+     "url": "https://www.renaissance.com/products/assessment/dna/",
+     "quote": "DnA empowers educators to build standards-based assessments and transform classroom results into actionable insights that strengthen formative practices and guide instruction and district decisions."
+    }
+   ],
+   [
+    {
+     "text": "FastBridge combines curriculum-based measures and computer-adaptive tests to screen and monitor progress in reading, math, and social-emotional behavior within an MTSS/RTI framework.",
+     "url": "https://www.renaissance.com/products/assessment/fastbridge/",
+     "quote": "FastBridge uses curriculum-based measures (CBM) and computer-adaptive tests (CAT) to deliver valid, reliable data for screening and progress monitoring across reading, math, and social-emotional behavior (SEB)."
+    },
+    {
+     "text": "These assessment tools integrate with student information systems, learning management systems, and state testing and screening tools used by schools.",
+     "url": "https://www.renaissance.com/products/assessment/dna/",
+     "quote": "DnA integrates with your SIS, state assessments, and other assessment tools, including SEL screeners, giving you the flexibility to import or export data."
+    },
+    {
+     "text": "Renaissance names school districts and a diocese overseeing Catholic schools among the organizations that use its solutions for data-driven instruction decisions.",
+     "url": "https://www.renaissance.com",
+     "quote": "The Diocese of Green Bay, Wisconsin, oversees a complex network of 53 Catholic schools across 16 counties, serving more than 16,500 students."
+    }
+   ]
+  ],
+  "quote": {
+   "text": "Renaissance Intelligence: A unified system of teaching and learning",
+   "url": "https://www.renaissance.com"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.renaissance.com",
+     "sha": "69235e39f7bd5bc6"
+    },
+    {
+     "url": "https://www.renaissance.com/products/assessment/",
+     "sha": "0ae36cf9b7960755"
+    },
+    {
+     "url": "https://www.renaissance.com/products/assessment/dna/",
+     "sha": "9bc64cb3bb4ce838"
+    },
+    {
+     "url": "https://www.renaissance.com/products/assessment/fastbridge/",
+     "sha": "f1146c3a98c1dfb7"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:40-05:00",
+  "status": "pending"
+ },
+ "profile:torsh": {
+  "kind": "profile",
+  "id": "torsh",
+  "name": "TORSH",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "high",
+  "why": "The homepage describes a coaching and professional learning platform with named features and named customer segments, supporting a solid write-up.",
+  "evidence": "https://www.torsh.co",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": [
+   [
+    {
+     "text": "TORSH sells a professional learning and coaching platform called TORSH Talent, covering video observation, feedback, structured coaching cycles and collaboration tools.",
+     "url": "https://www.torsh.co",
+     "quote": "TORSH Talent is your complete coaching platform - from observations to data-driven insights"
+    },
+    {
+     "text": "The platform centralizes coaching tools, documentation and communication, and provides data on impact, progress and outcomes for coaching programs.",
+     "url": "https://www.torsh.co",
+     "quote": "Centralize your coaching tools, documentation, and communication in one platform."
+    },
+    {
+     "text": "It also supports program-specific partnerships such as DEC Recommended Practices, multilingual and English learner coaching, and science of reading instruction.",
+     "url": "https://www.torsh.co",
+     "quote": "DEC Recommended Practices (DEC Certify)"
+    }
+   ],
+   [
+    {
+     "text": "The platform is positioned for early childhood and Pre-K programs, K-12 schools and districts, and higher education and workforce development organizations.",
+     "url": "https://www.torsh.co",
+     "quote": "Early Childhood & Pre-K"
+    },
+    {
+     "text": "It is also marketed to state, regional, and local government agencies as well as educational service and support centers.",
+     "url": "https://www.torsh.co",
+     "quote": "State, Regional, and Local Government Agencies"
+    }
+   ]
+  ],
+  "quote": {
+   "text": "TORSH Talent is your complete coaching platform - from observations to data-driven insights",
+   "url": "https://www.torsh.co"
+  },
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.torsh.co",
+     "sha": "1359e52033174ca7"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": null,
+  "sells_to_gov": null,
+  "names_other_buyers": null,
+  "buyer_quote": null,
+  "buyer_url": null,
+  "other_quote": null,
+  "other_url": null,
+  "sled_eligible": null,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:40-05:00",
+  "status": "accepted",
+  "cut": {
+   "sentences": [
+    {
+     "n": 5,
+     "text": "Testimonials on the page come from an early childhood instructional coaching coordinator, a university professor, and school leaders describing use in their organizations."
+    }
+   ],
+   "by": "agent:writeup-3-2026-12-03",
+   "on": "2026-12-03"
+  },
+  "ruled_by": "agent:writeup-3-2026-12-03",
+  "ruled_on": "2026-12-03",
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each trimmed text"
+ },
+ "buyer:autositu": {
+  "kind": "buyer",
+  "id": "autositu",
+  "name": "AutoSitu",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "medium",
+  "why": "The homepage names several cities as peer users of the system, which supports a government buyer, while a developer testimonial supports a non-government buyer.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://autositu.com",
+     "sha": "60d144311ebc44b4"
+    },
+    {
+     "url": "https://autositu.com/about",
+     "sha": "9296ca1f15b9e9ab"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Cities including San Jos\u00e9, Seattle, Long Beach, Boston, Coral Gables, Los Angeles, Dallas, San Mateo, Clark County, Honolulu, and San Francisco, alongside real estate developers.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Join peer cities: City of San Jos\u00e9 City of Seattle City of Long Beach City of Boston City of Coral Gables City of Los Angeles City of Dallas City of San Mateo Clark County City of Honolulu City and County of San Francisco",
+  "buyer_url": "https://autositu.com",
+  "other_quote": "It kind of feels like a second brain for the company.\u201d VP of Design & Construction National real estate developer",
+  "other_url": "https://autositu.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:41-05:00",
+  "status": "pending"
+ },
+ "buyer:edmentum": {
+  "kind": "buyer",
+  "id": "edmentum",
+  "name": "Edmentum",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The pages describe districts and states as the entities approving and adopting Edmentum products, naming government education buyers, while also showing international private schools using the products.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.edmentum.com",
+     "sha": "dead23b2ed58f7de"
+    },
+    {
+     "url": "https://www.edmentum.com/solutions/",
+     "sha": "ea755383accd6599"
+    },
+    {
+     "url": "https://www.edmentum.com/solutions/expanding-college-career-readiness/",
+     "sha": "1760a6eed833f46f"
+    },
+    {
+     "url": "https://www.edmentum.com/solutions/accelerating-student-achievement/",
+     "sha": "19ace405ba998896"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "US school districts and state education agencies, plus international private schools and education centers abroad.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Districts are regularly navigating enrollment and budget strain. Edmentum delivers flexible, standards-aligned digital courses\u2014supported by your educators or our virtual teachers\u2014to keep every student on track for graduation.",
+  "buyer_url": "https://www.edmentum.com/solutions/",
+  "other_quote": "Gongteo English Education, Korea",
+  "other_url": "https://www.edmentum.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:41-05:00",
+  "status": "pending"
+ },
+ "buyer:govaxle": {
+  "kind": "buyer",
+  "id": "govaxle",
+  "name": "GovAxle",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The homepage directly and repeatedly names city and county building departments and jurisdictions as the intended buyers, with no other buyer type named.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.govaxle.com",
+     "sha": "e5d0eab30c9d2d5d"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "City and county building departments and jurisdictions.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "Designed for city and county building departments, not retrofitted.",
+  "buyer_url": "https://www.govaxle.com",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:41-05:00",
+  "status": "pending"
+ },
+ "buyer:opencivic": {
+  "kind": "buyer",
+  "id": "opencivic",
+  "name": "OpenCivic",
+  "sector": "General Gov",
+  "category": "Permitting & Licensing",
+  "confidence": "high",
+  "why": "The pages explicitly name county and city planning departments as the partners and buyers of the product.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.opencivic.io",
+     "sha": "f0a4b736fafcd8e7"
+    },
+    {
+     "url": "https://www.opencivic.io/products",
+     "sha": "be24139ccf9f3518"
+    },
+    {
+     "url": "https://www.opencivic.io/about",
+     "sha": "7463d8391ae2b07d"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "City and county planning departments that license the Vantage and Planalyze platform per jurisdiction.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "no",
+  "buyer_quote": "We partner with county and city planning departments to put grounded, cited answers in the hands of staff and the public",
+  "buyer_url": "https://www.opencivic.io/about",
+  "other_quote": "",
+  "other_url": "",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:41-05:00",
+  "status": "pending"
+ },
+ "buyer:piazza": {
+  "kind": "buyer",
+  "id": "piazza",
+  "name": "Piazza",
+  "sector": "Higher Education",
+  "category": "IT & Administration",
+  "confidence": "medium",
+  "why": "The pages name many public and private universities as users of Piazza, though they do not explicitly frame government as a distinct market segment or use government-specific terms like city or school district.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://piazza.com",
+     "sha": "6900ce7328e162fa"
+    },
+    {
+     "url": "https://piazza.com/product/overview",
+     "sha": "c2dcc2525f68e094"
+    },
+    {
+     "url": "https://piazza.com/about/story",
+     "sha": "f90d0ff1d3126453"
+    },
+    {
+     "url": "https://piazza.com/about/investors",
+     "sha": "a14619e42d53c47b"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Public and private universities and their professors, TAs and students, including state universities named on the site.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Arizona State University",
+  "buyer_url": "https://piazza.com",
+  "other_quote": "University of Chicago",
+  "other_url": "https://piazza.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:41-05:00",
+  "status": "pending"
+ },
+ "buyer:renaissance": {
+  "kind": "buyer",
+  "id": "renaissance",
+  "name": "Renaissance (Renaissance Learning, Inc.)",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The pages repeatedly name public school districts as users of the products, which supports a government buyer, though no page explicitly states a procurement or purchase relationship versus adoption/use.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.renaissance.com",
+     "sha": "69235e39f7bd5bc6"
+    },
+    {
+     "url": "https://www.renaissance.com/products/assessment/",
+     "sha": "0ae36cf9b7960755"
+    },
+    {
+     "url": "https://www.renaissance.com/products/assessment/dna/",
+     "sha": "9bc64cb3bb4ce838"
+    },
+    {
+     "url": "https://www.renaissance.com/products/assessment/fastbridge/",
+     "sha": "f1146c3a98c1dfb7"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "Public school districts such as Rome City School District, Union County Public Schools, and Bibb County School District, plus a Catholic diocese school network.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "Nestled just outside Charlotte, Union County Public Schools (UCPS) is a large suburban district serving about 40,000 students across 53 schools\u2014including 9 middle schools, 11 high schools, and 30 elementary schools.",
+  "buyer_url": "https://www.renaissance.com",
+  "other_quote": "The Diocese of Green Bay, Wisconsin, oversees a complex network of 53 Catholic schools across 16 counties, serving more than 16,500 students.",
+  "other_url": "https://www.renaissance.com",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:41-05:00",
+  "status": "pending"
+ },
+ "buyer:torsh": {
+  "kind": "buyer",
+  "id": "torsh",
+  "name": "TORSH",
+  "sector": "K-12 Schools",
+  "category": "Operations & SIS",
+  "confidence": "medium",
+  "why": "The page explicitly lists government agencies as a served group, and also names schools, districts, and higher education institutions as users, though it does not describe a formal purchasing process.",
+  "evidence": "",
+  "postings": null,
+  "ats_type": null,
+  "ats_ref": null,
+  "rows": null,
+  "quota": null,
+  "sample": null,
+  "none_found": false,
+  "rivals": null,
+  "roster_size": null,
+  "paragraphs": null,
+  "quote": null,
+  "saw": {
+   "pages": [
+    {
+     "url": "https://www.torsh.co",
+     "sha": "1359e52033174ca7"
+    }
+   ]
+  },
+  "title": null,
+  "family": null,
+  "verdict": null,
+  "description": null,
+  "website": null,
+  "field": null,
+  "value": null,
+  "url": null,
+  "where": null,
+  "board_owner": null,
+  "buyer": "The page names state, regional, and local government agencies, educational service and support centers, and K-12 districts and schools as who it serves.",
+  "sells_to_gov": "yes",
+  "names_other_buyers": "yes",
+  "buyer_quote": "State, Regional, and Local Government Agencies",
+  "buyer_url": "https://www.torsh.co",
+  "other_quote": "Higher Ed & Workforce Development",
+  "other_url": "https://www.torsh.co",
+  "sled_eligible": false,
+  "edit": null,
+  "cobid": null,
+  "by": "claude-sonnet-5:write-profiles",
+  "at": "2026-12-03T22:09:41-05:00",
+  "status": "pending"
  }
 }

@@ -54,5 +54,35 @@
    "kind_rule": null,
    "url": "https://carmanah.com/resources/ada-compliant-accessible-crosswalks/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Carmanah manufactures compliant solar and AC-powered systems for traffic safety, with installations across North America. Its MX Series of connected beacons and signs ships with embedded connectivity that reports to the cloud and a local app as soon as it receives power. Product lines include systems built for crosswalks, school zones, radar speed signs, and stop and warning signs.",
+   "The radar speed sign offering is built to MUTCD compliance standards for managing vehicle speeds. The company also sells chevron warning systems and wrong way driving systems as part of its broader traffic safety catalog."
+  ],
+  "quote": {
+   "text": "With MX, connectivity isn\u2019t an add-on.",
+   "url": "https://carmanah.com"
+  },
+  "sources": [
+   {
+    "url": "https://carmanah.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://carmanah.com/about-us/corporate-social-responsibility/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://carmanah.com"
+   ],
+   [
+    "https://carmanah.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

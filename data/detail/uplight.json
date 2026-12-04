@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://uplight.com/blog/showing-up-for-our-communities-uplighters-give-back-through-teamup/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Uplight is a clean energy technology company that unlocks grid capacity by activating customers and their connected devices to generate, shift, and save energy. Its platform combines personalized customer experiences with flexible load management through an integrated set of energy efficiency, electrification, rates, and demand management solutions. The company helps residential and business customers manage energy use, select rate plans, and participate in demand response and virtual power plant programs.",
+   "One core offering is a utility Marketplace, a one-stop shop for rebated products, program enrollments, and installations. Another offering is Home Energy Reports, which use personalized insights and recommendations to drive behavioral energy savings for households."
+  ],
+  "quote": {
+   "text": "Uplight is a clean energy technology company that unlocks grid capacity by activating customers and their connected devices to generate, shift, and save energy.",
+   "url": "https://uplight.com"
+  },
+  "sources": [
+   {
+    "url": "https://uplight.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://uplight.com/solutions/behavioral-energy-efficiency-electrification/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://uplight.com/solutions/utility-energy-marketplace/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://uplight.com/solutions/utility-business-home-energy-reports/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://uplight.com"
+   ],
+   [
+    "https://uplight.com/solutions/utility-energy-marketplace/",
+    "https://uplight.com/solutions/utility-business-home-energy-reports/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

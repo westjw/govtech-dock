@@ -108,5 +108,45 @@
    "kind_rule": "launches",
    "url": "https://www.smarty.com/blog/smarty-launches-us-business-data"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Smarty provides address verification, autocomplete, geocoding, and property data products. The verification product validates and standardizes US and international addresses, including non-USPS addresses. Autocomplete tools suggest valid addresses as users type to reduce form entry errors across many countries. Geocoding converts addresses to coordinates and back, and property data adds structural, locational, and financial attributes.",
+   "Census block and tract data is positioned as useful for compliance with government regulations. The single address tool markets to a wide range of organizations, from startups to large corporations. The US Address Verification product highlights benefits like reducing shipping costs, improving data governance, and mitigating fraud risk for businesses using it."
+  ],
+  "quote": {
+   "text": "Accurate addresses. Smarter decisions.",
+   "url": "https://www.smarty.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.smarty.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smarty.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smarty.com/products/single-address",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smarty.com/products/us-address-verification",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.smarty.com/products"
+   ],
+   [
+    "https://www.smarty.com/products",
+    "https://www.smarty.com/products/single-address",
+    "https://www.smarty.com/products/us-address-verification"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

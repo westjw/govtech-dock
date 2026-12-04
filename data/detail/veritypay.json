@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "VerityPay Announces Partnership with Nuvei, Bringing Payments and Disbursements by Text to Utilities and Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.veritypay.com/post/veritypay-announces-partnership-with-nuvei-bringing-payments-and-disbursements-by-text-to-utilities"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veritypay.com/post/veritypay-escalates-fight-against-check-fraud-at-texpo-24"
-  },
-  {
-   "date": "2024-12-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How to Improve Customer Satisfaction with Instant, App-Free SMS Payments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.veritypay.com/post/how-to-improve-customer-satisfaction-with-instant-app-free-sms-payments"
   }
  ],
  "profile": {

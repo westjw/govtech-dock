@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://www.bytemark.co/press/flipyourtrip-with-transit-go-rewards"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Bytemark configures fare collection and Payments as a Service solutions for transit agencies, ranging from ticketing and trip planning to validation and transit benefits. The company offers a platform called Bytemark Bridge, which spans configurable mobility suites covering travel planning and fare payments, plus a mobile ticketing app for riders.",
+   "Bytemark's core offering is a fare collection and payments backend system that includes a common payment system, customer mobile apps, merchant validation apps, API integrations, traveler relationship management, and fare inspection and citation tools. Agencies receive fare validation solutions and cloud-based access to a back office portal to manage and report on their operations. Large and medium-sized transit agencies across the country have implemented Bytemark's solutions, including Capital Metro, King County Metro, Houston METRO, BART, Des Moines Regional Transit Authority, and Sacramento Regional Transit District."
+  ],
+  "quote": {
+   "text": "Bytemark\u2019s core offering is a comprehensive fare collection and payments backend system.",
+   "url": "https://www.bytemark.co/company"
+  },
+  "sources": [
+   {
+    "url": "https://www.bytemark.co",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.bytemark.co/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.bytemark.co"
+   ],
+   [
+    "https://www.bytemark.co/company"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

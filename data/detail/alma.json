@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Alma provides a cloud student information system covering core student records, enrollment and admissions, attendance, grading, fee payment collection, and parent and student portals. The platform includes built-in analytics, integrations with learning tools, and state-specific reporting fields for district and school administration. Following an acquisition, the platform extends from classroom data to district decision-making and state agency and federal reporting.",
+   "The product is built for principals, teachers, parents and guardians, and district and school administration roles such as IT directors and chief financial officers. It also serves state leadership and administration roles, including state data collection managers and state special education managers."
+  ],
+  "quote": {
+   "text": "From the classroom to the capitol.",
+   "url": "https://www.getalma.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.getalma.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.getalma.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.getalma.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.getalma.com/solutions/",
+    "https://www.getalma.com"
+   ],
+   [
+    "https://www.getalma.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

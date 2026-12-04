@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Blue Voice provides a CJIS compliant AI platform that gives law enforcement officers immediate access to legal, policy, and community resources. The platform lets officers instantly search laws, policies, maps, and department documents, and returns exact quoted answers through a closed loop search with no hallucination. It also supports department operations through policy management, mobile notifications, BOLOs, and on-site paperwork completion with e-sign and email on phone or in the cruiser.",
+   "The platform is purpose-built for policing and is described as partnered with over 225 agencies. The tool is also used by military police, who must follow both state and local law as well as federal policies."
+  ],
+  "quote": {
+   "text": "Our CJIS compliant AI platform provides law enforcement officers with immediate access to accurate legal, policy, and community resources.",
+   "url": "https://bluevoice.io/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://bluevoice.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://bluevoice.io/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://bluevoice.io/about-us/",
+    "https://bluevoice.io"
+   ],
+   [
+    "https://bluevoice.io"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Safety is One of the Strongest Economic Drivers for American Families",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.flocksafety.com/blog/safety-is-one-of-the-strongest-economic-drivers-for-american-families"
+  },
+  {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "An Important Update on Our Team",
    "kind": "product",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "How One San Diego Neighborhood Broke a 10-Year Streak of Hate Crimes",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Desert Hot Springs Police Recover $50,000 Stolen Generator Using Flock",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.flocksafety.com/blog/flock-authorized-as-a-cve-numbering-authority-by-cisa"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Search and Rescue Drones: Faster Response When Seconds Count",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.flocksafety.com/blog/search-and-rescue-drones-faster-response-when-seconds-count"
   }
  ],
  "profile": {

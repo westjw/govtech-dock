@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "UrbanSim provides urban simulation, 3D visualization, and shared open data that lets users explore, develop, and evaluate alternative plans for their communities. The platform incorporates interactions between land use, transportation, the economy, and the environment to help build better cities. Users can predict urban development patterns and compare multiple land use and transportation scenarios while incorporating new policy or investment changes.",
+   "The platform comes with employment, household, and socioeconomic data for almost 400 Metropolitan Planning Organizations across the United States. Users can test alternative land use policies by creating new zoning designations or development constraints at the parcel, census block, or zonal level. The solutions are currently available to organizations interested in modeling land use and transportation scenarios within their metropolitan areas, with coverage for most metro areas in North America."
+  ],
+  "quote": {
+   "text": "Lead with innovation. Don\u2019t assume current plans produce good outcomes.",
+   "url": "https://www.urbansim.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.urbansim.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.urbansim.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.urbansim.com/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.urbansim.com",
+    "https://www.urbansim.com/solutions"
+   ],
+   [
+    "https://www.urbansim.com/solutions",
+    "https://www.urbansim.com/about"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

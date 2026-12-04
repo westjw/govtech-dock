@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "APX Data provides Fire RMS software for fire departments, offering either a comprehensive solution or tailored individual products. The platform covers pre-incident planning, inspections, incident response mapping, and investigation data collection. It also includes NERIS incident reporting, a SmartCommunity citizen portal, and checklist and inventory management for department assets.",
+   "The software is built as a mobile-first, iPad-optimized cloud solution meant to streamline planning, response, investigation, inspection, and reporting in one system. The inspection module links violations automatically to fire code and can generate permits and invoices. The company states it serves customers across 39 states and all provinces of Canada."
+  ],
+  "quote": {
+   "text": "Simplest. Easiest to use software for Fire Departments of all sizes",
+   "url": "https://www.apxdata.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.apxdata.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.apxdata.com"
+   ],
+   [
+    "https://www.apxdata.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

@@ -9,5 +9,31 @@
    "kind_rule": null,
    "url": "https://www.milsoft.com/newsroom/automation-changing-utility-management/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Milsoft Utility Solutions offers software for outage management, engineering analysis, GIS and field engineering, and customer information systems. The company also provides utility billing, payments and cashiering, meter data management, and advanced metering infrastructure tools under its CIS platform. Its offerings extend to financial management, work management, and interactive voice response systems, including hosted IVR and automated customer service texting.",
+   "Milsoft frames its software as either a complete package or a mix and match platform that integrates with other best-of-breed solutions. The company states its software equips users to plan, manage and operate utility systems with efficiency and customer service in mind."
+  ],
+  "quote": {
+   "text": "An all-in-one solution or a mix and match platform. You choose.",
+   "url": "https://www.milsoft.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.milsoft.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.milsoft.com"
+   ],
+   [
+    "https://www.milsoft.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

@@ -54,5 +54,36 @@
    "kind_rule": null,
    "url": "https://amsa-highered.com/blog/the-hidden-epidemic-how-to-detect-ghost-students-skewing-your-enrollment-data-2/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "AM Simpkins and Associates provides real-time data integration and fraud interception products for higher education institutions. The company's AMSA Connect platform integrates data across campus departments and systems in real time, while its S.A.F.E. platform detects and prevents fraudulent student applications. The fraud detection platform covers the full admissions, enrollment, and financial aid process.",
+   "AMSA's integration team works with systems used by colleges and universities, including Ellucian Colleague, Ellucian Banner, Oracle's PeopleSoft, Workday, and Salesforce. The company also offers technology consulting services such as custom programming, application development, system implementation, and system migration for higher education clients. Its higher education solutions span CRM, LMS, enrollment management, admissions, retention, housing, document imaging, athletics, alumni, and financial aid functions."
+  ],
+  "quote": {
+   "text": "AMSA\u2019s team specializes in real time system agnostic data integration, and applicant fraud detection for colleges and universities.",
+   "url": "https://www.amsa-highered.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.amsa-highered.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://amsa-highered.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.amsa-highered.com",
+    "https://amsa-highered.com/about-us/"
+   ],
+   [
+    "https://amsa-highered.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

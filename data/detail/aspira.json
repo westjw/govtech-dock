@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Aspira develops recreation management software used by state and provincial agencies across North America. Its offerings cover campground and lodging reservations, day use and parking fulfillment, event registration and ticketing, payment processing, and permitting with draw logic. The company also provides e-commerce and point of sale tools along with rewards program solutions.",
+   "For state and provincial parks, the software manages permits, tours, and reservations. For state and provincial wildlife agencies, the conservation software handles licenses, lotteries, and harvest reports. A separate product, Firefly Reservations, serves local campground management, while ReserveAmerica.com connects individual campers to campsites."
+  ],
+  "quote": {
+   "text": "The most widely installed recreation software in North America.",
+   "url": "https://aspiraconnect.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.aspiraconnect.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://aspiraconnect.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://aspiraconnect.com/about",
+    "https://www.aspiraconnect.com"
+   ],
+   [
+    "https://aspiraconnect.com/about"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

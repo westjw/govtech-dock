@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Building the Future of Public Safety Together: Why CENTEGIX Joined Axon ARC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/blog/building-the-future-of-public-safety-together-why-centegix-joined-axon-arc"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.centegix.com/blog/school-safety-plan-real-world-testing"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Jack Markell on Wearable Panic Buttons and Alyssa\u2019s Law: Turning Policy Into Protection",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/wearable-panic-button-alyssas-law-jack-markell"
   }
  ],
  "profile": {

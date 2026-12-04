@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://pantheon.io/blog/site-performance-insights-drilling-deeper-your-traffic"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Pantheon provides a platform that unifies developers, marketers, and IT around one way to build, run, and govern an entire web portfolio. The platform covers website operations, workflow, and governance for WordPress, Drupal, and Next.js experiences at scale. It includes managed hosting with multi-zone redundancy powered by Google Cloud, along with change and release management and website portfolio management tools.",
+   "The platform offers managed WordPress hosting and managed Drupal hosting as distinct solutions for running sites on its infrastructure. It also provides security features such as automatic backups and adherence to standards like SOC 2, GDPR, and FERPA. Higher education institutions can manage complex multi-website environments of up to 1,000 sites across departments, editors, and developers from a single dashboard."
+  ],
+  "quote": {
+   "text": "Pantheon is the WebOps platform that unifies developers, marketers, and IT around one way to build, run, and govern your entire web portfolio.",
+   "url": "https://pantheon.io/"
+  },
+  "sources": [
+   {
+    "url": "https://pantheon.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pantheon.io/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pantheon.io/about/customers",
+    "fetched_on": null
+   },
+   {
+    "url": "https://pantheon.io/platform",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://pantheon.io/",
+    "https://pantheon.io/platform"
+   ],
+   [
+    "https://pantheon.io/platform",
+    "https://pantheon.io/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

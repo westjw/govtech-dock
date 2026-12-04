@@ -36,5 +36,31 @@
    "kind_rule": null,
    "url": "https://terragotech.com/resources/newsroom/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TerraGo provides a cloud-based, no-code platform that helps cities and utilities manage growing smart grid and infrastructure networks at the edge. The platform covers outdoor lighting operations including full lifecycle streetlight management and damage detection, assessment and restoration. It also supports smart meter operations, asset and work management, field service management, and grid operations and maintenance for utility and public works customers.",
+   "The company positions its offering as empowering cities and utilities to work smarter through customizable field operations software."
+  ],
+  "quote": {
+   "text": "TerraGo is a scalable, cloud-based, no-code platform that helps cities and utilities manage growing smart grid and infrastructure networks at the edge.",
+   "url": "https://terragotech.com"
+  },
+  "sources": [
+   {
+    "url": "https://terragotech.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://terragotech.com"
+   ],
+   [
+    "https://terragotech.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

@@ -1,7 +1,7 @@
 {
  "news": [
   {
-   "date": "2026-12-01",
+   "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "and best practices from the Vector Solutions team.",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "Vector Solutions\u2019 National Insights Report Reveals Gaps in Hazing Prevention Readiness Among College Students, Faculty, and Staff",
    "kind": "press",

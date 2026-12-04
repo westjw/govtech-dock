@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company provides automatic passenger counting systems for transit applications. It offers an advanced APC system intended to meet current and future analytic needs for transit operations. The product line includes hardware and software components such as a Model 30 CPU, an RFID tag reader for rail applications, and a multi-slot bike rack.",
+   "Additional listed features cover driver seat monitoring, wheel chair monitoring, bus and rail reporting, and processing of non-UTA data. The site also describes installation of the APC system by the bus manufacturer and bus signal prioritization as part of its offerings."
+  ],
+  "quote": {
+   "text": "Leaders in Automatic Passenger Counting (APC) Technology for Transit Applications.",
+   "url": "https://utatransit.net"
+  },
+  "sources": [
+   {
+    "url": "https://utatransit.net",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://utatransit.net"
+   ],
+   [
+    "https://utatransit.net"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

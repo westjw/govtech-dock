@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/top-metrics-track-open-enrollment/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "WEX offers a fleet fuel card that gives businesses better security, simplified fuel tracking, and helps prevent unauthorized spending at fueling stations nationwide. The company also sells a benefits platform that brings together benefits accounts, administration, compliance, and COBRA into one workflow, including HSAs and FSAs. WEX provides payment solutions for businesses to save money, speed up processing, build supplier loyalty, and reduce fraud.",
+   "On the fuel card and fleet page, WEX lists fuel and fleet card solutions for small business, mid-sized to large fleets, trucking fleets of any size, and government fleets. For government fleets specifically, WEX cards are described as helping streamline processes to control and optimize fleet spending, including tax exemptions, recovery, and reporting. WEX government fleet cards are also described as giving tools to increase security, streamline processes, and help fleets be more efficient with tax exemptions and reporting."
+  ],
+  "quote": {
+   "text": "Simplify benefits. Defeat complexity",
+   "url": "https://www.wexinc.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.wexinc.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.wexinc.com/products/fuel-cards-fleet/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.wexinc.com/"
+   ],
+   [
+    "https://www.wexinc.com/products/fuel-cards-fleet/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

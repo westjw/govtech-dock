@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://prophoenix.com/2026/06/visit-us-booth-324-at-fbinaa/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "ProPhoenix offers a fully integrated public safety software suite that can be installed in the cloud or on-premise. The product line includes Computer Aided Dispatch, a mobile Wireless Digital Assistant, Law Records Management, Fire Records Management, citizen services tools, and a property reporting portal. The Law and Fire records management systems are built as browser based clients and support standard reporting protocols.",
+   "The company builds the software on Microsoft .NET architecture with multi-jurisdictional requirements in mind. Officers in the field can use the mobile product to write reports, access photos, and dispatch silently, while office staff get analysis and reporting tools. The solutions are designed to let an agency move toward paperless operations by attaching warrants, witness statements, and crime scene photos to cases."
+  ],
+  "quote": {
+   "text": "Big or small, single-juris or multi-juris, we have the solution",
+   "url": "https://www.prophoenix.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.prophoenix.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://prophoenix.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.prophoenix.com"
+   ],
+   [
+    "https://prophoenix.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

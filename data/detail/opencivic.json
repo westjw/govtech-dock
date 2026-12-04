@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "OpenCivic offers two linked products for planning and zoning: Vantage, which answers applicants, and Planalyze, which runs the department's internal workspace. Vantage lets anyone open a parcel map and ask a plain-English zoning question, with answers cited to the jurisdiction's own ordinance section by section. The platform also includes permit history read live from existing systems, a line-item fee estimate, and staff modules covering site plan review, CEQA screening, resident alerts, and accessibility checks.",
+   "The product is sold by subscription to city and county planning departments, each getting its own configured deployment. OpenCivic describes itself as a civic-technology partner built specifically for government planning work rather than a general enterprise vendor."
+  ],
+  "quote": {
+   "text": "Vantage answers the applicant. Planalyze runs the department.",
+   "url": "https://www.opencivic.io/products"
+  },
+  "sources": [
+   {
+    "url": "https://www.opencivic.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.opencivic.io/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.opencivic.io/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.opencivic.io/products"
+   ],
+   [
+    "https://www.opencivic.io",
+    "https://www.opencivic.io/about"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

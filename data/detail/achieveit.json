@@ -19,6 +19,33 @@
    "url": "https://www.achieveit.com/resources/blog/strategic-plan-leadership-change-local-government/"
   },
   {
+   "date": "2026-10-22",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "What Is Strategic Planning in K-12 Education?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.achieveit.com/resources/blog/what-is-strategic-planning-in-k12-education/"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "How Universities Can Track Institutional Goals More Effectively",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.achieveit.com/resources/blog/how-universities-can-track-institutional-goals-more-effectively/"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Data-Driven Decision-Making in Higher Ed: A Beginner\u2019s Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.achieveit.com/resources/blog/data-driven-decision-making-in-higher-ed-beginners-guide/"
+  },
+  {
    "date": "2026-09-02",
    "date_source": "json-ld",
    "first_seen": "2026-10-15",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.achieveit.com/resources/blog/how-health-departments-track-community-outcomes/"
-  },
-  {
-   "date": "2026-05-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Why Strategic Planning Matters for Public Health",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.achieveit.com/resources/blog/why-strategic-planning-matters-for-public-health/"
-  },
-  {
-   "date": "2026-04-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What Makes Special Districts Unique?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.achieveit.com/resources/blog/what-makes-special-districts-unique-overview/"
-  },
-  {
-   "date": "2026-02-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How to Increase Enrollment in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.achieveit.com/resources/blog/how-to-increase-enrollment-higher-education/"
   }
  ],
  "profile": {

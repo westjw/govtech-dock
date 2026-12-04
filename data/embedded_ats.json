@@ -7262,5 +7262,71 @@
    "read_at": "2026-12-01T21:07:48-05:00",
    "page": "https://selerix.com/careers-slx/"
   }
+ },
+ {
+  "id": "houghton-mifflin-harcourt",
+  "name": "Houghton Mifflin Harcourt (HMH)",
+  "was": "unknown",
+  "found": {
+   "type": "successfactors",
+   "ref": "https://careers.hmhco.com"
+  },
+  "saw": "https://performancemanager4.successfactors.com/verp/vmod_v1/ui/extlib/jquery_3.5.1/jquery.js",
+  "times": 1,
+  "verified": "31 posting(s) readable",
+  "board_calls_itself": "HMH",
+  "identity": "MISMATCH",
+  "identity_why": "the board calls itself \"HMH\", which is not \"Houghton Mifflin Harcourt (HMH)\": one name only contains the other, and a name inside another name is never taken for the same company; their own site also names successfactors-legacy, a job platform the crawl cannot read, so which board they hire through today is not settled; https://careers.hmhco.com/search loads the board",
+  "postings": 31,
+  "titles": [
+   "Delivery Lead I (LOB)",
+   "Strategic Accounts Dir (West Coast)",
+   "Sr Implementation Manager",
+   "Account Executive - IL",
+   "Sr Software Engineer",
+   "Sr Product Marketing Mgr",
+   "Sr Assessment Designer (Science)",
+   "Pilot Manager"
+  ],
+  "filed": {
+   "by": "agent:board-finder-unchecked-2026-12-03",
+   "on": "2026-12-03",
+   "at": "2026-12-03T22:06:01-05:00",
+   "read_at": "2026-12-03T22:03:50-05:00",
+   "page": "https://careers.hmhco.com/search"
+  }
+ },
+ {
+  "id": "mcgraw-hill",
+  "name": "McGraw Hill",
+  "was": "unknown",
+  "found": {
+   "type": "jibe",
+   "ref": "careers.mheducation.com"
+  },
+  "saw": "https://cms.jibecdn.com/prod/mheducation/assets/LP-SKU-D4-IMG-en-us-1727259701838.jpeg",
+  "times": 143,
+  "verified": "84 posting(s) readable",
+  "board_calls_itself": null,
+  "identity": "unknown",
+  "identity_why": "\"McGraw Hill LLC.\" does not count as the board naming its employer (jibe hiring_organization on the first 50 of 84 postings; the rest were not read, so these may not be every name the board states): only a name the board states for itself, over the whole of it, says anything about \"McGraw Hill\" - never one read off a slug, an address, a host or the first page of a longer board; their site points to more than one board: jibe/careers.mheducation.com (seen 454 times) and icims/careers-mheducation (seen 14 times) and icims/mheducation (seen 9 times) and icims/click (seen 4 times); their own site also names other:glassdoor.com and other:indeed.com and other:themuse.com, a job platform the crawl cannot read, so which board they hire through today is not settled; https://careers.mheducation.com/jobs loads the board (seen 143 times)",
+  "postings": 84,
+  "titles": [
+   "Senior Manager, Strategic Sourcing",
+   "Enterprise Account Manager",
+   "Customer Success Manager",
+   "Senior Business Development Executive \u2013 Education",
+   "Junior Implementation Executive",
+   "Lead Software Engineer (Full Stack)",
+   "Medical Content & Publishing Specialist",
+   "Sr Software Engineer, Full Stack"
+  ],
+  "filed": {
+   "by": "agent:board-finder-unchecked-2026-12-03",
+   "on": "2026-12-03",
+   "at": "2026-12-03T22:06:01-05:00",
+   "read_at": "2026-12-03T22:05:00-05:00",
+   "page": "https://careers.mheducation.com/jobs"
+  }
  }
 ]

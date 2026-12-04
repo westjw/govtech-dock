@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-20",
+   "date_source": "og:published",
+   "first_seen": "2026-12-03",
+   "headline": "Read the press release",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.proofpoint.com/us/newsroom/press-releases/proofpoint-named-leader-2026-gartner-magic-quadrant-email-security"
+  },
+  {
    "date": "2026-10-28",
    "date_source": "og:published",
    "first_seen": "2026-10-28",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.proofpoint.com/au/newsroom/press-releases/proofpoint-recognises-2026-global-partner-award-winners-flagship-event"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "og:published",
-   "first_seen": "2026-09-28",
-   "headline": "Proofpoint Breaks Down the Divide Between Data Security and AI Security with the Industry\u2019s First Unified Agentic System",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.proofpoint.com/au/newsroom/press-releases/proofpoint-breaks-down-divide-between-data-security-and-ai-security"
   }
  ],
  "profile": {

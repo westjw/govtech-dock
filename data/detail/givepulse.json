@@ -108,5 +108,35 @@
    "kind_rule": null,
    "url": "https://learn.givepulse.com/blog/need-to-know-about-the-new-medicaid-work-requirements-coming-in-2027"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "GivePulse provides a platform for volunteers, nonprofits, universities, and organizations to manage engagement, track service hours, and measure social impact. The platform includes a single system for organizations to list and manage volunteer events and fundraisers, communicate with members and donors, and collect and analyze data, hours, donations, reviews, ratings and feedback. It also offers a database that tracks collective impact, activities and engagement of organizations and individuals, verifying and reporting on multiple metrics.",
+   "Clients include universities and colleges, K-12 schools, nonprofits, businesses, cities and municipalities among others."
+  ],
+  "quote": {
+   "text": "A single platform for organizations to list and manage volunteer events and fundraisers.",
+   "url": "https://www.givepulse.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.givepulse.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://learn.givepulse.com/about/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.givepulse.com"
+   ],
+   [
+    "https://www.givepulse.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

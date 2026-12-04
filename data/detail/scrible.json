@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Scrible offers a modern research and writing platform intended for use in both school and work settings. The platform provides tools to save, manage, annotate and share content from the web, built around a cloud-based library of articles. It includes a PDF viewer and annotator along with a browser-based Chrome Extension for working with online articles while browsing the web.",
+   "Scrible positions the tool as being for close reading, research and writing, aimed at students and educators. Users sign up and sign in using a Google account rather than a separate password. The company frames its purpose as addressing outdated methods people use to work with information that has moved onto the web."
+  ],
+  "quote": {
+   "text": "Modern research and writing platform for school & work",
+   "url": "https://www.scrible.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.scrible.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.scrible.com"
+   ],
+   [
+    "https://www.scrible.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

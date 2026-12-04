@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-30",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "DroneShield Secures Multimillion-Dollar Orders Through JIATF-401 C-UAS Marketplace",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "DroneShield Achieves Initial Operational Capability for Layered Counter-UAS Solution Supporting JIATF-401",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-14",
    "headline": "DroneShield Q4 Software Release Helps Operators Detect, Identify and Defeat Drone Threats Faster",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "DroneShield Access Portal Recognised with Australian Good Design Award",
    "kind": "press",

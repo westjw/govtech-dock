@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.xakiatech.com/blog/free-contract-management-software"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Xakia provides in-house legal teams with matter management, intake, contracts, spend, and reporting tools in one platform. The platform covers legal request intake, matter tracking, contract creation, and spend control, with AI features for contract review and redlining. It also includes document management and search capabilities linked to matters, and integrates with systems like SharePoint, iManage, and NetDocuments.",
+   "Xakia describes its product as combining matter management, contract management, spend management, legal intake, automation and AI, entity management and legal data analytics for corporate legal departments."
+  ],
+  "quote": {
+   "text": "Powerful matter management. Without the price tag.",
+   "url": "https://www.xakiatech.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.xakiatech.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.xakiatech.com/about/legaltech-integrations-document-management",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.xakiatech.com/case-study",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.xakiatech.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.xakiatech.com/",
+    "https://www.xakiatech.com/about/legaltech-integrations-document-management"
+   ],
+   [
+    "https://www.xakiatech.com/about"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://integratedbiometrics.com/press-releases/integrated-biometrics-earns-iso-140012015-certification-strengthening-commitment-to-environmental-responsibility"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Integrated Biometrics sells FBI-Certified fingerprint scanners built on patented light-emitting sensor (LES) film that meet FBI-defined interoperability standards for image capture and work with IAFIS and other databases worldwide. The company also sells the Mannix palm scanner, a compact, mobile device that is Appendix F-certified and can be powered by a mobile phone, along with the IBScanUltimate Software Development Kit for integrators.",
+   "These solutions are made for a range of industries including law enforcement, military, homeland security, national identity, election validation, and social services organizations."
+  ],
+  "quote": {
+   "text": "Integrated Biometrics creates the lightest, fastest, most reliable FBI-Certified fingerprint scanners with durable, patented light emitting sensor film.",
+   "url": "https://integratedbiometrics.com"
+  },
+  "sources": [
+   {
+    "url": "https://integratedbiometrics.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://integratedbiometrics.com/products/fbi-certified-fingerprint-scanners",
+    "fetched_on": null
+   },
+   {
+    "url": "https://integratedbiometrics.com/products/fbi-certified-fingerprint-scanners/mannix/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://integratedbiometrics.com/products/fbi-certified-fingerprint-scanners",
+    "https://integratedbiometrics.com/products/fbi-certified-fingerprint-scanners/mannix/"
+   ],
+   [
+    "https://integratedbiometrics.com/products/fbi-certified-fingerprint-scanners"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

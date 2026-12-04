@@ -108,5 +108,40 @@
    "kind_rule": "update",
    "url": "https://www.clarity.io/blog/webinar-recap-built-for-fire-season-wildfire-smoke-monitoring-product-update"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Clarity provides an air quality monitoring system combining solar-powered sensing hardware, cloud-based software, and expert air quality support. The Node-S is the flagship outdoor monitor, delivering calibrated PM2.5 and NO2 data using solar power and cellular connectivity so it can run without external power or Wi-Fi.",
+   "Clarity also sells Add-On Modules, including a Dust Module for PM10, a Wind & Met Module for wind speed and direction, and a Black Carbon Module, that plug into the Node-S system. Measurements upload to a cloud platform for data transmission, storage, processing, and a dashboard for visualization and sensor network management."
+  ],
+  "quote": {
+   "text": "A truly self-sufficient IoT air quality monitoring system with solar harvesting, internal battery, and global cellular communications",
+   "url": "https://www.clarity.io/products/clarity-node-s"
+  },
+  "sources": [
+   {
+    "url": "https://www.clarity.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.clarity.io/products/clarity-node-s",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.clarity.io/products/clarity-wind-module",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.clarity.io/"
+   ],
+   [
+    "https://www.clarity.io/products/clarity-wind-module",
+    "https://www.clarity.io/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

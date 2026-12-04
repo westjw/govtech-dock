@@ -81,5 +81,42 @@
    "kind_rule": null,
    "url": "https://active911.com/2021/03/active911-earns-firstnet-verified-designation/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Active911 makes ActiveAlert, a dispatch alerting and response coordination app that delivers alerts to a phone from any CAD system and lets responders see who is responding. The app shows incident data on one screen, tracks map data such as hydrants and pre-plans, and allows custom page groups and filtering so the right personnel are alerted for the right calls. Alongside ActiveAlert, the company offers ActiveTeam for shift scheduling and ActiveComms for listening to and responding to radio chatter over a cellular connection.",
+   "These products are built for fire, EMS, and law enforcement personnel who need to be alerted and coordinate response in real time. The products run on phones, tablets, and PCs so personnel can access them at the station, in a vehicle, or elsewhere. ActiveAlert is sold as an annual, per-device subscription with tiered rates and a tax exemption option for qualifying agencies."
+  ],
+  "quote": {
+   "text": "Alerts from dispatch directly to your device.",
+   "url": "https://www.active911.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.active911.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://active911.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://active911.com/products/activealert/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://active911.com/products/activealert/",
+    "https://active911.com/products/"
+   ],
+   [
+    "https://www.active911.com",
+    "https://active911.com/products/",
+    "https://active911.com/products/activealert/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

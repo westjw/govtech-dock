@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company offers ChargePilot, a smart charging and energy management system that charges electric vehicles for fleet operators. The system includes modules such as primary load management, site integrated load management, and payments and reservations for fleet operators. The company also sells EV chargers integrated with ChargePilot, sourced from partnered EVSE manufacturers.",
+   "It sells to school bus fleets, transit bus fleets, and commercial fleets exploring EV charging solutions. It also provides charging simulation and analysis services to help fleet operators plan infrastructure before installation."
+  ],
+  "quote": {
+   "text": "ChargePilot\u00ae is the smart charging and energy management system that charges",
+   "url": "https://www.mobilityhouse.com/usa_en/solutions/chargepilot"
+  },
+  "sources": [
+   {
+    "url": "https://www.mobilityhouse.com/usa_en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mobilityhouse.com/usa_en/solutions/chargepilot",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mobilityhouse.com/usa_en/solutions/chargers",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.mobilityhouse.com/usa_en/solutions/charging-simulations",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.mobilityhouse.com/usa_en/solutions/chargepilot",
+    "https://www.mobilityhouse.com/usa_en/solutions/chargers"
+   ],
+   [
+    "https://www.mobilityhouse.com/usa_en",
+    "https://www.mobilityhouse.com/usa_en/solutions/charging-simulations"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

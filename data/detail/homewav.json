@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "HomeWAV builds technology solutions that support correctional facilities, including video visitation, phone calling, and messaging tools. The HomePAS kiosk and ComPAS tablet let inmates make video calls to approved visitors without scheduling or staff involvement. A VoIP phone system supports traditional jail calls and integrates with jail management tools and a mobile app.",
+   "A messaging suite on the ComPAS tablet allows text, image, GIF, video, and voice messaging between inmates and their visitors. The tablet also offers access to education, entertainment, re-entry, commissary, law library, and digital mail resources without staff intervention. These products and services are offered to correctional facilities seeking inmate communication providers."
+  ],
+  "quote": {
+   "text": "Reach out to the leaders in the inmate communications industry , the HomeWAV team, to answer your questions and learn more.",
+   "url": "https://www.homewav.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.homewav.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.homewav.com/corrections/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.homewav.com/category/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.homewav.com"
+   ],
+   [
+    "https://www.homewav.com",
+    "https://www.homewav.com/corrections/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://vidcruiter.com/resources/how-to-accept-a-job-offer/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "VidCruiter sells an AI recruiting and interview management platform that lets HR teams plan, schedule, conduct and score interviews. The product includes pre-recorded video interviews, automated AI candidate screening against role-specific rubrics, and AI-generated notes, summaries and transcripts. It also automates interview scheduling and communications and integrates with video conferencing and ATS platforms such as Zoom, Microsoft Teams and Workday.",
+   "A separate structured interviewing product standardizes questions, rating scales and panel evaluation to make candidate comparisons fair and consistent. VidCruiter also offers an interview compliance solution with standardized scorecards, bias-mitigation sign-offs, and audit tools tied to federal compliance frameworks. That compliance page names specific regulatory bodies its tools are built to satisfy."
+  ],
+  "quote": {
+   "text": "Structured interviews allow for an apples-to-apples comparison of all candidates when evaluating their answers, making it far easier and fairer to identify the right hire for your team.",
+   "url": "https://vidcruiter.com/interview/structured/platform/"
+  },
+  "sources": [
+   {
+    "url": "https://vidcruiter.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vidcruiter.com/interview/structured/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vidcruiter.com/solutions/interview-compliance/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vidcruiter.com"
+   ],
+   [
+    "https://vidcruiter.com/interview/structured/platform/",
+    "https://vidcruiter.com/solutions/interview-compliance/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

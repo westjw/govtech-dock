@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-09-30",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "The property tax squeeze: Why scenario modeling is no longer optional",
    "kind": "press",

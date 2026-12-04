@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Gigamon delivers a Deep Observability Pipeline that turns network traffic into optimized traffic, enriched metadata, and network-derived telemetry for downstream tools. The pipeline is built from GigaVUE-FM fabric manager for centralized orchestration plus GigaVUE visibility appliances that acquire and transform traffic. GigaSMART applications within this pipeline transform, decrypt, optimize, and enrich traffic to improve the signal quality reaching existing tools.",
+   "GigaVUE Cloud Suite extends this visibility into hybrid and multi-cloud environments, helping organizations eliminate blind spots as they migrate workloads. A dedicated version, GigaVUE Cloud Suite for AWS, amplifies security and observability tools with network and application intelligence across AWS environments, including AWS Outposts. Gigamon Precryption technology provides plaintext visibility into encrypted lateral, inbound, and outbound traffic for these cloud deployments."
+  ],
+  "quote": {
+   "text": "Deep Observability is important for us because we have a large segmented network. Gigamon allows us the ability to monitor our all traffic, including east-west, not just traffic coming in and out.",
+   "url": "https://www.gigamon.com/products/deep-observability-pipeline.html"
+  },
+  "sources": [
+   {
+    "url": "https://www.gigamon.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.gigamon.com/products/deep-observability-pipeline.html",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.gigamon.com/products/access-traffic/cloud-suite.html",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.gigamon.com/solutions/cloud/public-cloud/gigavue-cloud-suite-aws.html",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.gigamon.com/products/deep-observability-pipeline.html"
+   ],
+   [
+    "https://www.gigamon.com/products/access-traffic/cloud-suite.html",
+    "https://www.gigamon.com/solutions/cloud/public-cloud/gigavue-cloud-suite-aws.html"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

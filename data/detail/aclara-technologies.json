@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Aclara offers utility measurement systems including smart meters and electric vehicle charging alongside sensors and controls for demand response, grid monitoring, leak detection, and lighting control. The company also provides utility communications products such as cellular and RF networks and software including TWACS and PLC, plus the AclaraONE software platform for meter data management and monitoring.",
+   "These offerings are positioned to help transform electric, water, and gas distribution networks by delivering insights for efficiency, responsiveness, and reliability. Aclara frames its solutions around harnessing automated metering infrastructure and edge intelligence to run distribution operations, covering electric, municipal water, and gas distribution networks."
+  ],
+  "quote": {
+   "text": "Harness your automated metering infrastructure (AMI) technologies and edge intelligence applications to run your distribution operations more efficiently and reliably.",
+   "url": "https://www.aclara.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.aclara.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.aclara.com"
+   ],
+   [
+    "https://www.aclara.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

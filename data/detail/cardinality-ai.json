@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Cardinality.ai builds AI case management SaaS solutions aimed at improving experience and outcomes for social services professionals and the citizens they serve. The company describes itself as a software firm helping government agencies achieve better outcomes through artificial intelligence and the strategic use of data.",
+   "The platform also provides an API layer and service-bus to integrate with legacy and third-party applications used by agencies. The products include modules for AI case management, citizen portals, provider management, financial management, and virtual training and certification."
+  ],
+  "quote": {
+   "text": "Our built-for-government suite of case management solutions employ configurable modules, cloud-based tech, a powerful AI assistant, an intuitive interface, and data-driven workflows on a low-code platform",
+   "url": "https://cardyai.com/about-us"
+  },
+  "sources": [
+   {
+    "url": "https://cardyai.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://cardyai.com/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://cardyai.com/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://cardyai.com",
+    "https://cardyai.com/about-us"
+   ],
+   [
+    "https://cardyai.com",
+    "https://cardyai.com/products"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

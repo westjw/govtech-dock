@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Edwin is a financial platform built for public-sector finance teams, bringing cash and investment operations into a single view. The product offers unified cash visibility across bank portals and ERPs, automated bank-to-ledger reconciliation, and investment compliance monitoring against state statutes or local policy. It also provides agency benchmarking so a portfolio's yield, risk, and allocation can be compared against peer agencies of similar size.",
+   "The platform targets financial directors, treasurers, accountants, and controllers responsible for public money. It is positioned to integrate with existing systems rather than replace them, with implementation described as taking days. Additional capabilities include month-end close and audit readiness support, along with daily cash reporting and annual ACFR reports."
+  ],
+  "quote": {
+   "text": "We make public money work harder for everybody",
+   "url": "https://www.edwingov.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.edwingov.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edwingov.com/product",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.edwingov.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.edwingov.com/about",
+    "https://www.edwingov.com/product"
+   ],
+   [
+    "https://www.edwingov.com",
+    "https://www.edwingov.com/product"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

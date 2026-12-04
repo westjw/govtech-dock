@@ -108,5 +108,39 @@
    "kind_rule": null,
    "url": "https://www.stackai.com/blog/build-what-your-workflow-needs-with-custom-actions"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "StackAI sells a platform described as the Enterprise AI Agent Factory, built for IT teams to orchestrate, deploy, govern, and scale AI across an organization. The platform supports agentic workflows designed for IT and Enterprise Architecture teams, covering use cases such as service desk management and document data extraction. It is positioned for organizations with regulated and complex operations, spanning risk and compliance, financial research, and customer support functions.",
+   "For legal teams specifically, the platform automates document review, diligence, and matter operations with governed, audit-ready agents suited to regulated practice environments. The legal solution includes templates for contracts, forms, and LPOAs, along with governance, analytics, and support from AI experts during onboarding."
+  ],
+  "quote": {
+   "text": "The Enterprise AI Agent Factory",
+   "url": "https://www.stackai.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.stackai.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.stackai.com/customers",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.stackai.com/solutions/legal-teams",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.stackai.com/"
+   ],
+   [
+    "https://www.stackai.com/solutions/legal-teams"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

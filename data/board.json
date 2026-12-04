@@ -11409,7 +11409,7 @@
      "why": "911 centers buying live video and AI call-handling assistance"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-03",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -20903,7 +20903,7 @@
      "why": "Cities buying a curb management platform"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-03",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -22650,7 +22650,7 @@
      "why": "Both sell youth program enrollment, registration and payment software to day camp and municipal youth program operators."
     }
    ],
-   "news_state": "none_found",
+   "news_state": "items",
    "news_checked_on": "2026-12-03",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
@@ -27266,7 +27266,7 @@
      "why": "Public administration buying performance management software"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "items",
    "news_checked_on": "2026-12-03",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -31926,7 +31926,7 @@
      "why": "both sell construction administration software to DOTs and local agencies running highway contracts"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-03",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
@@ -59412,7 +59412,7 @@
    "acquired": null,
    "also_known_as": null,
    "competitors": null,
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-03",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-09-02",
@@ -75214,7 +75214,7 @@
      "why": "Municipal fleets buying vehicle maintenance and inspection software"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-03",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -191288,7 +191288,7 @@
     "govtech-product"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "wired 2026-12-03: edmentum.com/about/careers links to the board; the board names \"Edmentum\"; 45 postings read",
    "brands": null,
    "acquired": null,
    "also_known_as": null,
@@ -191402,10 +191402,12 @@
     "sled"
    ],
    "parent": null,
-   "ats_note": null,
+   "ats_note": "wired 2026-12-03: greatminds.org/careers loads the board; the board names \"Great Minds\", the company's name in another form (legal-form; recorded as another of its names: owner, 2026-11-29); 13 postings read",
    "brands": null,
    "acquired": null,
-   "also_known_as": null,
+   "also_known_as": [
+    "Great Minds"
+   ],
    "competitors": null,
    "news_state": null,
    "news_checked_on": null,
@@ -191426,7 +191428,7 @@
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
-   "board_owner": null,
+   "board_owner": "Great Minds",
    "no_board_on_file": true,
    "probe": null,
    "enumerable": true,
@@ -718938,14 +718940,14 @@
   }
  ],
  "coverage": {
-  "structured": 683,
+  "structured": 685,
   "page only": 859,
   "absent": 634,
   "blocked": 176,
-  "unchecked": 121
+  "unchecked": 119
  },
  "redrawn": {
-  "at": "2026-12-03T23:32:53Z",
-  "inputs": "34e5cd77b14e8ebab4a0c3d8a7e50b79c77c1749fbef1dd125f5bb897b05a665"
+  "at": "2026-12-04T03:10:52Z",
+  "inputs": "9b64c785b794c8f564585f9a26a983248d3296f26d47df59228bd796724c14ac"
  }
 }

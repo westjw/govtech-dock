@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The CAD product, Valor Dispatch, provides real-time information to improve response time and collaboration among first responders, and includes a continuity of operations solution that keeps emergency communications centers mission-capable if a primary third-party CAD system goes down. The RMS product, Valor Records | Case Management, is NIBRS-compliant and includes modules for incident report and field based reporting, online citizen reporting, and visual network analytics for related incidents.",
+   "Solutions are designed for local and state agencies as a configurable, commercial off-the-shelf system, as well as for professionals working in corporate security."
+  ],
+  "quote": {
+   "text": "Valor Systems is an innovative provider of\u00a0 Computer Aided Dispatch (CAD) \u00a0and\u00a0 Records Management System (RMS) \u00a0software solutions for public safety agencies.",
+   "url": "https://valorsystems.com/solutions"
+  },
+  "sources": [
+   {
+    "url": "https://valorsystems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://valorsystems.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://valorsystems.com/solutions/cad",
+    "fetched_on": null
+   },
+   {
+    "url": "https://valorsystems.com/solutions/rms",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://valorsystems.com/solutions/cad",
+    "https://valorsystems.com/solutions/rms"
+   ],
+   [
+    "https://valorsystems.com/solutions"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The platform, called the RazorCodex, plugs into a physician's normal workflow to suggest switches such as brand to generic or specialty refill to biosimilar, which the physician approves and the pharmacy fills. The company reports the approach reduces drug spend by up to 10% and deploys in 60 days or less with no integration necessary.",
+   "Testimonials on the site are attributed to partners, physicians, and employers who use the platform to save money without added effort for members. The company states it was founded in 2018 by a cardiologist and a technology entrepreneur to address high drug costs, and has since surpassed $750 million in client savings."
+  ],
+  "quote": {
+   "text": "The easiest way to cut drug spend",
+   "url": "https://razormetrics.com/"
+  },
+  "sources": [
+   {
+    "url": "https://razormetrics.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://razormetrics.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://razormetrics.com/"
+   ],
+   [
+    "https://razormetrics.com/",
+    "https://razormetrics.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

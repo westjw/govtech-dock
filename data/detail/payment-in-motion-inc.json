@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Payment in Motion designs and deploys Automated Fare Collection systems for public transit agencies across Canada and the US. Its product line includes the Aries 5 and Taurus 5 electronic fareboxes, a stand-alone validator, and a POS-based payment device, offered as part of a Hybrid Payment System. The Aries 5 farebox reads QR codes, barcodes and NFC-enabled smartphones, accepts coins and bills, and includes an Operator Control Unit that integrates with automatic passenger counters and AVL systems.",
+   "The company also offers its fare system as cloud-based software with web portals and a mobile payment app, alongside flexible fare media options."
+  ],
+  "quote": {
+   "text": "Smart, scalable, & future-proof technology",
+   "url": "https://paymentinmotion.com"
+  },
+  "sources": [
+   {
+    "url": "https://paymentinmotion.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://paymentinmotion.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://paymentinmotion.com/products/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://paymentinmotion.com/products/aries-5-electronic-farebox/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://paymentinmotion.com/about/",
+    "https://paymentinmotion.com/products/",
+    "https://paymentinmotion.com/products/aries-5-electronic-farebox/"
+   ],
+   [
+    "https://paymentinmotion.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

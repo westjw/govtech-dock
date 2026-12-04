@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The company offers an AI writing suite that generates police reports from body-worn camera audio. A sample generated report shows an officer narrative built from timestamped audio, including incident details, witness statements, and case numbers. Users can request edits to the narrative after it is generated, such as grammar checks or shortening the report.",
+   "The product also includes a chat tool built around an agency's own policy manual, described as compliant with CJIS requirements. The site also pitches a faster way for citizens to report incidents and for staff to process them, alongside claims of simplified procurement."
+  ],
+  "quote": {
+   "text": "Every officer should be Abel.",
+   "url": "https://abelpolice.com"
+  },
+  "sources": [
+   {
+    "url": "https://abelpolice.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://abelpolice.com"
+   ],
+   [
+    "https://abelpolice.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

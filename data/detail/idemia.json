@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://www.idemia.com/insights/biometric-innovation-travel-border-management-qa-tim-ferris"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "IDEMIA builds government-grade identity verification, card issuance, and payment solutions alongside connectivity and cybersecurity technologies for digital transactions. The company also supplies access control, justice and public safety, and travel-related identity systems, including enrollment and verification tools and border control solutions. Its travel offerings extend to airline, airport, cruise, ferry, and rail operator solutions along with TSA enrollment and airport security checkpoint systems.",
+   "IDEMIA describes itself as made of two businesses powered by biometrics and cryptography, deploying mission-critical technologies at scale. It states that governments, state and federal organizations, and enterprises rely on it to secure interactions worldwide."
+  ],
+  "quote": {
+   "text": "Biometrics for building trust.",
+   "url": "https://idemia.com"
+  },
+  "sources": [
+   {
+    "url": "https://idemia.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://idemia.com"
+   ],
+   [
+    "https://idemia.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://allfuneral.com/resources/how-digital-memorials-are-changing-how-we-remember-our-loved-ones/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "The company offers a customizable software platform for cemeteries, crematoriums, funeral directors and vendors, with tools for mapping, sales, records management, and aftercare. Its Cemetery Management Software covers burial lot and mausoleum sales, document management, inventory tracking, and workflow automation to prevent double-selling or data loss. The company also provides Cemetery Inventory Services to convert paper-based burial and ownership records into a searchable digital database, Crematory Management Software for tracking cremation schedules and contracts, and Public Solutions for Cemeteries offering interactive mapping and family portals.",
+   "The company states it partners with cemeteries, crematoriums, and funeral homes across the country, ranging from small family-owned cemeteries to large municipal facilities."
+  ],
+  "quote": {
+   "text": "Modern software for cemeteries and crematoriums",
+   "url": "https://allfuneral.com"
+  },
+  "sources": [
+   {
+    "url": "https://allfuneral.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://allfuneral.com"
+   ],
+   [
+    "https://allfuneral.com"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

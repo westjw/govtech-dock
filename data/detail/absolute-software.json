@@ -108,5 +108,41 @@
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/october-2026-patch-tuesday-1404-fixes-and-an-exploited-motw-bypass"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Absolute sells an autonomous cyber resilience platform built around firmware-embedded Persistence technology that survives OS failure, reimaging, or tampering. Its Secure Endpoint line gives IT and security teams visibility into devices and the ability to respond to risks with geofencing, freezing, wiping, or messaging end users.",
+   "Absolute Visibility tracks hardware inventory, installed software, device location, and sensitive data across a device fleet, on or off the corporate network. The company positions its platform for enterprises and organizations needing endpoint self-healing and patch and vulnerability management consolidated into one console."
+  ],
+  "quote": {
+   "text": "Absolute is embedded in the BIOS of 600M devices.",
+   "url": "https://www.absolute.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.absolute.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.absolute.com/platform/secure-endpoint",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.absolute.com/platform/absolute-visibility",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.absolute.com/",
+    "https://www.absolute.com/platform/secure-endpoint"
+   ],
+   [
+    "https://www.absolute.com/platform/absolute-visibility",
+    "https://www.absolute.com/platform/secure-endpoint"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
 }

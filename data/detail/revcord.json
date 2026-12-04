@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Revcord sells multimedia call recording, voice logging, and AI-driven data analysis software marketed to public safety and government agencies. Its ReVI platform provides automated transcription, redaction, QA scoring, and speaker and emotion analysis for recorded communications. RevSync+ connects existing logging systems to the Revcord Cloud for data conversion, redundancy, and AI analytics without replacing current infrastructure.",
+   "The company sells across multiple sectors, including transportation and transit, judicial and legal systems, finance and banking, and energy and utilities. It also supports radio dispatch centers, multi-site regional 911 systems, and legacy system migrations for agencies modernizing their recording infrastructure. Revcord states its products are distributed exclusively through certified dealers rather than sold directly."
+  ],
+  "quote": {
+   "text": "Revcord is redefining the role of the logger \u2014 from a compliance tool to a data engine powering the next generation of intelligent operations.",
+   "url": "https://revcord.com/"
+  },
+  "sources": [
+   {
+    "url": "https://revcord.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://revcord.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://revcord.com/case-studies/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://revcord.com/solutions/",
+    "https://revcord.com/"
+   ],
+   [
+    "https://revcord.com/solutions/",
+    "https://revcord.com/"
+   ]
+  ],
+  "written_on": "2026-12-03",
+  "by_kind": "site"
+ }
+}

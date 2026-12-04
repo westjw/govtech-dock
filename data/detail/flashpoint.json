@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "What Is Managed Attribution? A Guide for Threat Intelligence and Security Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/what-is-managed-attribution/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://flashpoint.io/blog/introducing-flashpoint-agentic-ai/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "How to Identify Ransomware Data Exposure Using Leaked File Trees",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/how-to-identify-ransomware-data-exposure-using-leaked-file-trees/"
   }
  ],
  "profile": {
