@@ -1000,14 +1000,16 @@ rows all stay; only the counting changes.
 
 `python3 scripts/admin.py`, then <http://127.0.0.1:8787>. It opens on the
 front door the desk toggle picked (below, "The five front doors"), the
-shift among them. Twenty-four queues,
+shift among them. Twenty-six queues,
 and `LABEL` in admin.py is the list (this paragraph said fourteen for a month,
-then twenty for another): Users, Write-ups to check, Agent proposals, Warm
+then twenty for another, then twenty-four while two more had been added): Users,
+Write-ups to check, Agent proposals, Warm
 leads, Boards we found, Founding year, Wrong bucket, Vendor scope, Scope
 review, Submissions, Duplicates, Missing websites, No board found, Blocked
-boards, Wrong placement, Unclassified roles, Acquisitions, Website review,
+boards, Blocked sources, Open problems, Wrong placement, Unclassified roles,
+Acquisitions, Website review,
 Conference dates, Conference floors, Open on approved pages, Scrub, Supplier
-websites (a person releases a held supplier's website, 2026-10-05). Every key in `QUEUES` has a `RENDER.<key>` in admin.html and
+websites (a person releases a held supplier's website, 2026-10-05), Logos to check. Every key in `QUEUES` has a `RENDER.<key>` in admin.html and
 `check_every_queue_has_a_renderer` keeps QUEUES and RENDER.* honest, and
 `check_the_two_applier_lists_agree` keeps the two NO_APPLIER lists agreeing.
 
@@ -1038,6 +1040,30 @@ with the generic dismissal under queue key `sources`). A block that lifts is mar
 `open` and listed FIRST, not assumed. The log is not retried on a clock and not a
 decision file. `check_the_blocked_sources_tab_reads_its_log` pins the tab's order, its
 dismissal key and a garbled file.
+
+**Open problems (2026-12-03).** Owner: "add the problems to the admin board for both
+conferences and companies (descriptions, boards, competitors, etc)". Every other tab
+is COMPUTED from the data; a working session also finds problems the data cannot say
+for itself (a conference date that belongs to a sibling edition, booth prices no page
+states, a company on file twice, a careers page read once by hand that never reached
+the board), and they were reported in chat and lost. `scripts/open_problems.py` keeps
+them as `data/open_problems.json`, a register of rows (area conferences or companies,
+topic dates / floors / facts / descriptions / boards / competitors / duplicates /
+websites / process, what is wrong, what to do next, evidence, the tab it is worked in)
+and the desk's "Open problems" tab shows it (`q_problems`, conferences first, topics in
+the register's order, dismissed with the generic dismissal under queue key `problems`).
+What belongs there: a problem a PERSON must decide or do, in a sentence they can check.
+A problem a computed tab already shows (a past date in Conference dates) does not; a
+pile is one row with its count, never one row per company. File a row with `--add FILE`
+(`problems_with` refuses a thin sentence, an unknown topic, a pile with no count, and an
+address or phone number, because the repo is public), and take it off with `--resolve ID
+--why ...` once fixed. A row whose subject was merged or retired is shown and marked
+"subject gone", never hidden. It is not a decision file: nothing in the repo may read it
+as an instruction, and resolving a row changes nothing on the board. Every count in a
+row is computed from the live files when it is filed, so a person can reproduce it; the
+filing script that wrote the first 15 asserted each one against the data.
+`check_the_open_problems_tab_reads_its_register` pins the order, the dismissal key, the
+marking and the register's rules (mutation-tested 5 of 5).
 
 The two newest are both about boards that may not belong to the company they
 are filed under, and they are different questions. **Boards we found** holds a

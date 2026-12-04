@@ -16924,6 +16924,118 @@ def check_the_blocked_sources_tab_reads_its_log() -> int:
     return errors
 
 
+def check_the_open_problems_tab_reads_its_register() -> int:
+    """The "Open problems" tab shows data/open_problems.json, in order, and nothing hides a row.
+
+    Owner, 2026-12-03: "add the problems to the admin board for both conferences and companies
+    (descriptions, boards, competitors, etc)". The other queues are computed from the data; this
+    one is a register of judgments a session found, so the tab is only worth having if every open
+    row reaches it, conferences come before companies and topics in the order the register
+    declares, a resolved or dismissed row is the only way a row leaves, and the file reads as a
+    register when it is missing or garbled. The repo is public, so a row may not carry an address
+    or a phone number, and a row that names a tab to work in must name a tab that exists.
+    """
+    import admin
+    import open_problems as op
+    errors = 0
+    if "problems" not in admin.QUEUES or admin.LABEL.get("problems") != "Open problems":
+        return fail("the desk has no 'problems' queue labelled 'Open problems'")
+    rows = op.load()
+    seen = set()
+    for r in rows:
+        for why in op.problems_with(r):
+            errors += fail(f"open problem {r.get('id')!r}: {why}")
+        if r["id"] in seen:
+            errors += fail(f"open problem id {r['id']!r} is in the register twice")
+        seen.add(r["id"])
+        if r.get("work_in") is not None and r["work_in"] not in admin.QUEUES:
+            errors += fail(f"open problem {r['id']!r} says it is worked in {r['work_in']!r}, which is not a desk tab")
+    real = admin.QUEUES["problems"]([], {})
+    want = [r["id"] for r in rows if r.get("status") == "open" and not admin.is_dismissed("problems", r["id"])]
+    if sorted(x["id"] for x in real) != sorted(want):
+        errors += fail("the Open problems tab does not show every open, undismissed row of the register")
+
+    keep_file, keep_dis = op.FILE, admin.dismissed
+    try:
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            op.FILE = pathlib.Path(d) / "open_problems.json"
+            if op.load() != []:
+                errors += fail("a missing open_problems.json must read as an empty register")
+            op.FILE.write_text("{not json")
+            if op.load() != []:
+                errors += fail("a garbled open_problems.json must read as an empty register, not crash the desk")
+            op.FILE.write_text('{"id": "a-row"}')
+            if op.load() != []:
+                errors += fail("an open_problems.json that is not a list must read as an empty register")
+
+            def mk(id, area, topic, filed="2026-12-03", **kw):
+                r = dict(id=id, area=area, topic=topic, subject=id, filed_by="agent:test", filed_on=filed, status="open",
+                         says="a sentence long enough for a person to check it",
+                         next="a next step long enough for a person to act on it")
+                r.update(kw)
+                return r
+            good = [mk("co-dates", "companies", "boards"),
+                    mk("conf-later", "conferences", "floors"),
+                    mk("co-first", "companies", "descriptions"),
+                    mk("conf-first", "conferences", "dates"),
+                    mk("co-stale", "companies", "websites", subject_ids=["no-such-company-anywhere"]),
+                    mk("conf-done", "conferences", "dates", status="resolved", resolved_on="2026-12-04", resolved_by="owner"),
+                    mk("conf-gone", "conferences", "facts"),
+                    mk("co-same-day-b", "companies", "boards", filed="2026-12-05")]
+            for r in good:
+                if op.problems_with(r):
+                    errors += fail(f"the test row {r['id']!r} should be clean: {op.problems_with(r)}")
+            op.save(good)
+            admin.dismissed = lambda: {"problems": {"conf-gone": {}}, "sources": {"co-first": {}}}
+            got = admin.QUEUES["problems"]([], {})
+            ids = [r["id"] for r in got]
+            wanted = ["conf-first", "conf-later", "co-first", "co-dates", "co-same-day-b", "co-stale"]
+            if ids != wanted:
+                errors += fail(f"the tab shows {ids}, wanted {wanted}: conferences before companies, topics in the "
+                               f"register's order, then the day filed; a resolved row and a dismissal in THIS queue "
+                               f"hide a row, a dismissal in another queue does not")
+            stale = next((r for r in got if r["id"] == "co-stale"), {})
+            if stale.get("gone") != ["no-such-company-anywhere"]:
+                errors += fail("a row whose subject no longer exists must be shown and marked, never hidden")
+
+            bad_rows = {
+                "an address": mk("co-addr", "companies", "boards", says="write to someone@example.com about the board page"),
+                "a phone number": mk("co-phone", "companies", "boards", next="call 555-123-4567 and ask for the board address"),
+                "an unknown area": mk("co-area", "people", "boards"),
+                "an unknown topic": mk("co-topic", "companies", "vibes"),
+                "a thin sentence": mk("co-thin", "companies", "boards", says="too short"),
+                "a pile with no count": mk("co-pile", "companies", "boards", kind="pile"),
+                "evidence that is neither": mk("co-evi", "companies", "boards", evidence=["see the other tab"]),
+                "no author": mk("co-who", "companies", "boards", filed_by=""),
+                "a resolved row that says nothing": mk("co-res", "companies", "boards", status="resolved"),
+            }
+            for what, r in bad_rows.items():
+                if not op.problems_with(r):
+                    errors += fail(f"the register accepts a row with {what}")
+            try:
+                op.add(op.load(), [mk("co-first", "companies", "boards")])
+                errors += fail("the register accepts an id it already holds")
+            except SystemExit:
+                pass
+            try:
+                op.add(op.load(), [bad_rows["an address"]])
+                errors += fail("the register files a row that carries an address")
+            except SystemExit:
+                pass
+            op.resolve(good, "co-dates", "agent:test", "fixed it")
+            if next(r for r in good if r["id"] == "co-dates").get("status") != "resolved":
+                errors += fail("op.resolve does not mark the row resolved")
+            try:
+                op.resolve(good, "co-first", "agent:test", " ")
+                errors += fail("op.resolve accepts a resolution that says nothing")
+            except SystemExit:
+                pass
+    finally:
+        op.FILE, admin.dismissed = keep_file, keep_dis
+    return errors
+
+
 def check_a_held_company_shows_a_seller_only_once_read() -> int:
     """HOLD UNTIL READ: at a mixed or business-first company a seller waits to be read.
 
@@ -87358,6 +87470,7 @@ def main() -> int:
     errors += check_a_web_shortlist_keeps_its_edges_at_intake()
     errors += check_a_web_shortlist_with_edges_is_not_marked_none_found()
     errors += check_the_blocked_sources_tab_reads_its_log()
+    errors += check_the_open_problems_tab_reads_its_register()
     errors += check_a_held_company_shows_a_seller_only_once_read()
     errors += check_a_conference_fact_is_read_never_guessed()
     errors += check_the_feed_and_the_no_js_page_say_what_is_true()

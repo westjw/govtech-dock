@@ -891,6 +891,37 @@ def q_blocked_sources(companies, board) -> list:
     return out
 
 
+def q_problems(companies, board) -> list:
+    """Open problems a working session found and the data cannot say for itself, as
+    scripts/open_problems.py keeps them (owner, 2026-12-03: "add the problems to the
+    admin board for both conferences and companies").
+
+    The other queues are COMPUTED from the data; this one is a register a person
+    reads. A row is dismissed with the generic dismissal under queue key `problems`
+    (that settles it for the desk and nothing else changes on the board), or resolved
+    in the file by whoever fixed it. A row whose subject no longer exists (a company
+    merged away, a conference tag retired) is kept and marked `gone`, never hidden:
+    the register has gone stale and a person should see that. Conferences first, then
+    companies, each by topic, so a person works one topic at a time.
+    """
+    import open_problems as op
+    rows = [r for r in op.load() if r.get("status") == "open" and not is_dismissed("problems", r["id"])]
+    known = None
+    out = []
+    for r in rows:
+        r = dict(r)
+        if r.get("subject_ids"):
+            if known is None:
+                cids, sids, tags = op.known_ids()
+                known = (cids | {c.get("id") for c in companies}, sids, tags)
+            r["gone"] = op.subjects_gone(r, known[0], known[1], known[2])
+        out.append(r)
+    out.sort(key=lambda r: (op.AREAS.index(r["area"]) if r.get("area") in op.AREAS else 9,
+                            op.TOPICS.index(r["topic"]) if r.get("topic") in op.TOPICS else 99,
+                            r.get("filed_on") or "", r["id"]))
+    return out
+
+
 def q_placement(companies, board) -> list:
     """Companies whose description disagrees with the sector they are filed in.
 
@@ -4241,7 +4272,7 @@ def act_logo_refuse(body: dict) -> dict:
                                    f"looks once more on their site"}
 
 
-QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked, "sources": q_blocked_sources,
+QUEUES = {"users": q_users, "profiles": q_profiles, "proposals": q_proposals, "leads": q_leads, "boardfound": _q_board_proposals, "founded": q_founded, "miscategorized": q_miscategorized, "vendors": q_vendor_scope, "scope": q_scope, "submissions": q_submissions, "duplicates": q_duplicates, "websites": q_websites, "boards": q_boards, "blocked": q_blocked, "sources": q_blocked_sources, "problems": q_problems,
           "placement": q_placement, "unclassified": q_unclassified,
           "acquisitions": q_acquisitions, "review": q_review,
           "calendar": _q_calendar, "sweeps": q_sweeps,
@@ -4298,7 +4329,7 @@ def _page_belt():
     return page_belt
 
 LABEL = {"users": "Users", "profiles": "Write-ups to check", "proposals": "Agent proposals", "leads": "Warm leads", "boardfound": "Boards we found", "founded": "Founding year", "miscategorized": "Wrong bucket", "vendors": "Vendor scope", "scope": "Scope review", "submissions": "Submissions", "duplicates": "Duplicates", "websites": "Missing websites",
-         "boards": "No board found", "blocked": "Blocked boards", "sources": "Blocked sources", "placement": "Wrong placement",
+         "boards": "No board found", "blocked": "Blocked boards", "sources": "Blocked sources", "problems": "Open problems", "placement": "Wrong placement",
          "unclassified": "Unclassified roles", "acquisitions": "Acquisitions",
          "review": "Website review", "calendar": "Conference dates",
          "sweeps": "Conference floors",

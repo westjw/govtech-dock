@@ -764,6 +764,15 @@ const INTRO = {
     + 'when, and what it costs: a competitor edge that could cite it cites an auto-generated '
     + 'comparison page instead, or is not sourced at all. Open one in your own browser to see '
     + 'what a reader would see. Dismiss a row when the block does not matter or has lifted.',
+  problems: 'What a working session found that no other tab can say for itself: a conference '
+    + 'date that belongs to a sibling edition, booth prices nobody could read, a company on the '
+    + 'board twice, a careers page read once by hand that never reached the board. The other '
+    + 'tabs are computed from the data; these rows were written down by whoever found them, '
+    + 'and each says what is wrong, what to do next and where the evidence is. A row marked '
+    + 'a pile is one problem with a count, worked in the tab it names. Conferences come first, '
+    + 'then companies, each by topic. Settling a row here changes nothing on the board: do '
+    + 'the work, then dismiss the row. A row marked "subject gone" is about something that '
+    + 'has since been merged away or retired.',
   boards: 'Probed, and nothing found. Most of these genuinely have no public job board - '
     + 'they hire on LinkedIn or by email - so this is the capture extension\'s worklist: '
     + 'open the company, find where they actually post, paste the address. The green '
@@ -5431,6 +5440,36 @@ RENDER.sources = s => {
   n.appendChild(e);
   const row = el('div', 'row');
   row.appendChild(dismissBtn('sources', s.id, 'Does not matter / lifted'));
+  n.appendChild(row);
+  return n;
+};
+
+RENDER.problems = s => {
+  const n = el('div', 'item');
+  n.appendChild(el('h3', null, s.subject || s.id));
+  const meta = el('div', 'kv');
+  meta.append(el('span', 'chip', s.area || '?'), el('span', 'chip', s.topic || '?'));
+  if (s.kind === 'pile') meta.append(el('span', 'chip warn', 'a pile of ' + (s.count != null ? s.count : '?')));
+  if ((s.gone || []).length) meta.append(el('span', 'chip warn', 'subject gone: ' + s.gone.join(', ')));
+  n.appendChild(meta);
+  const e = el('div', 'evi');
+  e.appendChild(el('div', 'kv', s.says));
+  e.appendChild(el('div', 'kv', 'next: ' + s.next));
+  if (s.work_in && META && META.labels && META.labels[s.work_in]) {
+    const q = el('a', 'kv', 'worked in the ' + META.labels[s.work_in] + ' tab →');
+    q.href = '#'; q.onclick = ev => { ev.preventDefault(); show(s.work_in); };
+    e.appendChild(q);
+  }
+  (s.evidence || []).slice(0, 4).forEach(u => {
+    const a = el('a', 'kv');
+    if (/^https?:\/\//.test(u)) { a.href = u; a.target = '_blank'; a.rel = 'noopener'; a.textContent = u.replace(/^https?:\/\//, ''); }
+    else a.textContent = u;
+    e.appendChild(a);
+  });
+  e.appendChild(el('div', 'kv', `filed ${s.filed_on || '?'} by ${s.filed_by || '?'}`));
+  n.appendChild(e);
+  const row = el('div', 'row');
+  row.appendChild(dismissBtn('problems', s.id, 'Settled / not a problem'));
   n.appendChild(row);
   return n;
 };

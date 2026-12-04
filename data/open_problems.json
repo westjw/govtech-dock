@@ -1,0 +1,271 @@
+[
+  {
+    "id": "conf-cjj-sibling-edition",
+    "area": "conferences",
+    "topic": "dates",
+    "subject": "CJJ: the next date found belongs to a different event",
+    "says": "The CJJ row is the Youth Justice in Action conference, dated October 13-15, 2026, and that date has passed. The organiser's page lists a 2027 Annual Conference, June 1-4, 2027 in Washington, DC, and no 2027 Youth Justice in Action. A reader and a skeptic both confirmed that date, and both flagged it as a sibling event, not a new edition of the one on file. The page body is also stale: it still says 2026.",
+    "next": "Rule whether the CJJ tag follows the next CJJ conference of any kind (then roll it to June 1-4, 2027) or Youth Justice in Action only (then leave the row unannounced and add the Annual Conference as its own row).",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "https://juvjustice.org/events/conferences/2027-annual-conference/",
+      "data/proposed_conferences.json"
+    ],
+    "subject_ids": [
+      "CJJ 2026"
+    ],
+    "work_in": "calendar"
+  },
+  {
+    "id": "conf-facts-coverage",
+    "area": "conferences",
+    "topic": "facts",
+    "subject": "Exhibitor facts exist for 27 of 179 conferences",
+    "says": "Booth costs, deadlines, audience and the exhibit-contact links ('For exhibitors' on a conference page) are on file for 27 of the 179 conferences. 39 of the 59 flagship conferences have none.",
+    "next": "Run the facts reader (scripts/conference_facts.py) over the flagships first, then the rest. Each fact needs a verbatim quote from the organiser's own page, so a conference with no public prospectus stays blank.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "pile",
+    "count": 152,
+    "evidence": [
+      "data/conference_facts.json",
+      "scripts/conference_facts.py"
+    ]
+  },
+  {
+    "id": "conf-facts-no-prices",
+    "area": "conferences",
+    "topic": "facts",
+    "subject": "7 conferences have facts but no booth price or fee",
+    "says": "These 7 records carry links or audience facts but no cost at all, so the page says nothing about what an exhibitor pays: 3CMA 2026, AAMVA 2026, ACA Congress 2026, APA Planning 2026, Animal Care Expo 2026, ITS America 2026, NACE 2026.",
+    "next": "Open each organiser's prospectus in a browser. Where the rates are posted as a PDF or behind a form, add them by hand; where the organiser publishes none until later, leave it and re-read after the 2027 rates go up.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "pile",
+    "count": 7,
+    "evidence": [
+      "data/conference_facts.json"
+    ],
+    "subject_ids": [
+      "3CMA 2026",
+      "AAMVA 2026",
+      "ACA Congress 2026",
+      "APA Planning 2026",
+      "Animal Care Expo 2026",
+      "ITS America 2026",
+      "NACE 2026"
+    ]
+  },
+  {
+    "id": "conf-floor-recheck-backlog",
+    "area": "conferences",
+    "topic": "floors",
+    "subject": "58 conference floors are due a re-read",
+    "says": "Exhibitor lists are posted late, so each floor is re-read on a clock set by days to the event (every 7, 30 or 90 days). On 2026-12-03 the plan has 58 due, 60 waiting, 2 that need a browser, 7 undated and 2 never checked. One run reads at most 30, and the weekly scrub is not currently running.",
+    "next": "Run scripts/floor_recheck.py by hand until the due count is under 30, and read the browser ones in a real browser. The scheduled run only helps once its permission prompt is cleared (see the scrub row).",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "pile",
+    "count": 58,
+    "evidence": [
+      "scripts/floor_recheck.py"
+    ],
+    "work_in": "sweeps"
+  },
+  {
+    "id": "conf-registries-not-scrubbed",
+    "area": "conferences",
+    "topic": "floors",
+    "subject": "The state and national registries list 1224 events; the conference list holds 179",
+    "says": "data/state_events.json lists 387 state chapter events and data/national_events.json lists 837 national events. The weekly scrub reads only the 179 conferences on the conference list, so the dates, floors, facts and exhibitors of the rest are not kept current.",
+    "next": "Decide how far the scrub should reach: only events with a findable exhibitor list, or the whole registry. The owner said scope ALL on 2026-10-09.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "pile",
+    "count": 1224,
+    "evidence": [
+      "data/state_events.json",
+      "data/national_events.json"
+    ]
+  },
+  {
+    "id": "conf-weekly-scrub-stalled",
+    "area": "conferences",
+    "topic": "process",
+    "subject": "The weekly conference scrub stalls on a permission prompt",
+    "says": "The scheduled task (sledjobs-weekly-conference-scrub) waits for a permission prompt nobody answers, so it does not run unattended; the 2026-12-03 scrub was done by hand. The daily role review has had the same stall since 2026-10-28. The scrub's SKILL.md was updated on 2026-12-03 and still needs the owner's allow rules.",
+    "next": "Add the allow rules for the scrub's commands in the owner's Claude settings (a session cannot edit them), then run the task once and watch it finish.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "one"
+  },
+  {
+    "id": "co-no-writeup",
+    "area": "companies",
+    "topic": "descriptions",
+    "subject": "510 companies have no write-up",
+    "says": "510 of the 2482 companies on file have no write-up (what the company does and who buys it). 175 of them have a draft waiting in Agent proposals and 335 have none.",
+    "next": "Land or reject the waiting drafts in Write-ups to check. For the rest, run scripts/write_profiles.py by category with a spend cap; that is API spend, so it waits for the owner's word.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "pile",
+    "count": 510,
+    "evidence": [
+      "scripts/write_profiles.py"
+    ],
+    "work_in": "profiles"
+  },
+  {
+    "id": "co-new-cards-unfinished",
+    "area": "companies",
+    "topic": "descriptions",
+    "subject": "Four companies landed on 2026-12-03 with a card and nothing else",
+    "says": "GovAxle, OpenCivic, AutoSitu and TORSH came in through the card door off conference floors. Each has a one-line description and an exhibited-at tag, and none has a write-up, a competitor check or a board (its board is not discovered yet).",
+    "next": "Run write_profiles.py for the four, then the competitor pass, then find a board; the first two spend API money, so they wait for the owner's word.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "pile",
+    "count": 4,
+    "subject_ids": [
+      "govaxle",
+      "opencivic",
+      "autositu",
+      "torsh"
+    ],
+    "evidence": [
+      "data/companies.json"
+    ]
+  },
+  {
+    "id": "co-competitors-unchecked",
+    "area": "companies",
+    "topic": "competitors",
+    "subject": "114 companies were never checked for competitors",
+    "says": "competitors_checked_on is empty on 114 of the 2482 companies, so nobody has looked for who they compete with. 376 companies carry no competitor list at all.",
+    "next": "Run the competitor agent over the unchecked ones, sourced from the company's own pages and from the review sites that answer (see Blocked sources for the ones that do not).",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "pile",
+    "count": 114,
+    "evidence": [
+      "data/companies.json"
+    ]
+  },
+  {
+    "id": "co-page-reader-off",
+    "area": "companies",
+    "topic": "boards",
+    "subject": "The nightly page reader is off, so page-read roles never reach the board",
+    "says": "The refresh workflow does not set PAGE_READER, so careers pages that no feed reads are not read at night. A one-off read on 2026-12-03 of 109 Public Works boards found 195 role lines on 29 pages (spend $0.56, commit 960eaedd) and they are not on the board.",
+    "next": "The owner's steps: add the API secret, set PAGE_READER=1 in refresh.yml (three edits) and set a daily spend cap. Until then the board counts only what a feed or a hand capture gives it.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "scripts/page_reader.py",
+      "data/page_read_trial.json"
+    ]
+  },
+  {
+    "id": "co-precise-mrm-board",
+    "area": "companies",
+    "topic": "boards",
+    "subject": "Precise MRM: a board was found, but the company may not belong",
+    "says": "A browser read found an ADP WorkforceNow board linked from the company's careers page (not wired; the company has no board on file). Its own scope note says no page names a city, county, state, district or agency as a buyer: the devices are for commercial fleets. It came in from the PWX 2026 floor.",
+    "next": "Decide first whether Precise MRM is a SLED company at all; wire the board only if it stays.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "one",
+    "subject_ids": [
+      "precise-mrm-llc"
+    ],
+    "work_in": "vendors"
+  },
+  {
+    "id": "co-mgo-twin",
+    "area": "companies",
+    "topic": "duplicates",
+    "subject": "MyGovernmentOnline is on file twice",
+    "says": "Two company rows read as one organisation: 'MyGovernmentOnline' and 'MyGovernmentOnline(MGO)-SCPDC'. The card round on 2026-12-03 merged the candidate into the first and left the second row alone.",
+    "next": "Open both in the Duplicates tab; merge if they are the same organisation (keep the one with the board), or label the second as a distinct entity.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "one",
+    "subject_ids": [
+      "mygovernmentonline",
+      "mygovernmentonline-scpdc"
+    ],
+    "work_in": "duplicates"
+  },
+  {
+    "id": "co-supplier-twins",
+    "area": "companies",
+    "topic": "duplicates",
+    "subject": "10 supplier rows are twins of board companies",
+    "says": "7 supplier rows carry a name a board company already has; merging them moves their exhibited-at tags onto the company. 3 more (offender-watch, paytel, via-path-technologies) are held because their website is on a different site from the company's.",
+    "next": "Run scripts/merge_supplier_twins.py --write to land the 7 clean merges, and look at the 3 held ones by hand.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "pile",
+    "count": 10,
+    "subject_ids": [
+      "offender-watch",
+      "paytel",
+      "via-path-technologies"
+    ],
+    "evidence": [
+      "scripts/merge_supplier_twins.py"
+    ]
+  },
+  {
+    "id": "co-held-cards",
+    "area": "companies",
+    "topic": "duplicates",
+    "subject": "Four candidate companies are held at the door",
+    "says": "Plan Checkers, Reading Horizons and Rethink Ed passed both readers as govtech and are refused by the shared-word rule against supplier rows nobody researched; only a person's force overrides it. Senf is held at medium confidence: it sells to private planning firms.",
+    "next": "Rule on each: land the three with force (a person's call that they are not the supplier rows), reject them, or merge them into the supplier rows. Senf: reject unless the buyer evidence changes.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "pile",
+    "count": 4,
+    "evidence": [
+      "data/agent_proposals.json"
+    ],
+    "work_in": "proposals"
+  },
+  {
+    "id": "co-watersmart-website",
+    "area": "companies",
+    "topic": "websites",
+    "subject": "WaterSmart's website field points at a site that now redirects",
+    "says": "The WaterSmart Software record still carries www.watersmart.com, which now lands on www.vertexone.ai/home (read 2026-12-03). The company's name already says VertexOne, and its board is read from the old address.",
+    "next": "Update the website to the VertexOne address, and check the careers board address still reads before changing it.",
+    "filed_by": "agent:session-2026-12-03",
+    "filed_on": "2026-12-03",
+    "status": "open",
+    "kind": "one",
+    "subject_ids": [
+      "watersmart-software"
+    ],
+    "evidence": [
+      "https://www.vertexone.ai/home"
+    ],
+    "work_in": "websites"
+  }
+]
