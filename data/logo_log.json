@@ -9719,5 +9719,69 @@
   "url": "https://www.oracle.com/a/ocom/img/social-og-netsuite-1200x630.jpg",
   "sha256": "8ca6b7c50b5f4964e220a4e8328c893b2fcd720a3c0a9b29084cb6f6d0d7bdd4",
   "review": true
+ },
+ "gitlab": {
+  "ok": true,
+  "note": "https://about.gitlab.com/images/ico/favicon-192x192.png",
+  "site": "https://about.gitlab.com",
+  "on": "2026-12-04",
+  "via": "declared-icon",
+  "url": "https://about.gitlab.com/images/ico/favicon-192x192.png",
+  "sha256": "8274a7c15c1c7c5a07fdb684f8a7e5b417fe74ea2321fdd1c830fc9b18b50cb0"
+ },
+ "turnitin": {
+  "ok": true,
+  "note": "https://www.turnitin.com/system/shared-assets/product-logos/turnitin-logo.svg",
+  "site": "https://www.turnitin.com",
+  "on": "2026-12-04",
+  "via": "markup-logo",
+  "url": "https://www.turnitin.com/system/shared-assets/product-logos/turnitin-logo.svg",
+  "sha256": "5fa043f01acfd88f4d80d48467748683a6096f25e64f1468164e1644a205afda",
+  "review": true
+ },
+ "amplify": {
+  "ok": true,
+  "note": "https://ej2uh7skei8.exactdn.com/wp-content/uploads/2025/03/cropped-android-chrome-512x512-1.png",
+  "site": "https://amplify.com",
+  "on": "2026-12-04",
+  "via": "declared-icon",
+  "url": "https://ej2uh7skei8.exactdn.com/wp-content/uploads/2025/03/cropped-android-chrome-512x512-1.png",
+  "sha256": "94b41366f0d8412837da95d2e027747beca7b469cb7e4438a853699ae317203a"
+ },
+ "cloudlabs-by-spektra-systems": {
+  "ok": true,
+  "note": "https://spektrasystems.com/favicon.png",
+  "site": "https://spektrasystems.com",
+  "on": "2026-12-04",
+  "via": "apple-touch-icon",
+  "url": "https://spektrasystems.com/favicon.png",
+  "sha256": "595b0de071a944d8b2bf391c7c7f89d1316f12d82a597111ab4475138686cc94"
+ },
+ "xello": {
+  "ok": true,
+  "note": "https://xello.world/wp-content/themes/xello/public/build/assets/apple-touch-icon-CW9Khgo2.png",
+  "site": "https://xello.world",
+  "on": "2026-12-04",
+  "via": "apple-touch-icon",
+  "url": "https://xello.world/wp-content/themes/xello/public/build/assets/apple-touch-icon-CW9Khgo2.png",
+  "sha256": "9efb7967f493cf5e8866c67f8cf8732986828a74b6dae6d21a4eaab169bf5381"
+ },
+ "weave-grid-inc": {
+  "ok": true,
+  "note": "https://cdn.prod.website-files.com/62c71c576987c5a343e57279/630310aefcb6c432075f9dc6_wg-webclip.png",
+  "site": "https://www.weavegrid.com/",
+  "on": "2026-12-04",
+  "via": "apple-touch-icon",
+  "url": "https://cdn.prod.website-files.com/62c71c576987c5a343e57279/630310aefcb6c432075f9dc6_wg-webclip.png",
+  "sha256": "0676c5883c33da4dceb34c481020a9dc9d9d13a8f75d23b9c506d9694e813940"
+ },
+ "blr": {
+  "ok": true,
+  "note": "https://blr.com/app/uploads/2022/08/cropped-blr-logo-192x192.png",
+  "site": "https://blr.com/",
+  "on": "2026-12-04",
+  "via": "declared-icon",
+  "url": "https://blr.com/app/uploads/2022/08/cropped-blr-logo-192x192.png",
+  "sha256": "7c9a60e5493655096a91a996d829330742a231ef34b87ba3fa3ce292397c1e87"
  }
 }

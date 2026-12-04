@@ -1,251 +1,237 @@
 {
-  "date": "2026-12-03",
-  "previous": "2026-12-01",
+  "date": "2026-12-04",
+  "previous": "2026-12-03",
   "changes": [
     {
-      "company": "Flock Safety",
-      "id": "flock-safety",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Tyler Technologies",
-      "id": "tyler-technologies",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Executive (Chicago, IL, Unite)"
-    },
-    {
-      "company": "Raptor Technologies",
-      "id": "raptor-technologies",
-      "from": "None found",
-      "to": "Yes",
-      "note": "Account Executive (Remote - US)"
-    },
-    {
-      "company": "GoGuardian",
-      "id": "goguardian",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Executive - Enterprise (United States)"
-    },
-    {
-      "company": "FMX",
-      "id": "fmx",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Executive"
-    },
-    {
-      "company": "Schneider Geospatial",
-      "id": "schneider-geospatial",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Geographic Account Executive (Remote)"
-    },
-    {
-      "company": "Government Window",
-      "id": "government-window",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 403 for https://www.governmentwindo"
-    },
-    {
-      "company": "NIRA Dynamics",
-      "id": "nira-dynamics",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "CivilGrid",
-      "id": "civilgrid",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Benchmark Analytics",
-      "id": "benchmark-analytics",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Mid-Market Account Executive (United States)"
-    },
-    {
-      "company": "Orijin",
-      "id": "orijin",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "LeoTech",
-      "id": "leotech",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Littlepay",
-      "id": "littlepay",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Account Based Marketing (ABM) Spec only"
-    },
-    {
-      "company": "RideCo",
-      "id": "rideco",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Salesforce Administrator only"
-    },
-    {
-      "company": "Octave",
-      "id": "octave",
+      "company": "Econolite",
+      "id": "econolite",
       "from": "Yes",
       "to": "Unknown",
-      "note": "HTTP 403 for https://careers.octave.com/"
+      "note": "HTTP 404 for https://workforcenow.adp.co"
     },
     {
-      "company": "Adobe",
-      "id": "adobe",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "2027 MBA University Graduate - ACS (New York, New York)"
+      "company": "Obvio",
+      "id": "obvio",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
     },
     {
-      "company": "NinjaOne",
-      "id": "ninjaone",
+      "company": "RecDesk",
+      "id": "recdesk",
       "from": "Sales (non-AE)",
       "to": "Yes",
-      "note": "Account Executive, Customer Base (Austin, Texas, Uni)"
+      "note": "Account Manager - Qikkids"
     },
     {
-      "company": "Tvilight",
-      "id": "tvilight",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "sales roles, none AE"
+      "company": "Vermont Systems",
+      "id": "vermont-systems",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Account Manager - Qikkids"
     },
     {
-      "company": "Propelus",
-      "id": "propelus",
+      "company": "Infinite Campus",
+      "id": "infinite-campus",
       "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "Data Partnerships Manager (Remote  only"
+      "to": "Unknown",
+      "note": "HTTP 404 for https://workforcenow.adp.co"
     },
     {
-      "company": "GPS Insight",
-      "id": "gps-insight",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Salesforce Administrator only"
-    },
-    {
-      "company": "Gainwell Technologies",
-      "id": "gainwell-technologies",
+      "company": "COLBI Technologies",
+      "id": "colbi-technologies",
       "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Cloud Data Solutions Architect only"
+      "to": "Unknown",
+      "note": "network error: robots.txt on colbitech.c"
     },
     {
-      "company": "Singlewire Software",
-      "id": "singlewire-software",
+      "company": "Pimloc, Inc.",
+      "id": "pimloc-inc",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "eleven-x",
-      "id": "eleven-x",
-      "from": "None found",
+      "company": "Proofpoint Inc",
+      "id": "proofpoint-inc",
+      "from": "Unknown",
       "to": "Yes",
-      "note": "Senior Sales Executive (Los Angeles, Calif)"
+      "note": "Corporate Sales Account Executive (Pittsburgh, PA)"
     },
     {
-      "company": "Copenhagen Optimization",
-      "id": "copenhagen-optimization",
+      "company": "UFA, Inc.",
+      "id": "ufa-inc",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "Amano McGann",
+      "id": "amano-mcgann",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "Millerbernd Manufacturing",
+      "id": "millerbernd-manufacturing",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 404 for https://workforcenow.adp.co"
+    },
+    {
+      "company": "Limble",
+      "id": "limble",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "HTTP 404 for https://api.ashbyhq.com/pos"
+    },
+    {
+      "company": "Qualifacts",
+      "id": "qualifacts",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive- Strategic Data (3 Locations)"
+    },
+    {
+      "company": "ModivCare",
+      "id": "modivcare",
       "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Coursedog",
-      "id": "coursedog",
-      "from": "Unknown",
+      "company": "IDEMIA",
+      "id": "idemia",
+      "from": "Sales (non-AE)",
       "to": "Yes",
-      "note": "Account Executive, Existing Custom"
+      "note": "Sales Representative II"
     },
     {
-      "company": "BLR",
-      "id": "blr",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Strategic Learning Partner (Sales"
+      "company": "Hidden Level",
+      "id": "hidden-level",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 404 for https://workforcenow.adp.co"
     },
     {
-      "company": "CloudLabs by Spektra Systems",
-      "id": "cloudlabs-by-spektra-systems",
+      "company": "Sentinel Offender Services",
+      "id": "sentinel-offender-services",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "Vanderlande",
+      "id": "vanderlande",
       "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Service Account Manager \u2013 D (3 Locations)"
+    },
+    {
+      "company": "Clearfield",
+      "id": "clearfield",
+      "from": "None found",
       "to": "Sales (non-AE)",
-      "note": "Customer Success Specialist Traine only"
+      "note": "Business Analyst - Sales Operation only"
+    },
+    {
+      "company": "Boldyn Networks",
+      "id": "boldyn-networks",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Convention Service Sales Represent (Los Angeles Conven)"
+    },
+    {
+      "company": "Open Point",
+      "id": "open-point",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "StarRez",
+      "id": "starrez",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Director, Customer Success only"
     },
     {
       "company": "ESET LLC",
       "id": "eset-llc",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://eset.w"
-    },
-    {
-      "company": "GitLab",
-      "id": "gitlab",
       "from": "Unknown",
       "to": "Yes",
-      "note": "Commercial Account Executive - Aus (Remote, Australia)"
+      "note": "Key Account Executive (Boston)"
+    },
+    {
+      "company": "REPAY",
+      "id": "repay",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Enterprise Sales Executive (2 Locations)"
+    },
+    {
+      "company": "Syniverse",
+      "id": "syniverse",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Customer Account Manager (Hong Kong)"
+    },
+    {
+      "company": "BlackBerry",
+      "id": "blackberry",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "BlackBerry Radar- Account Manager (Chicago, Illinois)"
+    },
+    {
+      "company": "ETAP",
+      "id": "etap-operation-technology",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Manager - ETAP (Madrid, Spain)"
     },
     {
       "company": "WeaveGrid",
       "id": "weave-grid-inc",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Associate Director, Business Devel only"
-    },
-    {
-      "company": "Kami",
-      "id": "kami",
-      "from": "Yes",
+      "from": "Sales (non-AE)",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Amplify",
-      "id": "amplify",
+      "company": "Edmentum",
+      "id": "edmentum",
       "from": "Unknown",
       "to": "Sales (non-AE)",
-      "note": "Sales Assistant only"
+      "note": "Director, GTM Strategy & Planning only"
     },
     {
-      "company": "Mongoose",
-      "id": "mongoose",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Join Our Talent Community - Revenu only"
-    },
-    {
-      "company": "Turnitin",
-      "id": "turnitin",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Sales Development Representative ( only"
-    },
-    {
-      "company": "Xello",
-      "id": "xello",
+      "company": "Great Minds PBC",
+      "id": "great-minds-pbc",
       "from": "Unknown",
       "to": "Yes",
-      "note": "Account Executive"
+      "note": "Sales Representative - Oklahoma (Oklahoma City, OK;)"
+    },
+    {
+      "company": "KorTerra",
+      "id": "korterra",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "National Account Executive (Chanhassen, MN)"
+    },
+    {
+      "company": "PrePass",
+      "id": "prepass",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (Phoenix)"
+    },
+    {
+      "company": "Exodigo",
+      "id": "exodigo",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive (US)"
     }
   ]
 }

@@ -1,11 +1,11 @@
 {
-  "last_run": "2026-12-03",
-  "previous_run": "2026-12-01",
+  "last_run": "2026-12-04",
+  "previous_run": "2026-12-03",
   "counts": {
-    "None found": 249,
-    "Unknown": 1590,
-    "Yes": 442,
-    "Sales (non-AE)": 191
+    "None found": 248,
+    "Unknown": 1594,
+    "Yes": 453,
+    "Sales (non-AE)": 187
   },
   "method": "ats-api refresh"
 }
