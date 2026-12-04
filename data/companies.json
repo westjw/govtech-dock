@@ -31661,7 +31661,36 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "ICMA 2025; IMLA 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Same buyer and job: an AI assistant for city attorneys and clerks that searches a city's ordinances and minutes, drafts ordinance language and tracks new state legislation that may conflict with local code.",
+        "source": {
+          "url": "https://talkbusiness.net/2025/08/ordinal-completes-1-million-seed-round-looks-to-scale/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "ordinal"
+      },
+      {
+        "why": "An AI agent for city and county staff that searches a government's own records, drafts reports, memos and ordinances and compares policy with peer cities; GovTech credits North Port, FL and Burbank, CA with rolling it out, so a city weighing Legislaide's research and drafting assistant would also weigh it.",
+        "source": {
+          "url": "https://www.govtech.com/digital-cities-2026-75-000-to-124-999-population-category",
+          "verified_on": "2026-12-04"
+        },
+        "id": "prophecy-gov"
+      },
+      {
+        "why": "AI assistant for local governments that drafts staff reports, RFPs and zoning documents from a city's own records; San Diego is weighing it to help write city policies, the same research-and-draft job Legislaide's Knowledge Assistant targets.",
+        "source": {
+          "url": "https://www.route-fifty.com/artificial-intelligence/2025/12/ai-tool-built-local-government-local-government/410349",
+          "verified_on": "2026-12-04"
+        },
+        "id": "madison-ai"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "beacon-bid",
@@ -69272,7 +69301,21 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review-2026-11-30",
       "ruled_on": "2026-11-30"
-    }
+    },
+    "competitors": [
+      {
+        "why": "TekTracking sells rail inspection and testing management software with an hours-of-service record and was picked by LIRR and by the contractor for SFRTA's Tri-Rail, so commuter rail agencies weigh it against trackAsset and trackHOS.",
+        "source": {
+          "url": "https://www.masstransitmag.com/rail/maintenance/article/21265013/transdev-rail-selects-tektracking-for-inspection-and-testing-contract",
+          "verified_on": "2026-12-04"
+        },
+        "awaiting": "TekTracking",
+        "website": "https://www.tektracking.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "willowglen-systems",
@@ -70425,7 +70468,21 @@
     "acquisitions_none_found": true,
     "also_known_as": [
       "Sahay AI"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "ENSCO supplies the autonomous track inspection system MARTA is testing on revenue trains with a Federal Transit Administration grant, which is the same job Scout's in-service sensors do for transit agencies.",
+        "source": {
+          "url": "https://www.enr.com/articles/50371-atlanta-metro-is-testing-virtual-track-inspection-systems?v=preview",
+          "verified_on": "2026-12-04"
+        },
+        "awaiting": "ENSCO Rail",
+        "website": "https://www.ensco.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "transify",
@@ -166595,7 +166652,37 @@
       "by": "agent:descriptions-04",
       "ruled_by": "owner",
       "ruled_on": "2026-09-08"
-    }
+    },
+    "competitors": [
+      {
+        "why": "All-in-one student transportation platform for school districts with routing, GPS tracking and fleet management, compared with Bytecurve on an independent page.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Bytecurve-vs-BusPlanner/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "busplanner"
+      },
+      {
+        "why": "School bus routing, dispatch and transportation management platform sold to districts and operators, listed as an alternative to Bytecurve on an independent page.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Bytecurve-vs-BusBoss/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "busboss"
+      },
+      {
+        "why": "Student transportation suite with routing, real-time dispatch and driver and vehicle management for district transportation directors, the same buyer and job as Bytecurve's dispatch and driver tools.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/Bytecurve-vs-Pathwise/",
+          "verified_on": "2026-12-04"
+        },
+        "awaiting": "Pathwise",
+        "website": "https://pathwisek12.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "buswhere",
@@ -185515,7 +185602,20 @@
     "buyer": "transit agency / general government (public bus/transit operators); also OEM/commercial partnerships (Menarinibus-badged buses, Hyundai H350 LCV)",
     "sells_to_gov": "yes",
     "acquisitions_checked_on": "2026-09-10",
-    "acquisitions_none_found": true
+    "acquisitions_none_found": true,
+    "competitors": [
+      {
+        "why": "Sells autonomous electric shuttles to transit agencies in the US (Jacksonville factory), the same buyer and product class as Karsan's autonomous e-JEST.",
+        "source": {
+          "url": "https://ridewithvia.com/resources/the-us-electric-bus-market-is-broken.-heres-how-agencies-are-fixing-it",
+          "verified_on": "2026-12-04"
+        },
+        "id": "holon"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "aurrigo",
@@ -190205,7 +190305,20 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Budget and transparency platform sold to local governments and school districts; a Michigan school or township buyer choosing a financial dashboard would put it beside Munetrix's Financial Module.",
+        "source": {
+          "url": "https://www.rfp.wiki/erp/cloud-erp-us-local-government/government-budgeting-and-planning-software/munetrix/alternatives-and-competitors",
+          "verified_on": "2026-12-04"
+        },
+        "id": "cleargov"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "onstrategy",
@@ -190867,7 +190980,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Urban simulation and scenario-modeling platform whose template covers about 400 US metropolitan planning organizations; MPOs and city planners would weigh it against UrbanFootprint for regional land-use and infrastructure planning.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/UrbanFootprint/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "id": "urbansim"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "regrid",
@@ -191805,7 +191931,20 @@
     "govtech": true,
     "researched": false,
     "vendor_type": "GovTech Product",
-    "source": "competitor sweep"
+    "source": "competitor sweep",
+    "competitors": [
+      {
+        "why": "Cloud budgeting and planning platform built for state and local governments, listed as a top ResourceX competitor in the government budgeting category.",
+        "source": {
+          "url": "https://www.rfp.wiki/erp/cloud-erp-us-local-government/government-budgeting-and-planning-software/resourcex/alternatives-and-competitors",
+          "verified_on": "2026-12-04"
+        },
+        "id": "opengov"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "elucd",
@@ -224381,7 +224520,20 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:claude",
       "ruled_on": "2026-09-13"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Online caregiver education, coaching and support platform sold to area agencies on aging, state units on aging and health plans for the same family-caregiver-support budgets; USAging lists it in the same 'Caregiver Support' marketplace category as TCARE, and Montana, Vermont and Age Central offer both through their aging networks.",
+        "source": {
+          "url": "https://usaging.org/trualtamarketplace",
+          "verified_on": "2026-12-04"
+        },
+        "id": "trualta"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "honest-jobs",
@@ -226502,7 +226654,21 @@
       "by": "agent:descriptions-03",
       "ruled_by": "owner",
       "ruled_on": "2026-09-08"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Public libraries buy Launchpad pre-loaded learning tablets, and the Launchpad Quest touchscreen hub, for the same early-learning job as AWE Early Literacy Stations; a librarian's column names the two side by side as the early learning technologies that held up.",
+        "source": {
+          "url": "https://www.infotoday.com/cilmag/sep25/Gray--Technology-for-Early-Learners-in-Public-Libraries.shtml",
+          "verified_on": "2026-12-04"
+        },
+        "awaiting": "Playaway Products (Launchpad)",
+        "website": "https://www.playaway.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "comprise-technologies-inc",
@@ -231242,7 +231408,20 @@
       "by": "agent:write-profiles",
       "ruled_by": "agent:writeup-review",
       "ruled_on": "2026-11-10"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Kami sells PDF and document annotation with Google Classroom and Canvas integration under district and school pricing, the same student-annotation-on-assignments job as Jotit.",
+        "source": {
+          "url": "https://blog.tcea.org/?p=19993",
+          "verified_on": "2026-12-04"
+        },
+        "id": "kami"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "citiz3n",
@@ -236593,7 +236772,20 @@
       "note": null,
       "on": "2026-09-26",
       "by": "owner"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Apporto sells cloud virtual desktops to universities and colleges, which also buy itopia CloudApps for Higher Education; StorageReview puts it on the shortlist for education VDI.",
+        "source": {
+          "url": "https://www.storagereview.com/review/leaders-and-innovators-in-euc-apporto-a-virtual-desktop-innovator",
+          "verified_on": "2026-12-04"
+        },
+        "id": "apporto"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "doorman",
@@ -269610,7 +269802,28 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Panorama Solara is a district-sold AI platform for special education IEP drafting that a third-party review says competes directly with Goalbook.",
+        "source": {
+          "url": "https://aitoolsbakery.com/?p=13783",
+          "verified_on": "2026-12-04"
+        },
+        "id": "panorama-education"
+      },
+      {
+        "why": "Polaris by Everway is a district IEP management system covering goal creation and monitoring, reviewed in the same set of IEP tools as Goalbook.",
+        "source": {
+          "url": "https://aitoolsbakery.com/?p=13783",
+          "verified_on": "2026-12-04"
+        },
+        "id": "everway"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "iep-assure-inc",
@@ -272619,7 +272832,21 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-pagetext-2026-12-01",
       "ruled_on": "2026-12-01"
-    }
+    },
+    "competitors": [
+      {
+        "why": "LegisPro is a browser-based drafting, amending, publishing and consolidation platform for legislative offices (US House, California and Oregon appear as clients), so a legislature replacing its bill-drafting system would weigh it against Propylon's drafting tools.",
+        "source": {
+          "url": "https://zipdo.co/best/legislative-drafting-software/",
+          "verified_on": "2026-12-04"
+        },
+        "awaiting": "Xcential",
+        "website": "https://www.xcential.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "global-public-safety",
@@ -278387,7 +278614,29 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "VTScada is a SCADA platform sold to water and wastewater utilities and listed as a direct alternative to AVEVA System Platform for the same monitoring and control job.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/AVEVA-System-Platform/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "id": "trihedral-engineering"
+      },
+      {
+        "why": "Ignition SCADA is listed as an alternative to AVEVA System Platform and is marketed to water utilities including a city utility department, so municipal buyers weigh the two for SCADA.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/AVEVA-System-Platform/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "awaiting": "Inductive Automation",
+        "website": "https://inductiveautomation.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "claroty",
@@ -282311,7 +282560,20 @@
     "also_known_as": [
       "Etap - Operation Technology",
       "Operation Technology, Inc."
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "SurvalentONE ADMS is an integrated SCADA, outage management and distribution management platform sold to public power and co-op distribution utilities, the same job ETAP ADMS and SCADA are bought for, and a third-party software-listing site names it among the alternatives to ETAP ADMS.",
+        "source": {
+          "url": "https://sourceforge.net/software/product/Etap-ADMS/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "id": "survalent-technology"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "pci-energy-solutions",
@@ -285356,7 +285618,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: PLA 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Gale Courses (and Gale Presents: Udemy) are instructor-led and on-demand skills courses that public libraries license for patrons, the same job CustomGuide fills for libraries.",
+        "source": {
+          "url": "https://www.kentonlibrary.org/learning-tools/online-courses/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "gale"
+      },
+      {
+        "why": "LearningExpress Library's Computer Skills Center is sold to public libraries as video courses on basic computer use and Microsoft Office, directly overlapping CustomGuide's library offering.",
+        "source": {
+          "url": "https://hcpl.net/resources/computers-technology/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "ebsco-information-services"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "mentorapm",
@@ -286701,7 +286984,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-trial20-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Givebacks sells the same school-group membership, payments and fundraising platform to booster clubs and PTOs and also has a district reporting and compliance product aimed at the districts DistrictHub targets.",
+        "source": {
+          "url": "https://zipdo.co/best/booster-club-management-software/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "givebacks"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "intellinetics",
@@ -286950,7 +287246,36 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "competitors": [
+      {
+        "why": "AI tools for teachers (adapting materials, lesson planning, feedback) sold to schools and districts; a third-party review sets it directly against Diffit for adapting and differentiating classroom materials.",
+        "source": {
+          "url": "https://www.educatorstechnology.com/2026/10/diffit-vs-brisk-teaching.html",
+          "verified_on": "2026-12-04"
+        },
+        "id": "brisk-teaching"
+      },
+      {
+        "why": "All-in-one AI platform for K-12 teachers sold to districts; reviewers name it with Diffit as one of the three leading teacher AI platforms, with Diffit stronger on leveled reading materials.",
+        "source": {
+          "url": "https://www.aimadefor.com/blog/magicschool-vs-diffit-vs-schoolai-teachers/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "magicschool"
+      },
+      {
+        "why": "AI platform for teachers and students sold to schools and districts; named in the same three-way comparison as Diffit, though more student-facing, so a weaker overlap.",
+        "source": {
+          "url": "https://www.aimadefor.com/blog/magicschool-vs-diffit-vs-schoolai-teachers/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "schoolai"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "everway",
@@ -287499,7 +287824,28 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "SpryPoint sells a cloud CIS and billing platform to multi-service municipal utilities and is named alongside Itineris as an option for complex utilities.",
+        "source": {
+          "url": "https://www.guideflow.com/blog/utility-billing-software",
+          "verified_on": "2026-12-04"
+        },
+        "id": "sprypoint"
+      },
+      {
+        "why": "Cayenta sells configurable CIS, billing and meter-to-cash software to municipal and cooperative utilities and is grouped with Itineris for complex utility requirements.",
+        "source": {
+          "url": "https://www.guideflow.com/blog/utility-billing-software",
+          "verified_on": "2026-12-04"
+        },
+        "id": "cayenta"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "astral8",
@@ -287935,7 +288281,36 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Kira Learning is endorsed by the College Board as an AP Computer Science Principles curriculum provider alongside CodeHS and sells AI and computer science curriculum to K-12 districts.",
+        "source": {
+          "url": "https://apcentral.collegeboard.org/courses/ap-computer-science-principles/classroom-resources/curricula-pedagogical-support",
+          "verified_on": "2026-12-04"
+        },
+        "id": "kira-learning"
+      },
+      {
+        "why": "PLTW is endorsed for AP Computer Science Principles and AP CS A next to CodeHS and sells its computer science curriculum with teacher training to school districts.",
+        "source": {
+          "url": "https://apcentral.collegeboard.org/courses/ap-computer-science-principles/classroom-resources/curricula-pedagogical-support",
+          "verified_on": "2026-12-04"
+        },
+        "id": "project-lead-the-way"
+      },
+      {
+        "why": "iCEV Computer Science I (CEV Multimedia) sits on the Texas State Board of Education's adopted CTE materials in the same Computer Science I course where CodeHS holds a Texas adoption.",
+        "source": {
+          "url": "https://sboe.texas.gov/state-board-of-education/sboe-2024/sboe-2024-september/september-10-2024-committee-of-the-full-board-item-7",
+          "verified_on": "2026-12-04"
+        },
+        "id": "icev"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "edpuzzle",
@@ -288637,7 +289012,52 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "competitors": [
+      {
+        "why": "PowerSchool Performance Matters is a district assessment and data platform that districts shortlist when choosing an assessment system.",
+        "source": {
+          "url": "https://blog.tcea.org/choosing-a-district-assessment-system-without-starting-with-vendor-demos/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "powerschool"
+      },
+      {
+        "why": "K-12 data warehouse, assessment and intervention software sold to districts, listed in the same district assessment system shortlist.",
+        "source": {
+          "url": "https://blog.tcea.org/choosing-a-district-assessment-system-without-starting-with-vendor-demos/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "linkit"
+      },
+      {
+        "why": "Aware is an online assessment authoring and analysis platform sold to school districts, named in the same district assessment system shortlist.",
+        "source": {
+          "url": "https://blog.tcea.org/choosing-a-district-assessment-system-without-starting-with-vendor-demos/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "eduphoria"
+      },
+      {
+        "why": "Mastery Connect is Instructure's K-12 common assessment and mastery tracking product that districts weigh against other assessment platforms.",
+        "source": {
+          "url": "https://blog.tcea.org/choosing-a-district-assessment-system-without-starting-with-vendor-demos/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "instructure"
+      },
+      {
+        "why": "Renaissance DnA, formerly Illuminate Education, is a district assessment and data platform on the same shortlist and in the same California JPA assessment platform category as Otus.",
+        "source": {
+          "url": "https://blog.tcea.org/choosing-a-district-assessment-system-without-starting-with-vendor-demos/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "renaissance"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "packback",
@@ -289285,7 +289705,52 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "competitors": [
+      {
+        "why": "mCLASS with DIBELS 8 is approved beside Amira as one of the few state-approved K-2 literacy screeners in California, and sits next to Amira on Massachusetts and Kentucky lists.",
+        "source": {
+          "url": "https://www.cde.ca.gov/nr/ne/yr24/yr24rel53.asp",
+          "verified_on": "2026-12-04"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "i-Ready's reading diagnostic is reviewed by Massachusetts DESE in the same early-literacy screener group as Amira and is named with Amira in the Idaho statewide literacy-program review.",
+        "source": {
+          "url": "https://www.doe.mass.edu/instruction/screening-assessments/assessments.html",
+          "verified_on": "2026-12-04"
+        },
+        "id": "curriculum-associates-llc"
+      },
+      {
+        "why": "FastBridge and Star reading screeners are approved next to Amira on Massachusetts and Kentucky state screener lists and are bought by the same district literacy teams.",
+        "source": {
+          "url": "https://www.doe.mass.edu/instruction/screening-assessments/assessments.html",
+          "verified_on": "2026-12-04"
+        },
+        "id": "renaissance"
+      },
+      {
+        "why": "Core5 was ranked against Amira in Idaho's independent state review of K-3 digital literacy programs, so state buyers weigh the two for early reading instruction and intervention.",
+        "source": {
+          "url": "https://www.k12dive.com/press-release/20250814-lexia-core5-reading-named-top-literacy-program-in-independent-idaho-statewi/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "lexia"
+      },
+      {
+        "why": "Imagine's literacy program was one of the nine K-3 programs reviewed with Amira by Idaho's State Board of Education, so both compete for the same state and district literacy dollars.",
+        "source": {
+          "url": "https://www.k12dive.com/press-release/20250814-lexia-core5-reading-named-top-literacy-program-in-independent-idaho-statewi/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "imagine-learning"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "kira-learning",
@@ -289369,7 +289834,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-171-2026-12-02",
       "ruled_on": "2026-12-02"
-    }
+    },
+    "competitors": [
+      {
+        "why": "District-wide AI platform for K-12 teachers and students that a district would shortlist against Kira for the same AI platform budget.",
+        "source": {
+          "url": "https://eliteai.tools/tool/kira-learning/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "id": "magicschool"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "carnegie-learning",
@@ -289393,7 +289871,60 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: GovWire 150 (2027)",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "enVision Mathematics is appraised in the same state 6-8 core math review as Carnegie's Middle School Math Solution.",
+        "source": {
+          "url": "https://web.ped.nm.gov/bureaus/instructional-materials/the-adoption-cycle/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "savvas-learning-company"
+      },
+      {
+        "why": "Reveal Math is reviewed alongside Carnegie's Middle School Math Solution in the same state 6-8 core math appraisal.",
+        "source": {
+          "url": "https://web.ped.nm.gov/bureaus/instructional-materials/the-adoption-cycle/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "mcgraw-hill"
+      },
+      {
+        "why": "Into Math is a core 6-8 math program appraised in the same New Mexico review as Carnegie Learning's middle school solution.",
+        "source": {
+          "url": "https://web.ped.nm.gov/bureaus/instructional-materials/the-adoption-cycle/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "houghton-mifflin-harcourt"
+      },
+      {
+        "why": "Amplify Desmos Math is a core 6-8 math program appraised in the same state review as Carnegie's Middle School Math Solution.",
+        "source": {
+          "url": "https://web.ped.nm.gov/bureaus/instructional-materials/the-adoption-cycle/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "Imagine Learning Illustrative Mathematics is a core 6-8 math curriculum appraised in the same state review that covers Carnegie's Middle School Math Solution.",
+        "source": {
+          "url": "https://web.ped.nm.gov/bureaus/instructional-materials/the-adoption-cycle/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "imagine-learning"
+      },
+      {
+        "why": "i-Ready Classroom Mathematics is a core 6-8 math program appraised in the same state review as Carnegie's Middle School Math Solution.",
+        "source": {
+          "url": "https://web.ped.nm.gov/bureaus/instructional-materials/the-adoption-cycle/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "curriculum-associates-llc"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "class-technologies",
@@ -290977,7 +291508,36 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-02",
     "researched": true,
-    "ats_note": "wired 2026-12-03: edmentum.com/about/careers links to the board; the board names \"Edmentum\"; 45 postings read"
+    "ats_note": "wired 2026-12-03: edmentum.com/about/careers links to the board; the board names \"Edmentum\"; 45 postings read",
+    "competitors": [
+      {
+        "why": "Imagine Edgenuity online courses and Imagine MyPath adaptive intervention compete with Edmentum Courseware and Exact Path for district credit-recovery and intervention contracts; listed as an alternative to Edmentum's Study Island.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/product/Study-Island/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "id": "imagine-learning"
+      },
+      {
+        "why": "i-Ready adaptive diagnostic and personalized instruction is the product districts most often weigh against Exact Path; listed as an alternative to Edmentum's Study Island.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/product/Study-Island/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "id": "curriculum-associates-llc"
+      },
+      {
+        "why": "Star assessments and Freckle practice compete with Exact Path and Study Island for district assessment and adaptive-practice budgets; listed as an alternative to Edmentum's Study Island.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/product/Study-Island/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "id": "renaissance"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "discovery-education",
@@ -291068,7 +291628,52 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.discoveryeducation.com/solutions/science/",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages repeatedly reference districts and schools adopting these products, including named public school districts, which establishes a government buyer, though no non-government buyer is explicitly distinguished."
+    "scope_note": "The pages repeatedly reference districts and schools adopting these products, including named public school districts, which establishes a government buyer, though no non-government buyer is explicitly distinguished.",
+    "competitors": [
+      {
+        "why": "Amplify Science is the core K-8 science program districts weigh against Science Techbook; a curriculum comparison and a California district pilot set the two head to head.",
+        "source": {
+          "url": "https://mission.io/discovery-education-science-techbook-review",
+          "verified_on": "2026-12-04"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "HMH Into Science is a platform-based K-8 core science program compared directly with Science Techbook in district adoption reviews.",
+        "source": {
+          "url": "https://mission.io/discovery-education-science-techbook-review",
+          "verified_on": "2026-12-04"
+        },
+        "id": "houghton-mifflin-harcourt"
+      },
+      {
+        "why": "Publisher of STEMscopes, a digital-first K-12 science curriculum that competes with Science Techbook; a California district pilot ranked the two against each other.",
+        "source": {
+          "url": "https://mission.io/best-ngss-science-curriculum",
+          "verified_on": "2026-12-04"
+        },
+        "id": "accelerate-learning"
+      },
+      {
+        "why": "Savvas Experience Science is a digital-first K-12 core science program placed in the same NGSS adoption set as Science Techbook.",
+        "source": {
+          "url": "https://mission.io/best-ngss-science-curriculum",
+          "verified_on": "2026-12-04"
+        },
+        "id": "savvas-learning-company"
+      },
+      {
+        "why": "Inspire Science is McGraw Hill's K-8 core science program, compared with Science Techbook in the same NGSS curriculum review.",
+        "source": {
+          "url": "https://mission.io/best-ngss-science-curriculum",
+          "verified_on": "2026-12-04"
+        },
+        "id": "mcgraw-hill"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "great-minds-pbc",
@@ -291108,7 +291713,44 @@
     "board_owner": "Great Minds",
     "also_known_as": [
       "Great Minds"
-    ]
+    ],
+    "competitors": [
+      {
+        "why": "San Diego Unified piloted Amplify Desmos Math against Eureka Math2 in its TK-5 math adoption, and Amplify CKLA was a finalist beside Great Minds Arts and Letters in Seattle's K-5 ELA adoption.",
+        "source": {
+          "url": "https://sites.google.com/sandi.net/sdusdmathematics/elementary-adoption-updates",
+          "verified_on": "2026-12-04"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "McGraw Hill Emerge! was chosen over Great Minds Arts and Letters and Amplify CKLA in Seattle Public Schools' 2025-26 K-5 ELA adoption.",
+        "source": {
+          "url": "https://www.seattleschools.org/departments/language-arts/grades-k-5-english-language-arts-ela-instructional-materials-adoption-2025-2026/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "mcgraw-hill"
+      },
+      {
+        "why": "Freedonia's 2025 K-12 mathematics report profiles Savvas among the leading core math providers in the same report that covers Eureka Math (Great Minds); San Diego Unified also had Savvas enVision in its elementary math review with Eureka.",
+        "source": {
+          "url": "https://www.freedoniagroup.com/K12-Mathematics-9849939/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "savvas-learning-company"
+      },
+      {
+        "why": "Freedonia's K-12 mathematics report lists HMH and Eureka Math (Great Minds) together under core instructional material providers; HMH Into Math and Eureka Math were compared in a Mathematica study of districts that switched programs.",
+        "source": {
+          "url": "https://www.freedoniagroup.com/K12-Mathematics-9849939/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "houghton-mifflin-harcourt"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "mcgraw-hill",
@@ -291196,7 +291838,60 @@
     "sells_to_gov": "unclear",
     "buyer_source": "https://www.mheducation.com",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The page lists educator- and student-facing products and platforms but never names a specific government entity or institution as the purchasing party."
+    "scope_note": "The page lists educator- and student-facing products and platforms but never names a specific government entity or institution as the purchasing party.",
+    "competitors": [
+      {
+        "why": "Named with McGraw Hill as the top performers across recent state K-12 instructional materials adoptions.",
+        "source": {
+          "url": "https://www.freedoniagroup.com/press-releases/lagging-student-performance-drives-instructional-materials-adoption-trends",
+          "verified_on": "2026-12-04"
+        },
+        "id": "savvas-learning-company"
+      },
+      {
+        "why": "Legacy basal publisher grouped with McGraw Hill and Savvas as the incumbents in the K-12 instructional materials market.",
+        "source": {
+          "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "houghton-mifflin-harcourt"
+      },
+      {
+        "why": "Sells K-12 curriculum programs and assessments to districts and is named by analysts among the challengers to the legacy basal publishers.",
+        "source": {
+          "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "Sells K-8 curriculum programs and related assessments to districts and is named by analysts among the challengers to the legacy basal publishers.",
+        "source": {
+          "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "curriculum-associates-llc"
+      },
+      {
+        "why": "Publisher of K-12 core curriculum placed in the second tier of recent state adoptions behind McGraw Hill and Savvas.",
+        "source": {
+          "url": "https://www.freedoniagroup.com/press-releases/lagging-student-performance-drives-instructional-materials-adoption-trends",
+          "verified_on": "2026-12-04"
+        },
+        "id": "great-minds-pbc"
+      },
+      {
+        "why": "Publisher of K-12 science and math curriculum placed in the second tier of recent state adoptions alongside HMH and Great Minds.",
+        "source": {
+          "url": "https://www.freedoniagroup.com/press-releases/lagging-student-performance-drives-instructional-materials-adoption-trends",
+          "verified_on": "2026-12-04"
+        },
+        "id": "accelerate-learning"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "savvas-learning-company",
@@ -291289,7 +291984,60 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.savvas.com",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The homepage names school districts as case-study examples, which supports a government-buyer reading, but no page explicitly states that districts purchase or procure the product."
+    "scope_note": "The homepage names school districts as case-study examples, which supports a government-buyer reading, but no page explicitly states that districts purchase or procure the product.",
+    "competitors": [
+      {
+        "why": "Core K-12 curriculum publisher; named beside Savvas as a leading K-12 math and core provider.",
+        "source": {
+          "url": "https://www.freedoniagroup.com/K12-Mathematics-9849939/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "mcgraw-hill"
+      },
+      {
+        "why": "Core K-12 publisher (Into Math, Into Reading) that districts weigh against Savvas.",
+        "source": {
+          "url": "https://tytonpartners.com/are-you-doing-the-right-training-to-win-the-k-12-instructional-materials-race/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "houghton-mifflin-harcourt"
+      },
+      {
+        "why": "i-Ready Classroom Mathematics competes with enVision for K-8 core math adoptions.",
+        "source": {
+          "url": "https://www.freedoniagroup.com/K12-Mathematics-9849939/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "curriculum-associates-llc"
+      },
+      {
+        "why": "Amplify Desmos Math was among the programs a large district weighed against Savvas enVision in its math adoption.",
+        "source": {
+          "url": "https://sites.google.com/sandi.net/sdusdmathematics/elementary-adoption-updates",
+          "verified_on": "2026-12-04"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "Illustrative Math from Imagine Learning was presented to the same district committee that heard Savvas enVision.",
+        "source": {
+          "url": "https://sites.google.com/sandi.net/sdusdmathematics/elementary-adoption-updates",
+          "verified_on": "2026-12-04"
+        },
+        "id": "imagine-learning"
+      },
+      {
+        "why": "Clear Math was among the nine publisher programs that a district math committee heard beside Savvas enVision.",
+        "source": {
+          "url": "https://sites.google.com/sandi.net/sdusdmathematics/elementary-adoption-updates",
+          "verified_on": "2026-12-04"
+        },
+        "id": "carnegie-learning"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "scoir",
@@ -291370,7 +292118,28 @@
     "sells_to_gov": "unclear",
     "buyer_source": "https://www.scoir.com",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages describe schools, colleges, and students using the network, but do not specify whether schools are public, private, or district-run, so no explicit government entity is named."
+    "scope_note": "The pages describe schools, colleges, and students using the network, but do not specify whether schools are public, private, or district-run, so no explicit government entity is named.",
+    "competitors": [
+      {
+        "why": "Naviance is the incumbent that Scoir is sold against, with the same counselor, application-delivery and college-search functions.",
+        "source": {
+          "url": "https://www.insidehighered.com/node/98181",
+          "verified_on": "2026-12-04"
+        },
+        "id": "powerschool"
+      },
+      {
+        "why": "College and career planning platform sold to schools; a school buyer in the article priced it against Naviance and Scoir.",
+        "source": {
+          "url": "https://www.insidehighered.com/node/98181",
+          "verified_on": "2026-12-04"
+        },
+        "id": "maialearning"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "maialearning",
@@ -291457,7 +292226,44 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.maialearning.com/about",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The about page explicitly names the State of California as a selected customer, and the homepage names schools, counselors, students, and colleges as users, which settles both parts of the question with direct quotes."
+    "scope_note": "The about page explicitly names the State of California as a selected customer, and the homepage names schools, counselors, students, and colleges as users, which settles both parts of the question with direct quotes.",
+    "competitors": [
+      {
+        "why": "College planning and counselor platform sold to high schools; trade press names it alongside MaiaLearning as the two challengers to Naviance.",
+        "source": {
+          "url": "https://www.insidehighered.com/node/98181",
+          "verified_on": "2026-12-04"
+        },
+        "id": "scoir"
+      },
+      {
+        "why": "Naviance, owned by PowerSchool, is the incumbent college and career readiness platform that MaiaLearning is described as competing against for the same high school and district contracts.",
+        "source": {
+          "url": "https://www.insidehighered.com/node/98181",
+          "verified_on": "2026-12-04"
+        },
+        "id": "powerschool"
+      },
+      {
+        "why": "College and career readiness platform sold to districts, listed in a regional BOCES information center's catalog beside Naviance and Xello for the same guidance office job.",
+        "source": {
+          "url": "https://neric.org/?p=467",
+          "verified_on": "2026-12-04"
+        },
+        "id": "schoolinks"
+      },
+      {
+        "why": "K-12 college and career readiness platform sold only to schools and districts, offered in the same regional BOCES catalog as Naviance and SchooLinks.",
+        "source": {
+          "url": "https://neric.org/?p=467",
+          "verified_on": "2026-12-04"
+        },
+        "id": "xello"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "overgrad",
@@ -291554,7 +292360,36 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.overgrad.com/solutions/schools",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The schools solutions page names a public school district buyer directly with a quote from an NYC DOE official, and other pages name charter networks and community organizations as non-government buyers."
+    "scope_note": "The schools solutions page names a public school district buyer directly with a quote from an NYC DOE official, and other pages name charter networks and community organizations as non-government buyers.",
+    "competitors": [
+      {
+        "why": "Naviance CCLR is the incumbent K-12 college, career and life readiness planning platform that districts compare Overgrad against; it covers the same counselor, application and postsecondary-tracking job.",
+        "source": {
+          "url": "https://slashdot.org/software/p/Overgrad/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "id": "powerschool"
+      },
+      {
+        "why": "AI-powered counseling and postsecondary-planning platform sold to the same school and district counseling departments.",
+        "source": {
+          "url": "https://slashdot.org/software/p/Overgrad/alternatives",
+          "verified_on": "2026-12-04"
+        },
+        "id": "schoolinks"
+      },
+      {
+        "why": "K-12 college and career exploration and planning program sold to districts and states for the same counseling and readiness job.",
+        "source": {
+          "url": "https://www.sourceforge.net/software/compare/Overgrad-vs-Xello",
+          "verified_on": "2026-12-04"
+        },
+        "id": "xello"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "waymap",
@@ -291652,7 +292487,28 @@
     "sells_to_gov": "unclear",
     "buyer_source": "https://waymapnav.com",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The homepage names hospitals, cricket grounds, retail, and transit-type venues as the kind of organizations that license Waymap, but no specific government entity is named as a buyer."
+    "scope_note": "The homepage names hospitals, cricket grounds, retail, and transit-type venues as the kind of organizations that license Waymap, but no specific government entity is named as a buyer.",
+    "competitors": [
+      {
+        "why": "CapMetro pilots NaviLens codes and Waymap access at the same bus stops for blind and low-vision riders, so a transit buyer is choosing between them directly.",
+        "source": {
+          "url": "https://capmetro.org/plans-development/navilens",
+          "verified_on": "2026-12-04"
+        },
+        "id": "navilens"
+      },
+      {
+        "why": "GoodMaps is the indoor navigation app Sound Transit, NJ TRANSIT and Metro St. Louis use for blind and low-vision riders, and an evaluation of non-visual navigation tech for transport lists it beside Waymap.",
+        "source": {
+          "url": "https://www.csun.edu/cod/conference/sessions/2023/index.php/public/presentations/view/1332.html",
+          "verified_on": "2026-12-04"
+        },
+        "id": "goodmaps"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "houghton-mifflin-harcourt",
@@ -291681,7 +292537,61 @@
     "sells_to_gov": "unclear",
     "buyer_source": "https://www.hmhco.com",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The page is a navigation menu of products and does not name any purchaser, government or otherwise."
+    "scope_note": "The page is a navigation menu of products and does not name any purchaser, government or otherwise.",
+    "competitors": [
+      {
+        "why": "HMH's FY2021 10-K lists Savvas first among its larger competitors in K-12 core curriculum.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1580156/000156459022006489/hmhc-10k_20211231.htm",
+          "verified_on": "2026-12-04"
+        },
+        "id": "savvas-learning-company"
+      },
+      {
+        "why": "Education Week, citing CEMD district data, names McGraw-Hill, HMH and Savvas as the big three publishers that still dominate K-12 math curriculum selections.",
+        "source": {
+          "url": "https://www.edweek.org/teaching-learning/are-schools-choosing-high-quality-math-curricula-a-new-database-offers-clues/2023/10",
+          "verified_on": "2026-12-04"
+        },
+        "id": "mcgraw-hill"
+      },
+      {
+        "why": "HMH's FY2021 10-K names Curriculum Associates (i-Ready) among its larger K-12 competitors.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1580156/000156459022006489/hmhc-10k_20211231.htm",
+          "verified_on": "2026-12-04"
+        },
+        "id": "curriculum-associates-llc"
+      },
+      {
+        "why": "HMH's FY2021 10-K names Accelerate Learning (STEMscopes, Math Nation) among its larger K-12 competitors.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1580156/000156459022006489/hmhc-10k_20211231.htm",
+          "verified_on": "2026-12-04"
+        },
+        "id": "accelerate-learning"
+      },
+      {
+        "why": "HMH's FY2021 10-K names Amplify Education among its larger K-12 competitors in core curriculum and assessment.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1580156/000156459022006489/hmhc-10k_20211231.htm",
+          "verified_on": "2026-12-04"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "HMH's FY2021 10-K names Benchmark Education among its larger K-12 competitors; it sells K-12 literacy and intervention programs to districts.",
+        "source": {
+          "url": "https://www.sec.gov/Archives/edgar/data/1580156/000156459022006489/hmhc-10k_20211231.htm",
+          "verified_on": "2026-12-04"
+        },
+        "awaiting": "Benchmark Education Company",
+        "website": "https://www.benchmarkeducation.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "acadience-learning",
@@ -291763,7 +292673,36 @@
     "sells_to_gov": "unclear",
     "buyer_source": "https://acadiencelearning.org",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The page discusses educators and assessors using the tools but does not explicitly name schools, districts, or any government entity as the buyer."
+    "scope_note": "The page discusses educators and assessors using the tools but does not explicitly name schools, districts, or any government entity as the buyer.",
+    "competitors": [
+      {
+        "why": "Sells mCLASS DIBELS 8th Edition, an approved K-3 reading screener that districts weigh against Acadience Reading on the same Ohio approved list.",
+        "source": {
+          "url": "https://education.ohio.gov/Topics/Learning-in-Ohio/Literacy/Third-Grade-Reading-Guarantee/Third-Grade-Reading-Guarantee-District-Resources/Reading-Diagnostic-Assessments",
+          "verified_on": "2026-12-04"
+        },
+        "id": "amplify"
+      },
+      {
+        "why": "Sells i-Ready Assessment, which sits on the same Ohio approved K-3 reading diagnostic list as Acadience Reading K-6.",
+        "source": {
+          "url": "https://education.ohio.gov/Topics/Learning-in-Ohio/Literacy/Third-Grade-Reading-Guarantee/Third-Grade-Reading-Guarantee-District-Resources/Reading-Diagnostic-Assessments",
+          "verified_on": "2026-12-04"
+        },
+        "id": "curriculum-associates-llc"
+      },
+      {
+        "why": "Supplies Star CBM, Star Early Literacy and FastBridge, screening and progress-monitoring tools listed beside Acadience Reading on the Ohio reading diagnostic page.",
+        "source": {
+          "url": "https://education.ohio.gov/Topics/Learning-in-Ohio/Literacy/Third-Grade-Reading-Guarantee/Third-Grade-Reading-Guarantee-District-Resources/Reading-Diagnostic-Assessments",
+          "verified_on": "2026-12-04"
+        },
+        "id": "renaissance"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "accipiter-radar-technologies",
@@ -291855,7 +292794,20 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.accipiterradar.com",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The homepage names specific government-linked airport and port authority customers, while subscription page names non-government sectors like schools and venues as target markets."
+    "scope_note": "The homepage names specific government-linked airport and port authority customers, while subscription page names non-government sectors like schools and venues as target markets.",
+    "competitors": [
+      {
+        "why": "DeTect's MERLIN avian radar is the other long-established airport bird radar; Boston Logan evaluated MERLIN and planned to test Accipiter next, and academic reviews list the two as typical airport avian radars.",
+        "source": {
+          "url": "http://www.nbcnews.com/id/31831408/ns/travel-news/t/boston-airport-tests-radar-avoid-bird-strikes",
+          "verified_on": "2026-12-04"
+        },
+        "id": "detect-inc"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "korterra",
@@ -291892,7 +292844,20 @@
     "buyer_checked_on": "2026-12-03",
     "scope_note": "The pages name municipalities and public utilities as users alongside private pipeline, telecom, and locating companies, directly supporting a government buyer and also naming non-government buyers.",
     "ats_note": "wired 2026-12-03: korterra.com/about/careers links to the board (seen 2 times); the board names \"Korterra Inc\"; 1 posting read",
-    "board_owner": "Korterra Inc"
+    "board_owner": "Korterra Inc",
+    "competitors": [
+      {
+        "why": "Same one-call locate ticket management product as KorTerra, sold to municipalities and utilities including US cities, so a city or utility buyer would weigh the two for the same job.",
+        "source": {
+          "url": "https://sourceforge.net/software/compare/BOSS811-vs-KorTerra/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "boss-solutions"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "topodot",
@@ -291952,7 +292917,20 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-03",
     "researched": true,
-    "ats_note": "wired 2026-12-03: prepass.com/careers links to the board (seen 3 times); the board names \"PrePass\"; 21 postings read"
+    "ats_note": "wired 2026-12-03: prepass.com/careers links to the board (seen 3 times); the board names \"PrePass\"; 21 postings read",
+    "competitors": [
+      {
+        "why": "Same job for the same buyers: state DOTs authorize it beside PrePass at weigh stations, and fleets choose between the two bypass services (software-based PreClear versus PrePass transponders).",
+        "source": {
+          "url": "https://dot.ca.gov/programs/traffic-operations/wim/bypass",
+          "verified_on": "2026-12-04"
+        },
+        "id": "drivewyze-inc"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "exodigo",
@@ -292207,7 +293185,60 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
-    }
+    },
+    "competitors": [
+      {
+        "why": "OpenGov Permitting & Licensing is a configurable cloud permitting suite with an offline inspector app for local governments, ranked by a review site as an alternative to GovAxle.",
+        "source": {
+          "url": "https://www.itechguides.com/products/govaxle/alternatives/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "opengov"
+      },
+      {
+        "why": "Granicus AMANDA is a configurable permits, inspections and licensing platform for local government, ranked first among alternatives to GovAxle on the same review site.",
+        "source": {
+          "url": "https://www.itechguides.com/products/granicus-amanda/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "granicus"
+      },
+      {
+        "why": "CivicPlus Permitting connects public building-permit applications with staff workflows and field inspections, and is ranked as an alternative to GovAxle.",
+        "source": {
+          "url": "https://www.itechguides.com/products/govaxle/alternatives/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "civicplus"
+      },
+      {
+        "why": "Clariti sells enterprise community-development permitting and licensing software to city and county governments and is ranked among GovAxle's alternatives.",
+        "source": {
+          "url": "https://www.itechguides.com/products/clariti-enterprise/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "clariti"
+      },
+      {
+        "why": "Cloudpermit is a cloud building-permit, planning and code-enforcement platform for local governments, ranked among GovAxle's alternatives.",
+        "source": {
+          "url": "https://www.itechguides.com/products/govaxle/alternatives/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "cloudpermit"
+      },
+      {
+        "why": "CityView sells permitting, inspections and code-enforcement software to municipalities and is ranked among GovAxle's alternatives.",
+        "source": {
+          "url": "https://www.itechguides.com/products/govaxle/alternatives/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "cityview"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "opencivic",
@@ -292294,7 +293325,20 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Guides applicants through zoning checks and fee estimates before permitting and is sold to cities and counties; overlaps OpenCivic's applicant-facing zoning answers and fee estimate.",
+        "source": {
+          "url": "https://govtech.com/biz/accela-acquires-permit-tech-company-opencounter-from-euna",
+          "verified_on": "2026-12-04"
+        },
+        "id": "opencounter"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "autositu",
@@ -292318,7 +293362,44 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: Michigan Association of Planning 2026",
-    "researched": true
+    "researched": true,
+    "competitors": [
+      {
+        "why": "Archistar applies AI to planning rules and code assessment for cities and is in use at Austin and Los Angeles, the same plan-review job AutoSitu targets.",
+        "source": {
+          "url": "https://www.civicmarketplace.com/news/how-ai-is-reshaping-urban-planning",
+          "verified_on": "2026-12-04"
+        },
+        "id": "archistar"
+      },
+      {
+        "why": "CodeComply.Ai sells AI code checks and version-aware plan review to building departments, distributed inside CivicPlus and through the TXShare cooperative contract.",
+        "source": {
+          "url": "https://www.civicmarketplace.com/news/how-ai-is-reshaping-urban-planning",
+          "verified_on": "2026-12-04"
+        },
+        "id": "codecomply-ai"
+      },
+      {
+        "why": "SwiftGov checks permit applications for code and zoning compliance and was used by Hernando County, FL to speed reviews, competing for the same AI permit-review budget.",
+        "source": {
+          "url": "https://www.housingwire.com/articles/local-governments-turn-to-ai-to-streamline-housing-development/",
+          "verified_on": "2026-12-04"
+        },
+        "id": "swiftgov"
+      },
+      {
+        "why": "Blitz sells AI plan pre-check and review to planning and building departments, including through MyGovernmentOnline's government cloud.",
+        "source": {
+          "url": "https://www.govtech.com/biz/ai-partnership-aims-to-automate-parts-of-permitting-reviews",
+          "verified_on": "2026-12-04"
+        },
+        "id": "blitz"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
   },
   {
     "id": "torsh",
@@ -292395,6 +293476,164 @@
       "by": "claude-sonnet-5:write-profiles",
       "ruled_by": "agent:writeup-3-2026-12-03",
       "ruled_on": "2026-12-03"
-    }
+    },
+    "competitors": [
+      {
+        "why": "Video observation, coaching and collaboration platform sold to K-12 districts, the closest like-for-like product to TORSH Talent and paired with it on independent comparison pages.",
+        "source": {
+          "url": "https://slashdot.org/software/comparison/Sibme-vs-TORSH-Talent/",
+          "verified_on": "2026-12-04"
+        },
+        "awaiting": "Sibme",
+        "website": "https://sibme.com"
+      }
+    ],
+    "competitors_method": "web",
+    "competitors_checked_on": "2026-12-04",
+    "competitors_none_found": false
+  },
+  {
+    "id": "bem-systems",
+    "name": "BEM Systems",
+    "website": "https://bemsys.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Works",
+    "category": "Streets",
+    "description": "Right-of-way, property acquisition and highway access software with GIS for state DOTs and local transportation agencies, plus environmental consulting",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-04",
+    "researched": true
+  },
+  {
+    "id": "codecomply-ai",
+    "name": "CodeComply.Ai",
+    "website": "https://www.codecomply.ai",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "Permitting & Licensing",
+    "description": "AI building-plan review and pre-check software for city and county building departments, sold through TXShare and CivicPlus; architects also use it",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-04",
+    "researched": true
+  },
+  {
+    "id": "eduphoria",
+    "name": "Eduphoria",
+    "website": "https://www.eduphoria.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "Assessment authoring and analysis (Aware), staff evaluation (Strive) and curriculum planning (Beacon) software for K-12 school districts, mainly in Texas",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-04",
+    "researched": true
+  },
+  {
+    "id": "linkit",
+    "name": "LinkIt!",
+    "website": "https://www.linkit.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "Data warehouse, assessment and survey, reporting and intervention management software for K-12 school districts and charter schools",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-04",
+    "researched": true
+  },
+  {
+    "id": "ordinal",
+    "name": "Ordinal",
+    "website": "https://www.ordinalforgov.com",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "Citizen Services",
+    "description": "AI research assistant and resident chatbot for city and county staff: searches local codes and records, drafts staff reports, tracks new state laws",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-04",
+    "researched": true
+  },
+  {
+    "id": "project-lead-the-way",
+    "name": "Project Lead The Way (PLTW)",
+    "website": "https://www.pltw.org",
+    "location": null,
+    "year_founded": null,
+    "sector": "K-12 Schools",
+    "category": "Operations & SIS",
+    "description": "PreK-12 STEM, computer science and engineering curriculum with teacher training and classroom kits, sold by a nonprofit to US schools and districts",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: competitor research 2026-12-04",
+    "researched": true
   }
 ]

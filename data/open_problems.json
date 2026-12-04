@@ -155,12 +155,15 @@
     "next": "Run the competitor agent over the unchecked ones, sourced from the company's own pages and from the review sites that answer (see Blocked sources for the ones that do not).",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
-    "status": "open",
+    "status": "resolved",
     "kind": "pile",
     "count": 114,
     "evidence": [
       "data/companies.json"
-    ]
+    ],
+    "resolved_on": "2026-12-04",
+    "resolved_by": "agent:competitor-research-2026-12-04",
+    "resolved_why": "All 114 were researched on the web 2026-12-04 (two blind verifiers each, a critic pass on the empties); 43 got sourced competitor lists, the rest are the new row co-competitors-nothing-sourced."
   },
   {
     "id": "co-page-reader-off",
@@ -267,5 +270,22 @@
       "https://www.vertexone.ai/home"
     ],
     "work_in": "websites"
+  },
+  {
+    "id": "co-competitors-nothing-sourced",
+    "area": "companies",
+    "topic": "competitors",
+    "subject": "77 companies still have no competitor list: 71 researched with nothing sourced, 6 new cards unchecked",
+    "says": "competitors_checked_on is empty on 77 of the 2488 companies. 71 of them were researched on the web on 2026-12-04 and no rival survived both verifiers, so they are not stamped 'none found' (the research did not prove nobody competes). 7 more were checked but every edge cited a page we could not verify (PDFs and agenda documents, two crawler-blocked sites), so those shortlists were rejected and they carry no list either. The other 6 are the cards landed that day.",
+    "next": "Decide per pile: stamp the 71 'none found' (an assertion), run a second search with a different angle, or leave them off the competitor pages. The 7 whose edges could not be verified can be re-ingested under a new key if a person reads the cited PDFs.",
+    "filed_by": "agent:competitor-research-2026-12-04",
+    "filed_on": "2026-12-04",
+    "status": "open",
+    "kind": "pile",
+    "count": 77,
+    "evidence": [
+      "data/companies.json",
+      "data/agent_proposals.json"
+    ]
   }
 ]

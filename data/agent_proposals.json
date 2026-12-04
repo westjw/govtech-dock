@@ -514382,7 +514382,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://pathwisek12.com/transportation-solutions/\", \"found_as\": \"competitor of Bytecurve\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://pathwisek12.com/transportation-solutions/",
+   "found_as": "competitor of Bytecurve"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571474,7 +571478,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://bemsys.com/paecetrak/\", \"found_as\": \"competitor of Flairsoft\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://bemsys.com/paecetrak/",
+   "found_as": "competitor of Flairsoft"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571497,7 +571505,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:08:53-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://bemsys.com/paecetrak/",
   "evidence_checked_on": "2026-12-04",
@@ -571506,7 +571514,10 @@
    "why": "The PAECETrak page (bemsys.com/paecetrak) lists state DOT users (New Jersey, Wyoming, Wisconsin, Nebraska, Tennessee, Michigan, Ohio, Illinois, Florida), Sarasota County, City of Phoenix and",
    "by": "agent:competitor-research-2026-12-04 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (land the 6 high-confidence cards, accept the verified competitor lists, selftest, push). Each was found as a competitor on the web, two blind judges agreed it sells to US state, local or education buyers, its description and sector were checked, its evidence quote was found on its own site, and a second reader agreed."
  },
  "card:benchmark-education-company": {
   "kind": "card",
@@ -571528,7 +571539,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.benchmarkeducation.com/about-us.html\", \"found_as\": \"competitor of Houghton Mifflin Harcourt (HMH)\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.benchmarkeducation.com/about-us.html",
+   "found_as": "competitor of Houghton Mifflin Harcourt (HMH)"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571582,7 +571597,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://campuswire.com/\", \"found_as\": \"competitor of Piazza\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://campuswire.com/",
+   "found_as": "competitor of Piazza"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571636,7 +571655,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.codecomply.ai/\", \"found_as\": \"competitor of AutoSitu\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.codecomply.ai/",
+   "found_as": "competitor of AutoSitu"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571659,7 +571682,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:08:53-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.codecomply.ai/",
   "evidence_checked_on": "2026-12-04",
@@ -571668,7 +571691,10 @@
    "why": "Its own site sells AI Precheck and AI Plan Review to cities, it holds a listed contract in the NCTCOG TXShare cooperative purchasing program, and CivicPlus announced it as the plan-review to",
    "by": "agent:competitor-research-2026-12-04 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (land the 6 high-confidence cards, accept the verified competitor lists, selftest, push). Each was found as a competitor on the web, two blind judges agreed it sells to US state, local or education buyers, its description and sector were checked, its evidence quote was found on its own site, and a second reader agreed."
  },
  "card:eduphoria": {
   "kind": "card",
@@ -571690,7 +571716,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.eduphoria.com/products/aware\", \"found_as\": \"competitor of Otus\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.eduphoria.com/products/aware",
+   "found_as": "competitor of Otus"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571713,7 +571743,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:08:53-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.eduphoria.com/products/aware",
   "evidence_checked_on": "2026-12-04",
@@ -571722,7 +571752,10 @@
    "why": "eduphoria.com/products/aware sells only to K-12 districts and schools and names Klein ISD as a customer, and Klein ISD's own technology page says teachers use Eduphoria Aware for assessments",
    "by": "agent:competitor-research-2026-12-04 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (land the 6 high-confidence cards, accept the verified competitor lists, selftest, push). Each was found as a competitor on the web, two blind judges agreed it sells to US state, local or education buyers, its description and sector were checked, its evidence quote was found on its own site, and a second reader agreed."
  },
  "card:linkit": {
   "kind": "card",
@@ -571744,7 +571777,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.linkit.com\", \"found_as\": \"competitor of Otus\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.linkit.com",
+   "found_as": "competitor of Otus"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571767,7 +571804,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:08:53-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.linkit.com",
   "evidence_checked_on": "2026-12-04",
@@ -571776,7 +571813,10 @@
    "why": "linkit.com is headed K-12 Assessment Management, sells only student-data software and services to schools, and its testimonials name public districts such as Nyack Public Schools and Kennett",
    "by": "agent:competitor-research-2026-12-04 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (land the 6 high-confidence cards, accept the verified competitor lists, selftest, push). Each was found as a competitor on the web, two blind judges agreed it sells to US state, local or education buyers, its description and sector were checked, its evidence quote was found on its own site, and a second reader agreed."
  },
  "card:mybudgetfile": {
   "kind": "card",
@@ -571798,7 +571838,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.mybudgetfile.com\", \"found_as\": \"competitor of Munetrix\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.mybudgetfile.com",
+   "found_as": "competitor of Munetrix"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571852,7 +571896,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.ordinalforgov.com\", \"found_as\": \"competitor of Legislaide\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.ordinalforgov.com",
+   "found_as": "competitor of Legislaide"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571875,7 +571923,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:08:53-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.ordinalforgov.com",
   "evidence_checked_on": "2026-12-04",
@@ -571884,7 +571932,10 @@
    "why": "The company's own site describes an AI platform built only for local government, aimed at city managers, planners, attorneys and 311 teams; press coverage lists Lowell, Pea Ridge and Benton ",
    "by": "agent:competitor-research-2026-12-04 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (land the 6 high-confidence cards, accept the verified competitor lists, selftest, push). Each was found as a competitor on the web, two blind judges agreed it sells to US state, local or education buyers, its description and sector were checked, its evidence quote was found on its own site, and a second reader agreed."
  },
  "card:playaway-products": {
   "kind": "card",
@@ -571906,7 +571957,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.playaway.com/the-shelf-life-blog/article/introducing-launchpad-quest\", \"found_as\": \"competitor of AWE Learning\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.playaway.com/the-shelf-life-blog/article/introducing-launchpad-quest",
+   "found_as": "competitor of AWE Learning"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571960,7 +572015,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.pltw.org/about-us\", \"found_as\": \"competitor of CodeHS\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.pltw.org/about-us",
+   "found_as": "competitor of CodeHS"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -571983,7 +572042,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:08:53-05:00",
-  "status": "pending",
+  "status": "accepted",
   "evidence_verified": true,
   "evidence_why": "the quote is on https://www.pltw.org/about-us",
   "evidence_checked_on": "2026-12-04",
@@ -571992,7 +572051,10 @@
    "why": "The About page describes a nonprofit selling PreK-12 curriculum, teacher training and classroom equipment to school and district leaders, reporting 12,600+ US schools and naming Bakersfield ",
    "by": "agent:competitor-research-2026-12-04 (blind SLED-fit judge)",
    "agree": true
-  }
+  },
+  "ruled_by": "agent:card-landing-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (land the 6 high-confidence cards). Forced past the shared-word door: Project Lead The Way (pltw.org, a K-12 STEM curriculum nonprofit) is a different company from Virtual Project Manager (public-works project software); they share only the word 'Project'. Found as a competitor on the web, two blind judges agreed it sells to US schools, its quote was found on its own site, a second reader agreed."
  },
  "card:praxilabs": {
   "kind": "card",
@@ -572014,7 +572076,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://praxilabs.com\", \"found_as\": \"competitor of Labster\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://praxilabs.com",
+   "found_as": "competitor of Labster"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -572068,7 +572134,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://sibme.com\", \"found_as\": \"competitor of TORSH\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://sibme.com",
+   "found_as": "competitor of TORSH"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -572122,7 +572192,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.solarisbus.com/en/press/solaris-buses-head-to-san-francisco-another-milestone-order-in-the-u-s-2377\", \"found_as\": \"competitor of Karsan\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.solarisbus.com/en/press/solaris-buses-head-to-san-francisco-another-milestone-order-in-the-u-s-2377",
+   "found_as": "competitor of Karsan"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -572176,7 +572250,11 @@
   "roster_size": null,
   "paragraphs": null,
   "quote": null,
-  "saw": "{\"source_event\": \"competitor research 2026-12-04\", \"url\": \"https://www.xcential.com\", \"found_as\": \"competitor of Propylon\"}",
+  "saw": {
+   "source_event": "competitor research 2026-12-04",
+   "url": "https://www.xcential.com",
+   "found_as": "competitor of Propylon"
+  },
   "title": null,
   "family": null,
   "verdict": "govtech",
@@ -572253,7 +572331,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Amplify",
@@ -572334,7 +572412,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:accipiter-radar-technologies": {
   "kind": "rival",
@@ -572379,7 +572460,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "DeTect Inc",
@@ -572436,7 +572517,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:amira-learning": {
   "kind": "rival",
@@ -572481,7 +572565,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Amplify",
@@ -572582,7 +572666,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:autositu": {
   "kind": "rival",
@@ -572627,7 +572714,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Archistar",
@@ -572694,7 +572781,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:aveva-software-llc": {
   "kind": "rival",
@@ -572739,7 +572829,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Trihedral Engineering",
@@ -572798,7 +572888,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:awe-learning": {
   "kind": "rival",
@@ -572843,7 +572936,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Playaway Products (Launchpad)",
@@ -572900,7 +572993,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:boldyn-networks": {
   "kind": "rival",
@@ -572945,29 +573041,8 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
-  "add": [
-   {
-    "name": "ExteNet Systems",
-    "website": "https://www.extenet.com",
-    "why": "Licensed alongside Mobilitie (now Boldyn US) to install outdoor DAS on San Francisco transit poles, and ranked among the top three in a transit authority neutral-host DAS competition.",
-    "source": {
-     "url": "https://sfmta.com/media/35092/download",
-     "quote": "2023 MLAs with AT&T, Verizon, Extenet, Crown Castle, and Mobilitie"
-    },
-    "unverified": "the quote is not on the page it cites"
-   },
-   {
-    "name": "Boingo Wireless",
-    "website": "https://www.boingo.com",
-    "why": "Won a transit authority's neutral-host DAS competition in which Mobilitie (now Boldyn US) and ExteNet also proposed.",
-    "source": {
-     "url": "https://www.tjpa.org/media/34117/download",
-     "quote": "Boingo was selected for negotiations following a competitive procurement process."
-    },
-    "unverified": "the quote is not on the page it cites"
-   }
-  ],
+  "status": "rejected",
+  "add": [],
   "keep": [],
   "drop": [],
   "searches": [
@@ -572984,7 +573059,10 @@
     "hits": 2
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "none of its cited sources could be verified on their pages, so nothing was accepted"
  },
  "rivweb:boosterhub": {
   "kind": "rival",
@@ -573029,7 +573107,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Givebacks",
@@ -573074,7 +573152,10 @@
     "hits": 2
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:bytecurve": {
   "kind": "rival",
@@ -573119,7 +573200,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "BusPlanner",
@@ -573172,7 +573253,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:carnegie-learning": {
   "kind": "rival",
@@ -573217,7 +573301,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Savvas Learning Company",
@@ -573310,7 +573394,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:codehs": {
   "kind": "rival",
@@ -573355,7 +573442,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Kira Learning",
@@ -573428,7 +573515,10 @@
     "hits": 2
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:customguide": {
   "kind": "rival",
@@ -573473,7 +573563,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Gale",
@@ -573532,7 +573622,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:diffit": {
   "kind": "rival",
@@ -573577,7 +573670,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Brisk Teaching",
@@ -573630,7 +573723,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:discovery-education": {
   "kind": "rival",
@@ -573675,7 +573771,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Amplify",
@@ -573760,7 +573856,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:edmentum": {
   "kind": "rival",
@@ -573805,7 +573904,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Imagine Learning",
@@ -573882,7 +573981,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:flairsoft": {
   "kind": "rival",
@@ -573927,29 +574029,8 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
-  "add": [
-   {
-    "name": "BEM Systems",
-    "website": "https://bemsys.com",
-    "why": "Sells PAECETrak, an off-the-shelf right-of-way acquisition, relocation and property-management system, to state DOTs (Tennessee, Idaho, Wisconsin, Wyoming): the same product and buyer as Flairdocs, and a Caltrans survey of state DOTs lists the two as the commercial products at Wisconsin and Oregon.",
-    "source": {
-     "url": "https://www.fhwa.dot.gov/real_estate/publications/e-row_management/page09.cfm",
-     "quote": "TDOT recently entered into a contract with BEM Systems to develop a new right of way management system"
-    },
-    "unverified": "could not fetch the source: robots.txt asks crawlers not to read www.fhwa.dot.gov"
-   },
-   {
-    "name": "Irth",
-    "website": "https://irthsolutions.com/",
-    "why": "Irth owns geoAMPS and sells its dotAMPS land and right-of-way management product to DOTs and transit agencies; a Caltrans survey of state DOT systems lists dotAMPS (Ohio DOT) beside Flairdocs (Oregon) and PAECETrak (Wisconsin) as commercial right-of-way products.",
-    "source": {
-     "url": "https://dot.ca.gov/-/media/dot-media/programs/research-innovation-system-information/documents/preliminary-investigations/right-of-way-information-management-systems-pi-8-15-161-a11y.pdf",
-     "quote": "dotAMPS, available through geoAMPS"
-    },
-    "unverified": "the quote is not on the page it cites"
-   }
-  ],
+  "status": "rejected",
+  "add": [],
   "keep": [],
   "drop": [],
   "searches": [
@@ -574190,7 +574271,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "none of its cited sources could be verified on their pages, so nothing was accepted"
  },
  "rivweb:goalbook": {
   "kind": "rival",
@@ -574235,7 +574319,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Panorama Education",
@@ -574298,7 +574382,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:govaxle": {
   "kind": "rival",
@@ -574343,7 +574430,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "OpenGov",
@@ -574454,7 +574541,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:govpath": {
   "kind": "rival",
@@ -574499,29 +574589,8 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
-  "add": [
-   {
-    "name": "MaintStar",
-    "website": "https://www.maintstar.com",
-    "why": "Shortlisted for vendor demonstrations with GovPath in the same county permitting, licensing and code enforcement RFP, and won the award; same product sold to the same county buyer.",
-    "source": {
-     "url": "https://www.sedgwickcounty.org/media/72845/bmin-0416-2026_ada.pdf",
-     "quote": "demonstrations from MaintStar, Inc., MCCi, LLC, and TruePoint Solutions dba GovPath."
-    },
-    "unverified": "the quote is not on the page it cites"
-   },
-   {
-    "name": "Tyler Technologies",
-    "website": "https://www.tylertech.com",
-    "why": "Responded to the same Sedgwick County permitting, licensing and code enforcement RFP as GovPath; Tyler sells enterprise permitting and licensing software to counties and cities.",
-    "source": {
-     "url": "https://www.sedgwickcounty.org/media/70067/25-0057bo.pdf",
-     "quote": "StackNexus, Inc. TruePoint Solutions dba GovPath Tyler Technologies, Inc."
-    },
-    "unverified": "the quote is not on the page it cites"
-   }
-  ],
+  "status": "rejected",
+  "add": [],
   "keep": [],
   "drop": [],
   "searches": [
@@ -574570,7 +574639,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "none of its cited sources could be verified on their pages, so nothing was accepted"
  },
  "rivweb:great-minds-pbc": {
   "kind": "rival",
@@ -574615,7 +574687,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Amplify",
@@ -574626,26 +574698,6 @@
      "quote": "and Amplify Desmos Math to be piloted in the coming months."
     },
     "verified_on": "2026-12-04"
-   },
-   {
-    "name": "Imagine Learning",
-    "website": "https://www.imaginelearning.com",
-    "why": "Illustrative Mathematics from Imagine Learning and Eureka Math were two of the three math products California districts bought most often in 2023-24 (CEMD data).",
-    "source": {
-     "url": "https://marketbrief.edweek.org/marketplace-k-12/california-school-districts-arent-waiting-state-list-adopt-math-materials/",
-     "quote": "Illustrative Mathematics by Imagine Learning"
-    },
-    "unverified": "could not fetch the source: robots.txt asks crawlers not to read marketbrief.edweek.org"
-   },
-   {
-    "name": "Curriculum Associates, LLC",
-    "website": "https://www.curriculumassociates.com/",
-    "why": "i-Ready Classroom Mathematics is on the same list of top-purchased California district math products as Eureka Math in 2023-24 (CEMD data); i-Ready and Reveal Math were also Seattle K-5 math finalists.",
-    "source": {
-     "url": "https://marketbrief.edweek.org/marketplace-k-12/california-school-districts-arent-waiting-state-list-adopt-math-materials/",
-     "quote": "i-Ready Classroom Mathematics by Curriculum Associates"
-    },
-    "unverified": "could not fetch the source: robots.txt asks crawlers not to read marketbrief.edweek.org"
    },
    {
     "name": "McGraw Hill",
@@ -574726,7 +574778,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:houghton-mifflin-harcourt": {
   "kind": "rival",
@@ -574771,7 +574826,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Savvas Learning Company",
@@ -574859,7 +574914,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:itineris": {
   "kind": "rival",
@@ -574904,7 +574962,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "SpryPoint",
@@ -574963,7 +575021,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:itopia": {
   "kind": "rival",
@@ -575008,7 +575069,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Apporto",
@@ -575073,7 +575134,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:jotit": {
   "kind": "rival",
@@ -575118,7 +575182,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Kami",
@@ -575163,7 +575227,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:kira-learning": {
   "kind": "rival",
@@ -575208,7 +575275,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "MagicSchool",
@@ -575253,7 +575320,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:korterra": {
   "kind": "rival",
@@ -575298,7 +575368,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "BOSS Solutions",
@@ -575355,7 +575425,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:labster": {
   "kind": "rival",
@@ -575400,19 +575473,8 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
-  "add": [
-   {
-    "name": "PraxiLabs",
-    "website": "https://praxilabs.com",
-    "why": "Listed on a third-party alternatives page as an alternative to Labster; sells a 3D virtual science lab simulation library with LMS integration to universities, and its site shows US public college users.",
-    "source": {
-     "url": "https://alternativeto.net/software/labster/",
-     "quote": "Praxilabs is a 3D virtual lab simulations of physics, chemistry and biology."
-    },
-    "unverified": "could not fetch the source: HTTP 403 for https://alternativeto.net/software/labster/"
-   }
-  ],
+  "status": "rejected",
+  "add": [],
   "keep": [],
   "drop": [],
   "searches": [
@@ -575461,7 +575523,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "none of its cited sources could be verified on their pages, so nothing was accepted"
  },
  "rivweb:legislaide": {
   "kind": "rival",
@@ -575506,7 +575571,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Ordinal",
@@ -575683,7 +575748,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:maialearning": {
   "kind": "rival",
@@ -575728,7 +575796,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Scoir",
@@ -575787,7 +575855,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:mcgraw-hill": {
   "kind": "rival",
@@ -575832,7 +575903,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Savvas Learning Company",
@@ -575903,7 +575974,10 @@
     "hits": 2
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:munetrix": {
   "kind": "rival",
@@ -575948,7 +576022,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "ClearGov",
@@ -575977,7 +576051,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:opencivic": {
   "kind": "rival",
@@ -576022,7 +576099,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "OpenCounter",
@@ -576051,7 +576128,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:otus": {
   "kind": "rival",
@@ -576096,7 +576176,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "PowerSchool (Performance Matters)",
@@ -576177,7 +576257,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:overgrad": {
   "kind": "rival",
@@ -576222,7 +576305,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "PowerSchool (Naviance)",
@@ -576253,16 +576336,6 @@
      "quote": "Overgrad vs. Xello Comparison Chart"
     },
     "verified_on": "2026-12-04"
-   },
-   {
-    "name": "Scoir",
-    "website": "https://www.scoir.com",
-    "why": "College and career readiness network for high schools, districts and colleges; ranked the closest site to Overgrad by audience overlap (a weak signal, though the products and buyers match).",
-    "source": {
-     "url": "https://www.similarweb.com/website/overgrad.com/competitors",
-     "quote": "Scoir is for students, guardians, counselors, and college admissions staff"
-    },
-    "unverified": "could not fetch the source: HTTP 202 for https://www.similarweb.com/website/overgrad.com/competitors"
    }
   ],
   "keep": [],
@@ -576289,7 +576362,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:piazza": {
   "kind": "rival",
@@ -576334,19 +576410,8 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
-  "add": [
-   {
-    "name": "Campuswire",
-    "website": "https://campuswire.com",
-    "why": "Class forum, chat and live-session tool for professors, TAs and students; Similarweb ranks piazza.com as its second most similar site, and its own homepage lists Piazza among the products it replaces (weak, rival's own site). Independent evidence is traffic-affinity data only.",
-    "source": {
-     "url": "https://www.similarweb.com/website/campuswire.com/competitors/",
-     "quote": "campuswire.com 2nd most similar site is piazza.com"
-    },
-    "unverified": "could not fetch the source: HTTP 202 for https://www.similarweb.com/website/campuswire.com/competitors/"
-   }
-  ],
+  "status": "rejected",
+  "add": [],
   "keep": [],
   "drop": [],
   "searches": [
@@ -576471,7 +576536,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "none of its cited sources could be verified on their pages, so nothing was accepted"
  },
  "rivweb:prepass": {
   "kind": "rival",
@@ -576516,7 +576584,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Drivewyze, Inc.",
@@ -576561,7 +576629,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:propylon": {
   "kind": "rival",
@@ -576606,7 +576677,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Xcential",
@@ -576647,7 +576718,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:railroad-software": {
   "kind": "rival",
@@ -576692,7 +576766,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "TekTracking",
@@ -576777,7 +576851,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:resourcex": {
   "kind": "rival",
@@ -576822,7 +576899,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "OpenGov",
@@ -576851,7 +576928,10 @@
     "hits": 1
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:sahay-ai": {
   "kind": "rival",
@@ -576896,7 +576976,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "ENSCO Rail",
@@ -576949,7 +577029,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:savvas-learning-company": {
   "kind": "rival",
@@ -576994,7 +577077,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "McGraw Hill",
@@ -577077,7 +577160,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:scoir": {
   "kind": "rival",
@@ -577122,7 +577208,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "PowerSchool (Naviance)",
@@ -577169,7 +577255,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:smart-energy-water": {
   "kind": "rival",
@@ -577214,29 +577303,8 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
-  "add": [
-   {
-    "name": "KUBRA",
-    "website": "https://kubra.com",
-    "why": "Proposed against SEW on the same customer self-service portal RFP at a US public power and water utility (seven firms proposed).",
-    "source": {
-     "url": "https://www.eweb.org/documents/board-meetings/2019/08-06-19/cc2-cei-milestone-utility-services.pdf",
-     "quote": "Kubra Piscataway, NJ"
-    },
-    "unverified": "the quote is not on the page it cites"
-   },
-   {
-    "name": "Avertra",
-    "website": "https://www.avertra.com",
-    "why": "Proposed against SEW on the same public utility customer self-service portal RFP; sells a utility digital experience platform to electric and water utilities.",
-    "source": {
-     "url": "https://www.eweb.org/documents/board-meetings/2019/08-06-19/cc2-cei-milestone-utility-services.pdf",
-     "quote": "Accelerated Innovations St. Paul, MN Avertra Herndon, VA"
-    },
-    "unverified": "the quote is not on the page it cites"
-   }
-  ],
+  "status": "rejected",
+  "add": [],
   "keep": [],
   "drop": [],
   "searches": [
@@ -577289,7 +577357,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "none of its cited sources could be verified on their pages, so nothing was accepted"
  },
  "rivweb:tcare-inc": {
   "kind": "rival",
@@ -577334,7 +577405,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Trualta",
@@ -577415,7 +577486,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:torsh": {
   "kind": "rival",
@@ -577460,7 +577534,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Sibme",
@@ -577497,7 +577571,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:urbanfootprint": {
   "kind": "rival",
@@ -577542,7 +577619,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "UrbanSim",
@@ -577599,7 +577676,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:utilismart-corporation": {
   "kind": "rival",
@@ -577644,49 +577724,8 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
-  "add": [
-   {
-    "name": "Aclara Technologies (Hubbell)",
-    "website": "https://www.aclara.com",
-    "why": "Ranked first for the MDMS in the same municipal electric RFP in which Utilismart ranked sixth, and won the contract.",
-    "source": {
-     "url": "https://d2kbkoa27fdvtw.cloudfront.net/ames/cdee15fbc3c8a62a7d8357c86f10f2f40.pdf",
-     "quote": "Aclara was the highest-ranked proposal for the MDMS portion of the project."
-    },
-    "unverified": "the quote is not on the page it cites"
-   },
-   {
-    "name": "Itron",
-    "website": "https://www.itron.com",
-    "why": "Proposed an MDMS for the same City of Ames electric utility RFP, ranked third in the MDMS evaluation against Utilismart.",
-    "source": {
-     "url": "https://d2kbkoa27fdvtw.cloudfront.net/ames/cdee15fbc3c8a62a7d8357c86f10f2f40.pdf",
-     "quote": "Itron Park Ridge, New Jersey"
-    },
-    "unverified": "the quote is not on the page it cites"
-   },
-   {
-    "name": "Tantalus Systems",
-    "website": "https://www.tantalus.com",
-    "why": "Proposed an MDMS for the same City of Ames electric utility RFP and was ranked eighth beside Utilismart.",
-    "source": {
-     "url": "https://d2kbkoa27fdvtw.cloudfront.net/ames/cdee15fbc3c8a62a7d8357c86f10f2f40.pdf",
-     "quote": "Tantalus Systems, Inc."
-    },
-    "unverified": "the quote is not on the page it cites"
-   },
-   {
-    "name": "OATI (Open Access Technology International)",
-    "website": "https://www.oati.com/",
-    "why": "Proposed an MDMS for the same City of Ames electric utility RFP, ranked fourth against Utilismart.",
-    "source": {
-     "url": "https://d2kbkoa27fdvtw.cloudfront.net/ames/cdee15fbc3c8a62a7d8357c86f10f2f40.pdf",
-     "quote": "Open Access Technology International"
-    },
-    "unverified": "the quote is not on the page it cites"
-   }
-  ],
+  "status": "rejected",
+  "add": [],
   "keep": [],
   "drop": [],
   "searches": [
@@ -577723,7 +577762,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "none of its cited sources could be verified on their pages, so nothing was accepted"
  },
  "rivweb:waymap": {
   "kind": "rival",
@@ -577768,7 +577810,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:09:29-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "NaviLens",
@@ -577831,7 +577873,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:etap-operation-technology:2": {
   "kind": "rival",
@@ -577876,7 +577921,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:12:05-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "Survalent Technology",
@@ -577945,7 +577990,10 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  },
  "rivweb:karsan:2": {
   "kind": "rival",
@@ -577990,7 +578038,7 @@
   "cobid": null,
   "by": "agent:competitor-research-2026-12-04",
   "at": "2026-12-04T10:12:05-05:00",
-  "status": "pending",
+  "status": "accepted",
   "add": [
    {
     "name": "HOLON",
@@ -578063,6 +578111,9 @@
     "hits": 0
    }
   ],
-  "existing": []
+  "existing": [],
+  "ruled_by": "agent:competitor-research-2026-12-04",
+  "ruled_on": "2026-12-04",
+  "ruled_why": "Owner 2026-12-04: 'do it' (accept the verified competitor lists), after being told 109 of 126 edges were verified on the page they cite and the rest would be left out. Each edge was researched on the web, checked by two blind verifiers (a source lens and a buyer lens, both had to keep it) and its cited quote was found on the page (by script, or by a person's browser read where the site refuses our crawler)."
  }
 }
