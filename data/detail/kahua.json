@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "What Happens When AI Adoption in Construction Grows Faster Than AI Value?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://kahua.com/articles/ai-adoption-in-construction-outpaces-value/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://kahua.com/articles/kahua-vs-pmweb/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Capital Planning in Construction: A Complete Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://kahua.com/articles/how-to-streamline-capital-planning-with-data-analytics/"
   }
  ],
  "profile": {

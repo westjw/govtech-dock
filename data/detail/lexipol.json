@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "FCC Approves Cellphone Jamming in Jails and Prisons: What Corrections Leaders Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lexipol.com/resources/blog/fcc-approves-cellphone-jamming-in-jails-and-prisons-what-corrections-leaders-need-to-know/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/how-inmate-programs-can-make-correctional-facilities-safer/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "When Politics and Police Enforcement Collide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lexipol.com/resources/blog/when-politics-and-police-enforcement-collide/"
   }
  ],
  "profile": {

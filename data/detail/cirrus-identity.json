@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "September, October & November 2026 Cirrus Identity Customer Implementations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cirrusidentity.com/blog/september-october-november-2026-cirrus-identity-customer-implementations"
+  },
+  {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Research Federation and NIH MFA: Keeping Researchers Connected",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cirrusidentity.com/blog/research-federation-nih-mfa-incommon"
+  },
+  {
    "date": "2026-11-12",
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cirrusidentity.com/blog/configuring-cirrus-enterprise-bridge-for-refeds-assurance"
-  },
-  {
-   "date": "2026-03-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "February & March 2026 Cirrus Identity Customer Implementations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.cirrusidentity.com/blog/february-2026-cirrus-identity-customer-implementations"
-  },
-  {
-   "date": "2026-02-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Rethinking Governance as External Identities Scale",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.cirrusidentity.com/blog/rethinking-governance-as-external-identities-scale"
   }
  ],
  "profile": {

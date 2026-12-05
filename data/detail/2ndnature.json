@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "BMP diagnostics software reference for RTT and USB probes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/bmp-diagnostics-software-reference-for-rtt-and-usb-probes/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/municipal-stormwater-compliance-tools-a-practical-buyers-guide/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "Stormwater Compliance Software Onboarding: A Municipal Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-compliance-software-onboarding-a-municipal-checklist/"
   }
  ],
  "profile": {

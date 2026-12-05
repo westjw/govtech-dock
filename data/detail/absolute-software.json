@@ -10,6 +10,15 @@
    "url": "https://www.absolute.com/blog/truly-autonomous-vulnerability-patch-management-explained"
   },
   {
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Compliance Automation for Enterprise IT Teams, Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/compliance-automation-for-enterprise-it-teams-explained"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "index-text",
    "first_seen": "2026-11-18",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/laptop-tracking-software-how-to-track-and-recover-a-lost-laptop"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "index-text",
-   "first_seen": "2026-10-31",
-   "headline": "October 2026 Patch Tuesday: 1,404 Fixes and an Exploited MOTW Bypass",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/october-2026-patch-tuesday-1404-fixes-and-an-exploited-motw-bypass"
   }
  ],
  "profile": {

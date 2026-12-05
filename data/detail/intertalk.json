@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "NG9-1-1 in Canada: Is Your Dispatch Centre Ready for March 2027?",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-04-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q1 2026",
    "kind": "product",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-03-12",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "InterTalk Deploys P25 Cloud-Hosted Dispatch for MACC 911",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-03-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "How Radio Dispatch Consoles Unite Analog, Digital, and Cloud Technologies In 2026",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2025-12-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q4 2025",
    "kind": "product",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2025-10-27",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Celebrate International Control Room Week with InterTalk",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2025-09-29",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Enlite Feature Update | Q3 2025",
    "kind": "product",
@@ -100,8 +100,8 @@
    "url": "https://intertalksystems.com/blog/enlite-feature-update-q3-2025/"
   },
   {
-   "date": "2025-09-18",
-   "date_source": "json-ld",
+   "date": "2025-09-17",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "InterTalk & Logic Wireless Partner for ANZ Dispatch",
    "kind": "press",

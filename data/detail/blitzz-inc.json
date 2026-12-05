@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Agentic AI for Utility, Telecom and Equipment Inspections: Use Cases by Industry",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/agentic-ai-for-utility-telecom-and-equipment-inspections-use-cases-by-industry"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Launching Blitzz AI Video Support From Salesforce: A Guide for Telecom Contact Centers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/launching-video-support-from-salesforce-a-guide-for-telecom-contact-centers"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/whats-the-best-ai-enabled-remote-video-inspection-for-roofers"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "Why Remote Video Inspection Is Important for HVAC Companies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/why-remote-video-inspection-is-important-for-hvac-companies"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Browser-Based SightCall Alternatives Browser-based SightCall alternatives for live visual support, co-browse, screen share, and inspections. Compare workflows and choose the right fit.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/browser-based-live-video-support-alternatives"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "Why Human Support Still Matters in Public Safety Software",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "PSTrax and ImageTrend Partner to Connect Clinical Documentation and Controlled Substance Tracking for Fire and EMS",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-14",
    "headline": "ON-DEMAND WEBINAR: Daily Inspections to Station Dashboards",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-06-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "PPE Accountability Is a Safety Issue. It's Time to Manage It Like One - Part 1.",
    "kind": "press",

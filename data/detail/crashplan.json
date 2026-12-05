@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "CrashPlan\u2019s Path to FedRAMP 20x Certification",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "The Guide to Microsoft 365 Backup",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-10-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "CrashPlan for Entra ID",
    "kind": "press",

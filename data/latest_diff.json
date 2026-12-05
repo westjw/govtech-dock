@@ -1,237 +1,139 @@
 {
-  "date": "2026-12-04",
-  "previous": "2026-12-03",
+  "date": "2026-12-05",
+  "previous": "2026-12-04",
   "changes": [
+    {
+      "company": "LiveView Technologies (LVT)",
+      "id": "liveview-technologies",
+      "from": "None found",
+      "to": "Yes",
+      "note": "Enterprise Account Executive (American Fork, UT )"
+    },
     {
       "company": "Econolite",
       "id": "econolite",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 404 for https://workforcenow.adp.co"
-    },
-    {
-      "company": "Obvio",
-      "id": "obvio",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "RecDesk",
-      "id": "recdesk",
-      "from": "Sales (non-AE)",
+      "from": "Unknown",
       "to": "Yes",
-      "note": "Account Manager - Qikkids"
+      "note": "Account Executive (Colorado Springs, )"
     },
     {
-      "company": "Vermont Systems",
-      "id": "vermont-systems",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Manager - Qikkids"
+      "company": "City Detect",
+      "id": "city-detect",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Business Development Representativ only"
     },
     {
       "company": "Infinite Campus",
       "id": "infinite-campus",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 404 for https://workforcenow.adp.co"
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "SOVRA",
+      "id": "sovra",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Account Executive (Canada | Remote)"
+    },
+    {
+      "company": "Flashpoint",
+      "id": "flashpoint",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Business Development Representativ only"
     },
     {
       "company": "COLBI Technologies",
       "id": "colbi-technologies",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: robots.txt on colbitech.c"
-    },
-    {
-      "company": "Pimloc, Inc.",
-      "id": "pimloc-inc",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "Proofpoint Inc",
-      "id": "proofpoint-inc",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Corporate Sales Account Executive (Pittsburgh, PA)"
+      "company": "Starbridge",
+      "id": "starbridge",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Procore",
+      "id": "procore",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "page scan found no listings"
     },
     {
       "company": "UFA, Inc.",
       "id": "ufa-inc",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "network error: HTTPSConnectionPool(host="
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
     },
     {
       "company": "Amano McGann",
       "id": "amano-mcgann",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "network error: HTTPSConnectionPool(host="
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Sales Executive (Fort Lauderdale Br)"
     },
     {
       "company": "Millerbernd Manufacturing",
       "id": "millerbernd-manufacturing",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "HTTP 404 for https://workforcenow.adp.co"
-    },
-    {
-      "company": "Limble",
-      "id": "limble",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "HTTP 404 for https://api.ashbyhq.com/pos"
-    },
-    {
-      "company": "Qualifacts",
-      "id": "qualifacts",
       "from": "Unknown",
       "to": "Yes",
-      "note": "Account Executive- Strategic Data (3 Locations)"
+      "note": "Account Manager (CP) - Sauk Rapids (CPSR CP, Sauk Rapi)"
     },
     {
-      "company": "ModivCare",
-      "id": "modivcare",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "IDEMIA",
-      "id": "idemia",
+      "company": "mdf commerce",
+      "id": "mdf-commerce",
       "from": "Sales (non-AE)",
       "to": "Yes",
-      "note": "Sales Representative II"
+      "note": "Account Executive (Canada | Remote)"
     },
     {
       "company": "Hidden Level",
       "id": "hidden-level",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 404 for https://workforcenow.adp.co"
-    },
-    {
-      "company": "Sentinel Offender Services",
-      "id": "sentinel-offender-services",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "network error: HTTPSConnectionPool(host="
-    },
-    {
-      "company": "Vanderlande",
-      "id": "vanderlande",
       "from": "Unknown",
-      "to": "Yes",
-      "note": "Senior Service Account Manager \u2013 D (3 Locations)"
-    },
-    {
-      "company": "Clearfield",
-      "id": "clearfield",
-      "from": "None found",
       "to": "Sales (non-AE)",
-      "note": "Business Analyst - Sales Operation only"
+      "note": "Director of Customer Success only"
     },
     {
-      "company": "Boldyn Networks",
-      "id": "boldyn-networks",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Convention Service Sales Represent (Los Angeles Conven)"
-    },
-    {
-      "company": "Open Point",
-      "id": "open-point",
+      "company": "Ad Astra Information Systems",
+      "id": "ad-astra-information-systems",
       "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://workfo"
     },
     {
-      "company": "StarRez",
-      "id": "starrez",
+      "company": "Convey",
+      "id": "convey",
       "from": "Yes",
       "to": "Sales (non-AE)",
-      "note": "Director, Customer Success only"
+      "note": "Solutions Architect only"
     },
     {
-      "company": "ESET LLC",
-      "id": "eset-llc",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Key Account Executive (Boston)"
+      "company": "Wasabi Technologies",
+      "id": "wasabi-technologies",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Senior Business Systems Engineer ( only"
     },
     {
-      "company": "REPAY",
-      "id": "repay",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Enterprise Sales Executive (2 Locations)"
-    },
-    {
-      "company": "Syniverse",
-      "id": "syniverse",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Customer Account Manager (Hong Kong)"
-    },
-    {
-      "company": "BlackBerry",
-      "id": "blackberry",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "BlackBerry Radar- Account Manager (Chicago, Illinois)"
-    },
-    {
-      "company": "ETAP",
-      "id": "etap-operation-technology",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Manager - ETAP (Madrid, Spain)"
-    },
-    {
-      "company": "WeaveGrid",
-      "id": "weave-grid-inc",
+      "company": "Pear Suite",
+      "id": "pear-suite",
       "from": "Sales (non-AE)",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Edmentum",
-      "id": "edmentum",
-      "from": "Unknown",
-      "to": "Sales (non-AE)",
-      "note": "Director, GTM Strategy & Planning only"
-    },
-    {
-      "company": "Great Minds PBC",
-      "id": "great-minds-pbc",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Sales Representative - Oklahoma (Oklahoma City, OK;)"
-    },
-    {
-      "company": "KorTerra",
-      "id": "korterra",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "National Account Executive (Chanhassen, MN)"
-    },
-    {
-      "company": "PrePass",
-      "id": "prepass",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Executive (Phoenix)"
-    },
-    {
-      "company": "Exodigo",
-      "id": "exodigo",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Executive (US)"
+      "company": "Tellabs",
+      "id": "tellabs",
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 429 rate limited for https://workfo"
     }
   ]
 }

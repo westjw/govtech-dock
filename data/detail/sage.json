@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Growing fast but short on cash? The cash flow challengesfacing professional services firms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/professional-services-cash-flow-challenges/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-01",
    "headline": "Revenue leakage in professional services: Where complex billing creates gaps",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/behavioral-health-medicaid-work-requirement-revenue-stress-test/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "card-date",
-   "first_seen": "2026-11-18",
-   "headline": "AI accounting explained: Uses, benefits, and risks for finance teams",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/ai-accounting/"
   }
  ]
 }

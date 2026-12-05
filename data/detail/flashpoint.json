@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "2027 Threat Forecast: When AI Accelerates the Attack Chain",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/2027-threat-forecast-when-ai-accelerates-the-attack-chain/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/inside-the-fraud-underground-key-takeaways-for-retail-and-financial-services-teams/"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Introducing Flashpoint Agentic AI for Threat Intelligence",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://flashpoint.io/blog/introducing-flashpoint-agentic-ai/"
   }
  ],
  "profile": {

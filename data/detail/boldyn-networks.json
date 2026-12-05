@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "When convention center connectivity issues put your city's reputation at risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/blog/when-convention-center-connectivity-issues-put-your-citys-reputation-at-risk"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "When Wi-Fi fails, venue operations are on the line",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/blog/when-wi-fi-fails-venue-operations-are-on-the-line"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "index-text",
    "first_seen": "2026-12-02",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.boldyn.com/news/boldyn-networks-partners-with-pilot-fiber-to-further-enhance-connectivity-throughout-the-northeast"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "20 more campuses select Boldyn for connectivity and IT operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/20-more-campuses-select-boldyn-for-connectivity-and-it-operations"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Southern California\u2019s most popular airport scales for the future with Boldyn Networks\u2019 advanced private wireless network",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/southern-californias-most-popular-airport-scales-for-the-future-with-boldyn-networks-advanced-private-wireless-network"
   }
  ],
  "profile": {

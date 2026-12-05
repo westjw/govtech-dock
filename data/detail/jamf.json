@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "AI Governance visibility update: drilling down into devices and users for a more informed AI policy",
+   "kind": "product",
+   "kind_rule": "update",
+   "url": "https://www.jamf.com/blog/ai-governance-visibility-devices-users/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/how-lean-it-teams-improve-dex-without-adding-headcount/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-10",
-   "headline": "Verify the agent, secure the device: a closer look at governing AI end to end with Jamf and Okta",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jamf.com/blog/okta-jamf-ai-agent-governance-identity-device/"
   }
  ]
 }

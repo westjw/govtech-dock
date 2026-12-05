@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Falcon Exposure Management Introduces Compensating Control Awareness",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.crowdstrike.com/en-us/blog/falcon-exposure-management-compensating-control-awareness/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
@@ -17,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/preparing-for-post-quantum-cryptography/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Beyond the Container: Securing Kubernetes from Audit Logs to Runtime",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/securing-kubernetes-falcon-runtime-protection/"
   },
   {
    "date": "2026-12-02",
@@ -64,6 +82,15 @@
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-connects-build-to-runtime-aws-reinvent/"
   },
   {
+   "date": "2026-11-26",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "November 2026 Patch Tuesday: 1,252 CVEs Include One Zero-Day and 68 Critical Vulnerabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-november-2026/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "index-text",
    "first_seen": "2026-11-25",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/securing-employees-ai-use-requires-unified-architecture/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "index-text",
-   "first_seen": "2026-11-24",
-   "headline": "Reprioritizing Automated Leads with CrowdStrike Signal",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/reprioritizing-automated-leads-crowdstrike-signal/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "Java4Shell (CVE-2026-114938): CrowdStrike Detects Exposure and Post-Exploitation Activity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-helps-protect-against-java4shell-cve-2026-114938/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-21",
-   "headline": "NGINX2Root: Identify and Protect with the CrowdStrike Falcon Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-helps-protect-against-nginx2root-cve-2026-123007/"
   }
  ],
  "profile": {

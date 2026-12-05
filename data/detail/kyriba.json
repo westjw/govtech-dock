@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "April Moh Named Gold Winner of B2B Marketer of the Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/news/april-moh-b2b-marketer-year/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kyriba.com/blog/brazilian-treasury-cash-visibility/"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "The taxonomy of false confidence: why cybersecurity deserves more CFO attention",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/taxonomy-false-confidence-cybersecurity-cfo-attention/"
   }
  ],
  "profile": {

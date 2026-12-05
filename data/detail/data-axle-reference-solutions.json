@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "My Fair Email: Giving an ugly send an AI makeover",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/ai-email-audit-makeover/"
+  },
+  {
+   "date": "2026-10-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Health plan growth strategy: When membership growth isn\u2019t sustainable",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/health-plan-growth-strategy-membership-sustainability/"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Health plan growth strategy: The state looks flat. The counties aren\u2019t.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/health-plan-growth-strategy-county-data/"
+  },
+  {
+   "date": "2026-09-28",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Holiday email deliverability in the age of AI spam filters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/holiday-email-deliverability-ai-spam-filters/"
+  },
+  {
+   "date": "2026-09-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Health plan growth strategy: The blind spots hiding in your data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/health-plan-growth-strategy-data-blind-spots/"
+  },
+  {
+   "date": "2026-08-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "CDP vs composable marketing tech stack: how to choose the right architecture",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/cdp-vs-composable-marketing-tech-stack/"
+  },
+  {
+   "date": "2026-08-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "6 steps to creating an audience-first marketing engine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/audience-focused-marketing-strategy-guide/"
+  },
+  {
    "date": "2020-07-22",
    "date_source": "json-ld",
    "first_seen": "2026-10-21",

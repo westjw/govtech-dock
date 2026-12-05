@@ -1,19 +1,37 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-04",
+   "headline": "CLEAR Destination Guide: What Are Christmas Markets?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/what-are-christmas-markets"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
-   "headline": "Flying with Your Best Friend: How to Travel with a Dog",
+   "headline": "CLEAR Travel Tips: Flying with a Dog",
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/how-to-travel-with-a-dog"
   },
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "CLEAR Travel Tips: How Early Should You Get to the Airport?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/how-early-should-i-get-to-the-airport"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
-   "headline": "What Is Travel Tuesday? - How You Can Score a Deal This Season",
+   "headline": "CLEAR Travel Tips: What Is Travel Tuesday? How To Score a Deal This Season",
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/what-is-travel-tuesday"
@@ -22,7 +40,7 @@
    "date": "2026-11-27",
    "date_source": "json-ld",
    "first_seen": "2026-11-27",
-   "headline": "Flying With Thanksgiving Leftovers: What You Can Bring",
+   "headline": "CLEAR Travel Tips: What Thanksgiving Leftovers Can You Bring on a Plane?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/flying-with-thanksgiving-leftovers"
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/clear-disney-hexed-family-travel"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "When Is the Best Time to Buy Plane Tickets?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/best-time-to-buy-plane-tickets"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Cheapest Days to Fly During the Holidays in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/cheapest-days-to-fly-during-the-holidays"
   }
  ],
  "profile": {

@@ -1,4 +1,60 @@
 {
+ "news": [
+  {
+   "date": "2026-10-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Tribute Technology Puts AI to Work in Tribute Management Software: Write the Obituary Once, Get the Schedule Automatically",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/press-release-ai-event-creation"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Tech Insider October 2026 | See You at NFDA, New Webinar & AI Event Creation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/tech-insider-october-2026"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Facebook Is Limiting Link Posts: What It Means for Your Obituaries",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/facebook-is-limiting"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Tech Insider September 2026 | Built to Scale: The Website, Software & Marketing Trio Every Growing Funeral Home Needs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/tech-insider-september"
+  },
+  {
+   "date": "2026-08-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Tech Insider August 2026 | A Quarter Billion Radio Listeners, One Click Away",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/tech-insider-august"
+  },
+  {
+   "date": "2026-07-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Tribute Technology Customers Gain Access to America's Largest Audio Network",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tributetech.com/blog/customers-gain-access-to-americas-largest-audio-network"
+  }
+ ],
  "profile": {
   "paragraphs": [
    "Tribute Technology provides a combined website and management platform built specifically for the funeral profession. The platform bundles management software, AI tools, online payment options, eCommerce, and personalized products for families into a single system. A cloud-based digital whiteboard lets a business manage operations rather than just individual cases.",

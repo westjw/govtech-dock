@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Playbook December 4, 2026 Top CRM enrichment tools for the public sector Compare 5 CRM enrichment tools for government and education sales: where each sources public sector contacts, how often it re-v",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://starbridge.ai/blog/crm-enrichment-tools-government-education"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "Playbook November 17, 2026 How many counties are in the US, and how to turn that count into a TAM The Census Bureau counts 3,031 counties and 91,729 local governments in 2026. Here is what the other 8",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://starbridge.ai/blog/ideal-customer-profile-government-education"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "Playbook November 13, 2026 How many school districts are in the US, and how to turn that count into a TAM The Census counts 12,535 independent school district governments and NCES counts 13,289 operat",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://starbridge.ai/blog/how-many-school-districts-k12-tam"
   }
  ],
  "profile": {

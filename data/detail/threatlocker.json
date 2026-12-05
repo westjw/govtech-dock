@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How to build a robust lights-out checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/how-to-build-a-robust-lights-out-checklist"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-02",
    "headline": "ThreatLocker Threat Intelligence discovers unknown malware \"CookieMorpher\"",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/how-to-reduce-alert-fatigue-without-missing-real-threats"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "card-date",
-   "first_seen": "2026-11-16",
-   "headline": "What is a ConsentFix attack and how does it differ from ClickFix?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/what-is-a-consentfix-attack-and-how-does-it-differ-from-clickfix"
   }
  ],
  "profile": {

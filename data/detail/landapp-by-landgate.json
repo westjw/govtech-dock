@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "How to Lease Your Land for Solar: A Landowner's Case Study",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/how-to-lease-your-land-for-solar-a-landowner-s-case-study"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.landapp.com/post/texas-border-wall-sparks-landowner-dispute-the-fight-over-property-lines-land-rights-and-eminent-d"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "Can You Lease Water Rights Without Selling Your Land?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/can-you-lease-water-rights-without-selling-your-land"
   }
  ],
  "profile": {

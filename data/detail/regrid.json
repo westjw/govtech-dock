@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Parcel data update | December 2026",
+   "kind": "product",
+   "kind_rule": "update",
+   "url": "https://regrid.com/blog/parcel-data-update-december-2026"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "json-ld",
    "first_seen": "2026-11-06",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "update",
    "url": "https://regrid.com/blog/parcel-data-update-july-2026"
-  },
-  {
-   "date": "2026-06-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Parcel data update | June 2026",
-   "kind": "product",
-   "kind_rule": "update",
-   "url": "https://regrid.com/blog/parcel-data-update-june-2026"
   }
  ],
  "profile": {

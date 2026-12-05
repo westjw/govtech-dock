@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "The University of Kansas selects TIND Research Data Management",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://blog.tind.io/press/university-of-kansas-selects-tind-rdm"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "goes live on",
    "url": "https://blog.tind.io/press/rvu-tind-ir"
-  },
-  {
-   "date": "2026-05-08",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Syracuse University Libraries Selects TIND Institutional Repository and TIND Research Data Management",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://blog.tind.io/press/syracuse-university"
   }
  ],
  "profile": {

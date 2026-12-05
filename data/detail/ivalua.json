@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Digital Procurement for Enterprises: Key Challenges and Critical Capabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/digital-procurement/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Procurement Management: Frameworks, Tools, and Strategies for Modern Procurement Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/procurement-management/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "card-date",
    "first_seen": "2026-11-26",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ivalua.com/press-releases/ivalua-named-a-leader-in-supplier-value-management-platforms-q4-2026-evaluation-by-independent-research-firm/"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "card-date",
-   "first_seen": "2026-10-16",
-   "headline": "Businesses waste $1.5 million a year on manual work AI could do",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/press-releases/businesses-waste-1-5-million-a-year-on-manual-work-ai-could-do/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Supplier Risk Management (SRM): Strategies to Mitigate Supplier Risks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/supplier-risk-management-srm/"
   }
  ],
  "profile": {

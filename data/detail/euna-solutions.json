@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How the State of Alabama Executive Budget Office Replaced Slow, Manual Reporting with Euna Budget",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/alabama-executive-budget-office-euna-budget-reporting/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eunasolutions.com/resources/how-procurement-software-automates-direct-purchasing/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "How Procurement Marketplace Software Benefits Municipalities Without Centralized Purchasing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/how-procurement-marketplace-software-benefits-municipalities/"
   }
  ],
  "profile": {

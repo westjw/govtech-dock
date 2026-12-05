@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Russia\u2019s Global Sanctions Evasion Expands Into Uzbekistan via Asterium Exchange",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/russias-global-sanctions-evasion-expands-into-uzbekistan-via-asterium-exchange"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "TRM Labs Supports FBI, HSI, and TDC in Operations Against Financially Motivated Sextortion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/trm-labs-supports-fbi-hsi-tdc-sextortion-operations"
+  },
+  {
    "date": "2026-12-02",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Inside the Wildlife Trafficking Economy, Up 1,570% from 2024 to 2026: A Myawaddy Telegram Vendor",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trmlabs.com/resources/blog/leaked-documents-shed-light-on-the-banking-behind-iran-china-trade"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "card-date",
-   "first_seen": "2026-11-06",
-   "headline": "OFAC Designates Eight Canadian Money Services Businesses Under Operation Economic Outcast",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trmlabs.com/resources/blog/ofac-designates-eight-canadian-money-services-businesses-under-operation-economic-outcast"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "card-date",
-   "first_seen": "2026-11-03",
-   "headline": "Binance Hack Update: North Korea Launders Proceeds Through Self-Minted Tokens and Chained Bridges",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.trmlabs.com/resources/blog/binance-hack-update-north-korea-launders-proceeds-through-self-minted-tokens-and-chained-bridges"
   }
  ],
  "profile": {

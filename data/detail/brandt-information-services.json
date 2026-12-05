@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Brandt Brings Online Land Reservations to MDOutdoors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brandtinfo.com/news/brandt-brings-online-land-reservations-to-mdoutdoors/"
+  },
+  {
    "date": "2026-11-05",
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
@@ -49,7 +58,7 @@
    "date": "2026-08-27",
    "date_source": "json-ld",
    "first_seen": "2026-10-24",
-   "headline": "To Summit All Up: Big Ideas, Stronger Connections, and What Comes Next",
+   "headline": "Brandt Brings Online Land Reservations to MDOutdoors",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/news/colorado-parks-and-wildlife-selects-brandt-to-help-modernize-integrated-parks-and-wildlife-system/"
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Unveils",
    "url": "https://www.brandtinfo.com/resources/tennessee-state-parks-unveils-redesigned-website/"
-  },
-  {
-   "date": "2026-03-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Licensing Auto Renew: Increase Continuous Licensure and Reduce Gaps Between License Purchases",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.brandtinfo.com/resources/licensing-auto-renew-increase-continuous-licensure-and-reduce-gaps-between-license-purchases/"
   }
  ],
  "profile": {

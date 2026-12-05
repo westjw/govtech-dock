@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "10 Best Tip Pool Calculators for Restaurants (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/best-tip-pool-calculators/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Payroll Backup Plan for When the Only Person Who Knows It Is Out",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/payroll-backup-plan-when-one-person-runs-payroll/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Payroll Price Creep: Spotting Per-Employee Fees Before Renewal",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/per-employee-payroll-fees/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "How to Compare Payroll Quotes When Every Vendor Prices Differently",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/compare-payroll-quotes-vendor-fees/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -38,7 +74,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "5 Best Platinum Group Alternatives for North Carolina Businesses in 2026",
    "kind": "press",
@@ -47,7 +83,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "When to Switch Payroll Providers, and When Waiting Is the Smarter Call",
    "kind": "press",
@@ -56,7 +92,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Netchex vs. Platinum Group: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -65,48 +101,12 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "5 Best Primepoint Alternatives for New Jersey and Philadelphia-Area Employers",
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/best-primepoint-alternatives/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "Netchex vs. Primepoint: Which HR and Payroll Platform Is Right for Your Business in 2026?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/netchex-vs-primepoint/"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "index-text",
-   "first_seen": "2026-11-26",
-   "headline": "5 Best Ahola Alternatives for Ohio Small Businesses in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/best-ahola-alternatives/"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "index-text",
-   "first_seen": "2026-11-26",
-   "headline": "Netchex vs. Ahola: Which HR and Payroll Platform Is Right for Your Business in 2026?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/netchex-vs-ahola/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-25",
-   "headline": "Netchex vs. AtlasHR: Which HR and Payroll Platform Is Right for Your Business in 2026?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/netchex-vs-atlashr/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-04",
+   "headline": "At the Family Table: What Shapes the Career Advice Families Give?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crafteducation.com/post/at-the-family-table-what-shapes-the-career-advice-families-give"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "near-h1",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crafteducation.com/post/grow-your-own-teachers-what-marylands-new-study-reveals"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-16",
-   "headline": "Healthcare will add 3.5 million jobs by 2035. Who fills them in your county?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crafteducation.com/post/healthcare-will-add-3-5-million-jobs-by-2035"
   }
  ],
  "profile": {

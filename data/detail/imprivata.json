@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-04",
+   "headline": "Who should have access to criminal justice information? Rethinking access control in public safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imprivata.com/blog/who-should-have-access-criminal-justice-information-rethinking-access-control-public-safety"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "card-date",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imprivata.com/company/press/authentication-issues-cost-frontline-organizations-thousands-working-hours-each-year"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "card-date",
-   "first_seen": "2026-10-15",
-   "headline": "When risk rises, security should get smarter, not harder",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imprivata.com/blog/when-risk-rises-security-should-get-smarter-not-harder"
   }
  ],
  "profile": {

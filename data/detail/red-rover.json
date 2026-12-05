@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "What Happens When K-12 HR and Payroll Get in the Same Room?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redroverk12.com/blog/what-happens-when-k-12-hr-and-payroll-get-in-the-same-room"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "index-text",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.redroverk12.com/blog/why-k-12-hr-records-become-fragmented-and-how-districts-pull-them-back-together"
-  },
-  {
-   "date": "2026-08-18",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Four Reasons Hiring and Records Belong on One Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.redroverk12.com/blog/four-reasons-hiring-and-records-belong-on-one-platform"
   }
  ],
  "profile": {

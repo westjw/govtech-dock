@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "How Prescott Valley Gives Its Recreation Team More Capacity With AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://partner.rec.us/blog/how-prescott-valley-gives-its-recreation-team-more-capacity-with-ai"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "index-text",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://partner.rec.us/blog/55-tools-one-teammate"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Rec Staff Deserve Better Than Busywork",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://partner.rec.us/blog/better-than-busywork"
   }
  ],
  "profile": {

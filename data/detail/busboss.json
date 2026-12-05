@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Best Student Transportation Platforms for District IT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-student-transportation-platforms-for-district-it"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "A Guide to Unified School Transportation Platforms",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/a-guide-to-unified-school-transportation-platforms"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/districtwide-school-bus-dispatch-rollout-guide-1"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Budgeting for a Billing System Change",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/budgeting-for-a-billing-system-change"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "How to Govern Student Ridership Verification Data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/how-to-govern-student-ridership-verification-data"
   }
  ],
  "profile": {

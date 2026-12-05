@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Advanced Transportation Features for Safer, More Accessible Street Networks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecopiatech.com/resources/blog/advanced-transportation-features-for-safer-street-networks"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ecopiatech.com/resources/blog/partnership-profile-maxar-technologies"
-  },
-  {
-   "date": "2026-08-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "The Importance of High-Precision Geolocation in Wildfire Risk Estimation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ecopiatech.com/resources/blog/the-importance-of-high-precision-geolocation-in-wildfire-risk-estimation"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Known-offender identification for hospitals: eight questions to ask before you buy",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Facial recognition rules in November 2026: New York City, Morgantown, Mobile and the UK",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "A face match is a lead, not probable cause: what New Jersey\u2019s A5423 would require",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-29",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Facial recognition for retail loss prevention: questions to ask before you buy",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-29",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "Airport badge-holder vetting: what the rules require and where they fall short",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-29",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "December 2026 facial recognition rules watch: Muncie, New Jersey, New York and the UK",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Alternatives to open-web face search: what to ask before you buy",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "Five questions a council should put in writing before it approves public-safety technology",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-03",
    "headline": "What the Apple Photos ruling says about keeping a face template",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-10-12",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Biometrica Systems now operates as Safience",
    "kind": "press",

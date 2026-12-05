@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Student Enrollment Process: Key Stages & Strategies for Enrollment Lifecycle",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/student-enrollment-process/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/https-goedmo-com-ai-multilingual-student-support/"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Enrollment Workflows in Higher Education: A Guide to Optimization",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/enrollment-workflow-optimization/"
   }
  ],
  "profile": {

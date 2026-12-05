@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-05",
+   "headline": "Managing Every Endpoint in Real Time in the Age of AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/resources/wbr-managing-every-endpoint"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "Java4Shell (CVE-2026-114938): Tanium Is Tracking Closely, and Helping You Find Every Java Runtime",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-11-13",
    "headline": "Tanium Converge 2026 Brings Global IT and Cybersecurity Leaders Together to Accelerate the Journey from Reactive to Autonomous",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-12",
    "headline": "Real time isn't a setting, it's a design.",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-03",
-   "date_source": "og:published",
+   "date_source": "card-date",
    "first_seen": "2026-11-03",
    "headline": "Tanium Joins OpenAI Trusted Access for Cyber Program to Strengthen Platform Security with Frontier AI",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-10-30",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-30",
    "headline": "Cybersecurity Awareness Month: Securing the Next 250 with Cyber Threat Hunting",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/cybersecurity-awareness-month-2026"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Hunt or be Hunted: The Crash That Gives HTTP2Shell Away",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/http2shell-brotli-rce-huntiq"
   }
  ],
  "profile": {

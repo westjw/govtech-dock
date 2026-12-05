@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Context is the New Schema: Why Shared Meaning is An Engineering Problem Now",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.precisely.com/news/context-is-the-new-schema-why-shared-meaning-is-an-engineering-problem-now/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-11-19",

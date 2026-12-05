@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Alcatraz and ColorID partner to bring intelligent, privacy-first facial authentication to connected identity solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.alcatraz.ai/blog/alcatraz-colorid-partnership-facial-authentication"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "index-text",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.alcatraz.ai/blog/securing-government-buildings-with-access-control-systems"
-  },
-  {
-   "date": "2026-02-16",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "How to prevent data breaches before they cost you millions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.alcatraz.ai/blog/how-to-prevent-data-breaches-before-they-cost-you-millions"
   }
  ],
  "profile": {

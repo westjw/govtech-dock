@@ -9783,5 +9783,86 @@
   "via": "declared-icon",
   "url": "https://blr.com/app/uploads/2022/08/cropped-blr-logo-192x192.png",
   "sha256": "7c9a60e5493655096a91a996d829330742a231ef34b87ba3fa3ce292397c1e87"
+ },
+ "edmentum": {
+  "ok": true,
+  "note": "https://cdn.edmentum.com/edmentum/logos/Edmentum-E-180x180.png",
+  "site": "https://www.edmentum.com",
+  "on": "2026-12-05",
+  "via": "apple-touch-icon",
+  "url": "https://cdn.edmentum.com/edmentum/logos/Edmentum-E-180x180.png",
+  "sha256": "30d28f38be4655bace48780a97cf3931bbc675bbda6333802140ef19ca563c33"
+ },
+ "eset-llc": {
+  "ok": true,
+  "note": "https://web-assets.eset.com/typo3conf/ext/eset_base/Resources/Public/img/device/apple-touch-icon.png",
+  "site": "https://www.eset.com/us/",
+  "on": "2026-12-05",
+  "via": "apple-touch-icon",
+  "url": "https://web-assets.eset.com/typo3conf/ext/eset_base/Resources/Public/img/device/apple-touch-icon.png",
+  "sha256": "36bbb70889bee1718c62eac6eefb4315aef7c499a66de64c74bb0f52a3497f2d"
+ },
+ "etap-operation-technology": {
+  "ok": true,
+  "note": "https://etap.com/favicon/apple-touch-icon.png",
+  "site": "https://etap.com",
+  "on": "2026-12-05",
+  "via": "apple-touch-icon",
+  "url": "https://etap.com/favicon/apple-touch-icon.png",
+  "sha256": "8eb67639cf82a58c393627b0369d216a8c74a81e0f2c2c5cb489b5c0c833ebdb"
+ },
+ "prepass": {
+  "ok": true,
+  "note": "https://prepass.com/wp-content/uploads/2024/10/cropped-Prepass-favicon-192x192.png",
+  "site": "https://prepass.com/",
+  "on": "2026-12-05",
+  "via": "declared-icon",
+  "url": "https://prepass.com/wp-content/uploads/2024/10/cropped-Prepass-favicon-192x192.png",
+  "sha256": "0f0517b76aec0263c0619e0942fd031e259f81e04c546789bd9b25dec4bd061b"
+ },
+ "great-minds-pbc": {
+  "ok": true,
+  "note": "https://greatminds.org/hubfs/GM%20Logos%20-%202025/Great%20Minds%20Logo%20%C2%AE%20black_4%20inch.svg",
+  "site": "https://greatminds.org",
+  "on": "2026-12-05",
+  "via": "markup-logo",
+  "url": "https://greatminds.org/hubfs/GM%20Logos%20-%202025/Great%20Minds%20Logo%20%C2%AE%20black_4%20inch.svg",
+  "sha256": "2cae9c107ccae57c6a31df65572c884acf97b393380e8ab19db51679eb365db3",
+  "review": true
+ },
+ "exodigo": {
+  "ok": false,
+  "note": "blocked to non-browser clients (429)",
+  "site": "https://www.exodigo.com",
+  "on": "2026-12-05"
+ },
+ "blackberry": {
+  "ok": true,
+  "note": "https://assets.blackberry.com/f/286245462458556/400x400/8d9dc4fd15/blackberry-logo.webp",
+  "site": "https://www.blackberry.com/",
+  "on": "2026-12-05",
+  "via": "markup-logo",
+  "url": "https://assets.blackberry.com/f/286245462458556/400x400/8d9dc4fd15/blackberry-logo.webp",
+  "sha256": "d202a0d50ad0a33228802db8d8b0e826452403286714cb5eac834901d0f071f3",
+  "review": true
+ },
+ "repay": {
+  "ok": true,
+  "note": "https://repay.com/hubfs/repay-migration/page-005/p005-2323e9713324dfb6.png",
+  "site": "https://repay.com/",
+  "on": "2026-12-05",
+  "via": "declared-icon",
+  "url": "https://repay.com/hubfs/repay-migration/page-005/p005-2323e9713324dfb6.png",
+  "sha256": "4258bbc3632c64e547b3fb0265f3f96d9e2246f1203c96badd5db4e9cb98843c"
+ },
+ "korterra": {
+  "ok": true,
+  "note": "https://korterra.com/hs-fs/hubfs/Korterra_Jan2026/Images/korterra-logo.png",
+  "site": "https://korterra.com",
+  "on": "2026-12-05",
+  "via": "markup-logo",
+  "url": "https://korterra.com/hs-fs/hubfs/Korterra_Jan2026/Images/korterra-logo.png",
+  "sha256": "080f1fb703df4f7f392c850d68b241f8d208d214bcca1b665f83ef45496a8f8b",
+  "review": true
  }
 }

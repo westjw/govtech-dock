@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "GoGuardian Introduces Google Search Controls, Enabling Districts to Keep Search Available and Choose How Students Can Use AI",
+   "kind": "product",
+   "kind_rule": "Introduces",
+   "url": "https://www.goguardian.com/newsroom/goguardian-introduces-google-search-controls-enabling-districts-to-keep-search-available-and-choose-how-students-can-use-ai"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "index-text",
    "first_seen": "2026-11-19",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Selected as",
    "url": "https://www.goguardian.com/newsroom/goguardian-selected-as-kentuckys-statewide-k-12-internet-filtering-solution-bringing-compliance-ready-protection-to-ky-k-12-school-districts-and-kde"
-  },
-  {
-   "date": "2026-08-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Better Screen Time Policy Starts with Asking Better Questions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.goguardian.com/blog/better-screen-time-policy-starts-with-asking-better-questions"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Carroll County Connects Permitting and Cashiering with Velosimo Connect\u2122 Integration Between Tyler Cashiering and Accela",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.velosimo.com/newsroom/carroll-county-md-links-accela-and-tyler-cashiering-payments"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.velosimo.com/newsroom/florida-governmental-utility-authority-selects-velosimo-connect-to-integrate-accela-with-paymentus"
-  },
-  {
-   "date": "2026-08-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Lehigh County Authority, PA, Expands Partnership with Velosimo to Integrate Tyler Utility Billing with Cityworks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.velosimo.com/newsroom/lehigh-county-authority-pa-expands-partnership-with-velosimo-to-integrate-tyler-utility-billing-with-cityworks"
   }
  ],
  "profile": {

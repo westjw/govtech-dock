@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Five Questions to Audit Your Employee Shuttle Program with TripShot",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://tripshot.com/blog/audit-for-shuttles"
+  },
+  {
    "date": "2026-10-28",
    "date_source": "json-ld",
    "first_seen": "2026-10-28",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://tripshot.com/blog/how-ai-is-transforming-commute-transportation"
-  },
-  {
-   "date": "2025-03-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "5 Ways to Prepare for a Successful Return to the Office",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://tripshot.com/blog/5-ways-to-prepare-for-a-successful-return-to-the-office"
   }
  ],
  "profile": {

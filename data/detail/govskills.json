@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-04",
+   "headline": "Job seekers didn't break the application, the process did",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://govskills.io/blog/job-seekers-didn-t-break-the-application-the-process-did"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "card-date",
+   "first_seen": "2026-12-04",
+   "headline": "Pay matters in public sector hiring, but it isn't the only lever",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://govskills.io/blog/pay-matters-in-public-sector-hiring-but-it-isn-t-the-only-lever"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "card-date",
+   "first_seen": "2026-12-04",
+   "headline": "Why the smallest governments have the hardest time hiring well",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://govskills.io/blog/why-the-smallest-governments-have-the-hardest-time-hiring-well"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "card-date",
+   "first_seen": "2026-12-04",
+   "headline": "Winning back the public servants we lost over the last year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://govskills.io/blog/winning-back-the-public-servants-we-lost-over-the-last-year"
+  },
+  {
    "date": "2026-07-20",
    "date_source": "card-date",
    "first_seen": "2026-09-05",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://govskills.io/blog/every-year-200-000-veterans-leave-the-military"
-  },
-  {
-   "date": "2026-02-19",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "The state of local government hiring 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://govskills.io/blog/the-state-of-local-government-hiring-2026"
-  },
-  {
-   "date": "2025-12-19",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Supporting the next generation of public servants",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://govskills.io/blog/supporting-the-next-generation-of-public-servants"
-  },
-  {
-   "date": "2025-11-17",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "The majority of public sector jobs are in your backyard",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://govskills.io/blog/the-majority-of-public-sector-jobs-are-in-your-backyard"
-  },
-  {
-   "date": "2025-10-06",
-   "date_source": "card-date",
-   "first_seen": "2026-09-05",
-   "headline": "What sticky notes taught us about government hiring at PSHRA",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://govskills.io/blog/what-sticky-notes-taught-us-about-government-hiring-at-pshra"
   }
  ],
  "profile": {

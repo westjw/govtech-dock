@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-11-18",
+   "date_source": "dateline",
+   "first_seen": "2026-12-04",
+   "headline": "Hackett and Zycus Launch the Autonomous Sourcing Index 2026",
+   "kind": "product",
+   "kind_rule": "Launch",
+   "url": "https://zycus.com/press-releases/hackett-group-zycus-autonomous-sourcing-index"
+  },
+  {
+   "date": "2026-10-27",
+   "date_source": "dateline",
+   "first_seen": "2026-12-04",
+   "headline": "A Leader and Customer Favorite in Forrester Wave\u2122: Supplier Value Management Platforms, Q4 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zycus.com/press-releases/zycus-leader-forrester-wave-supplier-value-management-2026"
+  },
+  {
+   "date": "2026-09-22",
+   "date_source": "dateline",
+   "first_seen": "2026-12-04",
+   "headline": "Nordea Selects Zycus for Its Agentic Procurement Journey",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://zycus.com/press-releases/nordea-zycus-agentic-procurement-transformation"
+  },
+  {
+   "date": "2026-01-23",
+   "date_source": "dateline",
+   "first_seen": "2026-12-04",
+   "headline": "Zycus Named a LEADER in the 2026 Gartner\u00ae Magic Quadrant\u2122 for Source-to-Pay Suites",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zycus.com/press-releases/zycus-named-a-leader-in-the-2026-gartner-magic-quadrant-for-source-to-pay-suites"
+  },
+  {
    "date": "2025-09-04",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -8,6 +44,69 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://zycus.com/resources/what-why-how"
+  },
+  {
+   "date": "2024-04-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Zycus partners with the Association of American Medical Colleges to Enhance its Supplier and Contract Management with AI-powered Merlin Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zycus.com/press-releases/aamc-selects-zycus-merlin-suite-for-ai-powered-procurement-transformation"
+  },
+  {
+   "date": "2024-04-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Zycus develops Generative AI powered source to pay platform in collaboration with Microsoft",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zycus.com/press-releases/zycus-develops-generative-ai-powered-source-to-pay-platform-in-collaboration-with-microsoft"
+  },
+  {
+   "date": "2024-02-01",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Zycus positioned as a Visionary in the 2024 Gartner\u00ae Magic Quadrant\u2122 for Source-to-Pay Suites for its Ability to Execute and Completeness of Vision",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zycus.com/press-releases/zycus-positioned-as-a-visionary-in-the-2024-gartner-magic-quadrant"
+  },
+  {
+   "date": "2023-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Zycus' PLaN Symposium Sets New Standards in Procurement Innovation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zycus.com/press-releases/zycus-plan-symposium-sets-new-standards-in-procurement-innovation"
+  },
+  {
+   "date": "2023-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Rest, one of Australia's largest profit-to-member superannuation funds selects Zycus to transform its Source-to-Contract processes with Merlin for CLM",
+   "kind": "contract",
+   "kind_rule": "selects",
+   "url": "https://zycus.com/press-releases/one-of-australias-largest-profit-to-member-superannuation-funds-selects-zycus"
+  },
+  {
+   "date": "2023-11-29",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Zycus\u2019 AI Council Charts the Course of Generative AI in Procurement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zycus.com/press-releases/zycus-ai-council-charts-the-course-of-generative-ai-in-procurement"
+  },
+  {
+   "date": "2023-11-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Resort Lifestyle Communities Elevates Procurement and Supplier Management with Zycus' AI-Driven Solutions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://zycus.com/press-releases/resort-lifestyle-communities-elevates-procurement-and-supplier-management-with-zycus-ai-driven-solutions"
   }
  ],
  "profile": {

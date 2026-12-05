@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "GitLab named a Leader in the 2026 Gartner Magic Quadrant for Application Security Testing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/gitlab-gartner-mq-ast-2026/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How to deploy AI Gateway for Duo Agent Platform with Amazon Bedrock",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://about.gitlab.com/blog/deploy-ai-gateway-duo-agent-platform/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://about.gitlab.com/blog/gitlab-agentic-remediation/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Duo Agent Platform now does up to 2x more per GitLab Credit",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/duo-agent-platform-does-more-per-gitlab-credit/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "GitLab Transcend Hackathon: Meet the 'Life After Code' winners",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://about.gitlab.com/blog/gitlab-transcend-hackathon-life-after-code/"
   }
  ],
  "profile": {

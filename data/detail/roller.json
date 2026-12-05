@@ -10,6 +10,15 @@
    "url": "https://www.roller.software/blog/roller-partner-impact-awards-2026"
   },
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "IAAPA Expo 2026 Recap: A Record-Breaking Week in Orlando",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.roller.software/blog/iaapa-expo-2026-recap"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.roller.software/blog/sk8-expo-2026-recap"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Loyalty Playbook: How to Turn One-Time Visitors into Regulars",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.roller.software/blog/loyalty-playbook-webinar-how-to-turn-one-time-visitors-into-regulars"
   }
  ],
  "profile": {

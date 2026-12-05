@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "\u201cI Don\u2019t Want To Be A Caregiver Anymore\u201d",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Equipment For Stroke Patients At Home",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Nature-Inspired Sensory Activities For Dementia",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "How To Track Dementia Behaviors And Find The Trigger",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "Rocker Knives: Cutting Food With One Hand",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "How Much Do Family Members Get Paid For Caregiving?",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "Grief Quotes For Caregivers",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Anoxic Brain Injury: How Long Does Recovery Take?",
    "kind": "press",

@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Three Things Legal Ops Won\u2019t Stop Talking About This Year",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-11-04",
    "headline": "The Hardest Part of Legal Tech Modernization Isn\u2019t the New System",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-28",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-10-28",
    "headline": "Legal Invoice Review Should Optimize for Accuracy, Not Maximum Reductions",
    "kind": "press",

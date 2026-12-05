@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Physical Security Assessment Checklist for 2027 Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/physical-security-assessment-checklist-for-2027-planning"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "An Empty Property Shouldn't Be an Open Invitation: How to Keep Vacant Properties Protected",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/an-empty-property-shouldnt-be-an-open-invitation-how-to-keep-vacant-properties-protected"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/resources/intelligent-safety"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Stop Sifting and Start Solving With Intelligent Investigations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/intelligent-investigations"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Criminals Can't Hide from Intelligent Deterrence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/resources/intelligent-deterrence"
   }
  ],
  "profile": {

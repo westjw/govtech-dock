@@ -19,6 +19,15 @@
    "url": "https://www.infor.com/blog/infor-gartner-magic-quadrant-leader-erx"
   },
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Rural health transformation funding is moving. Interoperability should come first.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/rural-health-transformation-funding-interoperability"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/blog/corporate-bank-billing-accuracy-transparency"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Population health works best when you can trust the numbers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/blog/population-health-trust-the-numbers"
   }
  ],
  "profile": {

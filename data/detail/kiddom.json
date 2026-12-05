@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Small group instruction slides for every differentiated activity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kiddom.co/insights/small-group-instruction-slides"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "index-text",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kiddom.co/insights/building-thinking-classrooms-florida-math"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "How Atlas is coherently interwoven into Kiddom IM\u00ae v.360",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kiddom.co/insights/coherent-math-curriculum"
   }
  ],
  "profile": {

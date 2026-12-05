@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "The 2026 Payments Fraud Wake-Up Call: Why Check Exposure Still Matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://repay.com/blog/the-2026-payments-fraud-wake-up-call-why-check-exposure-still-matters"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "When Commercial Customers Ask for AP Help, What Should Their Bank Be Ready to Offer?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://repay.com/blog/when-commercial-clients-ask-for-ap-help-what-should-their-bank-be-ready-to-offer"
+  },
+  {
+   "date": "2026-10-19",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "From Keypad IVR to Conversational Payments: What AI Voice Changes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://repay.com/blog/from-keypad-ivr-to-conversational-payments-what-ai-voice-changes"
+  },
+  {
+   "date": "2026-10-14",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Why More Finance Teams Are Re-Evaluating Paper Checks This Year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://repay.com/blog/why-more-finance-teams-are-re-evaluating-paper-checks-this-year"
+  },
+  {
+   "date": "2026-10-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "A Q4 Vendor Payment Cost Audit: What to Measure Before Budget Lock",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://repay.com/blog/a-q4-vendor-payment-cost-audit-what-to-measure-before-budget-lock"
+  },
+  {
+   "date": "2026-09-23",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "The Hidden Cost of Manual Vendor Payments in Local Government",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://repay.com/blog/the-hidden-cost-of-manual-vendor-payments-in-local-government"
+  },
+  {
+   "date": "2026-09-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "Compliance and Convenience Aren\u2019t Opposites: Building Payment Experiences That Deliver Both",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://repay.com/blog/compliance-and-convenience-arent-opposites-building-payment-experiences-that-deliver-both"
+  },
+  {
    "date": "2026-08-28",
    "date_source": "index-text",
    "first_seen": "2026-11-15",
@@ -8,6 +71,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://repay.com/blog/why-payment-speed-matters-in-collections"
+  },
+  {
+   "date": "2026-08-17",
+   "date_source": "index-text",
+   "first_seen": "2026-12-04",
+   "headline": "A Healthcare Finance Leader\u2019s Guide to Evaluating Vendor Payment Partners",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://repay.com/blog/a-healthcare-finance-leaders-guide-to-evaluating-vendor-payment-partners"
   },
   {
    "date": "2026-08-05",

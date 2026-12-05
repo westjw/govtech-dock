@@ -11,12 +11,12 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "ABA Prior Authorization: How It Supports Access, Accountability, and Better Outcomes",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://acentra.com/blog/aba-prior-authorization?hsLang=en"
+   "url": "https://acentra.com/blog/aba-prior-authorization"
   },
   {
    "date": "2026-11-19",
@@ -29,30 +29,30 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-13",
    "headline": "NASDDDS 2026 Recap: The Case for Investing in the Direct Care Workforce",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://acentra.com/blog/nasddds-2026-recap?hsLang=en"
+   "url": "https://acentra.com/blog/nasddds-2026-recap"
   },
   {
    "date": "2026-11-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Same Situation, Different Perspective: How SAMA Puts AI into Practice",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://acentra.com/blog/how-sama-puts-ai-into-practice?hsLang=en"
+   "url": "https://acentra.com/blog/how-sama-puts-ai-into-practice"
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "NAMD 2026 Recap: Strengthening Medicaid Through Collaboration, Technology, & Community Partnerships",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://acentra.com/blog/namd-2026-conference-recap?hsLang=en"
+   "url": "https://acentra.com/blog/namd-2026-conference-recap"
   },
   {
    "date": "2026-10-27",
@@ -74,30 +74,30 @@
   },
   {
    "date": "2026-10-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-09",
    "headline": "The Best Partnerships Begin with Curiosity and Lead to Better Outcomes",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://acentra.com/blog/the-best-partnerships-begin-with-curiosity-and-lead-to-better-outcomes?hsLang=en"
+   "url": "https://acentra.com/blog/the-best-partnerships-begin-with-curiosity-and-lead-to-better-outcomes"
   },
   {
    "date": "2026-09-29",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Preparing for the Next Phase of the Rural Health Transformation Program: From Application Success to Performance Success",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://acentra.com/blog/preparing-for-the-next-phase-of-the-rural-health-transformation-program-from-application-success-to-performance-success?hsLang=en"
+   "url": "https://acentra.com/blog/preparing-for-the-next-phase-of-the-rural-health-transformation-program-from-application-success-to-performance-success"
   },
   {
    "date": "2026-09-28",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Modernizing Medicaid Systems Without Disrupting Care",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://acentra.com/blog/modernizing-medicaid-systems-without-disrupting-care?hsLang=en"
+   "url": "https://acentra.com/blog/modernizing-medicaid-systems-without-disrupting-care"
   },
   {
    "date": "2026-09-21",

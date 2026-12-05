@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How to Conduct Preference Assessments in ABA Settings",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/preference-assessment-aba"
+  },
+  {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Autism Social Skills Training: Evidence-Based Strategies and Examples",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Help Your Clients Get the Most Out of ABA Parent Training",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "The Impact of Collective Trauma and How Behavioral Health Organizations Can Help",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Elopement in Children With Autism",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "How to Become a Trauma-Informed Organization",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "How to Use Elicit-Provide-Elicit in Motivational Interviewing",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Quick Guide to Person-Centered Planning",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "The CRAFFT Screening Tool: What It Is and How to Use It",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.relias.com/blog/ambulatory-surgery-center-marketing"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Integrating the 4 Rs of Trauma-Informed Care Into Your Practice",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/4-rs-trauma-informed-care"
   }
  ],
  "profile": {

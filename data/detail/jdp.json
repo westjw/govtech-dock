@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "What HR Teams Should Expect From Workforce Credentials in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jdp.com/blog/what-hr-teams-should-expect-from-workforce-credentials-in-2027/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How Modern Background Screening Helps HR Teams Make Better Hiring Decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jdp.com/blog/how-modern-background-screening-helps-hr-teams/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jdp.com/blog/how-to-reduce-turnaround-time-in-background-screening/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "9 Ways to Improve Your Background Screening Program",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jdp.com/blog/9-ways-to-improve-your-background-screening-program/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Healthcare Hiring Strategy: How to Hire Healthcare Workers Safely",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jdp.com/blog/healthcare-hiring-strategy-how-to-hire-healthcare-workers/"
   }
  ],
  "profile": {

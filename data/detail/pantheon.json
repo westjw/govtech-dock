@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Keeping Your Pantheon Site Healthy: What AI Bots Are Doing to Your Cache",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/blog/keeping-your-pantheon-site-healthy-what-ai-bots-are-doing-your-cache"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/how-saaspocalypse-ended-dxp-category"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Site Performance Insights: Drilling Deeper Into Your Traffic",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/blog/site-performance-insights-drilling-deeper-your-traffic"
   }
  ],
  "profile": {

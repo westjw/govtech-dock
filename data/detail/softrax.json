@@ -10,6 +10,15 @@
    "url": "https://rms.softrax.com/blog/legacy-vs-subscription-revenue-software-in-2026/"
   },
   {
+   "date": "2026-08-26",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Legacy vs Subscription Revenue Software in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.softrax.com/blog/legacy-vs-subscription-revenue-software-in-2026/"
+  },
+  {
    "date": "2026-08-04",
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
@@ -19,6 +28,15 @@
    "url": "https://rms.softrax.com/blog/softrax-bluiq-platform-ranks-top-5-for-billing-complexity-mgi/"
   },
   {
+   "date": "2026-08-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Softrax Platform Ranks Top 5 in MGI Research\u2019s 2026 Agile Billing Buyer\u2019s Guide for Billing Complexity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.softrax.com/blog/softrax-bluiq-platform-ranks-top-5-for-billing-complexity-mgi/"
+  },
+  {
    "date": "2026-07-27",
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
@@ -26,6 +44,42 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://rms.softrax.com/blog/how-is-revenue-recognized-for-usage-based-and-ai-pricing-under-asc-606/"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How Do AI Companies Bill for Token Usage? A Guide to Metering & Rating Infrastructure",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.softrax.com/blog/how-do-ai-companies-bill-for-token-usage-a-guide-to-metering-rating-infrastructure/"
+  },
+  {
+   "date": "2026-07-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How is Revenue Recognized for Usage-Based and AI Pricing Under ASC 606?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.softrax.com/blog/how-is-revenue-recognized-for-usage-based-and-ai-pricing-under-asc-606/"
+  },
+  {
+   "date": "2026-06-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Billing Is Not The Finish Line",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.softrax.com/blog/billing-is-not-the-finish-line/"
+  },
+  {
+   "date": "2026-06-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "What OMB M-26-10 Actually Requires, and Why Most Agencies Aren\u2019t Ready",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.softrax.com/blog/what-omb-m-26-10-actually-requires-and-why-most-agencies-arent-ready/"
   },
   {
    "date": "2026-05-21",
@@ -46,40 +100,13 @@
    "url": "https://rms.softrax.com/blog/from-reactive-to-real-time-how-ai-is-transforming-revenue-intelligence-for-subscription-businesses-in-2026/"
   },
   {
-   "date": "2026-05-08",
+   "date": "2026-05-21",
    "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Building a Revenue Leakage Prevention Program: A Framework for Telecom Finance Teams",
+   "first_seen": "2026-12-04",
+   "headline": "Why AI Products Leak More Revenue Than Traditional SaaS and How to Stop It in 2026",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://rms.softrax.com/blog/building-a-revenue-leakage-prevention-program-a-framework-for-telecom-finance-teams/"
-  },
-  {
-   "date": "2026-05-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Five Things Finance Leaders Should Know About SOFTRAX RMS on Microsoft Marketplace",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://rms.softrax.com/blog/five-things-finance-leaders-should-know-about-softrax-rms-on-microsoft-marketplace/"
-  },
-  {
-   "date": "2026-05-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "SOFTRAX RMS Is Now on Microsoft Marketplace \u2014 What That Means for Organizations With Committed Azure Spend",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://rms.softrax.com/blog/softrax-rms-is-now-on-microsoft-marketplace-what-that-means-for-organizations-with-committed-azure-spend/"
-  },
-  {
-   "date": "2026-04-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "The Telecom Billing Data Journey: Where Revenue Leakage Enters and How to Stop It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://rms.softrax.com/blog/the-telecom-billing-data-journey-where-revenue-leakage-enters-and-how-to-stop-it/"
+   "url": "https://www.softrax.com/blog/why-ai-products-leak-more-revenue-than-traditional-saas-and-how-to-stop-it-in-2026/"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Huntress Selected to Help Protect America's Critical Infrastructure",
+   "kind": "contract",
+   "kind_rule": "Selected to",
+   "url": "https://www.huntress.com/blog/huntress-blue-team-resilient-si"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "ClickFix Incident Response: A No-Shame Playbook | Huntress",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/clickfix-incident-response"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/detecting-timeroasting"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "A Rogue RMM alert at 2am. Who You Gonna Call?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/rmm-alerts-msp-soc-incident-response"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Here\u2019s What Business Email Compromise Actually Looks Like (And How to Catch It)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/what-bec-looks-like"
   }
  ],
  "profile": {

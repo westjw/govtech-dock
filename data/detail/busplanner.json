@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Capturing Route Knowledge Before Experienced Drivers Leave",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://busplanner.com/resources/blog/capturing-route-knowledge-before-experienced-drivers-leave/"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "5 Ways to Plan School Transportation for School Closures & Consolidations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://busplanner.com/resources/blog/5-ways-plan-school-transportation-school-closures-consolidations/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://busplanner.com/resources/blog/how-to-get-school-transportation-winter-ready/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "5 Reasons Ridership Tracking Is Crucial for School Districts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://busplanner.com/resources/blog/5-reasons-ridership-tracking-is-crucial-for-school-districts/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "5 Ways to Evaluate Whether a School Boundary Change Delivered What It Promised",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://busplanner.com/resources/blog/evaluate-school-boundary-change-results/"
   }
  ],
  "profile": {

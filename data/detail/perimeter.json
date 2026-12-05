@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Perimeter and Everbridge Partnership Streamlines Evacuation Notifications for Emergency Managers",
    "kind": "press",
@@ -29,21 +29,12 @@
   },
   {
    "date": "2025-06-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Walton County, Florida launches Perimeter Map for hurricane season and emergency response",
    "kind": "contract",
    "kind_rule": "County, Florida launches",
    "url": "https://perimeterplatform.com/newsroom/walton-co-hurricane-season"
-  },
-  {
-   "date": "2025-06-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Perimeter featured for Incline Village evacuation drill on KOLO-TV news",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perimeterplatform.com/newsroom/perimeter-featured-for-incline-village-evacuation-drill-on-kolo-tv-news"
   },
   {
    "date": "2025-04-21",
@@ -73,40 +64,49 @@
    "url": "https://perimeterplatform.com/blog/how-to-communicate-during-hurricane"
   },
   {
-   "date": "2023-08-17",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "San Benito County begins contract with Perimeter",
-   "kind": "contract",
-   "kind_rule": "begins contract",
-   "url": "https://perimeterplatform.com/newsroom/san-benito-county-announces-partnership-with-perimeter"
-  },
-  {
-   "date": "2023-08-03",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "San Joaquin County begins contract with Perimeter",
-   "kind": "contract",
-   "kind_rule": "begins contract",
-   "url": "https://perimeterplatform.com/newsroom/san-joaquin-county-begins-contract-with-perimeter"
-  },
-  {
-   "date": "2023-08-02",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Douglas County begins contract with Perimeter",
-   "kind": "contract",
-   "kind_rule": "begins contract",
-   "url": "https://perimeterplatform.com/newsroom/douglas-county-begins-contract-with-perimeter"
-  },
-  {
-   "date": "2023-08-02",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Merced County OES activates Perimeter for Jan. floods, evacuation management Following a series of devastating floods, the Perimeter Platform was activated from Jan. 4 through 17, 2023 in Merced Count",
+   "date": "2024-11-15",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-05",
+   "headline": "Learning from the Past: Real-World Evacuation Case Studies",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://perimeterplatform.com/newsroom/merced-county-oes-activates-perimeter-for-jan-floods-evacuation-management"
+   "url": "https://perimeterplatform.com/blog/disaster-communication-plan"
+  },
+  {
+   "date": "2024-11-05",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-05",
+   "headline": "10 Best Mass Notification Systems for Emergency Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perimeterplatform.com/blog/mass-notification-systems"
+  },
+  {
+   "date": "2024-09-10",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-05",
+   "headline": "tools that empower first responders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perimeterplatform.com/blog/first-responder-software"
+  },
+  {
+   "date": "2024-04-19",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-05",
+   "headline": "11 Best Emergency Mapping Software Solutions for 2024",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perimeterplatform.com/blog/emergency-mapping-software"
+  },
+  {
+   "date": "2024-03-12",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-05",
+   "headline": "Emergency Evacuation Software: 2024 Buyer\u2019s Guide for Public Safety Organizations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perimeterplatform.com/blog/emergency-evacuation-software"
   }
  ],
  "profile": {

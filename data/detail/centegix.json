@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "From Protecting Presidents to Protecting Schools: 6 Lessons in Proactive School Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/blog/from-protecting-presidents-to-protecting-schools-6-lessons-in-proactive-school-safety"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -17,6 +26,60 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.centegix.com/blog/6-essential-elements-of-an-effective-layered-approach-to-school-safety"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "2026 School Safety Trends Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/resources/2026-school-safety-trends-report"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "2026 Healthcare Trends Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/resources/2026-healthcare-safety-trends"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "2025 School Safety Trends Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/resources/2025-school-safety-trends-report"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "2025 Healthcare Safety Trends",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/resources/2025-healthcare-safety-trends"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Meeting Joint Commission Workplace Violence Standards in 2026 eBook",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/resources/meeting-joint-commission-workplace-violence-standards-in-2026-ebook"
+  },
+  {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Healthcare Cross-Functional WPV Prevention Playbook",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.centegix.com/resources/healthcare-cross-functional-wpv-prevention-playbook"
   },
   {
    "date": "2026-11-18",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.centegix.com/blog/hlth-usa-2026-healthcare-innovation-emergency-management"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "School Safety Funding: How Michigan Leaders Prioritize Investments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/school-safety-funding-michigan-superintendents"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Beyond the Technology: How School Leaders Build Staff Trust and a Culture of Safety",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/school-alert-system-staff-trust-safety-culture"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "How Two Superintendents Built School Safety Systems Their Staff Trust",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/school-safety-plan-michigan-superintendents"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "The Future of School Safety: Why Emergency Management Systems Must Work Together",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/emergency-management-system-integrated-school-safety"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Safety Solutions: How Superintendents Turn Plans Into Action",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/safety-solutions-district-wide-action"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Why Community Partnerships Matter for School Safety\u2014and 5 You Can Improve Right Now",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/school-safety-community-partnerships"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Why School Safety Plans Fail Without Real-World Testing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.centegix.com/blog/school-safety-plan-real-world-testing"
   }
  ],
  "profile": {

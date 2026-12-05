@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-01",
    "headline": "Malware in, verdict out: Sophos at AVAR 2026",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "Hijacked Optimizely snippets served malicious code on major websites",
    "kind": "press",

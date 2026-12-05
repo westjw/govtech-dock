@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Fair and adaptive admission control for multi-tenant systems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/fair-and-adaptive-admission-control-multi-tenant-systems"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How to read Unity Catalog Iceberg tables on GCP",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-read-unity-catalog-iceberg-tables-gcp"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How partners use Lakebase Postgres branching on Azure Databricks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-partners-use-lakebase-postgres-branching-azure-databricks"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -29,7 +56,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Efficient column updates: add and update columns 10x faster",
    "kind": "product",
@@ -37,8 +64,26 @@
    "url": "https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster"
   },
   {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Reaching for the right tool: A practitioner's guide to ad-tech data collaboration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/reaching-right-tool-practitioners-guide-ad-tech-data-collaboration"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "Build end-to-end ML workflows with Genie Code",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/build-end-end-ml-workflows-genie-code"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Incremental rewind with Spark Declarative Pipelines",
    "kind": "press",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "cellcentric gets more teams building dashboards with Databricks AI/BI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/cellcentric-gets-more-teams-building-dashboards-databricks-aibi"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "Make your agents experts with Databricks Marketplace skills",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/make-your-agents-experts-databricks-marketplace-skills"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "Aurasell runs millisecond AI sales agents with Lakehouse//RT",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/aurasell-runs-millisecond-ai-sales-agents-lakehousert"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "Securing Coding Agents with OpenShell and Databricks Lakewatch",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/securing-coding-agents-with-openshell-and-databricks-lakewatch"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "Databricks wins five 2026 AWS Partner of the Year awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/databricks-wins-five-2026-aws-partner-year-awards"
   }
  ],
  "profile": {

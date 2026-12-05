@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "time",
+   "date_source": "card-date",
    "first_seen": "2026-11-10",
    "headline": "Telia Estonia trials Adtran 50G PON technology to prepare for next-generation broadband services",
    "kind": "press",

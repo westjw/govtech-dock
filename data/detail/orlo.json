@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-04",
+   "headline": "How to create authentic social content that resonates. Lessons from South Wales Police and Alive with Ideas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orlo.tech/blog/how-to-create-authentic-social-content-that-resonates-lessons-from-south-wales-police-and-alive-with-ideas/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -89,15 +98,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/best-media-monitoring-tools-for-public-sector-organisations/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "STAIRs and the TI&A Standard",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://orlo.tech/blog/stairs-and-the-tia-standard-your-comms-countdown-to-october-2026/"
   },
   {
    "date": "2026-09-24",

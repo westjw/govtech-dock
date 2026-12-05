@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-07-23",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-11",
    "headline": "The Process Automation Maturity Path: From Systems of Record to Systems of Action",
    "kind": "press",
