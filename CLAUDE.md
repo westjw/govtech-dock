@@ -3298,15 +3298,37 @@ Rules that hold here:
     permission and the fetch fails. A GET like that is a "simple request" and
     needs none.
   - **What this cannot reach:** an answer that never meets our code
-    (Cloudflare's own refusals; the free plan's day of Functions requests
-    spent with the project on "Fail open") carries no permission from
-    anywhere. The page treats a failed fetch as "could not read the list" and
-    says to sign in on SLED JOBS and reload, which is also what it says for
-    `not_signed_in`.
+    (Cloudflare's own refusals and challenges; an Access application whose
+    path takes in `/api/saved`, which answers a fetch with a redirect to its
+    login; the free plan's day of Functions requests spent with the project
+    on "Fail open") carries no permission from anywhere. The page sees a
+    failed fetch, says it could not reach SLED JOBS and shows no list. It
+    asks the person to sign in on SLED JOBS only for the `not_signed_in` it
+    was allowed to read, which is why the gate's refusal carries the
+    permission. (This line said the page answered a failed fetch with "sign
+    in and reload"; Job Hunter's page does not, checked 2026-12-05.)
+  - **What Job Hunter's page sends, read from its code (`web/app.js`,
+    `readBoardSaved`, 2026-12-05):** `fetch("https://<DOMAIN>/api/saved",
+    {credentials: "include", cache: "no-store"})`, no header of its own and
+    no query string. `cache: "no-store"` is not a header the page sets: the
+    browser adds `Cache-Control` and `Pragma` itself, after it has decided
+    there is no preflight, so the request stays simple. The same two names
+    written into the fetch's `headers` would make it preflighted, and the
+    preflight carries no cookie, so the gate refuses it and the fetch fails:
+    a Job Hunter change of that kind breaks this, and nothing on this side
+    should grow an OPTIONS answer to suit it. It reads the status and the
+    JSON body only (`saved` and `owner` on a 200, `error` on a 403), so no
+    Expose-Headers. It asks the apex (Job Hunter's `BOARD_SITE`), where the
+    host-only `__Host-sj_session` lives, since every sign-in happens there
+    (`onSite`).
   - No service token, no secret and no dashboard step: the person's own
     sign-in is the whole of the identity, and Job Hunter's own server only
     ever sees the list the page hands it (its CLAUDE.md, "Saved on SLED
-    JOBS").
+    JOBS"). **The order on deploy:** this ships on the board before (or with)
+    Job Hunter's page half. Until it is live, that page's "To score" group
+    says it could not reach SLED JOBS, for everybody. It needs the `DB`
+    binding (DEPLOY.md §3e) to answer a list at all; without one it answers
+    501 `not_configured`, which the page can read and says so.
   - **The check:** `check_saved_roles_reach_only_the_hunter_origin` runs
     `scripts/saved_cors_harness.mjs` three ways, each with no network: the
     route on its own; the REAL root middleware with `next()` dispatching to

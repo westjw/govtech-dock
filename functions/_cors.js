@@ -45,9 +45,11 @@
  * exactly these two headers" is a thing a test can assert.
  *
  * What this cannot reach: an answer that never meets our code (Cloudflare's own
- * refusals, the free plan's day of Functions requests spent with the project
- * on "Fail open") carries no CORS from anywhere. The page treats a failed fetch
- * as "could not read the list", and says to sign in on SLED JOBS and reload.
+ * refusals and challenges, an Access application whose path takes in this one,
+ * the free plan's day of Functions requests spent with the project on "Fail
+ * open") carries no CORS from anywhere. The page sees a failed fetch, says it
+ * could not reach SLED JOBS and shows no list; it asks for a sign-in only when
+ * it could read the 403 (checked against its web/app.js, 2026-12-05).
  */
 import { DOMAIN } from "./_brand.js";
 
