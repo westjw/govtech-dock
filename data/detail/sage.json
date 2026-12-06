@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-04",
    "headline": "Growing fast but short on cash? The cash flow challengesfacing professional services firms",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-03",
    "headline": "Senior living accounting: does billed revenue match census each month?",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-02",
    "headline": "Single audit checklist for community health centers: building the grant audit trail",
    "kind": "press",

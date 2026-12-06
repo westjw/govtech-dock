@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "AI Reality Check: Five Lessons from Dublin Unified\u2019s CTO on K-12 AI Policy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lightspeedsystems.com/blog/ai-reality-check-five-lessons-from-dublin-unifieds-cto-on-k-12-ai-policy/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lightspeedsystems.com/blog/empower-parents-with-visibility-and-home-controls-how-districts-build-trust-and-transparency/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "Multi-OS MDM for K-12: One Console for Every School Device",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lightspeedsystems.com/blog/multi-os-mdm-for-k-12-one-console-for-every-school-device/"
   }
  ],
  "profile": {

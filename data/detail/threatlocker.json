@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-04",
    "headline": "How to build a robust lights-out checklist",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-03",
    "headline": "How to detect and stop a rogue AI agent",
    "kind": "press",

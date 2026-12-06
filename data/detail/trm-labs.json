@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-05",
    "headline": "Russia\u2019s Global Sanctions Evasion Expands Into Uzbekistan via Asterium Exchange",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-05",
    "headline": "TRM Labs Supports FBI, HSI, and TDC in Operations Against Financially Motivated Sextortion",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-03",
    "headline": "Inside the Wildlife Trafficking Economy, Up 1,570% from 2024 to 2026: A Myawaddy Telegram Vendor",
    "kind": "press",

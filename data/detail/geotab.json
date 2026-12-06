@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-30",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Solving for the way customers work",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Fleet fuel monitoring: How it works and what to track",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Fleet software comparison: How to choose the right solution for your business",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "GPS vs. Bluetooth asset tracking: How to choose the right one for your fleet",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Top fleet accident prevention software for safer fleets",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "GPS fleet tracking small businesses: A complete guide",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "How can self-hosted AI give organizations more control over data?",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "CDL pre-trip inspection test: What to study and how to pass",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "9 best DOT compliance software tools for fleets [2026]",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-29",
    "headline": "OTR trucking: How to improve driver safety and fleet efficiency",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Beyond the Myths: Where Vape Detectors Fit in a School\u2019s Prevention Strategy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zeptive.com/post/beyond-the-myths-where-vape-detectors-fit-in-a-school-s-prevention-strategy"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zeptive.com/post/common-vape-detector-workarounds-and-why-they-don-t-work"
-  },
-  {
-   "date": "2026-06-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Do Vape Detectors Work?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zeptive.com/post/how-do-vape-detectors-work"
   }
  ],
  "profile": {

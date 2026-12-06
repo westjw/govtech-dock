@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-20",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "Claude for Manufacturing is here. Is your plant data ready?",
    "kind": "press",
@@ -10,8 +10,8 @@
    "url": "https://trackvia.com/blog/claude-for-manufacturing-plant-data-ready/"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date": "2026-11-20",
+   "date_source": "time",
    "first_seen": "2026-11-21",
    "headline": "From AI Beginner to Building an App in 20 Minutes: How Innoved Institute Is Putting TrackVia AI to Work",
    "kind": "press",
@@ -19,8 +19,8 @@
    "url": "https://trackvia.com/blog/innoved-institute-from-ai-beginner-to-building-an-app-in-20-minutes/"
   },
   {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
+   "date": "2026-11-19",
+   "date_source": "time",
    "first_seen": "2026-11-13",
    "headline": "Your Inspections Went Digital. Your Safety and Compliance Record Didn\u2019t.",
    "kind": "press",
@@ -28,13 +28,22 @@
    "url": "https://trackvia.com/blog/manufacturing-safety-compliance-audit-readiness/"
   },
   {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
+   "date": "2026-11-09",
+   "date_source": "time",
    "first_seen": "2026-11-11",
    "headline": "4 Best Practices to Grow Your Business and Control Costs: Lessons from Cascade Stucco",
    "kind": "press",
    "kind_rule": null,
    "url": "https://trackvia.com/blog/cascade-stucco-webinar-recap-grow-your-business-and-control-costs/"
+  },
+  {
+   "date": "2026-10-29",
+   "date_source": "time",
+   "first_seen": "2026-10-05",
+   "headline": "The Next Chapter for Field Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://trackvia.com/blog/the-next-chapter-for-field-operations/"
   },
   {
    "date": "2026-10-06",
@@ -47,16 +56,7 @@
   },
   {
    "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "The Next Chapter for Field Operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://trackvia.com/blog/the-next-chapter-for-field-operations/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-08",
    "headline": "Best Practices in Field Operations: Lessons from Vee-Jay Cement",
    "kind": "press",
@@ -73,8 +73,8 @@
    "url": "https://trackvia.com/press/trackvia-launches-next-generation-ai-ready-field-operations-platform/"
   },
   {
-   "date": "2026-08-27",
-   "date_source": "json-ld",
+   "date": "2026-09-30",
+   "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "Best Practices for Modern Field Operations",
    "kind": "press",
@@ -82,8 +82,8 @@
    "url": "https://trackvia.com/blog/best-practices-for-modern-field-operations/"
   },
   {
-   "date": "2026-08-24",
-   "date_source": "json-ld",
+   "date": "2026-08-27",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "You Didn\u2019t Outgrow the Spreadsheet. You Outgrew What Replaced It.",
    "kind": "press",
@@ -91,8 +91,8 @@
    "url": "https://trackvia.com/blog/you-didnt-outgrow-the-spreadsheet-you-outgrew-what-replaced-it/"
   },
   {
-   "date": "2026-08-20",
-   "date_source": "json-ld",
+   "date": "2026-08-24",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Disaster Response for State Agencies: A Field Workflow Guide",
    "kind": "press",

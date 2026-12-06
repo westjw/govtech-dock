@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "AI Skills Test for Sales Roles: Scenarios and Scoring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-test-for-sales"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Enterprise AI Readiness Assessment: What to Measure First",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/enterprise-ai-readiness-assessment"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "TestGorilla Alternatives for Hiring in the AI Era (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/testgorilla-alternatives"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Free AI Readiness Assessment Template (With Scoring)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-readiness-assessment-template"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Codility Alternatives for Assessing AI Skills in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/codility-alternatives"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "AI Readiness Assessment Framework: Five Dimensions and a Scoring Template",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-readiness-assessment-framework"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "How do you verify a candidate's AI skills claims?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-to-verify-ai-skills-claims"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/how-to-measure-ai-upskilling-roi"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "How to test if candidates blindly use AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-test-if-candidates-blindly-use-ai"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "AI skills assessment questions for hiring: 25 sample questions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-assessment-questions-for-hiring"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "AI skills assessment formats: quiz vs scenario vs simulation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-assessment-formats"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "How to Assess AI Skills for Non-Technical Roles (With Sample Tasks)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-assess-ai-skills-non-technical-roles"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "AI skills test examples: sample tasks for 8 roles",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-test-examples"
-  },
-  {
-   "date": "2026-11-28",
-   "date_source": "index-text",
-   "first_seen": "2026-11-28",
-   "headline": "Best AI skills assessment tools in 2026: an honest comparison by use case",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/best-ai-skills-assessment-tools"
-  },
-  {
-   "date": "2026-11-28",
-   "date_source": "index-text",
-   "first_seen": "2026-11-28",
-   "headline": "What is AI transformation, and how do you measure whether it is working?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/what-is-ai-transformation"
   }
  ],
  "profile": {

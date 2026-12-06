@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "Playbook December 4, 2026 Top CRM enrichment tools for the public sector Compare 5 CRM enrichment tools for government and education sales: where each sources public sector contacts, how often it re-v",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Playbook December 3, 2026 Selling to special districts: who decides, and what moves them Special districts are 44% of all local governments and the only type still growing. Most target lists miss them",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Playbook December 3, 2026 Selling to public libraries: funding, consortia and who signs Selling to public libraries? Their money is local and many buy through a consortium. See where the funding comes",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Playbook December 2, 2026 When a public sector GTM platform wins A horizontal platform is right for most B2B sales. For government and education, a public sector GTM platform often wins. Here is how t",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Playbook December 1, 2026 Building the business case for a government sales intelligence platform Build the business case for a government sales intelligence platform: a worksheet that turns rep hours",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-26",
    "headline": "Playbook November 25, 2026 Local government procurement: the vendor's guide Each city and county sets its own bid threshold, so the number that decides your deal changes from town to town. Here is how",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "Playbook November 23, 2026 How to calculate TAM from purchase order data Discover how to use purchase orders to size a government and education market from real dollars instead of an estimated deal si",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-20",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "Playbook November 20, 2026 Follow-up emails after a government trade show What to write to a public sector lead after a conference: enrich the badge list, find the buying indicator, then send the emai",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-19",
    "headline": "Playbook November 19, 2026 How many colleges are in the US? Build your TAM Federal data counts 5,711 Title IV colleges in the US, plus 68 system offices. Here is what each sector holds and which ones ",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-21",
    "headline": "Playbook November 19, 2026 Territory planning for government and education How to turn a government and education TAM into assigned territories, then rank each one so a rep knows which accounts to wor",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-18",
    "headline": "Playbook November 17, 2026 ICP template for government and education sales Discover an ICP template for government and education sales. The actual attributes in a customer that predict a deal and wher",
    "kind": "press",

@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-03",
    "headline": "CLEAR Travel Tips: Flying with a Dog",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-04",
    "headline": "CLEAR Travel Tips: How Early Should You Get to the Airport?",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-02",
    "headline": "CLEAR Travel Tips: What Is Travel Tuesday? How To Score a Deal This Season",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-27",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-27",
    "headline": "CLEAR Travel Tips: What Thanksgiving Leftovers Can You Bring on a Plane?",
    "kind": "press",
@@ -62,6 +62,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/thanksgiving-travel-checklist"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
+   "first_seen": "2026-11-19",
+   "headline": "CLEAR and Disney\u2019s \u201cHexed\u201d Team Up to Help Families Enjoy the Magic of Stress-Free Holiday Travel",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/clear-disney-hexed-family-travel"
   },
   {
    "date": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/nyc-on-a-layover"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "CLEAR and Disney\u2019s \u201cHexed\u201d Team Up to Help Families Enjoy the Magic of Stress-Free Holiday Travel",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/clear-disney-hexed-family-travel"
   }
  ],
  "profile": {

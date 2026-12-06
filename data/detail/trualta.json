@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Rocker Knives: Cutting Food With One Hand",
    "kind": "press",

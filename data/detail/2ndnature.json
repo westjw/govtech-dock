@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Track water stewardship goals using consistent local data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/track-water-stewardship-goals-using-consistent-local-data/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/ry-weather-screening-program/"
-  },
-  {
-   "date": "2026-10-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "Municipal Stormwater Compliance Tools: A Practical Buyer\u2019s Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/municipal-stormwater-compliance-tools-a-practical-buyers-guide/"
   }
  ],
  "profile": {

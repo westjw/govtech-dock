@@ -37,6 +37,15 @@
    "url": "https://brain.co/blog/tishman-speyer-builds-on-ai-strategy-through-partnership-with-brain-co"
   },
   {
+   "date": "2026-11-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-05",
+   "headline": "Tishman Speyer Builds on AI Strategy Through Partnership with Brain Co.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brain.co/news/engineering"
+  },
+  {
    "date": "2026-10-28",
    "date_source": "index-text",
    "first_seen": "2026-10-28",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://brain.co/blog/your-agent-isn-t-dumb-it-s-just-lost"
-  },
-  {
-   "date": "2026-05-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "sessiongrep: A Local-First Memory Layer for CLI Agents",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://brain.co/blog/sessiongrep-a-local-first-memory-layer-for-cli-agents"
   }
  ],
  "profile": {

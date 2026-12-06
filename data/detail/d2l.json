@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "LMS security vulnerabilities: how to identify and mitigate them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/lms-security-vulnerabilities/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Generative AI for content creation in learning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/generative-ai-content-creation/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Validated LMS for pharma and life sciences: A guide to 21 CFR Part 11",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/validated-lms/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Seven Bridge LMS Alternatives in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/bridge-lms-alternatives/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/blog/pros-and-cons-ai-education/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "GDPR LMS compliance: key requirements for protecting employee data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/gdpr-lms/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "The Power of Partnership: How D2L Brightspace and Eduframe Propel Employability",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/the-power-of-partnership-how-d2l-brightspace-and-eduframe-propel-employability/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "What H5P makes possible: Interactive learning in action",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/what-h5p-makes-possible-interactive-learning-in-action/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "How to choose an LMS for HIPAA compliance training",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/how-to-choose-an-lms-for-hipaa-compliance-training/"
   }
  ],
  "profile": {

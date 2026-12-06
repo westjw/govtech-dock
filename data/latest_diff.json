@@ -1,139 +1,104 @@
 {
-  "date": "2026-12-05",
-  "previous": "2026-12-04",
+  "date": "2026-12-06",
+  "previous": "2026-12-05",
   "changes": [
     {
-      "company": "LiveView Technologies (LVT)",
-      "id": "liveview-technologies",
-      "from": "None found",
-      "to": "Yes",
-      "note": "Enterprise Account Executive (American Fork, UT )"
-    },
-    {
-      "company": "Econolite",
-      "id": "econolite",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Executive (Colorado Springs, )"
-    },
-    {
-      "company": "City Detect",
-      "id": "city-detect",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Business Development Representativ only"
-    },
-    {
-      "company": "Infinite Campus",
-      "id": "infinite-campus",
-      "from": "Unknown",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "SOVRA",
-      "id": "sovra",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Executive (Canada | Remote)"
-    },
-    {
-      "company": "Flashpoint",
-      "id": "flashpoint",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Business Development Representativ only"
-    },
-    {
-      "company": "COLBI Technologies",
-      "id": "colbi-technologies",
+      "company": "Active Network",
+      "id": "active-network",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "Starbridge",
-      "id": "starbridge",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "company": "Octave",
+      "id": "octave",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Senior Account Executive, Public S (Remote; Madison, A)"
     },
     {
-      "company": "Procore",
-      "id": "procore",
+      "company": "UVeye",
+      "id": "uveye",
       "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "page scan found no listings"
+      "to": "Yes",
+      "note": "Area Sales Manager (MN, ND, SD) (Minnesota, MN)"
     },
     {
-      "company": "UFA, Inc.",
-      "id": "ufa-inc",
+      "company": "Sentinel Offender Services",
+      "id": "sentinel-offender-services",
       "from": "Unknown",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Amano McGann",
-      "id": "amano-mcgann",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Sales Executive (Fort Lauderdale Br)"
-    },
-    {
-      "company": "Millerbernd Manufacturing",
-      "id": "millerbernd-manufacturing",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "Account Manager (CP) - Sauk Rapids (CPSR CP, Sauk Rapi)"
-    },
-    {
-      "company": "mdf commerce",
-      "id": "mdf-commerce",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Executive (Canada | Remote)"
-    },
-    {
-      "company": "Hidden Level",
-      "id": "hidden-level",
+      "company": "Hach (Veralto)",
+      "id": "hach",
       "from": "Unknown",
       "to": "Sales (non-AE)",
-      "note": "Director of Customer Success only"
+      "note": "sales roles, none AE"
     },
     {
       "company": "Ad Astra Information Systems",
       "id": "ad-astra-information-systems",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://workfo"
-    },
-    {
-      "company": "Convey",
-      "id": "convey",
-      "from": "Yes",
+      "from": "Unknown",
       "to": "Sales (non-AE)",
-      "note": "Solutions Architect only"
+      "note": "Client Success Lead only"
     },
     {
-      "company": "Wasabi Technologies",
-      "id": "wasabi-technologies",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Senior Business Systems Engineer ( only"
-    },
-    {
-      "company": "Pear Suite",
-      "id": "pear-suite",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "company": "MedSuite",
+      "id": "medsuite",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
       "company": "Tellabs",
       "id": "tellabs",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 429 rate limited for https://workfo"
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Solutions Architect only"
+    },
+    {
+      "company": "Scoir",
+      "id": "scoir",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Overgrad",
+      "id": "overgrad",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Waymap",
+      "id": "waymap",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "TORSH",
+      "id": "torsh",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Eduphoria",
+      "id": "eduphoria",
+      "from": "Unknown",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Project Lead The Way (PLTW)",
+      "id": "project-lead-the-way",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "Account Executive - Eastern Region"
     }
   ]
 }

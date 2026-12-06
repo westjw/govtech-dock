@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "card-date",
+   "first_seen": "2026-12-05",
+   "headline": "Horizon Agent for macOS: Apple silicon access in Horizon 8",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/introducing-horizon-agent-macos/"
+  },
+  {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-01",
    "headline": "What is an agentic endpoint? A guide for IT leaders",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-24",
    "headline": "Why cost cutting falls short in financial services IT",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "What major IT outages reveal about digital resilience",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-19",
    "headline": "9 Workspace ONE challenges and how Accelerator solves them",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-dex-for-all-desktops/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Agents run on the endpoint. Secure them there.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/news/omnissa-one-safe-place-to-run-release/"
   }
  ],
  "profile": {

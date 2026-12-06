@@ -10,15 +10,6 @@
    "url": "https://www.myoneflow.com/blog/medicaid-snap-work-requirements-workforce-boards"
   },
   {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
-  },
-  {
    "date": "2026-11-26",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -53,6 +44,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/government-case-management-software-security-requirements"
+  },
+  {
+   "date": "2026-11-06",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
   },
   {
    "date": "2026-10-30",

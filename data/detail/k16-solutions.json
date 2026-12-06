@@ -92,7 +92,7 @@
   },
   {
    "date": "2025-04-22",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Meharry Medical College Modernizes Data Strategy with Scaffold DataX for Banner SIS and Blackboard LMS",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2025-03-05",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Higher Ed Visionaries Paul LeBlanc and Jim Milton Invest in K16 Solutions; LeBlanc Joins Board",
    "kind": "press",

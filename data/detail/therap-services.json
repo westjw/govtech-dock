@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Incident Reporting Software for Human Services: What to Look For",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.therapservices.net/blog/incident-reporting-software-for-human-services-what-to-look-for/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "Human Services Software 101: Documentation, Billing, and Compliance in One System",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.therapservices.net/blog/human-services-software-101-documentation-billing-and-compliance-in-one-system/"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -37,7 +55,7 @@
    "url": "https://www.therapservices.net/blog/what-is-quality-assurance-qa-in-idd-services-a-role-by-role-guide/"
   },
   {
-   "date": "2026-11-10",
+   "date": "2026-11-05",
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Choosing an EVV System for IDD and HCBS Services: 8 Questions to Ask Before You Switch Vendors",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/what-is-an-incident-report-ger-and-why-timing-matters/"
-  },
-  {
-   "date": "2026-10-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-18",
-   "headline": "7 Signs Your Agency Has Outgrown Paper (or Spreadsheet) Documentation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.therapservices.net/blog/7-signs-your-agency-has-outgrown-paper-or-spreadsheet-documentation/"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "Person-Centered Planning: What It Actually Means for Your Team",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.therapservices.net/blog/person-centered-planning-what-it-actually-means-for-your-team/"
   }
  ],
  "profile": {

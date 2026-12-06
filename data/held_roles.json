@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-05",
+ "generated": "2026-12-06",
  "roles": [
   {
    "id": "agiloft::Enterprise Account Executive - Southeast::2398dec1",
@@ -51,6 +51,19 @@
    "location": "US, TX, Austin",
    "url": "https://www.amazon.jobs/en/jobs/10620407/aws-sr-account-manager-commercial-ssi-texas",
    "first_seen": "2026-12-04",
+   "source": "ats"
+  },
+  {
+   "id": "amazon-web-services::Sr. ProServe Account Executive, TMEGS::eb91e13e",
+   "opening_id": "amazon-web-services::Sr. ProServe Account Executive, TMEGS",
+   "company": "Amazon Web Services (AWS)",
+   "company_id": "amazon-web-services",
+   "title": "Sr. ProServe Account Executive, TMEGS",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "US, NY, New York; US, CA, Santa Monica; US, IL, Chicago",
+   "url": "https://www.amazon.jobs/en/jobs/10617737/sr-proserve-account-executive-tmegs",
+   "first_seen": "2026-12-06",
    "source": "ats"
   },
   {
@@ -895,19 +908,6 @@
    "is_us": true,
    "location": "Tallahassee, Florida, United States of America",
    "url": "https://careers.fiserv.com/us/en/job/R-10407704/Outside-Sales-Representative-BC-Daytona-Beach-Weekend",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Product Account Executive::f84224a1",
-   "opening_id": "fiserv::Product Account Executive",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Product Account Executive",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Remote, Mississippi",
-   "url": "https://careers.fiserv.com/us/en/job/R-10408169/Product-Account-Executive",
    "first_seen": "2026-12-04",
    "source": "ats"
   },
@@ -5007,19 +5007,6 @@
    "source": "ats"
   },
   {
-   "id": "samsara::Enterprise Core Account Executive, UK::3812cdd5",
-   "opening_id": "samsara::Enterprise Core Account Executive, UK",
-   "company": "Samsara",
-   "company_id": "samsara",
-   "title": "Enterprise Core Account Executive, UK",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "",
-   "url": "https://www.samsara.com/company/careers/roles/8359070?gh_jid=8359070&gh_board=samsara",
-   "first_seen": "2026-11-19",
-   "source": "ats"
-  },
-  {
    "id": "samsara::Mid Market Account Executive - Benelux::a7df5323",
    "opening_id": "samsara::Mid Market Account Executive - Benelux",
    "company": "Samsara",
@@ -5098,32 +5085,6 @@
    "source": "ats"
   },
   {
-   "id": "samsara::Select Major Account Executive, UK&I::3679c3b6",
-   "opening_id": "samsara::Select Major Account Executive, UK&I",
-   "company": "Samsara",
-   "company_id": "samsara",
-   "title": "Select Major Account Executive, UK&I",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Remote - UK",
-   "url": "https://www.samsara.com/company/careers/roles/8359153?gh_jid=8359153&gh_board=samsara",
-   "first_seen": "2026-11-07",
-   "source": "ats"
-  },
-  {
-   "id": "samsara::Senior Partner Account Manager::0282002b",
-   "opening_id": "samsara::Senior Partner Account Manager",
-   "company": "Samsara",
-   "company_id": "samsara",
-   "title": "Senior Partner Account Manager",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "London, England, United Kingdom",
-   "url": "https://www.samsara.com/company/careers/roles/8359154?gh_jid=8359154&gh_board=samsara",
-   "first_seen": "2026-11-10",
-   "source": "ats"
-  },
-  {
    "id": "samsara::Specialist Seller, Enterprise Core (AI Products)::21d77ac8",
    "opening_id": "samsara::Specialist Seller, Enterprise Core (AI Products)",
    "company": "Samsara",
@@ -5159,19 +5120,6 @@
    "is_us": null,
    "location": "",
    "url": "https://jobs.sap.com/en/jobs/744000165316999/sap-concur-senior-solution-sales-executive-nationals-southeast-region/",
-   "first_seen": "2026-12-05",
-   "source": "ats"
-  },
-  {
-   "id": "sap-concur::SAP Concur- Senior Solution Sales Executive, Nationals(West Region)::b7c80896",
-   "opening_id": "sap-concur::SAP Concur- Senior Solution Sales Executive, Nationals(West Region)",
-   "company": "SAP Concur",
-   "company_id": "sap-concur",
-   "title": "SAP Concur- Senior Solution Sales Executive, Nationals(West Region)",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "",
-   "url": "https://jobs.sap.com/en/jobs/744000165310180/sap-concur-senior-solution-sales-executive-nationals-west-region/",
    "first_seen": "2026-12-05",
    "source": "ats"
   },
@@ -6239,19 +6187,6 @@
    "location": "10 Locations",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-NY-New-York-City/Account-Executive---Identity_JR-0111149",
    "first_seen": "2026-11-05",
-   "source": "ats"
-  },
-  {
-   "id": "workday::Account Executive, Identity (West)::75ade24e",
-   "opening_id": "workday::Account Executive, Identity (West)",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "Account Executive, Identity (West)",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "11 Locations",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Account-Executive---Identity_JR-0111166-1",
-   "first_seen": "2026-12-03",
    "source": "ats"
   },
   {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "10 Best Tip Pool Calculators for Restaurants (2026)",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "Payroll Backup Plan for When the Only Person Who Knows It Is Out",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "Payroll Price Creep: Spotting Per-Employee Fees Before Renewal",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "How to Compare Payroll Quotes When Every Vendor Prices Differently",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "5 Best Complete Payroll Services Alternatives for Arkansas Businesses in 2026",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Moving Payroll History to a New Provider: What to Get and When",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Netchex vs. Complete Payroll Services: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Netchex Takes No. 1 in G2 Workforce Management Momentum Report, Outranking Payroll Generalists",
    "kind": "press",

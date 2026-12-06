@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-05",
+   "headline": "No More Spreadsheets: How Map-Based Tracking Replaces Manual Job Tracking for Contractors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/no-more-spreadsheets-how-map-based-tracking-replaces-manual-job-tracking-for-contractors"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/remote-inspection-tool-pricing-offline"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-26",
-   "headline": "What's the Best AI-Enabled Remote Video Inspection for Roofers?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/whats-the-best-ai-enabled-remote-video-inspection-for-roofers"
   }
  ],
  "profile": {

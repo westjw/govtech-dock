@@ -1,8 +1,8 @@
 {
  "news": [
   {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date": "2026-12-03",
+   "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "Parcel data update | December 2026",
    "kind": "product",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-08-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Parcel data update | August 2026",
    "kind": "product",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-03",
+   "date_source": "time",
+   "first_seen": "2026-12-05",
+   "headline": "Liberty Defense Announces Results of Annual General Meeting of Shareholders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://libertydefense.com/news/liberty-defense-announces-results-of-annual-general-meeting-of-shareholders/"
+  },
+  {
    "date": "2026-10-16",
    "date_source": "time",
    "first_seen": "2026-10-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://libertydefense.com/resources/insights/proactive-security-measures-to-protect-communities/"
-  },
-  {
-   "date": "2026-04-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Liberty Defense Announces Closing of its U.S. Initial Public Offering",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://libertydefense.com/news/liberty-defense-announces-closing-of-its-u-s-initial-public-offering/"
   }
  ],
  "profile": {
