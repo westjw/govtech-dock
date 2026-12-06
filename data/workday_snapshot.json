@@ -2,7 +2,7 @@
  "_comment": "Written by scripts/workday_snapshot.py on the owner's machine; read by ats.fetch when GOVTECH_DOCK_WORKDAY_SNAPSHOT=1 (refresh.yml). Never edit by hand.",
  "boards": {
   "[\"adtran\", \"wd3\", \"ADTRAN\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -91,7 +91,7 @@
    ]
   },
   "[\"alteryx\", \"wd108\", \"AlteryxCareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -320,7 +320,7 @@
    ]
   },
   "[\"americanfidelity\", \"wd5\", \"External\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -668,7 +668,7 @@
    ]
   },
   "[\"aveva\", \"wd3\", \"AVEVA_careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -1373,7 +1373,7 @@
    ]
   },
   "[\"aveva\", \"wd3\", \"ETAP_Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -1553,7 +1553,7 @@
    ]
   },
   "[\"badgermeter\", \"wd5\", \"us_careersite\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -1761,7 +1761,7 @@
    ]
   },
   "[\"baicommunications\", \"wd3\", \"External\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -1829,7 +1829,7 @@
    ]
   },
   "[\"bb\", \"wd3\", \"BlackBerry\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -1890,7 +1890,7 @@
    ]
   },
   "[\"bentleysystems\", \"wd5\", \"bentley\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -2084,7 +2084,7 @@
    ]
   },
   "[\"blackbaud\", \"wd1\", \"ExternalCareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -2509,7 +2509,7 @@
    ]
   },
   "[\"bonterra\", \"wd1\", \"bonterratech\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -2584,7 +2584,7 @@
    ]
   },
   "[\"bostondynamics\", \"wd1\", \"Boston_Dynamics\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -2841,7 +2841,7 @@
    ]
   },
   "[\"cloudera\", \"wd5\", \"External_Career\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -3070,7 +3070,7 @@
    ]
   },
   "[\"crowdstrike\", \"wd5\", \"crowdstrikecareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -4538,7 +4538,7 @@
    ]
   },
   "[\"cubic\", \"wd1\", \"cubic_USA_careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -4753,7 +4753,7 @@
    ]
   },
   "[\"dataminr\", \"wd12\", \"Dataminr\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -4849,7 +4849,7 @@
    ]
   },
   "[\"diligent\", \"wd115\", \"Diligent_Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -5225,7 +5225,7 @@
    ]
   },
   "[\"dtn\", \"wd1\", \"DTN_Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -5328,7 +5328,7 @@
    ]
   },
   "[\"eset\", \"wd3\", \"ESET_External\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -5536,7 +5536,7 @@
    ]
   },
   "[\"flir\", \"wd1\", \"flircareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -6710,7 +6710,7 @@
    ]
   },
   "[\"genesys\", \"wd1\", \"Genesys\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -7639,7 +7639,7 @@
    ]
   },
   "[\"giro\", \"wd10\", \"GIRO\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -7784,7 +7784,7 @@
    ]
   },
   "[\"harriscomputer\", \"wd3\", \"1\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -8433,11 +8433,11 @@
    ]
   },
   "[\"harriscomputer\", \"wd3\", \"Smartworks\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": []
   },
   "[\"itron\", \"wd5\", \"Itron\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -8638,7 +8638,7 @@
    ]
   },
   "[\"kyriba\", \"wd5\", \"Kyriba-Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -8769,7 +8769,7 @@
    ]
   },
   "[\"lytx\", \"wd1\", \"Lytx\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -8795,7 +8795,7 @@
    ]
   },
   "[\"merative\", \"wd12\", \"External_Career_Site\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -8954,7 +8954,7 @@
    ]
   },
   "[\"mitel\", \"wd3\", \"mitelcareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -9274,7 +9274,7 @@
    ]
   },
   "[\"modaxo\", \"wd3\", \"Modaxo\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -9321,11 +9321,11 @@
    ]
   },
   "[\"modaxo\", \"wd3\", \"TransTrack\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": []
   },
   "[\"modivcare\", \"wd1\", \"careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -9372,7 +9372,7 @@
    ]
   },
   "[\"motorolasolutions\", \"wd5\", \"Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -9615,20 +9615,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Florida Remote Work",
-     "title": "Senior Account Manager (Collier & Lee Counties)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Florida-Remote-Work/Senior-Account-Manager--Collier---Lee-Counties-_R70766"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Kansas Remote Work",
-     "title": "Channel Account Manager (Kansas/Western Missouri)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Kansas-Remote-Work/Channel-Account-Manager--Kansas-Western-Missouri-_R70323"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "North Carolina Remote Work, More...",
      "title": "Software Customer Service Manager",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/North-Carolina-Remote-Work/Software-Customer-Service-Manager_R69576"
@@ -9643,9 +9629,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Offsite France (ZFR99)",
-     "title": "Retail Vertical Channel Account Manager - Continental Europe",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Offsite-France-ZFR99/Retail-Vertical-Channel-Account-Manager---Continental-Europe_R66488"
+     "location": "Florida Remote Work",
+     "title": "Senior Account Manager (Collier & Lee Counties)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Florida-Remote-Work/Senior-Account-Manager--Collier---Lee-Counties-_R70766"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Kansas Remote Work",
+     "title": "Channel Account Manager (Kansas/Western Missouri)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Kansas-Remote-Work/Channel-Account-Manager--Kansas-Western-Missouri-_R70323"
     },
     {
      "comp": null,
@@ -9657,9 +9650,30 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Offsite France (ZFR99)",
+     "title": "Retail Vertical Channel Account Manager - Continental Europe",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Offsite-France-ZFR99/Retail-Vertical-Channel-Account-Manager---Continental-Europe_R66488"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Chicago, IL",
      "title": "Customer Engagement Specialist",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Customer-Engagement-Specialist_R71349"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "San Diego, CA, More...",
+     "title": "Presales Business Manager: DoD SkillBridge",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/San-Diego-CA/Presales-Business-Manager--DoD-SkillBridge_R68667"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Quebec Remote Work",
+     "title": "Customer Engagement Specialist / Sp\u00e9cialiste de l'engagement client",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Quebec-Remote-Work/Customer-Engagement-Specialist_R70848-1"
     },
     {
      "comp": null,
@@ -9681,20 +9695,6 @@
      "location": "Dallas, TX, More...",
      "title": "Professional Services Specialist - Dedicated Account - Dallas, TX",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Dallas-TX/Professional-Services-Specialist---Dedicated-Account---Dallas--TX_R69211"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "San Diego, CA, More...",
-     "title": "Presales Business Manager: DoD SkillBridge",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/San-Diego-CA/Presales-Business-Manager--DoD-SkillBridge_R68667"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Quebec Remote Work",
-     "title": "Customer Engagement Specialist / Sp\u00e9cialiste de l'engagement client",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Quebec-Remote-Work/Customer-Engagement-Specialist_R70848-1"
     },
     {
      "comp": null,
@@ -9727,20 +9727,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Illinois, US Offsite, More...",
-     "title": "Senior Account Manager - DoD (Japan Expat Assignment)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Illinois-US-Offsite/Senior-Account-Manager---DoD--Japan-Expat-Assignment-_R69479"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Netherlands Offsite (ZNL99)",
-     "title": "Channel Account Manager - Video Security & Access Control (Netherlands)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Netherlands-Offsite-ZNL99/Channel-Account-Manager---Avigilon--Netherlands-_R66871"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Quebec Remote Work, More...",
      "title": "Customer Success Advocate",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Quebec-Remote-Work/Customer-Success-Advocate_R71009-1"
@@ -9751,6 +9737,20 @@
      "location": "Ontario Remote Work",
      "title": "Customer Success Advocate",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Ontario-Remote-Work/Customer-Success-Advocate_R70102-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Illinois, US Offsite, More...",
+     "title": "Senior Account Manager - DoD (Japan Expat Assignment)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Illinois-US-Offsite/Senior-Account-Manager---DoD--Japan-Expat-Assignment-_R69479"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Netherlands Offsite (ZNL99)",
+     "title": "Channel Account Manager - Video Security & Access Control (Netherlands)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Netherlands-Offsite-ZNL99/Channel-Account-Manager---Avigilon--Netherlands-_R66871"
     },
     {
      "comp": null,
@@ -10056,16 +10056,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Florida Remote Work",
-     "title": "CAD Infrastructure Administrator",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Florida-Remote-Work/CAD-Infrastructure-Administrator_R69213"
+     "location": "California Southern Remote Work, More...",
+     "title": "Director of Business Development, USSOCOM",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/California-Southern-Remote-Work/Director-of-Business-Development--USSOCOM_R70283"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "California Southern Remote Work, More...",
-     "title": "Director of Business Development, USSOCOM",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/California-Southern-Remote-Work/Director-of-Business-Development--USSOCOM_R70283"
+     "location": "Florida Remote Work",
+     "title": "CAD Infrastructure Administrator",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Florida-Remote-Work/CAD-Infrastructure-Administrator_R69213"
     },
     {
      "comp": null,
@@ -12107,7 +12107,7 @@
    ]
   },
   "[\"mrisoftware\", \"wd501\", \"External_CareerSite\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -12336,7 +12336,7 @@
    ]
   },
   "[\"muellerwaterproducts\", \"wd5\", \"Mueller\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -12544,7 +12544,7 @@
    ]
   },
   "[\"nelnet\", \"wd1\", \"MyNelnet\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -12668,7 +12668,7 @@
    ]
   },
   "[\"oclc\", \"wd1\", \"OCLC_Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -12729,7 +12729,7 @@
    ]
   },
   "[\"paloaltonetworks\", \"wd5\", \"panwexternalcareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -20413,7 +20413,7 @@
    ]
   },
   "[\"pluralsight\", \"wd1\", \"Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -20467,7 +20467,7 @@
    ]
   },
   "[\"proofpoint\", \"wd5\", \"proofpointcareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -21354,7 +21354,7 @@
    ]
   },
   "[\"qualifacts\", \"wd5\", \"Qualifacts_External_Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -21387,7 +21387,7 @@
    ]
   },
   "[\"repay\", \"wd115\", \"REPAYCareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -21469,7 +21469,7 @@
    ]
   },
   "[\"sailpoint\", \"wd1\", \"SailPoint\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -22118,7 +22118,7 @@
    ]
   },
   "[\"sharecare\", \"wd1\", \"Sharecare_Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -22144,7 +22144,7 @@
    ]
   },
   "[\"smiinc\", \"wd108\", \"smicareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -22156,7 +22156,7 @@
    ]
   },
   "[\"streamlinehealthcare\", \"wd501\", \"Streamline_Healthcare_External_Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -22189,7 +22189,7 @@
    ]
   },
   "[\"syniverse\", \"wd1\", \"SyniverseCareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -22208,7 +22208,7 @@
    ]
   },
   "[\"thales\", \"wd3\", \"Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -25111,7 +25111,7 @@
    ]
   },
   "[\"thomsonreuters\", \"wd5\", \"External_Career_Site\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -27041,7 +27041,7 @@
    ]
   },
   "[\"tricentis\", \"wd1\", \"Tricentis_Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -27270,7 +27270,7 @@
    ]
   },
   "[\"trimble\", \"wd1\", \"TrimbleCareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -27814,7 +27814,7 @@
    ]
   },
   "[\"valmont\", \"wd1\", \"ValmontCareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -28288,7 +28288,7 @@
    ]
   },
   "[\"vanderlande\", \"wd3\", \"careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -28601,7 +28601,7 @@
    ]
   },
   "[\"veritone\", \"wd1\", \"Veritone_Career_Site\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -28620,7 +28620,7 @@
    ]
   },
   "[\"volarisgroup\", \"wd3\", \"Intellicene\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -28639,7 +28639,7 @@
    ]
   },
   "[\"wastequip\", \"wd108\", \"Wastequip_Careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -28672,7 +28672,7 @@
    ]
   },
   "[\"wellsky\", \"wd1\", \"WellSkyCareers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -28726,7 +28726,7 @@
    ]
   },
   "[\"workday\", \"wd5\", \"Workday\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -29361,13 +29361,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Ireland, Dublin",
-     "title": "Technical Implementation Manager - HiredScore",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Ireland-Dublin/Technical-Implementation-Manager_JR-0109138"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Canada, ON, Toronto",
      "title": "Principal Managing Partner",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Canada-ON-Toronto/Principal-Managing-Partner_JR-0111117"
@@ -29641,13 +29634,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "3 Locations",
-     "title": "Sr Product Manager, Contract to Cash",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Sr-Product-Manager--Contract-to-Cash_JR-0111263"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "2 Locations",
      "title": "Principal Architect, Source to Pay",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal-Architect--Source-to-Pay_JR-0110951-1"
@@ -29798,13 +29784,6 @@
      "location": "USA, CA, Pleasanton",
      "title": "Product Manager, Financial Integrations",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Product-Manager--Financial-Integrations_JR-0110948"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "12 Locations",
-     "title": "Senior Customer Success Manager",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Senior-Customer-Success-Manager_JR-0111888"
     },
     {
      "comp": null,
@@ -29998,7 +29977,7 @@
    ]
   },
   "[\"workiva\", \"wd503\", \"careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -30507,7 +30486,7 @@
    ]
   },
   "[\"xylem\", \"wd5\", \"xylem-careers\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -32171,7 +32150,7 @@
    ]
   },
   "[\"zoll\", \"wd5\", \"ZOLLMedicalCorp\"]": {
-   "read_at": "2026-12-06T04:40:06+00:00",
+   "read_at": "2026-12-06T12:10:06+00:00",
    "rows": [
     {
      "comp": null,
@@ -33114,5 +33093,5 @@
    ]
   }
  },
- "generated": "2026-12-06T04:40:06+00:00"
+ "generated": "2026-12-06T12:10:06+00:00"
 }
