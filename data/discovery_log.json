@@ -2018,9 +2018,12 @@
   "note": "careers page at reers, no ATS marker"
  },
  "justicetext": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "careers link goes to polymer.co: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "polymer.co"
+  ]
  },
  "bids-tenders": {
   "on": "2026-11-01",
@@ -2070,12 +2073,12 @@
   "note": "no board found"
  },
  "rep-d": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "unstackr": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -2257,9 +2260,12 @@
   "note": "no board found"
  },
  "ike-smart-city": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "rippling:orange-barrel-media reads (16 posting(s)), but does not match 'IKE Smart City'; likely a parent or another company"
+  "note": "careers link goes to orangebarrelmedia.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "orangebarrelmedia.com"
+  ]
  },
  "munibit": {
   "on": "2026-11-22",
@@ -2359,9 +2365,10 @@
   "retry_soon": true
  },
  "acendre": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "blocked at /careers (HTTP 429)",
+  "retry_soon": true
  },
  "vidcruiter": {
   "on": "2026-08-20",
@@ -2628,9 +2635,12 @@
   "weak": true
  },
  "bonfire-interactive": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "bamboohr:euna reads (48 posting(s)), but does not match 'Bonfire Interactive'; likely a parent or another company"
+  "note": "website on file lands on eunasolutions.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "eunasolutions.com"
+  ]
  },
  "mdf-commerce": {
   "on": "2026-08-20",
@@ -2638,9 +2648,12 @@
   "note": "ashby:sovra reads (8 posting(s)), but does not match 'mdf commerce'; likely a parent or another company"
  },
  "ionwave-technologies": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "bamboohr:euna reads (48 posting(s)), but does not match 'Ionwave Technologies'; likely a parent or another company"
+  "note": "website on file lands on eunasolutions.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "eunasolutions.com"
+  ]
  },
  "vendor-registry": {
   "on": "2026-11-22",
@@ -2693,14 +2706,20 @@
   "note": "greenhouse:fluxx, 3 posting(s) readable"
  },
  "ecivis": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "bamboohr:euna reads (48 posting(s)), but does not match 'eCivis'; likely a parent or another company"
+  "note": "website on file lands on eunasolutions.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "eunasolutions.com"
+  ]
  },
  "amplifund": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "bamboohr:euna reads (48 posting(s)), but does not match 'AmpliFund (StreamLink Software)'; likely a parent or another company"
+  "note": "website on file lands on eunasolutions.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "eunasolutions.com"
+  ]
  },
  "citybase": {
   "on": "2026-11-29",
@@ -2740,9 +2759,10 @@
   "weak": true
  },
  "aci-worldwide": {
-  "on": "2026-10-19",
-  "found": false,
-  "note": "oracle:ebwg reads (0 posting(s)), but does not match 'ACI Worldwide'; likely a parent or another company"
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/about-aci/careers)",
+  "weak": true
  },
  "paynearme": {
   "on": "2026-08-20",
@@ -2811,10 +2831,12 @@
   "retry_soon": true
  },
  "srs-computing": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/careers)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "website on file lands on www.tributetech.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "tributetech.com"
+  ]
  },
  "all-funeral-services": {
   "on": "2026-11-22",
@@ -2891,9 +2913,12 @@
   "retry_soon": true
  },
  "govbuilt": {
-  "on": "2026-08-19",
-  "found": true,
-  "note": "careers page at om/careers, no ATS marker"
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to mccinnovations.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "mccinnovations.com"
+  ]
  },
  "gridics": {
   "on": "2026-11-22",
@@ -2980,7 +3005,7 @@
   "retry_soon": true
  },
  "equivant": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -2991,9 +3016,12 @@
   "retry_soon": true
  },
  "imagesoft": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "note": "website on file lands on partners.i3verticals.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "i3verticals.com"
+  ]
  },
  "karpel-solutions": {
   "on": "2026-08-19",
@@ -3007,17 +3035,17 @@
   "weak": true
  },
  "judicial-systems": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "juryq": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "promise": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -3045,12 +3073,12 @@
   "retry_soon": true
  },
  "courtcall": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "legalserver": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -3092,10 +3120,12 @@
   "note": "workday:michelinhr reads (78 posting(s)) and matches the acquirer named in 'RoadBotics (Michelin)'; confirm it is scoped to this product line before wiring it up"
  },
  "brightly": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/en-us/company/jobs/)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "website on file lands on www.assetmanagement.siemens.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "siemens.com"
+  ]
  },
  "deepwalk": {
   "on": "2026-11-22",
@@ -3339,10 +3369,12 @@
   "retry_soon": true
  },
  "accruent": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/accruent/)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to fortive.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "fortive.com"
+  ]
  },
  "ifs": {
   "on": "2026-09-27",
@@ -3350,10 +3382,12 @@
   "note": "smartrecruiters:IFS1, 275 posting(s) readable"
  },
  "emaint": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to fortive.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "fortive.com"
+  ]
  },
  "roadbotics-by-michelin": {
   "on": "2026-08-20",
@@ -3401,9 +3435,10 @@
   "note": "no board found"
  },
  "hach": {
-  "on": "2026-08-19",
+  "on": "2026-12-06",
   "found": true,
-  "note": "careers page at .com/global/en/hach?origin=dropdown&c1=careers&clickedon=careers, no ATS marker"
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
  },
  "fathom": {
   "on": "2026-08-20",
@@ -3961,9 +3996,12 @@
   "note": "no board found"
  },
  "opencounter": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "bamboohr:euna reads (48 posting(s)), but does not match 'OpenCounter'; likely a parent or another company"
+  "note": "careers link goes to accela.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "accela.com"
+  ]
  },
  "apply4-technology": {
   "on": "2026-11-22",
@@ -4699,9 +4737,12 @@
   "note": "no board found"
  },
  "aladtec": {
-  "on": "2026-08-19",
-  "found": true,
-  "note": "careers page at /careers, no ATS marker"
+  "on": "2026-12-06",
+  "found": false,
+  "note": "website on file lands on tcpsoftware.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "tcpsoftware.com"
+  ]
  },
  "digitech": {
   "on": "2026-10-25",
@@ -4830,10 +4871,12 @@
   "weak": true
  },
  "uptrust": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/careers)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "website on file lands on fieldware.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "fieldware.com"
+  ]
  },
  "bi-incorporated": {
   "on": "2026-08-20",
@@ -5034,10 +5077,12 @@
   "weak": true
  },
  "noggin": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/en_us/about/careers.html)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to motorolasolutions.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "motorolasolutions.com"
+  ]
  },
  "passport": {
   "on": "2026-11-15",
@@ -5107,37 +5152,37 @@
   "note": "no board found"
  },
  "railroad-software": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "sil4-systems": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "note": "no board found"
  },
  "citiri": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "csit": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "knaq": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "rok-brothers": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "in-a-blink": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5153,12 +5198,12 @@
   "weak": true
  },
  "streamax-america": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "protran-technology": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5169,9 +5214,9 @@
   "weak": true
  },
  "urban-transportation-associates": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "note": "no board found"
  },
  "visual-counter": {
   "on": "2026-10-18",
@@ -5185,29 +5230,30 @@
   "note": "careers page at /recruitment/were-hiring-design-engineer-development-engineer, no ATS marker"
  },
  "connectpoint": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "peak-transit": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "signagent": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "waysine": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "it-curves": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "could not fetch the site (SSLError)",
+  "retry_soon": true
  },
  "tss-paratransit": {
   "on": "2026-11-29",
@@ -5216,7 +5262,7 @@
   "retry_soon": true
  },
  "adastec": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5227,7 +5273,7 @@
   "weak": true
  },
  "ontra-mobility": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5243,9 +5289,12 @@
   "weak": true
  },
  "indra-group": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "careers link goes to perfdrive.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "perfdrive.com"
+  ]
  },
  "intellicene": {
   "on": "2026-08-20",
@@ -5253,7 +5302,7 @@
   "note": "workday:volarisgroup reads (0 posting(s)), but does not match 'Intellicene'; likely a parent or another company"
  },
  "lux-modus": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5283,7 +5332,7 @@
   "note": "no board found"
  },
  "uptale-usa-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5298,9 +5347,10 @@
   "note": "no board found"
  },
  "fleet-complete": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "could not fetch https://careers.fleetcomplete.com (SSLError): a careers address their site names did not read; asked again in 7 days",
+  "retry_soon": true
  },
  "ridecell": {
   "on": "2026-08-20",
@@ -5309,9 +5359,12 @@
   "weak": true
  },
  "omnitracs": {
-  "on": "2026-08-19",
-  "found": true,
-  "note": "careers page at reers, no ATS marker"
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to solera.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "solera.com"
+  ]
  },
  "apollo-video-technology": {
   "on": "2026-11-29",
@@ -5320,7 +5373,7 @@
   "retry_soon": true
  },
  "passio-technologies": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5330,9 +5383,9 @@
   "note": "careers page at /openpositions, no ATS marker"
  },
  "liftango": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "their site's careers link (/drafts/careers) answers 404 or with the home page again (a dead link, or a site only a browser can read), and no guessed address answered; for the board sweep's browser or a person"
  },
  "padam-mobility": {
   "on": "2026-11-29",
@@ -5347,7 +5400,7 @@
   "weak": true
  },
  "civicsmart": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5383,7 +5436,7 @@
   "note": "careers page at /contact-us/careers, no ATS marker"
  },
  "tannery-creek-systems": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -5394,7 +5447,7 @@
   "retry_soon": true
  },
  "fybr": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5404,10 +5457,12 @@
   "note": "no board found"
  },
  "park-assist": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/us/careers/)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "website on file lands on tkhsecurity.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "tkhsecurity.com"
+  ]
  },
  "curbiq": {
   "on": "2026-08-20",
@@ -5421,14 +5476,15 @@
   "note": "no board found"
  },
  "data-ticket": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "could not fetch the site: robots.txt asks crawlers not to read www.dataticket.com"
  },
  "turbo-data-systems": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "could not fetch the site (SSLError)",
+  "retry_soon": true
  },
  "complus-data-innovations": {
   "on": "2026-11-29",
@@ -5437,7 +5493,7 @@
   "retry_soon": true
  },
  "aims-parking": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5464,12 +5520,12 @@
   "note": "careers page at about-us/jobs, no ATS marker"
  },
  "shotl": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "moia": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5480,9 +5536,9 @@
   "weak": true
  },
  "mjm-innovations": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "their site's careers link (https://mjminnovations.com/careers) answers 404 or with the home page again (a dead link, or a site only a browser can read), and no guessed address answered; for the board sweep's browser or a person"
  },
  "glydways": {
   "on": "2026-08-20",
@@ -5490,7 +5546,7 @@
   "note": "greenhouse:glydways, 12 posting(s) readable"
  },
  "swyft-cities": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5501,7 +5557,7 @@
   "weak": true
  },
  "navya": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5512,9 +5568,9 @@
   "retry_soon": true
  },
  "karsan": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "could not fetch /careers: robots.txt asks crawlers not to read it (a guessed address; nobody linked it)"
  },
  "aurrigo": {
   "on": "2026-08-20",
@@ -5547,12 +5603,12 @@
   "weak": true
  },
  "ohmio-automotion": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "actionfigure": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5638,7 +5694,7 @@
   "weak": true
  },
  "bark-technologies": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5661,12 +5717,12 @@
   "weak": true
  },
  "crisisgo": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "titan-hst": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5704,18 +5760,20 @@
   "note": "careers page at com/careers, no ATS marker"
  },
  "lobbyguard-solutions": {
-  "on": "2026-10-18",
-  "found": true,
-  "note": "careers page, no ATS behind it (/about-us/careers/)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "website on file lands on raptortech.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "raptortech.com"
+  ]
  },
  "catapult-ems": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "soter-technologies": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5726,28 +5784,30 @@
   "weak": true
  },
  "ipvideo": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/en_us/about/careers.html)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "website on file lands on www.pelco.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "pelco.com"
+  ]
  },
  "busboss": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "unitegps": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "bytecurve": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "buswhere": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -5770,7 +5830,7 @@
   "retry_soon": true
  },
  "247security": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5786,7 +5846,7 @@
   "note": "careers page at ut-us/careers, no ATS marker"
  },
  "ic-bus": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5813,7 +5873,7 @@
   "retry_soon": true
  },
  "airworks": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5834,9 +5894,10 @@
   "weak": true
  },
  "acuity-brands": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page at s, no ATS marker"
+  "on": "2026-12-06",
+  "found": false,
+  "note": "blocked at the door (HTTP 403)",
+  "retry_soon": true
  },
  "current-lighting-solutions": {
   "on": "2026-11-15",
@@ -5867,7 +5928,7 @@
   "weak": true
  },
  "sternberg-lighting": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -5944,22 +6005,22 @@
   "weak": true
  },
  "led-roadway-lighting": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "sepco": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "greenshine-new-energy": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "clearworld": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -5982,9 +6043,12 @@
   "weak": true
  },
  "aclara-technologies": {
-  "on": "2026-08-19",
-  "found": true,
-  "note": "careers page at l.com, no ATS marker"
+  "on": "2026-12-06",
+  "found": false,
+  "note": "website on file lands on www.hubbell.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "hubbell.com"
+  ]
  },
  "oracle-utilities": {
   "on": "2026-08-19",
@@ -6106,9 +6170,12 @@
   "note": "bamboohr:iqgeo reads (6 posting(s)), but does not match 'OSPInsight'; likely a parent or another company"
  },
  "federated-wireless": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "note": "website on file lands on federatedwireless.ai: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "federatedwireless.ai"
+  ]
  },
  "sifi-networks": {
   "on": "2026-08-19",
@@ -6121,22 +6188,22 @@
   "note": "workday:baicommunications reads (6 posting(s)), but does not match 'Boldyn Networks'; likely a parent or another company"
  },
  "33-alerts": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "a-ice": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "aerocloud-systems": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "aerosimple-llc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6147,7 +6214,7 @@
   "weak": true
  },
  "airline-data-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -6163,7 +6230,7 @@
   "retry_soon": true
  },
  "chargerback": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6185,7 +6252,7 @@
   "weak": true
  },
  "goapron-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -6206,7 +6273,7 @@
   "note": "careers page at /job-openings.html, no ATS marker"
  },
  "kova-corp": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6217,7 +6284,7 @@
   "weak": true
  },
  "lost-returns": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -6240,7 +6307,7 @@
   "weak": true
  },
  "qless-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6256,7 +6323,7 @@
   "note": "careers page at /who-we-are/careers, no ATS marker"
  },
  "runwaystats": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6278,7 +6345,7 @@
   "retry_soon": true
  },
  "tiba-parking-systems-llc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6295,7 +6362,7 @@
   "weak": true
  },
  "virtower-llc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6320,10 +6387,12 @@
   "note": "could not fetch the site: robots.txt on towne.com answered HTTP 520; kept out until it answers"
  },
  "nedap-identification-systems": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/en/careers/vacancies)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to nedap.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "nedap.com"
+  ]
  },
  "wps-parking-solutions": {
   "on": "2026-10-25",
@@ -6332,7 +6401,7 @@
   "weak": true
  },
  "parking-boxx": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6355,9 +6424,10 @@
   "retry_soon": true
  },
  "voti-detection": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "note": "could not fetch the site (ConnectionError)",
+  "retry_soon": true
  },
  "teledyne-flir": {
   "on": "2026-11-15",
@@ -6382,10 +6452,10 @@
   "retry_soon": true
  },
  "dedrone-by-axon": {
-  "on": "2026-08-20",
-  "found": true,
-  "note": "careers page, no ATS behind it (/careers/all)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "blocked at /careers (HTTP 403)",
+  "retry_soon": true
  },
  "hidden-level": {
   "on": "2026-08-20",
@@ -6495,7 +6565,7 @@
   "retry_soon": true
  },
  "notlost": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6529,9 +6599,10 @@
   "weak": true
  },
  "navblue": {
-  "on": "2026-08-19",
-  "found": true,
-  "note": "careers page at n/careers, no ATS marker"
+  "on": "2026-12-06",
+  "found": false,
+  "note": "could not fetch the site (SSLError)",
+  "retry_soon": true
  },
  "kale-logistics-solutions": {
   "on": "2026-11-29",
@@ -6635,9 +6706,9 @@
   "retry_soon": true
  },
  "coderight-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "could not fetch the site: robots.txt asks crawlers not to read www.capitalpathpro.com"
  },
  "univerus": {
   "on": "2026-11-29",
@@ -6652,12 +6723,12 @@
   "weak": true
  },
  "gale": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "doobert": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6701,37 +6772,37 @@
   "note": "workday:harriscomputer reads (0 posting(s)), but does not match 'Cogsdale Corporation'; likely a parent or another company"
  },
  "tind": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "gimlet": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "medici-tv": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "library-market": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "could not fetch the site: robots.txt asks crawlers not to read www.librarymarket.com"
  },
  "velosimo": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "library-ideas-llc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "home-to-home": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -6766,19 +6837,22 @@
   "weak": true
  },
  "assabet-interactive": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "decodable-reads": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "hoopla-digital": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "note": "careers link goes to midwesttape.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "midwesttape.com"
+  ]
  },
  "simplyanalytics": {
   "on": "2026-08-23",
@@ -6792,7 +6866,7 @@
   "weak": true
  },
  "collectionhq": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6803,22 +6877,22 @@
   "weak": true
  },
  "lightbox-learning": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "recollect": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "govstack": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "oracle:ejov reads (0 posting(s)), but does not match 'Govstack'; likely a parent or another company"
+  "note": "careers link goes to ejov.fa.ca2.oraclecloud.com: a job platform's page that names no board this finder reads; for the board sweep or a person"
  },
  "playgarden-prep-online": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6834,17 +6908,17 @@
   "weak": true
  },
  "communico": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "digitalia": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "could not fetch the site: robots.txt asks crawlers not to read www.digitaliapublishing.com"
+  "note": "no board found"
  },
  "autoagent": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6855,7 +6929,7 @@
   "retry_soon": true
  },
  "simplicity-ils": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6866,12 +6940,12 @@
   "weak": true
  },
  "pawlytics": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "noisenet": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6881,14 +6955,14 @@
   "note": "no board found"
  },
  "azavar": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "sectri": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "could not fetch /careers: robots.txt asks crawlers not to read it (a guessed address; nobody linked it)"
  },
  "infobase": {
   "on": "2026-08-23",
@@ -6897,7 +6971,7 @@
   "weak": true
  },
  "llmc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6942,12 +7016,12 @@
   "weak": true
  },
  "localhop": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "sympro": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6958,7 +7032,7 @@
   "weak": true
  },
  "solus": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -6990,17 +7064,17 @@
   "note": "no board found"
  },
  "myfilmfriend": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "petstablished": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "comprise-technologies-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7010,9 +7084,12 @@
   "note": "workday:['harriscomputer', 'wd3', '1'], 34 posting(s) readable"
  },
  "system-innovators": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "workday:harriscomputer reads (112 posting(s)), but does not match 'System Innovators'; likely a parent or another company"
+  "note": "careers link goes to harriscomputer.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "harriscomputer.com"
+  ]
  },
  "orlo": {
   "on": "2026-08-23",
@@ -7021,7 +7098,7 @@
   "weak": true
  },
  "valuebase": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7043,7 +7120,7 @@
   "weak": true
  },
  "makemake": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -7059,17 +7136,17 @@
   "weak": true
  },
  "quipu-group": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "shelterbuddy": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "stackmap": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7084,17 +7161,17 @@
   "note": "paylocity:https://recruiting.paylocity.com/recruit, 1 posting(s) readable"
  },
  "cip-software": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "liblime": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "oxcart-permit-systems": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -7117,13 +7194,15 @@
   "weak": true
  },
  "mindmixer": {
-  "on": "2026-08-23",
-  "found": true,
-  "note": "careers page, no ATS behind it (/join-our-team/saci-careers-page/)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to socialassurance.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "socialassurance.com"
+  ]
  },
  "librarica": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7133,17 +7212,17 @@
   "note": "lever:mangolanguage, 2 posting(s) readable"
  },
  "reader-zone": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "apply-government-solutions": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "intellipay": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7160,12 +7239,12 @@
   "retry_soon": true
  },
  "niche-academy": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "docupet": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7175,22 +7254,22 @@
   "note": "workday:['xylem', 'wd5', 'xylem-careers'], 38 posting(s) readable"
  },
  "exevision-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "specific-energy": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "a page at /jobs.html is a careers page by its address alone (jobs) and says nothing of careers; for a person to look at"
  },
  "builterra": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "spout": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7218,7 +7297,7 @@
   "weak": true
  },
  "nobel-systems-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7235,7 +7314,7 @@
   "weak": true
  },
  "watura": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7246,7 +7325,7 @@
   "weak": true
  },
  "diversified-computer-services": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7269,9 +7348,9 @@
   "weak": true
  },
  "teamsolve": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "their site's careers link opens /contact, which this finder cannot take for a careers page (too few words on it, or neither its address nor its title says careers); for the board sweep's browser or a person"
  },
  "dareesoft-inc": {
   "on": "2026-08-23",
@@ -7286,12 +7365,12 @@
   "weak": true
  },
  "leakzon": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "fieldman": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7307,7 +7386,7 @@
   "weak": true
  },
  "tova-earth": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -7318,7 +7397,7 @@
   "weak": true
  },
  "servicelink": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7357,12 +7436,12 @@
   "weak": true
  },
  "wi-plat-co-ltd": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "saavor": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -7387,7 +7466,7 @@
   "note": "html:recruiting2 reads (0 posting(s)), but does not match 'i3 Verticals Education (PaySchools)'; likely a parent or another company"
  },
  "intellischool": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7413,12 +7492,12 @@
   "note": "ashby:brisk-teaching, 5 posting(s) readable"
  },
  "miyo-health": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "mealmanage-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7450,12 +7529,12 @@
   "note": "workable:secure-schools, 0 posting(s) readable"
  },
  "veracity": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "nuxight": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7465,17 +7544,17 @@
   "note": "ashby:magicschool, 2 posting(s) readable"
  },
  "typing-com": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "beacon-by-trek-medics": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "managedmethods": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7486,7 +7565,7 @@
   "retry_soon": true
  },
  "jotit": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7497,9 +7576,9 @@
   "weak": true
  },
  "edutrak-software": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found; host answers 200 to any path, so a negative here is weak"
+  "note": "no board found"
  },
  "icev": {
   "on": "2026-10-19",
@@ -7548,13 +7627,15 @@
   "weak": true
  },
  "linewize": {
-  "on": "2026-08-23",
-  "found": true,
-  "note": "careers page, no ATS behind it (/careers)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to qoria.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "qoria.com"
+  ]
  },
  "thinkverse": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7586,7 +7667,7 @@
   "note": "no board found"
  },
  "scrible": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7596,10 +7677,12 @@
   "note": "workday:harriscomputer reads (0 posting(s)), but does not match 'Silverblaze'; likely a parent or another company"
  },
  "identity-automation": {
-  "on": "2026-08-23",
-  "found": true,
-  "note": "careers page, no ATS behind it (/about/careers/)",
-  "weak": true
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to jamf.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "jamf.com"
+  ]
  },
  "fyld": {
   "on": "2026-08-23",
@@ -7662,7 +7745,7 @@
   "weak": true
  },
  "duett-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7683,7 +7766,7 @@
   "note": "ashby:propel, 8 posting(s) readable"
  },
  "outreach-smartphone-monitoring": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7700,12 +7783,15 @@
   "weak": true
  },
  "myoneflow": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "careers link goes to empyra.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "empyra.com"
+  ]
  },
  "patter-compass": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7722,12 +7808,12 @@
   "weak": true
  },
  "reconnect-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "kana-health": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7755,17 +7841,17 @@
   "weak": true
  },
  "mission-driven-data": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "prg-insight": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "collegenet": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7782,7 +7868,7 @@
   "weak": true
  },
  "intellicampus": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7799,7 +7885,7 @@
   "retry_soon": true
  },
  "careloop-health": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7809,12 +7895,15 @@
   "note": "ashby:Meadow, 5 posting(s) readable"
  },
  "technolutions": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "careers link goes to technolutions.net: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "technolutions.net"
+  ]
  },
  "remotecom": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "could not fetch the site: robots.txt asks crawlers not to read remotecom.net"
  },
@@ -7830,7 +7919,7 @@
   "weak": true
  },
  "betterage": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7863,12 +7952,12 @@
   "note": "workday:['merative', 'wd12', 'External_Career_Si, 21 posting(s) readable"
  },
  "resimplifi": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "their site's careers link opens /careers, which this finder cannot take for a careers page (too few words on it, or neither its address nor its title says careers); for the board sweep's browser or a person"
  },
  "housingos": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7890,7 +7979,7 @@
   "weak": true
  },
  "qualo": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -7923,7 +8012,7 @@
   "weak": true
  },
  "ensoftek-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7971,7 +8060,7 @@
   "note": "ashby:instructure, 45 posting(s) readable"
  },
  "casebase": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -7981,7 +8070,7 @@
   "note": "paylocity:Management-Computer-Support-Inc reads (1 posting(s)), but does not match 'PHA-Web'; likely a parent or another company"
  },
  "cognisen": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8003,7 +8092,7 @@
   "retry_soon": true
  },
  "cumulus": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8014,12 +8103,12 @@
   "retry_soon": true
  },
  "verity": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "kanso": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8075,9 +8164,9 @@
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "n2n-services": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "their site's careers link opens /company, which this finder cannot take for a careers page (too few words on it, or neither its address nor its title says careers); for the board sweep's browser or a person"
  },
  "learnwise-ai": {
   "on": "2026-11-29",
@@ -8127,12 +8216,12 @@
   "note": "greenhouse:careerteam, 45 posting(s) readable"
  },
  "invoke-learning": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "vimo": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -8165,7 +8254,7 @@
   "weak": true
  },
  "noble-software-group": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8180,7 +8269,7 @@
   "note": "greenhouse:civitaslearning, 2 posting(s) readable"
  },
  "datacampus": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -8197,7 +8286,7 @@
   "weak": true
  },
  "deerfield-solutions-llc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8225,7 +8314,7 @@
   "note": "bamboohr:yuja, 14 posting(s) readable"
  },
  "timelygrader": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8241,7 +8330,7 @@
   "note": "no board found"
  },
  "respondus": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8264,7 +8353,7 @@
   "weak": true
  },
  "stellarware-corporation": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -8274,22 +8363,23 @@
   "note": "workday:wgu reads (26 posting(s)), but does not match 'Craft Education'; likely a parent or another company"
  },
  "giv": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "legaledge-software": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "medsuite": {
-  "on": "2026-10-18",
-  "found": false,
-  "note": "no board found"
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
  },
  "q2i": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8299,9 +8389,9 @@
   "note": "could not fetch the site: robots.txt on propeller.cloud answered HTTP 202; kept out until it answers"
  },
  "atomic-jolt": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "their site's careers link opens /contact, which this finder cannot take for a careers page (too few words on it, or neither its address nor its title says careers); for the board sweep's browser or a person"
  },
  "starrez": {
   "on": "2026-08-23",
@@ -8315,12 +8405,12 @@
   "weak": true
  },
  "socialbridge-technologies": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "proven-software": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8337,14 +8427,14 @@
   "weak": true
  },
  "rhetorixlab": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "constituo-software": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "their site's careers link opens /about/, which this finder cannot take for a careers page (too few words on it, or neither its address nor its title says careers); for the board sweep's browser or a person"
  },
  "collabrios-health": {
   "on": "2026-08-23",
@@ -8364,14 +8454,17 @@
   "weak": true
  },
  "blue-flame-group": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "zaristai": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "website on file lands on www.zaristai.io: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "zaristai.io"
+  ]
  },
  "futurefit-ai": {
   "on": "2026-08-23",
@@ -8386,7 +8479,7 @@
   "weak": true
  },
  "quodus": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8396,7 +8489,7 @@
   "note": "ashby:ClinicallyAI, 9 posting(s) readable"
  },
  "dims": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8419,12 +8512,12 @@
   "weak": true
  },
  "willetts-technology": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "sigmund-software": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8435,7 +8528,7 @@
   "weak": true
  },
  "okhuman": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8474,9 +8567,9 @@
   "weak": true
  },
  "civicreach": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "their site's careers link opens /job-postings, which this finder cannot take for a careers page (too few words on it, or neither its address nor its title says careers); for the board sweep's browser or a person"
  },
  "supercom": {
   "on": "2026-08-23",
@@ -8507,12 +8600,12 @@
   "weak": true
  },
  "mend": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "turbopass-corporation": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -8523,7 +8616,7 @@
   "weak": true
  },
  "simcare": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8534,7 +8627,7 @@
   "weak": true
  },
  "zoobook-systems": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8545,7 +8638,7 @@
   "weak": true
  },
  "campusmind": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8555,7 +8648,7 @@
   "note": "paylocity:Leepfrog-Technologies-Inc reads (1 posting(s)), but does not match 'CourseLeaf'; likely a parent or another company"
  },
  "greymatter": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8582,7 +8675,7 @@
   "note": "no board found"
  },
  "oneworldsis": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8592,34 +8685,37 @@
   "note": "ashby:stellic, 10 posting(s) readable"
  },
  "notenetic": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "unifuse-ai": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "their site's careers link opens /solutions, which this finder cannot take for a careers page (too few words on it, or neither its address nor its title says careers); for the board sweep's browser or a person"
  },
  "saltycloud": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "simple-higher-ed": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "securus-monitoring": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "keenious": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "careers link goes to talentlyft.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "talentlyft.com"
+  ]
  },
  "mirza": {
   "on": "2026-11-29",
@@ -8628,12 +8724,12 @@
   "retry_soon": true
  },
  "corrections-software-solutions": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "care-predictor": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -8650,7 +8746,7 @@
   "weak": true
  },
  "metrix-learning": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8661,7 +8757,7 @@
   "weak": true
  },
  "ccs-health": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8678,7 +8774,7 @@
   "weak": true
  },
  "simplifyance": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -8698,7 +8794,7 @@
   "note": "no board found"
  },
  "studystash": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -8720,7 +8816,7 @@
   "weak": true
  },
  "a-frame-solutions": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8731,7 +8827,7 @@
   "weak": true
  },
  "crimewatch-technologies-inc": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -8741,14 +8837,17 @@
   "note": "after website saved in admin: board found: html"
  },
  "johnson-controls-openblue": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "workday:jci reads (941 posting(s)), but does not match 'Johnson Controls OpenBlue'; likely a parent or another company"
+  "note": "careers link goes to johnsoncontrols.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "johnsoncontrols.com"
+  ]
  },
  "lexisnexis-vitalchek": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
-  "note": "no board found"
+  "note": "could not fetch the site: robots.txt on www.vitalchek.com answered HTTP 503; kept out until it answers"
  },
  "enkon-information-systems-inc": {
   "on": "2026-10-18",
@@ -8757,7 +8856,7 @@
   "weak": true
  },
  "ohpynez": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "could not fetch the site: robots.txt asks crawlers not to read www.ohpynez.com"
  },
@@ -8772,7 +8871,7 @@
   "note": "no board found"
  },
  "landapp-by-landgate": {
-  "on": "2026-10-18",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -9007,7 +9106,7 @@
   "note": "after website saved in admin: no board on the site yet"
  },
  "mygovernmentonline-scpdc": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
@@ -9322,12 +9421,12 @@
   "note": "ashby:hackerone, 7 posting(s) readable"
  },
  "google-cloud": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found; host answers 200 to any path, so a negative here is weak"
  },
  "data-axle-reference-solutions": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -9354,9 +9453,12 @@
   "weak": true
  },
  "logikcull": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
-  "note": "html:reveal reads (0 posting(s)), but does not match 'Logikcull'; likely a parent or another company"
+  "note": "website on file lands on www.logikcull.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "logikcull.com"
+  ]
  },
  "igel": {
   "on": "2026-11-29",
@@ -9365,7 +9467,7 @@
   "retry_soon": true
  },
  "myworkdrive": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -9472,12 +9574,12 @@
   "note": "ashby:socure, 86 posting(s) readable"
  },
  "secto-io": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
  "sensource-inc": {
-  "on": "2026-10-19",
+  "on": "2026-12-06",
   "found": false,
   "note": "no board found"
  },
@@ -11373,5 +11475,205 @@
   "found": true,
   "note": "careers page, no ATS behind it (/careers/)",
   "weak": true
+ },
+ "govdeals": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "blocked at the door (HTTP 403)",
+  "retry_soon": true
+ },
+ "opencivic": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
+ },
+ "autositu": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "govaxle": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "topodot": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/community/careers)",
+  "weak": true
+ },
+ "ordinal": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "codecomply-ai": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "bem-systems": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "html:https://www.paycomonline.net/v4/at found but unreadable (robots.txt asks crawlers not to read)",
+  "retry_soon": true
+ },
+ "active-network": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
+ },
+ "securus-technologies": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "website on file lands on www.securustechnologies.com: another site (the buyer's, or a new name for this one?), for the owner to say which; the address is the thing to correct, and nothing there is read as this company's",
+  "careers_link_to": [
+   "securustechnologies.com"
+  ]
+ },
+ "high-desert-traffic": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "boss-solutions": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "their site's careers link opens /about-us, which this finder cannot take for a careers page (too few words on it, or neither its address nor its title says careers); for the board sweep's browser or a person"
+ },
+ "datamark": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
+ },
+ "genfare": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers/)",
+  "weak": true
+ },
+ "o-city": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "enghouse-transportation": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "careers link goes to enghouse.com: another site (a parent's or a sister company's?), for the owner to say whose; nothing there is read as this company's",
+  "careers_link_to": [
+   "enghouse.com"
+  ]
+ },
+ "waymap": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, says it has no openings (/careers)",
+  "weak": true
+ },
+ "goodmaps": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "gmv": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "html:https://gmv.csod.com found but unreadable (page too small - likely JS-rendered)",
+  "retry_soon": true
+ },
+ "accelerate-learning": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers/)",
+  "weak": true
+ },
+ "savvas-learning-company": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "html:https://us63.dayforcehcm.com found but unreadable (robots.txt asks crawlers not to read)",
+  "retry_soon": true
+ },
+ "scoir": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers)",
+  "weak": true
+ },
+ "overgrad": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/jobs)",
+  "weak": true
+ },
+ "discovery-education": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers/)",
+  "weak": true
+ },
+ "eduphoria": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "jazzhr:eduphoria, 0 posting(s) readable"
+ },
+ "maialearning": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "torsh": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/jobs/)",
+  "weak": true
+ },
+ "project-lead-the-way": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "paylocity:https://recruiting.paylocity.com/recruit, 4 posting(s) readable"
+ },
+ "acadience-learning": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "linkit": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "airwai-inc": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "no board found"
+ },
+ "accipiter-radar-technologies": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/company/careers/)",
+  "weak": true
+ },
+ "xsight-systems": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/careers/)",
+  "weak": true
+ },
+ "piazza": {
+  "on": "2026-12-06",
+  "found": true,
+  "note": "careers page, no ATS behind it (/about/jobs)",
+  "weak": true
+ },
+ "yellowdig": {
+  "on": "2026-12-06",
+  "found": false,
+  "note": "blocked at /job-openings (HTTP 503)",
+  "retry_soon": true
  }
 }
