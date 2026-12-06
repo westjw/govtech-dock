@@ -37,7 +37,7 @@
     "url": "https://www.10-8systems.com/solutions/dispatch"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 11852,
@@ -847,7 +847,7 @@
     "url": "https://amsa-highered.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7395,
@@ -979,7 +979,7 @@
     "url": "https://www.ablespace.io/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5750,
@@ -1035,7 +1035,7 @@
     "url": "https://abnormal.ai/platform/ai-security-mailbox"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5012,
@@ -1111,7 +1111,7 @@
     "url": "https://www.absolute.com/platform/absolute-resilience-for-security"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 111079,
@@ -1425,7 +1425,7 @@
     "url": "https://www.accounttree.com/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5054,
@@ -1903,7 +1903,7 @@
     "url": "https://aclima.earth/about?hsLang=en"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1037,
@@ -1969,7 +1969,7 @@
     "url": "https://www.action1.com/case-studies/delta-controls-success-story/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 12257,
@@ -1980,36 +1980,6 @@
     "chars": 33410,
     "sha": "85486f5bf048b2ff",
     "url": "https://www.action1.com/blog/adopting-a-risk-based-approach-to-patch-management"
-   },
-   {
-    "chars": 10062,
-    "from_index": "https://www.action1.com/blog",
-    "sha": "0a9bb2e7c60787a0",
-    "url": "https://www.action1.com/blog/acronis-backup-for-cpanel-whm-and-plesk-vulnerability/"
-   },
-   {
-    "chars": 28637,
-    "from_index": "https://www.action1.com/blog",
-    "sha": "7467a30e72fd19ea",
-    "url": "https://www.action1.com/blog/faster-patching-wont-be-enough-in-2027-heres-what-it-teams-need-to-change/"
-   },
-   {
-    "chars": 14370,
-    "from_index": "https://www.action1.com/blog",
-    "sha": "3ac3d2b6f3a4043b",
-    "url": "https://www.action1.com/blog/microsoft-365-outage-exposes-a-risk-bigger-than-downtime/"
-   },
-   {
-    "chars": 12349,
-    "from_index": "https://www.action1.com/blog",
-    "sha": "bcb533b0d064e1b4",
-    "url": "https://www.action1.com/blog/what-if-n-able-had-etp/"
-   },
-   {
-    "chars": 14264,
-    "from_index": "https://www.action1.com/blog",
-    "sha": "888e75eb4db73da2",
-    "url": "https://www.action1.com/blog/n-able-n-central-vulnerabilities-expose-a-bigger-risk/"
    }
   ],
   "no_news_page": false,
@@ -2880,7 +2850,7 @@
     "url": "https://www.adsystech.com/solutions"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1220,
@@ -3548,7 +3518,7 @@
     "url": "https://aidfinder.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3376,
@@ -4599,7 +4569,7 @@
     "url": "https://www.alteryx.com/solutions/accelerate-operations"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 11146,
@@ -4612,8 +4582,8 @@
     "url": "https://www.alteryx.com/resources/webinar/summer-2026-release-webinar-business-logic-layer-for-ai-with-roi"
    },
    {
-    "chars": 12302,
-    "sha": "fa0ca72352403343",
+    "chars": 12215,
+    "sha": "264159a02a9cbd12",
     "url": "https://www.alteryx.com/resources"
    },
    {
@@ -4633,25 +4603,25 @@
    },
    {
     "chars": 14598,
-    "from_index": "https://www.alteryx.com/resources/webinar/the-trust-equation-building-data-confidence-in-the-ai-era",
+    "from_index": "https://www.alteryx.com/resources",
     "sha": "66675b9ffbe890bd",
     "url": "https://www.alteryx.com/blog/vura-a-framework-for-trustworthy-ai-at-scale"
    },
    {
     "chars": 9347,
-    "from_index": "https://www.alteryx.com/resources/webinar/the-trust-equation-building-data-confidence-in-the-ai-era",
+    "from_index": "https://www.alteryx.com/resources",
     "sha": "6439fb8baa6ce97e",
     "url": "https://www.alteryx.com/about-us/newsroom/awards"
    },
    {
     "chars": 9725,
-    "from_index": "https://www.alteryx.com/resources/webinar/the-trust-equation-building-data-confidence-in-the-ai-era",
+    "from_index": "https://www.alteryx.com/resources",
     "sha": "12f6498e80bfbf6d",
     "url": "https://www.alteryx.com/about-us/newsroom/in-the-news"
    },
    {
     "chars": 9374,
-    "from_index": "https://www.alteryx.com/resources/webinar/the-trust-equation-building-data-confidence-in-the-ai-era",
+    "from_index": "https://www.alteryx.com/resources",
     "sha": "1ab9358e2aa880f7",
     "url": "https://www.alteryx.com/about-us/newsroom/press-release"
    }
@@ -4674,7 +4644,7 @@
     "url": "https://altumint.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -4724,7 +4694,7 @@
     "url": "https://www.amdigital.co.uk/about/events"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -4794,7 +4764,7 @@
     "url": "https://www.amdigital.co.uk/about/events"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -5367,13 +5337,13 @@
     "url": "https://www.ampsortation.com/resources/events"
    },
    {
-    "chars": 5167,
-    "sha": "9fcae5446f75c92b",
+    "chars": 5066,
+    "sha": "288132c10aad76eb",
     "url": "https://www.ampsortation.com/articles/amp-kent-county-partnership"
    },
    {
-    "chars": 6750,
-    "sha": "06606a89feda739a",
+    "chars": 6782,
+    "sha": "9ee765d23e2f6291",
     "url": "https://www.ampsortation.com/articles/summer-interns-2026"
    },
    {
@@ -5501,7 +5471,7 @@
     "url": "https://amsa-highered.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7395,
@@ -5791,54 +5761,12 @@
     "url": "https://answerr.ai/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3069,
     "sha": "61c965535862aad8",
     "url": "https://answerr.ai/blog"
-   },
-   {
-    "chars": 7361,
-    "from_index": "https://answerr.ai/blog",
-    "sha": "df4b5b48755ff521",
-    "url": "https://answerr.ai/blog/ai-skills-test-for-sales"
-   },
-   {
-    "chars": 7671,
-    "from_index": "https://answerr.ai/blog",
-    "sha": "007ce70a1bf879c3",
-    "url": "https://answerr.ai/blog/enterprise-ai-readiness-assessment"
-   },
-   {
-    "chars": 7284,
-    "from_index": "https://answerr.ai/blog",
-    "sha": "de9b14c67bc96c92",
-    "url": "https://answerr.ai/blog/testgorilla-alternatives"
-   },
-   {
-    "chars": 7790,
-    "from_index": "https://answerr.ai/blog",
-    "sha": "8e5c598e25d953c5",
-    "url": "https://answerr.ai/blog/ai-readiness-assessment-template"
-   },
-   {
-    "chars": 7854,
-    "from_index": "https://answerr.ai/blog",
-    "sha": "2d09e3ac79ce56c9",
-    "url": "https://answerr.ai/blog/codility-alternatives"
-   },
-   {
-    "chars": 9170,
-    "from_index": "https://answerr.ai/blog",
-    "sha": "a788068552a6477e",
-    "url": "https://answerr.ai/blog/ai-readiness-assessment-framework"
-   },
-   {
-    "chars": 9264,
-    "from_index": "https://answerr.ai/blog",
-    "sha": "00267bca11afb1d1",
-    "url": "https://answerr.ai/blog/how-to-verify-ai-skills-claims"
    }
   ],
   "no_news_page": false,
@@ -6056,7 +5984,7 @@
     "url": "https://appian.com/products/platform/artificial-intelligence/ai-assisted-development"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 20777,
@@ -6208,7 +6136,7 @@
     "url": "https://www.applygovernmentsolutions.com/solutions/fedhire/collaborate/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4046,
@@ -6801,7 +6729,7 @@
     "url": "https://www.argyle.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 14241,
@@ -6878,53 +6806,53 @@
     "url": "https://www.sgtlabs.com/aristotlek12/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 3213,
-    "sha": "9bf75af27b463a42",
+    "chars": 3212,
+    "sha": "8904fbe009a95198",
     "url": "https://www.sgtlabs.com/blog/"
    },
    {
-    "chars": 7679,
+    "chars": 7682,
     "from_index": "https://www.sgtlabs.com/blog/",
-    "sha": "539b2583d8155762",
+    "sha": "c537359140a29a15",
     "url": "https://www.sgtlabs.com/blog/is-your-business-email-compromised-what-businesses-need-to-know/"
    },
    {
-    "chars": 8790,
+    "chars": 8799,
     "from_index": "https://www.sgtlabs.com/blog/",
-    "sha": "53ad081e28244209",
+    "sha": "4deb401f136d8cec",
     "url": "https://www.sgtlabs.com/blog/the-true-offboarding-checklist-finding-and-revoking-lingering-access/"
    },
    {
-    "chars": 7525,
+    "chars": 7524,
     "from_index": "https://www.sgtlabs.com/blog/",
-    "sha": "b2b1cca67fbf54b4",
+    "sha": "0cea7a639175f135",
     "url": "https://www.sgtlabs.com/blog/making-sense-of-workplace-computer-energy-costs/"
    },
    {
-    "chars": 8511,
+    "chars": 8501,
     "from_index": "https://www.sgtlabs.com/blog/",
-    "sha": "55be4b996f5a46bb",
+    "sha": "8e336b6a07ada3a5",
     "url": "https://www.sgtlabs.com/blog/stress-test-your-incident-response-plan-with-a-tabletop-exercise-and-no-downtime/"
    },
    {
-    "chars": 8863,
+    "chars": 8861,
     "from_index": "https://www.sgtlabs.com/blog/",
-    "sha": "6c8faa1f972ab14f",
+    "sha": "bdd25239c78080fa",
     "url": "https://www.sgtlabs.com/blog/how-to-audit-and-manage-browser-extensions-before-they-become-a-security-problem/"
    },
    {
-    "chars": 8387,
+    "chars": 8389,
     "from_index": "https://www.sgtlabs.com/blog/",
-    "sha": "f809cd78f3af9d15",
+    "sha": "ba7a6a83348f18a7",
     "url": "https://www.sgtlabs.com/blog/the-office-ups-audit-finding-weak-spots-before-an-outage-does/"
    },
    {
-    "chars": 9521,
+    "chars": 9518,
     "from_index": "https://www.sgtlabs.com/blog/",
-    "sha": "453c0f872e8159e5",
+    "sha": "de1a8207558cadc1",
     "url": "https://www.sgtlabs.com/blog/what-an-it-security-audit-covers-and-why-your-business-needs-one/"
    },
    {
@@ -6934,15 +6862,15 @@
     "url": "https://www.sgtlabs.com/blog/practical-cooling-strategies-for-servers-and-computers-in-any-office-environment/"
    },
    {
-    "chars": 8530,
+    "chars": 8534,
     "from_index": "https://www.sgtlabs.com/blog/",
-    "sha": "bb38c3deb8cd041f",
+    "sha": "0ce9e582bb60bc3b",
     "url": "https://www.sgtlabs.com/blog/how-to-make-threat-intelligence-platforms-work-for-your-business/"
    },
    {
-    "chars": 8207,
+    "chars": 8204,
     "from_index": "https://www.sgtlabs.com/blog/",
-    "sha": "3d5405730b0f692c",
+    "sha": "0fa7e6df6ed53f35",
     "url": "https://www.sgtlabs.com/blog/how-to-choose-the-right-projector-for-your-office/"
    }
   ],
@@ -7065,7 +6993,7 @@
     "url": "https://www.armis.com/platform/armis-centrix-for-medical-device-security/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -7261,7 +7189,7 @@
     "url": "https://www.ascendanalytics.com/solutions/powersimm"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 37178,
@@ -7757,7 +7685,7 @@
     "url": "https://www.atlassian.com/customers"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 14024,
@@ -7868,7 +7796,7 @@
     "url": "https://www.atomicjolt.com/products/atomic-assessments"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6331,
@@ -8839,7 +8767,7 @@
     "url": "https://awelearning.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3265,
@@ -9370,7 +9298,7 @@
     "url": "https://www.ballotda.com/solutions"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 11766,
@@ -9806,7 +9734,7 @@
     "url": "https://www.baseform.com/np4/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 47033,
@@ -10228,7 +10156,7 @@
     "url": "https://www.beanstack.com/solutions/classroom-library-connector"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5443,
@@ -10415,7 +10343,7 @@
     "url": "https://belldatasystems.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2886,
@@ -10901,7 +10829,7 @@
     "url": "https://www.bibliocommons.com/solutions/biblioevents"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 35052,
@@ -10977,7 +10905,7 @@
     "url": "https://www.bibliotheca.com/solutions/library-reservations/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5648,
@@ -11222,7 +11150,7 @@
     "url": "https://biddle.com/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7448,
@@ -11648,7 +11576,7 @@
     "url": "https://www.bktechnologies.com/solutions/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1795,
@@ -11826,7 +11754,7 @@
     "url": "https://www.blackbaud.com/products/blackbaud-financial-edge-nxt"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10758,
@@ -11872,7 +11800,7 @@
     "url": "https://www.blackberry.com/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 971,
@@ -12140,7 +12068,7 @@
     "url": "https://blitzz.co/case-studies"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8775,
@@ -12151,78 +12079,6 @@
     "chars": 13083,
     "sha": "bcd80e5709449826",
     "url": "https://blitzz.co/newsroom"
-   },
-   {
-    "chars": 23118,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "02418b49076ef4fc",
-    "url": "https://blitzz.co/blog/remote-visual-support-the-complete-guide-to-seeing-what-your-customer-sees"
-   },
-   {
-    "chars": 15032,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "037b69ce8e037447",
-    "url": "https://blitzz.co/blog/no-more-spreadsheets-how-map-based-tracking-replaces-manual-job-tracking-for-contractors"
-   },
-   {
-    "chars": 14232,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "604a7047e2b73a4a",
-    "url": "https://blitzz.co/blog/agentic-ai-for-utility-telecom-and-equipment-inspections-use-cases-by-industry"
-   },
-   {
-    "chars": 19251,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "b9722bd7ccb251c1",
-    "url": "https://blitzz.co/blog/how-to-set-up-offline-photo-documentation-for-field-crews"
-   },
-   {
-    "chars": 15073,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "ec99a9aab8016802",
-    "url": "https://blitzz.co/blog/field-inspection-software-practical-guide"
-   },
-   {
-    "chars": 18096,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "bb114da5a6cfc72f",
-    "url": "https://blitzz.co/blog/what-is-visual-customer-support-the-new-frontier-of-cx"
-   },
-   {
-    "chars": 24362,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "25e1242af59cfb20",
-    "url": "https://blitzz.co/blog/best-remote-inspection-software-the-complete-guide-to-inspecting-in-2026"
-   },
-   {
-    "chars": 14365,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "820ece66520b9362",
-    "url": "https://blitzz.co/blog/what-is-truck-roll-the-true-cost-of-truck-rolls-for-businesses"
-   },
-   {
-    "chars": 15507,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "a562a5640b48dbac",
-    "url": "https://blitzz.co/blog/launching-video-support-from-salesforce-a-guide-for-telecom-contact-centers"
-   },
-   {
-    "chars": 14856,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "89ce06d2ca84ce88",
-    "url": "https://blitzz.co/blog/blitzz-and-servicenow-integration-faster-network-issue-resolution-for-telecom"
-   },
-   {
-    "chars": 14855,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "ff5c34baa76aef32",
-    "url": "https://blitzz.co/blog/how-to-roll-out-agentic-ai-across-your-inspection-team-without-disrupting-workflows"
-   },
-   {
-    "chars": 15127,
-    "from_index": "https://blitzz.co/blog",
-    "sha": "40dd65d3cb81ee09",
-    "url": "https://blitzz.co/blog/browser-based-live-video-support-alternatives"
    }
   ],
   "no_news_page": false,
@@ -12294,7 +12150,7 @@
     "url": "https://blr.com/solutions/ehs-management/ehs-hero-product-trial/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3178,
@@ -12421,7 +12277,7 @@
     "url": "https://www.bludot.io/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5639,
@@ -12638,7 +12494,7 @@
     "url": "https://www.boardbook.org/products"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 380,
@@ -13308,7 +13164,7 @@
     "url": "https://www.botcopy.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2292,
@@ -13691,7 +13547,7 @@
     "url": "https://www.brandtinfo.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2276,
@@ -13746,7 +13602,7 @@
     "url": "https://www.brickfield.ie"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5083,
@@ -14404,7 +14260,7 @@
     "url": "https://businessolver.com/who-we-are/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6405,
@@ -14587,7 +14443,7 @@
     "url": "https://busplanner.com/solutions/gps-plus-platform/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7046,
@@ -15439,37 +15295,85 @@
     "url": "https://campusmind.ai"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7872,
-    "sha": "83756023673cd3de",
+    "sha": "0c9b28e036bd384d",
     "url": "https://campusmind.ai/resources"
    },
    {
     "chars": 4260,
-    "sha": "d4ac5e2e47469773",
+    "sha": "ec715f98663555a6",
     "url": "https://campusmind.ai/blog"
    },
    {
     "chars": 15290,
-    "sha": "609f645709c22e90",
+    "sha": "993f285b51c42878",
     "url": "https://campusmind.ai/blog/accessibility-score-higher-education"
    },
    {
     "chars": 14090,
-    "sha": "2f42c43ba92062cb",
+    "sha": "9eee2e702ae9a801",
     "url": "https://campusmind.ai/blog/best-pdf-remediation-tools-higher-education"
    },
    {
     "chars": 15559,
-    "sha": "643ba8f099fb7294",
+    "sha": "1e0bc3510443d6a5",
     "url": "https://campusmind.ai/blog/hecvat-ferpa-vpat-ai-vendor-evaluation"
    },
    {
     "chars": 11902,
-    "sha": "fbecffbdac5697bf",
+    "sha": "7e3fd17c5bb5e7cd",
     "url": "https://campusmind.ai/blog/digital-accessibility-in-higher-education"
+   },
+   {
+    "chars": 20541,
+    "from_index": "https://campusmind.ai/resources",
+    "sha": "69f4437f536fa335",
+    "url": "https://campusmind.ai/blog/pdf-remediation-campus-responsibility"
+   },
+   {
+    "chars": 24273,
+    "from_index": "https://campusmind.ai/resources",
+    "sha": "89b97a8c5da85738",
+    "url": "https://campusmind.ai/blog/ocr-scanned-course-readings"
+   },
+   {
+    "chars": 17313,
+    "from_index": "https://campusmind.ai/resources",
+    "sha": "085874f0a61a7ee0",
+    "url": "https://campusmind.ai/blog/bulk-pdf-remediation-canvas"
+   },
+   {
+    "chars": 27845,
+    "from_index": "https://campusmind.ai/blog",
+    "sha": "b5823c4e9842bb3d",
+    "url": "https://campusmind.ai/blog/what-ai-cant-confirm-remediated-pdf"
+   },
+   {
+    "chars": 10440,
+    "from_index": "https://campusmind.ai/blog",
+    "sha": "0a302d46d2eedd41",
+    "url": "https://campusmind.ai/blog/best-ai-teaching-assistant-tool-usa"
+   },
+   {
+    "chars": 14301,
+    "from_index": "https://campusmind.ai/blog",
+    "sha": "810c42d436d5e0bf",
+    "url": "https://campusmind.ai/blog/custom-ai-agents-for-universities"
+   },
+   {
+    "chars": 15105,
+    "from_index": "https://campusmind.ai/blog",
+    "sha": "0f70b61c8752b8df",
+    "url": "https://campusmind.ai/blog/ai-teaching-assistant-for-canvas-future-of-education"
+   },
+   {
+    "chars": 13258,
+    "from_index": "https://campusmind.ai/blog",
+    "sha": "75e0d869139da33f",
+    "url": "https://campusmind.ai/blog/ai-teaching-assistant-for-teachers"
    }
   ],
   "no_news_page": false,
@@ -15571,7 +15475,7 @@
     "url": "https://www.goteller.com/solutions/revenue-submission"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 27513,
@@ -15647,7 +15551,7 @@
     "url": "https://canibuild.com/en-us/products/sitecheck/storyboard/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 37951,
@@ -15693,7 +15597,7 @@
     "url": "https://cantatahealth.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 20815,
@@ -15934,7 +15838,7 @@
     "url": "https://carepredictor.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2500,
@@ -16680,7 +16584,7 @@
     "url": "https://ccs.health/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2627,
@@ -16805,58 +16709,82 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 15202,
-    "sha": "a7ae82c2ba523505",
+    "chars": 15208,
+    "sha": "7d21a950032ccd38",
     "url": "https://cellebrite.com/resources"
    },
    {
-    "chars": 15202,
-    "sha": "a7ae82c2ba523505",
+    "chars": 15208,
+    "sha": "7d21a950032ccd38",
     "url": "https://cellebrite.com/en/resources/"
    },
    {
-    "chars": 15206,
-    "sha": "eb4847866477e495",
+    "chars": 15204,
+    "sha": "1890f604772686ec",
     "url": "https://cellebrite.com/en/resources/?type=blog"
    },
    {
-    "chars": 15204,
-    "sha": "5694ddda1d2aa70b",
+    "chars": 15207,
+    "sha": "9b18b59a812c9513",
     "url": "https://cellebrite.com/en/resources/?type=whitepapers"
    },
    {
     "chars": 16532,
-    "sha": "c5d1bbd9cffeb5e4",
+    "sha": "fd964745a800e07d",
     "url": "https://cellebrite.com/en/resources/customer-stories/"
    },
    {
-    "chars": 15697,
-    "sha": "fda11b24eff6510b",
+    "chars": 15691,
+    "sha": "9a18a9004d48136a",
     "url": "https://cellebrite.com/en/resources/webinars/"
    },
    {
     "chars": 22141,
     "from_index": "https://cellebrite.com/resources",
-    "sha": "6d8e03391c24bd0d",
+    "sha": "c6f8bde30aa60f66",
     "url": "https://cellebrite.com/en/blog/closing-the-digital-evidence-gap-in-violence-against-women-and-girls-investigations/"
    },
    {
-    "chars": 24330,
+    "chars": 24332,
     "from_index": "https://cellebrite.com/resources",
-    "sha": "7f7b6725a946aa26",
+    "sha": "9b9d511ef40e8dbd",
     "url": "https://cellebrite.com/en/blog/cloud-and-csam-investigations-compatible-or-ill-considered/"
    },
    {
-    "chars": 15298,
+    "chars": 15299,
     "from_index": "https://cellebrite.com/resources",
-    "sha": "43113a5b6de00462",
+    "sha": "85089a13f793534d",
     "url": "https://cellebrite.com/en/blog/cellebrites-mission-is-to-protect-communities-nations-and-businesses/"
    },
    {
-    "chars": 20913,
+    "chars": 20917,
     "from_index": "https://cellebrite.com/resources",
-    "sha": "4da355ad3c24b1c0",
+    "sha": "c42ab16bedff891b",
     "url": "https://cellebrite.com/en/blog/future-of-mobile-security-testingtools-the-latest-new-corellium-products/"
+   },
+   {
+    "chars": 11213,
+    "from_index": "https://cellebrite.com/en/resources/customer-stories/",
+    "sha": "874c5f0a8ffa791a",
+    "url": "https://cellebrite.com/ja/resources/customer-stories/"
+   },
+   {
+    "chars": 15834,
+    "from_index": "https://cellebrite.com/en/resources/customer-stories/",
+    "sha": "bf0f9fe25020eea7",
+    "url": "https://cellebrite.com/en/resources/press-releases/"
+   },
+   {
+    "chars": 18961,
+    "from_index": "https://cellebrite.com/en/resources/customer-stories/",
+    "sha": "1ca897e14205499a",
+    "url": "https://cellebrite.com/en/newsroom/in-the-news/"
+   },
+   {
+    "chars": 21664,
+    "from_index": "https://cellebrite.com/en/resources/customer-stories/",
+    "sha": "e2ef9aa60531ccb6",
+    "url": "https://cellebrite.com/en/resources/from-a-closet-to-the-crime-scene-how-horry-county-sheriffs-office-built-a-life-saving-digital-forensics-program-with-cellebrite/"
    }
   ],
   "no_news_page": false,
@@ -17309,7 +17237,7 @@
     "url": "https://www.champsoftware.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4251,
@@ -17575,7 +17503,7 @@
     "url": "https://www.chmura.com/solutions/site-selection"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 15947,
@@ -18143,7 +18071,7 @@
     "url": "https://citiz3n.com/company/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4761,
@@ -18826,7 +18754,7 @@
     "url": "https://www.civicroundtable.com/solutions/interagency-initiatives"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2619,
@@ -19264,7 +19192,7 @@
     "url": "https://www.clarity.io/products/clarity-ozone-module"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9648,
@@ -19736,34 +19664,202 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 13344,
-    "sha": "868e8c110cd1efee",
+    "chars": 13198,
+    "sha": "531a2df44461bfe8",
     "url": "https://www.clearpointstrategy.com/blog"
    },
    {
-    "chars": 23419,
-    "sha": "f27834563deadfd6",
+    "chars": 23309,
+    "sha": "93e63a7bc4335431",
     "url": "https://www.clearpointstrategy.com/blog/aligning-public-sector-plans-and-budgets"
    },
    {
-    "chars": 36169,
-    "sha": "2131689666a06cb5",
+    "chars": 35937,
+    "sha": "78816f812810e0f7",
     "url": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide"
    },
    {
-    "chars": 14753,
-    "sha": "fc3bccb4602d041b",
+    "chars": 14686,
+    "sha": "4284381617acd7b0",
     "url": "https://www.clearpointstrategy.com/blog/local-government-budgeting"
    },
    {
     "chars": 24366,
-    "sha": "02c992ebf3381678",
+    "sha": "abff165be31173ee",
     "url": "https://www.clearpointstrategy.com/blog/local-government-budget"
    },
    {
-    "chars": 18108,
-    "sha": "cc34799b92ea01ad",
+    "chars": 17891,
+    "sha": "c3c46f2dc8c57ae0",
     "url": "https://www.clearpointstrategy.com/blog/capital-improvement-plan"
+   },
+   {
+    "chars": 19277,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "42d80a7f913a9f27",
+    "url": "https://www.clearpointstrategy.com/blog/hospital-kpi-dashboard-software"
+   },
+   {
+    "chars": 23179,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "efff3e6fb05ef231",
+    "url": "https://www.clearpointstrategy.com/blog/ai-initiative-inventory-first-step-governance"
+   },
+   {
+    "chars": 22998,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "b26854344f18a1af",
+    "url": "https://www.clearpointstrategy.com/blog/nist-ai-rmf-explained-govern-map-measure-manage"
+   },
+   {
+    "chars": 39082,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "16bbc0d698de3495",
+    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-software-guide"
+   },
+   {
+    "chars": 27297,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "6ae0b7655fa6a638",
+    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-local-government"
+   },
+   {
+    "chars": 20790,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "426511d753a28b74",
+    "url": "https://www.clearpointstrategy.com/blog/healthcare-strategic-plan"
+   },
+   {
+    "chars": 22908,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "59dee93b08fe8e4a",
+    "url": "https://www.clearpointstrategy.com/blog/higher-education-strategic-planning"
+   },
+   {
+    "chars": 26375,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "4ee3bc30a76efcfb",
+    "url": "https://www.clearpointstrategy.com/blog/healthcare-strategic-plan-data"
+   },
+   {
+    "chars": 25686,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "4b4037d61be62d1d",
+    "url": "https://www.clearpointstrategy.com/blog/okrs-vs-kpis"
+   },
+   {
+    "chars": 20061,
+    "from_index": "https://www.clearpointstrategy.com/blog",
+    "sha": "e8779b7d6341766b",
+    "url": "https://www.clearpointstrategy.com/blog/how-to-align-kpis-to-strategy"
+   },
+   {
+    "chars": 41768,
+    "from_index": "https://www.clearpointstrategy.com/blog/aligning-public-sector-plans-and-budgets",
+    "sha": "325d114d47f200a7",
+    "url": "https://www.clearpointstrategy.com/blog/performance-management-system-guide"
+   },
+   {
+    "chars": 32758,
+    "from_index": "https://www.clearpointstrategy.com/blog/aligning-public-sector-plans-and-budgets",
+    "sha": "8b9c81a3b249efd0",
+    "url": "https://www.clearpointstrategy.com/blog/best-phab-performance-management-software"
+   },
+   {
+    "chars": 25996,
+    "from_index": "https://www.clearpointstrategy.com/blog/aligning-public-sector-plans-and-budgets",
+    "sha": "f9454a0e85336b62",
+    "url": "https://www.clearpointstrategy.com/blog/best-strategic-planning-software-for-nonprofits"
+   },
+   {
+    "chars": 22990,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "b07cd29171affeb3",
+    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-vs-operational-planning"
+   },
+   {
+    "chars": 21633,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "92fff424ff8ce6b2",
+    "url": "https://www.clearpointstrategy.com/blog/mission-statement-examples"
+   },
+   {
+    "chars": 22865,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "e14fcdee51a5a195",
+    "url": "https://www.clearpointstrategy.com/blog/vision-statement-examples"
+   },
+   {
+    "chars": 21663,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "02b935f410f01a63",
+    "url": "https://www.clearpointstrategy.com/blog/what-is-a-strategy-map"
+   },
+   {
+    "chars": 17382,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "1935d7d17bb96c06",
+    "url": "https://www.clearpointstrategy.com/blog/linking-budget-to-strategy"
+   },
+   {
+    "chars": 38126,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "0f50c5b61504d77f",
+    "url": "https://www.clearpointstrategy.com/blog/56-strategic-objective-examples-for-your-company-to-copy"
+   },
+   {
+    "chars": 33750,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "178c48957f08ff77",
+    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-steps-aab81"
+   },
+   {
+    "chars": 54446,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "a46d8f74c03da1c8",
+    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-models"
+   },
+   {
+    "chars": 50051,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "455bad195a963bdd",
+    "url": "https://www.clearpointstrategy.com/blog/full-exhaustive-balanced-scorecard-example"
+   },
+   {
+    "chars": 36524,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "e9c0d820f17d0780",
+    "url": "https://www.clearpointstrategy.com/blog/government-strategic-plan-examples"
+   },
+   {
+    "chars": 45666,
+    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
+    "sha": "c2506fedcbb9c3a8",
+    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-templates"
+   },
+   {
+    "chars": 146163,
+    "from_index": "https://www.clearpointstrategy.com/blog/local-government-budgeting",
+    "sha": "8d6a2db4517923a3",
+    "url": "https://www.clearpointstrategy.com/blog/18-key-performance-indicators"
+   },
+   {
+    "chars": 25402,
+    "from_index": "https://www.clearpointstrategy.com/blog/capital-improvement-plan",
+    "sha": "09c519119e378c09",
+    "url": "https://www.clearpointstrategy.com/blog/government-project-performance"
+   },
+   {
+    "chars": 28536,
+    "from_index": "https://www.clearpointstrategy.com/blog/capital-improvement-plan",
+    "sha": "2a6ac31569c4452e",
+    "url": "https://www.clearpointstrategy.com/blog/public-dashboard-best-practices"
+   },
+   {
+    "chars": 34071,
+    "from_index": "https://www.clearpointstrategy.com/blog/capital-improvement-plan",
+    "sha": "82ff9942ea69768e",
+    "url": "https://www.clearpointstrategy.com/blog/capital-project-management-software-local-government"
    }
   ],
   "no_news_page": false,
@@ -19784,7 +19880,7 @@
     "url": "https://www.clearspeed.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6654,
@@ -20276,7 +20372,7 @@
     "url": "https://www.cloudera.com/products/anywhere-cloud.html"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 158537,
@@ -20352,7 +20448,7 @@
     "url": "https://www.cloudflare.com/sase/products/email-security/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 14677,
@@ -20388,7 +20484,7 @@
     "url": "https://spektrasystems.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 118968,
@@ -20642,7 +20738,7 @@
     "url": "https://www.codio.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3666,
@@ -20688,7 +20784,7 @@
     "url": "https://www.codoxo.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10768,
@@ -21003,7 +21099,7 @@
     "url": "https://collabrios.com/solutions/collabrios-intelligence/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1865,
@@ -21349,7 +21445,7 @@
     "url": "https://www.collegevine.com/solutions/ipeds"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -21766,7 +21862,7 @@
     "url": "https://www.commvault.com/solutions/cleanpoint-identification"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7343,
@@ -22344,7 +22440,7 @@
     "url": "https://confidentialmind.com/resources/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4292,
@@ -22660,7 +22756,7 @@
     "url": "https://www.constituo.com/resources/case-studies/content-is-infrastructure-ebook/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2132,
@@ -22709,8 +22805,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 2748,
-    "sha": "84b55228332858ab",
+    "chars": 2750,
+    "sha": "528c6de7b040b327",
     "url": "https://epollbooks.app/news/"
    }
   ],
@@ -22747,7 +22843,7 @@
     "url": "https://continuumcloud.com/who-we-are/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 12690,
@@ -22869,7 +22965,7 @@
     "url": "https://www.convey911.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1775,
@@ -23304,7 +23400,7 @@
     "url": "https://www.coreview.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 16096,
@@ -23365,7 +23461,7 @@
     "url": "https://www.cornerstoneondemand.com/platform/workforce-planning/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3859,
@@ -23492,7 +23588,7 @@
     "url": "https://correctek.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4038,
@@ -23777,7 +23873,7 @@
     "url": "https://www.cotiviti.com/solutions/payment-accuracy/ensure-claim-accuracy"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 15120,
@@ -23847,7 +23943,7 @@
     "url": "https://www.courbanize.com/case-studies/how-the-portland-housing-authority-scales-communication-to-3000-residents"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5431,
@@ -23898,7 +23994,7 @@
     "url": "https://www.coursedog.com/products/syllabus-management"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 13332,
@@ -23969,7 +24065,7 @@
     "url": "https://www.courseleaf.com/insights/case-studies/upenn/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9861,
@@ -24233,7 +24329,7 @@
     "url": "https://www.crashplan.com/solutions/archiving-for-microsoft-365/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4963,
@@ -24603,7 +24699,7 @@
     "url": "https://www.crowdbrite.com/blog/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1527,
@@ -24783,7 +24879,7 @@
     "url": "https://www.crowdstrike.com/en-us/platform/falcon-shield/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10654,
@@ -25015,7 +25111,7 @@
     "url": "https://www.curaminnovations.com/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 12112,
@@ -25362,7 +25458,7 @@
     "url": "https://www.curriculumassociates.com/about/awards"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4338,
@@ -25510,7 +25606,7 @@
     "url": "https://www.cvent.com/en/event-marketing-management/solutions"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 13246,
@@ -25576,7 +25672,7 @@
     "url": "https://www.cyberfox.com/solutions/just-in-time-admin/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3447,
@@ -25708,7 +25804,7 @@
     "url": "https://www.cybernut.com/platform/solutions/compliance-and-learning-center"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5370,
@@ -26008,7 +26104,8 @@
     "url": "https://www.cyvl.com/blog"
    },
    {
-    "unread": null,
+    "chars": 933,
+    "sha": "6ce48584d6a12361",
     "url": "https://www.cyvl.com/newsroom/atlanta-data-driven-road-maintenance"
    },
    {
@@ -26507,7 +26604,7 @@
     "url": "https://www.dareesoft.com/company"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5019,
@@ -26558,7 +26655,7 @@
     "url": "https://www.darwingov.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5503,
@@ -26619,7 +26716,7 @@
     "url": "https://www.data-axle.com/about-us/events/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9138,
@@ -26710,7 +26807,7 @@
     "url": "https://www.databricks.com/product/genie/one"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8074,
@@ -26765,7 +26862,7 @@
     "url": "https://www.datadoghq.com/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9279,
@@ -26943,7 +27040,7 @@
     "url": "https://datatech911.com/products/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1805,
@@ -27312,7 +27409,7 @@
     "url": "https://deccanintl.com/solutions/accreditation/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10675,
@@ -27916,7 +28013,7 @@
     "url": "https://delinea.com/solutions/secure-remote-access"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 13037,
@@ -27944,9 +28041,21 @@
     "url": "https://delinea.com/resources/identity-security-maturity-model-whitepaper"
    },
    {
-    "chars": 12707,
-    "sha": "f097a100d39aa195",
+    "chars": 13532,
+    "sha": "fe593541fca7b8d5",
     "url": "https://delinea.com/resources/ai-policy-enforcement-report"
+   },
+   {
+    "chars": 15606,
+    "from_index": "https://delinea.com/resources/ai-policy-enforcement-report",
+    "sha": "f4ce8a21e46d5a27",
+    "url": "https://delinea.com/resources/gartner-magic-quadrant-pam"
+   },
+   {
+    "chars": 12353,
+    "from_index": "https://delinea.com/resources/ai-policy-enforcement-report",
+    "sha": "97f88c2ba26ae280",
+    "url": "https://delinea.com/resources/how-to-secure-ai-security-leader-guide"
    }
   ],
   "no_news_page": false,
@@ -28158,7 +28267,7 @@
     "url": "https://www.densystems.com/products/index.php"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 13992,
@@ -28567,7 +28676,7 @@
     "url": "https://www.diligent.com/products/entities"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 12767,
@@ -28689,7 +28798,7 @@
     "url": "https://dimsservices.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2025,
@@ -28766,7 +28875,7 @@
     "url": "https://www.divdat.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3564,
@@ -28919,7 +29028,7 @@
     "url": "https://divotassets.com/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2357,
@@ -29005,7 +29114,7 @@
     "url": "https://www.docusign.com/products/agents"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 11481,
@@ -29147,7 +29256,7 @@
     "url": "https://doorman.school/mission"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2323,
@@ -29294,7 +29403,7 @@
     "url": "http://doxy.me/product/apps/cbt-activities"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2252,
@@ -29483,7 +29592,7 @@
     "url": "https://www.druidai.com/platform/integrations"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8075,
@@ -29777,7 +29886,7 @@
     "url": "https://www.duress.com/en-au/customers/mornington-peninsula/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 14901,
@@ -30924,7 +31033,7 @@
     "url": "https://easehealth.com/case-studies/christian-counseling-associates"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 23578,
@@ -31103,7 +31212,7 @@
     "url": "https://about.ebsco.com/products/ebsco-mobile-app-research-anytime-anywhere"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8843,
@@ -31200,7 +31309,7 @@
     "url": "https://echo360.com/company/grants/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5593,
@@ -32464,7 +32573,7 @@
     "url": "https://edutrak.com/solutions/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1639,
@@ -32540,7 +32649,7 @@
     "url": "https://efficientip.com/products/dns-cloud/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 13471,
@@ -32693,7 +32802,7 @@
     "url": "https://efundsforschools.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2780,
@@ -32820,7 +32929,7 @@
     "url": "https://www.elastic.co/customers/pepsico"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8602,
@@ -33666,7 +33775,7 @@
     "url": "https://emphasyspha.com/products/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3657,
@@ -33727,7 +33836,7 @@
     "url": "https://goempyrean.com/solutions/benefits-administration/employee-experience/decision-support-precision-benefits"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7015,
@@ -33879,22 +33988,22 @@
     "url": "https://www.encodeplus.com/why-encodeplus/our-story/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 5779,
-    "sha": "653afd548c3b530d",
+    "chars": 5777,
+    "sha": "3c63bce10764354a",
     "url": "https://www.encodeplus.com/resources/"
    },
    {
-    "chars": 35458,
-    "sha": "3136737c9de8e34f",
+    "chars": 35457,
+    "sha": "5ef2907b99d27593",
     "url": "https://www.encodeplus.com/resources/project-showcase/"
    },
    {
-    "chars": 4197,
+    "chars": 4193,
     "from_index": "https://www.encodeplus.com/resources/",
-    "sha": "afa2163cfb0c3568",
+    "sha": "70be6e3972f34d5a",
     "url": "https://encodeplus.com/resources/make-the-case/"
    }
   ],
@@ -34336,7 +34445,7 @@
     "url": "https://entrinsik.com/solutions/higher-education/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 17172,
@@ -34514,7 +34623,7 @@
     "url": "https://www.inductivehealth.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5742,
@@ -34540,7 +34649,7 @@
     "url": "https://www.envisionware.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 744,
@@ -34678,7 +34787,7 @@
     "url": "https://epochsg.com/case-studies/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4142,
@@ -34856,7 +34965,7 @@
     "url": "https://theworknumber.com/solutions/industries/pre-employment-verification"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4653,
@@ -34938,7 +35047,7 @@
     "url": "https://www.eratesync.com/case-studies"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10538,
@@ -35072,13 +35181,11 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 6611,
-    "sha": "c84eb37eb0119356",
+    "unread": null,
     "url": "https://www.escribemeetings.com/resources/"
    },
    {
-    "chars": 5682,
-    "sha": "3d97e7367b1be6e9",
+    "unread": null,
     "url": "https://www.escribemeetings.com/blog/"
    },
    {
@@ -35086,13 +35193,11 @@
     "url": "https://www.escribemeetings.com/resources/wcag-assessment/"
    },
    {
-    "chars": 4046,
-    "sha": "d998ae5c1f64ecb2",
+    "unread": null,
     "url": "https://www.escribemeetings.com/resources/accessibility-to-digital-content/"
    },
    {
-    "chars": 3853,
-    "sha": "3b5d2394987141ea",
+    "unread": null,
     "url": "https://www.escribemeetings.com/resources/self-guided-demo/"
    },
    {
@@ -35128,7 +35233,7 @@
     "url": "https://www.eset.com/us/about/events-list/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7583,
@@ -35813,11 +35918,11 @@
     "url": "https://itseverdwell.com/case-studies/masshousing/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 906,
-    "sha": "fb4f6653c9c41f7e",
+    "chars": 902,
+    "sha": "de0ca354710f0c35",
     "url": "https://itseverdwell.com/insights/"
    }
   ],
@@ -36153,7 +36258,7 @@
     "url": "https://www.evisions.com/case-study/emerson-college/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9586,
@@ -36339,7 +36444,7 @@
     "url": "https://exacom.com/solutions/apco-p25-radio-recording/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5243,
@@ -36348,42 +36453,42 @@
    },
    {
     "chars": 5048,
-    "sha": "bb27d47cf31d7d00",
+    "sha": "46904bcdaf70b14e",
     "url": "https://exacom.com/announcements/motorola-solutions-acquires-exacom-a-leading-provider-of-cloud-native-recording-and-logging-solutions-for-mission-critical-911-and-radio-communications/"
    },
    {
     "chars": 6263,
-    "sha": "8865bdc7046285a9",
+    "sha": "e50fc4ada9fd49a3",
     "url": "https://exacom.com/announcements/best-customer-support/"
    },
    {
     "chars": 6473,
     "from_index": "https://exacom.com/announcements/motorola-solutions-acquires-exacom-a-leading-provider-of-cloud-native-recording-and-logging-solutions-for-mission-critical-911-and-radio-communications/",
-    "sha": "5abd0ef9f54a9e3b",
+    "sha": "0d39c570c10ea0a5",
     "url": "https://exacom.com/articles/exacom-achieves-jitc-recertification-with-extended-approval-for-virtual-deployments-on-windows-server-2022/"
    },
    {
     "chars": 9996,
     "from_index": "https://exacom.com/announcements/motorola-solutions-acquires-exacom-a-leading-provider-of-cloud-native-recording-and-logging-solutions-for-mission-critical-911-and-radio-communications/",
-    "sha": "f2289e5e49074973",
+    "sha": "517816285c6f05ef",
     "url": "https://exacom.com/articles/how-hybrid-recording-protects-agencies-from-the-unexpected/"
    },
    {
     "chars": 10695,
     "from_index": "https://exacom.com/announcements/motorola-solutions-acquires-exacom-a-leading-provider-of-cloud-native-recording-and-logging-solutions-for-mission-critical-911-and-radio-communications/",
-    "sha": "6ef335ec5e26bac1",
+    "sha": "330d8d348806b69b",
     "url": "https://exacom.com/articles/storms-floods-wildfires-power-outages-how-cloud-keeps-your-recordings-safe/"
    },
    {
     "chars": 4591,
     "from_index": "https://exacom.com/announcements/motorola-solutions-acquires-exacom-a-leading-provider-of-cloud-native-recording-and-logging-solutions-for-mission-critical-911-and-radio-communications/",
-    "sha": "dfcac6692b9b89b1",
+    "sha": "780f7ef4a1c8ffae",
     "url": "https://exacom.com/articles/from-on-prem-to-hybrid-recording-a-real-psaps-experience/"
    },
    {
     "chars": 4835,
     "from_index": "https://exacom.com/announcements/motorola-solutions-acquires-exacom-a-leading-provider-of-cloud-native-recording-and-logging-solutions-for-mission-critical-911-and-radio-communications/",
-    "sha": "2674174cbe00be25",
+    "sha": "0eac86b577b98bcb",
     "url": "https://exacom.com/articles/ai-readiness/"
    }
   ],
@@ -36461,7 +36566,7 @@
     "url": "https://www.executivepulse.com/case-studies"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4464,
@@ -37340,7 +37445,7 @@
     "url": "https://fieldman.co/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 14802,
@@ -37563,7 +37668,7 @@
     "url": "https://www.filevine.com/platform/esignature/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 11031,
@@ -37684,7 +37789,7 @@
     "url": "https://finquery.com/case-studies/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3977,
@@ -37981,7 +38086,7 @@
     "url": "https://firstechpayments.com/about-us?hsLang=en"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1791,
@@ -38087,7 +38192,7 @@
     "url": "https://www.fiserv.com/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8222,
@@ -39498,7 +39603,7 @@
     "url": "https://www.forwardplatform.com/product/forward-enterprise"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6790,
@@ -39935,7 +40040,7 @@
     "url": "https://www.futurefit.ai/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3397,
@@ -40842,7 +40947,7 @@
     "url": "https://www.genesys.com/company/newsroom/awards-and-recognitions"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 47253,
@@ -41360,224 +41465,6 @@
     "chars": 31916,
     "sha": "51005dc85188cdbf",
     "url": "https://www.geotab.com/blog/best-fleet-management-software/"
-   },
-   {
-    "chars": 22208,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "367b2c60116e98c5",
-    "url": "https://www.geotab.com/blog/asset-tracking-comparison-gps-vs-bluetooth/"
-   },
-   {
-    "chars": 17931,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "f0ac1cc44965e0fa",
-    "url": "https://www.geotab.com/blog/why-fleet-ai/"
-   },
-   {
-    "chars": 17137,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "a024ebe12eca1b5b",
-    "url": "https://www.geotab.com/blog/predictive-fleet-intelligence/"
-   },
-   {
-    "from_index": "https://www.geotab.com/blog/",
-    "unread": "HTTP 429 rate limited for https://www.geotab.com/blog/lrm-locationrate/, no Retry-After given",
-    "url": "https://www.geotab.com/blog/lrm-locationrate/"
-   },
-   {
-    "chars": 30475,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "a3a863df6a34dd87",
-    "url": "https://www.geotab.com/blog/ev-battery-health/"
-   },
-   {
-    "chars": 20610,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "30773ef7b2ef67b8",
-    "url": "https://www.geotab.com/blog/what-is-telematics/"
-   },
-   {
-    "chars": 27426,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "6218051a4495b59d",
-    "url": "https://www.geotab.com/blog/what-is-an-eld/"
-   },
-   {
-    "chars": 14147,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "e904b192500f22dd",
-    "url": "https://www.geotab.com/blog/minds-behind-the-miles-ana-villegas/"
-   },
-   {
-    "chars": 22578,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "5010f5dd35b550a4",
-    "url": "https://www.geotab.com/blog/fleet-fuel-monitoring/"
-   },
-   {
-    "chars": 20814,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "288ffeecef7010d6",
-    "url": "https://www.geotab.com/blog/fleet-software-comparison/"
-   },
-   {
-    "chars": 25718,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "327d5ac38dfae1e1",
-    "url": "https://www.geotab.com/blog/gps-fleet-tracking-small-businesses/"
-   },
-   {
-    "chars": 22225,
-    "from_index": "https://www.geotab.com/blog/",
-    "sha": "e26ec4e1bd4ddd83",
-    "url": "https://www.geotab.com/blog/best-dot-compliance-software/"
-   },
-   {
-    "chars": 10651,
-    "from_index": "https://www.geotab.com/blog/geotab-go9-plus/",
-    "sha": "d0cf60d96c18e5a9",
-    "url": "https://www.geotab.com/blog/3g-sunset-dates/"
-   },
-   {
-    "chars": 15927,
-    "from_index": "https://www.geotab.com/blog/geotab-go9-plus/",
-    "sha": "f4bf87acae292995",
-    "url": "https://www.geotab.com/blog/1-telematics-provider/"
-   },
-   {
-    "from_index": "https://www.geotab.com/blog/geotab-go9-plus/",
-    "unread": "HTTP 429 rate limited for https://www.geotab.com/blog/how-to-start-a-trucking-business/, no Retry-After given",
-    "url": "https://www.geotab.com/blog/how-to-start-a-trucking-business/"
-   },
-   {
-    "chars": 16878,
-    "from_index": "https://www.geotab.com/blog/geotab-go9-plus/",
-    "sha": "aadba889f41a53e0",
-    "url": "https://www.geotab.com/blog/garbage-truck-safety/"
-   },
-   {
-    "chars": 23727,
-    "from_index": "https://www.geotab.com/blog/dash-cam-program-guide/",
-    "sha": "f3b32fd148cb5f86",
-    "url": "https://www.geotab.com/blog/fleet-accident-prevention-software/"
-   },
-   {
-    "chars": 28150,
-    "from_index": "https://www.geotab.com/blog/dash-cam-program-guide/",
-    "sha": "44cf93793b16862e",
-    "url": "https://www.geotab.com/blog/pre-trip-inspection-cdl/"
-   },
-   {
-    "chars": 25165,
-    "from_index": "https://www.geotab.com/blog/dash-cam-program-guide/",
-    "sha": "24aaffeb21661768",
-    "url": "https://www.geotab.com/blog/otr-trucking/"
-   },
-   {
-    "chars": 10638,
-    "from_index": "https://www.geotab.com/blog/dash-cam-program-guide/",
-    "sha": "6bc582af71c0f4c7",
-    "url": "https://www.geotab.com/blog/php-vulnerability-response-cve-2026-109618-109619/"
-   },
-   {
-    "chars": 18070,
-    "from_index": "https://www.geotab.com/blog/autonomous-vehicles-leasing/",
-    "sha": "7bdfc48976aeb0d9",
-    "url": "https://www.geotab.com/blog/self-driving-car-technology-impacts-safety/"
-   },
-   {
-    "chars": 13753,
-    "from_index": "https://www.geotab.com/blog/autonomous-vehicles-leasing/",
-    "sha": "329270526bdff485",
-    "url": "https://www.geotab.com/blog/ai-data-control/"
-   },
-   {
-    "chars": 13879,
-    "from_index": "https://www.geotab.com/blog/autonomous-vehicles-leasing/",
-    "sha": "707def45455e679d",
-    "url": "https://www.geotab.com/blog/oem-fleet-data-harmonisation/"
-   },
-   {
-    "chars": 14732,
-    "from_index": "https://www.geotab.com/blog/autonomous-vehicles-leasing/",
-    "sha": "6205eb60f630b62b",
-    "url": "https://www.geotab.com/blog/supply-chain-in-motion/"
-   },
-   {
-    "chars": 23852,
-    "from_index": "https://www.geotab.com/blog/ev-battery-health-leasing-residual/",
-    "sha": "550e6743010147f3",
-    "url": "https://www.geotab.com/blog/ev-fleet-transition-plan/"
-   },
-   {
-    "from_index": "https://www.geotab.com/blog/ev-battery-health-leasing-residual/",
-    "unread": "HTTP 429 rate limited for https://www.geotab.com/blog/ev-fleet-transition/, no Retry-After given",
-    "url": "https://www.geotab.com/blog/ev-fleet-transition/"
-   },
-   {
-    "chars": 22396,
-    "from_index": "https://www.geotab.com/blog/ev-battery-health-leasing-residual/",
-    "sha": "cd9177432467bcfa",
-    "url": "https://www.geotab.com/blog/fleet-electrification-roi/"
-   },
-   {
-    "chars": 27177,
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "sha": "5fc814e0f304ef5d",
-    "url": "https://www.geotab.com/blog/best-equipment-tracking-software/"
-   },
-   {
-    "chars": 23010,
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "sha": "17f1cc4910672449",
-    "url": "https://www.geotab.com/blog/what-is-a-fleet-manager/"
-   },
-   {
-    "chars": 27745,
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "sha": "83d4b2faef746382",
-    "url": "https://www.geotab.com/blog/fleet-maintenance/"
-   },
-   {
-    "chars": 25719,
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "sha": "53386f50ae7348a3",
-    "url": "https://www.geotab.com/blog/ai-fleet-management/"
-   },
-   {
-    "chars": 19528,
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "sha": "69df0e631f6b3898",
-    "url": "https://www.geotab.com/blog/best-software-for-small-trucking-company/"
-   },
-   {
-    "chars": 28186,
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "sha": "1b2e2421d155f9ea",
-    "url": "https://www.geotab.com/blog/fuel-management-system-tools/"
-   },
-   {
-    "chars": 19466,
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "sha": "6192e20f06391162",
-    "url": "https://www.geotab.com/blog/iot-fleet-management/"
-   },
-   {
-    "chars": 32728,
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "sha": "23d2c78187c19150",
-    "url": "https://www.geotab.com/blog/dispatch-and-routing-software-tools/"
-   },
-   {
-    "chars": 23917,
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "sha": "55af148f9cc8554e",
-    "url": "https://www.geotab.com/blog/ifta-reporting-eld-mandate/"
-   },
-   {
-    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
-    "unread": "HTTP 429 rate limited for https://www.geotab.com/blog/best-dash-cam-for-fleet-vehicles/, no Retry-After given",
-    "url": "https://www.geotab.com/blog/best-dash-cam-for-fleet-vehicles/"
    }
   ],
   "no_news_page": false,
@@ -41745,7 +41632,7 @@
     "url": "https://www.gigamon.com/solutions/cloud/private-cloud/gigavue-cloud-suite-kubernetes.html"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6729,
@@ -41883,7 +41770,7 @@
     "url": "https://giswebtech.com/solutions"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 15193,
@@ -41934,7 +41821,7 @@
     "url": "https://about.gitlab.com/solutions/supply-chain/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7921,
@@ -41980,7 +41867,7 @@
     "url": "https://givhealthcare.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7213,
@@ -42011,24 +41898,6 @@
     "chars": 13290,
     "sha": "a95694270b5444b5",
     "url": "https://givhealthcare.com/blog/articles/how-to-access-medicaid-for-idd"
-   },
-   {
-    "chars": 6751,
-    "from_index": "https://givhealthcare.com/blog/articles/how-to-access-medicaid-for-idd",
-    "sha": "42ba922bfc76765d",
-    "url": "https://givhealthcare.com/blog/articles/why-consistency-is-the-foundation-of-quality-care"
-   },
-   {
-    "chars": 8155,
-    "from_index": "https://givhealthcare.com/blog/articles/how-to-access-medicaid-for-idd",
-    "sha": "dd68a79ac1bddf21",
-    "url": "https://givhealthcare.com/blog/articles/dsp-retention-and-technology-supporting-the-workforce-that-delivers-care"
-   },
-   {
-    "chars": 8498,
-    "from_index": "https://givhealthcare.com/blog/articles/how-to-access-medicaid-for-idd",
-    "sha": "a02dde6a6cf7a968",
-    "url": "https://givhealthcare.com/blog/articles/emr-in-behavioral-health-what-providers-need-to-know"
    }
   ],
   "no_news_page": false,
@@ -42074,7 +41943,7 @@
     "url": "https://www.givebacks.com/school-districts/platform/fundraising"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 16305,
@@ -42282,7 +42151,7 @@
     "url": "https://jailtracker.com/solutions/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7614,
@@ -42663,7 +42532,7 @@
     "url": "https://www.gomeddo.com/company/get-in-touch"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6813,
@@ -42794,7 +42663,7 @@
     "url": "https://cloud.google.com/customers/chattanooga"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 42834,
@@ -43065,7 +42934,7 @@
     "url": "https://www.govhost.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3911,
@@ -43279,7 +43148,7 @@
     "url": "https://govsense.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4168,
@@ -44122,7 +43991,7 @@
     "url": "https://www.graydi.us/solutions/for-provosts"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7300,
@@ -44224,7 +44093,7 @@
     "url": "https://greenriver.com/company/team/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2489,
@@ -44385,7 +44254,7 @@
     "url": "https://greenspacehealth.com/en-us/solutions/pop-health/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -45213,7 +45082,7 @@
     "url": "https://www.hackerone.com/product/challenge"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8482,
@@ -45309,7 +45178,7 @@
     "url": "https://usehalo.com/platform/knowledge-management"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9739,
@@ -45513,7 +45382,7 @@
     "url": "https://www.hansencx.com/products/communications/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -45553,7 +45422,7 @@
     "url": "https://hapara.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 12631,
@@ -45807,7 +45676,7 @@
     "url": "https://www.harriscomputer.com/our-story"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3532,
@@ -46063,7 +45932,7 @@
     "url": "https://www.hdata.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3161,
@@ -46390,7 +46259,7 @@
     "url": "https://heliosed.com/product/app/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7539,
@@ -46492,7 +46361,7 @@
     "url": "https://www.helpseeker.org/products"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1723,
@@ -46538,7 +46407,7 @@
     "url": "https://heronpower.com/company/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4325,
@@ -46776,11 +46645,11 @@
     "url": "https://www.hiboop.com/case-studies/catc/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 5775,
-    "sha": "72eea800d16c575b",
+    "chars": 5786,
+    "sha": "dc4989ce2cae2f37",
     "url": "https://www.hiboop.com/insights/"
    },
    {
@@ -46790,12 +46659,12 @@
    },
    {
     "chars": 19715,
-    "sha": "cda3233d1d757439",
+    "sha": "157bfb03e02a5f47",
     "url": "https://www.hiboop.com/insights/mbc-therapy-guide/"
    },
    {
-    "chars": 13086,
-    "sha": "84d04a476e8b85f1",
+    "chars": 13964,
+    "sha": "ec3925c598bfb67f",
     "url": "https://www.hiboop.com/insights/therapeutic-alliance-guide/"
    },
    {
@@ -46807,6 +46676,42 @@
     "chars": 13930,
     "sha": "cf8c0f999bf89e19",
     "url": "https://www.hiboop.com/insights/stories/alongside-you/"
+   },
+   {
+    "chars": 7835,
+    "from_index": "https://www.hiboop.com/insights/",
+    "sha": "56659b44620ab092",
+    "url": "https://www.hiboop.com/insights/advisory-board/"
+   },
+   {
+    "chars": 16728,
+    "from_index": "https://www.hiboop.com/insights/",
+    "sha": "95a8a8dcab55864d",
+    "url": "https://www.hiboop.com/insights/dsm-6/"
+   },
+   {
+    "chars": 6868,
+    "from_index": "https://www.hiboop.com/insights/",
+    "sha": "4b77883598a25de6",
+    "url": "https://www.hiboop.com/insights/uvic-comorbidity-research/"
+   },
+   {
+    "chars": 13411,
+    "from_index": "https://www.hiboop.com/insights/",
+    "sha": "a902937799d7f8f1",
+    "url": "https://www.hiboop.com/insights/adhd-vs-autism/"
+   },
+   {
+    "chars": 8902,
+    "from_index": "https://www.hiboop.com/insights/",
+    "sha": "6bc18b16a0a763a9",
+    "url": "https://www.hiboop.com/insights/fighting-question-fatigue-how-adaptive-assessments-improve-mental-health-diagnoses/"
+   },
+   {
+    "chars": 10250,
+    "from_index": "https://www.hiboop.com/insights/",
+    "sha": "14a54a8f8ac067b1",
+    "url": "https://www.hiboop.com/insights/the-ethics-of-machine-learning-in-mental-health-balancing-innovation-with-privacy/"
    }
   ],
   "no_news_page": false,
@@ -46912,7 +46817,7 @@
     "url": "https://www.hiebasystemsolutions.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1377,
@@ -46938,7 +46843,7 @@
     "url": "https://www.higherground.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1037,
@@ -47015,11 +46920,11 @@
     "url": "https://www.hiplink.com/products/mass-notification"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 47748,
-    "sha": "7d1132740228422d",
+    "chars": 47744,
+    "sha": "0cd82907f12aa5e3",
     "url": "https://www.hiplink.com/resources"
    },
    {
@@ -47046,6 +46951,54 @@
     "chars": 15223,
     "sha": "478ad59e597c1580",
     "url": "https://www.hiplink.com/resources/product-library"
+   },
+   {
+    "chars": 11397,
+    "from_index": "https://www.hiplink.com/resources",
+    "sha": "12e3ec2ed0737aad",
+    "url": "https://www.hiplink.com/resources/blog/at-grace-hospital-hiplink-provides-critical-alerts-eliminating-alarm-fatigue"
+   },
+   {
+    "chars": 10595,
+    "from_index": "https://www.hiplink.com/resources",
+    "sha": "fad882592eb5e3fa",
+    "url": "https://www.hiplink.com/resources/blog/hiplink-critical-in-maintaining-public-safety-for-army-chemical-waste-facility"
+   },
+   {
+    "chars": 11568,
+    "from_index": "https://www.hiplink.com/resources",
+    "sha": "65bfbb5c27551d89",
+    "url": "https://www.hiplink.com/resources/blog/hiplink-partners-with-tcs-nasdaq-tsys-to-provide-unified-critical-communications"
+   },
+   {
+    "chars": 9715,
+    "from_index": "https://www.hiplink.com/resources",
+    "sha": "eae6315603ba9c29",
+    "url": "https://www.hiplink.com/resources/blog/hiplink-issued-patent-for-delivery-of-critical-voice-communications"
+   },
+   {
+    "chars": 10941,
+    "from_index": "https://www.hiplink.com/resources",
+    "sha": "d6463169639f0c53",
+    "url": "https://www.hiplink.com/resources/blog/the-safelite-group-streamlines-critical-alerts-with-hiplink-software"
+   },
+   {
+    "chars": 4812,
+    "from_index": "https://www.hiplink.com/resources",
+    "sha": "6e332454b01aee76",
+    "url": "https://www.hiplink.com/resources/blog/at-t-s-global-supplier-diversity-program-selects-hiplink"
+   },
+   {
+    "chars": 5685,
+    "from_index": "https://www.hiplink.com/resources",
+    "sha": "0b0e0b1449a6bc51",
+    "url": "https://www.hiplink.com/resources/blog/the-spirit-of-competition-is-at-the-heart-of-hiplink"
+   },
+   {
+    "chars": 7914,
+    "from_index": "https://www.hiplink.com/resources",
+    "sha": "ad76dcd83d39a5f5",
+    "url": "https://www.hiplink.com/resources/blog/secure-reliable-messaging-and-ransomware"
    }
   ],
   "no_news_page": false,
@@ -47480,7 +47433,7 @@
     "url": "https://hotbsoftware.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -47625,7 +47578,7 @@
     "url": "https://www.huntress.com/platform/security-awareness-training"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 12629,
@@ -47793,7 +47746,7 @@
     "url": "https://www.hyfi.io/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9746,
@@ -47844,7 +47797,7 @@
     "url": "https://www.hyland.com/en/platform/digital-asset-management"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6654,
@@ -48239,7 +48192,7 @@
     "url": "https://www.icevonline.com/case-studies"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8637,
@@ -48456,7 +48409,7 @@
     "url": "https://www.identityautomation.com/products/rostering"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7806,
@@ -48718,7 +48671,7 @@
     "url": "https://www.iepassure.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8375,
@@ -48793,7 +48746,7 @@
     "url": "https://www.igel.com/company/newsroom/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 11318,
@@ -48951,7 +48904,7 @@
     "url": "https://www.iloq.com/en/company/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4379,
@@ -49239,7 +49192,7 @@
     "url": "https://implan.com/products/add-ons/api/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5326,
@@ -49599,7 +49552,7 @@
     "url": "https://incode.com/products/non-document-verification/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 74967,
@@ -49640,7 +49593,7 @@
     "url": "https://inctrl.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4184,
@@ -49787,7 +49740,7 @@
     "url": "https://www.infinitii.ai/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4554,
@@ -50088,7 +50041,7 @@
     "url": "https://inforeadycorp.com/solutions/corporate-foundation-relations?hsLang=en"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8727,
@@ -50631,7 +50584,7 @@
     "url": "https://innovaccer.com/solutions/consumer-patient-experience"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3326,
@@ -50639,19 +50592,49 @@
     "url": "https://innovaccer.com/news"
    },
    {
-    "chars": 3338,
-    "sha": "a49d04ec2ebf835e",
+    "chars": 3282,
+    "sha": "e30caecdcf335b7a",
     "url": "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality"
    },
    {
-    "chars": 4586,
-    "sha": "9395add7d8c137e9",
+    "chars": 4650,
+    "sha": "788db51adec65904",
     "url": "https://innovaccer.com/resources/case-studies/orlando-health-network-unifies-patient-data-to-power-real-time-care-decisions-and-personalized-outreach"
    },
    {
-    "chars": 6038,
-    "sha": "98c05296fb16aa1e",
+    "chars": 6011,
+    "sha": "b7bd3360c8e18d2e",
     "url": "https://innovaccer.com/gravity/resources/stories/ai-co-pilot-vs-autonomous-agent-why-the-framing-determines-the-roi"
+   },
+   {
+    "chars": 2981,
+    "from_index": "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality",
+    "sha": "66d11e875cc2e8f8",
+    "url": "https://innovaccer.com/resources/white-papers"
+   },
+   {
+    "chars": 2953,
+    "from_index": "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality",
+    "sha": "0278cf847fc78762",
+    "url": "https://innovaccer.com/resources/industry-reports"
+   },
+   {
+    "chars": 3235,
+    "from_index": "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality",
+    "sha": "2752e05f4dbc0d72",
+    "url": "https://innovaccer.com/resources/case-studies"
+   },
+   {
+    "chars": 4314,
+    "from_index": "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality",
+    "sha": "ec8f5a9123eb2806",
+    "url": "https://innovaccer.com/resources/webinars"
+   },
+   {
+    "chars": 2900,
+    "from_index": "https://innovaccer.com/resources/case-studies/optimus-healthcare-partners-engages-innovaccer-embed-quality",
+    "sha": "a1c725347b1014a2",
+    "url": "https://innovaccer.com/resources/brochures"
    }
   ],
   "no_news_page": false,
@@ -50697,7 +50680,7 @@
     "url": "https://iii.com/products/vega/vega-donate/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 19241,
@@ -51275,7 +51258,7 @@
     "url": "https://intellipay.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7893,
@@ -51481,7 +51464,7 @@
     "url": "https://www.intersystems.com/products/?ct=products-us&q=&f1=0000017a-625c-d2a6-a5ff-eade52da0006&v=true/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 26466,
@@ -51557,7 +51540,7 @@
     "url": "https://intertalksystems.com/products/console-equipment/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8555,
@@ -52187,7 +52170,7 @@
     "url": "https://www.island.io/solutions/safe-browsing-solutions"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10874,
@@ -52461,7 +52444,7 @@
     "url": "https://www.itohealth.org/case-studies"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3471,
@@ -52469,8 +52452,8 @@
     "url": "https://www.itohealth.org/resources"
    },
    {
-    "chars": 2723,
-    "sha": "bd0f71551553efaa",
+    "chars": 2719,
+    "sha": "2c73974a7d5eb5ab",
     "url": "https://www.itohealth.org/blog"
    },
    {
@@ -52479,8 +52462,8 @@
     "url": "https://www.itohealth.org/resources/medicaid-retention-workflow"
    },
    {
-    "chars": 15531,
-    "sha": "fce58f09391d1600",
+    "chars": 15527,
+    "sha": "a899452fdba0e178",
     "url": "https://www.itohealth.org/resources/medicaid-work-requirements"
    },
    {
@@ -52489,21 +52472,33 @@
     "url": "https://www.itohealth.org/blog/a-big-ugly-policy-situation"
    },
    {
-    "chars": 3129,
-    "sha": "90b511b68af128fa",
+    "chars": 3125,
+    "sha": "239f5127aecc0946",
     "url": "https://www.itohealth.org/blog/why-primary-care-became-a-gate-instead-of-healthcares-foundation"
    },
    {
     "chars": 1956,
-    "from_index": "https://www.itohealth.org/resources",
+    "from_index": "https://www.itohealth.org/blog",
     "sha": "b5142707efa6f591",
     "url": "https://www.itohealth.org/resources/articles"
    },
    {
-    "chars": 5215,
-    "from_index": "https://www.itohealth.org/resources",
-    "sha": "a9508389d2065fd1",
-    "url": "https://www.itohealth.org/press/healtheligible-launch"
+    "chars": 2954,
+    "from_index": "https://www.itohealth.org/blog",
+    "sha": "948007665859c106",
+    "url": "https://www.itohealth.org/blog/why-we-should-stop-talking-about-healthcare-costs"
+   },
+   {
+    "chars": 3451,
+    "from_index": "https://www.itohealth.org/blog",
+    "sha": "b8aec088a265ea5d",
+    "url": "https://www.itohealth.org/blog/empathy-is-off-script"
+   },
+   {
+    "chars": 3366,
+    "from_index": "https://www.itohealth.org/blog",
+    "sha": "7f1f6c9f6c19b3ea",
+    "url": "https://www.itohealth.org/blog/human-centered-design-isnt-enough"
    }
   ],
   "no_news_page": false,
@@ -52519,7 +52514,7 @@
     "url": "https://itopia.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7816,
@@ -52583,7 +52578,7 @@
    },
    {
     "chars": 21418,
-    "sha": "2bc9f7003913bc07",
+    "sha": "2d7676ff398bef59",
     "url": "https://na.itron.com/newsroom"
    }
   ],
@@ -53139,7 +53134,7 @@
     "url": "https://www.jamf.com/products/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5940,
@@ -53347,7 +53342,7 @@
     "url": "https://www.jenzabar.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2765,
@@ -53474,7 +53469,7 @@
     "url": "https://jobmachine.com/solutions/veterans"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1991,
@@ -53687,7 +53682,7 @@
     "url": "https://www.journify-learning.com/about/our-story"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8449,
@@ -54018,7 +54013,7 @@
     "url": "https://www.junohealth.com/who-we-are"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8269,
@@ -54200,18 +54195,60 @@
   "news": [
    {
     "chars": 1672,
-    "sha": "5d2641c49a068d5d",
+    "sha": "ebc4cea9d0df900b",
     "url": "https://www.justappraised.com/blog"
    },
    {
     "chars": 4726,
-    "sha": "271520e98295a146",
+    "sha": "e7c4723b07a34b83",
     "url": "https://www.justappraised.com/post/just-appraised-career"
    },
    {
     "chars": 4882,
-    "sha": "bd429c06925ddc54",
+    "sha": "c321a658fee608c4",
     "url": "https://www.justappraised.com/post/assessors-front-desk-automation"
+   },
+   {
+    "chars": 63899,
+    "from_index": "https://www.justappraised.com/blog",
+    "sha": "b34646f9619d15fd",
+    "url": "https://www.justappraised.com/resources/case-studies/"
+   },
+   {
+    "chars": 63899,
+    "from_index": "https://www.justappraised.com/blog",
+    "sha": "b34646f9619d15fd",
+    "url": "https://www.justappraised.com/resources/articles/"
+   },
+   {
+    "chars": 63899,
+    "from_index": "https://www.justappraised.com/blog",
+    "sha": "b34646f9619d15fd",
+    "url": "https://www.justappraised.com/resources/webinars/"
+   },
+   {
+    "chars": 63899,
+    "from_index": "https://www.justappraised.com/blog",
+    "sha": "b34646f9619d15fd",
+    "url": "https://www.justappraised.com/resources/articles/a-new-name-for-just-appraised/"
+   },
+   {
+    "chars": 63899,
+    "from_index": "https://www.justappraised.com/blog",
+    "sha": "b34646f9619d15fd",
+    "url": "https://www.justappraised.com/resources/articles/just-appraised-is-now-alltus/"
+   },
+   {
+    "chars": 63899,
+    "from_index": "https://www.justappraised.com/blog",
+    "sha": "b34646f9619d15fd",
+    "url": "https://www.justappraised.com/resources/articles/building-alltus/"
+   },
+   {
+    "chars": 63899,
+    "from_index": "https://www.justappraised.com/blog",
+    "sha": "b34646f9619d15fd",
+    "url": "https://www.justappraised.com/resources/articles/assessors-front-desk-automation/"
    }
   ],
   "no_news_page": false,
@@ -54671,7 +54708,7 @@
     "url": "https://kahoot.com/company/events/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 15564,
@@ -54975,7 +55012,7 @@
     "url": "https://corp.kaltura.com/company/team/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -55459,7 +55496,7 @@
     "url": "https://keenious.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -55517,101 +55554,29 @@
     "url": "https://www.ketos.co/resources"
    },
    {
-    "chars": 6859,
-    "sha": "5eb01cb3e41aa0a8",
+    "chars": 6864,
+    "sha": "a52893c810d604d9",
     "url": "https://www.ketos.co/resources?_sft_rtype=case-studies"
    },
    {
-    "chars": 8437,
-    "sha": "9b935a834807e503",
+    "chars": 8432,
+    "sha": "c16ac01497d4176d",
     "url": "https://www.ketos.co/resources?_sft_rtype=fact-sheets"
    },
    {
-    "chars": 8012,
-    "sha": "1b1bd0115bb13753",
+    "chars": 8013,
+    "sha": "4120cd841223172d",
     "url": "https://www.ketos.co/resources?_sft_rtype=whitepaper"
    },
    {
-    "chars": 7597,
-    "sha": "7675ee99114b591b",
+    "chars": 7594,
+    "sha": "580528de1592e927",
     "url": "https://www.ketos.co/resources?_sft_rtype=solution-overviews"
    },
    {
     "chars": 5117,
-    "sha": "307a0b8ddd725653",
+    "sha": "fd9b415eb89db19e",
     "url": "https://ketos.co/resources?_sft_rtype=report"
-   },
-   {
-    "chars": 18251,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "6d5b36af6e41e053",
-    "url": "https://ketos.co/resources/the-week-in-water-before-and-after-iowas-lead-azide-blast-december-2026"
-   },
-   {
-    "chars": 17107,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "53961da6e0a0b10f",
-    "url": "https://ketos.co/resources/the-week-in-water-34-violations-on-one-pipeline-reroute-november-2026"
-   },
-   {
-    "chars": 14796,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "5fb04d7bff676ec5",
-    "url": "https://ketos.co/resources/the-week-in-water-99-percent-of-rivers-never-sampled-november-2026"
-   },
-   {
-    "chars": 14569,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "79a0ed9321b75dd0",
-    "url": "https://ketos.co/resources/the-week-in-water-gallons-on-the-ballot-november-2026"
-   },
-   {
-    "chars": 9725,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "e15ecec747f32c50",
-    "url": "https://ketos.co/resources/central-valley-nitrate-control-program"
-   },
-   {
-    "chars": 10676,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "184f141247ffd8d5",
-    "url": "https://ketos.co/resources/cooling-tower-blowdown-discharge-permits"
-   },
-   {
-    "chars": 9727,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "fb7865ac4e7b14c2",
-    "url": "https://ketos.co/resources/california-data-center-water-law"
-   },
-   {
-    "chars": 13422,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "e5d1f246a28b97d0",
-    "url": "https://ketos.co/resources/the-week-in-water-not-a-drop-to-drink-october-2026"
-   },
-   {
-    "chars": 14472,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "156010e69d156772",
-    "url": "https://ketos.co/resources/the-week-in-water-three-weeks-zero-chlorine-october-2026"
-   },
-   {
-    "chars": 16166,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "246f54d718dc69c3",
-    "url": "https://ketos.co/resources/the-week-in-water-trial-by-firewater-october-2026"
-   },
-   {
-    "chars": 5304,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "4a5e1771475b9ae7",
-    "url": "https://ketos.co/resources/wastewater-aeration-disinfection-whitepaper"
-   },
-   {
-    "chars": 16684,
-    "from_index": "https://www.ketos.co/resources",
-    "sha": "53485bfc12073a13",
-    "url": "https://ketos.co/resources/the-week-in-water-parasite-outlasts-chlorine-october-2026"
    },
    {
     "chars": 5116,
@@ -55758,6 +55723,12 @@
     "url": "https://ketos.co/resources/application-factsheet-process-water"
    },
    {
+    "chars": 5304,
+    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
+    "sha": "4a5e1771475b9ae7",
+    "url": "https://ketos.co/resources/wastewater-aeration-disinfection-whitepaper"
+   },
+   {
     "chars": 4999,
     "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
     "sha": "cb08fd1abe38c0be",
@@ -55902,9 +55873,9 @@
     "url": "https://ketos.co/resources/effluent-violations-in-the-us-insights-from-42-years-of-npdes-effluent-violations-data"
    },
    {
-    "chars": 8341,
+    "chars": 8350,
     "from_index": "https://ketos.co/resources?_sft_rtype=report",
-    "sha": "8e72af5ab280f6b0",
+    "sha": "a07da85ebdd74277",
     "url": "https://ketos.co/resources/pfas-report-and-data"
    },
    {
@@ -55932,7 +55903,7 @@
     "url": "https://kevgroup.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4871,
@@ -55945,86 +55916,80 @@
     "url": "https://kevgroup.com/press-releases/"
    },
    {
-    "chars": 12068,
-    "sha": "2e9a83172805de03",
+    "chars": 12063,
+    "sha": "b94a7f46a96ab242",
     "url": "https://kevgroup.com/blog/school-finance-ai/"
    },
    {
-    "chars": 8325,
-    "sha": "5f9f77e76f580866",
+    "chars": 8292,
+    "sha": "6897f2819462e83a",
     "url": "https://kevgroup.com/blog/back-to-school-first-60-days/"
    },
    {
-    "chars": 11151,
+    "chars": 11199,
     "from_index": "https://kevgroup.com/blog/school-finance-ai/",
-    "sha": "e3b0ef9a595c7a46",
+    "sha": "56f1e4e4a30ac089",
     "url": "https://kevgroup.com/blog/school-district-wire-fraud-patchwork/"
    },
    {
-    "chars": 14121,
+    "chars": 13340,
     "from_index": "https://kevgroup.com/blog/school-finance-ai/",
-    "sha": "c5754e93b432864b",
-    "url": "https://kevgroup.com/blog/fraud-triangle-school-activity-fund-fraud-prevention/"
+    "sha": "fd18dfebedc50621",
+    "url": "https://kevgroup.com/blog/school-activity-funds/"
    },
    {
-    "chars": 18017,
+    "chars": 13063,
     "from_index": "https://kevgroup.com/blog/school-finance-ai/",
-    "sha": "55ba2a6e5aded449",
-    "url": "https://kevgroup.com/blog/activity-fund-best-practices/"
+    "sha": "b14cb140984189c4",
+    "url": "https://kevgroup.com/blog/6-steps-to-reduce-school-level-fraud-risk/"
    },
    {
-    "chars": 14264,
+    "chars": 11368,
     "from_index": "https://kevgroup.com/blog/school-finance-ai/",
-    "sha": "abc00983dc135d67",
-    "url": "https://kevgroup.com/blog/k12-district-financial-support/"
+    "sha": "e8943f459165c3aa",
+    "url": "https://kevgroup.com/blog/k12-financial-maturity-curve-operational-efficiency/"
    },
    {
-    "chars": 8335,
+    "chars": 18293,
     "from_index": "https://kevgroup.com/blog/school-finance-ai/",
-    "sha": "009bca1c079e5ae9",
-    "url": "https://kevgroup.com/blog/coding-in-the-margins-of-life-a-journey-to-building-kev-group/"
-   },
-   {
-    "chars": 18341,
-    "from_index": "https://kevgroup.com/blog/school-finance-ai/",
-    "sha": "19604bd6fb664d3f",
+    "sha": "11fe0b2e5b49d613",
     "url": "https://kevgroup.com/blog/why-k12-school-districts-fail-audits/"
    },
    {
-    "chars": 21876,
+    "chars": 22382,
     "from_index": "https://kevgroup.com/blog/school-finance-ai/",
-    "sha": "e9741f553c28cce2",
+    "sha": "4b9fe3880a4a96d3",
+    "url": "https://kevgroup.com/blog/district-wide-k-12-financial-visibility-2026/"
+   },
+   {
+    "chars": 21876,
+    "from_index": "https://kevgroup.com/blog/back-to-school-first-60-days/",
+    "sha": "761c7b099347d7e9",
     "url": "https://kevgroup.com/blog/manual-reporting-gaps-financial-visibility/"
    },
    {
-    "chars": 14443,
+    "chars": 14440,
     "from_index": "https://kevgroup.com/blog/back-to-school-first-60-days/",
-    "sha": "9728b9c4ef7661fb",
+    "sha": "ae83f63a0dbcd9fe",
     "url": "https://kevgroup.com/blog/k12-audit-preparation-checklist/"
    },
    {
-    "chars": 9653,
+    "chars": 13174,
     "from_index": "https://kevgroup.com/blog/back-to-school-first-60-days/",
-    "sha": "d40485de109e6a31",
-    "url": "https://kevgroup.com/blog/school-chargebacks-explained/"
+    "sha": "bdb46fd05042cd83",
+    "url": "https://kevgroup.com/blog/k12-finance-software-setup/"
    },
    {
-    "chars": 12100,
+    "chars": 12302,
     "from_index": "https://kevgroup.com/blog/back-to-school-first-60-days/",
-    "sha": "9ebf54c61a0c0a48",
+    "sha": "1435de1334767ee6",
+    "url": "https://kevgroup.com/blog/navigating-the-wild-west-of-student-and-eca-fees-spotlight-on-dekalb-country-central-united-school-district/"
+   },
+   {
+    "chars": 12054,
+    "from_index": "https://kevgroup.com/blog/back-to-school-first-60-days/",
+    "sha": "abaebb35ff79d98c",
     "url": "https://kevgroup.com/blog/8-ways-reporting-strengthens-controls/"
-   },
-   {
-    "chars": 12749,
-    "from_index": "https://kevgroup.com/blog/back-to-school-first-60-days/",
-    "sha": "c824f324c5c0ceb8",
-    "url": "https://kevgroup.com/blog/fraud-finding-changed-everything/"
-   },
-   {
-    "chars": 8655,
-    "from_index": "https://kevgroup.com/blog/back-to-school-first-60-days/",
-    "sha": "2531a1be1fd3d85b",
-    "url": "https://kevgroup.com/blog/post-audit-guide-2027/"
    }
   ],
   "no_news_page": false,
@@ -56116,7 +56081,7 @@
     "url": "https://www.kiddom.co/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6178,
@@ -56274,7 +56239,7 @@
     "url": "https://kunzleigh.com/solutions/wic-solutions/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10928,
@@ -56356,7 +56321,7 @@
     "url": "https://kloudgin.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 51665,
@@ -56811,7 +56776,7 @@
     "url": "https://www.kuali.co/products/syllabus-management"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -56961,7 +56926,7 @@
     "url": "https://www.kynd.io/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3765,
@@ -57032,11 +56997,11 @@
     "url": "https://www.kyriba.com/products/connectivity/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 3714,
-    "sha": "dbc50357f5f9703d",
+    "chars": 3730,
+    "sha": "fc8294e14caf9631",
     "url": "https://www.kyriba.com/resources/"
    },
    {
@@ -57060,9 +57025,99 @@
     "url": "https://www.kyriba.com/blog/agentic-ai-tai-launch/"
    },
    {
-    "chars": 4255,
-    "sha": "f1500204fd13f02e",
+    "chars": 4247,
+    "sha": "e4ae41d0844dfa3e",
     "url": "https://www.kyriba.com/resources/insights/idc-infobrief-agentic-ai-in-treasury/"
+   },
+   {
+    "chars": 3844,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "7118c5657a7b8a94",
+    "url": "https://www.kyriba.com/resources/fact-sheets/"
+   },
+   {
+    "chars": 3739,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "72fc4c5a20982880",
+    "url": "https://www.kyriba.com/resources/insights/"
+   },
+   {
+    "chars": 3850,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "9fd55c81e064aa80",
+    "url": "https://www.kyriba.com/resources/podcasts/"
+   },
+   {
+    "chars": 5933,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "0147b42c75f43168",
+    "url": "https://www.kyriba.com/news/april-moh-b2b-marketer-year/"
+   },
+   {
+    "chars": 13763,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "bba1c3e69aa9bf0d",
+    "url": "https://www.kyriba.com/blog/treasury-finance-predictions-2027/"
+   },
+   {
+    "chars": 13009,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "a46ba2519ef0a090",
+    "url": "https://www.kyriba.com/blog/iso-20022-address-deadline-extension/"
+   },
+   {
+    "chars": 6254,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "8a0a9409e8f8a437",
+    "url": "https://www.kyriba.com/blog/ai-everywhere-afp-2026-treasury-make-work/"
+   },
+   {
+    "chars": 7311,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "2e8ca7ef9f13454e",
+    "url": "https://www.kyriba.com/news/fast-company-brands-matter-kyriba/"
+   },
+   {
+    "chars": 14281,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "8178df8bbf020ccd",
+    "url": "https://www.kyriba.com/blog/treasury-emergency-kit/"
+   },
+   {
+    "chars": 13530,
+    "from_index": "https://www.kyriba.com/resources/",
+    "sha": "54a2946a63053ac9",
+    "url": "https://www.kyriba.com/blog/introducing-tai-mcp/"
+   },
+   {
+    "chars": 4954,
+    "from_index": "https://www.kyriba.com/resources/insights/idc-infobrief-agentic-ai-in-treasury/",
+    "sha": "b2619e19c7c3460b",
+    "url": "https://www.kyriba.com/fr/resources/insights/idc-infobrief-agentic-ai-in-treasury/"
+   },
+   {
+    "chars": 4358,
+    "from_index": "https://www.kyriba.com/resources/insights/idc-infobrief-agentic-ai-in-treasury/",
+    "sha": "16c8122575a2a481",
+    "url": "https://www.kyriba.com/de/resources/insights/idc-infobrief-agentic-ai-in-treasury/"
+   },
+   {
+    "chars": 4491,
+    "from_index": "https://www.kyriba.com/resources/insights/idc-infobrief-agentic-ai-in-treasury/",
+    "sha": "1d4ea8455836da12",
+    "url": "https://www.kyriba.com/it/resources/insights/idc-infobrief-agentic-ai-in-tesoreria/"
+   },
+   {
+    "chars": 2120,
+    "from_index": "https://www.kyriba.com/resources/insights/idc-infobrief-agentic-ai-in-treasury/",
+    "sha": "01acce9205efdbe6",
+    "url": "https://www.kyriba.com/jp/resources/insights/idc-infobrief-agentic-ai-in-treasury/"
+   },
+   {
+    "chars": 4995,
+    "from_index": "https://www.kyriba.com/resources/insights/idc-infobrief-agentic-ai-in-treasury/",
+    "sha": "569bc8b624d2293c",
+    "url": "https://www.kyriba.com/es/resources/insights/idc-infobrief-agentic-ai-in-treasury/"
    }
   ],
   "no_news_page": false,
@@ -57139,7 +57194,7 @@
     "url": "https://www.labware.com/about/partners"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5317,
@@ -57473,11 +57528,11 @@
     "url": "https://lawvu.com/solutions/contracts-and-matters-are-better-together/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 4541,
-    "sha": "2be18422a2e4e910",
+    "chars": 4667,
+    "sha": "b8da872395c8e223",
     "url": "https://lawvu.com/resources/?type=demos"
    },
    {
@@ -57486,8 +57541,8 @@
     "url": "https://lawvu.com/resources/?type=buyerresources"
    },
    {
-    "chars": 4635,
-    "sha": "93473773fcf1d6a8",
+    "chars": 4667,
+    "sha": "b8da872395c8e223",
     "url": "https://lawvu.com/resources/?type=whitepapers"
    },
    {
@@ -57504,6 +57559,30 @@
     "chars": 32526,
     "sha": "569fdd2af38aa5ab",
     "url": "https://lawvu.com/resources/the-top-5-critical-kpis-every-legal-leader-needs-to-know/"
+   },
+   {
+    "chars": 10470,
+    "from_index": "https://lawvu.com/resources/?type=demos",
+    "sha": "379083312044eb1f",
+    "url": "https://lawvu.com/resources/legal-tech-business-case"
+   },
+   {
+    "chars": 19032,
+    "from_index": "https://lawvu.com/resources/?type=demos",
+    "sha": "4e617a41b47e1c8b",
+    "url": "https://lawvu.com/articles/the-fundamentals-contract-management-software/"
+   },
+   {
+    "chars": 10849,
+    "from_index": "https://lawvu.com/resources/?type=demos",
+    "sha": "c784d2f2ace6fe39",
+    "url": "https://lawvu.com/articles/what-is-legal-spend-management-and-why-does-it-matter/"
+   },
+   {
+    "chars": 19654,
+    "from_index": "https://lawvu.com/resources/?type=demos",
+    "sha": "ed9a4d69b8d9432e",
+    "url": "https://lawvu.com/articles/contract-workflow-automation-clm-2025/"
    }
   ],
   "no_news_page": false,
@@ -57597,18 +57676,18 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 5749,
-    "sha": "a121964720ce65c8",
+    "chars": 5756,
+    "sha": "3eab1d84191507c5",
     "url": "https://lcptracker.com/resources/ask-the-expert"
    },
    {
     "chars": 31629,
-    "sha": "4e868e46b3a8b3da",
+    "sha": "9e1e301c87072918",
     "url": "https://lcptracker.com/resources/state-prevailing-wage-map"
    },
    {
-    "chars": 5561,
-    "sha": "baf62aea999dc328",
+    "chars": 5565,
+    "sha": "ddbf2d2088997c94",
     "url": "https://lcptracker.com/resources/videos"
    }
   ],
@@ -57726,7 +57805,7 @@
     "url": "https://leakzon.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1381,
@@ -57752,7 +57831,7 @@
     "url": "https://learningally.org/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6057,
@@ -58339,7 +58418,7 @@
     "url": "https://www.letsgolearn.com/solutions/dyslexia-screener/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4482,
@@ -58680,21 +58759,21 @@
     "url": "https://liblime.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 2565,
-    "sha": "98129081c9dd3199",
+    "chars": 2564,
+    "sha": "2f63af4fa75e469c",
     "url": "https://liblime.com/resources/"
    },
    {
-    "chars": 4652,
-    "sha": "0e27c6e9134f6c8f",
+    "chars": 4651,
+    "sha": "4ccb62fbffec0225",
     "url": "https://liblime.com/category/liblime/news/"
    },
    {
-    "chars": 5801,
-    "sha": "2c2e8dc6fddbc62a",
+    "chars": 5800,
+    "sha": "0c8d7bacfa67cbbf",
     "url": "https://liblime.com/category/liblime/blog/"
    }
   ],
@@ -58923,7 +59002,7 @@
     "url": "https://lightcast.io/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5020,
@@ -59291,7 +59370,7 @@
     "url": "https://www.linewize.com/solutions/classroom-manager"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3208,
@@ -59680,7 +59759,7 @@
     "url": "https://www.locustec.com/company/executive-team/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4930,
@@ -59726,7 +59805,7 @@
     "url": "https://locususa.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5292,
@@ -59792,7 +59871,7 @@
     "url": "https://www.logicmonitor.com/solutions/healthcare"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 25978,
@@ -59858,7 +59937,7 @@
     "url": "https://logikcull.com/product/public-records"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7638,
@@ -60171,7 +60250,7 @@
     "url": "https://lumu.io/resources/case-studies/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -60541,7 +60620,7 @@
     "url": "https://www.magicschool.ai/mission"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5402,
@@ -60549,8 +60628,8 @@
     "url": "https://www.magicschool.ai/blog"
    },
    {
-    "chars": 43516,
-    "sha": "4113e95de1bf3d5e",
+    "chars": 43526,
+    "sha": "b989604e2492dc38",
     "url": "https://help.magicschool.ai/en/articles/12386023-what-s-new-tools-features"
    },
    {
@@ -60569,9 +60648,45 @@
     "url": "https://help.magicschool.ai/en/articles/10972042-which-tools-have-access-to-web-search"
    },
    {
-    "chars": 15450,
-    "sha": "afcc43a2a4917677",
+    "chars": 15502,
+    "sha": "ded943e16c781782",
     "url": "https://help.magicschool.ai/en/articles/15075315-district-end-of-year-playbook"
+   },
+   {
+    "chars": 2354,
+    "from_index": "https://help.magicschool.ai/en/articles/15075315-district-end-of-year-playbook",
+    "sha": "b940f82866dfc9ac",
+    "url": "https://help.magicschool.ai/en/articles/12512177-how-to-schedule-start-end-times-for-student-rooms"
+   },
+   {
+    "chars": 2807,
+    "from_index": "https://help.magicschool.ai/en/articles/15075315-district-end-of-year-playbook",
+    "sha": "a9ebd8814d6d3af4",
+    "url": "https://help.magicschool.ai/en/articles/10842444-magicschool-certification-courses"
+   },
+   {
+    "chars": 7952,
+    "from_index": "https://help.magicschool.ai/en/articles/15075315-district-end-of-year-playbook",
+    "sha": "54b4a7ccc8f2a391",
+    "url": "https://help.magicschool.ai/en/articles/14426217-knowledge-grounding-magicschool-in-your-district-s-documents"
+   },
+   {
+    "chars": 4105,
+    "from_index": "https://help.magicschool.ai/en/articles/15075315-district-end-of-year-playbook",
+    "sha": "adfaa8b62b8f73e8",
+    "url": "https://help.magicschool.ai/en/articles/17437255-setting-district-wide-student-room-hours"
+   },
+   {
+    "chars": 10455,
+    "from_index": "https://help.magicschool.ai/en/articles/15075315-district-end-of-year-playbook",
+    "sha": "c7047fc51be1a4d8",
+    "url": "https://help.magicschool.ai/en/articles/18180216-get-started-with-magicschool-for-org-admins"
+   },
+   {
+    "chars": 7787,
+    "from_index": "https://help.magicschool.ai/en/articles/15075315-district-end-of-year-playbook",
+    "sha": "61c22810a695b2b1",
+    "url": "https://help.magicschool.ai/en/articles/18182911-get-started-with-magicschool-for-teachers"
    }
   ],
   "no_news_page": false,
@@ -60865,7 +60980,7 @@
     "url": "https://mangolanguages.com/company"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6867,
@@ -60921,7 +61036,7 @@
     "url": "https://www.maptionnaire.com/company"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9400,
@@ -61513,7 +61628,7 @@
     "url": "https://www.maxxcontent.com/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1091,
@@ -62030,7 +62145,7 @@
     "url": "https://www.medicalistics.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4759,
@@ -62192,7 +62307,7 @@
     "url": "https://www.mentimeter.com/product/overview?referral=homepage"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4006,
@@ -62396,7 +62511,7 @@
     "url": "https://www.aspiretech.us/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3449,
@@ -62447,7 +62562,7 @@
     "url": "https://metopio.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -62563,7 +62678,7 @@
     "url": "https://www.metrc.com/information-and-materials/case-studies/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4134,
@@ -62619,7 +62734,7 @@
     "url": "https://metrixlearning.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5576,
@@ -63322,7 +63437,7 @@
     "url": "https://mitchellhumphrey.com/solutions/financial-management/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4100,
@@ -63567,7 +63682,7 @@
     "url": "https://moderncampus.com/products/student-schedule-optimization"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6118,
@@ -63717,7 +63832,7 @@
     "url": "https://modolabs.com/about-us/be-part-of-a-team-transforming-digital-experiences/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 11089,
@@ -63730,12 +63845,12 @@
    },
    {
     "chars": 10499,
-    "sha": "d537d0a647805472",
+    "sha": "a3021d3f356baf4a",
     "url": "https://modolabs.com/resources/ebooks/"
    },
    {
     "chars": 9696,
-    "sha": "27c2c5b8bf022c2a",
+    "sha": "400a7349ca7b6ead",
     "url": "https://modolabs.com/resources/solution-briefs/"
    },
    {
@@ -63750,8 +63865,8 @@
    },
    {
     "chars": 10719,
-    "from_index": "https://modolabs.com/resources/solution-briefs/",
-    "sha": "45a50866d624bba2",
+    "from_index": "https://modolabs.com/resources/ebooks/",
+    "sha": "7727c8c3e32aeafc",
     "url": "https://modolabs.com/resources/case-studies/"
    }
   ],
@@ -64351,7 +64466,7 @@
     "url": "https://www.mrisoftware.com/products/affordable-housing-compliance-software/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7541,
@@ -65095,7 +65210,7 @@
     "url": "https://myriota.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2192,
@@ -65243,7 +65358,7 @@
     "url": "https://www.myworkdrive.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1627,
@@ -66367,7 +66482,7 @@
     "url": "https://www.netdocuments.com/solutions/productivity-collaboration/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7295,
@@ -66508,7 +66623,7 @@
     "url": "https://www.netskope.com/products/data-security"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 15808,
@@ -66767,78 +66882,6 @@
     "chars": 2984,
     "sha": "05acff117b1316ed",
     "url": "https://neumo.com/resources/?category=demos"
-   },
-   {
-    "chars": 3539,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "1eb07feda2a5d594",
-    "url": "https://neumo.com/resources/what-the-best-governments-do-counties-edition/"
-   },
-   {
-    "chars": 3405,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "7575f339fd09c979",
-    "url": "https://neumo.com/resources/inside-the-driver-experience/"
-   },
-   {
-    "chars": 3459,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "3d00d9694dea472e",
-    "url": "https://neumo.com/resources/boost-revenue-with-simple-short-term-rental-registration-and-tax-collections/"
-   },
-   {
-    "chars": 3312,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "b13cc86834104c3a",
-    "url": "https://neumo.com/resources/what-the-best-governments-do-cities-edition/"
-   },
-   {
-    "chars": 3260,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "1df951e8b4acf71b",
-    "url": "https://neumo.com/resources/property-record-fraud-guide/"
-   },
-   {
-    "chars": 3003,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "c88485fc818d7baf",
-    "url": "https://neumo.com/resources/str-ordinance-workbook/"
-   },
-   {
-    "chars": 3272,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "75303c587fbb83bb",
-    "url": "https://neumo.com/resources/government-guide-how-to-successfully-roll-out-new-services/"
-   },
-   {
-    "chars": 3128,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "39ae25144190f91f",
-    "url": "https://neumo.com/resources/2026-business-owner-experience-survey/"
-   },
-   {
-    "chars": 3342,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "740613d4d51a1d28",
-    "url": "https://neumo.com/resources/embracing-ai-for-civic-enhancement/"
-   },
-   {
-    "chars": 3409,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "1b50a97da6a88048",
-    "url": "https://neumo.com/resources/6-benefits-businesses-will-buy-into-for-compliance/"
-   },
-   {
-    "chars": 3298,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "2a3a7ddc4454b1bf",
-    "url": "https://neumo.com/resources/the-case-for-remote-marriage-licensing/"
-   },
-   {
-    "chars": 3150,
-    "from_index": "https://neumo.com/resources/?category=ebooks",
-    "sha": "9e20baed64456f7a",
-    "url": "https://neumo.com/resources/2025-business-owner-survey/"
    }
   ],
   "no_news_page": false,
@@ -67430,7 +67473,7 @@
     "url": "https://www.nicheacademy.com/case-studies"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 19897,
@@ -68087,7 +68130,7 @@
     "url": "https://www.noteactive.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2598,
@@ -68442,7 +68485,7 @@
     "url": "https://nutrilinktechnologies.com/solutions/food-service-managers/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2467,
@@ -68493,7 +68536,7 @@
     "url": "https://nutrislice.com/products/signage/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4624,
@@ -69238,7 +69281,7 @@
     "url": "https://www.okta.com/products/api-access-management/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 14055,
@@ -69470,7 +69513,7 @@
     "url": "https://www.omnissa.com/products/workspace-one-unified-endpoint-management/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 17236,
@@ -69590,7 +69633,7 @@
     "url": "https://www.omnitronicsworld.com/category/case-study/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10058,
@@ -69677,7 +69720,7 @@
     "url": "https://www.oneplan.io/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 35409,
@@ -69728,7 +69771,7 @@
     "url": "https://www.onestream.com/solutions/integrated-business-planning"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 427,
@@ -69779,7 +69822,7 @@
     "url": "https://www.oneworldsis.com/solutions/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9996,
@@ -69830,7 +69873,7 @@
     "url": "https://www.onflo.com/platform/telephony-call-center/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5059,
@@ -69906,7 +69949,7 @@
     "url": "https://www.onit.com/solutions/compliance-risk/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8357,
@@ -69924,8 +69967,8 @@
     "url": "https://www.onit.com/resources/legal-innovation-exchange/"
    },
    {
-    "chars": 7573,
-    "sha": "25fb0956451f5fce",
+    "chars": 7830,
+    "sha": "ff0e032f967312c9",
     "url": "https://www.onit.com/blog/generative-ai-is-transforming-operations/"
    },
    {
@@ -69937,6 +69980,30 @@
     "chars": 9348,
     "sha": "f8512af1fbea2b98",
     "url": "https://www.onit.com/blog/generative-ai-in-legal-tech-tools-2025/"
+   },
+   {
+    "chars": 4469,
+    "from_index": "https://www.onit.com/blog/generative-ai-is-transforming-operations/",
+    "sha": "e30311ad1c6413c0",
+    "url": "https://www.onit.com/resources/simplify-legal-holds-with-unity/"
+   },
+   {
+    "chars": 15752,
+    "from_index": "https://www.onit.com/blog/generative-ai-is-transforming-operations/",
+    "sha": "a78d2e341a57bc5f",
+    "url": "https://www.onit.com/blog/q4-outside-counsel-rfp-timing/"
+   },
+   {
+    "chars": 9054,
+    "from_index": "https://www.onit.com/blog/generative-ai-is-transforming-operations/",
+    "sha": "88307c9b29944e6b",
+    "url": "https://www.onit.com/blog/onit-elm-g2-winter-2027-badges/"
+   },
+   {
+    "chars": 9477,
+    "from_index": "https://www.onit.com/blog/generative-ai-is-transforming-operations/",
+    "sha": "5df73498cd9cb46e",
+    "url": "https://www.onit.com/blog/outside-counsel-billing-guideline-compliance/"
    }
   ],
   "no_news_page": false,
@@ -70060,7 +70127,7 @@
     "url": "https://onspring.com/products/policy-management/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6738,
@@ -70884,7 +70951,7 @@
     "url": "https://www.opexustech.com/product/employee-labor-relations/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3957,
@@ -71129,7 +71196,7 @@
     "url": "https://www.orchestry.com/platform/microsoft-365-reporting-insights?hsLang=en"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6840,
@@ -71214,7 +71281,7 @@
     "url": "https://orlo.tech/solutions/customer-service/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 11398,
@@ -71290,7 +71357,7 @@
     "url": "https://www.oscilloquartz.com/en/about-us/partners/value-added-resellers"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3730,
@@ -71617,7 +71684,7 @@
     "url": "https://www.outsystems.com/platform/workflow-automation"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7895,
@@ -72049,7 +72116,7 @@
     "url": "https://www.padmission.com/case-studies"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 12880,
@@ -72374,7 +72441,7 @@
     "url": "https://www.panopto.com/platform/add-ons/mcp-server/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5962,
@@ -72435,7 +72502,7 @@
     "url": "https://www.panoramaed.com/products/playbook"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5747,
@@ -72511,7 +72578,7 @@
     "url": "https://pantheon.io/platform/nextjs"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5896,
@@ -73290,7 +73357,7 @@
     "url": "https://patagoniahealth.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 33427,
@@ -73360,7 +73427,7 @@
     "url": "https://pathify.com/about/meet-pathify/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8165,
@@ -73665,7 +73732,7 @@
     "url": "https://paylock.com/solutions/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 990,
@@ -73796,7 +73863,7 @@
     "url": "https://www.paymentvision.com/about-us/security"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4563,
@@ -74085,71 +74152,107 @@
     "url": "https://www.pearsuite.com/post/category/partnerships/case-studies/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 3262,
-    "sha": "965359a16670fe97",
+    "chars": 3257,
+    "sha": "9713bd0ccf708d90",
     "url": "https://www.pearsuite.com/post/category/news/"
    },
    {
-    "chars": 3120,
-    "sha": "905d2c534bb8f5bd",
+    "chars": 3125,
+    "sha": "c7c2a96daa242bd6",
     "url": "https://www.pearsuite.com/resources"
    },
    {
-    "chars": 7191,
+    "chars": 7192,
     "from_index": "https://www.pearsuite.com/post/category/news/",
-    "sha": "89cc0394a1a29409",
+    "sha": "c176e6285934db41",
     "url": "https://www.pearsuite.com/post/california-community-health-workers-and-doulas-can-spend-more-time-helping-medi-cal-members-thanks-to-health-nets-900000-grant-to-pear-suite/"
    },
    {
-    "chars": 5675,
+    "chars": 5674,
     "from_index": "https://www.pearsuite.com/post/category/news/",
-    "sha": "cdcfa5e42e0a8b3b",
+    "sha": "7758274d68ed65f1",
     "url": "https://www.pearsuite.com/post/pear-suite-named-a-winner-in-hlth-foundations-2026-techquity-for-health-awards/"
    },
    {
-    "chars": 2357,
+    "chars": 2353,
     "from_index": "https://www.pearsuite.com/post/category/news/",
-    "sha": "73dd678e9c2bb31d",
+    "sha": "8e79bb9cd7cf2ab9",
     "url": "https://www.pearsuite.com/post/hospitals-in-2026-colby-takedas-predictions-for-patient-care-technology-and-more/"
    },
    {
-    "chars": 2451,
+    "chars": 2449,
     "from_index": "https://www.pearsuite.com/post/category/news/",
-    "sha": "1f274936972cd85c",
+    "sha": "0d4afd744811847c",
     "url": "https://www.pearsuite.com/post/america-is-still-the-cradle-of-creators-innovators-and-entrepreneurs/"
    },
    {
-    "chars": 2281,
+    "chars": 2285,
     "from_index": "https://www.pearsuite.com/post/category/news/",
-    "sha": "eafb72715fcf604c",
+    "sha": "e00a8065f5ab4e38",
     "url": "https://www.pearsuite.com/post/category/news/community/"
    },
    {
-    "chars": 19661,
+    "chars": 19660,
     "from_index": "https://www.pearsuite.com/post/category/news/",
-    "sha": "d420fc6faea17bd4",
+    "sha": "47f12ba7d5170698",
     "url": "https://www.pearsuite.com/post/medicaid-reimbursement-for-chw-social-services-guide/"
    },
    {
-    "chars": 9475,
+    "chars": 9474,
     "from_index": "https://www.pearsuite.com/post/category/news/",
-    "sha": "036f5bb2064f2b8e",
+    "sha": "3b841295433c532a",
     "url": "https://www.pearsuite.com/post/one-big-beautiful-bill-act/"
    },
    {
-    "chars": 7385,
+    "chars": 7391,
     "from_index": "https://www.pearsuite.com/post/category/news/",
-    "sha": "cac125915357d9e7",
+    "sha": "3b08a1dfa874101d",
     "url": "https://www.pearsuite.com/post/pear-suite-empowers-community-health-workers-to-improve-health-in-aapi-communities/"
    },
    {
-    "chars": 14332,
+    "chars": 14335,
     "from_index": "https://www.pearsuite.com/post/category/news/",
-    "sha": "a424770ddc115eed",
+    "sha": "aedf5072c7926ccb",
     "url": "https://www.pearsuite.com/post/calaim-medicaid-reimbursement/"
+   },
+   {
+    "chars": 9811,
+    "from_index": "https://www.pearsuite.com/resources",
+    "sha": "7e408e140f2d6b50",
+    "url": "https://www.pearsuite.com/post/before-and-after-the-termination-notice-exemptions-reapplication-and-the-members-most-at-risk/"
+   },
+   {
+    "chars": 11175,
+    "from_index": "https://www.pearsuite.com/resources",
+    "sha": "ee37452da37ec05d",
+    "url": "https://www.pearsuite.com/post/open-enrollment-is-more-than-a-deadline-how-chws-can-help-clients-get-ready-for-medicare-and-marketplace-coverage/"
+   },
+   {
+    "chars": 10649,
+    "from_index": "https://www.pearsuite.com/resources",
+    "sha": "b44defb21378b7db",
+    "url": "https://www.pearsuite.com/post/5-things-rural-cbos-should-know-about-getting-paid-for-chw-work/"
+   },
+   {
+    "chars": 7334,
+    "from_index": "https://www.pearsuite.com/resources",
+    "sha": "8932ff966bddf8a9",
+    "url": "https://www.pearsuite.com/post/what-happens-when-medicaid-eligibility-becomes-a-monthly-assignment-in-most-states/"
+   },
+   {
+    "chars": 6497,
+    "from_index": "https://www.pearsuite.com/resources",
+    "sha": "1c7f9d166d3b3806",
+    "url": "https://www.pearsuite.com/post/the-human-side-of-health-literacy-why-chws-are-essential/"
+   },
+   {
+    "chars": 12175,
+    "from_index": "https://www.pearsuite.com/resources",
+    "sha": "187e1a94bc30e4ab",
+    "url": "https://www.pearsuite.com/post/michigan-medicaid-reimbursement/"
    }
   ],
   "no_news_page": false,
@@ -74444,7 +74547,7 @@
     "url": "https://permitium.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4305,
@@ -74602,7 +74705,7 @@
     "url": "https://www.persimmony.com/products/community-connection"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7967,
@@ -75394,7 +75497,7 @@
     "url": "https://www.playonsports.com/linkedin.com/company/playon-sports/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3772,
@@ -75590,7 +75693,7 @@
     "url": "https://www.pluralsight.com/product/hands-on-learning"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7431,
@@ -75943,7 +76046,7 @@
     "url": "http://www.policymap.com/about/board-of-directors"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2715,
@@ -76588,7 +76691,7 @@
     "url": "https://powerfront.com/case-studies/dolce-gabbana/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6196,
@@ -76789,7 +76892,7 @@
     "url": "https://www.precisely.com/product/precisely-platform/precisely-platform-data-enrichment/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5422,
@@ -76812,13 +76915,13 @@
     "url": "https://www.precisely.com/news/what-it-takes-to-become-an-ai-company-four-lessons-from-the-top/"
    },
    {
-    "chars": 12947,
-    "sha": "ed4796309f64bfc3",
+    "chars": 12976,
+    "sha": "05cff14e27349bce",
     "url": "https://www.precisely.com/news/new-precisely-capabilities-address-common-ai-development-hurdles/"
    },
    {
-    "chars": 17234,
-    "sha": "8244c946857d238e",
+    "chars": 17269,
+    "sha": "9229a24099da1e10",
     "url": "https://www.precisely.com/news/precisely-is-turning-legacy-enterprise-data-into-fuel-for-ai-agents/"
    }
   ],
@@ -76964,7 +77067,7 @@
     "url": "https://about.pressreader.com/staging/case-studies/edinburgh-libraries-community-global-stories-impact/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6289,
@@ -77371,7 +77474,7 @@
     "url": "https://www.prolinksolutions.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7700,
@@ -77627,7 +77730,7 @@
     "url": "https://propertyinspect.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8217,
@@ -77845,7 +77948,7 @@
     "url": "https://provensoftware.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3275,
@@ -78043,7 +78146,7 @@
     "url": "https://psychhub.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8435,
@@ -78224,7 +78327,7 @@
     "url": "https://pulpstream.com/solutions/benefits-premium-collection"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3825,
@@ -78410,7 +78513,7 @@
     "url": "https://www.pulsepoint.org/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 15781,
@@ -78692,7 +78795,7 @@
     "url": "https://www.qlik.com/us/platform/technology/snowflake"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8858,
@@ -79132,7 +79235,7 @@
     "url": "https://www.quicketsolutions.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5688,
@@ -79163,7 +79266,7 @@
     "url": "https://quicklaunch.io/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2929,
@@ -79695,7 +79798,7 @@
     "url": "http://www.rapid7.com/products/siem/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9696,
@@ -80015,7 +80118,7 @@
     "url": "https://razormetrics.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3063,
@@ -80101,7 +80204,7 @@
     "url": "https://www.readerzone.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3013,
@@ -80177,7 +80280,7 @@
     "url": "http://readspeaker.com/products/speechengine-sdk-embedded/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 43249,
@@ -80649,18 +80752,18 @@
     "url": "https://www.rts.com/blog/"
    },
    {
-    "chars": 30584,
-    "sha": "44185ea141476433",
+    "chars": 30581,
+    "sha": "8f8dd5e7d581a66a",
     "url": "https://www.rts.com/resources/guides/circular-economy/"
    },
    {
     "chars": 13206,
-    "sha": "0d40dba302e7ac97",
+    "sha": "ffe37f638fb28c93",
     "url": "https://www.rts.com/resources/guides/earth-day-activities/"
    },
    {
-    "chars": 15786,
-    "sha": "276256afb86c9a1c",
+    "chars": 15788,
+    "sha": "a1c60d381b602c81",
     "url": "https://www.rts.com/resources/guides/guide-to-true-zero-waste-certification/"
    },
    {
@@ -80683,7 +80786,7 @@
    {
     "chars": 7972,
     "from_index": "https://www.rts.com/resources/guides/earth-day-activities/",
-    "sha": "57818d65f7b4664b",
+    "sha": "6cc975fd772c6b2c",
     "url": "https://www.rts.com/blog/the-life-cycle-of-a-plastic-water-bottle/"
    },
    {
@@ -80865,7 +80968,7 @@
     "url": "https://redbeam.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 39036,
@@ -81005,7 +81108,7 @@
     "url": "https://reframesolutions.com/products/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3886,
@@ -81253,7 +81356,7 @@
     "url": "http://www.relias.com/solutions/healthcare-compliance-management/pro-suite"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 16716,
@@ -81324,7 +81427,7 @@
     "url": "https://www.remi.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6477,
@@ -81520,7 +81623,7 @@
     "url": "https://repay.com/solutions/messaging-management/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -81792,7 +81895,7 @@
     "url": "https://revcord.com/case-studies/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 11782,
@@ -81848,7 +81951,7 @@
     "url": "https://www.rsidelivers.com/case-studies"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1804,
@@ -83538,7 +83641,7 @@
     "url": "https://www.sage.com/en-us/products/sage-fixed-assets/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 13007,
@@ -83741,7 +83844,7 @@
     "url": "https://www.sailpoint.com/products/access-risk-management"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9660,
@@ -84015,7 +84118,7 @@
     "url": "https://www.saltycloud.com/isora-grc/solutions/it-risk-management-software-for-higher-education/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9240,
@@ -84076,7 +84179,7 @@
     "url": "https://samegoal.com/iep/g/company/blog"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2989,
@@ -84558,7 +84661,7 @@
     "url": "https://schoolai.com/products/browser-extension"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1046,
@@ -85030,7 +85133,7 @@
     "url": "https://screencomply.ai/company/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2223,
@@ -85122,7 +85225,7 @@
     "url": "https://www.scrible.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 57271,
@@ -85362,7 +85465,7 @@
     "url": "https://secto.io/platform/shadow-ai-governance"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4861,
@@ -85398,7 +85501,7 @@
     "url": "https://www.sectri.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -85717,7 +85820,7 @@
     "url": "https://sensourceinc.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2089,
@@ -86058,7 +86161,7 @@
     "url": "https://www.senturo.com/solutions/field-services"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 13137,
@@ -86160,7 +86263,7 @@
     "url": "https://servicelinksoftware.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2979,
@@ -86457,7 +86560,7 @@
     "url": "https://www.sharecare.com/solutions/public-sector"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1710,
@@ -86704,7 +86807,7 @@
     "url": "https://www.sigmundsoftware.com/solutions/engagement/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5369,
@@ -86933,7 +87036,7 @@
     "url": "https://simcare.ai"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1023,
@@ -87009,7 +87112,7 @@
     "url": "https://simplehighered.com/about-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8340,
@@ -87166,7 +87269,7 @@
     "url": "https://simpliscada.com/products/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3392,
@@ -87513,11 +87616,11 @@
     "url": "https://www.siteimprove.com/case-studies/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7063,
-    "sha": "d79c0cbd014f5a34",
+    "sha": "cba63e70c9718667",
     "url": "https://www.siteimprove.com/blog/"
    },
    {
@@ -87534,6 +87637,72 @@
     "chars": 7401,
     "sha": "1a1ca877df8c96bb",
     "url": "https://www.siteimprove.com/press/siteimprove.ai-mcp-server-now-integrates-into-customer-ai-workflows/"
+   },
+   {
+    "chars": 23191,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "b9719ce702cb5bd2",
+    "url": "https://www.siteimprove.com/blog/what-is-seo-automation/"
+   },
+   {
+    "chars": 5309,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "28006d60ace5e892",
+    "url": "https://www.siteimprove.com/blog/agentic-ai/"
+   },
+   {
+    "chars": 3361,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "9e28619b3d19e5bc",
+    "url": "https://www.siteimprove.com/blog/ai-marketing/"
+   },
+   {
+    "chars": 3479,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "fbf7ec5cf6255aec",
+    "url": "https://www.siteimprove.com/blog/competitive-analysis/"
+   },
+   {
+    "chars": 3837,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "4d46db7423204e35",
+    "url": "https://www.siteimprove.com/blog/content-briefs/"
+   },
+   {
+    "chars": 3393,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "10f66f584701091e",
+    "url": "https://www.siteimprove.com/blog/content-cluster-analysis/"
+   },
+   {
+    "chars": 4515,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "69089ba39c10d309",
+    "url": "https://www.siteimprove.com/blog/content-creation/"
+   },
+   {
+    "chars": 6197,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "cad1b727643c0acb",
+    "url": "https://www.siteimprove.com/blog/content-governance/"
+   },
+   {
+    "chars": 6620,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "4b2de261c22dd79c",
+    "url": "https://www.siteimprove.com/blog/content-marketing/"
+   },
+   {
+    "chars": 6228,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "cf66b2d1374b508c",
+    "url": "https://www.siteimprove.com/blog/content-optimization/"
+   },
+   {
+    "chars": 3368,
+    "from_index": "https://www.siteimprove.com/blog/",
+    "sha": "1e299bde4a611e4e",
+    "url": "https://www.siteimprove.com/blog/content-plans/"
    }
   ],
   "no_news_page": false,
@@ -87650,7 +87819,7 @@
     "url": "https://www.sizeup.com/company/news/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4195,
@@ -88011,7 +88180,7 @@
     "url": "https://www.skymira.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6808,
@@ -88254,7 +88423,7 @@
     "url": "https://www.smartcop.com/products/smartjail/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3825,
@@ -88414,7 +88583,7 @@
     "url": "https://www.smartsheet.com/platform/portfolio-management"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3688,
@@ -88541,7 +88710,7 @@
     "url": "https://www.smarty.com/products/us-address-autocomplete"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5483,
@@ -88620,7 +88789,7 @@
     "url": "https://www.snowflake.com/en/product/ai/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -88902,7 +89071,7 @@
     "url": "https://www.socure.com/products/phone-risk"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5437,
@@ -89069,7 +89238,7 @@
     "url": "https://www.softrax.com/company/work-with-us/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5231,
@@ -89230,7 +89399,7 @@
     "url": "https://www.sol.us/products/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4719,
@@ -89238,8 +89407,8 @@
     "url": "https://www.sol.us/resources/"
    },
    {
-    "chars": 5321,
-    "sha": "4591b73b3ba042f6",
+    "chars": 5298,
+    "sha": "f01e6e1affbbd98d",
     "url": "https://www.sol.us/news/"
    }
   ],
@@ -89286,7 +89455,7 @@
     "url": "https://www.solusguard.com/products/workplace-safety-app?hsLang=en"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5243,
@@ -89350,7 +89519,7 @@
     "url": "https://www.sophos.com/en-us/products/endpoint-security"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6158,
@@ -89540,18 +89709,18 @@
     "url": "https://www.soundthinking.com/blog"
    },
    {
-    "chars": 7654,
-    "sha": "d6f7090837e4fdbe",
+    "chars": 9125,
+    "sha": "37f9bcf9aaebafb7",
     "url": "https://www.soundthinking.com/press-releases/soundthinking-highlights-major-multi-year-customer-renewals-in-q2-2026"
    },
    {
-    "chars": 6025,
-    "sha": "5d7c10a8acbaa871",
+    "chars": 7496,
+    "sha": "27c6f0b38a61ecd4",
     "url": "https://www.soundthinking.com/press-releases/soundthinking-releases-fifth-annual-environmental-social-and-governance-esg-report"
    },
    {
-    "chars": 7938,
-    "sha": "eabe0ebda5fe6050",
+    "chars": 9409,
+    "sha": "f2a414309b7c7437",
     "url": "https://www.soundthinking.com/press-releases/soundthinking-announces-safetysmart-field-agent-the-new-ai-layer-for-connected-platform-intelligence"
    }
   ],
@@ -90041,7 +90210,7 @@
     "url": "https://www.speridian.com/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 37527,
@@ -90201,8 +90370,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 6347,
-    "sha": "770e8ebca5c1fc9f",
+    "chars": 6435,
+    "sha": "62c36000594f2707",
     "url": "https://www.sportsengine.com/resources/blog/"
    },
    {
@@ -90706,7 +90875,7 @@
     "url": "https://www.stackai.com/solutions/it"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4518,
@@ -90778,7 +90947,7 @@
     "url": "https://www.stackmap.io/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2474,
@@ -91012,7 +91181,7 @@
     "url": "https://www.starrez.com/solutions/boarding-schools"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8760,
@@ -91164,7 +91333,7 @@
     "url": "https://www.stationwise.com/product/features"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6647,
@@ -91317,7 +91486,7 @@
     "url": "https://www.steelcloud.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8016,
@@ -91363,7 +91532,7 @@
     "url": "https://stellarware.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1044,
@@ -91419,7 +91588,7 @@
     "url": "https://www.stellic.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4041,
@@ -91432,8 +91601,8 @@
     "url": "https://www.stellic.com/press"
    },
    {
-    "chars": 8050,
-    "sha": "fcbdfd8f18cc1868",
+    "chars": 7996,
+    "sha": "bd329f521e703135",
     "url": "https://www.stellic.com/resources/ai-across-offices-webinar"
    },
    {
@@ -91468,24 +91637,6 @@
     "from_index": "https://www.stellic.com/resources/ai-across-offices-webinar",
     "sha": "8ee856ec7dcc5368",
     "url": "https://www.stellic.com/resources/bridging-the-advising-gap"
-   },
-   {
-    "chars": 15530,
-    "from_index": "https://www.stellic.com/resources/how-to-create-your-college-degree-plan",
-    "sha": "b5672fc6e9f31c9c",
-    "url": "https://www.stellic.com/resources/how-many-credits-to-graduate-college"
-   },
-   {
-    "chars": 9645,
-    "from_index": "https://www.stellic.com/resources/how-to-create-your-college-degree-plan",
-    "sha": "1904d6845352ac41",
-    "url": "https://www.stellic.com/resources/degree-map-vs-degree-plan-vs-degree-audit"
-   },
-   {
-    "chars": 8867,
-    "from_index": "https://www.stellic.com/resources/how-to-create-your-college-degree-plan",
-    "sha": "ad70727a170174d6",
-    "url": "https://www.stellic.com/resources/supporting-first-generation-students"
    }
   ],
   "no_news_page": false,
@@ -91804,7 +91955,7 @@
     "url": "https://www.ssg-llc.com/solutions/vital-records-solution/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2624,
@@ -92518,7 +92669,7 @@
     "url": "https://superhuman.com/company/values"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3520,
@@ -92753,7 +92904,7 @@
     "url": "https://www.swiftcomply.com/customers/gresham-or/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3314,
@@ -93026,7 +93177,7 @@
     "url": "https://www.swissphone.com/solutions/components/network-infrastructure/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4685,
@@ -93224,7 +93375,7 @@
     "url": "https://www.syniverse.com/about/corporate-responsibility/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "unread": null,
@@ -93348,7 +93499,7 @@
     "url": "https://www.sysaid.com/company/contact-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 9582,
@@ -93376,20 +93527,20 @@
     "url": "https://www.sysaid.com/news"
    },
    {
-    "chars": 11572,
-    "sha": "87affdaf5572d4ac",
+    "chars": 11926,
+    "sha": "3762d553b6f7f169",
     "url": "https://www.sysaid.com/news/sysaid-shortlisted-for-best-agentic-ai-solution-in-the-2026-a-i-awards"
    },
    {
-    "chars": 11098,
+    "chars": 11448,
     "from_index": "https://www.sysaid.com/news/sysaid-shortlisted-for-best-agentic-ai-solution-in-the-2026-a-i-awards",
-    "sha": "d4fd8997d55856f5",
+    "sha": "95f3931f8a80bbff",
     "url": "https://www.sysaid.com/news/sysaid-founder-israel-lifshitz-returns-as-cto"
    },
    {
-    "chars": 12049,
+    "chars": 12396,
     "from_index": "https://www.sysaid.com/news/sysaid-shortlisted-for-best-agentic-ai-solution-in-the-2026-a-i-awards",
-    "sha": "4f3a29008551b0f4",
+    "sha": "f8296dd43b2944b8",
     "url": "https://www.sysaid.com/news/sysaid-appoints-francis-li-to-chief-revenue-officer-as-growth-accelerates"
    }
   ],
@@ -93510,7 +93661,7 @@
     "url": "https://www.systemsdefinition.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3222,
@@ -93622,7 +93773,7 @@
     "url": "https://ssivt.com/platform/metersense"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 19021,
@@ -93993,7 +94144,7 @@
     "url": "https://www.talkdesk.com/customers/metro-finance/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3756,
@@ -94019,78 +94170,6 @@
     "chars": 4603,
     "sha": "afb696582a52b418",
     "url": "https://www.talkdesk.com/news-and-press/press-releases/"
-   },
-   {
-    "chars": 12419,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "b30c7302bc810957",
-    "url": "https://www.talkdesk.com/blog/rebuilding-cx-hybrid-workforce/"
-   },
-   {
-    "chars": 12841,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "aaaa6eb9baa76dde",
-    "url": "https://www.talkdesk.com/blog/what-healthcare-payers-want-from-ai/"
-   },
-   {
-    "chars": 12083,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "275597fe54776ab1",
-    "url": "https://www.talkdesk.com/blog/ai-orchestration-retail-cx/"
-   },
-   {
-    "chars": 10298,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "b600e32c59edca8f",
-    "url": "https://www.talkdesk.com/blog/where-ai-belongs-patient-support-programs/"
-   },
-   {
-    "chars": 20831,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "f87b8ad5db1c1196",
-    "url": "https://www.talkdesk.com/blog/conversational-ai-financial-services/"
-   },
-   {
-    "chars": 10528,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "78cd2812453b8d0e",
-    "url": "https://www.talkdesk.com/blog/introducing-talkdesk-life-sciences-experience-cloud/"
-   },
-   {
-    "chars": 10054,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "262a95e51d120e75",
-    "url": "https://www.talkdesk.com/blog/governing-ai-agents-takes-more-than-dashboard/"
-   },
-   {
-    "chars": 11583,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "ed168c59637b5c78",
-    "url": "https://www.talkdesk.com/blog/introducing-talkdesk-voyager/"
-   },
-   {
-    "chars": 15636,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "5fb1d412d5c5902f",
-    "url": "https://www.talkdesk.com/blog/how-to-improve-customer-loyalty/"
-   },
-   {
-    "chars": 11199,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "b24846b7ee20b3c4",
-    "url": "https://www.talkdesk.com/blog/enterprise-agentic-ai-maturity/"
-   },
-   {
-    "chars": 16744,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "e68b3a731f1c9149",
-    "url": "https://www.talkdesk.com/blog/ai-holiday-shopping-trends-2026/"
-   },
-   {
-    "chars": 12084,
-    "from_index": "https://www.talkdesk.com/blog/",
-    "sha": "adb7c0d6964bf57a",
-    "url": "https://www.talkdesk.com/blog/beyond-determinism-ai-agents-governance/"
    }
   ],
   "no_news_page": false,
@@ -95162,7 +95241,7 @@
     "url": "https://tellabs.com/solutions/pon/wireless"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8510,
@@ -95367,8 +95446,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 6536,
-    "sha": "b99804c23ba38319",
+    "chars": 6533,
+    "sha": "24c4dfb865fda8c9",
     "url": "https://tenzingone.com/news/"
    }
   ],
@@ -95753,7 +95832,7 @@
     "url": "https://www.themortgageoffice.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3684,
@@ -96209,7 +96288,7 @@
     "url": "https://www.thirdline.io/case-studies"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10249,
@@ -96437,7 +96516,7 @@
     "url": "https://www.threatlocker.com/solutions/reduce-admin-privilege-abuse"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4899,
@@ -96619,7 +96698,7 @@
     "url": "http://www.tikler.io/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1525,
@@ -96904,7 +96983,7 @@
     "url": "https://totara.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5106,
@@ -97267,7 +97346,7 @@
     "url": "https://www.trafsys.com/case-studies/harley-davidson-case-study/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 1756,
@@ -97303,7 +97382,7 @@
     "url": "https://www.trafera.com/about"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4322,
@@ -97749,7 +97828,7 @@
     "url": "https://transitfare.com/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 8230,
@@ -97947,7 +98026,7 @@
     "url": "https://www.transparent.com/about/7000-languages?link_source=t_footer"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2921,
@@ -98187,7 +98266,7 @@
     "url": "https://www.tricentis.com/solutions/save"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5391,
@@ -98887,7 +98966,7 @@
     "url": "https://www.trueroll.io/about-us"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4417,
@@ -98999,7 +99078,7 @@
     "url": "http://www.truv.com/platform/waterfall"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 28599,
@@ -99110,7 +99189,7 @@
     "url": "https://www.tuapath.com/our-story/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 3189,
@@ -99393,7 +99472,7 @@
     "url": "https://www.typing.com"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 4795,
@@ -100501,7 +100580,7 @@
     "url": "https://www.urbansim.com/solutions"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2259,
@@ -101011,7 +101090,7 @@
     "url": "https://vanishid.com/company/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 5538,
@@ -101816,7 +101895,7 @@
     "url": "https://verato.com/platform/ai-automation-and-enablement/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7033,
@@ -101897,7 +101976,7 @@
     "url": "https://www.verint.com/products/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7311,
@@ -102255,8 +102334,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 93047,
-    "sha": "d0c80329ba9e50d8",
+    "chars": 93052,
+    "sha": "2d198300c311d581",
     "url": "https://www.verramobility.com/news/"
    }
   ],
@@ -102590,13 +102669,13 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 3599,
-    "sha": "7e106596746884de",
+    "chars": 3991,
+    "sha": "402803a90224740a",
     "url": "https://ridewithvia.com/resources?hsLang=en"
    },
    {
-    "chars": 1236,
-    "sha": "374bbe8e2452f1e4",
+    "chars": 1628,
+    "sha": "c2f7b47285171807",
     "url": "https://ridewithvia.com/resources/category/engineering?hsLang=en"
    },
    {
@@ -102618,6 +102697,144 @@
     "chars": 8736,
     "sha": "a9309de673e14696",
     "url": "https://ridewithvia.com/resources/think-custom-development-is-required-for-effective-maas-think-again-uk?hsLang=en"
+   },
+   {
+    "chars": 6454,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "ea6f92e1e3ec10f4",
+    "url": "https://ridewithvia.com/resources/how-new-braunfels-built-microtransit-from-scratch-and-hit-80000-rides-in-year-one"
+   },
+   {
+    "chars": 4176,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "5f92e0b68335d222",
+    "url": "https://ridewithvia.com/resources/remix-additional-features"
+   },
+   {
+    "chars": 4738,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "81074b59838c3192",
+    "url": "https://ridewithvia.com/resources/voters-keep-saying-yes-to-transit.-we-launched-the-center-for-american-mobility-cam-to-back-them-up"
+   },
+   {
+    "chars": 4578,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "5a98640a0264590d",
+    "url": "https://ridewithvia.com/news/ethiad-rail-and-citymapper-partner-to-make-end-to-end-journey-planning-easier-across-the-uae?hsLang=en"
+   },
+   {
+    "chars": 3358,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "15b560a4e7c68769",
+    "url": "https://ridewithvia.com/news/via-launches-two-new-services-and-expands-a-third-service-in-new-jersey?hsLang=en"
+   },
+   {
+    "chars": 2160,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "16b3272c4018e414",
+    "url": "https://ridewithvia.com/news/the-city-of-sunnyvale-launches-sunnyvale-beam-citywide-zero-emission-microtransit-for-workers-students-residents-and-visitors?hsLang=en"
+   },
+   {
+    "chars": 1754,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "06d765cfaea5924f",
+    "url": "https://ridewithvia.com/news/via-welcomes-the-knode.ai-team-to-accelerate-ai-for-public-transit?hsLang=en"
+   },
+   {
+    "chars": 11575,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "4277bc19409ac15e",
+    "url": "https://ridewithvia.com/resources/a-win-at-the-polls"
+   },
+   {
+    "chars": 7125,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "2b0c13c397c77bdc",
+    "url": "https://ridewithvia.com/resources/how-the-2026-midterm-elections-could-shape-public-transportation"
+   },
+   {
+    "chars": 7275,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "0417334d1082a720",
+    "url": "https://ridewithvia.com/resources/getting-every-rider-ready-for-a-big-transit-network-change"
+   },
+   {
+    "chars": 10550,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "f40762dee2bca3e2",
+    "url": "https://ridewithvia.com/resources/a-big-bet-on-transit"
+   },
+   {
+    "chars": 6942,
+    "from_index": "https://ridewithvia.com/resources?hsLang=en",
+    "sha": "f8808efec36de91e",
+    "url": "https://ridewithvia.com/resources/big-themes-from-apta-transform"
+   },
+   {
+    "chars": 6454,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "ea6f92e1e3ec10f4",
+    "url": "https://ridewithvia.com/resources/how-new-braunfels-built-microtransit-from-scratch-and-hit-80000-rides-in-year-one?hsLang=en"
+   },
+   {
+    "chars": 4176,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "5f92e0b68335d222",
+    "url": "https://ridewithvia.com/resources/remix-additional-features?hsLang=en"
+   },
+   {
+    "chars": 4738,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "81074b59838c3192",
+    "url": "https://ridewithvia.com/resources/voters-keep-saying-yes-to-transit.-we-launched-the-center-for-american-mobility-cam-to-back-them-up?hsLang=en"
+   },
+   {
+    "chars": 15291,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "93951a78c7b9e1f0",
+    "url": "https://ridewithvia.com/resources/designing-service-to-service-networking-vias-internal-communication-layer?hsLang=en"
+   },
+   {
+    "chars": 14893,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "81d15a2f8aeb0b3a",
+    "url": "https://ridewithvia.com/resources/beyond-dashboards-building-a-domain-specific-agentic-ai-assistant?hsLang=en"
+   },
+   {
+    "chars": 10350,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "85447594fb7dea6e",
+    "url": "https://ridewithvia.com/resources/agent-user-interaction-protocol-when-the-frontend-got-an-ai-protocol?hsLang=en"
+   },
+   {
+    "chars": 15492,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "b1e561c7fb186364",
+    "url": "https://ridewithvia.com/resources/accelerating-delivery-at-via-the-road-to-self-service?hsLang=en"
+   },
+   {
+    "chars": 12391,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "67062d5114b88560",
+    "url": "https://ridewithvia.com/resources/beyond-isochrones-measuring-transit-access-at-city-scale?hsLang=en"
+   },
+   {
+    "chars": 12089,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "d4a07c74825e66dc",
+    "url": "https://ridewithvia.com/resources/security-that-scales-our-approach-to-credential-detection?hsLang=en"
+   },
+   {
+    "chars": 4028,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "e5f3e179f09ff605",
+    "url": "https://ridewithvia.com/resources/bringing-rust-to-python-developers-lessons-from-our-internal-training?hsLang=en"
+   },
+   {
+    "chars": 10388,
+    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
+    "sha": "51d58329438d95bc",
+    "url": "https://ridewithvia.com/resources/how-an-ai-tool-freed-our-platform-team-to-focus-on-innovation?hsLang=en"
    }
   ],
   "no_news_page": false,
@@ -102638,7 +102855,7 @@
     "url": "https://www.solvewithvia.com/company/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7797,
@@ -104317,7 +104534,7 @@
     "url": "https://wasabi.com/company/newsroom/news/wasabi-technologies-secures-naming-rights-to-nesns-new-studio-at-fenway-park"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 77870,
@@ -105195,7 +105412,7 @@
     "url": "https://www.wexinc.com/products/fuel-cards-fleet/savings-network/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 13869,
@@ -105444,7 +105661,7 @@
     "url": "https://wiplat.com/pr-center/case-studies/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6318,
@@ -105457,95 +105674,101 @@
     "url": "https://wiplat.com/blog/category/news/"
    },
    {
-    "chars": 4183,
-    "sha": "4bf0291ae24c3244",
+    "chars": 4236,
+    "sha": "ee7c377b4c214dcb",
     "url": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/"
    },
    {
-    "chars": 3770,
-    "sha": "b9f7f3ceaed773d3",
+    "chars": 3769,
+    "sha": "534ade06409044ba",
     "url": "https://wiplat.com/blog/wiplat-ace26-north-america-smart-leak-management/"
    },
    {
-    "chars": 4095,
-    "sha": "1b686eb93888d6a6",
+    "chars": 4102,
+    "sha": "3aa8a103713aea8b",
     "url": "https://wiplat.com/blog/wiplat-siww-2026-smart-water-loss-management/"
    },
    {
     "chars": 3335,
-    "sha": "e43aa450a38aa766",
+    "sha": "c1336a898185960a",
     "url": "https://wiplat.com/blog/wiplat-water-korea-2026-ai-leak-detection/"
    },
    {
-    "chars": 2930,
+    "chars": 5355,
     "from_index": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/",
-    "sha": "3a24cb3fb36d31a3",
-    "url": "https://wiplat.com/blog/wi-plat-showcases-k-waters-advanced-water-management-technology-at-the-2024-world-smart-city-expo/"
-   },
-   {
-    "chars": 3462,
-    "from_index": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/",
-    "sha": "e22ead565b3c63ee",
-    "url": "https://wiplat.com/blog/connecting-with-job-seekers-at-the-2024-daejeon-chungcheong-job-festival/"
-   },
-   {
-    "chars": 2821,
-    "from_index": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/",
-    "sha": "a0f3d3db4c7cd218",
-    "url": "https://wiplat.com/blog/wi-plat-participates-in-the-2024-global-green-hub-korea-gghk-event-and-holds-meetings-with-international-companies/"
-   },
-   {
-    "chars": 4555,
-    "from_index": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/",
-    "sha": "e022c93b0634fb15",
-    "url": "https://wiplat.com/blog/wi-plat-embarks-on-intelligent-water-management-system-project-in-thailand/"
-   },
-   {
-    "chars": 2807,
-    "from_index": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/",
-    "sha": "00be989f84077736",
-    "url": "https://wiplat.com/blog/aquatech-mexico-2026/"
-   },
-   {
-    "chars": 5423,
-    "from_index": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/",
-    "sha": "bf834ec98e6f4d5d",
+    "sha": "b3306fa7884f1aff",
     "url": "https://wiplat.com/blog/wiplat-banjar-pdam-performance-based-nrw-reduction-indonesia/"
    },
    {
-    "chars": 3195,
-    "from_index": "https://wiplat.com/blog/wiplat-ace26-north-america-smart-leak-management/",
-    "sha": "4326c526b0d4f8ae",
-    "url": "https://wiplat.com/blog/world-water-day-2024-the-32nd-water-management-symposium-and-exhibition/"
+    "chars": 2814,
+    "from_index": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/",
+    "sha": "3f572359be313678",
+    "url": "https://wiplat.com/blog/wi-plat-participates-in-the-2024-global-green-hub-korea-gghk-event-and-holds-meetings-with-international-companies/"
    },
    {
-    "chars": 3111,
-    "from_index": "https://wiplat.com/blog/wiplat-siww-2026-smart-water-loss-management/",
-    "sha": "dd32a8100b8463bc",
-    "url": "https://wiplat.com/blog/wi-plat-drew-attention-during-2024-water-valley-business-week-from-officers-of-local-waterworks/"
+    "chars": 2868,
+    "from_index": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/",
+    "sha": "98d0a68949e0648d",
+    "url": "https://wiplat.com/blog/wi-plat-showcases-k-waters-advanced-water-management-technology-at-the-2024-world-smart-city-expo/"
    },
    {
-    "chars": 2811,
-    "from_index": "https://wiplat.com/blog/wiplat-siww-2026-smart-water-loss-management/",
-    "sha": "20dc34f013d398d9",
+    "chars": 2825,
+    "from_index": "https://wiplat.com/blog/wiplat-win-win-honors-ai-leak-management-korea-midland-power/",
+    "sha": "1b1d240a6612bcdb",
     "url": "https://wiplat.com/blog/uzbekistan-district-heating-leak-detection-project/"
    },
    {
-    "chars": 3589,
-    "from_index": "https://wiplat.com/blog/wiplat-siww-2026-smart-water-loss-management/",
-    "sha": "a7c25fb61c67deca",
+    "chars": 3334,
+    "from_index": "https://wiplat.com/blog/wiplat-ace26-north-america-smart-leak-management/",
+    "sha": "c296473f60f96395",
+    "url": "https://wiplat.com/blog/world-water-day-2024-the-32nd-water-management-symposium-and-exhibition/"
+   },
+   {
+    "chars": 3586,
+    "from_index": "https://wiplat.com/blog/wiplat-ace26-north-america-smart-leak-management/",
+    "sha": "9702208a145f381a",
     "url": "https://wiplat.com/blog/ces2024-introduction-of-wi-plats-new-water-leak-sensor-sonic-gl-at-ces-2024/"
    },
    {
-    "chars": 4818,
-    "from_index": "https://wiplat.com/blog/wiplat-water-korea-2026-ai-leak-detection/",
-    "sha": "4267f10dd2e97845",
-    "url": "https://wiplat.com/blog/intelligent-water-loss-management-system-pilot-project-in-binh-thuan-vietnam/"
+    "chars": 4521,
+    "from_index": "https://wiplat.com/blog/wiplat-ace26-north-america-smart-leak-management/",
+    "sha": "9d7fcd8c467aa5b7",
+    "url": "https://wiplat.com/blog/koica-wiplat-cts-seed1-sukabumi-indonesia/"
    },
    {
-    "chars": 3588,
+    "chars": 3597,
+    "from_index": "https://wiplat.com/blog/wiplat-siww-2026-smart-water-loss-management/",
+    "sha": "67ce25420af75283",
+    "url": "https://wiplat.com/blog/smart-water-loss-management-project-in-jangheung-republic-of-korea/"
+   },
+   {
+    "chars": 2836,
+    "from_index": "https://wiplat.com/blog/wiplat-siww-2026-smart-water-loss-management/",
+    "sha": "0d4038acdacc7f6c",
+    "url": "https://wiplat.com/blog/aquatech-mexico-2026/"
+   },
+   {
+    "chars": 3692,
     "from_index": "https://wiplat.com/blog/wiplat-water-korea-2026-ai-leak-detection/",
-    "sha": "37428793ad4081b7",
+    "sha": "9d66a1dc81a36853",
+    "url": "https://wiplat.com/blog/adb-wiplat-in-uttarakhand-and-rajasthan-india/"
+   },
+   {
+    "chars": 3066,
+    "from_index": "https://wiplat.com/blog/wiplat-water-korea-2026-ai-leak-detection/",
+    "sha": "7fb4f5bdb49aa628",
+    "url": "https://wiplat.com/blog/wi-plat-drew-attention-during-2024-water-valley-business-week-from-officers-of-local-waterworks/"
+   },
+   {
+    "chars": 4624,
+    "from_index": "https://wiplat.com/blog/wiplat-water-korea-2026-ai-leak-detection/",
+    "sha": "10ccb5a9d50d96c0",
+    "url": "https://wiplat.com/blog/wi-plat-embarks-on-intelligent-water-management-system-project-in-thailand/"
+   },
+   {
+    "chars": 3620,
+    "from_index": "https://wiplat.com/blog/wiplat-water-korea-2026-ai-leak-detection/",
+    "sha": "efa4cc5049098858",
     "url": "https://wiplat.com/blog/wiplat-wetex-2025-water-exhibition/"
    }
   ],
@@ -105612,7 +105835,7 @@
     "url": "https://www.pupssoftware.com/about/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 2122,
@@ -106008,7 +106231,7 @@
     "url": "https://www.workiva.com/platform/unified-reporting"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 7792,
@@ -106162,7 +106385,7 @@
     "url": "https://www.xakiatech.com/case-study/coca-cola-europacific-partners"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6840,
@@ -106754,7 +106977,7 @@
     "url": "https://www.aristai.io/product/a11ydoc"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 10059,
@@ -106866,7 +107089,7 @@
     "url": "https://zed.digital/who-we-are/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 6727,
@@ -107204,7 +107427,7 @@
     "url": "https://zoobooksystems.com/company/our-team/"
    }
   ],
-  "fetched_on": "2026-12-05",
+  "fetched_on": "2026-12-06",
   "news": [
    {
     "chars": 18657,
