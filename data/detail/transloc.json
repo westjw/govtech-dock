@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-10-22",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-24",
    "headline": "The Last Mile of Rural Health Transformation: Why Fifty Billion Dollars Won\u2019t Fix Rural Access Without Transportation",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-10-16",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-17",
    "headline": "What Santa Barbara MTD\u2019s Second Stop Teaches Transit Leaders About Scaling a Pilot",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-10-15",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-16",
    "headline": "TransL\u014dc to Exhibit at CPTA Annual Conference & Trade Show 2026, Highlighting Connected Campus Mobility Solutions",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-08",
    "headline": "What a $5 Arts Festival Teaches Transit Leaders About Capacity Planning",
    "kind": "press",

@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Your most experienced employees are your AI advantage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/your-most-experienced-employees-are-your-ai-advantage"
+  },
+  {
+   "date": "2026-12-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-06",
+   "headline": "Multi-entity finance: Why your spreadsheet is doing the job your software should be doing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/multi-entity-finance-management"
+  },
+  {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How global manufacturer Oglaend System is building a standardized, intelligent operation with Infor Velocity Suite",
    "kind": "press",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Infor Named a Gartner\u00ae Magic Quadrant\u2122 Leader for the Sixth Year. Here's Why the Core Matters in the Age of ERX.",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Rural health transformation funding is moving. Interoperability should come first.",
    "kind": "press",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "2027 Fashion and retail trends: Is your business ready for intelligence at scale?",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Talent assessments: What happens when you hire the wrong employee",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/use-ai-with-confidence"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Operationalizing AI in hospitality",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/resources/operational-blueprint-ai-hospitality"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "index-text",
-   "first_seen": "2026-11-23",
-   "headline": "Better corporate banking relationships start with better billing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/blog/corporate-bank-billing-accuracy-transparency"
   }
  ],
  "profile": {

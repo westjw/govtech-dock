@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Equipment For Stroke Patients At Home",
    "kind": "press",

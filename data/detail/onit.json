@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Onit ELM Earns Nine G2 Winter 2027 Badges",
    "kind": "press",

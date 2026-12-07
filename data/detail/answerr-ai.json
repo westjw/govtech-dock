@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "AI Skills Test for Sales Roles: Scenarios and Scoring",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "Enterprise AI Readiness Assessment: What to Measure First",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "TestGorilla Alternatives for Hiring in the AI Era (2026)",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "Free AI Readiness Assessment Template (With Scoring)",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "Codility Alternatives for Assessing AI Skills in 2026",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "AI Readiness Assessment Framework: Five Dimensions and a Scoring Template",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "How do you verify a candidate's AI skills claims?",
    "kind": "press",

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "First Student Celebrates Giving Tuesday by Showcasing Charitable Impact Across North America",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-30",
    "headline": "First Student\u2019s Transformational Technology Raises the Bar for Student Transportation, Earns Four National Honors",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-19",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-20",
    "headline": "First Student Reports 63% Reduction in Forward Collision Risk Through Connected Safety Technology",
    "kind": "press",

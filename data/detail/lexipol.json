@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "The Procurement Playbook: An Essential Guide for Public Safety Leaders",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lexipol.com/resources/blog/the-procurement-playbook-an-essential-guide-for-public-safety-leaders/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lexipol.com/resources/blog/can-ai-write-your-agencys-policy-what-public-safety-leaders-need-to-know/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "How Inmate Programs Can Make Correctional Facilities Safer",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lexipol.com/resources/blog/how-inmate-programs-can-make-correctional-facilities-safer/"
   }
  ],
  "profile": {

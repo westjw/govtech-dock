@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-06",
+   "headline": "Implementing AI Procurement Software: Automation, Governance and Risk Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/ai-in-procurement/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ivalua.com/blog/optimizing-your-procurement-process-best-practices-technologies-strategies-to-succeed/"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "card-date",
-   "first_seen": "2026-10-28",
-   "headline": "Ivalua Named a Leader in Supplier Value Management Platforms, Q4 2026 Evaluation by Independent Research Firm",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/press-releases/ivalua-named-a-leader-in-supplier-value-management-platforms-q4-2026-evaluation-by-independent-research-firm/"
   }
  ],
  "profile": {

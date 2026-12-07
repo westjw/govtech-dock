@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-02",
    "headline": "Business Continuity Planning Has a Data Gap",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-09-22",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "University of Louisiana System Expands Scaffold DataX to Five Additional Campuses",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2025-04-22",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-09",
    "headline": "Meharry Medical College Modernizes Data Strategy with Scaffold DataX for Banner SIS and Blackboard LMS",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2025-03-05",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-09-09",
    "headline": "Higher Ed Visionaries Paul LeBlanc and Jim Milton Invest in K16 Solutions; LeBlanc Joins Board",
    "kind": "press",

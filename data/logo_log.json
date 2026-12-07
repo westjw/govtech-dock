@@ -9864,5 +9864,15 @@
   "url": "https://korterra.com/hs-fs/hubfs/Korterra_Jan2026/Images/korterra-logo.png",
   "sha256": "080f1fb703df4f7f392c850d68b241f8d208d214bcca1b665f83ef45496a8f8b",
   "review": true
+ },
+ "project-lead-the-way": {
+  "ok": true,
+  "note": "https://www.pltw.org/hubfs/mjtw-assets/logos/br26_PLTW%20Logo%20Primary%20Accent.svg",
+  "site": "https://www.pltw.org",
+  "on": "2026-12-07",
+  "via": "markup-logo",
+  "url": "https://www.pltw.org/hubfs/mjtw-assets/logos/br26_PLTW%20Logo%20Primary%20Accent.svg",
+  "sha256": "6406c151356c5ecb51913fab692d2b97ed1eeb9d3bef10f486aab9e1e90e8552",
+  "review": true
  }
 }

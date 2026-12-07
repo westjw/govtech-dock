@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-06",
+   "headline": "Water Stewardship: Measuring ESG Progress and Managing Water Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/water-stewardship-measuring-esg-progress-and-managing-water-risk/"
+  },
+  {
    "date": "2026-12-05",
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/gis-software-for-ms4-permits-examples-linking-inspections-to-assets/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-20",
-   "headline": "A Dry Weather Screening Program That Runs on a Calendar",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/ry-weather-screening-program/"
   }
  ],
  "profile": {

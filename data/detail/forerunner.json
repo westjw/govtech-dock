@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Maine taps Forerunner to power its $15M home resilience program",
+   "kind": "contract",
+   "kind_rule": "taps",
+   "url": "https://withforerunner.com/post/maine-taps-forerunner-to-power-its-15m-home-resilience-program"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Recap: A Conversation with Albert Glee: Balancing Innovation and Oversight in Government AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://withforerunner.com/post/recap-a-conversation-with-albert-glee-balancing-innovation-and-oversight-in-government-ai"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Recap: Preparing for Hurricane Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://withforerunner.com/post/recap-preparing-for-hurricane-season-2"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Recap: Enhancing Disaster Preparedness and Response in Florida\u2019s Water Sector",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://withforerunner.com/post/recap-enhancing-disaster-preparedness-and-response-in-floridas-water-sector"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Recap: Collaborative Code Enforcement: Strategies for Strengthening Local Compliance and Resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://withforerunner.com/post/recap-collaborative-code-enforcement-strategies-for-strengthening-local-compliance-and-resilience"
+  },
+  {
+   "date": "2026-11-27",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Recap: The Role of Codes and Standards in Supporting Safe and Resilient Communities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://withforerunner.com/post/recap-the-role-of-codes-and-standards-in-supporting-safe-and-resilient-communities"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "card-date",
    "first_seen": "2026-11-25",
@@ -48,65 +102,11 @@
   {
    "date": "2026-11-06",
    "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Maine taps Forerunner to power its $15M home resilience program",
-   "kind": "contract",
-   "kind_rule": "taps",
-   "url": "https://withforerunner.com/post/maine-taps-forerunner-to-power-its-15m-home-resilience-program"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "How the Tachi Yokut Tribe Connects Environmental Protection and Code Enforcement",
    "kind": "press",
    "kind_rule": null,
    "url": "https://withforerunner.com/post/how-the-tachi-yokut-tribe-connects-environmental-protection-and-code-enforcement"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "card-date",
-   "first_seen": "2026-10-26",
-   "headline": "Object Relationships lets teams link the things they manage, so each one keeps its own history and still shows what it belongs to.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://withforerunner.com/post/object-relationships"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-20",
-   "headline": "Three Technology Shifts Helping Public Works Teams Do More With Existing Resources",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://withforerunner.com/post/three-technology-shifts-helping-public-works-teams-do-more-with-less"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-20",
-   "headline": "Closing the Loop Between the Field and the Office",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://withforerunner.com/post/closing-the-loop-between-the-field-and-the-office"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-20",
-   "headline": "A Conversation with Doa Ross on Innovation and Trust in Public Works",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://withforerunner.com/post/doing-more-with-less-in-the-desert-doa-ross-on-innovation-trust-and-public-works"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "What Dubuque\u2019s Bee Branch Project Teaches",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://withforerunner.com/post/what-dubuques-bee-branch-project-teaches-about-resilience"
   }
  ],
  "profile": {
