@@ -5342,8 +5342,8 @@
     "url": "https://www.ampsortation.com/articles/amp-kent-county-partnership"
    },
    {
-    "chars": 6782,
-    "sha": "9ee765d23e2f6291",
+    "chars": 6750,
+    "sha": "06606a89feda739a",
     "url": "https://www.ampsortation.com/articles/summer-interns-2026"
    },
    {
@@ -5560,8 +5560,8 @@
     "url": "https://www.anaplan.com/blog/"
    },
    {
-    "chars": 12394,
-    "sha": "50425e5bab4cbe22",
+    "chars": 12360,
+    "sha": "5d0d93311e20ca6c",
     "url": "https://www.anaplan.com/resources/webinars/powering-next-era-productivity-with-anaplan-intelligence/"
    },
    {
@@ -5571,7 +5571,7 @@
    },
    {
     "chars": 20987,
-    "sha": "4b9c7112dde5d014",
+    "sha": "0613bd4375b7a7b5",
     "url": "https://www.anaplan.com/resources/analyst-report/gartner-magic-quadrant-for-sales-performance-management-2026/"
    },
    {
@@ -8048,8 +8048,8 @@
     "url": "https://www.aurigo.com/resources/guides/speed-to-capacity-wins-how-modern-capital-program-management-helps-accelerate-data-center-expansion/"
    },
    {
-    "chars": 8430,
-    "sha": "89e2eaa466da414e",
+    "chars": 8447,
+    "sha": "31a4ff8f8431bfbd",
     "url": "https://www.aurigo.com/resources/guides/delivering-federal-projects-effectively-in-a-changing-landscape/"
    },
    {
@@ -8066,6 +8066,54 @@
     "chars": 9895,
     "sha": "2a9334823956c158",
     "url": "https://www.aurigo.com/resources/blogs/"
+   },
+   {
+    "chars": 10385,
+    "from_index": "https://www.aurigo.com/resources/guides/delivering-federal-projects-effectively-in-a-changing-landscape/",
+    "sha": "5e898c507aba3176",
+    "url": "https://www.aurigo.com/resources/leadership-insights/"
+   },
+   {
+    "chars": 8570,
+    "from_index": "https://www.aurigo.com/resources/guides/delivering-federal-projects-effectively-in-a-changing-landscape/",
+    "sha": "6f8d3cf353a53e27",
+    "url": "https://www.aurigo.com/resources/infographics/"
+   },
+   {
+    "chars": 9895,
+    "from_index": "https://www.aurigo.com/resources/guides/delivering-federal-projects-effectively-in-a-changing-landscape/",
+    "sha": "2a9334823956c158",
+    "url": "https://www.aurigo.com/category/resources/blogs/"
+   },
+   {
+    "chars": 9929,
+    "from_index": "https://www.aurigo.com/resources/guides/delivering-federal-projects-effectively-in-a-changing-landscape/",
+    "sha": "b9754ac1fffce1e7",
+    "url": "https://www.aurigo.com/resources/webinars/"
+   },
+   {
+    "chars": 6961,
+    "from_index": "https://www.aurigo.com/resources/guides/delivering-federal-projects-effectively-in-a-changing-landscape/",
+    "sha": "c851bf83b4ab869e",
+    "url": "https://www.aurigo.com/resources/events/"
+   },
+   {
+    "chars": 7763,
+    "from_index": "https://www.aurigo.com/resources/guides/delivering-federal-projects-effectively-in-a-changing-landscape/",
+    "sha": "129eb6dd34b1a180",
+    "url": "https://www.aurigo.com/resources/product-tours/"
+   },
+   {
+    "chars": 8456,
+    "from_index": "https://www.aurigo.com/resources/guides/delivering-federal-projects-effectively-in-a-changing-landscape/",
+    "sha": "0ac1194fd725ceb5",
+    "url": "https://www.aurigo.com/resources/case-studies/"
+   },
+   {
+    "chars": 8456,
+    "from_index": "https://www.aurigo.com/resources/guides/delivering-federal-projects-effectively-in-a-changing-landscape/",
+    "sha": "0ac1194fd725ceb5",
+    "url": "https://www.aurigo.com/category/resources/case-studies/"
    }
   ],
   "no_news_page": false,
@@ -8355,72 +8403,6 @@
     "chars": 6843,
     "sha": "60102ab550840501",
     "url": "https://www.autura.com/insights/a-few-things-auturans-are-grateful-for-this-thanksgiving"
-   },
-   {
-    "chars": 9541,
-    "from_index": "https://www.autura.com/news/autura-welcomes-new-leadership-team-members-strengthening-its-commitment-to-operational-excellence-customer-success-and-the-towing-and-recovery-community",
-    "sha": "31ceccbeec5ace56",
-    "url": "https://www.autura.com/insights/what-towing-pros-told-us-about-2026-insurance-drivers-new-rules-ai-and-more"
-   },
-   {
-    "chars": 9880,
-    "from_index": "https://www.autura.com/news/autura-welcomes-new-leadership-team-members-strengthening-its-commitment-to-operational-excellence-customer-success-and-the-towing-and-recovery-community",
-    "sha": "69066414079f6104",
-    "url": "https://www.autura.com/news/autura-publishes-the-2026-state-of-towing-annual-report-a-free-resource-built-on-what-towing-professionals-shared-about-business-this-year"
-   },
-   {
-    "chars": 10211,
-    "from_index": "https://www.autura.com/news/autura-welcomes-new-leadership-team-members-strengthening-its-commitment-to-operational-excellence-customer-success-and-the-towing-and-recovery-community",
-    "sha": "bfdbcf514d70544e",
-    "url": "https://www.autura.com/insights/fall-2026-towing-public-safety-and-auto-recycling-events-where-to-find-autura"
-   },
-   {
-    "chars": 5785,
-    "from_index": "https://www.autura.com/news/autura-welcomes-new-leadership-team-members-strengthening-its-commitment-to-operational-excellence-customer-success-and-the-towing-and-recovery-community",
-    "sha": "cdc601509cb2f733",
-    "url": "https://www.autura.com/news/autura-pathways-get-to-know-ron-petras"
-   },
-   {
-    "chars": 8703,
-    "from_index": "https://www.autura.com/news/autura-welcomes-new-leadership-team-members-strengthening-its-commitment-to-operational-excellence-customer-success-and-the-towing-and-recovery-community",
-    "sha": "ec2b508ec0cd19ff",
-    "url": "https://www.autura.com/news/autura-spotlight-get-to-know-calvin-pitman"
-   },
-   {
-    "chars": 8734,
-    "from_index": "https://www.autura.com/news/autura-welcomes-new-leadership-team-members-strengthening-its-commitment-to-operational-excellence-customer-success-and-the-towing-and-recovery-community",
-    "sha": "cc9c8dff23061af7",
-    "url": "https://www.autura.com/news/autura-pathways-get-to-know-benton-barnett"
-   },
-   {
-    "chars": 9693,
-    "from_index": "https://www.autura.com/insights/a-q-and-a-about-m-and-a-in-the-towing-industry",
-    "sha": "0cfd631cf199c636",
-    "url": "https://www.autura.com/insights/4-things-top-tow-operators-and-business-owners-do-differently"
-   },
-   {
-    "chars": 9271,
-    "from_index": "https://www.autura.com/insights/a-q-and-a-about-m-and-a-in-the-towing-industry",
-    "sha": "b0f0280b619c21b8",
-    "url": "https://www.autura.com/insights/towing-business-owners-what-did-paperwork-cost-you-last-month"
-   },
-   {
-    "chars": 13582,
-    "from_index": "https://www.autura.com/insights/a-q-and-a-about-m-and-a-in-the-towing-industry",
-    "sha": "b1bf9f141a9ff050",
-    "url": "https://www.autura.com/insights/how-smart-towing-business-owners-diversify-revenue"
-   },
-   {
-    "chars": 6882,
-    "from_index": "https://www.autura.com/insights/happy-holidays-from-autura-3-unique-ways-team-members-are-celebrating",
-    "sha": "81a65e57089c79ad",
-    "url": "https://www.autura.com/insights/auturas-new-mission-and-tagline"
-   },
-   {
-    "chars": 5408,
-    "from_index": "https://www.autura.com/insights/a-few-things-auturans-are-grateful-for-this-thanksgiving",
-    "sha": "03228f068ef94e48",
-    "url": "https://autura.com/resources/auturas-new-mission-and-tagline/"
    }
   ],
   "no_news_page": false,
@@ -9048,8 +9030,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 6761,
-    "sha": "a316f336409f6118",
+    "chars": 6810,
+    "sha": "f78fa402d8e0970a",
     "url": "https://b2gnow.com/resources/"
    },
    {
@@ -9078,7 +9060,13 @@
     "url": "https://b2gnow.com/resources/dbe-resource-center/"
    },
    {
-    "from_index": "https://b2gnow.com/resources/events/",
+    "chars": 10754,
+    "from_index": "https://b2gnow.com/resources/",
+    "sha": "1ee9ee38bbb997e1",
+    "url": "https://b2gnow.com/resources/drive-user-training/"
+   },
+   {
+    "from_index": "https://b2gnow.com/resources/",
     "unread": "only 0 chars of text",
     "url": "https://b2gnow.com/resources/trust-center/"
    }
@@ -10518,8 +10506,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 10691,
-    "sha": "629a7eef62a9ab94",
+    "chars": 10695,
+    "sha": "35f824043c10e3f2",
     "url": "https://www.bvsystems.com/blog/"
    },
    {
@@ -13065,8 +13053,7 @@
     "url": "https://boostlingo.com/blog/what-is-intelligent-routing/"
    },
    {
-    "chars": 13783,
-    "sha": "f974ed6fd58146e9",
+    "unread": null,
     "url": "https://boostlingo.com/blog/what-is-video-remote-interpreting/"
    }
   ],
@@ -13331,60 +13318,6 @@
     "chars": 8595,
     "sha": "ae80e24d6dd6d0ae",
     "url": "https://brain.co/blog/sessiongrep-a-local-first-memory-layer-for-cli-agents"
-   },
-   {
-    "chars": 913,
-    "from_index": "https://brain.co/news",
-    "sha": "6d98e50354f11a5c",
-    "url": "https://brain.co/news/design"
-   },
-   {
-    "chars": 5144,
-    "from_index": "https://brain.co/news",
-    "sha": "15107351c266effa",
-    "url": "https://brain.co/blog/tishman-speyer-builds-on-ai-strategy-through-partnership-with-brain-co"
-   },
-   {
-    "chars": 11641,
-    "from_index": "https://brain.co/news",
-    "sha": "23c23377af7625f5",
-    "url": "https://brain.co/blog/we-built-our-own-document-parser"
-   },
-   {
-    "chars": 9594,
-    "from_index": "https://brain.co/news",
-    "sha": "d1d94d8a48a33325",
-    "url": "https://brain.co/blog/how-we-build-ship-and-support-software-with-ai-agents"
-   },
-   {
-    "chars": 13984,
-    "from_index": "https://brain.co/news",
-    "sha": "56df4d1a675fdfc5",
-    "url": "https://brain.co/blog/a-design-system-with-judgment"
-   },
-   {
-    "chars": 5569,
-    "from_index": "https://brain.co/news",
-    "sha": "e3a447dfbda42d5e",
-    "url": "https://brain.co/blog/knighthead-life-selects-brain-co-to-power-annuity-operations"
-   },
-   {
-    "chars": 9368,
-    "from_index": "https://brain.co/news",
-    "sha": "20dd907c355983d8",
-    "url": "https://brain.co/blog/authorship-over-output"
-   },
-   {
-    "chars": 18481,
-    "from_index": "https://brain.co/news",
-    "sha": "1cf81aaea9ce4f21",
-    "url": "https://brain.co/blog/summer-platform-engineering-intern-brain-co"
-   },
-   {
-    "chars": 8572,
-    "from_index": "https://brain.co/news/engineering",
-    "sha": "d0ed80c3a8898aa0",
-    "url": "https://brain.co/blog/deployed-at-brain-co"
    }
   ],
   "no_news_page": false,
@@ -16719,71 +16652,71 @@
     "url": "https://cellebrite.com/en/resources/"
    },
    {
-    "chars": 15204,
-    "sha": "1890f604772686ec",
+    "chars": 15207,
+    "sha": "9b18b59a812c9513",
     "url": "https://cellebrite.com/en/resources/?type=blog"
    },
    {
-    "chars": 15207,
-    "sha": "9b18b59a812c9513",
+    "chars": 15204,
+    "sha": "1890f604772686ec",
     "url": "https://cellebrite.com/en/resources/?type=whitepapers"
    },
    {
     "chars": 16532,
-    "sha": "fd964745a800e07d",
+    "sha": "c5d1bbd9cffeb5e4",
     "url": "https://cellebrite.com/en/resources/customer-stories/"
    },
    {
-    "chars": 15691,
-    "sha": "9a18a9004d48136a",
+    "chars": 15697,
+    "sha": "fda11b24eff6510b",
     "url": "https://cellebrite.com/en/resources/webinars/"
    },
    {
     "chars": 22141,
-    "from_index": "https://cellebrite.com/resources",
-    "sha": "c6f8bde30aa60f66",
+    "from_index": "https://cellebrite.com/en/resources/?type=blog",
+    "sha": "6d8e03391c24bd0d",
     "url": "https://cellebrite.com/en/blog/closing-the-digital-evidence-gap-in-violence-against-women-and-girls-investigations/"
    },
    {
-    "chars": 24332,
-    "from_index": "https://cellebrite.com/resources",
-    "sha": "9b9d511ef40e8dbd",
+    "chars": 24331,
+    "from_index": "https://cellebrite.com/en/resources/?type=blog",
+    "sha": "3ae67b2537813f49",
     "url": "https://cellebrite.com/en/blog/cloud-and-csam-investigations-compatible-or-ill-considered/"
    },
    {
-    "chars": 15299,
-    "from_index": "https://cellebrite.com/resources",
-    "sha": "85089a13f793534d",
+    "chars": 15297,
+    "from_index": "https://cellebrite.com/en/resources/?type=blog",
+    "sha": "8f6c67c1fc08d982",
     "url": "https://cellebrite.com/en/blog/cellebrites-mission-is-to-protect-communities-nations-and-businesses/"
    },
    {
     "chars": 20917,
-    "from_index": "https://cellebrite.com/resources",
-    "sha": "c42ab16bedff891b",
+    "from_index": "https://cellebrite.com/en/resources/?type=blog",
+    "sha": "b2ade32b09c52e25",
     "url": "https://cellebrite.com/en/blog/future-of-mobile-security-testingtools-the-latest-new-corellium-products/"
    },
    {
-    "chars": 11213,
+    "chars": 11211,
     "from_index": "https://cellebrite.com/en/resources/customer-stories/",
-    "sha": "874c5f0a8ffa791a",
+    "sha": "e25598dfd54ba37b",
     "url": "https://cellebrite.com/ja/resources/customer-stories/"
    },
    {
-    "chars": 15834,
+    "chars": 15831,
     "from_index": "https://cellebrite.com/en/resources/customer-stories/",
-    "sha": "bf0f9fe25020eea7",
+    "sha": "7fd2e7604b04d21f",
     "url": "https://cellebrite.com/en/resources/press-releases/"
    },
    {
-    "chars": 18961,
+    "chars": 18960,
     "from_index": "https://cellebrite.com/en/resources/customer-stories/",
-    "sha": "1ca897e14205499a",
+    "sha": "5f8cfce348e63cac",
     "url": "https://cellebrite.com/en/newsroom/in-the-news/"
    },
    {
-    "chars": 21664,
+    "chars": 21668,
     "from_index": "https://cellebrite.com/en/resources/customer-stories/",
-    "sha": "e2ef9aa60531ccb6",
+    "sha": "8f0bb0040404fa2a",
     "url": "https://cellebrite.com/en/resources/from-a-closet-to-the-crime-scene-how-horry-county-sheriffs-office-built-a-life-saving-digital-forensics-program-with-cellebrite/"
    }
   ],
@@ -19692,174 +19625,6 @@
     "chars": 17891,
     "sha": "c3c46f2dc8c57ae0",
     "url": "https://www.clearpointstrategy.com/blog/capital-improvement-plan"
-   },
-   {
-    "chars": 19277,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "42d80a7f913a9f27",
-    "url": "https://www.clearpointstrategy.com/blog/hospital-kpi-dashboard-software"
-   },
-   {
-    "chars": 23179,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "efff3e6fb05ef231",
-    "url": "https://www.clearpointstrategy.com/blog/ai-initiative-inventory-first-step-governance"
-   },
-   {
-    "chars": 22998,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "b26854344f18a1af",
-    "url": "https://www.clearpointstrategy.com/blog/nist-ai-rmf-explained-govern-map-measure-manage"
-   },
-   {
-    "chars": 39082,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "16bbc0d698de3495",
-    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-software-guide"
-   },
-   {
-    "chars": 27297,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "6ae0b7655fa6a638",
-    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-local-government"
-   },
-   {
-    "chars": 20790,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "426511d753a28b74",
-    "url": "https://www.clearpointstrategy.com/blog/healthcare-strategic-plan"
-   },
-   {
-    "chars": 22908,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "59dee93b08fe8e4a",
-    "url": "https://www.clearpointstrategy.com/blog/higher-education-strategic-planning"
-   },
-   {
-    "chars": 26375,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "4ee3bc30a76efcfb",
-    "url": "https://www.clearpointstrategy.com/blog/healthcare-strategic-plan-data"
-   },
-   {
-    "chars": 25686,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "4b4037d61be62d1d",
-    "url": "https://www.clearpointstrategy.com/blog/okrs-vs-kpis"
-   },
-   {
-    "chars": 20061,
-    "from_index": "https://www.clearpointstrategy.com/blog",
-    "sha": "e8779b7d6341766b",
-    "url": "https://www.clearpointstrategy.com/blog/how-to-align-kpis-to-strategy"
-   },
-   {
-    "chars": 41768,
-    "from_index": "https://www.clearpointstrategy.com/blog/aligning-public-sector-plans-and-budgets",
-    "sha": "325d114d47f200a7",
-    "url": "https://www.clearpointstrategy.com/blog/performance-management-system-guide"
-   },
-   {
-    "chars": 32758,
-    "from_index": "https://www.clearpointstrategy.com/blog/aligning-public-sector-plans-and-budgets",
-    "sha": "8b9c81a3b249efd0",
-    "url": "https://www.clearpointstrategy.com/blog/best-phab-performance-management-software"
-   },
-   {
-    "chars": 25996,
-    "from_index": "https://www.clearpointstrategy.com/blog/aligning-public-sector-plans-and-budgets",
-    "sha": "f9454a0e85336b62",
-    "url": "https://www.clearpointstrategy.com/blog/best-strategic-planning-software-for-nonprofits"
-   },
-   {
-    "chars": 22990,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "b07cd29171affeb3",
-    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-vs-operational-planning"
-   },
-   {
-    "chars": 21633,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "92fff424ff8ce6b2",
-    "url": "https://www.clearpointstrategy.com/blog/mission-statement-examples"
-   },
-   {
-    "chars": 22865,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "e14fcdee51a5a195",
-    "url": "https://www.clearpointstrategy.com/blog/vision-statement-examples"
-   },
-   {
-    "chars": 21663,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "02b935f410f01a63",
-    "url": "https://www.clearpointstrategy.com/blog/what-is-a-strategy-map"
-   },
-   {
-    "chars": 17382,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "1935d7d17bb96c06",
-    "url": "https://www.clearpointstrategy.com/blog/linking-budget-to-strategy"
-   },
-   {
-    "chars": 38126,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "0f50c5b61504d77f",
-    "url": "https://www.clearpointstrategy.com/blog/56-strategic-objective-examples-for-your-company-to-copy"
-   },
-   {
-    "chars": 33750,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "178c48957f08ff77",
-    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-steps-aab81"
-   },
-   {
-    "chars": 54446,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "a46d8f74c03da1c8",
-    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-models"
-   },
-   {
-    "chars": 50051,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "455bad195a963bdd",
-    "url": "https://www.clearpointstrategy.com/blog/full-exhaustive-balanced-scorecard-example"
-   },
-   {
-    "chars": 36524,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "e9c0d820f17d0780",
-    "url": "https://www.clearpointstrategy.com/blog/government-strategic-plan-examples"
-   },
-   {
-    "chars": 45666,
-    "from_index": "https://www.clearpointstrategy.com/blog/strategic-planning-a-comprehensive-guide",
-    "sha": "c2506fedcbb9c3a8",
-    "url": "https://www.clearpointstrategy.com/blog/strategic-planning-templates"
-   },
-   {
-    "chars": 146163,
-    "from_index": "https://www.clearpointstrategy.com/blog/local-government-budgeting",
-    "sha": "8d6a2db4517923a3",
-    "url": "https://www.clearpointstrategy.com/blog/18-key-performance-indicators"
-   },
-   {
-    "chars": 25402,
-    "from_index": "https://www.clearpointstrategy.com/blog/capital-improvement-plan",
-    "sha": "09c519119e378c09",
-    "url": "https://www.clearpointstrategy.com/blog/government-project-performance"
-   },
-   {
-    "chars": 28536,
-    "from_index": "https://www.clearpointstrategy.com/blog/capital-improvement-plan",
-    "sha": "2a6ac31569c4452e",
-    "url": "https://www.clearpointstrategy.com/blog/public-dashboard-best-practices"
-   },
-   {
-    "chars": 34071,
-    "from_index": "https://www.clearpointstrategy.com/blog/capital-improvement-plan",
-    "sha": "82ff9942ea69768e",
-    "url": "https://www.clearpointstrategy.com/blog/capital-project-management-software-local-government"
    }
   ],
   "no_news_page": false,
@@ -21238,112 +21003,106 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 7163,
-    "sha": "928e87c84d1b294f",
+    "chars": 7166,
+    "sha": "0afb09b957ce907b",
     "url": "https://collectivedata.com/about/blog/"
    },
    {
-    "chars": 17062,
-    "sha": "21eedce08f88f445",
+    "chars": 17167,
+    "sha": "97f59103e7fd3374",
     "url": "https://collectivedata.com/articles/vehicle-equivalency-analysis/"
    },
    {
-    "chars": 11159,
-    "sha": "bd5007d3c932f0df",
+    "chars": 11265,
+    "sha": "49575ae1842b59dc",
     "url": "https://collectivedata.com/articles/news-release-collective-data-awarded-statewide-virginia-contract-for-fleet-and-asset-management-solutions/"
    },
    {
-    "chars": 12636,
-    "sha": "a0cb8853e3cfe7c9",
+    "chars": 12733,
+    "sha": "1f8e71856100bbad",
     "url": "https://collectivedata.com/articles/news-release-collective-data-unveils-embedded-ai-capabilities-at-nafa-2026/"
    },
    {
-    "chars": 13731,
-    "sha": "942eb3980dd22a78",
+    "chars": 13825,
+    "sha": "603ce2cc15b4b078",
     "url": "https://collectivedata.com/articles/integration-powers-productivity/"
    },
    {
-    "chars": 15652,
-    "sha": "954c82eb341af789",
+    "chars": 15746,
+    "sha": "791eef60a33ff598",
     "url": "https://collectivedata.com/articles/fleet-data-strategies-to-control-costs/"
    },
    {
-    "chars": 13083,
+    "chars": 13174,
     "from_index": "https://collectivedata.com/about/blog/",
-    "sha": "3e6ce4b9de47a871",
+    "sha": "efe6f0a680547aa9",
     "url": "https://collectivedata.com/news/collective-intelligence-suite/"
    },
    {
-    "chars": 15120,
+    "chars": 15227,
     "from_index": "https://collectivedata.com/about/blog/",
-    "sha": "f2433cfac582083e",
+    "sha": "46ea289244827e47",
     "url": "https://collectivedata.com/articles/why-configurability-matters-real-world-ways-agencies-adapt-collective-data-to-their-needs/"
    },
    {
-    "chars": 13740,
+    "chars": 13848,
     "from_index": "https://collectivedata.com/about/blog/",
-    "sha": "7c833208685d3373",
+    "sha": "e21d6ea5de391235",
     "url": "https://collectivedata.com/articles/from-spreadsheets-to-smart-systems-why-corrections-facilities-are-going-digital/"
    },
    {
-    "chars": 12208,
+    "chars": 12303,
     "from_index": "https://collectivedata.com/about/blog/",
-    "sha": "15062be77cd5ffb6",
+    "sha": "db7a5d4f727fab71",
     "url": "https://collectivedata.com/articles/signs-fleet-management-needs-upgraded/"
    },
    {
-    "chars": 12367,
+    "chars": 12471,
     "from_index": "https://collectivedata.com/about/blog/",
-    "sha": "c8341115e646fac5",
+    "sha": "849410ad0480ad13",
     "url": "https://collectivedata.com/blog/asset-tracking-accountability/"
    },
    {
-    "chars": 10911,
+    "chars": 11005,
     "from_index": "https://collectivedata.com/about/blog/",
-    "sha": "db6c31a1b712de26",
+    "sha": "f75792ee011796df",
     "url": "https://collectivedata.com/articles/iacp-2025/"
    },
    {
-    "chars": 13838,
+    "chars": 13925,
     "from_index": "https://collectivedata.com/about/blog/",
-    "sha": "68b31fe309f23e47",
+    "sha": "2b8710a216995c57",
     "url": "https://collectivedata.com/articles/how-procurement-contracts-simplify-buying-asset-management-software/"
    },
    {
-    "chars": 13509,
+    "chars": 13607,
     "from_index": "https://collectivedata.com/articles/vehicle-equivalency-analysis/",
-    "sha": "34e542671a8a0969",
+    "sha": "d401f956ce9018bf",
     "url": "https://collectivedata.com/articles/modernizing-asset-tracking/"
    },
    {
-    "chars": 14822,
+    "chars": 14920,
     "from_index": "https://collectivedata.com/articles/vehicle-equivalency-analysis/",
-    "sha": "71fda127b6f09130",
+    "sha": "47cb77e076621747",
     "url": "https://collectivedata.com/articles/request-to-retirement/"
    },
    {
-    "chars": 10357,
+    "chars": 10459,
     "from_index": "https://collectivedata.com/articles/vehicle-equivalency-analysis/",
-    "sha": "9b19fb36ad5d640f",
+    "sha": "b4b1d2e1a3b91ed8",
     "url": "https://collectivedata.com/news/meet-atlas-collective-datas-new-ai-assistant/"
    },
    {
-    "chars": 12577,
+    "chars": 12683,
     "from_index": "https://collectivedata.com/articles/vehicle-equivalency-analysis/",
-    "sha": "049aa69361c84257",
+    "sha": "52b17f745fd841e5",
     "url": "https://collectivedata.com/articles/fire-department-asset-management/"
    },
    {
-    "chars": 9723,
+    "chars": 9826,
     "from_index": "https://collectivedata.com/articles/vehicle-equivalency-analysis/",
-    "sha": "cdc6f2fceb919730",
+    "sha": "c162223e9d61b06c",
     "url": "https://collectivedata.com/articles/protecting-law-enforcement-with-asset-management/"
-   },
-   {
-    "chars": 9461,
-    "from_index": "https://collectivedata.com/articles/vehicle-equivalency-analysis/",
-    "sha": "bcec731adaae5a88",
-    "url": "https://collectivedata.com/articles/chatham-county-asset-management-success/"
    }
   ],
   "no_news_page": false,
@@ -22805,8 +22564,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 2750,
-    "sha": "528c6de7b040b327",
+    "chars": 2753,
+    "sha": "3c9be3cd0c36c5f1",
     "url": "https://epollbooks.app/news/"
    }
   ],
@@ -26180,7 +25939,8 @@
     "url": "https://d-fendsolutions.com/newsroom/"
    },
    {
-    "unread": null,
+    "chars": 59795,
+    "sha": "a87c3d1811f3cec7",
     "url": "https://d-fendsolutions.com/resource_category/blog/"
    },
    {
@@ -26197,6 +25957,60 @@
     "chars": 198384,
     "sha": "80e5bbcfdc42a45d",
     "url": "https://d-fendsolutions.com/newsroom/media-coverage/"
+   },
+   {
+    "chars": 15176,
+    "from_index": "https://d-fendsolutions.com/resource_category/blog/",
+    "sha": "fe03c3cdd1f92e71",
+    "url": "https://d-fendsolutions.com/blog/counter-uas-integration-clint-holloway/"
+   },
+   {
+    "chars": 22019,
+    "from_index": "https://d-fendsolutions.com/resource_category/blog/",
+    "sha": "17ddaf6080a13a5d",
+    "url": "https://d-fendsolutions.com/blog/drone-threat-assessment-sensitive-sites/"
+   },
+   {
+    "chars": 20250,
+    "from_index": "https://d-fendsolutions.com/resource_category/blog/",
+    "sha": "057067d36ff0e1d9",
+    "url": "https://d-fendsolutions.com/blog/drone-incident-briefing-october-2026/"
+   },
+   {
+    "chars": 17283,
+    "from_index": "https://d-fendsolutions.com/resource_category/blog/",
+    "sha": "b7597e54dec4dd15",
+    "url": "https://d-fendsolutions.com/blog/uk-military-drone-incidents-counter-uas/"
+   },
+   {
+    "chars": 23986,
+    "from_index": "https://d-fendsolutions.com/resource_category/blog/",
+    "sha": "c02ad4b939f96393",
+    "url": "https://d-fendsolutions.com/blog/fema-c-uas-grant-program/"
+   },
+   {
+    "chars": 21927,
+    "from_index": "https://d-fendsolutions.com/resource_category/blog/",
+    "sha": "6a0e8c72ac0df78d",
+    "url": "https://d-fendsolutions.com/blog/police-drones-counter-uas-mission-continuity/"
+   },
+   {
+    "chars": 20125,
+    "from_index": "https://d-fendsolutions.com/resource_category/blog/",
+    "sha": "dfdc5392bc6ca566",
+    "url": "https://d-fendsolutions.com/blog/counter-drone-equipment-for-challenging-environments/"
+   },
+   {
+    "chars": 16952,
+    "from_index": "https://d-fendsolutions.com/resource_category/blog/",
+    "sha": "9ce98a4990f8f9cf",
+    "url": "https://d-fendsolutions.com/blog/drone-incident-briefing-september-2026/"
+   },
+   {
+    "chars": 15927,
+    "from_index": "https://d-fendsolutions.com/resource_category/blog/",
+    "sha": "3d0274f2b59fce64",
+    "url": "https://d-fendsolutions.com/blog/a-customer-success-expert-on-counter-uas-deployment/"
    }
   ],
   "no_news_page": false,
@@ -27114,8 +26928,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 6224,
-    "sha": "822701324bb5d20d",
+    "chars": 6219,
+    "sha": "9373e2aa04ea3578",
     "url": "https://dataworksplus.com/blog/"
    }
   ],
@@ -29473,8 +29287,8 @@
     "url": "https://www.droneshield.com/media/news"
    },
    {
-    "chars": 35811,
-    "sha": "8b633ef0d370eab5",
+    "chars": 35860,
+    "sha": "605e027011153e2e",
     "url": "https://www.droneshield.com/media"
    },
    {
@@ -34200,8 +34014,8 @@
     "url": "https://www.enghousetransportation.com/enghouse-resources/blog/"
    },
    {
-    "chars": 4436,
-    "sha": "8292fd9afd398bfb",
+    "chars": 4504,
+    "sha": "2df83ef31d08edb4",
     "url": "https://www.enghousetransportation.com/news/"
    },
    {
@@ -34223,12 +34037,6 @@
     "chars": 9788,
     "sha": "8670691bd38b2d63",
     "url": "https://www.enghousetransportation.com/enghouse-resources/blog/digital-tools-transit-efficiency/"
-   },
-   {
-    "chars": 8780,
-    "from_index": "https://www.enghousetransportation.com/enghouse-resources/blog/the-hidden-cost-of-late-buses/",
-    "sha": "f3d74da388e9014b",
-    "url": "https://www.enghousetransportation.com/enghouse-resources/blog/real-world-tms-results-cost-visibility-and-efficiency-gains/"
    }
   ],
   "no_news_page": false,
@@ -35574,8 +35382,8 @@
     "url": "https://etatransit.com/resources/blog/"
    },
    {
-    "chars": 10016,
-    "sha": "1ffef8aea9570d7c",
+    "chars": 30154,
+    "sha": "60bf12d93d8ac3c7",
     "url": "https://etatransit.com/resources/"
    },
    {
@@ -35617,22 +35425,16 @@
     "url": "https://etatransit.com/resources/press-release/"
    },
    {
-    "chars": 10318,
+    "chars": 7812,
     "from_index": "https://etatransit.com/resources/",
-    "sha": "6bf819ec7469d1d3",
-    "url": "https://etatransit.com/resources/blog/cad-avl-technology-future-transit-operations/"
+    "sha": "337ad88a94c7e7e1",
+    "url": "https://etatransit.com/resources/blog/staff-experience/"
    },
    {
-    "chars": 8569,
+    "chars": 18694,
     "from_index": "https://etatransit.com/resources/",
-    "sha": "e80a07b99a905e02",
-    "url": "https://etatransit.com/resources/blog/why-agencies-are-leaving-competitors-for-etatransit/"
-   },
-   {
-    "chars": 14781,
-    "from_index": "https://etatransit.com/resources/",
-    "sha": "366228cccc4e9f97",
-    "url": "https://etatransit.com/resources/blog/are-your-rfps-getting-you-the-responses-you-want/"
+    "sha": "95e1e351fee0a10c",
+    "url": "https://etatransit.com/resources/blog/marketing-transit-cheap/"
    }
   ],
   "no_news_page": false,
@@ -40606,23 +40408,19 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 42152,
-    "sha": "09f0b96207140d4a",
+    "unread": null,
     "url": "https://www.gatekeeper-systems.com/investors/press-releases/"
    },
    {
-    "chars": 8559,
-    "sha": "820ada16b50baa25",
+    "unread": null,
     "url": "https://www.gatekeeper-systems.com/press-media/media/"
    },
    {
-    "chars": 10720,
-    "sha": "9a3a7b5fac745e3b",
+    "unread": null,
     "url": "https://www.gatekeeper-systems.com/blog/"
    },
    {
-    "chars": 8731,
-    "sha": "306bfe4b273689da",
+    "unread": null,
     "url": "https://www.gatekeeper-systems.com/category/news/"
    }
   ],
@@ -41438,33 +41236,251 @@
   "news": [
    {
     "chars": 10192,
-    "sha": "0eb3143ee69e54e0",
+    "sha": "df0838552d8cd758",
     "url": "https://www.geotab.com/blog/"
    },
    {
     "chars": 11542,
-    "sha": "16b2b4e544c3aeff",
+    "sha": "43b7f2640c13555b",
     "url": "https://www.geotab.com/blog/geotab-go9-plus/"
    },
    {
     "chars": 19148,
-    "sha": "2694ea196ecbbb1c",
+    "sha": "4ce820b0c103f644",
     "url": "https://www.geotab.com/blog/dash-cam-program-guide/"
    },
    {
     "chars": 12884,
-    "sha": "b66af0574c27e01b",
+    "sha": "50f800fdd2ec95c3",
     "url": "https://www.geotab.com/blog/autonomous-vehicles-leasing/"
    },
    {
     "chars": 13352,
-    "sha": "b30f1f485a54dd77",
+    "sha": "4db648f4a5b9d9ef",
     "url": "https://www.geotab.com/blog/ev-battery-health-leasing-residual/"
    },
    {
     "chars": 31916,
-    "sha": "51005dc85188cdbf",
+    "sha": "d170080ee5e5266f",
     "url": "https://www.geotab.com/blog/best-fleet-management-software/"
+   },
+   {
+    "chars": 22208,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "12cb71f5dab48a6b",
+    "url": "https://www.geotab.com/blog/asset-tracking-comparison-gps-vs-bluetooth/"
+   },
+   {
+    "chars": 17931,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "b2f80dff91ab0c4c",
+    "url": "https://www.geotab.com/blog/why-fleet-ai/"
+   },
+   {
+    "chars": 17137,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "5bc457fc9f4019f3",
+    "url": "https://www.geotab.com/blog/predictive-fleet-intelligence/"
+   },
+   {
+    "from_index": "https://www.geotab.com/blog/",
+    "unread": "HTTP 429 rate limited for https://www.geotab.com/blog/lrm-locationrate/, no Retry-After given",
+    "url": "https://www.geotab.com/blog/lrm-locationrate/"
+   },
+   {
+    "chars": 30475,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "d94c5744656bff95",
+    "url": "https://www.geotab.com/blog/ev-battery-health/"
+   },
+   {
+    "chars": 20610,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "ec60d1829c8b2253",
+    "url": "https://www.geotab.com/blog/what-is-telematics/"
+   },
+   {
+    "chars": 27426,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "00ddc6162befaae4",
+    "url": "https://www.geotab.com/blog/what-is-an-eld/"
+   },
+   {
+    "chars": 14147,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "096775fb8cd03c57",
+    "url": "https://www.geotab.com/blog/minds-behind-the-miles-ana-villegas/"
+   },
+   {
+    "chars": 22578,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "3285afa3e83b1115",
+    "url": "https://www.geotab.com/blog/fleet-fuel-monitoring/"
+   },
+   {
+    "chars": 20814,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "1235fa5a56ff27e3",
+    "url": "https://www.geotab.com/blog/fleet-software-comparison/"
+   },
+   {
+    "chars": 25718,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "abbb5d10a6603a24",
+    "url": "https://www.geotab.com/blog/gps-fleet-tracking-small-businesses/"
+   },
+   {
+    "chars": 22225,
+    "from_index": "https://www.geotab.com/blog/",
+    "sha": "700ed02d66f2d003",
+    "url": "https://www.geotab.com/blog/best-dot-compliance-software/"
+   },
+   {
+    "chars": 10651,
+    "from_index": "https://www.geotab.com/blog/geotab-go9-plus/",
+    "sha": "742f6c867931d2aa",
+    "url": "https://www.geotab.com/blog/3g-sunset-dates/"
+   },
+   {
+    "chars": 15927,
+    "from_index": "https://www.geotab.com/blog/geotab-go9-plus/",
+    "sha": "0c83b3f4efafcd56",
+    "url": "https://www.geotab.com/blog/1-telematics-provider/"
+   },
+   {
+    "from_index": "https://www.geotab.com/blog/geotab-go9-plus/",
+    "unread": "HTTP 429 rate limited for https://www.geotab.com/blog/how-to-start-a-trucking-business/, no Retry-After given",
+    "url": "https://www.geotab.com/blog/how-to-start-a-trucking-business/"
+   },
+   {
+    "chars": 16878,
+    "from_index": "https://www.geotab.com/blog/geotab-go9-plus/",
+    "sha": "a4d38df6a44f8f15",
+    "url": "https://www.geotab.com/blog/garbage-truck-safety/"
+   },
+   {
+    "chars": 23727,
+    "from_index": "https://www.geotab.com/blog/dash-cam-program-guide/",
+    "sha": "5d07ef7b2cbdf6f4",
+    "url": "https://www.geotab.com/blog/fleet-accident-prevention-software/"
+   },
+   {
+    "chars": 28150,
+    "from_index": "https://www.geotab.com/blog/dash-cam-program-guide/",
+    "sha": "0e7bd64073fe8546",
+    "url": "https://www.geotab.com/blog/pre-trip-inspection-cdl/"
+   },
+   {
+    "chars": 25165,
+    "from_index": "https://www.geotab.com/blog/dash-cam-program-guide/",
+    "sha": "e5d52b9f6caf1adc",
+    "url": "https://www.geotab.com/blog/otr-trucking/"
+   },
+   {
+    "chars": 10638,
+    "from_index": "https://www.geotab.com/blog/dash-cam-program-guide/",
+    "sha": "439a6749f9d4440d",
+    "url": "https://www.geotab.com/blog/php-vulnerability-response-cve-2026-109618-109619/"
+   },
+   {
+    "chars": 18070,
+    "from_index": "https://www.geotab.com/blog/autonomous-vehicles-leasing/",
+    "sha": "24d60d5e70aa1d17",
+    "url": "https://www.geotab.com/blog/self-driving-car-technology-impacts-safety/"
+   },
+   {
+    "chars": 13753,
+    "from_index": "https://www.geotab.com/blog/autonomous-vehicles-leasing/",
+    "sha": "1a21808ed3a82688",
+    "url": "https://www.geotab.com/blog/ai-data-control/"
+   },
+   {
+    "chars": 13879,
+    "from_index": "https://www.geotab.com/blog/autonomous-vehicles-leasing/",
+    "sha": "753e7d5518be8441",
+    "url": "https://www.geotab.com/blog/oem-fleet-data-harmonisation/"
+   },
+   {
+    "chars": 14732,
+    "from_index": "https://www.geotab.com/blog/autonomous-vehicles-leasing/",
+    "sha": "d54da602072f7e41",
+    "url": "https://www.geotab.com/blog/supply-chain-in-motion/"
+   },
+   {
+    "chars": 23852,
+    "from_index": "https://www.geotab.com/blog/ev-battery-health-leasing-residual/",
+    "sha": "abd0c1ff40e70426",
+    "url": "https://www.geotab.com/blog/ev-fleet-transition-plan/"
+   },
+   {
+    "from_index": "https://www.geotab.com/blog/ev-battery-health-leasing-residual/",
+    "unread": "HTTP 429 rate limited for https://www.geotab.com/blog/ev-fleet-transition/, no Retry-After given",
+    "url": "https://www.geotab.com/blog/ev-fleet-transition/"
+   },
+   {
+    "chars": 22396,
+    "from_index": "https://www.geotab.com/blog/ev-battery-health-leasing-residual/",
+    "sha": "02e7dcbb09bf57a8",
+    "url": "https://www.geotab.com/blog/fleet-electrification-roi/"
+   },
+   {
+    "chars": 27177,
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "sha": "54bdcc13ceeaa693",
+    "url": "https://www.geotab.com/blog/best-equipment-tracking-software/"
+   },
+   {
+    "chars": 23010,
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "sha": "5cff4cd9dbb7f9fe",
+    "url": "https://www.geotab.com/blog/what-is-a-fleet-manager/"
+   },
+   {
+    "chars": 27745,
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "sha": "c65686d9ad8121a9",
+    "url": "https://www.geotab.com/blog/fleet-maintenance/"
+   },
+   {
+    "chars": 25719,
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "sha": "b09270d1fc3df7e4",
+    "url": "https://www.geotab.com/blog/ai-fleet-management/"
+   },
+   {
+    "chars": 19528,
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "sha": "3759e7f2a0a6b47b",
+    "url": "https://www.geotab.com/blog/best-software-for-small-trucking-company/"
+   },
+   {
+    "chars": 28186,
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "sha": "6a82bd2f114e34ac",
+    "url": "https://www.geotab.com/blog/fuel-management-system-tools/"
+   },
+   {
+    "chars": 19466,
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "sha": "cc328b8f6f7de49d",
+    "url": "https://www.geotab.com/blog/iot-fleet-management/"
+   },
+   {
+    "chars": 32728,
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "sha": "335294cbae0fc365",
+    "url": "https://www.geotab.com/blog/dispatch-and-routing-software-tools/"
+   },
+   {
+    "chars": 23917,
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "sha": "ee55c6143f170994",
+    "url": "https://www.geotab.com/blog/ifta-reporting-eld-mandate/"
+   },
+   {
+    "from_index": "https://www.geotab.com/blog/best-fleet-management-software/",
+    "unread": "HTTP 429 rate limited for https://www.geotab.com/blog/best-dash-cam-for-fleet-vehicles/, no Retry-After given",
+    "url": "https://www.geotab.com/blog/best-dash-cam-for-fleet-vehicles/"
    }
   ],
   "no_news_page": false,
@@ -45900,7 +45916,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "unread": null,
+    "chars": 1432,
+    "sha": "e61dd55077cd74d6",
     "url": "https://hazelai.com/about/press"
    },
    {
@@ -47497,7 +47514,7 @@
   "news": [
    {
     "chars": 9856,
-    "sha": "4600d28ec6dbbe40",
+    "sha": "66e1d83b27b6ef1b",
     "url": "https://www.hubparking.com/news/"
    },
    {
@@ -47524,6 +47541,78 @@
     "chars": 5614,
     "sha": "c9013141c5d969a7",
     "url": "https://www.hubparking.com/news/new-case-study-regulating-access-and-improving-parking-at-oxford-polyclinic-in-cannes-france/"
+   },
+   {
+    "chars": 6789,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "9c1db18a8b1f417a",
+    "url": "https://www.hubparking.com/news/a-more-secure-way-to-manage-parking-access/"
+   },
+   {
+    "chars": 9066,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "9fd1b33a33699a87",
+    "url": "https://www.hubparking.com/news/building-operations-that-work-when-things-dont-go-as-planned/"
+   },
+   {
+    "chars": 5795,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "c799c590d8271049",
+    "url": "https://www.hubparking.com/news/hub-solutions-not-affected-by-php-vulnerabilities/"
+   },
+   {
+    "chars": 16393,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "99ec7ffb3e7dbbae",
+    "url": "https://www.hubparking.com/news/upgrade-once-scale-forward/"
+   },
+   {
+    "chars": 9203,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "87ea8db5e63dc171",
+    "url": "https://www.hubparking.com/news/j4m-evolves-new-features-for-more-flexible-validation-management/"
+   },
+   {
+    "chars": 8544,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "f0dab09180054a58",
+    "url": "https://www.hubparking.com/news/hub-parking-technology-and-electro-automation-group-strengthen-uk-operations/"
+   },
+   {
+    "chars": 5838,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "496f6e66b70c7e02",
+    "url": "https://www.hubparking.com/news/new-case-study-upgrading-parking-and-traffic-flow-at-two-rivers-uk/"
+   },
+   {
+    "chars": 8737,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "da6ca3ddc27fea29",
+    "url": "https://www.hubparking.com/news/hub-parking-strengthens-australian-presence-through-strategic-nsw-partnership-with-rapid-automatic-access/"
+   },
+   {
+    "chars": 9385,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "7b9c966ef49832f6",
+    "url": "https://www.hubparking.com/news/hub-parking-broadens-collaboration-with-tps-traffic-and-parking-systems-in-australia/"
+   },
+   {
+    "chars": 6212,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "a91546e243046cc7",
+    "url": "https://www.hubparking.com/news/new-caat-torino-case-study-digitalizing-access-management-for-the-agri-food-hub/"
+   },
+   {
+    "chars": 9460,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "1b9e7859d993f952",
+    "url": "https://www.hubparking.com/news/page2"
+   },
+   {
+    "chars": 9539,
+    "from_index": "https://www.hubparking.com/news/",
+    "sha": "c723c30946a2b80d",
+    "url": "https://www.hubparking.com/news/page3"
    }
   ],
   "no_news_page": false,
@@ -49973,8 +50062,8 @@
     "url": "https://www.infor.com/resources"
    },
    {
-    "chars": 7747,
-    "sha": "be1bc854cec34c46",
+    "chars": 7753,
+    "sha": "1d3bf29bd5ba482f",
     "url": "https://www.infor.com/blog"
    },
    {
@@ -49996,6 +50085,60 @@
     "chars": 1608,
     "sha": "c0ca2fbb22574ef6",
     "url": "https://www.infor.com/resources/ai-ambition-to-action"
+   },
+   {
+    "chars": 6233,
+    "from_index": "https://www.infor.com/blog",
+    "sha": "608124a7cdb97079",
+    "url": "https://www.infor.com/blog/multi-entity-finance-management"
+   },
+   {
+    "chars": 10246,
+    "from_index": "https://www.infor.com/blog",
+    "sha": "278d9b0a8f603400",
+    "url": "https://www.infor.com/blog/infor-gartner-magic-quadrant-leader-erx"
+   },
+   {
+    "chars": 13666,
+    "from_index": "https://www.infor.com/blog",
+    "sha": "39786772b3d43c9c",
+    "url": "https://www.infor.com/blog/oglaend-system-intelligent-operations-infor-velocity-suite"
+   },
+   {
+    "chars": 6519,
+    "from_index": "https://www.infor.com/blog",
+    "sha": "fce615db2369b23d",
+    "url": "https://www.infor.com/blog/rural-health-transformation-funding-interoperability"
+   },
+   {
+    "chars": 15860,
+    "from_index": "https://www.infor.com/blog",
+    "sha": "eb8a4e21ae42ba9a",
+    "url": "https://www.infor.com/blog/2027-fashion-and-retail-trends-intelligence-at-scale"
+   },
+   {
+    "chars": 9359,
+    "from_index": "https://www.infor.com/blog",
+    "sha": "2c5b17981cfb4646",
+    "url": "https://www.infor.com/blog/talent-assessments-what-happens-when-you-hire-the-wrong-employee"
+   },
+   {
+    "chars": 9625,
+    "from_index": "https://www.infor.com/blog",
+    "sha": "d504f541d9a7503c",
+    "url": "https://www.infor.com/blog/corporate-bank-billing-accuracy-transparency"
+   },
+   {
+    "chars": 5034,
+    "from_index": "https://www.infor.com/blog",
+    "sha": "09a82b5dba6d6881",
+    "url": "https://www.infor.com/blog/population-health-trust-the-numbers"
+   },
+   {
+    "chars": 9137,
+    "from_index": "https://www.infor.com/blog",
+    "sha": "917dd533150b8b62",
+    "url": "https://www.infor.com/blog/wholesail-infor-cloudsuite-distribution"
    }
   ],
   "no_news_page": false,
@@ -51034,29 +51177,29 @@
     "url": "https://integratedbiometrics.com/category/press-releases"
    },
    {
-    "chars": 12355,
-    "sha": "23772c155925791a",
+    "chars": 12356,
+    "sha": "d8ce854605b94fc6",
     "url": "https://integratedbiometrics.com/articles/empowering-africas-digital-identity-a-decade-of-id4africas-grassroots-movement"
    },
    {
     "chars": 9551,
-    "sha": "cf5e675978ed46b1",
+    "sha": "92b0a1c369cfc4ef",
     "url": "https://integratedbiometrics.com/press-releases/integrated-biometrics-technology-supporting-moldovas-biometric-identification-initiative"
    },
    {
     "chars": 9227,
-    "sha": "78dedf796b5f1a74",
+    "sha": "3365249ff91b1a51",
     "url": "https://integratedbiometrics.com/press-releases/danno-desktop-available-now"
    },
    {
-    "chars": 9909,
-    "sha": "71544340af4e5774",
+    "chars": 9911,
+    "sha": "c1bd6be56bf38372",
     "url": "https://integratedbiometrics.com/press-releases/integrated-biometrics-powers-next-generation-mission-ready-biometrics-from-sic-biometrics"
    },
    {
     "chars": 8294,
     "from_index": "https://integratedbiometrics.com/articles/empowering-africas-digital-identity-a-decade-of-id4africas-grassroots-movement",
-    "sha": "e3f826b5a7f0a6f9",
+    "sha": "3928c9eae75e9007",
     "url": "https://integratedbiometrics.com/press-releases/ib-renews-iso-90012015-certification"
    },
    {
@@ -51066,9 +51209,9 @@
     "url": "https://integratedbiometrics.com/press-releases/gripid-releases-the-v10-mannix-a-portable-full-palm-enrollment-station-with-dual-iris-and-facial-capture"
    },
    {
-    "chars": 9151,
+    "chars": 9152,
     "from_index": "https://integratedbiometrics.com/articles/empowering-africas-digital-identity-a-decade-of-id4africas-grassroots-movement",
-    "sha": "0403038225d7cabf",
+    "sha": "02cfc808135d84a2",
     "url": "https://integratedbiometrics.com/press-releases/bioridge-60-from-sic-biometrics-palm-finger-iris-and-face-field-multimodal"
    },
    {
@@ -51739,33 +51882,33 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 8057,
-    "sha": "d065c5d8efbbd8e2",
+    "chars": 8059,
+    "sha": "57b7caf9b3933754",
     "url": "https://www.inveristraining.com/resources/news/"
    },
    {
     "chars": 9323,
-    "sha": "b2081287419fd9d6",
+    "sha": "902f0aea8573e1d0",
     "url": "https://www.inveristraining.com/resources/blog/"
    },
    {
-    "chars": 8891,
-    "sha": "410fec84c6078e67",
+    "chars": 8889,
+    "sha": "4fd4a5de42477439",
     "url": "https://www.inveristraining.com/resources/faqs/"
    },
    {
-    "chars": 4052,
-    "sha": "7be744d24b4cc48b",
+    "chars": 4053,
+    "sha": "54eff435482f51a1",
     "url": "https://www.inveristraining.com/resources/policies/cookies/"
    },
    {
-    "chars": 4031,
-    "sha": "43b40fac12349e00",
+    "chars": 4024,
+    "sha": "f3b6470589bfa855",
     "url": "https://www.inveristraining.com/resources/policies/privacy-policy/"
    },
    {
-    "chars": 6040,
-    "sha": "6630658c8de61db7",
+    "chars": 6041,
+    "sha": "6332b0347864eaf4",
     "url": "https://www.inveristraining.com/resources/downloads/"
    }
   ],
@@ -52578,7 +52721,7 @@
    },
    {
     "chars": 21418,
-    "sha": "2d7676ff398bef59",
+    "sha": "01cc5d7569b42cf2",
     "url": "https://na.itron.com/newsroom"
    }
   ],
@@ -53848,75 +53991,9 @@
     "url": "https://www.julota.com/news/police-response-to-mental-health-crisis-navigating-firearms-use/"
    },
    {
-    "chars": 50415,
-    "sha": "1094b3f90f440dfe",
+    "chars": 50416,
+    "sha": "8f2e33c4870a1ee5",
     "url": "https://www.julota.com/news/when-the-shot-window-closes-the-mih-cp-gap-in-injectable-oud-treatment/"
-   },
-   {
-    "chars": 52668,
-    "from_index": "https://www.julota.com/news/dont-overlook-these-resources-and-crisis-response-partners/",
-    "sha": "6e719fd70e9e0d13",
-    "url": "https://www.julota.com/news/de-escalation-referral-for-mental-illness-and-addiction/"
-   },
-   {
-    "chars": 52060,
-    "from_index": "https://www.julota.com/news/dont-overlook-these-resources-and-crisis-response-partners/",
-    "sha": "980d060f3160f70a",
-    "url": "https://www.julota.com/news/launch-a-co-response-program-using-existing-resources/"
-   },
-   {
-    "chars": 44650,
-    "from_index": "https://www.julota.com/news/dont-overlook-these-resources-and-crisis-response-partners/",
-    "sha": "751ab8188393cf13",
-    "url": "https://www.julota.com/news/the-overlooked-mvp-of-law-enforcement-and-behavioral-health-programs/"
-   },
-   {
-    "chars": 52098,
-    "from_index": "https://www.julota.com/news/dont-overlook-these-resources-and-crisis-response-partners/",
-    "sha": "57c43b7d183fddfd",
-    "url": "https://www.julota.com/news/reducing-ems-transports-opioid-use-settlement-money/"
-   },
-   {
-    "chars": 55141,
-    "from_index": "https://www.julota.com/news/dont-overlook-these-resources-and-crisis-response-partners/",
-    "sha": "0129017074f880f4",
-    "url": "https://www.julota.com/news/best-ai-tools-for-crisis-intervention-teams/"
-   },
-   {
-    "chars": 53709,
-    "from_index": "https://www.julota.com/news/dont-overlook-these-resources-and-crisis-response-partners/",
-    "sha": "0796afa092a3342b",
-    "url": "https://www.julota.com/news/care-manager-vs-case-manager/"
-   },
-   {
-    "chars": 53530,
-    "from_index": "https://www.julota.com/news/are-mih-cp-conferences-worth-the-trip/",
-    "sha": "26b523d147395655",
-    "url": "https://www.julota.com/news/how-mobile-integrated-healthcare-combats-social-isolation-and-loneliness/"
-   },
-   {
-    "chars": 49792,
-    "from_index": "https://www.julota.com/news/starter-guide-first-responder-basic-counseling-skills/",
-    "sha": "5ac3377e2da4ea95",
-    "url": "https://www.julota.com/news/data-driven-de-escalation-law-enforcement-context-defuses-tension/"
-   },
-   {
-    "chars": 55737,
-    "from_index": "https://www.julota.com/news/starter-guide-first-responder-basic-counseling-skills/",
-    "sha": "95b645c8b12737d7",
-    "url": "https://www.julota.com/news/what-co-responder-outcomes-matter-to-city-administrators/"
-   },
-   {
-    "chars": 53743,
-    "from_index": "https://www.julota.com/news/starter-guide-first-responder-basic-counseling-skills/",
-    "sha": "b5cbe2aeda59cc4d",
-    "url": "https://www.julota.com/news/first-responder-burnout-recognizing-the-stages-before-they-cost-you-your-career/"
-   },
-   {
-    "chars": 56375,
-    "from_index": "https://www.julota.com/news/starter-guide-first-responder-basic-counseling-skills/",
-    "sha": "450972884d6a7226",
-    "url": "https://www.julota.com/news/the-psychology-of-hope-in-law-enforcement-what-the-research-says/"
    },
    {
     "chars": 54843,
@@ -53931,9 +54008,9 @@
     "url": "https://www.julota.com/news/mobile-integrated-healths-role-in-combatting-overdose/"
    },
    {
-    "chars": 51331,
+    "chars": 51332,
     "from_index": "https://www.julota.com/news/when-the-shot-window-closes-the-mih-cp-gap-in-injectable-oud-treatment/",
-    "sha": "5d0606a3d490ffef",
+    "sha": "00c709d0058eace5",
     "url": "https://www.julota.com/news/how-mih-cp-programs-can-improve-long-acting-injectable-antipsychotic-adherence/"
    },
    {
@@ -53949,10 +54026,22 @@
     "url": "https://www.julota.com/news/mih-cp-kpis-how-to-measure-what-matters-most-in-mobile-integrated-healthcare/"
    },
    {
-    "chars": 52993,
+    "chars": 52098,
     "from_index": "https://www.julota.com/news/when-the-shot-window-closes-the-mih-cp-gap-in-injectable-oud-treatment/",
-    "sha": "336249ab0b7e5789",
-    "url": "https://www.julota.com/news/can-community-paramedics-prescribe/"
+    "sha": "57c43b7d183fddfd",
+    "url": "https://www.julota.com/news/reducing-ems-transports-opioid-use-settlement-money/"
+   },
+   {
+    "chars": 55141,
+    "from_index": "https://www.julota.com/news/when-the-shot-window-closes-the-mih-cp-gap-in-injectable-oud-treatment/",
+    "sha": "0129017074f880f4",
+    "url": "https://www.julota.com/news/best-ai-tools-for-crisis-intervention-teams/"
+   },
+   {
+    "chars": 53709,
+    "from_index": "https://www.julota.com/news/when-the-shot-window-closes-the-mih-cp-gap-in-injectable-oud-treatment/",
+    "sha": "0796afa092a3342b",
+    "url": "https://www.julota.com/news/care-manager-vs-case-manager/"
    }
   ],
   "no_news_page": false,
@@ -54207,48 +54296,6 @@
     "chars": 4882,
     "sha": "c321a658fee608c4",
     "url": "https://www.justappraised.com/post/assessors-front-desk-automation"
-   },
-   {
-    "chars": 63899,
-    "from_index": "https://www.justappraised.com/blog",
-    "sha": "b34646f9619d15fd",
-    "url": "https://www.justappraised.com/resources/case-studies/"
-   },
-   {
-    "chars": 63899,
-    "from_index": "https://www.justappraised.com/blog",
-    "sha": "b34646f9619d15fd",
-    "url": "https://www.justappraised.com/resources/articles/"
-   },
-   {
-    "chars": 63899,
-    "from_index": "https://www.justappraised.com/blog",
-    "sha": "b34646f9619d15fd",
-    "url": "https://www.justappraised.com/resources/webinars/"
-   },
-   {
-    "chars": 63899,
-    "from_index": "https://www.justappraised.com/blog",
-    "sha": "b34646f9619d15fd",
-    "url": "https://www.justappraised.com/resources/articles/a-new-name-for-just-appraised/"
-   },
-   {
-    "chars": 63899,
-    "from_index": "https://www.justappraised.com/blog",
-    "sha": "b34646f9619d15fd",
-    "url": "https://www.justappraised.com/resources/articles/just-appraised-is-now-alltus/"
-   },
-   {
-    "chars": 63899,
-    "from_index": "https://www.justappraised.com/blog",
-    "sha": "b34646f9619d15fd",
-    "url": "https://www.justappraised.com/resources/articles/building-alltus/"
-   },
-   {
-    "chars": 63899,
-    "from_index": "https://www.justappraised.com/blog",
-    "sha": "b34646f9619d15fd",
-    "url": "https://www.justappraised.com/resources/articles/assessors-front-desk-automation/"
    }
   ],
   "no_news_page": false,
@@ -54354,8 +54401,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 10358,
-    "sha": "ab6b7cd85ce80cdf",
+    "chars": 10359,
+    "sha": "67c97fcd8b82df4f",
     "url": "https://www.long.com/blog/"
    },
    {
@@ -54364,65 +54411,65 @@
     "url": "https://www.long.com/resources/"
    },
    {
-    "chars": 12463,
-    "sha": "9eaa2ae3ab347dd1",
+    "chars": 12465,
+    "sha": "faedc7553d734da1",
     "url": "https://www.long.com/blog/how-rauland-nurse-call-systems-help-hospitals-run-better/"
    },
    {
     "chars": 8786,
-    "sha": "49781c37b4401605",
+    "sha": "1fc15739fba00887",
     "url": "https://www.long.com/blog/why-commercial-facilities-are-migrating-from-legacy-ddc-to-niagara/"
    },
    {
-    "chars": 4197,
-    "sha": "ac4d303798a9989c",
+    "chars": 4192,
+    "sha": "919b8137ebeed322",
     "url": "https://www.long.com/blog/caring-for-the-whole-person-how-long-supports-mental-health/"
    },
    {
-    "chars": 10220,
-    "sha": "cd1804fa5e944606",
+    "chars": 10213,
+    "sha": "50c223576fd9db3e",
     "url": "https://www.long.com/blog/choosing-the-right-wall-cladding/"
    },
    {
-    "chars": 8987,
+    "chars": 8983,
     "from_index": "https://www.long.com/blog/",
-    "sha": "dcfe2a534791afc4",
+    "sha": "5540fd34bef8be6a",
     "url": "https://www.long.com/blog/industrial-automation-panel-shop-services-alaska/"
    },
    {
-    "chars": 10803,
+    "chars": 10798,
     "from_index": "https://www.long.com/blog/",
-    "sha": "4f363fd0f535a097",
+    "sha": "09322f029c84c871",
     "url": "https://www.long.com/blog/how-architectural-screens-help-buildings-meet-code/"
    },
    {
     "chars": 9226,
     "from_index": "https://www.long.com/blog/",
-    "sha": "3e484f9d4f9b250f",
+    "sha": "6b4ec21646ff3d71",
     "url": "https://www.long.com/blog/airfoil-vs-eggcrate-sunshades-which-is-best-for-your-building/"
    },
    {
     "chars": 4754,
     "from_index": "https://www.long.com/blog/",
-    "sha": "359b5de67ade8261",
+    "sha": "9b046010aa6921a3",
     "url": "https://www.long.com/blog/press-release-long-has-acquired-justice-systems/"
    },
    {
-    "chars": 7026,
+    "chars": 7016,
     "from_index": "https://www.long.com/blog/",
-    "sha": "e9e900e06b21bb58",
+    "sha": "20cd6cdaa02158dc",
     "url": "https://www.long.com/blog/preventative-maintenance-in-commercial-buildings/"
    },
    {
-    "chars": 3126,
+    "chars": 3122,
     "from_index": "https://www.long.com/blog/",
-    "sha": "c057c4f05bdbc407",
+    "sha": "6885d0459f4ac4aa",
     "url": "https://www.long.com/blog/long-is-committed-to-openness/"
    },
    {
-    "chars": 7441,
+    "chars": 7445,
     "from_index": "https://www.long.com/blog/",
-    "sha": "3379bccfd759755d",
+    "sha": "0c657cbb73b650b4",
     "url": "https://www.long.com/blog/boiler-maintenance-ensuring-safe-and-comfortable-learning-environments/"
    },
    {
@@ -54432,9 +54479,9 @@
     "url": "https://www.long.com/blog/editors-picks"
    },
    {
-    "chars": 6259,
+    "chars": 6266,
     "from_index": "https://www.long.com/blog/",
-    "sha": "d09ffe7e79951956",
+    "sha": "08e426c533a28b6d",
     "url": "https://www.long.com/blog/procurement-options-for-facility-solutions-in-alaska/"
    }
   ],
@@ -55554,8 +55601,8 @@
     "url": "https://www.ketos.co/resources"
    },
    {
-    "chars": 6864,
-    "sha": "a52893c810d604d9",
+    "chars": 6862,
+    "sha": "b8861cfe70c96eb6",
     "url": "https://www.ketos.co/resources?_sft_rtype=case-studies"
    },
    {
@@ -55569,13 +55616,13 @@
     "url": "https://www.ketos.co/resources?_sft_rtype=whitepaper"
    },
    {
-    "chars": 7594,
-    "sha": "580528de1592e927",
+    "chars": 7599,
+    "sha": "99f6690abd65b92a",
     "url": "https://www.ketos.co/resources?_sft_rtype=solution-overviews"
    },
    {
     "chars": 5117,
-    "sha": "fd9b415eb89db19e",
+    "sha": "4e0edad00d0fc3d7",
     "url": "https://ketos.co/resources?_sft_rtype=report"
    },
    {
@@ -55649,150 +55696,6 @@
     "from_index": "https://www.ketos.co/resources?_sft_rtype=case-studies",
     "sha": "a1ad9f28c780ad46",
     "url": "https://ketos.co/resources/cooling-tower-case-study"
-   },
-   {
-    "chars": 3019,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "a201fe083e82bd8e",
-    "url": "https://ketos.co/resources/aquaculture-fish-farming-fact-sheet"
-   },
-   {
-    "chars": 2963,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "6bb2fad950eda2e3",
-    "url": "https://ketos.co/resources/ketos-prism"
-   },
-   {
-    "chars": 2796,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "a6b887c2ca5fe381",
-    "url": "https://ketos.co/resources/food-production-industry-fact-sheet"
-   },
-   {
-    "chars": 3155,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "f77fa86763eb7dd0",
-    "url": "https://ketos.co/resources/automotive-manufacturing-industry-fact-sheet"
-   },
-   {
-    "chars": 2845,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "c92d83d52c25eca7",
-    "url": "https://ketos.co/resources/chemical-manufacturing-industry-fact-sheet"
-   },
-   {
-    "chars": 2878,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "27fb733dcb4bdbe0",
-    "url": "https://ketos.co/resources/pulp-and-paper-industry-fact-sheet"
-   },
-   {
-    "chars": 2846,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "28f93a87f7ec630f",
-    "url": "https://ketos.co/resources/consumer-goods-industry-fact-sheet"
-   },
-   {
-    "chars": 3065,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "1b8e86c5dafe4edc",
-    "url": "https://ketos.co/resources/energy-industry-fact-sheet"
-   },
-   {
-    "chars": 2939,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "b296f42bf2f04bbd",
-    "url": "https://ketos.co/resources/beverage-industry-factsheet"
-   },
-   {
-    "chars": 4267,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "5cf66142dea99e02",
-    "url": "https://ketos.co/resources/application-factsheet-surface-water"
-   },
-   {
-    "chars": 4676,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "9415ec98b7fa3947",
-    "url": "https://ketos.co/resources/application-factsheet-produced-water"
-   },
-   {
-    "chars": 4482,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=fact-sheets",
-    "sha": "58cd2bb2f9e03e68",
-    "url": "https://ketos.co/resources/application-factsheet-process-water"
-   },
-   {
-    "chars": 5304,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "4a5e1771475b9ae7",
-    "url": "https://ketos.co/resources/wastewater-aeration-disinfection-whitepaper"
-   },
-   {
-    "chars": 4999,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "cb08fd1abe38c0be",
-    "url": "https://ketos.co/resources/data-center-backlash-measured-whitepaper"
-   },
-   {
-    "chars": 5092,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "f2b860f998afb27e",
-    "url": "https://ketos.co/resources/data-center-cooling-water-discharge-whitepaper"
-   },
-   {
-    "chars": 3612,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "0ffe83648d48c2c6",
-    "url": "https://ketos.co/resources/optimizing-water-treatment-cost-with-real-time-monitoring-in-diverse-applications"
-   },
-   {
-    "chars": 3726,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "e83e9c79f0ccb70b",
-    "url": "https://ketos.co/resources/impact-of-real-time-nh3-n-monitoring-in-wastewater-treatment-plants"
-   },
-   {
-    "chars": 3296,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "98cfac999d0992f2",
-    "url": "https://ketos.co/resources/water-usage-costs-datacenters"
-   },
-   {
-    "chars": 3049,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "ace860717d66db29",
-    "url": "https://ketos.co/resources/data-center-wastewater-discharge-trends-crisis-or-opportunity"
-   },
-   {
-    "chars": 3335,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "290bfb7caf0ea136",
-    "url": "https://ketos.co/resources/considerations-for-improving-water-quality-and-sustainability-in-the-mining-industry"
-   },
-   {
-    "chars": 3193,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "329a1a528b9f7f5f",
-    "url": "https://ketos.co/resources/drought-impacts-and-vertical-farming-white-paper"
-   },
-   {
-    "chars": 4233,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "c0b681d4c9e7cb78",
-    "url": "https://ketos.co/resources/federal-and-state-funding-for-water-utilities"
-   },
-   {
-    "chars": 2972,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "ace235af21410ac8",
-    "url": "https://ketos.co/resources/esg-white-paper"
-   },
-   {
-    "chars": 3342,
-    "from_index": "https://www.ketos.co/resources?_sft_rtype=whitepaper",
-    "sha": "5d2d77fbce25f676",
-    "url": "https://ketos.co/resources/mining"
    },
    {
     "chars": 2837,
@@ -57303,8 +57206,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 9736,
-    "sha": "6e4d7626004efd82",
+    "chars": 9756,
+    "sha": "9463d3cc685da9a3",
     "url": "https://www.landapp.com/resources"
    },
    {
@@ -57331,6 +57234,36 @@
     "chars": 9523,
     "sha": "de07f7caf172d265",
     "url": "https://www.landapp.com/post/from-near-selloff-to-debt-free-the-solar-lease-that-saved-a-wyoming-ranch"
+   },
+   {
+    "chars": 16073,
+    "from_index": "https://www.landapp.com/resources",
+    "sha": "8f9cfd3ca4d29869",
+    "url": "https://www.landapp.com/post/how-to-lease-your-land-for-solar-a-landowner-s-case-study"
+   },
+   {
+    "chars": 15398,
+    "from_index": "https://www.landapp.com/resources",
+    "sha": "0a1384cb093e8c86",
+    "url": "https://www.landapp.com/post/u-s-air-force-leasing-unused-land-for-data-centers"
+   },
+   {
+    "chars": 17053,
+    "from_index": "https://www.landapp.com/resources",
+    "sha": "4e389ff0599a6630",
+    "url": "https://www.landapp.com/post/data-center-land-leases-what-landowners-need-to-know"
+   },
+   {
+    "chars": 18591,
+    "from_index": "https://www.landapp.com/resources",
+    "sha": "c18e94f8a625ff4a",
+    "url": "https://www.landapp.com/post/how-does-land-leasing-work"
+   },
+   {
+    "chars": 13646,
+    "from_index": "https://www.landapp.com/resources",
+    "sha": "1996abd84bd16b44",
+    "url": "https://www.landapp.com/post/top-solar-companies-leasing-land-in-2026"
    }
   ],
   "no_news_page": false,
@@ -57676,18 +57609,18 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 5756,
-    "sha": "3eab1d84191507c5",
+    "chars": 5747,
+    "sha": "0277b4821a81beb6",
     "url": "https://lcptracker.com/resources/ask-the-expert"
    },
    {
-    "chars": 31629,
-    "sha": "9e1e301c87072918",
+    "chars": 31627,
+    "sha": "1987f8589b2cbc79",
     "url": "https://lcptracker.com/resources/state-prevailing-wage-map"
    },
    {
     "chars": 5565,
-    "sha": "ddbf2d2088997c94",
+    "sha": "5d702bc1b3e230ef",
     "url": "https://lcptracker.com/resources/videos"
    }
   ],
@@ -58217,8 +58150,8 @@
     "url": "https://www.lenslock.com/post/body-camera-platform-slowing-down-department"
    },
    {
-    "chars": 10067,
-    "sha": "d8e7f5bfb47614da",
+    "chars": 10063,
+    "sha": "29c149b9d8b2a53d",
     "url": "https://www.lenslock.com/post/digital-evidence-management-guide"
    },
    {
@@ -67304,13 +67237,13 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 12328,
-    "sha": "c0bf3a4423626a11",
+    "chars": 12329,
+    "sha": "25873260dafc3a43",
     "url": "https://www.nice.com/resources"
    },
    {
-    "chars": 11758,
-    "sha": "0041f702d011ccff",
+    "chars": 11762,
+    "sha": "d3b7f8b3c744045a",
     "url": "https://www.nice.com/resources?types=customer-story"
    },
    {
@@ -67329,6 +67262,72 @@
     "chars": 11093,
     "sha": "a7cb157fa36e9ec7",
     "url": "https://www.nice.com/resources/analyst-perspectives"
+   },
+   {
+    "chars": 26668,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "110805ccb3d00cc1",
+    "url": "https://www.nice.com/resources/why-nice-the-room-where-it-happened-video-series"
+   },
+   {
+    "chars": 12112,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "fa64d2aa947c37ca",
+    "url": "https://www.nice.com/resources/one-platform-every-experience-the-ai-platform-built-to-operate-customer-experience-at-enterprise-scale"
+   },
+   {
+    "chars": 10972,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "fe0cb4d0453a31f2",
+    "url": "https://www.nice.com/resources/driving-customer-engagement-with-ai-and-proactive-outreach-metrigy"
+   },
+   {
+    "chars": 11460,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "cde5b4b3fd2333d8",
+    "url": "https://www.nice.com/resources/how-nice-accelerates-revenue-generation"
+   },
+   {
+    "chars": 11326,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "bfeb672d8f3e6c4a",
+    "url": "https://www.nice.com/resources/how-nice-drives-operational-cost-savings"
+   },
+   {
+    "chars": 11566,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "0365f47578844fe6",
+    "url": "https://www.nice.com/resources/how-nice-boosts-customer-satisfaction"
+   },
+   {
+    "chars": 10563,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "0a0764dbb1df5032",
+    "url": "https://www.nice.com/resources/copilot-for-workforce-managers-nice-iex-wfm"
+   },
+   {
+    "chars": 11489,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "c7c99974bd149c2d",
+    "url": "https://www.nice.com/resources/hyatt-turning-agents-into-experts-not-just-searchers"
+   },
+   {
+    "chars": 11513,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "24e13c0a679543a1",
+    "url": "https://www.nice.com/resources/nice-x-aws-solutions-brief"
+   },
+   {
+    "chars": 11680,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "3a91566cae896b67",
+    "url": "https://www.nice.com/resources/idc-marketscape-worldwide-agentic-ai-enabled-customer-service-2026-vendor-assessment"
+   },
+   {
+    "chars": 11004,
+    "from_index": "https://www.nice.com/resources",
+    "sha": "588ed2c82f8aed11",
+    "url": "https://www.nice.com/resources/the-future-of-customer-service-work-how-ai-agents-change-the-workforce"
    }
   ],
   "no_news_page": false,
@@ -70811,7 +70810,7 @@
   "news": [
    {
     "chars": 8490,
-    "sha": "c91fa99aad1bc1f2",
+    "sha": "78926804ed9cf715",
     "url": "https://www.opengov.com/resources/blog/"
    },
    {
@@ -70830,14 +70829,56 @@
     "url": "https://www.opengov.com/resources/webinars/"
    },
    {
-    "chars": 8272,
-    "sha": "d489d87183102609",
+    "chars": 8279,
+    "sha": "70256718e7b04863",
     "url": "https://www.opengov.com/resources/on-demand-webinars/"
    },
    {
     "chars": 8090,
     "sha": "cce0d5610cd568ba",
     "url": "https://www.opengov.com/resources/ebooks/"
+   },
+   {
+    "chars": 7319,
+    "from_index": "https://www.opengov.com/resources/blog/",
+    "sha": "dae437d2a39e87d1",
+    "url": "https://www.opengov.com/resources/ai-policies/"
+   },
+   {
+    "chars": 15404,
+    "from_index": "https://www.opengov.com/resources/blog/",
+    "sha": "ed948a9a89cd37f9",
+    "url": "https://opengov.com/resources/blog/tax-revenue-software-buyers-guide-2027/"
+   },
+   {
+    "chars": 15270,
+    "from_index": "https://www.opengov.com/resources/blog/",
+    "sha": "afb51786380f3fa5",
+    "url": "https://opengov.com/resources/blog/government-procurement-turnover/"
+   },
+   {
+    "chars": 12719,
+    "from_index": "https://www.opengov.com/resources/blog/",
+    "sha": "157a541e2ac52916",
+    "url": "https://opengov.com/resources/blog/government-permitting-software-buyers-guide-2027-evaluation-tips/"
+   },
+   {
+    "chars": 11957,
+    "from_index": "https://www.opengov.com/resources/blog/",
+    "sha": "cb8d05a52307993a",
+    "url": "https://opengov.com/resources/blog/ab-1621-plan-check/"
+   },
+   {
+    "chars": 12936,
+    "from_index": "https://www.opengov.com/resources/blog/",
+    "sha": "aa2322e9b858632a",
+    "url": "https://opengov.com/resources/blog/parks-maintenance-gaps/"
+   },
+   {
+    "chars": 13817,
+    "from_index": "https://www.opengov.com/resources/blog/",
+    "sha": "ef5338f9960501c0",
+    "url": "https://opengov.com/resources/blog/audit-finding-finance-team/"
    }
   ],
   "no_news_page": false,
@@ -71612,33 +71653,147 @@
   "news": [
    {
     "chars": 17738,
-    "sha": "9de4282e8a641df3",
+    "sha": "f35f439c0d68c9fe",
     "url": "https://www.outsight.ai/company/newsroom"
    },
    {
     "chars": 42468,
-    "sha": "4ecda1e630bdcf36",
+    "sha": "ec94febbb2bc94ef",
     "url": "https://www.outsight.ai/insights/"
    },
    {
     "chars": 5028,
-    "sha": "2b6e223345c56ac8",
+    "sha": "576626408e512775",
     "url": "https://www.outsight.ai/resources/whitepapers-and-guides"
    },
    {
     "chars": 5090,
-    "sha": "0dfd6d91b1865c8b",
+    "sha": "804a13a7486e60b1",
     "url": "https://www.outsight.ai/resources/webinars-and-videos"
    },
    {
     "chars": 9244,
-    "sha": "64b59346635fff3d",
+    "sha": "20687aff99c476aa",
     "url": "https://www.outsight.ai/insights/jerry-zeephat-joins-outsight-as-principal-senior-product-manager/"
    },
    {
     "chars": 25530,
-    "sha": "6c4eb13502c25e45",
+    "sha": "52c18bbe00317179",
     "url": "https://www.outsight.ai/insights/outsight-named-in-the-gartner-hype-cycle-for-physical-ai-2026/"
+   },
+   {
+    "chars": 6648,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "f54b563f7ac0212f",
+    "url": "https://www.outsight.ai/insights/schneider-electric-and-outsight-collaborate-to-advance-passenger-centric-airport-operations/"
+   },
+   {
+    "chars": 10660,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "b3b7eece5033e95d",
+    "url": "https://www.outsight.ai/insights/outsight-wins-the-grand-prize-at-the-nebius-and-nvidia-physical-ai-awards/"
+   },
+   {
+    "chars": 16872,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "5789bbbdab275734",
+    "url": "https://www.outsight.ai/insights/outsight-intel-and-microsoft-bring-dynamic-world-models-to-the-edge/"
+   },
+   {
+    "chars": 13657,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "27bbb67e94420a75",
+    "url": "https://www.outsight.ai/insights/outsight-obtains-ens-certification-for-its-spatial-intelligence-platform/"
+   },
+   {
+    "chars": 11248,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "7f92bde18180217b",
+    "url": "https://www.outsight.ai/insights/outsight-joins-the-french-tech-2030-programme/"
+   },
+   {
+    "chars": 25015,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "89f09e63b8339221",
+    "url": "https://www.outsight.ai/insights/outsight-and-enchanted-tools-bring-beyond-line-of-sight-awareness-to-service-rob/"
+   },
+   {
+    "chars": 14537,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "6ecfbbc6ba652f04",
+    "url": "https://www.outsight.ai/insights/outsight-acquires-grasp-aviation-innovations-to-bring-autonomous-control-to-airp/"
+   },
+   {
+    "chars": 20602,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "89c3c1ff77cf94a9",
+    "url": "https://www.outsight.ai/insights/costa-rica-s-sjo-airport-expands-outsight-s-spatial-intelligence-to-new-terminal/"
+   },
+   {
+    "chars": 21177,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "6f857c974ebc17d0",
+    "url": "https://www.outsight.ai/insights/outsight-accelerates-in-asia-pacific-new-singapore-hub-joins-hong-kong/"
+   },
+   {
+    "chars": 26304,
+    "from_index": "https://www.outsight.ai/company/newsroom",
+    "sha": "6233fda90e121173",
+    "url": "https://www.outsight.ai/insights/outsight-crosses-280-million-passengers-under-real-time-measurement/"
+   },
+   {
+    "chars": 25233,
+    "from_index": "https://www.outsight.ai/resources/whitepapers-and-guides",
+    "sha": "6ebb4dc81919841d",
+    "url": "https://www.outsight.ai/insights/intel-and-outsight-announce-strategic-collaboration/"
+   },
+   {
+    "chars": 20025,
+    "from_index": "https://www.outsight.ai/resources/whitepapers-and-guides",
+    "sha": "1062ea9264b848e2",
+    "url": "https://www.outsight.ai/insights/outsight-olympic-laureate/"
+   },
+   {
+    "chars": 19240,
+    "from_index": "https://www.outsight.ai/resources/webinars-and-videos",
+    "sha": "f1fec6b5f8829328",
+    "url": "https://www.outsight.ai/insights/outsight-soc-2-compliance/"
+   },
+   {
+    "chars": 31565,
+    "from_index": "https://www.outsight.ai/resources/webinars-and-videos",
+    "sha": "66491f6d500bafc9",
+    "url": "https://www.outsight.ai/insights/whats-a-motional-digital-twin/"
+   },
+   {
+    "chars": 27296,
+    "from_index": "https://www.outsight.ai/insights/jerry-zeephat-joins-outsight-as-principal-senior-product-manager/",
+    "sha": "b2b09e7df4617978",
+    "url": "https://www.outsight.ai/insights/what-happens-in-airports-happens-everywhere/"
+   },
+   {
+    "chars": 26259,
+    "from_index": "https://www.outsight.ai/insights/jerry-zeephat-joins-outsight-as-principal-senior-product-manager/",
+    "sha": "ab731d9bbbe12175",
+    "url": "https://www.outsight.ai/insights/why-outsight-uses-lidar/"
+   },
+   {
+    "chars": 22138,
+    "from_index": "https://www.outsight.ai/insights/jerry-zeephat-joins-outsight-as-principal-senior-product-manager/",
+    "sha": "82326e0ebaa1e125",
+    "url": "https://www.outsight.ai/insights/the-3rd-generation-of-people-counting-technology/"
+   },
+   {
+    "chars": 18319,
+    "from_index": "https://www.outsight.ai/insights/outsight-named-in-the-gartner-hype-cycle-for-physical-ai-2026/",
+    "sha": "10986d4e5aa281ee",
+    "url": "https://www.outsight.ai/insights/gartner-highlights-outsight-as-digital-twin-leader/"
+   },
+   {
+    "chars": 22601,
+    "from_index": "https://www.outsight.ai/insights/outsight-named-in-the-gartner-hype-cycle-for-physical-ai-2026/",
+    "sha": "48d3d7d7389c45a1",
+    "url": "https://www.outsight.ai/insights/gartner-recognizes-outsight-as-a-key-player-in-spatial-computing/"
    }
   ],
   "no_news_page": false,
@@ -78022,23 +78177,23 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 10890,
-    "sha": "28c5b3ebc09b6b5e",
+    "chars": 6600,
+    "sha": "da53621aba0ff008",
     "url": "https://www.psdcitywide.com/resources/"
    },
    {
-    "chars": 6799,
-    "sha": "370defb94cb753e7",
+    "chars": 2509,
+    "sha": "b98af3f04be05f8a",
     "url": "https://www.psdcitywide.com/announcements/"
    },
    {
-    "chars": 13198,
-    "sha": "7d4a7d9a3ac8efcf",
+    "chars": 8908,
+    "sha": "a9816d6240dd1471",
     "url": "https://www.psdcitywide.com/resources/case-studies/city-of-creedmoor/"
    },
    {
-    "chars": 11283,
-    "sha": "988455801d724bc5",
+    "chars": 6993,
+    "sha": "693325a87c7a8962",
     "url": "https://www.psdcitywide.com/resources/case-studies/fort-erie/"
    },
    {
@@ -78047,9 +78202,45 @@
     "url": "https://www.psdcitywide.com/resources/case-studies/county-of-peterborough/"
    },
    {
-    "chars": 5950,
-    "sha": "2bccc7dbdf547150",
+    "chars": 1660,
+    "sha": "3a5fc0ed5a1327f1",
     "url": "https://psdcitywide.com/resources/newsletter/"
+   },
+   {
+    "chars": 6722,
+    "from_index": "https://www.psdcitywide.com/resources/",
+    "sha": "f02cda86551b5295",
+    "url": "https://www.psdcitywide.com/resources/case-studies/"
+   },
+   {
+    "chars": 9204,
+    "from_index": "https://www.psdcitywide.com/announcements/",
+    "sha": "1054e5d8f92aa474",
+    "url": "https://www.psdcitywide.com/announcements/fillmore-ca-enterprise-asset-management/"
+   },
+   {
+    "chars": 9160,
+    "from_index": "https://www.psdcitywide.com/announcements/",
+    "sha": "6268991ee57c6c7d",
+    "url": "https://www.psdcitywide.com/announcements/citywide-spaces-facility-management/"
+   },
+   {
+    "chars": 9477,
+    "from_index": "https://www.psdcitywide.com/announcements/",
+    "sha": "de06a62865fed190",
+    "url": "https://www.psdcitywide.com/announcements/leadership-team-jeff-booth-keith-renneker/"
+   },
+   {
+    "chars": 10036,
+    "from_index": "https://www.psdcitywide.com/announcements/",
+    "sha": "0d70cdff36a2be49",
+    "url": "https://www.psdcitywide.com/announcements/psd-citywide-eam-for-norton-shores-first-michigan-client/"
+   },
+   {
+    "chars": 1660,
+    "from_index": "https://www.psdcitywide.com/announcements/",
+    "sha": "3a5fc0ed5a1327f1",
+    "url": "https://www.psdcitywide.com/resources/newsletter/"
    }
   ],
   "no_news_page": false,
@@ -80752,18 +80943,18 @@
     "url": "https://www.rts.com/blog/"
    },
    {
-    "chars": 30581,
-    "sha": "8f8dd5e7d581a66a",
+    "chars": 30585,
+    "sha": "d4684134f799d16d",
     "url": "https://www.rts.com/resources/guides/circular-economy/"
    },
    {
     "chars": 13206,
-    "sha": "ffe37f638fb28c93",
+    "sha": "de191bf59c005d43",
     "url": "https://www.rts.com/resources/guides/earth-day-activities/"
    },
    {
-    "chars": 15788,
-    "sha": "a1c60d381b602c81",
+    "chars": 15787,
+    "sha": "2e30e0b87b9f52e3",
     "url": "https://www.rts.com/resources/guides/guide-to-true-zero-waste-certification/"
    },
    {
@@ -80784,9 +80975,9 @@
     "url": "https://www.rts.com/blog/microplastics-a-macro-level-problem-rts/"
    },
    {
-    "chars": 7972,
+    "chars": 7976,
     "from_index": "https://www.rts.com/resources/guides/earth-day-activities/",
-    "sha": "6cc975fd772c6b2c",
+    "sha": "a187780f9bd113d4",
     "url": "https://www.rts.com/blog/the-life-cycle-of-a-plastic-water-bottle/"
    },
    {
@@ -84385,8 +84576,8 @@
     "url": "https://www.concur.com/blog"
    },
    {
-    "chars": 16309,
-    "sha": "ca5038c8da8d3e70",
+    "chars": 16296,
+    "sha": "dddefcb85d21647f",
     "url": "https://www.concur.com/blog/article/idc-marketscape-te-software-leader-2025"
    },
    {
@@ -87553,8 +87744,7 @@
     "url": "https://www.sita.aero/resources/customer-stories/seconds-not-minutes-thai-airways-leap-in-baggage-handling/"
    },
    {
-    "chars": 6973,
-    "sha": "2841e0ed1264d184",
+    "unread": null,
     "url": "https://www.sita.aero/insights/"
    },
    {
@@ -90370,8 +90560,8 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 6435,
-    "sha": "62c36000594f2707",
+    "chars": 6310,
+    "sha": "58edfb351b3e00bd",
     "url": "https://www.sportsengine.com/resources/blog/"
    },
    {
@@ -95447,7 +95637,7 @@
   "news": [
    {
     "chars": 6533,
-    "sha": "24c4dfb865fda8c9",
+    "sha": "d887ee472648b8d1",
     "url": "https://tenzingone.com/news/"
    }
   ],
@@ -97953,33 +98143,27 @@
   "fetched_on": "2026-12-06",
   "news": [
    {
-    "chars": 3641,
-    "sha": "cb37951d602b1185",
+    "unread": null,
     "url": "https://www.transoftsolutions.com/news/"
    },
    {
-    "chars": 3412,
-    "sha": "a7049deb0ce3ba41",
+    "unread": null,
     "url": "https://www.transoftsolutions.com/blog/"
    },
    {
-    "chars": 2566,
-    "sha": "13b779df009ae71d",
+    "unread": null,
     "url": "https://www.transoftsolutions.com/aviation/resources/"
    },
    {
-    "chars": 5093,
-    "sha": "f6663ca8bf5d33eb",
+    "unread": null,
     "url": "https://www.transoftsolutions.com/news/aqcessramp-2026-latest-version-out-now/"
    },
    {
-    "chars": 4644,
-    "sha": "7ed776684f85c9e0",
+    "unread": null,
     "url": "https://www.transoftsolutions.com/news/transoft-acquires-cadaptor-solutions-expands-temporary-traffic-management-portfolio/"
    },
    {
-    "chars": 6032,
-    "sha": "3477b5dc92ee8cc6",
+    "unread": null,
     "url": "https://www.transoftsolutions.com/news/torus-2026-latest-version-out-now/"
    }
   ],
@@ -100346,34 +100530,34 @@
    },
    {
     "chars": 7781,
-    "sha": "4ec2f8c56df53a0f",
+    "sha": "fa5f47b81d8c7660",
     "url": "https://upperhand.com/resources/chatgpt-playbook/"
    },
    {
     "chars": 16081,
-    "sha": "c4a9d3c719e62bf3",
+    "sha": "3c3c313fa4e973a7",
     "url": "https://upperhand.com/resources/sports-lessons-revenue-calculator/"
    },
    {
     "chars": 7610,
-    "sha": "fb4c0ad7cd768ace",
+    "sha": "c03e87e335464c84",
     "url": "https://upperhand.com/resources/mrr-member-retention-calculator/"
    },
    {
     "chars": 8372,
-    "sha": "98d617034ce98818",
+    "sha": "18325aeb5e679dca",
     "url": "https://upperhand.com/resources/athlete-evaluation-template/"
    },
    {
-    "chars": 15438,
+    "chars": 15434,
     "from_index": "https://upperhand.com/resources/mrr-member-retention-calculator/",
-    "sha": "a06e7e008115b876",
+    "sha": "fd954ef172b30450",
     "url": "https://upperhand.com/resources/sports-budget-template/"
    },
    {
     "chars": 10759,
     "from_index": "https://upperhand.com/resources/mrr-member-retention-calculator/",
-    "sha": "335a18716227a23f",
+    "sha": "85ad2c06e1cd613d",
     "url": "https://upperhand.com/resources/athlete-registration-form-template/"
    }
   ],
@@ -102335,7 +102519,7 @@
   "news": [
    {
     "chars": 93052,
-    "sha": "2d198300c311d581",
+    "sha": "ad83d1763b3418a7",
     "url": "https://www.verramobility.com/news/"
    }
   ],
@@ -102697,144 +102881,6 @@
     "chars": 8736,
     "sha": "a9309de673e14696",
     "url": "https://ridewithvia.com/resources/think-custom-development-is-required-for-effective-maas-think-again-uk?hsLang=en"
-   },
-   {
-    "chars": 6454,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "ea6f92e1e3ec10f4",
-    "url": "https://ridewithvia.com/resources/how-new-braunfels-built-microtransit-from-scratch-and-hit-80000-rides-in-year-one"
-   },
-   {
-    "chars": 4176,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "5f92e0b68335d222",
-    "url": "https://ridewithvia.com/resources/remix-additional-features"
-   },
-   {
-    "chars": 4738,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "81074b59838c3192",
-    "url": "https://ridewithvia.com/resources/voters-keep-saying-yes-to-transit.-we-launched-the-center-for-american-mobility-cam-to-back-them-up"
-   },
-   {
-    "chars": 4578,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "5a98640a0264590d",
-    "url": "https://ridewithvia.com/news/ethiad-rail-and-citymapper-partner-to-make-end-to-end-journey-planning-easier-across-the-uae?hsLang=en"
-   },
-   {
-    "chars": 3358,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "15b560a4e7c68769",
-    "url": "https://ridewithvia.com/news/via-launches-two-new-services-and-expands-a-third-service-in-new-jersey?hsLang=en"
-   },
-   {
-    "chars": 2160,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "16b3272c4018e414",
-    "url": "https://ridewithvia.com/news/the-city-of-sunnyvale-launches-sunnyvale-beam-citywide-zero-emission-microtransit-for-workers-students-residents-and-visitors?hsLang=en"
-   },
-   {
-    "chars": 1754,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "06d765cfaea5924f",
-    "url": "https://ridewithvia.com/news/via-welcomes-the-knode.ai-team-to-accelerate-ai-for-public-transit?hsLang=en"
-   },
-   {
-    "chars": 11575,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "4277bc19409ac15e",
-    "url": "https://ridewithvia.com/resources/a-win-at-the-polls"
-   },
-   {
-    "chars": 7125,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "2b0c13c397c77bdc",
-    "url": "https://ridewithvia.com/resources/how-the-2026-midterm-elections-could-shape-public-transportation"
-   },
-   {
-    "chars": 7275,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "0417334d1082a720",
-    "url": "https://ridewithvia.com/resources/getting-every-rider-ready-for-a-big-transit-network-change"
-   },
-   {
-    "chars": 10550,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "f40762dee2bca3e2",
-    "url": "https://ridewithvia.com/resources/a-big-bet-on-transit"
-   },
-   {
-    "chars": 6942,
-    "from_index": "https://ridewithvia.com/resources?hsLang=en",
-    "sha": "f8808efec36de91e",
-    "url": "https://ridewithvia.com/resources/big-themes-from-apta-transform"
-   },
-   {
-    "chars": 6454,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "ea6f92e1e3ec10f4",
-    "url": "https://ridewithvia.com/resources/how-new-braunfels-built-microtransit-from-scratch-and-hit-80000-rides-in-year-one?hsLang=en"
-   },
-   {
-    "chars": 4176,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "5f92e0b68335d222",
-    "url": "https://ridewithvia.com/resources/remix-additional-features?hsLang=en"
-   },
-   {
-    "chars": 4738,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "81074b59838c3192",
-    "url": "https://ridewithvia.com/resources/voters-keep-saying-yes-to-transit.-we-launched-the-center-for-american-mobility-cam-to-back-them-up?hsLang=en"
-   },
-   {
-    "chars": 15291,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "93951a78c7b9e1f0",
-    "url": "https://ridewithvia.com/resources/designing-service-to-service-networking-vias-internal-communication-layer?hsLang=en"
-   },
-   {
-    "chars": 14893,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "81d15a2f8aeb0b3a",
-    "url": "https://ridewithvia.com/resources/beyond-dashboards-building-a-domain-specific-agentic-ai-assistant?hsLang=en"
-   },
-   {
-    "chars": 10350,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "85447594fb7dea6e",
-    "url": "https://ridewithvia.com/resources/agent-user-interaction-protocol-when-the-frontend-got-an-ai-protocol?hsLang=en"
-   },
-   {
-    "chars": 15492,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "b1e561c7fb186364",
-    "url": "https://ridewithvia.com/resources/accelerating-delivery-at-via-the-road-to-self-service?hsLang=en"
-   },
-   {
-    "chars": 12391,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "67062d5114b88560",
-    "url": "https://ridewithvia.com/resources/beyond-isochrones-measuring-transit-access-at-city-scale?hsLang=en"
-   },
-   {
-    "chars": 12089,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "d4a07c74825e66dc",
-    "url": "https://ridewithvia.com/resources/security-that-scales-our-approach-to-credential-detection?hsLang=en"
-   },
-   {
-    "chars": 4028,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "e5f3e179f09ff605",
-    "url": "https://ridewithvia.com/resources/bringing-rust-to-python-developers-lessons-from-our-internal-training?hsLang=en"
-   },
-   {
-    "chars": 10388,
-    "from_index": "https://ridewithvia.com/resources/category/engineering?hsLang=en",
-    "sha": "51d58329438d95bc",
-    "url": "https://ridewithvia.com/resources/how-an-ai-tool-freed-our-platform-team-to-focus-on-innovation?hsLang=en"
    }
   ],
   "no_news_page": false,
