@@ -364,11 +364,12 @@ def waiting_notes(prev_held: list, held_rows: list, waits, on_file: set, scope: 
     notes: dict = {}
 
     def keep(r):
-        # one note per opening, the most US-leaning posting of it (write_held_roles), under
-        # the earliest date any posting of the opening holds
+        # one note per opening, the posting the crawl keeps for it (write_held_roles: the
+        # most US-leaning, then the lowest id, so a redraw and a crawl of the same inputs
+        # write the same file), under the earliest date any posting of the opening holds
         k = r["opening_id"]
         old = notes.get(k)
-        if old is None or (old.get("is_us") is False and r.get("is_us") is not False):
+        if old is None or (r.get("is_us") is False, r["id"]) < (old.get("is_us") is False, old["id"]):
             notes[k] = r
         day = min((n["first_seen"] for n in (old or {}, r) if n.get("first_seen")), default=None)
         if day and day != notes[k].get("first_seen"):
@@ -520,9 +521,11 @@ def redraw() -> dict:
                     # not, so the review can still read it (the crawl does the same; a
                     # giant's non-seller is cut for good and was never stored)
                     if v == "unread" and not bb.roles.giant_drops(cid, p["title"]):
+                        # dated the earliest night the board read it, shown or waiting
+                        # (build_board.first_read), as the crawl dates the note
                         held_rows.append(bb.held_note(c, p["id"], p["opening_id"], p["title"],
                                                       p.get("location") or "", p.get("url"),
-                                                      p.get("first_seen") or prev["generated"],
+                                                      bb.first_read(p) or prev["generated"],
                                                       p.get("is_us"), read_by=p.get("read_by")))
                 else:
                     kept.append(p)
@@ -557,12 +560,17 @@ def redraw() -> dict:
                  if i not in on_file and i not in passed}
 
     manual_count, manual_dupes = bb.merge_manual(postings, man, orgs, scope, giants)
+    # a capture starts at the crawl's night, as the crawl starts it at tonight
+    bb.date_captures(postings, prev["generated"])
     bb.merge_hq(postings, bb.load_hq(), companies)
     nights, read_from = bb.history_first_seen()
     # A POSTING IS DATED THE NIGHT IT FIRST SHOWED ON THE BOARD, by the last board and the
     # snapshots, never by a note (2026-12-08), as the crawl carries it: a row on this board
-    # already has its date, and a capture keeps its own day or an earlier night on the board
+    # already has its date, and a capture this redraw draws first is dated again by the
+    # next crawl (no snapshot holds it yet), so the digest after it mails it once. The night
+    # a role first waited rides as `waited_since`, as the crawl carries it.
     bb.carry_first_seen(postings, prev.get("postings", []), nights)
+    bb.carry_waited_since(postings, prev.get("postings", []), prev_held + prev_let)
     bb.fill_geography(postings)
     unique = bb.drop_identical(postings)
     identical = len(postings) - len(unique)

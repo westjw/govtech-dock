@@ -68,14 +68,17 @@ EIGHT RULES, AND EACH ONE EXISTS BECAUSE THE OBVIOUS VERSION IS WRONG.
 
 7. A ROLE LET IN FROM WAITING IS NOT A ROLE THEY JUST OPENED. Since
    2026-12-08 a role the board cannot yet place in SLED waits off the board
-   (data/held_roles.json) and comes on when its company is understood, with
-   the first-seen date it already had. That is rule 6's error in a smaller
-   size: a company profiled government-first moves four waiting engineers on
-   in one night, under JUMP_ADDED, and the badge would call it hiring. So a
-   posting on the board now that the baseline snapshot did not hold counts
-   only if the board first saw it after the baseline: a let-in role keeps its
-   older date and is left out of `now`. A posting the board holds no date for
-   counts, as before.
+   (data/held_roles.json) and comes on when its company is understood. That
+   is rule 6's error in a smaller size: a company profiled government-first
+   moves four waiting engineers on in one night, under JUMP_ADDED, and the
+   badge would call it hiring. So a posting on the board now that the
+   baseline snapshot did not hold counts only if the board first READ it
+   after the baseline, shown or waiting. A let-in role is dated the night it
+   first shows (first_seen, which the alerts mail by), and carries the night
+   it first waited beside it (`waited_since`, build_board.carry_waited_since);
+   the earlier of the two is the one read here, so a role that waited since
+   before the baseline is left out of `now`. A posting the board holds no
+   date for counts, as before.
 
 8. NOW IS WHAT THE BOARD SHOWS (2026-12-08). `now` came from the newest
    snapshot alone, and a redraw (quick_rebuild) changes the board without
@@ -268,8 +271,9 @@ def surge() -> dict:
     on = dict(snaps)
     then = {d: per_company(on[d]) for d in set(jumps.values())}
     # rule 7: `now` as it stands against each baseline night, without the
-    # postings that night did not hold and the board had seen before it
-    first = {p.get("id"): p.get("first_seen") or ""
+    # postings that night did not hold and the board had read before it,
+    # shown (first_seen) or waiting (waited_since)
+    first = {p.get("id"): min(filter(None, (p.get("first_seen"), p.get("waited_since"))), default="")
              for p in board.get("postings", []) if isinstance(p, dict)}
 
     def arrived(night: str, held: set) -> collections.Counter:

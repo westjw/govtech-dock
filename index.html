@@ -3330,9 +3330,11 @@ function logoImg(cid){
    Nothing re-reads it nightly; a person may re-read the page it came from,
    which the company's checked_by_hand records - and then "not re-checked
    since" is false (fourth review, 2026-10-08). `short` is the card's form.
-   A capture stamps checked_by_hand itself, so only a LATER date is a re-read. */
+   A capture stamps checked_by_hand itself, so only a LATER date is a re-read.
+   The day it was found is found_on (2026-12-08): first_seen is the night the
+   board first listed it, which can be the next one. */
 function byHandText(p,o,short){
-  const seen=p&&p.first_seen, again=o&&o.checked_by_hand;
+  const seen=p&&(p.found_on||p.first_seen), again=o&&o.checked_by_hand;
   const reread=!!(again&&seen&&again>seen), empty=reread&&!!o.checked_empty;
   /* A re-read is a fact about the PAGE, not this posting: it is said as
      "page read again", and when that read found the page empty - the Scrub
@@ -3777,7 +3779,7 @@ function jobs(){
         id="j-quota-v">Quota-carrying only</span></button>
       ${ages.length?`
       <label class="jsel">First seen
-      <select id="j-since" aria-label="First seen: how recently this board first saw the role">
+      <select id="j-since" aria-label="First seen: how recently this board first listed the role">
         <option value="">Any age</option>
         ${ages.map(o=>`<option value="${esc(o.v)}">${esc(o.label)}</option>`).join("")}
       </select></label>`:""}
@@ -3877,7 +3879,7 @@ function jobs(){
   <p class="foot">Level is inferred from the title: the years a role actually asks for
     live in the description, which is not fetched. &ldquo;Not stated&rdquo; means the
     posting did not say where, not that it is remote.
-    <strong>First seen is when this board first read the posting, not when the employer
+    <strong>First seen is when this board first listed the posting, not when the employer
     posted it</strong> &mdash; where their own board publishes a posting date, it is shown
     underneath as &ldquo;posted&rdquo;, and where it does not there is nothing there${D.postings.length?` &mdash; this board&rsquo;s own history starts
     ${esc(D.postings.reduce((m,p)=>p.first_seen&&(!m||p.first_seen<m)?p.first_seen:m,""))},
@@ -6021,8 +6023,9 @@ function jobCardHTML(g){
   const payHTML=gp.fig?`<span class="pay">${esc(gp.fig)}</span>`+(gp.note?" "+sil(gp.note):"")
     :sil(gp.note);
   lines.push(cardLine("pay",payHTML,"pay"));
-  /* TWO DATES, BOTH LABELLED. "first seen" is the day THIS board first read
-     the posting; "employer posted" is the date their own board gives. An
+  /* TWO DATES, BOTH LABELLED. "first seen" is the day THIS board first listed
+     the posting (a role that waited is listed the night it first shows,
+     2026-12-08); "employer posted" is the date their own board gives. An
      unlabelled "today" sitting over an employer date from March read as a
      brand-new job, so the words are visible, not in a tooltip, and "today"
      only gets the accent when the employer's date does not contradict it. */
@@ -6052,7 +6055,7 @@ function jobCardHTML(g){
       <div class="jc-save"></div>
       <div class="jc-age">
         <div class="jc-when"><span class="jc-ic">${CARD_ICON.age}</span><span
-          title="the day this board first read it">${w.txt?`first seen <span class="when ${
+          title="the day this board first listed it">${w.txt?`first seen <span class="when ${
           esc(stale?"":w.cls)}">${esc(w.txt)}</span>`:"date not recorded"}</span></div>${later
         ?`<div class="postedon">latest posting ${esc(later)}</div>`:""}${postedOn
         ?`<div class="postedon" title="the date the employer's own job board gives for this posting">employer posted ${esc(postedOn)}</div>`
@@ -8165,7 +8168,7 @@ function how(){
 
   <div class="sechead"><h2>What each card says</h2></div>
   <p class="hint" style="max-width:80ch"><strong>First seen</strong> is the day this board
-    first read the posting, not the day the employer posted it &mdash; we are not told
+    first listed the posting, not the day the employer posted it &mdash; we are not told
     that. This board&rsquo;s own history starts
     ${esc(D.postings.reduce((m,p)=>p.first_seen&&(!m||p.first_seen<m)?p.first_seen:m,""))},
     so nothing on it can read as older than that.<br>

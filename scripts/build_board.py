@@ -1226,6 +1226,11 @@ def manual_row(mp: dict) -> dict:
     row["opening_id"] = opening_id(mp["company_id"], row["title"])
     row["id"] = posting_id(mp["company_id"], row["title"],
                            mp.get("url"), mp.get("location") or "")
+    # THE DAY A PERSON FOUND IT (2026-12-08), which the role page prints as "found by hand
+    # on <date>". first_seen is the night it first shows on the board, as for any row
+    # (date_captures, carry_first_seen), so the alerts mail it once.
+    if mp.get("first_seen"):
+        row["found_on"] = mp["first_seen"]
     return row
 
 
@@ -2232,6 +2237,16 @@ def merge_manual(postings: list[dict], man: dict | None,
     return manual_count, manual_dupes
 
 
+def date_captures(postings: list[dict], day: str) -> None:
+    """A CAPTURE STARTS AT THE RUN'S DAY (2026-12-08), as a fetched row starts at tonight:
+    `day` is the crawl's night, or the night of the crawl a redraw redraws.
+    carry_first_seen then moves it to an earlier night the board listed it on. The day a
+    person found it stays in `found_on` (manual_row)."""
+    for p in postings:
+        if p.get("source") == "manual":
+            p["first_seen"] = day
+
+
 def load_hq_employers() -> dict | None:
     """data/hq_employers.json (scripts/hq_employers.py), or None before HQ has ever answered."""
     p = DATA / "hq_employers.json"
@@ -2517,6 +2532,15 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
         if not was and p.get("company_id"):
             key = posting_key(p.get("url"))
             was = named.get((p["company_id"], key)) if key else None
+        # A CAPTURE IS DATED THE FIRST NIGHT A CRAWL LISTED IT (2026-12-08). A redraw draws a
+        # new capture under the night of the crawl it redraws, and the review's redraw runs
+        # after that night's digest has gone out, so carried from that board a capture found
+        # after the digest kept a date every window had passed: 143 of the 263 in manual.json
+        # reached no daily digest. A capture's date off the last board counts once a
+        # snapshot, the crawl's own record of what it listed, holds it; until then the crawl
+        # dates it tonight. The day a person found it is `found_on`.
+        if was and nights is not None and p.get("source") == "manual" and p["id"] not in nights:
+            was = None
         # a snapshot only ever moves a date EARLIER, never past one held
         night = (nights or {}).get(p["id"])
         # ...AND ON AN EARLIER NIGHT (blind verification, 2026-11-25). A
@@ -2584,14 +2608,53 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
                         night = n
         if night and (not was or night < was) and night < (p.get("first_seen") or "9999"):
             was = night
-        # A CAPTURE KEEPS ITS OWN DATE when that is earlier: the role page
-        # prints it as "found by hand on <date>", and a carried date can be the
-        # night a fetcher first read the same posting - EverDriven's capture of
-        # 09-02 was printing 09-03 (fourth review, 2026-10-08).
-        if was and p.get("source") == "manual" and p.get("first_seen"):
-            was = min(was, p["first_seen"])
+        # (A capture kept its own date when that was earlier, for the role page's "found by
+        # hand on <date>": EverDriven's capture of 09-02 was printing 09-03, the night a
+        # fetcher first read it, fourth review 2026-10-08. The page prints `found_on` now.)
         if was:
             p["first_seen"] = was
+
+
+def carry_waited_since(postings: list[dict], prev_postings: list[dict], notes: list) -> None:
+    """`waited_since` (2026-12-08): the earliest night the board read a posting WHILE IT
+    WAITED (data/held_roles.json), where that is before the night it first showed
+    (first_seen). The alerts mail by first_seen, the night a role first shows; momentum's
+    rule 7 reads the earlier of the two, so a role let in from waiting is not counted as
+    one its company just opened. Set where it is earlier than first_seen, else removed.
+
+    A posting the last board holds keeps that board's (a row's dates never move after it
+    is drawn, so the crawl and a redraw agree). One it does not takes the earliest of
+    `notes` (the previous file's notes and `let_in` entries, each standing for its whole
+    opening: by posting id, and by company + opening) and of the last board's
+    `waited_since` for its opening. build_site strips it from the public copy."""
+    held = {p.get("id"): p.get("waited_since") for p in prev_postings if p.get("id")}
+    by_id: dict = {}
+    for r in notes:
+        s = r.get("first_seen")
+        if s and r.get("id") and s < by_id.get(r["id"], "9999"):
+            by_id[r["id"]] = s
+    by_opening = opening_since(notes)
+    for p in prev_postings:
+        k, s = (p.get("company_id"), p.get("opening_id")), p.get("waited_since")
+        if k[0] and k[1] and s and s < by_opening.get(k, "9999"):
+            by_opening[k] = s
+    for p in postings:
+        if p.get("id") in held:
+            w = held[p["id"]]
+        else:
+            w = min(filter(None, (by_id.get(p.get("id")),
+                                  by_opening.get((p.get("company_id"), p.get("opening_id"))))),
+                    default=None)
+        if w and w < (p.get("first_seen") or ""):
+            p["waited_since"] = w
+        else:
+            p.pop("waited_since", None)
+
+
+def first_read(p: dict) -> str | None:
+    """The earliest night this board read a posting, shown or waiting: the earlier of
+    first_seen and waited_since (carry_waited_since)."""
+    return min(filter(None, (p.get("first_seen"), p.get("waited_since"))), default=None)
 
 
 def _nights_by_address(nights: dict) -> dict:
@@ -3471,6 +3534,7 @@ def main() -> int:
     # Only `manual.py none` closes a manual posting. The hand-check date rides on
     # each org already: org_record() read it from `man` through run_context().
     manual_count, manual_dupes = merge_manual(postings, man, orgs, scope, giants_boards)
+    date_captures(postings, today)
     # Jobs employers posted on SLED HQ (scripts/hq_jobs.py read the feed).
     hq_count, hq_dropped = merge_hq(postings, load_hq(), companies)
     if hq_count or hq_dropped:
@@ -3482,15 +3546,19 @@ def main() -> int:
     # in, its company understood as government-first) is dated tonight, the night it first
     # shows, so the digest (first_seen >= the day after the last send) mails it exactly once;
     # dated by its note, a waiting time that spanned a send kept it out of every digest. A
-    # role that left the board and comes back keeps its earlier night, as it always did. A
-    # NOTE set aside tonight is dated by the board, the snapshots, the notes and `let_in`,
+    # role that left the board and comes back keeps its earlier night, as it always did. The
+    # night a let-in role first WAITED rides beside it as `waited_since`, for momentum's
+    # rule 7 (carry_waited_since). A NOTE set aside tonight is dated by the board (the
+    # earliest night it read the row, first_read), the snapshots, the notes and `let_in`,
     # so a role that showed until tonight waits under the date it was first seen.
     prev_path = DATA / "board.json"
     nights, read_from = history_first_seen()
     on_board = (json.loads(prev_path.read_text()).get("postings", [])
                 if prev_path.exists() else [])
     carry_first_seen(postings, on_board, nights, cards)
-    carry_first_seen(held_rows, on_board + prev_notes + prev_let, nights, cards)
+    carry_waited_since(postings, on_board, prev_notes + prev_let)
+    carry_first_seen(held_rows, [dict(p, first_seen=first_read(p)) for p in on_board]
+                     + prev_notes + prev_let, nights, cards)
 
     fill_geography(postings)
 

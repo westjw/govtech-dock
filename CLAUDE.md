@@ -2366,8 +2366,18 @@ rulings on those counts:
      (`_one_per_opening`, `write_held_roles(since=...)`). `let_in` (`quick_rebuild.let_in_notes`)
      dates no posting: it keeps the note's date for a role that waits again before a crawl
      draws it, and a crawl drops it once it reads that company's board. The review never
-     reads it. Not fixed, older than this branch: a hand capture is dated the day it was
-     captured, so one captured after that day's digest reaches no daily digest.
+     reads it. The night a let-in role first waited rides beside first_seen as
+     `waited_since` (`carry_waited_since`, kept off the public copy): momentum's rule 7
+     reads the earlier of the two, and a role that waits again is noted under it
+     (`first_read`); dated by the drawn night alone, a company profiled government-first
+     wore "hiring hard" 4 -> 10 in a sandbox. A HAND CAPTURE (fixed 2026-12-08, older than
+     this branch) is dated the first night a crawl lists it, the day a person found it kept
+     as `found_on` for "found by hand on" (`date_captures`): dated its own day, one captured
+     after that night's digest reached no daily digest (143 of the 263 on file). The Jobs
+     footnote, the card's tooltip and the How page say "first listed", not "first read".
+     `check_a_role_let_in_from_waiting_is_not_a_role_they_just_opened`,
+     `check_a_redraw_keeps_a_waiting_openings_earliest_date`,
+     `check_a_role_shown_after_a_takeover_is_mailed_once`.
   MEASURED 2026-12-08, the redraw on a copy of the 2026-12-07 board: postings 14,855 ->
   1,938, openings 12,860 -> 1,642, US or unplaced openings 8,415 -> 1,127, companies with
   an opening 682 -> 375. Kept, of the US or unplaced openings: every seller (669: 429 at
@@ -2478,9 +2488,10 @@ rulings on those counts:
     unsubscribe and the `--send` guard are unchanged.
   - Within a day the list is newest first, then company A-Z.
   - momentum rule 4 counts every title (57 companies badged on 2026-12-08 against 14 for
-    sellers only) and rule 7: a role let in from waiting is not a new role. Rule 8
-    (2026-12-08): `now` counts only the newest snapshot's ids the board still carries, as a
-    redraw writes no snapshot (the redraw's first build badged 56 companies, 26 with no
+    sellers only) and rule 7: a role let in from waiting is not a new role (it reads
+    `waited_since` beside first_seen since 2026-12-08: first_seen is the night it first shows).
+    Rule 8 (2026-12-08): `now` counts only the newest snapshot's ids the board still carries,
+    as a redraw writes no snapshot (the redraw's first build badged 56 companies, 26 with no
     role shown; 5 after). `check_the_badge_counts_only_what_the_board_shows`.
   - The share cards' words are recorded in `assets/og/rendered.json` and held to
     `make_og_cards.CARDS` and the middleware's Jobs title, `check_share_cards`.

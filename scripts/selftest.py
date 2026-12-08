@@ -13453,6 +13453,12 @@ def check_the_public_board_drops_only_what_the_page_never_reads() -> int:
                        "company page and the panel both render")
     if "title" not in pg or "id" not in o:
         errors += fail("sanitize() dropped a key the board is made of")
+    # waited_since (2026-12-08) is the crawl's own bookkeeping: the night a let-in role first
+    # waited, which momentum reads off data/board.json. Pinned by name, like ats_note.
+    out, _ = bs.sanitize({"organizations": [], "postings": [{"id": "p", "waited_since": "2026-12-01"}]})
+    if "waited_since" in out["postings"][0]:
+        errors += fail("sanitize() ships waited_since, the night a role waited off the board, which "
+                       "the page never reads")
     return errors
 
 
@@ -19379,7 +19385,7 @@ def _crawl_day(day: str):
 
 def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
     """A ROLE THAT WAITED AND IS LET IN IS DATED THE NIGHT IT FIRST SHOWS ON THE BOARD, and the
-    next digest of every cadence mails it exactly once (2026-12-08).
+    next digest of every cadence mails it exactly once (2026-12-08). So is a capture.
 
     digest.py promises "a role appears in exactly one digest - the first one after it showed
     up", selecting first_seen >= the day after the last send. A posting on the board is dated
@@ -19389,21 +19395,28 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
     passed, and reached no daily or twice-weekly digest (blind review, finding 7: 0 of the
     153 real notes no snapshot holds). A NOTE keeps ONE date per opening, the earliest of any
     posting of it and of the opening's note before (finding 3): a new posting with a lower id,
-    or the noted posting closing, no longer resets it.
+    or the noted posting closing, no longer resets it. The night a let-in role first WAITED
+    rides beside first_seen as `waited_since` (momentum's rule 7 reads it), and a role that
+    waits again is noted under it. A CAPTURE is dated the first night a crawl listed it, and
+    keeps the day a person found it as `found_on`: a capture found after that night's digest
+    and redrawn under that night's date reached no daily digest (143 of the 263 on file).
 
     Driven offline in a sandbox (_offline_crawl: no socket, the boards served from a fixture),
-    the crawl's day faked (_crawl_day), with the real paths a role newly reaches the board by:
-    crawl 12-09 (nobody has profiled the company: its seller shows, the rest wait, one note
-    per opening under its earliest date); the review rules the analyst in and its REDRAW
-    draws nothing new (it cannot draw a row it never stored) and moves the note to `let_in`;
-    on 12-10 a person CAPTURES a posting that waits at a page no fetcher reads in full, and a
-    redraw draws it under its own day, not the note's; crawl 12-10 (a reader reads the product
-    manager in, the company is profiled government-first) draws every let-in row dated
-    12-10, both postings of a two-city opening alike, and a role that was on the board in
-    November comes back under its November night (a snapshot holds it), as it always did.
-    Then digest.build() for each cadence on every day to 12-31: each newly shown opening in
-    exactly one digest, the two-city one with both places, and nothing that showed before.
-    (A takeover's waiting rows are noted by takeover() and come in by the same crawl.)
+    the crawl's day faked (_crawl_day): crawl 12-09 (nobody has profiled the company: its
+    seller shows, the rest wait, one note per opening under its earliest date); the review
+    rules the analyst in and its REDRAW draws nothing new (it cannot draw a row it never
+    stored) and moves the note to `let_in`; after that night's digest a person CAPTURES a
+    waiting posting at a page no fetcher reads in full, and the redraw draws it under the
+    crawl's night, and captures one more nobody redraws; crawl 12-10 (a reader reads the
+    product manager in, the company is profiled government-first) draws every let-in row
+    dated 12-10, both postings of a two-city opening alike, each with the night it first
+    waited, re-dates the redrawn capture 12-10 (no snapshot held it), and a role that was on
+    the board in November comes back under its November night, as it always did. A redraw
+    then changes no posting. Then digest.build() for each cadence on every day to 12-31: each
+    newly shown opening in exactly one digest, the two-city one with both places, and nothing
+    that showed before. Last, the profile is withdrawn: the redraw and a crawl of the same
+    inputs set the let-in roles aside again under the night each first waited, the same file.
+    (A takeover: check_a_role_shown_after_a_takeover_is_mailed_once.)
     """
     import build_board as bb
     import digest as dg
@@ -19440,6 +19453,8 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
     imp_a, imp_d = pair("Implementation Specialist", 2000, "2026-11-22", "x")         # Austin waits; Denver new on 12-09
     sup_a, sup_d = pair("Support Engineer", 4000, "2026-11-23", "x")                  # Austin waits, closes; Denver new
     fe = row(pg, "Field Engineer", 1, "Austin, TX", "2026-11-24")                     # waits at a page read, not in full
+    sa = row(pg, "Solutions Architect", 2, "Austin, TX", "x")                         # captured; no fetcher sees it
+    ft = row(pg, "Field Technician", 3, "Austin, TX", "x")                            # captured after midnight
     note = lambda r: bb.held_note({"id": r["company_id"], "name": r["company"]}, r["id"], r["opening_id"],
                                   r["title"], r["location"], r["url"], r["first_seen"], True)
     on_board = [ae, eng, csm_a, csm_d]
@@ -19452,10 +19467,17 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
     source = {"organizations": [{"id": cid}, {"id": pid}],
               "postings": [ae, eng, da, pm, csm_a, csm_d, imp_a, imp_d, sup_d, fe]}
 
+    def capture(r, day):
+        # as admin.act_capture writes one: keyed company::title, dated the day it was found
+        cap = {k: r[k] for k in ("company", "company_id", "title", "location", "url", "is_us")}
+        cap.update(id=f"{pid}::{r['title']}", family=bb.roles.family(r["title"]), quota_carrying=False,
+                   first_seen=day, source="manual", sector=pg.get("sector"), category=pg.get("category"))
+        return cap
+    name = lambda r: r["title"] + ("" if r["location"] == "Austin, TX" else " @ " + r["location"])
+
     def state(tmp):
         board = json.loads((tmp / "board.json").read_text())
         doc = json.loads((tmp / "held_roles.json").read_text())
-        name = lambda r: r["title"] + ("" if r["location"] == "Austin, TX" else " @ " + r["location"])
         return ({name(p): p["first_seen"] for p in board["postings"]},
                 {r["title"]: r["first_seen"] for r in doc.get("roles", [])},
                 {r["title"]: r["first_seen"] for r in doc.get("let_in", [])}, board, doc)
@@ -19474,21 +19496,41 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
         (tmp / "scope_decisions.json").write_text(json.dumps({da["opening_id"]: {"in_scope": True}}))
         rc2, text2 = _redraw_quietly(["--write"])
         shown2, waits2, let2, _, _ = state(tmp)
-        # 3. 12-10, before that night's crawl: a person captures the waiting Field Engineer by hand
-        cap = {k: fe[k] for k in ("company", "company_id", "title", "location", "url", "is_us")}
-        cap.update(id=f"{pid}::{fe['title']}", family=bb.roles.family(fe["title"]), quota_carrying=False,
-                   first_seen="2026-12-10", source="manual", sector=pg.get("sector"), category=pg.get("category"))
-        (tmp / "manual.json").write_text(json.dumps({"postings": [cap], "checks": {}}))
+        # 3. 12-09, after that night's digest: a person captures the waiting Field Engineer by
+        #    hand, and just after midnight a Field Technician, and a redraw draws both; then one
+        #    more on 12-09, and nobody redraws
+        caps = [capture(fe, "2026-12-09"), capture(ft, "2026-12-10")]
+        (tmp / "manual.json").write_text(json.dumps({"postings": caps, "checks": {}}))
         rc3, text3 = _redraw_quietly(["--write"])
-        shown3, _, _, _, _ = state(tmp)
+        shown3, _, _, board3, _ = state(tmp)
+        (tmp / "manual.json").write_text(json.dumps({"postings": caps + [capture(sa, "2026-12-09")], "checks": {}}))
         # 4. a reader reads the product manager in, the company is profiled government-first,
-        #    and crawl 12-10 reads both boards
+        #    and crawl 12-10 reads both boards; a redraw after it changes no posting
         (tmp / "scope_reviews.json").write_text(json.dumps(
             {pm["opening_id"]: {"verdict": "SLED", "quote": "for city governments", "on": "2026-12-10"}}))
         (tmp / "scope_profiles.json").write_text(json.dumps({cid: {"buyers": "government-first"}}))
         with _crawl_day("2026-12-10"):
             _offline_crawl(source)
         shown4, waits4, let4, board4, _ = state(tmp)
+        rc5, text5 = _redraw_quietly(["--write"])
+        board5 = json.loads((tmp / "board.json").read_text())
+        # 5. the profile is withdrawn: what was let in by it waits again, in a redraw and in
+        #    a crawl of the same inputs (a twin of the sandbox)
+        (tmp / "scope_profiles.json").write_text(json.dumps({}))
+        twin = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+        try:
+            shutil.copytree(tmp, twin, dirs_exist_ok=True)
+            rc6, text6 = _redraw_quietly(["--write"])
+            shown6, waits6, let6, _, _ = state(tmp)
+            notes6 = (tmp / "held_roles.json").read_bytes()
+            bb.DATA, bb.HISTORY = twin, twin / "history"
+            bb.RENDER_ATTEMPTS = twin / "render_attempts.json"
+            with _crawl_day("2026-12-10"):
+                _offline_crawl(source)
+            shown7, waits7, _, _, _ = state(twin)
+            notes7 = (twin / "held_roles.json").read_bytes()
+        finally:
+            shutil.rmtree(twin, ignore_errors=True)
     want1 = ({"Account Executive": "2026-11-02"},
              {"Software Engineer": "2026-11-01", "Customer Success Manager": "2026-11-05",
               "Data Analyst": "2026-11-20", "Product Manager": "2026-11-21",
@@ -19506,20 +19548,47 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
         errors += fail(f"after a ruling in and the review's redraw (rc {rc2}) the board shows {shown2}, waits "
                        f"{waits2}, lets in {let2}: the redraw draws nothing new, and the ruled role leaves the "
                        f"wait for let_in with its note")
-    if rc3 != 0 or shown3 != dict(shown1, **{"Field Engineer": "2026-12-10"}):
-        errors += fail(f"a capture of a waiting posting, redrawn (rc {rc3}), shows as {shown3}: a capture is "
-                       f"dated its own day (or an earlier night on the board), never a waiting note's")
+    cap3 = {p["title"]: (p.get("found_on"), p.get("waited_since")) for p in board3["postings"]
+            if p.get("source") == "manual"}
+    if rc3 != 0 or shown3 != dict(shown1, **{"Field Engineer": "2026-12-09", "Field Technician": "2026-12-09"}) \
+            or cap3 != {"Field Engineer": ("2026-12-09", "2026-11-24"), "Field Technician": ("2026-12-10", None)}:
+        errors += fail(f"two captures, one of a waiting posting, redrawn (rc {rc3}), show as {shown3} (found_on, "
+                       f"waited_since: {cap3}): a redraw dates what it draws first by the night of the crawl it "
+                       f"redraws (12-09), as that crawl dates its rows, never by a waiting note's date or the "
+                       f"day found, which it keeps as found_on, beside the night the board first read the "
+                       f"waiting one (its note's, 11-24)")
     want4 = {"Account Executive": "2026-11-02", "Software Engineer": "2026-11-01",
              "Customer Success Manager": "2026-11-05", "Customer Success Manager @ Denver, CO": "2026-11-07",
              "Data Analyst": "2026-12-10", "Product Manager": "2026-12-10",
              "Implementation Specialist": "2026-12-10", "Implementation Specialist @ Denver, CO": "2026-12-10",
-             "Support Engineer @ Denver, CO": "2026-12-10", "Field Engineer": "2026-12-10"}
+             "Support Engineer @ Denver, CO": "2026-12-10", "Field Engineer": "2026-12-10",
+             "Solutions Architect": "2026-12-10", "Field Technician": "2026-12-10"}
     if shown4 != want4 or waits4 != {"Field Engineer": "2026-11-24"} or let4:
         errors += fail(f"crawl 12-10 shows {shown4} (waits {waits4}, lets in {let4}); a role let in is dated "
-                       f"the night it first shows on the board (every posting of it), a role that showed "
-                       f"before keeps its night, and once its board is read nothing is left in let_in")
+                       f"the night it first shows on the board (every posting of it), so is a capture no "
+                       f"crawl had listed (redrawn under 12-09 or not drawn at all), a role that showed before "
+                       f"keeps its night, and once its board is read nothing is left in let_in")
+    # the night each first waited, beside the night it first showed; nothing on a row that showed first
+    waited = {name(p): p.get("waited_since") for p in board4["postings"] if p.get("waited_since")}
+    want_w = {"Data Analyst": "2026-11-20", "Product Manager": "2026-11-21",
+              "Implementation Specialist": "2026-11-22", "Implementation Specialist @ Denver, CO": "2026-11-22",
+              "Support Engineer @ Denver, CO": "2026-11-23", "Field Engineer": "2026-11-24",
+              "Customer Success Manager @ Denver, CO": "2026-11-05"}
+    if waited != want_w:
+        errors += fail(f"crawl 12-10 carries waited_since {waited}; each let-in row should carry the night its "
+                       f"opening first waited ({want_w}: the Denver posting of a two-city opening too, and the "
+                       f"opening's earlier night where one posting showed earlier), and no other row")
+    found = {p["title"]: p.get("found_on") for p in board4["postings"] if p.get("source") == "manual"}
+    if found != {"Field Engineer": "2026-12-09", "Solutions Architect": "2026-12-09", "Field Technician": "2026-12-10"}:
+        errors += fail(f"the captures carry found_on {found}; each keeps the day a person found it, which the "
+                       f"role page prints as 'found by hand on', whatever night the board first listed it")
+    if rc5 != 0 or board5["postings"] != board4["postings"]:
+        diff = [p["title"] for p, q in zip(board5["postings"], board4["postings"]) if p != q]
+        errors += fail(f"a redraw (rc {rc5}) right after crawl 12-10 changes postings {diff or 'by count'}: a "
+                       f"row's dates never move once drawn, first_seen, waited_since and found_on alike")
     # every cadence's next digest carries each newly shown opening exactly once, and nothing old
-    new = {"Data Analyst", "Product Manager", "Implementation Specialist", "Support Engineer", "Field Engineer"}
+    new = {"Data Analyst", "Product Manager", "Implementation Specialist", "Support Engineer", "Field Engineer",
+           "Solutions Architect", "Field Technician"}
     for cadence, last in (("daily", "2026-12-09"), ("twice", "2026-12-08"), ("weekly", "2026-12-02")):
         sub, times, places = {"cadence": cadence, "last_sent": last, "min_count": 1, "worldwide": True}, \
             collections.Counter(), {}
@@ -19534,15 +19603,109 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
             day += dt.timedelta(days=1)
         if dict(times) != {t: 1 for t in new} or places.get("Implementation Specialist") != 2:
             errors += fail(f"a {cadence} subscriber last mailed {last} gets {dict(times)} (places {places}) "
-                           f"between 12-10 and 12-31; each role let in, and the capture, belongs in exactly "
+                           f"between 12-10 and 12-31; each role let in, and each capture, belongs in exactly "
                            f"one digest, the two-city opening with both places, and no role that showed before")
-    # the redraw's one-note-per-opening keeps the earliest date too, whichever posting stands
+    # waiting again: noted under the night each first waited, by the redraw and the crawl alike
+    want6 = {"Field Engineer": "2026-11-24", "Software Engineer": "2026-11-01",
+             "Customer Success Manager": "2026-11-05", "Implementation Specialist": "2026-11-22",
+             "Support Engineer": "2026-11-23"}
+    if rc6 != 0 or waits6 != want6 or let6:
+        errors += fail(f"with the profile withdrawn, the redraw (rc {rc6}) notes {waits6} (lets in {let6}); "
+                       f"each role it sets aside again waits under the earliest night the board read it, "
+                       f"shown or waiting ({want6}), not the night it was let in")
+    if waits7 != want6 or notes7 != notes6 or shown7 != shown6:
+        errors += fail(f"a crawl of the same inputs notes {waits7} and shows {shown7}, the redraw {waits6} and "
+                       f"{shown6}; a redraw is the crawl without the fetch, held_roles.json byte for byte")
+    # the redraw's one-note-per-opening keeps the earliest date too, and the posting the crawl
+    # keeps (the lowest id), in whichever order the postings come
     n_a, n_d = note(csm_a), note(csm_d)
     for order in ([n_a, n_d], [n_d, n_a]):
         got = qr.waiting_notes([], order, lambda r: True, {cid}, {})
-        if [r["first_seen"] for r in got] != ["2026-11-05"]:
+        if [(r["id"], r["first_seen"]) for r in got] != [(csm_d["id"], "2026-11-05")]:
             errors += fail(f"waiting_notes keeps {[(r['location'], r['first_seen']) for r in got]} for a two-city "
-                           f"opening set aside by a redraw; the note keeps the opening's earliest date")
+                           f"opening set aside by a redraw; the note keeps the opening's earliest date, under the "
+                           f"posting the crawl keeps for it (Denver, the lower id)")
+    return errors
+
+
+def check_a_redraw_keeps_a_waiting_openings_earliest_date() -> int:
+    """A REDRAW KEEPS A WAITING OPENING'S EARLIEST DATE, its `let_in` entries' too (2026-12-08).
+
+    One note stands for an opening, under the earliest date any posting of it holds (review
+    finding 3). A redraw writes the notes it keeps and the rows it sets aside, and an opening
+    can have a posting let in that no crawl has drawn yet (`let_in`) while another posting
+    of it is set aside: the note must keep the let-in entry's earlier date
+    (write_held_roles(since=...), the redraw's plan["since"]), as the crawl keeps it.
+
+    Rulings are by posting id here (admin.py keys a new one by the posting it saw), so two
+    postings of one opening can part. Crawl 12-09: the Denver posting, on the board since
+    10-01, and the Austin one, new tonight, both ruled in, both show. Redraw: Denver's ruling
+    is withdrawn and it waits, noted 10-01. Redraw: it is ruled in again, and goes to
+    `let_in` (10-01). Redraw: Austin's ruling is withdrawn and it is set aside: the opening's
+    note is 10-01, not Austin's 12-09. Crawl 12-10: Denver shows again under its night,
+    10-01, and Austin waits under the opening's date.
+    """
+    import build_board as bb
+    errors = 0
+    real_cos = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "greenhouse")
+    base = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
+    c = dict(base, id="selftest-earliest", name="Selftest Earliest", website="https://se.example.invalid",
+             ats={"type": "greenhouse", "ref": "selftest-earliest-board"})
+    cid, title = c["id"], "Solutions Engineer"
+
+    def row(n, loc, first):
+        url = f"{c['website']}/jobs/{n}"
+        return {"id": bb.posting_id(cid, title, url, loc), "opening_id": bb.opening_id(cid, title),
+                "company_id": cid, "company": c["name"], "title": title, "location": loc, "url": url,
+                "first_seen": first, "source": "ats", "is_us": True, "quota_carrying": False}
+    den, aus = row(1, "Denver, CO", "2026-10-01"), row(2, "Austin, TX", "x")
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": [c], "board.json": {"organizations": [], "postings": [den]},
+                  "manual.json": {"postings": [], "checks": {}}, "scope_profiles.json": {},
+                  "scope_reviews.json": {}, "held_roles.json": {"roles": []},
+                  "scope_decisions.json": {den["id"]: {"in_scope": True}, aus["id"]: {"in_scope": True}}})
+    source = {"organizations": [{"id": cid}], "postings": [den, aus]}
+
+    def held(tmp):
+        doc = json.loads((tmp / "held_roles.json").read_text())
+        board = json.loads((tmp / "board.json").read_text())
+        city = {den["id"]: "Denver, CO", aus["id"]: "Austin, TX"}     # a let_in entry keeps no place
+        where = lambda rs: sorted((city.get(r["id"], r["id"]), r.get("first_seen")) for r in rs)
+        return where(board["postings"]), where(doc.get("roles", [])), where(doc.get("let_in", []))
+
+    def rule(tmp, *ids):
+        (tmp / "scope_decisions.json").write_text(json.dumps({i: {"in_scope": True} for i in ids}))
+        return _redraw_quietly(["--write"])[0]
+    with _board_sandbox(files) as tmp:
+        (tmp / "history").mkdir()
+        (tmp / "history" / "2026-10-01.json").write_text(json.dumps({"date": "2026-10-01", "ids": [den["id"]]}))
+        with _crawl_day("2026-12-09"):
+            _offline_crawl(source)
+        s1 = held(tmp)
+        rcs = [rule(tmp, aus["id"])]
+        s2 = held(tmp)
+        rcs.append(rule(tmp, aus["id"], den["id"]))
+        s3 = held(tmp)
+        rcs.append(rule(tmp, den["id"]))
+        s4 = held(tmp)
+        with _crawl_day("2026-12-10"):
+            _offline_crawl(source)
+        s5 = held(tmp)
+    want = [([("Austin, TX", "2026-12-09"), ("Denver, CO", "2026-10-01")], [], []),
+            ([("Austin, TX", "2026-12-09")], [("Denver, CO", "2026-10-01")], []),
+            ([("Austin, TX", "2026-12-09")], [], [("Denver, CO", "2026-10-01")]),
+            ([], [("Austin, TX", "2026-10-01")], [("Denver, CO", "2026-10-01")]),
+            ([("Denver, CO", "2026-10-01")], [("Austin, TX", "2026-10-01")], [])]
+    for i, (got, w, what) in enumerate(zip([s1, s2, s3, s4, s5], want, (
+            "crawl 12-09, both postings ruled in", "a redraw, Denver's ruling withdrawn",
+            "a redraw, Denver ruled in again", "a redraw, Austin's ruling withdrawn",
+            "crawl 12-10")), 1):
+        if got != w:
+            errors += fail(f"after {what} (board, notes, let_in) are {got}, not {w}: an opening's note keeps "
+                           f"the earliest date any posting of it holds, a let-in entry's too")
+    if rcs != [0, 0, 0]:
+        errors += fail(f"a redraw failed: {rcs}")
     return errors
 
 def check_a_conference_fact_is_read_never_guessed() -> int:
@@ -22905,13 +23068,27 @@ def check_a_capture_says_only_what_is_true() -> int:
         errors += fail(f"merge_manual kept captures at {got}; a company whose feed was read "
                        f"in full tonight (acme) is its own word, an html page (beta), a "
                        f"failed read (gamma) or a night on stored roles (delta) is not")
-    cap = {"id": "x::a", "source": "manual", "first_seen": "2026-09-02"}
+    # THE DAY A PERSON FOUND IT is found_on, printed as "found by hand on"; first_seen is the
+    # night the board first listed it, as for any row (2026-12-08): a capture of 09-02 that
+    # a fetcher's night of 09-03 carries keeps found_on 09-02 for the page
+    cap = bb.manual_row({"company_id": "x", "company": "X", "title": "a", "url": "https://x.test/a",
+                         "first_seen": "2026-09-02"})
     fetched = {"id": "x::b", "source": "ats", "first_seen": "2026-10-08"}
-    bb.carry_first_seen([cap, fetched], [{"id": "x::a", "first_seen": "2026-09-03"},
+    bb.carry_first_seen([cap, fetched], [{"id": cap["id"], "first_seen": "2026-09-03"},
                                          {"id": "x::b", "first_seen": "2026-09-01"}])
-    if cap["first_seen"] != "2026-09-02" or fetched["first_seen"] != "2026-09-01":
-        errors += fail(f"carry_first_seen gave a capture {cap['first_seen']} and a fetched row "
-                       f"{fetched['first_seen']}; a capture keeps its own earlier date")
+    if (cap["first_seen"], cap.get("found_on"), fetched["first_seen"]) != ("2026-09-03", "2026-09-02", "2026-09-01"):
+        errors += fail(f"carry_first_seen gave a capture {cap['first_seen']} (found_on {cap.get('found_on')}) "
+                       f"and a fetched row {fetched['first_seen']}; each takes the board's night, and the "
+                       f"capture keeps the day it was found as found_on")
+    # A CAPTURE NO SNAPSHOT HOLDS was drawn by a redraw since the last crawl, after that
+    # night's digest: the crawl dates it tonight, so the next digest mails it; once a
+    # snapshot holds it, the last board's date stands
+    for nights, want in (({}, "2026-12-10"), ({cap["id"]: "2026-12-09"}, "2026-12-09")):
+        c2 = dict(cap, first_seen="2026-12-10")
+        bb.carry_first_seen([c2], [dict(cap, first_seen="2026-12-09")], nights)
+        if c2["first_seen"] != want:
+            errors += fail(f"a capture on the last board under 12-09, the crawl of 12-10, snapshots {nights}: "
+                           f"dated {c2['first_seen']}, not {want}")
     if shutil.which("node"):
         src = (ROOT / "index.html").read_text()
         fn = src[src.index("function byHandText"):src.index("/*lightMark:start*/")]
@@ -22922,7 +23099,9 @@ def check_a_capture_says_only_what_is_true() -> int:
                   "byHandText(p,{checked_by_hand:'2026-09-08'},true),"
                   "byHandText(p,{checked_by_hand:'2026-10-10'},true),"
                   "byHandText(p,{checked_by_hand:'2026-10-10',checked_empty:true}),"
-                  "byHandText(p,{checked_by_hand:'2026-10-10',checked_empty:true},true)]))") % json.dumps(fn)
+                  "byHandText(p,{checked_by_hand:'2026-10-10',checked_empty:true},true),"
+                  "byHandText({found_on:'2026-09-08',first_seen:'2026-09-09'},{checked_by_hand:'2026-09-08'}),"
+                  "byHandText({found_on:'2026-09-08',first_seen:'2026-09-09'},{checked_by_hand:'2026-09-09'})]))") % json.dumps(fn)
         r = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30)
         got = json.loads(r.stdout or "[]") if r.returncode == 0 else [r.stderr[:200]]
         want = ["found by hand on 2026-09-08, not re-checked since",
@@ -22930,7 +23109,10 @@ def check_a_capture_says_only_what_is_true() -> int:
                 "found by hand, not re-checked", "found by hand, page read again 2026-10-10",
                 "found by hand on 2026-09-08; when the page was read again on 2026-10-10 it "
                 "listed no openings",
-                "found by hand; page listed no openings on 2026-10-10"]
+                "found by hand; page listed no openings on 2026-10-10",
+                # the day it was found, not the night the board first listed it
+                "found by hand on 2026-09-08, not re-checked since",
+                "found by hand on 2026-09-08, page read again by hand on 2026-09-09"]
         if got != want:
             errors += fail(f"byHandText says {got}, expected {want}")
     return errors
@@ -38247,6 +38429,89 @@ def check_a_board_taken_over_hands_over_its_waiting_roles() -> int:
     return errors
 
 
+
+def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
+    """A ROLE THAT WAITED UNDER A BOARD'S HOLDER, SHOWN AFTER ANOTHER COMPANY TAKES THE BOARD
+    OVER, is mailed once by every cadence (2026-12-08).
+
+    The holder of a shared board leaves the file; the review's redraw hands its rows to the
+    company that now holds the board alone (quick_rebuild.takeover), dated the night of the
+    crawl it redraws. The holder's waiting roles were never rows: the next crawl reads the
+    board under the heir and draws them, the heir being government-first, dated that night,
+    so each cadence's next digest carries them once. The seller handed over is not mailed
+    again to a daily subscriber.
+
+    Offline in a sandbox: crawl 12-09 (Selftest Holder holds the board, Selftest Heir follows
+    it; nobody has profiled the holder, so its engineer waits); the holder leaves the file and
+    the heir is profiled government-first; the redraw; crawl 12-10; digest.build() for each
+    cadence on every day to 12-31.
+    """
+    import build_board as bb
+    import digest as dg
+    errors = 0
+    real_cos = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "greenhouse")
+    base = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
+    ats_ref = {"type": "greenhouse", "ref": "selftestholder"}
+    holder = dict(base, id="selftest-holder", name="Selftest Holder", website="https://sh.example.invalid",
+                  ats=dict(ats_ref))
+    heir = dict(base, id="selftest-heir", name="Selftest Heir Systems", website="https://heir.example.invalid",
+                ats=dict(ats_ref))
+
+    def row(co, title, n, first):
+        url = f"https://boards.example.invalid/selftestholder/jobs/{n}"
+        return {"id": bb.posting_id(co["id"], title, url, "Austin, TX"), "opening_id": bb.opening_id(co["id"], title),
+                "company_id": co["id"], "company": co["name"], "title": title, "location": "Austin, TX",
+                "url": url, "first_seen": first, "source": "ats", "is_us": True,
+                "quota_carrying": bb.roles.is_quota_carrying(title)}
+    ae, eng = row(holder, "Account Executive", 1, "2026-11-01"), row(holder, "Software Engineer", 2, "2026-11-20")
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": [holder, heir], "board.json": {"organizations": [], "postings": [ae]},
+                  "manual.json": {"postings": [], "checks": {}}, "scope_profiles.json": {},
+                  "scope_reviews.json": {}, "scope_decisions.json": {},
+                  "held_roles.json": {"roles": [bb.held_note(holder, eng["id"], eng["opening_id"], eng["title"],
+                                                             eng["location"], eng["url"], eng["first_seen"], True)]}})
+    with _board_sandbox(files) as tmp:
+        (tmp / "history").mkdir()
+        (tmp / "history" / "2026-11-01.json").write_text(json.dumps({"date": "2026-11-01", "ids": [ae["id"]]}))
+        with _crawl_day("2026-12-09"):
+            _offline_crawl({"organizations": [{"id": holder["id"]}], "postings": [ae, eng]})
+        board1 = json.loads((tmp / "board.json").read_text())
+        follows = {o["id"]: o.get("shares_board_with") for o in board1["organizations"]}
+        (tmp / "companies.json").write_text(json.dumps([heir]))
+        (tmp / "scope_profiles.json").write_text(json.dumps({heir["id"]: {"buyers": "government-first"}}))
+        rc, text = _redraw_quietly(["--write"])
+        board2 = json.loads((tmp / "board.json").read_text())
+        with _crawl_day("2026-12-10"):
+            # the board answers the same rows to whoever points at it now
+            _offline_crawl({"organizations": [{"id": heir["id"]}],
+                            "postings": [row(heir, "Account Executive", 1, "x"), row(heir, "Software Engineer", 2, "x")]})
+        board3 = json.loads((tmp / "board.json").read_text())
+    shown = lambda b: sorted((p["company_id"], p["title"], p["first_seen"]) for p in b["postings"])
+    if follows.get(heir["id"]) != holder["id"] or shown(board1) != [(holder["id"], "Account Executive", "2026-11-01")]:
+        errors += fail(f"crawl 12-09 shows {shown(board1)} with the heir following {follows.get(heir['id'])}; the "
+                       f"fixture needs the holder to hold the board, its seller shown and its engineer waiting")
+    if rc != 0 or shown(board2) != [(heir["id"], "Account Executive", "2026-12-09")]:
+        errors += fail(f"the takeover's redraw (rc {rc}) shows {shown(board2)}; the heir holds the seller, dated "
+                       f"the crawl it redraws (12-09), and draws nothing that was never a row:\n{text[-300:]}")
+    if shown(board3) != [(heir["id"], "Account Executive", "2026-12-09"), (heir["id"], "Software Engineer", "2026-12-10")]:
+        errors += fail(f"crawl 12-10 shows {shown(board3)}; the holder's waiting engineer comes on under the heir "
+                       f"dated the night it first shows (12-10), the seller keeps its night")
+    for cadence, last in (("daily", "2026-12-09"), ("twice", "2026-12-08"), ("weekly", "2026-12-02")):
+        sub, times = {"cadence": cadence, "last_sent": last, "min_count": 1, "worldwide": True}, collections.Counter()
+        day = dt.date(2026, 12, 10)
+        while day <= dt.date(2026, 12, 31):
+            d = dg.build(board3, sub, day)
+            if d.get("send"):
+                times.update(h["title"] for h in d["roles"])
+                sub["last_sent"] = day.isoformat()
+            day += dt.timedelta(days=1)
+        if times.get("Software Engineer") != 1 or (cadence == "daily" and times.get("Account Executive")):
+            errors += fail(f"a {cadence} subscriber last mailed {last} gets {dict(times)} between 12-10 and 12-31; "
+                           f"the engineer first shown after the takeover belongs in exactly one digest, and a "
+                           f"daily subscriber is not mailed the handed-over seller again")
+    return errors
+
 def check_a_redraw_is_the_crawl_without_the_fetch() -> int:
     """quick_rebuild draws the board build_board.main() draws, byte for byte.
 
@@ -47686,10 +47951,13 @@ def check_active_badge_measures_them_not_us() -> int:
                             for i in range(2)]
             now["ids"] += [f"smallco::Staff Software Engineer {i}::n{i}"
                            for i in range(5)]          # and its engineers
-            # RULE 7: roles LET IN FROM WAITING keep the date the board first
-            # saw them, which is before the baseline. letinco holds 4 at both
-            # ends and 6 more came on the board tonight from waiting: not a
-            # company hiring, a company we finished understanding.
+            # RULE 7: roles LET IN FROM WAITING are dated tonight, the night
+            # they first show (first_seen, the alerts' date), and carry the
+            # night the board first read them while they waited, before the
+            # baseline (waited_since, as the crawl writes it since 2026-12-08).
+            # letinco holds 4 at both ends and 6 more came on the board
+            # tonight from waiting: not a company hiring, a company we
+            # finished understanding.
             letin = [f"letinco::Implementation Engineer {i}::w{i}" for i in range(6)]
             base["ids"] += mk("letinco", 4, "f")
             now["ids"] += mk("letinco", 4, "f") + letin
@@ -47718,7 +47986,8 @@ def check_active_badge_measures_them_not_us() -> int:
                 + mk("newlyread", 40, "c") + mk("oneup", 5, "d")
                 + mk("tinyco", 2, "e") + mk("letinco", 4, "f") + mk("firstread", 6, "g")]
             board["postings"] += [{"id": i, "quota_carrying": False,
-                                   "first_seen": "2026-01-01"} for i in letin]
+                                   "first_seen": now.get("date") or nowf.stem,
+                                   "waited_since": "2026-01-01"} for i in letin]
             # smallco's engineers are ON THE BOARD: since 2026-12-08 (rule 8) a snapshot
             # id the board does not carry is not counted, and this fixture used to count
             # them only because nothing asked
@@ -47746,9 +48015,10 @@ def check_active_badge_measures_them_not_us() -> int:
                             "no badge, and nobody would notice")
             if "letinco" in got:
                 bad += fail("momentum called a company active because six roles "
-                            "that were waiting came on the board with the dates "
-                            "the board first saw them: rule 7, a role let in is "
-                            "not a role they just opened")
+                            "that were waiting came on the board tonight, read "
+                            "while they waited since before the baseline "
+                            "(waited_since): rule 7, a role let in is not a role "
+                            "they just opened")
             if "newlyread" in got:
                 bad += fail("momentum called a company active on the strength "
                             "of going 0 to 40. A company we could not read "
@@ -47831,6 +48101,83 @@ def check_the_badge_counts_only_what_the_board_shows() -> int:
                     f"a badge that cannot light is no badge")
     return bad
 
+
+def check_a_role_let_in_from_waiting_is_not_a_role_they_just_opened() -> int:
+    """RULE 7 END TO END: the crawl's own dates keep a let-in role out of the badge (2026-12-08).
+
+    A role let in from waiting is dated the night it first shows (first_seen, which the alerts
+    mail by), so momentum reads the night the board first read it while it waited
+    (waited_since, build_board.carry_waited_since). Dated tonight alone, a company profiled
+    government-first that moves six waiting roles on in one night (under rule 6's JUMP_ADDED)
+    went 4 -> 10 and wore "hiring hard" (blind review of the fix, 2026-12-08); the badge
+    fixture above builds its dates by hand, so only a crawl shows what the crawl writes.
+
+    Offline in a sandbox: crawls 12-01 and 12-05, where Waitco (nobody has profiled it) shows
+    its four sellers and six other roles wait, and Growco (government-first) shows its four
+    sellers; then Waitco is profiled government-first and crawl 12-10 draws its six, while
+    Growco opens six new roles. momentum.surge() on the sandbox's own snapshots and board:
+    Growco is a company hiring (4 -> 10), Waitco is not.
+    """
+    import build_board as bb
+    mom = _import_momentum()
+    errors = 0
+    real_cos = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "greenhouse")
+    base = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
+    sellers = ["Account Executive", "Senior Account Executive", "Regional Sales Manager",
+               "Enterprise Account Executive"]
+    others = ["Software Engineer", "Data Analyst", "Product Manager", "Implementation Specialist",
+              "Support Engineer", "QA Engineer"]
+    cos, rows = [], {}
+    for key in ("waitco", "growco"):
+        co = dict(base, id=f"selftest-{key}", name=f"Selftest {key.title()}",
+                  website=f"https://{key}.example.invalid",
+                  ats={"type": "greenhouse", "ref": f"selftest-{key}-board"})
+        cos.append(co)
+        rows[key] = [{"id": bb.posting_id(co["id"], t, f"{co['website']}/jobs/{n}", "Austin, TX"),
+                      "opening_id": bb.opening_id(co["id"], t), "company_id": co["id"],
+                      "company": co["name"], "title": t, "location": "Austin, TX",
+                      "url": f"{co['website']}/jobs/{n}", "first_seen": "x", "source": "ats"}
+                     for n, t in enumerate(sellers + others)]
+    wid, gid = cos[0]["id"], cos[1]["id"]
+    before = {"organizations": [{"id": wid}, {"id": gid}], "postings": rows["waitco"] + rows["growco"][:4]}
+    after = {"organizations": [{"id": wid}, {"id": gid}], "postings": rows["waitco"] + rows["growco"]}
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": cos, "board.json": {"organizations": [], "postings": []},
+                  "manual.json": {"postings": [], "checks": {}}, "scope_reviews.json": {},
+                  "scope_decisions.json": {}, "held_roles.json": {"roles": []},
+                  "scope_profiles.json": {gid: {"buyers": "government-first"}}})
+    keep = mom.DATA
+    with _board_sandbox(files) as tmp:
+        for day in ("2026-12-01", "2026-12-05"):
+            with _crawl_day(day):
+                _offline_crawl(before)
+        waited = sorted({r["first_seen"] for r in json.loads((tmp / "held_roles.json").read_text())["roles"]})
+        (tmp / "scope_profiles.json").write_text(json.dumps(
+            {gid: {"buyers": "government-first"}, wid: {"buyers": "government-first"}}))
+        with _crawl_day("2026-12-10"):
+            _offline_crawl(after)
+        board = json.loads((tmp / "board.json").read_text())
+        mom.DATA = tmp
+        try:
+            got = mom.surge()
+        finally:
+            mom.DATA = keep
+    drawn = {(p["first_seen"], p.get("waited_since")) for p in board["postings"]
+             if p["company_id"] == wid and p["title"] in others}
+    if waited != ["2026-12-01"] or drawn != {("2026-12-10", "2026-12-01")}:
+        errors += fail(f"Waitco's six waited from {waited} and were drawn as {drawn} (first_seen, waited_since); "
+                       f"each should show dated 12-10, the night it first showed, beside 12-01, the night it "
+                       f"first waited")
+    rows_out = {c["id"]: (c["was"], c["now"]) for c in got.get("companies", [])}
+    if got.get("since") != "2026-12-01" or rows_out.get(gid) != (4, 10):
+        errors += fail(f"momentum since {got.get('since')} reports {rows_out}; Growco opening six roles on 4 "
+                       f"is a company hiring (4 -> 10) against 12-01, or the check proves nothing")
+    if wid in rows_out:
+        errors += fail(f"momentum calls Waitco active ({rows_out[wid]}): six roles that waited since before "
+                       f"the baseline came on the board when it was understood, which is rule 7's case, "
+                       f"not a company hiring")
+    return errors
 
 def check_a_posting_keeps_the_night_we_first_saw_it() -> int:
     """A posting that left the board and came back keeps its first night.
@@ -91803,6 +92150,7 @@ def main() -> int:
     errors += check_boards_read_agrees_with_coverage()
     errors += check_active_badge_measures_them_not_us()
     errors += check_the_badge_counts_only_what_the_board_shows()
+    errors += check_a_role_let_in_from_waiting_is_not_a_role_they_just_opened()
     errors += check_a_coverage_jump_is_not_a_surge()
     errors += check_a_posting_keeps_the_night_we_first_saw_it()
     errors += check_sitemap_offers_the_job_pages()
@@ -92053,6 +92401,7 @@ def main() -> int:
     errors += check_manual_merge_never_doubles_a_fetched_row()
     errors += check_a_redraw_is_the_crawl_without_the_fetch()
     errors += check_a_board_taken_over_hands_over_its_waiting_roles()
+    errors += check_a_role_shown_after_a_takeover_is_mailed_once()
     errors += check_a_ruled_out_company_is_left_alone()
     errors += check_main_builds_orgs_through_org_record()
     errors += check_quick_rebuild_never_reads_a_board()
@@ -92290,6 +92639,7 @@ def main() -> int:
     errors += check_a_held_company_shows_a_seller_only_once_read()
     errors += check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood()
     errors += check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows()
+    errors += check_a_redraw_keeps_a_waiting_openings_earliest_date()
     errors += check_a_conference_fact_is_read_never_guessed()
     errors += check_the_feed_and_the_no_js_page_say_what_is_true()
     errors += check_a_cut_sentence_is_never_printed_cut()

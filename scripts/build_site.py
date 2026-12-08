@@ -384,7 +384,9 @@ DROP_ORG_DEAD = {
     "board_owner", "quota_postings", "open_postings",
     "sled_only", "linkedin", "ats_note",
 }
-DROP_POSTING = {"opening_locations", "opening_postings", "captured_from"}
+# waited_since is DROPPED, since 2026-12-08: the night a let-in role first waited,
+# which momentum reads off data/board.json for rule 7; the page never does.
+DROP_POSTING = {"opening_locations", "opening_postings", "captured_from", "waited_since"}
 
 
 def sanitize(board: dict) -> dict:
