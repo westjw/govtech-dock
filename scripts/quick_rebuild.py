@@ -359,14 +359,20 @@ def waiting_notes(prev_held: list, held_rows: list, waits, on_file: set, scope: 
     before, for a company still on file whose role nobody has ruled on since and that
     still waits there (`waits(note)`: build_board.note_waits, the crawl's own rule), plus
     what this redraw just set aside. A role ruled in or out leaves the list (the next
-    crawl shows the first: let_in_notes keeps its date); one note per opening."""
+    crawl shows the first: let_in_notes keeps its note); one note per opening, keeping the
+    opening's earliest date (build_board._one_per_opening)."""
     notes: dict = {}
 
     def keep(r):
-        # one note per opening, the most US-leaning posting of it (write_held_roles)
-        old = notes.get(r["opening_id"])
+        # one note per opening, the most US-leaning posting of it (write_held_roles), under
+        # the earliest date any posting of the opening holds
+        k = r["opening_id"]
+        old = notes.get(k)
         if old is None or (old.get("is_us") is False and r.get("is_us") is not False):
-            notes[r["opening_id"]] = r
+            notes[k] = r
+        day = min((n["first_seen"] for n in (old or {}, r) if n.get("first_seen")), default=None)
+        if day and day != notes[k].get("first_seen"):
+            notes[k] = dict(notes[k], first_seen=day)
 
     for r in prev_held:
         cid = r.get("company_id")
@@ -383,7 +389,8 @@ def let_in_notes(prev_let: list, prev_held: list, lets_in, on_file: set) -> list
     `let_in`): the ones the last crawl or redraw kept, and every note this redraw lets go
     because the role was let in (`lets_in(note)`: build_board.note_let_in - ruled in,
     read in, its company understood as government-first). A redraw cannot draw a row it
-    never stored, so the next crawl draws it, and dates it by this (FIRST SEEN, 2026-12-08)."""
+    never stored, so the next crawl draws it, dated the night it first shows on the board,
+    not by this; an entry keeps the note's date for a role that waits again (2026-12-08)."""
     return ([r for r in prev_let if r.get("company_id") in on_file]
             + [r for r in prev_held if r.get("company_id") in on_file and lets_in(r)])
 
@@ -552,9 +559,10 @@ def redraw() -> dict:
     manual_count, manual_dupes = bb.merge_manual(postings, man, orgs, scope, giants)
     bb.merge_hq(postings, bb.load_hq(), companies)
     nights, read_from = bb.history_first_seen()
-    # the notes' dates too, as the crawl carries them (a row on this board already has its
-    # date; a capture whose posting waited until now keeps the note's)
-    bb.carry_first_seen(postings, prev.get("postings", []) + prev_held + prev_let, nights)
+    # A POSTING IS DATED THE NIGHT IT FIRST SHOWED ON THE BOARD, by the last board and the
+    # snapshots, never by a note (2026-12-08), as the crawl carries it: a row on this board
+    # already has its date, and a capture keeps its own day or an earlier night on the board
+    bb.carry_first_seen(postings, prev.get("postings", []), nights)
     bb.fill_geography(postings)
     unique = bb.drop_identical(postings)
     identical = len(postings) - len(unique)
@@ -577,8 +585,8 @@ def redraw() -> dict:
 
     # WHAT STILL WAITS: the notes the last crawl or redraw kept, for a company still on file
     # whose role nobody has ruled on since and still waits there, plus what this redraw just
-    # set aside. A role let in leaves the list (the next crawl shows it) for `let_in`, which
-    # keeps its date for that crawl.
+    # set aside. A role let in leaves the list (the next crawl shows it, dated the night it
+    # first shows) for `let_in`, which keeps its note in case it waits again.
     by_id = {c["id"]: c for c in companies}
     notes = waiting_notes(prev_held, held_rows,
                           lambda r: bb.note_waits(r, by_id.get(r.get("company_id")), scope, profiles, read_in,
@@ -593,7 +601,7 @@ def redraw() -> dict:
     changed, new, removed = detail_changes(bodies)
     same = (_without_mark(payload) == _without_mark(prev))
     return {"payload": payload, "bodies": bodies, "prev": prev, "ruled": ruled,
-            "held_roles": notes, "let_in": let_in,
+            "held_roles": notes, "let_in": let_in, "since": prev_held + prev_let,
             "companies": companies, "waits": waits, "narrowed": narrowed,
             "off": off, "handed": handed,
             "restamped": restamped, "gone_rows": gone_rows,
@@ -756,7 +764,8 @@ def write(plan: dict) -> None:
     os.replace(tmp, path)
     # the roles waiting to be read, dated by the crawl (a redraw that changes nothing
     # writes the same bytes)
-    bb.write_held_roles(plan["held_roles"], prev["generated"], let_in=plan.get("let_in"))
+    bb.write_held_roles(plan["held_roles"], prev["generated"], let_in=plan.get("let_in"),
+                        since=plan.get("since"))
 
 
 def main(argv: list[str] | None = None) -> int:

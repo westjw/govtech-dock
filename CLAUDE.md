@@ -2357,14 +2357,17 @@ rulings on those counts:
      quota-carrying and not placed outside the US, so a non-seller's note never reaches
      `pending`, `brief`, `plan`, `unclear` or a second look. Its $2 a night and its prompts
      are built for a seller's ad; reading every family is a separate spend decision, his.
-  6. FIRST SEEN. A role let in from waiting keeps the date it had: the crawl dates the rows
-     it draws AND the notes it sets aside by the last board, the snapshots, the notes and
-     `let_in` (`carry_first_seen`), and a note a redraw lets go because the role was let in
-     (ruled in, read in, its company profiled government-first: `build_board.note_let_in`)
-     moves to the file's `let_in` with its date (`quick_rebuild.let_in_notes`), since a
-     redraw cannot draw a row it never stored and the next crawl would otherwise date it
-     tonight and the alerts mail an old role as new. A crawl drops a `let_in` entry once it
-     reads that company's board. The review never reads `let_in`.
+  6. FIRST SEEN (reversed 2026-12-08, review findings 3 and 7). A posting on the board is
+     dated the night it first shows there, by the last board and the snapshots only
+     (`carry_first_seen`, crawl and redraw alike), so a role let in from waiting reaches the
+     next digest of every cadence exactly once; dated by its note it reached no daily
+     digest (0 of the 153 real notes no snapshot holds, now 152). A note keeps one date per
+     opening, the earliest of its postings, its note before and its `let_in` entry
+     (`_one_per_opening`, `write_held_roles(since=...)`). `let_in` (`quick_rebuild.let_in_notes`)
+     dates no posting: it keeps the note's date for a role that waits again before a crawl
+     draws it, and a crawl drops it once it reads that company's board. The review never
+     reads it. Not fixed, older than this branch: a hand capture is dated the day it was
+     captured, so one captured after that day's digest reaches no daily digest.
   MEASURED 2026-12-08, the redraw on a copy of the 2026-12-07 board: postings 14,855 ->
   1,938, openings 12,860 -> 1,642, US or unplaced openings 8,415 -> 1,127, companies with
   an opening 682 -> 375. Kept, of the US or unplaced openings: every seller (669: 429 at
@@ -2434,7 +2437,7 @@ rulings on those counts:
   sled_only" names only companies marked `sled_only` (a waiting role is inside
   `offtopic_dropped` at every company and is said by the "wait to be read" line).
   `check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood`,
-  `check_a_role_let_in_from_waiting_keeps_its_first_seen`, and the cases added to
+  `check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows`, and the cases added to
   `check_a_held_company_shows_a_seller_only_once_read`,
   `check_the_daily_scope_review_reads_once_and_rules_only_on_quotes`,
   `check_the_role_review_knows_a_page_read_role_has_no_ad` and `FEDERAL_CASES`.

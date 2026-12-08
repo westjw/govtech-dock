@@ -1982,8 +1982,10 @@ def note_waits(note: dict, c: dict | None, scope: dict, profiles, read_in, giant
 def note_let_in(note: dict, c: dict | None, scope: dict, profiles, read_in, giants=None) -> bool:
     """Has the role behind a note been LET IN since (a person or a reader ruled it in, its
     company was understood as government-first, its title now places it): out_of_scope
-    says nothing against it at its company. Its note moves to the file's `let_in`, which
-    keeps nothing but its first_seen for the crawl that next draws it. (A listed giant's
+    says nothing against it at its company. Its note moves to the file's `let_in` until a
+    crawl reads that board. The row that crawl draws is dated the night it first shows on
+    the board (the board and the snapshots, never the note: 2026-12-08), so the next digest
+    mails it once; the note's date stands only if the role waits again. (A listed giant's
     posting filed under another company is never let in there: roles.giants_posting.)"""
     if not c or not note.get("opening_id") or roles.giants_posting(c["id"], note.get("url"), giants):
         return False
@@ -2033,33 +2035,60 @@ def held_note(c: dict, rid: str, oid: str, title: str, loc: str, url, day: str, 
     return note
 
 
-def _one_per_opening(rows: list) -> list:
+def opening_since(notes: list) -> dict:
+    """{(company id, opening id): the earliest first_seen any of `notes` holds for that
+    opening}: the previous file's notes and `let_in` entries, each of which stands for its
+    whole opening (write_held_roles)."""
+    since: dict = {}
+    for r in notes:
+        k, s = (r.get("company_id"), r.get("opening_id")), r.get("first_seen")
+        if k[0] and k[1] and s and s < since.get(k, "9999"):
+            since[k] = s
+    return since
+
+
+def _one_per_opening(rows: list, since: dict | None = None) -> list:
     """ONE NOTE PER OPENING, THE MOST US-LEANING POSTING OF IT: the review reads an opening
     that has a US or unplaced posting (scope_review.review_set), so a Munich sibling must
-    not be the note that stands for a Washington opening. Sorted, the same bytes on a rerun."""
+    not be the note that stands for a Washington opening. Sorted, the same bytes on a rerun.
+
+    IT KEEPS THE OPENING'S EARLIEST DATE (2026-12-08): the earliest first_seen of any of its
+    postings, and of `since` (opening_since: the previous file's), so a new posting of a
+    waiting opening (a lower id, another city) or the noted posting closing does not reset
+    the date the review reads it by, oldest first."""
     one: dict = {}
+    first: dict = dict(since or {})
     for r in sorted(rows, key=lambda r: (r["company_id"], r["opening_id"], r.get("is_us") is False, r["id"])):
-        one.setdefault(r["opening_id"], r)
-    return list(one.values())
+        k = (r["company_id"], r["opening_id"])
+        one.setdefault(k, r)
+        s = r.get("first_seen")
+        if s and s < first.get(k, "9999"):
+            first[k] = s
+    return [dict(r, first_seen=first[k]) if first.get(k) and first[k] != r.get("first_seen") else r
+            for k, r in one.items()]
 
 
 def write_held_roles(rows: list, day: str, path: pathlib.Path | None = None,
-                     let_in: list | None = None) -> int:
+                     let_in: list | None = None, since: list | None = None) -> int:
     """data/held_roles.json: one note per OPENING waiting to be read (`roles`), sorted, so a
-    rerun that changes nothing writes the same bytes. Returns how many.
+    rerun that changes nothing writes the same bytes. Returns how many. `since`: the notes
+    and `let_in` entries of the file this replaces, whose earliest date per opening a note
+    keeps (_one_per_opening).
 
     `let_in`, written only where there is one: the notes of roles that left the wait (ruled
     in, read in, their company understood as government-first) that no crawl has drawn
-    yet: a redraw cannot draw a row it never stored, and without the note's date the crawl
-    that does would date an old role today and the alerts would mail it as new. A crawl
-    drops one once it reads that company's board. The review never reads them."""
+    yet, since a redraw cannot draw a row it never stored. A crawl drops one once it reads
+    that company's board. IT DATES NO POSTING (2026-12-08): the row the crawl draws is dated
+    the night it first shows on the board, so the alerts mail it once; the entry keeps the
+    note's date for a role that waits again before it is drawn. The review never reads them."""
     path = path or (DATA / "held_roles.json")
     doc = {"generated": day, "roles": _one_per_opening(
         # a note kept from before 2026-12-08 said quota_carrying true of every role and no
         # family: each is the title's own, as the note of a role set aside today says
         [{**r, "family": roles.family(r.get("title") or ""),
           "quota_carrying": roles.is_quota_carrying(r.get("title") or ""),
-          "seniority": roles.seniority(r.get("title") or "")} for r in rows])}
+          "seniority": roles.seniority(r.get("title") or "")} for r in rows],
+        opening_since(since or []))}
     if let_in:
         seen: dict = {}
         for r in sorted(let_in, key=lambda r: (r["company_id"], r["id"], r.get("first_seen") or "")):
@@ -2966,7 +2995,8 @@ def main() -> int:
         prev_let = held_doc.get("let_in") or []
     except (OSError, json.JSONDecodeError, AttributeError):
         prev_notes, prev_let = [], []
-    # a note keeps its date, and so does a role let in that no crawl has drawn yet
+    # a NOTE keeps its date, and so does the note of a role let in that waits again before a
+    # crawl draws it (never a row on the board: see the carry below)
     prev_first: dict = {}
     for r in prev_let + prev_notes:
         if r.get("id") and r.get("first_seen") and r["first_seen"] < prev_first.get(r["id"], "9999"):
@@ -3446,17 +3476,21 @@ def main() -> int:
     if hq_count or hq_dropped:
         print(f"  SLED HQ: {hq_count} job(s) listed, {hq_dropped} dropped at build")
 
-    # carry first_seen forward so a posting keeps its original date. A ROLE LET IN FROM
-    # WAITING keeps the date its note held (2026-12-08): it was never on the board, so
-    # neither the last board nor the snapshots know it, and dated tonight the alerts
-    # would mail an old role as new. A note set aside tonight is dated the same way, so
-    # a role that showed until tonight waits under the date it was first seen.
+    # carry first_seen forward so a posting keeps its original date: A POSTING ON THE BOARD
+    # IS DATED THE NIGHT IT FIRST SHOWED ON THE BOARD, by the last board and the snapshots
+    # alone, never by a note (2026-12-08). A role that waited and is let in (ruled in, read
+    # in, its company understood as government-first) is dated tonight, the night it first
+    # shows, so the digest (first_seen >= the day after the last send) mails it exactly once;
+    # dated by its note, a waiting time that spanned a send kept it out of every digest. A
+    # role that left the board and comes back keeps its earlier night, as it always did. A
+    # NOTE set aside tonight is dated by the board, the snapshots, the notes and `let_in`,
+    # so a role that showed until tonight waits under the date it was first seen.
     prev_path = DATA / "board.json"
     nights, read_from = history_first_seen()
-    earlier = (json.loads(prev_path.read_text()).get("postings", [])
-               if prev_path.exists() else []) + prev_notes + prev_let
-    carry_first_seen(postings, earlier, nights, cards)
-    carry_first_seen(held_rows, earlier, nights, cards)
+    on_board = (json.loads(prev_path.read_text()).get("postings", [])
+                if prev_path.exists() else [])
+    carry_first_seen(postings, on_board, nights, cards)
+    carry_first_seen(held_rows, on_board + prev_notes + prev_let, nights, cards)
 
     fill_geography(postings)
 
@@ -3606,7 +3640,8 @@ def main() -> int:
     # a company whose board did not answer tonight keeps the notes it had, of each role
     # that still waits there (note_waits: the same rule as a row read tonight), and a
     # role let in since (ruled in, read in, its company understood as government-first)
-    # keeps its date in `let_in` until a crawl reads its board and draws it
+    # keeps its note in `let_in` until a crawl reads its board (the row that crawl draws
+    # is dated by the board and the snapshots, above, not by this)
     by_id = {i: c for i, c in every_company.items() if i in on_file_ids}
     let_in = [r for r in prev_let if r.get("company_id") in on_file_ids
               and r.get("company_id") not in answered]
@@ -3648,7 +3683,7 @@ def main() -> int:
           f"news and profile are no longer in board.json")
 
     prev_path.write_text(json.dumps(payload, indent=1) + "\n")
-    waiting = write_held_roles(held_rows, today, let_in=let_in)
+    waiting = write_held_roles(held_rows, today, let_in=let_in, since=prev_notes + prev_let)
     if waiting:
         sellers = sum(1 for r in _one_per_opening(held_rows) if roles.is_quota_carrying(r.get("title") or ""))
         print(f"  {waiting} role(s) wait to be read, {sellers} of them sellers (data/held_roles.json)")

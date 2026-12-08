@@ -141,8 +141,8 @@ def held_notes() -> list:
     the redraw: a role whose company holds it until read and whose title does not place it
     in the public sector; every family since 2026-12-08, each note with its own
     quota_carrying). They are not on the board; the review reads the sellers among them
-    (review_set). The file's `let_in` (roles let in that no crawl has drawn yet, kept for
-    their date) is never read here."""
+    (review_set). The file's `let_in` (roles let in that no crawl has drawn yet, their notes
+    kept in case they wait again) is never read here."""
     return read_json("held_roles.json", {}).get("roles") or []
 
 

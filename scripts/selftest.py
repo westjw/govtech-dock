@@ -19160,7 +19160,7 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
                 "if cid not in on_file_ids or cid in answered:",
                 "boards_read += 1\n            # the board answered THIS run",
                 "answered.add(c[\"id\"])", "on_file_ids -= set(ruled)", "prev_first.get(rid) or today",
-                "waiting = write_held_roles(held_rows, today, let_in=let_in)"):
+                "waiting = write_held_roles(held_rows, today, let_in=let_in, since=prev_notes + prev_let)"):
         if pin not in src:
             errors += fail(f"build_board.py no longer has {pin!r}, so a crawl would lose or misdate what waits")
     qsrc = (ROOT / "scripts" / "quick_rebuild.py").read_text()
@@ -19358,86 +19358,191 @@ def check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood() -
     return errors
 
 
-def check_a_role_let_in_from_waiting_keeps_its_first_seen() -> int:
-    """A role that waited and is let in keeps the first_seen it had, not today's.
+@contextlib.contextmanager
+def _crawl_day(day: str):
+    """build_board's dt.date.today() reads `day` (YYYY-MM-DD) inside: the crawl's `today`."""
+    import build_board as bb
+    real = bb.dt
 
-    Every family waits since 2026-12-08, so thousands of roles leave the board for
-    data/held_roles.json and come back as their companies are profiled, a reader reads
-    them in or a person rules them in. The alerts mail what is first seen today; dated
-    the night it is let in, an old role reads as new. Driven offline in a sandbox
-    (_offline_crawl: no socket, the boards served from a fixture): a role on the board
-    that starts to wait keeps the board's date in its note; a role first seen while
-    waiting keeps its note's date; a person's ruling in, applied by a REDRAW (which
-    cannot draw a row it never stored), moves the note to `let_in` with its date, and
-    the next crawl draws the row with it; a reader's read-in and a government-first
-    profile let theirs in at the crawl, dated by the note; and once its board is read,
-    nothing is left in the file.
+    class Day(real.date):
+        @classmethod
+        def today(cls):
+            return cls.fromisoformat(day)
+    shim = types.SimpleNamespace(**{k: getattr(real, k) for k in dir(real) if not k.startswith("__")})
+    shim.date = Day
+    bb.dt = shim
+    try:
+        yield
+    finally:
+        bb.dt = real
+
+
+def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
+    """A ROLE THAT WAITED AND IS LET IN IS DATED THE NIGHT IT FIRST SHOWS ON THE BOARD, and the
+    next digest of every cadence mails it exactly once (2026-12-08).
+
+    digest.py promises "a role appears in exactly one digest - the first one after it showed
+    up", selecting first_seen >= the day after the last send. A posting on the board is dated
+    by the last board and the snapshots alone, as on main before every family waited: dated
+    by its note, a role first seen while waiting, let in after that night's digest had gone
+    out (the review runs after the refresh's digest), was drawn under a date every window had
+    passed, and reached no daily or twice-weekly digest (blind review, finding 7: 0 of the
+    153 real notes no snapshot holds). A NOTE keeps ONE date per opening, the earliest of any
+    posting of it and of the opening's note before (finding 3): a new posting with a lower id,
+    or the noted posting closing, no longer resets it.
+
+    Driven offline in a sandbox (_offline_crawl: no socket, the boards served from a fixture),
+    the crawl's day faked (_crawl_day), with the real paths a role newly reaches the board by:
+    crawl 12-09 (nobody has profiled the company: its seller shows, the rest wait, one note
+    per opening under its earliest date); the review rules the analyst in and its REDRAW
+    draws nothing new (it cannot draw a row it never stored) and moves the note to `let_in`;
+    on 12-10 a person CAPTURES a posting that waits at a page no fetcher reads in full, and a
+    redraw draws it under its own day, not the note's; crawl 12-10 (a reader reads the product
+    manager in, the company is profiled government-first) draws every let-in row dated
+    12-10, both postings of a two-city opening alike, and a role that was on the board in
+    November comes back under its November night (a snapshot holds it), as it always did.
+    Then digest.build() for each cadence on every day to 12-31: each newly shown opening in
+    exactly one digest, the two-city one with both places, and nothing that showed before.
+    (A takeover's waiting rows are noted by takeover() and come in by the same crawl.)
     """
     import build_board as bb
+    import digest as dg
+    import quick_rebuild as qr
     errors = 0
     real_cos = json.loads((DATA / "companies.json").read_text())
     tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "greenhouse")
-    c = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
-    c.update(id="selftest-firstseen", name="Selftest Firstseen", website="https://fs.example.invalid",
+    base = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
+    c = dict(base, id="selftest-firstseen", name="Selftest Firstseen", website="https://fs.example.invalid",
              ats={"type": "greenhouse", "ref": "selftest-firstseen-board"})
-    cid = c["id"]
+    pg = dict(base, id="selftest-firstseen-page", name="Selftest Firstseen Page",
+              website="https://fsp.example.invalid",
+              ats={"type": "html", "ref": "https://fsp.example.invalid/careers"})
+    cid, pid = c["id"], pg["id"]
 
-    def row(title, n, first):
-        url = f"https://fs.example.invalid/jobs/{n}"
-        return {"id": bb.posting_id(cid, title, url, "Austin, TX"), "opening_id": bb.opening_id(cid, title),
-                "company_id": cid, "company": c["name"], "title": title, "location": "Austin, TX",
+    def row(co, title, n, loc, first):
+        url = f"{co['website']}/jobs/{n}"
+        return {"id": bb.posting_id(co["id"], title, url, loc), "opening_id": bb.opening_id(co["id"], title),
+                "company_id": co["id"], "company": co["name"], "title": title, "location": loc,
                 "url": url, "first_seen": first, "source": "ats", "is_us": True,
                 "quota_carrying": bb.roles.is_quota_carrying(title)}
-    eng, ae, da, pm = (row("Software Engineer", 1, "2026-11-01"), row("Account Executive", 2, "2026-11-02"),
-                       row("Data Analyst", 3, "2026-11-20"), row("Product Manager", 4, "2026-11-21"))
-    note = lambda r: bb.held_note(c, r["id"], r["opening_id"], r["title"], r["location"], r["url"],
-                                  r["first_seen"], True)
-    source = {"organizations": [{"id": cid}], "postings": [eng, ae, da, pm]}
+
+    def pair(title, n, first_a, first_d):
+        # an opening in Austin and Denver, the Denver posting under the LOWER id (so it is the
+        # one _one_per_opening keeps, and a reset would show)
+        for k in range(n, n + 500):
+            a, d = row(c, title, k, "Austin, TX", first_a), row(c, title, k + 1000, "Denver, CO", first_d)
+            if d["id"] < a["id"]:
+                return a, d
+        raise AssertionError("no Denver id under the Austin one")
+    ae, eng = row(c, "Account Executive", 2, "Austin, TX", "2026-11-02"), row(c, "Software Engineer", 1, "Austin, TX", "2026-11-01")
+    da, pm = row(c, "Data Analyst", 3, "Austin, TX", "2026-11-20"), row(c, "Product Manager", 4, "Austin, TX", "2026-11-21")
+    csm_a, csm_d = pair("Customer Success Manager", 10, "2026-11-05", "2026-11-07")   # both on the board in November
+    imp_a, imp_d = pair("Implementation Specialist", 2000, "2026-11-22", "x")         # Austin waits; Denver new on 12-09
+    sup_a, sup_d = pair("Support Engineer", 4000, "2026-11-23", "x")                  # Austin waits, closes; Denver new
+    fe = row(pg, "Field Engineer", 1, "Austin, TX", "2026-11-24")                     # waits at a page read, not in full
+    note = lambda r: bb.held_note({"id": r["company_id"], "name": r["company"]}, r["id"], r["opening_id"],
+                                  r["title"], r["location"], r["url"], r["first_seen"], True)
+    on_board = [ae, eng, csm_a, csm_d]
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
-    files.update({"companies.json": [c], "board.json": {"organizations": [], "postings": [eng, ae]},
+    files.update({"companies.json": [c, pg], "board.json": {"organizations": [], "postings": on_board},
+                  "manual.json": {"postings": [], "checks": {}},
                   "scope_profiles.json": {}, "scope_reviews.json": {}, "scope_decisions.json": {},
-                  "held_roles.json": {"roles": [note(da), note(pm)]}})
+                  "held_roles.json": {"roles": [note(da), note(pm), note(imp_a), note(sup_a), note(fe)]}})
+    # what each board answers: the company's every role tonight (Support Engineer's Austin posting has closed)
+    source = {"organizations": [{"id": cid}, {"id": pid}],
+              "postings": [ae, eng, da, pm, csm_a, csm_d, imp_a, imp_d, sup_d, fe]}
 
     def state(tmp):
         board = json.loads((tmp / "board.json").read_text())
         doc = json.loads((tmp / "held_roles.json").read_text())
-        return ({p["title"]: p["first_seen"] for p in board["postings"] if p["company_id"] == cid},
-                {r["title"]: r["first_seen"] for r in doc.get("roles", []) if r["company_id"] == cid},
-                {r["title"]: r["first_seen"] for r in doc.get("let_in", []) if r["company_id"] == cid},
-                doc)
+        name = lambda r: r["title"] + ("" if r["location"] == "Austin, TX" else " @ " + r["location"])
+        return ({name(p): p["first_seen"] for p in board["postings"]},
+                {r["title"]: r["first_seen"] for r in doc.get("roles", [])},
+                {r["title"]: r["first_seen"] for r in doc.get("let_in", [])}, board, doc)
     with _board_sandbox(files) as tmp:
-        # 1. nobody has profiled the company: its seller shows, every other role waits, dated
-        _offline_crawl(source)
-        shown1, waits1, let1, doc1 = state(tmp)
+        (tmp / "history").mkdir()
+        for p in on_board:      # each was on the board the night it was first seen
+            f = tmp / "history" / f"{p['first_seen']}.json"
+            ids = json.loads(f.read_text())["ids"] if f.exists() else []
+            f.write_text(json.dumps({"date": p["first_seen"], "ids": sorted(ids + [p["id"]])}))
+        # 1. crawl 12-09, then that night's digest goes out
+        with _crawl_day("2026-12-09"):
+            _offline_crawl(source)
+        shown1, waits1, let1, _, doc1 = state(tmp)
         kinds = {r["title"]: (r["quota_carrying"], r["family"]) for r in doc1["roles"]}
-        # 2. a person rules the analyst in; the review's redraw cannot draw it
+        # 2. the review rules the analyst in; its redraw cannot draw it
         (tmp / "scope_decisions.json").write_text(json.dumps({da["opening_id"]: {"in_scope": True}}))
-        rc, text = _redraw_quietly(["--write"])
-        shown2, waits2, let2, _ = state(tmp)
-        # 3. a reader reads the product manager in, the company is profiled government-first,
-        #    and the next crawl reads its board
+        rc2, text2 = _redraw_quietly(["--write"])
+        shown2, waits2, let2, _, _ = state(tmp)
+        # 3. 12-10, before that night's crawl: a person captures the waiting Field Engineer by hand
+        cap = {k: fe[k] for k in ("company", "company_id", "title", "location", "url", "is_us")}
+        cap.update(id=f"{pid}::{fe['title']}", family=bb.roles.family(fe["title"]), quota_carrying=False,
+                   first_seen="2026-12-10", source="manual", sector=pg.get("sector"), category=pg.get("category"))
+        (tmp / "manual.json").write_text(json.dumps({"postings": [cap], "checks": {}}))
+        rc3, text3 = _redraw_quietly(["--write"])
+        shown3, _, _, _, _ = state(tmp)
+        # 4. a reader reads the product manager in, the company is profiled government-first,
+        #    and crawl 12-10 reads both boards
         (tmp / "scope_reviews.json").write_text(json.dumps(
-            {pm["opening_id"]: {"verdict": "SLED", "quote": "for city governments", "on": "2026-12-08"}}))
+            {pm["opening_id"]: {"verdict": "SLED", "quote": "for city governments", "on": "2026-12-10"}}))
         (tmp / "scope_profiles.json").write_text(json.dumps({cid: {"buyers": "government-first"}}))
-        _offline_crawl(source)
-        shown3, waits3, let3, _ = state(tmp)
+        with _crawl_day("2026-12-10"):
+            _offline_crawl(source)
+        shown4, waits4, let4, board4, _ = state(tmp)
     want1 = ({"Account Executive": "2026-11-02"},
-             {"Software Engineer": "2026-11-01", "Data Analyst": "2026-11-20", "Product Manager": "2026-11-21"}, {})
+             {"Software Engineer": "2026-11-01", "Customer Success Manager": "2026-11-05",
+              "Data Analyst": "2026-11-20", "Product Manager": "2026-11-21",
+              "Implementation Specialist": "2026-11-22", "Support Engineer": "2026-11-23",
+              "Field Engineer": "2026-11-24"}, {})
     if (shown1, waits1, let1) != want1:
-        errors += fail(f"the first crawl shows {shown1}, waits {waits1}, lets in {let1}; it should show the "
-                       f"seller and keep the engineer (the board's date) and the two first seen while waiting "
-                       f"(their notes' dates) waiting")
+        errors += fail(f"crawl 12-09 shows {shown1}, waits {waits1}, lets in {let1}; it should show the seller "
+                       f"alone and keep ONE note per opening under the opening's earliest date: the board's "
+                       f"for roles that showed until tonight (the two-city one too), the note's for roles first "
+                       f"seen waiting, never reset by a new posting with a lower id or the noted one closing")
     if kinds.get("Software Engineer") != (False, "engineering"):
         errors += fail(f"the waiting engineer's note says {kinds.get('Software Engineer')}, not an engineer")
-    if rc != 0 or shown2 != shown1 or waits2 != {"Software Engineer": "2026-11-01", "Product Manager": "2026-11-21"} \
-            or let2 != {"Data Analyst": "2026-11-20"}:
-        errors += fail(f"after a ruling in and a redraw (rc {rc}) the board shows {shown2}, waits {waits2}, lets in "
-                       f"{let2}: the ruled role leaves the wait for let_in with its date, and the board is untouched")
-    want3 = {"Account Executive": "2026-11-02", "Software Engineer": "2026-11-01",
-             "Data Analyst": "2026-11-20", "Product Manager": "2026-11-21"}
-    if shown3 != want3 or waits3 or let3:
-        errors += fail(f"the crawl after the roles were let in shows {shown3} (waits {waits3}, lets in {let3}); "
-                       f"each role should come back with the first_seen it had, not today's")
+    w2 = {k: v for k, v in want1[1].items() if k != "Data Analyst"}
+    if rc2 != 0 or shown2 != shown1 or waits2 != w2 or let2 != {"Data Analyst": "2026-11-20"}:
+        errors += fail(f"after a ruling in and the review's redraw (rc {rc2}) the board shows {shown2}, waits "
+                       f"{waits2}, lets in {let2}: the redraw draws nothing new, and the ruled role leaves the "
+                       f"wait for let_in with its note")
+    if rc3 != 0 or shown3 != dict(shown1, **{"Field Engineer": "2026-12-10"}):
+        errors += fail(f"a capture of a waiting posting, redrawn (rc {rc3}), shows as {shown3}: a capture is "
+                       f"dated its own day (or an earlier night on the board), never a waiting note's")
+    want4 = {"Account Executive": "2026-11-02", "Software Engineer": "2026-11-01",
+             "Customer Success Manager": "2026-11-05", "Customer Success Manager @ Denver, CO": "2026-11-07",
+             "Data Analyst": "2026-12-10", "Product Manager": "2026-12-10",
+             "Implementation Specialist": "2026-12-10", "Implementation Specialist @ Denver, CO": "2026-12-10",
+             "Support Engineer @ Denver, CO": "2026-12-10", "Field Engineer": "2026-12-10"}
+    if shown4 != want4 or waits4 != {"Field Engineer": "2026-11-24"} or let4:
+        errors += fail(f"crawl 12-10 shows {shown4} (waits {waits4}, lets in {let4}); a role let in is dated "
+                       f"the night it first shows on the board (every posting of it), a role that showed "
+                       f"before keeps its night, and once its board is read nothing is left in let_in")
+    # every cadence's next digest carries each newly shown opening exactly once, and nothing old
+    new = {"Data Analyst", "Product Manager", "Implementation Specialist", "Support Engineer", "Field Engineer"}
+    for cadence, last in (("daily", "2026-12-09"), ("twice", "2026-12-08"), ("weekly", "2026-12-02")):
+        sub, times, places = {"cadence": cadence, "last_sent": last, "min_count": 1, "worldwide": True}, \
+            collections.Counter(), {}
+        day = dt.date(2026, 12, 10)
+        while day <= dt.date(2026, 12, 31):
+            d = dg.build(board4, sub, day)
+            if d.get("send"):
+                for h in d["roles"]:
+                    times[h["title"]] += 1
+                    places[h["title"]] = h["_places"]
+                sub["last_sent"] = day.isoformat()
+            day += dt.timedelta(days=1)
+        if dict(times) != {t: 1 for t in new} or places.get("Implementation Specialist") != 2:
+            errors += fail(f"a {cadence} subscriber last mailed {last} gets {dict(times)} (places {places}) "
+                           f"between 12-10 and 12-31; each role let in, and the capture, belongs in exactly "
+                           f"one digest, the two-city opening with both places, and no role that showed before")
+    # the redraw's one-note-per-opening keeps the earliest date too, whichever posting stands
+    n_a, n_d = note(csm_a), note(csm_d)
+    for order in ([n_a, n_d], [n_d, n_a]):
+        got = qr.waiting_notes([], order, lambda r: True, {cid}, {})
+        if [r["first_seen"] for r in got] != ["2026-11-05"]:
+            errors += fail(f"waiting_notes keeps {[(r['location'], r['first_seen']) for r in got]} for a two-city "
+                           f"opening set aside by a redraw; the note keeps the opening's earliest date")
     return errors
 
 def check_a_conference_fact_is_read_never_guessed() -> int:
@@ -92184,7 +92289,7 @@ def main() -> int:
     errors += check_the_open_problems_tab_reads_its_register()
     errors += check_a_held_company_shows_a_seller_only_once_read()
     errors += check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood()
-    errors += check_a_role_let_in_from_waiting_keeps_its_first_seen()
+    errors += check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows()
     errors += check_a_conference_fact_is_read_never_guessed()
     errors += check_the_feed_and_the_no_js_page_say_what_is_true()
     errors += check_a_cut_sentence_is_never_printed_cut()
