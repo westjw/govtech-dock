@@ -1466,6 +1466,11 @@ class Reader:
         self.homes = homes or {}
         self.drawing = 0.0
         self.stats: dict = {}
+        # companies whose page holds a frame, where a board may be embedded
+        # (or a video, or a map). The reader never reads one (hidden_list) and never wires one (that is the
+        # Boards-we-found door's, under the owner's two checks); the run names
+        # them so a person can hand them to find_site_boards.py --only
+        self.framed: set = set()
 
     def _count(self, what: str) -> None:
         self.stats[what] = self.stats.get(what, 0) + 1
@@ -1542,7 +1547,10 @@ class Reader:
         try:
             if isinstance(given, BaseException):
                 raise given
-            return prepare(landed(fn(url, home) if given is None else given, home))
+            page = prepare(landed(fn(url, home) if given is None else given, home))
+            if page["frames"]:
+                self.framed.add(cid)
+            return page
         except OffSite:
             self.cache.pop(cid, None)
             self._count("leads off the company's own site")
@@ -1765,6 +1773,11 @@ def read_boards(companies: list, *, today: str | None = None,
     said = ", ".join(f"{n} {k}" for k, n in sorted(rd.stats.items()))
     print(f"  page reader: {len(todo)} page(s); {said or 'nothing to do'}; "
           f"{rd.budget.calls} call(s), ${rd.budget.usd:.2f}", flush=True)
+    if rd.framed:
+        ids = sorted(rd.framed)
+        print(f"  page reader: {len(ids)} page(s) hold a frame, where a board may be embedded "
+              f"(not read here; find_site_boards.py --only <ids> is the door's first "
+              f"check): {', '.join(ids[:20])}{' ...' if len(ids) > 20 else ''}", flush=True)
     return out
 
 

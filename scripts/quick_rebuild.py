@@ -467,7 +467,7 @@ def redraw() -> dict:
                         held_rows.append(bb.held_note(c, p["id"], p["opening_id"], p["title"],
                                                       p.get("location") or "", p.get("url"),
                                                       p.get("first_seen") or prev["generated"],
-                                                      p.get("is_us")))
+                                                      p.get("is_us"), read_by=p.get("read_by")))
                 else:
                     kept.append(p)
             if drop:
