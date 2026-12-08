@@ -970,6 +970,20 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
   holds it (36/36 mutations). The suite stubs `robots._rules` at the top of
   selftest.py so no check asks a real site; a check that wants rules passes
   its own `fetch`.
+- **No secret in a browser's environment (review, 2026-12-08).** Playwright
+  launches Chromium unsandboxed and, unless told otherwise, with the
+  launching process's whole environment - and refresh.yml's build step holds
+  `ANTHROPIC_API_KEY` while the page reader and the render pre-pass draw
+  third-party pages there. Every launch (`render_fetch`, `render_floor`,
+  `find_site_boards --render`, `discover_js`, `make_og_cards`) passes
+  `env=render_fetch.browser_env()`: the environment without any name ending
+  `_KEY`, `_TOKEN`, `_SECRET` or `_PASSWORD`, or named in `SECRET_NAMES` (the
+  workflows' other secrets: ALERT_TO, CF_ACCOUNT_ID, CF_KV_NAMESPACE_ID).
+  `check_no_browser_is_launched_with_a_secret` reads every launch call as
+  code, holds `browser_env` to every name the workflows bind to a secret or
+  `github.token`, and drives `fetch_page` over a stub with a stand-in key.
+  NOT A SANDBOX: the Python process and Playwright's driver still hold the
+  key, and the browser runs as the same user.
 
 ## Rows, openings, and the ids that hold them together
 
@@ -9126,14 +9140,21 @@ produced nothing", which the board counts as not read.
   which reads the workflow as a structure and also drives the build step's
   own command line with no key: no page opened, no call, no cache, and the
   board, the snapshot and held_roles.json the bytes a run without the flag
-  writes). **Until the owner creates the secret, the variable is empty on the
+  writes). The browsers that step launches (the render pre-pass, the
+  reader's draw) get the environment without the key (`render_fetch.
+  browser_env`; see "No secret in a browser's environment" above).
+  **Until the owner creates the secret, the variable is empty on the
   runner and the night is the night it was**; the build log says "PAGE_READER=1
   or the API key is missing; nothing read". The caps are the defaults, held
   by the same check (a raise is his call): 150 calls and $1.00 a night, 900 s
   of the browser (`--page-reader-budget`, not passed; its default is pinned
-  too) and 60 minutes of wall clock in all (`MAX_MINUTES`: no call and no draw
-  starts after it, so 150 calls each answered after a long backoff cannot run
-  the job past its 300 minutes). A
+  too) and 60 minutes of wall clock in all (`MAX_MINUTES`: no call and no
+  browser draw starts after it, not even a draw that would confirm a listing
+  with no call (`Budget.late`); a page whose listings are on file is still
+  opened plainly, one request and no call, and confirmed unchanged. So 150
+  calls each answered after a long backoff cannot run the job past its 300
+  minutes; it said "no draw" while the confirm draws ran on, bounded only by
+  the browser's 900 s - review, 2026-12-08). A
   night costs what its calls cost: $0.0026 (11-29 trial), $0.0037 (12-03
   Public Works run) and $0.0028 (12-08: 21 answered calls, $0.0595) a call,
   so about $0.39-$0.56 on a night that uses all 150, and much less once the
@@ -9150,7 +9171,13 @@ produced nothing", which the board counts as not read.
   main as it is then. Without it a night that failed after the reader ran
   asked and paid for the same pages again the next night, and the spend log
   under-counted the bill (`check_a_failed_night_keeps_what_the_page_reader_`
-  `read` runs the step's own script against a throwaway origin).
+  `read` runs the step's own script against a throwaway origin). **The cache
+  goes on BY RECORD** (`merge_decisions.py --carry`, merge_data's rule; only
+  the files on its `CARRY` list): the records this run changed against
+  `$GITHUB_SHA`, beside every record main has, and where main changed the same
+  record main's stands. The step copied the runner's file over main's, and a
+  record main gained meanwhile was lost (review, 2026-12-08). A main copy that
+  is not JSON carries nothing and the spend lines still go.
   The cache is one entry per company, rewritten in place, never appended:
   about 650 bytes a page (154 KB for the 239 pages of the stand-in pass
   below), so every page it is handed (780 on 12-08) comes to about half a
@@ -9179,7 +9206,12 @@ produced nothing", which the board counts as not read.
   DRAWN one too, asked inside 14 days and under LISTINGS_SHARE of the
   browser's time (`Reader._draw`, `check_page_reader_confirms_a_drawn_`
   `listing_with_no_call`); it was carried unconfirmed, and after 14 nights of
-  a refused API its roles left the board with the page unchanged.
+  a refused API its roles left the board with the page unchanged. **A drawn
+  page that said none are listed is confirmed the same way** (any READ kind,
+  under the whole of the browser's time; LISTINGS_SHARE bounds listings
+  only): the confirm asked for "listings", so after 14 refused nights such a
+  page lost its `page_read` and the desk offered the company again (review,
+  2026-12-08).
 - **A reader that crashes carries what is on file.** read_boards catches each
   page's failure; a failure outside that net (its order, its site index, its
   setup) reached build_board as "nothing read" and every page-read role left
@@ -9187,14 +9219,26 @@ produced nothing", which the board counts as not read.
   `page_reader.on_file` (fresh answers for the board's own address on the
   company's own site, robots.txt asked, not read tonight), and a cache that
   cannot be written no longer takes the night's reads with it
-  (`check_a_reader_that_crashes_carries_what_is_on_file`).
+  (`check_a_reader_that_crashes_carries_what_is_on_file`). Each of on_file's
+  three guards has a fixture company only it keeps out - a website moved off
+  the board's host, a board inside another record's website, a page
+  robots.txt now refuses - since with all three deleted the check passed
+  (review, 2026-12-08).
 - **A place on file is kept while the page shows it** (`Reader._steady`,
   `check_page_reader_keeps_a_place_the_page_still_shows`). A posting's id
   hashes its place, and a page that lists roles is asked again when it
   changes and every 14 days: an answer that left a place out gave the same
   role a new id (a new first-seen day, a broken saved link). The place on
   file is put back and judged again, so it stays only while the page shows it
-  beside the role; a place an answer adds is taken.
+  beside the role; a place an answer adds is taken. **Only the role's own
+  place is put back** (`page_reader.own_place`, narrower than judge()'s
+  window, which also holds the next role's line): a segment of the role's own
+  row, or - for a title that stands alone on its line - a line that is the
+  place and nothing else just below it, across nothing but the job's
+  furniture (JOB_META, naming no title). Never another title's row, never
+  across another title or a different place, never from above. "Account
+  Executive | Denver, CO" over "Sales Engineer | Austin, TX" put Austin back
+  on the Account Executive (review, 2026-12-08).
 - **A page that holds a frame is named, not read and not wired.** The run's
   summary lists the companies whose page holds a frame (where a board may be
   embedded); wiring one is the Boards-we-found door's under the owner's two
@@ -9332,6 +9376,14 @@ produced nothing", which the board counts as not read.
   MAX_MINUTES, the browser budget on the step and its default (4); the steady
   place and its re-judging (2); and the keep step, its condition, the data
   commit's id, its spend-line dedupe, its cache copy and its reset to main (6).
+  The pre-push review's low findings (2026-12-08): 29 breakages in a
+  throwaway worktree, each caught by its check - the keep step's copy over
+  main's cache, its conflict side, `--carry`'s file list and the bill kept
+  when the cache cannot be carried (4); each part of `own_place` (8); the
+  clock's gate on a draw (2); the drawn none_posted confirm and the listings'
+  share (2); on_file's three guards, alone and together (4); and the browser's
+  environment at each of the five launch sites, with `os.environ`, and with
+  `browser_env` keeping too much or too little (9).
 
 **Workday is one service, paced as one** (2026-11-16). Each Workday tenant is
 a host of its own, so the per-host gate (`ats._host_gate`) never paced

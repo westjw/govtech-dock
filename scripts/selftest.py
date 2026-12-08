@@ -88148,7 +88148,10 @@ def _fake_sync_playwright(spec, log):
             log.append(("closed", None))
 
     class Playwright:
-        chromium = types.SimpleNamespace(launch=lambda: Browser())
+        # what it was launched with is logged ("launch", kwargs): the env a
+        # browser is handed is a rule (check_no_browser_is_launched_with_a_secret)
+        chromium = types.SimpleNamespace(launch=lambda **kw: (log.append(("launch", kw)),
+                                                              Browser())[1])
 
         def __enter__(self):
             return self
@@ -88257,6 +88260,101 @@ def check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word() ->
     finally:
         robots._rules = kept_rules
         robots._CACHE.pop(went, None)
+    return errors
+
+
+def check_no_browser_is_launched_with_a_secret() -> int:
+    """No browser this repository launches has a secret in its environment.
+
+    Playwright launches Chromium without its sandbox and, unless told
+    otherwise, with the launching process's whole environment, and
+    refresh.yml's build step holds ANTHROPIC_API_KEY while the page reader and
+    the render pre-pass draw other people's pages there: every renderer of a
+    third-party page had the key in its environment (review, 2026-12-08).
+    Three things hold that shut:
+
+      - EVERY launch call in the repository's Python (read as code, with ast)
+        passes env=browser_env(...); a call with no env, or any other env,
+        fails - and a file whose text launches a browser the parse did not
+        see fails too, so the scan cannot pass by missing a call;
+      - render_fetch.browser_env drops every name a workflow binds to a
+        secret or to github.token (read from every workflow), and keeps the
+        rest of the environment (PATH, HOME, TZ, LANG);
+      - the drawn read itself (render_fetch.fetch_page, the page reader's and
+        the nightly's) hands the browser that environment, driven over a
+        stub of Playwright with a stand-in key in this process's environment.
+    """
+    import ast
+    import render_fetch
+    errors = 0
+    # ---- every launch call -------------------------------------------------------
+    launchers = ("launch", "launch_persistent_context", "launch_server")
+    texted = re.compile(r"\.(?:" + "|".join(launchers) + r")\s*\(")
+    files = sorted(set(ROOT.glob("*.py")) | {f for f in (ROOT / "scripts").rglob("*.py")
+                                              if "__pycache__" not in f.parts})
+    seen, bad, said = set(), [], set()
+    for f in files:
+        rel = f.relative_to(ROOT).as_posix()
+        if rel == "scripts/selftest.py":
+            continue                       # its fakes define launch; they call none
+        src = f.read_text(errors="replace")
+        if texted.search(src):
+            said.add(rel)
+        for node in ast.walk(ast.parse(src)):
+            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and node.func.attr in launchers):
+                continue
+            seen.add(rel)
+            env = next((k.value for k in node.keywords if k.arg == "env"), None)
+            fn = getattr(env, "func", None)
+            if not (isinstance(env, ast.Call)
+                    and "browser_env" in (getattr(fn, "id", None), getattr(fn, "attr", None))):
+                bad.append(f"{rel}:{node.lineno}")
+    if bad or said != seen or "scripts/render_fetch.py" not in seen:
+        errors += fail(f"a browser is launched without env=browser_env() ({bad}), or a launch "
+                       f"was missed (named in {sorted(said - seen)}, parsed in {sorted(seen)}): "
+                       f"every browser is launched with the environment minus its secrets "
+                       f"(render_fetch.browser_env), since Playwright hands it the whole of it")
+    # ---- browser_env drops every secret a workflow hands a step -----------------
+    bound = set()
+    for wf in sorted((ROOT / ".github" / "workflows").glob("*.y*ml")):
+        bound |= set(re.findall(r"\b([A-Z_][A-Z0-9_]*)\s*[:=]\s*[\"']?\$\{\{\s*"
+                                r"(?:secrets\.|github\.token)", wf.read_text()))
+    plain = {"PATH": "/usr/bin", "HOME": "/home/runner", "TZ": "America/New_York",
+             "LANG": "C.UTF-8"}
+    got = render_fetch.browser_env(dict(plain, **{n: "selftest-not-a-secret" for n in bound}))
+    if "ANTHROPIC_API_KEY" not in bound or got != plain:
+        errors += fail(f"render_fetch.browser_env kept {sorted(set(got) - set(plain))} of the "
+                       f"names the workflows bind to secrets ({sorted(bound)}), or dropped "
+                       f"{sorted(set(plain) - set(got))}: a browser gets the environment with "
+                       f"every secret's name taken out, and nothing else taken out")
+    # ---- the drawn read hands its browser that environment ----------------------
+    spec = {"landed": "https://acmegov.example.invalid/careers/", "status": 200,
+            "text": "Careers\n", "text_content": "Careers", "links": [], "frames": []}
+    log, keep = [], {n: os.environ.get(n) for n in ("ANTHROPIC_API_KEY", "RESEND_KEY")}
+    try:
+        # stand-ins, never a key: nothing in this block can ask a model
+        os.environ.update(ANTHROPIC_API_KEY="selftest-not-a-key", RESEND_KEY="selftest-not-a-key")
+        with _fake_sync_playwright(spec, log):
+            render_fetch.fetch_page("https://acmegov.example.invalid/open")
+    except Exception as exc:                                    # noqa: BLE001
+        log.append(("raised", repr(exc)))
+    finally:
+        for n, v in keep.items():
+            if v is None:
+                os.environ.pop(n, None)
+            else:
+                os.environ[n] = v
+    launched = [kw for k, kw in log if k == "launch"]
+    env = (launched[0] if launched else {}).get("env")
+    held = sorted({"ANTHROPIC_API_KEY", "RESEND_KEY"} & set(env)) if isinstance(env, dict) else []
+    if len(launched) != 1 or not isinstance(env, dict) or held or "PATH" not in env:
+        # (names only, and only the stand-ins': the log of a public repository)
+        errors += fail(f"render_fetch's browser was launched {len(launched)} time(s), its env "
+                       f"{'a dict' if isinstance(env, dict) else 'not given'} holding {held} and "
+                       f"{'a' if isinstance(env, dict) and 'PATH' in env else 'no'} PATH "
+                       f"({[k for k, _ in log[-1:]]}): once, with this process's environment "
+                       f"and no secret in it")
     return errors
 
 
@@ -88872,6 +88970,13 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
     build_board carries page_reader.on_file (what read_boards would have
     carried: fresh, the board's own address, the company's own site), and a
     cache that cannot be written no longer takes the night's reads with it.
+
+    EACH OF on_file's GUARDS HAS A COMPANY ONLY IT KEEPS OUT (review,
+    2026-12-08: with all three deleted this check passed). x4's website moved
+    off its board's host (theirs); x5's board is inside the part of the site
+    that is x7's website (closer_claim); robots.txt now keeps us off x6's page
+    (_barred, stubbed). Each has a fresh answer on file for its own address,
+    and none is carried.
     """
     import page_reader as pr
     errors = 0
@@ -88885,7 +88990,11 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
                  website=f"https://x{i}.example.invalid",
                  ats={"type": "html", "ref": f"https://x{i}.example.invalid/careers"})
         return c
-    cos = [co(1), co(2), co(3)]
+    cos = [co(1), co(2), co(3), co(4), co(5), co(6), co(7)]
+    cos[3]["website"] = "https://x4-renamed.example.invalid"          # moved off the board's host
+    cos[4]["ats"]["ref"] = "https://x5.example.invalid/x7/careers"    # inside x7's website
+    cos[6].update(website="https://x5.example.invalid/x7",
+                  ats={"type": "html", "ref": "https://x5.example.invalid/x7/jobs"})
     today = dt.date.today()
     yday = (today - dt.timedelta(days=1)).isoformat()
     old = (today - dt.timedelta(days=pr.FRESH_DAYS + 1)).isoformat()
@@ -88898,7 +89007,9 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
     # x1 read yesterday: carried. x2 read longer ago than FRESH_DAYS: not. x3's
     # entry is for an address its board is no longer at: not.
     cache = {cos[0]["id"]: entry(cos[0], yday), cos[1]["id"]: entry(cos[1], old),
-             cos[2]["id"]: entry(cos[2], yday, "https://x3.example.invalid/old-careers")}
+             cos[2]["id"]: entry(cos[2], yday, "https://x3.example.invalid/old-careers"),
+             # x4, x5, x6: fresh, for their own address, and each held out by one guard
+             **{c["id"]: entry(c, yday) for c in cos[3:6]}}
     pages = {c["ats"]["ref"]: {"plain": _pr_view(_PR_LISTING, url=c["ats"]["ref"])} for c in cos}
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
     files.update({"companies.json": cos, "board.json": {"organizations": [], "postings": []}})
@@ -88909,7 +89020,7 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
                                                                "save_cache")):
             with _board_sandbox(files) as tmp:
                 os.environ["PAGE_READER"] = "1"
-                with _pr_world(pages, lambda user: None):
+                with _pr_world(pages, lambda user: None, allowed=lambda u: "//x6." not in u):
                     pr.CACHE = tmp / "page_reads.json"
                     pr.save_cache(cache)
                     real_fn = getattr(pr, broken)
@@ -88937,7 +89048,9 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
             errors += fail(f"the page reader ended outside its per-page net ({label}): the board "
                            f"shows {rows}, page_read {read} ({said.strip()[-160:]!r}). The role "
                            f"read yesterday stands, marked who read it; an answer older than "
-                           f"FRESH_DAYS, or for an address the board is no longer at, does not")
+                           f"FRESH_DAYS, for an address the board is no longer at, off the "
+                           f"company's own site (x4), inside another record's website (x5) or "
+                           f"for a page robots.txt now refuses (x6), does not")
     said = seen.get("its order raised", ([], {}, ""))[2]
     if "page reader: failed" not in said or "1 answer(s) on file carried" not in said:
         errors += fail(f"a reader that crashed says {said.strip()[-160:]!r}: the night says it "
@@ -88953,7 +89066,8 @@ def check_page_reader_confirms_a_drawn_listing_with_no_call() -> int:
     """With the caps reached or the API refusing, a DRAWN page that listed
     roles is drawn again and, unchanged, confirmed with no call - as a plain
     page that listed roles is - under the same LISTINGS_SHARE of the
-    browser's time.
+    browser's time; and so is a drawn page that said none are listed
+    (any READ kind), under the whole of the browser's time.
 
     It was carried unconfirmed instead, its `checked` date standing still,
     so after FRESH_DAYS of such nights (the Console's spend limit, reached
@@ -88961,7 +89075,9 @@ def check_page_reader_confirms_a_drawn_listing_with_no_call() -> int:
     page unchanged (blind review, 2026-12-08). A page that changed is drawn
     and carried (nothing can be asked); one asked longer ago than
     FRESH_DAYS is not drawn at all (it could only be confirmed by a call);
-    no browser time left, not drawn.
+    no browser time left, not drawn; past the reader's own clock
+    (MAX_MINUTES), not drawn either, while a plain page that listed roles is
+    still opened and confirmed with no call.
     """
     import page_reader as pr
     errors = 0
@@ -89002,6 +89118,34 @@ def check_page_reader_confirms_a_drawn_listing_with_no_call() -> int:
             errors += fail(f"{label}: a drawn page that listed a role was drawn {drawn} time(s), "
                            f"with {asks} call(s), and came out {o}; want drawn {want[0]}, read "
                            f"tonight {want[1]}, dated {want[2]}, its role kept and no call made")
+    # ---- a drawn page that said no roles are listed: confirmed the same way ----
+    # (review, 2026-12-08: the confirm asked for "listings", so a drawn
+    # none_posted page was carried unconfirmed on a refused night, and after
+    # FRESH_DAYS of them its page_read dropped and the desk offered the company
+    # again). Its browser time is the whole budget, not LISTINGS_SHARE.
+    two = {"id": "selftest-pr-d2", "website": "https://d2.example.invalid",
+           "ats": {"type": "html", "ref": "https://d2.example.invalid/careers"}}
+    nurl = two["ats"]["ref"]
+    nview = _pr_view(_PR_NONE, url=nurl, drawn=True)
+    none_on_file = {"url": nurl, "via": "drawn", "hash": pr.digest(pr.prepare(nview)),
+                    "kind": "none_posted", "roles": [], "dropped": 0, "why": "quoted",
+                    "asked": "2026-11-30", "checked": "2026-11-30", "tried": "2026-11-30"}
+    for label, used in (("the API refusing, a drawn page that listed no roles", 0.0),
+                        ("the API refusing, a drawn page that listed no roles, the browser past "
+                         "the listings' share", 0.6)):
+        with _pr_world({nurl: {"plain": _pr_view("a shell", url=nurl), "drawn": nview}},
+                       lambda user: _PR_NONE_ANSWER) as w:
+            rd = pr.Reader({two["id"]: dict(none_on_file)}, today="2026-12-01", budget=refused(),
+                           draw_seconds=10.0, homes={two["id"]: two["website"]})
+            rd.drawing = used * rd.draw_seconds
+            o = rd.read(two["id"], nurl) or {}
+            drawn = sum(1 for how, _ in w.fetched if how == "drawn")
+            asks = len(w.asks)
+        if (drawn, o.get("kind"), o.get("fetched"), o.get("on")) != \
+                (1, "none_posted", True, "2026-12-01") or asks:
+            errors += fail(f"{label}: drawn {drawn} time(s), {asks} call(s), came out {o}; want it "
+                           f"drawn once and, unchanged, confirmed tonight with no call (every READ "
+                           f"kind is; LISTINGS_SHARE bounds listings only)")
     # ---- the reader's own clock (MAX_MINUTES) ----------------------------------
     b = pr.Budget(150, 1.00, 0)
     many = [{"id": f"selftest-pr-m{i}", "website": f"https://m{i}.example.invalid",
@@ -89017,6 +89161,33 @@ def check_page_reader_confirms_a_drawn_listing_with_no_call() -> int:
                        f"page(s) (full: {b.full()!r}; a new Budget full: {pr.Budget().full()!r}): "
                        f"no call and no page past MAX_MINUTES, which keeps the reader inside the "
                        f"refresh job's 300 minutes")
+    # PAST THE CLOCK NOTHING IS DRAWN, not even to confirm a drawn listing (it
+    # carries what is on file); a plain page that listed roles is still opened,
+    # one request and no call, and confirmed unchanged (review, 2026-12-08: the
+    # confirm draws ran past MAX_MINUTES, bounded only by the browser's seconds)
+    plain_one = {"id": "selftest-pr-p1", "website": "https://p1.example.invalid",
+                 "ats": {"type": "html", "ref": "https://p1.example.invalid/careers"}}
+    purl = plain_one["ats"]["ref"]
+    pview = _pr_view(_PR_LISTING, url=purl)
+    pages = {url: {"plain": _pr_view("a shell", url=url), "drawn": view},
+             purl: {"plain": pview}}
+    on_file = {one["id"]: entry(),
+               plain_one["id"]: dict(entry(h=pr.digest(pr.prepare(pview))), url=purl, via="plain",
+                                     roles=[{"title": "Analytics Engineer", "location": "",
+                                             "url": purl}])}
+    late = pr.Budget(150, 1.00, 0)
+    with _pr_world(pages, lambda user: _PR_LISTING_ANSWER) as w:
+        pr.save_cache(on_file)
+        out = pr.read_boards([one, plain_one], today="2026-12-01", budget=late, workers=1,
+                             draw_seconds=600.0)
+        asks, fetched = len(w.asks), sorted(w.fetched)
+    got = {k[-2:]: (o.get("fetched"), o.get("on"), len(o.get("roles") or [])) for k, o in out.items()}
+    if asks or fetched != [("plain", purl)] \
+            or got != {"d1": (False, "2026-11-30", 1), "p1": (True, "2026-12-01", 1)}:
+        errors += fail(f"a run past MAX_MINUTES made {asks} call(s), fetched {fetched} and came out "
+                       f"{got}: no call and no draw starts after the clock - the drawn listing "
+                       f"carries what is on file - and the plain listing is opened once and "
+                       f"confirmed with no call")
     return errors
 
 
@@ -89031,6 +89202,15 @@ def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
     next gave the same role a new id: a new first-seen day, a broken saved
     link, a "new" role in the digest (blind review, 2026-12-08). A place no
     longer on the page stays out; a place tonight's answer adds is taken.
+
+    ONLY THE ROLE'S OWN PLACE (page_reader.own_place). judge()'s window holds
+    the next role's line too, so "Account Executive | Denver, CO" over "Sales
+    Engineer | Austin, TX", with Austin on file for the first and tonight's
+    answer naming none, put Austin on the Account Executive (review,
+    2026-12-08). A place is put back from the role's own row, or from a line of
+    its own just below a title that stands alone, across nothing but the job's
+    furniture; never from another title's row, across another title, past a
+    different place below, or from above.
     """
     import build_board as bb
     import page_reader as pr
@@ -89050,6 +89230,17 @@ def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
     terse = {"page_kind": "listings", "none_quote": "",
              "roles": [dict(r, location="") for r in _PR_LISTING_ANSWER["roles"]]}
     moved = _PR_LISTING.replace("Austin, TX\n", "")
+    tail = ("\nAcme Gov has made permitting software for local government for twenty years, "
+            "and this paragraph is here so that the page is long enough to be read as a page.")
+    rows = "Careers at Acme Gov\nAccount Executive | Denver, CO\nSales Engineer | Austin, TX" + tail
+
+    def role(title, place):
+        return {"title": title, "location": place, "url": _PR_HOME}
+
+    def said(*pairs):
+        return {"page_kind": "listings", "none_quote": "",
+                "roles": [{"title": t, "location": pl, "url": ""} for t, pl in pairs]}
+    ae_blank = said(("Account Executive", ""), ("Sales Engineer", "Austin, TX"))
     for label, text, on_file, answer, want in (
             ("the page unchanged beside the roles, the answer without places",
              _PR_LISTING + "\nOne more line.", first["roles"], terse,
@@ -89061,7 +89252,38 @@ def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
             ("places tonight that the answer on file did not have",
              _PR_LISTING + "\nOne more line.", bare, _PR_LISTING_ANSWER,
              [("Analytics Engineer", "Remote (U.S.)"),
-              ("Senior Account Executive, Public Sector", "Austin, TX")])):
+              ("Senior Account Executive, Public Sector", "Austin, TX")]),
+            ("the place on file is the next role's row",
+             rows, [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is on the role's own row",
+             rows, [role("Account Executive", "Denver, CO"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", "Denver, CO"), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is past another title's row that reads as furniture",
+             "Careers at Acme Gov\nAccount Executive\nSales Engineer | Full-time\nAustin, TX" + tail,
+             [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is past a different place below the title",
+             "Careers at Acme Gov\nAccount Executive\nDenver, CO\nAustin, TX\nSales Engineer" + tail,
+             [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is above the title, below another",
+             "Careers at Acme Gov\nSales Engineer\nAustin, TX\nAccount Executive\nDenver, CO" + tail,
+             [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the role's own row shows another place, the one on file on the line below",
+             "Careers at Acme Gov\nAccount Executive | Denver, CO\nAustin, TX\nSales Engineer" + tail,
+             [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is past a row of a title the answer names (no title word in it)",
+             "Careers at Acme Gov\nAccount Executive\nBookkeeper | Part-time\nAustin, TX" + tail,
+             [role("Account Executive", "Austin, TX"), role("Bookkeeper", "Austin, TX")],
+             said(("Account Executive", ""), ("Bookkeeper", "Austin, TX")),
+             [("Account Executive", ""), ("Bookkeeper", "Austin, TX")]),
+            ("the place on file is past a row that reads as a title no answer names",
+             "Careers at Acme Gov\nAccount Executive\nSolutions Architect | Full-time\nAustin, TX"
+             + tail, [role("Account Executive", "Austin, TX")],
+             said(("Account Executive", "")), [("Account Executive", "")])):
         view = _pr_view(text, _PR_LISTING_LINKS)
         pages = {_PR_HOME: {"plain": view, "drawn": dict(view, drawn=True)}}
         with _pr_world(pages, lambda user: answer) as w:
@@ -89072,9 +89294,11 @@ def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
         got = [(r["title"], r["location"]) for r in roles]
         if asks != 1 or got != want:
             errors += fail(f"{label}: asked {asks} time(s), read as {got}, want {want}. A place "
-                           f"on file stays while the page shows it beside the role (the id "
-                           f"hashes it), one gone from the page goes, one the answer adds is "
-                           f"taken")
+                           f"on file stays while the page shows it as the role's own - on its "
+                           f"row, or on a line of its own just below a title that stands alone, "
+                           f"across nothing but the job's furniture (the id hashes it); one gone "
+                           f"from the page, or on another role's line, goes; one the answer adds "
+                           f"is taken")
         elif on_file is first["roles"] and text != moved and ids(roles) != ids(first["roles"]):
             errors += fail(f"{label}: the roles' ids moved ({ids(first['roles'])} to "
                            f"{ids(roles)}), so each is a new role to the board")
@@ -89095,6 +89319,15 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
     run as GitHub runs it (bash -eo pipefail) against a throwaway origin that
     moved meanwhile, for a night that failed in the build, one whose data
     commit was made and never pushed, and one where the reader read nothing.
+
+    BY RECORD, NEVER BY COPY. The step copied the runner's page_reads.json over
+    main's, so a record main gained since the night began was lost (review,
+    2026-12-08: the night began with {c1}, main gained c5, the runner wrote
+    {c1, c9}, main ended {c1, c9}). Two more nights: main gained a record the
+    runner never saw (kept beside the runner's), and main read a page the
+    runner also read, differently (main's record stands; the runner's other
+    records and its bill are still kept). merge_decisions.py --carry, which
+    the step calls, is copied into the throwaway repository as it is here.
     """
     errors = 0
     _, _, steps, build = _refresh_build_step()
@@ -89131,13 +89364,29 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
                            text=True)
         return r.stdout if r.returncode == 0 else None
 
-    def night(name, *, read: bool, committed: bool):
+    def reads(doc):
+        # page_reader.save_cache's own format (a string: a file that is not JSON)
+        return doc if isinstance(doc, str) else \
+            json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    start = {"a": {"kind": "listings"}}
+    tonight = {"a": {"kind": "listings"}, "b": {"kind": "none_posted"}, "c9": {"kind": "listings"}}
+    # the step runs `python scripts/merge_decisions.py`: a python by that name, and
+    # the resolver's files as they are in this checkout, committed in the fixture
+    shim = tmp / "bin"
+    shim.mkdir()
+    (shim / "python").write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+    (shim / "python").chmod(0o755)
+
+    def night(name, *, read: bool, committed: bool, main_reads=None):
         origin = tmp / f"{name}.git"
         _git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
         seed = _git_repo(tmp / f"{name}-seed")
         (seed / "data").mkdir()
+        (seed / "scripts").mkdir()
+        for f in ("merge_decisions.py", "merge_data.py", "journal.py"):
+            shutil.copy2(ROOT / "scripts" / f, seed / "scripts" / f)
         (seed / "data" / "llm_log.jsonl").write_text(line(1) + "\n" + line(2) + "\n")
-        (seed / "data" / "page_reads.json").write_text('{"a": {"kind": "listings"}}\n')
+        (seed / "data" / "page_reads.json").write_text(reads(start))
         (seed / "data" / "board.json").write_text('{"night": "yesterday"}\n')
         (seed / "data" / "news.json").write_text('{"swept": 1}\n')
         _git(seed, "add", "-A")
@@ -89147,13 +89396,12 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
         _git(tmp, "clone", "-q", str(origin), str(runner))
         _git(runner, "config", "user.name", "selftest")
         _git(runner, "config", "user.email", "selftest@localhost")
-        start = _git(runner, "rev-parse", "HEAD").strip()
+        sha = _git(runner, "rev-parse", "HEAD").strip()
         # tonight on the runner: the build wrote a board; the reader (if it read)
         # rewrote its cache and logged two calls
         (runner / "data" / "board.json").write_text('{"night": "tonight"}\n')
         if read:
-            (runner / "data" / "page_reads.json").write_text('{"a": {"kind": "listings"}, '
-                                                             '"b": {"kind": "none_posted"}}\n')
+            (runner / "data" / "page_reads.json").write_text(reads(tonight))
             with open(runner / "data" / "llm_log.jsonl", "a") as fh:
                 fh.write(line(5) + "\n" + line(6) + "\n")
         if committed:
@@ -89163,10 +89411,13 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
         (seed / "data" / "news.json").write_text('{"swept": 2}\n')
         with open(seed / "data" / "llm_log.jsonl", "a") as fh:
             fh.write(line(3) + "\n")
+        if main_reads is not None:
+            (seed / "data" / "page_reads.json").write_text(reads(main_reads))
         _git(seed, "commit", "-q", "-am", "meanwhile")
         _git(seed, "push", "-q", str(origin), "main")
         before = _git(origin, "rev-parse", "main").strip()
-        env = dict(os.environ, RUNNER_TEMP=str(tmp / f"{name}-rt"), GITHUB_SHA=start)
+        env = dict(os.environ, RUNNER_TEMP=str(tmp / f"{name}-rt"), GITHUB_SHA=sha,
+                   PATH=str(shim) + os.pathsep + os.environ.get("PATH", ""))
         (tmp / f"{name}-rt").mkdir()
         r = subprocess.run([bash, "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
                            cwd=runner, env=env, capture_output=True, text=True, timeout=120)
@@ -89177,17 +89428,27 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
                 {p: show(origin, f"data/{p}") for p in ("llm_log.jsonl", "page_reads.json",
                                                          "board.json", "news.json")})
     try:
-        for name, read, committed in (("build-failed", True, False),
-                                      ("never-pushed", True, True),
-                                      ("nothing-read", False, False)):
-            rc, said, touched, got = night(name, read=read, committed=committed)
+        gained = dict(start, c5={"kind": "listings"})
+        both = dict(start, b={"kind": "listings", "roles": [{"title": "Analytics Engineer"}]})
+        for name, read, committed, main_reads, want_reads in (
+                ("build-failed", True, False, None, tonight),
+                ("never-pushed", True, True, None, tonight),
+                ("nothing-read", False, False, None, start),
+                # main gained c5 meanwhile: kept beside the runner's b and c9
+                ("main-gained-a-record", True, False, gained, dict(tonight, **gained)),
+                # main read b too, differently: main's b stands, the runner's c9 is kept
+                ("main-read-the-same-page", True, False, both, dict(tonight, b=both["b"])),
+                # main's copy is not JSON: nothing is carried onto it, and the bill still goes
+                ("met-an-unreadable-cache-on-main", True, False, "{not json\n", "{not json\n")):
+            rc, said, touched, got = night(name, read=read, committed=committed,
+                                           main_reads=main_reads)
             spend = [line(i) for i in ((1, 2, 3, 5, 6) if read else (1, 2, 3))]
-            reads = ('{"a": {"kind": "listings"}, "b": {"kind": "none_posted"}}\n' if read
-                     else '{"a": {"kind": "listings"}}\n')
-            want_touched = sorted(["data/llm_log.jsonl", "data/page_reads.json"]) if read else []
+            want_touched = sorted(["data/llm_log.jsonl"] + (["data/page_reads.json"]
+                                                            if isinstance(want_reads, dict) else [])
+                                  ) if read else []
             if rc != 0 or sorted(touched) != want_touched \
                     or (got["llm_log.jsonl"] or "").splitlines() != spend \
-                    or got["page_reads.json"] != reads \
+                    or got["page_reads.json"] != reads(want_reads) \
                     or got["board.json"] != '{"night": "yesterday"}\n' \
                     or got["news.json"] != '{"swept": 2}\n':
                 errors += fail(f"refresh.yml's keep step on a night that {name.replace('-', ' ')} "
@@ -89195,8 +89456,28 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
                                f"spend log {len((got['llm_log.jsonl'] or '').splitlines())} line(s) "
                                f"(want {len(spend)}), page_reads {got['page_reads.json']!r}, board "
                                f"{got['board.json']!r}, news {got['news.json']!r}. Main keeps its own "
-                               f"lines and gains the reader's, takes the reader's cache, and nothing "
-                               f"else the run wrote; a night that read nothing changes nothing")
+                               f"lines and gains the reader's, gains the records the reader changed "
+                               f"beside every record main has (main's where both changed one; want "
+                               f"{want_reads if isinstance(want_reads, str) else sorted(want_reads)}), "
+                               f"and nothing else the run wrote; a night that read nothing changes "
+                               f"nothing")
+        # --carry puts onto main only the files on its list (merge_decisions.CARRY)
+        import merge_decisions as MD
+        keep_root, MD.ROOT = MD.ROOT, tmp / "carry"
+        try:
+            (tmp / "carry" / "data").mkdir(parents=True)
+            other = tmp / "carry" / "data" / "companies.json"
+            other.write_text('{"x": {"name": "main"}}\n')
+            (tmp / "mine.json").write_text('{"x": {"name": "the run"}, "y": {"name": "new"}}\n')
+            (tmp / "start.json").write_text('{"x": {"name": "main"}}\n')
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                rc = MD.carry("data/companies.json", str(tmp / "start.json"), str(tmp / "mine.json"))
+            if rc != 1 or other.read_text() != '{"x": {"name": "main"}}\n':
+                errors += fail(f"merge_decisions --carry put data/companies.json onto main (rc {rc}): "
+                               f"it carries only the files on its list, CARRY, whose rule (main's "
+                               f"record stands where both changed one) was written for them")
+        finally:
+            MD.ROOT = keep_root
     except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
         errors += fail(f"the keep step's fixture could not be built or run: {exc}")
     finally:
@@ -89809,6 +90090,7 @@ def main() -> int:
     errors += check_every_coverage_reader_knows_page_read()
     errors += check_page_read_trial_is_inert_and_holds_no_text()
     errors += check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word()
+    errors += check_no_browser_is_launched_with_a_secret()
     errors += check_page_reader_reads_only_the_companys_own_page()
     errors += check_page_reader_gives_every_page_its_turn()
     errors += check_page_reader_none_posted_needs_the_whole_page_and_a_plain_sentence()

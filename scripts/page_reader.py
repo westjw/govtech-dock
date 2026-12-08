@@ -96,7 +96,8 @@ IT NEVER MAKES A NIGHT WORSE. Three calls in a row with nothing back (the API
 refusing: a spend limit, the key, rate limits) stop the asking for the night
 (FAILS_IN_A_ROW), and so does MAX_MINUTES of wall clock; a page whose turn does
 not come keeps what is on file; no page is opened or drawn once the caps are
-reached unless its listings are on file to confirm with no call. A crash
+reached unless its listings are on file to confirm with no call, and past
+MAX_MINUTES nothing is drawn at all (a plain open to confirm still is). A crash
 outside the per-page net carries what is on file (on_file, from build_board).
 A page that holds a frame is named in the summary for the wiring door
 (find_site_boards.py --only), never wired from here. A night whose data commit
@@ -165,13 +166,17 @@ MAX_USD = 1.00
 # retries). Without it a night that hit the limit at call 20 asked 130 more
 # times, each one a logged failure and, for a 429, half a minute of backoff.
 FAILS_IN_A_ROW = 3
-# THE READER'S WHOLE WALL CLOCK, from the Budget's making: no call and no draw
-# starts after it. Its pages and calls measured about ten minutes for 276
-# calls (2026-12-08), and the refresh job is killed at 300 minutes with the
-# night's crawl not yet committed. Every call ANSWERED, each after llm.py's
-# backoff and a Retry-After, never trips FAILS_IN_A_ROW: 150 of them at three
-# minutes each is seven hours. One call already started may still run past it
-# (llm.py's own timeout and retries: at most about half an hour).
+# THE READER'S WHOLE WALL CLOCK, from the Budget's making: no call and no
+# browser draw starts after it (Budget.late), not even a draw that would
+# confirm a listing with no call. What still runs: the plain open of a page
+# whose listings are on file (one request, no call; unchanged, it is
+# confirmed), and the carrying of what is on file. Its pages and calls
+# measured about ten minutes for 276 calls (2026-12-08), and the refresh job
+# is killed at 300 minutes with the night's crawl not yet committed. Every
+# call ANSWERED, each after llm.py's backoff and a Retry-After, never trips
+# FAILS_IN_A_ROW: 150 of them at three minutes each is seven hours. One call
+# or draw already started may still run past it (llm.py's own timeout and
+# retries: at most about half an hour; a draw, render_fetch's timeouts).
 MAX_MINUTES = 60
 THIN = 400                      # under this the plain page is a shell: draw it
 LISTINGS_SHARE = 0.5            # of the browser's time, for pages that listed roles
@@ -1324,6 +1329,49 @@ def judge(answer, page: dict) -> dict:
     return {"kind": "listings", "roles": kept, "dropped": dropped, "why": ""}
 
 
+def own_place(title: str, place: str, page: dict, titles=()) -> bool:
+    """Is `place` on the page as THIS role's place, and nobody else's?
+
+      - on the role's own line: a segment of a line that names the title
+        beside other segments ("Account Executive | Denver, CO"). A role on a
+        row like that has its place on the row or none: a place elsewhere is
+        another row's, and never put on it;
+      - or, when the role's line is the title alone, a line that is the place
+        and nothing else, just BELOW it, with nothing between but the job's
+        own furniture: a line that says how the job is held or when it was
+        posted (JOB_META) and names no title - not a role's in `titles` (the
+        answer's and the file's, normalised) and none that reads as one.
+
+    For Reader._steady, which puts back a place tonight's answer did not
+    give; judge()'s window for a place the model DID give is wider, a line
+    above the title to two below."""
+    t, p = _norm(title), _norm(place)
+    if not t or not p:
+        return False
+    lines = page["text"].splitlines()
+    index, _ = _units(page["text"])
+
+    def names_a_title(ln: str) -> bool:
+        units = {_norm(s.strip(" .:;,")) for s in [ln] + _SEP.split(ln)}
+        return bool(units & (set(titles) - {t})) or _title_word(ln)
+
+    for i, _ in index.get(t, ()):
+        own = lines[i].strip()
+        if _norm(own.strip(" .:;,")) != t:
+            # a row: the place is one of its segments, or this role has none here
+            if p in {_norm(s.strip(" .:;,")) for s in _SEP.split(own)}:
+                return True
+            continue
+        for j in (i + 1, i + 2):
+            if j >= len(lines):
+                break
+            if _norm(lines[j].strip().strip(" .:;,")) == p:
+                return True
+            if not JOB_META.search(lines[j]) or names_a_title(lines[j]):
+                break
+    return False
+
+
 # ------------------------------------------------------------- the budget
 
 class Budget:
@@ -1346,6 +1394,13 @@ class Budget:
             return f"{self.calls} calls, at this run's cap of {self.max_calls}"
         if self.usd >= self.max_usd:
             return f"${self.usd:.2f} spent, at this run's cap of ${self.max_usd:.2f}"
+        return self.late()
+
+    def late(self) -> str:
+        """The reader's own clock alone (MAX_MINUTES): past it no call and no
+        browser draw starts, not even a draw that would confirm a listing with
+        no call (Reader._draw); the other caps stop the calls and leave that
+        confirm its draw."""
         if time.monotonic() - self.started >= self.max_minutes * 60:
             return f"{self.max_minutes:.0f} minutes gone, at this run's cap (MAX_MINUTES)"
         return ""
@@ -1615,15 +1670,26 @@ class Reader:
         new id: a new first-seen day, a broken saved link, a "new" role in the
         digest, and the old id in removed.json (blind review, 2026-12-08).
         A place once read stays while the page shows it; an answer that names
-        a place the one on file did not is taken as it is."""
+        a place the one on file did not is taken as it is.
+
+        PUT BACK ONLY WHERE IT IS THE ROLE'S OWN (own_place), which is
+        narrower than judge()'s window: that window (a line above the title to
+        two below) also holds the NEXT role's line, so "Account Executive |
+        Denver, CO" over "Sales Engineer | Austin, TX", with Austin on file
+        for the first and tonight's answer naming none, put Austin back on
+        the Account Executive (review, 2026-12-08)."""
         was: dict = {}
         for r in prior.get("roles") or []:
             if isinstance(r, dict) and r.get("location"):
                 was.setdefault((_norm(r.get("title") or ""), _url_key(r.get("url") or "")),
                                r["location"])
-        fill = [r if r.get("location")
-                else dict(r, location=was.get((_norm(r["title"]), _url_key(r["url"])), ""))
-                for r in res["roles"]]
+        titles = {_norm(r.get("title") or "") for r in list(prior.get("roles") or []) + res["roles"]
+                  if isinstance(r, dict)}
+        fill = []
+        for r in res["roles"]:
+            place = "" if r.get("location") else was.get((_norm(r["title"]), _url_key(r["url"])), "")
+            fill.append(dict(r, location=place) if place and own_place(r["title"], place, page, titles)
+                        else r)
         if not was or fill == res["roles"]:
             return res
         again = judge({"page_kind": "listings", "none_quote": "", "roles": fill}, page)
@@ -1734,16 +1800,25 @@ class Reader:
         if not can_draw() or self.drawing >= self.draw_seconds * (LISTINGS_SHARE if listed else 1.0):
             self._count("waiting for a browser turn")
             return settle()
-        # ...EXCEPT A DRAWN PAGE THAT LISTED ROLES, ASKED INSIDE FRESH_DAYS:
-        # drawn again and unchanged, it is confirmed with no call, as a plain
-        # page that listed roles is (read_boards' `plain`), under the same
-        # LISTINGS_SHARE of the browser's time. Without this a night the API
-        # refused (FAILS_IN_A_ROW, from its third call) carried every drawn
-        # listing unconfirmed, and after FRESH_DAYS of such nights - the
-        # Console's limit, reached 2026-12-08, holds to the month's end - its
-        # roles left the board with the page unchanged (blind review).
-        confirm = listed and e.get("via") == "drawn" and fresh(e.get("asked"), self.today)
-        if self.budget.full() and not confirm:
+        # ...EXCEPT A DRAWN PAGE THAT READ (listed roles, or said none are
+        # listed), ASKED INSIDE FRESH_DAYS: drawn again and unchanged, it is
+        # confirmed with no call, as a plain page that listed roles is
+        # (read_boards' `plain`) - a listing under the same LISTINGS_SHARE of
+        # the browser's time, a page that listed none under the whole of it.
+        # Without this a night the API refused (FAILS_IN_A_ROW, from its third
+        # call) carried every drawn read unconfirmed, and after FRESH_DAYS of
+        # such nights - the Console's limit, reached 2026-12-08, holds to the
+        # month's end - a listing's roles left the board with the page
+        # unchanged (blind review), and a page that listed none lost its
+        # page_read and the desk offered the company again (review, 2026-12-08:
+        # this asked for "listings" only).
+        confirm = bool(e) and e.get("kind") in READ and e.get("via") == "drawn" \
+            and fresh(e.get("asked"), self.today)
+        # ...AND NOTHING IS DRAWN PAST THE READER'S OWN CLOCK (MAX_MINUTES), not
+        # even to confirm: the confirm draws were bounded by the browser's
+        # seconds alone, so "no draw starts after MAX_MINUTES" was not true
+        # (review, 2026-12-08). The page carries what is on file instead.
+        if (self.budget.full() and not confirm) or self.budget.late():
             self._count("not asked")
             return settle()
         self._turn(cid, url)

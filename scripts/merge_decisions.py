@@ -2,6 +2,7 @@
 """Resolve a rebase conflict in a decision file by keeping BOTH sides' keys.
 
     python3 scripts/merge_decisions.py --resolve      # inside a stopped rebase
+    python3 scripts/merge_decisions.py --carry PATH START MINE   # see carry()
 
 WHY A RULING FROM A PHONE COULD VANISH WITH NO ERROR ANYWHERE. rule.js
 commits a ruling to main the moment it is made. The nightly refresh runs for
@@ -217,10 +218,75 @@ def resolve() -> int:
     return rc
 
 
+# WHAT --carry MAY PUT ONTO MAIN, and how each file is written: an allow-list,
+# each with its writer's own format (page_reader.save_cache: indent 1, sorted
+# keys, unescaped), so a carried file is the bytes the next night writes.
+CARRY = {"data/page_reads.json": {"indent": 1, "sort_keys": True, "ensure_ascii": False}}
+
+
+def _doc(path) -> object:
+    """A file's JSON, "absent" for no file, None for one that is not JSON."""
+    try:
+        return json.loads(pathlib.Path(path).read_text())
+    except FileNotFoundError:
+        return "absent"
+    except (OSError, ValueError):
+        return None
+
+
+def carry(path: str, start_file: str, mine_file: str) -> int:
+    """Carry the records a run changed in `path` onto the working tree's copy
+    of it (main as it is now), record by record, keeping every record main has.
+
+        python3 scripts/merge_decisions.py --carry data/page_reads.json START MINE
+
+    START is the file as the run began (its checkout, $GITHUB_SHA) and MINE as
+    the run left it. refresh.yml's last step keeps the page reader's answers
+    on a night the data commit did not happen; it copied MINE over main's, so
+    a record main gained since START was silently lost (review, 2026-12-08:
+    START {c1}, main {c1, c5}, the run {c1, c9}; main ended {c1, c9}).
+
+    THE RULE IS merge_data's, the one a conflicted rebase is settled by
+    (resolve, above): a record changed on one side takes that side's, a record
+    added on either side is added. A record BOTH sides changed differently
+    keeps MAIN's, and is named: another writer's record is never overwritten,
+    and the run's answer for that page is asked again on a later night. The
+    data commit stops for a person there; this step is the night's last
+    chance to keep the run's other answers and its bill, so it does not.
+
+    Returns 1, writing nothing, for a file not on the CARRY list or a side
+    that is not a JSON object."""
+    import merge_data
+    if path not in CARRY:
+        print(f"  {path}: not a file --carry may put onto main ({', '.join(sorted(CARRY))})",
+              file=sys.stderr)
+        return 1
+    start, mine, main = _doc(start_file), _doc(mine_file), _doc(ROOT / path)
+    start = {} if start == "absent" else start
+    main = {} if main == "absent" else main
+    if not all(isinstance(d, dict) for d in (start, mine, main)):
+        print(f"  {path}: a side is not a JSON object; main's copy is left as it is",
+              file=sys.stderr)
+        return 1
+    merged, conflicts = merge_data.merge_dict(start, mine, main, path)
+    for c in conflicts:
+        print(f"  {c}: main's record stands", file=sys.stderr)
+    (ROOT / path).write_text(json.dumps(merged, **CARRY[path]) + "\n")
+    changed = sum(1 for k in set(mine) | set(start) if mine.get(k) != start.get(k))
+    print(f"  {path}: carried the {changed} record(s) the run changed (added, rewrote or "
+          f"dropped) onto main's {len(main)}; {len(merged)} now")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--resolve", action="store_true")
+    ap.add_argument("--carry", nargs=3, metavar=("PATH", "START", "MINE"),
+                    help="carry the records a run changed in PATH (START to MINE) onto "
+                         "the working tree's PATH, record by record")
     a = ap.parse_args()
+    if a.carry:
+        return carry(*a.carry)
     if not a.resolve:
         ap.error("--resolve, inside a stopped rebase")
     return resolve()
