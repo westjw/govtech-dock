@@ -5678,6 +5678,131 @@
   "read_on": "2026-12-08",
   "by": "agent:market-map-2026-12-08"
  },
+ "adobe": {
+  "does": "Adobe sells creative software (Creative Cloud, Photoshop, Premiere, Illustrator, Firefly), document software (Acrobat) and marketing and customer-experience software (Experience Cloud, GenStudio). Buyers are individual creators, students and businesses.",
+  "buyers_why": "The homepage title is 'Creative, marketing and document management solutions'. The homepage pitches products for creators, businesses and beyond, plus an 'Adobe for Business' enterprise line, and it shows discounts for individual students and teachers. No government, state-and-local or education-institution line appears on the pages read. The business site (business.adobe.com), where industry pages would be, did not answer the crawler, and www.adobe.com/government.html returned 404.",
+  "generic_title_rule": "An engineer, designer, PM or seller here works on products sold to consumers, creators and enterprises, so a role with no buyer words is not SLED. Only a role whose own words name state and local government, SLED or education institutions might count.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "SLED",
+   "state and local",
+   "public sector",
+   "education"
+  ],
+  "non_gov_markers": [
+   "enterprise",
+   "commercial",
+   "Creative Cloud",
+   "Experience Cloud",
+   "Digital Media",
+   "consumer"
+  ],
+  "federal_markers": [
+   "federal",
+   "DoD"
+  ],
+  "sources": [
+   {
+    "url": "https://www.adobe.com",
+    "quote": "Bring any idea to life with products for creators, businesses, and beyond."
+   },
+   {
+    "url": "https://www.adobe.com",
+    "quote": "Orchestrate customer experiences with AI."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)"
+ },
+ "boomi": {
+  "does": "Boomi sells an enterprise integration and data platform: iPaaS, API management, data hub, B2B/EDI, and agent management and AI-agent tools for connecting applications and data. Its buyers are businesses of every size across industries, with industry lines for public sector and higher education.",
+  "buyers_why": "Boomi cites 30,000+ customers and pricing for SMBs to enterprise. Its industry menu lists Manufacturing, Healthcare and Life Sciences, Retail & CPG, Financial Services, Higher Education, Public Sector, Energy and Utilities, and Automotive, so public sector and higher ed are two of eight. The Public Sector page targets local government (311, waste management, citizen records) and cites FedRAMP. Its quoted government customers are Norwegian and Australian bodies, not US agencies. Private business dominates.",
+  "generic_title_rule": "An engineer, product, support or AE role here builds an integration platform sold mostly to private businesses: not SLED. Count a role only if its own words name state and local government, SLED, public sector or higher education. Roles naming federal, FedRAMP or a clearance are federal and out.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Public Sector",
+   "Higher Education"
+  ],
+  "gov_markers": [
+   "SLED",
+   "state and local",
+   "public sector",
+   "higher education",
+   "government",
+   "K-12"
+  ],
+  "non_gov_markers": [
+   "enterprise",
+   "commercial",
+   "mid-market",
+   "SMB",
+   "manufacturing",
+   "retail",
+   "financial services"
+  ],
+  "federal_markers": [
+   "federal",
+   "FedRAMP",
+   "clearance",
+   "DoD"
+  ],
+  "sources": [
+   {
+    "url": "https://boomi.com/",
+    "quote": "See why 30,000+ customers choose Boomi"
+   },
+   {
+    "url": "https://boomi.com/",
+    "quote": "Flexible pricing for SMBs to enterprise"
+   },
+   {
+    "url": "https://boomi.com/solutions/industries/public-sector/",
+    "quote": "Connect 311, CRM, and back-office systems to enable AI agents to answer inquiries, file requests, and resolve resident requests 24/7."
+   },
+   {
+    "url": "https://boomi.com/solutions/industries/public-sector/",
+    "quote": "Stay compliant with FedRAMP and HIPAA requirements."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)"
+ },
+ "initlive": {
+  "does": "Sells volunteer management software (scheduling, sign-ups, check-in, background checks, impact reporting) as part of Bloomerang's giving platform, marketed to nonprofits for coordinating volunteers and converting them into donors.",
+  "buyers_why": "The pages describe customers exclusively as nonprofits (e.g., 'volunteer management software is a system that helps nonprofits recruit, schedule, communicate with, and track volunteers', testimonials from animal clinics, healthcare nonprofits). There is no mention of government agencies, municipalities, schools, or public-sector buyers anywhere on these pages.",
+  "generic_title_rule": "A generic title like 'Account Executive' at this company would mean selling Bloomerang's nonprofit fundraising/donor/volunteer management software to nonprofit organizations broadly, not to government or education entities specifically\u2014these pages show no state/local/education buyer segment at all.",
+  "buyers": "business-first",
+  "confidence": "high",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "nonprofit",
+   "fundraising",
+   "donor",
+   "volunteer management",
+   "giving platform"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://bloomerang.com/volunteer",
+    "quote": "Volunteer management software is a system that helps nonprofits recruit, schedule, communicate with, and track volunteers in one place."
+   },
+   {
+    "url": "https://bloomerang.com/company",
+    "quote": "Bloomerang helps nonprofits raise more and inspire generosity with the built for purpose giving platform and expert team fueled by passion for your mission."
+   },
+   {
+    "url": "https://bloomerang.com/company/referral",
+    "quote": "You know other nonprofits facing challenges with fundraising and donor management."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
+ },
  "3-gis": {
   "does": "Enterprise network-management software built on Esri (3-GIS Web, Mobile, Admin, SPANS, MIMS, Productivity, Lifecycle). It covers telecom fiber networks and electric and gas utilities: planning and design, asset inventory, field inspections, work management and joint-use (pole attachment) management, plus services and data migration. SAM acquired it in November 2026.",
   "buyers_why": "The site says its software is for telecom, electric and gas organizations, and its two solution menus are Telecom and Utilities. The named customers are fiber and telecom operators (Waterloo Fiber, Emerald Broadband, TDC NET in Denmark, Oman Broadband) and one public utility, Modesto Irrigation District. No government, municipal broadband or state-and-local line is named. Fiber ISPs, foreign telecoms and investor-owned electric and gas utilities are private buyers. Some municipal or district utilities may buy the utility products, but no share is stated and only one is named.",
@@ -5763,44 +5888,6 @@
    {
     "url": "https://acentra.com/commercial-solutions?hsLang=en",
     "quote": "We support health plans, employers, providers, insurers, pharmacy benefit managers, workers\u2019 compensation organizations, hospitals, universities, law firms, and other businesses."
-   }
-  ],
-  "read_on": "2026-12-08",
-  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)"
- },
- "adobe": {
-  "does": "Adobe sells creative software (Creative Cloud, Photoshop, Premiere, Illustrator, Firefly), document software (Acrobat) and marketing and customer-experience software (Experience Cloud, GenStudio). Buyers are individual creators, students and businesses.",
-  "buyers_why": "The homepage title is 'Creative, marketing and document management solutions'. The homepage pitches products for creators, businesses and beyond, plus an 'Adobe for Business' enterprise line, and it shows discounts for individual students and teachers. No government, state-and-local or education-institution line appears on the pages read. The business site (business.adobe.com), where industry pages would be, did not answer the crawler, and www.adobe.com/government.html returned 404.",
-  "generic_title_rule": "An engineer, designer, PM or seller here works on products sold to consumers, creators and enterprises, so a role with no buyer words is not SLED. Only a role whose own words name state and local government, SLED or education institutions might count.",
-  "buyers": "business-first",
-  "confidence": "medium",
-  "gov_line": [],
-  "gov_markers": [
-   "SLED",
-   "state and local",
-   "public sector",
-   "education"
-  ],
-  "non_gov_markers": [
-   "enterprise",
-   "commercial",
-   "Creative Cloud",
-   "Experience Cloud",
-   "Digital Media",
-   "consumer"
-  ],
-  "federal_markers": [
-   "federal",
-   "DoD"
-  ],
-  "sources": [
-   {
-    "url": "https://www.adobe.com",
-    "quote": "Bring any idea to life with products for creators, businesses, and beyond."
-   },
-   {
-    "url": "https://www.adobe.com",
-    "quote": "Orchestrate customer experiences with AI."
    }
   ],
   "read_on": "2026-12-08",
@@ -6343,60 +6430,6 @@
    {
     "url": "https://binti.com/contract-vehicles",
     "quote": "While most clients directly contract with us, we are also on various state and local contract vehicles."
-   }
-  ],
-  "read_on": "2026-12-08",
-  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)"
- },
- "boomi": {
-  "does": "Boomi sells an enterprise integration and data platform: iPaaS, API management, data hub, B2B/EDI, and agent management and AI-agent tools for connecting applications and data. Its buyers are businesses of every size across industries, with industry lines for public sector and higher education.",
-  "buyers_why": "Boomi cites 30,000+ customers and pricing for SMBs to enterprise. Its industry menu lists Manufacturing, Healthcare and Life Sciences, Retail & CPG, Financial Services, Higher Education, Public Sector, Energy and Utilities, and Automotive, so public sector and higher ed are two of eight. The Public Sector page targets local government (311, waste management, citizen records) and cites FedRAMP. Its quoted government customers are Norwegian and Australian bodies, not US agencies. Private business dominates.",
-  "generic_title_rule": "An engineer, product, support or AE role here builds an integration platform sold mostly to private businesses: not SLED. Count a role only if its own words name state and local government, SLED, public sector or higher education. Roles naming federal, FedRAMP or a clearance are federal and out.",
-  "buyers": "business-first",
-  "confidence": "medium",
-  "gov_line": [
-   "Public Sector",
-   "Higher Education"
-  ],
-  "gov_markers": [
-   "SLED",
-   "state and local",
-   "public sector",
-   "higher education",
-   "government",
-   "K-12"
-  ],
-  "non_gov_markers": [
-   "enterprise",
-   "commercial",
-   "mid-market",
-   "SMB",
-   "manufacturing",
-   "retail",
-   "financial services"
-  ],
-  "federal_markers": [
-   "federal",
-   "FedRAMP",
-   "clearance",
-   "DoD"
-  ],
-  "sources": [
-   {
-    "url": "https://boomi.com/",
-    "quote": "See why 30,000+ customers choose Boomi"
-   },
-   {
-    "url": "https://boomi.com/",
-    "quote": "Flexible pricing for SMBs to enterprise"
-   },
-   {
-    "url": "https://boomi.com/solutions/industries/public-sector/",
-    "quote": "Connect 311, CRM, and back-office systems to enable AI agents to answer inquiries, file requests, and resolve resident requests 24/7."
-   },
-   {
-    "url": "https://boomi.com/solutions/industries/public-sector/",
-    "quote": "Stay compliant with FedRAMP and HIPAA requirements."
    }
   ],
   "read_on": "2026-12-08",

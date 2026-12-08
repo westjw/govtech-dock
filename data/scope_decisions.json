@@ -10774,5 +10774,449 @@
    "company": "Zscaler",
    "description": "Account Executive, Commercial - Tampa"
   }
+ },
+ "ifs::Senior Account Executive EAM \u2013 Strategic Accounts (Expansion), Manufacturing \u2013 Remote (US)": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The ad explicitly describes the install base as manufacturing, logistics, food & beverage, utilities and facilities commercial accounts with no public-sector, municipal or government language anywhere in the role description.",
+  "saw": {
+   "title": "Senior Account Executive EAM \u2013 Strategic Accounts (Expansion), Manufacturing \u2013 Remote (US)",
+   "company": "IFS (Ultimo)",
+   "description": "particularly across manufacturing, logistics, food & beverage, utilities, and facilities"
+  }
+ },
+ "adobe::Enterprise Sales Account Director - DHS/DOJ": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "out of scope (federal or another country's government): The role is explicitly within Adobe's Federal Government team selling to DHS and DOJ, both federal agencies, which is out of scope for this board.",
+  "saw": {
+   "title": "Enterprise Sales Account Director - DHS/DOJ",
+   "company": "Adobe",
+   "description": "Join Adobe's Federal Government team as we transform how America's frontline defenders operate. You'll drive digital transformation initiatives for the Department of Homeland Security and Department of Justice."
+  }
+ },
+ "cellebrite::Account Executive": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The ad explicitly names the target customers as automotive, industrial, medical, defense, aerospace, and semiconductor enterprises for the Atlas platform, with no mention of state or local government buyers for this specific role.",
+  "saw": {
+   "title": "Account Executive",
+   "company": "Cellebrite",
+   "description": "Identify, qualify, and close new Atlas opportunities across automotive, industrial, medical, defense, aerospace, and semiconductor customers"
+  }
+ },
+ "fiserv::Sales Representative BC - Pittsburgh, PA": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Business Consultant role selling Clover to small and medium-sized businesses, explicitly B2B merchant sales.",
+  "saw": {
+   "title": "Sales Representative BC - Pittsburgh, PA",
+   "company": "Fiserv",
+   "description": "connecting small and medium-sized businesses (SMBs) with Clover"
+  }
+ },
+ "fiserv::Sales Representative BC- Macon, GA": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Same Clover Business Consultant role selling to SMBs, a merchant-facing commercial seat.",
+  "saw": {
+   "title": "Sales Representative BC- Macon, GA",
+   "company": "Fiserv",
+   "description": "connecting small and medium-sized businesses (SMBs) with Clover"
+  }
+ },
+ "fiserv::Outside Sales Representative (BC) - San Diego": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Clover sales through Restaurant Depot to business owners and restauranteurs, a commercial merchant seat.",
+  "saw": {
+   "title": "Outside Sales Representative (BC) - San Diego",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "fiserv::Outside Sales Representative (BC-Orlando Weekend)": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Clover sales through Restaurant Depot to restaurant owners, commercial merchant seat with no public buyers.",
+  "saw": {
+   "title": "Outside Sales Representative (BC-Orlando Weekend)",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "fiserv::Outside Sales Representative( BC- Kissimee) Weekends": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Clover sales through Restaurant Depot to restaurant owners, a commercial merchant seat.",
+  "saw": {
+   "title": "Outside Sales Representative( BC- Kissimee) Weekends",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "fiserv::Outside Sales Representative( BC- Orlando Metro)": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Clover sales through Restaurant Depot to restaurant and business owners, commercial merchant seat.",
+  "saw": {
+   "title": "Outside Sales Representative( BC- Orlando Metro)",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "fiserv::Outside Sales Representative( BC-Daytona Beach) Weekend": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Clover sales through Restaurant Depot to restaurant owners, a commercial merchant seat.",
+  "saw": {
+   "title": "Outside Sales Representative( BC-Daytona Beach) Weekend",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "gitlab::Public Sector Strategic Account Executive, DoW": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "out of scope (federal or another country's government): The role explicitly helps Department of War agencies, which is federal, not state/local government.",
+  "saw": {
+   "title": "Public Sector Strategic Account Executive, DoW",
+   "company": "GitLab",
+   "description": "you\u2019ll help Department of War agencies modernize how they build and secure software using GitLab\u2019s AI-powered DevSecOps platform"
+  }
+ },
+ "gitlab::Regional Sales Director, Financial Services - NYC": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The role is explicitly focused on banks, capital markets firms, and insurers, all private-sector financial institutions.",
+  "saw": {
+   "title": "Regional Sales Director, Financial Services - NYC",
+   "company": "GitLab",
+   "description": "focused on landing and expanding GitLab's AI-powered DevSecOps platform within the largest banks, capital markets firms, and insurers in the New York area"
+  }
+ },
+ "hyland::Account Executive - Healthcare": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The role is explicitly scoped to the healthcare vertical, selling into health systems, hospitals and payers, which are private-sector buyers per Hyland's profile, and the ad names no government or education buyers.",
+  "saw": {
+   "title": "Account Executive - Healthcare",
+   "company": "Hyland",
+   "description": "Experience selling into health systems, hospitals, payers, or other healthcare organizations at an executive level."
+  }
+ },
+ "ninjaone::Channel Account Executive, East Coast Mid-Market": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Role sells mid-market business customers through resellers and distributors, explicitly B2B SaaS sales with no public-sector buyers named.",
+  "saw": {
+   "title": "Channel Account Executive, East Coast Mid-Market",
+   "company": "NinjaOne",
+   "description": "5+ years of B2B SaaS or IT sales experience, including experience managing mid-market sales cycles."
+  }
+ },
+ "ninjaone::Channel Account Executive, East Coast SMB": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Role explicitly sells to small and midsize businesses through channel partners, no public-sector buyers named.",
+  "saw": {
+   "title": "Channel Account Executive, East Coast SMB",
+   "company": "NinjaOne",
+   "description": "B2B SaaS or IT sales experience, including experience selling to small and midsize businesses."
+  }
+ },
+ "ninjaone::Channel Account Executive, West Coast SMB": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Role explicitly sells to small and midsize businesses through channel partners, no public-sector buyers named.",
+  "saw": {
+   "title": "Channel Account Executive, West Coast SMB",
+   "company": "NinjaOne",
+   "description": "B2B SaaS or IT sales experience, including experience selling to small and midsize businesses."
+  }
+ },
+ "oracle::Applications Sales Representative II": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Sells Oracle Health Sciences clinical trial and pharmacovigilance software specifically into pharmaceutical and medical device companies, named explicitly with no public-sector mention.",
+  "saw": {
+   "title": "Applications Sales Representative II",
+   "company": "Oracle",
+   "description": "sell software and cloud services into a select list of pharmaceutical and medical device companies in the USA"
+  }
+ },
+ "oracle::Enterprise Account Executive, Consumer Services \u2014 NetSuite - NA": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: NetSuite commercial vertical explicitly selling to private businesses across nonprofits, financial services, real estate and consumer-facing service businesses.",
+  "saw": {
+   "title": "Enterprise Account Executive, Consumer Services \u2014 NetSuite - NA",
+   "company": "Oracle",
+   "description": "selling NetSuite's cloud business platform to organizations with approximately $50 plus million in annual revenue across industries such as Nonprofits, Financial Services, Real Estate, Cleaning and Repair Services, Field Services"
+  }
+ },
+ "oracle::Lower Mid Market Account Executive, Consumer Services \u2014 NetSuite - EAST": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Same Consumer Services vertical targeting private industries, no government buyers named.",
+  "saw": {
+   "title": "Lower Mid Market Account Executive, Consumer Services \u2014 NetSuite - EAST",
+   "company": "Oracle",
+   "description": "selling NetSuite's cloud business platform to organizations with approximately $20-50 million in annual revenue across industries such as Nonprofits, Financial Services, Real Estate, Cleaning and Repair Services, Field Services"
+  }
+ },
+ "oracle::Consulting Sales Director - Fusion": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Role explicitly targets the consumer packaged goods industry, a private commercial vertical, with no SLED mention.",
+  "saw": {
+   "title": "Consulting Sales Director - Fusion",
+   "company": "Oracle",
+   "description": "achieve an increased booking target in consumer packaged goods industry or set of accounts"
+  }
+ },
+ "oracle::NetSuite Account Manager": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: NetSuite Corporate account manager role explicitly describing private commercial customers from emerging businesses to large enterprises.",
+  "saw": {
+   "title": "NetSuite Account Manager",
+   "company": "Oracle",
+   "description": "With more than 20,000 customers ranging from emerging businesses to large enterprises"
+  }
+ },
+ "oracle::Applications Sales Representative III | Healthcare AI \u2013 RCM & HOI Vertical": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Targets mid-market healthcare organizations for revenue cycle management software, a private commercial healthcare vertical with no public health agency mention.",
+  "saw": {
+   "title": "Applications Sales Representative III | Healthcare AI \u2013 RCM & HOI Vertical",
+   "company": "Oracle",
+   "description": "targeted mid-market campaigns to accelerate growth in the healthcare segment"
+  }
+ },
+ "oracle::Life Sciences Tech Applications Sales Representative": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Explicitly sells into pharmaceutical and medical device companies, a private commercial vertical.",
+  "saw": {
+   "title": "Life Sciences Tech Applications Sales Representative",
+   "company": "Oracle",
+   "description": "sell software and cloud services into a select list of pharmaceutical and medical device companies in the USA"
+  }
+ },
+ "oracle::NA Sales Representative - Applications, Casinos": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Explicitly sells Oracle Hospitality products to casino properties, a private commercial vertical with no public-sector buyers named.",
+  "saw": {
+   "title": "NA Sales Representative - Applications, Casinos",
+   "company": "Oracle",
+   "description": "overseeing the selling of Oracle Hospitality products, including Opera Cloud, Simphony, OSEM, Oracle Housekeeping, Payments and additional services, directly or via partners to a large number of Casino properties"
+  }
+ },
+ "oracle::Corporate Account Executive, Consumer Services \u2014 NetSuite": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Same Consumer Services vertical with private industries explicitly named.",
+  "saw": {
+   "title": "Corporate Account Executive, Consumer Services \u2014 NetSuite",
+   "company": "Oracle",
+   "description": "selling NetSuite's cloud business platform to organizations across industries such as Nonprofits, Financial Services, Real Estate, Cleaning and Repair Services, Field Services"
+  }
+ },
+ "oracle::NetSuite - Regional Sales Director - Business Services vertical - West": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: Explicitly an SMB-focused team managing reps serving Mid-Market and Corporate spaces, matching Oracle's own listed commercial, non-government segment markers.",
+  "saw": {
+   "title": "NetSuite - Regional Sales Director - Business Services vertical - West",
+   "company": "Oracle",
+   "description": "With a focus on SMB businesses, our Direct Sales team is seeking a Sales Manager"
+  }
+ },
+ "oracle::Oracle NetSuite Corporate Account Executive - Healthcare, Hospitality, and Life Sciences": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: This is a NetSuite 'Corporate' segment role explicitly targeting commercial verticals (Healthcare, Hospitality, Life Sciences) with CFOs, Controllers, COOs, founders and owners as buyers, matching the profile's commercial-vertical marker for NetSuite without 'for Government'.",
+  "saw": {
+   "title": "Oracle NetSuite Corporate Account Executive - Healthcare, Hospitality, and Life Sciences",
+   "company": "Oracle",
+   "description": "Oracle NetSuite Corporate Account Executive - Healthcare, Hospitality, and Life Sciences"
+  }
+ },
+ "palo-alto-networks::Strategic Account Manager - Homeland Security (BMI)": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "out of scope (federal or another country's government): Title names Homeland Security (BMI, the German federal interior ministry) and the posting link references Public Sector Federal and Ministry of Digitization in Berlin, Germany, placing this as a federal/ministry seat abroad, out of SLED scope.",
+  "saw": {
+   "title": "Strategic Account Manager - Homeland Security (BMI)",
+   "company": "Palo Alto Networks",
+   "description": "Strategic Account Manager - Homeland Security (BMI)"
+  }
+ },
+ "qualtrics::Enterprise Account Executive - Life Sciences": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The role is explicitly scoped to the Life Sciences vertical, targeting Pharmaceutical, MedTech and Global 2000 Life Sciences accounts, with no public-sector buyer named.",
+  "saw": {
+   "title": "Enterprise Account Executive - Life Sciences",
+   "company": "Qualtrics",
+   "description": "for the world\u2019s leading Pharmaceutical, MedTech, and many other Life Sciences organizations"
+  }
+ },
+ "qualtrics::Enterprise Sales Leader - Technology and Telecommunications": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The role is scoped entirely to the Technology and Telecommunications commercial vertical with no mention of government or education buyers.",
+  "saw": {
+   "title": "Enterprise Sales Leader - Technology and Telecommunications",
+   "company": "Qualtrics",
+   "description": "Qualtrics empowers leading Technology and Telecommunications brands to transform frontline operations, customer loyalty, and brand perception through data-driven insights"
+  }
+ },
+ "anthropic::Enterprise Account Executive, Public Sector Partners Sales": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "out of scope (federal or another country's government): The role is explicitly named a Federal Partners Account Executive selling to Systems Integrators and ISVs with prime contracts, with security clearances preferred, placing it in federal scope with no SLED buyers named.",
+  "saw": {
+   "title": "Enterprise Account Executive, Public Sector Partners Sales",
+   "company": "Anthropic",
+   "description": "As a Federal Partners Account Executive at Anthropic, you'll drive revenue by selling our safe, frontier AI solutions directly to Systems Integrators"
+  }
+ },
+ "liveview-technologies::Enterprise Account Executive": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The ad explicitly and repeatedly names Fortune 1000 organizations as the target buyers for this specific role, with no mention of government or public sector buyers in the role's own words.",
+  "saw": {
+   "title": "Enterprise Account Executive",
+   "company": "LiveView Technologies (LVT)",
+   "description": "Identify, engage, and close new business within Fortune 1000 organizations, utilizing a consultative, value-based sales approach."
+  }
+ },
+ "sap-concur::SAP Concur- Solution Sales Executive, Key Accounts": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The ad explicitly targets Small Business and Mid-Market segments with no public-sector markers, naming private commercial buyers for this specific role.",
+  "saw": {
+   "title": "SAP Concur- Solution Sales Executive, Key Accounts",
+   "company": "SAP Concur",
+   "description": "You will own the full sales cycle for SAP Concur solutions within the Small Business(SMB) segment, driving cloud revenue growth by connecting customer needs to lasting outcomes."
+  }
+ },
+ "snowflake::Account Executive, Enterprise Acquisition - Digital Natives": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The ad explicitly targets Digital-Native accounts, AI labs and fast-growing tech companies, a commercial segment with no public-sector mention, matching Snowflake's non-gov markers.",
+  "saw": {
+   "title": "Account Executive, Enterprise Acquisition - Digital Natives",
+   "company": "Snowflake",
+   "description": "Our team partners with frontier AI labs, AI-native businesses, and some of the world's fastest-growing technology companies to help them build, scale, and monetize their data and AI-powered products."
+  }
+ },
+ "socure::Account Executive Director, Banking & Financial Services": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The role's own requirements scope it to private financial-sector verticals only, with no government buyers named in the role-specific text.",
+  "saw": {
+   "title": "Account Executive Director, Banking & Financial Services",
+   "company": "Socure",
+   "description": "Strong knowledge of the market you sell into, such as tier 1 banks, fintech, crypto, insurance, lending, or enterprise technology"
+  }
+ },
+ "teamsnap::Senior Account Executive": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The ad explicitly describes selling brand sponsorships and media partnerships to national brands and agencies, with no public-sector buyers mentioned anywhere.",
+  "saw": {
+   "title": "Senior Account Executive",
+   "company": "TeamSnap",
+   "description": "8+ years selling brand partnerships, integrated media, or sponsorship into national brands, with a track record at the enterprise end of the market."
+  }
+ },
+ "uveye::Area Sales Manager (S. TX)": {
+  "in_scope": false,
+  "on": "2026-12-08",
+  "at": "2026-12-08T15:43:45-05:00",
+  "by": "agent:role-review-ci-2026-12-08",
+  "why": "B2B: The ad explicitly names dealerships and independent service shops as the buyers for this specific role, with no government customer mentioned.",
+  "saw": {
+   "title": "Area Sales Manager (S. TX)",
+   "company": "UVeye",
+   "description": "selling UVeye automated vehicle inspection technology to auto dealerships and independent service shops in your region"
+  }
  }
 }
