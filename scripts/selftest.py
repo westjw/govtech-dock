@@ -88661,7 +88661,8 @@ def check_page_reader_confirms_a_drawn_listing_with_no_call() -> int:
     """With the caps reached or the API refusing, a DRAWN page that listed
     roles is drawn again and, unchanged, confirmed with no call - as a plain
     page that listed roles is - under the same LISTINGS_SHARE of the
-    browser's time.
+    browser's time; and so is a drawn page that said none are listed
+    (any READ kind), under the whole of the browser's time.
 
     It was carried unconfirmed instead, its `checked` date standing still,
     so after FRESH_DAYS of such nights (the Console's spend limit, reached
@@ -88712,6 +88713,34 @@ def check_page_reader_confirms_a_drawn_listing_with_no_call() -> int:
             errors += fail(f"{label}: a drawn page that listed a role was drawn {drawn} time(s), "
                            f"with {asks} call(s), and came out {o}; want drawn {want[0]}, read "
                            f"tonight {want[1]}, dated {want[2]}, its role kept and no call made")
+    # ---- a drawn page that said no roles are listed: confirmed the same way ----
+    # (review, 2026-12-08: the confirm asked for "listings", so a drawn
+    # none_posted page was carried unconfirmed on a refused night, and after
+    # FRESH_DAYS of them its page_read dropped and the desk offered the company
+    # again). Its browser time is the whole budget, not LISTINGS_SHARE.
+    two = {"id": "selftest-pr-d2", "website": "https://d2.example.invalid",
+           "ats": {"type": "html", "ref": "https://d2.example.invalid/careers"}}
+    nurl = two["ats"]["ref"]
+    nview = _pr_view(_PR_NONE, url=nurl, drawn=True)
+    none_on_file = {"url": nurl, "via": "drawn", "hash": pr.digest(pr.prepare(nview)),
+                    "kind": "none_posted", "roles": [], "dropped": 0, "why": "quoted",
+                    "asked": "2026-11-30", "checked": "2026-11-30", "tried": "2026-11-30"}
+    for label, used in (("the API refusing, a drawn page that listed no roles", 0.0),
+                        ("the API refusing, a drawn page that listed no roles, the browser past "
+                         "the listings' share", 0.6)):
+        with _pr_world({nurl: {"plain": _pr_view("a shell", url=nurl), "drawn": nview}},
+                       lambda user: _PR_NONE_ANSWER) as w:
+            rd = pr.Reader({two["id"]: dict(none_on_file)}, today="2026-12-01", budget=refused(),
+                           draw_seconds=10.0, homes={two["id"]: two["website"]})
+            rd.drawing = used * rd.draw_seconds
+            o = rd.read(two["id"], nurl) or {}
+            drawn = sum(1 for how, _ in w.fetched if how == "drawn")
+            asks = len(w.asks)
+        if (drawn, o.get("kind"), o.get("fetched"), o.get("on")) != \
+                (1, "none_posted", True, "2026-12-01") or asks:
+            errors += fail(f"{label}: drawn {drawn} time(s), {asks} call(s), came out {o}; want it "
+                           f"drawn once and, unchanged, confirmed tonight with no call (every READ "
+                           f"kind is; LISTINGS_SHARE bounds listings only)")
     # ---- the reader's own clock (MAX_MINUTES) ----------------------------------
     b = pr.Budget(150, 1.00, 0)
     many = [{"id": f"selftest-pr-m{i}", "website": f"https://m{i}.example.invalid",

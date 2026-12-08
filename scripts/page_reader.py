@@ -1800,15 +1800,20 @@ class Reader:
         if not can_draw() or self.drawing >= self.draw_seconds * (LISTINGS_SHARE if listed else 1.0):
             self._count("waiting for a browser turn")
             return settle()
-        # ...EXCEPT A DRAWN PAGE THAT LISTED ROLES, ASKED INSIDE FRESH_DAYS:
-        # drawn again and unchanged, it is confirmed with no call, as a plain
-        # page that listed roles is (read_boards' `plain`), under the same
-        # LISTINGS_SHARE of the browser's time. Without this a night the API
-        # refused (FAILS_IN_A_ROW, from its third call) carried every drawn
-        # listing unconfirmed, and after FRESH_DAYS of such nights - the
-        # Console's limit, reached 2026-12-08, holds to the month's end - its
-        # roles left the board with the page unchanged (blind review).
-        confirm = listed and e.get("via") == "drawn" and fresh(e.get("asked"), self.today)
+        # ...EXCEPT A DRAWN PAGE THAT READ (listed roles, or said none are
+        # listed), ASKED INSIDE FRESH_DAYS: drawn again and unchanged, it is
+        # confirmed with no call, as a plain page that listed roles is
+        # (read_boards' `plain`) - a listing under the same LISTINGS_SHARE of
+        # the browser's time, a page that listed none under the whole of it.
+        # Without this a night the API refused (FAILS_IN_A_ROW, from its third
+        # call) carried every drawn read unconfirmed, and after FRESH_DAYS of
+        # such nights - the Console's limit, reached 2026-12-08, holds to the
+        # month's end - a listing's roles left the board with the page
+        # unchanged (blind review), and a page that listed none lost its
+        # page_read and the desk offered the company again (review, 2026-12-08:
+        # this asked for "listings" only).
+        confirm = bool(e) and e.get("kind") in READ and e.get("via") == "drawn" \
+            and fresh(e.get("asked"), self.today)
         # ...AND NOTHING IS DRAWN PAST THE READER'S OWN CLOCK (MAX_MINUTES), not
         # even to confirm: the confirm draws were bounded by the browser's
         # seconds alone, so "no draw starts after MAX_MINUTES" was not true

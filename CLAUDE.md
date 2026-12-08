@@ -9164,7 +9164,12 @@ produced nothing", which the board counts as not read.
   DRAWN one too, asked inside 14 days and under LISTINGS_SHARE of the
   browser's time (`Reader._draw`, `check_page_reader_confirms_a_drawn_`
   `listing_with_no_call`); it was carried unconfirmed, and after 14 nights of
-  a refused API its roles left the board with the page unchanged.
+  a refused API its roles left the board with the page unchanged. **A drawn
+  page that said none are listed is confirmed the same way** (any READ kind,
+  under the whole of the browser's time; LISTINGS_SHARE bounds listings
+  only): the confirm asked for "listings", so after 14 refused nights such a
+  page lost its `page_read` and the desk offered the company again (review,
+  2026-12-08).
 - **A reader that crashes carries what is on file.** read_boards catches each
   page's failure; a failure outside that net (its order, its site index, its
   setup) reached build_board as "nothing read" and every page-read role left
