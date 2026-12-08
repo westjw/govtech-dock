@@ -2103,7 +2103,14 @@ rulings on those counts:
   refresh starts the dollar cap is a DAY'S (`ROLE_REVIEW_PER_DAY`, set by the
   workflow on `workflow_run`): the review's own spend today in `llm_log.jsonl`
   comes off it, so a second refresh or a re-run cannot buy a second day; a run
-  by hand keeps its own box. A model `llm.PRICES` does not price is refused
+  by hand keeps its own box. A DRY RUN's calls are logged under kinds of their
+  own (`role-review-dry-run`, `role-review-skeptic-dry-run`, `role-profile-dry-run`:
+  `review_roles.DRY_RUN_KIND`; `llm.py --spend` still totals them) that never come
+  off the day's cap: a dry run lands nothing, and a same-day dry-run dispatch left
+  the night's review about $0, stopped before its first call, green, a day's
+  reading lost (pre-push review, 2026-12-08). A run its cap stops before its
+  FIRST call with openings waiting leads its summary with NOTHING WAS READ and
+  puts a `::warning::` on the run. A model `llm.PRICES` does not price is refused
   before anything is asked (a $0 estimate switches every dollar cap off). A
   request that comes back with nothing and costs nothing (no credit, a bad key)
   stops the run and a later step fails the job so the owner is emailed, after
@@ -2114,7 +2121,14 @@ rulings on those counts:
   hands `ANTHROPIC_API_KEY` to the review step only, self-tests before spending,
   and redraws (`quick_rebuild.py --write`) and self-tests again ONLY when the
   review landed something (its `landed` output: a dry run or a night that read
-  nothing commits its spend line alone), and stages only `data/scope_decisions.json`, `scope_reviews.json`,
+  nothing commits its spend lines alone), and a night that landed nothing AND
+  whose new spend lines all bill $0 commits NOTHING (`llm.py --billed-since
+  HEAD`; a line it cannot read counts as billed): with the Console's limit
+  reached every call is an http 400 logged at $0, and that line made a "0 read,
+  $0.00" commit, and a Pages build, on the public main every night (pre-push
+  review, 2026-12-08). The step exits 0, so the alarm step still fails the run
+  and the keep-bill step stays skipped; a night that spent anything still
+  commits its lines. It stages only `data/scope_decisions.json`, `scope_reviews.json`,
   `scope_profiles.json`, `held_roles.json`, `board.json`, `llm_log.jsonl`,
   `admin_journal.jsonl` and files under `data/journal_archive/` and
   `data/detail/` (anything else staged stops the commit); a failed self-test
@@ -2122,7 +2136,14 @@ rulings on those counts:
   refusing, the self-test after it, a timeout, a cancel, a rebase only a person
   can settle), the last step (`always()`, when the commit did not happen) puts
   main back and commits the lines the run appended to `data/llm_log.jsonl` alone,
-  so the month's spend record never under-counts what the Console billed. The job summary is PUBLIC: roles read, each taken off as
+  so the month's spend record never under-counts what the Console billed. THE
+  WATCHDOG (`watchdog.role_review_faults`) opens its issue when no commit of the
+  review's own ("Role review <date>: N read ...", never a dry run's or the
+  keep-bill step's) has reached main in 3 days, once role-review.yml has been on
+  main that long: the review follows only a refresh that SUCCEEDED (its trigger
+  stays so), and 6 of the 30 refreshes before 2026-12-08 went red after their
+  data commit, leaving that day's roles on main with no review and nobody told;
+  a failed question to GitHub is a soft "could not ask GitHub" note. The job summary is PUBLIC: roles read, each taken off as
   "Company: title - reason", today's UNCLEAR as "Company: title - link",
   profiles landed, spend, and the first line of `scope_review.py unclear`; never
   an ad, a page or a key. MEASURED 2026-12-08, with no model call: the trial's first
@@ -2137,12 +2158,15 @@ rulings on those counts:
   company most stay UNCLEAR and wait. `check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text`,
   `check_the_ci_role_review_applies_the_skeptics_verdict`,
   `check_the_ci_role_review_stops_before_its_caps`,
+  `check_the_ci_role_review_dry_run_leaves_the_nights_cap_and_a_capped_run_says_so`,
   `check_the_ci_role_review_with_no_key_changes_nothing`,
   `check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find`,
   `check_the_ci_role_review_never_reads_a_list_of_jobs_as_one_roles_page`,
   `check_the_ci_role_review_does_not_buy_a_workday_second_look`,
   `check_a_ruling_on_one_requisition_covers_the_role`,
-  `check_the_role_review_workflow_follows_the_refresh_and_holds_the_key`.
+  `check_the_role_review_workflow_follows_the_refresh_and_holds_the_key`,
+  `check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_nothing`,
+  `check_watchdog_sees_a_role_review_that_did_not_run`.
 - **The company is understood before its roles are read (owner, 2026-11-30).**
   He said the board was "pulling sooooo many non sled or even government
   roles", and then what SLED is: "sled. government sales / state and local
@@ -8007,7 +8031,8 @@ fires.
   is one line; gate_harness proves a role page attaches no JobPosting block.
 - **The nightly is scheduled 05:23 UTC** because GitHub starts it 4-9 hours
   late; the watchdog also asks GitHub whether the last Cloudflare deploy went
-  out (`watchdog.deploy_faults`).
+  out (`watchdog.deploy_faults`) and whether a role review reached main in the
+  last three days (`watchdog.role_review_faults`).
 - **A company with no board says which kind**: none found, turned away
   (`probe == "blocked"`), or not looked for yet. `no_board_note()` and
   `noBoardText()`. A board we read whose every role this board leaves out
