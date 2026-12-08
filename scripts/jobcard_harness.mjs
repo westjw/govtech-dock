@@ -477,6 +477,8 @@ try {
         .map(([k, v]) => [k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase()), v])),
       getAttribute: (k) => (k in at ? at[k] : null), setAttribute: (k, v) => { at[k] = String(v); },
       hasAttribute: (k) => k in at, removeAttribute: (k) => { delete at[k]; },
+      // what drawJobs writes into the list when it is empty (emptyJobs)
+      inserted: "", insertAdjacentHTML: (_w, h) => { rec.inserted += String(h); },
       querySelector: (sel) => (sel === '[aria-pressed="true"]'
         ? (children || []).find((c) => c.getAttribute("aria-pressed") === "true") || null : S),
       querySelectorAll: () => children || [], closest: () => null };
@@ -540,6 +542,7 @@ try {
       heading: el("j-h") ? String(el("j-h").textContent) : null,
       count: el("j-n") ? String(el("j-n").innerHTML) : null,
       pressed: el("j-quota-pill") ? el("j-quota-pill").getAttribute("aria-pressed") : null,
+      empty: el("j-list") ? String(el("j-list").inserted) : null,
       static_heading: (/<h2 id="j-h">([^<]*)<\/h2>/.exec(String(viewRec.innerHTML)) || [])[1] || null,
       pill_markup: (/<button[^>]*id="j-quota-pill"[^>]*>/.exec(String(viewRec.innerHTML)) || [""])[0],
       tab: vm.runInContext(`tabFromUrl(new URLSearchParams(${JSON.stringify(qs)}), "home")`, ctx) });
@@ -551,8 +554,13 @@ try {
     quota: drawn("?us=us&quota=1"),
     legacy_any: drawn("?us=us&any=1"),
     legacy_plain: drawn("?us=us&fam=gtm"),
-    search: Object.fromEntries(["engineer", "account manager", "it", "customer success remote", "ae in dc"]
+    search: Object.fromEntries(["engineer", "account manager", "it", "customer success remote", "ae in dc",
+      "rep", "gov", "dev", "business development", "product manager"]
       .map((q) => [q, drawn("?us=us&q=" + encodeURIComponent(q))])),
+    // a job word typed under the Quota-carrying pill, and the same words without it
+    quota_search: Object.fromEntries(["software engineer", "developer", "swe", "engineering"]
+      .map((q) => [q, { on: drawn("?us=us&quota=1&q=" + encodeURIComponent(q)),
+                        off: drawn("?us=us&q=" + encodeURIComponent(q)) }])),
     // the front page's own default, as home() asks for it
     default_ids: vm.runInContext(`boardDefault(__real.postings).map((p) => p.id)`, ctx),
   };

@@ -82644,6 +82644,62 @@ def check_role_labels() -> int:
     return errors
 
 
+def check_the_company_story_writes_each_role_label_as_labelled() -> int:
+    """The company story's mix names each Role label as written, groups apart.
+
+    companyStory lowercased the labels and joined them with commas, and the
+    labels hold acronyms and commas since 2026-12-08: Peregrine's role page
+    read "The mix is 8 in finance, hr, legal & admin, 8 in sales & marketing,
+    6 in customer success & support and 4 other areas" (review, 2026-12-08),
+    where nobody can tell one group from the next. The mix now reads "The
+    mix: 8 in Finance, HR, legal & admin; 8 in Sales & marketing; ...; and 4
+    more areas." companyStory runs under node over every company with open
+    roles on the committed board, and over a fixture holding the comma label,
+    and each sentence is held to roles.ROLE_LABEL word for word.
+    """
+    import shutil, subprocess
+    import roles as _roles
+    if not shutil.which("node"):
+        note("node not installed; companyStory was not executed this run")
+        return 0
+    errors = 0
+    html = (ROOT / "index.html").read_text()
+    fam = re.search(r"const FAM=\{.*?\};", html, re.S)
+    i = html.find("function companyStory(")
+    j = html.find("\n}\n", i + 1)
+    if not fam or i < 0 or j < i:
+        return fail("index.html: FAM or companyStory is gone")
+    board = json.loads((DATA / "board.json").read_text())
+    orgs = [o for o in board["organizations"] if o.get("open_roles") and o.get("families")]
+    fixture = {"id": "fx", "name": "Fixture", "sector": "General Gov", "category": "Finance & ERP",
+               "open_roles": 31, "quota_roles": 1,
+               "families": {"ga": 8, "gtm": 8, "cs": 6, "data": 3, "engineering": 2, "ops": 2, "other": 2}}
+    orgs.append(fixture)
+    probe = (fam.group(0) + "\nfunction boardState(){return 'read'}\nfunction coPaySentence(){return ''}\n"
+             "const whereSummary=null;\n" + html[i:j + 2]
+             + f"\nconst O={json.dumps(orgs)};\n"
+             "console.log(JSON.stringify(O.map(o=>companyStory(o,[])[1]||'')));\n")
+    r = subprocess.run(["node", "-e", probe], capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        return fail(f"companyStory threw under node: {r.stderr[:200]}")
+    said = json.loads(r.stdout)
+    bad = []
+    for o, s in zip(orgs, said):
+        top = sorted(o["families"].items(), key=lambda kv: -kv[1])
+        parts = [f"{v} in {_roles.ROLE_LABEL.get(k, k)}" for k, v in top[:3]]
+        if len(top) > 3:
+            parts.append(f"and {len(top) - 3} more area{'' if len(top) - 3 == 1 else 's'}")
+        want = "The mix: " + "; ".join(parts) + "."
+        if want not in s:
+            bad.append((o["name"], s, want))
+    if bad:
+        errors += fail(f"{len(bad)} company stories do not write the Role labels as labelled, "
+                       f"groups apart: {bad[0][0]} reads {bad[0][1]!r}, not {bad[0][2]!r}")
+    if not said or "8 in Finance, HR, legal & admin; 8 in Sales & marketing;" not in said[-1]:
+        errors += fail(f"the fixture's mix reads {said[-1] if said else None!r}")
+    return errors
+
+
 def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
     """The jobs tab, drawn, opens on the set the front page counts.
 
@@ -82658,8 +82714,10 @@ def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
     - ?quota=1 is the quota-carrying rows of it, under its own heading, and
       the address keeps quota=1 and never writes any=1;
     - the search's words: "engineer" finds engineers in every family,
-      "account manager" the phrase, "it" a whole word, and the meaning words
-      (customer success, remote, AE, DC) what they mean;
+      "account manager", "business development" and "product manager" the
+      phrase, "it" and the stems "rep", "gov", "dev" the start of a word
+      (2026-12-08 review), and the meaning words (customer success, remote,
+      AE, DC) what they mean;
     - a saved search from before the change is moved ONCE to the address
       that means what it meant, a moved one (v:2) is never touched, and a
       refused write leaves the store as it was.
@@ -82751,9 +82809,33 @@ def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
                        f"titles carry the phrase")
     it = got("it")
     loose = sum(1 for i in default if "it" in hay(rows[i]))
-    if any(not re.search(r"(?:^|[^a-z0-9])its?(?![a-z0-9])", hay(p)) for p in it) or len(it) >= loose:
-        errors += fail(f"a search for 'it' finds {len(it)} rows, some without the word: a "
-                       f"short word is a whole word ({loose} hold the letters)")
+    if any(not re.search(r"(?:^|[^a-z0-9])it", hay(p)) for p in it) or len(it) >= loose:
+        errors += fail(f"a search for 'it' finds {len(it)} rows, some without a word that starts "
+                       f"with it: a short word starts a word ({loose} hold the letters)")
+    # A SHORT STEM STARTS A WORD (2026-12-08 review): as a whole word "rep" found 7 openings
+    # and lost every Sales Development Representative, "dev" none. Every title with a word
+    # starting with the stem is found, and nothing found lacks one.
+    for stem in ("rep", "gov", "dev"):
+        hits = got(stem)
+        start = re.compile(rf"(?:^|[^a-z0-9]){stem}")
+        titled = {i for i in default if start.search(rows[i]["title"].lower())}
+        if not titled or not titled <= {p["id"] for p in hits} \
+                or any(not start.search(hay(p)) for p in hits):
+            errors += fail(f"a search for {stem!r} finds {len(hits)} rows; {len(titled)} titles "
+                           f"have a word starting with it")
+    # A PHRASE THAT NAMES A JOB FINDS EVERY TITLE THAT SAYS IT, and only those (2026-12-08
+    # review): "business development" was junior, which hid the Business Development
+    # Managers, Directors and Executives; "product manager" was the product family, which
+    # missed the 7 filed elsewhere and drew in every designer. "business development" is
+    # the sales & marketing family as well, so its titles are that family's.
+    for phrase, fam in (("business development", "gtm"), ("product manager", None)):
+        hits = got(phrase)
+        titled = {i for i in default if phrase in rows[i]["title"].lower()
+                  and fam in (None, rows[i].get("family"))}
+        if not titled or not titled <= {p["id"] for p in hits} \
+                or any(phrase not in hay(p) for p in hits):
+            errors += fail(f"a search for {phrase!r} finds {len(hits)} rows; {len(titled)} titles "
+                           f"say it, {len(titled - {p['id'] for p in hits})} of them not found")
     cs = got("customer success remote")
     want_cs = {i for i in default if rows[i].get("family") == "cs" and rows[i].get("work_mode") == "remote"}
     if {p["id"] for p in cs} != want_cs:
@@ -82797,6 +82879,87 @@ def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
     if mg.get("?us=us&quota=1") != "?us=us&quota=1" or mg.get("?q=x&paynone=1") != "?q=x&quota=1&paynone=1" \
             or mg.get("?any=1") != "?tab=jobs":
         errors += fail(f"migrateQs moves {mg}")
+    return errors
+
+
+def check_a_search_the_quota_pill_empties_offers_the_roles_it_hides() -> int:
+    """A search the Quota-carrying pill alone empties says so and offers the roles.
+
+    Since 2026-12-08 "engineer", "developer", "software engineer" and "swe" are
+    title text, not the engineering family, so the pill no longer releases
+    itself for them (drawJobs releases it for a non-sales FAMILY only), and
+    emptyJobs offered the relax only when the Role select was set. Under the
+    pill "software engineer" read "Nothing on this board matches that ... 942
+    of the companies we track produced no readable board" over 70 software
+    engineers, and "swe" named GIS WebTech (review, 2026-12-08). So: whenever
+    the pill is on and roles match without it, the empty state says how many
+    and offers them, whatever the Role select says, the company-name branch
+    waits, and the pill is never switched off silently.
+    Drawn by jobcard_harness on the committed board (each word with the pill
+    and without it), and emptyJobs driven under node on fixtures, so the rule
+    holds whatever tonight's board carries.
+    """
+    import shutil, subprocess
+    if not shutil.which("node"):
+        print("  SKIP: node is not installed here, so the jobs tab was not drawn")
+        return 0
+    errors = 0
+    qs = (_harness().get("jobsTab") or {}).get("quota_search") or {}
+    if not qs:
+        return fail("jobcard_harness drew no search under the Quota-carrying pill")
+    live = 0
+    for q, v in qs.items():
+        on, off = v.get("on") or {}, v.get("off") or {}
+        n = len(off.get("opening_ids") or [])
+        if on.get("opening_ids") or not n:
+            continue
+        live += 1
+        empty = re.sub(r"<[^>]+>|\s+", " ", on.get("empty") or "")
+        want = f"{n:,} role{' matches' if n == 1 else 's match'} without Quota-carrying only"
+        if on.get("pressed") != "true" or 'id="j-relax"' not in (on.get("empty") or "") \
+                or want not in re.sub(r"\s+", " ", empty) or "Nothing on this board" in empty \
+                or "We track" in empty:
+            errors += fail(f"{q!r} under the Quota-carrying pill shows nothing (pill "
+                           f"{on.get('pressed')}) and does not offer the {n} roles that match "
+                           f"without it: {empty.strip()[:120]!r}")
+    if not live:
+        note("no word in the harness's quota searches matched roles without the pill on "
+             "this board; the fixtures below still hold the rule")
+
+    html = (ROOT / "index.html").read_text()
+    i = html.find("function emptyJobs(")
+    j = html.find("\n}\n", i + 1)
+    src = html[i:j + 2] if i >= 0 and j > i else ""
+    if "function emptyJobs(" not in src:
+        return errors + fail("index.html: emptyJobs is gone")
+    orgs = [{"id": "gis-webtech", "name": "GIS WebTech", "website": "https://giswebtech.com",
+             "open_roles": 0, "enumerable": False}]
+    pre = ("const esc=s=>String(s==null?'':s).replace(/[&<>\"']/g,"
+           "c=>({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',\"'\":'&#39;'}[c]));\n"
+           "const GHOST='';const FAM={engineering:'Engineering',gtm:'Sales & marketing'};\n"
+           "function paySetAsideText(){return ''}\n"
+           f"const D={json.dumps({'organizations': orgs})};\n")
+    # (quota pill, Role select, words, roles behind the pill, what it must say, must not)
+    cases = [(True, "", "swe", 70, "70 roles match without Quota-carrying only: show them", "We track"),
+             (True, "", "developer", 1, "1 role matches without Quota-carrying only: show it", "Nothing on"),
+             (True, "gtm", "", 12, "12 roles match without Quota-carrying only", "Nothing on"),
+             (True, "engineering", "", 304, "Show all 304 Engineering roles instead", "Nothing on"),
+             (True, "", "swe", 0, "We track <strong>GIS WebTech</strong>", "j-relax"),
+             (False, "", "swe", 0, "We track <strong>GIS WebTech</strong>", "j-relax")]
+    probe = pre + src + "\n" + "".join(
+        f"console.log(JSON.stringify(emptyJobs({json.dumps(on)},{json.dumps(f)},'',null,"
+        f"{json.dumps(q)},{n},0)));\n" for on, f, q, n, _, _ in cases)
+    r = subprocess.run(["node", "-e", probe], capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        return errors + fail(f"emptyJobs threw under node: {r.stderr[:200]}")
+    got = [json.loads(ln) for ln in r.stdout.splitlines() if ln.strip()]
+    for (on, f, q, n, says, never), out in zip(cases, got):
+        flat = re.sub(r"\s+", " ", out)
+        if says not in flat or never in flat or flat.count('id="j-relax"') > 1:
+            errors += fail(f"emptyJobs(pill {on}, Role {f!r}, {q!r}, {n} behind the pill) does not "
+                           f"say {says!r} (or says {never!r}): {flat[:140]!r}")
+    if len(got) != len(cases):
+        errors += fail(f"emptyJobs answered {len(got)} of {len(cases)} cases")
     return errors
 
 
@@ -92488,7 +92651,9 @@ def main() -> int:
     errors += check_the_jobs_bar_says_the_default_once()
     errors += check_the_front_page_counts_what_its_links_open()
     errors += check_the_jobs_tab_and_the_front_page_open_on_the_same_set()
+    errors += check_a_search_the_quota_pill_empties_offers_the_roles_it_hides()
     errors += check_role_labels()
+    errors += check_the_company_story_writes_each_role_label_as_labelled()
     errors += check_the_quota_tick_belongs_to_sales_and_marketing()
     errors += check_a_public_sector_title_is_recognised()
     errors += check_no_control_characters_in_source()

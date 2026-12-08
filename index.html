@@ -2240,20 +2240,30 @@ const PLACE={nyc:["new york","ny"],"new york city":["new york","ny"],
    engineer were not found by the word in their own titles; it now matches
    the title wherever the classifier filed it. "account manager" sent the
    query to customer success, where the classifier files almost none of
-   them; it is the phrase in the title now (`text`, one substring). */
+   them; it is the phrase in the title now (`text`, one substring).
+   "business development" is the family and the phrase (2026-12-08 review):
+   it was junior, so the Business Development Managers, Directors and
+   Executives were hidden by their own title; the family alone would be every
+   sales & marketing role. Only the rep (sdr, bdr) is junior. "product
+   manager" is the phrase in the title, for the engineer's reason: 7 of the
+   43 who say it are filed outside product. */
 const CONCEPTS=[
   {say:["account executive","ae","aes","seller","sellers","sales rep",
         "salesperson","quota carrying","quota-carrying","closer"],
    is:{family:"gtm",quota:true}},
-  {say:["sdr","bdr","business development rep","business development"],
+  {say:["sdr","bdr","business development rep"],
    is:{family:"gtm",seniority:"junior"}},
+  {say:["business development representative"],
+   is:{family:"gtm",seniority:"junior",text:"representative"}},
+  {say:["business development"],is:{family:"gtm",text:"business development"}},
   {say:["sales engineer","solutions engineer","sales engineering"],
    is:{family:"gtm"}},
   {say:["sales","selling","gtm","go to market","revenue"],is:{family:"gtm"}},
   {say:["customer success","csm","renewals"],is:{family:"cs"}},
   {say:["account manager","account managers"],is:{text:"account manager"}},
   {say:["software engineer","swe"],is:{text:"software engineer"}},
-  {say:["product manager","product management","pm","design","designer"],
+  {say:["product manager","product managers"],is:{text:"product manager"}},
+  {say:["product management","pm","design","designer"],
    is:{family:"product"}},
   {say:["marketing","demand gen","growth"],is:{family:"gtm"}},
   {say:["implementation","professional services","field"],is:{family:"field"}},
@@ -2292,16 +2302,21 @@ function parseQuery(q){
     .map(w=>PLACE[w]||[w]));
   return want;
 }
-/* ONE TERM AGAINST THE SEARCHABLE TEXT. A short word is a whole word: "it"
+/* ONE TERM AGAINST THE SEARCHABLE TEXT. A short word starts a word: "it"
    was a substring of every "city" and "united", "ai" of every "maintenance"
    and "retail", "gis" of "logistics", so a search for IT roles matched the
-   board. Three letters or fewer match only as a word of their own (a plural
-   s allowed); longer words are a plain substring, as they always were. */
+   board. Three letters or fewer match only at the START of a word; longer
+   words are a plain substring, as they always were.
+   THE START, NOT THE WHOLE WORD (2026-12-08 review): a whole word kept "it"
+   out of "city" and also took every short stem people type away - "rep"
+   found 7 openings and lost every Sales Development Representative, "dev",
+   "dir", "eng" and "fin" found none. A word start keeps both: "rep" finds
+   Representative, "gov" Government, and "it" still never finds "city". */
 const SHORT_TERM=new Map();
 function termHit(w,hay){
   if(w.length>3||/\s/.test(w))return hay.includes(w);
   let re=SHORT_TERM.get(w);
-  if(!re){re=new RegExp("(?:^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&")+"s?(?![a-z0-9])");SHORT_TERM.set(w,re);}
+  if(!re){re=new RegExp("(?:^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&"));SHORT_TERM.set(w,re);}
   return re.test(hay);
 }
 const inSector=(r,s)=>r.sector===s||(r.also||[]).some(a=>a.sector===s);
@@ -4069,7 +4084,10 @@ function emptyJobs(quotaOnly,fam,where,setAside,q,noQuota,noWhere){
      digit, and the website host is matched too: citydetect -> citydetect.com. */
   const squash=t=>(t||"").toLowerCase().replace(/[^a-z0-9]/g,"");
   const needle=squash(q);
-  if(needle.length>=3){
+  /* Not when the words found roles behind the Quota-carrying pill: then the
+     search was about those roles, and "swe" naming GIS WebTech (2026-12-08
+     review) hid the 70 software engineers the offer below shows. */
+  if(needle.length>=3&&!(quotaOnly&&noQuota)){
     /* THE TLD STAYS ON. Stripping it looked tidier and broke the commonest
        way a reader pastes a company: "citydetect.com" squashes to
        "citydetectcom", and a host trimmed to "citydetect" cannot contain it.
@@ -4110,11 +4128,21 @@ function emptyJobs(quotaOnly,fam,where,setAside,q,noQuota,noWhere){
       ${setAside.total.toLocaleString()} match everything else you set but cannot be
       compared to it — ${paySetAsideText(setAside)}.<br>
       <span class="payall" tabindex="0" role="button">Show those ${setAside.total.toLocaleString()} anyway &rarr;</span></div>`;
-  if(quotaOnly&&fam&&fam!=="gtm"&&noQuota)
-    return `<div class="empty">${GHOST}No <strong>${esc(FAM[fam]||fam)}</strong> roles carry a
-      quota, which is expected: quota-carrying means a sales number.<br>
+  /* THE PILL, WHATEVER THE ROLE SELECT SAYS (2026-12-08 review). The offer
+     waited for a Role filter, so a job word typed under the pill ("software
+     engineer", "developer": title text since the board opened on every SLED
+     role, not a family the pill releases itself for) read "nothing matches"
+     over 70 such roles. Any search the pill alone empties says so. */
+  if(quotaOnly&&noQuota){
+    const fn=fam&&fam!=="gtm"?esc(FAM[fam]||fam):"";
+    return `<div class="empty">${GHOST}${fn?`No <strong>${fn}</strong> roles carry a
+      quota, which is expected: quota-carrying means a sales number.`
+      :`None of the roles that match carry a quota.`}<br>
       <span id="j-relax" tabindex="0" role="button" style="color:var(--accent-text);cursor:pointer;font-weight:600">
-        Show all ${noQuota.toLocaleString()} ${esc(FAM[fam]||fam)} roles instead &rarr;</span></div>`;
+        ${fn?`Show all ${noQuota.toLocaleString()} ${fn} roles instead`
+          :`${noQuota.toLocaleString()} role${noQuota===1?" matches":"s match"} without
+        Quota-carrying only: show ${noQuota===1?"it":"them"}`} &rarr;</span></div>`;
+  }
   if(where&&noWhere)
     return `<div class="empty">${GHOST}Nothing matches that work mode. ${noWhere.toLocaleString()}
       role${noWhere===1?"":"s"} match everything else you have set.</div>`;
@@ -7133,11 +7161,15 @@ function companyStory(o, mine){
     let b=`They have ${n(o.open_roles)} role${o.open_roles===1?"":"s"} open`;
     if(o.quota_roles)b+=`, ${n(o.quota_roles)} of them carrying a number`;
     b+=`.`;
+    /* THE LABEL AS WRITTEN, AND SEMICOLONS BETWEEN (2026-12-08 review). The
+       Role labels hold acronyms and commas ("Finance, HR, legal & admin",
+       "Data & AI"); lowercased and comma-joined, Peregrine's read "8 in
+       finance, hr, legal & admin, 8 in sales & marketing", one list. "more
+       areas", not "other areas", beside the label "Other". */
     if(fam.length){
-      const top=fam.slice(0,3).map(([k,v])=>`${v} in ${(FAM[k]||k).toLowerCase()}`);
-      b+=` The mix is ${top.join(", ")}`;
-      if(fam.length>3)b+=` and ${fam.length-3} other area${fam.length-3===1?"":"s"}`;
-      b+=`.`;
+      const top=fam.slice(0,3).map(([k,v])=>`${v} in ${FAM[k]||k}`);
+      if(fam.length>3)top.push(`and ${fam.length-3} more area${fam.length-3===1?"":"s"}`);
+      b+=` The mix: ${top.join("; ")}.`;
     }
     if(o.phase&&boardState(o)==="read")b+=` That reads as ${o.phase.replace(/^[a-z]+:\s*/,"")}.`;
     P.push(b);
