@@ -84,9 +84,20 @@ and LINKS_CAP links per page; an unchanged page (its text, and its links
 without their query strings) is not asked again for FRESH_DAYS. No key is not an error (llm.py's rule): nothing is asked, and
 nothing changes.
 
-OFF BY DEFAULT. build_board.py calls read_boards() only with --page-reader AND
-PAGE_READER=1 AND a key. Until the owner turns it on, the nightly is byte for
-byte what it was.
+THREE SWITCHES. build_board.py calls read_boards() only with --page-reader AND
+PAGE_READER=1 AND a key. The owner turned it on 2026-12-08 ("keep building that
+up until its live"): refresh.yml's build step, and that step alone, passes the
+flag, sets PAGE_READER=1 and hands it the repository secret ANTHROPIC_API_KEY.
+Until that secret exists the key is an empty string on the runner and the
+nightly is byte for byte what it was (selftest:
+check_the_nightly_reads_pages_in_its_build_step_only).
+
+IT NEVER MAKES A NIGHT WORSE. Three calls in a row with nothing back (the API
+refusing: a spend limit, the key, rate limits) stop the asking for the night
+(FAILS_IN_A_ROW); a page whose turn does not come keeps what is on file; no
+page is opened once the caps are reached unless its listings are on file to
+confirm. A page that holds a frame is named in the summary for the wiring
+door (find_site_boards.py --only), never wired from here.
 """
 from __future__ import annotations
 
