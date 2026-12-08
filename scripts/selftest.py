@@ -88803,6 +88803,15 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
     run as GitHub runs it (bash -eo pipefail) against a throwaway origin that
     moved meanwhile, for a night that failed in the build, one whose data
     commit was made and never pushed, and one where the reader read nothing.
+
+    BY RECORD, NEVER BY COPY. The step copied the runner's page_reads.json over
+    main's, so a record main gained since the night began was lost (review,
+    2026-12-08: the night began with {c1}, main gained c5, the runner wrote
+    {c1, c9}, main ended {c1, c9}). Two more nights: main gained a record the
+    runner never saw (kept beside the runner's), and main read a page the
+    runner also read, differently (main's record stands; the runner's other
+    records and its bill are still kept). merge_decisions.py --carry, which
+    the step calls, is copied into the throwaway repository as it is here.
     """
     errors = 0
     _, _, steps, build = _refresh_build_step()
@@ -88839,13 +88848,29 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
                            text=True)
         return r.stdout if r.returncode == 0 else None
 
-    def night(name, *, read: bool, committed: bool):
+    def reads(doc):
+        # page_reader.save_cache's own format (a string: a file that is not JSON)
+        return doc if isinstance(doc, str) else \
+            json.dumps(doc, indent=1, sort_keys=True, ensure_ascii=False) + "\n"
+    start = {"a": {"kind": "listings"}}
+    tonight = {"a": {"kind": "listings"}, "b": {"kind": "none_posted"}, "c9": {"kind": "listings"}}
+    # the step runs `python scripts/merge_decisions.py`: a python by that name, and
+    # the resolver's files as they are in this checkout, committed in the fixture
+    shim = tmp / "bin"
+    shim.mkdir()
+    (shim / "python").write_text(f'#!/bin/sh\nexec "{sys.executable}" "$@"\n')
+    (shim / "python").chmod(0o755)
+
+    def night(name, *, read: bool, committed: bool, main_reads=None):
         origin = tmp / f"{name}.git"
         _git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
         seed = _git_repo(tmp / f"{name}-seed")
         (seed / "data").mkdir()
+        (seed / "scripts").mkdir()
+        for f in ("merge_decisions.py", "merge_data.py", "journal.py"):
+            shutil.copy2(ROOT / "scripts" / f, seed / "scripts" / f)
         (seed / "data" / "llm_log.jsonl").write_text(line(1) + "\n" + line(2) + "\n")
-        (seed / "data" / "page_reads.json").write_text('{"a": {"kind": "listings"}}\n')
+        (seed / "data" / "page_reads.json").write_text(reads(start))
         (seed / "data" / "board.json").write_text('{"night": "yesterday"}\n')
         (seed / "data" / "news.json").write_text('{"swept": 1}\n')
         _git(seed, "add", "-A")
@@ -88855,13 +88880,12 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
         _git(tmp, "clone", "-q", str(origin), str(runner))
         _git(runner, "config", "user.name", "selftest")
         _git(runner, "config", "user.email", "selftest@localhost")
-        start = _git(runner, "rev-parse", "HEAD").strip()
+        sha = _git(runner, "rev-parse", "HEAD").strip()
         # tonight on the runner: the build wrote a board; the reader (if it read)
         # rewrote its cache and logged two calls
         (runner / "data" / "board.json").write_text('{"night": "tonight"}\n')
         if read:
-            (runner / "data" / "page_reads.json").write_text('{"a": {"kind": "listings"}, '
-                                                             '"b": {"kind": "none_posted"}}\n')
+            (runner / "data" / "page_reads.json").write_text(reads(tonight))
             with open(runner / "data" / "llm_log.jsonl", "a") as fh:
                 fh.write(line(5) + "\n" + line(6) + "\n")
         if committed:
@@ -88871,10 +88895,13 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
         (seed / "data" / "news.json").write_text('{"swept": 2}\n')
         with open(seed / "data" / "llm_log.jsonl", "a") as fh:
             fh.write(line(3) + "\n")
+        if main_reads is not None:
+            (seed / "data" / "page_reads.json").write_text(reads(main_reads))
         _git(seed, "commit", "-q", "-am", "meanwhile")
         _git(seed, "push", "-q", str(origin), "main")
         before = _git(origin, "rev-parse", "main").strip()
-        env = dict(os.environ, RUNNER_TEMP=str(tmp / f"{name}-rt"), GITHUB_SHA=start)
+        env = dict(os.environ, RUNNER_TEMP=str(tmp / f"{name}-rt"), GITHUB_SHA=sha,
+                   PATH=str(shim) + os.pathsep + os.environ.get("PATH", ""))
         (tmp / f"{name}-rt").mkdir()
         r = subprocess.run([bash, "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
                            cwd=runner, env=env, capture_output=True, text=True, timeout=120)
@@ -88885,17 +88912,27 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
                 {p: show(origin, f"data/{p}") for p in ("llm_log.jsonl", "page_reads.json",
                                                          "board.json", "news.json")})
     try:
-        for name, read, committed in (("build-failed", True, False),
-                                      ("never-pushed", True, True),
-                                      ("nothing-read", False, False)):
-            rc, said, touched, got = night(name, read=read, committed=committed)
+        gained = dict(start, c5={"kind": "listings"})
+        both = dict(start, b={"kind": "listings", "roles": [{"title": "Analytics Engineer"}]})
+        for name, read, committed, main_reads, want_reads in (
+                ("build-failed", True, False, None, tonight),
+                ("never-pushed", True, True, None, tonight),
+                ("nothing-read", False, False, None, start),
+                # main gained c5 meanwhile: kept beside the runner's b and c9
+                ("main-gained-a-record", True, False, gained, dict(tonight, **gained)),
+                # main read b too, differently: main's b stands, the runner's c9 is kept
+                ("main-read-the-same-page", True, False, both, dict(tonight, b=both["b"])),
+                # main's copy is not JSON: nothing is carried onto it, and the bill still goes
+                ("met-an-unreadable-cache-on-main", True, False, "{not json\n", "{not json\n")):
+            rc, said, touched, got = night(name, read=read, committed=committed,
+                                           main_reads=main_reads)
             spend = [line(i) for i in ((1, 2, 3, 5, 6) if read else (1, 2, 3))]
-            reads = ('{"a": {"kind": "listings"}, "b": {"kind": "none_posted"}}\n' if read
-                     else '{"a": {"kind": "listings"}}\n')
-            want_touched = sorted(["data/llm_log.jsonl", "data/page_reads.json"]) if read else []
+            want_touched = sorted(["data/llm_log.jsonl"] + (["data/page_reads.json"]
+                                                            if isinstance(want_reads, dict) else [])
+                                  ) if read else []
             if rc != 0 or sorted(touched) != want_touched \
                     or (got["llm_log.jsonl"] or "").splitlines() != spend \
-                    or got["page_reads.json"] != reads \
+                    or got["page_reads.json"] != reads(want_reads) \
                     or got["board.json"] != '{"night": "yesterday"}\n' \
                     or got["news.json"] != '{"swept": 2}\n':
                 errors += fail(f"refresh.yml's keep step on a night that {name.replace('-', ' ')} "
@@ -88903,8 +88940,28 @@ def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
                                f"spend log {len((got['llm_log.jsonl'] or '').splitlines())} line(s) "
                                f"(want {len(spend)}), page_reads {got['page_reads.json']!r}, board "
                                f"{got['board.json']!r}, news {got['news.json']!r}. Main keeps its own "
-                               f"lines and gains the reader's, takes the reader's cache, and nothing "
-                               f"else the run wrote; a night that read nothing changes nothing")
+                               f"lines and gains the reader's, gains the records the reader changed "
+                               f"beside every record main has (main's where both changed one; want "
+                               f"{want_reads if isinstance(want_reads, str) else sorted(want_reads)}), "
+                               f"and nothing else the run wrote; a night that read nothing changes "
+                               f"nothing")
+        # --carry puts onto main only the files on its list (merge_decisions.CARRY)
+        import merge_decisions as MD
+        keep_root, MD.ROOT = MD.ROOT, tmp / "carry"
+        try:
+            (tmp / "carry" / "data").mkdir(parents=True)
+            other = tmp / "carry" / "data" / "companies.json"
+            other.write_text('{"x": {"name": "main"}}\n')
+            (tmp / "mine.json").write_text('{"x": {"name": "the run"}, "y": {"name": "new"}}\n')
+            (tmp / "start.json").write_text('{"x": {"name": "main"}}\n')
+            with contextlib.redirect_stdout(io.StringIO()), contextlib.redirect_stderr(io.StringIO()):
+                rc = MD.carry("data/companies.json", str(tmp / "start.json"), str(tmp / "mine.json"))
+            if rc != 1 or other.read_text() != '{"x": {"name": "main"}}\n':
+                errors += fail(f"merge_decisions --carry put data/companies.json onto main (rc {rc}): "
+                               f"it carries only the files on its list, CARRY, whose rule (main's "
+                               f"record stands where both changed one) was written for them")
+        finally:
+            MD.ROOT = keep_root
     except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
         errors += fail(f"the keep step's fixture could not be built or run: {exc}")
     finally:

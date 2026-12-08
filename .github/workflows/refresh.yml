@@ -428,6 +428,12 @@ jobs:
         # when the reader changed neither file (no key, nothing read). The
         # shape of role-review.yml's last step; selftest drives this script
         # (check_a_failed_night_keeps_what_the_page_reader_read).
+        #
+        # THE ANSWERS GO ON BY RECORD, NEVER BY COPY. The runner's file was
+        # copied over main's, so a record main gained since the night began
+        # was lost (review, 2026-12-08). merge_decisions.py --carry puts on
+        # main only the records this run changed against $GITHUB_SHA, by
+        # merge_data's rule; where main changed the same record, main's stands.
         if: ${{ always() && steps.build.outcome != 'skipped' && steps.data.outcome != 'success' }}
         run: |
           git config user.name "govtech-dock-bot"
@@ -439,7 +445,9 @@ jobs:
           if [ -f data/llm_log.jsonl ]; then cp data/llm_log.jsonl "$KEEP/spend.mine"; fi
           READS=0
           if [ -f data/page_reads.json ]; then
-            git show "$GITHUB_SHA:data/page_reads.json" > "$KEEP/reads.start" 2>/dev/null || : > "$KEEP/reads.start"
+            if ! git show "$GITHUB_SHA:data/page_reads.json" > "$KEEP/reads.start" 2>/dev/null; then
+              rm -f "$KEEP/reads.start"
+            fi
             if ! cmp -s data/page_reads.json "$KEEP/reads.start"; then
               cp data/page_reads.json "$KEEP/reads.mine"
               READS=1
@@ -450,7 +458,11 @@ jobs:
           touch data/llm_log.jsonl
           grep -vxF -f data/llm_log.jsonl "$KEEP/spend.mine" > "$KEEP/spend.new" || true
           if [ -s "$KEEP/spend.new" ]; then cat "$KEEP/spend.new" >> data/llm_log.jsonl; fi
-          if [ "$READS" = "1" ]; then cp "$KEEP/reads.mine" data/page_reads.json; fi
+          if [ "$READS" = "1" ]; then
+            # (a side that is not JSON carries nothing, and the bill still goes)
+            python scripts/merge_decisions.py --carry data/page_reads.json "$KEEP/reads.start" "$KEEP/reads.mine" \
+              || echo "The page reader's answers could not be carried onto main; its spend lines still are."
+          fi
           git add -- data/llm_log.jsonl
           if [ -f data/page_reads.json ]; then git add -- data/page_reads.json; fi
           if git diff --cached --quiet; then

@@ -9125,7 +9125,13 @@ produced nothing", which the board counts as not read.
   main as it is then. Without it a night that failed after the reader ran
   asked and paid for the same pages again the next night, and the spend log
   under-counted the bill (`check_a_failed_night_keeps_what_the_page_reader_`
-  `read` runs the step's own script against a throwaway origin).
+  `read` runs the step's own script against a throwaway origin). **The cache
+  goes on BY RECORD** (`merge_decisions.py --carry`, merge_data's rule; only
+  the files on its `CARRY` list): the records this run changed against
+  `$GITHUB_SHA`, beside every record main has, and where main changed the same
+  record main's stands. The step copied the runner's file over main's, and a
+  record main gained meanwhile was lost (review, 2026-12-08). A main copy that
+  is not JSON carries nothing and the spend lines still go.
   The cache is one entry per company, rewritten in place, never appended:
   about 650 bytes a page (154 KB for the 239 pages of the stand-in pass
   below), so every page it is handed (780 on 12-08) comes to about half a
