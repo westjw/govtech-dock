@@ -2471,11 +2471,15 @@ rulings on those counts:
   - Search: "engineer" matches a title of any family ("software engineer"/"swe" is the
     title text, no longer the engineering family), "account manager" and "product
     manager" are title text, "business development" is sales & marketing plus the phrase
-    (junior only for sdr/bdr/business development rep), and a word of three letters or
-    fewer matches at the START of a word ("it" no longer hits "Digital"; "rep" still
-    finds Representative; review 2026-12-08). Under the Quota-carrying pill, a search the
+    (junior only for sdr/bdr/business development rep), a three-letter word matches at
+    the START of a word ("rep" finds Representative), and one or two letters only a whole
+    word, so a state code ("ma", or "bos" read as boston or ma) never hits "manager" and
+    "it" never "Digital" (review 2026-12-08). Under the Quota-carrying pill, a search the
     pill alone empties offers the N roles behind it whatever the Role select says
-    (`emptyJobs`, `check_a_search_the_quota_pill_empties_offers_the_roles_it_hides`).
+    (`emptyJobs`, `check_a_search_the_quota_pill_empties_offers_the_roles_it_hides`); so
+    does "product manager", where "pm" (product family) still releases the pill. Open: a
+    seniority word still filters by the classifier's level ("director business
+    development" misses the BD Directors filed senior).
   - Front page, Companies tab, conference pages and the company card corner count every
     SLED opening (`open_roles`); "hiring a seller" on rosters is "hiring". The debut line
     stays a seller fact and names only a company with a new QUOTA row.

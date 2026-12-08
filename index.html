@@ -2305,18 +2305,25 @@ function parseQuery(q){
 /* ONE TERM AGAINST THE SEARCHABLE TEXT. A short word starts a word: "it"
    was a substring of every "city" and "united", "ai" of every "maintenance"
    and "retail", "gis" of "logistics", so a search for IT roles matched the
-   board. Three letters or fewer match only at the START of a word; longer
-   words are a plain substring, as they always were.
+   board. Three letters match only at the START of a word, one or two only
+   as a whole word (a plural s allowed); longer words are a plain substring,
+   as they always were.
    THE START, NOT THE WHOLE WORD (2026-12-08 review): a whole word kept "it"
    out of "city" and also took every short stem people type away - "rep"
    found 7 openings and lost every Sales Development Representative, "dev",
    "dir", "eng" and "fin" found none. A word start keeps both: "rep" finds
-   Representative, "gov" Government, and "it" still never finds "city". */
+   Representative, "gov" Government, and "it" still never finds "city".
+   TWO LETTERS STAY A WHOLE WORD (2026-12-08 review, second round): a state
+   code is two letters, typed ("account executive ma") or put there by PLACE
+   ("bos" is boston or ma), and as a word start "ma" found every manager and
+   marketer: "ae in bos" went from 21 openings, all in Massachusetts, to 255.
+   No two-letter stem is worth that; "it" and "ai" are words of their own. */
 const SHORT_TERM=new Map();
 function termHit(w,hay){
   if(w.length>3||/\s/.test(w))return hay.includes(w);
   let re=SHORT_TERM.get(w);
-  if(!re){re=new RegExp("(?:^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&"));SHORT_TERM.set(w,re);}
+  if(!re){re=new RegExp("(?:^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&")
+    +(w.length<3?"s?(?![a-z0-9])":""));SHORT_TERM.set(w,re);}
   return re.test(hay);
 }
 const inSector=(r,s)=>r.sector===s||(r.also||[]).some(a=>a.sector===s);

@@ -555,10 +555,10 @@ try {
     legacy_any: drawn("?us=us&any=1"),
     legacy_plain: drawn("?us=us&fam=gtm"),
     search: Object.fromEntries(["engineer", "account manager", "it", "customer success remote", "ae in dc",
-      "rep", "gov", "dev", "business development", "product manager"]
+      "rep", "gov", "dev", "business development", "product manager", "ae in bos", "account executive ma"]
       .map((q) => [q, drawn("?us=us&q=" + encodeURIComponent(q))])),
     // a job word typed under the Quota-carrying pill, and the same words without it
-    quota_search: Object.fromEntries(["software engineer", "developer", "swe", "engineering"]
+    quota_search: Object.fromEntries(["software engineer", "developer", "swe", "engineering", "product manager"]
       .map((q) => [q, { on: drawn("?us=us&quota=1&q=" + encodeURIComponent(q)),
                         off: drawn("?us=us&q=" + encodeURIComponent(q)) }])),
     // the front page's own default, as home() asks for it

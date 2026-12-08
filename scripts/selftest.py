@@ -82716,8 +82716,9 @@ def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
     - the search's words: "engineer" finds engineers in every family,
       "account manager", "business development" and "product manager" the
       phrase, "it" and the stems "rep", "gov", "dev" the start of a word
-      (2026-12-08 review), and the meaning words (customer success, remote,
-      AE, DC) what they mean;
+      (2026-12-08 review), a two-letter state code a whole word ("ae in
+      bos", "account executive ma"; second round), and the meaning words
+      (customer success, remote, AE, DC) what they mean;
     - a saved search from before the change is moved ONCE to the address
       that means what it meant, a moved one (v:2) is never touched, and a
       refused write leaves the store as it was.
@@ -82815,12 +82816,15 @@ def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
     # A SHORT STEM STARTS A WORD (2026-12-08 review): as a whole word "rep" found 7 openings
     # and lost every Sales Development Representative, "dev" none. Every title with a word
     # starting with the stem is found, and nothing found lacks one.
+    # A board with no such title tonight is said, not failed (second round).
     for stem in ("rep", "gov", "dev"):
         hits = got(stem)
         start = re.compile(rf"(?:^|[^a-z0-9]){stem}")
         titled = {i for i in default if start.search(rows[i]["title"].lower())}
-        if not titled or not titled <= {p["id"] for p in hits} \
-                or any(not start.search(hay(p)) for p in hits):
+        if not titled:
+            note(f"no title on this board has a word starting with {stem!r}; the termHit "
+                 f"fixtures below still hold the rule")
+        if not titled <= {p["id"] for p in hits} or any(not start.search(hay(p)) for p in hits):
             errors += fail(f"a search for {stem!r} finds {len(hits)} rows; {len(titled)} titles "
                            f"have a word starting with it")
     # A PHRASE THAT NAMES A JOB FINDS EVERY TITLE THAT SAYS IT, and only those (2026-12-08
@@ -82832,8 +82836,9 @@ def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
         hits = got(phrase)
         titled = {i for i in default if phrase in rows[i]["title"].lower()
                   and fam in (None, rows[i].get("family"))}
-        if not titled or not titled <= {p["id"] for p in hits} \
-                or any(phrase not in hay(p) for p in hits):
+        if not titled:
+            note(f"no title on this board says {phrase!r}, so its search was not tested")
+        if not titled <= {p["id"] for p in hits} or any(phrase not in hay(p) for p in hits):
             errors += fail(f"a search for {phrase!r} finds {len(hits)} rows; {len(titled)} titles "
                            f"say it, {len(titled - {p['id'] for p in hits})} of them not found")
     cs = got("customer success remote")
@@ -82846,6 +82851,50 @@ def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
             or any(not re.search(r"(?:^|[^a-z0-9])dcs?(?![a-z0-9])|washington", hay(p)) for p in ae):
         errors += fail(f"'ae in dc' finds rows that are not quota-carrying sellers in DC: "
                        f"{[p['title'] for p in ae][:3]}")
+    # A TWO-LETTER STATE CODE IS A WHOLE WORD (2026-12-08 review, second round). As a word
+    # start "ma" found every manager and marketer, so "ae in bos" (PLACE: boston or ma) went
+    # from 21 openings, all in Massachusetts, to 255, and "account executive ma" from 15 to
+    # 251; "dc" happens to start no other word, so 'ae in dc' could not see it. Each finds
+    # only sellers placed in MA or naming Boston, and every seller placed in MA.
+    in_ma = re.compile(r"(?:^|[^a-z0-9])mas?(?![a-z0-9])|boston|massachusetts")
+    sellers_ma = {i for i in default if rows[i].get("quota_carrying") and rows[i].get("family") == "gtm"
+                  and "MA" in {*(rows[i].get("states") or []), (rows[i].get("office") or {}).get("state")}}
+    if not sellers_ma:
+        note("no seller on this board is placed in MA; 'ae in bos' was held only to what it found")
+    for q in ("ae in bos", "account executive ma"):
+        hits = got(q)
+        off = [p["title"] for p in hits if not (p.get("quota_carrying") and p.get("family") == "gtm")
+               or not in_ma.search(hay(p))]
+        if off or not sellers_ma <= {p["id"] for p in hits}:
+            errors += fail(f"{q!r} finds {len(hits)} rows, {len(off)} of them not sellers placed in "
+                           f"MA or Boston (e.g. {off[:2]}); {len(sellers_ma)} sellers are placed in MA")
+    # termHit itself on fixed text, so the rule holds whatever tonight's board carries: one
+    # or two letters a whole word, three the start of a word, longer a substring.
+    import subprocess
+    html = (ROOT / "index.html").read_text()
+    i = html.find("const SHORT_TERM=new Map();")
+    j = html.find("\n}\n", html.find("function termHit(", max(i, 0)))
+    cases = [("ma", "account executive sales manager marketing", False), ("ma", "boston, ma", True),
+             ("co", "county company contracts", False), ("co", "denver co", True),
+             ("ca", "campus care", False), ("dc", "washington dc", True),
+             ("it", "city united security", False), ("it", "it director", True),
+             ("ai", "maintenance retail certain air aidash", False), ("ai", "ai engineer", True),
+             ("hr", "hris analyst", False), ("hr", "hr generalist", True),
+             ("rep", "sales development representative", True), ("rep", "prepared", False),
+             ("gov", "state & local government", True), ("gov", "opengov", False),
+             ("dev", "software developer", True), ("gis", "logistics", False),
+             ("gis", "gis analyst", True), ("engineer", "sales engineering", True)]
+    if i < 0 or j < i:
+        errors += fail("index.html: SHORT_TERM or termHit is gone")
+    else:
+        probe = html[i:j + 2] + "\nconsole.log(JSON.stringify(" + json.dumps(
+            [[w, h] for w, h, _ in cases]) + ".map(([w,h])=>termHit(w,h))));\n"
+        r = subprocess.run(["node", "-e", probe], capture_output=True, text=True, timeout=60)
+        said = json.loads(r.stdout) if r.returncode == 0 else []
+        wrong = [(w, h, s) for (w, h, exp), s in zip(cases, said) if s != exp]
+        if len(said) != len(cases) or wrong:
+            errors += fail(f"termHit answers {wrong[:3] or r.stderr[:160]!r} (term, text, found): one "
+                           f"or two letters are a whole word, three the start of a word")
 
     # saved searches, moved once
     sv = jt.get("saved") or {}
@@ -82894,7 +82943,9 @@ def check_a_search_the_quota_pill_empties_offers_the_roles_it_hides() -> int:
     engineers, and "swe" named GIS WebTech (review, 2026-12-08). So: whenever
     the pill is on and roles match without it, the empty state says how many
     and offers them, whatever the Role select says, the company-name branch
-    waits, and the pill is never switched off silently.
+    waits, and the pill is never switched off silently. "product manager" is
+    title text too since the review, so it gets the offer (41 roles), where
+    "pm" still releases the pill for the product family.
     Drawn by jobcard_harness on the committed board (each word with the pill
     and without it), and emptyJobs driven under node on fixtures, so the rule
     holds whatever tonight's board carries.
