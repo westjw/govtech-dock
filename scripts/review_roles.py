@@ -102,7 +102,10 @@ KIND_SKEPTIC = "role-review-skeptic"
 KIND_PROFILE = "role-profile"
 
 MAX_USD = 2.00                 # dollars a run, unless a flag or ROLE_REVIEW_MAX_USD says otherwise
-MAX_CALLS = 120                # calls a run (ROLE_REVIEW_MAX_CALLS)
+MAX_CALLS = 250                # calls a run (ROLE_REVIEW_MAX_CALLS): a loop guard; the dollars bind first
+                               # (measured with the model stubbed, 2026-12-08: at 120 the calls ran out at
+                               # an estimated $1.55 of $2, since most companies in the backlog have one
+                               # or two openings and take two calls)
 MAX_PAGES = 25                 # posting pages read a run, for openings with no ad (ROLE_REVIEW_MAX_PAGES)
 MAX_PROFILES = 10              # companies profiled a run (ROLE_REVIEW_MAX_PROFILES)
 PROFILE_SHARE = 0.5            # of the run's dollars, at most, on profiles: the roles are the job
@@ -112,7 +115,9 @@ AD_CAP = 4000                  # characters of an ad sent
 PAGE_CAP = 3000                # characters of a posting page sent
 SITE_TEXT_CAP = 7000           # characters of one company page sent for a profile
 SITE_PAGES = 3                 # the homepage and two more
-READ_TOKENS = 3000             # an answer's room: ~150 tokens an opening
+READ_TOKENS = 3000             # the most room an answer gets ...
+ROOM_BASE, ROOM_EACH = 500, 220  # ... and per call 500 + 220 an opening: twice a verdict's ~110 tokens,
+                               # so the worst-case estimate the caps are asked about stays near the truth
 PROFILE_TOKENS = 2500
 CHARS_PER_TOKEN = 3.0          # for the estimate only, and on the high side (English runs ~4)
 QUOTE_MIN = 4                  # characters (spaces aside) a quote must have to count
@@ -707,8 +712,14 @@ def _pair_cost(co: dict, profile, held: bool, chunk: list, extra_chars: int = 0)
     calls nobody refuted are not applied, so a reader call the skeptic cannot follow
     is money for nothing."""
     user = reader_message(co, profile, held, chunk) + " " * extra_chars
-    return (estimate(READER_SYSTEM, user, READ_TOKENS)
-            + estimate(SKEPTIC_SYSTEM, user + " " * 4000, READ_TOKENS))
+    room = answer_room(len(chunk))
+    return (estimate(READER_SYSTEM, user, room)
+            + estimate(SKEPTIC_SYSTEM, user + " " * 4000, room))
+
+
+def answer_room(n: int) -> int:
+    """max_tokens for an answer about n openings."""
+    return min(READ_TOKENS, ROOM_BASE + ROOM_EACH * max(1, n))
 
 
 def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: Budget,
@@ -730,11 +741,14 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
         if budget.stopped:
             break
         chunk = [dict(it, ad=(ads.get(it["opening_id"]) or "")[:AD_CAP] or None) for it in items[i:i + CHUNK]]
-        if budget.room(_pair_cost(co, profile, held, chunk), calls=2):
-            budget.stopped = budget.room(_pair_cost(co, profile, held, chunk), calls=2)
+        why = budget.room(_pair_cost(co, profile, held, chunk), calls=2)
+        if why:
+            budget.stopped = why
             break
         for it in chunk:
-            if not it.get("ad") and it.get("url") and budget.pages < budget.max_pages:
+            # a Workday page is never read here, so it takes no page from the run's ration
+            if not it.get("ad") and it.get("url") and not _workday(it["url"]) \
+                    and budget.pages < budget.max_pages:
                 budget.pages += 1
                 it["page"] = posting_text(it["url"]) or None
         why = budget.room(_pair_cost(co, profile, held, chunk), calls=2)
@@ -743,7 +757,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
             break
         sent = {it["opening_id"]: opening_text(it) for it in chunk}
         user = reader_message(co, profile, held, chunk)
-        ans, status = call(budget, READER_SYSTEM, user, KIND_READ, READ_TOKENS)
+        ans, status = call(budget, READER_SYSTEM, user, KIND_READ, answer_room(len(chunk)))
         rows = _rows(ans) if status == "ok" else None
         if rows is None:
             if status in ("ok", "unusable"):
@@ -764,7 +778,7 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
         skeptic = []
         if refute:
             ans2, status2 = call(budget, SKEPTIC_SYSTEM, skeptic_message(co, profile, held, refute, calls),
-                                 KIND_SKEPTIC, READ_TOKENS)
+                                 KIND_SKEPTIC, answer_room(len(refute)))
             skeptic = _rows(ans2) if status2 == "ok" else None
             if skeptic is None:
                 report["unanswered"] += len(chunk)
@@ -859,11 +873,16 @@ def _finish(report: dict, verdicts: list, dry_run: bool, by: str) -> dict:
         ok, bad = sr.plan(verdicts, board, sr.read_json("scope_decisions.json", {}),
                           sr.read_json(sr.REVIEWS, {}), bb.held_ids())
         report["accepted"], report["refused"] = ok, bad
-        buf = io.StringIO()
-        with contextlib.redirect_stdout(buf):
+        # the door's look, then its write: the same two steps a person runs, and the
+        # log shows the one that counted (the write's, or on a dry run the look's)
+        look, wrote = io.StringIO(), io.StringIO()
+        with contextlib.redirect_stdout(look):
             sr.apply(verdicts, write=False, by=by)
-            rc = 0 if dry_run else sr.apply(verdicts, write=True, by=by)
-        for line in buf.getvalue().splitlines():
+        rc = 0
+        if not dry_run:
+            with contextlib.redirect_stdout(wrote):
+                rc = sr.apply(verdicts, write=True, by=by)
+        for line in (look if dry_run else wrote).getvalue().splitlines():
             _say(report, line)
         if rc == 2:
             report["rc"] = 2

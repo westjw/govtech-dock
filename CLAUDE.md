@@ -2073,7 +2073,7 @@ rulings on those counts:
   (look, then `--write --by agent:role-review-ci-<date>`); nothing in the
   reviewer writes a decision file. CAPS, checked before every call against that
   call's worst case: `ROLE_REVIEW_MAX_USD` (default $2.00), `ROLE_REVIEW_MAX_CALLS`
-  (120), `ROLE_REVIEW_MAX_PAGES` (25), `ROLE_REVIEW_MAX_PROFILES` (10), or the
+  (250), `ROLE_REVIEW_MAX_PAGES` (25), `ROLE_REVIEW_MAX_PROFILES` (10), or the
   flags of the same names; a request that comes back with nothing and costs
   nothing (no credit, a bad key) stops the run and a last step fails the job so
   the owner is emailed, after what was read is pushed. No key: nothing asked,
@@ -2087,8 +2087,16 @@ rulings on those counts:
   pushes nothing. The job summary is PUBLIC: roles read, each taken off as
   "Company: title - reason", today's UNCLEAR as "Company: title - link",
   profiles landed, spend, and the first line of `scope_review.py unclear`; never
-  an ad, a page or a key. Measured on 2026-12-08's backlog: see the commit that
-  records the trial's spend. `check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text`,
+  an ad, a page or a key. MEASURED 2026-12-08, with no model call: the trial's first
+  request was refused by the Anthropic Console's usage limit (until 2027-01-01), and the
+  reviewer stopped there as built. With the model stubbed and everything else real (the
+  brief, the feeds' ads, 25 posting pages, 10 company sites), a $2.00 run on that day's
+  backlog (248 openings at 86 companies, 104 of them waiting, 53 companies unprofiled)
+  reads about 233 openings at 73 companies and tries 10 profiles: an estimated $0.007 an
+  opening (reader and skeptic) and $0.033 a profile (two reads), at 3.8 characters a token
+  and 110 answer tokens a verdict. 97 of the 248 sit on Workday boards, which CI never
+  reads (no ad, no page): those are judged on title and places alone, so at a held
+  company most stay UNCLEAR and wait. `check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text`,
   `check_the_ci_role_review_applies_the_skeptics_verdict`,
   `check_the_ci_role_review_stops_before_its_caps`,
   `check_the_ci_role_review_with_no_key_changes_nothing`,
