@@ -88669,7 +88669,9 @@ def check_page_reader_confirms_a_drawn_listing_with_no_call() -> int:
     page unchanged (blind review, 2026-12-08). A page that changed is drawn
     and carried (nothing can be asked); one asked longer ago than
     FRESH_DAYS is not drawn at all (it could only be confirmed by a call);
-    no browser time left, not drawn.
+    no browser time left, not drawn; past the reader's own clock
+    (MAX_MINUTES), not drawn either, while a plain page that listed roles is
+    still opened and confirmed with no call.
     """
     import page_reader as pr
     errors = 0
@@ -88725,6 +88727,33 @@ def check_page_reader_confirms_a_drawn_listing_with_no_call() -> int:
                        f"page(s) (full: {b.full()!r}; a new Budget full: {pr.Budget().full()!r}): "
                        f"no call and no page past MAX_MINUTES, which keeps the reader inside the "
                        f"refresh job's 300 minutes")
+    # PAST THE CLOCK NOTHING IS DRAWN, not even to confirm a drawn listing (it
+    # carries what is on file); a plain page that listed roles is still opened,
+    # one request and no call, and confirmed unchanged (review, 2026-12-08: the
+    # confirm draws ran past MAX_MINUTES, bounded only by the browser's seconds)
+    plain_one = {"id": "selftest-pr-p1", "website": "https://p1.example.invalid",
+                 "ats": {"type": "html", "ref": "https://p1.example.invalid/careers"}}
+    purl = plain_one["ats"]["ref"]
+    pview = _pr_view(_PR_LISTING, url=purl)
+    pages = {url: {"plain": _pr_view("a shell", url=url), "drawn": view},
+             purl: {"plain": pview}}
+    on_file = {one["id"]: entry(),
+               plain_one["id"]: dict(entry(h=pr.digest(pr.prepare(pview))), url=purl, via="plain",
+                                     roles=[{"title": "Analytics Engineer", "location": "",
+                                             "url": purl}])}
+    late = pr.Budget(150, 1.00, 0)
+    with _pr_world(pages, lambda user: _PR_LISTING_ANSWER) as w:
+        pr.save_cache(on_file)
+        out = pr.read_boards([one, plain_one], today="2026-12-01", budget=late, workers=1,
+                             draw_seconds=600.0)
+        asks, fetched = len(w.asks), sorted(w.fetched)
+    got = {k[-2:]: (o.get("fetched"), o.get("on"), len(o.get("roles") or [])) for k, o in out.items()}
+    if asks or fetched != [("plain", purl)] \
+            or got != {"d1": (False, "2026-11-30", 1), "p1": (True, "2026-12-01", 1)}:
+        errors += fail(f"a run past MAX_MINUTES made {asks} call(s), fetched {fetched} and came out "
+                       f"{got}: no call and no draw starts after the clock - the drawn listing "
+                       f"carries what is on file - and the plain listing is opened once and "
+                       f"confirmed with no call")
     return errors
 
 

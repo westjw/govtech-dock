@@ -9106,9 +9106,13 @@ produced nothing", which the board counts as not read.
   or the API key is missing; nothing read". The caps are the defaults, held
   by the same check (a raise is his call): 150 calls and $1.00 a night, 900 s
   of the browser (`--page-reader-budget`, not passed; its default is pinned
-  too) and 60 minutes of wall clock in all (`MAX_MINUTES`: no call and no draw
-  starts after it, so 150 calls each answered after a long backoff cannot run
-  the job past its 300 minutes). A
+  too) and 60 minutes of wall clock in all (`MAX_MINUTES`: no call and no
+  browser draw starts after it, not even a draw that would confirm a listing
+  with no call (`Budget.late`); a page whose listings are on file is still
+  opened plainly, one request and no call, and confirmed unchanged. So 150
+  calls each answered after a long backoff cannot run the job past its 300
+  minutes; it said "no draw" while the confirm draws ran on, bounded only by
+  the browser's 900 s - review, 2026-12-08). A
   night costs what its calls cost: $0.0026 (11-29 trial), $0.0037 (12-03
   Public Works run) and $0.0028 (12-08: 21 answered calls, $0.0595) a call,
   so about $0.39-$0.56 on a night that uses all 150, and much less once the
