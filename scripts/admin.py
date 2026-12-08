@@ -767,6 +767,23 @@ def _page_read_nothing(c: dict) -> bool:
     return h.get("status") == "Unknown" and not h.get("roles")
 
 
+def _page_was_read(org: dict | None) -> bool:
+    """The page reader (scripts/page_reader.py) read this company's careers
+    page: it lists roles, or says in words that none are listed (board.json's
+    organization `page_read`, coverage.PAGE_READ_KINDS).
+
+    THAT PAGE IS READ, WHATEVER refresh.py SAID OF IT. refresh.py runs before
+    the build and knows nothing of the reader, so the company it read keeps
+    hiring.status "Unknown" with "page scan found no listings" - the very
+    state _page_read_nothing calls a page that reads nothing. Asked only of
+    that, the Boards queue listed 177 of 240 page-read companies as "careers
+    page reads nothing" while their roles were on the board (blind review,
+    2026-12-08), and asked the owner to find a board for each. coverage.py
+    has called them "page read", not the worklist, since 2026-11-29; the desk
+    says the same."""
+    return ((org or {}).get("page_read") or {}).get("kind") in coverage.PAGE_READ_KINDS
+
+
 def _html_probe(c: dict, pr: dict) -> dict:
     """The blocked/worklist split for a page-only board, read off refresh.
 
@@ -807,7 +824,8 @@ def _board_rows(companies, board):
         # it links to, or record where they post. 33 of Parks & Rec's 142
         # were in that state on 2026-09-26 while the page sweep named the
         # gap on every one of their pages.
-        page_read_nothing = _page_read_nothing(c)
+        # (a page the page reader read is read, whatever refresh said: _page_was_read)
+        page_read_nothing = _page_read_nothing(c) and not _page_was_read(o)
         if not (no_board or o.get("unreadable") or page_read_nothing):
             continue
         if is_dismissed("boards", c["id"]):
@@ -5912,9 +5930,13 @@ def sweep_gaps(c: dict, board_org: dict | None, news: dict,
             # file contradicts is the honesty rule inverted. The gap stays
             # for the html board whose scan read nothing, which is the
             # same row `No board found` now offers.
+            # A PAGE THE PAGE READER READ is a readable board too, though
+            # refresh still calls it "Unknown" (_page_was_read): `board_org`
+            # is the company's organization on board.json, or None.
             h = c.get("hiring") or {}
             page_read = ((c.get("ats") or {}).get("type") == "html"
-                         and h.get("status") not in (None, "", "Unknown"))
+                         and (h.get("status") not in (None, "", "Unknown")
+                              or _page_was_read(board_org)))
             if not page_read:
                 out.append({"gap": "board", "queue": "boards",
                             "what": "no readable board and no note on where "
@@ -5973,8 +5995,8 @@ def q_sweep(companies, board, category: str | None = None,
                      if isinstance(store, dict) else [])
                      if isinstance(v, dict) and v.get("kind") == "rival"
                      and v.get("status") == "pending"}
-    jobs = {o.get("id"): o.get("open_roles", 0) or 0
-            for o in board.get("organizations", [])}
+    orgs = {o.get("id"): o for o in board.get("organizations", [])}
+    jobs = {i: o.get("open_roles", 0) or 0 for i, o in orgs.items()}
     # WHAT A PERSON HAS ALREADY GONE AND GOT. A capture gap closes when the
     # postings land, not when somebody notes where they are.
     man = read("manual.json", {})
@@ -5988,7 +6010,7 @@ def q_sweep(companies, board, category: str | None = None,
             continue
         if category and c.get("category") != category:
             continue
-        gaps = sweep_gaps(c, None, news, rival_pending, captured)
+        gaps = sweep_gaps(c, orgs.get(c["id"]), news, rival_pending, captured)
         rev = reviews.get(c["id"])
         out.append({
             "id": c["id"], "name": c.get("name"),
@@ -6054,7 +6076,7 @@ def page_detail(companies, board, cid: str) -> dict:
 
     page = (ROOT / "public" / "c" / f"{cid}.html")
     rev = page_reviews.load().get(cid)
-    gaps = sweep_gaps(c, None, news, rival_pending, captured)
+    gaps = sweep_gaps(c, jobs.get(cid), news, rival_pending, captured)
     org = jobs.get(cid) or {}
     return {
         "company": c,

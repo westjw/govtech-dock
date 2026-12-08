@@ -161,6 +161,14 @@ MAX_USD = 1.00
 # retries). Without it a night that hit the limit at call 20 asked 130 more
 # times, each one a logged failure and, for a 429, half a minute of backoff.
 FAILS_IN_A_ROW = 3
+# THE READER'S WHOLE WALL CLOCK, from the Budget's making: no call and no draw
+# starts after it. Its pages and calls measured about ten minutes for 276
+# calls (2026-12-08), and the refresh job is killed at 300 minutes with the
+# night's crawl not yet committed. Every call ANSWERED, each after llm.py's
+# backoff and a Retry-After, never trips FAILS_IN_A_ROW: 150 of them at three
+# minutes each is seven hours. One call already started may still run past it
+# (llm.py's own timeout and retries: at most about half an hour).
+MAX_MINUTES = 60
 THIN = 400                      # under this the plain page is a shell: draw it
 LISTINGS_SHARE = 0.5            # of the browser's time, for pages that listed roles
 # bump when PROMPT changes meaning: an answer to the old question is not an
@@ -871,9 +879,24 @@ CONTACT = re.compile(
     r"|\+\d{1,3}[\s.\-]?\(?\d{1,4}\)?(?:[\s.\-]?\d{2,4}){2,4}(?!\d)")
 
 
+# EVERY DASH A TELEPHONE NUMBER IS PRINTED WITH, made a hyphen before CONTACT
+# is asked: "(202) 555\u20130143" with an en dash is how many pages set one, and
+# CONTACT's separators are a space, a dot and a hyphen.
+_DASHES = {cp: "-" for cp in (0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212,
+                              0xFE58, 0xFE63, 0xFF0D)}
+
+
 def contact_line(s: str) -> bool:
-    """`s` holds a mailbox or a telephone number."""
-    return bool(CONTACT.search(s or ""))
+    """`s` holds a mailbox or a telephone number, in ANY spelling that folds to
+    one: asked of `s` and of `s` with compatibility forms folded (NFKC, the
+    fold _norm matches the page with - a fullwidth at-sign is an at-sign
+    there) and every dash a hyphen (_DASHES). judge() publishes the PAGE's
+    spelling, matched through _norm, so a rule asked only of the model's
+    spelling let the page's mailbox through under a model's fullwidth
+    at-sign (blind review, 2026-12-08)."""
+    s = s or ""
+    folded = unicodedata.normalize("NFKC", s).translate(_DASHES)
+    return bool(CONTACT.search(s) or CONTACT.search(folded))
 
 
 def furniture(title: str) -> bool:
@@ -1269,6 +1292,11 @@ def judge(answer, page: dict) -> dict:
                 and lk != t:
             where = next((at[j][lk] for i, _ in hit for j in range(max(0, i - 1), i + 3)
                           if lk in at.get(j, {})), "")
+        if contact_line(where):
+            # ASKED OF WHAT IS PUBLISHED: the page's own spelling of the place,
+            # which _norm matched to the model's (a fullwidth at-sign in the
+            # answer, the page's real mailbox in `where`)
+            where = ""
         if heading_only(spelled) and not where and not _numbered_job(
                 "" if url == page["url"] else url):
             # a department's heading or a menu's label (HEADING_WORDS): a role
@@ -1295,11 +1323,15 @@ def judge(answer, page: dict) -> dict:
 # ------------------------------------------------------------- the budget
 
 class Budget:
-    """The run's two caps, asked BEFORE each call. A cap that stops the next
-    call has already paid for the one that broke it (llm.py's own rule)."""
+    """The run's caps - calls, dollars and minutes (MAX_MINUTES, counted from
+    the Budget's making) - asked BEFORE each call and each draw. A cap that
+    stops the next call has already paid for the one that broke it (llm.py's
+    own rule)."""
 
-    def __init__(self, max_calls: int = MAX_CALLS, max_usd: float = MAX_USD):
+    def __init__(self, max_calls: int = MAX_CALLS, max_usd: float = MAX_USD,
+                 max_minutes: float = MAX_MINUTES):
         self.max_calls, self.max_usd = int(max_calls), float(max_usd)
+        self.max_minutes, self.started = float(max_minutes), time.monotonic()
         self.calls, self.usd, self.said = 0, 0.0, False
         self.failed, self.refused = 0, ""      # calls in a row with nothing back; why it stopped
 
@@ -1310,6 +1342,8 @@ class Budget:
             return f"{self.calls} calls, at this run's cap of {self.max_calls}"
         if self.usd >= self.max_usd:
             return f"${self.usd:.2f} spent, at this run's cap of ${self.max_usd:.2f}"
+        if time.monotonic() - self.started >= self.max_minutes * 60:
+            return f"{self.max_minutes:.0f} minutes gone, at this run's cap (MAX_MINUTES)"
         return ""
 
     def answered(self) -> None:
@@ -1560,7 +1594,43 @@ class Reader:
                 and fresh(prior.get("checked"), self.today)):
             self._count("kept the answer on file")
             return outcome(prior, False)
+        if res["kind"] == "listings" and prior and prior.get("kind") == "listings":
+            res = self._steady(prior, page, res)
         return outcome(self._keep(cid, url, page, res, h), True)
+
+    def _steady(self, prior: dict, page: dict, res: dict) -> dict:
+        """`res` with the place the answer on file gave a role put back where
+        this answer left it out - and only where the page still shows that
+        place beside the role (judge() is asked again, so a place no longer
+        on the page stays out).
+
+        A ROLE'S ID HASHES ITS PLACE (build_board.posting_id), and a careers
+        page that lists roles is asked again whenever it changes and at least
+        every FRESH_DAYS. An answer that names a role's place one night and
+        not the next, with the page the same beside it, gave the same role a
+        new id: a new first-seen day, a broken saved link, a "new" role in the
+        digest, and the old id in removed.json (blind review, 2026-12-08).
+        A place once read stays while the page shows it; an answer that names
+        a place the one on file did not is taken as it is."""
+        was: dict = {}
+        for r in prior.get("roles") or []:
+            if isinstance(r, dict) and r.get("location"):
+                was.setdefault((_norm(r.get("title") or ""), _url_key(r.get("url") or "")),
+                               r["location"])
+        fill = [r if r.get("location")
+                else dict(r, location=was.get((_norm(r["title"]), _url_key(r["url"])), ""))
+                for r in res["roles"]]
+        if not was or fill == res["roles"]:
+            return res
+        again = judge({"page_kind": "listings", "none_quote": "", "roles": fill}, page)
+        if again.get("kind") != "listings" \
+                or [(r["title"], r["url"]) for r in again["roles"]] \
+                != [(r["title"], r["url"]) for r in res["roles"]]:
+            return res                            # not the same rows: tonight's answer stands
+        kept = sum(1 for a, b in zip(again["roles"], res["roles"]) if a["location"] != b["location"])
+        if kept:
+            self.stats["kept a place on file"] = self.stats.get("kept a place on file", 0) + kept
+        return dict(res, roles=again["roles"])
 
     def _keep(self, cid: str, url: str, page: dict, res: dict, h: str) -> dict:
         e = {"url": url, "via": "drawn" if page["drawn"] else "plain", "hash": h,
@@ -1660,7 +1730,16 @@ class Reader:
         if not can_draw() or self.drawing >= self.draw_seconds * (LISTINGS_SHARE if listed else 1.0):
             self._count("waiting for a browser turn")
             return settle()
-        if self.budget.full():
+        # ...EXCEPT A DRAWN PAGE THAT LISTED ROLES, ASKED INSIDE FRESH_DAYS:
+        # drawn again and unchanged, it is confirmed with no call, as a plain
+        # page that listed roles is (read_boards' `plain`), under the same
+        # LISTINGS_SHARE of the browser's time. Without this a night the API
+        # refused (FAILS_IN_A_ROW, from its third call) carried every drawn
+        # listing unconfirmed, and after FRESH_DAYS of such nights - the
+        # Console's limit, reached 2026-12-08, holds to the month's end - its
+        # roles left the board with the page unchanged (blind review).
+        confirm = listed and e.get("via") == "drawn" and fresh(e.get("asked"), self.today)
+        if self.budget.full() and not confirm:
             self._count("not asked")
             return settle()
         self._turn(cid, url)
@@ -1805,7 +1884,16 @@ def read_boards(companies: list, *, today: str | None = None,
                         out[c["id"]] = got
     finally:
         if write:
-            save_cache(cache, cache_path)
+            # A CACHE THAT CANNOT BE WRITTEN DOES NOT TAKE THE NIGHT'S READS WITH
+            # IT. Raised from here, it replaced the return: every role read
+            # tonight, and every one carried, was off the board until the next
+            # night (blind review, 2026-12-08). Tonight's reads stand; what was
+            # not written is asked again tomorrow.
+            try:
+                save_cache(cache, cache_path)
+            except Exception as exc:               # noqa: BLE001
+                print(f"  page reader: the cache could not be written ({type(exc).__name__}); "
+                      f"tonight's reads stand and are asked again next run", flush=True)
     said = ", ".join(f"{n} {k}" for k, n in sorted(rd.stats.items()))
     print(f"  page reader: {len(todo)} page(s); {said or 'nothing to do'}; "
           f"{rd.budget.calls} call(s), ${rd.budget.usd:.2f}", flush=True)
@@ -1814,6 +1902,46 @@ def read_boards(companies: list, *, today: str | None = None,
         print(f"  page reader: {len(ids)} page(s) hold a frame, where a board may be embedded "
               f"(not read here; find_site_boards.py --only <ids> is the door's first "
               f"check): {', '.join(ids[:20])}{' ...' if len(ids) > 20 else ''}", flush=True)
+    return out
+
+
+def on_file(companies: list, *, today: str | None = None,
+            cache_path: pathlib.Path | None = None, everyone: list | None = None) -> dict:
+    """{company id: outcome} of what data/page_reads.json holds for these
+    companies, every one marked not read tonight: build_board's net for a
+    night the reader ended outside its per-page net (its order, its site
+    index, its setup).
+
+    WHAT read_boards WOULD HAVE CARRIED, AND NO MORE: an answer that read the
+    page (READ), confirmed inside FRESH_DAYS, for the address the company's
+    board is on file at, on the company's own site and not inside another
+    record's (theirs, closer_claim; `everyone` is every record, as
+    read_boards' `on_file`), and not since closed to us by robots.txt
+    (_barred, the rule Reader._carry asks). Before this the crash was "no
+    reader": every page-read role left the board, went to removed.json and
+    came back the next night, and every saved link to one broke for a day
+    (blind review, 2026-12-08). Asks no model and opens no page; a company
+    whose entry cannot be checked is left out, never guessed."""
+    today = today or dt.date.today().isoformat()
+    cache = load_cache(cache_path)
+    try:
+        index = site_index(everyone if everyone is not None else companies)
+    except Exception:                              # noqa: BLE001 - carried without it
+        index = None
+    out = {}
+    for c in companies or []:
+        try:
+            ref = (c.get("ats") or {}).get("ref")
+            e = cache.get(c.get("id"))
+            if not (isinstance(ref, str) and e and e.get("url") == ref
+                    and e.get("kind") in READ and fresh(e.get("checked"), today)):
+                continue
+            if not theirs(ref, str(c.get("website") or "")) \
+                    or (index is not None and closer_claim(ref, c, index)) or _barred(ref):
+                continue
+            out[c["id"]] = outcome(e, False)
+        except Exception:                          # noqa: BLE001 - left out, never guessed
+            continue
     return out
 
 

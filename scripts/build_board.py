@@ -2921,7 +2921,9 @@ def main() -> int:
             # THE READER DOES NOT END THE NIGHT. It is an addition to a crawl
             # that has already read every board; whatever goes wrong inside it
             # (its cache, a page, the model's door), the board is still built,
-            # with nothing read by it.
+            # with what is ON FILE for those pages (page_reader.on_file: last
+            # night's answers, not read tonight), never with the page-read
+            # roles dropped for a night.
             try:
                 page_reads = page_reader.read_boards(
                     unread, today=today,
@@ -2929,9 +2931,12 @@ def main() -> int:
                     draw_seconds=a.page_reader_budget, workers=a.workers,
                     on_file=companies)
             except Exception as exc:               # noqa: BLE001
-                page_reads = {}
-                print(f"  page reader: failed ({type(exc).__name__}); nothing read",
-                      flush=True)
+                try:
+                    page_reads = page_reader.on_file(unread, today=today, everyone=companies)
+                except Exception:                  # noqa: BLE001
+                    page_reads = {}
+                print(f"  page reader: failed ({type(exc).__name__}); nothing read tonight, "
+                      f"{len(page_reads)} answer(s) on file carried", flush=True)
         else:
             print("  page reader: --page-reader was passed, and PAGE_READER=1 "
                   "or the API key is missing; nothing read", flush=True)
