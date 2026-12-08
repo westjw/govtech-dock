@@ -14765,7 +14765,7 @@ def check_the_key_never_reaches_the_repository() -> int:
     sys.path.insert(0, str(ROOT / "scripts"))
     import llm
     errors = 0
-    if ROOT in llm.KEY_FILE.parents or str(llm.KEY_FILE).startswith(str(ROOT)):
+    if ROOT in llm.KEY_FILE.parents or str(llm.KEY_FILE).startswith(str(ROOT) + os.sep):
         errors += fail(f"the key file {llm.KEY_FILE} is inside the repository")
     FAKE = "sk-ant-api03-" + "Z" * 95
     if llm.diagnose(FAKE):
@@ -17474,6 +17474,20 @@ def check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text() -> int:
         "x": ("Account Executive\nRemote\nYou will sell to cities and counties.", ["Remote"], "B2B",
               "cities and counties", "UNCLEAR"),
         "y": ("Account Executive\nRemote\nYou will sell to retail banks.", ["Remote"], "SLED", "retail banks", "UNCLEAR"),
+        # A QUOTE THAT ALSO NAMES STATE, LOCAL OR EDUCATION BUYERS never grounds a removal
+        # (verify, 2026-12-08: "federal, state and local government agencies" took a role
+        # that sells to both off the board as FEDERAL)
+        "m1": ("Account Executive\nRemote\nYou will sell our platform to federal, state and local government "
+               "agencies.", ["Remote"], "FEDERAL", "federal, state and local government agencies", "UNCLEAR"),
+        "m2": ("Account Executive\nRemote\nYou will grow public sector and commercial customers.", ["Remote"], "B2B",
+               "public sector and commercial customers", "UNCLEAR"),
+        "m3": ("Account Executive\nRemote\nWe serve cities, counties and businesses.", ["Remote"], "B2B",
+               "cities, counties and businesses", "UNCLEAR"),
+        "m4": ("Account Executive, Government Banking\nRemote", ["Remote"], "B2B", "Government Banking", "UNCLEAR"),
+        "m5": ("Account Executive\nRemote\nYou will sell to county hospitals and public health departments.",
+               ["Remote"], "B2B", "county hospitals and public health departments", "UNCLEAR"),
+        "m6": ("Account Executive\nRemote\nWe help local governments support small businesses.", ["Remote"], "B2B",
+               "help local governments support small businesses", "UNCLEAR"),
         # and the words that do name the buyers, title words included
         "C": ("Account Executive, Commercial\nAustin, TX", ["Austin, TX"], "B2B", "Account Executive, Commercial", "B2B"),
         "P": ("Account Executive, Public Sector\nAustin, TX", ["Austin, TX"], "SLED",
@@ -17482,6 +17496,9 @@ def check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text() -> int:
               "K-12 school districts", "MIXED"),
         "D": ("Account Executive\nRemote\nYou will sell to the Department of Defense.", ["Remote"], "FEDERAL",
               "the Department of Defense", "FEDERAL"),
+        # a federal government named alone is not a state or local one: the call stands
+        "G": ("Account Executive\nRemote\nYou will sell to federal government agencies.", ["Remote"], "FEDERAL",
+              "federal government agencies", "FEDERAL"),
     }
     got, _ = rr.ground([{"opening_id": k, "verdict": v[2], "why": "w", "quote": v[3]} for k, v in sent2.items()],
                        {k: v[0] for k, v in sent2.items()}, True, {k: v[1] for k, v in sent2.items()})
@@ -17923,6 +17940,49 @@ def check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_f
     if _RR_BCO in profs or (reviews.get(_RR_BCO_AE) or {}).get("verdict") != "SLED":
         errors += fail(f"two reads that disagree landed {profs.get(_RR_BCO)} (or held BCO anyway): no profile, "
                        f"and the company stays as it was")
+    # THE PROFILE CAPS, each proven by a run that would pass it (verify, 2026-12-08: no
+    # check broke when the profile cap or the profiles' share of the dollars was removed)
+    cco_pages = [{"url": "https://cco.example.invalid/", "text": "CCO builds lending software.\n"
+                  "We sell to retail banks, credit unions and insurers across the US."}]
+    both = {_RR_BCO: pages, _RR_CCO: cco_pages}
+
+    def any_good(system, user, kind):
+        if kind == "role-profile":
+            site = "cco" if "cco.example.invalid" in user else "bco"
+            return dict(good, sources=[{"url": f"https://{site}.example.invalid/",
+                                        "quote": "We sell to retail banks, credit unions and insurers"}])
+        return answer(system, user, kind)
+    with _rr_world(_rr_files(), any_good, sites=both) as w:
+        rr.run(budget=rr.Budget(max_usd=5, max_profiles=1), dry_run=False, by="agent:role-review-ci-selftest")
+        landed = sorted(json.loads((w.tmp / "scope_profiles.json").read_text()))
+        n_prof = sum(1 for kind, _ in w.asks if kind == "role-profile")
+    if landed != sorted([_RR_ACME, _RR_BCO]) or n_prof != 2:
+        errors += fail(f"with max_profiles=1 and two companies to profile the run landed {landed} in {n_prof} "
+                       f"profile call(s); wanted BCO (the oldest) alone, in 2")
+    # profiles take at most PROFILE_SHARE of the dollars, and no site is fetched for a
+    # profile the run could not pay for; the roles are still read
+    least = 2 * rr.estimate(rr.PROFILE_SYSTEM, "", rr.PROFILE_TOKENS)
+    cap = round(least / rr.PROFILE_SHARE * 0.95, 4)
+    with _rr_world(_rr_files(), any_good, sites=both) as w:
+        rr.run(budget=rr.Budget(max_usd=cap, max_profiles=10), dry_run=False, by="agent:role-review-ci-selftest")
+        n_prof = sum(1 for kind, _ in w.asks if kind == "role-profile")
+        n_read = sum(1 for kind, _ in w.asks if kind == rr.KIND_READ)
+        sites_fetched = [u for kind, u in w.fetched if kind == "site"]
+    if n_prof or sites_fetched or not n_read:
+        errors += fail(f"under a ${cap} cap (profiles may use {rr.PROFILE_SHARE:.0%}, a pair costs up to "
+                       f"${least:.3f}) the run made {n_prof} profile call(s), fetched sites {sites_fetched} and "
+                       f"made {n_read} reader call(s): no profile past its share, and the roles still read")
+    # posting pages: at most max_pages fetched in a run
+    own = {p_["opening_id"]: p_["url"] for p_ in _rr_files()["board.json"]["postings"]}
+    no_ad = [k for k in own if k not in _RR_ADS]
+    pages_ = {own[k]: "This seller covers retail banks in Ohio. " * 3 for k in no_ad}
+    with _rr_world(_rr_files(), answer, ads=_RR_ADS, pages=pages_) as w:
+        rr.run(budget=rr.Budget(max_usd=5, max_profiles=0, max_pages=1), dry_run=False,
+               by="agent:role-review-ci-selftest")
+        fetched = [u for kind, u in w.fetched if kind == "page"]
+    if len(no_ad) < 2 or len(fetched) != 1:
+        errors += fail(f"with max_pages=1 and {len(no_ad)} openings with no ad the run fetched {fetched}: "
+                       f"wanted exactly one posting page")
     return errors
 
 

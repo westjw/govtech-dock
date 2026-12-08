@@ -375,10 +375,13 @@ def names_buyers(verdict: str, quote: str, places=()) -> bool:
         return False
     federal = bool(FEDERAL_BUYERS.search(t) or (NOT_OUR_GOV.search(t) and _GOV_WORD.search(t)))
     public = bool(PUBLIC_BUYERS.search(_NOT_LOCAL_GOV.sub(" ", t)))
+    # a quote that ALSO names state, local or education buyers can never ground a
+    # removal ("federal, state and local government agencies", "public sector and
+    # commercial customers"): a role that sells to both stays, so the call is UNCLEAR
     if verdict == "B2B":
-        return bool(PRIVATE_BUYERS.search(t))
+        return bool(PRIVATE_BUYERS.search(t)) and not public
     if verdict == "FEDERAL":
-        return federal
+        return federal and not public
     if verdict in KEEP:
         return public
     return bool(PRIVATE_BUYERS.search(t)) or federal or public
@@ -921,7 +924,8 @@ def _pair_cost(co: dict, profile, held: bool, chunk: list, extra_chars: int = 0)
     user = reader_message(co, profile, held, chunk) + " " * extra_chars
     room = answer_room(len(chunk))
     return (estimate(READER_SYSTEM, user, room)
-            + estimate(SKEPTIC_SYSTEM, user + " " * 4000, room))
+            # the skeptic's prompt adds each reader call: a why, a quote and JSON around them
+            + estimate(SKEPTIC_SYSTEM, user + " " * (len(chunk) * (WHY_CAP + QUOTE_CAP + 200)), room))
 
 
 def answer_room(n: int) -> int:
@@ -994,7 +998,9 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
             skeptic = _rows(ans2) if status2 == "ok" else None
             if skeptic is None:
                 report["unanswered"] += len(chunk)
-                _say(report, f"  {co.get('name') or cid}: the skeptic's answer was not usable; "
+                said = ("the run stopped at its cap before the skeptic" if status2 == "cap"
+                        else "the skeptic's answer was not usable")
+                _say(report, f"  {co.get('name') or cid}: {said}; "
                              f"{len(chunk)} opening(s) left for the next run")
                 if budget.stopped:
                     break
