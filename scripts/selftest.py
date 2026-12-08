@@ -18305,6 +18305,102 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
     return errors
 
 
+def check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_nothing() -> int:
+    """A night that landed nothing and billed nothing pushes nothing; any bill is pushed.
+
+    Pre-push review, 2026-12-08: with the Console's monthly limit reached every call
+    comes back http 400, llm.py logs it at $0, and the commit step pushed a "0 read,
+    $0.00" commit to the PUBLIC main every night (a Cloudflare build each time) while
+    the alarm step failed the run. Now the commit step commits nothing when the review
+    landed nothing (its `landed` output, mapped into the step's env) AND no line it
+    appended to data/llm_log.jsonl bills more than $0 (llm.py --billed-since HEAD: a
+    line that cannot be read as one counts as billed). It exits 0, so the alarm still
+    fails the run and the keep-bill step stays skipped.
+
+    llm.billed on its own, then the commit step's own shell (read out of role-review.yml
+    with its env mapping) run under bash -eo pipefail in a throwaway clone of a
+    throwaway origin: the limit night pushes nothing and exits 0; a billed night that
+    landed nothing, and a night with a line that is not JSON, push their lines; a
+    night that landed verdicts pushes them even when its new lines bill $0."""
+    import llm
+    errors = 0
+    lines = [json.dumps({"usd": 0.0}), json.dumps({"usd": 0.0001}), "{not json", json.dumps({"kind": "x"}),
+             json.dumps({"usd": "nan"}), json.dumps([1]), "", json.dumps({"usd": 0})]
+    if llm.billed(lines) != 5:
+        errors += fail(f"llm.billed counted {llm.billed(lines)} of 5 billed lines: only a line whose own usd "
+                       f"is exactly $0 is free; one that is not JSON, has no usd or a usd that is not a number "
+                       f"counts as billed")
+    wf = _mini_yaml((ROOT / ".github" / "workflows" / "role-review.yml").read_text())
+    steps = (((wf.get("jobs") or {}).get("review") or {}).get("steps")) or []
+    step = next((st for st in steps if st.get("id") == "commit"), None)
+    if not step or not shutil.which("bash") or not shutil.which("git"):
+        return errors + fail("role-review.yml has no commit step (id commit), or bash or git is missing here: "
+                             "the commit step's shell cannot be tried")
+    free = {"at": "2026-12-09T09:00:00+00:00", "kind": "role-profile", "model": llm.DEFAULT_MODEL, "in": 0,
+            "out": 0, "usd": 0.0, "ok": False, "stop": "failed: http 400: usage limit"}
+    paid = dict(free, kind="role-review", **{"in": 3000, "out": 300, "usd": 0.0123, "ok": True, "stop": "end_turn"})
+    # (label, lines appended, landed, verdicts written, must push)
+    cases = [("the Console-limit night: one $0 line, nothing landed", [json.dumps(free, sort_keys=True)],
+              "false", False, False),
+             ("a dry run's $0 line", [json.dumps(free, sort_keys=True)], "false", False, False),
+             ("a billed night that landed nothing", [json.dumps(paid, sort_keys=True),
+                                                      json.dumps(free, sort_keys=True)], "false", False, True),
+             ("a night with a spend line that is not JSON", ["{not json"], "false", False, True),
+             ("a night that landed verdicts, its new line $0", [json.dumps(free, sort_keys=True)], "true", True,
+              True)]
+    for label, new, landed, verdicts, push in cases:
+        with tempfile.TemporaryDirectory(prefix="selftest-rr-commit-") as t:
+            tmp = pathlib.Path(t)
+            origin, seed, work, runner, bin_ = (tmp / n for n in ("origin.git", "seed", "work", "runner", "bin"))
+            for d in (seed / "data", seed / "scripts", runner, bin_, tmp / "home"):
+                d.mkdir(parents=True)
+            (bin_ / "python").symlink_to(sys.executable)
+            env = {"PATH": f"{bin_}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(tmp / "home"),
+                   "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0", "RUNNER_TEMP": str(runner)}
+
+            def git(*a, cwd=tmp):
+                return subprocess.run(["git", "-c", "user.name=selftest", "-c", "user.email=selftest",
+                                       *a], cwd=cwd, env=env, capture_output=True, text=True)
+            (seed / "data" / "llm_log.jsonl").write_text(json.dumps(dict(paid, at="2026-12-07T09:00:00+00:00"),
+                                                                    sort_keys=True) + "\n")
+            (seed / "data" / "scope_reviews.json").write_text("{}\n")
+            shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+            git("init", "-q", "--bare", str(origin))
+            git("init", "-q", str(seed))
+            git("checkout", "-q", "-b", "main", cwd=seed)
+            git("add", "-A", cwd=seed)
+            git("commit", "-q", "-m", "seed", cwd=seed)
+            git("push", "-q", str(origin), "main:main", cwd=seed)
+            git("--git-dir", str(origin), "symbolic-ref", "HEAD", "refs/heads/main")
+            git("clone", "-q", "-b", "main", str(origin), str(work))
+            before = git("rev-parse", "main", cwd=origin).stdout.strip()
+            # what the review step leaves behind
+            with (work / "data" / "llm_log.jsonl").open("a") as fh:
+                fh.write("".join(ln + "\n" for ln in new))
+            if verdicts:
+                (work / "data" / "scope_reviews.json").write_text('{"selftest::AE": {"verdict": "SLED"}}\n')
+            (runner / "commit.txt").write_text("Role review 2026-12-09: selftest\n")
+            for k, v in (step.get("env") or {}).items():
+                env[k] = landed if "steps.review.outputs.landed" in v else "true" if (
+                    "inputs.dry_run" in v and label.startswith("a dry run")) else ""
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", step.get("run") or ""], cwd=work, env=env,
+                               capture_output=True, text=True)
+            after = git("rev-parse", "main", cwd=origin).stdout.strip()
+            pushed = git("diff", "--name-only", before, after, cwd=origin).stdout.split() if after != before else []
+            spend = [ln for ln in git("diff", "-U0", before, after, "--", "data/llm_log.jsonl",
+                                      cwd=origin).stdout.splitlines()
+                     if ln.startswith("+") and not ln.startswith("+++")] if pushed else []
+        want = (sorted(["data/llm_log.jsonl"] + (["data/scope_reviews.json"] if verdicts else []))
+                if push else [])
+        if r.returncode != 0 or sorted(pushed) != want or (push and len(spend) != len(new)):
+            errors += fail(f"role-review.yml's commit step on {label}: exit {r.returncode}, pushed {pushed} "
+                           f"({len(spend)} spend line(s)); wanted exit 0 and {want or 'nothing'}: a night that "
+                           f"landed nothing and billed nothing pushes nothing (the alarm still fails the run), "
+                           f"and every billed or unreadable line, and every verdict, is pushed. "
+                           f"{(r.stdout + r.stderr).strip()[-300:]}")
+    return errors
+
+
 def check_the_blocked_sources_tab_reads_its_log() -> int:
     """The "Blocked sources" tab shows data/blocked_sources.json and nothing hides a row.
 
@@ -89877,6 +89973,7 @@ def main() -> int:
     errors += check_the_ci_role_review_does_not_buy_a_workday_second_look()
     errors += check_a_ruling_on_one_requisition_covers_the_role()
     errors += check_the_role_review_workflow_follows_the_refresh_and_holds_the_key()
+    errors += check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_nothing()
     errors += check_the_sourced_web_shortlist_wins_over_the_roster_one()
     errors += check_a_competitor_source_quote_is_read_off_the_page_not_its_source()
     errors += check_a_web_shortlist_keeps_its_edges_at_intake()

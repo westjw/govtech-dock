@@ -14,7 +14,8 @@ name: role-review
 # second refresh or a re-run cannot buy a second day). A request that comes back
 # with nothing stops the run. The key reaches ONE step, the review itself, and a
 # missing key fails the job (--require-key) instead of a green night that read
-# nothing. WHATEVER FAILS AFTER A CALL, the spend lines are kept (the last step).
+# nothing. WHATEVER FAILS AFTER A CALL, the spend lines are kept (the last step);
+# a night that landed nothing and billed nothing commits nothing (the commit step).
 #
 # THE LOGS AND THE SUMMARY ARE PUBLIC. They carry titles, company names, verdicts,
 # reasons and counts (on the board anyway), never an ad, a page or a key.
@@ -108,8 +109,8 @@ jobs:
 
       - name: Redraw the board
         # ONLY WHEN THE REVIEW LANDED SOMETHING (never on a dry run, which lands
-        # nothing): a night that read nothing commits its spend line and nothing
-        # else, not a board and a hundred detail files redrawn for no reason.
+        # nothing): a night that read nothing commits its billed spend lines and
+        # nothing else, not a board and a hundred detail files redrawn for no reason.
         if: ${{ steps.review.outputs.landed == 'true' }}
         run: python scripts/quick_rebuild.py --write
 
@@ -123,6 +124,7 @@ jobs:
         id: commit
         env:
           DRY_RUN: ${{ inputs.dry_run }}
+          LANDED: ${{ steps.review.outputs.landed }}
         run: |
           git config user.name "govtech-dock-bot"
           git config user.email "actions@users.noreply.github.com"
@@ -145,6 +147,18 @@ jobs:
           fi
           if git diff --cached --quiet; then
             echo "nothing new to commit"
+            exit 0
+          fi
+          # A NIGHT THAT LANDED NOTHING AND BILLED NOTHING COMMITS NOTHING (pre-push
+          # review, 2026-12-08). With the Console's limit reached every call comes back
+          # http 400 and llm.py logs it at $0: committing that line pushed a "0 read,
+          # $0.00" commit to the public main every night, and a Pages build with it.
+          # Exiting 0 here leaves the alarm step below to fail the run and email the
+          # owner, and the keep-bill step skipped. ANY line that bills more than $0
+          # (or cannot be read as one, llm.py --billed-since) is still committed.
+          if [ "$LANDED" != "true" ] && [ "$(python scripts/llm.py --billed-since HEAD)" = "0" ]; then
+            echo "nothing landed and no new spend line bills more than \$0: nothing committed"
+            git reset -q
             exit 0
           fi
           git commit -F "$RUNNER_TEMP/commit.txt"
