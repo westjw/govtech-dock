@@ -87148,6 +87148,16 @@ def check_page_reader_stops_when_the_api_refuses_and_keeps_what_it_read() -> int
         errors += fail(f"two calls with nothing back, an answer, then nothing back: {asks} "
                        f"call(s), not {3 + pr.FAILS_IN_A_ROW}. Only calls IN A ROW with nothing "
                        f"back stop the night; one page's bad minute does not")
+    # a reply llm.ask could not read at all (it raised) is nothing back too
+    def unreadable(user):
+        raise ValueError("selftest: a reply nobody can read")
+    with _pr_world(pages, unreadable) as w:
+        out = pr.read_boards(cos, today="2026-12-01", budget=pr.Budget(), workers=1)
+        asks = len(w.asks)
+    if asks != pr.FAILS_IN_A_ROW or out:
+        errors += fail(f"an API whose every reply raises: {asks} call(s), {sorted(out)} read. A "
+                       f"call that raised came back with nothing as much as one that returned "
+                       f"none, and {pr.FAILS_IN_A_ROW} in a row stop the night")
     # a call that was paid for and came back cut off is the page's answer, not
     # the API refusing: it never stops the night
     with _pr_world(pages, lambda user: _PR_PAID_NOTHING, browser=False) as w:
