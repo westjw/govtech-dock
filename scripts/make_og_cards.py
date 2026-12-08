@@ -30,11 +30,13 @@ OUT = ROOT / "assets" / "og"
 # Title, then the line under it. The words are the ones the tab itself uses -
 # a card that promises something the page does not say is a card that lies.
 CARDS = {
-    "home": ("Every open sales role",
-             "at state and local government technology companies"),
-    # {hiring}, NOT {orgs}. This said "across {orgs} companies" and rendered
-    # 2,113 - every company on the map, including the 583 with no public board
-    # and everyone hiring nobody. 152 companies carry a quota-carrying role.
+    # ALL SLED ROLES, NOT SALES ONLY (2026-12-08). The board opens on every
+    # SLED role now, and these two said "Every open sales role" and "Sales
+    # jobs in govtech" - pixels no copy guard could read. rendered.json now
+    # records the words drawn, and selftest.check_share_cards holds them to
+    # this table and to the middleware's Jobs title.
+    "home": ("Jobs at govtech companies",
+             "open roles at technology companies that serve state and local government"),
     # The card is the preview a link renders in Slack and on a timeline, so it
     # is read by more people than the page it points at.
     #
@@ -42,8 +44,8 @@ CARDS = {
     # companies" stood over a board of 187 two days later (launch audit 3,
     # 2026-10-09), on the preview of every role, state page and filtered
     # board. A number belongs in the page's text, which is rebuilt every night.
-    "jobs": ("Sales jobs in govtech",
-             "quota-carrying roles at govtech companies, refreshed daily"),
+    "jobs": ("Jobs at govtech companies",
+             "open roles at govtech companies, refreshed daily"),
     "companies": ("The govtech map",
                   "every one we can find selling into state and local government"),
     "conferences": ("Where they exhibit",
@@ -104,9 +106,9 @@ def main() -> int:
     brand = json.loads((ROOT / "data" / "brand.json").read_text())
     board = json.loads((ROOT / "data" / "board.json").read_text())
     orgs = f"{len(board.get('organizations', [])):,}"
-    # Companies with at least one quota-carrying OPENING - the population the
-    # jobs card actually describes.
-    hiring = f"{sum(1 for o in board.get('organizations', []) if o.get('quota_roles')):,}"
+    # Companies with at least one open role of any kind - the population the
+    # jobs card describes since the board opened on every SLED role.
+    hiring = f"{sum(1 for o in board.get('organizations', []) if o.get('open_roles')):,}"
     mascot = (ROOT / "assets" / "mascot" / "svg" / "mascot-stand.svg")
     if not mascot.exists():
         mascot = ROOT / "assets" / "mascot" / "svg" / "head-on-the-hunt.svg"
@@ -133,7 +135,11 @@ def main() -> int:
     (OUT / "rendered.json").write_text(json.dumps({
         "domain": brand["domain"], "name": brand["name"],
         "rendered_on": dt.date.today().isoformat(),
-        "orgs": orgs, "hiring": hiring}, indent=1) + "\n")
+        "orgs": orgs, "hiring": hiring,
+        # the words drawn, which the domain guard and the copy guards cannot
+        # read off the pixels; check_share_cards holds them to CARDS
+        "cards": {name: [title, sub] for name, (title, sub) in CARDS.items()}},
+        indent=1) + "\n")
     print("  wrote assets/og/rendered.json")
     return 0
 

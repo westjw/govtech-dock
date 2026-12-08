@@ -16883,7 +16883,9 @@ def check_every_link_on_a_page_leads_where_it_says() -> int:
     if "co.page ? `${SITE}/c/${id}`" not in claim:
         errors += fail("the claim email links /c/<id> even for companies with no such page")
     mw = (ROOT / "functions" / "_middleware.js").read_text()
-    if "c.q ? ` ${c.q} open sales role" not in mw:
+    # every open role (r) since 2026-12-08, and "sales" said only of the q
+    if "c.r ? ` ${c.r} open role" not in mw or "${c.q} of them" not in mw \
+            or re.search(r"\$\{c\.r\} open sales role", mw):
         errors += fail("a link preview calls roles 'sales roles' without counting quota-carrying ones")
     out = _built_site()
     if out is None:
@@ -16909,16 +16911,17 @@ def check_every_link_on_a_page_leads_where_it_says() -> int:
     checked = 0
     for f in sorted((out / "e").glob("*.html")):
         t = f.read_text()
-        m = re.search(r"<b>(\d+)</b> of them hiring a seller today", t)
+        m = re.search(r"<b>(\d+)</b> of them hiring today", t)
         if not m:
             continue
         tag = next((c.get("tag") for c in board.get("conferences") or []
                     if f.stem == bs_slug(c.get("tag") or "")), None)
         if not tag:
             continue
-        want = sum(1 for o in by_tag.get(tag, []) if o.get("quota_roles"))
+        # hiring = any open role since 2026-12-08 (a quota role before)
+        want = sum(1 for o in by_tag.get(tag, []) if o.get("open_roles"))
         if int(m.group(1)) != want:
-            errors += fail(f"e/{f.name} says {m.group(1)} hiring a seller; {want} carry a quota role")
+            errors += fail(f"e/{f.name} says {m.group(1)} hiring; {want} have a role open")
         if "Open sales roles" in t:
             errors += fail(f"e/{f.name} still heads a column of every open role 'sales roles'")
         checked += 1
@@ -19423,7 +19426,9 @@ def check_the_front_page_counts_by_opening() -> int:
     ranked otherwise; and "First seller req we have ever recorded at Urban
     SDK" was false, the hiring record holding its two titles since 08-17.
     Run on the real board through jobcard_harness, and the debut rule driven
-    on synthetic records.
+    on synthetic records. The counts are every SLED role not placed outside
+    the US since 2026-12-08 (quota-carrying before); the debut stays a
+    seller fact, so it reads the quota-carrying rows.
     """
     import tempfile as _tf
     import build_board as bb
@@ -19431,7 +19436,8 @@ def check_the_front_page_counts_by_opening() -> int:
     front = _harness().get("front") or {}
     home = front.get("home") or ""
     board = json.loads((DATA / "board.json").read_text())
-    rows = [p for p in board["postings"] if p.get("quota_carrying") and p.get("is_us") is not False]
+    rows = [p for p in board["postings"] if p.get("is_us") is not False]
+    sellers = [p for p in rows if p.get("quota_carrying")]
     # six cards (the name and count in the card's band), then the chips
     found = re.findall(r'<a (?:class="fp-sec" )?href="\?sec=([^"]*)" data-board\s+data-sec="([^"]+)">'
                        r'(?:<span class="fp-secb">)?\s*<span>([^<]*)</span>\s*<b>([\d,]+)</b>', home)
@@ -19508,7 +19514,7 @@ def check_the_front_page_counts_by_opening() -> int:
             errors += fail("the debut line ends in two stops")
     gen = board.get("generated")
     ids = {o["id"] for o in board["organizations"] if o.get("seller_debut")}
-    if not named and any(p.get("first_seen") == gen and p.get("company_id") in ids for p in rows):
+    if not named and any(p.get("first_seen") == gen and p.get("company_id") in ids for p in sellers):
         errors += fail("a seller debut reached the board this run and the front page does not say so")
     deb = front.get("debut") or {}
     if deb.get("name") and f"First seller req we have ever recorded at {html.escape(deb['name'], quote=True)}" \
@@ -19555,7 +19561,8 @@ def check_the_front_page_counts_by_opening() -> int:
 
 def check_the_feed_and_the_no_js_page_say_what_is_true() -> int:
     """The feed carries every new role, at the canonical address; the no-JS
-    page counts sales roles.
+    page counts the board's default (every SLED role not placed outside the
+    US since 2026-12-08; sales roles before).
 
     Launch audit 2 (2026-10-09): feed.xml stopped at 60 items sorted by
     company name, dropping Urban SDK, Versaterm, Workday and Xylem without a
@@ -19572,8 +19579,10 @@ def check_the_feed_and_the_no_js_page_say_what_is_true() -> int:
               "company": f"Co {i:02d}", "company_id": f"co{i:02d}", "quota_carrying": True,
               "first_seen": gen, "opening_id": f"co{i:02d}::am", "is_us": True}
              for i in range(70)]
-    # and three rows the no-JS count must NOT count: a second posting of an
-    # opening already counted, an engineering role, a seller role abroad
+    # and three more rows: a second posting of an opening already counted
+    # (the no-JS count must not count it twice), an engineering role (it
+    # counts, every family since 2026-12-08) and a seller role abroad (it
+    # does not: the default leaves out what is placed outside the US)
     extra = [dict(posts[0], id="co00::Account Manager (California)::x"),
              dict(posts[1], id="co01::Software Engineer::e", quota_carrying=False,
                   opening_id="co01::se"),
@@ -19589,16 +19598,19 @@ def check_the_feed_and_the_no_js_page_say_what_is_true() -> int:
         (out / "s").mkdir()
         bs.write_noscript(out, board, brand)
         page = (out / "index.html").read_text()
-    if feed.count("<item>") != 72:
-        errors += fail(f"feed.xml carries {feed.count('<item>')} of 72 new quota-carrying "
-                       f"postings")
+    if feed.count("<item>") != 73:
+        errors += fail(f"feed.xml carries {feed.count('<item>')} of 73 new postings - "
+                       f"every new role, of every family")
     if "%28California%29" in feed or "(California)" not in feed.split("<link>", 2)[-1]:
         errors += fail("feed.xml encodes a role id differently from its canonical "
                        "(encodeURIComponent leaves ( ) alone)")
-    m = re.search(r"<strong>([\d,]+) open sales roles</strong> at ([\d,]+) companies", page)
-    if not m or m.group(1) != "70" or m.group(2) != "70":
-        errors += fail(f"the no-JS page does not count quota-carrying openings: "
-                       f"{m and m.group(0)!r}")
+    m = re.search(r"<strong>([\d,]+) open roles</strong> not placed outside the US, "
+                  r"at ([\d,]+) companies", page)
+    if not m or m.group(1) != "71" or m.group(2) != "70":
+        errors += fail(f"the no-JS page does not count the board's default openings "
+                       f"(71 at 70 companies): {m and m.group(0)!r}")
+    if brand["what"] not in html.unescape(page):
+        errors += fail("the no-JS page does not say what the site is in brand.json's words")
     return errors
 
 
@@ -20089,7 +20101,7 @@ def check_search_and_previews_see_what_is_there() -> int:
     bsrc = (ROOT / "scripts" / "build_site.py").read_text()
     if "': who is hiring' if hiring else ''" not in bsrc or '"h": bool(hiring)}' not in bsrc:
         errors += fail("a conference page says 'who is hiring' over a floor where nobody is")
-    if 'cfRoster(tag).some(o=>o.quota_roles)?": who is hiring":""' not in (ROOT / "index.html").read_text():
+    if 'cfRoster(tag).some(o=>o.open_roles)?": who is hiring":""' not in (ROOT / "index.html").read_text():
         errors += fail("the app's conference panel titles every floor 'who is hiring'")
     og = (ROOT / "scripts" / "make_og_cards.py").read_text()
     cards = og[og.find("CARDS = {"):og.find("\n}\n", og.find("CARDS = {"))]
@@ -22294,7 +22306,7 @@ def check_every_view_has_a_heading_and_a_way_past_the_header() -> int:
     # four: the Map tab's "Where the desks are" went with it (owner, 2026-10-27)
     if '<h2 class="ptitle">' in src or titles != 4:
         errors += fail(f"a view title is no longer the page's h1 ({titles} of 4)")
-    for view in ("SLED JOBS: sales jobs at govtech companies", "Saved", "Market intel"):
+    for view in ("SLED JOBS: jobs at govtech companies", "Saved", "Market intel"):
         if f'<h1 class="vh">{view}</h1>' not in src:
             errors += fail(f"the {view!r} view has no h1")
     if not _re.search(r'<h1 style="[^"]*">\$\{esc\(p\.title\)\}</h1>', src):
@@ -38576,13 +38588,32 @@ def check_brand() -> int:
     bad = 0
     for const, want in (("SITE", brand.SITE), ("DOMAIN", brand.DOMAIN),
                         ("NAME", brand.NAME), ("FROM", brand.FROM),
-                        ("PUBLIC_ASSETS", brand.PUBLIC_ASSETS)):
+                        ("PUBLIC_ASSETS", brand.PUBLIC_ASSETS),
+                        ("WHAT", brand.WHAT)):
         m = re.search(rf'export const {const} = "([^"]*)"', text)
         if not m:
             bad += fail(f"_brand.js: no {const}")
         elif m.group(1) != want:
             bad += fail(f"_brand.js {const} is {m.group(1)!r}, "
                         f"data/brand.json says {want!r}")
+    # The one-line description (owner, 2026-12-08: every SLED role, not sales
+    # alone). Pages that cannot read brand.json write it once, word for word,
+    # so a later edit to the line moves them or fails here; and nothing a
+    # visitor reads may still describe the board as sales-only.
+    for rel in ("landing.html", "alerts.html", "README.md"):
+        page = ROOT / rel
+        if page.exists() and brand.WHAT not in page.read_text():
+            bad += fail(f"{rel} does not carry brand.json's 'what' line "
+                        f"word for word: {brand.WHAT!r}")
+    old_line = "Every open sales role at state and local government technology companies"
+    for rel in ("index.html", "landing.html", "alerts.html", "README.md",
+                "functions/_middleware.js", "functions/_mail.js",
+                "functions/api/alerts.js", "scripts/build_site.py",
+                "scripts/digest.py", "scripts/make_og_cards.py"):
+        page = ROOT / rel
+        if page.exists() and old_line.lower() in page.read_text().lower():
+            bad += fail(f"{rel} still describes the board as every open "
+                        f"sales role; it carries every SLED role now")
     return bad
 
 
@@ -41967,6 +41998,26 @@ def check_share_cards() -> int:
         errors += fail(f"the share cards were drawn for "
                        f"{drawn.get('domain') or 'an unrecorded domain'}, and the "
                        f"site is {brand['domain']} - run scripts/make_og_cards.py")
+    # THE WORDS ARE PIXELS TOO (2026-12-08). The board opened on every SLED
+    # role while home.png still said "Every open sales role" - no copy guard
+    # reads a picture. The record holds the words drawn: they must be the
+    # script's, and the Jobs card must carry the middleware's Jobs title.
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import make_og_cards as _og
+    want = {k: list(v) for k, v in _og.CARDS.items()}
+    if drawn.get("cards") != want:
+        errors += fail("assets/og/rendered.json records other words than "
+                       "make_og_cards.CARDS - the pictures say something the "
+                       "script no longer does; run scripts/make_og_cards.py")
+    mj = re.search(r'^\s+jobs: \["([^"]+)"', src, re.M)
+    if not mj or want.get("jobs", [""])[0] != mj.group(1):
+        errors += fail(f"the Jobs share card is titled {want.get('jobs', [''])[0]!r} "
+                       f"and the middleware titles ?tab=jobs "
+                       f"{mj.group(1) if mj else 'nothing'!r}")
+    for name, (title, sub) in want.items():
+        if re.search(r"\bsales\b|quota", f"{title} {sub}", re.I) and name in ("home", "jobs"):
+            errors += fail(f"the {name} share card says {title!r} / {sub!r} - the "
+                           f"board opens on every SLED role, not on sales")
     ship = (ROOT / "scripts" / "build_site.py").read_text()
     if '"og"' not in ship:
         errors += fail("build_site does not copy assets/og into the published "
@@ -41989,7 +42040,8 @@ def check_prerendered_pages() -> int:
     California" listed Backend Software Engineer and Administrative
     Coordinator, because the board carries every posting on purpose. A page
     that promises sales and delivers engineering is the same defect as a
-    filter option matching nothing, and only visible by looking at it.
+    filter option matching nothing, and only visible by looking at it. Since
+    2026-12-08 the state pages carry every SLED role and say so.
     """
     import build_site, tempfile, shutil
     import pathlib as _pl
@@ -42114,12 +42166,17 @@ def check_prerendered_pages() -> int:
 
         build_site.write_state_pages(tmp, board, brand)
         st = (tmp / "s" / "ca.html").read_text()
-        if "Account Executive" not in st:
-            errors += fail("a state page omits a sales role sitting in that state")
-        if "Backend Software Engineer" in st:
-            errors += fail("a page headed 'Govtech sales jobs' lists an "
-                           "engineering role - it promises sales and delivers "
-                           "something else")
+        # EVERY SLED ROLE SINCE 2026-12-08 (owner: "the point of sledjobs is
+        # bigger than just sales"). The page was headed "Govtech sales jobs"
+        # and kept quota-carrying rows; it is headed for every role now, so
+        # an engineer sitting in the state is on it and the heading must not
+        # promise sales.
+        if "Account Executive" not in st or "Backend Software Engineer" not in st:
+            errors += fail("a state page omits a role sitting in that state - it "
+                           "lists every SLED role with a desk there")
+        if re.search(r"<h1>[^<]*\bsales\b", st, re.I) or "Govtech sales jobs" in st:
+            errors += fail("a state page listing every SLED role is headed for "
+                           "sales jobs - it promises sales and delivers more")
         if "Quiet Co" in st:
             errors += fail("a state page lists a company with nothing open")
     finally:
@@ -42346,7 +42403,7 @@ def check_static_company_page_matches_the_app() -> int:
              'Permitting<span class="sep">&middot;</span>Austin, TX<span class="sep">&middot;</span>'
              'founded 2010<span class="sep">&middot;</span>tier 1',
              '<span class="smeta">3 on file</span>',
-             '<h3>GTM</h3><span class="n">2 roles &middot; 1 quota-carrying</span>',
+             '<h3>Sales &amp; marketing</h3><span class="n">2 roles &middot; 1 quota-carrying</span>',
              '<h3>Engineering</h3><span class="n">1 role</span>',
              '<a href="/?role=full%3A%3AAccount%20Executive%3A%3Aa1">Account Executive</a>',
              '<span class="lo">Austin, TX (hybrid) and 1 other location</span>',
@@ -42423,7 +42480,7 @@ def check_static_company_page_matches_the_app() -> int:
              '<div class="v">5</div><dt>open roles</dt><dd>+4 first read in the last 30 days</dd>',
              '<dd>60% of open roles</dd>',
              '<span class="ag">Jul 1</span>', '<span class="ag">14d</span>',
-             '<h3>GTM</h3><span class="n">5 roles &middot; 3 quota-carrying</span>',
+             '<h3>Sales &amp; marketing</h3><span class="n">5 roles &middot; 3 quota-carrying</span>',
              'Roles read from lever nightly.')
         refuse("floor", "Not enough history", "first read here")
         # the hiring-phase cell is gone from every page (owner, 2026-10-19)
@@ -42445,7 +42502,7 @@ def check_static_company_page_matches_the_app() -> int:
             bad += fail(f"/c/big lists {n_rows} rows; the cap is 40")
         for s in ('<a class="comore" href="/?co=big">Show 3 more in the board</a>',
                   '<a class="comore" href="/?co=big">Show 2 more in the board</a>',
-                  '<h3>Ops / RevOps</h3><span class="n">2 roles</span>'):
+                  '<h3>Operations</h3><span class="n">2 roles</span>'):
             if s not in bp:
                 bad += fail(f"/c/big does not say {s!r} - the rows past the cap must "
                             f"be counted and pointed at the board, per group")
@@ -42475,7 +42532,11 @@ def check_feeds_and_structured_data() -> int:
                  {"id": "a", "company": "A Co", "title": "AE", "family": "gtm",
                   "quota_carrying": True, "first_seen": "2026-08-29"},
                  {"id": "b", "company": "B Co", "title": "Old AE", "family": "gtm",
-                  "quota_carrying": True, "first_seen": "2026-08-01"}],
+                  "quota_carrying": True, "first_seen": "2026-08-01"},
+                 # every SLED role since 2026-12-08, not only sellers
+                 {"id": "c", "company": "C Co", "title": "Platform Engineer",
+                  "family": "engineering", "quota_carrying": False,
+                  "first_seen": "2026-08-29"}],
              "conferences": [
                  {"name": "Good Conf", "tag": "GOOD 2026", "dates": "July 25-28, 2027",
                   "city": "Anaheim, CA", "block": "Public safety"},
@@ -42488,6 +42549,9 @@ def check_feeds_and_structured_data() -> int:
         xml.dom.minidom.parseString(rss)
         if "AE at A Co" not in rss:
             errors += fail("a role first seen on this run is missing from feed.xml")
+        if "Platform Engineer at C Co" not in rss:
+            errors += fail("feed.xml leaves out a new role that is not a seller's; the "
+                           "board opens on every SLED role")
         if "Old AE" in rss:
             errors += fail("feed.xml carries a role from an earlier run - 'new' "
                            "must mean new, or the feed repeats itself forever")
@@ -46756,12 +46820,12 @@ def check_built_pages_count_openings_not_rows() -> int:
     # carries a quota. Re-derived here from the same board the page was built
     # from, because that sentence is the page's meta description and is what
     # a search result renders.
-    SALES = {"gtm", "field"}
+    # every SLED family since 2026-12-08 (gtm and field until then)
     board = json.loads((DATA / "board.json").read_text())
     per: dict = {}
     for p_ in board.get("postings") or []:
         st = (p_.get("office") or {}).get("state")
-        if st and p_.get("family") in SALES:
+        if st:
             per.setdefault(st, []).append(p_)
     for st, ps in sorted(per.items()):
         f = out / "s" / f"{st.lower()}.html"
@@ -46777,11 +46841,12 @@ def check_built_pages_count_openings_not_rows() -> int:
                         f"{st} holds {want} distinct openings across "
                         f"{len(ps)} posting rows")
             return bad
-        mq = re.search(r"(\d+) quota-carrying", src)
+        mq = re.search(r"(\d+) of them (?:a sales role|sales roles) with a quota", src)
         wantq = len({p_["opening_id"] for p_ in ps if p_.get("quota_carrying")})
-        if mq and int(mq.group(1)) != wantq:
-            bad += fail(f"/s/{st.lower()} says {mq.group(1)} quota-carrying; "
-                        f"{st} holds {wantq} distinct quota-carrying openings")
+        if (int(mq.group(1)) if mq else 0) != wantq:
+            bad += fail(f"/s/{st.lower()} says {mq.group(1) if mq else 'none'} of them "
+                        f"sales roles with a quota; {st} holds {wantq} distinct "
+                        f"quota-carrying openings")
             return bad
     return bad
 
@@ -46810,9 +46875,10 @@ def check_momentum_counts_openings_not_rows() -> int:
         # and a genuinely different seller req
         "acme::Enterprise Account Executive::h9",
     }
-    got = mom.per_company(ids, quota_only=True).get("acme")
+    # every title since 2026-12-08 (momentum rule 4), as surge() counts them
+    got = mom.per_company(ids).get("acme")
     if got != 2:
-        return fail(f"momentum.per_company reports {got} quota-carrying "
+        return fail(f"momentum.per_company reports {got} "
                     f"openings for a company advertising two requisitions, one "
                     f"of them in three cities. Counting rows is what put a "
                     f"'hiring hard' badge on Mueller Water Products for "
@@ -46882,13 +46948,22 @@ def check_active_badge_measures_them_not_us() -> int:
             #
             # So the fixture now carries NON-seller titles too. If the two
             # sides are ever counted differently again, `noise` moves one side
-            # and not the other.
+            # and not the other. Since 2026-12-08 every title counts (rule 4),
+            # so smallco is 2 sellers + 2 engineers -> 5 + 5: 4 -> 10. A count
+            # of sellers only, on either side, moves `was` or `now` off that.
             base["ids"] += mk("smallco", 2, "a")
             now["ids"] += mk("smallco", 5, "a")        # real surge
             base["ids"] += [f"smallco::Staff Software Engineer {i}::n{i}"
-                            for i in range(9)]
+                            for i in range(2)]
             now["ids"] += [f"smallco::Staff Software Engineer {i}::n{i}"
-                           for i in range(9)]          # unchanged, non-seller
+                           for i in range(5)]          # and its engineers
+            # RULE 7: roles LET IN FROM WAITING keep the date the board first
+            # saw them, which is before the baseline. letinco holds 4 at both
+            # ends and 6 more came on the board tonight from waiting: not a
+            # company hiring, a company we finished understanding.
+            letin = [f"letinco::Implementation Engineer {i}::w{i}" for i in range(6)]
+            base["ids"] += mk("letinco", 4, "f")
+            now["ids"] += mk("letinco", 4, "f") + letin
             base["ids"] += mk("bigco", 200, "b")
             now["ids"] += mk("bigco", 203, "b")        # +3 on 200
             now["ids"] += mk("newlyread", 40, "c")     # we started reading them
@@ -46907,26 +46982,33 @@ def check_active_badge_measures_them_not_us() -> int:
                 {"id": i, "quota_carrying": True}
                 for i in mk("smallco", 5, "a") + mk("bigco", 203, "b")
                 + mk("newlyread", 40, "c") + mk("oneup", 5, "d")
-                + mk("tinyco", 2, "e")]
+                + mk("tinyco", 2, "e") + mk("letinco", 4, "f")]
+            board["postings"] += [{"id": i, "quota_carrying": False,
+                                   "first_seen": "2026-01-01"} for i in letin]
             board["organizations"] += [
                 {"id": k, "name": k}
-                for k in ("smallco", "bigco", "newlyread", "oneup", "tinyco")]
+                for k in ("smallco", "bigco", "newlyread", "oneup", "tinyco", "letinco")]
             (root / "data" / "board.json").write_text(json.dumps(board))
 
             res = mom.surge()
             got = {c["id"] for c in res.get("companies", [])}
             row = next((c for c in res.get("companies", []) if c["id"] == "smallco"), None)
-            if row and (row["was"] != 2 or row["now"] != 5):
+            if row and (row["was"] != 4 or row["now"] != 10):
                 bad += fail(f"momentum counted smallco {row['was']} -> "
-                            f"{row['now']}, not 2 -> 5. Nine non-seller titles "
-                            f"were added to BOTH snapshots and changed the "
-                            f"answer, so the two sides are being counted on "
-                            f"different bases - which on the live board made "
-                            f"`added` negative for 125 companies")
+                            f"{row['now']}, not 4 -> 10 (2 sellers and 2 "
+                            f"engineers to 5 and 5). Either side counted on "
+                            f"another basis than every title - which on the "
+                            f"live board once made `added` negative for 125 "
+                            f"companies")
             if "smallco" not in got:
-                bad += fail("momentum does not report a real surge (2 sellers "
-                            "to 5) - a badge that never fires is the same as "
+                bad += fail("momentum does not report a real surge (4 roles "
+                            "to 10) - a badge that never fires is the same as "
                             "no badge, and nobody would notice")
+            if "letinco" in got:
+                bad += fail("momentum called a company active because six roles "
+                            "that were waiting came on the board with the dates "
+                            "the board first saw them: rule 7, a role let in is "
+                            "not a role they just opened")
             if "newlyread" in got:
                 bad += fail("momentum called a company active on the strength "
                             "of going 0 to 40. A company we could not read "
@@ -47065,18 +47147,20 @@ def check_a_coverage_jump_is_not_a_surge() -> int:
                 + [f"{co}::Software Engineer {tag}{i}::e{i}" for i in range(e)])
 
     filler = [f"filler::Software Engineer {i}::f{i}" for i in range(50)]
+    # every title counts since 2026-12-08 (momentum rule 4)
     snaps = {
-        # 30 openings, then 120 overnight: a coverage change. Quota-carrying
-        # 10 -> 30 that night, 28 now - which is FEWER, not a surge.
+        # 30 openings, then 120 overnight: a coverage change. 120 that night,
+        # 118 now - which is FEWER, not a surge.
         "jumpco": [ids("jumpco", 10, 20), ids("jumpco", 30, 90),
                    ids("jumpco", 30, 90), ids("jumpco", 28, 90)],
         # a night with nothing read is an outage, not a jump on return:
-        # 4 -> 8 since the window opened is a real surge
-        "outageco": [ids("outageco", 4, 16), [], ids("outageco", 4, 16),
-                     ids("outageco", 8, 16)],
-        # jumped, then genuinely grew: measured from the jump, 6 -> 12
-        "latejump": [ids("latejump", 4, 16), ids("latejump", 6, 54),
-                     ids("latejump", 6, 54), ids("latejump", 12, 54)],
+        # 8 -> 16 since the window opened is a real surge
+        "outageco": [ids("outageco", 4, 4), [], ids("outageco", 4, 4),
+                     ids("outageco", 8, 8)],
+        # jumped (5 -> 24), then genuinely grew: measured from the jump,
+        # 24 -> 36, a rise under JUMP_ADDED
+        "latejump": [ids("latejump", 2, 3), ids("latejump", 6, 18),
+                     ids("latejump", 6, 18), ids("latejump", 12, 24)],
     }
     with _tf.TemporaryDirectory() as tmp:
         root = pathlib.Path(tmp)
@@ -47097,20 +47181,19 @@ def check_a_coverage_jump_is_not_a_surge() -> int:
             mom.DATA = real
     rows = {c["id"]: c for c in r.get("companies") or []}
     if "jumpco" in rows:
-        bad += fail("momentum calls jumpco a surge (10 -> 28 quota-carrying) "
-                    "although its openings went 30 -> 120 in one night and "
-                    "its quota-carrying count has fallen since: that is the "
-                    "Motorola badge, our crawler's history printed as theirs")
+        bad += fail("momentum calls jumpco a surge (30 -> 118) although its "
+                    "openings went 30 -> 120 in one night and have fallen "
+                    "since: that is the Motorola badge, our crawler's history "
+                    "printed as theirs")
     o = rows.get("outageco")
-    if not o or o.get("since") != days[0] or o.get("was") != 4:
-        bad += fail(f"outageco (4 -> 8 quota-carrying, one night unread) came "
-                    f"out as {o}; a night with nothing read must not move the "
-                    f"baseline")
+    if not o or o.get("since") != days[0] or o.get("was") != 8:
+        bad += fail(f"outageco (8 -> 16, one night unread) came out as {o}; a "
+                    f"night with nothing read must not move the baseline")
     lj = rows.get("latejump")
-    if not lj or lj.get("since") != days[1] or lj.get("was") != 6:
+    if not lj or lj.get("since") != days[1] or lj.get("was") != 24:
         bad += fail(f"latejump came out as {lj}; a company whose coverage "
-                    f"jumped must be measured from that night ({days[1]}, 6 "
-                    f"quota-carrying), not from the window's start")
+                    f"jumped must be measured from that night ({days[1]}, 24 "
+                    f"open), not from the window's start")
     ship = {a["id"]: a for a in shipped}
     if ship.get("latejump", {}).get("since") != days[1]:
         bad += fail(f"attach_active ships latejump as {ship.get('latejump')}: "
@@ -65197,6 +65280,64 @@ def check_calendar_writers_agree() -> int:
     return bad
 
 
+def check_the_quota_tick_belongs_to_sales_and_marketing() -> int:
+    """Quota-only is a Sales & marketing choice, on the page, the endpoint and
+    the digest (2026-12-08, when the board opened on every SLED role).
+
+    Every quota-carrying title is a sales-family one (roles.is_quota_carrying),
+    so the tick beside another Role matched nothing and mailed nothing, ever.
+    alerts.html offers it under Sales & marketing only, alerts.js refuses it
+    with another family, and a subscription stored before then with both is
+    read with the tick released (digest.quota_applies): its family stands, as
+    the board releases the pill for a search naming another family. The
+    digest's board link and the page's preview write the board's quota=1,
+    never the old any=1. Driven through alerts.js by alerts_harness.
+    """
+    import digest
+    errors = 0
+    r = subprocess.run(["node", str(ROOT / "scripts" / "alerts_harness.mjs")],
+                       capture_output=True, text=True, timeout=120)
+    if r.returncode:
+        return fail(f"alerts_harness.mjs failed: {r.stderr[-300:]}")
+    qp = json.loads(r.stdout.strip().splitlines()[-1]).get("quotaPrefs") or {}
+    want = {"engineering": {"family": "engineering", "quota_only": False},
+            "gtm": {"family": "gtm", "quota_only": True},
+            "any": {"family": None, "quota_only": True}}
+    for k, w in want.items():
+        if qp.get(k) != w:
+            errors += fail(f"alerts.js stores quota-only beside {k} as {qp.get(k)}; want {w}")
+    eng = {"family": "engineering", "quota_only": True}
+    p_eng = {"id": "e", "company": "E", "company_id": "e", "family": "engineering",
+             "quota_carrying": False, "title": "Platform Engineer"}
+    p_ae = {"id": "a", "company": "A", "company_id": "a", "family": "gtm",
+            "quota_carrying": True, "title": "Account Executive"}
+    p_mk = {"id": "m", "company": "M", "company_id": "m", "family": "gtm",
+            "quota_carrying": False, "title": "Marketing Manager"}
+    if digest.quota_applies(eng) or not digest.matches(p_eng, eng) or digest.matches(p_ae, eng):
+        errors += fail("a stored quota-only engineering alert does not read as an "
+                       "engineering alert")
+    for sub in ({"family": "gtm", "quota_only": True}, {"quota_only": True}):
+        if not digest.quota_applies(sub) or not digest.matches(p_ae, sub) or digest.matches(p_mk, sub):
+            errors += fail(f"the quota tick under {sub.get('family') or 'any Role'} does not "
+                           f"keep sellers only")
+    board = {"generated": "2026-12-08"}
+    from urllib.parse import urlsplit, parse_qs
+    for sub, has in (({"family": "gtm", "quota_only": True}, True), ({"quota_only": True}, True),
+                     (eng, False), ({"family": "cs"}, False), ({}, False)):
+        q = parse_qs(urlsplit(digest.board_link(sub, "2026-12-01", board)).query)
+        if ("quota" in q) != has or "any" in q or (has and q["quota"] != ["1"]):
+            errors += fail(f"the digest links {sub} to the board with {sorted(q)}; quota=1 "
+                           f"{'belongs' if has else 'does not belong'} there and any=1 never")
+    al = (ROOT / "alerts.html").read_text()
+    if 'u.set("quota","1")' not in al or re.search(r'u\.set\(\s*"any"', al):
+        errors += fail("the alerts preview does not open the board with quota=1, or still writes any=1")
+    if 'quota_only:$("#family").value==="gtm"&&$("#quota").checked' not in al \
+            or not re.search(r'id="quota-opt"[^>]*\$\{fam==="gtm"\?"":" hidden"\}', al):
+        errors += fail("the alerts page offers the quota tick beside a Role other than "
+                       "Sales & marketing")
+    return errors
+
+
 def check_alert_vocabulary() -> int:
     """functions/api/alerts.js must accept exactly what roles.py can assign."""
     js = (ROOT / "functions" / "api" / "alerts.js")
@@ -80727,8 +80868,9 @@ def _conf_range(dates: str):
 
 def check_the_front_page_counts_what_its_links_open() -> int:
     """Every front-page number a click turns into another page counts what
-    that page opens on. The jobs tab's default set is quota-carrying under the
-    United States default (everything not placed outside the US): the home
+    that page opens on. The jobs tab's default set is every SLED role under
+    the United States default (everything not placed outside the US; it was
+    quota-carrying only until the owner's 2026-12-08 "All SLED roles"): the home
     link said "All 1,025" over a page of 472 (launch audit, 2026-10-06), and
     after that was fixed the banner still said 675 over the same 478 (second
     review, 2026-10-07).
@@ -80754,7 +80896,10 @@ def check_the_front_page_counts_what_its_links_open() -> int:
         return fail(f"home() did not run in the harness: {out.get('errors')}")
     home = front["home"]
     board = json.loads((DATA / "board.json").read_text())
-    q = [p for p in board["postings"] if p.get("quota_carrying") and p.get("is_us") is not False]
+    # every family since 2026-12-08: boardDefault() is every row not placed
+    # outside the US (check_the_jobs_tab_and_the_front_page_open_on_the_same_set
+    # holds the drawn tab to it)
+    q = [p for p in board["postings"] if p.get("is_us") is not False]
     by_id = {p["id"]: p for p in q}
     want = len({p["opening_id"] for p in q})
     errors = 0
@@ -80786,7 +80931,7 @@ def check_the_front_page_counts_what_its_links_open() -> int:
         errors += fail("the front page has no headline")
     elif fresh:
         if int(head.group(1)) != fresh or not text.startswith(f"{_spelled(fresh)} new "):
-            errors += fail(f"the headline says {text[:70]!r}; {fresh} new sales "
+            errors += fail(f"the headline says {text[:70]!r}; {fresh} new "
                            f"roles reached the board this run")
         words = "new this run" if since0 == fresh else "with new postings this run"
         if not link or num(link.group(1)) != since0 or link.group(2) != words \
@@ -80794,7 +80939,7 @@ def check_the_front_page_counts_what_its_links_open() -> int:
             errors += fail(f"the home link reads {link and link.group(0)[-50:]!r}; ?since=0 "
                            f"opens {since0} roles, {fresh} of them new")
     elif head.group(1) != "0" or " new " in f" {text} " or link:
-        errors += fail(f"a run with no new sales role still claims some: {text[:70]!r}")
+        errors += fail(f"a run with no new role still claims some: {text[:70]!r}")
     m = re.search(r'<p class="fp-eyebrow">The board, read (\d+) ([A-Za-z]+) (\d{4})</p>', home)
     if gen and (not m or dt.date(int(m.group(3)), dt.datetime.strptime(m.group(2), "%B").month,
                                  int(m.group(1))).isoformat() != gen):
@@ -80811,13 +80956,14 @@ def check_the_front_page_counts_what_its_links_open() -> int:
     if not qh or qh.group(1) != "0" or " new " in f" {qt} " or 'id="h-new"' in quiet \
             or "Fresh badges" in quiet or ">First seen " in quiet:
         errors += fail(f"a quiet run still claims new roles: {qt[:70]!r}")
-    elif want and not qt.startswith(f"{_spelled(want)} sales role"):
+    elif want and not (qt.startswith(f"{_spelled(want)} role")
+                       and " at govtech companies." in qt) or re.search(r"\bsales\b", qt):
         errors += fail(f"a quiet run's headline says {qt[:70]!r}; the board holds {want}")
     if "in the United States" in quiet or "not placed outside the US" not in re.sub(r"\s+", " ", quiet):
         errors += fail("a quiet run's front page misstates where its roles are")
     since = len({p["opening_id"] for p in q
                  if (p.get("first_seen") or "") > front.get("lastVisit", "~")})
-    m2 = re.search(r'<div class="since">\s*<strong>([\d,]+) quota-carrying', home)
+    m2 = re.search(r'<div class="since">\s*<strong>([\d,]+) roles?</strong>', home)
     if since and (not m2 or num(m2.group(1)) != since):
         errors += fail(f"the since-your-last-visit line says {m2 and m2.group(1)}; its "
                        f"link opens {since}")
@@ -80887,17 +81033,17 @@ def check_the_front_page_counts_what_its_links_open() -> int:
         if tops and (not got or got[0] != max(tops)):
             errors += fail(f"the lead card pays {got}; the best-paid new role states {max(tops)}")
 
-    # Hiring hardest: the Companies tab's count, on boards we read
+    # Hiring hardest: the Companies tab's count, on boards we read - every
+    # open role since 2026-12-08 (quota_roles before), as the spotlight ranks
     hire = re.search(r'aria-labelledby="fp-hire-h".*?</section>', home, re.S)
     shown = [(html.unescape(i), num(n)) for i, n in re.findall(
         r'data-co="([^"]+)".*?<b class="fp-big">([\d,]+)</b>', hire.group(0), re.S)] if hire else []
     top = sorted((o for o in board["organizations"]
-                  if (o.get("quota_roles") or 0) > 0 and bs.board_state(o) == "read"),
-                 key=lambda o: (-o["quota_roles"], -(o.get("open_roles") or 0),
-                                o["name"].casefold()))[:3]
-    if shown != [(o["id"], o["quota_roles"]) for o in top]:
+                  if (o.get("open_roles") or 0) > 0 and bs.board_state(o) == "read"),
+                 key=lambda o: (-o["open_roles"], o["name"].casefold()))[:3]
+    if shown != [(o["id"], o["open_roles"]) for o in top]:
         errors += fail(f"Hiring hardest shows {shown}; the Companies tab ranks "
-                       f"{[(o['id'], o['quota_roles']) for o in top]}")
+                       f"{[(o['id'], o['open_roles']) for o in top]}")
 
     # On the floor: events that are not over, with the counts their panel shows
     floor = re.search(r'aria-labelledby="fp-floor-h".*?</section>', home, re.S)
@@ -80944,19 +81090,19 @@ def check_the_front_page_counts_what_its_links_open() -> int:
     fcards = [html.unescape(x) for x in re.findall(r'data-role="([^"]+)"',
               (re.search(r'<section class="fp-badges.*?</section>', fh, re.S) or [""])[0])]
     ffirms = [by_id[c]["company_id"] for c in fcards if c in by_id]
-    if few.get("keep") and (not re.search(r'id="fp-h" data-n="1">\s*<span class="fp-u">One new</span> sales role ', fh)
+    if few.get("keep") and (not re.search(r'id="fp-h" data-n="1">\s*<span class="fp-u">One new</span> role ', fh)
             or 'id="fp-new-h">The newest roles on the board.</h2>' not in fh
             or not fcards or by_id.get(fcards[0], {}).get("opening_id") != few["keep"]
             or len(set(ffirms)) != len(ffirms)):
         errors += fail(f"with one role new this run the front page shows {ffirms} under "
                        f"{re.findall(r'id=.fp-new-h.>([^<]*)', fh)}")
-    # the most sellers on a board we cannot read is not hiring hardest
+    # the most open roles on a board we cannot read is not hiring hardest
     unread = front.get("unread") or {}
     uh = re.findall(r'data-co="([^"]+)"', unread.get("home", ""))
     if unread.get("hidden") and (unread["hidden"] in uh or uh != [o["id"] for o in sorted(
-            (o for o in board["organizations"] if (o.get("quota_roles") or 0) > 0
+            (o for o in board["organizations"] if (o.get("open_roles") or 0) > 0
              and bs.board_state(o) == "read" and o["id"] != unread["hidden"]),
-            key=lambda o: (-o["quota_roles"], -(o.get("open_roles") or 0), o["name"].casefold()))[:3]]):
+            key=lambda o: (-o["open_roles"], o["name"].casefold()))[:3]]):
         errors += fail(f"with {unread['hidden']}'s board unread, Hiring hardest shows {uh}")
 
     # the doors, pressed through home()'s own wiring by the harness
@@ -81024,6 +81170,217 @@ def check_the_front_page_counts_what_its_links_open() -> int:
     return errors
 
 
+def _first_diff(got: list, want: list):
+    """The first (got, want) pair that differs, or the two lengths."""
+    return next(((a, b) for a, b in zip(got, want) if a != b), (len(got), len(want)))
+
+
+def check_role_labels() -> int:
+    """The Role filter says the same plain words everywhere, in one order.
+
+    The board opened on every SLED role on 2026-12-08, so the family a
+    visitor filters by is read by engineers and support staff as well as
+    sellers, and it said "GTM" and "Ops / RevOps". roles.ROLE_LABEL is the
+    one table; index.html FAM, alerts.html ROLES and functions/api/alerts.js
+    ROLE_LABEL restate it (no build step), in its order and with its ids,
+    which board.json, fam= and every stored alert carry. And the boards read
+    for sales roles only: index.html's SALES_ONLY_ATS and SLED_GIANT_IDS are
+    build_site.SALES_ONLY_ATS and roles.SLED_GIANTS, or a company read that
+    way would be described as read in full on one page and not the other.
+    """
+    import roles as _roles
+    import build_site as bs
+    errors = 0
+    want = list(_roles.ROLE_LABEL.items())
+    if set(_roles.ROLE_LABEL) != set(_roles.LABEL):
+        errors += fail(f"roles.ROLE_LABEL names {sorted(set(_roles.ROLE_LABEL) ^ set(_roles.LABEL))} "
+                       f"differently from the families roles.LABEL classifies")
+    for bad in ("GTM", "RevOps", "Unclassified", "G&A"):
+        if any(bad in v for _, v in want):
+            errors += fail(f"a Role label a visitor reads says {bad!r}")
+    idx = (ROOT / "index.html").read_text()
+    m = re.search(r"const FAM=\{(.*?)\};", idx, re.S)
+    got = re.findall(r'(\w+):"([^"]*)"', m.group(1)) if m else []
+    if got != want:
+        errors += fail(f"index.html FAM differs from roles.ROLE_LABEL at {_first_diff(got, want)}")
+    al = (ROOT / "alerts.html").read_text()
+    m = re.search(r"const ROLES=\[(.*?)\];", al, re.S)
+    got = [(k, html.unescape(v)) for k, v in re.findall(r'\["(\w+)","([^"]*)"\]', m.group(1))] if m else []
+    if got != want:
+        errors += fail(f"alerts.html ROLES differs from roles.ROLE_LABEL at {_first_diff(got, want)}")
+    js = (ROOT / "functions" / "api" / "alerts.js").read_text()
+    m = re.search(r"const ROLE_LABEL = \{(.*?)\};", js, re.S)
+    got = re.findall(r'(\w+): "([^"]*)"', m.group(1)) if m else []
+    if got != want:
+        errors += fail(f"alerts.js ROLE_LABEL differs from roles.ROLE_LABEL at {_first_diff(got, want)}")
+    m = re.search(r"const FAMILIES = new Set\(\[(.*?)\]\)", js, re.S)
+    if not m or set(re.findall(r'"(\w+)"', m.group(1))) != set(_roles.ROLE_LABEL):
+        errors += fail("alerts.js FAMILIES does not accept exactly the families the Role filter offers")
+    m = re.search(r"const SALES_ONLY_ATS=new Set\(\[(.*?)\]\)", idx, re.S)
+    if not m or set(re.findall(r'"([^"]+)"', m.group(1))) != set(bs.SALES_ONLY_ATS):
+        errors += fail(f"index.html SALES_ONLY_ATS is not build_site's {sorted(bs.SALES_ONLY_ATS)}")
+    m = re.search(r"const SLED_GIANT_IDS=new Set\(\[(.*?)\]\)", idx, re.S)
+    if not m or set(re.findall(r'"([^"]+)"', m.group(1))) != set(_roles.SLED_GIANTS):
+        errors += fail(f"index.html SLED_GIANT_IDS is not roles.SLED_GIANTS {sorted(_roles.SLED_GIANTS)}")
+    return errors
+
+
+def check_the_jobs_tab_and_the_front_page_open_on_the_same_set() -> int:
+    """The jobs tab, drawn, opens on the set the front page counts.
+
+    The board opens on every SLED role (owner, 2026-12-08: "the point of
+    sledjobs is bigger than just sales"; default "All SLED roles"), with the
+    Quota-carrying pill OFF and ?quota=1 when it is on. jobcard_harness draws
+    the real jobs() and drawJobs() at each address and records the rows they
+    grouped, so this holds what the tab SHOWS, not what its source says:
+    - the plain tab, a legacy ?any=1 and an old link with neither key are
+      every row not placed outside the US, which is boardDefault(), the set
+      every front-page number counts;
+    - ?quota=1 is the quota-carrying rows of it, under its own heading, and
+      the address keeps quota=1 and never writes any=1;
+    - the search's words: "engineer" finds engineers in every family,
+      "account manager" the phrase, "it" a whole word, and the meaning words
+      (customer success, remote, AE, DC) what they mean;
+    - a saved search from before the change is moved ONCE to the address
+      that means what it meant, a moved one (v:2) is never touched, and a
+      refused write leaves the store as it was.
+    """
+    import shutil
+    if not shutil.which("node"):
+        print("  SKIP: node is not installed here, so the jobs tab was not drawn")
+        return 0
+    h = _harness()
+    jt = h.get("jobsTab") or {}
+    errs = [e for e in h.get("errors") or [] if "jobs tab" in e]
+    if errs or not jt.get("tab_jobs"):
+        return fail(f"the jobs tab could not be drawn: {errs or h.get('errors')}")
+    errors = 0
+    board = json.loads((DATA / "board.json").read_text())
+    rows = {p["id"]: p for p in board["postings"]}
+    default = {p["id"] for p in board["postings"] if p.get("is_us") is not False}
+    quota = {i for i in default if rows[i].get("quota_carrying")}
+    from urllib.parse import parse_qsl
+    keys = lambda a: [k for k, _ in parse_qsl((a or "").lstrip("?"), keep_blank_values=True)]
+    if set(jt.get("default_ids") or []) != default:
+        errors += fail(f"boardDefault() holds {len(jt.get('default_ids') or [])} rows; every row "
+                       f"not placed outside the US is {len(default)}")
+    for name in ("plain", "tab_jobs", "us_only", "legacy_any"):
+        v = jt.get(name) or {}
+        got = set(v.get("ids") or [])
+        if got != default:
+            errors += fail(f"the jobs tab at {v.get('asked')!r} shows {len(got)} rows; the front "
+                           f"page counts {len(default)} (every SLED role not placed outside the "
+                           f"US): {sorted(got ^ default)[:3]}")
+        if v.get("heading") != "All SLED roles" or v.get("pressed") != "false":
+            errors += fail(f"the jobs tab at {v.get('asked')!r} is headed {v.get('heading')!r} "
+                           f"with the quota pill pressed={v.get('pressed')!r}")
+        if {"quota", "any"} & set(keys(v.get("address"))):
+            errors += fail(f"the jobs tab at {v.get('asked')!r} settles on {v.get('address')!r}, "
+                           f"which names a quota key for a board showing every role")
+    for name, v in jt.items():
+        if isinstance(v, dict) and "pill_markup" in v and 'aria-pressed="false"' not in v["pill_markup"]:
+            errors += fail(f"jobs() draws the quota pill {v['pill_markup']!r}: it must start off")
+        if isinstance(v, dict) and "static_heading" in v and v["static_heading"] != "All SLED roles":
+            errors += fail(f"jobs() heads the list {v['static_heading']!r} before it is drawn")
+    if (jt.get("tab_jobs") or {}).get("tab") != "jobs" or (jt.get("quota") or {}).get("tab") != "jobs":
+        errors += fail("an address carrying only the board's keys and quota=1 does not open the jobs tab")
+    q = jt.get("quota") or {}
+    if set(q.get("ids") or []) != quota:
+        errors += fail(f"?quota=1 shows {len(q.get('ids') or [])} rows; the quota-carrying rows "
+                       f"not placed outside the US are {len(quota)}")
+    if q.get("heading") != "Quota-carrying roles" or q.get("pressed") != "true" \
+            or keys(q.get("address")).count("quota") != 1 or "any" in keys(q.get("address")):
+        errors += fail(f"?quota=1 is headed {q.get('heading')!r}, pill {q.get('pressed')!r}, and "
+                       f"settles on {q.get('address')!r}")
+    lp = jt.get("legacy_plain") or {}
+    gtm = {i for i in default if rows[i].get("family") == "gtm"}
+    if set(lp.get("ids") or []) != gtm or "quota" in keys(lp.get("address")):
+        errors += fail(f"an old link with neither key ({lp.get('asked')!r}) shows "
+                       f"{len(lp.get('ids') or [])} rows at {lp.get('address')!r}; every "
+                       f"sales & marketing role is {len(gtm)}")
+    home = (h.get("front") or {}).get("home") or ""
+    m = re.search(r'placeholder="Search all ([\d,]+) roles"', home)
+    tab_openings = len((jt.get("tab_jobs") or {}).get("opening_ids") or [])
+    if not m or int(m.group(1).replace(",", "")) != tab_openings:
+        errors += fail(f"the front page says 'Search all {m and m.group(1)} roles' over a jobs tab "
+                       f"of {tab_openings}")
+
+    # the search's words, on what the tab drew
+    import roles as _roles
+    full = {code: name for name, code in _roles.STATE_NAMES.items()}
+    def hay(p):
+        # the page's own hay: the codes AND the full names of the states
+        o = p.get("office") or {}
+        codes = [*(p.get("states") or []), o.get("state")]
+        return " ".join(str(x) for x in (p.get("title"), p.get("company"), p.get("location") or "",
+                        p.get("category"), o.get("city") or "", o.get("state") or "",
+                        " ".join(p.get("states") or []), p.get("region") or "",
+                        " ".join(full.get(c, "") for c in codes if c))).lower()
+    srch = jt.get("search") or {}
+    got = lambda w: [rows[i] for i in (srch.get(w) or {}).get("ids") or []]
+    eng = got("engineer")
+    titled = {i for i in default if "engineer" in rows[i]["title"].lower()}
+    if not eng or any("engineer" not in hay(p) for p in eng) or not titled <= {p["id"] for p in eng} \
+            or not any(p.get("family") != "engineering" for p in eng):
+        errors += fail(f"a search for 'engineer' finds {len(eng)} rows; {len(titled)} titles say "
+                       f"it, in every family")
+    am = got("account manager")
+    titled = {i for i in default if "account manager" in rows[i]["title"].lower()}
+    if (titled and not am) or any("account manager" not in hay(p) for p in am) \
+            or not titled <= {p["id"] for p in am}:
+        errors += fail(f"a search for 'account manager' finds {len(am)} rows; {len(titled)} "
+                       f"titles carry the phrase")
+    it = got("it")
+    loose = sum(1 for i in default if "it" in hay(rows[i]))
+    if any(not re.search(r"(?:^|[^a-z0-9])its?(?![a-z0-9])", hay(p)) for p in it) or len(it) >= loose:
+        errors += fail(f"a search for 'it' finds {len(it)} rows, some without the word: a "
+                       f"short word is a whole word ({loose} hold the letters)")
+    cs = got("customer success remote")
+    want_cs = {i for i in default if rows[i].get("family") == "cs" and rows[i].get("work_mode") == "remote"}
+    if {p["id"] for p in cs} != want_cs:
+        errors += fail(f"'customer success remote' finds {len(cs)} rows; remote customer "
+                       f"success roles are {len(want_cs)}")
+    ae = got("ae in dc")
+    if any(not (p.get("quota_carrying") and p.get("family") == "gtm") for p in ae) \
+            or any(not re.search(r"(?:^|[^a-z0-9])dcs?(?![a-z0-9])|washington", hay(p)) for p in ae):
+        errors += fail(f"'ae in dc' finds rows that are not quota-carrying sellers in DC: "
+                       f"{[p['title'] for p in ae][:3]}")
+
+    # saved searches, moved once
+    sv = jt.get("saved") or {}
+    want = {"?fam=gtm&us=us": "?fam=gtm&us=us&quota=1", "?us=us&any=1": "?us=us",
+            "?st=TX&us=us&any=1&where=remote": "?st=TX&us=us&where=remote",
+            "?st=TX&us=us&where=hybrid": "?st=TX&us=us&quota=1&where=hybrid",
+            "?tab=jobs": "?tab=jobs&quota=1"}
+    once = sv.get("once") or []
+    by_name = {x["name"]: x["qs"] for x in once}
+    for o in sv.get("old") or []:
+        if "v" in o:
+            kept = [x for x in once if x["qs"] == o["qs"]]
+            if o["name"] == "saved after the change" and kept != [o]:
+                errors += fail(f"a search saved after the change was rewritten: {kept}")
+        elif by_name.get(o["name"]) != want[o["qs"]]:
+            errors += fail(f"a search saved as {o['qs']!r} reads {by_name.get(o['name'])!r}; it "
+                           f"meant {want[o['qs']]!r}")
+    if len({x["qs"] for x in once}) != len(once) or any(x.get("v") != 2 for x in once):
+        errors += fail(f"the moved searches repeat an address or lack the marker: {once}")
+    if not once or sv.get("twice") != once or sv.get("storedOnce") != once \
+            or sv.get("storedTwice") != once:
+        errors += fail("a second read of the saved searches moved them again, or the first "
+                       "was not written back")
+    if sv.get("storedRefused") != sv.get("old") or sv.get("refused") != once:
+        errors += fail("a refused write changed the stored searches, or read them another way")
+    for qs_, at in (sv.get("settles") or {}).items():
+        if qs_ != "?tab=jobs&quota=1" and at != qs_:
+            errors += fail(f"the moved search {qs_!r} opens at {at!r}, so 'since you saved this' "
+                           f"cannot find it")
+    mg = sv.get("migrate") or {}
+    if mg.get("?us=us&quota=1") != "?us=us&quota=1" or mg.get("?q=x&paynone=1") != "?q=x&quota=1&paynone=1" \
+            or mg.get("?any=1") != "?tab=jobs":
+        errors += fail(f"migrateQs moves {mg}")
+    return errors
+
+
 def check_a_company_card_keeps_the_rows_honesty() -> int:
     """The Companies tab's card says what its list row said, in the same order.
 
@@ -81062,10 +81419,14 @@ def check_a_company_card_keeps_the_rows_honesty() -> int:
                                                   else cell in no_board)
         elif state == "unread":
             ok = cell == "board not readable"
-        elif q:
-            ok = cell == f"{q:,} {'seller' if q == 1 else 'sellers'}"
+        # every open role since 2026-12-08 (sellers first until then); the
+        # sellers among them in the foot; then the roles that wait to be
+        # read, so a company whose roles all wait never reads as not hiring
         elif n:
-            ok = cell == f"{n:,} open"
+            ok = cell == f"{n:,} open" and (not q or f"{q:,} seller role{'' if q == 1 else 's'}"
+                                             in c["html"])
+        elif o.get("unread_waiting"):
+            ok = cell == f"{o['unread_waiting']:,} waiting"
         else:
             ok = cell == "nothing open"
         if not ok:
@@ -81082,12 +81443,12 @@ def check_a_company_card_keeps_the_rows_honesty() -> int:
             bad.append(f"{o['id']}: links to {c['href']!r}")
     if "on 1 exhibitor list" not in (cards.get("__legacy") or {}).get("html", ""):
         bad.append("a record with only the legacy `conference` field is not counted on one list")
-    # the strip ranks sellers only where a board was read: a card saying
-    # "board not readable" cannot head "Hiring the most sellers"
+    # the strip ranks open roles only where a board was read: a card saying
+    # "board not readable" cannot head "Hiring the most"
     src = (ROOT / "index.html").read_text()
     draw = src[src.index("function drawCos("):src.index("function coCard(")]
-    if draw.count('o.quota_roles>0&&boardState(o)==="read"') < 2:
-        bad.append("the spotlight (or its count) ranks sellers on boards we could not read")
+    if draw.count('o.open_roles>0&&boardState(o)==="read"') < 2:
+        bad.append("the spotlight (or its count) ranks companies on boards we could not read")
     if bad:
         errors += fail(f"{len(bad)} company card(s) say something their row would not: {bad[:4]}")
     return errors
@@ -81771,7 +82132,7 @@ def check_the_job_card_says_what_the_posting_says() -> int:
     want("territory", "covers TX, OK, KS +1", absent=("jc-mode",))
     want("unread", "pay unknown: we could not read this posting")
     want("unrecorded", "pay not recorded")
-    want("notquota", "Customer Success", absent=("Quota-carrying",))
+    want("notquota", "Customer success &amp; support", absent=("Quota-carrying",))
     want("hostile", "&lt;img", "&lt;b&gt;Evil", absent=("<img", "<b>Evil", "<script>"))
     want("group_same", "2 locations", "On-site", "$80k",
          absent=("varies by location", "postings"))
@@ -90701,6 +91062,9 @@ def main() -> int:
     errors += check_a_family_fold_keeps_a_landed_write_up()
     errors += check_the_jobs_bar_says_the_default_once()
     errors += check_the_front_page_counts_what_its_links_open()
+    errors += check_the_jobs_tab_and_the_front_page_open_on_the_same_set()
+    errors += check_role_labels()
+    errors += check_the_quota_tick_belongs_to_sales_and_marketing()
     errors += check_a_public_sector_title_is_recognised()
     errors += check_no_control_characters_in_source()
     errors += check_a_page_that_reads_nothing_is_offered_to_a_person()

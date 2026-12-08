@@ -11,6 +11,9 @@ _DATA = json.loads((ROOT / "data" / "brand.json").read_text())
 NAME = _DATA["name"]
 TAGLINE = _DATA["tagline"]
 LINE = _DATA["line"]
+# The one-line description of the site; brand.json _what_comment says why it
+# never promises every role.
+WHAT = _DATA["what"]
 SITE = _DATA["site"]
 DOMAIN = _DATA["domain"]
 FROM = f'{NAME} <{_DATA["from_email"]}>'

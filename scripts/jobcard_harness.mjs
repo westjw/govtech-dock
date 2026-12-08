@@ -331,7 +331,8 @@ try {
   front.quiet = String(rec2.innerHTML);
   /* A SELLER DEBUT: the company of the first role new this run marked as one,
      so the debut line has something true to say. */
-  const deb = vm.runInContext(`(() => { const p = boardDefault(__real.postings).find((x) =>
+  // a quota-carrying role: the debut line is a seller fact (2026-12-08)
+  const deb = vm.runInContext(`(() => { const p = boardDefault(__real.postings).find((x) => x.quota_carrying &&
       x.first_seen === __real.generated && !boardDefault(__real.postings).some((y) =>
         y.opening_id === x.opening_id && (y.first_seen || "") < __real.generated));
     if (!p) return null;
@@ -344,7 +345,7 @@ try {
        cards top up with older roles and the section is no longer all new;
      - later: no conference on today, so the floor leads with what is next
        and must leave past editions out;
-     - unread: the company hiring the most sellers on a board we cannot
+     - unread: the company hiring the most on a board we cannot
        read, which Hiring hardest must leave out as the spotlight does. */
   const variant = (code) => { rec2.innerHTML = ""; const r = vm.runInContext(`(() => { ${code} })()`, ctx);
     return Object.assign({ home: String(rec2.innerHTML) }, r || {}); };
@@ -358,8 +359,8 @@ try {
   front.later = variant(`const conferences = (__real.conferences || []).filter((r) => !isNow(r.dates));
     D = Object.assign({}, __real, { conferences }); LAST_VISIT = ""; home();
     return { tags: conferences.map((r) => r.tag) };`);
-  front.unread = variant(`const top = __real.organizations.filter((o) => (o.quota_roles || 0) > 0 && boardState(o) === "read")
-      .sort((a, b) => b.quota_roles - a.quota_roles)[0];
+  front.unread = variant(`const top = __real.organizations.filter((o) => (o.open_roles || 0) > 0 && boardState(o) === "read")
+      .sort((a, b) => b.open_roles - a.open_roles)[0];
     if (!top) return null;
     D = Object.assign({}, __real, { organizations: __real.organizations.map((o) =>
       o.id === top.id ? Object.assign({}, o, { enumerable: false }) : o) });
@@ -447,6 +448,157 @@ try {
   }
 } catch (e) {
   errors.push(`running the front page: ${e && e.message}`);
+}
+/* THE JOBS TAB, DRAWN (2026-12-08, when the board opened on every SLED role).
+   jobs() and drawJobs() run for real on the committed board, at an address,
+   over a small DOM made from the markup jobs() writes: every element with an
+   id is a record holding its attributes and value (a <select> its options and
+   the one marked selected, the Where buttons their pressed state), and
+   everything else is the absorbing stub. groupOpenings is wrapped to record
+   the rows drawJobs grouped, which is the set the tab shows; the address
+   writeUrl settles on is what history was handed. selftest holds the plain
+   tab to the front page's default, quota=1 to the quota-carrying set, a
+   legacy any=1 and a plain link to every role, and the search's words. */
+let jobsTab = null;
+try {
+  const unq = (v) => v.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">").replace(/&amp;/g, "&");
+  const viewRec = { innerHTML: "" };
+  const viewEl = new Proxy(viewRec, { get(t, k) { return k in t ? t[k] : S; },
+                                      set(t, k, v) { t[k] = v; return true; } });
+  let els = new Map(), parsedFrom = null;
+  const attrsOf = (s) => { const at = {};
+    s.replace(/([\w-]+)(?:="([^"]*)")?/g, (_, k, v) => { at[k] = v === undefined ? "" : unq(v); return ""; });
+    return at; };
+  const mkEl = (tag, at, options, children) => {
+    const rec = { tagName: tag.toUpperCase(), id: at.id || "", textContent: "", innerHTML: "",
+      className: at.class || "", hidden: "hidden" in at, children: children || [], options: options || [],
+      dataset: Object.fromEntries(Object.entries(at).filter(([k]) => k.startsWith("data-"))
+        .map(([k, v]) => [k.slice(5).replace(/-([a-z])/g, (_, c) => c.toUpperCase()), v])),
+      getAttribute: (k) => (k in at ? at[k] : null), setAttribute: (k, v) => { at[k] = String(v); },
+      hasAttribute: (k) => k in at, removeAttribute: (k) => { delete at[k]; },
+      querySelector: (sel) => (sel === '[aria-pressed="true"]'
+        ? (children || []).find((c) => c.getAttribute("aria-pressed") === "true") || null : S),
+      querySelectorAll: () => children || [], closest: () => null };
+    let value = options ? ((options.find((o) => o.selected) || options[0] || { value: "" }).value) : (at.value || "");
+    Object.defineProperty(rec, "value", { get: () => value, set: (v) => {
+      v = String(v);
+      value = options ? (options.some((o) => o.value === v) ? v : "") : v; } });
+    Object.defineProperty(rec, "selectedIndex", {
+      get: () => (options ? options.findIndex((o) => o.value === value) : -1),
+      set: (i) => { if (options && options[i]) value = options[i].value; } });
+    return new Proxy(rec, { get(t, k) { return k in t ? t[k] : S; }, set(t, k, v) { t[k] = v; return true; } });
+  };
+  const parse = (markup) => {
+    els = new Map();
+    for (const m of markup.matchAll(/<(\w+)\s([^>]*?\bid="([^"]+)"[^>]*)>/g)) {
+      const tag = m[1].toLowerCase(), at = attrsOf(m[2]);
+      let options = null, children = null;
+      if (tag === "select") {
+        const body = markup.slice(m.index, markup.indexOf("</select>", m.index));
+        options = [...body.matchAll(/<option\b([^>]*)>([^<]*)/g)].map((o) => {
+          const oa = attrsOf(o[1]);
+          const text = unq(o[2]).trim();
+          return { value: "value" in oa ? oa.value : text, text, textContent: text, selected: "selected" in oa }; });
+      }
+      if (at.id === "j-where") {
+        const body = markup.slice(m.index, markup.indexOf("</div>", m.index));
+        children = [...body.matchAll(/<button\b([^>]*)>/g)].map((b) => mkEl("button", attrsOf(b[1])));
+      }
+      els.set(at.id, mkEl(tag, at, options, children));
+    }
+  };
+  const byId = (id) => {
+    if (id === "view") return viewEl;
+    if (viewRec.innerHTML !== parsedFrom) { parse(String(viewRec.innerHTML)); parsedFrom = viewRec.innerHTML; }
+    return els.has(id) ? els.get(id) : (id.startsWith("j-") ? null : S);
+  };
+  ctx.document = new Proxy(S, { get(_t, k) {
+    if (k === "querySelector") return (sel) => (/^#[\w-]+$/.test(sel) ? byId(sel.slice(1)) : S);
+    if (k === "getElementById") return (id) => byId(id);
+    if (k === "querySelectorAll") return () => [];
+    return S;
+  } });
+  const loc = ctx.location;
+  const hist = { last: null };
+  const go = (st, _t, url) => { hist.last = String(url); const i = hist.last.indexOf("?");
+    loc.search = i < 0 ? "" : hist.last.slice(i); };
+  ctx.history = new Proxy(S, { get(_t, k) {
+    if (k === "replaceState" || k === "pushState") return go;
+    return S;
+  } });
+  vm.runInContext(`globalThis.__realGroup = groupOpenings;
+    groupOpenings = (rows) => { globalThis.__grouped = rows; return __realGroup(rows); };`, ctx);
+  const drawn = (qs) => {
+    loc.search = qs; loc.pathname = "/"; hist.last = null; viewRec.innerHTML = ""; parsedFrom = null;
+    const r = vm.runInContext(`(() => { D = __real; tab = "jobs"; ROLE = null; CO = null; PAGE = 1;
+      URL_LOADING = false; PENDING_URL = readUrl(); globalThis.__grouped = null; jobs();
+      const rows = globalThis.__grouped || [];
+      return { ids: rows.map((p) => p.id), opening_ids: [...new Set(rows.map((p) => p.opening_id))] }; })()`, ctx);
+    const el = (id) => els.get(id);
+    return Object.assign(r, { asked: qs, address: loc.search,
+      heading: el("j-h") ? String(el("j-h").textContent) : null,
+      count: el("j-n") ? String(el("j-n").innerHTML) : null,
+      pressed: el("j-quota-pill") ? el("j-quota-pill").getAttribute("aria-pressed") : null,
+      static_heading: (/<h2 id="j-h">([^<]*)<\/h2>/.exec(String(viewRec.innerHTML)) || [])[1] || null,
+      pill_markup: (/<button[^>]*id="j-quota-pill"[^>]*>/.exec(String(viewRec.innerHTML)) || [""])[0],
+      tab: vm.runInContext(`tabFromUrl(new URLSearchParams(${JSON.stringify(qs)}), "home")`, ctx) });
+  };
+  jobsTab = {
+    plain: drawn(""),
+    tab_jobs: drawn("?tab=jobs"),
+    us_only: drawn("?us=us"),
+    quota: drawn("?us=us&quota=1"),
+    legacy_any: drawn("?us=us&any=1"),
+    legacy_plain: drawn("?us=us&fam=gtm"),
+    search: Object.fromEntries(["engineer", "account manager", "it", "customer success remote", "ae in dc"]
+      .map((q) => [q, drawn("?us=us&q=" + encodeURIComponent(q))])),
+    // the front page's own default, as home() asks for it
+    default_ids: vm.runInContext(`boardDefault(__real.postings).map((p) => p.id)`, ctx),
+  };
+  /* A SAVED SEARCH IS MOVED ONCE. A store as the old page left it (no v), a
+     record already moved (v:2) that must never be touched, a pair that
+     becomes one address, and a refused write; searchesAll read twice. */
+  const store = new Map();
+  const keepLs = ctx.localStorage;
+  let refuse = false;
+  ctx.localStorage = { getItem: (k) => (store.has(k) ? store.get(k) : null),
+    setItem: (k, v) => { if (refuse) throw new Error("quota"); store.set(k, String(v)); },
+    removeItem: (k) => store.delete(k), key: () => null, length: 0, clear() {} };
+  const KEY = vm.runInContext("SEARCH_KEY", ctx);
+  // each address as the old writeUrl wrote it: the board's keys in URLKEYS
+  // order, then any, where, near, mi, paynone
+  const old = [
+    { qs: "?fam=gtm&us=us", name: "quota AEs", on: "2026-11-01" },
+    { qs: "?us=us&any=1", name: "every role", on: "2026-11-02" },
+    { qs: "?st=TX&us=us&any=1&where=remote", name: "remote TX, every role", on: "2026-11-03" },
+    { qs: "?st=TX&us=us&where=hybrid", name: "hybrid TX quota", on: "2026-11-04" },
+    { qs: "?tab=jobs", name: "the board", on: "2026-11-05" },
+    { qs: "?q=engineer&us=us", name: "saved after the change", on: "2026-12-09", v: 2 },
+    { qs: "?us=us", name: "every role again", on: "2026-12-09", v: 2 },
+  ];
+  store.set(KEY, JSON.stringify(old));
+  const once = vm.runInContext(`searchesAll()`, ctx);
+  const storedOnce = JSON.parse(store.get(KEY));
+  const twice = vm.runInContext(`searchesAll()`, ctx);
+  const storedTwice = JSON.parse(store.get(KEY));
+  // the same old store under a write that is refused: read the same way, kept as it was
+  store.set(KEY, JSON.stringify(old)); refuse = true;
+  const refused = vm.runInContext(`searchesAll()`, ctx);
+  const storedRefused = JSON.parse(store.get(KEY));
+  refuse = false;
+  ctx.localStorage = keepLs;
+  // a moved search opens on the address it now holds, so "since you saved
+  // this" still finds it (currentSavedSearch compares the two strings)
+  const settles = Object.fromEntries(once.map((x) => [x.qs, drawn(x.qs).address]));
+  jobsTab.saved = { old, once, storedOnce, twice, storedTwice, refused, storedRefused, settles,
+    migrate: Object.fromEntries(["?us=us", "?us=us&any=1", "?us=us&quota=1", "?us=us&st=TX&where=remote",
+      "?q=x&paynone=1", "?any=1", "?"].map((q) => [q, vm.runInContext(`migrateQs(${JSON.stringify(q)})`, ctx)])) };
+  vm.runInContext(`groupOpenings = __realGroup;`, ctx);
+  ctx.history = S;
+  loc.search = "";
+} catch (e) {
+  errors.push(`drawing the jobs tab: ${e && e.stack ? e.stack.split("\n").slice(0, 3).join(" | ") : e}`);
 }
 /* THE JOB HUNTER PANEL: the page's own jhPanelHTML on Job Hunter's answers
    (each silence, a role it does not hold, roles it does in every state its
@@ -773,4 +925,4 @@ try {
     return { groups: { now: ts(g.now), ahead: ts(g.ahead), undated: ts(g.undated), went: ts(g.went) },
              html: coConfs(__confOrg), none: coConfs({ id: "x", name: "X", conferences: [] }) }; })()`, ctx);
 } catch (e) { errors.push(`running coConfs: ${e && e.message}`); }
-console.log(JSON.stringify({ errors, cards: out, boards, views, front, ratings, fresh, staleNews, acts, paySentence, coCards, flags, factsPanel, coConfBox }));
+console.log(JSON.stringify({ errors, cards: out, boards, views, front, jobsTab, ratings, fresh, staleNews, acts, paySentence, coCards, flags, factsPanel, coConfBox }));

@@ -42,6 +42,9 @@ import brand  # noqa: E402
 
 SITE = brand.SITE
 NAME = brand.NAME
+# The mail footer's line: brand.json "what" inside a sentence, as
+# functions/_mail.js writes it (2026-12-08: every SLED role, not sales alone).
+WHAT_IN = brand.WHAT[:1].lower() + brand.WHAT[1:]
 
 CADENCE_DAYS = {
     # weekday numbers as date.weekday(): Monday is 0
@@ -73,13 +76,27 @@ def lookback_start(cadence: str, today: dt.date, last_sent: str | None) -> dt.da
                                 .get(cadence, 7))
 
 
+def quota_applies(sub: dict) -> bool:
+    """Whether a subscription's "only roles that carry a number" is in force.
+
+    The tick is a sub-option of Sales & marketing since 2026-12-08: the alerts
+    page offers it under that Role only and functions/api/alerts.js refuses it
+    with any other. A quota-carrying title is always a sales-family one
+    (roles.is_quota_carrying), so a subscription stored before then with the
+    tick AND another family (engineering, say) matched nothing and never sent.
+    Such a stored setting is left as it is, and read the way the board reads a
+    search that names another family with the pill on: the tick is released and
+    the family stands. No family, or Sales & marketing, keeps the tick."""
+    return bool(sub.get("quota_only")) and sub.get("family") in (None, "", "gtm")
+
+
 def matches(p: dict, sub: dict) -> bool:
     """The role bar: does this posting clear what the subscriber asked for?"""
     # an alert asked for from a company's page is about that company only
     cos = set(sub.get("companies") or [])
     if cos and p.get("company_id") not in cos:
         return False
-    if sub.get("quota_only") and not p.get("quota_carrying"):
+    if quota_applies(sub) and not p.get("quota_carrying"):
         return False
     fam = sub.get("family")
     if fam and p.get("family") != fam:
@@ -136,7 +153,8 @@ def build(board: dict, sub: dict, today: dt.date | None = None) -> dict:
     if len(hits) < floor:
         return {"send": False, "roles": hits, "since": start.isoformat(),
                 "why": f"{len(hits)} new, under the floor of {floor}"}
-    return {"send": True, "roles": interleave(hits), "since": start.isoformat(),
+    return {"send": True, "roles": interleave(hits, sellers_first=sellers_first(sub)),
+            "since": start.isoformat(),
             "why": f"{len(hits)} new since {start.isoformat()}"}
 
 
@@ -172,22 +190,32 @@ def _place(p: dict) -> "str | None":
     return (p.get("location") or "").strip() or None
 
 
-def interleave(hits: list[dict]) -> list[dict]:
+def sellers_first(sub: dict) -> bool:
+    """A subscription about sales (the Sales & marketing Role, or the quota
+    tick) reads its sellers first; every other one reads its roles in plain
+    order (2026-12-08, when the board stopped putting sellers first)."""
+    return quota_applies(sub) or sub.get("family") == "gtm"
+
+
+def interleave(hits: list[dict], sellers_first: bool = False) -> list[dict]:
     """Order so no company appears twice before every other has appeared once.
 
     Sorting by relevance alone put all 47 of one company's reqs at the top and
     the other 23 companies below the fold. A digest is a scan, not a ranking:
     the reader wants to see the SPREAD of who is hiring, and can open the board
-    for the depth. Within each company, quota-carrying roles come first.
+    for the depth. The deepest benches lead, then by name. With sellers_first
+    (a sales subscription), companies carrying a number lead and each
+    company's quota-carrying roles come first, as every digest did until
+    2026-12-08.
     """
     by_co: dict[str, list[dict]] = {}
     for p in hits:
         by_co.setdefault(p["company"], []).append(p)
     for roles in by_co.values():
-        roles.sort(key=lambda p: (not p.get("quota_carrying"), p["title"]))
-    # companies carrying a number lead, then the deepest benches
-    order = sorted(by_co, key=lambda c: (not any(p.get("quota_carrying")
-                                                 for p in by_co[c]),
+        roles.sort(key=lambda p: ((not p.get("quota_carrying")) if sellers_first else False,
+                                  p["title"]))
+    order = sorted(by_co, key=lambda c: ((not any(p.get("quota_carrying")
+                                                  for p in by_co[c])) if sellers_first else False,
                                          -len(by_co[c]), c))
     out, round_ = [], 0
     while len(out) < len(hits):
@@ -240,8 +268,12 @@ def board_link(sub: dict, since: str, board: dict) -> str:
     if len(cos) == 1:
         return f"{SITE}/?co={urllib.parse.quote(cos[0], safe='')}"
     q = {"tab": "jobs"}
-    if not sub.get("quota_only"):
-        q["any"] = "1"
+    # THE BOARD OPENS ON EVERY SLED ROLE (2026-12-08), so only the quota tick
+    # is written, as the board's own quota=1; an all-roles subscription needs
+    # no key. any=1, the old "quota off", is no longer written. A stored tick
+    # that quota_applies() releases is not written either.
+    if quota_applies(sub):
+        q["quota"] = "1"
     for k, key in (("family", "fam"), ("seniority", "sen"), ("sector", "sec"),
                    ("work_mode", "mode")):
         if sub.get(k):
@@ -368,7 +400,7 @@ def shell(preheader: str, body: str, links: list) -> str:
      style="color:#E8F1F7;text-decoration:none">{NAME}</a></div>
     <div class="kicker onbandmute" style="padding-top:6px;font-family:{MAIL_FONT};font-size:12px;
      font-weight:600;letter-spacing:.08em;line-height:1.4;text-transform:uppercase;
-     color:#9FB3C4">State &amp; local govtech sales roles</div>
+     color:#9FB3C4">State &amp; local govtech jobs</div>
    </td></tr></table>
  </td></tr>
  <tr><td class="beak" height="3" bgcolor="#F5A623" style="background-color:#F5A623;
@@ -384,7 +416,7 @@ def shell(preheader: str, body: str, links: list) -> str:
  <tr><td class="belly mute pad" align="left" bgcolor="#FAF7F0" style="background-color:#FAF7F0;
   padding:14px 24px 26px;font-family:{MAIL_FONT};font-size:12px;line-height:1.7;color:#556F82">
   <a href="{SITE}" style="color:#0B57C4;text-decoration:none;font-weight:700">{NAME}</a>
-  &mdash; every open sales role at state and local government technology companies.{
+  &mdash; {WHAT_IN}{
   ("<br>" + foot) if foot else ""}<br>
   <span class="faint" style="color:#7C97AA">It&rsquo;s tough SLEDing out there.</span>
  </td></tr>

@@ -1,8 +1,11 @@
 # SLED JOBS
 
-A public job board for sales roles at state & local government technology
-companies, and the map of companies behind it: who they are, what they sell,
-and **who's hiring sellers right now**. Live at the domain named in
+Open roles at technology companies that serve state and local government and education.
+
+A public job board for people looking for govtech companies or roles, and for
+the companies hiring them, with the map of companies behind it: who they are,
+what they sell, and **who's hiring right now**. The jobs list opens on every
+SLED role; the quota-carrying sales roles are one filter. Live at the domain named in
 `data/brand.json`. Started as a spreadsheet built in Claude Cowork; this repo
 is the app: a JSON database, a static site, and a deterministic refresh engine.
 

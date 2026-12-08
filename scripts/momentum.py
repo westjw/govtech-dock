@@ -13,7 +13,7 @@ posting at 2,113 companies.
 It also means no visitor is tracked to produce it. Nothing is counted about the
 person reading the page.
 
-SIX RULES, AND EACH ONE EXISTS BECAUSE THE OBVIOUS VERSION IS WRONG.
+SEVEN RULES, AND EACH ONE EXISTS BECAUSE THE OBVIOUS VERSION IS WRONG.
 
 1. THE BASELINE MUST BE COMPARABLE. Posting ids gained a url+location hash on
    2026-08-23, so the 08-22 and 08-23 snapshots share not one id in three
@@ -37,8 +37,13 @@ SIX RULES, AND EACH ONE EXISTS BECAUSE THE OBVIOUS VERSION IS WRONG.
    with no postings at the baseline is excluded, because from a snapshot alone
    "they had none" and "we could not see them" are indistinguishable.
 
-4. QUOTA-CARRYING ROLES ONLY. A company opening nine engineering reqs is not
-   news to a seller. This board is for people who carry a number.
+4. EVERY SLED ROLE ON THE BOARD, since 2026-12-08. It was quota-carrying
+   roles only ("a company opening nine engineering reqs is not news to a
+   seller") while the board was a sellers' board; the owner opened it on
+   every SLED role that day ("the point of sledjobs is bigger than just
+   sales"), and a company opening nine engineering reqs is news to the
+   engineers who read it now. Both sides are still counted on one basis:
+   every title in the snapshot.
 
 5. COUNT OPENINGS, NOT ROWS. This one shipped wrong and put a false badge on a
    real company. Mueller Water Products went 4 quota-carrying rows to 6 and
@@ -61,12 +66,26 @@ SIX RULES, AND EACH ONE EXISTS BECAUSE THE OBVIOUS VERSION IS WRONG.
    It will also swallow a real surge that lands in one night; a missed badge
    is the cheaper mistake.
 
-WHAT IT SAYS TODAY, re-derived rather than remembered: two companies qualify
-over the comparable window, InitLive and Bruker Detection, each having gone
-from two quota-carrying openings to four. Run it rather than quoting this
-paragraph - the previous version of it said "exactly one company qualifies, by
-one role" and stayed on the page after the code could no longer produce that
-answer at all. MIN_ADDED is 2, so "by one role" describes an outcome this
+7. A ROLE LET IN FROM WAITING IS NOT A ROLE THEY JUST OPENED. Since
+   2026-12-08 a role the board cannot yet place in SLED waits off the board
+   (data/held_roles.json) and comes on when its company is understood, with
+   the first-seen date it already had. That is rule 6's error in a smaller
+   size: a company profiled government-first moves four waiting engineers on
+   in one night, under JUMP_ADDED, and the badge would call it hiring. So a
+   posting on the board now that the baseline snapshot did not hold counts
+   only if the board first saw it after the baseline: a let-in role keeps its
+   older date and is left out of `now`. A posting the board holds no date for
+   counts, as before.
+
+WHAT IT SAID ON 2026-12-08, re-derived rather than remembered: on the
+2026-12-07 board, whose snapshots reach back comparably to 2026-09-04, 57
+companies qualify counting every title (EagleView 2 -> 12, SAP Concur 2 -> 11)
+where 14 qualified counting sellers only. That board still carried roles the
+board now keeps waiting; once it carries SLED roles only, the older snapshots
+hold more than today's and fewer companies qualify until the history
+deepens. Run it rather than quoting this paragraph - an earlier version of it
+said "exactly one company qualifies, by one role" and stayed on the page after
+the code could no longer produce that answer at all. MIN_ADDED is 2, so "by one role" describes an outcome this
 module forbids; it also said the badge stays dark while the badge was lit on
 three companies, one of them wrongly.
 """
@@ -226,17 +245,27 @@ def surge() -> dict:
     board = load(DATA / "board.json") or {}
     names = {o["id"]: o["name"] for o in board.get("organizations", [])}
 
-    was = per_company(base_ids, quota_only=True)
-    now = per_company(now_ids, quota_only=True)
+    # rule 4: every title, on both sides
+    was = per_company(base_ids)
     # rule 6: a company whose coverage jumped after the window opened is
     # measured from the night it jumped
     jumps = {cid: d for cid, d in coverage_jumps(snaps).items() if d > base_date}
     on = dict(snaps)
-    then = {d: per_company(on[d], quota_only=True) for d in set(jumps.values())}
+    then = {d: per_company(on[d]) for d in set(jumps.values())}
+    # rule 7: `now` as it stands against each baseline night, without the
+    # postings that night did not hold and the board had seen before it
+    first = {p.get("id"): p.get("first_seen") or ""
+             for p in board.get("postings", []) if isinstance(p, dict)}
+
+    def arrived(night: str, held: set) -> collections.Counter:
+        return per_company({i for i in now_ids
+                            if i in held or not first.get(i) or first[i] > night})
+    now_at = {d: arrived(d, on[d]) for d in {base_date, *jumps.values()}}
 
     rows = []
-    for cid, n in now.items():
+    for cid in set(per_company(now_ids)):
         since = jumps.get(cid, base_date)
+        n = now_at[since].get(cid, 0)
         before = (then[since] if since in then else was).get(cid, 0)
         if before == 0:
             continue                      # rule 3
@@ -277,7 +306,7 @@ def main() -> int:
         print(f"nothing to call active yet.\n")
         print(f"  {r['days']} snapshots on file, comparable back to {r['since']}.")
         print(f"  No company we can read at both ends has grown its "
-              f"quota-carrying\n  roles by {int(MIN_GROWTH*100)}% and at least "
+              f"open\n  roles by {int(MIN_GROWTH*100)}% and at least "
               f"{MIN_ADDED} roles in that window.")
         print(f"\n  That is a fact about the window, not about the market. The "
               f"badge\n  switches itself on as the history deepens.")

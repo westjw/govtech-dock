@@ -36,6 +36,34 @@ LABEL = {
     "other": "Unclassified",
 }
 
+# THE ROLE FILTER'S WORDS, the ones a VISITOR reads (2026-12-08, when the
+# board opened on every SLED role: "the point of sledjobs is bigger than just
+# sales"). LABEL above is the desk's, with its jargon (GTM, G&A); these are
+# plain, and in the order the Role filter lists them. One table for the jobs
+# tab (index.html FAM), the alerts page's Role select, the static company
+# pages (build_site.FAM) and the emails; selftest::check_role_labels holds
+# index.html, alerts.html and functions/api/alerts.js to it. The ids never
+# change: board.json, the URL's fam= and every stored alert carry them.
+# "Executives", not "Leadership", which is already the Level filter's word
+# and would print two chips saying the same thing about different filters.
+# cs and ga say what else they hold: support desks and call centres file
+# under cs, executive assistants, procurement, facilities and clerks under ga.
+# "Data & AI": a third of data's postings are AI and ML engineers (170 of 507
+# on the 2026-12-08 board), beside analysts and data scientists.
+ROLE_LABEL = {
+    "gtm": "Sales & marketing",
+    "engineering": "Engineering",
+    "product": "Product & design",
+    "data": "Data & AI",
+    "cs": "Customer success & support",
+    "field": "Field & implementation",
+    "ops": "Operations",
+    "ga": "Finance, HR, legal & admin",
+    "exec": "Executives",
+    "policy": "Policy & government affairs",
+    "other": "Other",
+}
+
 # THE GIANTS THAT SELL TO STATE AND LOCAL GOVERNMENT (owner, 2026-11-29).
 # The wiring door skips a board of about 500+ open roles (wire_found.GIANT,
 # his ruling of 2026-11-18). On 2026-11-29 he LIFTED that skip for the giants

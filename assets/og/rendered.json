@@ -1,7 +1,33 @@
 {
  "domain": "sledjobs.com",
  "name": "SLED JOBS",
- "rendered_on": "2026-10-09",
- "orgs": "2,039",
- "hiring": "187"
+ "rendered_on": "2026-12-08",
+ "orgs": "2,482",
+ "hiring": "684",
+ "cards": {
+  "home": [
+   "Jobs at govtech companies",
+   "open roles at technology companies that serve state and local government"
+  ],
+  "jobs": [
+   "Jobs at govtech companies",
+   "open roles at govtech companies, refreshed daily"
+  ],
+  "companies": [
+   "The govtech map",
+   "every one we can find selling into state and local government"
+  ],
+  "conferences": [
+   "Where they exhibit",
+   "the floors these companies stand on, with dates"
+  ],
+  "intel": [
+   "What the hiring looks like",
+   "who is growing, where, and in what"
+  ],
+  "alerts": [
+   "The new roles, by email",
+   "on the days you choose, above the threshold you set"
+  ]
+ }
 }

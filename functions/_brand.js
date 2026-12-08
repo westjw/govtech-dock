@@ -27,6 +27,9 @@ export const SITE = "https://sledjobs.com";
 export const DOMAIN = "sledjobs.com";
 export const NAME = "SLED JOBS";
 export const FROM = "SLED JOBS <alerts@sledjobs.com>";
+// The one-line description of the site (data/brand.json "what"; its
+// _what_comment says why it never promises every role).
+export const WHAT = "Open roles at technology companies that serve state and local government and education.";
 // Where an email loads its images while the site is signed-in only; see
 // data/brand.json _public_assets_comment.
 export const PUBLIC_ASSETS = "https://raw.githubusercontent.com/westjw/govtech-dock/main";

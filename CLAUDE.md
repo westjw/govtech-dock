@@ -2,10 +2,14 @@
 
 ## What this is
 
-A public job board for sales roles at state & local government technology
-companies, and the map of companies behind it. The owner is a SLED sales
-professional; it began as a Cowork spreadsheet, and the board is now the
-product being launched. Three parts:
+A public job board of open roles at technology companies that serve state and
+local government and education (`data/brand.json` "what"), and the map of
+companies behind it. The owner, 2026-12-08: "the point of sledjobs is bigger
+than just sales. sales is for me. the idea is that it should be a place for
+people looking for govtech companies or roles and companies to find employees
+and post jobs". The jobs list opens on "All SLED roles"; the quota-carrying
+sellers are a filter. The owner is a SLED sales professional; it began as a
+Cowork spreadsheet, and the board is now the product being launched. Three parts:
 
 1. **Data** — `data/companies.json` (the company map), `data/board.json` (what
    the site actually reads), `data/schema.json` (sectors/categories),
@@ -41,13 +45,14 @@ knows what this is and tells a stranger nothing.
 of the home page canvas).** It replaced the rotating banner and its
 `buildSlides()`. Everything on it is BUILT FROM THE BOARD by `home()`:
 - **The headline** dates the read ("The board, read 23 October 2026") and
-  says how many sales roles reached the board this run, the count spelled as
+  says how many roles reached the board this run (every SLED role since
+  2026-12-08; sales roles before), the count spelled as
   a word up to 99 (`numWords`). A role is new when its EARLIEST posting on
   the board was first seen on the crawl: one that only gained a city has a
   new posting, not a new role. A quiet run drops the claim rather than
   printing a zero, and the headline says the board's size instead. One line
-  under the search says the counts are the board's default (quota-carrying,
-  not placed outside the US); never "in the United States".
+  under the search says the counts are the board's default (every SLED role
+  since 2026-12-08, not placed outside the US); never "in the United States".
 - **The cards** are openings (`groupOpenings`, shared with the jobs tab), new
   this run first. The lead is the best-paid new role by a yearly US-dollar
   figure every posting agrees on (`groupYearly`); then one card a company.
@@ -58,7 +63,7 @@ of the home page canvas).** It replaced the rotating banner and its
   of them and tops up with older ones, still one a company, and the section
   is headed "Fresh badges / First seen ..." only when every card is new
   (round 5, below).
-- **Hiring hardest** is `quota_roles` on boards we read, in the Companies
+- **Hiring hardest** is `open_roles` (was `quota_roles` until 2026-12-08) on boards we read, in the Companies
   spotlight's own order, ties included. **On the floor** is what is on today
   (the reader's today, as the Conferences tab reads it), the biggest floor
   first, then what comes next. **Pay, where posted** is the highest yearly
@@ -2368,6 +2373,47 @@ rulings on those counts:
   `check_a_held_company_shows_a_seller_only_once_read`,
   `check_the_daily_scope_review_reads_once_and_rules_only_on_quotes`,
   `check_the_role_review_knows_a_page_read_role_has_no_ad` and `FEDERAL_CASES`.
+- **The site opens on every SLED role (owner, 2026-12-08, the site half).** The build
+  half above decides which roles show; this half makes the pages stop promising sales:
+  - `boardDefault()` is every row not placed outside the US. The quota pill
+    ("Quota-carrying") starts OFF and writes `quota=1`; an old `any=1` is read and
+    ignored, so an old link with neither key opens every role. Saved searches made
+    before the change carried no key and meant the quota view, so each record without
+    `v:2` gets `quota=1` once (`migrateQs`, per record, so a record parked under another
+    account or saved by an old tab is moved when it is next read). The middleware's
+    `BOARD_KEYS` lists `quota` and keeps `any`. Heading "All SLED roles" /
+    "Quota-carrying roles", chip "Quota-carrying only".
+  - `scope_review.review_set` is NOT the board's default and stays the sellers set.
+  - Role families wear plain labels everywhere (`roles.ROLE_LABEL`: "Sales & marketing",
+    "Engineering", "Customer success & support", ...); ids unchanged. index.html `FAM`,
+    alerts.html `ROLES` and alerts.js `ROLE_LABEL` restate it in its order,
+    `check_role_labels`.
+  - Search: "engineer" matches a title of any family ("software engineer"/"swe" is the
+    title text, no longer the engineering family), "account manager" is title text, and a
+    word of three letters or fewer matches a whole word ("it" no longer hits "Digital").
+  - Front page, Companies tab, conference pages and the company card corner count every
+    SLED opening (`open_roles`); "hiring a seller" on rosters is "hiring". The debut line
+    stays a seller fact and names only a company with a new QUOTA row.
+  - `data/brand.json` "what" is "Open roles at technology companies that serve state and
+    local government and education." Never "every role": the Workday, Phenom, amazon.jobs,
+    IBM and Oracle readers search sales terms only and the ten giants keep sellers only, so
+    a company read that way says "searched for sales roles only" / "sales roles only"
+    (`salesOnlyRead`, `build_site.sales_only_read`). `brand.WHAT` / `_brand.js WHAT`;
+    landing, alerts and README carry it word for word, `check_brand`.
+  - `/s/<state>` lists every SLED role with a desk in the state; feed.xml carries every
+    role first seen on the run; company role groups go biggest first.
+  - Alerts: the quota tick shows only under "Sales & marketing", and quota-only with
+    another family cannot be saved (alerts.js `cleanPrefs`). A stored subscription that has
+    both (made before) has its quota tick released by the digest (`digest.quota_applies`),
+    so its family stands - those subscribers start getting that family's roles.
+    `board_link` and the preview write `quota=1`, never `any=1`. Who gets mail, opt-in,
+    unsubscribe and the `--send` guard are unchanged.
+  - Within a day the list is newest first, then company A-Z.
+  - momentum rule 4 counts every title (57 companies badged on 2026-12-08 against 14 for
+    sellers only) and rule 7: a role let in from waiting is not a new role.
+  - The share cards' words are recorded in `assets/og/rendered.json` and held to
+    `make_og_cards.CARDS` and the middleware's Jobs title, `check_share_cards`.
+  `check_the_jobs_tab_and_the_front_page_open_on_the_same_set` draws both in the harness.
 - **A capture answers to the scope rulings too.** `merge_manual()` never
   asked `out_of_scope()`, so two hand-captured B2B roles (SAP Concur, Nearmap)
   stayed listed after their ruling. Both builds pass `scope` now;
@@ -8288,7 +8334,9 @@ fires.
     `--penguin`), and `:root[data-theme=dark]` repeats the dark tokens so the
     theme switch works on a light system. `check_every_css_variable_is_defined`.
   - **"Hiring a seller" means a quota-carrying role**, on conference rosters
-    and in the company link preview, never "any open role".
+    and in the company link preview, never "any open role". (Since 2026-12-08
+    rosters and the preview count every open role and say "hiring" / "open
+    roles"; the preview adds how many are sales roles with a quota.)
   The second batch:
   - **"Hiring hard" ignores a night we started reading more** (momentum
     rule 6). On 09-02 the crawler began reading whole boards and Motorola
@@ -8419,7 +8467,8 @@ fires.
   roles are outside this board's scope, because while sled_only is misapplied
   that is false for OpenGov's account executives. The counts are postings.
 - **Every front-page number a click turns into the jobs tab counts that tab's
-  default** (`boardDefault()`: quota-carrying, not placed outside the US);
+  default** (`boardDefault()`: not placed outside the US, every family since
+  2026-12-08; quota-carrying too before that);
   the banner and the card disagreed with the page they open.
   `check_the_front_page_counts_what_its_links_open` runs the real
   buildSlides() and home().

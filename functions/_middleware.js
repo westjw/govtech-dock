@@ -19,7 +19,7 @@
  * built by build_site.py from the same board.json the page reads, so the two
  * can never disagree about what a role is called.
  */
-import { SITE, NAME } from "./_brand.js";
+import { SITE, NAME, WHAT } from "./_brand.js";
 import { gate } from "./_gate.js";
 import { secure, pageLike } from "./_csp.js";
 import { themed } from "./_signin_page.js";
@@ -87,7 +87,10 @@ async function themeSignin(res, request) {
   return new Response(request.method === "HEAD" ? null : themed(html, request), res);
 }
 
-const TAGLINE = "Every open sales role at state and local government technology companies.";
+// data/brand.json "what", through _brand.js: written once (check_brand)
+const TAGLINE = WHAT;
+// the same line inside a sentence: "which tracks open roles at ..."
+const WHAT_IN = WHAT.charAt(0).toLowerCase() + WHAT.slice(1);
 
 /* The index is a static asset of this same deployment, read through
  * env.ASSETS: no network hop, and no second trip through this middleware.
@@ -136,9 +139,12 @@ const JOB_MARKUP = false;
 /* What this address is, or null to leave the defaults alone. */
 /* The keys index.html writes for the job board (URLKEYS, plus the quota
  * pill, the where segment, the pay set-aside and the page). An address
- * carrying any of them is the jobs tab, as tabFromUrl reads it. */
+ * carrying any of them is the jobs tab, as tabFromUrl reads it. quota=1 is
+ * the pill switched on (2026-12-08, when the board opened on every SLED
+ * role); any=1, the pill switched off before that day, is still read so an
+ * old link keeps its title. */
 const BOARD_KEYS = ["q", "fam", "sec", "st", "off", "reg", "sen", "us", "mode",
-  "src", "pay", "since", "sort", "any", "where", "paynone", "p", "near", "mi"];
+  "src", "pay", "since", "sort", "quota", "any", "where", "paynone", "p", "near", "mi"];
 
 export async function describe(request, env) {
   const u = new URL(request.url);
@@ -225,7 +231,7 @@ export async function describe(request, env) {
       ld: JOB_MARKUP && r.ld ? jobLd(role, r, SITE) : null,
       title: `${r.t} at ${r.c} · ${NAME}`,
       desc: `${r.c} is hiring a ${r.t}${where}. Found on ${NAME}, which tracks `
-          + `sales roles at state and local government technology companies.`,
+          + WHAT_IN,
       canonical: `${SITE}/?role=${encodeURIComponent(role)}`,
       image: `${SITE}/assets/og/jobs.png`,
     };
@@ -238,10 +244,11 @@ export async function describe(request, env) {
     // The count is a fact about today and the card may be cached for longer
     // than today, so it is said only when there is something to say and never
     // as a number in the title.
-    // "sales roles" only for the quota-carrying ones (q); every open role is
-    // just "open roles" (r). It called all r "sales" (launch audit 2).
-    const open = c.q ? ` ${c.q} open sales role${c.q === 1 ? "" : "s"} right now.`
-      : c.r ? ` ${c.r} open role${c.r === 1 ? "" : "s"} right now.` : "";
+    // Every open role (r), and how many of them carry a quota (q) where any
+    // do (2026-12-08: the board is every SLED role). It once called all r
+    // "sales" (launch audit 2); "sales" is still said only of the q.
+    const open = c.r ? ` ${c.r} open role${c.r === 1 ? "" : "s"} right now`
+      + (c.q ? `, ${c.q} of them ${c.q === 1 ? "a sales role" : "sales roles"} with a quota.` : ".") : "";
     return {
       title: `${c.n} · ${NAME}`,
       // a stop only where the text has none: "used by 170+ airports.." (audit 3)
@@ -267,7 +274,7 @@ export async function describe(request, env) {
   // canonical and no card (launch audit, 2026-10-06). Alerts is its own page,
   // /alerts. Each key's card is assets/og/<key>.png (check_share_cards).
   const TABS = {
-    jobs: ["Sales jobs in govtech", "Every open sales role at state and local government technology companies, in one list."],
+    jobs: ["Jobs at govtech companies", TAGLINE],
     companies: ["Govtech companies", "The companies selling technology to state and local government, and which of them are hiring."],
     conferences: ["Govtech conferences", "Where these companies exhibit, with dates, so you know which floor to stand on."],
     intel: ["Govtech market intel", "What the hiring across state and local government technology actually looks like."],
@@ -285,7 +292,7 @@ export async function describe(request, env) {
     if (e && e.p) {
       return {
         title: `${e.n}${e.h ? ": who is hiring" : ""} \u00b7 ${NAME}`,
-        desc: `${e.l || e.n}.` + (e.h ? " Sales roles at the govtech companies we track there." : ""),
+        desc: `${e.l || e.n}.`,
         canonical: `${SITE}/e/${encodeURIComponent(e.p)}`,
         image: `${SITE}/assets/og/conferences.png`,
       };

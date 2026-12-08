@@ -16,7 +16,7 @@
      switches to light keeps it (restoreTheme). The browser chrome takes the
      header, which is the same in both themes. -->
 <meta name="theme-color" content="#161B29">
-<title>SLED JOBS — govtech sales roles</title>
+<title>SLED JOBS — jobs at govtech companies</title>
 <!-- The font as a <link>, not an @import inside <style>: an @import is
      discovered only after the whole 80 KB style block parses, and it is
      render-blocking. claim.html already does it this way. -->
@@ -2202,9 +2202,14 @@ const TABS=[["home","Home"],["jobs","Jobs"],["companies","Companies"],["conferen
    admits the board is incomplete. It stays one link away, from the sentence
    on the jobs page that raises the question, rather than one tab away from
    everybody. */
-const FAM={gtm:"GTM",cs:"Customer Success",ops:"Ops / RevOps",engineering:"Engineering",
-  product:"Product & Design",data:"Data & Research",policy:"Policy & Gov Affairs",
-  ga:"G&A",exec:"Executive",field:"Field & implementation",other:"Unclassified"};
+/* THE ROLE FILTER'S PLAIN WORDS, in its order: scripts/roles.py ROLE_LABEL,
+   which selftest::check_role_labels holds this to (2026-12-08, when the board
+   opened on every SLED role). The ids are the board's and never change. */
+const FAM={gtm:"Sales & marketing",engineering:"Engineering",product:"Product & design",
+  data:"Data & AI",cs:"Customer success & support",field:"Field & implementation",
+  ops:"Operations",ga:"Finance, HR, legal & admin",exec:"Executives",
+  policy:"Policy & government affairs",other:"Other"};
+const FAM_ORDER=f=>{const i=Object.keys(FAM).indexOf(f);return i<0?99:i};
 /* Search that reads for MEANING, not for characters.
    "AE in dc" matched nothing when the test was "does this string appear",
    because no posting anywhere contains the letters AE - they say Account
@@ -2228,7 +2233,14 @@ const PLACE={nyc:["new york","ny"],"new york city":["new york","ny"],
   nola:["new orleans","la"],"twin cities":["minneapolis","mn"]};
 /* Each entry: the phrases people type, and the FACT they mean. Multi-word
    phrases are matched before single words so "in person" is not read as
-   "person". */
+   "person".
+   A WORD THAT NAMES A JOB, NOT A FAMILY, IS TEXT (2026-12-08, when the board
+   opened on every SLED role). "engineer" filed the query under the
+   engineering family, so a sales engineer, a data engineer and a support
+   engineer were not found by the word in their own titles; it now matches
+   the title wherever the classifier filed it. "account manager" sent the
+   query to customer success, where the classifier files almost none of
+   them; it is the phrase in the title now (`text`, one substring). */
 const CONCEPTS=[
   {say:["account executive","ae","aes","seller","sellers","sales rep",
         "salesperson","quota carrying","quota-carrying","closer"],
@@ -2238,9 +2250,9 @@ const CONCEPTS=[
   {say:["sales engineer","solutions engineer","sales engineering"],
    is:{family:"gtm"}},
   {say:["sales","selling","gtm","go to market","revenue"],is:{family:"gtm"}},
-  {say:["customer success","csm","account manager","renewals"],is:{family:"cs"}},
-  {say:["engineer","engineering","developer","software engineer","swe"],
-   is:{family:"engineering"}},
+  {say:["customer success","csm","renewals"],is:{family:"cs"}},
+  {say:["account manager","account managers"],is:{text:"account manager"}},
+  {say:["software engineer","swe"],is:{text:"software engineer"}},
   {say:["product manager","product management","pm","design","designer"],
    is:{family:"product"}},
   {say:["marketing","demand gen","growth"],is:{family:"gtm"}},
@@ -2258,6 +2270,7 @@ const CONCEPTS=[
 function parseQuery(q){
   let t=" "+(q||"").toLowerCase().replace(/[.,]/g," ")+" ";
   const want={terms:[],family:null,seniority:null,mode:null,quota:false};
+  const texts=[];
   // longest phrases first, so "business development rep" beats "development"
   const phrases=[];
   CONCEPTS.forEach(c=>c.say.forEach(sy=>phrases.push([sy,c.is])));
@@ -2270,13 +2283,26 @@ function parseQuery(q){
       if(is.seniority&&!want.seniority)want.seniority=is.seniority;
       if(is.mode&&!want.mode)want.mode=is.mode;
       if(is.quota)want.quota=true;
+      if(is.text)texts.push([is.text]);
     }
   });
   Object.keys(PLACE).filter(k=>k.includes(" ")).forEach(k=>{
     if(t.includes(k))t=t.replace(k," "+PLACE[k].join(" ")+" ")});
-  want.terms=t.split(/[\s,]+/).filter(Boolean).filter(w=>!STOP.has(w))
-    .map(w=>PLACE[w]||[w]);
+  want.terms=texts.concat(t.split(/[\s,]+/).filter(Boolean).filter(w=>!STOP.has(w))
+    .map(w=>PLACE[w]||[w]));
   return want;
+}
+/* ONE TERM AGAINST THE SEARCHABLE TEXT. A short word is a whole word: "it"
+   was a substring of every "city" and "united", "ai" of every "maintenance"
+   and "retail", "gis" of "logistics", so a search for IT roles matched the
+   board. Three letters or fewer match only as a word of their own (a plural
+   s allowed); longer words are a plain substring, as they always were. */
+const SHORT_TERM=new Map();
+function termHit(w,hay){
+  if(w.length>3||/\s/.test(w))return hay.includes(w);
+  let re=SHORT_TERM.get(w);
+  if(!re){re=new RegExp("(?:^|[^a-z0-9])"+w.replace(/[.*+?^${}()|[\]\\\/-]/g,"\\$&")+"s?(?![a-z0-9])");SHORT_TERM.set(w,re);}
+  return re.test(hay);
 }
 const inSector=(r,s)=>r.sector===s||(r.also||[]).some(a=>a.sector===s);
 /* every (sector, sub-sector) a company is filed under: its own and each `also` */
@@ -2844,13 +2870,15 @@ function noneListed(o){
   return "No roles listed on their careers page"+(r.on?" (read "+r.on+")":"")+".";
 }
 function scopeNote(o){
-  const fed=o.federal_dropped||0, off=o.offtopic_dropped||0;
+  const fed=o.federal_dropped||0, off=o.offtopic_dropped||0, wait=o.unread_waiting||0;
   if(!fed&&!off)return "";
-  // what the filter did, not where the board's scope ends (see build_site)
+  // what the filter did, not where the board's scope ends (see build_site);
+  // the roles that wait are inside offtopic_dropped, and said apart from it
   const bits=[];
-  if(off)bits.push(`${off} posting${off===1?"":"s"} our public-sector title filter does not keep`);
+  if(off)bits.push(`${off} posting${off===1?"":"s"} ${wait?"that wait or that ":""}our public-sector title filter does not keep`);
   if(fed)bits.push(`${fed} federal posting${fed===1?"":"s"}, which belong${fed===1?"s":""} on a federal board`);
-  return "Of what their board lists, this board leaves out "+bits.join(" and ")+".";
+  return "Of what their board lists, this board leaves out "+bits.join(" and ")+"."
+    +(wait?` ${wait} of their role${wait===1?" waits":"s wait"} to be read: we do not yet know who buys from them, or they sell to businesses as well, so a role shows here once it has been read.`:"");
 }
 /* The figure as printed: a number, or a dash when nobody could count. Roles
    captured by hand are a floor and still print. */
@@ -3573,7 +3601,7 @@ function paySetAsideText(t){
 
 function jobs(){
   if(ROLE){roleView(ROLE);return}
-  const fams=[...new Set(D.postings.map(p=>p.family))].sort((a,b)=>(FAM[a]||a).localeCompare(FAM[b]||b));
+  const fams=[...new Set(D.postings.map(p=>p.family))].sort((a,b)=>FAM_ORDER(a)-FAM_ORDER(b)||String(a).localeCompare(String(b)));
   const secs=[...new Set(D.postings.map(p=>p.sector))].sort();
   const states=[...new Set(D.postings.flatMap(p=>p.states||[]))].sort();
   const regions=[...new Set(D.postings.map(p=>p.region).filter(Boolean))].sort();
@@ -3738,10 +3766,10 @@ function jobs(){
          address. "First seen", not "Posted": the age select counts from the
          night this board first saw a role, and both dates keep their labels. -->
     <div class="jrow">
-      <button class="jtog" type="button" id="j-quota-pill" aria-pressed="true"
+      <button class="jtog" type="button" id="j-quota-pill" aria-pressed="false"
         data-click="toggleQuota"
-        title="only roles that carry a sales number"><svg class="jtog-ck" viewBox="0 0 24 24"
-        aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="v on"
+        title="only sales roles that carry a number"><svg class="jtog-ck" viewBox="0 0 24 24"
+        aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span class="v"
         id="j-quota-v">Quota-carrying only</span></button>
       ${ages.length?`
       <label class="jsel">First seen
@@ -3780,7 +3808,7 @@ function jobs(){
          offers a source that actually splits the board, and every posting on
          this build came from an ATS. It comes back on its own. -->
     <div class="bar" id="j-bar" style="display:none">
-      <select id="j-fam" aria-label="Role family"><option value="">All role families</option>
+      <select id="j-fam" aria-label="Role"><option value="">Any kind of role</option>
         ${fams.map(f=>`<option value="${esc(f)}">${esc(FAM[f]||f)}</option>`).join("")}</select>
       <select id="j-sec" aria-label="Sector"><option value="">All sectors</option>
         ${secs.map(x=>`<option value="${esc(x)}">${esc(x)}</option>`).join("")}</select>
@@ -3834,7 +3862,7 @@ function jobs(){
         duplicated: two places showing the same count is two places to drift. */""}
 
   <div class="fchips" id="j-chips"></div>
-  <div class="rhead"><h2 id="j-h">All quota-carrying roles</h2>
+  <div class="rhead"><h2 id="j-h">All SLED roles</h2>
     <div class="n" id="j-n" role="status"></div>
     <button class="applybtn" type="button" id="j-savesearch"
       data-click="saveSearch">save this search</button></div>
@@ -4055,6 +4083,7 @@ function emptyJobs(quotaOnly,fam,where,setAside,q,noQuota,noWhere){
         : o.unreadable ? `their board would not read on the last run (${esc(o.unreadable)})`
         : o.enumerable===false ? "their board is live but its roles cannot be read automatically"
         : o.scan_lead ? "a sales title appears in the text of their careers page, but no posting loaded for our reader"
+        : o.unread_waiting ? `${o.unread_waiting} of their role${o.unread_waiting===1?" waits":"s wait"} to be read: we do not yet know who buys from them, or they sell to businesses as well`
         : "they have nothing open that we can see";
       return `<div class="empty">${GHOST}We track <strong>${esc(o.name)}</strong> and
         show no roles for them, because ${why}.<br>
@@ -4131,7 +4160,7 @@ function tabFromUrl(u,fallback){
   if(u.get("e"))return "conferences";
   if(Object.keys(COKEYS).some(k=>u.has(k))||u.has("call")||u.has("chire"))return "companies";
   if(Object.keys(URLKEYS).some(k=>u.has(k))
-     ||["any","where","paynone","p","near","mi"].some(k=>u.has(k)))return "jobs";
+     ||["quota","any","where","paynone","p","near","mi"].some(k=>u.has(k)))return "jobs";
   return fallback;
 }
 let URL_LOADING=false;
@@ -4179,7 +4208,9 @@ function writeUrl(push){
   if(URL_LOADING||ROLE||CO)return;
   const u=new URLSearchParams(location.search);
   Object.keys(URLKEYS).forEach(k=>u.delete(k));
-  ["tab","any","where","paynone","p","co","role","e","call","chire","near","mi",...Object.keys(COKEYS)]
+  // `any` is gone from what this writes (2026-12-08) but is still deleted, so
+  // a legacy ?any=1 the board accepted leaves the address on the first draw
+  ["tab","quota","any","where","paynone","p","co","role","e","call","chire","near","mi",...Object.keys(COKEYS)]
     .forEach(k=>u.delete(k));
   if(tab!=="jobs")u.set("tab",tab);
   if(tab==="companies"){
@@ -4201,8 +4232,12 @@ function writeUrl(push){
   // it had no address: the first redraw erased a digest's us= and a copied
   // link reopened on the United States.
   if($("#j-us")?.value==="")u.set("us","");
+  /* THE BOARD OPENS ON EVERY SLED ROLE (owner, 2026-12-08), so the address
+     records the other choice, the way chire=1 does for the companies list:
+     quota=1 while the Quota-carrying pill is on, nothing while it is off.
+     Until that day the pill was on by default and any=1 recorded it off. */
   const quota=$("#j-quota-pill");
-  if(quota&&quota.getAttribute("aria-pressed")!=="true")u.set("any","1");
+  if(quota&&quota.getAttribute("aria-pressed")==="true")u.set("quota","1");
   const where=$("#j-where")?.querySelector('[aria-pressed="true"]');
   if(where&&where.dataset.v)u.set("where",where.dataset.v);
   /* NEAR A CITY IS A FILTER, so the address carries it and "Copy link to this
@@ -4276,10 +4311,14 @@ function applyUrl(u){
       DROPPED_FILTERS.push({key:k,want});
     }
   });
-  if(u.has("any")){
+  /* ?quota=1 turns the Quota-carrying pill on. A legacy ?any=1, the address
+     the pill wrote while it was on by default, asked for every role type:
+     that is the board's default now, so it is accepted and changes nothing
+     (writeUrl drops it on the next draw). */
+  if(u.has("quota")){
     const pill=$("#j-quota-pill");
-    if(pill){pill.setAttribute("aria-pressed","false");
-      const v=$("#j-quota-v"); if(v){v.textContent="Quota-carrying only";v.className="v";}}
+    if(pill){pill.setAttribute("aria-pressed","true");
+      const v=$("#j-quota-v"); if(v){v.textContent="Quota-carrying only";v.className="v on";}}
   }
   if(u.has("where")){
     const seg=$("#j-where");
@@ -4407,9 +4446,48 @@ const SEARCH_KEY="solesource.searches.v1";
    an entry whose `qs` is not a bare "?a=b" is dropped rather than rendered.
    That is what keeps `javascript:` out of a link built from it. */
 function okQs(q){return typeof q==="string"&&/^\?[\w=&%.,+~:\/-]*$/.test(q)}
+/* A SAVED SEARCH KEEPS MEANING WHAT IT MEANT WHEN IT WAS SAVED. Until
+   2026-12-08 the board opened on quota-carrying roles and ?any=1 recorded the
+   pill switched off; since then it opens on every SLED role and ?quota=1
+   records the pill switched on. So a search saved before that day says the
+   opposite thing under the new reading, and each one is rewritten ONCE:
+   no `any` -> quota=1 added (it was a quota-carrying search), `any` -> dropped
+   (it was every role, the default now). quota=1 goes where writeUrl writes
+   it, before where/near/mi/paynone, so the rewritten string is the address
+   the board settles on and currentSavedSearch still matches it.
+   The marker is on each record (v:2), not one flag for the whole store,
+   because records arrive after the first pass: a copy set aside under
+   another account comes back on sign-in, and a tab still running the old
+   page can save one. A record carrying v:2 is never touched, and a search
+   saved after the flip is written with it. */
+const SEARCH_V=2;
+function migrateQs(qs){
+  const parts=qs.slice(1).split("&").filter(Boolean);
+  const key=s=>s.split("=")[0];
+  let out;
+  if(parts.some(s=>key(s)==="any"))out=parts.filter(s=>key(s)!=="any");
+  else if(parts.some(s=>key(s)==="quota"))out=parts;
+  else{
+    out=parts.slice();
+    const i=out.findIndex(s=>["where","near","mi","paynone"].includes(key(s)));
+    if(i<0)out.push("quota=1"); else out.splice(i,0,"quota=1");
+  }
+  return out.length?"?"+out.join("&"):"?tab=jobs";
+}
 function searchesAll(){
-  try{const v=JSON.parse(localStorage.getItem(SEARCH_KEY)||"[]");
-      return Array.isArray(v)?v.filter(x=>x&&okQs(x.qs)):[]}catch{return []}
+  let v;
+  try{v=JSON.parse(localStorage.getItem(SEARCH_KEY)||"[]")}catch{return []}
+  if(!Array.isArray(v))return [];
+  v=v.filter(x=>x&&okQs(x.qs));
+  if(v.some(x=>x.v!==SEARCH_V)){
+    const seen=new Set();
+    v=v.map(x=>x.v===SEARCH_V?x:{...x,qs:migrateQs(x.qs),v:SEARCH_V})
+       .filter(x=>okQs(x.qs)&&!seen.has(x.qs)&&seen.add(x.qs));
+    // a refused write leaves the store as it was, so the next read rewrites
+    // the same records the same way: never twice
+    writeSearches(v);
+  }
+  return v;
 }
 function writeSearches(v){
   try{localStorage.setItem(SEARCH_KEY,JSON.stringify(v.slice(0,40)));return true}catch{return false}
@@ -4435,7 +4513,7 @@ function saveSearch(){
     setTimeout(()=>{if(b)b.textContent="save this search"},1800)}};
   const all=searchesAll();
   if(all.some(x=>x.qs===qs)){say("already saved");return}
-  all.unshift({qs,name:searchLabel(),on:new Date().toISOString().slice(0,10)});
+  all.unshift({qs,name:searchLabel(),on:new Date().toISOString().slice(0,10),v:SEARCH_V});
   if(!writeSearches(all)){ storageRefused(); return; }
   say("saved");
   /* The tab badge is deliberately NOT touched. It counts kept ROLES and
@@ -5367,7 +5445,7 @@ function drawJobs(){
     // then whatever the vocabulary did not recognise, as plain text. Every
     // word must land somewhere, not the phrase as one substring: "account
     // executive kansas" is a title plus a place, never adjacent.
-    if(WANT.terms.length&&!WANT.terms.every(alts=>alts.some(w=>hay.includes(w))
+    if(WANT.terms.length&&!WANT.terms.every(alts=>alts.some(w=>termHit(w,hay))
       ||brandTerm(alts,p.company_id)))
       return false;
     if(skip!=="quota"&&quotaOnly&&!p.quota_carrying)return false;
@@ -5483,9 +5561,11 @@ function drawJobs(){
      board the freshest row is the one worth the click. The other two orders
      exist because they discriminate: a salary sort does not, with three
      quarters of the board stating no figure it would be a control that files
-     most of the market in an arbitrary tail. */
+     most of the market in an arbitrary tail.
+     Within a day it is company A-Z and nothing else: the sellers-first
+     tie-break went on 2026-12-08, when the board opened on every SLED role
+     and a seller stopped being the row everybody came for. */
   const byNew=(a,b)=>(b.first_seen||"").localeCompare(a.first_seen||"")
-    ||(b.quota_carrying?1:0)-(a.quota_carrying?1:0)
     ||a.company.localeCompare(b.company);
   if(sort==="old")rows=rows.slice().sort((a,b)=>
     (a.first_seen||"").localeCompare(b.first_seen||"")||a.company.localeCompare(b.company));
@@ -5541,7 +5621,7 @@ function drawJobs(){
   fillCities();
   paintNear();
   paintWhere();
-  $("#j-h").textContent=quotaOnly?"All quota-carrying roles":"All roles";
+  $("#j-h").textContent=quotaOnly?"Quota-carrying roles":"All SLED roles";
   /* The count says what the filter did to the board, not just what survived
      it. Same idiom as the quota release one line up: the number, then a plain
      sentence about what is missing and why, then the one click that undoes
@@ -6109,12 +6189,14 @@ function chipDefs(){
       if(id==="j-sec"&&$("#j-sec-pill"))$("#j-sec-pill").value="";
     }});
   });
+  // the board opens on every SLED role (2026-12-08), so the pill is a filter
+  // only while it is ON, and Clear all turns it off: back to every role
   const pill=$("#j-quota-pill");
-  if(pill&&pill.getAttribute("aria-pressed")!=="true")
-    out.push({label:"Any role type",clear:()=>toggleQuota(pill)});
+  if(pill&&pill.getAttribute("aria-pressed")==="true")
+    out.push({label:"Quota-carrying only",clear:()=>toggleQuota(pill)});
   /* Only while a floor is set, because that is the only time it changes what
-     you are looking at. It earns a chip for the same reason "Any role type"
-     does: it is a relaxation you chose, it is in the url, and a shared link
+     you are looking at. It earns a chip for the same reason the
+     Quota-carrying chip does: it is a relaxation you chose, it is in the url, and a shared link
      should show the person who opens it why the count is what it is. */
   if(PAY_KEEP&&/^\d+$/.test($("#j-pay")?.value||""))
     out.push({label:"Including postings with no comparable salary",
@@ -6556,7 +6638,8 @@ function loadActive(){
 function hotChip(id){
   const a = ACTIVE.get(id);
   if(!a) return "";
-  return ` <span class="hot" title="${a.was} quota-carrying role${a.was===1?"":"s"}`
+  // every SLED role since 2026-12-08 (scripts/momentum.py rule 4)
+  return ` <span class="hot" title="${a.was} open role${a.was===1?"":"s"}`
        + ` on ${esc(a.since||D.active_since||"the last comparable snapshot")}, ${a.now} now">`
        + `hiring hard</span>`;
 }
@@ -6676,9 +6759,10 @@ function drawCos(){
   const open=o=>!hiringOnly||o.open_roles>0||named(o);
   const rank=new Map();
   found.forEach(o=>rank.set(o.id,coNameRank(o,q)));
+  // open roles first since 2026-12-08 (every SLED role, not sellers first)
   const rows=found.filter(open).sort((a,b)=>
     rank.get(a.id)-rank.get(b.id)
-    ||b.quota_roles-a.quota_roles||b.open_roles-a.open_roles
+    ||(b.open_roles||0)-(a.open_roles||0)
     ||a.name.localeCompare(b.name));
 
   /* What the map set aside, counted against the SAME filters the list is
@@ -6728,10 +6812,11 @@ function drawCos(){
   /* CARDS, in the Conferences tab's shape (owner, 2026-10-19: "build option
      A with the company cards"). Three things a row never had to decide:
 
-     THE SPOTLIGHT. With nothing typed, the three hiring the most sellers
+     THE SPOTLIGHT. With nothing typed, the three with the most open roles
      among what the filters kept, the first one dark like the conference lead
-     card. Ranked by quota_roles, the field the home page's "Hiring hardest"
-     uses, on boards we read, as it does. Fewer than two is not a strip, so there is none, and the three are
+     card. Ranked by open_roles, the field the home page's "Hiring hardest"
+     uses, on boards we read, as it does (sellers until 2026-12-08, when the
+     board opened on every SLED role). Fewer than two is not a strip, so there is none, and the three are
      not repeated in the grid below.
 
      GROUPS. Browsing (no search, no sector chosen), cards sit under every
@@ -6745,18 +6830,18 @@ function drawCos(){
 
      THE COUNT CORNER keeps the row's honesty order exactly (coCard). */
   const browsing=!q&&!g("c-sec")&&!g("c-cat");
-  const spot=q?[]:rows.filter(o=>o.quota_roles>0&&boardState(o)==="read").slice()
-    .sort((a,b)=>b.quota_roles-a.quota_roles||b.open_roles-a.open_roles||a.name.localeCompare(b.name))
+  const spot=q?[]:rows.filter(o=>o.open_roles>0&&boardState(o)==="read").slice()
+    .sort((a,b)=>b.open_roles-a.open_roles||a.name.localeCompare(b.name))
     .slice(0,3);
   const spotIds=new Set(spot.length>=2?spot.map(o=>o.id):[]);
   if(spotIds.size){
     const sp=document.createElement("section");
     sp.className="cfspot cospot-wrap";
     sp.setAttribute("aria-labelledby","c-spot-h");
-    const sellers=rows.filter(o=>o.quota_roles>0&&boardState(o)==="read").length;
-    sp.innerHTML=`<div class="cfspot-head"><h3 class="lab" id="c-spot-h">Hiring the most sellers</h3>
+    const hiringRead=rows.filter(o=>o.open_roles>0&&boardState(o)==="read").length;
+    sp.innerHTML=`<div class="cfspot-head"><h3 class="lab" id="c-spot-h">Hiring the most</h3>
       <span class="rule" aria-hidden="true"></span>
-      <span class="of">The top ${spot.length} of ${sellers.toLocaleString()} companies hiring sellers on a board we read</span></div>
+      <span class="of">The top ${spot.length} of ${hiringRead.toLocaleString()} companies hiring on a board we read</span></div>
       <div class="cospot"></div>`;
     clist.appendChild(sp);
     const sg=sp.querySelector(".cospot");
@@ -6905,8 +6990,9 @@ function openEventDoor(t){
 
    THE COUNT CORNER says exactly what the row did, in the row's order:
    no board on file (where they post, or why there is no board), then a
-   board we cannot read, then sellers ("hiring a seller" is a quota-carrying
-   role), then open roles, and "nothing open" ONLY for a board we read.
+   board we cannot read, then open roles (sellers until 2026-12-08; the
+   sellers among them move to the foot), then roles that wait, and "nothing
+   open" ONLY for a board we read with nothing waiting.
    A zero here would be a claim we cannot make about the other two.
 
    ITS NAME is the company and the count corner (aria-labelledby); the rest
@@ -6928,7 +7014,7 @@ function coCard(o,q,cls,withSector){
   const ph=o.phase&&boardState(o)==="read"?" &middot; "+esc(o.phase):"";
   const parts=[];
   if(o.quota_roles&&o.open_roles&&!o.no_board_on_file&&!unreadable)
-    parts.push(`${o.open_roles.toLocaleString()} open role${o.open_roles===1?"":"s"}`);
+    parts.push(`${o.quota_roles.toLocaleString()} seller role${o.quota_roles===1?"":"s"}`);
   // a place on an exhibitor list, which is what we hold - not "seen at":
   // some lists are published months before the event
   if(nconf)parts.push(`on ${nconf} exhibitor list${nconf===1?"":"s"}`);
@@ -6948,12 +7034,11 @@ function coCard(o,q,cls,withSector){
             :noBoardShort(o)}</span>`
         :unreadable
         ?`<span class="cocard-st warn">board not readable</span>`
-        :o.quota_roles
-          ?`<span class="cocard-k q">${o.quota_roles.toLocaleString()}</span>
-            <span class="cocard-u">${o.quota_roles===1?"seller":"sellers"}</span>`
-          :o.open_roles
-            ?`<span class="cocard-k">${o.open_roles.toLocaleString()}</span>
-              <span class="cocard-u">open</span>`
+        :o.open_roles
+          ?`<span class="cocard-k">${o.open_roles.toLocaleString()}</span>
+            <span class="cocard-u">open</span>`
+          :o.unread_waiting
+            ?`<span class="cocard-st">${o.unread_waiting.toLocaleString()} waiting</span>`
             :`<span class="cocard-st">nothing open</span>`}</span></span>
     ${desc?`<span class="cocard-d" id="cd-${esc(o.id)}">${esc(desc)}</span>`:""}
     ${foot?`<span class="cocard-f">${foot}</span>`:""}`;
@@ -7093,9 +7178,24 @@ function companyStory(o, mine){
 const brandParas=t=>(t||"").split(/\n\s*\n/).map(s=>s.trim()).filter(Boolean)
   .map(s=>`<p>${esc(s)}</p>`).join("");
 const brandList=o=>(o.brands||[]).filter(b=>b&&b.name);
-/* the families build_site.SALES_FAMILIES leads with, so both pages order
-   their role groups the same way */
-const CO_SALES=new Set(["gtm","field"]);
+/* A BOARD WE READ FOR ITS SALES ROLES ONLY says so, rather than "all N
+   readable" (2026-12-08, when the board opened on every SLED role): the
+   Workday, Phenom, amazon.jobs, IBM and Oracle readers ask for sales searches
+   or sales categories only, and a listed giant keeps its sellers only (owner,
+   2026-11-29). build_site.sales_only_read is the same rule, and
+   selftest::check_role_labels holds the two lists to scripts/roles.py and
+   build_site. */
+const SALES_ONLY_ATS=new Set(["workday","phenom","amazonjobs","ibmcareers","oracle"]);
+const SLED_GIANT_IDS=new Set(["amazon-web-services","salesforce","ibm","oracle","esri",
+  "trimble","axon","palo-alto-networks","thomson-reuters","jacobs"]);
+function salesOnlyRead(o){
+  if(SLED_GIANT_IDS.has(o.id))return "sales roles only";
+  if(SALES_ONLY_ATS.has(o.ats))return "searched for sales roles only";
+  return "";
+}
+/* ROLE GROUPS ON A COMPANY CARD go biggest first, ties in the Role filter's
+   order, as build_site's static page orders them. Sales families (gtm,
+   field) led until 2026-12-08, when the board opened on every SLED role. */
 /* PAY FOR ONE OPENING IN SEVERAL PLACES, said the way the job card says it:
    a figure only when every posting states the same one. One city's band
    printed against forty places is a figure about thirty-nine nobody read. */
@@ -7621,7 +7721,7 @@ function co(id,fromUrl){
     ? (o.posts_at?esc(postsAtPhrase(o.posts_at)):esc(noBoardText(o)))
     : readable
     ? (o.ats&&o.ats!=="html"&&o.ats!=="unknown"
-        ? `read nightly${open?` · all ${open} readable`:""}`
+        ? `read nightly${salesOnlyRead(o)?` · ${salesOnlyRead(o)}`:open?` · all ${open} readable`:""}`
         : "a page we scan, not a board we can enumerate")
     : `${o.ats==="html"?"custom HTML":"their board"} · a person checks it`
       +(lastLooked(o)?` · last ${esc(lastLooked(o))}`:"");
@@ -7656,7 +7756,7 @@ function co(id,fromUrl){
       ||String(a[0].title||"").localeCompare(String(b[0].title||"")));
   };
   const groups=Object.entries(byFam).map(([fam,rows])=>[fam,openingsOf(rows)])
-    .sort((a,b)=>(!CO_SALES.has(a[0]))-(!CO_SALES.has(b[0]))||b[1].length-a[1].length);
+    .sort((a,b)=>b[1].length-a[1].length||FAM_ORDER(a[0])-FAM_ORDER(b[0]));
   const roleRows=(openings)=>openings.map(g=>{const p=g[0];
     const places=new Set(g.map(locCell)), more=places.size-1;
     return `<div class="corow">
@@ -8102,11 +8202,12 @@ function how(){
     per conference, rebuilt nightly and readable with scripts off &mdash; which
     is also how most crawlers other than Google read a site.</p>
   ${(()=>{
-    const SALES=new Set(["gtm","field"]);
+    // every SLED role with an office state, as build_site.state_postings
+    // writes the /s/ pages (gtm and field only until 2026-12-08)
     const by={};
     D.postings.forEach(p=>{
       const st=(p.office||{}).state;
-      if(st&&SALES.has(p.family))(by[st]=by[st]||new Set()).add(p.opening_id);
+      if(st)(by[st]=by[st]||new Set()).add(p.opening_id);
     });
     const codes=Object.keys(by).sort();
     if(!codes.length)return "";
@@ -8140,19 +8241,25 @@ function how(){
    A FRONT PAGE since 2026-10-25 (owner: "r2 3 please", option 3 of round 2
    of the home page canvas). It replaced a banner of five rotating slides: a
    headline built from the run, the newest roles as cards, three columns
-   (who is hiring the most sellers, what is on the show floor, the highest
+   (who is hiring the most, what is on the show floor, the highest
    pay posted) and the departments as an index.
 
    Every figure is DERIVED, the rule the banner ran on. A quiet run drops the
    "new this run" claim instead of printing a zero, and a column with nothing
    to show is not drawn. A number that is not there is not a number to
    display. */
-/* THE ROLES THE JOBS TAB OPENS ON: quota-carrying, under the United States
-   default, which keeps everything NOT placed outside the US (unplaced rows
-   included - so never call these "in the United States"). Every number on
-   the front page that a click turns into the board counts this set, or the
-   banner says 675 over a link that lands on 478 (second review, 2026-10-07). */
-function boardDefault(rows){ return rows.filter(p=>p.quota_carrying&&p.is_us!==false); }
+/* THE ROLES THE JOBS TAB OPENS ON: every SLED role the board holds, under
+   the United States default, which keeps everything NOT placed outside the US
+   (unplaced rows included - so never call these "in the United States").
+   Every number on the front page that a click turns into the board counts
+   this set, or the banner says 675 over a link that lands on 478 (second
+   review, 2026-10-07). It was quota-carrying roles only until 2026-12-08,
+   when the owner opened the board on every SLED role ("the point of sledjobs
+   is bigger than just sales. sales is for me"); the Quota-carrying pill is
+   now a choice a visitor turns ON, and ?quota=1 records it.
+   scripts/scope_review.py board_default is the daily review's own set (the
+   sellers) and deliberately does NOT follow this one. */
+function boardDefault(rows){ return rows.filter(p=>p.is_us!==false); }
 /* A COUNT THAT OPENS A SENTENCE IS A WORD: "Fifteen new sales roles", the
    way a newspaper sets it. Past ninety-nine the figure reads better than the
    words, so it stays a figure. */
@@ -8446,7 +8553,7 @@ function sinceLastVisit(){
   const openings=new Set(q.map(p=>p.opening_id)).size;
   const cos=new Set(q.map(p=>p.company_id)).size;
   return `<div class="since">
-    <strong>${openings.toLocaleString()} quota-carrying role${openings===1?"":"s"}</strong>
+    <strong>${openings.toLocaleString()} role${openings===1?"":"s"}</strong>
     at ${cos.toLocaleString()} compan${cos===1?"y":"ies"} first reached this board
     since you were last here on ${esc(on)}.${(()=>{
       const h=visitHorizon(on);
@@ -8491,9 +8598,10 @@ function visitHorizon(on){
 }
 function home(){
   const orgs=D.organizations||[], gen=D.generated||"";
-  /* THE SAME ROLES THE JOBS TAB OPENS ON: quota-carrying, and the United
-     States default, which keeps everything not positively placed outside it
-     (filters' u==="us"). This counted every quota row worldwide, so the
+  /* THE SAME ROLES THE JOBS TAB OPENS ON: every SLED role the board holds
+     (quota-carrying only until 2026-12-08), and the United States default,
+     which keeps everything not positively placed outside it (filters'
+     u==="us"). This counted every quota row worldwide, so the
      front page promised "All 1,025" and its link landed on "472 roles", and
      two of the six newest roles shown were in Denmark and Pakistan (launch
      audit, 2026-10-06). A number on the front page is a promise about the
@@ -8551,7 +8659,9 @@ function home(){
      since 08-17 (launch audit 2). build_board sets seller_debut from both
      records; absent means not a debut, or not known to be one. */
   const debutIds=new Set(orgs.filter(o=>o.seller_debut).map(o=>o.id));
-  const debut=[...new Set(freshQ.filter(p=>debutIds.has(p.company_id)).map(p=>p.company))];
+  // a SELLER's req: the default holds every family since 2026-12-08, and an
+  // engineer new tonight at a seller_debut company is not its first seller
+  const debut=[...new Set(freshQ.filter(p=>p.quota_carrying&&debutIds.has(p.company_id)).map(p=>p.company))];
 
   /* WHAT THEY SELL INTO, in OPENINGS, as the board it opens leads with.
      Counting rows put "Parks & Rec 258" over a board reading "32 roles", 228
@@ -8586,11 +8696,12 @@ function home(){
   /* HIRING HARDEST, by the count the Companies tab prints and on boards we
      read, as its own spotlight ranks them: ranked on the US-only default it
      said ZOLL 48 ahead of Motorola 32, over a list showing Motorola 62 and
-     ZOLL 60 (launch audit 2, 2026-10-09). */
+     ZOLL 60 (launch audit 2, 2026-10-09). Open roles of every SLED family
+     since 2026-12-08, as the spotlight counts them (sellers before). */
   // the spotlight's own order, ties included, or a tie for third names a
   // company the page it links to does not
-  const hardest=orgs.filter(o=>(o.quota_roles||0)>0&&boardState(o)==="read")
-    .sort((a,b)=>b.quota_roles-a.quota_roles||(b.open_roles||0)-(a.open_roles||0)
+  const hardest=orgs.filter(o=>(o.open_roles||0)>0&&boardState(o)==="read")
+    .sort((a,b)=>b.open_roles-a.open_roles
       ||String(a.name).localeCompare(String(b.name)))
     .slice(0,3);
 
@@ -8612,7 +8723,7 @@ function home(){
   // who we know is standing there and has roles open, logos first
   const faces=r=>cfRoster(r.tag).filter(o=>(o.open_roles||0)>0)
     .sort((a,b)=>(D.logos&&D.logos[b.id]?1:0)-(D.logos&&D.logos[a.id]?1:0)
-      ||(b.quota_roles||0)-(a.quota_roles||0)).slice(0,3);
+      ||(b.open_roles||0)-(a.open_roles||0)).slice(0,3);
 
   /* PAY, WHERE POSTED: the highest yearly ranges on the board, by the top of
      the range, each one a figure every posting of the role states, and one
@@ -8677,10 +8788,10 @@ function home(){
       data-sec="${esc(name)}"><span>${esc(name)}</span> <b>${k.toLocaleString()}</b></a>`;
 
   const head=fo
-    ? `<span class="fp-u">${numWords(fo)} new</span> sales role${fo===1?"":"s"} reached the board this run.`
+    ? `<span class="fp-u">${numWords(fo)} new</span> role${fo===1?"":"s"} reached the board this run.`
     : qOpenings
-    ? `<span class="fp-u">${numWords(qOpenings)} sales role${qOpenings===1?"":"s"}</span> at govtech companies.`
-    : "No sales roles on the board this run.";
+    ? `<span class="fp-u">${numWords(qOpenings)} role${qOpenings===1?"":"s"}</span> at govtech companies.`
+    : "No roles on the board this run.";
   const n=qOpenings.toLocaleString();
   const topSec=secs.length?secs[0][0]:"";
   const cols=[];
@@ -8688,8 +8799,8 @@ function home(){
       <h2 id="fp-hire-h">Hiring hardest</h2>
       <div class="fp-hire">${hardest.map(o=>`<a href="?co=${encodeURIComponent(o.id)}" data-co="${esc(o.id)}">
         ${logo(o.name,o.id)}<span class="nm">${esc(o.name)}</span>
-        <b class="fp-big">${o.quota_roles.toLocaleString()}</b></a>`).join("")}</div>
-      <p class="fp-cap">Quota-carrying roles open at each, in every country.
+        <b class="fp-big">${o.open_roles.toLocaleString()}</b></a>`).join("")}</div>
+      <p class="fp-cap">Open roles at each, in every country.
         <a href="?tab=companies&amp;chire=1" data-tab>See who is hiring &rarr;</a></p>
     </section>`);
   if(floor.length){
@@ -8721,7 +8832,7 @@ function home(){
         ${q.length.toLocaleString()} postings state pay; we never guess the rest.</p>
     </section>`);
 
-  $("#view").innerHTML=`<h1 class="vh">SLED JOBS: sales jobs at govtech companies</h1>
+  $("#view").innerHTML=`<h1 class="vh">SLED JOBS: jobs at govtech companies</h1>
   <div class="fp">
   <section class="fp-top" aria-labelledby="fp-h">
     ${gen?`<p class="fp-eyebrow">The board, read ${esc(longDate(gen))}</p>`:""}
@@ -8738,8 +8849,8 @@ function home(){
       <a class="fp-chip" href="?pay=stated" data-board>States pay</a>
       ${topSec?`<a class="fp-chip" href="?sec=${encodeURIComponent(topSec)}" data-board>${esc(topSec)}</a>`:""}
     </div>
-    <p class="fp-scope">Counted as the board opens them: quota-carrying roles,
-      not placed outside the US.</p>
+    <p class="fp-scope">Counted as the board opens them: all the SLED roles it
+      carries, not placed outside the US.</p>
     ${sinceLastVisit()}
   </section>
 
@@ -9716,9 +9827,10 @@ function cfOpenPanel(tag,fromUrl){
   if(!CF_OPEN)CF_OPENER=document.activeElement;
   CF_OPEN=tag;
   // the middleware's title for a shared ?e= link, kept once the app draws
-  // "who is hiring" only over a floor where somebody is hiring a seller, as
-  // the /e/ page and the middleware say it (review of launch audit 3)
-  document.title=`${r.name||tag}${cfRoster(tag).some(o=>o.quota_roles)?": who is hiring":""} · SLED JOBS`;
+  // "who is hiring" only over a floor where somebody has a role open (a
+  // seller until 2026-12-08), as the /e/ page and the middleware say it
+  // (review of launch audit 3)
+  document.title=`${r.name||tag}${cfRoster(tag).some(o=>o.open_roles)?": who is hiring":""} · SLED JOBS`;
   let host=$("#cf-panel");
   if(!host){
     host=document.createElement("div");
@@ -10508,7 +10620,8 @@ function markNav(){
    roles" on every role and company, so a screen reader announced nothing
    when one opened and every tab in a browser read the same (launch audit 2,
    2026-10-09). The middleware gives a shared link the same words. */
-const VIEW_TITLES={jobs:"Sales jobs in govtech",companies:"Govtech companies",
+// "jobs at govtech companies" since 2026-12-08: the board is every SLED role
+const VIEW_TITLES={jobs:"Jobs at govtech companies",companies:"Govtech companies",
   conferences:"Govtech conferences",
   intel:"Govtech market intel",saved:"Saved",how:"How listings get here"};
 function viewTitle(){
@@ -10516,7 +10629,7 @@ function viewTitle(){
     const p=D.postings.find(x=>x.id===ROLE)||D.postings.find(x=>x.id.startsWith(ROLE+"::"));
     return (p?`${p.title} at ${p.company}`:"Role no longer listed")+" · SLED JOBS";
   }
-  return VIEW_TITLES[tab]?`${VIEW_TITLES[tab]} · SLED JOBS`:"SLED JOBS — govtech sales roles";
+  return VIEW_TITLES[tab]?`${VIEW_TITLES[tab]} · SLED JOBS`:"SLED JOBS — jobs at govtech companies";
 }
 /* Opening a role or a company moves focus to its heading, so the reader
    lands on what they opened rather than on <body>. Not at boot. */

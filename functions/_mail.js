@@ -11,7 +11,7 @@
  * check_mail_is_built_from_the_shell asserts both endpoints import from here
  * rather than hand-rolling their own.
  */
-import { FROM, SITE, NAME, DOMAIN, PUBLIC_ASSETS } from "./_brand.js";
+import { FROM, SITE, NAME, DOMAIN, PUBLIC_ASSETS, WHAT } from "./_brand.js";
 import { GATED } from "./_gate.js";
 import { validEmail } from "./_address.js";
 
@@ -21,6 +21,9 @@ import { validEmail } from "./_address.js";
 const MAIL_ASSETS = GATED ? PUBLIC_ASSETS : SITE;
 const MASCOT = `${MAIL_ASSETS}/assets/mascot/png/head-on-the-hunt.png`;
 const FONT = "Archivo,'Helvetica Neue',Helvetica,Arial,sans-serif";
+// The footer's line: data/brand.json "what" inside a sentence, as digest.py's
+// shell writes it (2026-12-08: every SLED role, not sales alone).
+const WHAT_IN = WHAT.charAt(0).toLowerCase() + WHAT.slice(1);
 
 const json = (obj, status = 200) =>
   new Response(JSON.stringify(obj), {
@@ -211,7 +214,7 @@ function shell(preheader, body, links) {
      style="color:#E8F1F7;text-decoration:none">${NAME}</a></div>
     <div class="kicker onbandmute" style="padding-top:6px;font-family:${FONT};font-size:12px;
      font-weight:600;letter-spacing:.08em;line-height:1.4;text-transform:uppercase;
-     color:#9FB3C4">State &amp; local govtech sales roles</div>
+     color:#9FB3C4">State &amp; local govtech jobs</div>
    </td></tr></table>
  </td></tr>
  <tr><td class="beak" height="3" bgcolor="#F5A623" style="background-color:#F5A623;
@@ -227,7 +230,7 @@ function shell(preheader, body, links) {
  <tr><td class="belly mute pad" align="left" bgcolor="#FAF7F0" style="background-color:#FAF7F0;
   padding:14px 24px 26px;font-family:${FONT};font-size:12px;line-height:1.7;color:#556F82">
   <a href="${SITE}" style="color:#0B57C4;text-decoration:none;font-weight:700">${NAME}</a>
-  &mdash; every open sales role at state and local government technology companies.${
+  &mdash; ${WHAT_IN}${
   foot ? `<br>${foot}` : ""}<br>
   <span class="faint" style="color:#7C97AA">It&rsquo;s tough SLEDing out there.</span>
  </td></tr>

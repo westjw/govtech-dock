@@ -63,6 +63,7 @@
   .opt:has(input:checked){border-color:var(--accent);background:var(--chip)}
   .opt input{margin:2px 0 0;flex:none;accent-color:var(--accent)}
   .opt small{display:block;color:var(--dim);font-size:12.5px;margin-top:1px}
+  .opt[hidden]{display:none}
   /* on the chosen option's --chip ground --dim is 4.26:1 (launch audit 2) */
   .opt:has(input:checked) small{color:var(--dim-chip)}
   button{font:inherit;font-size:14px;font-weight:600;padding:10px 20px;border-radius:9px;
@@ -153,8 +154,9 @@
 </header>
 <div class="wrap">
   <h1>Role alerts</h1>
-  <p class="sub">Every open sales role at state &amp;
-    local govtech companies. It&rsquo;s tough SLEDing out there.</p>
+  <!-- data/brand.json "what", word for word (selftest::check_brand) -->
+  <p class="sub">Open roles at technology companies that serve state and local government and education.
+    It&rsquo;s tough SLEDing out there.</p>
   <div id="view"></div>
   <p class="foot">
     We store your email address, these settings, and any roles you saved. Nothing
@@ -273,11 +275,36 @@ function fillSectors(){
 
 /* ---------- shared form ------------------------------------------------- */
 
+/* THE ROLE CHOICES, in the jobs tab's words and order: scripts/roles.py
+   ROLE_LABEL, which selftest::check_role_labels holds this list to
+   (2026-12-08, when the board opened on every SLED role). */
+const ROLES=[["gtm","Sales & marketing"],["engineering","Engineering"],
+  ["product","Product & design"],["data","Data & AI"],
+  ["cs","Customer success & support"],["field","Field & implementation"],
+  ["ops","Operations"],["ga","Finance, HR, legal & admin"],["exec","Executives"],
+  ["policy","Policy & government affairs"],["other","Other"]];
+/* THE QUOTA TICK BELONGS TO SALES & MARKETING. A quota-carrying title is
+   always a sales one, so the tick beside any other Role matched nothing and
+   the alert never sent; functions/api/alerts.js refuses that pair too. Shown
+   under that Role only, and cleared when another is chosen. */
+function paintQuota(){
+  const f=$("#family"), box=$("#quota-opt"), q=$("#quota");
+  if(!f||!box||!q)return;
+  box.hidden=f.value!=="gtm";
+  if(box.hidden)q.checked=false;
+}
+document.addEventListener("change",e=>{ if(e.target&&e.target.id==="family")paintQuota(); });
+
 function formHTML(p){
   // a company alert starts with roles abroad included: its company page
   // lists every role (review of launch audit 3)
   p=p||{cadence:WANT_CADENCE||"weekly",min_count:1,worldwide:COMPANIES.length>0};
   const sel=(v,x)=>v===x?" selected":"";
+  // a stored tick with no Role is the same set as Sales & marketing with the
+  // tick, so it shows as that; a stored tick beside another Role (possible
+  // before 2026-12-08) shows that Role alone, as the digest reads it
+  const fam=p.quota_only&&!p.family?"gtm":(p.family||"");
+  const quotaOn=!!p.quota_only&&fam==="gtm";
   return `
   <h2>How often</h2>
   <div class="opts">${CADENCE.map(([v,t,d])=>`
@@ -289,24 +316,11 @@ function formHTML(p){
   <p class="note" id="co-only" role="status" hidden></p>
   <p class="note">Leave these alone and you get everything new. Narrow them and
     the alert only carries roles that clear the bar.</p>
-  <label class="opt" style="margin-bottom:12px">
-    <input type="checkbox" id="quota" ${p.quota_only?"checked":""}>
-    <span><strong>Only roles that carry a number</strong>
-      <small>Quota-carrying sales roles. Filters out support, ops and marketing.</small></span></label>
   <div class="row">
-    <div><label for="family">Job family</label>
+    <div><label for="family">Role</label>
       <select id="family">
-        <option value="">Any</option>
-        <option value="gtm"${sel(p.family,"gtm")}>GTM (sales, marketing, BD)</option>
-        <option value="cs"${sel(p.family,"cs")}>Customer Success and Support</option>
-        <option value="field"${sel(p.family,"field")}>Field and implementation</option>
-        <option value="ops"${sel(p.family,"ops")}>Operations and RevOps</option>
-        <option value="exec"${sel(p.family,"exec")}>Executive</option>
-        <option value="product"${sel(p.family,"product")}>Product and Design</option>
-        <option value="engineering"${sel(p.family,"engineering")}>Engineering</option>
-        <option value="data"${sel(p.family,"data")}>Data, Analytics and Research</option>
-        <option value="policy"${sel(p.family,"policy")}>Policy and Government Affairs</option>
-        <option value="ga"${sel(p.family,"ga")}>G&amp;A (finance, legal, people)</option>
+        <option value="">Any kind of role</option>
+        ${ROLES.map(([v,t])=>`<option value="${v}"${sel(fam,v)}>${esc(t)}</option>`).join("")}
       </select></div>
     <div><label for="seniority">Seniority</label>
       <select id="seniority">
@@ -317,6 +331,11 @@ function formHTML(p){
         <option value="leadership"${sel(p.seniority,"leadership")}>Leadership</option>
       </select></div>
   </div>
+  <label class="opt" id="quota-opt" style="margin-bottom:12px"${fam==="gtm"?"":" hidden"}>
+    <input type="checkbox" id="quota" ${quotaOn?"checked":""}>
+    <span><strong>Only roles that carry a number</strong>
+      <small>Account executives and other sales roles with a quota. Leaves out
+        marketing and pre-sales.</small></span></label>
   <div class="row">
     <div><label for="sector">Sector</label><select id="sector"></select></div>
     <div><label for="mode">Where you would sit</label>
@@ -359,7 +378,7 @@ function readForm(){
   DROPPED=typed.filter(x=>!STATES.has(x));
   return {
     cadence:r?r.value:"weekly",
-    quota_only:$("#quota").checked,
+    quota_only:$("#family").value==="gtm"&&$("#quota").checked,
     family:$("#family").value||null,
     seniority:$("#seniority").value||null,
     sector:$("#sector").value||null,
@@ -555,7 +574,9 @@ function settingsView(data){
     // is worse than no preview, so this reuses the board's own URL keys
     // rather than re-implementing the matching here.
     const p=readForm(), u=new URLSearchParams();
-    if(!p.quota_only)u.set("any","1");   // the board filters to quota by default
+    // the board opens on every SLED role (2026-12-08): only the tick is
+    // written, as the board's quota=1, the key digest.board_link writes
+    if(p.quota_only)u.set("quota","1");
     if(p.family)u.set("fam",p.family);
     if(p.seniority)u.set("sen",p.seniority);
     if(p.sector)u.set("sec",p.sector);
