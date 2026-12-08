@@ -33056,7 +33056,97 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "GoodSAM makes emergency response software used by police, ambulance, and fire and rescue services in the United Kingdom, the United States, Canada, Australia, and New Zealand. The company started with crowdsourced resuscitation, alerting nearby trained responders to a cardiac arrest and locating the closest defibrillator.",
+        "Dispatch is geo-located and can be pointed at staff, at volunteers, or at both. A national registry of defibrillators and emergency equipment helps a control room find the nearest kit. Live video triage runs from a caller's own phone with no app required. Multi-way video came later, linking the caller, the control room, and officers on the ground. Those sessions carry location, chat, and recording.",
+        "GoodSAM was founded in 2013 to change how cardiac arrests are answered. In March 2020, NHS England asked it to serve as the registration and deployment platform for 750,000 NHS Volunteers. The company says hundreds of organisations now use the platform. It puts app users at more than a million. It describes some of the largest ambulance, fire, and police services in the world as running on the platform."
+      ],
+      "quote": {
+        "text": "On average, GoodSAM now deploys a trained responder to a cardiac arrest every 3 minutes.",
+        "url": "https://www.goodsamapp.org/about"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.goodsamapp.org",
+          "quote": "Powering emergency response across police, ambulance, fire and rescue services in the UK, USA, Canada, Australia, New Zealand and beyond."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.goodsamapp.org",
+          "quote": "Crowdsourced resuscitation - alerting nearby trained responders and locating the nearest AED."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.goodsamapp.org",
+          "quote": "Smart, Geo-Located Dispatch for Staff, Volunteers, or Both."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.goodsamapp.org",
+          "quote": "National registry of AEDs and emergency equipment - locating the nearest kit in seconds."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.goodsamapp.org/about",
+          "quote": "Live video triage from any caller's phone, no app required."
+        },
+        {
+          "p": 1,
+          "s": 3,
+          "url": "https://www.goodsamapp.org/about",
+          "quote": "multi-way video : the caller, the control room and officers on"
+        },
+        {
+          "p": 1,
+          "s": 4,
+          "url": "https://www.goodsamapp.org/about",
+          "quote": "the ground connected in a single live session, with location, chat and recording built in."
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://www.goodsamapp.org/about",
+          "quote": "GoodSAM was founded in 2013 to radically change the response to Cardiac Arrests."
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://www.goodsamapp.org/about",
+          "quote": "In March 2020, NHS England asked us to be the registration and deployment platform for 750,000 NHS Volunteers"
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://www.goodsamapp.org/about",
+          "quote": "There are now hundreds of organisations using the"
+        },
+        {
+          "p": 2,
+          "s": 3,
+          "url": "https://www.goodsamapp.org/about",
+          "quote": "platform and over a million people using the App."
+        },
+        {
+          "p": 2,
+          "s": 4,
+          "url": "https://www.goodsamapp.org/about",
+          "quote": "Some of the largest ambulance, fire and police services in the world run on GoodSAM"
+        }
+      ],
+      "sources": [],
+      "written_on": "2026-12-08",
+      "by": "claude-opus-5:profile-batch-08",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "fonroche-lighting-america",
@@ -78177,7 +78267,100 @@
     ],
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "Amazon Web Services sells cloud computing and artificial intelligence services, offered as a catalog of more than 240 of them. Its buyers range from startups to enterprises, and the company says it has been at this for 20 years. The site also sorts what it sells by industry.",
+        "The service runs on a global footprint the company puts at 124 Availability Zones inside 39 geographic regions. North America accounts for 31 of those zones across nine regions, plus 31 edge network locations and three edge cache locations. The North American list includes an AWS GovCloud region.",
+        "On top of raw infrastructure, AWS packages products for particular jobs, such as Amazon Connect Customer for customer experience work. For smaller companies it points to ready-to-deploy tools that automate repetitive tasks, improve customer interactions and generate content. Its AI services are priced pay-as-you-go."
+      ],
+      "quote": {
+        "text": "The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions",
+        "url": "https://aws.amazon.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://aws.amazon.com",
+          "quote": "portfolio of over 240 comprehensive services"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://aws.amazon.com",
+          "quote": "From startups to enterprises, AWS is how leaders have powered innovation for 20 years"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://aws.amazon.com",
+          "quote": "Discover how AWS helps organizations in every sector build, scale, and transform."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://aws.amazon.com",
+          "quote": "The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://aws.amazon.com",
+          "quote": "The AWS Cloud in North America has 31 Availability Zones within 9 Geographic Regions, with 31 Edge Network Locations and 3 Edge Cache Locations."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://aws.amazon.com",
+          "quote": "AWS GovCloud (US-East)"
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://aws.amazon.com/products/connect/customer/?nc2=h_prod_fs_cnct",
+          "quote": "Amazon Connect Customer is a purpose-built agentic AI solution for customer experience."
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://aws.amazon.com/smart-business/solutions/artificial-intelligence-small-medium-business/?nc2=h_dsc_ex_s4",
+          "quote": "ready-to-deploy tools and services that automate repetitive tasks, improve customer interactions, generate content, and boost productivity"
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://aws.amazon.com/smart-business/solutions/artificial-intelligence-small-medium-business/?nc2=h_dsc_ex_s4",
+          "quote": "AWS AI services use a pay-as-you-go pricing model, so small businesses can control costs and scale as they grow."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://aws.amazon.com",
+          "sha": "b3e2f010333556e9",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://aws.amazon.com/smart-business/solutions/artificial-intelligence-small-medium-business/?nc2=h_dsc_ex_s4",
+          "sha": "f0fc0b6664e6d72f",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/?nc2=h_dsc_ex_s5",
+          "sha": "60f85e4d995f2de2",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://aws.amazon.com/products/connect/customer/?nc2=h_prod_fs_cnct",
+          "sha": "b5a0a541d9122083",
+          "fetched_on": "2026-09-03"
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "agent:descriptions-03",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "ambient-ai",
@@ -94241,7 +94424,112 @@
     ],
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "Quorum sells software to government affairs and public affairs teams, putting policy research and campaign execution in one system. Its stated buyers range from Fortune 500 companies to growing nonprofits. The company puts the count at more than 2,000 public affairs teams.",
+        "The tracking side follows legislation and regulation across Congress, all 50 states, select countries, and the European Union. A patented assistant called Quincy runs across the product. A CRM built for public affairs records engagements with legislators and their staff. Grassroots teams get customizable action centers with built-in texting and email. PAC teams can handle daily operations and file state and federal compliance reports.",
+        "Published case studies describe how the Sierra Club tracks bills in all 50 states. Another covers the Air Force Office of Legislative Affairs, which faced knowledge gaps as action officers rotated positions. On security, the company states SOC 2 Type II certification and compliance with GDPR and CCPA."
+      ],
+      "quote": {
+        "text": "Track legislation, regulations, and conversation on Capitol Hill.",
+        "url": "https://www.quorum.us"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.quorum.us",
+          "quote": "public affairs software that helps you get information and execute strategy"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.quorum.us/about/why-quorum/",
+          "quote": "Trusted by Fortune 500 companies and growing nonprofits"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.quorum.us/solutions/grassroots-advocacy/",
+          "quote": "Join 2,000+ public affairs teams who trust Quorum to turn advocates into results."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.quorum.us/about/why-quorum/",
+          "quote": "access to legislation and regulations across Congress, all 50 states, select countries, and the EU"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.quorum.us/about/why-quorum/",
+          "quote": "supercharged with Quincy, your patented AI assistant"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.quorum.us/about/why-quorum/",
+          "quote": "Quorum\u2019s CRM was built for public affairs, with dynamic, built-in tools for managing engagements and relationships with legislators, their staff"
+        },
+        {
+          "p": 1,
+          "s": 3,
+          "url": "https://www.quorum.us/about/why-quorum/",
+          "quote": "customizable action centers, built-in texting and email, and an advanced advocacy CRM"
+        },
+        {
+          "p": 1,
+          "s": 4,
+          "url": "https://www.quorum.us/about/why-quorum/",
+          "quote": "Easily manage daily PAC operations and file state and federal compliance reports."
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://www.quorum.us",
+          "quote": "How the Sierra Club Tracks Bills Across all 50 States"
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://www.quorum.us",
+          "quote": "The Air Force Office of Legislative Affairs faced knowledge gaps as Action Officers rotated positions."
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://www.quorum.us/about/why-quorum/",
+          "quote": "Quorum is SOC 2 Type II certified, GDPR and CCPA compliant."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.quorum.us",
+          "sha": "bcbfeb042a647471",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://www.quorum.us/about/why-quorum/",
+          "sha": "f62fb798df5d2c9d",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://www.quorum.us/solutions/legislative-tracking/",
+          "sha": "b71d268597c7efe5",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://www.quorum.us/solutions/grassroots-advocacy/",
+          "sha": "2256781cc4f1b90c",
+          "fetched_on": "2026-09-03"
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "agent:descriptions-02",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "radicl",
@@ -101835,7 +102123,122 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Aerosimple sells a cloud platform that pulls an airport's operations, compliance, maintenance, safety and revenue work into a single system. The pitch is modernising airport operations by retiring paper processes in favour of digital workflows and inspections. Rather than one product it is a catalogue of modules arranged into suites over a shared data spine.",
+        "Every suite reads and writes the same assets, people, locations and documents. The digital transformation suite covers inspections and checklist design, form building, workflow automation and document management. Maintenance modules handle airfield and non-airfield work orders, preventive maintenance and labor hour tracking. Safety modules cover hazard management, risk assessment, corrective actions and audits. Part 139 compliance management and wildlife and birdstrike management appear as modules of their own.",
+        "For regulators, the platform offers a self-inspection program with discrepancy tracking and records meant to survive an inspection visit. It also claims the full safety management pillars of policy, risk management, assurance and promotion. The company says it was built by aviation experts with more than a hundred years of industry experience. It states that more than 170 airports across 15 countries use the platform. Deployment is offered in United States, European and Middle East regions. European customers are offered occurrence reporting and data residency options."
+      ],
+      "quote": null,
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.aerosimple.com/about",
+          "quote": "it unifies operations, compliance, maintenance, safety, and revenue management into one intelligent system"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.aerosimple.com/solutions",
+          "quote": "Modernize airport operations by replacing paper-based processes with automated digital workflows, inspections, and compliance tools."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.aerosimple.com/solutions",
+          "quote": "11 suites, one data spine"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.aerosimple.com/solutions",
+          "quote": "Every suite reads and writes the same assets, people, locations, and documents"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.aerosimple.com/solutions",
+          "quote": "A01 Inspections and Checklist Designer A02 Form Builder A03 Workflow Automation A04 Flows/Decision Trees A05 Document Management"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.aerosimple.com/solutions",
+          "quote": "C01 Airfield Work Orders C02 Non-Airfield Work Orders C03 Preventative Maintenance C04 Job Actions C05 Labor Hour Tracking"
+        },
+        {
+          "p": 1,
+          "s": 3,
+          "url": "https://www.aerosimple.com/solutions",
+          "quote": "E01 Safety Hazard Management E02 Safety Risk Assessment E03 Corrective & Preventive Actions (CAPA) E04 Safety Audits"
+        },
+        {
+          "p": 1,
+          "s": 4,
+          "url": "https://www.aerosimple.com/solutions",
+          "quote": "B02 Part 139 Compliance Management"
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://www.aerosimple.com/",
+          "quote": "Self-inspection program, discrepancy tracking, and records that survive an inspection visit."
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://www.aerosimple.com/",
+          "quote": "Full SMS pillars: policy, risk management, assurance, and promotion."
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://www.aerosimple.com/about",
+          "quote": "built by aviation experts with 100+ years of industry experience"
+        },
+        {
+          "p": 2,
+          "s": 3,
+          "url": "https://www.aerosimple.com/about",
+          "quote": "Trusted by 170+ airports across 15 countries"
+        },
+        {
+          "p": 2,
+          "s": 4,
+          "url": "https://www.aerosimple.com/",
+          "quote": "US, EU, and Middle East regions"
+        },
+        {
+          "p": 2,
+          "s": 5,
+          "url": "https://www.aerosimple.com/",
+          "quote": "Occurrence reporting and EU data residency options."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.aerosimple.com/",
+          "sha": "affd5e76c04b575f",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://www.aerosimple.com/about",
+          "sha": "b5e2326f47f2c34a",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://www.aerosimple.com/solutions",
+          "sha": "2499d0fff43447cc",
+          "fetched_on": "2026-09-03"
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "agent:descriptions-03",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "agents-of-discovery",
@@ -141643,7 +142046,100 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Fiix sells maintenance management software that gives teams tools to plan maintenance and data to make it more efficient. The company says more than 4,500 maintenance teams use it to keep their equipment running.",
+        "Work orders and work requests are created, completed and optimized in one place rather than on paper. An inventory module is pitched at storeroom control, getting the right parts at the right time for the right price. A parts forecaster reads historical data to predict what will be needed for upcoming work. A mobile app lets technicians work from anywhere, including where there is no internet connection. Among the security features the company lists is SOC 2 Type 2 compliance.",
+        "Fiix says over 4,100 maintenance teams have used the software to reduce downtime, pass audits and cut inventory costs. Published case studies include a European agri-manufacturer that cut downtime."
+      ],
+      "quote": {
+        "text": "4,500+ maintenance teams use Fiix to keep their equipment running at its best",
+        "url": "https://fiixsoftware.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://fiixsoftware.com",
+          "quote": "Get the tools to plan maintenance, the data to make it more efficient, and the support to soar past your uptime targets"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://fiixsoftware.com",
+          "quote": "4,500+ maintenance teams use Fiix to keep their equipment running at its best"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://fiixsoftware.com",
+          "quote": "Easily create, complete, and optimize work orders and work requests while keeping your records in one place."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://fiixsoftware.com",
+          "quote": "Get the right parts, at the right time, for the right price."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://fiixsoftware.com",
+          "quote": "Fiix\u2019s parts forecaster analyzes historical data and predicts the parts you\u2019ll need for upcoming work."
+        },
+        {
+          "p": 1,
+          "s": 3,
+          "url": "https://fiixsoftware.com",
+          "quote": "Manage maintenance from anywhere, at any time, even without an internet connection."
+        },
+        {
+          "p": 1,
+          "s": 4,
+          "url": "https://fiixsoftware.com",
+          "quote": "SOC 2 Type 2 compliance"
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://fiixsoftware.com/customers/",
+          "quote": "Read how Fiix has helped over 4,100 maintenance teams reduce downtime, pass audits, cut inventory costs, and more."
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://fiixsoftware.com/resource-center/case-studies/",
+          "quote": "How a EU Agri-manufacturer cut downtime by 10%"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fiixsoftware.com",
+          "sha": "3a47a7feb068c5ff",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://fiixsoftware.com/resource-center/case-studies/",
+          "sha": "c3686b1d838757fd",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://fiixsoftware.com/about-us/partnerships/",
+          "sha": "49a7db0cebcb90a0",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://fiixsoftware.com/customers/",
+          "sha": "bf765da884da9256",
+          "fetched_on": "2026-09-03"
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "agent:descriptions-07",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "gps-insight",
@@ -153894,7 +154390,100 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "A passenger opens the app at the start of a journey and closes it at the end, without naming an origin, a destination or a fare zone. The fare charged is the cheapest one available for the route actually travelled.",
+        "Operators choose how to deploy it, launching the ready-made app, embedding the technology in an app they already run, or commissioning a tailored build. The app handles check-in and check-out, check-in and be-out, and be-in and be-out models. A tap product runs on the same backend for riders who cannot or would rather not travel with a smartphone. Operators also get dashboards covering travel patterns, behaviour and network performance.",
+        "FAIRTIQ was founded in 2016 in Bern, Switzerland. It counts more than 150 people on staff and is run by co-founder Gian-Mattia Schucan alongside Co-CEO Anne Mellano. For public buyers in Britain, the company publishes a Net Zero commitment for 31 December 2045 under Procurement Policy Note 06/21."
+      ],
+      "quote": {
+        "text": "The easiest public transport ticket for travellers.",
+        "url": "https://fairtiq.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://fairtiq.com",
+          "quote": "You don\u2019t have to specify either the starting point of your journey or its final destination"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://fairtiq.com",
+          "quote": "You will always be charged the lowest price for the route you travelled."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://fairtiq.com/en/products",
+          "quote": "Whether you want to launch a ready-to-use app, integrate MPAYG into your existing app, deploy a fully customised solution or complement mobile with Tap, FAIRTIQ offers the right deployment model"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://fairtiq.com/en/products",
+          "quote": "Supports check-in/check-out, check-in/be-out and be-in/be-out"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://fairtiq.com/en/products",
+          "quote": "aimed at passengers who cannot or do not want to use a smartphone for travelling"
+        },
+        {
+          "p": 1,
+          "s": 3,
+          "url": "https://fairtiq.com/en/products",
+          "quote": "Understand travel patterns, behaviour and network performance through intuitive dashboards and actionable insights."
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://fairtiq.com/en/about-us",
+          "quote": "FAIRTIQ was founded in 2016 in Bern, Switzerland with a clear mission"
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://fairtiq.com/en/about-us",
+          "quote": "FAIRTIQ was co-founded by Gian-Mattia Schucan, who now leads the company alongside Co-CEO Anne Mellano."
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://fairtiq.com/en/about-us",
+          "quote": "FAIRTIQ is committed to achieving Net Zero by 31 December 2045 in line with Procurement Policy Note (PPN) 06/21."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://fairtiq.com",
+          "sha": "245842ad66b1c503",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://fairtiq.com/en/products",
+          "sha": "321011e9123e4db8",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://fairtiq.com/en/knowledge-hub/tag/case-study",
+          "sha": "81b111abbd3e278b",
+          "fetched_on": "2026-09-03"
+        },
+        {
+          "url": "https://fairtiq.com/en/about-us",
+          "sha": "d42d0a04e49fe006",
+          "fetched_on": "2026-09-03"
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "agent:descriptions-00",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "ridango",
@@ -183534,7 +184123,79 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Idox writes software for government bodies and for industry, built around processes that have to satisfy regulation. On the government side that means planning and building control, environmental health and licensing, with further products for elections, social services and health information.",
+        "The regulatory case management line stretches across planning, building control, environmental health, trading standards, licensing and public sector housing. It is offered in the cloud or on premise, with a reporting layer that shows current operational figures. A second business handles address data, keeping records in the British Standard format and distributing national gazetteer datasets. Services can add their own local records with unique property and street reference numbers, so crews can be sent to places the national dataset does not list.",
+        "The customer base is local authorities across the United Kingdom. The gazetteer system is described as being in use at half of Great Britain's emergency services. Recent news announces a new chief executive as the company moves into private ownership."
+      ],
+      "quote": {
+        "text": "Our specialist software solutions power the performance of government and industry, driving productivity and a better experience for everyone.",
+        "url": "https://www.idoxgroup.com/about-us/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.idoxgroup.com",
+          "quote": "We build software for government and industry to work better and comply with regulations."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.idoxgroup.com",
+          "quote": "we deliver process driven software that underpins the management of planning & building control, environmental health and licensing procedures"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.idoxgroup.com/solutions/regulatory-services/",
+          "quote": "the entire regulatory services remit, including planning, building control, environmental health, trading standards, licensing and public sector housing processes"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.idoxgroup.com/solutions/regulatory-services/",
+          "quote": "Our new cloud-based analytics platform providing real-time information on the metrics that matter to you most."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.idoxgroup.com/solutions/address-data-solutions/emergency-services",
+          "quote": "cleansing, maintaining and sharing British Standard BS7666 address data and the Emergency Services Gazetteer"
+        },
+        {
+          "p": 1,
+          "s": 3,
+          "url": "https://www.idoxgroup.com/solutions/address-data-solutions/emergency-services",
+          "quote": "you can create local-only address records complete with Unique Property Reference Numbers (UPRN) and Unique Street Reference Numbers (USRN)"
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://www.idoxgroup.com/solutions/regulatory-services/",
+          "quote": "We are trusted by local authorities across the UK"
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://www.idoxgroup.com/solutions/address-data-solutions/emergency-services",
+          "quote": "Used by half of GB\u2019s emergency services"
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://www.idoxgroup.com",
+          "quote": "Jonathan Legdon has been appointed Chief Executive Officer as the company begins its next chapter under private ownership"
+        }
+      ],
+      "sources": [],
+      "written_on": "2026-12-08",
+      "by": "claude-opus-5:profile-batch-08",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "civica",
@@ -226045,7 +226706,91 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "H\u0101para sells classroom management software meant to keep students engaged and safe, whether they are in the room or learning remotely. The buyers are schools and districts, whose technology teams can block harmful, inappropriate or distracting content and set policies to match how classes are run.",
+        "Teachers see how students are using a Chrome or Edge browser, can look into their Google Drives, and can leave formative feedback. The monitoring piece, Highlights, gives educators visibility into browsing activity on Chromebooks. It can also be installed on Microsoft Edge at schools using Microsoft 365 for Education. Beyond the classroom view, designated staff are alerted to warning signs in student browsing and digital content so they can offer immediate help. A digital hall pass adds real-time visibility into student movement around the building.",
+        "The company puts its reach at 2.2 million learners. Those districts span more than 40 countries, with the majority in the United States, New Zealand, Australia and Canada. Pasadena Unified School District is among the districts named on the site. One customer story explains why Elizabethton City Schools chose the software."
+      ],
+      "quote": {
+        "text": "Manage digital distractions and student safety, with one solution",
+        "url": "https://hapara.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://hapara.com",
+          "quote": "H\u0101para offers classroom management software that keeps students safe and engaged, whether they are in the classroom or learning remotely."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://hapara.com",
+          "quote": "School and district technology teams can block harmful, inappropriate and distracting content and configure policies to align with learning needs."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://hapara.com",
+          "quote": "Educators can see exactly how students are using their Chrome or Edge browser, view their Google Drives, guide their learning, build positive relationships and provide formative feedback."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://hapara.com",
+          "quote": "H\u0101para Highlights is a Chromebook monitoring tool that provides educators with visibility into students\u2019 browsing activity."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://hapara.com",
+          "quote": "Yes, H\u0101para Highlights is a browser monitoring tool that can be installed on Microsoft Edge for schools using Microsoft 365 for Education."
+        },
+        {
+          "p": 1,
+          "s": 3,
+          "url": "https://hapara.com",
+          "quote": "Designated school and district staff are alerted to warning signs based on student browsing and digital content, allowing staff to provide immediate help."
+        },
+        {
+          "p": 1,
+          "s": 4,
+          "url": "https://hapara.com",
+          "quote": "Give school staff real-time visibility into student movement to make safety, accountability and instructional time a priority."
+        },
+        {
+          "p": 2,
+          "s": 0,
+          "url": "https://hapara.com",
+          "quote": "2.2 million learners"
+        },
+        {
+          "p": 2,
+          "s": 1,
+          "url": "https://hapara.com",
+          "quote": "majority in US, NZ, AU, CA"
+        },
+        {
+          "p": 2,
+          "s": 2,
+          "url": "https://hapara.com",
+          "quote": "Pasadena Unified School District"
+        },
+        {
+          "p": 2,
+          "s": 3,
+          "url": "https://hapara.com",
+          "quote": "Discover why Elizabethton City Schools chose H\u0101para"
+        }
+      ],
+      "sources": [],
+      "written_on": "2026-12-08",
+      "by": "claude-opus-5:profile-batch-08",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "typing-com",
@@ -282930,7 +283675,65 @@
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
     "competitors_none_found": false,
-    "board_owner": "WeaveGrid, Inc."
+    "board_owner": "WeaveGrid, Inc.",
+    "profile": {
+      "paragraphs": [
+        "WeaveGrid provides a DERMS platform called DISCO that gives utilities visibility and pinpoint control of local grid capacity wherever constraints hit. The software sends individualized signals to EVs, home batteries, and other flexible loads to align electric loads with network capacity. WeaveGrid operates distribution optimization programs that are meant to be cost-effective and support load growth on existing infrastructure.",
+        "WeaveGrid describes itself as an ecosystem enabler that helps utilities manage rapid load growth without overbuilding the grid. The company takes a grid-first approach to help utilities manage growth, improve the customer experience, and avoid unnecessary infrastructure upgrades."
+      ],
+      "quote": {
+        "text": "DISCO aligns electric loads with network capacity from the bottom up.",
+        "url": "https://www.weavegrid.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.weavegrid.com/",
+          "quote": "Our Distribution-Integrated System Capacity Orchestration (DISCO) software gives utilities visibility and pinpoint control of local grid capacity wherever constraints hit\u2014from individual transformers up to the bulk system."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.weavegrid.com/",
+          "quote": "By sending individualized signals to EVs, home batteries, and other flexible loads, DISCO automatically optimizes device charging schedules for transformer, feeder, and bulk-system limits."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.weavegrid.com/",
+          "quote": "WeaveGrid operates the largest distribution optimization programs in the country."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.weavegrid.com/about",
+          "quote": "WeaveGrid helps utilities manage rapid load growth without overbuilding the grid, ensuring reliable, cost-effective electrification at scale."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.weavegrid.com/about",
+          "quote": "We help utilities manage growth, improve the customer experience, and avoid unnecessary infrastructure upgrades."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.weavegrid.com/",
+          "sha": "9388f1e45b85a22b",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.weavegrid.com/about",
+          "sha": "d5548a73c36a643a",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "alpine-software-corp",
@@ -283729,7 +284532,48 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Honeywell develops devices, software and services for utilities as energy infrastructure becomes more digitized, connected and sustainable, aiming to help them manage increased complexity. Honeywell Smart Energy offerings are designed to enable utility operations to run efficiently, reliably and cost-effectively, spanning expert technicians who perform line locating and gas leak detection services as well as software that gathers data for actionable insights.",
+        "The company states its offerings add value across electric, gas and water systems, and that it operates across many countries with thousands of employees worldwide to meet utility needs."
+      ],
+      "quote": {
+        "text": "Honeywell Smart Energy devices, software and services are designed to enable utility operations to run efficiently, reliably and cost-effectively.",
+        "url": "https://automation.honeywell.com/us/en/products/smart-energy"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://automation.honeywell.com/us/en/products/smart-energy",
+          "quote": "Energy infrastructure, driven by widespread environmental and societal changes, is transforming to become more digitized, connected and sustainable."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://automation.honeywell.com/us/en/products/smart-energy",
+          "quote": "From expert technicians who perform line locating and gas leak detection services, to intelligent software that gathers data for actionable insights, our offerings add value across electric, gas and water systems."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://automation.honeywell.com/us/en/products/smart-energy",
+          "quote": "Operating in over 130 countries and employing 5,500+ experienced individuals worldwide, we can meet your evolving needs."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://automation.honeywell.com/us/en/products/smart-energy",
+          "sha": "e7b338b32b432056",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "blumira",
@@ -284303,7 +285147,64 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Checkr operates an AI-powered verification platform that combines AI with human experts to produce background check reports for hiring decisions. The platform also automates income, employment, and asset verification for mortgage lenders, and provides state agencies with real-time wage, self-employed, gig, education, and volunteer data for eligibility verification. Checkr additionally offers tenant screening, risk intelligence for insurance and platform companies, and a product called Continuous Checks that monitors workers' criminal and driving records on an ongoing basis.",
+        "Checkr's verifications support use cases across hiring, lending, leasing, and risk intelligence."
+      ],
+      "quote": {
+        "text": "The AI-powered verification platform for high-stakes decisions.",
+        "url": "https://checkr.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://checkr.com/",
+          "quote": "Checkr combines AI with human experts to ensure your reports are accurate, fast, and compliant every time."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://checkr.com/",
+          "quote": "Checkr provides state agencies real-time wage, self-employed, gig, education, and volunteer data at a fraction of legacy costs, improving accuracy, lowering risk, and empowering applicants."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://checkr.com/products/continuous-checks",
+          "quote": "Continuous Checks run in the background and notify you of reportable changes to your workers' records in real time"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://checkr.com/company",
+          "quote": "Checkr verifications support customers across multiple use cases."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://checkr.com/",
+          "sha": "ae69633caaaaeeab",
+          "fetched_on": null
+        },
+        {
+          "url": "https://checkr.com/company",
+          "sha": "4354f9a6d4825ada",
+          "fetched_on": null
+        },
+        {
+          "url": "https://checkr.com/products/continuous-checks",
+          "sha": "d79a3aeecb761ae5",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "dynatrace",
@@ -285130,7 +286031,75 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "SecurityScorecard offers an AI-driven platform for managing third-party cyber risk across an organization's vendor ecosystem. The platform, called TITAN AI, unifies continuous vendor monitoring, automated risk assessments, and threat intelligence into one workflow. It is built to run an end-to-end third-party risk management program rather than simply produce reports.",
+        "One product, TITAN Watch, gives organizations a security rating and continuously monitors the security posture of vendors and other third parties. The platform also includes AI agents that automate tasks such as portfolio analysis, outreach, remediation planning, and reporting for security teams."
+      ],
+      "quote": {
+        "text": "The AI operating system for end-to-end third-party cyber risk management. Continuous, predictive, and built to run the program, not just report on it.",
+        "url": "https://securityscorecard.com/platform/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://securityscorecard.com/",
+          "quote": "The AI-native operating system that modernizes TPRM and enables you to reduce risk."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://securityscorecard.com/",
+          "quote": "Continuous vendor monitoring, automated assessments, and risk intelligence on one platform."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://securityscorecard.com/platform/",
+          "quote": "The AI operating system for end-to-end third-party cyber risk management. Continuous, predictive, and built to run the program, not just report on it."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://securityscorecard.com/product/titan-watch/",
+          "quote": "Leverage security ratings for an objective, external assessments of an organization\u2019s cybersecurity posture, represented by letter grades."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://securityscorecard.com/",
+          "quote": "Unlock new levels of productivity with AI agents that automate tedious tasks like portfolio analysis, outreach, remediation planning, and reporting giving your team valuable time back in their day."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://securityscorecard.com/",
+          "sha": "c08a6b02f751ad92",
+          "fetched_on": null
+        },
+        {
+          "url": "https://securityscorecard.com/platform/",
+          "sha": "814c0bb70349be0f",
+          "fetched_on": null
+        },
+        {
+          "url": "https://securityscorecard.com/product/titan-watch/",
+          "sha": "d9e5e687aa18f37a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://securityscorecard.com/product/titan-assess/",
+          "sha": "f59bf4877010b1b5",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "zoom",
@@ -285743,7 +286712,59 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-04",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "CustomGuide offers customizable, LMS-ready training courses covering compliance, security, drugs and alcohol, bias and diversity, and professional skills topics. The company also provides branded cheat sheets, an AI-assisted course builder, skill assessments, and SCORM-compliant exports as part of an all-in-one training platform. Customers can customize and share these cheat sheets with their own logo for onboarding and everyday reference.",
+        "The homepage states the company is used by over 3,000 organizations, including schools and public libraries that left testimonials about the training."
+      ],
+      "quote": {
+        "text": "Like Canva \u2014 but for Courses.",
+        "url": "https://www.customguide.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.customguide.com/",
+          "quote": "Customizable, LMS-Ready Courses"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.customguide.com/about-us",
+          "quote": "We provide an all-in-one training solution that includes:"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.customguide.com/",
+          "quote": "Customize and share expert-designed cheat sheets with your logo \u2014 perfect for onboarding, support, and everyday reference."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.customguide.com/",
+          "quote": "Trusted by Over 3,000 Organizations"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.customguide.com/",
+          "sha": "991a486a371682bb",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.customguide.com/about-us",
+          "sha": "1fae9c1356bf2035",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "mentorapm",
@@ -286670,7 +287691,60 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "The company offers a cloud-native geospatial analysis platform intended to replace traditional GIS systems. The platform includes low-code tools for automated spatial analysis and prebuilt analytical components. It also provides AI agents that let users ask questions of their data and get answers without needing to be data analysts.",
+        "The platform is positioned for use across multiple industries, including insurance, financial services, retail, and transport and logistics, in addition to government. Customers cited on the page include an insurance division, a real estate advisory firm, an investment firm, and an automotive manufacturer's network development team."
+      ],
+      "quote": {
+        "text": "Beyond traditional GIS: scalable spatial analysis for all teams",
+        "url": "https://carto.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://carto.com/",
+          "quote": "The only 100% cloud-native GIS platform: no silos, no ETL, no governance compromises."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://carto.com/",
+          "quote": "Automated analysis with drag-and-drop interface"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://carto.com/",
+          "quote": "With CARTO's AI Agents, predictive growth insights move beyond data analysts and into the hands of every decision-maker."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://carto.com/",
+          "quote": "Optimizing fleets and planning mobility at scale is complex and resource-intensive."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://carto.com/",
+          "quote": "CARTO has allowed us to move away from disparate solutions to one single app to understand site performance across our dealership network in Europe, which has enabled us to be more data-driven & increase sales."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://carto.com/",
+          "sha": "65466cf337f62638",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "cavnue",
@@ -289024,7 +290098,75 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "NoRedInk is a writing platform built for Grades 3 to 12 that helps teachers deliver writing instruction through modeling, scaffolding, practice, and feedback. The platform includes adaptive skill-building exercises, lightweight writing prompts, scaffolded essays, and guided reviews that give students practice opportunities. It also offers a Language Support Suite with translations, simplified definitions, and text-to-speech to help English learners access grade-level writing tasks.",
+        "A dedicated elementary version for Grades 3 to 5 provides adaptive exercises, video-based tutorials, and flexible diagnostics tied to standards. NoRedInk Premium is sold only to schools and districts rather than to individual homeschool users or parents."
+      ],
+      "quote": {
+        "text": "NoRedInk is used in 60% of US school districts",
+        "url": "https://www.noredink.com/product/elementary-grades-3-5/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.noredink.com",
+          "quote": "NoRedInk simplifies the process of building strong writers and critical thinkers in Grades 3\u201312. Our platform equips teachers to deliver high-quality writing instruction by helping them engage students through writing cycles that incorporate modeling, scaffolding, practice, and feedback."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.noredink.com",
+          "quote": "Lightweight writing prompts, scaffolded essays, and guided reviews give students a variety of opportunities to put their skills into action."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.noredink.com",
+          "quote": "NoRedInk\u2019s Language Support Suite removes language barriers so EL students can focus on developing their ideas and writing skills, while giving teachers flexible tools to support diverse proficiency levels in one classroom."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.noredink.com/product/elementary-grades-3-5/",
+          "quote": "Adaptive exercises include video-based tutorials and targeted scaffolding."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.noredink.com/product/read-write-reason/",
+          "quote": "NoRedInk Premium is only available for purchase by schools and districts at this time."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.noredink.com",
+          "sha": "ed1d0bce0d04f057",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.noredink.com/product/overview/",
+          "sha": "9b198cb1d3a1e2bd",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.noredink.com/product/read-write-reason/",
+          "sha": "9e737f722a7d8714",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.noredink.com/product/elementary-grades-3-5/",
+          "sha": "438e991500dae581",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "otus",
@@ -292968,7 +294110,64 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-04",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "KorTerra provides cloud-based damage prevention software that manages the 811 ticket lifecycle for organizations responsible for underground infrastructure. The platform screens, routes, documents, and completes locate tickets, combining field productivity tools with risk controls and reporting. A Field App lets locators work tickets even with spotty connectivity, while a separate Risk Management capability tags high-risk tickets near critical assets for closer review.",
+        "Utilities, pipeline operators, telecommunications providers, municipalities, and contract locators use the platform to manage locate requests from intake through completion."
+      ],
+      "quote": {
+        "text": "KorTerra's solution is being used to prevent millions in asset damages across North America.",
+        "url": "https://korterra.com/products"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://korterra.com",
+          "quote": "KorTerra is cloud-based damage prevention software that helps utilities, pipeline operators, telecommunications providers, municipalities, and contract locators manage the 811 ticket lifecycle"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://korterra.com",
+          "quote": "The platform combines ticket workflows, field productivity, risk controls, and reporting to reduce late locates, unnecessary truck rolls, and excavation risk."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://korterra.com/products",
+          "quote": "KorTerra Risk Management identifies and tags high-risk tickets so your team can respond with the right level of attention."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://korterra.com",
+          "quote": "Utilities, pipeline operators, telecommunications providers, municipalities, and contract locators use KorTerra to manage the 811 ticket lifecycle."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://korterra.com",
+          "sha": "8e42d6924e22d362",
+          "fetched_on": null
+        },
+        {
+          "url": "https://korterra.com/products",
+          "sha": "905b19a64fb1ae7d",
+          "fetched_on": null
+        },
+        {
+          "url": "https://korterra.com/products/locate-management",
+          "sha": "0a50db9b8eaae805",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "topodot",
@@ -292997,7 +294196,75 @@
     "sells_to_gov": "yes",
     "buyer_source": "https://www.topodot.com/solutions/consulting",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "A Caltrans employee quote on the consulting page indicates a state transportation agency uses TopoDOT training and workflows, while engineering and GIS firms are also named as users."
+    "scope_note": "A Caltrans employee quote on the consulting page indicates a state transportation agency uses TopoDOT training and workflows, while engineering and GIS firms are also named as users.",
+    "profile": {
+      "paragraphs": [
+        "TopoDOT provides point cloud processing software that helps production teams extract deliverables from survey data for infrastructure projects. The software is applied to transportation corridor data, railway projects, and utility corridors, extracting features such as pavement, rail and catenary systems, and transmission towers. A separate tool called TopoShare organizes and governs survey data across acquisition methods including mobile mapping, terrestrial scanning, and UAV capture.",
+        "TopoDOT also offers consulting services to help organizations adopt its software and governance tools without disrupting active production work. The consulting work spans data organization, governance administration, deliverable production, and ongoing collaboration between survey and operations teams."
+      ],
+      "quote": {
+        "text": "For any LiDAR that we get, no matter what, we use TopoDOT for extraction, end product results, and deliverables.",
+        "url": "https://www.topodot.com/solutions/topodot"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.topodot.com/solutions/topodot",
+          "quote": "Industry-leading point cloud processing software built with the right balance of automation and control to move faster, deliver accurately, and scale production."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.topodot.com/solutions/topodot",
+          "quote": "Transform your transportation corridor data into high-quality digital twins. TopoDOT balances AI automation with precision, enabling your team to quickly extract accurate topographic deliverables and GIS assets from point clouds."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.topodot.com/solutions/toposhare",
+          "quote": "Eliminate siloed workflows across MLS, TLS, UAV, and other acquisition methods by organizing all project data within a single, governed system."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.topodot.com/solutions/consulting",
+          "quote": "Roll out TopoDOT workflows, TopoShare governance, and team standards while active production keeps moving."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.topodot.com/solutions/consulting",
+          "quote": "Standardize how incoming raw survey data is organized, tiled, and quality-assessed across governance and production so each project is ready for extraction work."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.topodot.com/",
+          "sha": "13bbaf7973e316c3",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.topodot.com/solutions/topodot",
+          "sha": "0581f3b85f018aca",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.topodot.com/solutions/toposhare",
+          "sha": "3ab7f67f0c8e1e62",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.topodot.com/solutions/consulting",
+          "sha": "4530222569527038",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-08",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "prepass",
