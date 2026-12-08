@@ -87015,7 +87015,7 @@ def check_the_nightly_reads_pages_in_its_build_step_only() -> int:
     if caps or (pr.MAX_CALLS, pr.MAX_USD) != (150, 1.00):
         errors += fail(f"the nightly's reader caps are moved ({caps}; page_reader.MAX_CALLS "
                        f"{pr.MAX_CALLS}, MAX_USD {pr.MAX_USD}) or the unquoted arm is set: a "
-                       f"night may spend 150 calls and $1.00 (measured $0.0025-$0.0037 a call), "
+                       f"night may spend 150 calls and $1.00 (measured $0.0026-$0.0037 a call), "
                        f"and raising either, or turning the unquoted arm on, is the owner's call "
                        f"- change this check with his word")
     ignore = (ROOT / ".gitignore").read_text().splitlines()

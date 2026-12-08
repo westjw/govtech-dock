@@ -212,8 +212,8 @@ jobs:
         # holds that). Until the secret exists the variable is empty, the
         # reader says "nothing read" and the board is byte for byte the board
         # a run without the flag builds. With it: at most 150 model calls and
-        # $1.00 a night (page_reader.MAX_CALLS / MAX_USD), about $0.38 to
-        # $0.56 when all 150 are used, at the measured $0.0025-$0.0037 a
+        # $1.00 a night (page_reader.MAX_CALLS / MAX_USD), about $0.39 to
+        # $0.56 when all 150 are used, at the measured $0.0026-$0.0037 a
         # call, and 900 s of the browser (--page-reader-budget). Its spend is logged to
         # data/llm_log.jsonl and its answers kept in data/page_reads.json, both
         # committed by the data commit below. A spend limit, a bad key or a
