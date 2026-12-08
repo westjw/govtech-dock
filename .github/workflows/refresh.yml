@@ -204,9 +204,26 @@ jobs:
         # step above and for the same measured reason: 6% of attempts yield.
         # The same GOVTECH_DOCK_UNIFY_NIGHT as the refresh step: a Unify board
         # it read whole is not asked again tonight (ats.UNIFY_NIGHT).
+        #
+        # THE PAGE READER IS ON HERE, AND ONLY HERE (owner, 2026-12-08: "keep
+        # building that up until its live"). --page-reader and PAGE_READER=1
+        # are two of its three switches; the third is the key, the repository
+        # secret ANTHROPIC_API_KEY, handed to THIS step and no other (selftest
+        # holds that). Until the secret exists the variable is empty, the
+        # reader says "nothing read" and the board is byte for byte the board
+        # a run without the flag builds. With it: at most 150 model calls and
+        # $1.00 a night (page_reader.MAX_CALLS / MAX_USD), about $0.30 to
+        # $0.55 at the measured $0.0026-$0.0037 a call, and 900 s of the
+        # browser (--page-reader-budget). Its spend is logged to
+        # data/llm_log.jsonl and its answers kept in data/page_reads.json, both
+        # committed by the data commit below. A spend limit, a bad key or a
+        # rate-limit storm stops it asking after three calls in a row come
+        # back with nothing; what it read before stands.
         env:
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
-        run: python scripts/build_board.py --render-budget 900
+          PAGE_READER: "1"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/build_board.py --render-budget 900 --page-reader
 
       - name: Record what is in the queues
         # AFTER the board is rebuilt, because half the queues are derived from

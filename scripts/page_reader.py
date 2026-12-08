@@ -143,6 +143,13 @@ MAX_TOKENS = 8_000              # the answer's room: 150 roles are ~6,800 tokens
 FRESH_DAYS = 14                 # an unchanged page is not asked again sooner
 MAX_CALLS = 150                 # per run, unless a flag or the env says less/more
 MAX_USD = 1.00
+# CALLS IN A ROW THAT CAME BACK WITH NOTHING AND COST NOTHING before the run
+# stops asking. That is the API refusing every call, not one page failing: the
+# Console's monthly spend limit or a credit balance run out (an HTTP 400 on
+# every call), a revoked key (401), a rate-limit storm (429 after llm.py's own
+# retries). Without it a night that hit the limit at call 20 asked 130 more
+# times, each one a logged failure and, for a 429, half a minute of backoff.
+FAILS_IN_A_ROW = 3
 THIN = 400                      # under this the plain page is a shell: draw it
 LISTINGS_SHARE = 0.5            # of the browser's time, for pages that listed roles
 # bump when PROMPT changes meaning: an answer to the old question is not an
@@ -1258,13 +1265,33 @@ class Budget:
     def __init__(self, max_calls: int = MAX_CALLS, max_usd: float = MAX_USD):
         self.max_calls, self.max_usd = int(max_calls), float(max_usd)
         self.calls, self.usd, self.said = 0, 0.0, False
+        self.failed, self.refused = 0, ""      # calls in a row with nothing back; why it stopped
 
     def full(self) -> str:
+        if self.refused:
+            return self.refused
         if self.calls >= self.max_calls:
             return f"{self.calls} calls, at this run's cap of {self.max_calls}"
         if self.usd >= self.max_usd:
             return f"${self.usd:.2f} spent, at this run's cap of ${self.max_usd:.2f}"
         return ""
+
+    def answered(self) -> None:
+        self.failed = 0
+
+    def nothing_back(self) -> None:
+        """A call that came back with no answer and cost nothing. FAILS_IN_A_ROW
+        of them and the run asks no more: the API is refusing (a spend limit,
+        a key, rate limits), and every page not asked keeps what is on file
+        (Reader._carry) - a night the limit hit is never a night the pages
+        were read as empty."""
+        self.failed += 1
+        if self.failed >= FAILS_IN_A_ROW and not self.refused:
+            self.refused = (f"{self.failed} calls in a row came back with nothing (the API "
+                            f"refused them: a spend limit, the key or rate limits); what is "
+                            f"on file stands")
+            print(f"  page reader: stopping - {self.refused}", flush=True)
+            self.said = True
 
 
 def caps_from(calls=None, usd=None) -> Budget:
@@ -1317,14 +1344,20 @@ def ask(page: dict, budget: Budget, *, model: str = MODEL) -> dict | None:
         return None
     except Exception as exc:                       # noqa: BLE001 - a reply llm.py could not read
         print(f"  page reader: the call failed ({type(exc).__name__})", flush=True)
+        budget.nothing_back()
         return None
     usd = max(0.0, llm.spent()[1] - before)
     budget.usd += usd
     if answer is None:
         if not usd:
+            # NOTHING CAME BACK AND NOTHING WAS PAID: llm.py logged why (an
+            # HTTP status). Three in a row is the API refusing, not a page.
+            budget.nothing_back()
             return None
+        budget.answered()
         return {"kind": "rejected", "roles": [], "dropped": 0, "usd": usd,
                 "why": "the answer was cut off or was not JSON"}
+    budget.answered()
     try:
         out = judge(answer, page)
     except Exception:                              # noqa: BLE001
@@ -1637,6 +1670,9 @@ def order(companies: list, cache: dict, today: str | None = None) -> list:
     return sorted(companies, key=rank)
 
 
+_NOT_OPENED = object()           # read_boards: a page not opened, the caps reached
+
+
 def read_boards(companies: list, *, today: str | None = None,
                 budget: Budget | None = None, draw_seconds: float = 600.0,
                 workers: int = 8, cache_path: pathlib.Path | None = None,
@@ -1676,33 +1712,53 @@ def read_boards(companies: list, *, today: str | None = None,
     for c in todo:
         rd.entry(c["id"], c["ats"]["ref"])         # a moved board's old answer goes
 
-    def plain(c):
-        if (cache.get(c["id"]) or {}).get("via") == "drawn":
+    def plain(c, full: bool):
+        e = cache.get(c["id"]) or {}
+        if e.get("via") == "drawn":
             return None
+        if full and e.get("kind") != "listings":
+            # THE CAPS ARE REACHED: this page could only be asked about, and
+            # nothing more will be asked tonight. A page that listed roles is
+            # still opened (unchanged, it is confirmed with no call).
+            return _NOT_OPENED
         try:
             return plain_view(c["ats"]["ref"], rd.homes[c["id"]])
         except Exception as exc:                   # noqa: BLE001 - told apart in Reader._view
             return exc
 
-    with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-        views = list(ex.map(plain, todo))
+    # THE PLAIN PAGES ARE TAKEN A FEW AT A TIME, IN THE ORDER, so a page is
+    # opened only while the caps have room to ask about it. They were all
+    # fetched up front: about 700 careers pages a night, of which 150 calls
+    # can be asked about at most - some 550 requests to other people's sites
+    # for nothing, every night, on top of the crawl's own read of each page.
+    step = max(1, workers) * 2
     out = {}
     try:
-        for c, v in zip(todo, views):
-            url = c["ats"]["ref"]
-            try:
-                # (a fetch that raised is handed in as it is: Reader._view
-                # tells a robots.txt refusal and a page that left the site,
-                # which both drop the entry, from a page that failed)
-                got = rd.read(c["id"], url, plain=v)
-            except Exception:                       # noqa: BLE001
-                # ONE PAGE DOES NOT END THE NIGHT. What the pages before it
-                # paid for is in the cache, and what is on file for this one
-                # is carried.
-                rd._count("failed")
-                got = rd._carry(c["id"], url)
-            if got is not None:
-                out[c["id"]] = got
+        with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+            for at in range(0, len(todo), step):
+                chunk = todo[at:at + step]
+                full = bool(rd.budget.full())
+                views = list(ex.map(lambda c: plain(c, full), chunk))
+                for c, v in zip(chunk, views):
+                    url = c["ats"]["ref"]
+                    try:
+                        if v is _NOT_OPENED:
+                            rd._count("not opened, the caps were reached")
+                            got = rd._carry(c["id"], url)
+                        else:
+                            # (a fetch that raised is handed in as it is:
+                            # Reader._view tells a robots.txt refusal and a
+                            # page that left the site, which both drop the
+                            # entry, from a page that failed)
+                            got = rd.read(c["id"], url, plain=v)
+                    except Exception:                       # noqa: BLE001
+                        # ONE PAGE DOES NOT END THE NIGHT. What the pages
+                        # before it paid for is in the cache, and what is on
+                        # file for this one is carried.
+                        rd._count("failed")
+                        got = rd._carry(c["id"], url)
+                    if got is not None:
+                        out[c["id"]] = got
     finally:
         if write:
             save_cache(cache, cache_path)
