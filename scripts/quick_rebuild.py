@@ -282,8 +282,10 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
         return [], crawl, None
 
     sled_only = bool(c.get("sled_only"))
-    held_here = c["id"] in bb.held_ids()     # roles.held_companies; a note of what waits is
-    read_in = bb.read_in_ids()               # not kept here: the next crawl writes them all
+    # HOLD UNTIL READ, the crawl's own rule (roles.hold_for); a note of what waits is not
+    # kept here: the next crawl writes them all
+    hold = bb.roles.hold_for(cid, bb.scope_profiles(strict=True))
+    read_in = bb.read_in_ids()
     fallback = gone.get("board_url")
     moved, drop, why = [], collections.Counter(), None
     for p in rows:
@@ -307,14 +309,14 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
         q.update(id=rid, opening_id=oid, company_id=cid, first_seen=generated)
         if bb.roles.not_a_listing(title, c["name"]):
             continue                    # not an opening; the crawl counts none
-        v = bb.out_of_scope(title, rid, oid, scope, sled_only, held_here and oid not in read_in)
+        v = bb.out_of_scope(title, rid, oid, scope, sled_only, hold, read_in)
         if v:
             drop[v] += 1
         else:
             moved.append(q)
     crawl["federal_dropped"] = ((crawl["federal_dropped"] or 0) + drop["federal"]) or None
-    # "unread" (a held company's role nobody has read) is counted with the off-topic ones,
-    # as the crawl counts it
+    # "unread" (a role nobody has read, at a company it waits at) is counted with the
+    # off-topic ones, as the crawl counts it
     crawl["offtopic_dropped"] = ((crawl["offtopic_dropped"] or 0) + drop["offtopic"]
                                  + drop["unread"]) or None
 
@@ -332,11 +334,12 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
     return moved, crawl, why
 
 
-def waiting_notes(prev_held: list, held_rows: list, held: set, on_file: set, scope: dict) -> list:
+def waiting_notes(prev_held: list, held_rows: list, waits, on_file: set, scope: dict) -> list:
     """The roles waiting to be read after this redraw (data/held_roles.json): the notes kept
-    before, for a company that is still held and still on file and whose role nobody has
-    ruled on since, plus what this redraw just set aside. A role ruled in or out leaves the
-    list (the next crawl shows the first); one note per opening."""
+    before, for a company still on file whose role nobody has ruled on since and that
+    still waits there (`waits(note)`: build_board.note_waits, the crawl's own rule), plus
+    what this redraw just set aside. A role ruled in or out leaves the list (the next
+    crawl shows the first: let_in_notes keeps its date); one note per opening."""
     notes: dict = {}
 
     def keep(r):
@@ -347,12 +350,22 @@ def waiting_notes(prev_held: list, held_rows: list, held: set, on_file: set, sco
 
     for r in prev_held:
         cid = r.get("company_id")
-        if (cid in held and cid in on_file and not scope.get(r.get("id"))
-                and not scope.get(r.get("opening_id"))):
+        if (cid in on_file and not scope.get(r.get("id"))
+                and not scope.get(r.get("opening_id")) and waits(r)):
             keep(r)
     for r in held_rows:
         keep(r)
     return list(notes.values())
+
+
+def let_in_notes(prev_let: list, prev_held: list, lets_in, on_file: set) -> list:
+    """The roles LET IN since they waited that no crawl has drawn yet (held_roles.json's
+    `let_in`): the ones the last crawl or redraw kept, and every note this redraw lets go
+    because the role was let in (`lets_in(note)`: build_board.note_let_in - ruled in,
+    read in, its company understood as government-first). A redraw cannot draw a row it
+    never stored, so the next crawl draws it, and dates it by this (FIRST SEEN, 2026-12-08)."""
+    return ([r for r in prev_let if r.get("company_id") in on_file]
+            + [r for r in prev_held if r.get("company_id") in on_file and lets_in(r)])
 
 
 def redraw() -> dict:
@@ -362,15 +375,17 @@ def redraw() -> dict:
     scope_path = bb.DATA / "scope_decisions.json"
     scope = json.loads(scope_path.read_text()) if scope_path.exists() else {}
     man = bb.load_manual()
-    # HOLD UNTIL READ (roles.held_companies): who waits, what waited, and what waits now
-    held = bb.held_ids(strict=True)     # a profile file that will not read stops the redraw
+    # HOLD UNTIL READ (roles.hold_for): who waits, what waited, and what waits now
+    profiles = bb.scope_profiles(strict=True)     # a file that will not read stops the redraw
     read_in = bb.read_in_ids()
     held_rows: list[dict] = []
     held_path = bb.DATA / "held_roles.json"
     try:
-        prev_held = (json.loads(held_path.read_text()).get("roles") or []) if held_path.exists() else []
-    except (OSError, json.JSONDecodeError):
-        prev_held = []
+        held_doc = json.loads(held_path.read_text()) if held_path.exists() else {}
+        prev_held = held_doc.get("roles") or []
+        prev_let = held_doc.get("let_in") or []
+    except (OSError, json.JSONDecodeError, AttributeError):
+        prev_held, prev_let = [], []
     # The same people's rulings a crawl honours (build_board.ruled_out): a
     # company ruled out of scope is not on file as far as the board knows.
     companies, man, ruled = bb.ruled_out(companies, man)
@@ -454,15 +469,16 @@ def redraw() -> dict:
             # ones the crawl dropped, and a row they would let back in was
             # never stored - that is a widening, and it waits.
             sled_only = bool(c.get("sled_only"))
+            hold = bb.roles.hold_for(cid, profiles)
             kept, drop = [], collections.Counter()
             for p in rows:
                 v = bb.out_of_scope(p["title"], p["id"], p["opening_id"], scope, sled_only,
-                                    cid in held and p["opening_id"] not in read_in)
+                                    hold, read_in)
                 if v:
                     drop[v] += 1
-                    # WAITING TO BE READ, not refused: keep a note of the seller, so the
-                    # review can still read it (the crawl does the same; "unread" is only
-                    # ever said of a seller)
+                    # WAITING TO BE READ, not refused: keep a note of the role, seller or
+                    # not, so the review can still read it (the crawl does the same; a
+                    # giant's non-seller is cut for good and was never stored)
                     if v == "unread" and not bb.roles.giant_drops(cid, p["title"]):
                         held_rows.append(bb.held_note(c, p["id"], p["opening_id"], p["title"],
                                                       p.get("location") or "", p.get("url"),
@@ -499,7 +515,9 @@ def redraw() -> dict:
     manual_count, manual_dupes = bb.merge_manual(postings, man, orgs, scope)
     bb.merge_hq(postings, bb.load_hq(), companies)
     nights, read_from = bb.history_first_seen()
-    bb.carry_first_seen(postings, prev.get("postings", []), nights)
+    # the notes' dates too, as the crawl carries them (a row on this board already has its
+    # date; a capture whose posting waited until now keeps the note's)
+    bb.carry_first_seen(postings, prev.get("postings", []) + prev_held + prev_let, nights)
     bb.fill_geography(postings)
     unique = bb.drop_identical(postings)
     identical = len(postings) - len(unique)
@@ -520,14 +538,23 @@ def redraw() -> dict:
     bodies = bb.detail_bodies(orgs)
     bb.strip_details(orgs)
 
-    # WHAT STILL WAITS: the notes the last crawl or redraw kept, for a company that is still
-    # held and still on file and whose role nobody has ruled on since, plus what this redraw
-    # just set aside. A role ruled in leaves the list (the next crawl shows it).
-    notes = waiting_notes(prev_held, held_rows, held, on_file, scope)
+    # WHAT STILL WAITS: the notes the last crawl or redraw kept, for a company still on file
+    # whose role nobody has ruled on since and still waits there, plus what this redraw just
+    # set aside. A role let in leaves the list (the next crawl shows it) for `let_in`, which
+    # keeps its date for that crawl.
+    by_id = {c["id"]: c for c in companies}
+    notes = waiting_notes(prev_held, held_rows,
+                          lambda r: bb.note_waits(r, by_id.get(r.get("company_id")), scope, profiles, read_in),
+                          on_file, scope)
+    let_in = let_in_notes(prev_let, prev_held,
+                          lambda r: bb.note_let_in(r, by_id.get(r.get("company_id")), scope, profiles, read_in),
+                          on_file)
+    # how many roles wait at each company, from these notes (the crawl sets it the same way)
+    bb.mark_waiting(payload["organizations"], notes)
     changed, new, removed = detail_changes(bodies)
     same = (_without_mark(payload) == _without_mark(prev))
     return {"payload": payload, "bodies": bodies, "prev": prev, "ruled": ruled,
-            "held_roles": notes,
+            "held_roles": notes, "let_in": let_in,
             "companies": companies, "waits": waits, "narrowed": narrowed,
             "off": off, "handed": handed,
             "restamped": restamped, "gone_rows": gone_rows,
@@ -660,6 +687,13 @@ def report(plan: dict) -> list[str]:
                    f"({len(plan['off'])}) - no card, no rows, no count:")
         for cid, why in plan["off"].items():
             out.append(f"    {names.get(cid, cid)} ({cid}): {why}")
+    notes = plan.get("held_roles") or []
+    if notes or plan.get("let_in"):
+        # HOLD UNTIL READ, every family since 2026-12-08: what waits, and how much of it the
+        # daily review reads (its sellers)
+        sellers = sum(1 for r in notes if bb.roles.is_quota_carrying(r.get("title") or ""))
+        out.append(f"  {len(notes)} role(s) wait to be read (data/held_roles.json), {sellers} of them "
+                   f"sellers; {len(plan.get('let_in') or [])} let in, waiting for a crawl to draw them")
     out.append("  board.json is drawn from the current inputs" if plan["drawn"]
                else "  board.json is NOT drawn from the current inputs")
     return out
@@ -683,7 +717,7 @@ def write(plan: dict) -> None:
     os.replace(tmp, path)
     # the roles waiting to be read, dated by the crawl (a redraw that changes nothing
     # writes the same bytes)
-    bb.write_held_roles(plan["held_roles"], prev["generated"])
+    bb.write_held_roles(plan["held_roles"], prev["generated"], let_in=plan.get("let_in"))
 
 
 def main(argv: list[str] | None = None) -> int:

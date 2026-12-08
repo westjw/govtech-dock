@@ -55,7 +55,8 @@ THE SAME METHOD, STEP FOR STEP (the local task's STEP 2-4):
     evidence. It lands only if both reads agree on who buys AND every quote is found
     by code on the page it names; otherwise there is no profile and a generic title
     there stays UNCLEAR. A new mixed or business-first profile puts the company under
-    HOLD UNTIL READ, which takes its unread sellers off the public board, so profiles
+    HOLD UNTIL READ, which takes its unread sellers off the public board (its other
+    roles wait until its profile says government-first: 2026-12-08), so profiles
     are capped (--max-profiles, and PROFILE_SHARE of the dollars) and every one landed
     is named in the run's summary;
   - verdicts land through scope_review.apply (the look, then --write) and profiles
@@ -1123,7 +1124,7 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
     if again:
         skip = {it["opening_id"] for it in again}
         items = [it for it in items if it["opening_id"] not in skip]
-    ops = sr.board_default(board)
+    ops = sr.review_set(board)
     listing = listings(ops, [cos[c] for c in {it["company_id"] for it in items} if c in cos])
     verdicts = []
     for cid, its in order(items):
@@ -1232,13 +1233,15 @@ def summary(report: dict, budget: Budget, today: str) -> str:
     unclear = [r for r in ok if r["verdict"] == "UNCLEAR"]
     board_ops = {}
     if unclear:
-        board_ops = sr.board_default(sr.with_held(sr.read_json("board.json", {}), sr.held_notes()))
+        board_ops = sr.review_set(sr.with_held(sr.read_json("board.json", {}), sr.held_notes()))
     lines += ["", f"### Unclear today ({len(unclear)})"]
     lines += [f"- {r['company']}: {r['title']} - {(board_ops.get(r['opening_id']) or [{}])[0].get('url') or 'no link'}"
               for r in unclear] or ["- none"]
     lines += ["", f"### Company profiles landed ({len(report['profiles'])})"]
     lines += [f"- {name} ({cid}): {buyers}, {conf} confidence"
-              + (" - its unread sellers now wait until read" if buyers in roles.HOLD_BUYERS else "")
+              + (" - its unread roles now wait until read" if buyers in roles.HOLD_BUYERS
+                 else " - its roles that are not sellers' now show (2026-12-08)"
+                 if buyers in roles.STAFF_SHOW_BUYERS else "")
               for cid, name, buyers, conf in report["profiles"]] or ["- none"]
     if report["profiles_skipped"]:
         lines += ["", "### Profiles not landed"]

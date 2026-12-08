@@ -15133,6 +15133,34 @@ FEDERAL_CASES = [
     ("Account Executive, Department of War", True),
     ("Sales Executive, U.S. Army Accounts", True),
     ("Account Manager, Space Force and Air Force", True),
+    # CLEARANCE AND COMMAND WORDS (2026-12-08): every family is on the board now, and an
+    # engineer's title says federal in these. Unison's and Meridian's were on the 12-07 board.
+    ("Configuration Management and Test Analyst (TS/SCI + Full Scope Poly)", True),
+    ("Technical Consultant (Highly Cleared - TS/SCI - CI Poly Eligible)", True),
+    ("Senior Learning Systems Consultant | TS/SCI Full Scope Poly", True),
+    ("Software Engineer (TS-SCI)", True),
+    ("Systems Engineer, TS / SCI", True),
+    ("Network Engineer - Top Secret", True),
+    ("Data Scientist (Secret Clearance)", True),
+    ("Help Desk Technician - Active Security Clearance Required", True),
+    ("Polygraph Examiner", True),
+    ("Software Engineer (Cleared)", True),
+    ("Cleared Software Engineer", True),
+    ("Director of Business Development, USSOCOM", True),
+    ("Program Manager, SOCOM", True),
+    ("Solutions Architect - INDOPACOM", True),
+    # ...and the words that are NOT federal: a state's Department of Human Services, the
+    # authorisations states buy on too, a secretary, a retailer's or a customs clearance
+    ("Account Executive, Department of Human Services", False),
+    ("Implementation Manager - DHS Programs", False),
+    ("FedRAMP Compliance Engineer", False),
+    ("StateRAMP Security Analyst", False),
+    ("Executive Secretary", False),
+    ("Account Manager, Secretary of State Offices", False),
+    ("Clearance Specialist", False),
+    ("Customs Clearance Coordinator", False),
+    ("Uncleared Funds Analyst", False),
+    ("Secret Shopper Program Manager", False),
     # not the Pentagon: a company, an ordinary word
     ("Sales Executive, Dow Jones", False),
     ("Account Executive, Air Quality Monitoring", False),
@@ -17146,6 +17174,10 @@ def check_the_daily_scope_review_reads_once_and_rules_only_on_quotes() -> int:
     never overwritten), one not on the board, one with no reason, and a B2B
     or FEDERAL call with no quote; it accepts SLED, MIXED and UNCLEAR without
     one. And the record on file covers every opening on today's default.
+    The review reads SELLERS only though the board carries every SLED role
+    since 2026-12-08 (scope_review.review_set): a waiting note that is not a
+    seller's (quota_carrying false) never reaches pending, brief, plan, unclear
+    or a second look.
     """
     import scope_review as sr
     errors = 0
@@ -17183,6 +17215,31 @@ def check_the_daily_scope_review_reads_once_and_rules_only_on_quotes() -> int:
         errors += fail(f"a verdict that keeps a role needs no quote: {bad2}")
     if sr.plan([{"opening_id": "acme::AE", "verdict": "SLED", "why": ""}], board, scope, reviews)[0]:
         errors += fail("a verdict with no reason was accepted")
+    # A NON-SELLER'S NOTE IS NEVER READ (2026-12-08): every family waits now, the review still
+    # reads sellers only (its cap and prompts are a seller's; widening it is the owner's spend)
+    import build_board as bb
+    eng = bb.held_note({"id": "dco", "name": "Dco"}, "dco::Software Engineer::1", "dco::Software Engineer",
+                       "Software Engineer", "Austin, TX", "https://d.test/1", "2026-12-01", True)
+    ae = bb.held_note({"id": "dco", "name": "Dco"}, "dco::Account Executive::1", "dco::Account Executive",
+                      "Account Executive", "Austin, TX", "https://d.test/2", "2026-12-01", True)
+    if eng["quota_carrying"] is not False or eng["family"] != "engineering":
+        errors += fail(f"a waiting engineer's note does not say it is an engineer and not a seller: {eng}")
+    waited = sr.with_held(board, [eng, ae])
+    due = {k: {"verdict": "UNCLEAR", "on": "2026-11-01"} for k in (eng["opening_id"], ae["opening_id"])}
+    if eng["opening_id"] in sr.pending(waited, scope, reviews) \
+            or eng["opening_id"] in sr.pending(waited, scope, due, frozenset(due), "2026-12-08") \
+            or eng["opening_id"] in sr.review_set(waited) \
+            or ae["opening_id"] not in sr.pending(waited, scope, reviews):
+        errors += fail("a waiting role that is not a seller's reached the daily review, or a waiting seller did not")
+    if eng["opening_id"] in {o["opening_id"] for o in sr.brief(waited, [{"id": "dco", "description": "d"}],
+                                                              scope, reviews, fetch=False,
+                                                              waiting={eng["opening_id"]})["openings"]}:
+        errors += fail("a waiting engineer is in the review's brief")
+    if not dict(sr.plan([{"opening_id": eng["opening_id"], "verdict": "SLED", "why": "w", "quote": "q"}],
+                        waited, scope, reviews)[1]).get(eng["opening_id"]):
+        errors += fail("plan accepted a verdict on a waiting engineer the review never offered")
+    if sr.board_default is not sr.review_set:
+        errors += fail("scope_review.board_default is no longer the review's set under its old name")
     # the record on file: every opening on today's default was ruled or read
     live = json.loads((DATA / "board.json").read_text())
     left = sr.pending(live, json.loads((DATA / "scope_decisions.json").read_text()),
@@ -18254,7 +18311,7 @@ def check_a_ruling_on_one_requisition_covers_the_role() -> int:
         reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
         asked = {k for _kind, user in w.asks for k in _rr_openings(user)}
     gone = [rid for rid in (f"{_RR_ACME_AE}::x", f"{_RR_ACME_AE}::y")
-            if bb.out_of_scope("Account Executive", rid, _RR_ACME_AE, scope, sled_only=False, held=False)]
+            if bb.out_of_scope("Account Executive", rid, _RR_ACME_AE, scope, sled_only=False, hold=None)]
     if scope != person or _RR_ACME_AE in reviews or _RR_ACME_AE in asked or gone:
         errors += fail(f"the CI reviewer asked about {sorted(asked)} and left scope {sorted(scope)}, requisitions "
                        f"off {gone}: a person's ruling on one requisition covers the role, and no reader rules it")
@@ -18685,18 +18742,20 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
     and the companies profiled mixed or business-first (not government-first, not unknown,
     not a company with no profile); build_board.out_of_scope says "unread" for a SELLER at
     a held company that nobody has ruled on and whose title does not place it in the
-    public sector, and says nothing for the same title anywhere else, for a role that is
-    not a seller's, for a title that says SLED or SLG or state and local (Indiana and New
-    Mexico are states, not countries), and for a role a person ruled in; federal still
+    public sector, and says nothing for the same title at a company that does not hold its
+    sellers, for a title that says SLED or SLG or state and local (Indiana and New
+    Mexico are states, not countries), and for a role a person ruled in (a role that is
+    not a seller's waits too since 2026-12-08:
+    check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood); federal still
     wins, a ruling out still wins, and a title in another country's public sector still
     waits; read_in_ids shows a role read as SLED or MIXED WITH the role's own words and not
     one read on the vendor's word alone; the notes of what waits are one per opening (the
     US-leaning posting), the same bytes on a rerun, and kept for a company whose board did
     not answer; quick_rebuild keeps a note only while its company is held and nobody has
-    ruled on it; the review reads the roles that wait, and reads one again when its first
-    read was UNCLEAR a fortnight ago or had no quote; the callers of out_of_scope pass the
-    held set; a hand capture is exempt; and the files that are drawn are registered as
-    generated.
+    ruled on it and it still waits there (build_board.note_waits); the review reads the
+    sellers that wait, and reads one again when its first read was UNCLEAR a fortnight ago
+    or had no quote; the callers of out_of_scope pass the company's hold; a hand capture is
+    exempt; and the files that are drawn are registered as generated.
     """
     import tempfile
     import build_board as bb
@@ -18712,6 +18771,9 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
         errors += fail(f"held_companies is {sorted(got)}; the giants and a mixed or business-first "
                        f"profile hold, nothing else does")
     seller, engineer = "Account Executive", "Senior Software Engineer"
+    # the hold of a company that holds its sellers (a mixed profile), and of one that does not
+    # (no profile: its sellers show, its other roles wait - the other check's question)
+    held_hold, free_hold = roles.hold_for("x", {"x": {"buyers": "mixed"}}), roles.hold_for("x", {})
     cases = [
         (dict(title=seller), "unread", "a seller nobody read"),
         (dict(title="Account Executive, SLG"), None, "SLG in the title"),
@@ -18725,7 +18787,7 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
         (dict(title="Account Executive - SLED - Indianapolis"), None, "Indianapolis is not India"),
         (dict(title="Account Executive, Public Sector - India"), "unread", "India is another country"),
         (dict(title="Account Executive, Public Sector - Mexico City"), "unread", "Mexico is another country"),
-        (dict(title=engineer), None, "a role that is not a seller's"),
+        (dict(title=engineer), "unread", "a role that is not a seller's waits at a held company too (2026-12-08)"),
         (dict(title=seller, scope={"x::" + seller: {"in_scope": True}}), None, "ruled in"),
         (dict(title=seller, scope={"x::" + seller: {"in_scope": False}}), "offtopic", "ruled out"),
         (dict(title="Account Executive - Federal Civilian"), "federal", "federal first"),
@@ -18737,7 +18799,8 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
     for kw, want, what in cases:
         kw = dict(kw)
         title, scope, held = kw.pop("title"), kw.pop("scope", {}), kw.pop("held", True)
-        v = bb.out_of_scope(title, "x::" + title + "::r", "x::" + title, scope, kw.get("sled_only", False), held)
+        v = bb.out_of_scope(title, "x::" + title + "::r", "x::" + title, scope, kw.get("sled_only", False),
+                            held_hold if held else free_hold)
         if v != want:
             errors += fail(f"out_of_scope says {v!r} for {what} ({title!r}); it should say {want!r}")
     # a role already read shows: with the role's own words, not on the vendor's word alone
@@ -18753,18 +18816,22 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
         try:
             read_in = bb.read_in_ids()
             (tmp / "scope_profiles.json").write_text("{not json")
-            damaged = bb.held_ids()
+            said = io.StringIO()
+            with contextlib.redirect_stderr(said):
+                damaged = bb.held_ids()
         finally:
             bb.DATA = keep
     if read_in != {"x::AE", "x::AM"}:
         errors += fail(f"read_in_ids is {sorted(read_in)}; only a SLED or MIXED read with a quote shows a role")
-    if damaged != set(roles.SLED_GIANTS):
-        errors += fail("a damaged scope_profiles.json should leave only the giants held")
+    if damaged != set(roles.SLED_GIANTS) or "will not read" not in said.getvalue():
+        errors += fail("a damaged scope_profiles.json should leave only the giants held, and say so")
     # the notes of what waits
     c = {"id": "x", "name": "X"}
-    n1 = bb.held_note(c, "x::AE::1", "x::AE", "AE", "Austin, TX", "https://x.test/1", "2026-11-30", True)
-    n2 = bb.held_note(c, "x::AE::0", "x::AE", "AE", "Munich", "https://x.test/0", "2026-11-30", False)
-    n3 = bb.held_note({"id": "a", "name": "A"}, "a::AE::1", "a::AE", "AE", "", "https://a.test", "2026-11-30", None)
+    n1 = bb.held_note(c, "x::AE::1", "x::AE", seller, "Austin, TX", "https://x.test/1", "2026-11-30", True)
+    n2 = bb.held_note(c, "x::AE::0", "x::AE", seller, "Munich", "https://x.test/0", "2026-11-30", False)
+    n3 = bb.held_note({"id": "a", "name": "A"}, "a::AE::1", "a::AE", seller, "", "https://a.test", "2026-11-30", None)
+    if (n1["quota_carrying"], n1["family"], n1["seniority"]) != (True, roles.family(seller), roles.seniority(seller)):
+        errors += fail(f"a seller's note does not carry its own seller flag, family and seniority: {n1}")
     with tempfile.TemporaryDirectory() as tmp:
         path = pathlib.Path(tmp) / "held_roles.json"
         k = bb.write_held_roles([n2, n3, n1], "2026-11-30", path)
@@ -18777,13 +18844,22 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
             errors += fail("the notes are not sorted by company")
         if [r["id"] for r in notes if r["company_id"] == "x"] != ["x::AE::1"]:
             errors += fail("the note that stands for an opening is not its US-leaning posting")
-    keep = qr.waiting_notes([n1, n3, dict(n3, company_id="gone", opening_id="gone::AE")], [], {"x", "a"}, {"x", "a"},
-                            {"a::AE": {"in_scope": True}})
+    n4 = bb.held_note({"id": "b", "name": "B"}, "b::AE::1", "b::AE", seller, "", "https://b.test", "2026-11-30", None)
+    keep = qr.waiting_notes([n1, n3, n4, dict(n3, company_id="gone", opening_id="gone::AE")], [],
+                            lambda r: r["company_id"] != "b", {"x", "a", "b"}, {"a::AE": {"in_scope": True}})
     if [r["opening_id"] for r in keep] != ["x::AE"]:
-        errors += fail(f"waiting_notes kept {[r['opening_id'] for r in keep]}; a role ruled on, one at a "
-                       f"company no longer held or on file, leaves the list")
-    if [r["id"] for r in qr.waiting_notes([n2], [n1], {"x"}, {"x"}, {})] != ["x::AE::1"]:
+        errors += fail(f"waiting_notes kept {[r['opening_id'] for r in keep]}; a role ruled on, one that no "
+                       f"longer waits at its company, one at a company no longer on file, leaves the list")
+    if [r["id"] for r in qr.waiting_notes([n2], [n1], lambda r: True, {"x"}, {})] != ["x::AE::1"]:
         errors += fail("waiting_notes did not keep the US-leaning posting of an opening")
+    # note_waits is out_of_scope's own answer for a kept note: a seller at a company that stopped
+    # holding (profiled government-first since) no longer waits, nor does a role ruled in
+    cos = {"x": {"id": "x", "name": "X"}}
+    if not bb.note_waits(n1, cos["x"], {}, {"x": {"buyers": "mixed"}}, set()) \
+            or bb.note_waits(n1, cos["x"], {}, {"x": {"buyers": "government-first"}}, set()) \
+            or bb.note_waits(n1, cos["x"], {"x::AE": {"in_scope": True}}, {"x": {"buyers": "mixed"}}, set()) \
+            or bb.note_waits(n1, None, {}, {}, set()):
+        errors += fail("note_waits is not out_of_scope's answer for a kept note at its company today")
     # the review reads the roles that wait, and reads one again when it is due
     board = sr.with_held({"postings": []}, [n1, n3])
     if sorted(sr.pending(board, {}, {})) != ["a::AE", "x::AE"]:
@@ -18830,29 +18906,32 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
                 pass
         finally:
             bb.DATA = keep
-    # the places that ask out_of_scope pass the held set, and a hand capture is exempt
-    for path, pins in (("build_board.py", ('c["id"] in held and oid not in read_in)',)),
-                       ("quick_rebuild.py", ("held_here and oid not in read_in)",
-                                             'cid in held and p["opening_id"] not in read_in)'))):
+    # the places that ask out_of_scope pass the company's hold and the reads, and a hand capture
+    # is exempt
+    for path, pins in (("build_board.py", ('out_of_scope(title, rid, oid, scope, sled_only, hold_of(c["id"]), read_in)',)),
+                       ("quick_rebuild.py", ("out_of_scope(title, rid, oid, scope, sled_only, hold, read_in)",
+                                             "hold = bb.roles.hold_for(cid, profiles)"))):
         src = (ROOT / "scripts" / path).read_text()
         for pin in pins:
             if pin not in src:
-                errors += fail(f"{path} no longer passes the held set to out_of_scope ({pin!r})")
+                errors += fail(f"{path} no longer passes the company's hold to out_of_scope ({pin!r})")
     import inspect
-    if "held_ids" in inspect.getsource(bb.merge_manual):
+    msrc = inspect.getsource(bb.merge_manual)
+    if "held_ids" in msrc or "hold_for" in msrc or "read_in_ids" in msrc or "scope_profiles" in msrc:
         errors += fail("merge_manual asks the hold about a hand capture; a person's capture is exempt")
     # the crawl's note-keeping, pinned in its own source: a board that did not answer keeps its notes,
     # answered means what boards_read means (fetch_err, not the rewritten err), a company ruled out
     # keeps none, a note keeps its date, and the notes are written where board.json is
     src = (ROOT / "scripts" / "build_board.py").read_text()
-    for pin in ("held_rows += [r for r in prev_notes if r.get(\"company_id\") in held",
+    for pin in ("if note_waits(r, by_id.get(cid), scope, profiles, read_in):\n            held_rows.append(r)",
+                "if cid not in on_file_ids or cid in answered:",
                 "boards_read += 1\n            # the board answered THIS run",
                 "answered.add(c[\"id\"])", "on_file_ids -= set(ruled)", "prev_first.get(rid) or today",
-                "waiting = write_held_roles(held_rows, today)"):
+                "waiting = write_held_roles(held_rows, today, let_in=let_in)"):
         if pin not in src:
             errors += fail(f"build_board.py no longer has {pin!r}, so a crawl would lose or misdate what waits")
     qsrc = (ROOT / "scripts" / "quick_rebuild.py").read_text()
-    if 'held_ids(strict=True)' not in qsrc:
+    if 'profiles = bb.scope_profiles(strict=True)' not in qsrc:
         errors += fail("a redraw no longer stops on a profile file that will not read")
     if 'bb.write_held_roles(plan["held_roles"]' not in qsrc:
         errors += fail("a redraw no longer writes the roles that wait: the roles it set aside would be lost")
@@ -18867,14 +18946,241 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
     if path.exists():
         doc = json.loads(path.read_text())
         for r in doc.get("roles", []):
-            if not (r.get("opening_id") and r.get("company_id") and r.get("title") and r.get("quota_carrying")):
+            if not (r.get("opening_id") and r.get("company_id") and r.get("title")
+                    and isinstance(r.get("quota_carrying"), bool)):
                 errors += fail(f"held_roles.json carries a note with no opening, company, title or seller flag: {r}")
+                break
+        for r in doc.get("let_in", []):
+            if not (r.get("id") and r.get("company_id") and r.get("first_seen")):
+                errors += fail(f"held_roles.json carries a let_in entry with no id, company or date: {r}")
                 break
         import privacy
         if privacy.addresses(json.dumps(doc)):
             errors += fail("held_roles.json carries an e-mail address")
     return errors
 
+
+def check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood() -> int:
+    """EVERY SLED ROLE, NOT ONLY SELLERS (owner, 2026-12-08): a role that is not a seller's
+    shows only where its company or its title places it in SLED.
+
+    He said "the point of sledjobs is bigger than just sales. sales is for me" and chose
+    "All SLED roles" for the list's default; his rules of 2026-11-30 ("you have to
+    understand what the company does before you decide how to approach the jobs", "hide
+    until read") carry over to every family. Driven with no network and nothing written,
+    through build_board.out_of_scope and roles.hold_for, the one rule the crawl and the
+    redraw both apply: a non-seller at a GOVERNMENT-FIRST company that is not a giant
+    shows, unless its title carries one of that profile's own federal_markers (whole-word,
+    any case, a bracketed note and a sentence are no marker, " / " splits two; the
+    profile's non_gov_markers are never applied); it WAITS ("unread") at a mixed,
+    business-first or unknown company, at a giant, and at a company with no profile; a
+    title that places it in the public sector shows it anywhere, but not another
+    country's; a person's ruling wins both ways and a reader's read-in shows it; sled_only
+    and federal are unchanged; a giant's non-seller is still cut by the giant cut where
+    the crawl reads it (counted there, never noted); sellers are untouched; and a profile
+    file that will not read fails OPEN on a crawl (the giants hold, what already waits
+    keeps waiting, everything else shows) and stops a redraw.
+    """
+    import build_board as bb
+    import roles
+    errors = 0
+    eng, ae = "Senior Software Engineer", "Account Executive"
+    gov = {"buyers": "government-first",
+           "federal_markers": ["FHWA (only appears as a funding program behind state DOT deployments, not as a c",
+                               "GSA / federal agency", "ICE", "none found on any of the company's pages read"],
+           "non_gov_markers": ["Enterprise ERP"]}
+    profiles = {"g": gov, "m": {"buyers": "mixed"}, "b": {"buyers": "business-first"},
+                "u": {"buyers": "unknown"}, "axon": {"buyers": "government-first"}}
+    hold = {cid: roles.hold_for(cid, profiles) for cid in ("g", "m", "b", "u", "none", "oracle", "axon")}
+    if hold["g"].staff or hold["g"].sellers or not all(hold[c].staff for c in ("m", "b", "u", "none", "oracle", "axon")):
+        errors += fail(f"hold_for: only a government-first company that is no giant shows its staff: {hold}")
+    if not (hold["m"].sellers and hold["b"].sellers and hold["oracle"].sellers and hold["axon"].sellers) \
+            or hold["u"].sellers or hold["none"].sellers or hold["g"].sellers:
+        errors += fail("hold_for changed who holds a SELLER: the giants and mixed or business-first profiles, no other")
+    cases = [
+        ("g", eng, None, "an engineer at a government-first company"),
+        ("g", "Customer Success Manager", None, "customer success at a government-first company"),
+        ("g", "Enterprise ERP Implementation Consultant", None, "the profile's non_gov_markers are not applied"),
+        ("g", "Software Engineer, FHWA Programs", "unread", "a federal marker of its own profile (the bracket is no part of it)"),
+        ("g", "GSA Schedule Analyst", "unread", "a marker on one side of ' / '"),
+        ("g", "Federal Agency Liaison", "federal", "FEDERAL_ROLE first"),
+        ("g", "ICE Contract Program Manager", "unread", "a short marker, whole-word"),
+        ("g", "Service Desk Analyst", None, "'ICE' inside 'Service' is no marker"),
+        ("g", "Engineer, none found on any of the company's pages read", None, "a sentence in the list is no marker"),
+        ("g", ae, None, "a seller at a government-first company, as before"),
+        ("m", eng, "unread", "an engineer at a mixed company"),
+        ("b", eng, "unread", "an engineer at a business-first company"),
+        ("u", eng, "unread", "an engineer at a company profiled unknown"),
+        ("none", eng, "unread", "an engineer at a company nobody has profiled"),
+        ("axon", eng, "unread", "an engineer at a giant that is government-first (the giant wins)"),
+        ("none", ae, None, "a seller at a company nobody has profiled shows, as before"),
+        ("m", ae, "unread", "a seller at a mixed company waits, as before"),
+        ("m", "Software Engineer, State and Local Government", None, "a title that places it, at a mixed company"),
+        ("none", "Implementation Consultant - K-12", None, "a title that places it, at an unprofiled company"),
+        ("b", "Data Analyst, Public Sector", None, "a title that places it, at a business-first company"),
+        ("m", "Public Sector Engineer - UK", "unread", "another country's public sector does not place it"),
+        ("none", "Solutions Engineer, Public Sector - Canada", "unread", "nor in Canada"),
+    ]
+    for cid, title, want, what in cases:
+        v = bb.out_of_scope(title, f"{cid}::{title}::r", f"{cid}::{title}", {}, False, hold[cid], frozenset())
+        if v != want:
+            errors += fail(f"out_of_scope says {v!r} for {what} ({title!r} at {cid!r}); it should say {want!r}")
+    # a ruling wins both ways, a read shows it, sled_only and a hand capture are as they were
+    oid = "none::" + eng
+    if bb.out_of_scope(eng, oid + "::r", oid, {oid: {"in_scope": True}}, False, hold["none"]) is not None:
+        errors += fail("a person's ruling in does not show an engineer at an unprofiled company")
+    goid = "g::" + eng
+    if bb.out_of_scope(eng, goid + "::r", goid, {goid + "::r": {"in_scope": False}}, False, hold["g"]) != "offtopic":
+        errors += fail("a person's ruling out does not take an engineer off at a government-first company")
+    if bb.out_of_scope(eng, oid + "::r", oid, {}, False, hold["none"], {oid}) is not None:
+        errors += fail("a reader's read-in does not show a role that is not a seller's")
+    for title, want in ((eng, "offtopic"), ("Software Engineer, Public Sector", None), ("Account Executive", "offtopic")):
+        if bb.out_of_scope(title, "s::" + title + "::r", "s::" + title, {}, True, hold["none"]) != want:
+            errors += fail(f"sled_only no longer keeps its own word for {title!r} (every family, unchanged)")
+    if bb.out_of_scope(eng, oid + "::r", oid, {}, False) is not None:
+        errors += fail("a posting with no hold (a hand capture) waits; a person's capture is exempt")
+    # the giant cut is where it was: a giant's non-seller is cut, counted as the cut counts it,
+    # and never noted (the crawl turns its "unread" back to the cut)
+    if not roles.giant_drops("oracle", eng) or roles.giant_drops("oracle", ae):
+        errors += fail("roles.giant_drops no longer cuts a giant's non-seller and keeps its seller")
+    src = _code_only(ROOT / "scripts" / "build_board.py")
+    body = src[src.find("\ndef main("):]
+    loop = body[body.find("why = out_of_scope("):]
+    if not re.search(r'if why == "unread" and roles\.giant_drops\(c\["id"\], title\):\s*why = None', loop) \
+            or loop.find("giant_cut(c, title, giants_cut)") < 0:
+        errors += fail("the crawl no longer hands a giant's non-seller to the giant cut, so the cut's "
+                       "nightly count and its notes would change")
+    # the crawl and the redraw ask the same function, with the company's hold
+    qsrc = _code_only(ROOT / "scripts" / "quick_rebuild.py")
+    if body.count("out_of_scope(") < 1 or qsrc.count("bb.out_of_scope(") < 2 \
+            or "roles.hold_for(" not in body or qsrc.count("bb.roles.hold_for(") < 2:
+        errors += fail("the crawl and the redraw no longer both ask out_of_scope with roles.hold_for")
+    # a note says what kind of role waits
+    n = bb.held_note({"id": "none", "name": "None"}, oid + "::r", oid, eng, "Austin, TX", "https://n.test/1",
+                     "2026-12-01", True)
+    if (n["quota_carrying"], n["family"], n["seniority"]) != (False, roles.family(eng), roles.seniority(eng)):
+        errors += fail(f"a waiting engineer's note does not carry its own family, seniority and seller flag: {n}")
+    # the marker pattern
+    pat = roles.federal_marker_pattern(gov["federal_markers"])
+    if pat is None or {m.lower() for m in re.findall(r"[A-Za-z][A-Za-z ]*", pat.pattern.replace(r"\s+", " "))} \
+            < {"fhwa", "gsa", "ice"}:
+        errors += fail(f"federal_marker_pattern did not keep FHWA, GSA and ICE: {pat and pat.pattern}")
+    if roles.federal_marker_pattern([]) is not None or roles.federal_marker_pattern("Federal") is not None \
+            or roles.federal_marker_pattern(["x", "(a note)", None]) is not None:
+        errors += fail("federal_marker_pattern made a pattern out of nothing")
+    # A PROFILE FILE THAT WILL NOT READ: a crawl fails open, a redraw stops
+    open_ = roles.hold_for("none", None)
+    waited = roles.hold_for("none", None, {oid})
+    if bb.out_of_scope(eng, oid + "::r", oid, {}, False, open_) is not None \
+            or bb.out_of_scope(eng, oid + "::r", oid, {}, False, waited) != "unread" \
+            or bb.out_of_scope(ae, "none::AE::r", "none::AE", {}, False, roles.hold_for("none", None, {"none::AE"})) != "unread" \
+            or not roles.hold_for("oracle", None).sellers:
+        errors += fail("on a profile file that will not read, a crawl does not show what did not wait, keep "
+                       "what waited waiting, or hold the giants")
+    with tempfile.TemporaryDirectory() as tmp:
+        keep = bb.DATA
+        bb.DATA = pathlib.Path(tmp)
+        try:
+            (pathlib.Path(tmp) / "scope_profiles.json").write_text("{not json")
+            err = io.StringIO()
+            with contextlib.redirect_stderr(err):
+                got = bb.scope_profiles()
+            try:
+                bb.scope_profiles(strict=True)
+                errors += fail("a redraw went on with a profile file that will not read")
+            except RuntimeError:
+                pass
+            if not bb.note_waits({"id": oid + "::r", "opening_id": oid, "title": eng},
+                                 {"id": "none", "name": "None"}, {}, None, set()):
+                errors += fail("on a profile file that will not read, a kept note stopped waiting")
+        finally:
+            bb.DATA = keep
+    if got is not None or "WARNING" not in err.getvalue():
+        errors += fail("a crawl reading a damaged profile file does not say so and fail open")
+    return errors
+
+
+def check_a_role_let_in_from_waiting_keeps_its_first_seen() -> int:
+    """A role that waited and is let in keeps the first_seen it had, not today's.
+
+    Every family waits since 2026-12-08, so thousands of roles leave the board for
+    data/held_roles.json and come back as their companies are profiled, a reader reads
+    them in or a person rules them in. The alerts mail what is first seen today; dated
+    the night it is let in, an old role reads as new. Driven offline in a sandbox
+    (_offline_crawl: no socket, the boards served from a fixture): a role on the board
+    that starts to wait keeps the board's date in its note; a role first seen while
+    waiting keeps its note's date; a person's ruling in, applied by a REDRAW (which
+    cannot draw a row it never stored), moves the note to `let_in` with its date, and
+    the next crawl draws the row with it; a reader's read-in and a government-first
+    profile let theirs in at the crawl, dated by the note; and once its board is read,
+    nothing is left in the file.
+    """
+    import build_board as bb
+    errors = 0
+    real_cos = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "greenhouse")
+    c = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
+    c.update(id="selftest-firstseen", name="Selftest Firstseen", website="https://fs.example.invalid",
+             ats={"type": "greenhouse", "ref": "selftest-firstseen-board"})
+    cid = c["id"]
+
+    def row(title, n, first):
+        url = f"https://fs.example.invalid/jobs/{n}"
+        return {"id": bb.posting_id(cid, title, url, "Austin, TX"), "opening_id": bb.opening_id(cid, title),
+                "company_id": cid, "company": c["name"], "title": title, "location": "Austin, TX",
+                "url": url, "first_seen": first, "source": "ats", "is_us": True,
+                "quota_carrying": bb.roles.is_quota_carrying(title)}
+    eng, ae, da, pm = (row("Software Engineer", 1, "2026-11-01"), row("Account Executive", 2, "2026-11-02"),
+                       row("Data Analyst", 3, "2026-11-20"), row("Product Manager", 4, "2026-11-21"))
+    note = lambda r: bb.held_note(c, r["id"], r["opening_id"], r["title"], r["location"], r["url"],
+                                  r["first_seen"], True)
+    source = {"organizations": [{"id": cid}], "postings": [eng, ae, da, pm]}
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": [c], "board.json": {"organizations": [], "postings": [eng, ae]},
+                  "scope_profiles.json": {}, "scope_reviews.json": {}, "scope_decisions.json": {},
+                  "held_roles.json": {"roles": [note(da), note(pm)]}})
+
+    def state(tmp):
+        board = json.loads((tmp / "board.json").read_text())
+        doc = json.loads((tmp / "held_roles.json").read_text())
+        return ({p["title"]: p["first_seen"] for p in board["postings"] if p["company_id"] == cid},
+                {r["title"]: r["first_seen"] for r in doc.get("roles", []) if r["company_id"] == cid},
+                {r["title"]: r["first_seen"] for r in doc.get("let_in", []) if r["company_id"] == cid},
+                doc)
+    with _board_sandbox(files) as tmp:
+        # 1. nobody has profiled the company: its seller shows, every other role waits, dated
+        _offline_crawl(source)
+        shown1, waits1, let1, doc1 = state(tmp)
+        kinds = {r["title"]: (r["quota_carrying"], r["family"]) for r in doc1["roles"]}
+        # 2. a person rules the analyst in; the review's redraw cannot draw it
+        (tmp / "scope_decisions.json").write_text(json.dumps({da["opening_id"]: {"in_scope": True}}))
+        rc, text = _redraw_quietly(["--write"])
+        shown2, waits2, let2, _ = state(tmp)
+        # 3. a reader reads the product manager in, the company is profiled government-first,
+        #    and the next crawl reads its board
+        (tmp / "scope_reviews.json").write_text(json.dumps(
+            {pm["opening_id"]: {"verdict": "SLED", "quote": "for city governments", "on": "2026-12-08"}}))
+        (tmp / "scope_profiles.json").write_text(json.dumps({cid: {"buyers": "government-first"}}))
+        _offline_crawl(source)
+        shown3, waits3, let3, _ = state(tmp)
+    want1 = ({"Account Executive": "2026-11-02"},
+             {"Software Engineer": "2026-11-01", "Data Analyst": "2026-11-20", "Product Manager": "2026-11-21"}, {})
+    if (shown1, waits1, let1) != want1:
+        errors += fail(f"the first crawl shows {shown1}, waits {waits1}, lets in {let1}; it should show the "
+                       f"seller and keep the engineer (the board's date) and the two first seen while waiting "
+                       f"(their notes' dates) waiting")
+    if kinds.get("Software Engineer") != (False, "engineering"):
+        errors += fail(f"the waiting engineer's note says {kinds.get('Software Engineer')}, not an engineer")
+    if rc != 0 or shown2 != shown1 or waits2 != {"Software Engineer": "2026-11-01", "Product Manager": "2026-11-21"} \
+            or let2 != {"Data Analyst": "2026-11-20"}:
+        errors += fail(f"after a ruling in and a redraw (rc {rc}) the board shows {shown2}, waits {waits2}, lets in "
+                       f"{let2}: the ruled role leaves the wait for let_in with its date, and the board is untouched")
+    want3 = {"Account Executive": "2026-11-02", "Software Engineer": "2026-11-01",
+             "Data Analyst": "2026-11-20", "Product Manager": "2026-11-21"}
+    if shown3 != want3 or waits3 or let3:
+        errors += fail(f"the crawl after the roles were let in shows {shown3} (waits {waits3}, lets in {let3}); "
+                       f"each role should come back with the first_seen it had, not today's")
+    return errors
 
 def check_a_conference_fact_is_read_never_guessed() -> int:
     """Costs, exhibitor links, deadlines and who attends, each with its page.
@@ -37957,8 +38263,22 @@ def check_an_ats_change_waits_for_the_crawl() -> int:
         url = raw if raw and bb.safe_url(raw) == p["url"] else p["url"]
         rid = bb.posting_id(heir, p["title"], url, p["location"])
         oid = bb.opening_id(heir, p["title"])
-        if not bb.out_of_scope(p["title"], rid, oid, scope, bool(by_id[heir].get("sled_only"))):
+        # the heir's own hold (HOLD UNTIL READ, every family since 2026-12-08), as the crawl
+        # reading that board under the heir's id would apply it - with no profile and no read,
+        # as the sandbox below carries neither file
+        if not bb.out_of_scope(p["title"], rid, oid, scope, bool(by_id[heir].get("sled_only")),
+                               bb.roles.hold_for(heir, {}), frozenset()):
             want.append((rid, oid))
+    # the website holder's rows its heir keeps, by the same hold (its board waits for the crawl
+    # with these)
+    site_kept = None
+    if site:
+        site_kept = sum(1 for p in rows_of(site) if not bb.roles.not_a_listing(p["title"], by_id[site_heir]["name"])
+                        and not bb.out_of_scope(p["title"], bb.posting_id(site_heir, p["title"], p.get("url"),
+                                                                          p.get("location") or ""),
+                                                bb.opening_id(site_heir, p["title"]), {},
+                                                bool(by_id[site_heir].get("sled_only")),
+                                                bb.roles.hold_for(site_heir, {}), frozenset()))
 
     # New since the crawl: one on a fresh board, one joining `still`'s board
     # and named after its slug so it would take the board from it, and one
@@ -38089,7 +38409,7 @@ def check_an_ats_change_waits_for_the_crawl() -> int:
             if site:
                 s = now.get(site_heir, {})
                 n = sum(1 for p in after["postings"] if p["company_id"] == site_heir)
-                if not line(waiting, site_heir) or n != len(rows_of(site)) \
+                if not line(waiting, site_heir) or n != site_kept \
                         or s.get("board_url") != by_id[site].get("website"):
                     errors += fail(f"{turn} redraw: {by_id[site_heir]['name']} took over a "
                                    f"board whose rows point at {by_id[site]['name']}'s "
@@ -52805,7 +53125,12 @@ def _giants_crawl(bb, roles, on_file) -> int:
     it dropped (the title filters' count, which the public card reads: a giant
     cut to nothing must not say "empty right now"), the federal count (the
     cut comes AFTER the federal rule, so a federal title that is no seller's
-    is federal), and the nightly's own lines."""
+    is federal), and the nightly's own lines.
+
+    SINCE 2026-12-08 the ordinary company, which nobody has profiled, shows its
+    seller and its engineer WAITS to be read (a note in held_roles.json,
+    counted in its offtopic_dropped and its unread_waiting); a giant's role
+    that is no seller's is the cut's, never a note."""
     import build_site as bs
     errors = 0
     tmpl = on_file["salesforce"]
@@ -52833,17 +53158,25 @@ def _giants_crawl(bb, roles, on_file) -> int:
     with _board_sandbox(files) as tmp:
         out = _offline_crawl(source)
         board = json.loads((tmp / "board.json").read_text())
+        notes = json.loads((tmp / "held_roles.json").read_text()).get("roles") or []
     orgs = {o["id"]: o for o in board["organizations"]}
     kept: dict = {}
     for r in board["postings"]:
         kept.setdefault(r["company_id"], []).append(r["title"])
     if kept != {"salesforce": ["Account Executive, State and Local Government"],
-                "plain-co": ["Software Engineer", "Account Executive"]}:
+                "plain-co": ["Account Executive"]}:
         errors += fail(f"the crawl published {kept}: a listed giant must keep its seller's title "
-                       f"alone, and an ordinary company everything")
+                       f"alone, and an ordinary company nobody has profiled its seller (its "
+                       f"engineer waits to be read, 2026-12-08)")
+    waits = sorted((n["company_id"], n["title"]) for n in notes)
+    marked = {cid: o.get("unread_waiting") for cid, o in orgs.items() if o.get("unread_waiting")}
+    if waits != [("plain-co", "Software Engineer")] or marked != {"plain-co": 1}:
+        errors += fail(f"the roles noted as waiting are {waits} and the companies marked "
+                       f"unread_waiting {marked}: the ordinary company's engineer waits, noted; a "
+                       f"listed giant's role that is no seller's is the giant cut's, never a note")
     got = {cid: (orgs[cid].get("offtopic_dropped"), orgs[cid].get("federal_dropped"),
                  orgs[cid].get("open_postings")) for cid in orgs}
-    if got != {"salesforce": (3, 2, 1), "ibm": (3, None, 0), "plain-co": (None, None, 2)}:
+    if got != {"salesforce": (3, 2, 1), "ibm": (3, None, 0), "plain-co": (1, None, 1)}:
         errors += fail(f"what each organization says it dropped (off-topic, federal) and keeps is "
                        f"{got}: a giant's cut rows are counted with the title filters', or the "
                        f"public card says 'empty right now' over a board full of jobs, and the "
@@ -52860,7 +53193,10 @@ def _giants_crawl(bb, roles, on_file) -> int:
             errors += fail(f"the nightly does not say {want!r}; it printed:\n{out[-900:]}")
     if "horizontal vendor" in out or "Plain Co" in out:
         errors += fail("the nightly lists a listed giant under the sled_only vendors, or an "
-                       "ordinary company anywhere in its giants' lines")
+                       "ordinary company anywhere in its giants' lines (or under the sled_only "
+                       "vendors for a role that waits to be read)")
+    if "1 role(s) wait to be read, 0 of them sellers" not in out:
+        errors += fail(f"the nightly does not say how many roles wait to be read:\n{out[-600:]}")
     return errors
 
 
@@ -86577,6 +86913,12 @@ def check_page_reader_is_off_until_turned_on_and_counts_as_read() -> int:
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
     files["companies.json"] = companies
     files["board.json"] = {"organizations": [], "postings": []}
+    # what the reader reads is asked here, not whether a role waits for the role
+    # review (check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood):
+    # every company is one the review profiled as selling to government first, so
+    # its roles that are no seller's show (2026-12-08)
+    files["scope_profiles.json"] = {c["id"]: {"buyers": "government-first"} for c in companies}
+    files["held_roles.json"] = {"roles": []}
 
     def body(board):
         return json.dumps({k: v for k, v in board.items() if k != "generated"}, sort_keys=True)
@@ -88659,9 +89001,10 @@ def check_the_role_review_knows_a_page_read_role_has_no_ad() -> int:
 
     scope_review.brief marks it (read_by, no_ad) and asks no feed for its ad:
     there is none, and the company's careers page is not a board that answers
-    with one. A role at a company HELD UNTIL READ waits like any other seller
-    (build_board.out_of_scope says "unread"), and its note in
-    data/held_roles.json keeps read_by, so the brief says the same of it.
+    with one. A role at a company HELD UNTIL READ waits like any other
+    (build_board.out_of_scope says "unread"; every family since 2026-12-08: at a
+    government-first company both show, at a mixed one both wait), and its note
+    in data/held_roles.json keeps read_by, so the brief says the same of it.
     """
     import build_board as bb
     import page_reader as pr
@@ -88712,7 +89055,8 @@ def check_the_role_review_knows_a_page_read_role_has_no_ad() -> int:
         {"title": "Analytics Engineer", "location": "Remote (U.S.)", "url": ""}]}
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
     files.update({"companies.json": [c], "board.json": {"organizations": [], "postings": []},
-                  "scope_profiles.json": {}, "scope_reviews.json": {}, "scope_decisions.json": {},
+                  "scope_profiles.json": {c["id"]: {"buyers": "government-first"}},
+                  "scope_reviews.json": {}, "scope_decisions.json": {},
                   "held_roles.json": {"roles": []}})
 
     def mine(tmp, board):
@@ -88725,10 +89069,10 @@ def check_the_role_review_knows_a_page_read_role_has_no_ad() -> int:
             os.environ["PAGE_READER"] = "1"
             with _pr_world(pages, lambda user: answer) as w:
                 pr.CACHE = tmp / "page_reads.json"
-                # not held yet: both roles show, each saying who read it
+                # government-first: both roles show, each saying who read it
                 first, _ = _pr_crawl(tmp, ["--page-reader"])
                 shown, _, _ = mine(tmp, first)
-                # the company is profiled mixed: the redraw holds the seller...
+                # the company is profiled mixed: the redraw holds both (every family waits)...
                 (tmp / "scope_profiles.json").write_text(json.dumps({c["id"]: {"buyers": "mixed"}}))
                 rc, _ = _redraw_quietly(["--write"])
                 redrawn = mine(tmp, json.loads((tmp / "board.json").read_text()))
@@ -88743,16 +89087,16 @@ def check_the_role_review_knows_a_page_read_role_has_no_ad() -> int:
         else:
             os.environ["PAGE_READER"] = keep_env
     both = sorted([("Account Executive", "page-reader"), ("Analytics Engineer", "page-reader")])
-    held = ([("Analytics Engineer", "page-reader")], [("Account Executive", "page-reader")])
-    if sorted(shown) != both or rc != 0 or redrawn[:2] != held or (rows, notes_) != held \
-            or said.get("Account Executive") != "page-reader":
+    redrawn = (redrawn[0], sorted(redrawn[1]), redrawn[2])
+    held = ([], both)
+    if sorted(shown) != both or rc != 0 or redrawn[:2] != held or (rows, sorted(notes_)) != held \
+            or said.get("Account Executive") != "page-reader" or "Analytics Engineer" in said:
         errors += fail(f"the page reader's roles at a company not held: {shown}; once it is held "
                        f"until read, the redraw (rc {rc}) shows {redrawn[0]} and notes {redrawn[1]} "
                        f"as waiting, the next crawl shows {rows} and notes {notes_}, and the "
-                       f"review's brief says {said}. The seller waits to be read like any seller "
-                       f"there (HOLD UNTIL READ), its note keeps read_by through the crawl and the "
-                       f"redraw, the brief says it has no ad, and a role that is not a seller's "
-                       f"shows")
+                       f"review's brief says {said}. Every role waits to be read there (HOLD UNTIL "
+                       f"READ), each note keeps read_by through the crawl and the redraw, the brief "
+                       f"says the seller has no ad, and the review reads sellers only")
     return errors
 
 
@@ -88813,8 +89157,11 @@ def check_page_reader_never_puts_a_contact_line_on_the_board() -> int:
     links = [(t, u.replace(_PR_HOME, url)) for t, u in _PR_LISTING_LINKS]
     pages = {url: {"plain": _pr_view(text, links, url=url),
                    "drawn": _pr_view(text, links, url=url)}}
+    # NOT profiled: its roles that are no seller's wait to be read (2026-12-08), each
+    # a note in data/held_roles.json - a file the nightly commits too
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
-    files.update({"companies.json": [c], "board.json": {"organizations": [], "postings": []}})
+    files.update({"companies.json": [c], "board.json": {"organizations": [], "postings": []},
+                  "scope_profiles.json": {}, "held_roles.json": {"roles": []}})
     keep_env = os.environ.get("PAGE_READER")
     try:
         with _board_sandbox(files) as tmp:
@@ -88822,9 +89169,11 @@ def check_page_reader_never_puts_a_contact_line_on_the_board() -> int:
             with _pr_world(pages, lambda user: answer):
                 pr.CACHE = tmp / "page_reads.json"
                 board, _ = _pr_crawl(tmp, ["--page-reader"])
-            titles = sorted(p["title"] for p in board["postings"] if p["company_id"] == c["id"])
+            notes = json.loads((tmp / "held_roles.json").read_text()).get("roles") or []
+            titles = sorted([p["title"] for p in board["postings"] if p["company_id"] == c["id"]]
+                            + [n["title"] for n in notes if n["company_id"] == c["id"]])
             written = {n: (tmp / n).read_text() for n in
-                       ("board.json", "page_reads.json",
+                       ("board.json", "page_reads.json", "held_roles.json",
                         f"history/{dt.date.today().isoformat()}.json") if (tmp / n).exists()}
     finally:
         if keep_env is None:
@@ -88832,8 +89181,8 @@ def check_page_reader_never_puts_a_contact_line_on_the_board() -> int:
         else:
             os.environ["PAGE_READER"] = keep_env
     leaked = {n: leaks(t) for n, t in written.items() if leaks(t)}
-    if "Field Technician" not in titles or len(written) != 3 or leaked:
-        errors += fail(f"a crawl over that page put {titles} on the board and wrote "
+    if "Field Technician" not in titles or len(written) != 4 or leaked:
+        errors += fail(f"a crawl over that page put {titles} on the board or waiting and wrote "
                        f"{sorted(written)}, holding {leaked}: the page's roles are read and its "
                        f"mailbox and telephone reach no file the nightly commits (this "
                        f"repository is public)")
@@ -89014,8 +89363,12 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
              **{c["id"]: entry(c, yday) for c in cos[3:6]}}
     pages = {c["ats"]["ref"]: {"plain": _pr_view(_PR_LISTING, url=c["ats"]["ref"])} for c in cos
              if c["ats"].get("ref")}
+    # the page reader's net is asked here, not the hold: each company is profiled as
+    # selling to government first, so its engineer shows (2026-12-08)
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
-    files.update({"companies.json": cos, "board.json": {"organizations": [], "postings": []}})
+    files.update({"companies.json": cos, "board.json": {"organizations": [], "postings": []},
+                  "scope_profiles.json": {c["id"]: {"buyers": "government-first"} for c in cos},
+                  "held_roles.json": {"roles": []}})
     keep_env = os.environ.get("PAGE_READER")
     seen = {}
     try:
@@ -90493,6 +90846,8 @@ def main() -> int:
     errors += check_the_blocked_sources_tab_reads_its_log()
     errors += check_the_open_problems_tab_reads_its_register()
     errors += check_a_held_company_shows_a_seller_only_once_read()
+    errors += check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood()
+    errors += check_a_role_let_in_from_waiting_keeps_its_first_seen()
     errors += check_a_conference_fact_is_read_never_guessed()
     errors += check_the_feed_and_the_no_js_page_say_what_is_true()
     errors += check_a_cut_sentence_is_never_printed_cut()

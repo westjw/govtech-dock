@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+from typing import NamedTuple
 
 FAMILIES = ("gtm", "cs", "ops", "engineering", "product", "data", "policy",
             "ga", "exec", "field", "other")
@@ -113,26 +114,118 @@ def giant_drops(company_id, title) -> bool:
 # roles in 272 sellers, and Fiserv's 61 were Sam's Club point-of-sale seats: a role
 # at such a company has to be READ as selling to a state, a city or a school before
 # it shows, instead of showing until somebody rules it off.
-#   WHICH COMPANIES: the listed giants (SLED_GIANTS, from the day they are wired, so
-#   a new giant board cannot flood the board before anyone has read it) and every
-#   company whose profile (data/scope_profiles.json, scope_review.py profiles) says
-#   its buyers are `mixed` or `business-first`. A company with no profile and not a
-#   giant is NOT held: nobody has understood it yet, and the daily review says so.
+#   WHICH COMPANIES (for a SELLER): the listed giants (SLED_GIANTS, from the day they
+#   are wired, so a new giant board cannot flood the board before anyone has read it)
+#   and every company whose profile (data/scope_profiles.json, scope_review.py
+#   profiles) says its buyers are `mixed` or `business-first`. A company with no
+#   profile and not a giant does not hold its sellers: nobody has understood it yet,
+#   and the daily review says so. (Every other role: see 2026-12-08 below.)
 #   WHAT SHOWS: a role the title itself places in the public sector (build_board.
 #   SLED_ROLE), and a role a person or a reader ruled in (scope_decisions.json,
 #   in_scope true). Everything else waits, and is kept in data/held_roles.json so the
 #   review can still read it. Federal and a ruling OFF still win.
 HOLD_BUYERS = ("mixed", "business-first")
+#
+# EVERY SLED ROLE, NOT ONLY SELLERS (owner, 2026-12-08). "the list has to cover more
+# than sales. anthropic just dumped a ton of new positions for coders specifically for
+# sled", then "the point of sledjobs is bigger than just sales. sales is for me. the
+# idea is that it should be a place for people looking for govtech companies or roles
+# and companies to find employees and post jobs", and he chose "All SLED roles" for the
+# jobs list's default. Until then only a SELLER waited: a held company's engineers
+# showed unread, and once the list opens on every role that is ~2,033 US openings at
+# mixed and business-first companies (Snowflake, Zscaler, Samsara, Fiserv...) and
+# ~5,436 at 539 companies nobody has profiled (on the 2026-12-07 board) shown as SLED
+# work without anyone having read the company. His 2026-11-30 rules carry over to
+# every family: "you have to understand what the company does before you decide how
+# to approach the jobs", and "hide until read". So a role that is NOT a seller's:
+#   - shows where its title places it in the public sector (build_board.SLED_ROLE and
+#     not NOT_OUR_GOV), at any company, or a reader read it in, or a person ruled it in;
+#   - shows at a company whose profile says its buyers are GOVERNMENT-FIRST (STAFF_SHOW_
+#     BUYERS) and that is not a giant: everyone there works for a public-sector
+#     business, unless the title carries one of that profile's own federal_markers
+#     (federal_marker_pattern), when it waits like the rest;
+#   - waits everywhere else: mixed, business-first and unknown profiles, the giants,
+#     and every company with NO profile (nobody has understood it yet; the nightly
+#     review writes profiles as it goes).
+# Sellers are unchanged: they wait only at a held company (held_companies). The one
+# answer per company is hold_for(); build_board.out_of_scope() applies it, for the
+# crawl and the redraw alike.
+STAFF_SHOW_BUYERS = ("government-first",)
 
 
 def held_companies(profiles) -> set:
-    """The ids of the companies whose roles show only once read: the listed giants,
+    """The ids of the companies whose SELLERS show only once read: the listed giants,
     and the companies whose profile says mixed or business-first buyers."""
     held = set(SLED_GIANTS)
     for cid, prof in (profiles or {}).items():
         if isinstance(prof, dict) and prof.get("buyers") in HOLD_BUYERS:
             held.add(cid)
     return held
+
+
+class Hold(NamedTuple):
+    """How one company's unread roles answer to HOLD UNTIL READ (hold_for).
+
+    sellers  a seller waits until read (the company is in held_companies)
+    staff    a role that is not a seller's waits until read
+    markers  where staff show (government-first): the titles that wait all the same,
+             the profile's own federal_markers, or None
+    waiting  only when the profile file will not read (a crawl fails open): the
+             openings already waiting at this company, which keep waiting"""
+    sellers: bool
+    staff: bool
+    markers: "re.Pattern | None" = None
+    waiting: "frozenset | None" = None
+
+
+# a marker is a word or a name; a longer string in the list is a sentence about the
+# markers ("none found on any ... page read"), never something a title says
+_MARKER_WORDS = 6
+
+
+def federal_marker_pattern(markers) -> "re.Pattern | None":
+    """One pattern for a profile's federal_markers: each matched whole-word and in any
+    case. A note in brackets is not part of the marker (profiles write "FHWA (only
+    appears as a funding program ...", the bracket sometimes cut off by the profile's
+    length cap), " / " separates two markers ("GSA / federal agency"), and a string
+    with fewer than two letters or more than six words is no marker. None when nothing
+    is left."""
+    words = set()
+    for m in markers if isinstance(markers, (list, tuple)) else ():
+        if not isinstance(m, str):
+            continue
+        m = re.sub(r"\([^)]*(\)|$)", " ", m)
+        for alt in re.split(r"\s+/\s+", m):
+            alt = " ".join(alt.split()).strip(" ,;:-")
+            if len(re.sub(r"[^A-Za-z]", "", alt)) < 2 or len(alt.split()) > _MARKER_WORDS:
+                continue
+            words.add(alt.lower())
+    if not words:
+        return None
+    return re.compile("|".join(r"(?<!\w)" + r"\s+".join(re.escape(w) for w in alt.split()) + r"(?!\w)"
+                               for alt in sorted(words)), re.I)
+
+
+def hold_for(company_id, profiles, waiting=None) -> Hold:
+    """THE ONE ANSWER, per company, to how its unread roles wait (owner, 2026-11-30 and
+    2026-12-08; see STAFF_SHOW_BUYERS above). `profiles` is data/scope_profiles.json as
+    a dict, or None when that file will not read: a crawl then FAILS OPEN (the giants
+    hold as they always did, every other company's roles show as they did before
+    2026-12-08) except that a role already waiting keeps waiting (`waiting`: the
+    company's noted openings), so one damaged file cannot put thousands of unread roles
+    on the board for a night (and the next night's fall trip the sanity gate's
+    best-of-the-week for a week)."""
+    giant = sled_giant(company_id)
+    if profiles is None:
+        return Hold(giant, giant, None, frozenset(waiting or ()))
+    prof = profiles.get(company_id) if isinstance(profiles, dict) else None
+    buyers = prof.get("buyers") if isinstance(prof, dict) else None
+    if giant or buyers in HOLD_BUYERS:
+        return Hold(True, True)
+    if buyers in STAFF_SHOW_BUYERS:
+        return Hold(False, False, federal_marker_pattern(prof.get("federal_markers")))
+    # unknown, or no profile at all: nobody has understood the company yet
+    return Hold(False, True)
 
 
 # Extraction artifacts. Some careers pages yield image filenames and stray markup;

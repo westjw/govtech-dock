@@ -2020,6 +2020,13 @@ nothing errors and no count looks odd.
 account executives, so it renders as having none. That is a fact about this
 board's scope and not about their hiring, and the build says so by name.
 
+**Clearance and command words (2026-12-08).** With every family on the board,
+an engineer's title says federal where a seller's never had to: `FEDERAL_ROLE`
+reads TS/SCI, Top Secret, "Secret clearance", "security clearance", polygraph,
+full scope / CI poly, a whole-word "Cleared", SOCOM, USSOCOM and INDOPACOM, and
+not DHS, FedRAMP, StateRAMP, a bare "Secret" or a bare "clearance" (see "Every
+SLED role, not only sellers" under the SLED review below).
+
 ### SLED roles only, read one by one (owner, 2026-10-27)
 
 "Review the roles open, make sure they are just sled jobs not b2b." All 694
@@ -2047,7 +2054,9 @@ rulings on those counts:
   titles do not say so (Bentley "DOT", Hyland "Education", ZOLL "EMS").
 - **The daily review (owner: "yes set up the daily review").**
   `scripts/scope_review.py brief` lists the openings on the board's default
-  that no ruling and no earlier read covers, each with its full ad where the
+  (since 2026-12-08 `scope_review.review_set`: the SELLERS, quota-carrying and
+  not placed outside the US, on the board or waiting; the board itself carries
+  every SLED role) that no ruling and no earlier read covers, each with its full ad where the
   company's own feed publishes one, and the reading `rules`; a reader and a
   skeptic return verdicts; `apply --write --by agent:...` turns B2B and
   FEDERAL into scope rulings (journalled; a B2B call with no quote is
@@ -2214,24 +2223,33 @@ rulings on those counts:
   true), or a reader called it SLED or MIXED WITH THE ROLE'S OWN WORDS
   (`build_board.read_in_ids`, from `scope_reviews.json`: the reading is the ruling in, so
   a profile landing later cannot hide a role somebody already read and nothing is written
-  down twice); until then it waits. `out_of_scope(..., held)` says `"unread"` for it and
-  the callers count it with the off-topic ones, as they do the `sled_only` drops (the
-  crawl loop and `quick_rebuild`'s redraw and takeover; a hand capture is exempt, a person
-  looked at the page). Only sellers wait: a held company's engineers show as they always
-  did. `NOT_OUR_GOV` keeps `\bIndia\b` and `(?<!New )\bMexico\b` so Indiana, Indianapolis
-  and New Mexico are states, not countries.
-  **Held** = `roles.held_companies`: the ten listed giants from the day they are wired
-  (`roles.SLED_GIANTS`; a new giant board cannot flood the board before anyone has read
-  it) and every company whose profile (`data/scope_profiles.json`) says its buyers are
-  `mixed` or `business-first`. Government-first, unknown and unprofiled companies are not
-  held: nobody has understood the last yet, and the review says so. A damaged profile file
-  fails OPEN with a warning (only the giants are held).
-  **What waits is not lost.** The crawl and the redraw keep a note of each waiting seller in
-  `data/held_roles.json` (`build_board.held_note`; one per opening, the US-leaning posting;
-  the same bytes on a rerun; a company whose board did not answer keeps its notes;
-  `quick_rebuild.waiting_notes` drops one once somebody rules on it; registered in
-  `merge_data.GENERATED` and staged by the desk publisher), and `scope_review.py` reads them
-  with the board (`with_held`), so `brief`, `apply` and `unclear` see them: without that a
+  down twice); until then it waits. `out_of_scope(..., hold, read_in)` says `"unread"` for
+  it and the callers count it with the off-topic ones, as they do the `sled_only` drops
+  (the crawl loop and `quick_rebuild`'s redraw and takeover; a hand capture is exempt, a
+  person looked at the page). Until 2026-12-08 only sellers waited and a held company's
+  engineers showed unread; since then EVERY FAMILY waits until its company or its title
+  places it in SLED (the next note, "Every SLED role, not only sellers"). `NOT_OUR_GOV`
+  keeps `\bIndia\b` and `(?<!New )\bMexico\b` so Indiana, Indianapolis and New Mexico are
+  states, not countries.
+  **Held** (for a SELLER) = `roles.held_companies`: the ten listed giants from the day they
+  are wired (`roles.SLED_GIANTS`; a new giant board cannot flood the board before anyone has
+  read it) and every company whose profile (`data/scope_profiles.json`) says its buyers are
+  `mixed` or `business-first`. Government-first, unknown and unprofiled companies do not
+  hold their sellers: nobody has understood the last yet, and the review says so. Each
+  company's whole answer, sellers and everyone else, is `roles.hold_for(id, profiles)`.
+  A damaged profile file fails OPEN on a crawl with a warning (`build_board.scope_profiles`
+  gives None; `hold_for` then holds the giants alone, every role that already waits - its
+  opening has a note - keeps waiting, and the rest shows as it did before 2026-12-08: one bad
+  file neither empties the board nor puts thousands of unread roles on it for a night, whose
+  fall the next night the sanity gate's best-of-the-week would refuse for a week).
+  **What waits is not lost.** The crawl and the redraw keep a note of each waiting role in
+  `data/held_roles.json` (`build_board.held_note`, with the role's own `quota_carrying`,
+  `family` and `seniority` since 2026-12-08; one per opening, the US-leaning posting;
+  the same bytes on a rerun; a company whose board did not answer keeps the notes of what
+  still waits there, `build_board.note_waits`; `quick_rebuild.waiting_notes` drops one once
+  somebody rules on it or it no longer waits; registered in `merge_data.GENERATED` and
+  staged by the desk publisher), and `scope_review.py` reads them with the board
+  (`with_held`), so `brief`, `apply` and `unclear` see the sellers among them: without that a
   role the hold hid could never be read, and so never shown. A waiting role is read AGAIN
   (`scope_review.second_look`) when its first read was UNCLEAR a fortnight ago or SLED or
   MIXED with no quote, so an unclear verdict does not hide a role for good. At a held
@@ -2242,11 +2260,15 @@ rulings on those counts:
   whether its company is `held` and what a waiting role was `earlier_read` as. A title that
   says PubSec or SLTT places a role as SLED does; WWPS alone does not (AWS's Worldwide Public
   Sector org also holds federal and nonprofit seats). The crawl reads the board's own country
-  hint for a note as for a row (`build_board.us_of`), a note keeps its first-seen date, a
+  hint for a note as for a row (`build_board.us_of`), a note keeps its first-seen date (and
+  a role that showed until it began to wait is noted under the board's date for it), a
   company a person ruled out of scope keeps none, and a redraw STOPS on a profile file that
-  will not read (a crawl fails open, with a warning, holding only the giants). Known gaps, for
-  the owner: a held company's card counts what waits with the postings the title filter does
-  not keep, and there is no desk queue yet where a person can rule a waiting role in.
+  will not read (a crawl fails open, as above). Known gaps, for the owner: a company's card
+  still counts what waits inside `offtopic_dropped` (the postings "our public-sector title
+  filter does not keep"); since 2026-12-08 the board says how many OPENINGS wait apart from
+  that (`unread_waiting` on the organization, `build_board.mark_waiting`, set by the crawl and
+  the redraw from the notes they write), for the site to say "N roles wait to be read". There
+  is no desk queue yet where a person can rule a waiting role in.
   On the 2026-11-30 board the hold took 70 roles off the
   671 on the default (67 unclear and 3 mixed reads with no words behind them, at the 25
   profiled companies and the giants) and not one of the 363 SLED ones read. The daily
@@ -2255,6 +2277,97 @@ rulings on those counts:
   `check_a_held_company_shows_a_seller_only_once_read` (structure only on the files: a
   profile can change between a crawl and the next, and a selftest that blocked the
   pre-crawl gate on a generated side file would stop the nightly).
+- **Every SLED role, not only sellers (owner, 2026-12-08).** "the list has to cover more
+  than sales. anthropic just dumped a ton of new positions for coders specifically for
+  sled", then "the point of sledjobs is bigger than just sales. sales is for me. the idea is
+  that it should be a place for people looking for govtech companies or roles and companies
+  to find employees and post jobs"; he chose "All SLED roles" for the jobs list's default.
+  board.json already carried every family, but only a SELLER was ever held, so once the
+  list opens on every role ~2,033 US openings at mixed and business-first companies
+  (Snowflake, Zscaler, Samsara, Fiserv) and ~5,415 at companies nobody has profiled
+  (Thales, Canonical, Adobe, GitLab, but Tyler too) would show as SLED work unread. His
+  rules of 2026-10-27 (B2B and federal off) and 2026-11-30 ("you have to understand what
+  the company does before you decide how to approach the jobs", "hide until read") now
+  apply to every family. THE RULE, in `build_board.out_of_scope` with `roles.hold_for`
+  (one function the crawl, the redraw and the takeover all call):
+  1. Unchanged: a person's ruling wins both ways; `FEDERAL_ROLE` drops first on every
+     company; `sled_only` (Anthropic, OpenAI) keeps only titles that place the role, every
+     family; a hand capture is exempt; the giants' read-time cut keeps sellers only (a
+     giant's non-seller that the hold would call `"unread"` is handed to `giant_cut`, so the
+     cut's nightly count is what it was and nothing of it is noted); a reader's read-in
+     (`read_in_ids`) shows a role.
+  2. Unchanged for SELLERS: one waits at a held company only.
+  3. A role that is NOT a seller's shows when its title places it (`build_board.
+     placed_in_sled`: `SLED_ROLE` and not `NOT_OUR_GOV`) at any company, or a reader read it
+     in, or its company's profile says `government-first` and it is not a giant
+     (`roles.STAFF_SHOW_BUYERS`) - there unless its title carries one of that profile's own
+     `federal_markers` (`roles.federal_marker_pattern`: whole-word, any case; a bracketed
+     note is no part of a marker, " / " splits two, a string of more than six words is a
+     sentence and no marker; the profile's `non_gov_markers` are never applied, or Tyler's
+     "Enterprise ERP" would wait). Everywhere else it WAITS: mixed, business-first and
+     unknown profiles, the giants, and every company with NO profile (nobody has read it;
+     the nightly review profiles more).
+  4. `FEDERAL_ROLE` reads clearance and command words, which an engineer's title carries
+     where a seller's never did: TS/SCI (TS-SCI, TS / SCI), Top Secret, "Secret clearance",
+     "security clearance", polygraph, full scope / CI poly, a whole-word "Cleared", SOCOM,
+     USSOCOM, INDOPACOM. Not DHS (a state's Department of Human Services is this board's
+     buyer), not FedRAMP or StateRAMP (states buy on them), not a bare "Secret" or a bare
+     "clearance" (a retailer's clearance, a customs clearance). They caught 5 postings on the
+     2026-12-07 board (Unison's three, Meridian's, Motorola's "Director of Business
+     Development, USSOCOM"). The other combatant commands (CENTCOM, EUCOM...) are not listed:
+     his call.
+  5. Every waiting role is noted (`held_note` carries its own `quota_carrying`, `family` and
+     `seniority`), but THE DAILY REVIEW STILL READS SELLERS ONLY: `scope_review.review_set`
+     (the old `board_default`, kept as an alias: it is no longer the board's default) is
+     quota-carrying and not placed outside the US, so a non-seller's note never reaches
+     `pending`, `brief`, `plan`, `unclear` or a second look. Its $2 a night and its prompts
+     are built for a seller's ad; reading every family is a separate spend decision, his.
+  6. FIRST SEEN. A role let in from waiting keeps the date it had: the crawl dates the rows
+     it draws AND the notes it sets aside by the last board, the snapshots, the notes and
+     `let_in` (`carry_first_seen`), and a note a redraw lets go because the role was let in
+     (ruled in, read in, its company profiled government-first: `build_board.note_let_in`)
+     moves to the file's `let_in` with its date (`quick_rebuild.let_in_notes`), since a
+     redraw cannot draw a row it never stored and the next crawl would otherwise date it
+     tonight and the alerts mail an old role as new. A crawl drops a `let_in` entry once it
+     reads that company's board. The review never reads `let_in`.
+  MEASURED 2026-12-08, the redraw on a copy of the 2026-12-07 board: postings 14,855 ->
+  1,938, openings 12,860 -> 1,642, US or unplaced openings 8,415 -> 1,127, companies with
+  an opening 682 -> 375. Kept, of the US or unplaced openings: every seller (669: 429 at
+  unprofiled companies, 129 SLED-titled, 46 mixed, 36 government-first, 16 at giants, 8
+  business-first, 5 sled_only); of the non-sellers 128 of 128 at government-first
+  companies, 144 of 144 SLED-titled, 26 of 26 at sled_only ones, and only hand captures
+  elsewhere: 156 of 5,415 at unprofiled companies, 5 of 1,336 at mixed and 1 of 697 at
+  business-first ones. The notes went from 560 (290 KB) to 11,775 (6.3 MB,
+  11,215 of them not sellers', 7,472 US or unplaced) at 630 companies. The 20 losing most:
+  Thales 354, Motorola Solutions 324, Snowflake 303, Canonical 296, Zscaler 277, Verkada
+  257, Palantir 255, IFS 208, Xylem 206, Samsara 204, UKG 200, Adobe 199, Docusign 192,
+  ICEYE 189, MaintainX 177, Via 171, GitLab 169, Motive 160, SITA 154, Teledyne FLIR 145.
+  THE SANITY GATE REFUSES THAT BOARD, on two legs: postings 15,214 (2026-12-06, the best of
+  the week) -> 1,938 is an 87% fall against `MAX_DROP` 25%, and companies with an opening
+  685 -> 375 a 45% fall against `MAX_HIRING_DROP` 40%. It runs as the Cloudflare Pages build
+  command (`python3 scripts/build_site.py`: a refusal fails the build and leaves the old site
+  up) and as refresh.yml's "Sound the alarm" step (`--check-only`, after the data commit; a
+  red step there also skips the spreadsheet, the AE email and the digests, and the role
+  review follows only a refresh that succeeded). Its baseline is the best of the 7 newest
+  snapshots before tonight's (`previous_snapshot`), so it keeps refusing until a week of
+  smaller snapshots has replaced them. The only way through this repo has is `build_site.py
+  --force`, a person's flag: no one-shot acknowledgement exists, and none was added. Before
+  this merges, the owner decides how the board is let through (for instance the Pages build
+  command run with `--force` for that week, and the alarm step's red nights accepted).
+  KNOWN GAP, NOT FIXED: the review's profile phase (`review_roles.profile_phase`) profiles
+  only the companies in the night's brief, which is sellers' openings, so a company with no
+  seller to read is never profiled and its other roles wait for good. On the 2026-12-07
+  board 312 unprofiled companies (2,275 US or unplaced openings waiting) have no seller the
+  review reads at all, and of the 521 unprofiled companies with a non-seller waiting only
+  46 were in that night's brief. Profiling them is a spend decision, his. Also since
+  2026-12-08: the nightly's "off-topic posting(s) dropped from N horizontal vendor(s) marked
+  sled_only" names only companies marked `sled_only` (a waiting role is inside
+  `offtopic_dropped` at every company and is said by the "wait to be read" line).
+  `check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood`,
+  `check_a_role_let_in_from_waiting_keeps_its_first_seen`, and the cases added to
+  `check_a_held_company_shows_a_seller_only_once_read`,
+  `check_the_daily_scope_review_reads_once_and_rules_only_on_quotes`,
+  `check_the_role_review_knows_a_page_read_role_has_no_ad` and `FEDERAL_CASES`.
 - **A capture answers to the scope rulings too.** `merge_manual()` never
   asked `out_of_scope()`, so two hand-captured B2B roles (SAP Concur, Nearmap)
   stayed listed after their ruling. Both builds pass `scope` now;

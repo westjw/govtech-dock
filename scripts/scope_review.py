@@ -16,8 +16,10 @@ daily review "yes set up the daily review": each night's new roles get the
 same read, the clear B2B ones come off, and the unclear are left for him.
 
 THE SPLIT, as read_floor.py splits it: this script is the deterministic half.
-`brief` lists the openings on the board's default (quota-carrying, not placed
-outside the US) that no scope ruling and no earlier review covers, each with
+`brief` lists the openings the review reads (review_set: SELLERS, quota-carrying,
+not placed outside the US; the board carries every SLED role since 2026-12-08,
+but the review reads sellers only) that no scope ruling and no earlier review
+covers, each with
 its company and, where the company's own board feed publishes it, the full
 ad. The reading is agent work against the `rules` the brief carries. `apply`
 takes the verdicts:
@@ -107,14 +109,26 @@ A second reader (a skeptic) then tries to refute each B2B, FEDERAL and SLED call
 the verdict applied is the one that survives."""
 
 
-def board_default(board: dict) -> dict:
-    """{opening_id: [postings]} on the board's default: quota-carrying, not placed
-    outside the US - the set the Jobs tab and the home page count."""
+def review_set(board: dict) -> dict:
+    """{opening_id: [postings]} the daily review reads: SELLERS (quota-carrying), not
+    placed outside the US, on the board or waiting to be read (with_held).
+
+    It was "the board's default", the set the Jobs tab and the home page counted, until
+    the owner widened the board to every SLED role (2026-12-08: "the point of sledjobs is
+    bigger than just sales"; the list opens on "All SLED roles"). The review still reads
+    sellers only: its nightly cap, its prompts and its rules are built for a seller's ad,
+    and reading every family is a separate spend decision, his. So a note of a waiting
+    role that is NOT a seller's (quota_carrying false, data/held_roles.json since
+    2026-12-08) never reaches pending, brief, plan, unclear or a second look: it waits
+    for its company's profile (roles.hold_for), a title that places it, or a person."""
     ops = collections.defaultdict(list)
     for p in board.get("postings") or []:
         if p.get("quota_carrying") and p.get("is_us") is not False:
             ops[p.get("opening_id") or p["id"]].append(p)
     return ops
+
+
+board_default = review_set        # the old name, for anything still reading it
 
 
 def read_json(name: str, default):
@@ -123,9 +137,12 @@ def read_json(name: str, default):
 
 
 def held_notes() -> list:
-    """The roles waiting to be read at held companies (data/held_roles.json, written by the
-    crawl and the redraw: a seller whose company is held until read and whose title does
-    not place it in the public sector). They are not on the board; the review reads them."""
+    """The roles waiting to be read (data/held_roles.json `roles`, written by the crawl and
+    the redraw: a role whose company holds it until read and whose title does not place it
+    in the public sector; every family since 2026-12-08, each note with its own
+    quota_carrying). They are not on the board; the review reads the sellers among them
+    (review_set). The file's `let_in` (roles let in that no crawl has drawn yet, kept for
+    their date) is never read here."""
     return read_json("held_roles.json", {}).get("roles") or []
 
 
@@ -169,7 +186,7 @@ def ruled(k: str, rs: list, scope: dict) -> bool:
 def pending(board: dict, scope: dict, reviews: dict, waiting=frozenset(), today: str | None = None) -> dict:
     """The openings nobody has ruled on or read yet, and the waiting ones due a second look."""
     today = today or dt.date.today().isoformat()
-    return {k: rs for k, rs in board_default(board).items()
+    return {k: rs for k, rs in review_set(board).items()
             if not ruled(k, rs, scope) and (k not in reviews
                                             or (k in waiting and second_look(reviews[k], today)))}
 
@@ -323,7 +340,7 @@ def store_profiles(profiles, write: bool, by: str) -> int:
 
 def plan(verdicts: list, board: dict, scope: dict, reviews: dict, held=frozenset()) -> tuple[list, list]:
     """(accepted, refused) - each accepted row says what it will do."""
-    on_board = board_default(board)
+    on_board = review_set(board)
     ok, bad, seen = [], [], set()
     for v in verdicts:
         k, verdict = v.get("opening_id"), str(v.get("verdict") or "").upper()
@@ -407,7 +424,7 @@ def apply(verdicts: list, write: bool, by: str) -> int:
 def unclear() -> int:
     notes = held_notes()
     waiting = {n["opening_id"] for n in notes if n.get("opening_id")}
-    on_board = board_default(with_held(read_json("board.json", {}), notes))
+    on_board = review_set(with_held(read_json("board.json", {}), notes))
     rows = [(k, v) for k, v in read_json(REVIEWS, {}).items()
             if v.get("verdict") == "UNCLEAR" and k in on_board]
     shown = sum(1 for k, _ in rows if k not in waiting)
