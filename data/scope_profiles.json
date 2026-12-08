@@ -5368,5 +5368,314 @@
   ],
   "read_on": "2026-12-03",
   "by": "agent:scope-profiles-2026-12-03"
+ },
+ "apaluma": {
+  "does": "Apaluma ingests decades of scanned regulatory records (permits, certificates of occupancy, inspections, violations, environmental monitoring data). It classifies them into one searchable system mapped to locations, with role-based access and audit logs. Its Leona map view and Luma plain-English query tool pull all agency records for a place. It also speeds up FOIA and records requests with redaction built in.",
+  "buyers_why": "Every page is written to an agency: 'Built for agency rules', 'Live with state agencies', and a contact page titled 'Regulatory Agency Data Platform' that asks what is slowing 'your agency' down. Its funding section lists government grant programs. Developers and communities appear only as people who use the shared record, not as buyers.",
+  "generic_title_rule": "A bare 'Account Executive' or 'Sales Manager' here sells to state, and possibly local, regulatory and environmental agencies: read as SLED. Treat it as federal only if the ad names federal agencies.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "state agencies",
+   "state environmental and regulatory agencies",
+   "counties",
+   "cities"
+  ],
+  "gov_markers": [
+   "state agencies",
+   "state and local",
+   "public sector",
+   "government",
+   "environmental agencies",
+   "regulatory agencies",
+   "SLED"
+  ],
+  "non_gov_markers": [
+   "commercial",
+   "enterprise",
+   "project developers"
+  ],
+  "federal_markers": [
+   "federal",
+   "EPA",
+   "DOE",
+   "federal civilian",
+   "NEPA"
+  ],
+  "sources": [
+   {
+    "url": "https://www.apaluma.com",
+    "quote": "Live with state agencies"
+   },
+   {
+    "url": "https://www.apaluma.com",
+    "quote": "Apaluma, Inc. builds the intelligence layer for government data."
+   },
+   {
+    "url": "https://www.apaluma.com/contact/",
+    "quote": "Connect state, county, and city records without forcing every team into one source system."
+   },
+   {
+    "url": "https://www.apaluma.com/articles/",
+    "quote": "Apaluma announces Alicia J. Keyes\u2019 participation in the 2026 ECOS Fall Meeting panel on using data to improve environmental outcomes."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:market-map-2026-12-08"
+ },
+ "appellate": {
+  "does": "Appellate sells ASTRO (Automated System for Towing & Recovery Operations). Police use it to create tow requests, auto-assign tow vendors by rules and location, track tows in real time, check vendor licenses and pricing, and let owners upload documents to reclaim vehicles online.",
+  "buyers_why": "The About page says Appellate was founded to modernize towing management for law enforcement agencies. The demo form is written for agencies (rank, agency name, sworn officers, annual tows). No private or federal buyers are named.",
+  "generic_title_rule": "A generic AE here sells to local police departments, so read it as SLED. A seat aimed at tow operators or vendor onboarding is a commercial seat.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "police departments",
+   "law enforcement agencies"
+  ],
+  "gov_markers": [
+   "police",
+   "law enforcement",
+   "agency",
+   "sheriff",
+   "public safety",
+   "municipal"
+  ],
+  "non_gov_markers": [
+   "tow operators",
+   "towing companies",
+   "vendor partners"
+  ],
+  "federal_markers": [
+   "federal"
+  ],
+  "sources": [
+   {
+    "url": "https://www.appellatetech.com/about-us",
+    "quote": "Appellate was founded with a vision to modernize and improve the towing management process for law enforcement agencies."
+   },
+   {
+    "url": "https://www.appellatetech.com/astro",
+    "quote": "Tow is finalized with checklists. Records are securely stored and accessible to both agencies and vehicle owners."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:market-map-2026-12-08"
+ },
+ "closure": {
+  "does": "Closure builds 'digital analysts' for law enforcement. Agencies upload case evidence (bodycam, phone extractions, jail calls, ALPR and cell-site data) to transcribe, translate, search, map, redact and draft warrants. It is CJIS-audited and SOC 2 Type II.",
+  "buyers_why": "The homepage testimonials and logos are all county DA offices, sheriffs and city police. The AE posting says it is live with police departments, prosecutors, sheriffs and state investigative agencies, and asks for public-sector selling skills (RFPs, sole-source, cooperative purchasing, grants). The same posting lists federal LEOs among the target decision-makers, so federal is some but not most.",
+  "generic_title_rule": "A generic AE here sells to police, sheriffs, prosecutors and state investigative agencies, so read it as SLED. If the title or ad names federal agencies or federal LEOs, read it as a federal seat.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "police departments",
+   "sheriffs' offices",
+   "district attorney / prosecutors' offices",
+   "state investigative agencies",
+   "city and county governments"
+  ],
+  "gov_markers": [
+   "police",
+   "sheriff",
+   "prosecutor",
+   "district attorney",
+   "state investigative agencies",
+   "public safety agencies",
+   "law enforcement",
+   "county"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "federal",
+   "federal LEOs",
+   "federal agencies"
+  ],
+  "sources": [
+   {
+    "url": "https://www.closure-intel.com/careers/founding-account-executive",
+    "quote": "We\u2019re live with police departments, prosecutors, sheriffs, state investigative agencies, and other criminal justice stakeholders across the country, reducing evidence overload across the criminal justice system."
+   },
+   {
+    "url": "https://www.closure-intel.com/careers/founding-account-executive",
+    "quote": "Build and maintain a trusted group of decision-makers across police departments, sheriffs' offices, prosecutors\u2019 offices, and federal LEOs."
+   },
+   {
+    "url": "https://closure-intel.com/",
+    "quote": "Trusted by many leaders in law enforcement"
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:market-map-2026-12-08"
+ },
+ "em1": {
+  "does": "EM1 sells a closed-circuit AI platform for emergency managers: an agentic assistant, an agency knowledge base for plans and policies, a curated library of FEMA/CISA/NIMS doctrine, and crosswalks that check EOPs, hazard mitigation plans, school safety plans and Tier II filings against standards.",
+  "buyers_why": "All customer stories and logos are government or higher education: state EM agencies (FL, NM, HI, CT), county EMAs (Miami-Dade, Will, Marin, Union, Florence, Buffalo), city OEMs (Dallas, Grapevine, Brunswick) and the University of Richmond. The homepage FAQ speaks to a 'municipality'.",
+  "generic_title_rule": "A generic AE here sells to state, county and city emergency management agencies, so read it as SLED. A title that names enterprise or corporate buyers is UNCLEAR.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "state emergency management agencies",
+   "county emergency management agencies",
+   "city offices of emergency management",
+   "universities"
+  ],
+  "gov_markers": [
+   "emergency management",
+   "public safety",
+   "state",
+   "county",
+   "municipal",
+   "local government",
+   "higher education",
+   "EMA",
+   "OEM"
+  ],
+  "non_gov_markers": [
+   "corporate",
+   "private sector",
+   "enterprise"
+  ],
+  "federal_markers": [
+   "federal",
+   "federal agencies"
+  ],
+  "sources": [
+   {
+    "url": "https://em1.com/customers",
+    "quote": "How Miami-Dade County is using EM1 to prepare for seven FIFA World Cup 2026 matches, from exercise design through match-day EOC operations."
+   },
+   {
+    "url": "https://em1.com/",
+    "quote": "Will the documents we provide be used exclusively for our municipality, or could our documents be utilized for other purposes or entities?"
+   },
+   {
+    "url": "https://em1.com/about",
+    "quote": "Emergency, Crisis, and Consequence Managers across every sector"
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:market-map-2026-12-08"
+ },
+ "govguard": {
+  "does": "GovGuard builds AI agents for public records (FOIA) requests. They route each request, find responsive records across email, documents and Microsoft 365, flag sensitive details for redaction with statutory exemptions, and draft response letters for staff to review.",
+  "buyers_why": "The site's FAQ speaks to 'your city's archives' and 'municipalities', and the YC profile frames the problem around local governments and cities missing public records deadlines. No commercial or federal customers are named.",
+  "generic_title_rule": "A generic Account Executive here sells to city and county clerk and records offices. Read it as SLED.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "cities",
+   "municipalities",
+   "local government clerk offices",
+   "public records teams"
+  ],
+  "gov_markers": [
+   "city",
+   "municipal",
+   "local government",
+   "clerk",
+   "public records",
+   "state and local"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "federal agency",
+   "federal FOIA office"
+  ],
+  "sources": [
+   {
+    "url": "https://www.govguard.com/",
+    "quote": "Our system connects securely to your city's archives."
+   },
+   {
+    "url": "https://www.govguard.com/",
+    "quote": "We are committed to maintaining the highest standards of data privacy for municipalities and are preparing for an independent SOC 2 examination."
+   },
+   {
+    "url": "https://www.ycombinator.com/companies/govguard",
+    "quote": "Local governments spend billions processing these requests, and if a city misses a legal deadline, it can be sued for failing to comply with public records law."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:market-map-2026-12-08"
+ },
+ "govify": {
+  "does": "Govify sells an AI-powered hiring platform for local governments. It amplifies job postings across job boards, gives hiring panels AI candidate summaries and scorecards, and tracks offers, background checks and onboarding. It connects to existing HR and ERP systems such as SAP and Workday.",
+  "buyers_why": "The homepage is titled 'Hiring tools for local governments', says it is 'Built for every town, city, and county in the US', and prices plans by resident count (small towns, growing communities, cities and counties). No commercial or federal buyers are named.",
+  "generic_title_rule": "A generic Account Executive or Sales Manager here sells to towns, cities and counties. Read it as SLED.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "towns",
+   "cities",
+   "counties",
+   "local government agencies"
+  ],
+  "gov_markers": [
+   "local government",
+   "public sector",
+   "municipal",
+   "city",
+   "county",
+   "town"
+  ],
+  "non_gov_markers": [
+   "job seeker",
+   "candidate marketplace"
+  ],
+  "federal_markers": [
+   "federal"
+  ],
+  "sources": [
+   {
+    "url": "https://www.govify.us/",
+    "quote": "Built for every town, city, and county in the US. Manage your people operations with Govify today."
+   },
+   {
+    "url": "https://www.govify.us/",
+    "quote": "Govify\u2019s platform helps you attract top talent by amplifying your job postings and improving your hiring processes."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:market-map-2026-12-08"
+ },
+ "reconero": {
+  "does": "Reconero sells an AI platform for police departments. It drafts report narratives from bodycam, dashcam, CCTV and interview footage, picks and fills the right forms, answers policy and state-law questions, and charts arrests and hotspots. It sits on top of an agency's existing RMS and CAD and can migrate legacy records.",
+  "buyers_why": "Every buyer the pages name is law enforcement. The homepage covers CJIS-aligned hosting, NIBRS validation for state submissions and migrating legacy RMS/CAD, and the contact page asks visitors about their agency. The YC launch text says it is an AI platform for police departments. No private or federal buyers are named.",
+  "generic_title_rule": "A generic AE or Sales Manager here sells to local police departments and sheriffs, so read it as SLED.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "police departments",
+   "law enforcement agencies"
+  ],
+  "gov_markers": [
+   "police",
+   "law enforcement",
+   "public safety",
+   "agency",
+   "sheriff",
+   "chief"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "federal"
+  ],
+  "sources": [
+   {
+    "url": "https://reconero.com",
+    "quote": "We migrate your legacy RMS, CAD exports, spreadsheets, and scanned PDFs so day one starts with every case you already have."
+   },
+   {
+    "url": "https://reconero.com/contact/",
+    "quote": "Tell us a little about your agency and we will set up a walkthrough on your own data."
+   },
+   {
+    "url": "https://www.ycombinator.com/companies/reconero",
+    "quote": "Reconero is an AI platform for police departments."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:market-map-2026-12-08"
  }
 }

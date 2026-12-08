@@ -295026,5 +295026,173 @@
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-04",
     "researched": true
+  },
+  {
+    "id": "apaluma",
+    "name": "Apaluma",
+    "website": "https://www.apaluma.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "Permitting & Licensing",
+    "description": "Regulatory records platform that unifies permits, environmental data and FOIA work for state regulatory agencies",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: 2026 GovTech Market Map (Commonweal)",
+    "researched": true
+  },
+  {
+    "id": "reconero",
+    "name": "Reconero",
+    "website": "https://reconero.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Safety",
+    "category": "Police",
+    "description": "AI report-writing, bodycam review and records software for police departments, built on top of existing RMS and CAD",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: 2026 GovTech Market Map (Commonweal)",
+    "researched": true
+  },
+  {
+    "id": "closure",
+    "name": "Closure",
+    "website": "https://www.closure-intel.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Safety",
+    "category": "Police",
+    "description": "AI evidence analysis software for police departments, sheriffs, district attorney offices and state investigative agencies",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: 2026 GovTech Market Map (Commonweal)",
+    "researched": true
+  },
+  {
+    "id": "em1",
+    "name": "EM1",
+    "website": "https://em1.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Safety",
+    "category": "Emergency Mgmt",
+    "description": "AI assistant, doctrine library and plan-review crosswalks for state, county and city emergency management agencies and campus emergency offices",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: 2026 GovTech Market Map (Commonweal)",
+    "researched": true
+  },
+  {
+    "id": "appellate",
+    "name": "Appellate",
+    "website": "https://www.appellatetech.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "Public Safety",
+    "category": "Police",
+    "description": "Police towing management software (ASTRO) that lets law enforcement agencies dispatch, track, audit and release towed vehicles",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: 2026 GovTech Market Map (Commonweal)",
+    "researched": true
+  },
+  {
+    "id": "govify",
+    "name": "Govify",
+    "website": "https://www.govify.us/",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "HR & Workforce",
+    "description": "AI-assisted hiring software for towns, cities and counties: job posting amplification, panel review, offers and onboarding",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: 2026 GovTech Market Map (Commonweal)",
+    "researched": true
+  },
+  {
+    "id": "govguard",
+    "name": "GovGuard",
+    "website": "https://www.govguard.com/",
+    "location": null,
+    "year_founded": null,
+    "sector": "General Gov",
+    "category": "IT & AI Platforms",
+    "description": "AI software that automates public records (FOIA) requests for cities: record search, redaction flagging and draft response letters",
+    "ats": {
+      "type": "unknown",
+      "ref": null
+    },
+    "hiring": {
+      "status": "Unknown",
+      "note": "board not discovered yet",
+      "roles": [],
+      "checked": null
+    },
+    "govtech": true,
+    "vendor_type": "GovTech Product",
+    "source": "research pass: 2026 GovTech Market Map (Commonweal)",
+    "researched": true
   }
 ]
