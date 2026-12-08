@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Mobile Safety Inspection Apps for Drilling Contractors",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/mobile-safety-inspection-apps-for-drilling-contractors-2026"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "How Agentic AI Changes Remote Live Video Support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/how-agentic-ai-changes-remote-live-video-support"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "The Future of Remote Inspections: Why Agentic AI Is the Next Standard by 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/the-future-of-remote-inspections-why-agentic-ai-is-the-next-standard-by-2027"
+  },
+  {
    "date": "2026-12-05",
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/best-ai-video-inspection-platforms-for-insurance-companies-in-2026"
-  },
-  {
-   "date": "2026-11-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-28",
-   "headline": "Better Accountability on Every Job: How To Keep Your Field Teams on Track",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/better-accountability-on-every-job-how-to-keep-your-field-teams-on-track"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "GPS and Time Stamped Photos for Solar Installers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/gps-and-time-stamped-photos-for-solar-installers"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-26",
-   "headline": "Offline remote inspection pricing explained",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/remote-inspection-tool-pricing-offline"
   }
  ],
  "profile": {

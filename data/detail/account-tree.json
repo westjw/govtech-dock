@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Nobody Ever Won a Game With a Cleaner Box Score",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.accounttree.com/post/nobody-ever-won-a-game-with-a-cleaner-box-score"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.accounttree.com/post/students-belong-in-the-process"
-  },
-  {
-   "date": "2025-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "Software that Needs Lots of Tech Support Isn\u2019t Simple",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.accounttree.com/post/software-that-needs-lots-of-tech-support-isn-t-simple"
   }
  ],
  "profile": {

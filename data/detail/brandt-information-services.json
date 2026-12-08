@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Opening Private Land to Public Hunting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.brandtinfo.com/resources/opening-private-land-to-public-hunting/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.brandtinfo.com/news/idaho-state-parks-expands-opportunities-for-group-gatherings-with-innovative-reservation-model/"
-  },
-  {
-   "date": "2026-04-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Tennessee State Parks Unveils Redesigned Website",
-   "kind": "product",
-   "kind_rule": "Unveils",
-   "url": "https://www.brandtinfo.com/resources/tennessee-state-parks-unveils-redesigned-website/"
   }
  ],
  "profile": {

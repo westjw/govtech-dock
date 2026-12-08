@@ -1,6 +1,60 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Who Scores an AI Skills Assessment, and What Happens if the Score Is Wrong?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/who-scores-ai-skills-assessment"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "AI Proficiency Assessment: How to Test What Level Someone Works At With AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-proficiency-assessment"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Do Self-Assessments Measure AI Skills? What the Research Shows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/self-assessment-vs-performance-ai-skills"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "How to Assess Critical Thinking in Candidates Who Use AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/how-to-assess-critical-thinking-with-ai"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "AI Work Sample Test: How to Design One for Hiring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-work-sample-test"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "AI Competency Assessment: Frameworks, Methods and a Sample Rubric",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-competency-assessment"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-readiness-assessment-template"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-05",
-   "headline": "Codility Alternatives for Assessing AI Skills in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/codility-alternatives"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "index-text",
-   "first_seen": "2026-12-05",
-   "headline": "AI Readiness Assessment Framework: Five Dimensions and a Scoring Template",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-readiness-assessment-framework"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "index-text",
-   "first_seen": "2026-12-05",
-   "headline": "How do you verify a candidate's AI skills claims?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-verify-ai-skills-claims"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "AI Literacy Test for Employees: 5 Formats and What Each Measures",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-literacy-test-for-employees"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "AI IQ: Model IQ Scores vs Measuring How People Work With AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-iq"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "AI Fluency Test: How to Test AI Fluency in Candidates and Employees",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-fluency-test"
   }
  ],
  "profile": {

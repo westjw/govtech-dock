@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "card-date",
+   "first_seen": "2026-12-08",
+   "headline": "The Link Says Microsoft. The Destination Does Not.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/blog/the-link-says-microsoft-the-destination-does-not"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-08",
+   "headline": "Find and fix your post-quantum gaps with Island",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.island.io/blog/find-and-fix-your-post-quantum-gaps-with-island"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "near-h1",
    "first_seen": "2026-12-02",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.island.io/blog/how-moving-to-net-nativeaot-broke-and-saved-our-plugin-system"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "Reduce AI cost with visibility you can act on",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/blog/reduce-ai-cost-with-visibility-you-can-act-on"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "How Fintech Companies Can Get Rid of VPN, VDI, and DLP",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.island.io/blog/how-fintech-companies-can-get-rid-of-vpn-vdi-and-dlp"
   }
  ]
 }

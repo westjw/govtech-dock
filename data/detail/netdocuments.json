@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "Context lives here: the 2027 Legal Tech Trends Report is live",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.netdocuments.com/blog/context-lives-here-the-2027-legal-tech-trends-report-is-live/"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "time",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.netdocuments.com/blog/context-is-centre-stage-key-takeaways-from-alpma-2026/"
-  },
-  {
-   "date": "2026-09-02",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Context Changes Everything: What Legal Tech\u2019s Biggest Week Taught Us About AI\u2019s Next Chapter",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.netdocuments.com/blog/context-changes-everything-legal-ais-next-chapter/"
   }
  ],
  "profile": {

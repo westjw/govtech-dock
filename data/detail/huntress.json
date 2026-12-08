@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "QuickBooks Tech Support Scam Hides an Account in QBO",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/quickbooks-tech-support-scam"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "The MSP Playbook for the Huntress Tragic Quadrant",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/msp-tragic-quadrant-playbook"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -13,7 +31,7 @@
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
-   "headline": "Huntress Selected to Help Protect America's Critical Infrastructure",
+   "headline": "Defending Forward: Huntress Selected to Help Protect America's Critical Infrastructure",
    "kind": "contract",
    "kind_rule": "Selected to",
    "url": "https://www.huntress.com/blog/huntress-blue-team-resilient-si"
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/why-resilience-has-to-come-first"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "A Buffet of ClickFix: Lures, Infrastructure & Payloads",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/tradecraft-tuesday-clickfix-lures-and-infrastructure"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Handling the NIST 800-171 Rev 3 Transition",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/handling-the-nist-800-171-rev-3-transition"
   }
  ],
  "profile": {

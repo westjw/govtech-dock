@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "As AI Widens Attacks on Network Devices, Sophos Brings Appliance Integrity Monitoring (AIM) to Linux Appliance Manufacturers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/press/press-releases/2026/12/sophos-brings-appliance-integrity-monitoring-aim-to-linux-appliance-manufacturers"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Agentic AI framework drives web application attack",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/blog/agentic-ai-framework-drives-web-application-attack"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Agentic AI framework drives web application attack",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/agentic-ai-framework-drives-web-application-attack"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -56,7 +83,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Malware in, verdict out: Sophos at AVAR 2026",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/blog/proof-of-concept-available-for-ghostscript-upload2shell"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Patches released for critical \u2018NGINX2Root\u2019 vulnerabilities",
-   "kind": "product",
-   "kind_rule": "released",
-   "url": "https://www.sophos.com/en-us/blog/patches-released-for-critical-nginx2root-vulnerabilities"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Patches released for critical \u2018NGINX2Root\u2019 vulnerabilities",
-   "kind": "product",
-   "kind_rule": "released",
-   "url": "https://www.sophos.com/blog/patches-released-for-critical-nginx2root-vulnerabilities"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "card-date",
-   "first_seen": "2026-11-17",
-   "headline": "Hijacked Optimizely snippets served malicious code on major websites",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/hijacked-optimizely-snippets-served-malicious-code"
   }
  ],
  "profile": {

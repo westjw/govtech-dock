@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-30",
    "headline": "Piers Dormeyer Interviews Derik Kline: Turn Weather Data into Business Opportunity (The Altitude Podcast, Season 3, Episode 3)",
    "kind": "press",
@@ -19,8 +19,8 @@
    "url": "https://www.eagleview.com/blog/geospatial-analytics-government/"
   },
   {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date": "2026-11-16",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "Piers Dormeyer Interviews Brannon Lacey on Powering Property Intelligence with AI: The Altitude Podcast, Season 3, Episode 2",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Managing an apartment complex: Responsibilities, costs, and cost-balancing tips",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.mrisoftware.com/blog/cost-balancing-tips-managing-apartment-complex-investors/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.mrisoftware.com/blog/features-of-commercial-property-management-software/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Downtowns gain momentum as malls await the holiday shopping surge",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.mrisoftware.com/resources/downtowns-gain-momentum-as-malls-await-the-holiday-shopping-surge/"
   }
  ],
  "profile": {

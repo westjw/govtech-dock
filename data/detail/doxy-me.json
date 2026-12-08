@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Interstate licensure compacts: PSYPACT, Counseling, Social Work, and IMLC",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://doxy.me/media/interstate-licensure-compacts-telehealth"
+  },
+  {
    "date": "2026-12-03",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Doxy.me Free vs. Premium: Which plan do you need?",
    "kind": "press",
@@ -19,6 +28,15 @@
    "url": "http://doxy.me/media/telehealth-software-cost-2026"
   },
   {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "How much does telehealth software cost in 2027?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://doxy.me/media/telehealth-software-cost-2027"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "card-date",
    "first_seen": "2026-11-24",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Why your telehealth claims are being denied",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "How to start a virtual private practice: a 90-day plan",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "http://doxy.me/media/cost-of-free-telehealth"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "card-date",
-   "first_seen": "2026-10-27",
-   "headline": "Doxy.me vs. Doximity Dialer: What happens beyond the call?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://doxy.me/media/doxy-me-vs-doximity-dialer"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "card-date",
-   "first_seen": "2026-10-27",
-   "headline": "Doxy.me vs. Microsoft Teams: What does patient care require?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://doxy.me/media/doxy-me-vs-microsoft-teams"
   }
  ],
  "profile": {

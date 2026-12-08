@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "NEOGOV Expands Network with Addition of Testlify",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neogov.com/newsroom/neogov-expands-network-with-addition-of-testlify"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "time",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://blog.neogov.com/press/public-voices-podcast-neogov"
-  },
-  {
-   "date": "2026-04-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "NEOGOV acquires eSOPH through acquisition of Miller Mendel Inc.",
-   "kind": "funding",
-   "kind_rule": "acquires",
-   "url": "https://blog.neogov.com/press/neogov-acquires-esoph-via-miller-mendel-inc"
   }
  ],
  "profile": {

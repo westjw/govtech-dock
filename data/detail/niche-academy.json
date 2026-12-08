@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "How to Create an Annual Training Plan for Staff and Volunteers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nicheacademy.com/blog/create-an-annual-training-plan"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "index-text",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nicheacademy.com/blog/donor-data-management-training"
-  },
-  {
-   "date": "2026-06-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "How to Measure Training Effectiveness in Libraries and Nonprofits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nicheacademy.com/blog/measure-training-effectiveness"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "Be Authentic \u2013 Amilia Award Winner: Katherine Paradis from Centre d\u2019Art de Pr\u00e9ville",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/blog/amilia-awards-winner-be-authentic-katherine-paradis-2026"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "index-text",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.amilia.com/blog/how-forest-park-parks-rec-turned-two-clicks-into-peace-of-mind"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "AI Governance in Practice: How to Evaluate a Tool, and Which Type of Account to Run It On",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/blog/ai-governance-in-practice-how-to-evaluate-a-tool-and-which-type-of-account-to-run-it-on"
   }
  ],
  "profile": {
