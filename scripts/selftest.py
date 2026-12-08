@@ -88739,6 +88739,15 @@ def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
     next gave the same role a new id: a new first-seen day, a broken saved
     link, a "new" role in the digest (blind review, 2026-12-08). A place no
     longer on the page stays out; a place tonight's answer adds is taken.
+
+    ONLY THE ROLE'S OWN PLACE (page_reader.own_place). judge()'s window holds
+    the next role's line too, so "Account Executive | Denver, CO" over "Sales
+    Engineer | Austin, TX", with Austin on file for the first and tonight's
+    answer naming none, put Austin on the Account Executive (review,
+    2026-12-08). A place is put back from the role's own row, or from a line of
+    its own just below a title that stands alone, across nothing but the job's
+    furniture; never from another title's row, across another title, past a
+    different place below, or from above.
     """
     import build_board as bb
     import page_reader as pr
@@ -88758,6 +88767,17 @@ def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
     terse = {"page_kind": "listings", "none_quote": "",
              "roles": [dict(r, location="") for r in _PR_LISTING_ANSWER["roles"]]}
     moved = _PR_LISTING.replace("Austin, TX\n", "")
+    tail = ("\nAcme Gov has made permitting software for local government for twenty years, "
+            "and this paragraph is here so that the page is long enough to be read as a page.")
+    rows = "Careers at Acme Gov\nAccount Executive | Denver, CO\nSales Engineer | Austin, TX" + tail
+
+    def role(title, place):
+        return {"title": title, "location": place, "url": _PR_HOME}
+
+    def said(*pairs):
+        return {"page_kind": "listings", "none_quote": "",
+                "roles": [{"title": t, "location": pl, "url": ""} for t, pl in pairs]}
+    ae_blank = said(("Account Executive", ""), ("Sales Engineer", "Austin, TX"))
     for label, text, on_file, answer, want in (
             ("the page unchanged beside the roles, the answer without places",
              _PR_LISTING + "\nOne more line.", first["roles"], terse,
@@ -88769,7 +88789,38 @@ def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
             ("places tonight that the answer on file did not have",
              _PR_LISTING + "\nOne more line.", bare, _PR_LISTING_ANSWER,
              [("Analytics Engineer", "Remote (U.S.)"),
-              ("Senior Account Executive, Public Sector", "Austin, TX")])):
+              ("Senior Account Executive, Public Sector", "Austin, TX")]),
+            ("the place on file is the next role's row",
+             rows, [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is on the role's own row",
+             rows, [role("Account Executive", "Denver, CO"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", "Denver, CO"), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is past another title's row that reads as furniture",
+             "Careers at Acme Gov\nAccount Executive\nSales Engineer | Full-time\nAustin, TX" + tail,
+             [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is past a different place below the title",
+             "Careers at Acme Gov\nAccount Executive\nDenver, CO\nAustin, TX\nSales Engineer" + tail,
+             [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is above the title, below another",
+             "Careers at Acme Gov\nSales Engineer\nAustin, TX\nAccount Executive\nDenver, CO" + tail,
+             [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the role's own row shows another place, the one on file on the line below",
+             "Careers at Acme Gov\nAccount Executive | Denver, CO\nAustin, TX\nSales Engineer" + tail,
+             [role("Account Executive", "Austin, TX"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file is past a row of a title the answer names (no title word in it)",
+             "Careers at Acme Gov\nAccount Executive\nBookkeeper | Part-time\nAustin, TX" + tail,
+             [role("Account Executive", "Austin, TX"), role("Bookkeeper", "Austin, TX")],
+             said(("Account Executive", ""), ("Bookkeeper", "Austin, TX")),
+             [("Account Executive", ""), ("Bookkeeper", "Austin, TX")]),
+            ("the place on file is past a row that reads as a title no answer names",
+             "Careers at Acme Gov\nAccount Executive\nSolutions Architect | Full-time\nAustin, TX"
+             + tail, [role("Account Executive", "Austin, TX")],
+             said(("Account Executive", "")), [("Account Executive", "")])):
         view = _pr_view(text, _PR_LISTING_LINKS)
         pages = {_PR_HOME: {"plain": view, "drawn": dict(view, drawn=True)}}
         with _pr_world(pages, lambda user: answer) as w:
@@ -88780,9 +88831,11 @@ def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
         got = [(r["title"], r["location"]) for r in roles]
         if asks != 1 or got != want:
             errors += fail(f"{label}: asked {asks} time(s), read as {got}, want {want}. A place "
-                           f"on file stays while the page shows it beside the role (the id "
-                           f"hashes it), one gone from the page goes, one the answer adds is "
-                           f"taken")
+                           f"on file stays while the page shows it as the role's own - on its "
+                           f"row, or on a line of its own just below a title that stands alone, "
+                           f"across nothing but the job's furniture (the id hashes it); one gone "
+                           f"from the page, or on another role's line, goes; one the answer adds "
+                           f"is taken")
         elif on_file is first["roles"] and text != moved and ids(roles) != ids(first["roles"]):
             errors += fail(f"{label}: the roles' ids moved ({ids(first['roles'])} to "
                            f"{ids(roles)}), so each is a new role to the board")

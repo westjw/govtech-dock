@@ -9175,7 +9175,15 @@ produced nothing", which the board counts as not read.
   changes and every 14 days: an answer that left a place out gave the same
   role a new id (a new first-seen day, a broken saved link). The place on
   file is put back and judged again, so it stays only while the page shows it
-  beside the role; a place an answer adds is taken.
+  beside the role; a place an answer adds is taken. **Only the role's own
+  place is put back** (`page_reader.own_place`, narrower than judge()'s
+  window, which also holds the next role's line): a segment of the role's own
+  row, or - for a title that stands alone on its line - a line that is the
+  place and nothing else just below it, across nothing but the job's
+  furniture (JOB_META, naming no title). Never another title's row, never
+  across another title or a different place, never from above. "Account
+  Executive | Denver, CO" over "Sales Engineer | Austin, TX" put Austin back
+  on the Account Executive (review, 2026-12-08).
 - **A page that holds a frame is named, not read and not wired.** The run's
   summary lists the companies whose page holds a frame (where a board may be
   embedded); wiring one is the Boards-we-found door's under the owner's two

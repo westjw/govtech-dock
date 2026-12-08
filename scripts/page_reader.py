@@ -1324,6 +1324,49 @@ def judge(answer, page: dict) -> dict:
     return {"kind": "listings", "roles": kept, "dropped": dropped, "why": ""}
 
 
+def own_place(title: str, place: str, page: dict, titles=()) -> bool:
+    """Is `place` on the page as THIS role's place, and nobody else's?
+
+      - on the role's own line: a segment of a line that names the title
+        beside other segments ("Account Executive | Denver, CO"). A role on a
+        row like that has its place on the row or none: a place elsewhere is
+        another row's, and never put on it;
+      - or, when the role's line is the title alone, a line that is the place
+        and nothing else, just BELOW it, with nothing between but the job's
+        own furniture: a line that says how the job is held or when it was
+        posted (JOB_META) and names no title - not a role's in `titles` (the
+        answer's and the file's, normalised) and none that reads as one.
+
+    For Reader._steady, which puts back a place tonight's answer did not
+    give; judge()'s window for a place the model DID give is wider, a line
+    above the title to two below."""
+    t, p = _norm(title), _norm(place)
+    if not t or not p:
+        return False
+    lines = page["text"].splitlines()
+    index, _ = _units(page["text"])
+
+    def names_a_title(ln: str) -> bool:
+        units = {_norm(s.strip(" .:;,")) for s in [ln] + _SEP.split(ln)}
+        return bool(units & (set(titles) - {t})) or _title_word(ln)
+
+    for i, _ in index.get(t, ()):
+        own = lines[i].strip()
+        if _norm(own.strip(" .:;,")) != t:
+            # a row: the place is one of its segments, or this role has none here
+            if p in {_norm(s.strip(" .:;,")) for s in _SEP.split(own)}:
+                return True
+            continue
+        for j in (i + 1, i + 2):
+            if j >= len(lines):
+                break
+            if _norm(lines[j].strip().strip(" .:;,")) == p:
+                return True
+            if not JOB_META.search(lines[j]) or names_a_title(lines[j]):
+                break
+    return False
+
+
 # ------------------------------------------------------------- the budget
 
 class Budget:
@@ -1615,15 +1658,26 @@ class Reader:
         new id: a new first-seen day, a broken saved link, a "new" role in the
         digest, and the old id in removed.json (blind review, 2026-12-08).
         A place once read stays while the page shows it; an answer that names
-        a place the one on file did not is taken as it is."""
+        a place the one on file did not is taken as it is.
+
+        PUT BACK ONLY WHERE IT IS THE ROLE'S OWN (own_place), which is
+        narrower than judge()'s window: that window (a line above the title to
+        two below) also holds the NEXT role's line, so "Account Executive |
+        Denver, CO" over "Sales Engineer | Austin, TX", with Austin on file
+        for the first and tonight's answer naming none, put Austin back on
+        the Account Executive (review, 2026-12-08)."""
         was: dict = {}
         for r in prior.get("roles") or []:
             if isinstance(r, dict) and r.get("location"):
                 was.setdefault((_norm(r.get("title") or ""), _url_key(r.get("url") or "")),
                                r["location"])
-        fill = [r if r.get("location")
-                else dict(r, location=was.get((_norm(r["title"]), _url_key(r["url"])), ""))
-                for r in res["roles"]]
+        titles = {_norm(r.get("title") or "") for r in list(prior.get("roles") or []) + res["roles"]
+                  if isinstance(r, dict)}
+        fill = []
+        for r in res["roles"]:
+            place = "" if r.get("location") else was.get((_norm(r["title"]), _url_key(r["url"])), "")
+            fill.append(dict(r, location=place) if place and own_place(r["title"], place, page, titles)
+                        else r)
         if not was or fill == res["roles"]:
             return res
         again = judge({"page_kind": "listings", "none_quote": "", "roles": fill}, page)
