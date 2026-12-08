@@ -1618,13 +1618,13 @@ authority; in short:
   (`check_a_pruned_row_lands_in_its_months_file`); write-profiles.yml did not,
   so the rows its ingests pruned reached main in neither file. **The same
   holds outside the repo, where no check can see it: every script or
-  scheduled task that commits named data paths - the daily role review
-  (sledjobs-daily-scope-review, its STEP 6) and the weekly conference scrub
-  (sledjobs-weekly-conference-scrub) today, and any task added later - names
+  scheduled task that commits named data paths - the weekly conference scrub
+  (sledjobs-weekly-conference-scrub) today, and any task added later (the daily
+  role review was one until it moved to role-review.yml on 2026-12-08) - names
   `data/journal_archive` wherever it names `data/admin_journal.jsonl`, and
   never names `data/admin_journal.archive.jsonl`.** After the migration that
-  old path makes `git add` exit 128 and stage NOTHING (the role review's
-  whole commit fails); dropping it instead commits the live journal without
+  old path makes `git add` exit 128 and stage NOTHING (the old role review's
+  whole commit failed); dropping it instead commits the live journal without
   the rows its writes pruned, which then reach main in neither file. Whoever
   writes or changes such a task reads its `git add` lines against this rule.
 - Guards: `check_a_pruned_row_lands_in_its_months_file`,
@@ -2040,9 +2040,60 @@ rulings on those counts:
   refused by name; a ruling on file is never overwritten) and records every
   verdict in `data/scope_reviews.json` so a role is read once (seeded with
   the 694 of 10-27). `unclear` lists what no reader could call, for the
-  owner. A scheduled task on the owner's Mac runs it daily in its own
-  worktree (~/govtech-dock-scope), redraws, runs selftest and pushes.
-  `check_the_daily_scope_review_reads_once_and_rules_only_on_quotes`.
+  owner. `check_the_daily_scope_review_reads_once_and_rules_only_on_quotes`.
+- **The daily review runs in GitHub Actions (owner, 2026-12-08: "fix please.
+  move the review to github").** It ran as a scheduled task on the owner's Mac
+  (sledjobs-daily-scope-review, Claude Code agents in ~/govtech-dock-scope) and
+  stopped every day at a permission prompt nobody answered: no role was read
+  from 2026-12-04 (nor from 10-28 to 11-18 before that). That task is RETIRED;
+  `.github/workflows/role-review.yml` runs `scripts/review_roles.py` after every
+  nightly refresh that SUCCEEDED (`workflow_run` on `daily-refresh`, this
+  repository's main only) and by hand (a dollar box and a dry run that writes
+  nothing but the spend log). The method is the task's, in code:
+  the brief in-process (`scope_review.brief`, held roles and second looks
+  included), oldest opening first so a capped run walks the backlog; company
+  profiles FIRST for companies in the brief that have none (their own homepage
+  and up to two about, customers or solutions pages through `ats._page`, two
+  independent model reads, landed through `scope_review.store_profiles` only when
+  both agree on who buys and every quote is found by code on the page it names;
+  at most 10 a run and half the run's dollars, each one landed named in the
+  summary, because a new mixed or business-first profile holds that company's
+  sellers until read); then a READER call per company (its profile and its
+  openings: title, places, link, the ad its own feed publishes, and for an
+  opening with no ad its posting page, robots.txt honoured, at most 25 pages a
+  run, never Workday) and a SKEPTIC call that tries to refute every B2B, FEDERAL,
+  SLED and MIXED call; the skeptic's verdict wins where it gives one. Then CODE
+  GROUNDING (`review_roles.ground`): a quote counts only when found
+  (normalised) in the text sent for THAT opening and when it names somebody (not
+  only a seller's title words and places); a B2B or FEDERAL call without one
+  becomes UNCLEAR, a SLED or MIXED call at a held company without one becomes
+  UNCLEAR, anywhere else it keeps its verdict and loses the quote; an id not in
+  the brief is dropped and an opening the model skipped, or whose answer was not
+  JSON, is left for the next run. Verdicts land through `scope_review.apply`
+  (look, then `--write --by agent:role-review-ci-<date>`); nothing in the
+  reviewer writes a decision file. CAPS, checked before every call against that
+  call's worst case: `ROLE_REVIEW_MAX_USD` (default $2.00), `ROLE_REVIEW_MAX_CALLS`
+  (120), `ROLE_REVIEW_MAX_PAGES` (25), `ROLE_REVIEW_MAX_PROFILES` (10), or the
+  flags of the same names; a request that comes back with nothing and costs
+  nothing (no credit, a bad key) stops the run and a last step fails the job so
+  the owner is emailed, after what was read is pushed. No key: nothing asked,
+  nothing fetched, nothing changed, exit 0. Model `llm.DEFAULT_MODEL`, thinking
+  off. The workflow is in `govtech-dock-data`, hands `ANTHROPIC_API_KEY` to the
+  review step only, self-tests before spending and again after `quick_rebuild.py
+  --write`, and stages only `data/scope_decisions.json`, `scope_reviews.json`,
+  `scope_profiles.json`, `held_roles.json`, `board.json`, `llm_log.jsonl`,
+  `admin_journal.jsonl` and files under `data/journal_archive/` and
+  `data/detail/` (anything else staged stops the commit); a failed self-test
+  pushes nothing. The job summary is PUBLIC: roles read, each taken off as
+  "Company: title - reason", today's UNCLEAR as "Company: title - link",
+  profiles landed, spend, and the first line of `scope_review.py unclear`; never
+  an ad, a page or a key. Measured on 2026-12-08's backlog: see the commit that
+  records the trial's spend. `check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text`,
+  `check_the_ci_role_review_applies_the_skeptics_verdict`,
+  `check_the_ci_role_review_stops_before_its_caps`,
+  `check_the_ci_role_review_with_no_key_changes_nothing`,
+  `check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find`,
+  `check_the_role_review_workflow_follows_the_refresh_and_holds_the_key`.
 - **The company is understood before its roles are read (owner, 2026-11-30).**
   He said the board was "pulling sooooo many non sled or even government
   roles", and then what SLED is: "sled. government sales / state and local
@@ -2112,8 +2163,8 @@ rulings on those counts:
   On the 2026-11-30 board the hold took 70 roles off the
   671 on the default (67 unclear and 3 mixed reads with no words behind them, at the 25
   profiled companies and the giants) and not one of the 363 SLED ones read. The daily
-  task's staged-path list (`data/held_roles.json`, `data/scope_profiles.json`) is the
-  scheduled task's own prompt, not this repository.
+  review's staged-path list (`data/held_roles.json`, `data/scope_profiles.json` among
+  them) is role-review.yml's ALLOWED list since 2026-12-08.
   `check_a_held_company_shows_a_seller_only_once_read` (structure only on the files: a
   profile can change between a crawl and the next, and a selftest that blocked the
   pre-crawl gate on a generated side file would stop the nightly).
@@ -8311,8 +8362,9 @@ confirmed by a skeptic each). The fixes, each with a guard broken to prove it:
   the owner (the skeptic's pull was low confidence: it may sell courses).
   Intake now marks a supplier already on file when a reader calls it an
   agency, and says so when a later reader disagrees.
-- **The scheduled tasks run one command at a time.** The daily role review's
-  first run hung on `cd ~/govtech-dock-launch && git fetch` (a compound in the
+- **The scheduled tasks run one command at a time.** (The daily role review
+  is retired as a scheduled task: it runs in role-review.yml since 2026-12-08.)
+  The daily role review's first run hung on `cd ~/govtech-dock-launch && git fetch` (a compound in the
   live checkout); the task files now use `git -C <worktree>`, full script
   paths, a fixed scratch directory and no `$(...)`. The worktrees
   ~/govtech-dock-scope and ~/govtech-dock-confscrub were made by hand. The
