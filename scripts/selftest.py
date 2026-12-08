@@ -87328,6 +87328,89 @@ def check_the_role_review_knows_a_page_read_role_has_no_ad() -> int:
     return errors
 
 
+def check_page_reader_never_puts_a_contact_line_on_the_board() -> int:
+    """A careers page's mailbox or telephone is never a page-read role's title
+    or its place (page_reader.CONTACT).
+
+    Found by the end-to-end proof of 2026-12-08: a stand-in proposing every
+    title-like line of 239 real careers pages put 25 mailboxes on the board,
+    and the full selftest refused board.json for them (check_no_person_in_
+    the_repo), as it would have refused the night. Every word was on the page,
+    so holding the answer to the page let each through. Here through judge(),
+    then through the crawl: the board, the night's snapshot and
+    data/page_reads.json carry no address and no telephone. (The addresses and
+    numbers are assembled at run time, as check_no_person_in_the_repo's own
+    are: no tracked file holds one.)
+    """
+    import privacy
+
+    import page_reader as pr
+    errors = 0
+    mailbox = "sales" + "@" + "acmegov-mail.net"
+    bare = "careers" + "@" + "acmegov"
+    phone = "(202) 555" + "-0143"
+    abroad = "+44 20 " + "7946 0958"
+    text = (_PR_LISTING + "\nEmail: " + mailbox + "\nSupport: " + phone + "\nCall us: "
+            + abroad + "\n" + bare + "\nField Technician\nSales: " + mailbox + "\n")
+    answer = {"page_kind": "listings", "none_quote": "", "roles": [
+        dict(r) for r in _PR_LISTING_ANSWER["roles"]] + [
+        {"title": "Email: " + mailbox, "location": "", "url": ""},
+        {"title": "Support: " + phone, "location": "", "url": ""},
+        {"title": "Call us: " + abroad, "location": "", "url": ""},
+        {"title": bare, "location": "", "url": ""},
+        {"title": "Field Technician", "location": "Sales: " + mailbox, "url": ""}]}
+
+    def leaks(blob: str) -> list:
+        return privacy.addresses(blob) + [x for x in (mailbox, bare, phone, abroad) if x in blob]
+
+    got = pr.judge(answer, pr.prepare(_pr_view(text, _PR_LISTING_LINKS)))
+    rows = [(r["title"], r["location"]) for r in got.get("roles", [])]
+    want = [("Analytics Engineer", "Remote (U.S.)"),
+            ("Senior Account Executive, Public Sector", "Austin, TX"), ("Field Technician", "")]
+    if got.get("kind") != "listings" or rows != want or leaks(json.dumps(got)):
+        errors += fail(f"a careers page's mailbox and telephone lines, every word on the page, "
+                       f"were read as {rows} ({got.get('kind')}): a line that holds a mailbox or "
+                       f"a telephone number is no role's title and no role's place, and the "
+                       f"roles beside it stand")
+
+    # ---- through the crawl ------------------------------------------------------
+    real_cos = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "html")
+    c = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
+    c.update(id="selftest-pr-contact", name="Selftest Pr Contact",
+             website="https://k.example.invalid",
+             ats={"type": "html", "ref": "https://k.example.invalid/careers"})
+    url = c["ats"]["ref"]
+    links = [(t, u.replace(_PR_HOME, url)) for t, u in _PR_LISTING_LINKS]
+    pages = {url: {"plain": _pr_view(text, links, url=url),
+                   "drawn": _pr_view(text, links, url=url)}}
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": [c], "board.json": {"organizations": [], "postings": []}})
+    keep_env = os.environ.get("PAGE_READER")
+    try:
+        with _board_sandbox(files) as tmp:
+            os.environ["PAGE_READER"] = "1"
+            with _pr_world(pages, lambda user: answer):
+                pr.CACHE = tmp / "page_reads.json"
+                board, _ = _pr_crawl(tmp, ["--page-reader"])
+            titles = sorted(p["title"] for p in board["postings"] if p["company_id"] == c["id"])
+            written = {n: (tmp / n).read_text() for n in
+                       ("board.json", "page_reads.json",
+                        f"history/{dt.date.today().isoformat()}.json") if (tmp / n).exists()}
+    finally:
+        if keep_env is None:
+            os.environ.pop("PAGE_READER", None)
+        else:
+            os.environ["PAGE_READER"] = keep_env
+    leaked = {n: leaks(t) for n, t in written.items() if leaks(t)}
+    if "Field Technician" not in titles or len(written) != 3 or leaked:
+        errors += fail(f"a crawl over that page put {titles} on the board and wrote "
+                       f"{sorted(written)}, holding {leaked}: the page's roles are read and its "
+                       f"mailbox and telephone reach no file the nightly commits (this "
+                       f"repository is public)")
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -87940,6 +88023,7 @@ def main() -> int:
     errors += check_page_reader_stops_when_the_api_refuses_and_keeps_what_it_read()
     errors += check_page_reader_opens_a_page_only_while_it_can_be_asked_about()
     errors += check_the_role_review_knows_a_page_read_role_has_no_ad()
+    errors += check_page_reader_never_puts_a_contact_line_on_the_board()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()

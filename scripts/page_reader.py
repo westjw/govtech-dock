@@ -855,6 +855,27 @@ def _numbered_job(u: str) -> bool:
     return _job_href(u) and bool(re.search(r"\d", p.path + "?" + p.query))
 
 
+# A CONTACT LINE IS NO ROLE, AND NO PLACE. A careers page carries the
+# company's mailbox and telephone ("Email: sales@...", "Support: 866-...")
+# among its roles, every word of it on the page, so holding the answer to the
+# page does not stop one. As a title it is no job, and on the board it puts an
+# address in tracked files of a public repository (board.json, the night's
+# snapshot, page_reads.json), which check_no_person_in_the_repo refuses: the
+# nightly would go red on it. A pass over 239 real careers pages on
+# 2026-12-08, with a stand-in proposing every title-like line, put 25 on a
+# board. A mailbox with or without its domain's dot; a telephone number as a
+# North American one or an international one is written.
+CONTACT = re.compile(
+    r"[\w.%+\-]+@[\w\-]+"
+    r"|(?<!\d)\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?!\d)"
+    r"|\+\d{1,3}[\s.\-]?\(?\d{1,4}\)?(?:[\s.\-]?\d{2,4}){2,4}(?!\d)")
+
+
+def contact_line(s: str) -> bool:
+    """`s` holds a mailbox or a telephone number."""
+    return bool(CONTACT.search(s or ""))
+
+
 def furniture(title: str) -> bool:
     t = re.sub(r"\s+", " ", title or "").strip(" \t-:|>\u203a\u2192")
     return bool(FURNITURE.match(t) or ats._NAV.match(t) or COUNT.match(t)
@@ -1220,6 +1241,8 @@ def judge(answer, page: dict) -> dict:
                 or len(title.split()) > 14 or not spelled or len(spelled) > 120:
             dropped += 1                          # not a line of the page
             continue
+        if contact_line(spelled):
+            continue                              # the page's mailbox or telephone (CONTACT)
         url = r.get("url")
         url = url.strip() if isinstance(url, str) else ""
         if url:
@@ -1239,6 +1262,8 @@ def judge(answer, page: dict) -> dict:
         # somewhere on it
         loc = r.get("location")
         loc = re.sub(r"\s+", " ", loc).strip() if isinstance(loc, str) else ""
+        if contact_line(loc):
+            loc = ""                              # a mailbox is no place (CONTACT)
         lk, where = _norm(loc), ""
         if re.search(r"[^\W\d_]{2}", loc) and len(loc) <= 80 and len(loc.split()) <= 10 \
                 and lk != t:
