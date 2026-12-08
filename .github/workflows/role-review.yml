@@ -9,8 +9,12 @@ name: role-review
 # how it reads; CLAUDE.md, "The daily review", says why.
 #
 # IT SPENDS THE OWNER'S API BALANCE: at most ROLE_REVIEW_MAX_USD a run (default
-# $2.00, checked before every call), and a request that comes back with nothing
-# stops the run. The key reaches ONE step, the review itself.
+# $2.00, checked before every call), and on the runs a refresh starts that is a
+# DAY'S cap (ROLE_REVIEW_PER_DAY: what the review spent today comes off it, so a
+# second refresh or a re-run cannot buy a second day). A request that comes back
+# with nothing stops the run. The key reaches ONE step, the review itself, and a
+# missing key fails the job (--require-key) instead of a green night that read
+# nothing. WHATEVER FAILS AFTER A CALL, the spend lines are kept (the last step).
 #
 # THE LOGS AND THE SUMMARY ARE PUBLIC. They carry titles, company names, verdicts,
 # reasons and counts (on the board anyway), never an ad, a page or a key.
@@ -76,34 +80,47 @@ jobs:
         env:
           ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
+          ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
         run: |
           python scripts/llm.py --check
           python scripts/review_roles.py --limits
 
       - name: Read the new roles
+        id: review
+        # The review stops asking at ROLE_REVIEW_MAX_MINUTES (60) and lands what it
+        # read; this timeout is the backstop, well inside the job's, so the steps
+        # after it still run and keep the spend line.
+        timeout-minutes: 80
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
+          ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
         run: |
-          python scripts/review_roles.py \
+          python scripts/review_roles.py --require-key \
             --summary "$GITHUB_STEP_SUMMARY" \
             --commit-message "$RUNNER_TEMP/commit.txt" \
-            --alarm "$RUNNER_TEMP/alarm.txt"
+            --alarm "$RUNNER_TEMP/alarm.txt" \
+            --github-output "$GITHUB_OUTPUT"
 
       - name: What it cost
         run: python scripts/llm.py --spend
 
       - name: Redraw the board
-        if: ${{ inputs.dry_run != true }}
+        # ONLY WHEN THE REVIEW LANDED SOMETHING (never on a dry run, which lands
+        # nothing): a night that read nothing commits its spend line and nothing
+        # else, not a board and a hundred detail files redrawn for no reason.
+        if: ${{ steps.review.outputs.landed == 'true' }}
         run: python scripts/quick_rebuild.py --write
 
       - name: Self-test what the review wrote
-        # A FAILURE HERE PUSHES NOTHING: the commit step below never runs.
-        if: ${{ inputs.dry_run != true }}
+        # A FAILURE HERE PUSHES NOTHING the review wrote: the commit step below
+        # never runs, and the last step keeps the spend line alone.
+        if: ${{ steps.review.outputs.landed == 'true' }}
         run: python scripts/selftest.py
 
       - name: Commit the review
+        id: commit
         env:
           DRY_RUN: ${{ inputs.dry_run }}
         run: |
@@ -142,3 +159,31 @@ jobs:
             cat "$RUNNER_TEMP/alarm.txt"
             exit 1
           fi
+
+      - name: Keep the bill when the review was not committed
+        # THE SPEND IS KEPT WHATEVER FAILED. llm.py appends a line per call to
+        # data/llm_log.jsonl; a run that fails after spending (the review's door
+        # refusing, the self-test after it, a timeout, a cancel, a rebase only a
+        # person can settle) would lose those lines with the runner, and the
+        # month's record would under-count what the Console billed. Here they go
+        # to main alone, on main as it is now: nothing else the run wrote.
+        if: ${{ always() && steps.commit.outcome != 'success' }}
+        run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git rebase --abort 2>/dev/null || true
+          cp data/llm_log.jsonl "$RUNNER_TEMP/spend.mine"
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          # the lines this run added: the ones main does not have
+          grep -vxF -f data/llm_log.jsonl "$RUNNER_TEMP/spend.mine" > "$RUNNER_TEMP/spend.new" || true
+          if [ ! -s "$RUNNER_TEMP/spend.new" ]; then
+            echo "nothing was spent that main does not already record"
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/spend.new" >> data/llm_log.jsonl
+          git add -- data/llm_log.jsonl
+          git commit -q -m "Role review $(date +%F): not committed; its spend log only ($(wc -l < "$RUNNER_TEMP/spend.new" | tr -d ' ') line(s))"
+          git pull --rebase origin main \
+            || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
+          git push
