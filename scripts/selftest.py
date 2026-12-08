@@ -19364,6 +19364,113 @@ def check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood() -
     return errors
 
 
+# THE ROWS THE REVIEW OF 2026-12-08 FOUND SHOWN AS SLED WORK at a government-first
+# company: each a private or federal line its own profile names (findings 9, 10, 20).
+# A person who rules one of them in rules it in scope_decisions.json and takes it off
+# this list. Instructure's "BizGov" seats are not here: readers read two of them in as
+# MIXED, with quotes, and that line sells to government agencies too.
+REVIEW_12_08_PRIVATE_LINES = (
+    ("emphasys-software", "Customer Success Manager, FinTech"),
+    ("emphasys-software", "Customer Support Specialist, FinTech"),
+    ("emphasys-software", "Customer Success Partner, FinTech"),
+    ("emphasys-software", "Business Development Representative, Fintech"),
+    ("emphasys-software", "Client Support Analyst, EPIC Loan Systems"),
+    ("emphasys-software", "QA Manager, EPIC Loan Systems"),
+    ("emphasys-software", "Sales Manager, FinTech"),
+    ("eab", "Business Development Executive, Armed Forces Recruiting Solutions"),
+    ("eab", "Business Development Executive, Military Recruitment & Marketing Solutions"),
+    ("eab", "Partner Development Executive (Armed Forces Recruitment)"),
+    ("eab", "Associate Director, Seramount Culture Research Insights"),
+    ("circuit", "Driver Ambassador- Electric Shuttle (Fort Lauderdale Hotels)"),
+    ("circuit", "Driver Ambassador- Electric Shuttle Driver (NYU Langone)"),
+    ("freebee", "Bal Harbour Shops Driver/Ambassador"),
+    ("freebee", "Lake Nona Driver/Ambassador"),
+    ("freebee", "Tradition Driver/Ambassador"),
+    ("freebee", "University of Miami Driver/Ambassador (Overnight)"),
+    ("via", "Consumer Growth Marketing Associate"),
+    ("via", "Consumer Growth Marketing Principal"),
+    ("via", "Strategy & Operations Manager, Citymapper"),
+    ("via", "Motion & AI Video Designer (Via, Remix, Citymapper)"),
+)
+
+
+def check_a_government_first_profiles_private_lines_wait() -> int:
+    """A government-first company's own private lines wait (review of 2026-12-08).
+
+    Its non-sellers show as SLED work, and only the profile's federal_markers held one
+    back, so a line the profile itself calls private showed all the same: Circuit's hotel
+    shuttles, Freebee's shopping-center and private-community services, Via's Citymapper
+    app, EAB's corporate Seramount line, beside EAB's armed forces recruiting seats (no
+    federal marker) and Emphasys, profiled from its housing-authority site while its board
+    is the parent's, with FinTech and lender roles. A profile may now carry
+    private_markers, set by hand and read like federal_markers (whole-word, any case) by
+    roles.hold_for; non_gov_markers are still never applied. A SELLER there carrying one
+    of those markers waits too (round 2 of that review: an "Account Executive, Hotels"
+    would have shown until the nightly review read it, and that review is the one that
+    reads it, waiting). Held on a fixture, on the door that keeps a profile
+    (scope_review.check_profile), and on the real profile file: every row the review found
+    waits there."""
+    import build_board as bb
+    import roles
+    import scope_review as sr
+    errors = 0
+    gov = {"buyers": "government-first", "federal_markers": ["ICE"],
+           "private_markers": ["Hotels", "Bal Harbour Shops", "a sentence of more than six words in it"]}
+    profiles = {"g": gov, "p": {"buyers": "government-first", "private_markers": ["Hotels"]},
+                "s": {"buyers": "government-first", "private_markers": "Hotels"}}
+    hold = {cid: roles.hold_for(cid, profiles) for cid in profiles}
+    cases = [
+        ("g", "Driver Ambassador (Fort Lauderdale Hotels)", "unread", "a private marker"),
+        ("p", "Driver Ambassador (Fort Lauderdale Hotels)", "unread", "a private marker with no federal ones"),
+        ("g", "Bal Harbour Shops Driver/Ambassador", "unread", "a private marker of three words"),
+        ("g", "ICE Contract Program Manager", "unread", "a federal marker beside private ones"),
+        ("g", "Hotel Shuttle Driver", None, "'Hotels' is a whole word, not 'Hotel'"),
+        ("g", "Shuttle Driver (Fort Lauderdale)", None, "a title with no marker"),
+        ("g", "Account Executive, Hotels", "unread", "a seller carrying a private marker"),
+        ("g", "Account Executive, ICE Programs", "unread", "a seller carrying a federal marker"),
+        ("g", "Account Executive", None, "a seller with no marker, as before"),
+        ("p", "Hotel Account Executive", None, "a seller whose word is not the marker ('Hotel')"),
+        ("s", "Driver Ambassador (Fort Lauderdale Hotels)", None, "private_markers that are not a list"),
+    ]
+    for cid, title, want, what in cases:
+        v = bb.out_of_scope(title, f"{cid}::{title}::r", f"{cid}::{title}", {}, False, hold[cid], frozenset())
+        if v != want:
+            errors += fail(f"out_of_scope says {v!r} for {what} ({title!r} at {cid!r}); it should say {want!r}")
+    # the seller that waits is one the nightly review reads (scope_review.review_set over the
+    # board plus the notes), and a reader's read-in shows it
+    t = "Account Executive, Hotels"
+    oid = "g::" + t
+    note = bb.held_note({"id": "g", "name": "G"}, oid + "::r", oid, t, "Austin, TX", "https://g.test/1",
+                        "2026-12-08", True)
+    if oid not in sr.review_set(sr.with_held({"postings": []}, [note])):
+        errors += fail("a seller waiting on its profile's private marker is not in the nightly review's read set")
+    if bb.out_of_scope(t, oid + "::r", oid, {}, False, hold["g"], frozenset({oid})) is not None:
+        errors += fail("a reader's read-in does not show a seller that waited on a private marker")
+    # the door keeps them when they are a list of words, refuses them when not, needs none
+    good = {"does": "Runs shuttles.", "buyers": "government-first", "buyers_why": "Cities.",
+            "generic_title_rule": "A driver here is SLED.", "confidence": "medium",
+            "gov_line": ["Cities"], "gov_markers": ["city"], "non_gov_markers": ["hotel"],
+            "federal_markers": [], "sources": [{"url": "https://acme.test/", "quote": "Cities."}]}
+    kept, why = sr.check_profile("acme", dict(good, private_markers=[" Hotels ", ""]), {"acme"})
+    if why or (kept or {}).get("private_markers") != ["Hotels"]:
+        errors += fail(f"check_profile did not keep a profile's private_markers: {why or kept}")
+    kept, why = sr.check_profile("acme", good, {"acme"})
+    if why or "private_markers" in (kept or {}):
+        errors += fail(f"check_profile wants private_markers on every profile: {why or kept}")
+    _, why = sr.check_profile("acme", dict(good, private_markers="Hotels"), {"acme"})
+    if "private_markers" not in (why or ""):
+        errors += fail("check_profile kept private_markers that are not a list of words")
+    # the real profile file: every row the review found shown waits
+    real = json.loads((DATA / "scope_profiles.json").read_text())
+    for cid, title in REVIEW_12_08_PRIVATE_LINES:
+        oid = f"{cid}::{title}"
+        v = bb.out_of_scope(title, oid + "::r", oid, {}, False, roles.hold_for(cid, real), frozenset())
+        if v != "unread":
+            errors += fail(f"{title!r} at {cid} ({(real.get(cid) or {}).get('buyers')}) shows as SLED work "
+                           f"({v!r}); its own profile names that line private or federal")
+    return errors
+
+
 @contextlib.contextmanager
 def _crawl_day(day: str):
     """build_board's dt.date.today() reads `day` (YYYY-MM-DD) inside: the crawl's `today`."""
@@ -66960,8 +67067,10 @@ def check_the_quota_tick_belongs_to_sales_and_marketing() -> int:
     with another family, and a subscription stored before then with both is
     read with the tick released (digest.quota_applies): its family stands, as
     the board releases the pill for a search naming another family. The
-    digest's board link and the page's preview write the board's quota=1,
-    never the old any=1. Driven through alerts.js by alerts_harness.
+    digest's board link and the page's preview write the board's quota=1 for
+    the tick and any=1 for every role (review of 2026-12-08: index.html reads
+    a mailed window link with neither key as an old quota-only email's).
+    Driven through alerts.js by alerts_harness.
     """
     import digest
     errors = 0
@@ -66995,12 +67104,14 @@ def check_the_quota_tick_belongs_to_sales_and_marketing() -> int:
     for sub, has in (({"family": "gtm", "quota_only": True}, True), ({"quota_only": True}, True),
                      (eng, False), ({"family": "cs"}, False), ({}, False)):
         q = parse_qs(urlsplit(digest.board_link(sub, "2026-12-01", board)).query)
-        if ("quota" in q) != has or "any" in q or (has and q["quota"] != ["1"]):
-            errors += fail(f"the digest links {sub} to the board with {sorted(q)}; quota=1 "
-                           f"{'belongs' if has else 'does not belong'} there and any=1 never")
+        if ("quota" in q) != has or ("any" in q) == has \
+                or q.get("quota" if has else "any") != ["1"]:
+            errors += fail(f"the digest links {sub} to the board with {sorted(q)}; "
+                           f"{'quota=1' if has else 'any=1'} belongs there, and only it")
     al = (ROOT / "alerts.html").read_text()
-    if 'u.set("quota","1")' not in al or re.search(r'u\.set\(\s*"any"', al):
-        errors += fail("the alerts preview does not open the board with quota=1, or still writes any=1")
+    if 'u.set(p.quota_only?"quota":"any","1")' not in al:
+        errors += fail("the alerts preview does not open the board with quota=1 for the tick "
+                       "and any=1 for every role, as digest.board_link writes")
     if 'quota_only:$("#family").value==="gtm"&&$("#quota").checked' not in al \
             or not re.search(r'id="quota-opt"[^>]*\$\{fam==="gtm"\?"":" hidden"\}', al):
         errors += fail("the alerts page offers the quota tick beside a Role other than "
@@ -83265,6 +83376,88 @@ def check_a_search_the_quota_pill_empties_offers_the_roles_it_hides() -> int:
     return errors
 
 
+def check_a_mailed_digest_link_keeps_meaning_what_it_meant() -> int:
+    """A digest's "and N more on the board" link opens the set its email
+    described, before and after 2026-12-08 (review of 2026-12-08).
+
+    Until that day a quota-only digest's link carried neither quota nor any
+    (the board opened on sellers), and every all-roles link carried any=1.
+    When the board opened on every SLED role, the old quota-only links opened
+    491 roles of the week where the email's set was the 187 quota-carrying
+    ones. So digest.board_link writes quota=1 or any=1, never neither, and
+    index.html reads a window link (from=) with neither key as quota=1.
+    jobcard_harness draws each link over the committed board's last week, and
+    again at the address it settled on, so a reload keeps the same set.
+    """
+    import shutil
+    import digest
+    from urllib.parse import urlsplit, parse_qsl
+    if not shutil.which("node"):
+        print("  SKIP: node is not installed here, so the jobs tab was not drawn")
+        return 0
+    dg = (_harness().get("jobsTab") or {}).get("digest") or {}
+    if not dg.get("old_quota"):
+        return fail(f"the harness drew no digest links: {_harness().get('errors')}")
+    errors = 0
+    board = json.loads((DATA / "board.json").read_text())
+    lo, hi = dg["from"], dg["to"]
+    week = {p["id"]: p for p in board["postings"] if p.get("is_us") is not False
+            and lo <= (p.get("first_seen") or "")[:10] <= hi}
+    every = set(week)
+    quota = {i for i, p in week.items() if p.get("quota_carrying")}
+    if not quota or quota == every:
+        return fail(f"the board's last week ({lo} to {hi}) cannot tell a quota view from "
+                    f"every role: {len(quota)} of {len(every)}")
+    keys = lambda a: {k for k, _ in parse_qsl((a or "").lstrip("?"), keep_blank_values=True)}
+    # what the digest writes today is what the harness drew
+    gen = {"generated": hi}
+    for sub, name in (({"quota_only": True}, "quota"), ({}, "all_roles"),
+                      ({"family": "engineering", "quota_only": True}, None)):
+        link = digest.board_link(sub, lo, gen)
+        q = keys(urlsplit(link).query)
+        if ("quota" in q) == ("any" in q):
+            errors += fail(f"the digest links {sub} to {link}: one of quota=1 and any=1 belongs "
+                           f"there, or the board reads it as an old quota-only email")
+        if name and "?" + urlsplit(link).query != (dg.get(name) or {}).get("asked"):
+            errors += fail(f"the digest writes {link}; the harness drew {(dg.get(name) or {}).get('asked')}")
+    for name, want, label in (("old_quota", quota, "the quota-carrying roles"),
+                              ("old_quota_gtm", quota, "the quota-carrying roles"),
+                              ("quota", quota, "the quota-carrying roles"),
+                              ("all_roles", every, "every role")):
+        v = dg.get(name) or {}
+        for at in (v, v.get("reload") or {}):
+            got = set(at.get("ids") or [])
+            if got != want or at.get("pressed") != ("true" if want is quota else "false"):
+                errors += fail(f"the digest link {at.get('asked')!r} opens {len(got)} roles with the "
+                               f"quota pill pressed={at.get('pressed')!r}; its email listed {label} "
+                               f"of {lo} to {hi}, {len(want)}")
+        if not {"from", "to"} <= keys(v.get("address")):
+            errors += fail(f"the digest link {v.get('asked')!r} settles on {v.get('address')!r}, "
+                           f"which has lost the email's window")
+    # A SEARCH SAVED FROM SUCH A WINDOW before 2026-12-08 is moved once (migrateQs) and
+    # keeps its meaning too: its any=1 is kept beside from=, or the window rule above
+    # would read it as a quota-only email (a "customer success" one then opened nothing).
+    # Found again by currentSavedSearch at the address it settles on, so its "N new" stays.
+    saved = dg.get("saved") or []
+    if len(saved) != 4:
+        errors += fail(f"the harness drew {len(saved)} searches saved from a digest's window, not 4")
+    for s in saved:
+        fam = dict(parse_qsl((s.get("old") or "").lstrip("?"))).get("fam")
+        was_quota = "any" not in keys(s.get("old"))
+        want = {i for i in (quota if was_quota else every) if not fam or week[i].get("family") == fam}
+        for at in (s, s.get("reload") or {}):
+            got = set(at.get("ids") or [])
+            if got != want or at.get("pressed") != ("true" if was_quota else "false"):
+                errors += fail(f"a search saved as {s.get('old')!r}, moved to {s.get('qs')!r}, opens "
+                               f"{len(got)} roles at {at.get('asked')!r} with the quota pill "
+                               f"pressed={at.get('pressed')!r}; it meant {len(want)}, "
+                               f"{'quota-carrying' if was_quota else 'every role'}")
+        if s.get("found") != s.get("name") or s.get("address") != s.get("qs"):
+            errors += fail(f"the moved search {s.get('qs')!r} settles on {s.get('address')!r} and "
+                           f"currentSavedSearch finds {s.get('found')!r} there, so its 'N new' is lost")
+    return errors
+
+
 def check_a_company_card_keeps_the_rows_honesty() -> int:
     """The Companies tab's card says what its list row said, in the same order.
 
@@ -93188,6 +93381,7 @@ def main() -> int:
     errors += check_the_front_page_counts_what_its_links_open()
     errors += check_the_jobs_tab_and_the_front_page_open_on_the_same_set()
     errors += check_a_search_the_quota_pill_empties_offers_the_roles_it_hides()
+    errors += check_a_mailed_digest_link_keeps_meaning_what_it_meant()
     errors += check_role_labels()
     errors += check_the_company_story_writes_each_role_label_as_labelled()
     errors += check_the_quota_tick_belongs_to_sales_and_marketing()
@@ -93341,6 +93535,7 @@ def main() -> int:
     errors += check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood()
     errors += check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows()
     errors += check_a_redraw_keeps_a_waiting_openings_earliest_date()
+    errors += check_a_government_first_profiles_private_lines_wait()
     errors += check_a_conference_fact_is_read_never_guessed()
     errors += check_the_feed_and_the_no_js_page_say_what_is_true()
     errors += check_the_rules_file_dates_the_counts_it_describes()

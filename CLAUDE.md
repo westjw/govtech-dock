@@ -2342,7 +2342,9 @@ rulings on those counts:
      giant's non-seller that the hold would call `"unread"` is handed to `giant_cut`, so the
      cut's nightly count is what it was and nothing of it is noted); a reader's read-in
      (`read_in_ids`) shows a role.
-  2. Unchanged for SELLERS: one waits at a held company only.
+  2. A SELLER waits at a held company, and (review of 2026-12-08) at a government-first
+     one when its title carries one of that profile's markers (item 3), so the nightly
+     review, which reads waiting sellers, reads it before it shows.
   3. A role that is NOT a seller's shows when its title places it (`build_board.
      placed_in_sled`: `SLED_ROLE` and not `NOT_OUR_GOV`) at any company, or a reader read it
      in, or its company's profile says `government-first` and it is not a giant
@@ -2350,7 +2352,11 @@ rulings on those counts:
      `federal_markers` (`roles.federal_marker_pattern`: whole-word, any case; a bracketed
      note is no part of a marker, " / " splits two, a string of more than six words is a
      sentence and no marker; the profile's `non_gov_markers` are never applied, or Tyler's
-     "Enterprise ERP" would wait). Everywhere else it WAITS: mixed, business-first and
+     "Enterprise ERP" would wait), or one of its `private_markers` (2026-12-08, review:
+     optional, set by hand, read the same way by `roles.profile_marker_pattern`: the
+     private lines a government-first profile itself names, e.g. Circuit's "Hotels", Via's
+     "Citymapper"; `check_a_government_first_profiles_private_lines_wait`, whose
+     `REVIEW_12_08_PRIVATE_LINES` are the rows the review found shown). Everywhere else it WAITS: mixed, business-first and
      unknown profiles, the giants, and every company with NO profile (nobody has read it;
      the nightly review profiles more).
   4. `FEDERAL_ROLE` reads clearance and command words, which an engineer's title carries
@@ -2452,7 +2458,12 @@ rulings on those counts:
   of the run's dollars, the $2.00 night): no dollar more is spent, so the tail takes weeks
   at 10 a night, and raising `ROLE_REVIEW_MAX_PROFILES` is his call. The same day 123
   companies were profiled by hand-run readers (two blind readers agreeing, quotes found by
-  code on their pages; commit "profiles: who buys, for 123 companies...").
+  code on their pages; commit "profiles: who buys, for 123 companies..."). The review of
+  2026-12-08 changed five of them by hand, each with a dated `note`: Emphasys to mixed (it
+  was read from its housing-authority site, but its board is the parent's, with FinTech and
+  lender roles), EAB federal and private markers, Circuit, Freebee and Via private markers.
+  Emphasys's housing-authority staff wait too, and nothing reads a non-seller: the owner
+  decides (rule them in, or keep its board to its housing divisions).
   `check_the_ci_role_review_profiles_a_company_whose_only_waiting_roles_are_not_sellers`. Also since
   2026-12-08: the nightly's "off-topic posting(s) dropped from N horizontal vendor(s) marked
   sled_only" names only companies marked `sled_only` (a waiting role is inside
@@ -2466,10 +2477,16 @@ rulings on those counts:
   half above decides which roles show; this half makes the pages stop promising sales:
   - `boardDefault()` is every row not placed outside the US. The quota pill
     ("Quota-carrying") starts OFF and writes `quota=1`; an old `any=1` is read and
-    ignored, so an old link with neither key opens every role. Saved searches made
+    ignored, so an old link with neither key opens every role, except a digest's window
+    link (`from=`): one with neither key is a quota-only email mailed before 2026-12-08
+    and opens with the pill on; writeUrl keeps `any=1` beside `from=` while the pill is
+    off (review of 2026-12-08, `check_a_mailed_digest_link_keeps_meaning_what_it_meant`).
+    Saved searches made
     before the change carried no key and meant the quota view, so each record without
     `v:2` gets `quota=1` once (`migrateQs`, per record, so a record parked under another
-    account or saved by an old tab is moved when it is next read). The middleware's
+    account or saved by an old tab is moved when it is next read); one carrying `any=1`
+    beside `from=` keeps it (review of 2026-12-08: dropped, the window rule above read it
+    as a quota-only email). The middleware's
     `BOARD_KEYS` lists `quota` and keeps `any`. Heading "All SLED roles" /
     "Quota-carrying roles", chip "Quota-carrying only".
   - `scope_review.review_set` is NOT the board's default and stays the sellers set.
@@ -2508,7 +2525,8 @@ rulings on those counts:
     another family cannot be saved (alerts.js `cleanPrefs`). A stored subscription that has
     both (made before) has its quota tick released by the digest (`digest.quota_applies`),
     so its family stands - those subscribers start getting that family's roles.
-    `board_link` and the preview write `quota=1`, never `any=1`. Who gets mail, opt-in,
+    `board_link` and the preview write `quota=1` for the tick and `any=1` for every role,
+    never neither (review of 2026-12-08: a mailed link keeps meaning what it meant). Who gets mail, opt-in,
     unsubscribe and the `--send` guard are unchanged.
   - Within a day the list is newest first, then company A-Z.
   - momentum rule 4 counts every title (57 companies badged on 2026-12-08 against 14 for

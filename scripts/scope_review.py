@@ -291,6 +291,13 @@ def check_profile(cid: str, p, known: set) -> tuple[dict | None, str | None]:
         if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
             return None, f"{key} is not a list of words"
         out[key] = [x.strip()[:80] for x in v if x.strip()][:30]
+    # OPTIONAL, SET BY HAND (review of 2026-12-08): a government-first company's private
+    # lines, which roles.hold_for applies to its non-sellers as it does federal_markers
+    if "private_markers" in p:
+        v = p["private_markers"]
+        if not isinstance(v, list) or not all(isinstance(x, str) for x in v):
+            return None, "private_markers is not a list of words"
+        out["private_markers"] = [x.strip()[:80] for x in v if x.strip()][:30]
     src = []
     for s_ in p.get("sources") or []:
         if (isinstance(s_, dict) and str(s_.get("url") or "").startswith(("http://", "https://"))

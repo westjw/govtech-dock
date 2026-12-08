@@ -4305,8 +4305,8 @@ function writeUrl(push){
   if(URL_LOADING||ROLE||CO)return;
   const u=new URLSearchParams(location.search);
   Object.keys(URLKEYS).forEach(k=>u.delete(k));
-  // `any` is gone from what this writes (2026-12-08) but is still deleted, so
-  // a legacy ?any=1 the board accepted leaves the address on the first draw
+  // `any` is written only beside a digest's window since 2026-12-08, and is
+  // always deleted, so a legacy ?any=1 elsewhere leaves on the first draw
   ["tab","quota","any","where","paynone","p","co","role","e","call","chire","near","mi",...Object.keys(COKEYS)]
     .forEach(k=>u.delete(k));
   if(tab!=="jobs")u.set("tab",tab);
@@ -4335,6 +4335,10 @@ function writeUrl(push){
      Until that day the pill was on by default and any=1 recorded it off. */
   const quota=$("#j-quota-pill");
   if(quota&&quota.getAttribute("aria-pressed")==="true")u.set("quota","1");
+  /* A digest's window (from=) with the pill off keeps any=1: applyUrl reads
+     a window link with neither key as an old quota-only email's, so a reload
+     of this address would turn the pill back on (review of 2026-12-08). */
+  else if(u.has("from"))u.set("any","1");
   const where=$("#j-where")?.querySelector('[aria-pressed="true"]');
   if(where&&where.dataset.v)u.set("where",where.dataset.v);
   /* NEAR A CITY IS A FILTER, so the address carries it and "Copy link to this
@@ -4411,8 +4415,14 @@ function applyUrl(u){
   /* ?quota=1 turns the Quota-carrying pill on. A legacy ?any=1, the address
      the pill wrote while it was on by default, asked for every role type:
      that is the board's default now, so it is accepted and changes nothing
-     (writeUrl drops it on the next draw). */
-  if(u.has("quota")){
+     (writeUrl drops it on the next draw).
+     A MAILED LINK KEEPS MEANING WHAT IT MEANT (review of 2026-12-08). Only a
+     digest's "and N more" link carries its window (from=), and until
+     2026-12-08 a quota-only digest's carried neither key, while every
+     all-roles one carried any=1 (and still does). So a window link with
+     neither key is an old quota-only email's and opens with the pill on.
+     A search saved from a window keeps its any=1 (migrateQs). */
+  if(u.has("quota")||(u.has("from")&&!u.has("any"))){
     const pill=$("#j-quota-pill");
     if(pill){pill.setAttribute("aria-pressed","true");
       const v=$("#j-quota-v"); if(v){v.textContent="Quota-carrying only";v.className="v on";}}
@@ -4549,7 +4559,10 @@ function okQs(q){return typeof q==="string"&&/^\?[\w=&%.,+~:\/-]*$/.test(q)}
    records the pill switched on. So a search saved before that day says the
    opposite thing under the new reading, and each one is rewritten ONCE:
    no `any` -> quota=1 added (it was a quota-carrying search), `any` -> dropped
-   (it was every role, the default now). quota=1 goes where writeUrl writes
+   (it was every role, the default now), except beside a digest's window
+   (from=): applyUrl reads a window with neither key as an old quota-only
+   email's, so there any=1 is kept, where writeUrl still writes it (review of
+   2026-12-08: a saved "customer success" window opened nothing). quota=1 goes where writeUrl writes
    it, before where/near/mi/paynone, so the rewritten string is the address
    the board settles on and currentSavedSearch still matches it.
    The marker is on each record (v:2), not one flag for the whole store,
@@ -4562,7 +4575,8 @@ function migrateQs(qs){
   const parts=qs.slice(1).split("&").filter(Boolean);
   const key=s=>s.split("=")[0];
   let out;
-  if(parts.some(s=>key(s)==="any"))out=parts.filter(s=>key(s)!=="any");
+  if(parts.some(s=>key(s)==="any"))
+    out=parts.some(s=>key(s)==="from")?parts:parts.filter(s=>key(s)!=="any");
   else if(parts.some(s=>key(s)==="quota"))out=parts;
   else{
     out=parts.slice();

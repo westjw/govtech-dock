@@ -574,9 +574,9 @@ function settingsView(data){
     // is worse than no preview, so this reuses the board's own URL keys
     // rather than re-implementing the matching here.
     const p=readForm(), u=new URLSearchParams();
-    // the board opens on every SLED role (2026-12-08): only the tick is
-    // written, as the board's quota=1, the key digest.board_link writes
-    if(p.quota_only)u.set("quota","1");
+    // the board opens on every SLED role (2026-12-08): the tick is the
+    // board's quota=1 and every role any=1, the keys digest.board_link writes
+    u.set(p.quota_only?"quota":"any","1");
     if(p.family)u.set("fam",p.family);
     if(p.seniority)u.set("sen",p.seniority);
     if(p.sector)u.set("sec",p.sector);

@@ -2042,7 +2042,8 @@ def out_of_scope(title: str, rid: str, oid: str, scope: dict, sled_only: bool,
          sector shows. Otherwise a SELLER waits at a held company (hold.sellers), a role
          that is NOT a seller's waits unless its company is government-first and not a
          giant (hold.staff), and even there when its title carries one of that profile's
-         federal_markers (hold.markers). A waiting role is "unread": dropped like
+         federal_markers or private_markers (hold.markers), as a seller there does (review
+         of 2026-12-08: read before it shows). A waiting role is "unread": dropped like
          "offtopic" and counted with it, and the caller keeps a note of it
          (data/held_roles.json, held_note) so the daily review can still read it.
     """
@@ -2077,11 +2078,14 @@ def out_of_scope(title: str, rid: str, oid: str, scope: dict, sled_only: bool,
         # the profile file will not read (a crawl fails open): what waited keeps waiting
         return "unread"
     if roles.is_quota_carrying(title):
-        # a SELLER waits at a held company only (unchanged since 2026-11-30)
-        return "unread" if hold.sellers else None
+        # a SELLER waits at a held company (since 2026-11-30), and at a government-first one
+        # when its title carries one of that profile's markers (review of 2026-12-08): the
+        # nightly review reads it, waiting, before it shows
+        return "unread" if hold.sellers or (hold.markers is not None and hold.markers.search(title)) else None
     if not hold.staff:
         # GOVERNMENT-FIRST: its staff work for a public-sector business and show,
-        # unless the title is one of the company's federal seats by its own profile
+        # unless the title is one of the company's federal seats or private lines by its
+        # own profile
         return "unread" if hold.markers is not None and hold.markers.search(title) else None
     return "unread"
 

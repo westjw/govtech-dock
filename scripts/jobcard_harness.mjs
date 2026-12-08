@@ -564,6 +564,21 @@ try {
     // the front page's own default, as home() asks for it
     default_ids: vm.runInContext(`boardDefault(__real.postings).map((p) => p.id)`, ctx),
   };
+  /* A MAILED DIGEST LINK, over the week the committed board ends on: as a
+     quota-only email wrote it before 2026-12-08 (neither key, with and
+     without a Role), and as digest.board_link writes it now (quota=1, any=1).
+     Each is drawn, then drawn again at the address it settled on (a reload). */
+  {
+    const to = String(vm.runInContext(`__real.generated`, ctx) || "").slice(0, 10);
+    const from = new Date(Date.parse(to + "T00:00:00Z") - 6 * 864e5).toISOString().slice(0, 10);
+    const settle = (qs) => { const a = drawn(qs); return Object.assign(a, { reload: drawn(a.address) }); };
+    const win = `from=${from}&to=${to}`;
+    jobsTab.digest = { from, to,
+      old_quota: settle(`?tab=jobs&${win}`),
+      old_quota_gtm: settle(`?tab=jobs&fam=gtm&${win}`),
+      quota: settle(`?tab=jobs&quota=1&${win}`),
+      all_roles: settle(`?tab=jobs&any=1&${win}`) };
+  }
   /* A SAVED SEARCH IS MOVED ONCE. A store as the old page left it (no v), a
      record already moved (v:2) that must never be touched, a pair that
      becomes one address, and a refused write; searchesAll read twice. */
@@ -602,6 +617,33 @@ try {
   jobsTab.saved = { old, once, storedOnce, twice, storedTwice, refused, storedRefused, settles,
     migrate: Object.fromEntries(["?us=us", "?us=us&any=1", "?us=us&quota=1", "?us=us&st=TX&where=remote",
       "?q=x&paynone=1", "?any=1", "?"].map((q) => [q, vm.runInContext(`migrateQs(${JSON.stringify(q)})`, ctx)])) };
+  /* A SEARCH SAVED FROM A DIGEST'S WINDOW before 2026-12-08 (review of that
+     day): the old writeUrl kept from= and to= where the link put them, then
+     the board's keys, then any=1 for every role and nothing for the quota
+     view. Moved once by searchesAll, each is drawn at the address it now
+     holds, asked whether currentSavedSearch still finds it there, and drawn
+     again at the address it settled on (a reload). */
+  {
+    const win = `from=${jobsTab.digest.from}&to=${jobsTab.digest.to}`;
+    const oldWin = [
+      { qs: `?${win}&us=us&any=1`, name: "window, every role", on: "2026-12-03" },
+      { qs: `?${win}&fam=cs&us=us&any=1`, name: "window, customer success", on: "2026-12-03" },
+      { qs: `?${win}&us=us`, name: "window, quota", on: "2026-12-03" },
+      { qs: `?${win}&fam=gtm&us=us`, name: "window, quota sales", on: "2026-12-03" },
+    ];
+    const wstore = new Map([[KEY, JSON.stringify(oldWin)]]);
+    ctx.localStorage = { getItem: (k) => (wstore.has(k) ? wstore.get(k) : null),
+      setItem: (k, v) => { wstore.set(k, String(v)); }, removeItem: (k) => wstore.delete(k),
+      key: () => null, length: 0, clear() {} };
+    const moved = vm.runInContext(`searchesAll()`, ctx);
+    jobsTab.digest.saved = oldWin.map((o) => {
+      const x = moved.find((m) => m.name === o.name) || { qs: "" };
+      const a = drawn(x.qs);
+      const found = vm.runInContext(`(currentSavedSearch() || {}).name || null`, ctx);
+      return Object.assign(a, { name: o.name, old: o.qs, qs: x.qs, found, reload: drawn(a.address) });
+    });
+    ctx.localStorage = keepLs;
+  }
   vm.runInContext(`groupOpenings = __realGroup;`, ctx);
   ctx.history = S;
   loc.search = "";

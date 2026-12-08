@@ -291,12 +291,13 @@ HOLD_BUYERS = ("mixed", "business-first")
 #     not NOT_OUR_GOV), at any company, or a reader read it in, or a person ruled it in;
 #   - shows at a company whose profile says its buyers are GOVERNMENT-FIRST (STAFF_SHOW_
 #     BUYERS) and that is not a giant: everyone there works for a public-sector
-#     business, unless the title carries one of that profile's own federal_markers
-#     (federal_marker_pattern), when it waits like the rest;
+#     business, unless the title carries one of that profile's own federal_markers or
+#     private_markers (profile_marker_pattern), when it waits like the rest;
 #   - waits everywhere else: mixed, business-first and unknown profiles, the giants,
 #     and every company with NO profile (nobody has understood it yet; the nightly
 #     review writes profiles as it goes).
-# Sellers are unchanged: they wait only at a held company (held_companies). The one
+# Sellers wait at a held company (held_companies), and at a government-first one only
+# when the title carries one of those markers (review of 2026-12-08). The one
 # answer per company is hold_for(); build_board.out_of_scope() applies it, for the
 # crawl and the redraw alike.
 STAFF_SHOW_BUYERS = ("government-first",)
@@ -323,7 +324,7 @@ class Hold(NamedTuple):
     sellers  a seller waits until read (the company is in held_companies)
     staff    a role that is not a seller's waits until read
     markers  where staff show (government-first): the titles that wait all the same,
-             the profile's own federal_markers, or None
+             sellers too, the profile's own federal_markers and private_markers, or None
     waiting  only when the profile file will not read (a crawl fails open): the
              openings already waiting at this company, which keep waiting"""
     sellers: bool
@@ -360,6 +361,22 @@ def federal_marker_pattern(markers) -> "re.Pattern | None":
                                for alt in sorted(words)), re.I)
 
 
+def profile_marker_pattern(prof) -> "re.Pattern | None":
+    """The titles that wait at a GOVERNMENT-FIRST company all the same, read as
+    federal_marker_pattern reads them: its profile's federal_markers (its federal seats)
+    and private_markers (review of 2026-12-08: its private lines, named in its own
+    profile, such as Circuit's hotel shuttles or Via's Citymapper app; a non-seller there
+    showed as SLED work). Optional, set by hand. The profile's non_gov_markers are still
+    never applied."""
+    if not isinstance(prof, dict):
+        return None
+    words = []
+    for key in ("federal_markers", "private_markers"):
+        if isinstance(prof.get(key), (list, tuple)):
+            words += list(prof[key])
+    return federal_marker_pattern(words)
+
+
 def hold_for(company_id, profiles, waiting=None) -> Hold:
     """THE ONE ANSWER, per company, to how its unread roles wait (owner, 2026-11-30 and
     2026-12-08; see STAFF_SHOW_BUYERS above). `profiles` is data/scope_profiles.json as
@@ -377,7 +394,7 @@ def hold_for(company_id, profiles, waiting=None) -> Hold:
     if giant or buyers in HOLD_BUYERS:
         return Hold(True, True)
     if buyers in STAFF_SHOW_BUYERS:
-        return Hold(False, False, federal_marker_pattern(prof.get("federal_markers")))
+        return Hold(False, False, profile_marker_pattern(prof))
     # unknown, or no profile at all: nobody has understood the company yet
     return Hold(False, True)
 

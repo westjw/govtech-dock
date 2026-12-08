@@ -268,12 +268,14 @@ def board_link(sub: dict, since: str, board: dict) -> str:
     if len(cos) == 1:
         return f"{SITE}/?co={urllib.parse.quote(cos[0], safe='')}"
     q = {"tab": "jobs"}
-    # THE BOARD OPENS ON EVERY SLED ROLE (2026-12-08), so only the quota tick
-    # is written, as the board's own quota=1; an all-roles subscription needs
-    # no key. any=1, the old "quota off", is no longer written. A stored tick
-    # that quota_applies() releases is not written either.
-    if quota_applies(sub):
-        q["quota"] = "1"
+    # THE BOARD OPENS ON EVERY SLED ROLE (2026-12-08). The quota tick is
+    # written as the board's own quota=1, and an all-roles subscription keeps
+    # any=1, as every all-roles link did before that day. A MAILED LINK KEEPS
+    # MEANING WHAT IT MEANT: a quota-only digest mailed before then carried
+    # neither key, so index.html reads a window link (from=) with neither as
+    # quota=1, and only any=1 tells it this one is every role (review of
+    # 2026-12-08). A stored tick that quota_applies() releases is every role.
+    q["quota" if quota_applies(sub) else "any"] = "1"
     for k, key in (("family", "fam"), ("seniority", "sen"), ("sector", "sec"),
                    ("work_mode", "mode")):
         if sub.get(k):

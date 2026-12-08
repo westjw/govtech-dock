@@ -7023,7 +7023,18 @@
    }
   ],
   "read_on": "2026-12-08",
-  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)"
+  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)",
+  "private_markers": [
+   "Hotel",
+   "Hotels",
+   "Resort",
+   "Resorts",
+   "Stadium",
+   "Langone",
+   "Advertising",
+   "Media Sales"
+  ],
+  "note": "2026-12-08, lead, review of 2026-12-08: private_markers added: the hotel, resort, stadium and advertising lines this profile calls not SLED. Langone was added by the lead for the NYU Langone shuttle on the board, read as an employer program of the Properties line this profile names; the profile does not name it."
  },
  "claroty": {
   "does": "Claroty sells cyber-physical systems (CPS/OT/IoT) security: xDome, Continuous Threat Detection and Secure Access. Its buyers are industrial manufacturers, hospitals and health systems, commercial facilities (data centers, retail, buildings), and the public sector, meaning US federal (defense, civilian, federal healthcare, tribal) and state, local and education.",
@@ -7658,7 +7669,10 @@
    "student success"
   ],
   "non_gov_markers": [],
-  "federal_markers": [],
+  "federal_markers": [
+   "Armed Forces",
+   "Military Recruitment"
+  ],
   "sources": [
    {
     "url": "https://eab.com/",
@@ -7674,7 +7688,11 @@
    }
   ],
   "read_on": "2026-12-08",
-  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)"
+  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)",
+  "private_markers": [
+   "Seramount"
+  ],
+  "note": "2026-12-08, lead, review of 2026-12-08: federal_markers and private_markers added. The board carries Armed Forces and military recruitment roles (a federal buyer) and a Seramount role (its research line for corporate employers), which the pages read did not show."
  },
  "eagleview": {
   "does": "EagleView sells aerial imagery, property data and 3D roof and property measurement reports. Its buyers are roofing and solar contractors, insurers and claims adjusters, utilities, telecom, real estate and construction firms, and local, state and federal government agencies (assessment, GIS, public safety, public works, emergency management).",
@@ -8025,7 +8043,7 @@
   "does": "Emphasys Software sells management software and services to public housing authorities for HUD programs: Housing Choice Voucher, low-income public housing, Moving to Work, resident and landlord portals, accounting, NSPIRE inspections and hosting. Its parent company also sells software to state housing finance agencies, public-sector treasury (SymPro), housing locator services for governments, and financial lenders.",
   "buyers_why": "The on-file site is the public housing authority division. Every product is built for PHAs running HUD programs, and the company page calls it a technology provider for the public housing industry. Customer stories are all housing authorities and commissions. The parent site lists divisions for public housing authorities, housing finance agencies, public-sector treasury and housing locator services for governments. Only one segment, financial lenders, is private. HUD is the regulator, not the buyer.",
   "generic_title_rule": "Any US role here (developer, implementation, data conversion, support, sales) works on software sold to public housing authorities, state housing finance agencies or public-sector treasuries: SLED. The exception is a role whose own words tie it to the lender division (financial lenders).",
-  "buyers": "government-first",
+  "buyers": "mixed",
   "confidence": "high",
   "gov_line": [
    "Public Housing Authorities",
@@ -8063,7 +8081,8 @@
    }
   ],
   "read_on": "2026-12-08",
-  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)"
+  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)",
+  "note": "2026-12-08, lead, review of 2026-12-08: buyers changed from government-first to mixed. This profile read the public housing authority site (emphasyspha.com), but the board is the parent's careers page (emphasys-software.com/careers), which also carries FinTech and EPIC Loan Systems roles for lenders."
  },
  "euna-solutions": {
   "does": "Cloud software for public-sector finance: budgeting, procurement, grants management and payments/revenue collection, plus a free supplier bidding network. It sells to cities, counties, states, school districts, utilities, tribal nations, publicly funded healthcare and nonprofits in the US and Canada.",
@@ -8481,7 +8500,20 @@
    }
   ],
   "read_on": "2026-12-08",
-  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)"
+  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)",
+  "private_markers": [
+   "Bal Harbour Shops",
+   "Lake Nona",
+   "Tradition",
+   "University of Miami",
+   "Green Cars for Kids",
+   "Advertising",
+   "Advertiser",
+   "Media Sales",
+   "Local Business",
+   "Brand Partnerships"
+  ],
+  "note": "2026-12-08, lead, review of 2026-12-08: private_markers added: the private services its buyers_why names (Bal Harbour Shops, Lake Nona, Tradition, the University of Miami, the hospital programs) and the advertising line."
  },
  "frontline-wildfire-defense": {
   "does": "Frontline Wildfire Defense sells automated exterior wildfire sprinkler and foam systems, with fire-tracking software and a free wildfire alert app. Its buyers are homeowners, custom and production homebuilders, architects and contractors, and businesses such as summer camps, wineries and commercial properties.",
@@ -11562,7 +11594,12 @@
    }
   ],
   "read_on": "2026-12-08",
-  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)"
+  "by": "agent:who-buys-2026-12-08 (two blind readers agreeing, quotes checked on their pages)",
+  "private_markers": [
+   "Citymapper",
+   "Consumer"
+  ],
+  "note": "2026-12-08, lead, review of 2026-12-08: private_markers added. Citymapper is this profile's own non_gov_markers. Consumer was added by the lead for the board's Consumer Growth Marketing roles, a consumer line the pages this profile read did not show."
  },
  "viapath-technologies": {
   "does": "Sells technology to correctional facilities: inmate phones, tablets, video visits, secure messaging and digital mail, intelligence and threat detection, telehealth, facility operations software, payment processing, and education and reentry programs. Families and friends of incarcerated people use and pay for the communication services.",
