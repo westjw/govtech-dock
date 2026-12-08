@@ -145,8 +145,12 @@ def giant_drops(company_id, title) -> bool:
 # listed giant's OWN board - the board its record in data/companies.json reads
 # (giant_boards) - is that giant's posting: the giant's own read carries it, under the
 # giant's rules (sellers only, held until read), and under any other company it is left
-# off (giants_posting), counted with the title filters' drops, never noted as waiting and
-# never shown twice. The crawl, the redraw, the takeover and a hand capture all ask it.
+# off (giants_posting), never noted as waiting and never shown twice. The crawl, the
+# redraw, the takeover and a hand capture all ask it. The giant's own WEBSITE is its board
+# too (blind review, 2026-12-08): Esri's Greenhouse board publishes every posting at
+# www.esri.com/careers/<id>?gh_jid=<id>, which the ats ref alone never names. The
+# company's card says what was left off and whose board it is (build_board's
+# `on_giants_board`, never the title filter's count: build_site.scope_note).
 _WD_POD = re.compile(r"wd\d+", re.I)
 # the platforms whose posting address names the board in its first path segment
 _SLUG_HOSTS = {"greenhouse": "greenhouse.io", "lever": "lever.co", "ashby": "ashbyhq.com"}
@@ -155,16 +159,32 @@ _SHARED_HOSTS = (*_SLUG_HOSTS.values(), "smartrecruiters.com", "workable.com", "
 
 
 def giant_boards(companies) -> dict:
-    """{giant id: (ats type, ats ref)} for each listed giant on file with a board, read off
-    its record in data/companies.json (never a list kept by hand)."""
+    """{giant id: (ats type, ats ref, website host)} for each listed giant on file with a
+    board, read off its record in data/companies.json (never a list kept by hand). The
+    website host is None where the record has none, or one on a host many employers share."""
     out = {}
     for c in companies or ():
         if not isinstance(c, dict) or not sled_giant(c.get("id")):
             continue
         a = c.get("ats") if isinstance(c.get("ats"), dict) else {}
         if a.get("type") not in (None, "unknown") and a.get("ref") is not None:
-            out[c["id"]] = (a["type"], a["ref"])
+            out[c["id"]] = (a["type"], a["ref"], _site_host(c.get("website")))
     return out
+
+
+def _site_host(website) -> str | None:
+    """A website's host without "www.", or None: no address, no dot, or a shared host."""
+    if not isinstance(website, str) or not website.strip():
+        return None
+    w = website.strip()
+    try:
+        h = (urllib.parse.urlsplit(w if "://" in w else "https://" + w).hostname or "").lower()
+    except ValueError:
+        return None
+    h = h.removeprefix("www.")
+    if "." not in h or any(h == b or h.endswith("." + b) for b in _SHARED_HOSTS):
+        return None
+    return h
 
 
 def _on_board(kind, ref, host: str, parts: list, query: dict) -> bool:
@@ -227,8 +247,11 @@ def giants_posting(company_id, url, boards) -> str | None:
         return None
     parts = [p for p in u.path.lower().split("/") if p]
     query = {k.lower(): [v.lower() for v in vs] for k, vs in urllib.parse.parse_qs(u.query).items()}
-    for gid, (kind, ref) in sorted(boards.items()):
-        if gid != company_id and _on_board(kind, ref, host, parts, query):
+    for gid, board in sorted(boards.items()):
+        kind, ref = board[0], board[1]
+        site = board[2] if len(board) > 2 else None
+        if gid != company_id and (_on_board(kind, ref, host, parts, query)
+                                  or bool(site) and (host == site or host.endswith("." + site))):
             return gid
     return None
 

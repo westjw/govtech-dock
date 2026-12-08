@@ -265,7 +265,8 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
                           f"came from {gone.get('name')}'s own stored roles, "
                           f"not the board")
     crawl = {k: gone.get(k) for k in bb.CRAWL_FIELDS}
-    answered = bool(rows or gone.get("offtopic_dropped") or gone.get("federal_dropped"))
+    answered = bool(rows or gone.get("offtopic_dropped") or gone.get("federal_dropped")
+                    or gone.get("on_giants_board"))
     if not answered:
         # The board published nothing: it answered empty, failed, or held only
         # junk titles. A crawl then reaches for c's OWN stored roles and scan
@@ -292,6 +293,7 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
     read_in = bb.read_in_ids()
     fallback = gone.get("board_url")
     moved, drop, why = [], collections.Counter(), None
+    on_giant: collections.Counter = collections.Counter()
     for p in rows:
         q = dict(p)
         title, loc = q["title"], q.get("location") or ""
@@ -313,9 +315,13 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
         q.update(id=rid, opening_id=oid, company_id=cid, first_seen=generated)
         if bb.roles.not_a_listing(title, c["name"]):
             continue                    # not an opening; the crawl counts none
-        # a listed giant's posting is the giant's, under c as under anyone (the crawl's rule)
-        v = ("offtopic" if bb.roles.giants_posting(cid, q.get("url"), giants)
-             else bb.out_of_scope(title, rid, oid, scope, sled_only, hold, read_in))
+        # a listed giant's posting is the giant's, under c as under anyone (the crawl's rule:
+        # left off, counted by the giant's name, never noted)
+        giant = bb.roles.giants_posting(cid, q.get("url"), giants)
+        if giant:
+            on_giant[bb.giant_label(giant)] += 1
+            continue
+        v = bb.out_of_scope(title, rid, oid, scope, sled_only, hold, read_in)
         if v:
             drop[v] += 1
             # a giant's non-seller is cut for good and never noted (the crawl's rule)
@@ -329,6 +335,7 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
     # off-topic ones, as the crawl counts it
     crawl["offtopic_dropped"] = ((crawl["offtopic_dropped"] or 0) + drop["offtopic"]
                                  + drop["unread"]) or None
+    crawl["on_giants_board"] = bb.add_on_giants_board(crawl.get("on_giants_board"), on_giant)
 
     # WHAT THE HOLDER'S FILTERS DROPPED WAS NEVER STORED. c's filters only
     # drop at least as much when both carry sled_only and no ruling of the
@@ -338,7 +345,10 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
     ruled = any(k.startswith(cid + "::") for k in scope)
     if (gone.get("offtopic_dropped")
             and not (sled_only and gone.get("sled_only") and not vetoed)) \
-            or ((gone.get("offtopic_dropped") or gone.get("federal_dropped")) and ruled):
+            or ((gone.get("offtopic_dropped") or gone.get("federal_dropped")) and ruled) \
+            or (gone.get("on_giants_board") and bb.roles.sled_giant(cid)):
+        # (a listed giant taking over a board whose postings on its own board the holder
+        # left off: those are the giant's to judge, and were never stored)
         why = (f"took over {gone.get('name')}'s board: roles its filters "
                f"dropped may be {c['name']}'s to keep, and were never stored")
     return moved, crawl, why
@@ -486,13 +496,17 @@ def redraw() -> dict:
             sled_only = bool(c.get("sled_only"))
             hold = bb.roles.hold_for(cid, profiles)
             kept, drop = [], collections.Counter()
+            on_giant: collections.Counter = collections.Counter()
             for p in rows:
                 # A LISTED GIANT'S POSTING FILED UNDER ANOTHER COMPANY is left off, counted
-                # with the off-topic ones and never noted, as the crawl leaves it off
+                # by the giant's name and never noted, as the crawl leaves it off
                 # (roles.giants_posting, 2026-12-08)
-                v = ("offtopic" if bb.roles.giants_posting(cid, p.get("url"), giants)
-                     else bb.out_of_scope(p["title"], p["id"], p["opening_id"], scope, sled_only,
-                                          hold, read_in))
+                giant = bb.roles.giants_posting(cid, p.get("url"), giants)
+                if giant:
+                    on_giant[bb.giant_label(giant)] += 1
+                    continue
+                v = bb.out_of_scope(p["title"], p["id"], p["opening_id"], scope, sled_only,
+                                    hold, read_in)
                 if v:
                     drop[v] += 1
                     # WAITING TO BE READ, not refused: keep a note of the role, seller or
@@ -511,6 +525,10 @@ def redraw() -> dict:
                 crawl["offtopic_dropped"] = ((crawl["offtopic_dropped"] or 0)
                                              + drop["offtopic"] + drop["unread"]) or None
                 narrowed[cid] = narrowed.get(cid, 0) + sum(drop.values())
+            if on_giant:
+                crawl["on_giants_board"] = bb.add_on_giants_board(crawl.get("on_giants_board"),
+                                                                  on_giant)
+                narrowed[cid] = narrowed.get(cid, 0) + sum(on_giant.values())
             rows = kept
         postings.extend(rows)
         o = bb.org_record(c, drawn, ctx, crawl)

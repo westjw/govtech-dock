@@ -632,12 +632,19 @@ FEDERAL_ROLE = re.compile(
     # "/", either way round; "Armed Forces"; military recruiting (EAB sells it to the
     # services). NOT "US State & Local Government" or "US Public Sector" (the word after US
     # is not Government), not "GovCloud", and not "Business Intelligence and Government"
-    # (a reporting team, not the intelligence community).
+    # (a reporting team, not the intelligence community). Nor where a word before it makes
+    # the defence or the intelligence a state's or a business's (blind review, 2026-12-08):
+    # "Public Defense" (county public defenders), "Public Safety Intelligence", "Location",
+    # "Market", "Competitive", "Crime" or "Criminal Intelligence". Military recruiting only
+    # as EAB names what it sells ("Military Recruitment & Marketing Solutions"): a
+    # "Talent Acquisition Partner, Military Recruiting" hires veterans for the company.
     r"\bU\.\s?S\.\s*gov(ernment|t)?\b|\bUS\s+gov(ernment|t)?\b|\bUSG\b|"
-    r"(?<!business )(?<!artificial )\b(defen[cs]e|military|intelligence|national security)"
+    r"(?<!business )(?<!artificial )(?<!public )(?<!safety )(?<!location )(?<!market )"
+    r"(?<!competitive )(?<!crime )(?<!criminal )"
+    r"\b(defen[cs]e|military|intelligence|national security)"
     r"\s*(&|and|/)\s*gov(ernment|t)?\b|"
     r"\bgov(ernment|t)?\s*(&|and|/)\s*(defen[cs]e|military)\b|"
-    r"\barmed forces\b|\bmilitary\s+recruit(ing|ment)\b", re.I)
+    r"\barmed forces\b|\bmilitary\s+recruit(ing|ment)\s*((&|and)\s*marketing|solutions)\b", re.I)
 AMBIGUOUS_SCOPE = FEDERAL_ROLE        # the old name, for anything still reading it
 
 NOT_OUR_GOV = re.compile(
@@ -651,11 +658,16 @@ NOT_OUR_GOV = re.compile(
     # Germantown, a US town), DACH, British, Scotland, Scottish, New Zealand, Europe, EU.
     # NEVER "Commonwealth" (Massachusetts, Virginia, Pennsylvania and Kentucky are
     # commonwealths), "Indian" (tribal governments are this board's buyers), "England"
-    # (New England) or "Wales" alone (a US town).
+    # (New England) or "Wales" alone (a US town). And an "International" public sector or
+    # government, either way round (Dataminr's "Customer Success Manager, International
+    # Public Sector" is a London seat; review_roles._NOT_LOCAL_GOV reads it the same way),
+    # never a bare "International": International Falls, Minnesota is a US city.
     r"\bAUS\b|\bNSW\b|\bQLD\b|\bvic(toria|torian)?\s+(state\s+)?gov(ernment|t)?\b|"
     r"\b(state|gov(ernment|t)?)\W{1,3}VIC\b|"
     r"\bQueensland\b|New South Wales|\bTasmania|\bGerman\b|\bDACH\b|\bBritish\b|"
-    r"\bScot(land|tish)\b|New Zealand|\bEurope|\bEU\b", re.I)
+    r"\bScot(land|tish)\b|New Zealand|\bEurope|\bEU\b|"
+    r"\binternational\s+(public[- ]sector|gov(ernments?|t)?)\b|"
+    r"\b(public[- ]sector|gov(ernments?|t)?)\W{1,3}international\b(?!\W{1,2}falls\b)", re.I)
 
 
 def opening_id(company_id: str, title: str) -> str:
@@ -1491,14 +1503,14 @@ def conference_rows(cat: list, orgs: list, companies: list) -> list:
 # scripts/quick_rebuild.py both build every organization through org_record()
 # below; the only thing they hand it differently is `crawl`.
 
-# THE SEVEN FIELDS ONLY A CRAWL CAN WRITE. Everything else on an organization
+# THE FIELDS ONLY A CRAWL CAN WRITE. Everything else on an organization
 # is derived from companies.json and the side files next to it; these come
 # off the fetch itself (what the board answered, what the filters dropped,
 # whether the roles came from storage, what the page reader read). A redraw
 # carries them from the last crawl's board rather than inventing them.
 CRAWL_FIELDS = ("unreadable", "roles_from_storage", "enumerable",
                 "offtopic_dropped", "federal_dropped", "scan_lead",
-                "page_read")
+                "page_read", "on_giants_board")
 
 # A company nobody has crawled yet. Every crawl-owned field is None - not the
 # False or the count a read would have produced - because nothing was read.
@@ -1813,6 +1825,12 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     # for byte the board it was.
     if crawl.get("page_read"):
         o["page_read"] = crawl["page_read"]
+    # A LISTED GIANT'S POSTINGS THEIR BOARD LISTS ({giant's name: postings}, 2026-12-08),
+    # left off here because the giant's own read carries them (roles.giants_posting): the
+    # card says whose board they are on (build_site.scope_note), never that our title
+    # filter dropped them. A key only where there is one.
+    if crawl.get("on_giants_board"):
+        o["on_giants_board"] = crawl["on_giants_board"]
     return o
 
 
@@ -2853,6 +2871,19 @@ def giants_cut_lines(tally: dict) -> list:
     return lines
 
 
+def giant_label(gid: str) -> str:
+    """The name a card gives a listed giant's board (on_giants_board): the owner's list."""
+    return roles.SLED_GIANTS.get(gid, gid)
+
+
+def add_on_giants_board(was, tally) -> dict | None:
+    """A company's on_giants_board with `tally` ({giant's name: postings}) added, keys sorted
+    as the crawl writes them, or None (the redraw and the takeover count as the crawl does)."""
+    out = collections.Counter(was or {})
+    out.update(tally or {})
+    return dict(sorted((k, v) for k, v in out.items() if v)) or None
+
+
 def giants_elsewhere_lines(tally) -> list:
     """The nightly's words for the listed giants' postings filed under another company and
     left off there (roles.giants_posting): one line, or nothing."""
@@ -3251,6 +3282,8 @@ def main() -> int:
 
         sled_only = bool(c.get("sled_only"))
         dropped_offtopic = 0
+        # a listed giant's postings on this board, by the giant's name (on_giants_board)
+        on_giant: collections.Counter = collections.Counter()
         # FEDERAL ROLES ARE COUNTED, NOT JUST DROPPED. "A wrong 'out of scope'
         # is invisible: the company stops appearing, nothing errors, no count
         # looks odd, and nothing ever contradicts it." A number per company is
@@ -3270,11 +3303,12 @@ def main() -> int:
             rid = posting_id(c["id"], title, url, loc)
             # A LISTED GIANT'S POSTING FILED UNDER ANOTHER COMPANY (roles.giants_posting,
             # 2026-12-08): the giant's own read carries it, under the giant's rules, so
-            # here it is left off, counted with the title filters' drops, never noted
-            # (the redraw, the takeover and a hand capture ask the same)
+            # here it is left off, never noted, and counted by the giant's name apart from
+            # the title filters' drops, so the card says whose board it is on (the redraw,
+            # the takeover and a hand capture ask the same)
             giant = roles.giants_posting(c["id"], url, giants_boards)
             if giant:
-                dropped_offtopic += 1
+                on_giant[giant_label(giant)] += 1
                 giants_elsewhere[(c.get("name") or c["id"], giant)] += 1
                 continue
             # Federal first and on every company, then sled_only and a
@@ -3396,6 +3430,7 @@ def main() -> int:
             "page_read": page_read,
             "offtopic_dropped": dropped_offtopic or None,
             "federal_dropped": dropped_federal or None,
+            "on_giants_board": dict(sorted(on_giant.items())) or None,
             # a lead only where the board handed us nothing to publish
             "scan_lead": _scan_lead(c) if not jobs else None,
         }))

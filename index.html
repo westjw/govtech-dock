@@ -2871,13 +2871,17 @@ function noneListed(o){
 }
 function scopeNote(o){
   const fed=o.federal_dropped||0, off=o.offtopic_dropped||0, wait=o.unread_waiting||0;
-  if(!fed&&!off)return "";
+  // a listed giant's postings, read on the giant's own board (on_giants_board, 2026-12-08)
+  const giants=Object.entries(o.on_giants_board||{}).filter(e=>e[1])
+    .sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
+  if(!fed&&!off&&!giants.length)return "";
   // what the filter did, not where the board's scope ends (see build_site);
   // the roles that wait are inside offtopic_dropped, and said apart from it
   const bits=[];
   if(off)bits.push(`${off} posting${off===1?"":"s"} ${wait?"that wait or that ":""}our public-sector title filter does not keep`);
   if(fed)bits.push(`${fed} federal posting${fed===1?"":"s"}, which belong${fed===1?"s":""} on a federal board`);
-  return "Of what their board lists, this board leaves out "+bits.join(" and ")+"."
+  return (bits.length?"Of what their board lists, this board leaves out "+bits.join(" and ")+".":"")
+    +giants.map(([name,n],i)=>`${bits.length||i?" ":""}Their board lists ${n} posting${n===1?"":"s"} from ${name}'s own job board, which we read under ${name}.`).join("")
     +(wait?` ${wait} of their role${wait===1?" waits":"s wait"} to be read: we do not yet know who buys from them, or they sell to businesses as well, so a role shows here once it has been read.`:"");
 }
 /* The figure as printed: a number, or a dash when nobody could count. Roles
@@ -4084,6 +4088,9 @@ function emptyJobs(quotaOnly,fam,where,setAside,q,noQuota,noWhere){
         : o.enumerable===false ? "their board is live but its roles cannot be read automatically"
         : o.scan_lead ? "a sales title appears in the text of their careers page, but no posting loaded for our reader"
         : o.unread_waiting ? `${o.unread_waiting} of their role${o.unread_waiting===1?" waits":"s wait"} to be read: we do not yet know who buys from them, or they sell to businesses as well`
+        // a listed giant's postings, read on the giant's own board (on_giants_board, 2026-12-08)
+        : Object.keys(o.on_giants_board||{}).length ? Object.entries(o.on_giants_board).sort()
+            .map(([g,n])=>`their board lists ${n} posting${n===1?"":"s"} from ${esc(g)}'s own job board, which we read under ${esc(g)}`).join(", and ")
         : "they have nothing open that we can see";
       return `<div class="empty">${GHOST}We track <strong>${esc(o.name)}</strong> and
         show no roles for them, because ${why}.<br>

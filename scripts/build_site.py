@@ -1480,7 +1480,10 @@ def scope_note(o: dict) -> str:
     fed = o.get("federal_dropped") or 0
     off = o.get("offtopic_dropped") or 0
     wait = o.get("unread_waiting") or 0
-    if not (fed or off):
+    # a listed giant's postings their board lists, left off because we read them on the
+    # giant's own board (build_board's on_giants_board, 2026-12-08): never the title filter
+    giants = sorted((k, n) for k, n in (o.get("on_giants_board") or {}).items() if n)
+    if not (fed or off or giants):
         return ""
     # WHAT THE FILTER DID, NOT WHERE THE BOARD'S SCOPE ENDS. This said the
     # roles were outside this board's scope, which was false for OpenGov's and
@@ -1498,7 +1501,11 @@ def scope_note(o: dict) -> str:
     if fed:
         bits.append(f"{fed} federal posting{'' if fed == 1 else 's'}, which "
                     f"belong{'s' if fed == 1 else ''} on a federal board")
-    out = "Of what their board lists, this board leaves out " + " and ".join(bits) + "."
+    out = ("Of what their board lists, this board leaves out " + " and ".join(bits) + "."
+           if bits else "")
+    for name, n in giants:
+        out += ((" " if out else "") + f"Their board lists {n} posting{'' if n == 1 else 's'} "
+                f"from {name}'s own job board, which we read under {name}.")
     if wait:
         out += (f" {wait} of their role{' waits' if wait == 1 else 's wait'} to be read: we do "
                 f"not yet know who buys from them, or they sell to businesses as well, so a "
