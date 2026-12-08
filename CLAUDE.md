@@ -2063,7 +2063,11 @@ rulings on those counts:
   opening with no ad its posting page, robots.txt honoured, at most 25 pages a
   run, never Workday, and never a link several openings share or the company's
   own board: that is a list of jobs, and another role's words there are not
-  this role's) and a SKEPTIC call that tries to refute every B2B, FEDERAL, SLED
+  this role's; a role the PAGE READER read (`read_by`) is asked of no feed, its
+  careers page is never sent as its page unless its link is a numbered job's
+  own, and the model is told where the title came from - the reader gives it
+  the address the page ENDED on, which need not match the board's, integration
+  review 2026-12-08) and a SKEPTIC call that tries to refute every B2B, FEDERAL, SLED
   and MIXED call; the skeptic's verdict is the one applied, and a call it was
   handed and gave no verdict for (an empty or short answer) is left for the next
   run, never applied on the reader's word. Then CODE GROUNDING

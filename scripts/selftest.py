@@ -18035,6 +18035,68 @@ def check_the_ci_role_review_never_reads_a_list_of_jobs_as_one_roles_page() -> i
     return errors
 
 
+def check_the_ci_role_review_never_reads_a_page_read_roles_careers_page() -> int:
+    """A role the PAGE READER read has no ad and no page of its own: the CI review asks no
+    feed for one, never sends the careers page as its "posting page", and tells the model
+    where the title came from.
+
+    The page reader gives a role listed on the careers page the address the page ENDED on
+    after redirects, so it need not equal the company's board address (www., /about/careers).
+    Integration review, 2026-12-08: review_roles never looked at read_by, so a single
+    page-read role there had the whole careers page sent as its own text, and a B2B quote
+    from the company's general copy ("helps small businesses") took it off the board. A
+    page-read role whose link is a numbered job's own page is still read."""
+    import review_roles as rr
+    import scope_review as sr
+    errors = 0
+    files = _rr_files(profiles={})
+    careers = "https://selftest-rr-bco.example.invalid/careers"
+    landed = "https://www.selftest-rr-bco.example.invalid/about/careers"
+    job = "https://selftest-rr-cco.example.invalid/careers/jobs/4521-sales-executive"
+    for c in files["companies.json"]:
+        if c["id"] == _RR_BCO:
+            c["ats"] = {"type": "html", "ref": careers}
+        if c["id"] == _RR_CCO:
+            c["ats"] = {"type": "html", "ref": "https://selftest-rr-cco.example.invalid/careers"}
+    for p_ in files["board.json"]["postings"]:
+        if p_["opening_id"] == _RR_BCO_AE:
+            p_.update(url=landed, read_by="page-reader")
+        elif p_["opening_id"] == _RR_CCO_SE:
+            p_.update(url=job, read_by="page-reader")
+    text = "BCO careers. Our software helps small businesses and retail banks grow. Open roles below."
+
+    def answer(system, user, kind):
+        return {"verdicts": [{"opening_id": k, "verdict": "B2B", "why": "the company's copy",
+                              "quote": "helps small businesses"} for k in _rr_openings(user)]}
+    with _rr_world(files, answer, pages={landed: text, careers: text, job: text}) as w:
+        rep = rr.run(budget=rr.Budget(max_usd=5, max_profiles=0), dry_run=False, by="agent:role-review-ci-selftest")
+        off = json.loads((w.tmp / "scope_decisions.json").read_text())
+        fetched = [u for kind, u in w.fetched if kind == "page"]
+        asked = "\n".join(u for kind, u in w.asks if kind == rr.KIND_READ)
+    if landed in fetched or careers in fetched or _RR_BCO_AE in off or any(k.startswith(_RR_BCO_AE + "::") for k in off):
+        errors += fail(f"a page-read role's careers page was sent as its own page (fetched {fetched}) or it was "
+                       f"ruled off on the company's copy ({sorted(off)}): a role the page reader read has no page "
+                       f"of its own")
+    if job not in fetched:
+        errors += fail(f"a page-read role whose link is a numbered job's own page was not read (fetched {fetched})")
+    if not rep.get("listing_skipped"):
+        errors += fail("the run does not count the page-read role it judged without a page")
+    if "read off the company's own careers page" not in asked:
+        errors += fail("the model is not told a page-read role's title came off the careers page")
+    # no feed is asked for a page-read role's ad
+    seen = []
+    keep = sr.ads_for
+    try:
+        sr.ads_for = lambda want, cos: seen.append(sorted(want)) or {}
+        row = {"company_id": _RR_BCO, "read_by": "page-reader", "url": landed}
+        rr.fetch_ads({_RR_BCO_AE: [row]}, {c["id"]: c for c in files["companies.json"]})
+    finally:
+        sr.ads_for = keep
+    if seen:
+        errors += fail(f"fetch_ads asked a feed for a page-read role's ad: {seen}")
+    return errors
+
+
 def check_the_ci_role_review_does_not_buy_a_workday_second_look() -> int:
     """A waiting role on a Workday board, read once, is not read again in CI.
 
@@ -89811,6 +89873,7 @@ def main() -> int:
     errors += check_the_ci_role_review_with_no_key_changes_nothing()
     errors += check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find()
     errors += check_the_ci_role_review_never_reads_a_list_of_jobs_as_one_roles_page()
+    errors += check_the_ci_role_review_never_reads_a_page_read_roles_careers_page()
     errors += check_the_ci_role_review_does_not_buy_a_workday_second_look()
     errors += check_a_ruling_on_one_requisition_covers_the_role()
     errors += check_the_role_review_workflow_follows_the_refresh_and_holds_the_key()

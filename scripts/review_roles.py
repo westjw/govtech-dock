@@ -417,6 +417,8 @@ def _opening_block(n: int, item: dict) -> str:
            f"TITLE: {_fence(item.get('title') or '')}",
            f"PLACES: {_fence('; '.join(p for p in item.get('places') or [] if p)) or '(none given)'}",
            f"link: {_fence(item.get('url') or '') or '(none)'}"]
+    if item.get("read_by") == "page-reader":
+        out.append("read off the company's own careers page by the page reader: no feed has an ad for it")
     er = item.get("earlier_read")
     if er:
         out.append(f"earlier read ({er.get('on')}): {er.get('verdict')} - {_fence(str(er.get('why') or ''))[:300]}")
@@ -742,8 +744,14 @@ def fetch_ads(want: dict, cos: dict) -> dict:
     the openings asked about. Never a Workday board: GitHub's runners are refused
     there, the owner's snapshot carries no ads, and Workday is read on his Mac."""
     keep = {k: rs for k, rs in want.items()
-            if ((cos.get(rs[0]["company_id"]) or {}).get("ats") or {}).get("type") != "workday"}
+            if ((cos.get(rs[0]["company_id"]) or {}).get("ats") or {}).get("type") != "workday"
+            and rs[0].get("read_by") != "page-reader"}
     return sr.ads_for(keep, cos) if keep else {}
+
+
+def _page_reader_job(url) -> bool:
+    import page_reader
+    return page_reader._numbered_job(url or "")
 
 
 def _url_key(url) -> str:
@@ -961,7 +969,8 @@ def read_company(cid: str, items: list, co: dict, profile, held: bool, budget: B
             # NOR A LISTING: a link several openings share (or the company's own board) is
             # its list of jobs, and another role's words there are not this role's
             if not it.get("ad") and it.get("url") and not _workday(it["url"]):
-                if _url_key(it["url"]) in listing:
+                if _url_key(it["url"]) in listing or (it.get("read_by") == "page-reader"
+                                                      and not _page_reader_job(it["url"])):
                     report["listing_skipped"] += 1
                 elif budget.pages < budget.max_pages:
                     budget.pages += 1
