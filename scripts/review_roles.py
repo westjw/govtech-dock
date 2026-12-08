@@ -1314,7 +1314,9 @@ def main(argv: list | None = None) -> int:
         pathlib.Path(a.alarm).write_text(f"role review: {budget.failed}\n")
     if a.github_output:
         # THE REDRAW FOLLOWS ONLY A RUN THAT LANDED SOMETHING: a night that read nothing
-        # commits its spend line and nothing else, not a board redrawn for no reason
+        # commits only its billed spend lines, and nothing at all when every new line bills
+        # $0 (role-review.yml's commit step reads `landed` too), never a board redrawn for
+        # no reason
         with open(a.github_output, "a") as fh:
             fh.write(f"landed={'true' if report.get('landed') else 'false'}\n")
     return 1 if report["rc"] == 2 or report.get("refused_to_start") else 0

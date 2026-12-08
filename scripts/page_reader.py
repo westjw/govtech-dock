@@ -96,7 +96,8 @@ IT NEVER MAKES A NIGHT WORSE. Three calls in a row with nothing back (the API
 refusing: a spend limit, the key, rate limits) stop the asking for the night
 (FAILS_IN_A_ROW), and so does MAX_MINUTES of wall clock; a page whose turn does
 not come keeps what is on file; no page is opened or drawn once the caps are
-reached unless its listings are on file to confirm with no call, and past
+reached unless an answer that read it (its listings, or a drawn page's
+none_posted) is on file to confirm with no call, and past
 MAX_MINUTES nothing is drawn at all (a plain open to confirm still is). A crash
 outside the per-page net carries what is on file (on_file, from build_board).
 A page that holds a frame is named in the summary for the wiring door
@@ -848,6 +849,12 @@ HEADING_WORDS = frozenset("""
     implementation delivery strategy innovation all other open positions roles
     jobs us a an our the and of for in at to with""".split())
 # how a job is held, or when it was posted: what sits beside a listed role
+# how the job is held, said as a segment of its own ("Hybrid", "Remote", "On-site"):
+# furniture like JOB_META's, for own_place, never a place on its own there
+_ARRANGEMENT = re.compile(r"^(?:remote|hybrid|on[- ]?site|in[- ]office|in[- ]person|flexible)"
+                          r"(?:\s*\([^)]*\))?$", re.I)
+
+
 JOB_META = re.compile(
     r"\b(?:full[- ]?time|part[- ]?time|contract|temporary|seasonal|internship|"
     r"posted|apply|req(?:uisition)?\s*(?:id|#|no\.?)|job\s*(?:id|#|no\.?)|"
@@ -1335,12 +1342,20 @@ def own_place(title: str, place: str, page: dict, titles=()) -> bool:
       - on the role's own line: a segment of a line that names the title
         beside other segments ("Account Executive | Denver, CO"). A role on a
         row like that has its place on the row or none: a place elsewhere is
-        another row's, and never put on it;
-      - or, when the role's line is the title alone, a line that is the place
-        and nothing else, just BELOW it, with nothing between but the job's
-        own furniture: a line that says how the job is held or when it was
-        posted (JOB_META) and names no title - not a role's in `titles` (the
-        answer's and the file's, normalised) and none that reads as one.
+        another row's, and never put on it - unless every other segment of
+        the row is the job's own furniture ("Account Executive | Full-time"),
+        which says nothing about where, so the lines below are asked as for
+        a title that stands alone;
+      - or, when the role's line is the title alone (or title and furniture),
+        a line just BELOW it that is the place and nothing else, or the place
+        beside nothing but furniture ("Full-time · Denver, CO", "Denver, CO ·
+        Hybrid"), with nothing between but the job's own furniture: a line
+        that says how the job is held or when it was posted (JOB_META, or a
+        work arrangement, _ARRANGEMENT) and names no title - not a role's in
+        `titles` (the answer's and the file's, normalised) and none that
+        reads as one. (Verify, 2026-12-08: the first version accepted only a
+        bare place line under a bare title, and dropped these three common
+        layouts' places, so the role's id moved.)
 
     For Reader._steady, which puts back a place tonight's answer did not
     give; judge()'s window for a place the model DID give is wider, a line
@@ -1355,19 +1370,34 @@ def own_place(title: str, place: str, page: dict, titles=()) -> bool:
         units = {_norm(s.strip(" .:;,")) for s in [ln] + _SEP.split(ln)}
         return bool(units & (set(titles) - {t})) or _title_word(ln)
 
+    def segments(ln: str) -> list:
+        return [x.strip(" .:;,") for x in _SEP.split(ln) if x.strip(" .:;,")]
+
+    def furniture(seg: str) -> bool:
+        return bool(JOB_META.search(seg) or _ARRANGEMENT.match(seg)) and not _title_word(seg)
+
     for i, _ in index.get(t, ()):
         own = lines[i].strip()
         if _norm(own.strip(" .:;,")) != t:
-            # a row: the place is one of its segments, or this role has none here
-            if p in {_norm(s.strip(" .:;,")) for s in _SEP.split(own)}:
+            # a row: the place is one of its segments, or this role has none here -
+            # unless the rest of the row is furniture, which names no place at all
+            segs = segments(own)
+            if p in {_norm(x) for x in segs}:
                 return True
-            continue
+            rest = [x for x in segs if _norm(x) != t]
+            if not rest or len(rest) == len(segs) or not all(furniture(x) for x in rest):
+                continue
         for j in (i + 1, i + 2):
             if j >= len(lines):
                 break
-            if _norm(lines[j].strip().strip(" .:;,")) == p:
+            ln = lines[j].strip()
+            if _norm(ln.strip(" .:;,")) == p:
                 return True
-            if not JOB_META.search(lines[j]) or names_a_title(lines[j]):
+            segs = segments(ln)
+            if (len(segs) > 1 and p in {_norm(x) for x in segs} and not names_a_title(ln)
+                    and all(furniture(x) for x in segs if _norm(x) != p)):
+                return True
+            if not (JOB_META.search(ln) or (segs and all(furniture(x) for x in segs))) or names_a_title(ln):
                 break
     return False
 

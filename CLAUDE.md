@@ -9233,12 +9233,17 @@ produced nothing", which the board counts as not read.
   beside the role; a place an answer adds is taken. **Only the role's own
   place is put back** (`page_reader.own_place`, narrower than judge()'s
   window, which also holds the next role's line): a segment of the role's own
-  row, or - for a title that stands alone on its line - a line that is the
-  place and nothing else just below it, across nothing but the job's
-  furniture (JOB_META, naming no title). Never another title's row, never
-  across another title or a different place, never from above. "Account
-  Executive | Denver, CO" over "Sales Engineer | Austin, TX" put Austin back
-  on the Account Executive (review, 2026-12-08).
+  row, or - for a title that stands alone on its line, or whose row's other
+  segments are all furniture ("Account Executive | Full-time") - a line just
+  below it that is the place, or the place beside nothing but furniture
+  ("Full-time · Denver, CO", "Denver, CO · Hybrid"), across nothing but the
+  job's furniture (JOB_META, or a work arrangement `_ARRANGEMENT`, naming no
+  title). Never another title's row, never beside words that are not
+  furniture ("Headquarters · Denver, CO"), never across another title or a
+  different place, never from above. "Account Executive | Denver, CO" over
+  "Sales Engineer | Austin, TX" put Austin back on the Account Executive
+  (review, 2026-12-08); the first narrowing then dropped the three furniture
+  layouts' own places, so those roles' ids moved (verify, 2026-12-08).
 - **A page that holds a frame is named, not read and not wired.** The run's
   summary lists the companies whose page holds a frame (where a board may be
   embedded); wiring one is the Boards-we-found door's under the owner's two

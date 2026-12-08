@@ -88993,8 +88993,10 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
     cos = [co(1), co(2), co(3), co(4), co(5), co(6), co(7)]
     cos[3]["website"] = "https://x4-renamed.example.invalid"          # moved off the board's host
     cos[4]["ats"]["ref"] = "https://x5.example.invalid/x7/careers"    # inside x7's website
-    cos[6].update(website="https://x5.example.invalid/x7",
-                  ats={"type": "html", "ref": "https://x5.example.invalid/x7/jobs"})
+    # x7 claims the site x5's board sits in, and the crawler hands it to NOBODY (no
+    # board of its own): only `everyone` tells on_file about it (verify, 2026-12-08:
+    # an x7 with an html board was in `unread` too, so dropping everyone= passed)
+    cos[6].update(website="https://x5.example.invalid/x7", ats={"type": "unknown"})
     today = dt.date.today()
     yday = (today - dt.timedelta(days=1)).isoformat()
     old = (today - dt.timedelta(days=pr.FRESH_DAYS + 1)).isoformat()
@@ -89010,7 +89012,8 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
              cos[2]["id"]: entry(cos[2], yday, "https://x3.example.invalid/old-careers"),
              # x4, x5, x6: fresh, for their own address, and each held out by one guard
              **{c["id"]: entry(c, yday) for c in cos[3:6]}}
-    pages = {c["ats"]["ref"]: {"plain": _pr_view(_PR_LISTING, url=c["ats"]["ref"])} for c in cos}
+    pages = {c["ats"]["ref"]: {"plain": _pr_view(_PR_LISTING, url=c["ats"]["ref"])} for c in cos
+             if c["ats"].get("ref")}
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
     files.update({"companies.json": cos, "board.json": {"organizations": [], "postings": []}})
     keep_env = os.environ.get("PAGE_READER")
@@ -89283,7 +89286,36 @@ def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
             ("the place on file is past a row that reads as a title no answer names",
              "Careers at Acme Gov\nAccount Executive\nSolutions Architect | Full-time\nAustin, TX"
              + tail, [role("Account Executive", "Austin, TX")],
-             said(("Account Executive", "")), [("Account Executive", "")])):
+             said(("Account Executive", "")), [("Account Executive", "")]),
+            # THE ROLE'S OWN PLACE BESIDE ITS FURNITURE is kept (verify, 2026-12-08: the
+            # first own_place dropped all three, so the role's id moved)
+            ("the place on file beside furniture on the line below a bare title",
+             "Careers at Acme Gov\nAccount Executive\nFull-time \u00b7 Denver, CO\nSales Engineer | Austin, TX"
+             + tail, [role("Account Executive", "Denver, CO"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", "Denver, CO"), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file before a work arrangement on the line below",
+             "Careers at Acme Gov\nAccount Executive\nDenver, CO \u00b7 Hybrid\nSales Engineer | Austin, TX"
+             + tail, [role("Account Executive", "Denver, CO"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", "Denver, CO"), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file on its own line below a title row of furniture",
+             "Careers at Acme Gov\nAccount Executive | Full-time\nDenver, CO\nSales Engineer | Austin, TX"
+             + tail, [role("Account Executive", "Denver, CO"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", "Denver, CO"), ("Sales Engineer", "Austin, TX")]),
+            # and furniture never opens the next role's row
+            ("the place on file is the next role's, below a title row of furniture",
+             "Careers at Acme Gov\nAccount Executive | Full-time\nSales Engineer | Denver, CO" + tail,
+             [role("Account Executive", "Denver, CO"), role("Sales Engineer", "Denver, CO")],
+             said(("Account Executive", ""), ("Sales Engineer", "Denver, CO")),
+             [("Account Executive", ""), ("Sales Engineer", "Denver, CO")]),
+            ("the place on file beside words that are not the job's furniture",
+             "Careers at Acme Gov\nAccount Executive\nHeadquarters \u00b7 Denver, CO\nSales Engineer | Austin, TX"
+             + tail, [role("Account Executive", "Denver, CO"), role("Sales Engineer", "Austin, TX")],
+             ae_blank, [("Account Executive", ""), ("Sales Engineer", "Austin, TX")]),
+            ("the place on file beside a title on the line below",
+             "Careers at Acme Gov\nAccount Executive\nSales Engineer \u00b7 Denver, CO" + tail,
+             [role("Account Executive", "Denver, CO"), role("Sales Engineer", "Denver, CO")],
+             said(("Account Executive", ""), ("Sales Engineer", "Denver, CO")),
+             [("Account Executive", ""), ("Sales Engineer", "Denver, CO")])):
         view = _pr_view(text, _PR_LISTING_LINKS)
         pages = {_PR_HOME: {"plain": view, "drawn": dict(view, drawn=True)}}
         with _pr_world(pages, lambda user: answer) as w:
