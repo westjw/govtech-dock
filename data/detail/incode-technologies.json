@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "What to ask an age assurance vendor before you sign",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/blog/what-to-ask-an-age-assurance-vendor-before-you-sign/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -67,7 +76,7 @@
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
-   "headline": "Ricardo Amper, Founder & CEO at Incode, named Endeavor Mexico Outlier of the Year",
+   "headline": "Ricardo Amper, Founder & CEO at Incode, named Endeavor Outlier of the Year",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/newsroom/ricardo-amper-endeavor-mexico-outlier-of-the-year/"
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "launches",
    "url": "https://incode.com/newsroom/incode-launches-incode-know-your-agent-to-anchor-ai-agent-trust-in-verified-human-identity/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "time",
-   "first_seen": "2026-11-19",
-   "headline": "Incode Launches Incode Know Your Agent to Anchor AI Agent Trust in Verified Human Identity",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://incode.com/press/afp-incode-know-your-agent-agentic-fraud/"
   }
  ],
  "profile": {

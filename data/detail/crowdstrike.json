@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "CrowdStrike Partners with CMU's CyLab to Advance the Science of Autonomous Cyber Defense",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-and-carnegie-mellon-cylab-autonomous-cyber-defense/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "CrowdStrike Advances Open Standards for AI Agent Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-advances-open-standards-ai-agent-security/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "index-text",
    "first_seen": "2026-12-07",
@@ -19,15 +37,6 @@
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-integrates-sgnl-into-falcon/"
   },
   {
-   "date": "2026-12-04",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Falcon Exposure Management Introduces Compensating Control Awareness",
-   "kind": "product",
-   "kind_rule": "Introduces",
-   "url": "https://www.crowdstrike.com/en-us/blog/falcon-exposure-management-compensating-control-awareness/"
-  },
-  {
    "date": "2026-12-03",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "near-h1",
    "first_seen": "2026-12-03",
    "headline": "Preparing for Post-Quantum Cryptography: What Enterprises Can Do Today",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-connects-build-to-runtime-aws-reinvent/"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "November 2026 Patch Tuesday: 1,252 CVEs Include One Zero-Day and 68 Critical Vulnerabilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-november-2026/"
   }
  ],
  "profile": {

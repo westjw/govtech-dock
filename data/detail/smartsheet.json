@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "dateline",
    "first_seen": "2026-12-01",
    "headline": "Smartsheet Supports Claude Auto-Connect, Giving Teams Instant Access to Smartsheet in Claude",
    "kind": "press",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Open ports and opened files: How software vulnerabilities get exploited",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/open-ports-and-opened-files-how-software-vulnerabilities-get-exploited"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-04",
    "headline": "How to build a robust lights-out checklist",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/proof-of-concept-for-fastunlock-windows-lock-screen-bypass-from-nightmare-eclipse"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "More than 10 new ransomware groups emerge in 30 days. What's driving the surge?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/more-than-10-new-ransomware-groups-emerge-in-30-days-whats-driving-the-surge"
   }
  ],
  "profile": {

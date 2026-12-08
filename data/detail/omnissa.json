@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-04",
-   "date_source": "card-date",
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "AI accelerates Linux vulnerability discovery",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/ai-accelerates-linux-vulnerability-discovery/"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Horizon Agent for macOS: Apple silicon access in Horizon 8",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "What is an agentic endpoint? A guide for IT leaders",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Why cost cutting falls short in financial services IT",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "What major IT outages reveal about digital resilience",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-dex-agents-for-end-users/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "card-date",
-   "first_seen": "2026-11-05",
-   "headline": "Omnissa DEX: Fix employee experience on any desktop",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-dex-for-all-desktops/"
   }
  ],
  "profile": {

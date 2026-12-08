@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "Strategies to Sustain Student Growth from Districts on the Rise",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.curriculumassociates.com/blog/strategies-to-sustain-student-growth-blog"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "time",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.curriculumassociates.com/blog/closing-the-feedback-loop-with-educators-blog"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Curriculum Associates Welcomes New Class of School Leaders to Extraordinary Educators\u2122 Lea...",
-   "kind": "leadership",
-   "kind_rule": "Welcomes",
-   "url": "https://www.curriculumassociates.com/about/press-releases/2026/10/extraordinary-educators-2027"
   }
  ],
  "profile": {

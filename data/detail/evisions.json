@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Read AI Readiness Starts Before the Prompt",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.evisions.com/blog/ai-readiness-starts-before-the-prompt/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.evisions.com/blog/higher-ed-does-not-have-a-data-problem-it-has-a-trust-problem/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Read the issue HEat Index, Issue 125 \u2013 ACTS Reporting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.evisions.com/blog/heat-index-issue-125-acts-reporting/"
   }
  ],
  "profile": {

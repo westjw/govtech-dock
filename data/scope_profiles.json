@@ -5677,5 +5677,100 @@
   ],
   "read_on": "2026-12-08",
   "by": "agent:market-map-2026-12-08"
+ },
+ "adobe": {
+  "does": "Sells document (Acrobat/PDF), creative (Creative Cloud, Firefly), and digital experience software and subscriptions to individual consumers, students/teachers, and businesses.",
+  "buyers_why": "Pages show consumer, student/teacher, and business plans (Creative Cloud Individual, Team, EDU pricing) with no mention of government agencies, public sector, or state/local/education institutional buyers as a distinct line.",
+  "generic_title_rule": "A generic title like 'Account Executive' most likely refers to commercial, education, or consumer-segment sales, not a state/local government-specific seat, since these pages show no public-sector sales organization.",
+  "buyers": "business-first",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "Adobe for Business",
+   "Creative Cloud Team",
+   "Students and teachers"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.adobe.com/",
+    "quote": "Students and teachers save 71%."
+   },
+   {
+    "url": "https://www.adobe.com/",
+    "quote": "Bring any idea to life with products for creators, businesses, and beyond."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
+ },
+ "boomi": {
+  "does": "Boomi sells an enterprise iPaaS/integration, API management, data management and AI agent orchestration platform used to connect applications, data and AI agents, sold broadly to large enterprises, SAP/AWS customers, and public-sector organizations including universities and state agencies.",
+  "buyers_why": "The pages are overwhelmingly built around commercial enterprise customers (pharma, industrial software, SaaS, energy, logistics, insurance, consumer goods) and partnerships with SAP and AWS. Only two case-study quotes reference public-sector or education customers (Boise State University, California State University/Cal Grant), with no dedicated SLED or government solutions page, product line, or messaging shown.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Boomi reads as a commercial/enterprise sales role by default, since the pages overwhelmingly describe enterprise business customers; it would only mean a state/local/education seat if explicitly modified with words like 'Public Sector', 'SLED', 'State and Local', 'Higher Education', or a named public-sector account.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [
+   "Public Sector",
+   "SLED",
+   "State and Local",
+   "Higher Education",
+   "University"
+  ],
+  "non_gov_markers": [
+   "Enterprise",
+   "Commercial",
+   "SAP",
+   "AWS",
+   "Mid-Market"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://boomi.com/solutions/application/aws/",
+    "quote": "Boomi has given us a clear path forward. We can integrate systems to break down silos and barriers, bring more people together, and do more with less."
+   },
+   {
+    "url": "https://boomi.com/solutions/application/aws/",
+    "quote": "This collaboration between Boomi, Unisys, and CSAC will accelerate the application to distribution time of Cal Grant money from almost a month to under seven days."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
+ },
+ "initlive": {
+  "does": "Sells volunteer management software (scheduling, sign-ups, check-in, background checks, impact reporting) as part of Bloomerang's giving platform, marketed to nonprofits for coordinating volunteers and converting them into donors.",
+  "buyers_why": "The pages describe customers exclusively as nonprofits (e.g., 'volunteer management software is a system that helps nonprofits recruit, schedule, communicate with, and track volunteers', testimonials from animal clinics, healthcare nonprofits). There is no mention of government agencies, municipalities, schools, or public-sector buyers anywhere on these pages.",
+  "generic_title_rule": "A generic title like 'Account Executive' at this company would mean selling Bloomerang's nonprofit fundraising/donor/volunteer management software to nonprofit organizations broadly, not to government or education entities specifically\u2014these pages show no state/local/education buyer segment at all.",
+  "buyers": "business-first",
+  "confidence": "high",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "nonprofit",
+   "fundraising",
+   "donor",
+   "volunteer management",
+   "giving platform"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://bloomerang.com/volunteer",
+    "quote": "Volunteer management software is a system that helps nonprofits recruit, schedule, communicate with, and track volunteers in one place."
+   },
+   {
+    "url": "https://bloomerang.com/company",
+    "quote": "Bloomerang helps nonprofits raise more and inspire generosity with the built for purpose giving platform and expert team fueled by passion for your mission."
+   },
+   {
+    "url": "https://bloomerang.com/company/referral",
+    "quote": "You know other nonprofits facing challenges with fundraising and donor management."
+   }
+  ],
+  "read_on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  }
 }

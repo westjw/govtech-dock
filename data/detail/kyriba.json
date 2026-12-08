@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Can your treasury prove what financial flexibility is worth?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.kyriba.com/blog/financial-flexibility-liquidity-buffer/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.kyriba.com/blog/sibos-2026-banks-2027/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Four hours old: what Brazilian treasury is telling us about cash visibility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.kyriba.com/blog/brazilian-treasury-cash-visibility/"
   }
  ],
  "profile": {

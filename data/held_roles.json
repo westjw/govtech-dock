@@ -2,6 +2,110 @@
  "generated": "2026-12-08",
  "roles": [
   {
+   "id": "adobe::ACS Account Executive::425d9be2",
+   "opening_id": "adobe::ACS Account Executive",
+   "company": "Adobe",
+   "company_id": "adobe",
+   "title": "ACS Account Executive",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Sydney, New South Wales, Australia; Melbourne, Victoria, Australia",
+   "url": "https://careers.adobe.com/us/en/job/R173854/ACS-Account-Executive",
+   "first_seen": "2026-12-04",
+   "source": "ats"
+  },
+  {
+   "id": "adobe::Customer Success Account Manager::263c4283",
+   "opening_id": "adobe::Customer Success Account Manager",
+   "company": "Adobe",
+   "company_id": "adobe",
+   "title": "Customer Success Account Manager",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Remote, Uttar Pradesh, India",
+   "url": "https://careers.adobe.com/us/en/job/R173755/Customer-Success-Account-Manager",
+   "first_seen": "2026-12-07",
+   "source": "ats"
+  },
+  {
+   "id": "adobe::Dir, Enterprise Sales::850d5987",
+   "opening_id": "adobe::Dir, Enterprise Sales",
+   "company": "Adobe",
+   "company_id": "adobe",
+   "title": "Dir, Enterprise Sales",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Toronto, Ontario, Canada",
+   "url": "https://careers.adobe.com/us/en/job/R173223/Dir-Enterprise-Sales",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "adobe::Enterprise Sales Account Manager - Creativity & Productivity (C&P)::705f5358",
+   "opening_id": "adobe::Enterprise Sales Account Manager - Creativity & Productivity (C&P)",
+   "company": "Adobe",
+   "company_id": "adobe",
+   "title": "Enterprise Sales Account Manager - Creativity & Productivity (C&P)",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Tokyo, Tokyo, Japan",
+   "url": "https://careers.adobe.com/us/en/job/R173823/Enterprise-Sales-Account-Manager-Creativity-Productivity-C-P",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "adobe::Enterprise Sales, Senior Account Manager::80dcecd1",
+   "opening_id": "adobe::Enterprise Sales, Senior Account Manager",
+   "company": "Adobe",
+   "company_id": "adobe",
+   "title": "Enterprise Sales, Senior Account Manager",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Paris, Paris, France",
+   "url": "https://careers.adobe.com/us/en/job/R167134/Enterprise-Sales-Senior-Account-Manager",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "adobe::Inside Sales Representative 2 - Own Quota::c197404d",
+   "opening_id": "adobe::Inside Sales Representative 2 - Own Quota",
+   "company": "Adobe",
+   "company_id": "adobe",
+   "title": "Inside Sales Representative 2 - Own Quota",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Remote, Uttar Pradesh, India",
+   "url": "https://careers.adobe.com/us/en/job/R173748/Inside-Sales-Representative-2-Own-Quota",
+   "first_seen": "2026-12-07",
+   "source": "ats"
+  },
+  {
+   "id": "adobe::Professional Services Account Executive-Spanish::562eb082",
+   "opening_id": "adobe::Professional Services Account Executive-Spanish",
+   "company": "Adobe",
+   "company_id": "adobe",
+   "title": "Professional Services Account Executive-Spanish",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Noida, Uttar Pradesh, India",
+   "url": "https://careers.adobe.com/us/en/job/R165481/Professional-Services-Account-Executive-Spanish",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "adobe::Senior Partner Sales Manager::f100fe0e",
+   "opening_id": "adobe::Senior Partner Sales Manager",
+   "company": "Adobe",
+   "company_id": "adobe",
+   "title": "Senior Partner Sales Manager",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Tokyo, Tokyo, Japan",
+   "url": "https://careers.adobe.com/us/en/job/R173552/Senior-Partner-Sales-Manager",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
    "id": "agiloft::Enterprise Account Executive - Southeast::2398dec1",
    "opening_id": "agiloft::Enterprise Account Executive - Southeast",
    "company": "Agiloft",
@@ -272,6 +376,123 @@
    "location": "Remote, United States",
    "url": "https://bonterra.wd1.myworkdayjobs.com/en-US/bonterratech/job/Remote-United-States/EA-Account-Executive--National-Campaigns_R2026-0403",
    "first_seen": "2026-11-30",
+   "source": "ats"
+  },
+  {
+   "id": "boomi::Account Executive Commercial France (French speaking)::daf54611",
+   "opening_id": "boomi::Account Executive Commercial France (French speaking)",
+   "company": "Boomi",
+   "company_id": "boomi",
+   "title": "Account Executive Commercial France (French speaking)",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Spain",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6191345004",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "boomi::Account Executive DACH - Commercial (German Speaking)::f5eebd0e",
+   "opening_id": "boomi::Account Executive DACH - Commercial (German Speaking)",
+   "company": "Boomi",
+   "company_id": "boomi",
+   "title": "Account Executive DACH - Commercial (German Speaking)",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Spain",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6267107004",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "boomi::Account Manager - Emerging Market::b04edd67",
+   "opening_id": "boomi::Account Manager - Emerging Market",
+   "company": "Boomi",
+   "company_id": "boomi",
+   "title": "Account Manager - Emerging Market",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Australia",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6224713004",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "boomi::Commercial Account Executive::714ec62e",
+   "opening_id": "boomi::Commercial Account Executive",
+   "company": "Boomi",
+   "company_id": "boomi",
+   "title": "Commercial Account Executive",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Singapore",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6266087004",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "boomi::Director, Enterprise Sales UK/IE::107300fd",
+   "opening_id": "boomi::Director, Enterprise Sales UK/IE",
+   "company": "Boomi",
+   "company_id": "boomi",
+   "title": "Director, Enterprise Sales UK/IE",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "United Kingdom",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6267669004",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "boomi::Enterprise Account Executive - Tennessee::fb680a86",
+   "opening_id": "boomi::Enterprise Account Executive - Tennessee",
+   "company": "Boomi",
+   "company_id": "boomi",
+   "title": "Enterprise Account Executive - Tennessee",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "United States of America",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6215896004",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "boomi::Mid Market Account Executive - Vancouver Hybrid::5a779df0",
+   "opening_id": "boomi::Mid Market Account Executive - Vancouver Hybrid",
+   "company": "Boomi",
+   "company_id": "boomi",
+   "title": "Mid Market Account Executive - Vancouver Hybrid",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Canada",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6004751004",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "boomi::Partner Sales Director::4b4f7628",
+   "opening_id": "boomi::Partner Sales Director",
+   "company": "Boomi",
+   "company_id": "boomi",
+   "title": "Partner Sales Director",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "United States of America",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6269276004",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "boomi::Strategic Enterprise Account Executive - DACH::5c6b10c7",
+   "opening_id": "boomi::Strategic Enterprise Account Executive - DACH",
+   "company": "Boomi",
+   "company_id": "boomi",
+   "title": "Strategic Enterprise Account Executive - DACH",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Germany",
+   "url": "https://job-boards.greenhouse.io/boomilp/jobs/6224717004",
+   "first_seen": "2026-11-28",
    "source": "ats"
   },
   {
@@ -1042,71 +1263,6 @@
    "source": "ats"
   },
   {
-   "id": "fiserv::Outside Sales Representative (BC) - San Diego::53c0dcd5",
-   "opening_id": "fiserv::Outside Sales Representative (BC) - San Diego",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative (BC) - San Diego",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Sacramento, California, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407669/Outside-Sales-Representative-BC-San-Diego",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Outside Sales Representative (BC-Orlando Weekend)::b56fe5ba",
-   "opening_id": "fiserv::Outside Sales Representative (BC-Orlando Weekend)",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative (BC-Orlando Weekend)",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Tallahassee, Florida, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407701/Outside-Sales-Representative-BC-Orlando-Weekend",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Outside Sales Representative( BC- Kissimee) Weekends::80c440b7",
-   "opening_id": "fiserv::Outside Sales Representative( BC- Kissimee) Weekends",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative( BC- Kissimee) Weekends",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Tallahassee, Florida, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407703/Outside-Sales-Representative-BC-Kissimee-Weekends",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Outside Sales Representative( BC- Orlando Metro)::27417a70",
-   "opening_id": "fiserv::Outside Sales Representative( BC- Orlando Metro)",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative( BC- Orlando Metro)",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Tallahassee, Florida, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407705/Outside-Sales-Representative-BC-Orlando-Metro",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Outside Sales Representative( BC-Daytona Beach) Weekend::38d04b31",
-   "opening_id": "fiserv::Outside Sales Representative( BC-Daytona Beach) Weekend",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative( BC-Daytona Beach) Weekend",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Tallahassee, Florida, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407704/Outside-Sales-Representative-BC-Daytona-Beach-Weekend",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
    "id": "fiserv::SC-Outside Sales Representative -El Paso::e8d262e7",
    "opening_id": "fiserv::SC-Outside Sales Representative -El Paso",
    "company": "Fiserv",
@@ -1169,32 +1325,6 @@
    "location": "Tallahassee, Florida, United States of America",
    "url": "https://careers.fiserv.com/us/en/job/R-10404126/Sales-Executive-Sr-Professional-I-SIP",
    "first_seen": "2026-11-29",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Sales Representative BC - Pittsburgh, PA::ffa4f4d2",
-   "opening_id": "fiserv::Sales Representative BC - Pittsburgh, PA",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Sales Representative BC - Pittsburgh, PA",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Remote, Pennsylvania",
-   "url": "https://careers.fiserv.com/us/en/job/R-10401312/Sales-Representative-BC-Pittsburgh-PA",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Sales Representative BC- Macon, GA::97dcdcd6",
-   "opening_id": "fiserv::Sales Representative BC- Macon, GA",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Sales Representative BC- Macon, GA",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Remote, Georgia",
-   "url": "https://careers.fiserv.com/us/en/job/R-10405097/Sales-Representative-BC-Macon-GA",
-   "first_seen": "2026-12-03",
    "source": "ats"
   },
   {
@@ -1585,19 +1715,6 @@
    "location": "",
    "url": "https://careers-hyland.icims.com/jobs/14963/account-executive---cross-industry-%28midwest%29/job?in_iframe=1",
    "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
-   "id": "hyland::Account Executive - Healthcare::076d38ba",
-   "opening_id": "hyland::Account Executive - Healthcare",
-   "company": "Hyland",
-   "company_id": "hyland",
-   "title": "Account Executive - Healthcare",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "",
-   "url": "https://careers-hyland.icims.com/jobs/14562/account-executive---healthcare/job?in_iframe=1",
-   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -2121,19 +2238,6 @@
    "source": "ats"
   },
   {
-   "id": "ifs::Senior Account Executive EAM \u2013 Strategic Accounts (Expansion), Manufacturing \u2013 Remote (US)::7a59a99e",
-   "opening_id": "ifs::Senior Account Executive EAM \u2013 Strategic Accounts (Expansion), Manufacturing \u2013 Remote (US)",
-   "company": "IFS (Ultimo)",
-   "company_id": "ifs",
-   "title": "Senior Account Executive EAM \u2013 Strategic Accounts (Expansion), Manufacturing \u2013 Remote (US)",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Itasca, Illinois",
-   "url": "https://jobs.smartrecruiters.com/IFS1/744000165048199",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
    "id": "ifs::Senior Account Executive EAM \u2013 Strategic Accounts (Net New), Manufacturing \u2013 Remote (US)::09993251",
    "opening_id": "ifs::Senior Account Executive EAM \u2013 Strategic Accounts (Net New), Manufacturing \u2013 Remote (US)",
    "company": "IFS (Ultimo)",
@@ -2209,6 +2313,32 @@
    "location": "Staines-upon-Thames, England",
    "url": "https://jobs.smartrecruiters.com/IFS1/744000133300009",
    "first_seen": "2026-09-27",
+   "source": "ats"
+  },
+  {
+   "id": "initlive::Account Executive::ce18b186",
+   "opening_id": "initlive::Account Executive",
+   "company": "InitLive (Bloomerang Volunteer)",
+   "company_id": "initlive",
+   "title": "Account Executive",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, US",
+   "url": "https://job-boards.greenhouse.io/bloomerang/jobs/4760999005",
+   "first_seen": "2026-12-05",
+   "source": "ats"
+  },
+  {
+   "id": "initlive::Account Manager Business Development Representative::fabcffff",
+   "opening_id": "initlive::Account Manager Business Development Representative",
+   "company": "InitLive (Bloomerang Volunteer)",
+   "company_id": "initlive",
+   "title": "Account Manager Business Development Representative",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, US",
+   "url": "https://job-boards.greenhouse.io/bloomerang/jobs/4679213005",
+   "first_seen": "2026-08-23",
    "source": "ats"
   },
   {
@@ -3291,19 +3421,6 @@
    "source": "ats"
   },
   {
-   "id": "oracle::Applications Sales Representative II::930cb2b9",
-   "opening_id": "oracle::Applications Sales Representative II",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Applications Sales Representative II",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351135",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
    "id": "oracle::Applications Sales Representative III::27867397",
    "opening_id": "oracle::Applications Sales Representative III",
    "company": "Oracle",
@@ -3314,19 +3431,6 @@
    "location": "United States",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351192",
    "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::Applications Sales Representative III | Healthcare AI \u2013 RCM & HOI Vertical::3c3566bc",
-   "opening_id": "oracle::Applications Sales Representative III | Healthcare AI \u2013 RCM & HOI Vertical",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Applications Sales Representative III | Healthcare AI \u2013 RCM & HOI Vertical",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351390",
-   "first_seen": "2026-12-05",
    "source": "ats"
   },
   {
@@ -3369,45 +3473,6 @@
    "source": "ats"
   },
   {
-   "id": "oracle::Consulting Sales Director - Fusion::5a833014",
-   "opening_id": "oracle::Consulting Sales Director - Fusion",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Consulting Sales Director - Fusion",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352115",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::Corporate Account Executive, Consumer Services \u2014 NetSuite::1ebdd7fa",
-   "opening_id": "oracle::Corporate Account Executive, Consumer Services \u2014 NetSuite",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Corporate Account Executive, Consumer Services \u2014 NetSuite",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Nashville, TN, United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/353216",
-   "first_seen": "2026-12-08",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::Enterprise Account Executive, Consumer Services \u2014 NetSuite - NA::c614eb49",
-   "opening_id": "oracle::Enterprise Account Executive, Consumer Services \u2014 NetSuite - NA",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Enterprise Account Executive, Consumer Services \u2014 NetSuite - NA",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352368",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
    "id": "oracle::Healthcare Industry Account Executive::6fe8c45e",
    "opening_id": "oracle::Healthcare Industry Account Executive",
    "company": "Oracle",
@@ -3418,45 +3483,6 @@
    "location": "South Africa",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/345788",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::Life Sciences Tech Applications Sales Representative::341d5b6f",
-   "opening_id": "oracle::Life Sciences Tech Applications Sales Representative",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Life Sciences Tech Applications Sales Representative",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352327",
-   "first_seen": "2026-12-05",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::Lower Mid Market Account Executive, Consumer Services \u2014 NetSuite - EAST::535d1322",
-   "opening_id": "oracle::Lower Mid Market Account Executive, Consumer Services \u2014 NetSuite - EAST",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Lower Mid Market Account Executive, Consumer Services \u2014 NetSuite - EAST",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Austin, TX, United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352366",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::NA Sales Representative - Applications, Casinos::9ce9964f",
-   "opening_id": "oracle::NA Sales Representative - Applications, Casinos",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "NA Sales Representative - Applications, Casinos",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352750",
-   "first_seen": "2026-12-07",
    "source": "ats"
   },
   {
@@ -3496,32 +3522,6 @@
    "location": "Philadelphia, PA, United States",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/345692",
    "first_seen": "2026-12-08",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::NetSuite - Regional Sales Director - Business Services vertical - West::5daabc71",
-   "opening_id": "oracle::NetSuite - Regional Sales Director - Business Services vertical - West",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "NetSuite - Regional Sales Director - Business Services vertical - West",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Austin, TX, United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351933",
-   "first_seen": "2026-12-08",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::NetSuite Account Manager::352403fb",
-   "opening_id": "oracle::NetSuite Account Manager",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "NetSuite Account Manager",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "New York, NY, United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352233",
-   "first_seen": "2026-12-04",
    "source": "ats"
   },
   {
@@ -3600,19 +3600,6 @@
    "location": "ZAPOPAN, JALISCO, Mexico",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349534",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::Oracle NetSuite Corporate Account Executive - Healthcare, Hospitality, and Life Sciences::6e1b76db",
-   "opening_id": "oracle::Oracle NetSuite Corporate Account Executive - Healthcare, Hospitality, and Life Sciences",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Oracle NetSuite Corporate Account Executive - Healthcare, Hospitality, and Life Sciences",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/346985",
-   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -4734,19 +4721,6 @@
    "source": "ats"
   },
   {
-   "id": "palo-alto-networks::Strategic Account Manager - Homeland Security (BMI)::8e406b03",
-   "opening_id": "palo-alto-networks::Strategic Account Manager - Homeland Security (BMI)",
-   "company": "Palo Alto Networks",
-   "company_id": "palo-alto-networks",
-   "title": "Strategic Account Manager - Homeland Security (BMI)",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "6 Locations",
-   "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Berlin-Germany/Major-Account-Manager---Public-Sector-Federal--Ministry-of-Digitization-_JR-019165",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
    "id": "palo-alto-networks::Strategic Account Manager, Conglomerates::2f065629",
    "opening_id": "palo-alto-networks::Strategic Account Manager, Conglomerates",
    "company": "Palo Alto Networks",
@@ -5059,19 +5033,6 @@
    "source": "ats"
   },
   {
-   "id": "qualtrics::Enterprise Account Executive - Life Sciences::6ec7b4ee",
-   "opening_id": "qualtrics::Enterprise Account Executive - Life Sciences",
-   "company": "Qualtrics",
-   "company_id": "qualtrics",
-   "title": "Enterprise Account Executive - Life Sciences",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States (Remote)",
-   "url": "https://www.qualtrics.com/careers/us/en/job/8162242/Enterprise-Account-Executive-Life-Sciences",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
    "id": "qualtrics::Enterprise Account Executive - Thailand Territory::5df435bf",
    "opening_id": "qualtrics::Enterprise Account Executive - Thailand Territory",
    "company": "Qualtrics",
@@ -5095,19 +5056,6 @@
    "location": "Seoul, South Korea",
    "url": "https://www.qualtrics.com/careers/us/en/job/8281825/Enterprise-Account-Executive-Seoul",
    "first_seen": "2026-11-29",
-   "source": "ats"
-  },
-  {
-   "id": "qualtrics::Enterprise Sales Leader - Technology and Telecommunications::9f57b537",
-   "opening_id": "qualtrics::Enterprise Sales Leader - Technology and Telecommunications",
-   "company": "Qualtrics",
-   "company_id": "qualtrics",
-   "title": "Enterprise Sales Leader - Technology and Telecommunications",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States (Remote)",
-   "url": "https://www.qualtrics.com/careers/us/en/job/8163149/Enterprise-Sales-Leader-Technology-and-Telecommunications",
-   "first_seen": "2026-12-04",
    "source": "ats"
   },
   {
@@ -5410,19 +5358,6 @@
    "source": "ats"
   },
   {
-   "id": "sap-concur::SAP Concur- Solution Sales Executive, Key Accounts::5ce2037e",
-   "opening_id": "sap-concur::SAP Concur- Solution Sales Executive, Key Accounts",
-   "company": "SAP Concur",
-   "company_id": "sap-concur",
-   "title": "SAP Concur- Solution Sales Executive, Key Accounts",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "",
-   "url": "https://jobs.sap.com/en/jobs/744000166023986/sap-concur-solution-sales-executive-key-accounts/",
-   "first_seen": "2026-12-08",
-   "source": "ats"
-  },
-  {
    "id": "snowflake::Account Executive , Majors - Retail::4faab9e6",
    "opening_id": "snowflake::Account Executive , Majors - Retail",
    "company": "Snowflake",
@@ -5511,19 +5446,6 @@
    "location": "Remote, Colombia",
    "url": "https://careers.snowflake.com/us/en/job/SNCOUS4A581F83CEF64033A7C8CDC157BC49F9EXTERNALENUS98F2F7E147FC41469F7288D68D7E2C0F/Account-Executive-Colombia",
    "first_seen": "2026-12-07",
-   "source": "ats"
-  },
-  {
-   "id": "snowflake::Account Executive, Enterprise Acquisition - Digital Natives::5efe80fd",
-   "opening_id": "snowflake::Account Executive, Enterprise Acquisition - Digital Natives",
-   "company": "Snowflake",
-   "company_id": "snowflake",
-   "title": "Account Executive, Enterprise Acquisition - Digital Natives",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Menlo Park, California, United States",
-   "url": "https://careers.snowflake.com/us/en/job/SNCOUSF183F06E510E4A26ACB4FCF9B852D0CBEXTERNALENUS47F5B7AFEB5640CCB5E92881B602A2F8/Account-Executive-Enterprise-Acquisition-Digital-Natives",
-   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {

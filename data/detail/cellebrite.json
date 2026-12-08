@@ -10,6 +10,15 @@
    "url": "https://cellebrite.com/en/blog/safe-cloud-storage-act/"
   },
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-28",
+   "headline": "Mobile App Security Checklist: A 30-Day Plan for iOS and Android",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cellebrite.com/en/blog/mobile-app-security-checklist/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-09-28",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cellebrite.com/en/blog/genesis-vs-chatgpt-ai-for-investigations/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Time to a Verified Finding: The Right Way to Measure Investigative AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cellebrite.com/en/blog/measuring-investigative-ai/"
   }
  ],
  "profile": {

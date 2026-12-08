@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Investors Back U.S. Directors at a Record 94.5% as Proposed Regulatory Changes Raise the Stakes for Board Accountability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/company/newsroom/record-level-support-for-director-reelections"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "The best events for publicly elected boards to attend this year",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/public-sector-events"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Don\u2019t miss celebrating these seasonal events for public boards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/seasonal-events-public-sector"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/resilience-guide-corporate-ethics"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-26",
-   "headline": "IN-DEPTH: Pay activism shifts to parachutes and ownership",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/in-depth-pay-activism-shifts-to-parachutes-and-ownership"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Why your control self-assessment always comes back clean",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/control-self-assessment"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Trust is the real AI advantage: Why Diligent earned ISO 42001 certification",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/iso-42001"
   }
  ]
 }
