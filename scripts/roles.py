@@ -17,6 +17,7 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+import urllib.parse
 from typing import NamedTuple
 
 FAMILIES = ("gtm", "cs", "ops", "engineering", "product", "data", "policy",
@@ -133,6 +134,103 @@ def giant_drops(company_id, title) -> bool:
     kept sales-family roles only, and the title is not a seller's
     (giant_keeps)? False for every company that is not listed."""
     return sled_giant(company_id) and not giant_keeps(title)
+
+
+# A LISTED GIANT'S BOARD IS THE GIANT'S, WHATEVER COMPANY A POSTING IS FILED UNDER
+# (2026-12-08). Prepared (Axon 911) is on file with its own careers page, and every role
+# that page lists is an Axon Greenhouse posting (job-boards.greenhouse.io/axon/jobs/...).
+# The giants rule keys on the company's id, so filed under "prepared" 23 of Axon's
+# non-sellers (corporate accounting, fabrication, engineering) showed as SLED roles, and
+# Axon's two sellers there were on the board twice. So a posting whose address is on a
+# listed giant's OWN board - the board its record in data/companies.json reads
+# (giant_boards) - is that giant's posting: the giant's own read carries it, under the
+# giant's rules (sellers only, held until read), and under any other company it is left
+# off (giants_posting), counted with the title filters' drops, never noted as waiting and
+# never shown twice. The crawl, the redraw, the takeover and a hand capture all ask it.
+_WD_POD = re.compile(r"wd\d+", re.I)
+# the platforms whose posting address names the board in its first path segment
+_SLUG_HOSTS = {"greenhouse": "greenhouse.io", "lever": "lever.co", "ashby": "ashbyhq.com"}
+# hosts many employers' boards share, one employer to a first path segment
+_SHARED_HOSTS = (*_SLUG_HOSTS.values(), "smartrecruiters.com", "workable.com", "myworkdaysite.com")
+
+
+def giant_boards(companies) -> dict:
+    """{giant id: (ats type, ats ref)} for each listed giant on file with a board, read off
+    its record in data/companies.json (never a list kept by hand)."""
+    out = {}
+    for c in companies or ():
+        if not isinstance(c, dict) or not sled_giant(c.get("id")):
+            continue
+        a = c.get("ats") if isinstance(c.get("ats"), dict) else {}
+        if a.get("type") not in (None, "unknown") and a.get("ref") is not None:
+            out[c["id"]] = (a["type"], a["ref"])
+    return out
+
+
+def _on_board(kind, ref, host: str, parts: list, query: dict) -> bool:
+    """Is an address (its host, path segments and query, lower-cased) on this board?"""
+    if kind in _SLUG_HOSTS:
+        base = _SLUG_HOSTS[kind]
+        if not isinstance(ref, str) or not (host == base or host.endswith("." + base)):
+            return False
+        if kind == "greenhouse" and parts[:2] == ["v1", "boards"]:
+            parts = parts[2:]                      # the board's API, boards-api.greenhouse.io
+        slug = ref.strip().lower()
+        return bool(parts) and parts[0] == slug or slug in query.get("for", [])
+    if kind == "workday" and isinstance(ref, (list, tuple)) and len(ref) == 3:
+        # [tenant, pod, site] on <tenant>.<pod>.myworkdayjobs.com, or [pod, tenant, site] on
+        # <pod>.myworkdaysite.com/recruiting/<tenant>/ (ats.workday_board): the tenant is the
+        # company, on any pod and any site
+        first, second = str(ref[0]).lower(), str(ref[1]).lower()
+        tenant = first if _WD_POD.fullmatch(second) or not _WD_POD.fullmatch(first) else second
+        if re.fullmatch(re.escape(tenant) + r"\.wd\d+\.myworkdayjobs\.com", host):
+            return True
+        at = parts.index("recruiting") + 1 if "recruiting" in parts else len(parts)
+        return bool(re.fullmatch(r"wd\d+\.myworkdaysite\.com", host)) and parts[at:at + 1] == [tenant]
+    if kind == "oracle":
+        # '<host>|<site>', a two-string list of the same, or a bare host: the host is the tenant
+        h = ref[0] if isinstance(ref, (list, tuple)) and ref else ref
+        h = str(h).split("|", 1)[0].strip().lower().removeprefix("https://").rstrip("/")
+        return bool(h) and host == h
+    if kind == "amazonjobs":
+        return host == "amazon.jobs"
+    if isinstance(ref, str) and ref.strip().lower().startswith(("https://", "http://")):
+        # a careers page of the giant's own (html, ibmcareers): its host and the hosts under
+        # it - and on a host many employers share, its first path segment too
+        try:
+            r = urllib.parse.urlsplit(ref.strip())
+            h = (r.hostname or "").lower().removeprefix("www.")
+        except ValueError:                         # a ref that is no address reads as no board
+            return False
+        if not h or not (host == h or host.endswith("." + h)):
+            return False
+        if any(h == b or h.endswith("." + b) for b in _SHARED_HOSTS):
+            first = [p for p in r.path.lower().split("/") if p][:1]
+            return bool(first) and parts[:1] == first
+        return True
+    return False
+
+
+def giants_posting(company_id, url, boards) -> str | None:
+    """The listed giant whose own board this posting's address is on, when the posting is
+    filed under another company (so it is left off there: the giant's own read carries it),
+    or None. `boards` is giant_boards(); a giant's own posting is None (giant_drops judges
+    it)."""
+    if not boards or not isinstance(url, str) or sled_giant(company_id):
+        return None
+    try:
+        u = urllib.parse.urlsplit(url.strip())
+    except ValueError:
+        return None
+    host = (u.hostname or "").lower().removeprefix("www.")
+    if not host:
+        return None
+    parts = [p for p in u.path.lower().split("/") if p]
+    query = {k.lower(): [v.lower() for v in vs] for k, vs in urllib.parse.parse_qs(u.query).items()}
+    for gid, (kind, ref) in sorted(boards.items()):
+        if gid != company_id and _on_board(kind, ref, host, parts, query):
+            return gid
+    return None
 
 
 # HOLD UNTIL READ (owner, 2026-11-30). He said the board was "pulling sooooo many

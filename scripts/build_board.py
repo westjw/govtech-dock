@@ -622,13 +622,40 @@ FEDERAL_ROLE = re.compile(
     # clearance). "Cleared" is a whole word: "Uncleared" and "Clearance" are not it.
     r"\bTS\s*[/-]?\s*SCI\b|\btop[- ]secret\b|\bsecret clearance\b|\bsecurity clearance\b|"
     r"\bpolygraph\b|\b(full[- ]scope|CI|counter[- ]?intelligence)\s+poly\b|\bcleared\b|"
-    r"\b(US)?SOCOM\b|\bINDOPACOM\b", re.I)
+    r"\b(US)?SOCOM\b|\bINDOPACOM\b|"
+    # THE US GOVERNMENT BY NAME, AND DEFENCE BESIDE "GOVERNMENT" (2026-12-08). "Government"
+    # alone places a title in SLED, so Palantir's "Forward Deployed Software Engineer - US
+    # Government" (43 postings), GitLab's "U.S. Government Support", Planet's "US Government
+    # Defense & Intelligence" and Echodyne's "Defense & Government" showed as SLED work.
+    # "US"/"U.S." right before "Government" (or "Gov", "Govt"), and "USG"; defence,
+    # military, intelligence or national security joined to "Government" by "&", "and" or
+    # "/", either way round; "Armed Forces"; military recruiting (EAB sells it to the
+    # services). NOT "US State & Local Government" or "US Public Sector" (the word after US
+    # is not Government), not "GovCloud", and not "Business Intelligence and Government"
+    # (a reporting team, not the intelligence community).
+    r"\bU\.\s?S\.\s*gov(ernment|t)?\b|\bUS\s+gov(ernment|t)?\b|\bUSG\b|"
+    r"(?<!business )(?<!artificial )\b(defen[cs]e|military|intelligence|national security)"
+    r"\s*(&|and|/)\s*gov(ernment|t)?\b|"
+    r"\bgov(ernment|t)?\s*(&|and|/)\s*(defen[cs]e|military)\b|"
+    r"\barmed forces\b|\bmilitary\s+recruit(ing|ment)\b", re.I)
 AMBIGUOUS_SCOPE = FEDERAL_ROLE        # the old name, for anything still reading it
 
 NOT_OUR_GOV = re.compile(
     r"\bASEAN\b|\bEMEA\b|\bAPAC\b|\bLATAM\b|\bUK\b|Tokyo|Japan|Singapore|"
     r"Korea|\bIndia\b|Australia|Canada|Germany|France|Netherlands|Nordics|Ireland|"
-    r"Brazil|(?<!New )\bMexico\b|Dubai|\bUAE\b|Israel", re.I)
+    r"Brazil|(?<!New )\bMexico\b|Dubai|\bUAE\b|Israel|"
+    # ANOTHER COUNTRY'S STATES AND PEOPLES (2026-12-08): Thales's "Client Executive - NSW
+    # State Government" and "QLD State Government" showed as SLED roles in the US list.
+    # Whole words: AUS, NSW, QLD, Queensland, New South Wales, Tasmania; VIC and Victoria
+    # only beside "State" or "Government" (Victoria is a US town too); German (never
+    # Germantown, a US town), DACH, British, Scotland, Scottish, New Zealand, Europe, EU.
+    # NEVER "Commonwealth" (Massachusetts, Virginia, Pennsylvania and Kentucky are
+    # commonwealths), "Indian" (tribal governments are this board's buyers), "England"
+    # (New England) or "Wales" alone (a US town).
+    r"\bAUS\b|\bNSW\b|\bQLD\b|\bvic(toria|torian)?\s+(state\s+)?gov(ernment|t)?\b|"
+    r"\b(state|gov(ernment|t)?)\W{1,3}VIC\b|"
+    r"\bQueensland\b|New South Wales|\bTasmania|\bGerman\b|\bDACH\b|\bBritish\b|"
+    r"\bScot(land|tish)\b|New Zealand|\bEurope|\bEU\b", re.I)
 
 
 def opening_id(company_id: str, title: str) -> str:
@@ -1917,12 +1944,14 @@ def out_of_scope(title: str, rid: str, oid: str, scope: dict, sled_only: bool,
     return "unread"
 
 
-def note_waits(note: dict, c: dict | None, scope: dict, profiles, read_in) -> bool:
+def note_waits(note: dict, c: dict | None, scope: dict, profiles, read_in, giants=None) -> bool:
     """Does the role behind a kept note still wait today: its company on file, and
     out_of_scope saying "unread" for it there (a giant's role that is not a seller's is
-    cut for good, roles.giant_drops, and never waits). The crawl asks it of the notes of
-    a board that did not answer, the redraw of every note it kept."""
-    if not c or not note.get("opening_id"):
+    cut for good, roles.giant_drops, and never waits; nor does a listed giant's posting
+    filed under another company, roles.giants_posting over `giants`, the giant_boards).
+    The crawl asks it of the notes of a board that did not answer, the redraw of every
+    note it kept."""
+    if not c or not note.get("opening_id") or roles.giants_posting(c["id"], note.get("url"), giants):
         return False
     title = note.get("title") or ""
     # a note IS a role that waited: on a profile file that will not read, it keeps waiting
@@ -1932,12 +1961,13 @@ def note_waits(note: dict, c: dict | None, scope: dict, profiles, read_in) -> bo
             and not roles.giant_drops(c["id"], title))
 
 
-def note_let_in(note: dict, c: dict | None, scope: dict, profiles, read_in) -> bool:
+def note_let_in(note: dict, c: dict | None, scope: dict, profiles, read_in, giants=None) -> bool:
     """Has the role behind a note been LET IN since (a person or a reader ruled it in, its
     company was understood as government-first, its title now places it): out_of_scope
     says nothing against it at its company. Its note moves to the file's `let_in`, which
-    keeps nothing but its first_seen for the crawl that next draws it."""
-    if not c or not note.get("opening_id"):
+    keeps nothing but its first_seen for the crawl that next draws it. (A listed giant's
+    posting filed under another company is never let in there: roles.giants_posting.)"""
+    if not c or not note.get("opening_id") or roles.giants_posting(c["id"], note.get("url"), giants):
         return False
     title = note.get("title") or ""
     # a note IS a role that waited: on a profile file that will not read, it keeps waiting
@@ -2062,7 +2092,7 @@ def read_in_full(orgs: list[dict]) -> set:
 
 def merge_manual(postings: list[dict], man: dict | None,
                  orgs: list[dict] | None = None,
-                 scope: dict | None = None) -> tuple[int, int]:
+                 scope: dict | None = None, giants: dict | None = None) -> tuple[int, int]:
     """Append manual.json's captures to `postings`. Returns (added, already_fetched).
 
     A CAPTURE AT A COMPANY READ IN FULL TONIGHT IS LEFT OFF. A capture exists
@@ -2080,7 +2110,7 @@ def merge_manual(postings: list[dict], man: dict | None,
     hand. out_of_scope() is asked of every capture now, with its company's
     sled_only, exactly as main() asks it of a fetched row.
     """
-    manual_count = manual_dupes = retired = scoped = giants = 0
+    manual_count = manual_dupes = retired = scoped = cut = elsewhere = 0
     sled = {o["id"] for o in orgs or [] if o.get("sled_only")}
     seen_ids = {p["id"] for p in postings}
     if man is None:
@@ -2119,7 +2149,12 @@ def merge_manual(postings: list[dict], man: dict | None,
         # owner's ruling of 2026-11-29), and a title captured by hand off the
         # page no fetcher can read was the one way round it
         if roles.giant_drops(row.get("company_id"), row["title"]):
-            giants += 1
+            cut += 1
+            continue
+        # ...and a listed giant's posting captured under another company is the giant's
+        # (roles.giants_posting over `giants`, the giant_boards): its own read carries it
+        if roles.giants_posting(row.get("company_id"), row.get("url"), giants):
+            elsewhere += 1
             continue
         # ONE ID, ONE ROW, across both sources. A captured posting is kept
         # because the fetcher could not read the company; when the fetcher
@@ -2141,9 +2176,12 @@ def merge_manual(postings: list[dict], man: dict | None,
     if scoped:
         print(f"  {scoped} captured posting(s) left off: out of scope (federal, "
               f"sled_only, or a scope ruling)")
-    if giants:
-        print(f"  {giants} captured posting(s) left off: a listed giant is kept to "
+    if cut:
+        print(f"  {cut} captured posting(s) left off: a listed giant is kept to "
               f"sellers' titles (roles.giant_keeps)")
+    if elsewhere:
+        print(f"  {elsewhere} captured posting(s) left off: on a listed giant's own board, "
+              f"which the giant's own read carries (roles.giants_posting)")
     return manual_count, manual_dupes
 
 
@@ -2815,6 +2853,17 @@ def giants_cut_lines(tally: dict) -> list:
     return lines
 
 
+def giants_elsewhere_lines(tally) -> list:
+    """The nightly's words for the listed giants' postings filed under another company and
+    left off there (roles.giants_posting): one line, or nothing."""
+    if not tally:
+        return []
+    return [f"{sum(tally.values())} posting(s) on a listed giant's own board left off under "
+            f"another company (the giant's own read carries them): "
+            + ", ".join(f"{name} {n} ({roles.SLED_GIANTS.get(g, g)}'s)"
+                        for (name, g), n in sorted(tally.items(), key=lambda x: (-x[1], str(x[0]))))]
+
+
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int)
@@ -2874,6 +2923,9 @@ def main() -> int:
     # review (data/held_roles.json)
     profiles = scope_profiles()     # None: it will not read, and the crawl fails open
     read_in = read_in_ids()
+    # each listed giant's own board, off the whole file (before --company narrows the run):
+    # a posting on one filed under another company is the giant's (roles.giants_posting)
+    giants_boards = roles.giant_boards(every_company.values())
     held_rows: list[dict] = []
     answered: set = set()           # companies whose board answered this run
     held_path = DATA / "held_roles.json"
@@ -3077,6 +3129,9 @@ def main() -> int:
     # what each listed giant's board lost to "sales-family roles only"
     # (giant_cut): {company id: [name, rows kept, rows dropped]}, said below
     giants_cut = {}
+    # a listed giant's posting filed under another company (roles.giants_posting), left off
+    # there: {(company name, giant id): postings}, said below
+    giants_elsewhere: collections.Counter = collections.Counter()
     for c, jobs, err, enumerable, may_render in fetched:
         # THE ANSWER OFF THE WIRE, taken before anything below can rewrite it.
         # Three separate lines in this loop set `err = None`, and only one of
@@ -3213,6 +3268,15 @@ def main() -> int:
             url = j.get("url") or board_url(c)
             oid = opening_id(c["id"], title)
             rid = posting_id(c["id"], title, url, loc)
+            # A LISTED GIANT'S POSTING FILED UNDER ANOTHER COMPANY (roles.giants_posting,
+            # 2026-12-08): the giant's own read carries it, under the giant's rules, so
+            # here it is left off, counted with the title filters' drops, never noted
+            # (the redraw, the takeover and a hand capture ask the same)
+            giant = roles.giants_posting(c["id"], url, giants_boards)
+            if giant:
+                dropped_offtopic += 1
+                giants_elsewhere[(c.get("name") or c["id"], giant)] += 1
+                continue
             # Federal first and on every company, then sled_only and a
             # person's scope ruling, which beats the pattern both ways. See
             # out_of_scope(), which a redraw applies to stored rows too.
@@ -3341,7 +3405,7 @@ def main() -> int:
     # run means the fetcher still cannot see the company, not that the role closed.
     # Only `manual.py none` closes a manual posting. The hand-check date rides on
     # each org already: org_record() read it from `man` through run_context().
-    manual_count, manual_dupes = merge_manual(postings, man, orgs, scope)
+    manual_count, manual_dupes = merge_manual(postings, man, orgs, scope, giants_boards)
     # Jobs employers posted on SLED HQ (scripts/hq_jobs.py read the feed).
     hq_count, hq_dropped = merge_hq(postings, load_hq(), companies)
     if hq_count or hq_dropped:
@@ -3412,6 +3476,8 @@ def main() -> int:
                   f"dropped {o['offtopic_dropped']}")
 
     for line in giants_cut_lines(giants_cut):
+        print(line)
+    for line in giants_elsewhere_lines(giants_elsewhere):
         print(line)
 
     # FEDERAL, SAID OUT LOUD EVERY BUILD. The owner ruled federal out of scope
@@ -3513,9 +3579,9 @@ def main() -> int:
         cid = r.get("company_id")
         if cid not in on_file_ids or cid in answered:
             continue
-        if note_waits(r, by_id.get(cid), scope, profiles, read_in):
+        if note_waits(r, by_id.get(cid), scope, profiles, read_in, giants_boards):
             held_rows.append(r)
-        elif note_let_in(r, by_id.get(cid), scope, profiles, read_in):
+        elif note_let_in(r, by_id.get(cid), scope, profiles, read_in, giants_boards):
             let_in.append(r)
     # how many roles wait at each company, from the notes about to be written (the redraw
     # sets it the same way)

@@ -15266,6 +15266,34 @@ FEDERAL_CASES = [
     ("Director of Business Development, USSOCOM", True),
     ("Program Manager, SOCOM", True),
     ("Solutions Architect - INDOPACOM", True),
+    # THE US GOVERNMENT BY NAME, AND DEFENCE BESIDE "GOVERNMENT" (2026-12-08): "Government"
+    # alone places a title in SLED, and these showed as SLED work in the default list
+    # (Palantir's 43, Planet's 2, GitLab's and Echodyne's on the 12-08 board; EAB sells
+    # recruiting to the services)
+    ("Forward Deployed Software Engineer - US Government", True),
+    ("Forward Deployed Software Engineer, New Grad - Intel, US Government", True),
+    ("Deployment Strategist, New Grad - Intel, US Government", True),
+    ("Operations Analyst - US Government Security", True),
+    ("Year at Palantir - Forward Deployed Software Engineer, Internship - USG", True),
+    ("Senior Solutions Architect I, Pre-Sales - US Government Defense & Intelligence", True),
+    ("Support Engineer, U.S. Government Support (SHIFT)", True),
+    ("Account Manager, US Gov", True),
+    ("Marketing Manager – Defense & Government", True),
+    ("Sales Manager, Military & Government Programs", True),
+    ("Sales Manager, Defence and Government", True),
+    ("Account Executive, Intelligence and Government", True),
+    ("Business Development Manager, Government & Defense", True),
+    ("Business Development Executive, Armed Forces Recruiting Solutions", True),
+    ("Business Development Executive, Military Recruitment & Marketing Solutions", True),
+    # ...and the state, local and education titles beside them are not
+    ("Account Executive, US State & Local Government", False),
+    ("Account Executive - Government & Education", False),
+    ("Strategic Customer Success Manager - US Public Sector", False),
+    ("Field Marketing Manager- Public Sector (US)", False),
+    ("Solutions Architect, AWS GovCloud (US)", False),
+    ("Business Intelligence and Government Reporting Analyst", False),
+    ("Account Executive, Local Government (US)", False),
+    ("Account Executive, Government - Austin, TX", False),
     # ...and the words that are NOT federal: a state's Department of Human Services, the
     # authorisations states buy on too, a secretary, a retailer's or a customs clearance
     ("Account Executive, Department of Human Services", False),
@@ -19115,7 +19143,8 @@ def check_a_held_company_shows_a_seller_only_once_read() -> int:
     # answered means what boards_read means (fetch_err, not the rewritten err), a company ruled out
     # keeps none, a note keeps its date, and the notes are written where board.json is
     src = (ROOT / "scripts" / "build_board.py").read_text()
-    for pin in ("if note_waits(r, by_id.get(cid), scope, profiles, read_in):\n            held_rows.append(r)",
+    for pin in ("if note_waits(r, by_id.get(cid), scope, profiles, read_in, giants_boards):\n"
+                "            held_rows.append(r)",
                 "if cid not in on_file_ids or cid in answered:",
                 "boards_read += 1\n            # the board answered THIS run",
                 "answered.add(c[\"id\"])", "on_file_ids -= set(ruled)", "prev_first.get(rid) or today",
@@ -19212,6 +19241,24 @@ def check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood() -
         ("b", "Data Analyst, Public Sector", None, "a title that places it, at a business-first company"),
         ("m", "Public Sector Engineer - UK", "unread", "another country's public sector does not place it"),
         ("none", "Solutions Engineer, Public Sector - Canada", "unread", "nor in Canada"),
+        # ANOTHER COUNTRY'S STATES AND PEOPLES (2026-12-08): Thales's two Australian state
+        # seats showed in the US list; whole words, and never a US place
+        ("none", "Client Executive – NSW State Government", "unread", "an Australian state's government"),
+        ("none", "Client Executive – QLD State Government", "unread", "Queensland's"),
+        ("none", "Forward Deployed Software Engineer - AUS Government", "unread", "Australia's, as AUS"),
+        ("none", "Solutions Engineer - Victorian Government", "unread", "Victoria's (Australia)"),
+        ("none", "Program Manager, State Government - VIC", "unread", "VIC beside State Government"),
+        ("none", "Program Manager, German Civil Government", "unread", "Germany's, as German"),
+        ("none", "Account Director, Public Sector (DACH)", "unread", "the German-speaking countries"),
+        ("none", "Account Director, Southern Europe - Public Sector", "unread", "Europe's"),
+        ("none", "Solutions Architect - Regional Government, Scotland", "unread", "Scotland's"),
+        ("none", "Implementation Consultant (New Zealand Central Government - Wellington)", "unread", "New Zealand's"),
+        ("none", "Account Executive, State & Local Government - Austin, TX", None, "Austin is no AUS"),
+        ("none", "Account Executive, Local Government - Germantown, MD", None, "Germantown is no German"),
+        ("none", "Account Executive, Local Government - Victoria, TX", None, "Victoria, Texas is no VIC"),
+        ("none", "Account Manager, Public Sector - New England", None, "New England is no England"),
+        ("none", "Account Executive, State Government - Commonwealth of Virginia", None, "a US commonwealth"),
+        ("none", "Account Executive, Tribal Government (American Indian Nations)", None, "tribal governments are ours"),
     ]
     for cid, title, want, what in cases:
         v = bb.out_of_scope(title, f"{cid}::{title}::r", f"{cid}::{title}", {}, False, hold[cid], frozenset())
@@ -19226,7 +19273,8 @@ def check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood() -
         errors += fail("a person's ruling out does not take an engineer off at a government-first company")
     if bb.out_of_scope(eng, oid + "::r", oid, {}, False, hold["none"], {oid}) is not None:
         errors += fail("a reader's read-in does not show a role that is not a seller's")
-    for title, want in ((eng, "offtopic"), ("Software Engineer, Public Sector", None), ("Account Executive", "offtopic")):
+    for title, want in ((eng, "offtopic"), ("Software Engineer, Public Sector", None), ("Account Executive", "offtopic"),
+                        ("Enterprise Account Executive, Public Sector, DACH", "offtopic")):
         if bb.out_of_scope(title, "s::" + title + "::r", "s::" + title, {}, True, hold["none"]) != want:
             errors += fail(f"sled_only no longer keeps its own word for {title!r} (every family, unchanged)")
     if bb.out_of_scope(eng, oid + "::r", oid, {}, False) is not None:
@@ -37660,7 +37708,7 @@ def check_manual_merge_never_doubles_a_fetched_row() -> int:
     body = code[code.find("\ndef main("):]
     merge = code[code.find("\ndef merge_manual("):]
     merge = merge[:merge.find("\ndef ", 1)]
-    if "merge_manual(postings, man, orgs, scope)" not in body:
+    if "merge_manual(postings, man, orgs, scope, giants_boards)" not in body:
         errors += fail("build_board.main() no longer merges manual.json through "
                        "merge_manual(), so nothing guarantees it skips a manual "
                        "row whose id the fetcher already carries")
@@ -53936,6 +53984,157 @@ def _giants_crawl(bb, roles, on_file) -> int:
     return errors
 
 
+def _giants_board_under_another_name(bb, roles, on_file) -> int:
+    """A LISTED GIANT'S BOARD IS THE GIANT'S, WHATEVER COMPANY A POSTING IS FILED UNDER
+    (2026-12-08). Prepared is on file with its own careers page, and every role it lists is
+    an Axon Greenhouse posting: filed under "prepared" (government-first), 23 of Axon's
+    non-sellers showed as SLED roles and Axon's two sellers were on the board twice. A
+    posting whose address is on a listed giant's own board (roles.giant_boards, off the
+    giant's record) is left off under any other company (roles.giants_posting), counted
+    with the title filters' drops and never noted; the giant's own read carries it.
+
+    Asserted: the boards come off the file and an address is read for the board it is on
+    (look-alike slugs, tenants and hosts are not); then, OFFLINE, a giant and a
+    government-first company whose page lists the giant's postings and one of its own: the
+    board as the code before this rule drew it (roles.giant_boards emptied) carries the
+    giant's rows under the other name; the crawl now keeps the giant's seller once, under
+    the giant, and the other company's own role, says what it left off, and notes nothing;
+    and a REDRAW of the old board equals that crawl byte for byte. A hand capture, a kept
+    note and a taken-over board answer the same way."""
+    import quick_rebuild as qr
+    errors = 0
+    boards = roles.giant_boards(list(on_file.values()))
+    if boards.get("axon") != ("greenhouse", "axon") or not set(boards) <= set(roles.SLED_GIANTS) \
+            or roles.giant_boards([{"id": "big-co", "ats": {"type": "greenhouse", "ref": "bigco"}}]):
+        errors += fail(f"roles.giant_boards does not read each listed giant's own board off its "
+                       f"record, and nobody else's: {boards}")
+    for url, want in (("https://job-boards.greenhouse.io/axon/jobs/8194118003?gh_src=cnbcaz9k3us", "axon"),
+                      ("https://boards.greenhouse.io/axon/jobs/1", "axon"),
+                      ("https://boards-api.greenhouse.io/v1/boards/axon/jobs/1", "axon"),
+                      ("https://job-boards.greenhouse.io/axonvibe/jobs/1", None),
+                      ("https://trimble.wd1.myworkdayjobs.com/en-US/TrimbleCareers/job/Remote/X_R1", "trimble"),
+                      ("https://trimble.wd5.myworkdayjobs.com/External/job/X_R1", "trimble"),
+                      ("https://trimblex.wd1.myworkdayjobs.com/en-US/TrimbleCareers/job/X_R1", None),
+                      ("https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/1", "oracle"),
+                      ("https://other.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_1/job/1", None),
+                      ("https://www.amazon.jobs/en/jobs/3012345/account-manager", "amazon-web-services"),
+                      ("https://careers.ibm.com/careers/JobDetail?jobId=1", "ibm"),
+                      ("https://notibm.com/careers/1", None),
+                      ("https://jobs.example/axon/1", None), (None, None), ("not an address", None)):
+        got = roles.giants_posting("zz-other", url, boards)
+        if got != want:
+            errors += fail(f"roles.giants_posting reads {url!r} as on {got!r}'s board; it is {want!r}'s")
+    if roles.giants_posting("axon", "https://boards.greenhouse.io/axon/jobs/1", boards) is not None \
+            or roles.giants_posting("zz-other", "https://boards.greenhouse.io/axon/jobs/1", {}) is not None:
+        errors += fail("roles.giants_posting takes a giant's own posting, or reads a board off no file")
+    # a careers page on a host many employers share is that employer's path only; a ref that
+    # is no address is no board (and never stops a crawl)
+    shared = {"jacobs": ("html", "https://jobs.lever.co/jacobsx")}
+    if roles.giants_posting("zz-other", "https://jobs.lever.co/jacobsx/1", shared) != "jacobs" \
+            or roles.giants_posting("zz-other", "https://jobs.lever.co/someone-else/1", shared) \
+            or roles.giants_posting("zz-other", "https://a.example/1", {"jacobs": ("html", "https://[x")}) \
+            or roles.giants_posting("zz-other", "https://a.example/1", {"trimble": ("workday", ["x"])}):
+        errors += fail("roles.giants_posting reads a shared host whole, or a broken ref as a board")
+
+    tmpl = on_file["salesforce"]
+
+    def co(cid, name, kind, ref):
+        return dict(json.loads(json.dumps(tmpl)), id=cid, name=name, ats={"type": kind, "ref": ref})
+    cos = [co("axon", "Axon", "greenhouse", "axonx"),
+           co("prep-co", "Prep Co", "html", "https://prep.example/careers")]
+    ae, eng = "Account Executive, State and Local Government", "Senior Software Engineer, Axon 911"
+    gh = "https://job-boards.greenhouse.io/axonx/jobs/{}"
+    asked = [("axon", ae, gh.format(1)), ("axon", eng, gh.format(2)),
+             ("prep-co", ae, gh.format(1) + "?gh_src=prep"), ("prep-co", eng, gh.format(2) + "?gh_src=prep"),
+             ("prep-co", "Staff Accountant", gh.format(3) + "?gh_src=prep"),
+             ("prep-co", "Implementation Specialist", "https://prep.example/jobs/9")]
+    source = {"organizations": [], "postings": [
+        {"company_id": cid, "title": t, "location": "Austin, TX", "source": "ats", "url": u}
+        for cid, t, u in asked]}
+    files = {"companies.json": cos, "board.json": {"generated": "2026-12-01T15:23:00+00:00",
+                                                    "organizations": [], "postings": []},
+             "scope_decisions.json": {}, "scope_profiles.json": {"prep-co": {"buyers": "government-first"}},
+             "manual.json": {"postings": []}, "news.json": None, "claims.json": None,
+             "discovery_log.json": None, "cities.json": None, "conferences.json": None,
+             "schema.json": None}
+
+    def shown(text):
+        b = json.loads(text)
+        return (sorted((p["company_id"], p["title"]) for p in b["postings"]),
+                {o["id"]: (o.get("offtopic_dropped"), o.get("open_postings")) for o in b["organizations"]})
+    with _board_sandbox(files) as tmp:
+        keep = roles.giant_boards
+        roles.giant_boards = lambda companies: {}    # the rule off: the board as it was drawn before
+        try:
+            _offline_crawl(source)
+        finally:
+            roles.giant_boards = keep
+        old_text, _old_detail = _board_files(tmp)
+        twin = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-"))
+        try:
+            shutil.copytree(tmp, twin, dirs_exist_ok=True)
+            rc, text = _redraw_quietly(["--write"])
+            redraw_text, redraw_detail = _board_files(tmp)
+            redraw_notes = (tmp / "held_roles.json").read_bytes()
+            bb.DATA, bb.HISTORY = twin, twin / "history"
+            bb.RENDER_ATTEMPTS = twin / "render_attempts.json"
+            out = _offline_crawl(source)
+            crawl_text, crawl_detail = _board_files(twin)
+            crawl_notes = (twin / "held_roles.json").read_bytes()
+        finally:
+            shutil.rmtree(twin, ignore_errors=True)
+    if ("prep-co", "Staff Accountant") not in shown(old_text)[0]:
+        errors += fail(f"the fixture's old board does not carry the giant's rows under the other "
+                       f"name, so this proves nothing: {shown(old_text)[0]}")
+    want = ([("axon", ae), ("prep-co", "Implementation Specialist")],
+            {"axon": (1, 1), "prep-co": (3, 1)})
+    if shown(crawl_text) != want:
+        errors += fail(f"the crawl published {shown(crawl_text)}: a listed giant's postings filed "
+                       f"under another company are the giant's (its seller once, under it; the "
+                       f"rest cut), and that company's own role shows; want {want}")
+    if json.loads(crawl_notes or b"{}").get("roles"):
+        errors += fail(f"a listed giant's posting under another company was noted as waiting: "
+                       f"{json.loads(crawl_notes).get('roles')}")
+    if "3 posting(s) on a listed giant's own board left off under another company" not in out \
+            or "Prep Co 3 (Axon's)" not in out:
+        errors += fail(f"the nightly does not say what it left off as a giant's:\n{out[-700:]}")
+    if rc != 0:
+        errors += fail(f"quick_rebuild --write failed ({rc}) over the old board:\n{text[-400:]}")
+    else:
+        errors += _same_board("a redraw of a board drawn before the giant-board rule",
+                              crawl_text, crawl_detail, redraw_text, redraw_detail,
+                              carried=("boards_read",))
+        if redraw_notes != crawl_notes:
+            errors += fail("the redraw's data/held_roles.json is not the crawl's")
+    # a hand capture, a kept note and a taken-over board answer the same way
+    man = {"postings": [{"company_id": "big-co", "company": "Big Co", "title": ae,
+                         "url": "https://job-boards.greenhouse.io/axon/jobs/5", "location": "Austin, TX"}]}
+    orgs = [{"id": "big-co", "name": "Big Co", "ats": "html", "enumerable": False}]
+    rows: list = []
+    say = io.StringIO()
+    with contextlib.redirect_stdout(say):
+        bb.merge_manual(rows, man, orgs, {}, boards)
+    if rows or "on a listed giant's own board" not in say.getvalue():
+        errors += fail(f"a capture of a listed giant's posting under another company was kept: {rows}")
+    note_ = {"opening_id": "big-co::" + eng, "id": "big-co::" + eng + "::r", "title": eng,
+             "url": "https://job-boards.greenhouse.io/axon/jobs/6"}
+    big = {"id": "big-co", "name": "Big Co"}
+    if bb.note_waits(note_, big, {}, {}, set(), boards) or bb.note_let_in(note_, big, {}, {}, set(), boards) \
+            or not bb.note_waits(note_, big, {}, {}, set()):
+        errors += fail("a kept note of a listed giant's posting under another company still waits "
+                       "or is let in there (or a note no longer waits without the boards)")
+    gone = dict(bb.NO_CRAWL, id="zz-holder", name="Holder", board_url="https://jobs.invalid/holder")
+    took = [{"id": bb.posting_id("zz-holder", ae, gh.format(7), "Austin, TX"), "title": ae,
+             "opening_id": bb.opening_id("zz-holder", ae), "company_id": "zz-holder",
+             "location": "Austin, TX", "url": gh.format(7), "is_us": True, "first_seen": "2026-11-01"}]
+    moved, crawl, _why = qr.takeover(big, gone, took, {}, "2026-12-08", [],
+                                     {"axon": ("greenhouse", "axonx")})
+    if moved or (crawl or {}).get("offtopic_dropped") != 1:
+        errors += fail(f"a taken-over board's posting on a listed giant's board moved to the heir: "
+                       f"{moved} {crawl and crawl.get('offtopic_dropped')}")
+    return errors
+
+
 def _giants_captures(bb) -> int:
     """A posting captured BY HAND at a listed giant answers to the cut too:
     the cut follows the company's id however its board is read, and a capture
@@ -54102,6 +54301,7 @@ def check_a_listed_giant_is_read_sales_roles_only() -> int:
     if "EVERY ROW DROPPED" not in "\n".join(bb.giants_cut_lines({"ibm": ["IBM", 0, 40]})):
         errors += fail("a giant whose every row was dropped is not said out loud")
     errors += _giants_crawl(bb, roles, on_file)
+    errors += _giants_board_under_another_name(bb, roles, on_file)
     errors += _giants_captures(bb)
 
     errors += _giants_cut_to_nothing()
