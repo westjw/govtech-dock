@@ -2398,7 +2398,12 @@ rulings on those counts:
   (`python3 scripts/quick_rebuild.py --write`), then re-run `--rescope` with the same WHY on
   the merged board. `check_the_gate_sees_an_unreadable_cliff` takes each company's count
   from the gate's own week and record, not yesterday's snapshot, which failed every night
-  against the record.
+  against the record; it also fails when the gate holds no baseline at all.
+  THE WATCHDOG TAKES THE RECORD TOO (2026-12-08): its one-run cliff
+  (`watchdog.cliff_baseline`) measures against the record's postings while yesterday's
+  snapshot is not a night of its scope (`build_site.drawn_under`), and stays armed against
+  them; it read the old-scope night and would have opened the public watchdog issue for a
+  day or two after the merge. `check_the_watchdog_takes_the_rescope_record_too`.
   THE COMPANIES WITH NO SELLER TO READ ARE PROFILED TOO (2026-12-08). The review's profile
   phase (`review_roles.profile_phase`) profiled only the companies in the night's brief,
   which is sellers' openings, so a company with no seller to read was never profiled and its

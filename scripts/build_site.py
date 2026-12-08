@@ -519,6 +519,17 @@ def write_rebaseline(board: dict, by: str, why: str, on: str | None = None) -> d
     return rec
 
 
+def drawn_under(date: str, snap, rb: dict) -> bool:
+    """Whether a history snapshot (`snap`, read; `date`, its night) is a night of the
+    rescope record `rb`'s scope: dated after its `on` AND carrying its `scope`.
+    A DATE ALONE DOES NOT SAY WHICH SCOPE DREW A NIGHT (2026-12-08): the old code's nightly
+    can still write a snapshot dated after the record, until the change merges, and its
+    ~15,000 ids would then become the baseline for a week. A snapshot without the record's
+    `scope` (older code wrote none) is the old scope's. The gate's week and the watchdog's
+    one-run cliff (watchdog.cliff_baseline) both ask this."""
+    return date > rb["on"] and isinstance(snap, dict) and snap.get("scope") == rb["scope"]
+
+
 def _gate_week() -> tuple[list, dict | None, bool]:
     """(the snapshots the gate compares against, the rescope record, whether the week
     still spans the rescope): the 7 newest before tonight's, less any dated on or before
@@ -529,17 +540,13 @@ def _gate_week() -> tuple[list, dict | None, bool]:
     if not rb:
         return week, None, False
 
-    def drawn_under(sp) -> bool:
-        # A DATE ALONE DOES NOT SAY WHICH SCOPE DREW A NIGHT (2026-12-08): the old code's
-        # nightly can still write a snapshot dated after the record, until the change
-        # merges, and its ~15,000 ids would then become the baseline for a week. A
-        # snapshot without the record's `scope` (older code wrote none) is the old scope's.
+    def drawn(sp) -> bool:
         try:
-            return json.loads(sp.read_text()).get("scope") == rb["scope"]
-        except (OSError, json.JSONDecodeError, AttributeError):
+            return drawn_under(sp.stem, json.loads(sp.read_text()), rb)
+        except (OSError, json.JSONDecodeError):
             return False
 
-    after = [sp for sp in week if sp.stem > rb["on"] and drawn_under(sp)]
+    after = [sp for sp in week if sp.stem > rb["on"] and drawn(sp)]
     # the record itself stands in the week until seven snapshots after it have filled it
     return after, rb, len(after) < 7
 

@@ -294,6 +294,31 @@ def today() -> dt.date:
     return dt.date.today()
 
 
+def cliff_baseline(stem: str, prev: dict) -> tuple[str, int]:
+    """(where, postings): what the one-run cliff measures tonight's board against.
+
+    Yesterday's snapshot, except after a rescope (2026-12-08). The owner moved the board
+    from sellers to every SLED role and it fell from about 15,000 postings to about 3,000
+    on purpose; measured against the old-scope night this leg called it a broken fetcher
+    and opened the public issue for a day or two. So while yesterday is not a night of
+    the site gate's rescope record's scope (dated on or before it, or drawn by older
+    code), the record's own count stands in, as it does in the gate
+    (build_site.drawn_under), and the leg stays armed against it. The record is read
+    through the gate's own reader, so the two never disagree about whether it is whole;
+    a gate that will not import is no record (measured as before: loud, not quiet)."""
+    plain = (f"on {stem}", len(prev.get("ids") or []))
+    try:
+        import build_site
+        if build_site.ROOT / "data" != DATA:
+            return plain                 # a sandboxed DATA never reads the live record
+        rb = build_site.rebaseline()
+        if rb and not build_site.drawn_under(stem, prev, rb):
+            return (f"in the rescope record of {rb['on']}", rb["postings"])
+    except Exception:                    # noqa: BLE001 - see docstring
+        pass
+    return plain
+
+
 def check() -> list[dict]:
     """Every fault found, worst first. Empty list means the machinery is fine."""
     out: list[dict] = []
@@ -338,11 +363,11 @@ def check() -> list[dict]:
             f"and every card on the site would say no roles")
     elif len(snaps) >= 2:
         prev = load(DATA / "history" / f"{snaps[-2]}.json", {})
-        before = len(prev.get("ids") or [])
+        where, before = cliff_baseline(snaps[-2], prev)
         if before and len(postings) < before * (1 - CLIFF):
             lost = before - len(postings)
             bad(f"{lost:,} postings vanished in one run",
-                f"{before:,} on {snaps[-2]} and {len(postings):,} now, a fall "
+                f"{before:,} {where} and {len(postings):,} now, a fall "
                 f"of {lost / before:.0%}. The market does not do that; a "
                 f"fetcher that stopped answering does")
 

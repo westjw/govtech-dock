@@ -42120,10 +42120,125 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
         if live.exists():
             build_site.ROOT = real
             if build_site.rebaseline() is None:
-                errors += fail(f"data/{build_site.REBASELINE} is on file but not whole "
-                               f"(on, by, why, postings, hiring, companies): the gate ignores it")
+                # this fails the nightly's self-test, so it names every rule a record
+                # must meet, the scope and the date's first (2026-12-08)
+                errors += fail(f"data/{build_site.REBASELINE} is on file but not whole, so the "
+                               f"gate ignores it. A whole record has scope = roles.BOARD_SCOPE "
+                               f"({_roles.BOARD_SCOPE!r}; a bumped BOARD_SCOPE needs a new "
+                               f"record), `on` a real date no later than tomorrow, by, why, "
+                               f"and positive postings, hiring and per-company counts. Redraw, "
+                               f"then re-run `python3 scripts/build_site.py --rescope WHY --by "
+                               f"WHO` on the redrawn board")
     finally:
         build_site.ROOT = real
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_the_watchdog_takes_the_rescope_record_too() -> int:
+    """The watchdog's one-run cliff measures a rescoped board against the rescope record,
+    not the old scope's last night, and stays armed while it does.
+
+    2026-12-08: the board fell from about 15,000 postings to 3,038 on purpose. The site's
+    gate took the record (data/gate_rebaseline.json); scripts/watchdog.py's cliff leg read
+    only yesterday's snapshot and said "11,839 postings vanished in one run ... a fetcher
+    that stopped answering does", a hard fault that opens the public watchdog issue, on
+    the merge day, the day after the first new crawl, and again after an old-code night.
+    Synthetic: the record and the snapshots are staged in a sandbox.
+    """
+    import build_site, json as _json, tempfile, shutil
+    import pathlib as _pl
+    import roles as _roles
+    import watchdog
+    errors = 0
+    tmp = _pl.Path(tempfile.mkdtemp())
+    hist = tmp / "data" / "history"
+    hist.mkdir(parents=True)
+    keep = (build_site.ROOT, watchdog.DATA, watchdog.deploy_faults,
+            watchdog.role_review_faults, watchdog.workday_snapshot_faults)
+    build_site.ROOT, watchdog.DATA = tmp, tmp / "data"
+    watchdog.deploy_faults = watchdog.role_review_faults = \
+        watchdog.workday_snapshot_faults = lambda *a, **k: []
+
+    def snap(d, n, scope=_roles.BOARD_SCOPE):
+        (hist / f"{d}.json").write_text(_json.dumps(
+            dict({"date": d, "ids": [f"o{i % 300}::r::{i}" for i in range(n)], "hiring": 300},
+                 **({"scope": scope} if scope else {}))))
+
+    def board(d, n):
+        (tmp / "data" / "board.json").write_text(_json.dumps(
+            {"generated": f"{d}T10:00:00Z",
+             "postings": [{"id": f"o{i % 300}::r::{i}"} for i in range(n)],
+             "organizations": [{"id": f"o{i}", "open_roles": 1} for i in range(300)]}))
+
+    def cliff():
+        return [f["why"] for f in watchdog.check() if "vanished in one run" in f["what"]]
+
+    def record(**kw):
+        rec = {"on": "2026-12-08", "by": "the owner", "why": "every SLED role",
+               "scope": _roles.BOARD_SCOPE, "postings": 3000, "hiring": 300,
+               "companies": {f"o{i}": 10 for i in range(300)}}
+        rec.update(kw)
+        (tmp / "data" / build_site.REBASELINE).write_text(_json.dumps(rec))
+
+    try:
+        # the old scope's last nights, by older code (no `scope`), and the redrawn board
+        snap("2026-12-07", 14877, None)
+        snap("2026-12-08", 15116, None)
+        board("2026-12-08", 3000)
+        if not cliff():
+            errors += fail("with no rescope record the watchdog no longer calls 15,116 -> "
+                           "3,000 postings a cliff: the leg is off")
+        record()
+        if cliff():
+            errors += fail(f"on the merge day (yesterday dated before the record) the watchdog "
+                           f"called the rescoped board a broken fetcher: {cliff()}")
+        snap("2026-12-09", 3000)                  # the first crawl under the new scope
+        board("2026-12-09", 3000)
+        if cliff():
+            errors += fail(f"the day after the first new crawl, yesterday's old-scope "
+                           f"snapshot (dated on the record's day) set the cliff: {cliff()}")
+        # an old-code nightly DATED AFTER the record (no scope), then the new code
+        snap("2026-12-09", 15116, None)
+        snap("2026-12-10", 3000)
+        board("2026-12-10", 3000)
+        if cliff():
+            errors += fail(f"an old-code night dated after the record (15,116, no `scope`) "
+                           f"set the watchdog's cliff: {cliff()}")
+        snap("2026-12-09", 15116, "sellers-only")
+        if cliff():
+            errors += fail("a night marked with another scope's name set the watchdog's cliff")
+        # STILL ARMED while the record stands in: half the rescoped board gone is a cliff
+        board("2026-12-10", 1500)
+        got = cliff()
+        if not got or "rescope record of 2026-12-08" not in got[0]:
+            errors += fail(f"with the record standing in, 3,000 -> 1,500 postings raised "
+                           f"{got or 'nothing'}: the leg must stay armed against the record")
+        # and the record does not stand in for a night of its own scope: yesterday is
+        # 12-10 at 5,000 under the record's scope, and tonight's 2,500 is a cliff from it
+        snap("2026-12-10", 5000)
+        snap("2026-12-11", 2500)
+        board("2026-12-11", 2500)
+        got = cliff()
+        if not got or "on 2026-12-10" not in got[0]:
+            errors += fail(f"5,000 -> 2,500 from a night under the record's scope raised "
+                           f"{got or 'nothing'}: the record must not stand in for it")
+        # A RECORD THE GATE WOULD NOT TAKE EXCUSES NOTHING here either (same reader)
+        snap("2026-12-08", 15116, None)
+        for d in ("2026-12-09", "2026-12-10", "2026-12-11"):
+            (hist / f"{d}.json").unlink()
+        snap("2026-12-09", 3000)
+        board("2026-12-09", 3000)
+        for bad, why in ((dict(scope="sellers-only"), "another scope's name"),
+                         (dict(on="2027-12-08"), "a date a year ahead"),
+                         (dict(postings=0), "no postings")):
+            record(**bad)
+            if not cliff():
+                errors += fail(f"a rescope record with {why}, which the gate ignores, "
+                               f"excused the watchdog's cliff")
+    finally:
+        (build_site.ROOT, watchdog.DATA, watchdog.deploy_faults,
+         watchdog.role_review_faults, watchdog.workday_snapshot_faults) = keep
         shutil.rmtree(tmp, ignore_errors=True)
     return errors
 
@@ -47401,6 +47516,11 @@ def check_active_badge_measures_them_not_us() -> int:
             base["ids"] += mk("bigco", 200, "b")
             now["ids"] += mk("bigco", 203, "b")        # +3 on 200
             now["ids"] += mk("newlyread", 40, "c")     # we started reading them
+            # RULE 3 ALONE (2026-12-08). newlyread's 0 -> 40 is also a coverage jump, so
+            # rule 6 moves its baseline to tonight and it never reached rule 3: deleting
+            # rule 3 changed nothing here. 0 -> 6 is under JUMP_ADDED, and only rule 3
+            # stops it.
+            now["ids"] += mk("firstread", 6, "g")
             base["ids"] += mk("oneup", 4, "d")
             now["ids"] += mk("oneup", 5, "d")          # +1 on 4: fails growth
             # ISOLATES THE COUNT FLOOR. 1 -> 2 is 100% growth, so MIN_GROWTH
@@ -47416,7 +47536,7 @@ def check_active_badge_measures_them_not_us() -> int:
                 {"id": i, "quota_carrying": True}
                 for i in mk("smallco", 5, "a") + mk("bigco", 203, "b")
                 + mk("newlyread", 40, "c") + mk("oneup", 5, "d")
-                + mk("tinyco", 2, "e") + mk("letinco", 4, "f")]
+                + mk("tinyco", 2, "e") + mk("letinco", 4, "f") + mk("firstread", 6, "g")]
             board["postings"] += [{"id": i, "quota_carrying": False,
                                    "first_seen": "2026-01-01"} for i in letin]
             # smallco's engineers are ON THE BOARD: since 2026-12-08 (rule 8) a snapshot
@@ -47426,7 +47546,8 @@ def check_active_badge_measures_them_not_us() -> int:
                                    "quota_carrying": False} for i in range(5)]
             board["organizations"] += [
                 {"id": k, "name": k}
-                for k in ("smallco", "bigco", "newlyread", "oneup", "tinyco", "letinco")]
+                for k in ("smallco", "bigco", "newlyread", "oneup", "tinyco", "letinco",
+                          "firstread")]
             (root / "data" / "board.json").write_text(json.dumps(board))
 
             res = mom.surge()
@@ -47453,6 +47574,10 @@ def check_active_badge_measures_them_not_us() -> int:
                             "of going 0 to 40. A company we could not read "
                             "before is not a company that was not hiring; that "
                             "publishes our crawler's history as their news")
+            if "firstread" in got:
+                bad += fail("momentum called a company active on the strength of going "
+                            "0 to 6, under the coverage-jump line: rule 3, a company we "
+                            "could not read before is not a company that was not hiring")
             if "bigco" in got:
                 bad += fail("momentum called +3 roles on a base of 200 a "
                             "surge - the floor is on the CHANGE relative to "
@@ -50177,6 +50302,14 @@ def check_the_gate_sees_an_unreadable_cliff() -> int:
     # guards was 33 boards at once, so several dark boards is the true shape.
     hist = sorted((ROOT / "data" / "history").glob("*.json"))
     prev_n = (build_site.previous_snapshot() or (None, 0))[1]
+    # A GATE WITH NO BASELINE MUST NOT PASS THIS BY SKIPPING IT (2026-12-08). With two or
+    # more snapshots on file the gate always has one: the best of the week, or a whole
+    # rescope record's count while the week spans it. A broken _gate_week (an empty week
+    # and the record dropped) left every leg below asleep and this check green.
+    if len(hist) >= 2 and not prev_n:
+        errors += fail(f"the publish gate has no posting baseline although data/history holds "
+                       f"{len(hist)} snapshots ({build_site.previous_snapshot()}): every leg "
+                       f"that measures a fall is off")
     if len(hist) >= 2 and prev_n:
         # EACH COMPANY'S COUNT AS THE GATE HOLDS IT, not yesterday's snapshot (2026-12-08).
         # This read hist[-2], and the rescope record broke it: the gate then measures a
@@ -50185,7 +50318,8 @@ def check_the_gate_sees_an_unreadable_cliff() -> int:
         # to this check, which failed every night and stopped the crawl with it. Built the
         # way sanity_check builds it (the record while the week spans it, then the best of
         # the week's own snapshots), from _gate_week rather than a shared helper, so a
-        # broken baseline in the gate still shows here.
+        # broken aggregation in sanity_check still shows here; a broken _gate_week shows
+        # in the two assertions that the baseline exists and adds up to a cliff.
         week, rb, spans = build_site._gate_week()
         counts: dict[str, int] = dict(rb["companies"]) if spans else {}
         for sp in week:
@@ -50202,6 +50336,13 @@ def check_the_gate_sees_an_unreadable_cliff() -> int:
                 break
             dark.append(cid)
             lost += n
+        # the per-company counts add up to at least the baseline's postings (the record's
+        # are its own postings; a night's are its ids), so never crossing 7.5% of it means
+        # the gate holds no per-company baseline and its unreadable leg is blind
+        if not lost > need:
+            errors += fail(f"the publish gate's per-company baseline holds {lost} postings "
+                           f"over {len(counts)} companies against a baseline of {prev_n}: "
+                           f"its unreadable leg has nothing to measure a dark board against")
         if lost > need:
             cliff = {"postings": [{"company_id": "a"} for _ in range(3000)],
                      "organizations": [{"id": "a", "open_roles": 3000}]
@@ -91304,6 +91445,7 @@ def main() -> int:
     errors += check_semantic_map()
     errors += check_publish_gate_legs()
     errors += check_the_gate_takes_a_rescope_as_its_new_baseline()
+    errors += check_the_watchdog_takes_the_rescope_record_too()
     errors += check_calendar_dates_survive_the_round_trip()
     errors += check_acquired_names_still_match_themselves()
     errors += check_websites_queue_names_its_twins()
