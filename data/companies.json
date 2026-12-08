@@ -15852,7 +15852,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-20",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "out_of_scope": {
+      "on": "2026-12-08",
+      "by": "owner",
+      "why": "owner 2026-12-08 'take kaizen and starbridge off': Kaizen Labs now sells mainly to the federal government (its homepage leads with a $49M Army agreement; every press item since August 2026 is federal; all five business-development openings are federal seats), and federal is out of scope"
+    }
   },
   {
     "id": "rec",
@@ -75924,7 +75929,12 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "out_of_scope": {
+      "on": "2026-12-08",
+      "by": "owner",
+      "why": "owner 2026-12-08 'take kaizen and starbridge off': Starbridge sells public-sector sales intelligence to companies that sell to government, not to governments (B2B)"
+    }
   },
   {
     "id": "jacobs",
