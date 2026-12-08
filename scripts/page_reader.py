@@ -84,9 +84,24 @@ and LINKS_CAP links per page; an unchanged page (its text, and its links
 without their query strings) is not asked again for FRESH_DAYS. No key is not an error (llm.py's rule): nothing is asked, and
 nothing changes.
 
-OFF BY DEFAULT. build_board.py calls read_boards() only with --page-reader AND
-PAGE_READER=1 AND a key. Until the owner turns it on, the nightly is byte for
-byte what it was.
+THREE SWITCHES. build_board.py calls read_boards() only with --page-reader AND
+PAGE_READER=1 AND a key. The owner turned it on 2026-12-08 ("keep building that
+up until its live"): refresh.yml's build step, and that step alone, passes the
+flag, sets PAGE_READER=1 and hands it the repository secret ANTHROPIC_API_KEY.
+Until that secret exists the key is an empty string on the runner and the
+nightly is byte for byte what it was (selftest:
+check_the_nightly_reads_pages_in_its_build_step_only).
+
+IT NEVER MAKES A NIGHT WORSE. Three calls in a row with nothing back (the API
+refusing: a spend limit, the key, rate limits) stop the asking for the night
+(FAILS_IN_A_ROW), and so does MAX_MINUTES of wall clock; a page whose turn does
+not come keeps what is on file; no page is opened or drawn once the caps are
+reached unless its listings are on file to confirm with no call. A crash
+outside the per-page net carries what is on file (on_file, from build_board).
+A page that holds a frame is named in the summary for the wiring door
+(find_site_boards.py --only), never wired from here. A night whose data commit
+did not happen still keeps page_reads.json and the spend lines (refresh.yml's
+last step).
 """
 from __future__ import annotations
 
@@ -143,6 +158,21 @@ MAX_TOKENS = 8_000              # the answer's room: 150 roles are ~6,800 tokens
 FRESH_DAYS = 14                 # an unchanged page is not asked again sooner
 MAX_CALLS = 150                 # per run, unless a flag or the env says less/more
 MAX_USD = 1.00
+# CALLS IN A ROW THAT CAME BACK WITH NOTHING AND COST NOTHING before the run
+# stops asking. That is the API refusing every call, not one page failing: the
+# Console's monthly spend limit or a credit balance run out (an HTTP 400 on
+# every call), a revoked key (401), a rate-limit storm (429 after llm.py's own
+# retries). Without it a night that hit the limit at call 20 asked 130 more
+# times, each one a logged failure and, for a 429, half a minute of backoff.
+FAILS_IN_A_ROW = 3
+# THE READER'S WHOLE WALL CLOCK, from the Budget's making: no call and no draw
+# starts after it. Its pages and calls measured about ten minutes for 276
+# calls (2026-12-08), and the refresh job is killed at 300 minutes with the
+# night's crawl not yet committed. Every call ANSWERED, each after llm.py's
+# backoff and a Retry-After, never trips FAILS_IN_A_ROW: 150 of them at three
+# minutes each is seven hours. One call already started may still run past it
+# (llm.py's own timeout and retries: at most about half an hour).
+MAX_MINUTES = 60
 THIN = 400                      # under this the plain page is a shell: draw it
 LISTINGS_SHARE = 0.5            # of the browser's time, for pages that listed roles
 # bump when PROMPT changes meaning: an answer to the old question is not an
@@ -837,6 +867,42 @@ def _numbered_job(u: str) -> bool:
     return _job_href(u) and bool(re.search(r"\d", p.path + "?" + p.query))
 
 
+# A CONTACT LINE IS NO ROLE, AND NO PLACE. A careers page carries the
+# company's mailbox and telephone ("Email: sales@...", "Support: 866-...")
+# among its roles, every word of it on the page, so holding the answer to the
+# page does not stop one. As a title it is no job, and on the board it puts an
+# address in tracked files of a public repository (board.json, the night's
+# snapshot, page_reads.json), which check_no_person_in_the_repo refuses: the
+# nightly would go red on it. A pass over 239 real careers pages on
+# 2026-12-08, with a stand-in proposing every title-like line, put 25 on a
+# board. A mailbox with or without its domain's dot; a telephone number as a
+# North American one or an international one is written.
+CONTACT = re.compile(
+    r"[\w.%+\-]+@[\w\-]+"
+    r"|(?<!\d)\(?\d{3}\)?[\s.\-]\d{3}[\s.\-]\d{4}(?!\d)"
+    r"|\+\d{1,3}[\s.\-]?\(?\d{1,4}\)?(?:[\s.\-]?\d{2,4}){2,4}(?!\d)")
+
+
+# EVERY DASH A TELEPHONE NUMBER IS PRINTED WITH, made a hyphen before CONTACT
+# is asked: an en dash between a number's groups is how many pages set one, and
+# CONTACT's separators are a space, a dot and a hyphen.
+_DASHES = {cp: "-" for cp in (0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212,
+                              0xFE58, 0xFE63, 0xFF0D)}
+
+
+def contact_line(s: str) -> bool:
+    """`s` holds a mailbox or a telephone number, in ANY spelling that folds to
+    one: asked of `s` and of `s` with compatibility forms folded (NFKC, the
+    fold _norm matches the page with - a fullwidth at-sign is an at-sign
+    there) and every dash a hyphen (_DASHES). judge() publishes the PAGE's
+    spelling, matched through _norm, so a rule asked only of the model's
+    spelling let the page's mailbox through under a model's fullwidth
+    at-sign (blind review, 2026-12-08)."""
+    s = s or ""
+    folded = unicodedata.normalize("NFKC", s).translate(_DASHES)
+    return bool(CONTACT.search(s) or CONTACT.search(folded))
+
+
 def furniture(title: str) -> bool:
     t = re.sub(r"\s+", " ", title or "").strip(" \t-:|>\u203a\u2192")
     return bool(FURNITURE.match(t) or ats._NAV.match(t) or COUNT.match(t)
@@ -1202,6 +1268,8 @@ def judge(answer, page: dict) -> dict:
                 or len(title.split()) > 14 or not spelled or len(spelled) > 120:
             dropped += 1                          # not a line of the page
             continue
+        if contact_line(spelled):
+            continue                              # the page's mailbox or telephone (CONTACT)
         url = r.get("url")
         url = url.strip() if isinstance(url, str) else ""
         if url:
@@ -1221,11 +1289,18 @@ def judge(answer, page: dict) -> dict:
         # somewhere on it
         loc = r.get("location")
         loc = re.sub(r"\s+", " ", loc).strip() if isinstance(loc, str) else ""
+        if contact_line(loc):
+            loc = ""                              # a mailbox is no place (CONTACT)
         lk, where = _norm(loc), ""
         if re.search(r"[^\W\d_]{2}", loc) and len(loc) <= 80 and len(loc.split()) <= 10 \
                 and lk != t:
             where = next((at[j][lk] for i, _ in hit for j in range(max(0, i - 1), i + 3)
                           if lk in at.get(j, {})), "")
+        if contact_line(where):
+            # ASKED OF WHAT IS PUBLISHED: the page's own spelling of the place,
+            # which _norm matched to the model's (a fullwidth at-sign in the
+            # answer, the page's real mailbox in `where`)
+            where = ""
         if heading_only(spelled) and not where and not _numbered_job(
                 "" if url == page["url"] else url):
             # a department's heading or a menu's label (HEADING_WORDS): a role
@@ -1252,19 +1327,45 @@ def judge(answer, page: dict) -> dict:
 # ------------------------------------------------------------- the budget
 
 class Budget:
-    """The run's two caps, asked BEFORE each call. A cap that stops the next
-    call has already paid for the one that broke it (llm.py's own rule)."""
+    """The run's caps - calls, dollars and minutes (MAX_MINUTES, counted from
+    the Budget's making) - asked BEFORE each call and each draw. A cap that
+    stops the next call has already paid for the one that broke it (llm.py's
+    own rule)."""
 
-    def __init__(self, max_calls: int = MAX_CALLS, max_usd: float = MAX_USD):
+    def __init__(self, max_calls: int = MAX_CALLS, max_usd: float = MAX_USD,
+                 max_minutes: float = MAX_MINUTES):
         self.max_calls, self.max_usd = int(max_calls), float(max_usd)
+        self.max_minutes, self.started = float(max_minutes), time.monotonic()
         self.calls, self.usd, self.said = 0, 0.0, False
+        self.failed, self.refused = 0, ""      # calls in a row with nothing back; why it stopped
 
     def full(self) -> str:
+        if self.refused:
+            return self.refused
         if self.calls >= self.max_calls:
             return f"{self.calls} calls, at this run's cap of {self.max_calls}"
         if self.usd >= self.max_usd:
             return f"${self.usd:.2f} spent, at this run's cap of ${self.max_usd:.2f}"
+        if time.monotonic() - self.started >= self.max_minutes * 60:
+            return f"{self.max_minutes:.0f} minutes gone, at this run's cap (MAX_MINUTES)"
         return ""
+
+    def answered(self) -> None:
+        self.failed = 0
+
+    def nothing_back(self) -> None:
+        """A call that came back with no answer and cost nothing. FAILS_IN_A_ROW
+        of them and the run asks no more: the API is refusing (a spend limit,
+        a key, rate limits), and every page not asked keeps what is on file
+        (Reader._carry) - a night the limit hit is never a night the pages
+        were read as empty."""
+        self.failed += 1
+        if self.failed >= FAILS_IN_A_ROW and not self.refused:
+            self.refused = (f"{self.failed} calls in a row came back with nothing (the API "
+                            f"refused them: a spend limit, the key or rate limits); what is "
+                            f"on file stands")
+            print(f"  page reader: stopping - {self.refused}", flush=True)
+            self.said = True
 
 
 def caps_from(calls=None, usd=None) -> Budget:
@@ -1317,14 +1418,20 @@ def ask(page: dict, budget: Budget, *, model: str = MODEL) -> dict | None:
         return None
     except Exception as exc:                       # noqa: BLE001 - a reply llm.py could not read
         print(f"  page reader: the call failed ({type(exc).__name__})", flush=True)
+        budget.nothing_back()
         return None
     usd = max(0.0, llm.spent()[1] - before)
     budget.usd += usd
     if answer is None:
         if not usd:
+            # NOTHING CAME BACK AND NOTHING WAS PAID: llm.py logged why (an
+            # HTTP status). Three in a row is the API refusing, not a page.
+            budget.nothing_back()
             return None
+        budget.answered()
         return {"kind": "rejected", "roles": [], "dropped": 0, "usd": usd,
                 "why": "the answer was cut off or was not JSON"}
+    budget.answered()
     try:
         out = judge(answer, page)
     except Exception:                              # noqa: BLE001
@@ -1433,6 +1540,11 @@ class Reader:
         self.homes = homes or {}
         self.drawing = 0.0
         self.stats: dict = {}
+        # companies whose page holds a frame, where a board may be embedded
+        # (or a video, or a map). The reader never reads one (hidden_list) and never wires one (that is the
+        # Boards-we-found door's, under the owner's two checks); the run names
+        # them so a person can hand them to find_site_boards.py --only
+        self.framed: set = set()
 
     def _count(self, what: str) -> None:
         self.stats[what] = self.stats.get(what, 0) + 1
@@ -1486,7 +1598,43 @@ class Reader:
                 and fresh(prior.get("checked"), self.today)):
             self._count("kept the answer on file")
             return outcome(prior, False)
+        if res["kind"] == "listings" and prior and prior.get("kind") == "listings":
+            res = self._steady(prior, page, res)
         return outcome(self._keep(cid, url, page, res, h), True)
+
+    def _steady(self, prior: dict, page: dict, res: dict) -> dict:
+        """`res` with the place the answer on file gave a role put back where
+        this answer left it out - and only where the page still shows that
+        place beside the role (judge() is asked again, so a place no longer
+        on the page stays out).
+
+        A ROLE'S ID HASHES ITS PLACE (build_board.posting_id), and a careers
+        page that lists roles is asked again whenever it changes and at least
+        every FRESH_DAYS. An answer that names a role's place one night and
+        not the next, with the page the same beside it, gave the same role a
+        new id: a new first-seen day, a broken saved link, a "new" role in the
+        digest, and the old id in removed.json (blind review, 2026-12-08).
+        A place once read stays while the page shows it; an answer that names
+        a place the one on file did not is taken as it is."""
+        was: dict = {}
+        for r in prior.get("roles") or []:
+            if isinstance(r, dict) and r.get("location"):
+                was.setdefault((_norm(r.get("title") or ""), _url_key(r.get("url") or "")),
+                               r["location"])
+        fill = [r if r.get("location")
+                else dict(r, location=was.get((_norm(r["title"]), _url_key(r["url"])), ""))
+                for r in res["roles"]]
+        if not was or fill == res["roles"]:
+            return res
+        again = judge({"page_kind": "listings", "none_quote": "", "roles": fill}, page)
+        if again.get("kind") != "listings" \
+                or [(r["title"], r["url"]) for r in again["roles"]] \
+                != [(r["title"], r["url"]) for r in res["roles"]]:
+            return res                            # not the same rows: tonight's answer stands
+        kept = sum(1 for a, b in zip(again["roles"], res["roles"]) if a["location"] != b["location"])
+        if kept:
+            self.stats["kept a place on file"] = self.stats.get("kept a place on file", 0) + kept
+        return dict(res, roles=again["roles"])
 
     def _keep(self, cid: str, url: str, page: dict, res: dict, h: str) -> dict:
         e = {"url": url, "via": "drawn" if page["drawn"] else "plain", "hash": h,
@@ -1509,7 +1657,10 @@ class Reader:
         try:
             if isinstance(given, BaseException):
                 raise given
-            return prepare(landed(fn(url, home) if given is None else given, home))
+            page = prepare(landed(fn(url, home) if given is None else given, home))
+            if page["frames"]:
+                self.framed.add(cid)
+            return page
         except OffSite:
             self.cache.pop(cid, None)
             self._count("leads off the company's own site")
@@ -1583,7 +1734,16 @@ class Reader:
         if not can_draw() or self.drawing >= self.draw_seconds * (LISTINGS_SHARE if listed else 1.0):
             self._count("waiting for a browser turn")
             return settle()
-        if self.budget.full():
+        # ...EXCEPT A DRAWN PAGE THAT LISTED ROLES, ASKED INSIDE FRESH_DAYS:
+        # drawn again and unchanged, it is confirmed with no call, as a plain
+        # page that listed roles is (read_boards' `plain`), under the same
+        # LISTINGS_SHARE of the browser's time. Without this a night the API
+        # refused (FAILS_IN_A_ROW, from its third call) carried every drawn
+        # listing unconfirmed, and after FRESH_DAYS of such nights - the
+        # Console's limit, reached 2026-12-08, holds to the month's end - its
+        # roles left the board with the page unchanged (blind review).
+        confirm = listed and e.get("via") == "drawn" and fresh(e.get("asked"), self.today)
+        if self.budget.full() and not confirm:
             self._count("not asked")
             return settle()
         self._turn(cid, url)
@@ -1637,6 +1797,9 @@ def order(companies: list, cache: dict, today: str | None = None) -> list:
     return sorted(companies, key=rank)
 
 
+_NOT_OPENED = object()           # read_boards: a page not opened, the caps reached
+
+
 def read_boards(companies: list, *, today: str | None = None,
                 budget: Budget | None = None, draw_seconds: float = 600.0,
                 workers: int = 8, cache_path: pathlib.Path | None = None,
@@ -1676,39 +1839,113 @@ def read_boards(companies: list, *, today: str | None = None,
     for c in todo:
         rd.entry(c["id"], c["ats"]["ref"])         # a moved board's old answer goes
 
-    def plain(c):
-        if (cache.get(c["id"]) or {}).get("via") == "drawn":
+    def plain(c, full: bool):
+        e = cache.get(c["id"]) or {}
+        if e.get("via") == "drawn":
             return None
+        if full and e.get("kind") != "listings":
+            # THE CAPS ARE REACHED: this page could only be asked about, and
+            # nothing more will be asked tonight. A page that listed roles is
+            # still opened (unchanged, it is confirmed with no call).
+            return _NOT_OPENED
         try:
             return plain_view(c["ats"]["ref"], rd.homes[c["id"]])
         except Exception as exc:                   # noqa: BLE001 - told apart in Reader._view
             return exc
 
-    with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
-        views = list(ex.map(plain, todo))
+    # THE PLAIN PAGES ARE TAKEN A FEW AT A TIME, IN THE ORDER, so a page is
+    # opened only while the caps have room to ask about it. They were all
+    # fetched up front: about 700 careers pages a night, of which 150 calls
+    # can be asked about at most - some 550 requests to other people's sites
+    # for nothing, every night, on top of the crawl's own read of each page.
+    step = max(1, workers) * 2
     out = {}
     try:
-        for c, v in zip(todo, views):
-            url = c["ats"]["ref"]
-            try:
-                # (a fetch that raised is handed in as it is: Reader._view
-                # tells a robots.txt refusal and a page that left the site,
-                # which both drop the entry, from a page that failed)
-                got = rd.read(c["id"], url, plain=v)
-            except Exception:                       # noqa: BLE001
-                # ONE PAGE DOES NOT END THE NIGHT. What the pages before it
-                # paid for is in the cache, and what is on file for this one
-                # is carried.
-                rd._count("failed")
-                got = rd._carry(c["id"], url)
-            if got is not None:
-                out[c["id"]] = got
+        with cf.ThreadPoolExecutor(max_workers=max(1, workers)) as ex:
+            for at in range(0, len(todo), step):
+                chunk = todo[at:at + step]
+                full = bool(rd.budget.full())
+                views = list(ex.map(lambda c: plain(c, full), chunk))
+                for c, v in zip(chunk, views):
+                    url = c["ats"]["ref"]
+                    try:
+                        if v is _NOT_OPENED:
+                            rd._count("not opened, the caps were reached")
+                            got = rd._carry(c["id"], url)
+                        else:
+                            # (a fetch that raised is handed in as it is:
+                            # Reader._view tells a robots.txt refusal and a
+                            # page that left the site, which both drop the
+                            # entry, from a page that failed)
+                            got = rd.read(c["id"], url, plain=v)
+                    except Exception:                       # noqa: BLE001
+                        # ONE PAGE DOES NOT END THE NIGHT. What the pages
+                        # before it paid for is in the cache, and what is on
+                        # file for this one is carried.
+                        rd._count("failed")
+                        got = rd._carry(c["id"], url)
+                    if got is not None:
+                        out[c["id"]] = got
     finally:
         if write:
-            save_cache(cache, cache_path)
+            # A CACHE THAT CANNOT BE WRITTEN DOES NOT TAKE THE NIGHT'S READS WITH
+            # IT. Raised from here, it replaced the return: every role read
+            # tonight, and every one carried, was off the board until the next
+            # night (blind review, 2026-12-08). Tonight's reads stand; what was
+            # not written is asked again tomorrow.
+            try:
+                save_cache(cache, cache_path)
+            except Exception as exc:               # noqa: BLE001
+                print(f"  page reader: the cache could not be written ({type(exc).__name__}); "
+                      f"tonight's reads stand and are asked again next run", flush=True)
     said = ", ".join(f"{n} {k}" for k, n in sorted(rd.stats.items()))
     print(f"  page reader: {len(todo)} page(s); {said or 'nothing to do'}; "
           f"{rd.budget.calls} call(s), ${rd.budget.usd:.2f}", flush=True)
+    if rd.framed:
+        ids = sorted(rd.framed)
+        print(f"  page reader: {len(ids)} page(s) hold a frame, where a board may be embedded "
+              f"(not read here; find_site_boards.py --only <ids> is the door's first "
+              f"check): {', '.join(ids[:20])}{' ...' if len(ids) > 20 else ''}", flush=True)
+    return out
+
+
+def on_file(companies: list, *, today: str | None = None,
+            cache_path: pathlib.Path | None = None, everyone: list | None = None) -> dict:
+    """{company id: outcome} of what data/page_reads.json holds for these
+    companies, every one marked not read tonight: build_board's net for a
+    night the reader ended outside its per-page net (its order, its site
+    index, its setup).
+
+    WHAT read_boards WOULD HAVE CARRIED, AND NO MORE: an answer that read the
+    page (READ), confirmed inside FRESH_DAYS, for the address the company's
+    board is on file at, on the company's own site and not inside another
+    record's (theirs, closer_claim; `everyone` is every record, as
+    read_boards' `on_file`), and not since closed to us by robots.txt
+    (_barred, the rule Reader._carry asks). Before this the crash was "no
+    reader": every page-read role left the board, went to removed.json and
+    came back the next night, and every saved link to one broke for a day
+    (blind review, 2026-12-08). Asks no model and opens no page; a company
+    whose entry cannot be checked is left out, never guessed."""
+    today = today or dt.date.today().isoformat()
+    cache = load_cache(cache_path)
+    try:
+        index = site_index(everyone if everyone is not None else companies)
+    except Exception:                              # noqa: BLE001 - carried without it
+        index = None
+    out = {}
+    for c in companies or []:
+        try:
+            ref = (c.get("ats") or {}).get("ref")
+            e = cache.get(c.get("id"))
+            if not (isinstance(ref, str) and e and e.get("url") == ref
+                    and e.get("kind") in READ and fresh(e.get("checked"), today)):
+                continue
+            if not theirs(ref, str(c.get("website") or "")) \
+                    or (index is not None and closer_claim(ref, c, index)) or _barred(ref):
+                continue
+            out[c["id"]] = outcome(e, False)
+        except Exception:                          # noqa: BLE001 - left out, never guessed
+            continue
     return out
 
 

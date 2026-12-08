@@ -1876,13 +1876,19 @@ def us_of(loc: str, title: str, hint) -> bool | None:
     return us
 
 
-def held_note(c: dict, rid: str, oid: str, title: str, loc: str, url, day: str, us) -> dict:
+def held_note(c: dict, rid: str, oid: str, title: str, loc: str, url, day: str, us,
+              read_by: str | None = None) -> dict:
     """What the daily review needs of a role that waits to be read (data/held_roles.json):
-    the fields scope_review.pending() asks of a board row, and no more."""
-    return {"id": rid, "opening_id": oid, "company": c["name"], "company_id": c["id"],
+    the fields scope_review.pending() asks of a board row, and no more. `read_by`
+    ("page-reader") rides along where a reader of the PAGE found the row: the review's
+    brief then says the role has no ad of its own (scope_review.brief)."""
+    note = {"id": rid, "opening_id": oid, "company": c["name"], "company_id": c["id"],
             "title": title, "quota_carrying": True, "is_us": us,
             "location": published_location(loc), "url": safe_url(url),
             "first_seen": day, "source": "ats"}
+    if read_by:
+        note["read_by"] = read_by
+    return note
 
 
 def write_held_roles(rows: list, day: str, path: pathlib.Path | None = None) -> int:
@@ -2915,7 +2921,9 @@ def main() -> int:
             # THE READER DOES NOT END THE NIGHT. It is an addition to a crawl
             # that has already read every board; whatever goes wrong inside it
             # (its cache, a page, the model's door), the board is still built,
-            # with nothing read by it.
+            # with what is ON FILE for those pages (page_reader.on_file: last
+            # night's answers, not read tonight), never with the page-read
+            # roles dropped for a night.
             try:
                 page_reads = page_reader.read_boards(
                     unread, today=today,
@@ -2923,9 +2931,12 @@ def main() -> int:
                     draw_seconds=a.page_reader_budget, workers=a.workers,
                     on_file=companies)
             except Exception as exc:               # noqa: BLE001
-                page_reads = {}
-                print(f"  page reader: failed ({type(exc).__name__}); nothing read",
-                      flush=True)
+                try:
+                    page_reads = page_reader.on_file(unread, today=today, everyone=companies)
+                except Exception:                  # noqa: BLE001
+                    page_reads = {}
+                print(f"  page reader: failed ({type(exc).__name__}); nothing read tonight, "
+                      f"{len(page_reads)} answer(s) on file carried", flush=True)
         else:
             print("  page reader: --page-reader was passed, and PAGE_READER=1 "
                   "or the API key is missing; nothing read", flush=True)
@@ -3086,7 +3097,8 @@ def main() -> int:
                         and not roles.giant_drops(c["id"], title)):
                     held_rows.append(held_note(c, rid, oid, title, loc, url,
                                                prev_first.get(rid) or today,
-                                               us_of(loc, title, j.get("office_hint"))))
+                                               us_of(loc, title, j.get("office_hint")),
+                                               read_by=j.get("read_by")))
                 continue
             # A LISTED GIANT IS KEPT SALES-FAMILY ROLES ONLY (giant_cut; the
             # owner's ruling of 2026-11-29), counted and said below - and

@@ -86940,6 +86940,950 @@ def check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word() ->
     return errors
 
 
+# --- the page reader, live in the nightly (2026-12-08) -----------------------
+#
+# Owner, 2026-12-08: "keep building that up until its live". The reader is ON
+# in refresh.yml's build step and nowhere else, and it reads nothing until the
+# repository secret ANTHROPIC_API_KEY exists. The checks below hold the
+# workflow to that, prove the no-key night is the night it was, and pin what a
+# night must survive: the API refusing every call, the caps reached early, a
+# role read off a page reaching the role review.
+
+
+def _refresh_build_step():
+    """(refresh.yml read as a structure, its steps, the build step or None)."""
+    yml = (ROOT / ".github" / "workflows" / "refresh.yml").read_text()
+    wf = _mini_yaml(yml)
+    steps = ((wf.get("jobs") or {}).get("refresh") or {}).get("steps") or []
+    build = next((st for st in steps if st.get("id") == "build"), None)
+    return yml, wf, steps, build
+
+
+def check_the_nightly_reads_pages_in_its_build_step_only() -> int:
+    """refresh.yml turns the page reader on in the step that builds the board,
+    hands the key to that step alone, and keeps the default caps; with no key
+    on the runner the night is byte for byte the night without the reader.
+
+    THE SWITCHES. The reader runs only when --page-reader, PAGE_READER=1 and a
+    key agree (page_reader.enabled). The first two are written into the build
+    step; the third is the secret, which the owner creates. A key handed to
+    another step would let a later edit there spend without a cap, and the
+    build step is the one place whose spend is capped (150 calls, $1.00).
+
+    NO KEY. Until the secret exists, `${{ secrets.ANTHROPIC_API_KEY }}` is an
+    empty string on the runner and there is no key file there: the reader
+    says nothing was read, opens no page and asks nothing, and the board, the
+    night's snapshot and held_roles.json are the bytes a run without the flag
+    writes. Driven here with the step's OWN command line and environment, as
+    the workflow states them, not a copy of them.
+    """
+    import shlex
+
+    import page_reader as pr
+    errors = 0
+    yml, wf, steps, build = _refresh_build_step()
+    if build is None:
+        return fail("refresh.yml has no step with id: build")
+    env = build.get("env") or {}
+    run = build.get("run") or ""
+    argv = shlex.split(run) if run else []
+    if argv[:2] != ["python", "scripts/build_board.py"] or "--page-reader" not in argv \
+            or env.get("PAGE_READER") != "1" \
+            or env.get("ANTHROPIC_API_KEY") != "${{ secrets.ANTHROPIC_API_KEY }}":
+        errors += fail(f"refresh.yml's build step runs {run!r} with PAGE_READER="
+                       f"{env.get('PAGE_READER')!r} and ANTHROPIC_API_KEY="
+                       f"{env.get('ANTHROPIC_API_KEY')!r}: the page reader is on in the nightly "
+                       f"(owner, 2026-12-08), which takes build_board.py --page-reader, "
+                       f"PAGE_READER: \"1\" and the key from the repository secret")
+    others = [st.get("name") or st.get("uses") for st in steps if st is not build
+              and ({"ANTHROPIC_API_KEY", "PAGE_READER", "PAGE_READER_UNQUOTED"} & set(st.get("env") or {})
+                   or re.search(r"ANTHROPIC|PAGE_READER|--page-reader|llm\.py|page_reader\.py",
+                                (st.get("run") or "") + str(st.get("with") or "")))]
+    above = [where for where, e in (("the workflow", wf.get("env")),
+                                    ("the job", ((wf.get("jobs") or {}).get("refresh") or {}).get("env")))
+             if {"ANTHROPIC_API_KEY", "PAGE_READER"} & set(e or {})]
+    code = [ln for ln in yml.splitlines() if not ln.lstrip().startswith("#")]
+    if others or above or yml.count("secrets.ANTHROPIC_API_KEY") != 1 \
+            or sum("ANTHROPIC_API_KEY" in ln for ln in code) != 1:
+        errors += fail(f"the key or the reader's switch reaches more than the build step in "
+                       f"refresh.yml (other steps: {others}; set for {above or 'no wider scope'}; "
+                       f"secrets.ANTHROPIC_API_KEY written {yml.count('secrets.ANTHROPIC_API_KEY')} "
+                       f"time(s)): the build step is the one whose spend is capped, so it is "
+                       f"the one that holds the key")
+    # THE BROWSER'S SECONDS AND THE READER'S MINUTES ARE CAPS TOO (blind review,
+    # 2026-12-08: `--page-reader-budget 90000` on this line passed, and let the
+    # reader drive a browser for 25 hours inside a 300-minute job)
+    caps = [a for a in argv if a.startswith(("--page-reader-calls", "--page-reader-usd",
+                                             "--page-reader-budget"))] \
+        + [k for k in env if k.startswith("PAGE_READER_MAX") or k == "PAGE_READER_UNQUOTED"]
+    src = (ROOT / "scripts" / "build_board.py").read_text()
+    budget = re.search(r'"--page-reader-budget"[^)]*?default=([0-9.]+)', src, re.S)
+    if caps or (pr.MAX_CALLS, pr.MAX_USD, pr.MAX_MINUTES) != (150, 1.00, 60) \
+            or not budget or float(budget.group(1)) != 900:
+        errors += fail(f"the nightly's reader caps are moved ({caps}; page_reader.MAX_CALLS "
+                       f"{pr.MAX_CALLS}, MAX_USD {pr.MAX_USD}, MAX_MINUTES {pr.MAX_MINUTES}; "
+                       f"build_board's --page-reader-budget default "
+                       f"{budget.group(1) if budget else 'not found'}) or the unquoted arm is "
+                       f"set: a night may spend 150 calls and $1.00 (measured $0.0026-$0.0037 "
+                       f"a call), 900 s of the browser and 60 minutes in all, and raising any "
+                       f"of them, or turning the unquoted arm on, is the owner's call - change "
+                       f"this check with his word")
+    ignore = (ROOT / ".gitignore").read_text().splitlines()
+    if any(ln.strip().rstrip("/") in ("/data/page_reads.json", "data/page_reads.json",
+                                       "/data/llm_log.jsonl", "data/llm_log.jsonl")
+           for ln in ignore):
+        errors += fail("data/page_reads.json or data/llm_log.jsonl is gitignored: the nightly "
+                       "commits both (its `git add -A`), so the next night knows what it "
+                       "read and the owner sees what it spent")
+
+    # ---- no key: the night is the night it was -------------------------------
+    if argv[:2] != ["python", "scripts/build_board.py"]:
+        return errors
+    real = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real if (c.get("ats") or {}).get("type") == "html")
+
+    def co(i):
+        c = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source")
+             if k in tmpl}
+        c.update(id=f"selftest-pr-{i}", name=f"Selftest Pr {i.upper()}",
+                 website=f"https://{i}.example.invalid",
+                 ats={"type": "html", "ref": f"https://{i}.example.invalid/careers"})
+        return c
+
+    url = "https://a.example.invalid/careers"
+    pages = {url: {"plain": _pr_view(_PR_LISTING, url=url), "drawn": _pr_view(_PR_LISTING, url=url)}}
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files["companies.json"] = [co("a"), co("b")]
+    files["board.json"] = {"organizations": [], "postings": []}
+
+    def night(tmp):
+        board = json.loads((tmp / "board.json").read_text())
+        snap = (tmp / "history" / f"{dt.date.today().isoformat()}.json").read_text()
+        held = json.loads((tmp / "held_roles.json").read_text()) if (tmp / "held_roles.json").exists() else None
+        return (json.dumps({k: v for k, v in board.items() if k != "generated"}, sort_keys=True),
+                snap, json.dumps((held or {}).get("roles")))
+
+    keep_env = os.environ.get("PAGE_READER")
+    try:
+        with _board_sandbox(files) as tmp:
+            os.environ.pop("PAGE_READER", None)
+            _pr_crawl(tmp, [a for a in argv[2:] if a != "--page-reader"])
+            base = night(tmp)
+            os.environ["PAGE_READER"] = env.get("PAGE_READER") or ""
+            with _pr_world(pages, lambda user: _PR_LISTING_ANSWER, key="") as w:
+                pr.CACHE = tmp / "page_reads.json"
+                _, said = _pr_crawl(tmp, argv[2:])
+                did = (len(w.asks), len(w.fetched))
+            if did != (0, 0) or night(tmp) != base or (tmp / "page_reads.json").exists() \
+                    or "nothing read" not in said:
+                errors += fail(f"refresh.yml's build step ({run!r}, PAGE_READER="
+                               f"{env.get('PAGE_READER')!r}) with no key on the runner made "
+                               f"{did[0]} call(s), opened {did[1]} page(s), wrote a cache "
+                               f"{(tmp / 'page_reads.json').exists()}, or changed the board, the "
+                               f"snapshot or the held notes: until the secret exists the night "
+                               f"is byte for byte the night without the reader, and says so")
+    finally:
+        if keep_env is None:
+            os.environ.pop("PAGE_READER", None)
+        else:
+            os.environ["PAGE_READER"] = keep_env
+    return errors
+
+
+def check_page_reader_stops_when_the_api_refuses_and_keeps_what_it_read() -> int:
+    """A night the API refuses every call (the Console's spend limit, a credit
+    balance run out, a revoked key, a rate-limit storm) stops asking after
+    page_reader.FAILS_IN_A_ROW calls and changes nothing that was read.
+
+    Without it the night that hit the limit at its twentieth call asked 130
+    more times, each a logged failure and, for a 429, half a minute of
+    llm.py's backoff, and opened every page to ask about it. A call that was
+    PAID FOR and came back cut off is an answer (refused, remembered), not the
+    API refusing, so it never counts; an answer in between starts the count
+    again. What the reader read before stands: a page that listed roles is
+    carried with the night it was read, and no company is marked as listing
+    nothing for want of a call.
+    """
+    import page_reader as pr
+    errors = 0
+    body = "Careers\n" + "We make software for local government and we like our work. " * 9
+
+    def co(i):
+        return {"id": f"selftest-pr-r{i}", "website": f"https://r{i}.example.invalid",
+                "ats": {"type": "html", "ref": f"https://r{i}.example.invalid/careers"}}
+    cos = [co(i) for i in range(8)]
+    pages = {c["ats"]["ref"]: {"plain": _pr_view(body + f"\nTonight {i}.", url=c["ats"]["ref"]),
+                               "drawn": _pr_view(body, url=c["ats"]["ref"])}
+             for i, c in enumerate(cos)}
+    # r0 listed a role yesterday off its plain page; tonight its page changed,
+    # so it is asked again, and the call comes back with nothing
+    listed = {"url": cos[0]["ats"]["ref"], "via": "plain", "hash": "0" * 64, "kind": "listings",
+              "dropped": 0, "asked": "2026-11-30", "checked": "2026-11-30", "tried": "2026-11-30",
+              "roles": [{"title": "Analytics Engineer", "location": "", "url": cos[0]["ats"]["ref"]}]}
+    with _pr_world(pages, lambda user: None) as w:
+        pr.save_cache({cos[0]["id"]: listed})
+        out = pr.read_boards(cos, today="2026-12-01", budget=pr.Budget(), workers=1)
+        asks = len(w.asks)
+        drawn = sum(1 for how, _ in w.fetched if how == "drawn")
+        opened = sum(1 for how, _ in w.fetched if how == "plain")
+        said = w.said.getvalue()
+        held = json.loads(w.tmp.joinpath("page_reads.json").read_text())
+    o = out.get(cos[0]["id"]) or {}
+    if asks != pr.FAILS_IN_A_ROW or drawn or opened > 2 * pr.FAILS_IN_A_ROW \
+            or "came back with nothing" not in said:
+        errors += fail(f"eight pages and an API that refuses every call: {asks} call(s), {drawn} "
+                       f"page(s) drawn, {opened} opened, said {said.strip()[-160:]!r}. The run "
+                       f"stops asking after {pr.FAILS_IN_A_ROW} calls in a row come back with "
+                       f"nothing and nothing paid, says why, and opens no page it can no longer "
+                       f"ask about")
+    if (o.get("kind"), o.get("fetched"), o.get("on"), len(o.get("roles") or [])) \
+            != ("listings", False, "2026-11-30", 1) or set(out) != {cos[0]["id"]} \
+            or any(e.get("kind") not in (None, "listings") for e in held.values()) \
+            or held.get(cos[0]["id"], {}).get("checked") != "2026-11-30":
+        errors += fail(f"the night the API refused: the page that listed a role yesterday is "
+                       f"{o}, the rest {sorted(set(out) - {cos[0]['id']})}, on file "
+                       f"{ {k[-2:]: e.get('kind') for k, e in held.items()} }. Its role stands, "
+                       f"dated the night it was read and not read tonight; nothing else is said "
+                       f"of any page")
+    # an answer in between starts the count again
+    pages2 = dict(pages)
+    pages2[cos[2]["ats"]["ref"]] = {"plain": _pr_view(_PR_LISTING, _PR_LISTING_LINKS,
+                                                      url=cos[2]["ats"]["ref"])}
+    answer = dict(_PR_LISTING_ANSWER, roles=[{"title": "Analytics Engineer",
+                                              "location": "Remote (U.S.)", "url": ""}])
+    with _pr_world(pages2, lambda user: answer if "r2.example" in user else None) as w:
+        pr.read_boards(cos, today="2026-12-01", budget=pr.Budget(), workers=1)
+        asks = len(w.asks)
+    if asks != 3 + pr.FAILS_IN_A_ROW:
+        errors += fail(f"two calls with nothing back, an answer, then nothing back: {asks} "
+                       f"call(s), not {3 + pr.FAILS_IN_A_ROW}. Only calls IN A ROW with nothing "
+                       f"back stop the night; one page's bad minute does not")
+    # a reply llm.ask could not read at all (it raised) is nothing back too
+    def unreadable(user):
+        raise ValueError("selftest: a reply nobody can read")
+    with _pr_world(pages, unreadable) as w:
+        out = pr.read_boards(cos, today="2026-12-01", budget=pr.Budget(), workers=1)
+        asks = len(w.asks)
+    if asks != pr.FAILS_IN_A_ROW or out:
+        errors += fail(f"an API whose every reply raises: {asks} call(s), {sorted(out)} read. A "
+                       f"call that raised came back with nothing as much as one that returned "
+                       f"none, and {pr.FAILS_IN_A_ROW} in a row stop the night")
+    # a call that was paid for and came back cut off is the page's answer, not
+    # the API refusing: it never stops the night
+    with _pr_world(pages, lambda user: _PR_PAID_NOTHING, browser=False) as w:
+        pr.read_boards(cos, today="2026-12-01", budget=pr.Budget(6, 10.0), workers=1)
+        asks = len(w.asks)
+    if asks != 6:
+        errors += fail(f"six calls allowed, each paid for and cut off: {asks} made. A paid "
+                       f"answer that could not be read is refused and remembered, and is "
+                       f"no sign the API is refusing calls")
+    return errors
+
+
+def check_page_reader_opens_a_page_only_while_it_can_be_asked_about() -> int:
+    """The plain pages are opened a few at a time, in the reader's order, and
+    once the caps are reached only a page that listed roles is opened.
+
+    They were all opened up front: about 700 careers pages a night, of which
+    150 calls can be asked about at most, so some 550 requests to other
+    people's sites a night bought nothing, on top of the crawl's own read of
+    each page. A page that listed roles is still opened with the caps reached:
+    unchanged, it is confirmed with no call, and its roles are read tonight.
+    The run also names the pages that hold a frame (a board may be embedded:
+    find_site_boards.py's to find, never this reader's to read or wire).
+    """
+    import page_reader as pr
+    errors = 0
+    body = "Careers\n" + "We make software for local government and we like our work. " * 9
+    unclear = {"page_kind": "unclear", "roles": [], "none_quote": ""}
+
+    def co(i):
+        return {"id": f"selftest-pr-o{i}", "website": f"https://o{i}.example.invalid",
+                "ats": {"type": "html", "ref": f"https://o{i}.example.invalid/careers"}}
+    cos = [co(i) for i in range(10)]
+    pages = {c["ats"]["ref"]: {"plain": _pr_view(body, url=c["ats"]["ref"])} for c in cos}
+    pages[cos[0]["ats"]["ref"]]["plain"]["frames"] = ["https://boards.example.invalid/embed/o0"]
+    with _pr_world(pages, lambda user: unclear, browser=False) as w:
+        pr.read_boards(cos, today="2026-12-01", budget=pr.Budget(2, 10.0), workers=1)
+        opened = [u for how, u in w.fetched if how == "plain"]
+        said = w.said.getvalue()
+    if len(opened) != 2 or len(w.asks) != 2:
+        errors += fail(f"ten pages, two calls allowed: {len(opened)} page(s) opened for "
+                       f"{len(w.asks)} call(s). A page is opened only while a call can still be "
+                       f"made about it")
+    if "1 page(s) hold a frame" not in said or "selftest-pr-o0" not in said:
+        errors += fail(f"a page that holds a frame is not named in the run's summary: "
+                       f"{said.strip()[-200:]!r}")
+    # the caps reached before the first page: a page that listed roles is still
+    # opened, confirmed with no call; the others are not opened
+    one = cos[1]
+    view = pages[one["ats"]["ref"]]["plain"]
+    listed = {"url": one["ats"]["ref"], "via": "plain", "hash": pr.digest(pr.prepare(view)),
+              "kind": "listings", "dropped": 0, "asked": "2026-11-30", "checked": "2026-11-30",
+              "tried": "2026-11-30",
+              "roles": [{"title": "Analytics Engineer", "location": "", "url": one["ats"]["ref"]}]}
+    with _pr_world(pages, lambda user: unclear) as w:
+        pr.save_cache({one["id"]: listed})
+        out = pr.read_boards(cos, today="2026-12-01", budget=pr.Budget(0, 1.0), workers=1)
+        opened = [u for how, u in w.fetched]
+    o = out.get(one["id"]) or {}
+    if opened != [one["ats"]["ref"]] or w.asks or (o.get("kind"), o.get("fetched"), o.get("on")) \
+            != ("listings", True, "2026-12-01"):
+        errors += fail(f"no call left and one page that listed roles: opened {opened}, "
+                       f"{len(w.asks)} call(s), its outcome {o}. That page is opened and, "
+                       f"unchanged, read tonight with no call; no other page is opened")
+    return errors
+
+
+def check_the_role_review_knows_a_page_read_role_has_no_ad() -> int:
+    """A role the page reader read reaches the daily role review as what it is:
+    a title off the company's careers page, with no ad behind it.
+
+    scope_review.brief marks it (read_by, no_ad) and asks no feed for its ad:
+    there is none, and the company's careers page is not a board that answers
+    with one. A role at a company HELD UNTIL READ waits like any other seller
+    (build_board.out_of_scope says "unread"), and its note in
+    data/held_roles.json keeps read_by, so the brief says the same of it.
+    """
+    import build_board as bb
+    import page_reader as pr
+    import scope_review as sr
+    errors = 0
+    board = {"postings": [
+        {"id": "x::Account Executive::1", "opening_id": "x::Account Executive", "company_id": "x",
+         "company": "X", "title": "Account Executive", "quota_carrying": True, "is_us": True,
+         "location": "", "url": "https://x.example.invalid/careers", "read_by": "page-reader"},
+        {"id": "y::Account Executive::1", "opening_id": "y::Account Executive", "company_id": "y",
+         "company": "Y", "title": "Account Executive", "quota_carrying": True, "is_us": True,
+         "location": "", "url": "https://y.example.invalid/jobs/1"}]}
+    cos = [{"id": "x", "name": "X", "ats": {"type": "html", "ref": "https://x.example.invalid/careers"}},
+           {"id": "y", "name": "Y", "ats": {"type": "greenhouse", "ref": "y"}}]
+    asked = []
+    real = sr.ads_for
+    sr.ads_for = lambda want, companies: asked.extend(sorted(want)) or {}
+    try:
+        got = sr.brief(board, cos, {}, {}, fetch=True)
+    finally:
+        sr.ads_for = real
+    items = {i["company_id"]: i for i in got["openings"]}
+    if asked != ["y::Account Executive"] or items["x"].get("read_by") != "page-reader" \
+            or not items["x"].get("no_ad") or "read_by" in items["y"] or "no_ad" in items["y"]:
+        errors += fail(f"the role review's brief asked feeds for the ads of {asked} and says "
+                       f"{ {k: (i.get('read_by'), bool(i.get('no_ad'))) for k, i in items.items()} }: "
+                       f"a role the page reader read has no ad and says so, and only a "
+                       f"feed's role is asked for one")
+    note = bb.held_note({"id": "x", "name": "X"}, "x::AE::1", "x::AE", "AE", "", "https://x.test",
+                        "2026-12-01", None, read_by="page-reader")
+    plain = bb.held_note({"id": "x", "name": "X"}, "x::AE::1", "x::AE", "AE", "", "https://x.test",
+                         "2026-12-01", None)
+    if note.get("read_by") != "page-reader" or "read_by" in plain:
+        errors += fail(f"a held note is {note} (and {plain} for a feed's role): the note of a "
+                       f"role the page reader read keeps read_by, and no other note grows a key")
+
+    # ---- through the crawl: a held company's role off its page waits, noted --
+    real_cos = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "html")
+    c = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
+    c.update(id="selftest-pr-held", name="Selftest Pr Held", website="https://h.example.invalid",
+             ats={"type": "html", "ref": "https://h.example.invalid/careers"})
+    url = c["ats"]["ref"]
+    text = _PR_LISTING.replace("Senior Account Executive, Public Sector", "Account Executive")
+    pages = {url: {"plain": _pr_view(text, url=url), "drawn": _pr_view(text, url=url)}}
+    answer = {"page_kind": "listings", "none_quote": "", "roles": [
+        {"title": "Account Executive", "location": "Austin, TX", "url": ""},
+        {"title": "Analytics Engineer", "location": "Remote (U.S.)", "url": ""}]}
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": [c], "board.json": {"organizations": [], "postings": []},
+                  "scope_profiles.json": {}, "scope_reviews.json": {}, "scope_decisions.json": {},
+                  "held_roles.json": {"roles": []}})
+
+    def mine(tmp, board):
+        notes = json.loads((tmp / "held_roles.json").read_text()).get("roles") or []
+        return ([(p["title"], p.get("read_by")) for p in board["postings"] if p["company_id"] == c["id"]],
+                [(n["title"], n.get("read_by")) for n in notes if n["company_id"] == c["id"]], notes)
+    keep_env = os.environ.get("PAGE_READER")
+    try:
+        with _board_sandbox(files) as tmp:
+            os.environ["PAGE_READER"] = "1"
+            with _pr_world(pages, lambda user: answer) as w:
+                pr.CACHE = tmp / "page_reads.json"
+                # not held yet: both roles show, each saying who read it
+                first, _ = _pr_crawl(tmp, ["--page-reader"])
+                shown, _, _ = mine(tmp, first)
+                # the company is profiled mixed: the redraw holds the seller...
+                (tmp / "scope_profiles.json").write_text(json.dumps({c["id"]: {"buyers": "mixed"}}))
+                rc, _ = _redraw_quietly(["--write"])
+                redrawn = mine(tmp, json.loads((tmp / "board.json").read_text()))
+                # ...and so does the next night's crawl (its page unchanged: no call)
+                on, _ = _pr_crawl(tmp, ["--page-reader"])
+                rows, notes_, notes = mine(tmp, on)
+            seen = sr.brief(sr.with_held(on, notes), [c], {}, {}, fetch=False, held={c["id"]})
+            said = {i["title"]: i.get("read_by") for i in seen["openings"]}
+    finally:
+        if keep_env is None:
+            os.environ.pop("PAGE_READER", None)
+        else:
+            os.environ["PAGE_READER"] = keep_env
+    both = sorted([("Account Executive", "page-reader"), ("Analytics Engineer", "page-reader")])
+    held = ([("Analytics Engineer", "page-reader")], [("Account Executive", "page-reader")])
+    if sorted(shown) != both or rc != 0 or redrawn[:2] != held or (rows, notes_) != held \
+            or said.get("Account Executive") != "page-reader":
+        errors += fail(f"the page reader's roles at a company not held: {shown}; once it is held "
+                       f"until read, the redraw (rc {rc}) shows {redrawn[0]} and notes {redrawn[1]} "
+                       f"as waiting, the next crawl shows {rows} and notes {notes_}, and the "
+                       f"review's brief says {said}. The seller waits to be read like any seller "
+                       f"there (HOLD UNTIL READ), its note keeps read_by through the crawl and the "
+                       f"redraw, the brief says it has no ad, and a role that is not a seller's "
+                       f"shows")
+    return errors
+
+
+def check_page_reader_never_puts_a_contact_line_on_the_board() -> int:
+    """A careers page's mailbox or telephone is never a page-read role's title
+    or its place (page_reader.CONTACT).
+
+    Found by the end-to-end proof of 2026-12-08: a stand-in proposing every
+    title-like line of 239 real careers pages put 25 mailboxes on the board,
+    and the full selftest refused board.json for them (check_no_person_in_
+    the_repo), as it would have refused the night. Every word was on the page,
+    so holding the answer to the page let each through. Here through judge(),
+    then through the crawl: the board, the night's snapshot and
+    data/page_reads.json carry no address and no telephone. (The addresses and
+    numbers are assembled at run time, as check_no_person_in_the_repo's own
+    are: no tracked file holds one.)
+    """
+    import privacy
+
+    import page_reader as pr
+    errors = 0
+    mailbox = "sales" + "@" + "acmegov-mail.net"
+    bare = "careers" + "@" + "acmegov"
+    phone = "(202) 555" + "-0143"
+    abroad = "+44 20 " + "7946 0958"
+    text = (_PR_LISTING + "\nEmail: " + mailbox + "\nPhone the Austin office: " + phone
+            + "\nCall us: " + abroad + "\n" + bare + "\nField Technician\nSales: " + mailbox
+            + "\n")
+    answer = {"page_kind": "listings", "none_quote": "", "roles": [
+        dict(r) for r in _PR_LISTING_ANSWER["roles"]] + [
+        {"title": "Email: " + mailbox, "location": "", "url": ""},
+        {"title": "Phone the Austin office: " + phone, "location": "", "url": ""},
+        {"title": "Call us: " + abroad, "location": "", "url": ""},
+        {"title": bare, "location": "", "url": ""},
+        {"title": "Field Technician", "location": "Sales: " + mailbox, "url": ""}]}
+
+    def leaks(blob: str) -> list:
+        return privacy.addresses(blob) + [x for x in (mailbox, bare, phone, abroad) if x in blob]
+
+    got = pr.judge(answer, pr.prepare(_pr_view(text, _PR_LISTING_LINKS)))
+    rows = [(r["title"], r["location"]) for r in got.get("roles", [])]
+    want = [("Analytics Engineer", "Remote (U.S.)"),
+            ("Senior Account Executive, Public Sector", "Austin, TX"), ("Field Technician", "")]
+    if got.get("kind") != "listings" or rows != want or leaks(json.dumps(got)):
+        errors += fail(f"a careers page's mailbox and telephone lines, every word on the page, "
+                       f"were read as {rows} ({got.get('kind')}): a line that holds a mailbox or "
+                       f"a telephone number is no role's title and no role's place, and the "
+                       f"roles beside it stand")
+
+    # ---- through the crawl ------------------------------------------------------
+    real_cos = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real_cos if (c.get("ats") or {}).get("type") == "html")
+    c = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source") if k in tmpl}
+    c.update(id="selftest-pr-contact", name="Selftest Pr Contact",
+             website="https://k.example.invalid",
+             ats={"type": "html", "ref": "https://k.example.invalid/careers"})
+    url = c["ats"]["ref"]
+    links = [(t, u.replace(_PR_HOME, url)) for t, u in _PR_LISTING_LINKS]
+    pages = {url: {"plain": _pr_view(text, links, url=url),
+                   "drawn": _pr_view(text, links, url=url)}}
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": [c], "board.json": {"organizations": [], "postings": []}})
+    keep_env = os.environ.get("PAGE_READER")
+    try:
+        with _board_sandbox(files) as tmp:
+            os.environ["PAGE_READER"] = "1"
+            with _pr_world(pages, lambda user: answer):
+                pr.CACHE = tmp / "page_reads.json"
+                board, _ = _pr_crawl(tmp, ["--page-reader"])
+            titles = sorted(p["title"] for p in board["postings"] if p["company_id"] == c["id"])
+            written = {n: (tmp / n).read_text() for n in
+                       ("board.json", "page_reads.json",
+                        f"history/{dt.date.today().isoformat()}.json") if (tmp / n).exists()}
+    finally:
+        if keep_env is None:
+            os.environ.pop("PAGE_READER", None)
+        else:
+            os.environ["PAGE_READER"] = keep_env
+    leaked = {n: leaks(t) for n, t in written.items() if leaks(t)}
+    if "Field Technician" not in titles or len(written) != 3 or leaked:
+        errors += fail(f"a crawl over that page put {titles} on the board and wrote "
+                       f"{sorted(written)}, holding {leaked}: the page's roles are read and its "
+                       f"mailbox and telephone reach no file the nightly commits (this "
+                       f"repository is public)")
+    return errors
+
+
+
+# --- the page reader live: the blind review's findings (2026-12-08) ---------
+#
+# Each check below pins one fix from the blind review of page-reader-live and
+# was proven by breaking that fix (CLAUDE.md, "The page reader").
+
+
+def check_the_desk_counts_a_page_the_reader_read_as_read() -> int:
+    """A company whose careers page the page reader read is not "careers page
+    reads nothing" in the desk's Boards queue, and its page carries no "no
+    readable board" gap.
+
+    refresh.py runs before the build and knows nothing of the reader, so the
+    company it read keeps hiring.status "Unknown" with "page scan found no
+    listings" - the very state the Boards queue offers as a page that reads
+    nothing. The blind review of 2026-12-08 found 177 of 240 page-read
+    companies offered there with their roles on the board, every one of them
+    a board the owner would be asked to find. coverage.py calls them "page
+    read" (not the worklist); the queue, the sweep and the approval screen
+    now ask board.json's `page_read` too (admin._page_was_read). A page the
+    reader did NOT read is still offered, as it was.
+    """
+    import admin as _admin
+    errors = 0
+
+    def co(cid):
+        return {"id": cid, "name": cid.title(), "website": f"https://{cid}.test",
+                "sector": "Parks & Rec", "category": "Aquatics",
+                "description": "x", "year_founded": None, "location": None,
+                "ats": {"type": "html", "ref": f"https://{cid}.test/careers"},
+                "govtech": True, "vendor_type": "GovTech Product",
+                "hiring": {"status": "Unknown", "note": "page scan found no listings",
+                           "roles": [], "checked": "2026-12-07"}}
+
+    cos = [co("prlisted"), co("prnone"), co("prunread")]
+    board = {"organizations": [
+        {"id": "prlisted", "open_roles": 2, "enumerable": True,
+         "page_read": {"kind": "listings", "on": "2026-12-08"}},
+        {"id": "prnone", "open_roles": 0, "enumerable": True,
+         "page_read": {"kind": "none_posted", "on": "2026-12-08"}},
+        {"id": "prunread", "open_roles": 0, "enumerable": False}], "postings": []}
+    with _sandbox_admin({"companies.json": cos,
+                         "manual.json": {"checks": {}, "postings": []},
+                         "admin_dismissed.json": {}, "discovery_log.json": {},
+                         "news.json": {}, "agent_proposals.json": {}}):
+        companies = _admin.read_companies()
+        offered = {r["id"]: r.get("why") for r in _admin.q_boards(companies, board)}
+        swept = {r["id"]: sorted(g["gap"] for g in r["gaps"])
+                 for r in _admin.q_sweep(companies, board)}
+        detail = {cid: sorted(g["gap"] for g in _admin.page_detail(companies, board, cid)["gaps"])
+                  for cid in ("prlisted", "prunread")}
+    if offered != {"prunread": "careers page reads nothing"}:
+        errors += fail(f"the Boards queue offers {offered}: a careers page the page reader read "
+                       f"(it lists roles, or says none are listed) is a page we READ, not one "
+                       f"that reads nothing, whatever refresh said of it; a page it did not read "
+                       f"is still offered")
+    bad = {cid: g for cid, g in {**swept, **{f"{k} (detail)": v for k, v in detail.items()}}.items()
+           if ("board" in g) != cid.startswith("prunread")}
+    if bad:
+        errors += fail(f"the page sweep and the approval screen say {bad} of the board gap: a "
+                       f"page the reader read is a readable board, and only the page nobody "
+                       f"read carries 'no readable board'")
+    return errors
+
+
+def check_page_reader_asks_the_contact_rule_of_what_it_publishes() -> int:
+    """The contact rule (page_reader.CONTACT) is asked of the spelling the
+    board publishes - the PAGE's, which judge() matched to the model's
+    through _norm - and of every spelling that folds to a mailbox or a
+    telephone number.
+
+    The blind review of 2026-12-08: the model writing a page's mailbox with a
+    fullwidth at-sign slipped past a rule asked only of the model's string,
+    and the page's own mailbox was published as the role's place (a red
+    night: check_no_person_in_the_repo). A number printed with an en dash,
+    as many pages print one, was published as a title and as a place. Here:
+    a place the model wrote with a soft hyphen after the at-sign (which _norm
+    drops: only the published spelling is a mailbox), and a title and a
+    place that are a number with an en dash. The strings are built at run
+    time: no tracked file holds one.
+    """
+    import privacy
+
+    import page_reader as pr
+    errors = 0
+    mailbox = "sales" + "@" + "acmegov-mail.net"
+    soft = "sales" + "@" + "\u00ad" + "acmegov-mail.net"
+    wide = "sales" + "\uff20" + "acmegov-mail.net"
+    dashed = "(202) 555" + "\u2013" + "0143"
+    text = (_PR_LISTING + "\nField Technician\nSales: " + mailbox + "\nSupport Engineer\n"
+            "Call " + dashed + "\nCall " + dashed + "\n")
+    page = pr.prepare(_pr_view(text, _PR_LISTING_LINKS))
+
+    def leaks(blob: str) -> list:
+        return privacy.addresses(blob) + [x for x in (mailbox, dashed, "555-0143") if x in blob]
+    for label, rows in (
+            ("a place the model wrote with a soft hyphen", [
+                {"title": "Field Technician", "location": "Sales: " + soft, "url": ""}]),
+            ("a place the model wrote with a fullwidth at-sign", [
+                {"title": "Field Technician", "location": "Sales: " + wide, "url": ""}]),
+            ("a place that is a number with an en dash", [
+                {"title": "Support Engineer", "location": "Call " + dashed, "url": ""}]),
+            ("a title that is a number with an en dash", [
+                {"title": "Call " + dashed, "location": "", "url": ""}])):
+        answer = {"page_kind": "listings", "none_quote": "",
+                  "roles": [dict(r) for r in _PR_LISTING_ANSWER["roles"]] + rows}
+        got = pr.judge(answer, page)
+        blob = json.dumps(got, ensure_ascii=False)
+        if got.get("kind") != "listings" or leaks(blob) \
+                or len(got["roles"]) != 2 + (0 if rows[0]["title"].startswith("Call") else 1):
+            errors += fail(f"{label}: judged as {[(r['title'], r['location']) for r in got.get('roles', [])]} "
+                           f"({got.get('kind')}), holding {leaks(blob)}. The rule is asked of what "
+                           f"is published, the page's spelling, and of every spelling that folds "
+                           f"to a mailbox or a number; the role beside it stands, with no place")
+    return errors
+
+
+def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
+    """A night the page reader ends outside its per-page net keeps the page-read
+    roles that are on file, marked not read tonight - never a night with every
+    page-read role off the board.
+
+    read_boards catches each page's own failure; its order, its site index,
+    its setup and the write of its cache were outside that net, and
+    build_board read a crash there as "nothing read": every page-read
+    posting left the board, went to removed.json and came back the next
+    night, breaking every saved link to one (blind review, 2026-12-08). Now
+    build_board carries page_reader.on_file (what read_boards would have
+    carried: fresh, the board's own address, the company's own site), and a
+    cache that cannot be written no longer takes the night's reads with it.
+    """
+    import page_reader as pr
+    errors = 0
+    real = json.loads((DATA / "companies.json").read_text())
+    tmpl = next(c for c in real if (c.get("ats") or {}).get("type") == "html")
+
+    def co(i):
+        c = {k: tmpl[k] for k in ("sector", "category", "govtech", "vendor_type", "source")
+             if k in tmpl}
+        c.update(id=f"selftest-pr-x{i}", name=f"Selftest Pr X{i}",
+                 website=f"https://x{i}.example.invalid",
+                 ats={"type": "html", "ref": f"https://x{i}.example.invalid/careers"})
+        return c
+    cos = [co(1), co(2), co(3)]
+    today = dt.date.today()
+    yday = (today - dt.timedelta(days=1)).isoformat()
+    old = (today - dt.timedelta(days=pr.FRESH_DAYS + 1)).isoformat()
+
+    def entry(c, day, url=None):
+        u = url or c["ats"]["ref"]
+        return {"url": u, "via": "plain", "hash": "0" * 64, "kind": "listings", "dropped": 0,
+                "asked": day, "checked": day, "tried": day,
+                "roles": [{"title": "Analytics Engineer", "location": "Remote (U.S.)", "url": u}]}
+    # x1 read yesterday: carried. x2 read longer ago than FRESH_DAYS: not. x3's
+    # entry is for an address its board is no longer at: not.
+    cache = {cos[0]["id"]: entry(cos[0], yday), cos[1]["id"]: entry(cos[1], old),
+             cos[2]["id"]: entry(cos[2], yday, "https://x3.example.invalid/old-careers")}
+    pages = {c["ats"]["ref"]: {"plain": _pr_view(_PR_LISTING, url=c["ats"]["ref"])} for c in cos}
+    files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
+    files.update({"companies.json": cos, "board.json": {"organizations": [], "postings": []}})
+    keep_env = os.environ.get("PAGE_READER")
+    seen = {}
+    try:
+        for label, broken in (("its order raised", "order"), ("its cache could not be written",
+                                                               "save_cache")):
+            with _board_sandbox(files) as tmp:
+                os.environ["PAGE_READER"] = "1"
+                with _pr_world(pages, lambda user: None):
+                    pr.CACHE = tmp / "page_reads.json"
+                    pr.save_cache(cache)
+                    real_fn = getattr(pr, broken)
+
+                    def boom(*a_, **k_):
+                        raise OSError("selftest: the reader broke outside its per-page net")
+                    setattr(pr, broken, boom)
+                    try:
+                        board, said = _pr_crawl(tmp, ["--page-reader"])
+                    except Exception as exc:       # noqa: BLE001
+                        board, said = {"postings": [], "organizations": []}, f"raised {exc!r}"
+                    finally:
+                        setattr(pr, broken, real_fn)
+                rows = sorted((p["company_id"][-2:], p.get("read_by")) for p in board["postings"])
+                read = {o["id"][-2:]: (o.get("page_read") or {}).get("kind")
+                        for o in board["organizations"] if o.get("page_read")}
+                seen[label] = (rows, read, said)
+    finally:
+        if keep_env is None:
+            os.environ.pop("PAGE_READER", None)
+        else:
+            os.environ["PAGE_READER"] = keep_env
+    for label, (rows, read, said) in seen.items():
+        if rows != [("x1", "page-reader")] or read != {"x1": "listings"}:
+            errors += fail(f"the page reader ended outside its per-page net ({label}): the board "
+                           f"shows {rows}, page_read {read} ({said.strip()[-160:]!r}). The role "
+                           f"read yesterday stands, marked who read it; an answer older than "
+                           f"FRESH_DAYS, or for an address the board is no longer at, does not")
+    said = seen.get("its order raised", ([], {}, ""))[2]
+    if "page reader: failed" not in said or "1 answer(s) on file carried" not in said:
+        errors += fail(f"a reader that crashed says {said.strip()[-160:]!r}: the night says it "
+                       f"failed, and how many answers on file it carried")
+    said = seen.get("its cache could not be written", ([], {}, ""))[2]
+    if "the cache could not be written" not in said:
+        errors += fail(f"a cache that could not be written: {said.strip()[-160:]!r}. The night "
+                       f"says so, and keeps what it read")
+    return errors
+
+
+def check_page_reader_confirms_a_drawn_listing_with_no_call() -> int:
+    """With the caps reached or the API refusing, a DRAWN page that listed
+    roles is drawn again and, unchanged, confirmed with no call - as a plain
+    page that listed roles is - under the same LISTINGS_SHARE of the
+    browser's time.
+
+    It was carried unconfirmed instead, its `checked` date standing still,
+    so after FRESH_DAYS of such nights (the Console's spend limit, reached
+    2026-12-08, holds to the month's end) its roles left the board with the
+    page unchanged (blind review, 2026-12-08). A page that changed is drawn
+    and carried (nothing can be asked); one asked longer ago than
+    FRESH_DAYS is not drawn at all (it could only be confirmed by a call);
+    no browser time left, not drawn.
+    """
+    import page_reader as pr
+    errors = 0
+    one = {"id": "selftest-pr-d1", "website": "https://d1.example.invalid",
+           "ats": {"type": "html", "ref": "https://d1.example.invalid/careers"}}
+    url = one["ats"]["ref"]
+    view = _pr_view(_PR_LISTING, url=url, drawn=True)
+    pages = {url: {"plain": _pr_view("a shell", url=url), "drawn": view}}
+
+    def entry(asked="2026-11-30", h=None):
+        return {"url": url, "via": "drawn", "hash": h or pr.digest(pr.prepare(view)),
+                "kind": "listings", "dropped": 0, "asked": asked, "checked": "2026-11-30",
+                "tried": "2026-11-30",
+                "roles": [{"title": "Analytics Engineer", "location": "", "url": url}]}
+
+    def refused():
+        b = pr.Budget()
+        b.refused = "selftest: the API refused"
+        return b
+    for label, budget, e, seconds, want in (
+            ("the caps reached", lambda: pr.Budget(0, 1.0), entry(), 600.0, (1, True, "2026-12-01")),
+            ("the API refusing", refused, entry(), 600.0, (1, True, "2026-12-01")),
+            ("the caps reached, the page changed", lambda: pr.Budget(0, 1.0),
+             entry(h="f" * 64), 600.0, (1, False, "2026-11-30")),
+            ("the caps reached, asked longer ago than FRESH_DAYS", lambda: pr.Budget(0, 1.0),
+             entry(asked="2026-11-01"), 600.0, (0, False, "2026-11-30")),
+            ("the caps reached, no browser time left", lambda: pr.Budget(0, 1.0),
+             entry(), 0.0, (0, False, "2026-11-30"))):
+        with _pr_world(pages, lambda user: _PR_LISTING_ANSWER) as w:
+            pr.save_cache({one["id"]: e})
+            out = pr.read_boards([one], today="2026-12-01", budget=budget(), workers=1,
+                                 draw_seconds=seconds)
+            drawn = sum(1 for how, _ in w.fetched if how == "drawn")
+            asks = len(w.asks)
+        o = out.get(one["id"]) or {}
+        if (drawn, o.get("fetched"), o.get("on")) != want or asks \
+                or len(o.get("roles") or []) != 1:
+            errors += fail(f"{label}: a drawn page that listed a role was drawn {drawn} time(s), "
+                           f"with {asks} call(s), and came out {o}; want drawn {want[0]}, read "
+                           f"tonight {want[1]}, dated {want[2]}, its role kept and no call made")
+    # ---- the reader's own clock (MAX_MINUTES) ----------------------------------
+    b = pr.Budget(150, 1.00, 0)
+    many = [{"id": f"selftest-pr-m{i}", "website": f"https://m{i}.example.invalid",
+             "ats": {"type": "html", "ref": f"https://m{i}.example.invalid/careers"}}
+            for i in range(3)]
+    body = "Careers\n" + "We make software for local government and we like our work. " * 9
+    pages = {c["ats"]["ref"]: {"plain": _pr_view(body, url=c["ats"]["ref"])} for c in many}
+    with _pr_world(pages, lambda user: _PR_LISTING_ANSWER) as w:
+        pr.read_boards(many, today="2026-12-01", budget=b, workers=1)
+        asks, opened = len(w.asks), len(w.fetched)
+    if not b.full() or asks or opened or pr.Budget().full():
+        errors += fail(f"a run whose minutes are gone made {asks} call(s) and opened {opened} "
+                       f"page(s) (full: {b.full()!r}; a new Budget full: {pr.Budget().full()!r}): "
+                       f"no call and no page past MAX_MINUTES, which keeps the reader inside the "
+                       f"refresh job's 300 minutes")
+    return errors
+
+
+def check_page_reader_keeps_a_place_the_page_still_shows() -> int:
+    """A careers page asked again keeps a role's place when tonight's answer
+    leaves it out and the page still shows it beside the role, so the role
+    keeps its id.
+
+    A posting's id hashes its place (build_board.posting_id). A page that
+    lists roles is asked again whenever it changes and at least every
+    FRESH_DAYS, and an answer that names the place one night and not the
+    next gave the same role a new id: a new first-seen day, a broken saved
+    link, a "new" role in the digest (blind review, 2026-12-08). A place no
+    longer on the page stays out; a place tonight's answer adds is taken.
+    """
+    import build_board as bb
+    import page_reader as pr
+    errors = 0
+    one = {"id": "selftest-pr-s1", "website": "https://acmegov.example.invalid",
+           "ats": {"type": "html", "ref": _PR_HOME}}
+    first = pr.judge(_PR_LISTING_ANSWER, pr.prepare(_pr_view(_PR_LISTING, _PR_LISTING_LINKS)))
+    bare = [dict(r, location="") for r in first["roles"]]
+
+    def prior(roles):
+        return {"url": _PR_HOME, "via": "plain", "hash": "0" * 64, "kind": "listings",
+                "dropped": 0, "asked": "2026-11-10", "checked": "2026-11-30",
+                "tried": "2026-11-30", "roles": roles}
+
+    def ids(roles):
+        return sorted(bb.posting_id(one["id"], r["title"], r["url"], r["location"]) for r in roles)
+    terse = {"page_kind": "listings", "none_quote": "",
+             "roles": [dict(r, location="") for r in _PR_LISTING_ANSWER["roles"]]}
+    moved = _PR_LISTING.replace("Austin, TX\n", "")
+    for label, text, on_file, answer, want in (
+            ("the page unchanged beside the roles, the answer without places",
+             _PR_LISTING + "\nOne more line.", first["roles"], terse,
+             [("Analytics Engineer", "Remote (U.S.)"),
+              ("Senior Account Executive, Public Sector", "Austin, TX")]),
+            ("one place gone from the page", moved, first["roles"], terse,
+             [("Analytics Engineer", "Remote (U.S.)"),
+              ("Senior Account Executive, Public Sector", "")]),
+            ("places tonight that the answer on file did not have",
+             _PR_LISTING + "\nOne more line.", bare, _PR_LISTING_ANSWER,
+             [("Analytics Engineer", "Remote (U.S.)"),
+              ("Senior Account Executive, Public Sector", "Austin, TX")])):
+        view = _pr_view(text, _PR_LISTING_LINKS)
+        pages = {_PR_HOME: {"plain": view, "drawn": dict(view, drawn=True)}}
+        with _pr_world(pages, lambda user: answer) as w:
+            pr.save_cache({one["id"]: prior(on_file)})
+            out = pr.read_boards([one], today="2026-12-01", budget=pr.Budget(), workers=1)
+            asks = len(w.asks)
+        roles = (out.get(one["id"]) or {}).get("roles", [])
+        got = [(r["title"], r["location"]) for r in roles]
+        if asks != 1 or got != want:
+            errors += fail(f"{label}: asked {asks} time(s), read as {got}, want {want}. A place "
+                           f"on file stays while the page shows it beside the role (the id "
+                           f"hashes it), one gone from the page goes, one the answer adds is "
+                           f"taken")
+        elif on_file is first["roles"] and text != moved and ids(roles) != ids(first["roles"]):
+            errors += fail(f"{label}: the roles' ids moved ({ids(first['roles'])} to "
+                           f"{ids(roles)}), so each is a new role to the board")
+    return errors
+
+
+def check_a_failed_night_keeps_what_the_page_reader_read() -> int:
+    """refresh.yml's last step puts the page reader's answers and its spend
+    lines on main when the night's data commit did not happen, and nothing
+    else the run wrote.
+
+    The reader writes data/page_reads.json and appends to data/llm_log.jsonl,
+    and both reached main only through the data commit. A night that failed
+    after the reader ran (the build raising after it, a rebase only a person
+    can settle, a timeout) lost both: the next night asked and paid for the
+    same pages again, up to $1.00 a night, and the spend log under-counted
+    the bill (blind review, 2026-12-08). Driven here: the step's own script,
+    run as GitHub runs it (bash -eo pipefail) against a throwaway origin that
+    moved meanwhile, for a night that failed in the build, one whose data
+    commit was made and never pushed, and one where the reader read nothing.
+    """
+    errors = 0
+    _, _, steps, build = _refresh_build_step()
+    data = next((st for st in steps if str(st.get("name") or "").startswith(
+        "Commit the refreshed data")), None)
+    keep = next((st for st in steps if str(st.get("name") or "").startswith(
+        "Keep what the page reader read")), None)
+    if build is None or data is None or keep is None or not data.get("id"):
+        return fail("refresh.yml has no step that keeps the page reader's answers and spend "
+                    "lines when the data commit did not happen (or the data commit has no id "
+                    "for it to ask)")
+    cond = re.sub(r"\s+", " ", str(keep.get("if") or ""))
+    want = ("always()", "steps.build.outcome != 'skipped'",
+            f"steps.{data['id']}.outcome != 'success'")
+    if steps.index(keep) <= steps.index(data) or any(w not in cond for w in want) \
+            or keep.get("continue-on-error"):
+        errors += fail(f"refresh.yml's '{keep.get('name')}' step runs if {cond!r}, at step "
+                       f"{steps.index(keep)} (the data commit is {steps.index(data)}): it comes "
+                       f"after the data commit and runs whenever the build ran and that commit "
+                       f"did not succeed ({' && '.join(want)})")
+    script = str(keep.get("run") or "")
+    bash = shutil.which("bash")
+    if not bash or not script:
+        return errors + fail("the keep step has no script, or this machine has no bash to run it")
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-keep-"))
+
+    def line(i):
+        return json.dumps({"at": f"2026-12-0{i}T05:00:00+00:00", "kind": "page-read",
+                           "model": "selftest", "in": 1, "out": 1, "usd": 0.001, "ok": True,
+                           "stop": "end_turn"})
+
+    def show(repo, path):
+        r = subprocess.run(["git", "show", f"main:{path}"], cwd=repo, capture_output=True,
+                           text=True)
+        return r.stdout if r.returncode == 0 else None
+
+    def night(name, *, read: bool, committed: bool):
+        origin = tmp / f"{name}.git"
+        _git(tmp, "init", "-q", "--bare", "-b", "main", str(origin))
+        seed = _git_repo(tmp / f"{name}-seed")
+        (seed / "data").mkdir()
+        (seed / "data" / "llm_log.jsonl").write_text(line(1) + "\n" + line(2) + "\n")
+        (seed / "data" / "page_reads.json").write_text('{"a": {"kind": "listings"}}\n')
+        (seed / "data" / "board.json").write_text('{"night": "yesterday"}\n')
+        (seed / "data" / "news.json").write_text('{"swept": 1}\n')
+        _git(seed, "add", "-A")
+        _git(seed, "commit", "-q", "-m", "yesterday")
+        _git(seed, "push", "-q", str(origin), "main")
+        runner = tmp / f"{name}-runner"
+        _git(tmp, "clone", "-q", str(origin), str(runner))
+        _git(runner, "config", "user.name", "selftest")
+        _git(runner, "config", "user.email", "selftest@localhost")
+        start = _git(runner, "rev-parse", "HEAD").strip()
+        # tonight on the runner: the build wrote a board; the reader (if it read)
+        # rewrote its cache and logged two calls
+        (runner / "data" / "board.json").write_text('{"night": "tonight"}\n')
+        if read:
+            (runner / "data" / "page_reads.json").write_text('{"a": {"kind": "listings"}, '
+                                                             '"b": {"kind": "none_posted"}}\n')
+            with open(runner / "data" / "llm_log.jsonl", "a") as fh:
+                fh.write(line(5) + "\n" + line(6) + "\n")
+        if committed:
+            _git(runner, "add", "-A")
+            _git(runner, "commit", "-q", "-m", "the night's data, never pushed")
+        # meanwhile main moved: a news sweep, and another job's spend line
+        (seed / "data" / "news.json").write_text('{"swept": 2}\n')
+        with open(seed / "data" / "llm_log.jsonl", "a") as fh:
+            fh.write(line(3) + "\n")
+        _git(seed, "commit", "-q", "-am", "meanwhile")
+        _git(seed, "push", "-q", str(origin), "main")
+        before = _git(origin, "rev-parse", "main").strip()
+        env = dict(os.environ, RUNNER_TEMP=str(tmp / f"{name}-rt"), GITHUB_SHA=start)
+        (tmp / f"{name}-rt").mkdir()
+        r = subprocess.run([bash, "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                           cwd=runner, env=env, capture_output=True, text=True, timeout=120)
+        after = _git(origin, "rev-parse", "main").strip()
+        touched = (_git(origin, "diff", "--name-only", before, after).split()
+                   if after != before else [])
+        return (r.returncode, r.stdout + r.stderr, touched,
+                {p: show(origin, f"data/{p}") for p in ("llm_log.jsonl", "page_reads.json",
+                                                         "board.json", "news.json")})
+    try:
+        for name, read, committed in (("build-failed", True, False),
+                                      ("never-pushed", True, True),
+                                      ("nothing-read", False, False)):
+            rc, said, touched, got = night(name, read=read, committed=committed)
+            spend = [line(i) for i in ((1, 2, 3, 5, 6) if read else (1, 2, 3))]
+            reads = ('{"a": {"kind": "listings"}, "b": {"kind": "none_posted"}}\n' if read
+                     else '{"a": {"kind": "listings"}}\n')
+            want_touched = sorted(["data/llm_log.jsonl", "data/page_reads.json"]) if read else []
+            if rc != 0 or sorted(touched) != want_touched \
+                    or (got["llm_log.jsonl"] or "").splitlines() != spend \
+                    or got["page_reads.json"] != reads \
+                    or got["board.json"] != '{"night": "yesterday"}\n' \
+                    or got["news.json"] != '{"swept": 2}\n':
+                errors += fail(f"refresh.yml's keep step on a night that {name.replace('-', ' ')} "
+                               f"(rc {rc}, {said.strip()[-200:]!r}) changed {touched} on main: "
+                               f"spend log {len((got['llm_log.jsonl'] or '').splitlines())} line(s) "
+                               f"(want {len(spend)}), page_reads {got['page_reads.json']!r}, board "
+                               f"{got['board.json']!r}, news {got['news.json']!r}. Main keeps its own "
+                               f"lines and gains the reader's, takes the reader's cache, and nothing "
+                               f"else the run wrote; a night that read nothing changes nothing")
+    except (RuntimeError, OSError, subprocess.SubprocessError) as exc:
+        errors += fail(f"the keep step's fixture could not be built or run: {exc}")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
 def main() -> int:
     errors = 0
     # THE SUITE MUST NOT WRITE TO WHAT IT CHECKS. Two checks stub write_atomic
@@ -87548,6 +88492,17 @@ def main() -> int:
     errors += check_page_reader_gives_every_page_its_turn()
     errors += check_page_reader_none_posted_needs_the_whole_page_and_a_plain_sentence()
     errors += check_page_reader_small_rules_each_have_a_case()
+    errors += check_the_nightly_reads_pages_in_its_build_step_only()
+    errors += check_page_reader_stops_when_the_api_refuses_and_keeps_what_it_read()
+    errors += check_page_reader_opens_a_page_only_while_it_can_be_asked_about()
+    errors += check_the_role_review_knows_a_page_read_role_has_no_ad()
+    errors += check_page_reader_never_puts_a_contact_line_on_the_board()
+    errors += check_the_desk_counts_a_page_the_reader_read_as_read()
+    errors += check_page_reader_asks_the_contact_rule_of_what_it_publishes()
+    errors += check_a_reader_that_crashes_carries_what_is_on_file()
+    errors += check_page_reader_confirms_a_drawn_listing_with_no_call()
+    errors += check_page_reader_keeps_a_place_the_page_still_shows()
+    errors += check_a_failed_night_keeps_what_the_page_reader_read()
     errors += check_a_long_location_is_published_short()
     errors += check_hirebridge_and_applicantpro_read_what_their_boards_publish()
     errors += check_teamtailor_is_read_and_found_as_its_sites_are()

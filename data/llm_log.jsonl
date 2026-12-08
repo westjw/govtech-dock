@@ -1913,35 +1913,59 @@
 {"at": "2026-12-08T05:23:38+00:00", "in": 7495, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 976, "stop": "end_turn", "usd": 0.0248}
 {"at": "2026-12-08T05:23:47+00:00", "in": 7632, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1017, "stop": "end_turn", "usd": 0.0254}
 {"at": "2026-12-08T05:23:47+00:00", "in": 7653, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": true, "out": 1011, "stop": "end_turn", "usd": 0.0254}
+{"at": "2026-12-08T05:23:53+00:00", "in": 2611, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0028}
 {"at": "2026-12-08T05:23:56+00:00", "in": 7777, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": true, "out": 1079, "stop": "end_turn", "usd": 0.0263}
 {"at": "2026-12-08T05:23:56+00:00", "in": 10993, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1077, "stop": "end_turn", "usd": 0.0328}
+{"at": "2026-12-08T05:24:02+00:00", "in": 2536, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0027}
+{"at": "2026-12-08T05:24:03+00:00", "in": 2124, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 53, "stop": "end_turn", "usd": 0.0024}
 {"at": "2026-12-08T05:24:04+00:00", "in": 3711, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 844, "stop": "end_turn", "usd": 0.0159}
 {"at": "2026-12-08T05:24:06+00:00", "in": 13287, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 988, "stop": "end_turn", "usd": 0.0365}
 {"at": "2026-12-08T05:24:11+00:00", "in": 2406, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 854, "stop": "end_turn", "usd": 0.0134}
 {"at": "2026-12-08T05:24:15+00:00", "in": 6502, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1024, "stop": "end_turn", "usd": 0.0232}
 {"at": "2026-12-08T05:24:19+00:00", "in": 2548, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": true, "out": 901, "stop": "end_turn", "usd": 0.0141}
+{"at": "2026-12-08T05:24:22+00:00", "in": 3077, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 53, "stop": "end_turn", "usd": 0.0033}
+{"at": "2026-12-08T05:24:23+00:00", "in": 6081, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0063}
 {"at": "2026-12-08T05:24:24+00:00", "in": 6658, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": true, "out": 1065, "stop": "end_turn", "usd": 0.024}
 {"at": "2026-12-08T05:24:27+00:00", "in": 4085, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 886, "stop": "end_turn", "usd": 0.017}
+{"at": "2026-12-08T05:24:31+00:00", "in": 4979, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0052}
+{"at": "2026-12-08T05:24:32+00:00", "in": 2872, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.003}
 {"at": "2026-12-08T05:24:34+00:00", "in": 2206, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 703, "stop": "end_turn", "usd": 0.0114}
 {"at": "2026-12-08T05:24:34+00:00", "in": 7849, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1119, "stop": "end_turn", "usd": 0.0269}
+{"at": "2026-12-08T05:24:37+00:00", "in": 2924, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0031}
+{"at": "2026-12-08T05:24:38+00:00", "in": 1352, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 41, "stop": "end_turn", "usd": 0.0016}
 {"at": "2026-12-08T05:24:41+00:00", "in": 2346, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": true, "out": 798, "stop": "end_turn", "usd": 0.0127}
 {"at": "2026-12-08T05:24:44+00:00", "in": 7987, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": true, "out": 1022, "stop": "end_turn", "usd": 0.0262}
 {"at": "2026-12-08T05:24:49+00:00", "in": 2568, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 980, "stop": "end_turn", "usd": 0.0149}
 {"at": "2026-12-08T05:24:52+00:00", "in": 12163, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 970, "stop": "end_turn", "usd": 0.034}
 {"at": "2026-12-08T05:24:54+00:00", "in": 2799, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 565, "stop": "end_turn", "usd": 0.0112}
+{"at": "2026-12-08T05:24:55+00:00", "in": 1406, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 41, "stop": "end_turn", "usd": 0.0016}
+{"at": "2026-12-08T05:24:55+00:00", "in": 2619, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0028}
 {"at": "2026-12-08T05:25:01+00:00", "in": 2941, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": true, "out": 658, "stop": "end_turn", "usd": 0.0125}
 {"at": "2026-12-08T05:25:02+00:00", "in": 9174, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1048, "stop": "end_turn", "usd": 0.0288}
+{"at": "2026-12-08T05:25:04+00:00", "in": 2445, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0026}
+{"at": "2026-12-08T05:25:06+00:00", "in": 2435, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 137, "stop": "end_turn", "usd": 0.0031}
+{"at": "2026-12-08T05:25:08+00:00", "in": 2390, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 166, "stop": "end_turn", "usd": 0.0032}
+{"at": "2026-12-08T05:25:08+00:00", "in": 3505, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0037}
 {"at": "2026-12-08T05:25:09+00:00", "in": 3270, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 903, "stop": "end_turn", "usd": 0.0156}
 {"at": "2026-12-08T05:25:11+00:00", "in": 6838, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1175, "stop": "end_turn", "usd": 0.0254}
+{"at": "2026-12-08T05:25:15+00:00", "in": 3412, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0036}
+{"at": "2026-12-08T05:25:15+00:00", "in": 1439, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0016}
 {"at": "2026-12-08T05:25:19+00:00", "in": 6968, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 888, "stop": "end_turn", "usd": 0.0228}
 {"at": "2026-12-08T05:25:19+00:00", "in": 5350, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1117, "stop": "end_turn", "usd": 0.0219}
 {"at": "2026-12-08T05:25:26+00:00", "in": 7497, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 826, "stop": "end_turn", "usd": 0.0233}
 {"at": "2026-12-08T05:25:27+00:00", "in": 7604, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1105, "stop": "end_turn", "usd": 0.0263}
+{"at": "2026-12-08T05:25:32+00:00", "in": 1430, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0016}
 {"at": "2026-12-08T05:25:33+00:00", "in": 7656, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": true, "out": 842, "stop": "end_turn", "usd": 0.0237}
+{"at": "2026-12-08T05:25:33+00:00", "in": 1707, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 35, "stop": "end_turn", "usd": 0.0019}
 {"at": "2026-12-08T05:25:37+00:00", "in": 8500, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1081, "stop": "end_turn", "usd": 0.0278}
 {"at": "2026-12-08T05:25:43+00:00", "in": 10086, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1330, "stop": "end_turn", "usd": 0.0335}
 {"at": "2026-12-08T05:25:47+00:00", "in": 13891, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 1010, "stop": "end_turn", "usd": 0.0379}
+{"at": "2026-12-08T05:25:49+00:00", "in": 1599, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 37, "stop": "end_turn", "usd": 0.0018}
+{"at": "2026-12-08T05:25:50+00:00", "in": 1311, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": true, "out": 48, "stop": "end_turn", "usd": 0.0016}
 {"at": "2026-12-08T05:25:51+00:00", "in": 2238, "kind": "profile", "model": "claude-sonnet-5", "ok": true, "out": 904, "stop": "end_turn", "usd": 0.0135}
 {"at": "2026-12-08T05:25:51+00:00", "in": 0, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": false, "out": 0, "stop": "failed: http 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011ChohjRSyt", "usd": 0.0}
 {"at": "2026-12-08T05:25:56+00:00", "in": 14041, "kind": "profile-repair", "model": "claude-sonnet-5", "ok": true, "out": 1025, "stop": "end_turn", "usd": 0.0383}
 {"at": "2026-12-08T05:25:56+00:00", "in": 0, "kind": "profile", "model": "claude-sonnet-5", "ok": false, "out": 0, "stop": "failed: http 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011Chohjo5yv", "usd": 0.0}
+{"at": "2026-12-08T05:25:57+00:00", "in": 0, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": false, "out": 0, "stop": "failed: http 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011ChohjrshB", "usd": 0.0}
+{"at": "2026-12-08T05:25:57+00:00", "in": 0, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": false, "out": 0, "stop": "failed: http 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011ChohjshoC", "usd": 0.0}
+{"at": "2026-12-08T05:25:57+00:00", "in": 0, "kind": "page-read", "model": "claude-haiku-4-5-20251001", "ok": false, "out": 0, "stop": "failed: http 400: {\"type\":\"error\",\"error\":{\"type\":\"invalid_request_error\",\"message\":\"You have reached your specified API usage limits. You will regain access on 2027-01-01 at 00:00 UTC.\"},\"request_id\":\"req_011ChohjtbsU", "usd": 0.0}

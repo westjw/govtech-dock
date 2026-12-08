@@ -194,11 +194,25 @@ def ads_for(want: dict, companies: dict) -> dict:
     return out
 
 
+# WHAT A ROLE THE PAGE READER READ IS (scripts/page_reader.py, read_by "page-reader"):
+# a title copied off the company's own careers page, with at most a place beside it.
+# There is no feed behind it and so no ad to fetch, and its url is that page (or the
+# role's own link on it). Said on the opening itself, so a reader does not take the
+# missing ad for a board that failed, or the careers page for the role's own ad.
+PAGE_READ = ("read off the company's own careers page by the page reader: there is no "
+             "ad from a feed, and the url is that page (or the role's own link on it). "
+             "Read that page for the role; a generic title there with nothing more is "
+             "UNCLEAR")
+
+
 def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool = True,
           profiles: dict | None = None, waiting=None, held=frozenset()) -> dict:
     cos = {c["id"]: c for c in companies}
     want = pending(board, scope, reviews, frozenset(waiting or ()))
-    ads = ads_for(want, cos) if (fetch and want) else {}
+    # (no feed is asked for the ad of a role read off a page: it has none, and the
+    # company's careers page is not a board that answers with one)
+    fed = {k: rs for k, rs in want.items() if rs[0].get("read_by") != "page-reader"}
+    ads = ads_for(fed, cos) if (fetch and fed) else {}
     items = []
     for k, rs in sorted(want.items()):
         p, c = rs[0], cos.get(rs[0]["company_id"]) or {}
@@ -210,7 +224,9 @@ def brief(board: dict, companies: list, scope: dict, reviews: dict, fetch: bool 
                       "held": p["company_id"] in held,
                       "earlier_read": ({"verdict": reviews[k].get("verdict"), "why": reviews[k].get("why"),
                                         "on": reviews[k].get("on")} if k in reviews else None),
-                      "ad": ads.get(k)})
+                      "ad": ads.get(k),
+                      **({"read_by": "page-reader", "no_ad": PAGE_READ}
+                         if p.get("read_by") == "page-reader" else {})})
     # THE COMPANY BEFORE ITS ROLES (owner, 2026-11-30): the profile of every company
     # that has an opening here and has been understood; a company with none is
     # simply absent, and RULES tell the reader what that means

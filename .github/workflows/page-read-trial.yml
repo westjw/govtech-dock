@@ -9,9 +9,10 @@ name: page-read-trial
 # it, how many the checks dropped, and what it cost.
 #
 # IT COMMITS NOTHING AND CHANGES NOTHING. No cache is written, no board is
-# built; the result is an artifact to read. Turning the reader on in the
-# nightly is a separate decision (build_board.py --page-reader with
-# PAGE_READER=1 in refresh.yml), and this job is how to make it with numbers.
+# built; the result is an artifact to read. The reader is ON in the nightly
+# since 2026-12-08 (refresh.yml's build step: --page-reader, PAGE_READER=1 and
+# the secret, the default caps); this job is how to measure it with numbers,
+# apart from the nightly's own spend.
 #
 # NOT ON A SCHEDULE: every run spends the owner's API balance. It runs when
 # somebody presses the button, and never otherwise.

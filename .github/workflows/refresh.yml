@@ -204,9 +204,28 @@ jobs:
         # step above and for the same measured reason: 6% of attempts yield.
         # The same GOVTECH_DOCK_UNIFY_NIGHT as the refresh step: a Unify board
         # it read whole is not asked again tonight (ats.UNIFY_NIGHT).
+        #
+        # THE PAGE READER IS ON HERE, AND ONLY HERE (owner, 2026-12-08: "keep
+        # building that up until its live"). --page-reader and PAGE_READER=1
+        # are two of its three switches; the third is the key, the repository
+        # secret ANTHROPIC_API_KEY, handed to THIS step and no other (selftest
+        # holds that). Until the secret exists the variable is empty, the
+        # reader says "nothing read" and the board is byte for byte the board
+        # a run without the flag builds. With it: at most 150 model calls and
+        # $1.00 a night (page_reader.MAX_CALLS / MAX_USD), about $0.39 to
+        # $0.56 when all 150 are used, at the measured $0.0026-$0.0037 a
+        # call, 900 s of the browser (--page-reader-budget, its default) and
+        # 60 minutes in all (page_reader.MAX_MINUTES). Its spend is logged to
+        # data/llm_log.jsonl and its answers kept in data/page_reads.json, both
+        # committed by the data commit below - or, when that commit does not
+        # happen, by the last step. A spend limit, a bad key or a
+        # rate-limit storm stops it asking after three calls in a row come
+        # back with nothing; what it read before stands.
         env:
           GOVTECH_DOCK_UNIFY_NIGHT: ${{ runner.temp }}/unify_night.json
-        run: python scripts/build_board.py --render-budget 900
+          PAGE_READER: "1"
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python scripts/build_board.py --render-budget 900 --page-reader
 
       - name: Record what is in the queues
         # AFTER the board is rebuilt, because half the queues are derived from
@@ -218,6 +237,7 @@ jobs:
         run: python scripts/queue_stats.py
 
       - name: Commit the refreshed data
+        id: data
         # BEFORE the spreadsheet and everything after it, deliberately: the
         # fetch takes ~40 minutes and is the part that cannot be re-created
         # for free. A crash in any later step once discarded a whole day's
@@ -392,6 +412,55 @@ jobs:
         # when a step after the build failed (the digests' KV write has).
         if: ${{ !cancelled() && steps.build.outcome == 'success' }}
         run: python scripts/selftest.py
+
+      - name: Keep what the page reader read when the data was not committed
+        # THE READER'S ANSWERS AND ITS BILL ARE KEPT WHATEVER FAILED. The build
+        # step's page reader writes data/page_reads.json (what each careers
+        # page said, and the night it last took a turn) and appends a line per
+        # model call to data/llm_log.jsonl, and both reach main only through
+        # the data commit above. A night that fails after the reader ran - the
+        # build raising after it, the data commit's rebase stopping for a
+        # person, a timeout or a cancel - lost both with the runner: the next
+        # night asked the same pages again and paid again (up to $1.00 a
+        # night), and the month's spend log under-counted what the Console
+        # billed (blind review, 2026-12-08). Here they go to main ALONE, on
+        # main as it is now; nothing else this run wrote, and nothing at all
+        # when the reader changed neither file (no key, nothing read). The
+        # shape of role-review.yml's last step; selftest drives this script
+        # (check_a_failed_night_keeps_what_the_page_reader_read).
+        if: ${{ always() && steps.build.outcome != 'skipped' && steps.data.outcome != 'success' }}
+        run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git rebase --abort 2>/dev/null || true
+          KEEP="$RUNNER_TEMP/page-reader-kept"
+          mkdir -p "$KEEP"
+          : > "$KEEP/spend.mine"
+          if [ -f data/llm_log.jsonl ]; then cp data/llm_log.jsonl "$KEEP/spend.mine"; fi
+          READS=0
+          if [ -f data/page_reads.json ]; then
+            git show "$GITHUB_SHA:data/page_reads.json" > "$KEEP/reads.start" 2>/dev/null || : > "$KEEP/reads.start"
+            if ! cmp -s data/page_reads.json "$KEEP/reads.start"; then
+              cp data/page_reads.json "$KEEP/reads.mine"
+              READS=1
+            fi
+          fi
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          touch data/llm_log.jsonl
+          grep -vxF -f data/llm_log.jsonl "$KEEP/spend.mine" > "$KEEP/spend.new" || true
+          if [ -s "$KEEP/spend.new" ]; then cat "$KEEP/spend.new" >> data/llm_log.jsonl; fi
+          if [ "$READS" = "1" ]; then cp "$KEEP/reads.mine" data/page_reads.json; fi
+          git add -- data/llm_log.jsonl
+          if [ -f data/page_reads.json ]; then git add -- data/page_reads.json; fi
+          if git diff --cached --quiet; then
+            echo "Nothing the page reader read or spent is missing from main."
+            exit 0
+          fi
+          git commit -q -m "page reader $(date +%F): the night's data was not committed; its answers and spend log only ($(wc -l < "$KEEP/spend.new" | tr -d ' ') spend line(s))"
+          git pull --rebase origin main \
+            || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
+          git push
 
       # ------------------------------------------------------------- deploy
       # There is no deploy step here on purpose. Cloudflare Pages is connected
