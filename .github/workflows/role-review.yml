@@ -35,6 +35,10 @@ on:
         description: "read and judge, write nothing but the spend log"
         type: boolean
         default: false
+      max_profiles:
+        description: "companies this run may profile (default 10; profiles take at most half the dollars)"
+        required: false
+        default: "10"
 
 permissions:
   contents: write
@@ -81,6 +85,7 @@ jobs:
         env:
           ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
+          ROLE_REVIEW_MAX_PROFILES: ${{ inputs.max_profiles }}
           ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
         run: |
           python scripts/llm.py --check
@@ -96,6 +101,7 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
           ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
+          ROLE_REVIEW_MAX_PROFILES: ${{ inputs.max_profiles }}
           ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
         run: |
           python scripts/review_roles.py --require-key \

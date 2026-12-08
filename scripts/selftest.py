@@ -18393,7 +18393,7 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
     """role-review.yml, read as the structure it is (_mini_yaml).
 
     It runs after the nightly refresh SUCCEEDS (its workflow_run names refresh.yml's own
-    name, on this repository's main) and by hand (a dollar box and a dry run); it is in
+    name, on this repository's main) and by hand (a dollar box, a dry run and a profiles box); it is in
     govtech-dock-data with cancel-in-progress false; the key reaches ONE step, the
     review, which requires it (a missing secret fails the job, never a green night that
     read nothing), and no typed input is pasted into a command; a refresh's run has a
@@ -18422,8 +18422,12 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
                        f"({run_on.get('types')}): after the nightly refresh ({refresh.get('name')!r}, its name in "
                        f"refresh.yml) completes, and by hand - nothing else")
     inputs = (on.get("workflow_dispatch") or {}).get("inputs") or {}
-    if set(inputs) != {"max_usd", "dry_run"} or (inputs.get("dry_run") or {}).get("type") != "boolean":
-        errors += fail(f"role-review.yml's dispatch takes {sorted(inputs)}: a dollar box and a dry run")
+    # a profiles box too (2026-12-08): every family now waits until its company is profiled,
+    # and a hand run with the owner's credit may profile more than the nightly ten
+    if set(inputs) != {"max_usd", "dry_run", "max_profiles"} \
+            or (inputs.get("dry_run") or {}).get("type") != "boolean":
+        errors += fail(f"role-review.yml's dispatch takes {sorted(inputs)}: a dollar box, a dry run "
+                       f"and a profiles box")
     jobs = wf.get("jobs") or {}
     job = jobs.get("review") or {}
     cond = re.sub(r"\s+", " ", str(job.get("if") or ""))
