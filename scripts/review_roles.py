@@ -72,7 +72,10 @@ run, so a billing failure is never asked again in a loop. A model llm.PRICES doe
 not price is refused before anything is asked (a $0 estimate would switch every
 dollar cap off). On the runs a refresh starts the dollar cap is a DAY'S (--per-day):
 what the review spent today comes off it, so a second refresh cannot buy a second
-day. A stop leaves the rest for tomorrow. NO KEY IS NOT AN ERROR on a person's
+day; a DRY RUN's calls are logged under kinds of their own (DRY_RUN_KIND) and never
+come off it, since a dry run lands nothing and so buys none of the day's reading. A
+stop leaves the rest for tomorrow, and a run its cap stops before its FIRST call says
+so first in its summary (NOTHING WAS READ) and in a warning on the run. NO KEY IS NOT AN ERROR on a person's
 machine (llm.py's rule): nothing is asked, nothing is fetched, nothing changes, and
 the run exits 0 saying so; in CI (--require-key) it is a missing secret, and the run
 fails loudly instead of going green having read nothing.
@@ -128,6 +131,12 @@ MAX_MINUTES = 60               # minutes a run asks for (ROLE_REVIEW_MAX_MINUTES
                                # lands what it read, well inside the step's timeout (a run the runner
                                # kills lands nothing it paid for)
 REVIEW_KINDS = (KIND_READ, KIND_SKEPTIC, KIND_PROFILE)
+# A DRY RUN'S CALLS ARE LOGGED UNDER KINDS OF THEIR OWN ("role-review-dry-run", ...), which
+# spent_today() does not count: a dry run lands nothing, so its spend taking a day's cap
+# would leave that night's review nothing to read with (pre-push review, 2026-12-08: a
+# same-day dry-run dispatch left the nightly about $0, and a day's reading was lost with
+# the run still green). llm.py --spend still totals them, by kind.
+DRY_RUN_KIND = "-dry-run"
 PROFILE_SHARE = 0.5            # of the run's dollars, at most, on profiles: the roles are the job
 SITE_TRIES = 3                 # sites tried per profile slot (a site that will not read costs nothing)
 CHUNK = 12                     # openings in one reader call
@@ -607,6 +616,9 @@ class Budget:
         self.stopped = ""          # why the run stopped asking, once it has
         self.failed = ""           # a request that came back with nothing
         self.day_note = ""         # set when today's earlier runs took part of the cap
+        self.day_spent = 0.0       # ... what they spent
+        self.day_cap = 0.0         # ... of this day's cap
+        self.dry_run = False       # set by run(): a dry run's calls go under their own kinds
 
     def room(self, est_usd: float, calls: int = 1) -> str:
         """"" when `calls` more calls costing at most `est_usd` fit, else why not."""
@@ -630,7 +642,8 @@ def estimate(system: str, user: str, max_tokens: int) -> float:
 
 def spent_today(today: dt.date | None = None) -> float:
     """Dollars the role review (its three kinds in llm_log.jsonl) spent today, on this
-    machine's clock (the workflow's TZ is the owner's)."""
+    machine's clock (the workflow's TZ is the owner's). Never a dry run's (DRY_RUN_KIND):
+    it lands nothing, so it buys none of the day's reading."""
     today = today or dt.date.today()
     total = 0.0
     for r in llm.read_log():
@@ -677,6 +690,7 @@ def caps_from(usd=None, calls=None, pages=None, profiles=None, minutes=None, per
         if before > 0:
             b.day_note = (f"${before:.2f} of today's ${b.max_usd:.2f} was spent by an earlier run today; "
                           f"this run may spend the rest")
+            b.day_spent, b.day_cap = before, b.max_usd
             b.max_usd = max(0.0, b.max_usd - before)
     return b
 
@@ -702,6 +716,8 @@ def call(budget: Budget, system: str, user: str, kind: str, max_tokens: int):
         return None, "cap"
     calls_before, usd_before = llm.spent()
     budget.calls += 1
+    if budget.dry_run:
+        kind += DRY_RUN_KIND
     try:
         answer = llm.ask(system, user, kind, thinking=False, model=MODEL, max_tokens=max_tokens)
     except llm.Refused as exc:
@@ -1042,6 +1058,7 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
               "with_ad": 0, "with_page": 0, "unanswered": 0, "skipped": 0, "skeptic_changed": 0,
               "listing_skipped": 0, "workday_again": 0, "landed": False, "refused_to_start": "",
               "no_key": False, "rc": 0, "unclear_line": "", "dry_run": dry_run}
+    budget.dry_run = dry_run
     if unpriced():
         # A RUN NO DOLLAR CAP CAN BIND IS NOT STARTED: nothing asked, nothing fetched
         budget.stopped = budget.failed = report["refused_to_start"] = unpriced()
@@ -1116,6 +1133,8 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
                                  cid in held, budget, ops, cos, report, listing)
     if budget.stopped:
         _say(report, f"stopped: {budget.stopped}. The rest are read on the next run.")
+    if nothing_read(report, budget):
+        _say(report, "::warning::" + nothing_read(report, budget))
     return _finish(report, verdicts, dry_run, by)
 
 
@@ -1152,6 +1171,23 @@ def _finish(report: dict, verdicts: list, dry_run: bool, by: str) -> dict:
 
 # ------------------------------------------------------------------ what is said
 
+def nothing_read(report: dict, budget: Budget) -> str:
+    """Why a run with openings waiting made no call at all because of its cap, or "".
+
+    LOUD ON PURPOSE (pre-push review, 2026-12-08): a run its cap stops before the first
+    call lands nothing and exits 0, and in a summary that reads like any quiet night a
+    day's reading is lost with nobody told. A request that failed made its call (the
+    alarm says that), and a night with nothing to read loses nothing."""
+    if not report.get("pending") or budget.calls or not budget.stopped:
+        return ""
+    if budget.day_note:
+        return (f"NOTHING WAS READ: ${budget.day_spent:.2f} of today's ${budget.day_cap:.2f} cap was spent by "
+                f"an earlier run today, and the ${budget.max_usd:.2f} left could not pay for this run's first "
+                f"call. The {report['pending']} opening(s) waiting are read on the next run")
+    return (f"NOTHING WAS READ: this run's ${budget.max_usd:.2f} cap could not pay for its first call. The "
+            f"{report['pending']} opening(s) waiting are read on the next run")
+
+
 def summary(report: dict, budget: Budget, today: str) -> str:
     """The run, in markdown, for the job summary. PUBLIC: names, titles, verdicts and
     counts only - never an ad, a page or a key."""
@@ -1162,7 +1198,8 @@ def summary(report: dict, budget: Budget, today: str) -> str:
         return head + "\n\nNo ANTHROPIC_API_KEY: nothing asked, nothing fetched, nothing changed.\n"
     ok = report["accepted"]
     counts = collections.Counter(r["verdict"] for r in ok)
-    lines = [head, "",
+    loud = nothing_read(report, budget)
+    lines = [head, ""] + ([f"**{loud}.**", ""] if loud else []) + [
              f"- Waiting to be read before this run: {report['pending']} opening(s) "
              f"({report['waiting']} held until read).",
              f"- Read today: {len(ok)}" + (" (" + ", ".join(f"{n} {v}" for v, n in sorted(counts.items())) + ")"

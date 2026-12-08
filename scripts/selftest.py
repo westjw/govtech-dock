@@ -17661,8 +17661,10 @@ def check_the_ci_role_review_applies_the_skeptics_verdict() -> int:
             errors += fail(f"a skeptic that {label} ruled {off} off and recorded "
                            f"{sorted(k for k in read if k.startswith(_RR_ACME))}: a call the skeptic was handed "
                            f"and gave no verdict for is left for the next run, never applied on the reader's word")
-    # a dry run reads and judges and writes nothing
-    with _rr_world(_rr_files(), answer, ads=_RR_ADS) as w:
+    # a dry run reads and judges and writes nothing (its calls go under kinds of their own:
+    # check_the_ci_role_review_dry_run_leaves_the_nights_cap_and_a_capped_run_says_so)
+    with _rr_world(_rr_files(), lambda s_, u, kind: answer(s_, u, kind.removesuffix(rr.DRY_RUN_KIND)),
+                   ads=_RR_ADS) as w:
         before = _rr_bytes(w.tmp)
         rep = rr.run(budget=rr.Budget(max_usd=5), dry_run=True, by="agent:role-review-ci-selftest")
         after = _rr_bytes(w.tmp)
@@ -17816,6 +17818,85 @@ def check_the_ci_role_review_stops_before_its_caps() -> int:
     if n or fetched or before != after:
         errors += fail(f"a run with no room for one call made {n} call(s), fetched {fetched} or wrote "
                        f"{sorted(k for k in after if before.get(k) != after[k])}")
+    return errors
+
+
+def check_the_ci_role_review_dry_run_leaves_the_nights_cap_and_a_capped_run_says_so() -> int:
+    """A dry run never takes the night's per-day cap, and a run its cap stops before its
+    first call says so first.
+
+    Pre-push review, 2026-12-08: spent_today() counted every role-review, skeptic and
+    profile line of the day, so a dry-run dispatch earlier the same day left the
+    refresh's run about $0: it stopped before its first call, landed nothing, stayed
+    green, and a day's reading was lost with nobody told. A dry run lands nothing, so
+    its calls go under kinds of their own (review_roles.DRY_RUN_KIND, still in
+    llm_log.jsonl for llm.py --spend) that spent_today() does not count; and a run its
+    cap stops before its first call with openings waiting leads its summary with
+    NOTHING WAS READ (and a ::warning:: on the run). A run that read and then hit its
+    cap, or had nothing to read, does not say it.
+
+    In the sandbox, with the stubbed model logging each call as llm.ask does."""
+    import llm
+    import review_roles as rr
+    errors = 0
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+    def answer(system, user, kind):
+        return {"verdicts": [{"opening_id": k, "verdict": "UNCLEAR", "why": "no ad", "quote": ""}
+                             for k in _rr_openings(user)]}
+    keep_env = os.environ.pop("ROLE_REVIEW_PER_DAY", None)
+    try:
+        with _rr_world(_rr_files(), answer) as w:
+            stub = llm.ask
+
+            def ask(system, user, kind, **kw):
+                got = stub(system, user, kind, **kw)
+                llm._log({"at": now, "kind": kind, "model": rr.MODEL, "in": 100, "out": 10, "usd": 0.7,
+                          "ok": True, "stop": "end_turn"})
+                return got
+            llm.ask = ask
+            rep = rr.run(budget=rr.Budget(max_usd=5), dry_run=True, by="agent:role-review-ci-selftest")
+            kinds = sorted({k for k, _ in w.asks})
+            logged = llm.read_log()
+            night = rr.caps_from(usd="2.00", per_day=True)
+        if not rep["accepted"] or not kinds or any(not k.endswith(rr.DRY_RUN_KIND) or k in rr.REVIEW_KINDS
+                                                   for k in kinds) \
+                or sorted({r["kind"] for r in logged}) != kinds or sum(r["usd"] for r in logged) < 2:
+            errors += fail(f"a dry run asked under {kinds} and logged {sorted({r['kind'] for r in logged})}: its "
+                           f"calls go under kinds of their own (DRY_RUN_KIND), kept in llm_log.jsonl")
+        if night.max_usd != 2.0 or night.day_note:
+            errors += fail(f"after a ${sum(r['usd'] for r in logged):.2f} dry run today the refresh's run may "
+                           f"spend ${night.max_usd:.2f} of $2.00 ({night.day_note!r}): a dry run lands nothing, "
+                           f"so it takes none of the night's per-day cap")
+        # the review's own spend today still comes off, and a run left too little says so FIRST
+        with _rr_world(_rr_files(), answer) as w:
+            (w.tmp / "llm_log.jsonl").write_text(json.dumps({"at": now, "kind": rr.KIND_READ, "usd": 1.99}) + "\n")
+            out = w.tmp / "summary.md"
+            rc = rr.main(["--per-day", "--max-usd", "2.00", "--summary", str(out)])
+            said, log, asks = out.read_text(), w.out.getvalue(), len(w.asks)
+        head = said.split("\n- Waiting", 1)[0]
+        if rc != 0 or asks or "NOTHING WAS READ" not in head or "earlier run today" not in head \
+                or "::warning::NOTHING WAS READ" not in log:
+            errors += fail(f"a refresh's run left $0.01 of its day asked {asks} time(s) and led its summary with "
+                           f"{head.strip()[-160:]!r}: a run its cap stops before its first call says NOTHING WAS "
+                           f"READ first, and warns on the run")
+        # a run that read and then hit its cap, and a run with nothing to read, do not say it
+        with _rr_world(_rr_files(), answer) as w:
+            out = w.tmp / "summary.md"
+            rr.main(["--per-day", "--max-usd", "2.00", "--max-calls", "2", "--summary", str(out)])
+            read_said, read_asks = out.read_text(), len(w.asks)
+        with _rr_world({**_rr_files(), "board.json": {"generated": "2026-12-08", "postings": []}}, answer) as w:
+            out = w.tmp / "summary.md"
+            rr.main(["--max-usd", "0", "--summary", str(out)])
+            empty_said = out.read_text()
+        if "NOTHING WAS READ" in read_said or "NOTHING WAS READ" in empty_said or not read_asks \
+                or "- Stopped:" not in read_said:
+            errors += fail("a run that read and then hit its cap, or one with nothing to read, said NOTHING WAS "
+                           "READ: it is said only when openings waited and the cap stopped the run before its "
+                           "first call")
+    finally:
+        if keep_env is not None:
+            os.environ["ROLE_REVIEW_PER_DAY"] = keep_env
     return errors
 
 
@@ -89966,6 +90047,7 @@ def main() -> int:
     errors += check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text()
     errors += check_the_ci_role_review_applies_the_skeptics_verdict()
     errors += check_the_ci_role_review_stops_before_its_caps()
+    errors += check_the_ci_role_review_dry_run_leaves_the_nights_cap_and_a_capped_run_says_so()
     errors += check_the_ci_role_review_with_no_key_changes_nothing()
     errors += check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find()
     errors += check_the_ci_role_review_never_reads_a_list_of_jobs_as_one_roles_page()
