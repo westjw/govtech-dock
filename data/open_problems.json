@@ -174,12 +174,15 @@
     "next": "The owner's steps: add the API secret, set PAGE_READER=1 in refresh.yml (three edits) and set a daily spend cap. Until then the board counts only what a feed or a hand capture gives it.",
     "filed_by": "agent:session-2026-12-03",
     "filed_on": "2026-12-03",
-    "status": "open",
+    "status": "resolved",
     "kind": "one",
     "evidence": [
       "scripts/page_reader.py",
       "data/page_read_trial.json"
-    ]
+    ],
+    "resolved_on": "2026-12-08",
+    "resolved_by": "agent:session-2026-12-08",
+    "resolved_why": "The switch is on: refresh.yml's build step runs build_board --page-reader with PAGE_READER=1 and the key secret (merged 2026-12-08). What is left is the owner's: the API key secret and the Console limit, filed as co-model-key-and-limit."
   },
   {
     "id": "co-precise-mrm-board",
@@ -286,6 +289,135 @@
     "evidence": [
       "data/companies.json",
       "data/agent_proposals.json"
+    ]
+  },
+  {
+    "id": "co-model-key-and-limit",
+    "area": "companies",
+    "topic": "process",
+    "subject": "The nightly page reader and the GitHub role review read nothing until the API key secret is set and the monthly limit raised",
+    "says": "Both jobs went live on main on 2026-12-08 but call the model only with the ANTHROPIC_API_KEY repository secret, which is not set, and the Anthropic Console's monthly usage limit was reached on 2026-12-08 (access returns 2027-01-01). Until both are fixed the page reader reads nothing (the night stays green) and each role-review run stops at its first call and fails its alarm step.",
+    "next": "The owner sets the repository secret from his key file with gh secret set, and raises the Console monthly limit (worst case about $3 a night: reader $1 plus role review $2). Then start role-review once by hand with dry_run ticked and read its summary.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "scripts/review_roles.py",
+      "scripts/page_reader.py"
+    ]
+  },
+  {
+    "id": "co-writeup-round-stopped-at-limit",
+    "area": "companies",
+    "topic": "descriptions",
+    "subject": "The 2026-12-08 write-up round stopped at the API usage limit with about 150 companies unfinished",
+    "says": "17 write-ups landed before the limit refused every call. 60 drafts re-asked that day are pending and still need the page-text reader and the record check; 37 retries were never re-asked (their old drafts were put back unchanged); 53 never-written companies whose sites now give text (46 only in a browser) were never written. 140 sites still give no text (81 refuse the connection, 25 answer 403).",
+    "next": "Once the Console limit is raised, resume from the round's saved scripts and page records in the owner's backup folder writeup-retry-2026-12-08: reader then record check on the 60, then write, read and check the 90 (about $5-6). The crawled page records are other companies' text and are never committed.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "pile",
+    "count": 150,
+    "evidence": [
+      "scripts/write_profiles.py",
+      "scripts/promote_profiles.py"
+    ],
+    "work_in": "profiles"
+  },
+  {
+    "id": "co-writeup-sentence-fixes",
+    "area": "companies",
+    "topic": "descriptions",
+    "subject": "Four write-ups landed 2026-12-08 carry one weak sentence each",
+    "says": "Fiix states two customer counts (more than 4,500 and over 4,100 maintenance teams). Aerosimple says 'For regulators' of the airport's own Part 139 self-inspection program. Idox says its customer base is UK local authorities, though the same write-up names industry and emergency-service users. FAIRTIQ lost its opening sentence to a cut and never says what it sells or to whom.",
+    "next": "Cut the Fiix customer-count sentence on the customers page, the Aerosimple regulators sentence and the Idox customer-base sentence (each stays above 80 words); re-ask FAIRTIQ for an opening sentence once the API limit is raised. The cut button works on pending drafts only, so each needs re-opening first.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "subject_ids": [
+      "fiix",
+      "aerosimple-llc",
+      "idox-group",
+      "fairtiq"
+    ],
+    "evidence": [
+      "data/companies.json"
+    ],
+    "work_in": "profiles"
+  },
+  {
+    "id": "co-writeup-identity-holds",
+    "area": "companies",
+    "topic": "websites",
+    "subject": "15 write-ups are held because the website may not be the company on the record",
+    "says": "The page reader or the record check doubted the subject: mcci.com reads as a USB and LoRaWAN maker, not the government document-software firm; cartegraph's site is branded OpenGov; istrike-alerts points at a weather site; autositu's write-up describes software for real-estate developers while its record says plan review for city departments; stopit-solutions was acquired by Lightspeed. Ten more were doubted on 2026-12-03.",
+    "next": "Check each record's website and fix or confirm it; a write-up can then be asked again from the right site.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "pile",
+    "count": 15,
+    "subject_ids": [
+      "mcci",
+      "cartegraph",
+      "istrike-alerts",
+      "autositu",
+      "stopit-solutions",
+      "rapid-flow-technologies",
+      "maxar-intelligence",
+      "qscend-technologies",
+      "rapiddeploy",
+      "swissphone-llc",
+      "uptrust",
+      "urbint",
+      "ge-vernova",
+      "noti-fly-inc",
+      "rok-brothers"
+    ],
+    "evidence": [
+      "data/agent_proposals.json"
+    ],
+    "work_in": "profiles"
+  },
+  {
+    "id": "co-framed-careers-pages",
+    "area": "companies",
+    "topic": "boards",
+    "subject": "Careers pages whose openings sit inside a frame are named by the page reader but not wired",
+    "says": "The page reader cannot read openings drawn inside a frame from another host. The 2026-12-08 trial named 2ndnature, 3rd-eye and asterra, and a wider sample found about one page in five like this. The nightly prints their names in its run summary and wires nothing.",
+    "next": "Run find_site_boards.py --only on the named companies so the found-boards door can wire the board behind the frame, with its two checks.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "subject_ids": [
+      "2ndnature",
+      "3rd-eye",
+      "asterra"
+    ],
+    "evidence": [
+      "scripts/page_reader.py",
+      "scripts/find_site_boards.py"
+    ],
+    "work_in": "boards"
+  },
+  {
+    "id": "co-workday-held-roles-ci",
+    "area": "companies",
+    "topic": "process",
+    "subject": "The GitHub role review cannot read Workday ads, so held companies' Workday openings wait off the board",
+    "says": "GitHub runners are refused by Workday, so the role review judges those openings on title and place alone. At a company held until read a generic title then comes back UNCLEAR and waits; 49 of the 248 openings in the 2026-12-08 backlog are like this. CI reads each once and does not pay for a second look.",
+    "next": "Have the owner's machine carry these openings' ads in its Workday snapshot (or read Workday openings there only), so the review can read them in.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "pile",
+    "count": 49,
+    "evidence": [
+      "scripts/review_roles.py",
+      "scripts/workday_snapshot.py"
     ]
   }
 ]
