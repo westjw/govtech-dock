@@ -94,10 +94,14 @@ check_the_nightly_reads_pages_in_its_build_step_only).
 
 IT NEVER MAKES A NIGHT WORSE. Three calls in a row with nothing back (the API
 refusing: a spend limit, the key, rate limits) stop the asking for the night
-(FAILS_IN_A_ROW); a page whose turn does not come keeps what is on file; no
-page is opened once the caps are reached unless its listings are on file to
-confirm. A page that holds a frame is named in the summary for the wiring
-door (find_site_boards.py --only), never wired from here.
+(FAILS_IN_A_ROW), and so does MAX_MINUTES of wall clock; a page whose turn does
+not come keeps what is on file; no page is opened or drawn once the caps are
+reached unless its listings are on file to confirm with no call. A crash
+outside the per-page net carries what is on file (on_file, from build_board).
+A page that holds a frame is named in the summary for the wiring door
+(find_site_boards.py --only), never wired from here. A night whose data commit
+did not happen still keeps page_reads.json and the spend lines (refresh.yml's
+last step).
 """
 from __future__ import annotations
 
@@ -880,7 +884,7 @@ CONTACT = re.compile(
 
 
 # EVERY DASH A TELEPHONE NUMBER IS PRINTED WITH, made a hyphen before CONTACT
-# is asked: "(202) 555\u20130143" with an en dash is how many pages set one, and
+# is asked: an en dash between a number's groups is how many pages set one, and
 # CONTACT's separators are a space, a dot and a hyphen.
 _DASHES = {cp: "-" for cp in (0x2010, 0x2011, 0x2012, 0x2013, 0x2014, 0x2015, 0x2212,
                               0xFE58, 0xFE63, 0xFF0D)}

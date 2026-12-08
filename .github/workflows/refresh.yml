@@ -214,9 +214,11 @@ jobs:
         # a run without the flag builds. With it: at most 150 model calls and
         # $1.00 a night (page_reader.MAX_CALLS / MAX_USD), about $0.39 to
         # $0.56 when all 150 are used, at the measured $0.0026-$0.0037 a
-        # call, and 900 s of the browser (--page-reader-budget). Its spend is logged to
+        # call, 900 s of the browser (--page-reader-budget, its default) and
+        # 60 minutes in all (page_reader.MAX_MINUTES). Its spend is logged to
         # data/llm_log.jsonl and its answers kept in data/page_reads.json, both
-        # committed by the data commit below. A spend limit, a bad key or a
+        # committed by the data commit below - or, when that commit does not
+        # happen, by the last step. A spend limit, a bad key or a
         # rate-limit storm stops it asking after three calls in a row come
         # back with nothing; what it read before stands.
         env:

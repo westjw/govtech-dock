@@ -2814,6 +2814,10 @@ looking at the page sees the jobs anyway. That is the worklist both of these
 serve, and it is the single biggest hole on the board. Since 2026-09-26 it is
 offered in the admin as the "careers page reads nothing" rows of **No board
 found**; before that it was in no queue, which is one reason it stayed a hole.
+A page the page reader read (board.json's `page_read`: it lists roles, or says
+none are listed) is NOT one of those rows, though refresh.py still calls it
+"Unknown" (`admin._page_was_read`, 2026-12-08: 177 of 240 page-read companies
+were offered there with their roles on the board).
 
 Three things about capture are load-bearing:
 
@@ -3568,8 +3572,10 @@ html board whose careers page the page reader read - it lists roles, or it
 lists none - is `page read`, not `page only`, in `coverage.state` and so in
 board.json's `coverage`, the desk's box and the public table
 (`coverage.ORDER` is the one list; `check_every_coverage_reader_knows_page_read`
-names every place). It is a page we READ, so it is not the worklist; it is
-still not a structured API, and it is not added to `structured` either. With
+names every place). It is a page we READ, so it is not the worklist - nor the
+desk's: the Boards queue, the page sweep and the approval screen ask
+`page_read` too (`admin._page_was_read`, `check_the_desk_counts_a_page_the_`
+`reader_read_as_read`); it is still not a structured API, and it is not added to `structured` either. With
 the reader off no organization carries `page_read` and the split is the five
 states above. See "The page reader" under build_board.py below.
 
@@ -8997,7 +9003,11 @@ produced nothing", which the board counts as not read.
   writes). **Until the owner creates the secret, the variable is empty on the
   runner and the night is the night it was**; the build log says "PAGE_READER=1
   or the API key is missing; nothing read". The caps are the defaults, held
-  by the same check (a raise is his call): 150 calls and $1.00 a night. A
+  by the same check (a raise is his call): 150 calls and $1.00 a night, 900 s
+  of the browser (`--page-reader-budget`, not passed; its default is pinned
+  too) and 60 minutes of wall clock in all (`MAX_MINUTES`: no call and no draw
+  starts after it, so 150 calls each answered after a long backoff cannot run
+  the job past its 300 minutes). A
   night costs what its calls cost: $0.0026 (11-29 trial), $0.0037 (12-03
   Public Works run) and $0.0028 (12-08: 21 answered calls, $0.0595) a call,
   so about $0.39-$0.56 on a night that uses all 150, and much less once the
@@ -9007,6 +9017,14 @@ produced nothing", which the board counts as not read.
   on 12-07). `data/page_reads.json` (no page text: ENTRY_KEYS) and the spend
   lines in `data/llm_log.jsonl` are committed by the data commit's `git add
   -A`; both merge on a rebase conflict (a dict by key, a .jsonl by line).
+  **A night whose data commit did not happen keeps them anyway**: the
+  workflow's last step ("Keep what the page reader read when the data was not
+  committed", `if: always()` with the build run and the data commit not a
+  success) puts the reader's cache and its new spend lines on main ALONE, on
+  main as it is then. Without it a night that failed after the reader ran
+  asked and paid for the same pages again the next night, and the spend log
+  under-counted the bill (`check_a_failed_night_keeps_what_the_page_reader_`
+  `read` runs the step's own script against a throwaway origin).
   The cache is one entry per company, rewritten in place, never appended:
   about 650 bytes a page (154 KB for the 239 pages of the stand-in pass
   below), so every page it is handed (780 on 12-08) comes to about half a
@@ -9031,7 +9049,26 @@ produced nothing", which the board counts as not read.
   150 of them: some 550 requests a night to other people's sites for nothing,
   on top of the crawl's own read of each page. With the caps reached, only a
   page that listed roles is opened (unchanged, it is confirmed with no call)
-  (`check_page_reader_opens_a_page_only_while_it_can_be_asked_about`).
+  (`check_page_reader_opens_a_page_only_while_it_can_be_asked_about`) - a
+  DRAWN one too, asked inside 14 days and under LISTINGS_SHARE of the
+  browser's time (`Reader._draw`, `check_page_reader_confirms_a_drawn_`
+  `listing_with_no_call`); it was carried unconfirmed, and after 14 nights of
+  a refused API its roles left the board with the page unchanged.
+- **A reader that crashes carries what is on file.** read_boards catches each
+  page's failure; a failure outside that net (its order, its site index, its
+  setup) reached build_board as "nothing read" and every page-read role left
+  the board for a night, its saved links broken. build_board now carries
+  `page_reader.on_file` (fresh answers for the board's own address on the
+  company's own site, robots.txt asked, not read tonight), and a cache that
+  cannot be written no longer takes the night's reads with it
+  (`check_a_reader_that_crashes_carries_what_is_on_file`).
+- **A place on file is kept while the page shows it** (`Reader._steady`,
+  `check_page_reader_keeps_a_place_the_page_still_shows`). A posting's id
+  hashes its place, and a page that lists roles is asked again when it
+  changes and every 14 days: an answer that left a place out gave the same
+  role a new id (a new first-seen day, a broken saved link). The place on
+  file is put back and judged again, so it stays only while the page shows it
+  beside the role; a place an answer adds is taken.
 - **A page that holds a frame is named, not read and not wired.** The run's
   summary lists the companies whose page holds a frame (where a board may be
   embedded); wiring one is the Boards-we-found door's under the owner's two
@@ -9074,7 +9111,12 @@ produced nothing", which the board counts as not read.
   international), and blanks such a place. On the board it would put an
   address in tracked files of a public repository, which
   `check_no_person_in_the_repo` refuses: the night would go red. Over the
-  committed board's ~15,500 titles the rule matches none.
+  committed board's ~15,500 titles the rule matches none. **It is asked of
+  what is published** (`check_page_reader_asks_the_contact_rule_of_what_it_`
+  `publishes`): the page's spelling of a place (judge() matches the model's
+  through `_norm`, which folds a fullwidth at-sign and drops a soft hyphen),
+  and every spelling folded first (NFKC, every dash a hyphen: a number printed
+  with an en dash is a number).
 - **What moves the number**: a company whose page was read as `listings` or
   `none_posted` carries `page_read {kind, on}` (a crawl field, so a redraw
   keeps it), counts in `boards_read` when its page was opened on THIS run,
@@ -9154,7 +9196,16 @@ produced nothing", which the board counts as not read.
   switch, the key and the caps moved in or out of the build step (13), the
   API-refusal stop (7), opening pages past the caps and naming frames (5),
   read_by through the review's brief, the held notes, the crawl and the
-  redraw (6), and each part of the contact-line rule (5).
+  redraw (6), and each part of the contact-line rule (5). The blind review's
+  round (2026-12-08): 25 breakages in a throwaway worktree, each caught by
+  its check - the desk's queue, sweep and approval screen (4); the contact
+  rule's fold, its en dash and its ask of the published place (3); the crash
+  net, the unwritable cache and on_file's freshness and address (4: the
+  unwritable cache is caught by the run's own words, since on_file carries the
+  roles either way); the drawn confirm and its freshness (2); the clock cap,
+  MAX_MINUTES, the browser budget on the step and its default (4); the steady
+  place and its re-judging (2); and the keep step, its condition, the data
+  commit's id, its spend-line dedupe, its cache copy and its reset to main (6).
 
 **Workday is one service, paced as one** (2026-11-16). Each Workday tenant is
 a host of its own, so the per-host gate (`ats._host_gate`) never paced
