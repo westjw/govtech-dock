@@ -158,12 +158,20 @@ def second_look(review: dict, today: str) -> bool:
     return False
 
 
+def ruled(k: str, rs: list, scope: dict) -> bool:
+    """Is there a ruling on this opening: on the role (keyed by its opening id) or on any
+    one of its requisitions (keyed by a posting id: the desk's scope door, admin.act_scope,
+    keys a person's ruling by the posting they saw, and build_board.out_of_scope reads it
+    first)? A person who ruled one requisition ruled on the role: nothing reads it again."""
+    return k in scope or any(p.get("id") in scope for p in rs or ())
+
+
 def pending(board: dict, scope: dict, reviews: dict, waiting=frozenset(), today: str | None = None) -> dict:
     """The openings nobody has ruled on or read yet, and the waiting ones due a second look."""
     today = today or dt.date.today().isoformat()
     return {k: rs for k, rs in board_default(board).items()
-            if k not in scope and (k not in reviews
-                                   or (k in waiting and second_look(reviews[k], today)))}
+            if not ruled(k, rs, scope) and (k not in reviews
+                                            or (k in waiting and second_look(reviews[k], today)))}
 
 
 def ads_for(want: dict, companies: dict) -> dict:
@@ -327,6 +335,9 @@ def plan(verdicts: list, board: dict, scope: dict, reviews: dict, held=frozenset
             bad.append((k, f"verdict {verdict!r} is not one of {', '.join(VERDICTS)}")); continue
         if k in scope:
             bad.append((k, "a ruling is already on file; a ruling is never overwritten")); continue
+        if ruled(k, on_board.get(k), scope):
+            bad.append((k, "a ruling on one of its requisitions is already on file (a person ruled the "
+                           "role); a ruling is never overwritten")); continue
         if k not in on_board:
             bad.append((k, "not an opening on the board's default")); continue
         if not why:

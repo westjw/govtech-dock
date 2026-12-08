@@ -1,0 +1,189 @@
+name: role-review
+
+# THE DAILY ROLE REVIEW, MOVED OFF THE OWNER'S MAC (owner, 2026-12-08: "fix please.
+# move the review to github"). It ran as a local scheduled task with Claude Code
+# agents and stopped every day at a permission prompt nobody answered: no role was
+# read from 2026-12-04. Here it runs after every successful nightly refresh, with
+# the model through the repository's own door (scripts/llm.py), and lands what it
+# reads through scope_review.py's journalled doors. scripts/review_roles.py says
+# how it reads; CLAUDE.md, "The daily review", says why.
+#
+# IT SPENDS THE OWNER'S API BALANCE: at most ROLE_REVIEW_MAX_USD a run (default
+# $2.00, checked before every call), and on the runs a refresh starts that is a
+# DAY'S cap (ROLE_REVIEW_PER_DAY: what the review spent today comes off it, so a
+# second refresh or a re-run cannot buy a second day). A request that comes back
+# with nothing stops the run. The key reaches ONE step, the review itself, and a
+# missing key fails the job (--require-key) instead of a green night that read
+# nothing. WHATEVER FAILS AFTER A CALL, the spend lines are kept (the last step).
+#
+# THE LOGS AND THE SUMMARY ARE PUBLIC. They carry titles, company names, verdicts,
+# reasons and counts (on the board anyway), never an ad, a page or a key.
+on:
+  workflow_run:
+    workflows:
+      - daily-refresh
+    types:
+      - completed
+  workflow_dispatch:
+    inputs:
+      max_usd:
+        description: "dollars this run may spend (default 2.00)"
+        required: false
+        default: "2.00"
+      dry_run:
+        description: "read and judge, write nothing but the spend log"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  # The same group as refresh, news and write-profiles: every job that commits
+  # into data/ queues behind the others, and the push below merges decision
+  # files record by record (merge_decisions.py), never -X theirs.
+  group: govtech-dock-data
+  cancel-in-progress: false
+
+jobs:
+  review:
+    # After a refresh that SUCCEEDED, on this repository's main (a run from
+    # anywhere else never reaches the key), or by hand.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.head_branch == 'main' &&
+       github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      TZ: America/New_York        # journal ids and the run's date key on the owner's clock
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          # main as it is NOW: the refresh this follows has already pushed
+          ref: main
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Self-test BEFORE spending anything
+        run: python scripts/selftest.py
+
+      - name: What this run may spend
+        # No key in this step, on purpose: llm.py --check says "nowhere" here,
+        # and the review step below is the only one handed it.
+        env:
+          ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
+          ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
+          ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
+        run: |
+          python scripts/llm.py --check
+          python scripts/review_roles.py --limits
+
+      - name: Read the new roles
+        id: review
+        # The review stops asking at ROLE_REVIEW_MAX_MINUTES (60) and lands what it
+        # read; this timeout is the backstop, well inside the job's, so the steps
+        # after it still run and keep the spend line.
+        timeout-minutes: 80
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ROLE_REVIEW_MAX_USD: ${{ inputs.max_usd }}
+          ROLE_REVIEW_DRY_RUN: ${{ inputs.dry_run }}
+          ROLE_REVIEW_PER_DAY: ${{ github.event_name == 'workflow_run' }}
+        run: |
+          python scripts/review_roles.py --require-key \
+            --summary "$GITHUB_STEP_SUMMARY" \
+            --commit-message "$RUNNER_TEMP/commit.txt" \
+            --alarm "$RUNNER_TEMP/alarm.txt" \
+            --github-output "$GITHUB_OUTPUT"
+
+      - name: What it cost
+        run: python scripts/llm.py --spend
+
+      - name: Redraw the board
+        # ONLY WHEN THE REVIEW LANDED SOMETHING (never on a dry run, which lands
+        # nothing): a night that read nothing commits its spend line and nothing
+        # else, not a board and a hundred detail files redrawn for no reason.
+        if: ${{ steps.review.outputs.landed == 'true' }}
+        run: python scripts/quick_rebuild.py --write
+
+      - name: Self-test what the review wrote
+        # A FAILURE HERE PUSHES NOTHING the review wrote: the commit step below
+        # never runs, and the last step keeps the spend line alone.
+        if: ${{ steps.review.outputs.landed == 'true' }}
+        run: python scripts/selftest.py
+
+      - name: Commit the review
+        id: commit
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
+          if [ "$DRY_RUN" = "true" ]; then
+            # a dry run keeps the bill and nothing else
+            git add -- data/llm_log.jsonl
+          else
+            # everything the run changed under data/, then held to the list of
+            # what the review writes: never a hand-written list of names (the
+            # journal prunes into whichever archive files main uses)
+            git add -A -- data
+          fi
+          ALLOWED='^data/(scope_decisions\.json|scope_reviews\.json|scope_profiles\.json|held_roles\.json|board\.json|llm_log\.jsonl|admin_journal\.jsonl|journal_archive/[^/]+|detail/[^/]+)$'
+          EXTRA=$(git diff --cached --name-only | grep -Ev "$ALLOWED" || true)
+          if [ -n "$EXTRA" ]; then
+            echo "refusing to commit what the review does not write:"
+            echo "$EXTRA"
+            git reset -q
+            exit 1
+          fi
+          if git diff --cached --quiet; then
+            echo "nothing new to commit"
+            exit 0
+          fi
+          git commit -F "$RUNNER_TEMP/commit.txt"
+          git pull --rebase origin main \
+            || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
+          git push
+
+      - name: Sound the alarm if the model stopped answering
+        # AFTER the push, so what was read is kept; a failed run emails the owner.
+        run: |
+          if [ -f "$RUNNER_TEMP/alarm.txt" ]; then
+            cat "$RUNNER_TEMP/alarm.txt"
+            exit 1
+          fi
+
+      - name: Keep the bill when the review was not committed
+        # THE SPEND IS KEPT WHATEVER FAILED. llm.py appends a line per call to
+        # data/llm_log.jsonl; a run that fails after spending (the review's door
+        # refusing, the self-test after it, a timeout, a cancel, a rebase only a
+        # person can settle) would lose those lines with the runner, and the
+        # month's record would under-count what the Console billed. Here they go
+        # to main alone, on main as it is now: nothing else the run wrote.
+        if: ${{ always() && steps.commit.outcome != 'success' }}
+        run: |
+          git config user.name "govtech-dock-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git rebase --abort 2>/dev/null || true
+          cp data/llm_log.jsonl "$RUNNER_TEMP/spend.mine"
+          git fetch -q origin main
+          git reset -q --hard origin/main
+          # the lines this run added: the ones main does not have
+          grep -vxF -f data/llm_log.jsonl "$RUNNER_TEMP/spend.mine" > "$RUNNER_TEMP/spend.new" || true
+          if [ ! -s "$RUNNER_TEMP/spend.new" ]; then
+            echo "nothing was spent that main does not already record"
+            exit 0
+          fi
+          cat "$RUNNER_TEMP/spend.new" >> data/llm_log.jsonl
+          git add -- data/llm_log.jsonl
+          git commit -q -m "Role review $(date +%F): not committed; its spend log only ($(wc -l < "$RUNNER_TEMP/spend.new" | tr -d ' ') line(s))"
+          git pull --rebase origin main \
+            || (python scripts/merge_decisions.py --resolve && GIT_EDITOR=true git rebase --continue)
+          git push
