@@ -9177,7 +9177,11 @@ produced nothing", which the board counts as not read.
   `page_reader.on_file` (fresh answers for the board's own address on the
   company's own site, robots.txt asked, not read tonight), and a cache that
   cannot be written no longer takes the night's reads with it
-  (`check_a_reader_that_crashes_carries_what_is_on_file`).
+  (`check_a_reader_that_crashes_carries_what_is_on_file`). Each of on_file's
+  three guards has a fixture company only it keeps out - a website moved off
+  the board's host, a board inside another record's website, a page
+  robots.txt now refuses - since with all three deleted the check passed
+  (review, 2026-12-08).
 - **A place on file is kept while the page shows it** (`Reader._steady`,
   `check_page_reader_keeps_a_place_the_page_still_shows`). A posting's id
   hashes its place, and a page that lists roles is asked again when it

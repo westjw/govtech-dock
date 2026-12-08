@@ -88580,6 +88580,13 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
     build_board carries page_reader.on_file (what read_boards would have
     carried: fresh, the board's own address, the company's own site), and a
     cache that cannot be written no longer takes the night's reads with it.
+
+    EACH OF on_file's GUARDS HAS A COMPANY ONLY IT KEEPS OUT (review,
+    2026-12-08: with all three deleted this check passed). x4's website moved
+    off its board's host (theirs); x5's board is inside the part of the site
+    that is x7's website (closer_claim); robots.txt now keeps us off x6's page
+    (_barred, stubbed). Each has a fresh answer on file for its own address,
+    and none is carried.
     """
     import page_reader as pr
     errors = 0
@@ -88593,7 +88600,11 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
                  website=f"https://x{i}.example.invalid",
                  ats={"type": "html", "ref": f"https://x{i}.example.invalid/careers"})
         return c
-    cos = [co(1), co(2), co(3)]
+    cos = [co(1), co(2), co(3), co(4), co(5), co(6), co(7)]
+    cos[3]["website"] = "https://x4-renamed.example.invalid"          # moved off the board's host
+    cos[4]["ats"]["ref"] = "https://x5.example.invalid/x7/careers"    # inside x7's website
+    cos[6].update(website="https://x5.example.invalid/x7",
+                  ats={"type": "html", "ref": "https://x5.example.invalid/x7/jobs"})
     today = dt.date.today()
     yday = (today - dt.timedelta(days=1)).isoformat()
     old = (today - dt.timedelta(days=pr.FRESH_DAYS + 1)).isoformat()
@@ -88606,7 +88617,9 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
     # x1 read yesterday: carried. x2 read longer ago than FRESH_DAYS: not. x3's
     # entry is for an address its board is no longer at: not.
     cache = {cos[0]["id"]: entry(cos[0], yday), cos[1]["id"]: entry(cos[1], old),
-             cos[2]["id"]: entry(cos[2], yday, "https://x3.example.invalid/old-careers")}
+             cos[2]["id"]: entry(cos[2], yday, "https://x3.example.invalid/old-careers"),
+             # x4, x5, x6: fresh, for their own address, and each held out by one guard
+             **{c["id"]: entry(c, yday) for c in cos[3:6]}}
     pages = {c["ats"]["ref"]: {"plain": _pr_view(_PR_LISTING, url=c["ats"]["ref"])} for c in cos}
     files = {n: None for n in _BOARD_INPUTS if n != "manual.json"}
     files.update({"companies.json": cos, "board.json": {"organizations": [], "postings": []}})
@@ -88617,7 +88630,7 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
                                                                "save_cache")):
             with _board_sandbox(files) as tmp:
                 os.environ["PAGE_READER"] = "1"
-                with _pr_world(pages, lambda user: None):
+                with _pr_world(pages, lambda user: None, allowed=lambda u: "//x6." not in u):
                     pr.CACHE = tmp / "page_reads.json"
                     pr.save_cache(cache)
                     real_fn = getattr(pr, broken)
@@ -88645,7 +88658,9 @@ def check_a_reader_that_crashes_carries_what_is_on_file() -> int:
             errors += fail(f"the page reader ended outside its per-page net ({label}): the board "
                            f"shows {rows}, page_read {read} ({said.strip()[-160:]!r}). The role "
                            f"read yesterday stands, marked who read it; an answer older than "
-                           f"FRESH_DAYS, or for an address the board is no longer at, does not")
+                           f"FRESH_DAYS, for an address the board is no longer at, off the "
+                           f"company's own site (x4), inside another record's website (x5) or "
+                           f"for a page robots.txt now refuses (x6), does not")
     said = seen.get("its order raised", ([], {}, ""))[2]
     if "page reader: failed" not in said or "1 answer(s) on file carried" not in said:
         errors += fail(f"a reader that crashed says {said.strip()[-160:]!r}: the night says it "
