@@ -75,10 +75,10 @@ what the review spent today comes off it, so a second refresh cannot buy a secon
 day; a DRY RUN's calls are logged under kinds of their own (DRY_RUN_KIND) and never
 come off it, since a dry run lands nothing and so buys none of the day's reading. A
 stop leaves the rest for tomorrow, and a run its cap stops before its FIRST call says
-so first in its summary (NOTHING WAS READ) and in a warning on the run. NO KEY IS NOT AN ERROR on a person's
-machine (llm.py's rule): nothing is asked, nothing is fetched, nothing changes, and
-the run exits 0 saying so; in CI (--require-key) it is a missing secret, and the run
-fails loudly instead of going green having read nothing.
+so first in its summary (NOTHING WAS READ) and in a warning on the run. NO KEY IS NOT
+AN ERROR on a person's machine (llm.py's rule): nothing is asked, nothing is fetched,
+nothing changes, and the run exits 0 saying so; in CI (--require-key) it is a missing
+secret, and the run fails loudly instead of going green having read nothing.
 
 PUBLIC OUTPUT. The repository, its Actions logs and the job summary are public.
 They carry titles, company names, verdicts, reasons and counts, which are on the

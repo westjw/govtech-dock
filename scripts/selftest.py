@@ -18402,7 +18402,9 @@ def check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_noth
     with its env mapping) run under bash -eo pipefail in a throwaway clone of a
     throwaway origin: the limit night pushes nothing and exits 0; a billed night that
     landed nothing, and a night with a line that is not JSON, push their lines; a
-    night that landed verdicts pushes them even when its new lines bill $0."""
+    night that landed verdicts pushes them even when its new lines bill $0. And the
+    alarm step right after it (no condition of its own) still exits non-zero on the
+    review's alarm file and 0 without it."""
     import llm
     errors = 0
     lines = [json.dumps({"usd": 0.0}), json.dumps({"usd": 0.0001}), "{not json", json.dumps({"kind": "x"}),
@@ -18479,6 +18481,22 @@ def check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_noth
                            f"landed nothing and billed nothing pushes nothing (the alarm still fails the run), "
                            f"and every billed or unreadable line, and every verdict, is pushed. "
                            f"{(r.stdout + r.stderr).strip()[-300:]}")
+    # AND THE ALARM STILL FAILS THE RUN: the step after the commit, with no condition of its
+    # own (so it runs after a commit that pushed nothing), exits non-zero on the alarm file
+    i = steps.index(step)
+    alarm = steps[i + 1] if i + 1 < len(steps) else {}
+    rcs = []
+    for ring in (True, False):
+        with tempfile.TemporaryDirectory(prefix="selftest-rr-alarm-") as t:
+            if ring:
+                (pathlib.Path(t) / "alarm.txt").write_text("role review: the model did not answer\n")
+            rcs.append(subprocess.run(["bash", "-eo", "pipefail", "-c", alarm.get("run") or "exit 1"], cwd=t,
+                                      env={"PATH": os.environ.get("PATH", ""), "RUNNER_TEMP": t},
+                                      capture_output=True, text=True).returncode)
+    if alarm.get("if") or '"$RUNNER_TEMP/alarm.txt"' not in (alarm.get("run") or "") or rcs[0] == 0 or rcs[1] != 0:
+        errors += fail(f"the step after role-review.yml's commit ({alarm.get('name')!r}, if {alarm.get('if')!r}) "
+                       f"exited {rcs} with and without the review's alarm: it runs after every commit step that "
+                       f"succeeded and fails the run when the model stopped answering")
     return errors
 
 
