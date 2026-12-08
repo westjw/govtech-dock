@@ -1914,6 +1914,122 @@ def check_the_front_page_is_whole_and_public() -> int:
     return errors
 
 
+def check_the_front_page_tickers_fill_from_the_board() -> int:
+    """The front page's two lanes, stamped at build time (owner, 2026-12-08:
+    "a ticker of the new jobs posted recently and the conferences that are
+    happening that week", each job "title, company, salary if you got it").
+
+    The page runs no script, so build_site.fill_landing writes the items in.
+    This is the only place board rows reach a page anyone can read without a
+    sign-in, so what it may carry is held exactly: a role's title, company and
+    stated pay, placed in the US, one per company, newest first; this week's
+    conferences, or the next ones on a week with none; every item a sign-in
+    link back to that role or that conference's page; the second, looping
+    copy out of the tab order; a lane with nothing for tonight dropped whole.
+    """
+    import urllib.parse
+    import build_site as bs
+    errors = 0
+    src = (ROOT / "landing.html").read_text()
+    for name in ("jobs", "conferences"):
+        if src.count(f"<!--ticker:{name}--><!--/ticker:{name}-->") != 2:
+            errors += fail(f"landing.html's {name} lane is not two empty ticker:{name} marker pairs; "
+                           f"the build fills them, and a role pasted in by hand would never change")
+    if "<!--ticker:conferences-label-->" not in src:
+        errors += fail("landing.html lost the conferences lane's label marker")
+
+    def post(i, company, first_seen, *, us=True, comp=None, title=None):
+        return {"id": f"{company}::{title or f'Role {i}'}::{i}", "company_id": company,
+                "company": company.title(), "title": title or f"Role {i}", "first_seen": first_seen,
+                "is_us": us, "comp": comp}
+
+    pay = {"min": 90000, "max": 120000, "period": "year", "currency": "USD"}
+    board = {"generated": "2026-12-09T05:31:00Z", "postings": [
+        post(1, "acme", "2026-12-01"),
+        post(2, "acme", "2026-12-09", comp=pay, title='Engineer <b>"&</b>'),
+        post(3, "beta", "2026-12-09"),
+        post(4, "gamma", "2026-12-08", us=False),
+        post(5, "delta", "2026-12-07", us=None),
+        post(6, "omega", "2026-12-03"),
+    ] + [post(10 + i, f"fill{i:02d}", "2026-11-01") for i in range(30)],
+        "conferences": [
+            {"tag": "Week One 2026", "name": "Week One", "dates": "December 7-8, 2026", "city": "Anchorage, AK"},
+            {"tag": "Week Two 2026", "name": "Week & Two", "dates": "December 13, 2026", "city": ""},
+            {"tag": "Later 2027", "name": "Later", "dates": "January 5-7, 2027", "city": "Austin, TX"},
+            {"tag": "Undated", "name": "Undated", "dates": None, "city": "Dover, DE"},
+            {"tag": "Two Dates", "name": "Two Dates", "dates": "Sponsorship opens May 1; conference December 9, 2026"},
+            {"tag": "Past 2026", "name": "Past", "dates": "December 1-5, 2026", "city": "Reno, NV"},
+        ]}
+    page = bs.fill_landing(bs.sign_in_version(src, False), board)
+
+    def lane(cls):
+        return [re.findall(rf'<li class="{cls}">.*?</li>', grp)
+                for grp in re.findall(rf'<ul class="(?:board|cons)-grp"(?: aria-hidden="true")?>(.*?)</ul>', page, re.S)
+                if f'class="{cls}"' in grp]
+
+    jobs = lane("job")
+    if len(jobs) != 2 or jobs[0] != [re.sub(r' tabindex="-1"', "", li) for li in jobs[1]]:
+        errors += fail("the jobs lane is not one list stamped twice, the second only differing by tabindex")
+    elif any('tabindex="-1"' not in li for li in jobs[1]) or any("tabindex" in li for li in jobs[0]):
+        errors += fail("the jobs lane's looping copy keeps its links in the tab order (or the first lost them)")
+    hidden = re.findall(r'<ul class="board-grp"( aria-hidden="true")?>', page)
+    if hidden != ["", ' aria-hidden="true"']:
+        errors += fail(f"the jobs lane's second list is not aria-hidden: {hidden}")
+    first = jobs[0] if jobs else []
+    if len(first) != bs.TICKER_JOBS:
+        errors += fail(f"the jobs lane holds {len(first)} roles, not {bs.TICKER_JOBS}")
+    companies = [re.search(r'<span class="sr"> at </span>([^<]*)</span>', li).group(1) for li in first]
+    if len(set(companies)) != len(companies):
+        errors += fail(f"the jobs lane shows a company twice: {companies}")
+    if companies[:2] != ["Acme", "Beta"] or "Gamma" in companies or "Delta" in companies:
+        errors += fail(f"the jobs lane is not newest first, one per company, placed in the US only: {companies[:6]}")
+    if first and ('Engineer &lt;b&gt;&quot;&amp;&lt;/b&gt;' not in first[0] or "<b>" in first[0]):
+        errors += fail("a role's title reaches the public page unescaped")
+    if first and ('<span class="job-p"><span class="sr">, pay </span>$90k – $120k</span>' not in first[0]):
+        errors += fail("the pay a posting states is not on its ticker item")
+    if any("job-p" in li for li in first[1:]):
+        errors += fail("a role with no stated pay shows a pay tag (leave it out, never a dash)")
+    want = "https://sledjobs.com/signin?to=" + urllib.parse.quote(
+        "/?role=" + urllib.parse.quote("acme::Engineer <b>\"&</b>::2", safe=""), safe="")
+    if first and f'href="{html.escape(want, quote=True)}"' not in first[0]:
+        errors += fail("a ticker role does not link to the sign-in returning to that role (/?role=<id>)")
+
+    cons = lane("conf")
+    names = [re.search(r'class="conf-n">([^<]*)<', li).group(1) for li in (cons[0] if cons else [])]
+    if names != ["Week One", "Week &amp; Two"] or len(cons) != 2:
+        errors += fail(f"this week's conferences are not the lane, in order and escaped: {names}")
+    if 'cons-lab-t">Conferences this week<' not in page:
+        errors += fail("the conferences lane is not labelled for this week")
+    if cons and ('href="https://sledjobs.com/signin?to=%2Fe%2Fweek-one-2026"' not in cons[0][0]
+                 or "conf-c" in cons[0][1]):
+        errors += fail("a conference item does not link to its page, or shows an empty city")
+    if re.search(r"<!--/?(ticker|lane|google)", page):
+        errors += fail("a ticker, lane or google marker reached the visitor")
+    bare = re.sub(r'<span class="job-p">.*?</span></span>', "", page.split("<body>", 1)[-1])
+    if re.search(r"\b\d{1,3}(?:,\d{3})+\b", re.sub(r"<[^>]+>", " ", bare)):
+        errors += fail("the filled front page sells a count outside a role's stated pay")
+    if re.search(r"<script|\son[a-z]+\s*=|javascript:", page, re.I):
+        errors += fail("the filled front page carries a script")
+
+    nxt = bs.fill_landing(src, dict(board, generated="2026-12-16T05:00:00Z"))
+    if 'cons-lab-t">Next conferences<' not in nxt or "Later" not in nxt or "Week One" in nxt:
+        errors += fail("on a week with no conferences the lane does not show the next ones")
+    empty = bs.fill_landing(src, {"generated": "2026-12-09T05:00:00Z", "postings": [], "conferences": []})
+    if 'id="cons-title"' in empty or '<div class="hero-board">' in empty or 'id="jobs-title"' in empty:
+        errors += fail("a lane with nothing for tonight is still drawn (an empty board on the front door)")
+    try:
+        bs.fill_landing(src.replace("<!--ticker:jobs--><!--/ticker:jobs-->", "", 1), board)
+        errors += fail("a landing page missing a ticker marker ships anyway")
+    except SystemExit:
+        pass
+    real = json.loads((ROOT / "data" / "board.json").read_text())
+    if not bs.ticker_jobs(real):
+        errors += fail("tonight's board puts no role on the front page's ticker")
+    if bs.fill_landing(src, real) != bs.fill_landing(src, real):
+        errors += fail("one board does not always build one front page")
+    return errors
+
+
 def check_continue_with_google_waits_for_its_own_door() -> int:
     """"Continue with Google" on the landing page and the sign-in page.
 
@@ -2029,8 +2145,9 @@ def check_continue_with_google_waits_for_its_own_door() -> int:
         shipped = (tmp / "landing.html").read_text()
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+    board = json.loads((ROOT / "data" / "board.json").read_text())
     if ("<!--google-" in shipped or "<!--/google-" in shipped
-            or shipped != bs.sign_in_version(page, bs.google_sign_in())):
+            or shipped != bs.fill_landing(bs.sign_in_version(page, bs.google_sign_in()), board)):
         errors += fail("the build ships landing.html with both versions in it: /landing shows "
                        "every changed line twice to a signed-in person")
     # the card on the site's own address carries the address box itself
@@ -91337,6 +91454,7 @@ def main() -> int:
     errors += check_a_pay_range_with_no_period_is_not_published()
     errors += check_the_supplier_export_follows_every_intake()
     errors += check_the_front_page_is_whole_and_public()
+    errors += check_the_front_page_tickers_fill_from_the_board()
     errors += check_continue_with_google_waits_for_its_own_door()
     errors += check_our_own_sign_in_proves_the_address_and_opens_only_the_boards()
     errors += check_job_hunter_signs_in_with_sled_jobs()

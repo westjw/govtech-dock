@@ -3662,10 +3662,144 @@ def sign_in_version(html: str, google: bool) -> str:
     return re.sub(rf"<!--/?google-{keep}-->", "", html)
 
 
-def ship_file(name: str, out: pathlib.Path) -> None:
-    """One of SHIP into the output, landing.html with its sign-in chosen."""
+# THE FRONT PAGE'S TWO TICKERS (owner, 2026-12-08: "can we get some of the new
+# jobs shown on there every day and the upcoming conferences? have like a
+# ticker of the new jobs posted recently and the conferences that are
+# happening that week"; each job shows "title, company, salary if you got it").
+#
+# The page runs no script, so the lanes are written into it when the site is
+# built, from that night's board: the nightly crawl commits board.json, Pages
+# rebuilds, and the front page carries the new roles. This is the one place
+# board rows reach a page a visitor with no sign-in can read, so it carries
+# only what the owner named: a role's title, its company and the pay the
+# posting states. Each item links to the sign-in, which returns the person to
+# that role or that conference's page.
+TICKER_JOBS = 18          # the newest roles on the front page, one per company
+TICKER_WEEK_MAX = 12      # conferences in this week's lane at most
+TICKER_NEXT = 4           # the next ones, shown on a week with none
+_TICKER_GO = ('<svg class="job-go" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" '
+              'fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" '
+              'stroke-linejoin="round"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>')
+
+
+def ticker_jobs(board: dict, n: int = TICKER_JOBS) -> list:
+    """The newest roles for the front page: placed in the US (a showcase names
+    no role abroad or unplaced), one per company, newest first; within a day
+    those that state their pay first, then in an order drawn fresh for each
+    board day, so the same companies do not lead every night (A-Z would put
+    the A's first for good). The draw hangs on the board's date alone: one
+    board always builds one page. Every row on board.json is a SLED role
+    (2026-12-08), so nothing else is filtered."""
+    import hashlib
+    day = _board_day(board).isoformat()
+    rows = [p for p in board.get("postings") or []
+            if p.get("is_us") is True and p.get("title") and p.get("company")
+            and p.get("company_id") and p.get("id")]
+    rows.sort(key=lambda p: hashlib.sha256(f"{day}|{p['id']}".encode()).hexdigest())
+    rows.sort(key=lambda p: bool(_pay_text(p.get("comp"))), reverse=True)
+    rows.sort(key=lambda p: str(p.get("first_seen") or "")[:10], reverse=True)
+    seen, out = set(), []
+    for p in rows:
+        if p["company_id"] in seen:
+            continue
+        seen.add(p["company_id"])
+        out.append(p)
+        if len(out) >= n:
+            break
+    return out
+
+
+def ticker_conferences(cons: list, today: dt.date) -> tuple[str, list]:
+    """("week", the conferences on this Monday-to-Sunday week) or ("next", the
+    next few to start after it), each a (row, (first day, last day)). Dates
+    are read by _ics_range only, so an event whose dates will not parse, or
+    are not announced, is never placed on a week."""
+    mon = today - dt.timedelta(days=today.weekday())
+    sun = mon + dt.timedelta(days=6)
+    dated = []
+    for c in cons:
+        r = _ics_range(c.get("dates") or "")
+        if r and c.get("tag") and (c.get("name") or c.get("tag")):
+            dated.append((c, r))
+    key = lambda x: (x[1][0], str(x[0].get("name") or x[0]["tag"]).lower())  # noqa: E731
+    week = sorted(((c, r) for c, r in dated if r[0] <= sun and r[1] >= mon), key=key)
+    if week:
+        return "week", week[:TICKER_WEEK_MAX]
+    return "next", sorted(((c, r) for c, r in dated if r[0] > sun), key=key)[:TICKER_NEXT]
+
+
+def _signin_to(path: str) -> str:
+    """The sign-in, returning the person to `path` (functions/_to.js keeps it on this site)."""
+    return "https://sledjobs.com/signin?to=" + urllib.parse.quote(path, safe="")
+
+
+def _ticker_job(p: dict, still: bool) -> str:
+    e = lambda v: html.escape(str(v), quote=True)  # noqa: E731
+    href = _signin_to("/?role=" + urllib.parse.quote(str(p["id"]), safe=""))
+    pay = _pay_text(p.get("comp"))
+    pay = f'<span class="job-p"><span class="sr">, pay </span>{e(pay)}</span>' if pay else ""
+    tab = ' tabindex="-1"' if still else ""
+    return (f'<li class="job"><a href="{e(href)}"{tab}><span class="job-t">{e(p["title"])}</span>'
+            f'<span class="job-c"><span class="sr"> at </span>{e(p["company"])}</span>{pay}{_TICKER_GO}</a></li>')
+
+
+def _ticker_conf(c: dict, still: bool) -> str:
+    e = lambda v: html.escape(str(v), quote=True)  # noqa: E731
+    href = _signin_to(f"/e/{_slugify(c['tag'])}")
+    city = (f'<span class="conf-c"><span class="sr">, </span>{e(c["city"])}</span>'
+            if str(c.get("city") or "").strip() else "")
+    tab = ' tabindex="-1"' if still else ""
+    return (f'<li class="conf"><a href="{e(href)}"{tab}><span class="conf-n">{e(c.get("name") or c["tag"])}</span>'
+            f'<span class="conf-d"><span class="sr">, </span>{e(c["dates"])}</span>{city}</a></li>')
+
+
+def _board_day(board: dict) -> dt.date:
+    """The day the board was read: the week the conferences lane is for. The
+    board's own date, not the clock's, so one board always builds one page."""
+    try:
+        return dt.date.fromisoformat(str(board.get("generated") or "")[:10])
+    except ValueError:
+        return dt.datetime.now(dt.timezone.utc).date()
+
+
+def fill_landing(page: str, board: dict) -> str:
+    """landing.html with its two lanes stamped from `board`. Each lane's items
+    sit twice between its markers (the second list is aria-hidden, so its
+    links leave the tab order); a lane with nothing for tonight is dropped
+    whole. A page whose markers are not all there stops the build: it would
+    ship a front page with an empty board on it."""
+    jobs = ticker_jobs(board)
+    when, cons = ticker_conferences(board.get("conferences") or [], _board_day(board))
+    lanes = {"jobs": [lambda still, p=p: _ticker_job(p, still) for p in jobs],
+             "conferences": [lambda still, c=c: _ticker_conf(c, still) for c, _ in cons]}
+    for name, items in lanes.items():
+        marks = re.findall(rf"<!--ticker:{name}-->.*?<!--/ticker:{name}-->", page, flags=re.S)
+        lane = re.findall(rf"<!--lane:{name}-->.*?<!--/lane:{name}-->", page, flags=re.S)
+        if len(marks) != 2 or len(lane) != 1 or not all(m in lane[0] for m in marks):
+            raise SystemExit(f"landing.html has lost its {name} lane's markers (two ticker:{name} "
+                             f"inside one lane:{name}); refusing to ship a front page without it")
+        if not items:
+            page = page.replace(lane[0], "")
+            continue
+        # the first copy is the one read and tabbed through; the second, in the
+        # aria-hidden list, only carries the loop round, so its links take no focus
+        before, between, after = re.split(rf"<!--ticker:{name}-->.*?<!--/ticker:{name}-->", page, flags=re.S)
+        page = (before + "\n" + "\n".join(f(False) for f in items) + "\n"
+                + between + "\n" + "\n".join(f(True) for f in items) + "\n" + after)
+        page = re.sub(rf"<!--/?lane:{name}-->", "", page)
+    label = "Conferences this week" if when == "week" else "Next conferences"
+    page = re.sub(r"<!--ticker:conferences-label-->.*?<!--/ticker:conferences-label-->", label, page, flags=re.S)
+    return page
+
+
+def ship_file(name: str, out: pathlib.Path, board: dict | None = None) -> None:
+    """One of SHIP into the output, landing.html with its sign-in chosen and
+    its two tickers filled from `board` (data/board.json when not given)."""
     if name == "landing.html":
-        (out / name).write_text(sign_in_version((ROOT / name).read_text(), google_sign_in()))
+        if board is None:
+            board = json.loads((ROOT / "data" / "board.json").read_text())
+        page = sign_in_version((ROOT / name).read_text(), google_sign_in())
+        (out / name).write_text(fill_landing(page, board))
     else:
         shutil.copy2(ROOT / name, out / name)
 
@@ -3880,7 +4014,7 @@ def main() -> int:
     (out / "data").mkdir(parents=True)
 
     for name in SHIP:
-        ship_file(name, out)
+        ship_file(name, out, board_src)
 
     # the mascot: favicon, hero and the four expression heads
     mascot = ROOT / "assets" / "mascot"

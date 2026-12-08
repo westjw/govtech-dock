@@ -1256,6 +1256,24 @@ subscribe", and anyone may sign in, free (email and one-time code).
 - The sign-in page every other path gets is option 1 of that canvas: it names
   nothing about the page asked for. Two actions on the landing: Sign in
   (`to=/`) and Subscribe to job alerts (`to=/alerts`).
+- **The front page has two tickers since 2026-12-08** (owner: "have like a
+  ticker of the new jobs posted recently and the conferences that are
+  happening that week", each job "title, company, salary if you got it",
+  "jazz the page up"; then "lay off the conference theme", "i like b"). The
+  design is the arrivals board: "Now hiring" rolls the newest roles, and
+  "Conferences this week" crawls under the hero. NO expo-hall, booth, badge,
+  lanyard or registration-desk theme anywhere on it (his word). The page runs
+  no script, so `build_site.fill_landing()` stamps both lanes into it when the
+  site is built, from that night's board: up to `TICKER_JOBS` roles placed in
+  the US, one per company, newest `first_seen` first (pay-stating first within
+  a day, then an order drawn from the board's date so the same companies do
+  not always lead); the conferences on the board day's Monday-Sunday week, or
+  the next `TICKER_NEXT` labelled "Next conferences". Each item is a sign-in
+  link to `/?role=<id>` or `/e/<slug>`. This is the ONE place board rows reach
+  a page anyone can read: a role's title, company and stated pay, nothing
+  else (the stated pay is not a "count"). `landing.html` keeps the
+  `ticker:`/`lane:` markers EMPTY; never paste roles in by hand. Guard:
+  `check_the_front_page_tickers_fill_from_the_board`.
 - **The `/admin` door checks a ROLE** (`functions/_roles.js` `whoIs`, owner or
   admin on the Users board). A verified sign-in no longer means the owner
   listed you; before this, any signed-in person could read every queue, the
