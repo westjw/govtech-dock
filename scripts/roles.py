@@ -179,6 +179,11 @@ HOLD_BUYERS = ("mixed", "business-first")
 # answer per company is hold_for(); build_board.out_of_scope() applies it, for the
 # crawl and the redraw alike.
 STAFF_SHOW_BUYERS = ("government-first",)
+# THE BOARD'S SCOPE, BY NAME (2026-12-08). The crawl writes it into every data/history
+# snapshot and --rescope into data/gate_rebaseline.json, so the site's gate can tell a
+# night drawn under this rule from one drawn by older code (build_site._gate_week).
+# BUMP IT, and re-run `build_site.py --rescope`, whenever the scope rule changes on purpose.
+BOARD_SCOPE = "every-sled-role-2026-12-08"
 
 
 def held_companies(profiles) -> set:

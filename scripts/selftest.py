@@ -41940,16 +41940,22 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
     """
     import build_site, json as _json, tempfile, shutil
     import pathlib as _pl
+    import roles as _roles
     errors = 0
     real = build_site.ROOT
     tmp = _pl.Path(tempfile.mkdtemp())
     hist = tmp / "data" / "history"
     hist.mkdir(parents=True)
     build_site.ROOT = tmp
+    # the crawl writes the scope rule's name into each snapshot; older code wrote none
+    scope = _roles.BOARD_SCOPE
+    old_week = ("2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06",
+                "2026-12-07", "2026-12-08")
 
-    def snap(d, n, h):
+    def snap(d, n, h, scoped=True):
         (hist / f"{d}.json").write_text(_json.dumps(
-            {"date": d, "ids": [f"p{i}" for i in range(n)], "hiring": h}))
+            dict({"date": d, "ids": [f"p{i}" for i in range(n)], "hiring": h},
+                 **({"scope": scope} if scoped else {}))))
 
     def board(n, h, unreadable=()):
         # posting ids carry their company, as the crawl's do ("cid::title::hash")
@@ -41966,16 +41972,15 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
 
     def record(**kw):
         rec = {"on": "2026-12-08", "by": "the owner", "why": "every SLED role",
-               "postings": 3000, "hiring": 375,
+               "scope": scope, "postings": 3000, "hiring": 375,
                "companies": {f"o{i}": 8 for i in range(375)}}
         rec.update(kw)
         (tmp / "data" / "gate_rebaseline.json").write_text(_json.dumps(rec))
 
     try:
         # the old week: about 15,000 postings at 680 companies; tonight's (12-09) is last
-        for d in ("2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06",
-                  "2026-12-07", "2026-12-08"):
-            snap(d, 15000, 680)
+        for d in old_week:
+            snap(d, 15000, 680, scoped=False)
         snap("2026-12-09", 3000, 375)
         if legs(board(3000, 375)) != (True, True):
             errors += fail("with no rescope record the gate no longer refuses a board falling "
@@ -42024,15 +42029,79 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
         if build_site.previous_snapshot() != ("2026-12-09", 3500):
             errors += fail(f"the week after a rescope reads {build_site.previous_snapshot()}, "
                            f"not its own best night")
+        # AN OLD-SCOPE NIGHT DATED AFTER THE RECORD IS STILL THE OLD SCOPE (2026-12-08). The
+        # old code's nightly can run after the record is written and before the change
+        # merges: its 2026-12-09 snapshot (about 15,000 ids, no `scope`) would otherwise
+        # become the baseline and refuse the rescoped board for a week.
+        for d in hist.glob("*.json"):
+            d.unlink()
+        for d in old_week:
+            snap(d, 15000, 680, scoped=False)
+        snap("2026-12-09", 15116, 684, scoped=False)        # the old code, after `on`
+        snap("2026-12-10", 3000, 375)                       # tonight, the new code
+        record()
+        got = build_site.sanity_check(board(3000, 375))
+        if got or build_site.previous_snapshot() != ("2026-12-08", 3000):
+            errors += fail(f"an old-scope snapshot dated after the record (no `scope`, 15,116 "
+                           f"ids) became the gate's baseline: {build_site.previous_snapshot()}, "
+                           f"{got}")
+        # and one marked with ANOTHER scope's name is not this scope's either
+        (hist / "2026-12-09.json").write_text(_json.dumps(
+            {"date": "2026-12-09", "ids": [f"p{i}" for i in range(15116)], "hiring": 684,
+             "scope": "sellers-only"}))
+        if build_site.sanity_check(board(3000, 375)):
+            errors += fail("a snapshot drawn under another scope's name counted in the week "
+                           "after a rescope")
+        # the record still falls away once SEVEN nights drawn under its scope fill the week
+        # (the old-scope night in it does not count toward them). Nights a little under the
+        # record, so whether its counts still stand in shows in the baseline.
+        for n, d in enumerate(("2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13",
+                               "2026-12-14", "2026-12-15")):
+            snap(d, 2900 + n, 370)
+        snap("2026-12-16", 2900, 370)                       # tonight
+        if build_site.previous_snapshot() != ("2026-12-08", 3000):
+            errors += fail(f"with six nights under the record's scope and one old-scope night "
+                           f"in the week, the record no longer stands in "
+                           f"({build_site.previous_snapshot()})")
+        snap("2026-12-16", 2906, 370)
+        snap("2026-12-17", 2900, 370)                       # tonight
+        if build_site.previous_snapshot() != ("2026-12-16", 2906):
+            errors += fail(f"seven nights under the record's scope did not take the record out "
+                           f"of the week ({build_site.previous_snapshot()}): it must fall away")
+        # the crawl must write the marker, or no night after a rescope ever counts and the
+        # record pins the gate to its own counts for good. Source-level, as the hiring leg's
+        # writer is checked: the write happens at the end of a long crawl.
+        import inspect as _insp
+        import build_board as _bb
+        bsrc = "\n".join(l.split("#")[0] for l in _insp.getsource(_bb).splitlines())
+        if '"scope": roles.BOARD_SCOPE' not in bsrc:
+            errors += fail("build_board no longer writes `scope` (roles.BOARD_SCOPE) into the "
+                           "history snapshot, so after a rescope no night counts and the gate "
+                           "stays pinned to the record")
         # A RECORD THAT IS NOT WHOLE EXCUSES NOTHING (the gate refuses, the safe side)
         for d in hist.glob("*.json"):
             d.unlink()
-        for d in ("2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06",
-                  "2026-12-07", "2026-12-08"):
-            snap(d, 15000, 680)
+        for d in old_week:
+            snap(d, 15000, 680, scoped=False)
         snap("2026-12-09", 3000, 375)
+        today = dt.date.today()
+        # TOMORROW IS A REAL DAY: a clock in another timezone writes it (2026-12-08)
+        record(on=(today + dt.timedelta(days=1)).isoformat())
+        if legs(board(3000, 375)) != (False, False):
+            errors += fail("a rescope record dated tomorrow (a clock in another timezone) was "
+                           "refused")
         for bad, why in ((dict(why=""), "no reason"), (dict(by=""), "no one named"),
                          (dict(on="8 Dec"), "no date"), (dict(postings=0), "no postings"),
+                         # a date that is no day, or after tomorrow, sorts after every
+                         # snapshot and pins the gate to the record's counts until then
+                         (dict(on="2026-13-45"), "an impossible date"),
+                         (dict(on="2026-02-30"), "an impossible date"),
+                         (dict(on=(today + dt.timedelta(days=2)).isoformat()),
+                          "a date after tomorrow"),
+                         (dict(on=(today + dt.timedelta(days=365)).isoformat()),
+                          "a year typed wrong"),
+                         (dict(scope=None), "no scope"),
+                         (dict(scope="sellers-only"), "another scope's name"),
                          (dict(hiring=True), "a boolean for a count"),
                          (dict(postings="3000"), "a string for a count"),
                          (dict(companies={}), "no per-company counts"),
@@ -47350,6 +47419,11 @@ def check_active_badge_measures_them_not_us() -> int:
                 + mk("tinyco", 2, "e") + mk("letinco", 4, "f")]
             board["postings"] += [{"id": i, "quota_carrying": False,
                                    "first_seen": "2026-01-01"} for i in letin]
+            # smallco's engineers are ON THE BOARD: since 2026-12-08 (rule 8) a snapshot
+            # id the board does not carry is not counted, and this fixture used to count
+            # them only because nothing asked
+            board["postings"] += [{"id": f"smallco::Staff Software Engineer {i}::n{i}",
+                                   "quota_carrying": False} for i in range(5)]
             board["organizations"] += [
                 {"id": k, "name": k}
                 for k in ("smallco", "bigco", "newlyread", "oneup", "tinyco", "letinco")]
@@ -47390,6 +47464,66 @@ def check_active_badge_measures_them_not_us() -> int:
                                 f"({one}); every company posts one sometimes")
         finally:
             mom.DATA = real_data
+    return bad
+
+
+def check_the_badge_counts_only_what_the_board_shows() -> int:
+    """'Hiring hard' counts the roles the board carries, not the newest snapshot's.
+
+    2026-12-08: the redraw to every SLED role (quick_rebuild, which writes no
+    snapshot) kept 3,038 of the 12-08 crawl's 15,116 ids, and the next build
+    badged 56 companies, 26 of them with no role on the board. EagleView read
+    "2 open roles on 2026-09-04, 12 now" over a card with none: its 12 were
+    waiting, and surge() took `now` from the snapshot. Momentum rule 8.
+
+    Synthetic, so the redraw can be staged: a newest snapshot holding roles
+    the board no longer carries. A company the board shows growing must still
+    light, or the badge is simply off and nothing would notice.
+    """
+    import tempfile as _tf
+    import build_site as _bs
+    mom = _import_momentum()
+    bad = 0
+    base, night = "2026-01-01", "2026-01-02"
+
+    def ids(co, n, tag):
+        return [f"{co}::Implementation Engineer {tag}{i}::h{i}" for i in range(n)]
+
+    filler = ids("filler", 50, "f")
+    then = filler + ids("redrawn", 2, "r") + ids("grower", 2, "g") + ids("partial", 2, "p")
+    # the crawl's snapshot, written before the redraw
+    snap = filler + ids("redrawn", 12, "r") + ids("grower", 6, "g") + ids("partial", 12, "p")
+    # what the board carries once redrawn: redrawn's 10 and 7 of partial's wait
+    shown = filler + ids("redrawn", 2, "r") + ids("grower", 6, "g") + ids("partial", 5, "p")
+    held = set(then)
+    board = {"organizations": [{"id": c, "name": c} for c in ("redrawn", "grower", "partial")],
+             "postings": [{"id": i, "company_id": i.split("::")[0],
+                           "first_seen": base if i in held else night} for i in shown]}
+    with _tf.TemporaryDirectory() as tmp:
+        root = pathlib.Path(tmp)
+        (root / "history").mkdir()
+        for day, row in ((base, then), (night, snap)):
+            (root / "history" / f"{day}.json").write_text(json.dumps({"date": day, "ids": row}))
+        (root / "board.json").write_text(json.dumps(board))
+        real = mom.DATA
+        mom.DATA = root
+        try:
+            rows = {c["id"]: c for c in mom.surge().get("companies") or []}
+            shipped = {a["id"]: a for a in _bs.attach_active({}).get("active") or []}
+        finally:
+            mom.DATA = real
+    if "redrawn" in rows or "redrawn" in shipped:
+        bad += fail(f"a company with 2 roles on the board, both there at the baseline, is "
+                    f"badged 'hiring hard' ({rows.get('redrawn')}) because the newest "
+                    f"snapshot still holds 10 roles a redraw took off: the EagleView badge")
+    p = rows.get("partial")
+    if not p or p.get("now") != 5 or shipped.get("partial", {}).get("now") != 5:
+        bad += fail(f"partial shows 5 roles on the board (2 -> 5) and came out as {p}: "
+                    f"`now` must be what the board carries, not the snapshot's 12")
+    g = rows.get("grower")
+    if not g or (g.get("was"), g.get("now")) != (2, 6):
+        bad += fail(f"grower went 2 -> 6 with every role on the board and came out as {g}: "
+                    f"a badge that cannot light is no badge")
     return bad
 
 
@@ -50044,10 +50178,23 @@ def check_the_gate_sees_an_unreadable_cliff() -> int:
     hist = sorted((ROOT / "data" / "history").glob("*.json"))
     prev_n = (build_site.previous_snapshot() or (None, 0))[1]
     if len(hist) >= 2 and prev_n:
-        counts: dict[str, int] = {}
-        for pid in json.loads(hist[-2].read_text()).get("ids", []):
-            cid = pid.split("::")[0]
-            counts[cid] = counts.get(cid, 0) + 1
+        # EACH COMPANY'S COUNT AS THE GATE HOLDS IT, not yesterday's snapshot (2026-12-08).
+        # This read hist[-2], and the rescope record broke it: the gate then measures a
+        # board against the record's per-company counts, so a company holding 383 roles in
+        # the old-scope snapshot and 29 on the rescoped board lost 29 to the gate and 383
+        # to this check, which failed every night and stopped the crawl with it. Built the
+        # way sanity_check builds it (the record while the week spans it, then the best of
+        # the week's own snapshots), from _gate_week rather than a shared helper, so a
+        # broken baseline in the gate still shows here.
+        week, rb, spans = build_site._gate_week()
+        counts: dict[str, int] = dict(rb["companies"]) if spans else {}
+        for sp in week:
+            seen: dict[str, int] = {}
+            for pid in json.loads(sp.read_text()).get("ids", []):
+                cid = pid.split("::")[0]
+                seen[cid] = seen.get(cid, 0) + 1
+            for cid, n in seen.items():
+                counts[cid] = max(counts.get(cid, 0), n)
         need = prev_n * build_site.MAX_UNREADABLE_LOSS * 1.5     # well past the line
         dark, lost = [], 0
         for cid, n in sorted(counts.items(), key=lambda kv: -kv[1]):
@@ -91095,6 +91242,7 @@ def main() -> int:
     errors += check_posted_date_is_the_employers()
     errors += check_boards_read_agrees_with_coverage()
     errors += check_active_badge_measures_them_not_us()
+    errors += check_the_badge_counts_only_what_the_board_shows()
     errors += check_a_coverage_jump_is_not_a_surge()
     errors += check_a_posting_keeps_the_night_we_first_saw_it()
     errors += check_sitemap_offers_the_job_pages()

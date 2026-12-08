@@ -3563,7 +3563,10 @@ def main() -> int:
         # week: a broken run writes a collapsed snapshot too, and comparing
         # against yesterday alone lets a bad day disarm the gate on the next.
         dict({"date": today, "ids": sorted(p["id"] for p in postings),
-              "hiring": sum(1 for o in orgs if o.get("open_roles"))},
+              "hiring": sum(1 for o in orgs if o.get("open_roles")),
+              # the scope rule that drew tonight's board: after a rescope the gate counts
+              # only nights drawn under the record's scope (build_site._gate_week)
+              "scope": roles.BOARD_SCOPE},
              # who the PAGE READER read tonight, and only on a night it read
              # somebody (so a night without it writes the file it always
              # wrote): recent_yielders keeps them out of the render queue's front

@@ -445,15 +445,19 @@ class StaleData(Exception):
 #
 # So a PERSON writes data/gate_rebaseline.json when the board's scope changes on purpose,
 # from the rescoped board itself (`python3 scripts/build_site.py --rescope WHY --by WHO`,
-# write_rebaseline below): {"on": "YYYY-MM-DD", "by": ..., "why": ..., "postings": N,
-# "hiring": H, "companies": {id: n}}, the rescoped board's own counts, per company too.
-# From then on the gate compares only against snapshots dated AFTER `on`, and against the
-# record's counts themselves while the week still spans that day, so every leg stays armed
+# write_rebaseline below): {"on": "YYYY-MM-DD", "by": ..., "why": ..., "scope": S,
+# "postings": N, "hiring": H, "companies": {id: n}}, the rescoped board's own counts, per
+# company too, and S the scope rule's name (roles.BOARD_SCOPE).
+# From then on the gate compares only against snapshots dated AFTER `on` that carry the
+# same `scope` (the crawl writes it into each; one without it is older code's, the old
+# scope, 2026-12-08), and against the record's counts themselves while the week still
+# spans that day, so every leg stays armed
 # from the first night: a rescoped board that then loses a quarter of its postings, 40% of
 # its companies, or 5% of its postings to boards that would not read, is refused exactly
 # as before. The record answers one change: a later rescope writes a new one. A record
-# that will not read, or lacks a date, a reason or positive counts, is IGNORED, which is
-# the safe side: the gate then compares against the old week and refuses.
+# that will not read, or lacks a real date no later than tomorrow, a reason, positive
+# counts or the code's own scope, is IGNORED, which is the safe side: the gate then
+# compares against the old week and refuses.
 # selftest: check_the_gate_takes_a_rescope_as_its_new_baseline.
 REBASELINE = "gate_rebaseline.json"
 
@@ -471,7 +475,20 @@ def rebaseline() -> dict | None:
     def count(n) -> bool:
         return isinstance(n, int) and not isinstance(n, bool) and n > 0
 
-    if not (isinstance(on, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", on)
+    def real_day(s) -> bool:
+        # a real calendar day, and not after tomorrow (tomorrow for a clock in another
+        # timezone): a mistyped year sorts after every snapshot and would pin the gate to
+        # the record's counts until that day (2026-12-08)
+        if not (isinstance(s, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", s)):
+            return False
+        try:
+            return dt.date.fromisoformat(s) <= dt.date.today() + dt.timedelta(days=1)
+        except ValueError:
+            return False
+
+    # the record names the scope it was written for, and it must be the code's own
+    # (roles.BOARD_SCOPE): a record for another scope excuses nothing
+    if not (real_day(on) and d.get("scope") == _roles.BOARD_SCOPE
             and count(post) and count(hiring)
             and isinstance(cos, dict) and cos
             and all(isinstance(k, str) and count(v) for k, v in cos.items())
@@ -484,7 +501,9 @@ def write_rebaseline(board: dict, by: str, why: str, on: str | None = None) -> d
     """Write the rescope record (above) from `board`'s own counts, counted as the gate
     counts them: postings, companies showing an opening, and postings per company by the
     company half of each posting id (as a history snapshot's ids are read). `on` is today:
-    every snapshot dated on or before it is the old scope's. Returns the record."""
+    every snapshot dated on or before it is the old scope's, and so is every later one
+    that does not carry `scope` (roles.BOARD_SCOPE, which the crawl writes into each
+    snapshot). Returns the record."""
     postings = board.get("postings", [])
     cos: dict[str, int] = {}
     for post in postings:
@@ -492,6 +511,7 @@ def write_rebaseline(board: dict, by: str, why: str, on: str | None = None) -> d
         if cid:
             cos[cid] = cos.get(cid, 0) + 1
     rec = {"on": on or dt.date.today().isoformat(), "by": by.strip(), "why": why.strip(),
+           "scope": _roles.BOARD_SCOPE,
            "postings": len(postings),
            "hiring": sum(1 for o in board.get("organizations", []) if o.get("open_roles")),
            "companies": dict(sorted(cos.items()))}
@@ -502,13 +522,24 @@ def write_rebaseline(board: dict, by: str, why: str, on: str | None = None) -> d
 def _gate_week() -> tuple[list, dict | None, bool]:
     """(the snapshots the gate compares against, the rescope record, whether the week
     still spans the rescope): the 7 newest before tonight's, less any dated on or before
-    a rescope."""
+    a rescope, and less any not drawn under the record's scope."""
     snaps = sorted((ROOT / "data" / "history").glob("*.json"))
     week = snaps[-8:-1] if len(snaps) >= 2 else []
     rb = rebaseline()
     if not rb:
         return week, None, False
-    after = [sp for sp in week if sp.stem > rb["on"]]
+
+    def drawn_under(sp) -> bool:
+        # A DATE ALONE DOES NOT SAY WHICH SCOPE DREW A NIGHT (2026-12-08): the old code's
+        # nightly can still write a snapshot dated after the record, until the change
+        # merges, and its ~15,000 ids would then become the baseline for a week. A
+        # snapshot without the record's `scope` (older code wrote none) is the old scope's.
+        try:
+            return json.loads(sp.read_text()).get("scope") == rb["scope"]
+        except (OSError, json.JSONDecodeError, AttributeError):
+            return False
+
+    after = [sp for sp in week if sp.stem > rb["on"] and drawn_under(sp)]
     # the record itself stands in the week until seven snapshots after it have filled it
     return after, rb, len(after) < 7
 

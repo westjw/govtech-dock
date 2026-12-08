@@ -13,7 +13,7 @@ posting at 2,113 companies.
 It also means no visitor is tracked to produce it. Nothing is counted about the
 person reading the page.
 
-SEVEN RULES, AND EACH ONE EXISTS BECAUSE THE OBVIOUS VERSION IS WRONG.
+EIGHT RULES, AND EACH ONE EXISTS BECAUSE THE OBVIOUS VERSION IS WRONG.
 
 1. THE BASELINE MUST BE COMPARABLE. Posting ids gained a url+location hash on
    2026-08-23, so the 08-22 and 08-23 snapshots share not one id in three
@@ -76,6 +76,16 @@ SEVEN RULES, AND EACH ONE EXISTS BECAUSE THE OBVIOUS VERSION IS WRONG.
    only if the board first saw it after the baseline: a let-in role keeps its
    older date and is left out of `now`. A posting the board holds no date for
    counts, as before.
+
+8. NOW IS WHAT THE BOARD SHOWS (2026-12-08). `now` came from the newest
+   snapshot alone, and a redraw (quick_rebuild) changes the board without
+   writing one. The redraw to every SLED role kept 3,038 of that night's
+   15,116 ids, and the next build badged 56 companies, 26 of them with no role
+   on the board: EagleView "2 open roles on 2026-09-04, 12 now" with none
+   shown, its 12 all waiting. So the newest snapshot's ids count only where
+   board.json still carries them, and every id counted then has the board's
+   first_seen for rule 7 to date. Rule 2 is unchanged: the baseline is still
+   counted off its own snapshot.
 
 WHAT IT SAID ON 2026-12-08, re-derived rather than remembered: on the
 2026-12-07 board, whose snapshots reach back comparably to 2026-09-04, 57
@@ -228,6 +238,12 @@ def surge() -> dict:
         return {"ready": False,
                 "why": "fewer than two snapshots; there is nothing to compare"}
     today, now_ids = snaps[-1]
+    board = load(DATA / "board.json") or {}
+    # rule 8: `now` is what the board shows. A redraw since the snapshot took roles
+    # off the board (2026-12-08: 12,078 of its 15,116 ids now wait), and the badge
+    # counted them.
+    if isinstance(board.get("postings"), list):
+        now_ids = now_ids & {p.get("id") for p in board["postings"] if isinstance(p, dict)}
     base = None
     for date, ids in snaps[:-1]:
         if not ids or not now_ids:
@@ -242,7 +258,6 @@ def surge() -> dict:
                        "enough to diff against"}
     base_date, base_ids = base
 
-    board = load(DATA / "board.json") or {}
     names = {o["id"]: o["name"] for o in board.get("organizations", [])}
 
     # rule 4: every title, on both sides

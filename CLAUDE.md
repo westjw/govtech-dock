@@ -2388,6 +2388,17 @@ rulings on those counts:
   will not read) is ignored: the gate compares against the old week and refuses, the safe
   side. It answers one change; a later rescope writes a new record.
   `check_the_gate_takes_a_rescope_as_its_new_baseline`.
+  THE RECORD IS ANCHORED TO THE SCOPE, NOT ONLY THE DATE (2026-12-08): it carries `scope`
+  (`roles.BOARD_SCOPE`), the crawl writes the same name into every snapshot, and only a
+  snapshot after `on` with the record's scope counts, so an old-code nightly dated after
+  `on` (about 15,000 ids) cannot refuse the rescoped board for a week. A record with no
+  scope or another scope's, an impossible date or a date after tomorrow is not whole.
+  Bump `BOARD_SCOPE` and re-run `--rescope` whenever the scope rule changes on purpose.
+  AFTER ANY MERGE OR REBASE that brings in a board.json drawn by other code, redraw
+  (`python3 scripts/quick_rebuild.py --write`), then re-run `--rescope` with the same WHY on
+  the merged board. `check_the_gate_sees_an_unreadable_cliff` takes each company's count
+  from the gate's own week and record, not yesterday's snapshot, which failed every night
+  against the record.
   THE COMPANIES WITH NO SELLER TO READ ARE PROFILED TOO (2026-12-08). The review's profile
   phase (`review_roles.profile_phase`) profiled only the companies in the night's brief,
   which is sellers' openings, so a company with no seller to read was never profiled and its
@@ -2447,7 +2458,10 @@ rulings on those counts:
     unsubscribe and the `--send` guard are unchanged.
   - Within a day the list is newest first, then company A-Z.
   - momentum rule 4 counts every title (57 companies badged on 2026-12-08 against 14 for
-    sellers only) and rule 7: a role let in from waiting is not a new role.
+    sellers only) and rule 7: a role let in from waiting is not a new role. Rule 8
+    (2026-12-08): `now` counts only the newest snapshot's ids the board still carries, as a
+    redraw writes no snapshot (the redraw's first build badged 56 companies, 26 with no
+    role shown; 5 after). `check_the_badge_counts_only_what_the_board_shows`.
   - The share cards' words are recorded in `assets/og/rendered.json` and held to
     `make_og_cards.CARDS` and the middleware's Jobs title, `check_share_cards`.
   `check_the_jobs_tab_and_the_front_page_open_on_the_same_set` draws both in the harness.
