@@ -55033,16 +55033,15 @@ def _giants_board_under_another_name(bb, roles, on_file) -> int:
               "on_giants_board": {"Esri": 2, "Axon": 5}},
              {"offtopic_dropped": 2}, {"on_giants_board": {}}, {}]
     if shutil.which("node"):
-        src = (ROOT / "index.html").read_text()
-        k = src.find("function scopeNote(o){")
-        fn = src[k:src.find("\n}\n", k) + 3] if k >= 0 else ""
-        r = subprocess.run(["node", "-e", fn + f"\nconsole.log(JSON.stringify({json.dumps(cards)}.map(scopeNote)));"],
-                           capture_output=True, text=True, timeout=60)
-        js = json.loads(r.stdout.strip().splitlines()[-1]) if r.returncode == 0 and r.stdout.strip() else None
+        # the page's own scopeNote with what it calls (waitingSplit and NOT_LISTED, since the
+        # waiting sentence was worded by case on 2026-12-08), run in node
+        got = _js_run_functions(["NOT_LISTED", "waitingSplit", "scopeNote"],
+                                {str(i): o for i, o in enumerate(cards)}, "scopeNote")
+        js = [got.get(str(i)) for i in range(len(cards))] if isinstance(got, dict) else got
         py = [bs.scope_note(o) for o in cards]
         if js != py:
             errors += fail(f"index.html's scopeNote() and build_site.scope_note() differ on a giant's "
-                           f"postings: {js} vs {py} {r.stderr[:200]}")
+                           f"postings: {js} vs {py}")
     # a hand capture, a kept note and a taken-over board answer the same way
     man = {"postings": [{"company_id": "big-co", "company": "Big Co", "title": ae,
                          "url": "https://job-boards.greenhouse.io/axon/jobs/5", "location": "Austin, TX"}]}
@@ -83529,6 +83528,10 @@ def check_a_company_card_keeps_the_rows_honesty() -> int:
         elif o.get("unread_waiting"):
             w, reached = o["unread_waiting"], bs.waiting_split(o)[0]
             ok = cell == (f"{reached:,} waiting" if reached else f"{w:,} not listed")
+        # their postings are a listed giant's, read under it (on_giants_board, 2026-12-08):
+        # whose board, never "nothing open"
+        elif any((o.get("on_giants_board") or {}).values()):
+            ok = cell == "on " + " and ".join(sorted(k for k, v in o["on_giants_board"].items() if v)) + "'s board"
         else:
             ok = cell == "nothing open"
         if not ok:

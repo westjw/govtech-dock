@@ -419,5 +419,131 @@
       "scripts/review_roles.py",
       "scripts/workday_snapshot.py"
     ]
+  },
+  {
+    "id": "co-marker-seller-review-path",
+    "area": "companies",
+    "topic": "process",
+    "subject": "A seller waiting because its title carries its profile's private or federal marker is shown to the nightly reader as not held",
+    "says": "Since 2026-12-08 a seller at a government-first company waits when its title carries a word its own profile names private or federal (EAB, Circuit, Freebee, Via, Emphasys). The role review's brief and company block still say 'HELD UNTIL READ: no' for it, and plan() accepts a SLED or MIXED call with no quote there. It fails safe: read_in_ids lets a role in only on a quoted read, so such a role keeps waiting rather than showing, but it can be marked read and never looked at again.",
+    "next": "Mark a waiting opening 'HELD UNTIL READ: YES' in the brief and the reader's block, and have plan() refuse a no-quote SLED or MIXED for any opening in held_roles.json, not only at held companies; extend check_a_government_first_profiles_private_lines_wait to drive brief() and plan().",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "scripts/scope_review.py",
+      "scripts/review_roles.py",
+      "scripts/build_board.py"
+    ]
+  },
+  {
+    "id": "co-giant-board-address-only",
+    "area": "companies",
+    "topic": "boards",
+    "subject": "A listed giant's board filed under another company is recognised by its address alone",
+    "says": "Prepared's careers page lists Axon's Greenhouse board; since 2026-12-08 those postings are read under Axon only (roles.giants_posting). The rule reads the posting's address and never the ATS job id, so if Prepared's page switches to an embedded Greenhouse board (the shape Esri uses), Axon's 23 non-sellers come back under Prepared.",
+    "next": "Also treat a posting whose Greenhouse gh_jid (or Lever/Ashby id) equals an id on the giant's own rows as the giant's, and add an embed-shaped row to the fixture.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "scripts/roles.py"
+    ]
+  },
+  {
+    "id": "co-federal-defence-denylist",
+    "area": "companies",
+    "topic": "facts",
+    "subject": "FEDERAL_ROLE's 'Defense & Government' clause excuses local uses by a list of preceding words",
+    "says": "The clause that takes 'Defense & Government' / 'Intelligence and Government' titles off as federal skips only 'public', 'safety', 'crime', 'criminal', 'location', 'market', 'competitive', 'business' and 'artificial' before the word. Any other qualifier reads as federal, and a federal drop is silent: the company card says 'federal posting'. None is on the board today.",
+    "next": "Fire the clause only where the defence or intelligence word heads its clause (start of title, or after a comma, dash, bracket, slash or 'US'), and drop the deny-list.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "scripts/build_board.py"
+    ]
+  },
+  {
+    "id": "co-first-read-wording",
+    "area": "companies",
+    "topic": "dates",
+    "subject": "Company pages still call first_seen 'first read here' although it now means first listed",
+    "says": "Since 2026-12-08 a role let in from waiting is dated the night it first shows on the board (first_seen), with the night it first waited beside it (waited_since). The app's coOpenNote, the static /c/ page (_co_open_note) and the saved-search note still say 'first read here', so a company whose roles all waited and were let in reads as 'first read here today' though the board has read it for weeks.",
+    "next": "Have mark_read_since use the earlier of first_seen and waited_since per company, or reword those three strings to 'first listed here'; re-run check_static_company_page_matches_the_app.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "scripts/build_site.py",
+      "scripts/build_board.py",
+      "scripts/jobcard_harness.mjs"
+    ]
+  },
+  {
+    "id": "co-takeover-remails",
+    "area": "companies",
+    "topic": "dates",
+    "subject": "Rows handed over in a board takeover are mailed again to twice-weekly and weekly subscribers",
+    "says": "quick_rebuild.takeover dates the rows it hands to a board's new holder by the redraw's night, so a seller that was on the board under the old holder for weeks is mailed again as new by the twice-weekly and weekly digests. Older than 2026-12-08; check_a_role_shown_after_a_takeover_is_mailed_once codifies the daily case only.",
+    "next": "Carry each handed row's first_seen from the holder's row, and have the check assert no cadence mails a handed seller twice.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "scripts/quick_rebuild.py",
+      "scripts/selftest.py"
+    ]
+  },
+  {
+    "id": "co-waiting-note-wording",
+    "area": "companies",
+    "topic": "descriptions",
+    "subject": "The waiting sentence says 'we do not yet know who buys from them' where we do",
+    "says": "scopeNote/scope_note say a waiting role waits because 'we do not yet know who buys from them, or they sell to businesses as well'. That is false for a listed giant profiled government-first (Axon), and for the roles now waiting at EAB, Circuit, Freebee, Via and Emphasys on their own profiles' markers.",
+    "next": "Word the waiting clause by case: a giant's roles ('one of the large companies whose sales roles are read before they are listed'), a marker's ('a title naming one of their private or federal lines'), and keep the current words for unknown or mixed buyers.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "scripts/build_site.py",
+      "scripts/jobcard_harness.mjs"
+    ]
+  },
+  {
+    "id": "co-quota-pill-hides-more",
+    "area": "companies",
+    "topic": "process",
+    "subject": "Under the Quota-carrying pill a search that finds a few roles does not say how many more it hides",
+    "says": "Since 2026-12-08 a search the pill empties offers the roles behind it ('70 roles match without Quota-carrying only: show them'). A search that still finds a few quota roles shows them with no word that many more match without the pill ('engineer' finds 1; 243 exist).",
+    "next": "Owner's call. If yes: when the pill is on and the search has words, add 'N more match without Quota-carrying only: show them' to the count line whenever more match.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "scripts/jobcard_harness.mjs"
+    ]
+  },
+  {
+    "id": "co-freebee-ballantyne",
+    "area": "companies",
+    "topic": "facts",
+    "subject": "Freebee's 'Ballantyne Bolt' driver role may be a private business district's line",
+    "says": "Freebee's profile counts business districts among its private services. Ballantyne (Charlotte) may be a privately owned business district; its driver role still shows as SLED work. Not checked: no page was read for it.",
+    "next": "Read who pays for Ballantyne Bolt; if private, add 'Ballantyne' to freebee.private_markers and to selftest REVIEW_12_08_PRIVATE_LINES.",
+    "filed_by": "agent:session-2026-12-08",
+    "filed_on": "2026-12-08",
+    "status": "open",
+    "kind": "one",
+    "evidence": [
+      "data/scope_profiles.json"
+    ]
   }
 ]

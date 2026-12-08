@@ -3817,7 +3817,8 @@ def ticker_conferences(cons: list, today: dt.date) -> tuple[str, list]:
 
 def _signin_to(path: str) -> str:
     """The sign-in, returning the person to `path` (functions/_to.js keeps it on this site)."""
-    return "https://sledjobs.com/signin?to=" + urllib.parse.quote(path, safe="")
+    import brand
+    return brand.SITE + "/signin?to=" + urllib.parse.quote(path, safe="")
 
 
 def _ticker_job(p: dict, still: bool) -> str:
