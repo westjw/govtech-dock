@@ -47131,6 +47131,103 @@ def check_watchdog_sees_a_failed_deploy() -> int:
     return errors
 
 
+def check_watchdog_sees_a_role_review_that_did_not_run() -> int:
+    """Three days with no role review on main opens the watchdog issue.
+
+    role-review.yml follows only a nightly refresh that concluded success, and 6 of
+    the 30 refreshes before 2026-12-08 went red after their data commit: the day's
+    roles were on main, no review ran, and nobody was told (pre-push review,
+    2026-12-08). watchdog.role_review_faults asks GitHub for a commit of the review's
+    own on main in ROLE_REVIEW_DAYS days, driven here against a fake GitHub: the
+    review's own commit (the shape review_roles.main writes) clears it, on any page;
+    a dry run's or the keep-bill step's does not; it says nothing until role-review.yml
+    is on main and has been for the whole window, nothing outside Actions, a soft
+    "could not ask GitHub" note when GitHub does not answer (watchdog.yml then leaves
+    the issue open); and check() carries what it finds."""
+    import datetime as _dt
+    import review_roles as rr
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    now = _dt.datetime(2026, 12, 12, 15, 0, tzinfo=_dt.timezone.utc)
+    env = {"GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "o/r"}
+    # the review's commit messages as its own code writes them, and the keep-bill step's
+    msgs = {}
+    for label, argv in (("review", []), ("dry", ["--dry-run"])):
+        with _rr_world(_rr_files(), lambda *a: None, key="") as w:
+            out = w.tmp / "commit.txt"
+            rr.main(argv + ["--commit-message", str(out), "--max-usd", "0"])
+            msgs[label] = out.read_text().strip()
+    yml = (ROOT / ".github" / "workflows" / "role-review.yml").read_text()
+    if 'git commit -q -m "Role review $(date +%F): not committed;' not in yml:
+        errors += fail("role-review.yml's keep-bill step no longer commits 'Role review <date>: not committed; "
+                       "...': the watchdog's ROLE_REVIEW_COMMIT must still tell it from a review")
+    msgs["keep"] = "Role review 2026-12-11: not committed; its spend log only (2 line(s))"
+    other = [{"commit": {"message": f"Refresh 2026-12-{d}", "committer": {"date": f"2026-12-{d}T10:00:00Z"}}}
+             for d in (10, 11, 12)]
+
+    def gh(window, added="2026-12-01T00:00:00Z", pages=None):
+        def fetch(path):
+            asked.append(path)
+            if "path=" in path:
+                return [{"commit": {"committer": {"date": added}}}] if added else []
+            if pages:
+                return pages[int(re.search(r"[?&]page=(\d+)", path).group(1)) - 1]
+            return window
+        return fetch
+
+    def review(m):
+        return {"commit": {"message": m + "\n\nCo-Authored-By: x", "committer": {"date": "2026-12-11T12:00:00Z"}}}
+    with tempfile.TemporaryDirectory() as t:
+        root = pathlib.Path(t)
+        asked = []
+        if watchdog.role_review_faults(env=env, fetch=gh(other), now=now, root=root) or asked:
+            errors += fail("the watchdog asked about the role review before role-review.yml was on main")
+        (root / ".github" / "workflows").mkdir(parents=True)
+        (root / ".github" / "workflows" / "role-review.yml").write_text("name: role-review\n")
+        full_page = [other[0]] * 100
+        cases = [
+            ("the review's own commit on main", gh(other + [review(msgs["review"])]), []),
+            ("only a dry run's commit", gh(other + [review(msgs["dry"])]), [True]),
+            ("only the keep-bill step's commit", gh(other + [review(msgs["keep"])]), [True]),
+            ("no review at all", gh(other), [True]),
+            ("no review, role-review.yml on main a day", gh(other, added="2026-12-11T09:00:00Z"), []),
+            ("no review, role-review.yml's history not given", gh(other, added=""), []),
+            ("the review's commit on the second page", gh(None, pages=[full_page, [review(msgs["review"])]]), []),
+            ("no review in more commits than it asks for", gh(None, pages=[full_page] * watchdog.ROLE_REVIEW_PAGES),
+             [False]),
+        ]
+        for label, fetch, want in cases:
+            asked = []
+            got = watchdog.role_review_faults(env=env, fetch=fetch, now=now, root=root)
+            if [h for _, _, h in got] != want:
+                errors += fail(f"watchdog on '{label}': faults {got}, expected {want}")
+        asked = []
+        watchdog.role_review_faults(env=env, fetch=gh(other), now=now, root=root)
+        if not asked or "since=2026-12-09T15:00:00Z" not in asked[0] or "sha=main" not in asked[0]:
+            errors += fail(f"the watchdog asked {asked[:1]}: main's commits of the last "
+                           f"{watchdog.ROLE_REVIEW_DAYS} days")
+
+        def boom(path):
+            raise OSError("api down")
+        got = watchdog.role_review_faults(env=env, fetch=boom, now=now, root=root)
+        if [h for _, _, h in got] != [False] or "could not ask GitHub" not in got[0][0]:
+            errors += fail(f"a GitHub API failure is not a soft 'could not ask GitHub' note: {got}")
+        if watchdog.role_review_faults(env={}, fetch=boom, now=now, root=root):
+            errors += fail("role_review_faults asked GitHub outside Actions, with no token")
+    # check() carries it, and a hard one fails the watchdog
+    keep = (watchdog.role_review_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults)
+    try:
+        watchdog.deploy_faults = watchdog.workday_snapshot_faults = lambda *a, **k: []
+        watchdog.role_review_faults = lambda *a, **k: [("no role review has reached main in 3 days", "x", True)]
+        got = watchdog.check()
+    finally:
+        watchdog.role_review_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults = keep
+    if not any(f["what"].startswith("no role review") and f["hard"] for f in got):
+        errors += fail(f"watchdog.check() did not carry the role review's fault: {got}")
+    return errors
+
+
 def check_watchdog_is_independent() -> int:
     """The watchdog must not depend on the thing it watches.
 
@@ -89594,6 +89691,7 @@ def main() -> int:
     errors += check_alerts_page_cannot_be_framed()
     errors += check_watchdog_is_independent()
     errors += check_watchdog_sees_a_failed_deploy()
+    errors += check_watchdog_sees_a_role_review_that_did_not_run()
     errors += check_queue_history_is_append_only()
     errors += check_capture_flags_nav_without_dropping_sellers()
     errors += check_worklist_leads_with_evidence()
