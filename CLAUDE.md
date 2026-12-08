@@ -2355,16 +2355,32 @@ rulings on those counts:
   red step there also skips the spreadsheet, the AE email and the digests, and the role
   review follows only a refresh that succeeded). Its baseline is the best of the 7 newest
   snapshots before tonight's (`previous_snapshot`), so it keeps refusing until a week of
-  smaller snapshots has replaced them. The only way through this repo has is `build_site.py
-  --force`, a person's flag: no one-shot acknowledgement exists, and none was added. Before
-  this merges, the owner decides how the board is let through (for instance the Pages build
-  command run with `--force` for that week, and the alarm step's red nights accepted).
-  KNOWN GAP, NOT FIXED: the review's profile phase (`review_roles.profile_phase`) profiles
-  only the companies in the night's brief, which is sellers' openings, so a company with no
-  seller to read is never profiled and its other roles wait for good. On the 2026-12-07
-  board 312 unprofiled companies (2,275 US or unplaced openings waiting) have no seller the
-  review reads at all, and of the 521 unprofiled companies with a non-seller waiting only
-  46 were in that night's brief. Profiling them is a spend decision, his. Also since
+  smaller snapshots has replaced them, and `build_site.py --force` would leave it blind on
+  the very nights a fetcher could also break. SO A RESCOPE IS WRITTEN DOWN
+  (`data/gate_rebaseline.json`, `build_site.rebaseline`, 2026-12-08): a person records `on`,
+  `by`, `why` and the rescoped board's own `postings` and `hiring` counts, and the gate then
+  compares only against snapshots dated AFTER `on`, and against those two counts while the
+  week still spans that day, so it is armed from the first night (a rescoped board that then
+  loses a quarter of its postings or 40% of its companies is refused as before) and the
+  record drops out by itself once seven later snapshots fill the week. A record that is not
+  whole (no date, no reason, no one named, a count that is not a positive whole number, a
+  file that will not read) is ignored: the gate compares against the old week and refuses,
+  the safe side. It answers one change; a later rescope writes a new record.
+  `check_the_gate_takes_a_rescope_as_its_new_baseline`.
+  THE COMPANIES WITH NO SELLER TO READ ARE PROFILED TOO (2026-12-08). The review's profile
+  phase (`review_roles.profile_phase`) profiled only the companies in the night's brief,
+  which is sellers' openings, so a company with no seller to read was never profiled and its
+  other roles waited for good: on the 2026-12-07 board 312 unprofiled companies (2,275 US or
+  unplaced openings waiting) had no seller the review reads, and of the 521 unprofiled
+  companies with a non-seller waiting only 46 were in that night's brief. After the brief's
+  own companies, `review_roles.staff_queue` queues the unprofiled ones whose waiting roles
+  are not sellers' (US or unplaced, not a giant, not ruled out, with a website), the most
+  waiting openings first, under the SAME caps (`--max-profiles` 10 a run, `PROFILE_SHARE`
+  of the run's dollars, the $2.00 night): no dollar more is spent, so the tail takes weeks
+  at 10 a night, and raising `ROLE_REVIEW_MAX_PROFILES` is his call. The same day 123
+  companies were profiled by hand-run readers (two blind readers agreeing, quotes found by
+  code on their pages; commit "profiles: who buys, for 123 companies...").
+  `check_the_ci_role_review_profiles_a_company_whose_only_waiting_roles_are_not_sellers`. Also since
   2026-12-08: the nightly's "off-topic posting(s) dropped from N horizontal vendor(s) marked
   sled_only" names only companies marked `sled_only` (a waiting role is inside
   `offtopic_dropped` at every company and is said by the "wait to be read" line).

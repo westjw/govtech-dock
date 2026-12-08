@@ -434,6 +434,58 @@ class StaleData(Exception):
     pass
 
 
+# A RESCOPE IS NOT A BROKEN FETCHER. On 2026-12-08 the owner widened the board from
+# sellers to every SLED role ("the point of sledjobs is bigger than just sales"), and a
+# role that is not a seller's now waits (data/held_roles.json) until its company is known
+# to sell to state and local government first or its title places it there. board.json
+# fell from about 15,000 postings to about 3,000 on purpose, and the best-of-the-week
+# baseline below would have refused every night for a week (and a red refresh skips the
+# spreadsheet, the AE email, the digests and the role review). `--force` is all-or-
+# nothing and leaves the gate blind on the very nights a fetcher could also break.
+#
+# So a PERSON writes data/gate_rebaseline.json when the board's scope changes on purpose:
+# {"on": "YYYY-MM-DD", "by": ..., "why": ..., "postings": N, "hiring": H}, N and H being
+# the rescoped board's own counts. From then on the gate compares only against snapshots
+# dated AFTER `on`, and against N and H themselves while the week still spans that day, so
+# it stays armed from the first night: a rescoped board that then loses a quarter of its
+# postings, or 40% of its companies, is refused exactly as before. The record answers one
+# change: a later rescope writes a new one. A record that will not read, or lacks a date,
+# a reason or positive counts, is IGNORED, which is the safe side: the gate then compares
+# against the old week and refuses. selftest: check_the_gate_takes_a_rescope_as_its_new_baseline.
+REBASELINE = "gate_rebaseline.json"
+
+
+def rebaseline() -> dict | None:
+    """The person-written rescope record (above), or None when there is none or it is not whole."""
+    try:
+        d = json.loads((ROOT / "data" / REBASELINE).read_text())
+    except (OSError, json.JSONDecodeError):
+        return None
+    if not isinstance(d, dict):
+        return None
+    on, post, hiring = d.get("on"), d.get("postings"), d.get("hiring")
+    if not (isinstance(on, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", on)
+            and isinstance(post, int) and not isinstance(post, bool) and post > 0
+            and isinstance(hiring, int) and not isinstance(hiring, bool) and hiring > 0
+            and str(d.get("why") or "").strip() and str(d.get("by") or "").strip()):
+        return None
+    return d
+
+
+def _gate_week() -> tuple[list, dict | None, bool]:
+    """(the snapshots the gate compares against, the rescope record, whether the week
+    still spans the rescope): the 7 newest before tonight's, less any dated on or before
+    a rescope."""
+    snaps = sorted((ROOT / "data" / "history").glob("*.json"))
+    week = snaps[-8:-1] if len(snaps) >= 2 else []
+    rb = rebaseline()
+    if not rb:
+        return week, None, False
+    after = [sp for sp in week if sp.stem > rb["on"]]
+    # the record itself stands in the week until seven snapshots after it have filled it
+    return after, rb, len(after) < 7
+
+
 def previous_snapshot() -> tuple[str, int] | None:
     """The strongest recent snapshot BEFORE today's, as (date, count).
 
@@ -444,11 +496,9 @@ def previous_snapshot() -> tuple[str, int] | None:
     actually recover or a person looks and forces it - which is the entire
     point of having a gate.
     """
-    snaps = sorted((ROOT / "data" / "history").glob("*.json"))
-    if len(snaps) < 2:
-        return None
-    best = None
-    for sp in snaps[-8:-1]:
+    week, rb, spans = _gate_week()
+    best = (rb["on"], rb["postings"]) if spans else None
+    for sp in week:
         d = json.loads(sp.read_text())
         n = len(d.get("ids", []))
         if best is None or n > best[1]:
@@ -469,11 +519,9 @@ def previous_hiring() -> int | None:
     tell a collapse from a first run, and inventing a baseline would be the
     kind of made-up number this project refuses.
     """
-    snaps = sorted((ROOT / "data" / "history").glob("*.json"))
-    if len(snaps) < 2:
-        return None
-    best = None
-    for sp in snaps[-8:-1]:
+    week, rb, spans = _gate_week()
+    best = rb["hiring"] if spans else None
+    for sp in week:
         try:
             n = json.loads(sp.read_text()).get("hiring")
         except (json.JSONDecodeError, OSError):
@@ -525,9 +573,10 @@ def sanity_check(board: dict) -> list[str]:
         # average - the same reason previous_snapshot() takes the best rather
         # than yesterday. An average lets a run that already broke drag the
         # baseline down and disarm the gate on the next one.
-        snaps = sorted((ROOT / "data" / "history").glob("*.json"))
+        # (only the snapshots after a rescope: before it a company's count held roles the
+        # board now keeps waiting, which no unreadable board lost)
         was: dict[str, int] = {}
-        for sp in snaps[-8:-1]:
+        for sp in _gate_week()[0]:
             seen: dict[str, int] = {}
             for pid in json.loads(sp.read_text()).get("ids", []):
                 cid = pid.split("::")[0]

@@ -889,6 +889,27 @@ def _say(report: dict, line: str) -> None:
     print(line, flush=True)
 
 
+def staff_queue(notes: list, cos: dict, profiles: dict, skip: set) -> list:
+    """[(company_id, [notes])]: the unprofiled companies whose waiting roles are not
+    sellers' (US or unplaced, so the board would show them), the most waiting openings
+    first, then by id. `skip`: the companies the night's brief already queues. Not a
+    giant (its other roles are never kept), not one a person ruled out, not one with no
+    website to read."""
+    by: dict = collections.defaultdict(dict)
+    for n in notes or []:
+        cid = n.get("company_id")
+        if (not cid or n.get("quota_carrying") or n.get("is_us") is False or cid in skip
+                or cid in (profiles or {}) or roles.sled_giant(cid)):
+            continue
+        co = cos.get(cid) or {}
+        if not co or co.get("out_of_scope") or not co.get("website"):
+            continue
+        by[cid].setdefault(n.get("opening_id") or n.get("id"), n)
+    out = [(cid, list(ops.values())) for cid, ops in by.items()]
+    out.sort(key=lambda kv: (-len(kv[1]), kv[0]))
+    return out
+
+
 def profile_phase(queue: list, cos: dict, profiles: dict, budget: Budget, report: dict) -> dict:
     """Profile the companies in the queue that have none, oldest first. {cid: profile}."""
     known = set(cos)
@@ -1091,11 +1112,24 @@ def run(*, budget: Budget, dry_run: bool, by: str, require_key: bool = False) ->
     _say(report, f"{len(first)} opening(s) to read ({report['waiting']} of them waiting, held until read), "
                  f"at {len({it['company_id'] for it in first})} compan(y/ies); caps: ${budget.max_usd:.2f}, "
                  f"{budget.max_calls} calls, {budget.max_pages} posting pages, {budget.max_profiles} profiles")
-    if not first:
+    # THE COMPANIES WHOSE OTHER ROLES WAIT (owner, 2026-12-08: every SLED role, not only
+    # sellers). A role that is not a seller's shows only once its company is profiled
+    # government-first (roles.hold_for), and this phase used to profile only the companies
+    # in the night's seller brief, so a company with no seller to read was never profiled
+    # and its engineers, support and product staff waited for good (on the 2026-12-07
+    # board 312 such companies, 2,275 US or unplaced openings). After the brief's own
+    # companies, the ones with the most waiting openings are profiled, under the SAME caps
+    # (--max-profiles, PROFILE_SHARE of the run's dollars): no dollar more is spent.
+    staff = staff_queue(notes, cos, profiles, {it["company_id"] for it in first})
+    report["staff_waiting"] = sum(len(v) for _, v in staff)
+    if not first and not staff:
         return _finish(report, [], dry_run, by)
+    if staff:
+        _say(report, f"{report['staff_waiting']} other opening(s) wait at {len(staff)} unprofiled "
+                     f"compan(y/ies) with no seller to read: profiled after the brief's, most waiting first")
 
     # 1. THE COMPANY BEFORE ITS ROLES
-    landed = profile_phase(order(first), cos, profiles, budget, report)
+    landed = profile_phase(order(first) + staff, cos, profiles, budget, report)
     if landed:
         buf = io.StringIO()
         with contextlib.redirect_stdout(buf):

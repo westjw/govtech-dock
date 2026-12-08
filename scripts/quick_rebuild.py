@@ -237,7 +237,7 @@ def waits_for_crawl(c: dict, was: dict | None, ctx: dict, on_file: set) -> str |
 
 
 def takeover(c: dict, gone: dict, rows: list, scope: dict,
-             generated: str) -> tuple[list, dict | None, str | None]:
+             generated: str, notes: list | None = None) -> tuple[list, dict | None, str | None]:
     """The board `c` holds alone now that `gone`, its holder at the crawl, left the file.
 
     What the next crawl does: it reads that board under c's id, so the rows
@@ -251,7 +251,9 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
     Returns (rows, crawl, why). `crawl` is the CRAWL_FIELDS a crawl would
     write for c, or None where nothing of the holder's read can be handed
     over. `why` names what a redraw cannot know, or is None when this IS the
-    crawl's drawing.
+    crawl's drawing. `notes`, when given, gets a held note (build_board.held_note)
+    for every row that now WAITS TO BE READ at c, as the crawl writes one: a
+    company that takes over a board takes over its waiting roles too.
     """
     cid, gid = c["id"], gone["id"]
     if gone.get("roles_from_storage"):
@@ -282,8 +284,9 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
         return [], crawl, None
 
     sled_only = bool(c.get("sled_only"))
-    # HOLD UNTIL READ, the crawl's own rule (roles.hold_for); a note of what waits is not
-    # kept here: the next crawl writes them all
+    # HOLD UNTIL READ, the crawl's own rule (roles.hold_for), and a note of each role
+    # that waits, as the crawl keeps one (the redraw's held_roles.json and the org's
+    # unread_waiting must be the crawl's)
     hold = bb.roles.hold_for(cid, bb.scope_profiles(strict=True))
     read_in = bb.read_in_ids()
     fallback = gone.get("board_url")
@@ -312,6 +315,10 @@ def takeover(c: dict, gone: dict, rows: list, scope: dict,
         v = bb.out_of_scope(title, rid, oid, scope, sled_only, hold, read_in)
         if v:
             drop[v] += 1
+            # a giant's non-seller is cut for good and never noted (the crawl's rule)
+            if v == "unread" and notes is not None and not bb.roles.giant_drops(cid, title):
+                notes.append(bb.held_note(c, rid, oid, title, loc, q.get("url"), generated,
+                                          q.get("is_us"), read_by=q.get("read_by")))
         else:
             moved.append(q)
     crawl["federal_dropped"] = ((crawl["federal_dropped"] or 0) + drop["federal"]) or None
@@ -432,12 +439,14 @@ def redraw() -> dict:
         gid = (was or {}).get("shares_board_with")
         if (not why and gid and gid not in on_file and gid in prev_orgs
                 and ctx["owns"].get(cid) is None):
+            took_notes: list = []
             moved, got, why = takeover(c, prev_orgs[gid], crawled.get(gid, []),
-                                       scope, prev["generated"])
+                                       scope, prev["generated"], took_notes)
             handed[cid] = {"from": gid, "rows": len(crawled.get(gid, [])),
                            "kept": len(moved), "passed": got is not None}
             if got is not None:
                 rows, crawl, took = moved, got, prev_orgs[gid]
+                held_rows.extend(took_notes)
                 if len(moved) < len(crawled.get(gid, [])):
                     narrowed[cid] = len(crawled.get(gid, [])) - len(moved)
         for p in rows:

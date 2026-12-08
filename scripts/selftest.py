@@ -18004,6 +18004,74 @@ def check_the_ci_role_review_with_no_key_changes_nothing() -> int:
     return errors
 
 
+def check_the_ci_role_review_profiles_a_company_whose_only_waiting_roles_are_not_sellers() -> int:
+    """A company with no seller to read is still profiled, after the brief's own, most
+    waiting openings first, under the same caps.
+
+    Owner, 2026-12-08: every SLED role, not only sellers. A role that is not a seller's
+    shows only once its company is profiled government-first, and the profile phase used
+    to profile only the companies in the night's seller brief, so on the 2026-12-07 board
+    312 companies (2,275 US or unplaced openings) would have waited for good."""
+    import review_roles as rr
+    errors = 0
+
+    def note(cid, title, us=True, seller=False):
+        return {"id": f"{cid}::{title}::x", "opening_id": f"{cid}::{title}", "company_id": cid,
+                "company": cid.split("-")[-1].upper(), "title": title, "quota_carrying": seller,
+                "family": "gtm" if seller else "engineering", "is_us": us, "location": "Columbus, OH",
+                "url": f"https://jobs.example.invalid/{cid}/{len(title)}", "first_seen": "2026-12-01"}
+    notes = [note(_RR_BCO, "Software Engineer"), note(_RR_BCO, "Support Engineer"),
+             note(_RR_BCO, "Software Engineer"),            # the same opening twice counts once
+             note(_RR_CCO, "Data Engineer"), note(_RR_CCO, "Platform Engineer", us=False),
+             note(_RR_CCO, "Site Reliability Engineer", us=False),
+             note(_RR_ACME, "Software Engineer"),            # profiled already
+             note(_RR_CCO, "Account Executive", seller=True)]  # a seller: the brief's business
+    cos = {c: {"id": c, "website": f"https://{c}.example.invalid"} for c in (_RR_ACME, _RR_BCO, _RR_CCO)}
+    q = rr.staff_queue(notes, cos, {_RR_ACME: _RR_PROFILE}, set())
+    if [(c, len(v)) for c, v in q] != [(_RR_BCO, 2), (_RR_CCO, 1)]:
+        errors += fail(f"staff_queue gave {[(c, len(v)) for c, v in q]}: wanted BCO (two waiting openings) "
+                       f"then CCO (one in the US; its roles abroad never show, its seller is the brief's)")
+    if [c for c, _ in rr.staff_queue(notes, cos, {}, {_RR_BCO})] != [_RR_ACME, _RR_CCO]:
+        errors += fail("staff_queue queued a company the night's brief already queues")
+    if rr.staff_queue(notes, {_RR_BCO: {"id": _RR_BCO}}, {}, set()):
+        errors += fail("staff_queue queued a company with no website to read (or one not on file)")
+    if rr.staff_queue(notes, {**cos, _RR_BCO: dict(cos[_RR_BCO], out_of_scope={"on": "2026-12-08"})},
+                      {_RR_ACME: _RR_PROFILE, _RR_CCO: _RR_PROFILE}, set()):
+        errors += fail("staff_queue queued a company a person ruled out of scope")
+
+    # A RUN WITH NO SELLER TO READ still profiles BCO, two agreeing grounded reads
+    pages = [{"url": "https://bco.example.invalid/", "text": "BCO builds permitting software.\n"
+              "Cities and counties across the US run their building departments on it."}]
+    good = dict(_RR_PROFILE, buyers="government-first", sources=[
+        {"url": "https://bco.example.invalid/", "quote": "Cities and counties across the US run their building departments on it."}])
+
+    def answer(system, user, kind):
+        return dict(good) if kind == "role-profile" else {"verdicts": []}
+    files = _rr_files()
+    files["board.json"] = {"generated": "2026-12-08", "postings": []}
+    files["held_roles.json"] = {"roles": [n for n in notes if not n["quota_carrying"]]}
+    with _rr_world(files, answer, sites={_RR_BCO: pages}) as w:
+        rep = rr.run(budget=rr.Budget(max_usd=5, max_profiles=1), dry_run=False, by="agent:role-review-ci-selftest")
+        profs = json.loads((w.tmp / "scope_profiles.json").read_text())
+        n_prof = sum(1 for kind, _ in w.asks if kind == "role-profile")
+        n_read = sum(1 for kind, _ in w.asks if kind == rr.KIND_READ)
+    if (profs.get(_RR_BCO) or {}).get("buyers") != "government-first" or n_prof != 2 or n_read:
+        errors += fail(f"a night with no seller to read profiled {sorted(profs)} in {n_prof} profile call(s) and "
+                       f"{n_read} role read(s): wanted BCO (most waiting) landed government-first, in 2, no role read")
+    if _RR_CCO in profs:
+        errors += fail("max_profiles=1 was passed: CCO was profiled too")
+    if not rep.get("staff_waiting"):
+        errors += fail("the run's report does not count the other roles waiting at unprofiled companies")
+    # THE SAME CAPS: no profile allowed, none asked and no site fetched
+    with _rr_world(files, answer, sites={_RR_BCO: pages}) as w:
+        rr.run(budget=rr.Budget(max_usd=5, max_profiles=0), dry_run=False, by="agent:role-review-ci-selftest")
+        n_prof = sum(1 for kind, _ in w.asks if kind == "role-profile")
+        fetched = [u for kind, u in w.fetched if kind == "site"]
+    if n_prof or fetched:
+        errors += fail(f"with max_profiles=0 the run still asked {n_prof} profile call(s) / fetched {fetched}")
+    return errors
+
+
 def check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find() -> int:
     """A company profile lands only when two independent reads agree on who buys and
     every quote in both is found by code on the page it names.
@@ -37833,6 +37901,51 @@ def check_a_ruled_out_company_is_left_alone() -> int:
     return errors
 
 
+def check_a_board_taken_over_hands_over_its_waiting_roles() -> int:
+    """A COMPANY THAT TAKES OVER A BOARD TAKES OVER ITS WAITING ROLES TOO (2026-12-08).
+
+    When a board's holder leaves the file, the redraw hands the holder's rows to the
+    company that now holds the board alone (quick_rebuild.takeover), through that
+    company's own hold. A row that now waits must get a held note, as the crawl writes
+    one, or held_roles.json and the org's unread_waiting differ from the crawl's: the
+    redraw golden caught it when OpenGov (government-first) left its board to Cartegraph
+    (no profile yet), whose engineers wait. Pinned on a fixture, not on today's data.
+    """
+    import build_board as bb
+    import quick_rebuild as qr
+    errors = 0
+    cid, gid = "zz-sandbox-heir", "zz-sandbox-holder"
+    c = {"id": cid, "name": "Sandbox Heir", "website": "https://heir.invalid"}
+    gone = dict(bb.NO_CRAWL, id=gid, name="Sandbox Holder",
+                board_url="https://jobs.invalid/holder")
+    rows = []
+    for title, loc in (("Account Executive, State and Local", "Austin, TX"),
+                       ("Senior Software Engineer", "Denver, CO")):
+        oid = bb.opening_id(gid, title)
+        url = f"https://jobs.invalid/holder/{len(rows)}"
+        rows.append({"id": bb.posting_id(gid, title, url, loc), "opening_id": oid,
+                     "company_id": gid, "title": title, "location": loc, "url": url,
+                     "is_us": True, "first_seen": "2026-11-01"})
+    notes: list = []
+    moved, crawl, _why = qr.takeover(c, gone, rows, {}, "2026-12-08", notes)
+    if [p["title"] for p in moved] != ["Account Executive, State and Local"]:
+        errors += fail(f"a taken-over board's SLED seller should move to the heir and its "
+                       f"engineer wait there (the heir has no profile); moved "
+                       f"{[p['title'] for p in moved]}")
+    if crawl is None or crawl.get("offtopic_dropped") != 1:
+        errors += fail(f"the engineer that waits is counted with the off-topic ones, as the "
+                       f"crawl counts it; offtopic_dropped is {(crawl or {}).get('offtopic_dropped')}")
+    want = bb.opening_id(cid, "Senior Software Engineer")
+    if [(n["opening_id"], n["company_id"], n["first_seen"], n["family"]) for n in notes] != \
+            [(want, cid, "2026-12-08", "engineering")]:
+        errors += fail(f"the waiting engineer should get one held note under the heir, dated "
+                       f"the redraw's day; got {notes}")
+    # without a list to fill, nothing breaks (the older call)
+    if qr.takeover(c, gone, rows, {}, "2026-12-08")[0] != moved:
+        errors += fail("takeover() without a notes list should draw the same rows")
+    return errors
+
+
 def check_a_redraw_is_the_crawl_without_the_fetch() -> int:
     """quick_rebuild draws the board build_board.main() draws, byte for byte.
 
@@ -41688,6 +41801,113 @@ def check_publish_gate_legs() -> int:
             errors += fail("build_board no longer records `hiring` in the history "
                            "snapshot, so the publish gate's second leg loses its "
                            "baseline and goes inert within a week")
+    finally:
+        build_site.ROOT = real
+        shutil.rmtree(tmp, ignore_errors=True)
+    return errors
+
+
+def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
+    """A person-written rescope record (data/gate_rebaseline.json) moves the publish gate's
+    baseline to the rescoped board, and only that: the gate stays armed from the first night.
+
+    2026-12-08 the owner widened the board to every SLED role and a role that is not a
+    seller's waits until its company is understood; board.json fell from about 15,000
+    postings to about 3,000 on purpose. Without the record the best-of-the-week baseline
+    refuses for a week; with --force the gate is blind. The record must excuse that drop
+    and nothing after it, and a record that is not whole must excuse nothing.
+    """
+    import build_site, json as _json, tempfile, shutil
+    import pathlib as _pl
+    errors = 0
+    real = build_site.ROOT
+    tmp = _pl.Path(tempfile.mkdtemp())
+    hist = tmp / "data" / "history"
+    hist.mkdir(parents=True)
+    build_site.ROOT = tmp
+
+    def snap(d, n, h):
+        (hist / f"{d}.json").write_text(_json.dumps(
+            {"date": d, "ids": [f"p{i}" for i in range(n)], "hiring": h}))
+
+    def board(n, h):
+        return {"postings": [{"id": f"p{i}", "company_id": f"o{i % h}"} for i in range(n)],
+                "organizations": [{"id": f"o{i}", "open_roles": 1} for i in range(h)]}
+
+    def legs(b):
+        o = build_site.sanity_check(b)
+        return (any("postings fell" in x for x in o),
+                any("companies with an opening" in x for x in o))
+
+    def record(**kw):
+        rec = {"on": "2026-12-08", "by": "the owner", "why": "every SLED role",
+               "postings": 3000, "hiring": 375}
+        rec.update(kw)
+        (tmp / "data" / "gate_rebaseline.json").write_text(_json.dumps(rec))
+
+    try:
+        # the old week: about 15,000 postings at 680 companies; tonight's (12-09) is last
+        for d in ("2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06",
+                  "2026-12-07", "2026-12-08"):
+            snap(d, 15000, 680)
+        snap("2026-12-09", 3000, 375)
+        if legs(board(3000, 375)) != (True, True):
+            errors += fail("with no rescope record the gate no longer refuses a board falling "
+                           "from 15,000 postings at 680 companies to 3,000 at 375")
+        record()
+        if build_site.previous_snapshot() != ("2026-12-08", 3000) or build_site.previous_hiring() != 375:
+            errors += fail("a rescope record dated 2026-12-08 did not become the baseline "
+                           f"(got {build_site.previous_snapshot()}, {build_site.previous_hiring()})")
+        if legs(board(3000, 375)) != (False, False):
+            errors += fail("the gate refused the rescoped board the record describes")
+        # STILL ARMED on the first night: a fall past the limits from the rescoped board
+        if legs(board(2000, 375)) != (True, False):
+            errors += fail("a rescoped board that then lost a third of its postings got "
+                           "through: the record must excuse the rescope and nothing after it")
+        if legs(board(3000, 200)) != (False, True):
+            errors += fail("a rescoped board that then lost 47% of its companies got through")
+        # A night after the rescope that grew becomes the baseline (best of the week)
+        snap("2026-12-10", 3400, 470)          # the new tonight; 12-09 now counts
+        snap("2026-12-09", 3500, 480)
+        if build_site.previous_snapshot() != ("2026-12-09", 3500) or build_site.previous_hiring() != 480:
+            errors += fail("a snapshot after the rescope that beat the record did not become "
+                           f"the baseline (got {build_site.previous_snapshot()})")
+        if legs(board(2600, 480)) != (True, False):
+            errors += fail("a 26% fall from the best night after a rescope got through")
+        # Snapshots dated ON or before the rescope never count again, even inside the week
+        for d in ("2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14", "2026-12-15",
+                  "2026-12-16"):
+            snap(d, 3300, 460)
+        # the week is now 12-09 .. 12-15, all after the rescope: the record has left it
+        if build_site.previous_snapshot() != ("2026-12-09", 3500):
+            errors += fail(f"the week after a rescope reads {build_site.previous_snapshot()}, "
+                           f"not its own best night")
+        # A RECORD THAT IS NOT WHOLE EXCUSES NOTHING (the gate refuses, the safe side)
+        for d in hist.glob("*.json"):
+            d.unlink()
+        for d in ("2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06",
+                  "2026-12-07", "2026-12-08"):
+            snap(d, 15000, 680)
+        snap("2026-12-09", 3000, 375)
+        for bad, why in ((dict(why=""), "no reason"), (dict(by=""), "no one named"),
+                         (dict(on="8 Dec"), "no date"), (dict(postings=0), "no postings"),
+                         (dict(hiring=True), "a boolean for a count"),
+                         (dict(postings="3000"), "a string for a count")):
+            record(**bad)
+            if legs(board(3000, 375)) != (True, True):
+                errors += fail(f"a rescope record with {why} excused the drop: a record that "
+                               f"is not whole must change nothing")
+        (tmp / "data" / "gate_rebaseline.json").write_text("{not json")
+        if legs(board(3000, 375)) != (True, True):
+            errors += fail("a rescope record that will not read excused the drop")
+        # The live record, when there is one, must be whole: a typo would quietly do nothing
+        # and the night would go red for a reason nobody wrote down.
+        live = real / "data" / build_site.REBASELINE
+        if live.exists():
+            build_site.ROOT = real
+            if build_site.rebaseline() is None:
+                errors += fail(f"data/{build_site.REBASELINE} is on file but not whole "
+                               f"(on, by, why, postings, hiring): the gate ignores it")
     finally:
         build_site.ROOT = real
         shutil.rmtree(tmp, ignore_errors=True)
@@ -90790,6 +91010,7 @@ def main() -> int:
     errors += check_share_cards()
     errors += check_semantic_map()
     errors += check_publish_gate_legs()
+    errors += check_the_gate_takes_a_rescope_as_its_new_baseline()
     errors += check_calendar_dates_survive_the_round_trip()
     errors += check_acquired_names_still_match_themselves()
     errors += check_websites_queue_names_its_twins()
@@ -90977,6 +91198,7 @@ def main() -> int:
                 f"expected {(w_title, w_loc, w_pay)!r}")
     errors += check_manual_merge_never_doubles_a_fetched_row()
     errors += check_a_redraw_is_the_crawl_without_the_fetch()
+    errors += check_a_board_taken_over_hands_over_its_waiting_roles()
     errors += check_a_ruled_out_company_is_left_alone()
     errors += check_main_builds_orgs_through_org_record()
     errors += check_quick_rebuild_never_reads_a_board()
@@ -91197,6 +91419,7 @@ def main() -> int:
     errors += check_the_ci_role_review_dry_run_leaves_the_nights_cap_and_a_capped_run_says_so()
     errors += check_the_ci_role_review_with_no_key_changes_nothing()
     errors += check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find()
+    errors += check_the_ci_role_review_profiles_a_company_whose_only_waiting_roles_are_not_sellers()
     errors += check_the_ci_role_review_never_reads_a_list_of_jobs_as_one_roles_page()
     errors += check_the_ci_role_review_never_reads_a_page_read_roles_careers_page()
     errors += check_the_ci_role_review_does_not_buy_a_workday_second_look()
