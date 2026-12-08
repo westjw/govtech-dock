@@ -49,6 +49,7 @@ DATA = ROOT / "data"
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import ats                                                     # noqa: E402
+import render_fetch                                            # noqa: E402
 import robots                                                  # noqa: E402
 import sweep_exhibitors as sw                                  # noqa: E402
 
@@ -204,7 +205,7 @@ async def render(url: str) -> tuple[str, str | None]:
     except Exception as exc:                                   # noqa: BLE001
         return "", f"{type(exc).__name__}: {str(exc)[:80]}"
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
         try:
             ctx = await browser.new_context(user_agent=UA, viewport={"width": 1280, "height": 1000})
             page = await ctx.new_page()

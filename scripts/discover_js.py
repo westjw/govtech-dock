@@ -20,6 +20,8 @@ from urllib.parse import urljoin, urlparse
 
 import pathlib
 REPO = str(pathlib.Path(__file__).resolve().parent.parent)
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+import render_fetch  # noqa: E402  browser_env: no secret in a browser's environment
 from playwright.async_api import async_playwright
 
 ATS_URL_PATS = [
@@ -237,7 +239,7 @@ async def main():
     print(f"rendering {len(targets)} companies\n", flush=True)
     sem = asyncio.Semaphore(2)
     async with async_playwright() as p:
-        browser = await p.chromium.launch()
+        browser = await p.chromium.launch(env=render_fetch.browser_env())  # no secret in it
         res = await asyncio.gather(*[probe_one(browser, c, sem) for c in targets])
         await browser.close()
     found = 0

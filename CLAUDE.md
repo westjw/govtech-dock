@@ -970,6 +970,20 @@ plan ("be frugal")**: a cycle pushes only when something changed, never within
   holds it (36/36 mutations). The suite stubs `robots._rules` at the top of
   selftest.py so no check asks a real site; a check that wants rules passes
   its own `fetch`.
+- **No secret in a browser's environment (review, 2026-12-08).** Playwright
+  launches Chromium unsandboxed and, unless told otherwise, with the
+  launching process's whole environment - and refresh.yml's build step holds
+  `ANTHROPIC_API_KEY` while the page reader and the render pre-pass draw
+  third-party pages there. Every launch (`render_fetch`, `render_floor`,
+  `find_site_boards --render`, `discover_js`, `make_og_cards`) passes
+  `env=render_fetch.browser_env()`: the environment without any name ending
+  `_KEY`, `_TOKEN`, `_SECRET` or `_PASSWORD`, or named in `SECRET_NAMES` (the
+  workflows' other secrets: ALERT_TO, CF_ACCOUNT_ID, CF_KV_NAMESPACE_ID).
+  `check_no_browser_is_launched_with_a_secret` reads every launch call as
+  code, holds `browser_env` to every name the workflows bind to a secret or
+  `github.token`, and drives `fetch_page` over a stub with a stand-in key.
+  NOT A SANDBOX: the Python process and Playwright's driver still hold the
+  key, and the browser runs as the same user.
 
 ## Rows, openings, and the ids that hold them together
 
@@ -9101,7 +9115,10 @@ produced nothing", which the board counts as not read.
   which reads the workflow as a structure and also drives the build step's
   own command line with no key: no page opened, no call, no cache, and the
   board, the snapshot and held_roles.json the bytes a run without the flag
-  writes). **Until the owner creates the secret, the variable is empty on the
+  writes). The browsers that step launches (the render pre-pass, the
+  reader's draw) get the environment without the key (`render_fetch.
+  browser_env`; see "No secret in a browser's environment" above).
+  **Until the owner creates the secret, the variable is empty on the
   runner and the night is the night it was**; the build log says "PAGE_READER=1
   or the API key is missing; nothing read". The caps are the defaults, held
   by the same check (a raise is his call): 150 calls and $1.00 a night, 900 s

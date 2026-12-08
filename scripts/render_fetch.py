@@ -24,9 +24,46 @@ a real listing.
 """
 from __future__ import annotations
 
+import os
 import re
 import sys
 import urllib.parse
+
+# NO SECRET IN A BROWSER'S ENVIRONMENT. Playwright launches Chromium without its
+# sandbox (chromiumSandbox is off by default) and hands it the launching
+# process's whole environment, and refresh.yml's build step holds the
+# repository's Anthropic key while the page reader and the render pre-pass
+# draw other people's pages there: every renderer of a third-party page had the
+# key in its environment (review, 2026-12-08). So every browser this repository
+# launches gets browser_env() - the environment without a secret's name in it -
+# and selftest holds every launch call to that
+# (check_no_browser_is_launched_with_a_secret).
+#
+# THE NAMES: anything ending in one of SECRET_SUFFIXES, and the workflows'
+# secrets that do not (an account id, a namespace id, the owner's address);
+# the check reads every workflow and refuses a secret handed to a step under a
+# name this does not cover. Not an allow-list of what a browser needs: Chromium
+# reads HOME, fontconfig, locale and TZ variables whose set differs by machine,
+# and one it needs and does not get fails quietly (fonts, dates on the page).
+#
+# WHAT THIS DOES NOT DO: the Python process that launches the browser (and
+# Playwright's driver under it) still holds the key, and an unsandboxed browser
+# runs as the same user. This takes the key out of the browser's own
+# environment; it is not a sandbox.
+SECRET_SUFFIXES = ("_KEY", "_TOKEN", "_SECRET", "_PASSWORD")
+SECRET_NAMES = frozenset({"ALERT_TO", "CF_ACCOUNT_ID", "CF_KV_NAMESPACE_ID"})
+
+
+def secret_name(name: str) -> bool:
+    n = (name or "").upper()
+    return n in SECRET_NAMES or n.endswith(SECRET_SUFFIXES)
+
+
+def browser_env(env=None) -> dict:
+    """The environment a browser is launched with: `env` (os.environ by
+    default) without any variable whose name is a secret's (secret_name)."""
+    src = os.environ if env is None else env
+    return {k: v for k, v in src.items() if not secret_name(k)}
 
 # The same shape tests the requests path uses, so a title has to look like a job
 # whichever way the page was read.
@@ -159,7 +196,7 @@ def _drawn(url: str, *, timeout_ms: int = 25000, settle_ms: int = 2200,
 
     text, frames, status = "", [], 0
     with sync_playwright() as p:
-        browser = p.chromium.launch()
+        browser = p.chromium.launch(env=browser_env())    # no secret in its environment
         ctx = browser.new_context(user_agent=UA,
                                   viewport={"width": 1280, "height": 1000})
         page = ctx.new_page()

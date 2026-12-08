@@ -87856,7 +87856,10 @@ def _fake_sync_playwright(spec, log):
             log.append(("closed", None))
 
     class Playwright:
-        chromium = types.SimpleNamespace(launch=lambda: Browser())
+        # what it was launched with is logged ("launch", kwargs): the env a
+        # browser is handed is a rule (check_no_browser_is_launched_with_a_secret)
+        chromium = types.SimpleNamespace(launch=lambda **kw: (log.append(("launch", kw)),
+                                                              Browser())[1])
 
         def __enter__(self):
             return self
@@ -87965,6 +87968,101 @@ def check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word() ->
     finally:
         robots._rules = kept_rules
         robots._CACHE.pop(went, None)
+    return errors
+
+
+def check_no_browser_is_launched_with_a_secret() -> int:
+    """No browser this repository launches has a secret in its environment.
+
+    Playwright launches Chromium without its sandbox and, unless told
+    otherwise, with the launching process's whole environment, and
+    refresh.yml's build step holds ANTHROPIC_API_KEY while the page reader and
+    the render pre-pass draw other people's pages there: every renderer of a
+    third-party page had the key in its environment (review, 2026-12-08).
+    Three things hold that shut:
+
+      - EVERY launch call in the repository's Python (read as code, with ast)
+        passes env=browser_env(...); a call with no env, or any other env,
+        fails - and a file whose text launches a browser the parse did not
+        see fails too, so the scan cannot pass by missing a call;
+      - render_fetch.browser_env drops every name a workflow binds to a
+        secret or to github.token (read from every workflow), and keeps the
+        rest of the environment (PATH, HOME, TZ, LANG);
+      - the drawn read itself (render_fetch.fetch_page, the page reader's and
+        the nightly's) hands the browser that environment, driven over a
+        stub of Playwright with a stand-in key in this process's environment.
+    """
+    import ast
+    import render_fetch
+    errors = 0
+    # ---- every launch call -------------------------------------------------------
+    launchers = ("launch", "launch_persistent_context", "launch_server")
+    texted = re.compile(r"\.(?:" + "|".join(launchers) + r")\s*\(")
+    files = sorted(set(ROOT.glob("*.py")) | {f for f in (ROOT / "scripts").rglob("*.py")
+                                              if "__pycache__" not in f.parts})
+    seen, bad, said = set(), [], set()
+    for f in files:
+        rel = f.relative_to(ROOT).as_posix()
+        if rel == "scripts/selftest.py":
+            continue                       # its fakes define launch; they call none
+        src = f.read_text(errors="replace")
+        if texted.search(src):
+            said.add(rel)
+        for node in ast.walk(ast.parse(src)):
+            if not (isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute)
+                    and node.func.attr in launchers):
+                continue
+            seen.add(rel)
+            env = next((k.value for k in node.keywords if k.arg == "env"), None)
+            fn = getattr(env, "func", None)
+            if not (isinstance(env, ast.Call)
+                    and "browser_env" in (getattr(fn, "id", None), getattr(fn, "attr", None))):
+                bad.append(f"{rel}:{node.lineno}")
+    if bad or said != seen or "scripts/render_fetch.py" not in seen:
+        errors += fail(f"a browser is launched without env=browser_env() ({bad}), or a launch "
+                       f"was missed (named in {sorted(said - seen)}, parsed in {sorted(seen)}): "
+                       f"every browser is launched with the environment minus its secrets "
+                       f"(render_fetch.browser_env), since Playwright hands it the whole of it")
+    # ---- browser_env drops every secret a workflow hands a step -----------------
+    bound = set()
+    for wf in sorted((ROOT / ".github" / "workflows").glob("*.y*ml")):
+        bound |= set(re.findall(r"\b([A-Z_][A-Z0-9_]*)\s*[:=]\s*[\"']?\$\{\{\s*"
+                                r"(?:secrets\.|github\.token)", wf.read_text()))
+    plain = {"PATH": "/usr/bin", "HOME": "/home/runner", "TZ": "America/New_York",
+             "LANG": "C.UTF-8"}
+    got = render_fetch.browser_env(dict(plain, **{n: "selftest-not-a-secret" for n in bound}))
+    if "ANTHROPIC_API_KEY" not in bound or got != plain:
+        errors += fail(f"render_fetch.browser_env kept {sorted(set(got) - set(plain))} of the "
+                       f"names the workflows bind to secrets ({sorted(bound)}), or dropped "
+                       f"{sorted(set(plain) - set(got))}: a browser gets the environment with "
+                       f"every secret's name taken out, and nothing else taken out")
+    # ---- the drawn read hands its browser that environment ----------------------
+    spec = {"landed": "https://acmegov.example.invalid/careers/", "status": 200,
+            "text": "Careers\n", "text_content": "Careers", "links": [], "frames": []}
+    log, keep = [], {n: os.environ.get(n) for n in ("ANTHROPIC_API_KEY", "RESEND_KEY")}
+    try:
+        # stand-ins, never a key: nothing in this block can ask a model
+        os.environ.update(ANTHROPIC_API_KEY="selftest-not-a-key", RESEND_KEY="selftest-not-a-key")
+        with _fake_sync_playwright(spec, log):
+            render_fetch.fetch_page("https://acmegov.example.invalid/open")
+    except Exception as exc:                                    # noqa: BLE001
+        log.append(("raised", repr(exc)))
+    finally:
+        for n, v in keep.items():
+            if v is None:
+                os.environ.pop(n, None)
+            else:
+                os.environ[n] = v
+    launched = [kw for k, kw in log if k == "launch"]
+    env = (launched[0] if launched else {}).get("env")
+    held = sorted({"ANTHROPIC_API_KEY", "RESEND_KEY"} & set(env)) if isinstance(env, dict) else []
+    if len(launched) != 1 or not isinstance(env, dict) or held or "PATH" not in env:
+        # (names only, and only the stand-ins': the log of a public repository)
+        errors += fail(f"render_fetch's browser was launched {len(launched)} time(s), its env "
+                       f"{'a dict' if isinstance(env, dict) else 'not given'} holding {held} and "
+                       f"{'a' if isinstance(env, dict) and 'PATH' in env else 'no'} PATH "
+                       f"({[k for k, _ in log[-1:]]}): once, with this process's environment "
+                       f"and no secret in it")
     return errors
 
 
@@ -89699,6 +89797,7 @@ def main() -> int:
     errors += check_every_coverage_reader_knows_page_read()
     errors += check_page_read_trial_is_inert_and_holds_no_text()
     errors += check_the_drawn_page_is_what_a_person_sees_and_robots_has_the_last_word()
+    errors += check_no_browser_is_launched_with_a_secret()
     errors += check_page_reader_reads_only_the_companys_own_page()
     errors += check_page_reader_gives_every_page_its_turn()
     errors += check_page_reader_none_posted_needs_the_whole_page_and_a_plain_sentence()

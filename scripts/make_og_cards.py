@@ -113,8 +113,10 @@ def main() -> int:
     b64 = base64.b64encode(mascot.read_bytes()).decode()
 
     OUT.mkdir(parents=True, exist_ok=True)
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import render_fetch            # browser_env: no secret in a browser's environment
     with sync_playwright() as pw:
-        br = pw.chromium.launch()
+        br = pw.chromium.launch(env=render_fetch.browser_env())
         page = br.new_page(viewport={"width": 1200, "height": 630},
                            device_scale_factor=1)
         for name, (title, sub) in CARDS.items():
