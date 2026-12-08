@@ -2357,15 +2357,18 @@ rulings on those counts:
   snapshots before tonight's (`previous_snapshot`), so it keeps refusing until a week of
   smaller snapshots has replaced them, and `build_site.py --force` would leave it blind on
   the very nights a fetcher could also break. SO A RESCOPE IS WRITTEN DOWN
-  (`data/gate_rebaseline.json`, `build_site.rebaseline`, 2026-12-08): a person records `on`,
-  `by`, `why` and the rescoped board's own `postings` and `hiring` counts, and the gate then
-  compares only against snapshots dated AFTER `on`, and against those two counts while the
-  week still spans that day, so it is armed from the first night (a rescoped board that then
-  loses a quarter of its postings or 40% of its companies is refused as before) and the
-  record drops out by itself once seven later snapshots fill the week. A record that is not
-  whole (no date, no reason, no one named, a count that is not a positive whole number, a
-  file that will not read) is ignored: the gate compares against the old week and refuses,
-  the safe side. It answers one change; a later rescope writes a new record.
+  (`data/gate_rebaseline.json`, `build_site.rebaseline`, 2026-12-08): a person runs
+  `python3 scripts/build_site.py --rescope "WHY" --by WHO` on the rescoped board, which writes
+  `on` (today), `by`, `why` and the board's own counts (`postings`, `hiring`, and `companies`,
+  postings per company as a snapshot's ids count them; `write_rebaseline`). The gate then
+  compares only against snapshots dated AFTER `on`, and against the record's counts while the
+  week still spans that day, so EVERY leg is armed from the first night (a rescoped board that
+  then loses a quarter of its postings, 40% of its companies, or 5% of its postings to boards
+  that would not read is refused as before) and the record drops out by itself once seven
+  later snapshots fill the week. A record that is not whole (no date, no reason, no one
+  named, a count that is not a positive whole number, no per-company counts, a file that
+  will not read) is ignored: the gate compares against the old week and refuses, the safe
+  side. It answers one change; a later rescope writes a new record.
   `check_the_gate_takes_a_rescope_as_its_new_baseline`.
   THE COMPANIES WITH NO SELLER TO READ ARE PROFILED TOO (2026-12-08). The review's profile
   phase (`review_roles.profile_phase`) profiled only the companies in the night's brief,

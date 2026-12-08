@@ -41830,9 +41830,13 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
         (hist / f"{d}.json").write_text(_json.dumps(
             {"date": d, "ids": [f"p{i}" for i in range(n)], "hiring": h}))
 
-    def board(n, h):
-        return {"postings": [{"id": f"p{i}", "company_id": f"o{i % h}"} for i in range(n)],
-                "organizations": [{"id": f"o{i}", "open_roles": 1} for i in range(h)]}
+    def board(n, h, unreadable=()):
+        # posting ids carry their company, as the crawl's do ("cid::title::hash")
+        return {"postings": [{"id": f"o{i % h}::r::{i}", "company_id": f"o{i % h}"}
+                             for i in range(n) if f"o{i % h}" not in unreadable],
+                "organizations": [{"id": f"o{i}", "open_roles": int(f"o{i}" not in unreadable),
+                                   "unreadable": f"o{i}" in unreadable or None}
+                                  for i in range(h)]}
 
     def legs(b):
         o = build_site.sanity_check(b)
@@ -41841,7 +41845,8 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
 
     def record(**kw):
         rec = {"on": "2026-12-08", "by": "the owner", "why": "every SLED role",
-               "postings": 3000, "hiring": 375}
+               "postings": 3000, "hiring": 375,
+               "companies": {f"o{i}": 8 for i in range(375)}}
         rec.update(kw)
         (tmp / "data" / "gate_rebaseline.json").write_text(_json.dumps(rec))
 
@@ -41866,6 +41871,22 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
                            "through: the record must excuse the rescope and nothing after it")
         if legs(board(3000, 200)) != (False, True):
             errors += fail("a rescoped board that then lost 47% of its companies got through")
+        # the unreadable leg is armed the first night too: 30 boards that would not read
+        # took about 240 postings (8%) with them, measured against the record's own counts
+        dark = {f"o{i}" for i in range(30)}
+        if not any("would not read" in x for x in build_site.sanity_check(board(3000, 375, dark))):
+            errors += fail("on the first night after a rescope, 30 boards that would not read "
+                           "and took 8% of the postings got through: the record's per-company "
+                           "counts must stand in for the snapshots before it")
+        # the record written FROM a board is the board's own counts, and whole
+        rec = build_site.write_rebaseline(board(3000, 375), " the owner ", " every SLED role ",
+                                          on="2026-12-08")
+        if (rec["postings"], rec["hiring"], len(rec["companies"]), rec["companies"].get("o0"),
+                rec["by"], rec["why"]) != (3000, 375, 375, 8, "the owner", "every SLED role") \
+                or build_site.rebaseline() != rec:
+            errors += fail(f"write_rebaseline did not write the board's own counts as a whole "
+                           f"record (got {dict(rec, companies=len(rec['companies']))})")
+        record()
         # A night after the rescope that grew becomes the baseline (best of the week)
         snap("2026-12-10", 3400, 470)          # the new tonight; 12-09 now counts
         snap("2026-12-09", 3500, 480)
@@ -41892,7 +41913,10 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
         for bad, why in ((dict(why=""), "no reason"), (dict(by=""), "no one named"),
                          (dict(on="8 Dec"), "no date"), (dict(postings=0), "no postings"),
                          (dict(hiring=True), "a boolean for a count"),
-                         (dict(postings="3000"), "a string for a count")):
+                         (dict(postings="3000"), "a string for a count"),
+                         (dict(companies={}), "no per-company counts"),
+                         (dict(companies={"o0": 0}), "a company counted at zero"),
+                         (dict(companies=[8, 8]), "a list for the per-company counts")):
             record(**bad)
             if legs(board(3000, 375)) != (True, True):
                 errors += fail(f"a rescope record with {why} excused the drop: a record that "
@@ -41907,7 +41931,7 @@ def check_the_gate_takes_a_rescope_as_its_new_baseline() -> int:
             build_site.ROOT = real
             if build_site.rebaseline() is None:
                 errors += fail(f"data/{build_site.REBASELINE} is on file but not whole "
-                               f"(on, by, why, postings, hiring): the gate ignores it")
+                               f"(on, by, why, postings, hiring, companies): the gate ignores it")
     finally:
         build_site.ROOT = real
         shutil.rmtree(tmp, ignore_errors=True)

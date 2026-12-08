@@ -443,15 +443,18 @@ class StaleData(Exception):
 # spreadsheet, the AE email, the digests and the role review). `--force` is all-or-
 # nothing and leaves the gate blind on the very nights a fetcher could also break.
 #
-# So a PERSON writes data/gate_rebaseline.json when the board's scope changes on purpose:
-# {"on": "YYYY-MM-DD", "by": ..., "why": ..., "postings": N, "hiring": H}, N and H being
-# the rescoped board's own counts. From then on the gate compares only against snapshots
-# dated AFTER `on`, and against N and H themselves while the week still spans that day, so
-# it stays armed from the first night: a rescoped board that then loses a quarter of its
-# postings, or 40% of its companies, is refused exactly as before. The record answers one
-# change: a later rescope writes a new one. A record that will not read, or lacks a date,
-# a reason or positive counts, is IGNORED, which is the safe side: the gate then compares
-# against the old week and refuses. selftest: check_the_gate_takes_a_rescope_as_its_new_baseline.
+# So a PERSON writes data/gate_rebaseline.json when the board's scope changes on purpose,
+# from the rescoped board itself (`python3 scripts/build_site.py --rescope WHY --by WHO`,
+# write_rebaseline below): {"on": "YYYY-MM-DD", "by": ..., "why": ..., "postings": N,
+# "hiring": H, "companies": {id: n}}, the rescoped board's own counts, per company too.
+# From then on the gate compares only against snapshots dated AFTER `on`, and against the
+# record's counts themselves while the week still spans that day, so every leg stays armed
+# from the first night: a rescoped board that then loses a quarter of its postings, 40% of
+# its companies, or 5% of its postings to boards that would not read, is refused exactly
+# as before. The record answers one change: a later rescope writes a new one. A record
+# that will not read, or lacks a date, a reason or positive counts, is IGNORED, which is
+# the safe side: the gate then compares against the old week and refuses.
+# selftest: check_the_gate_takes_a_rescope_as_its_new_baseline.
 REBASELINE = "gate_rebaseline.json"
 
 
@@ -463,13 +466,37 @@ def rebaseline() -> dict | None:
         return None
     if not isinstance(d, dict):
         return None
-    on, post, hiring = d.get("on"), d.get("postings"), d.get("hiring")
+    on, post, hiring, cos = d.get("on"), d.get("postings"), d.get("hiring"), d.get("companies")
+
+    def count(n) -> bool:
+        return isinstance(n, int) and not isinstance(n, bool) and n > 0
+
     if not (isinstance(on, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", on)
-            and isinstance(post, int) and not isinstance(post, bool) and post > 0
-            and isinstance(hiring, int) and not isinstance(hiring, bool) and hiring > 0
+            and count(post) and count(hiring)
+            and isinstance(cos, dict) and cos
+            and all(isinstance(k, str) and count(v) for k, v in cos.items())
             and str(d.get("why") or "").strip() and str(d.get("by") or "").strip()):
         return None
     return d
+
+
+def write_rebaseline(board: dict, by: str, why: str, on: str | None = None) -> dict:
+    """Write the rescope record (above) from `board`'s own counts, counted as the gate
+    counts them: postings, companies showing an opening, and postings per company by the
+    company half of each posting id (as a history snapshot's ids are read). `on` is today:
+    every snapshot dated on or before it is the old scope's. Returns the record."""
+    postings = board.get("postings", [])
+    cos: dict[str, int] = {}
+    for post in postings:
+        cid = str(post.get("id") or "").split("::")[0]
+        if cid:
+            cos[cid] = cos.get(cid, 0) + 1
+    rec = {"on": on or dt.date.today().isoformat(), "by": by.strip(), "why": why.strip(),
+           "postings": len(postings),
+           "hiring": sum(1 for o in board.get("organizations", []) if o.get("open_roles")),
+           "companies": dict(sorted(cos.items()))}
+    (ROOT / "data" / REBASELINE).write_text(json.dumps(rec, indent=1) + "\n")
+    return rec
 
 
 def _gate_week() -> tuple[list, dict | None, bool]:
@@ -575,8 +602,11 @@ def sanity_check(board: dict) -> list[str]:
         # baseline down and disarm the gate on the next one.
         # (only the snapshots after a rescope: before it a company's count held roles the
         # board now keeps waiting, which no unreadable board lost)
-        was: dict[str, int] = {}
-        for sp in _gate_week()[0]:
+        week, rb, spans = _gate_week()
+        # while the week spans a rescope, its record's per-company counts stand in for
+        # the snapshots before it (or this leg would sleep through the first night)
+        was: dict[str, int] = dict(rb["companies"]) if spans else {}
+        for sp in week:
             seen: dict[str, int] = {}
             for pid in json.loads(sp.read_text()).get("ids", []):
                 cid = pid.split("::")[0]
@@ -3804,7 +3834,25 @@ def main() -> int:
                          "have looked and the drop is real.")
     ap.add_argument("--check-only", action="store_true",
                     help="run the gate and exit; write nothing")
+    ap.add_argument("--rescope", metavar="WHY",
+                    help="the board's scope changed on purpose: write data/"
+                         f"{REBASELINE} from data/board.json's own counts and exit "
+                         "(needs --by)")
+    ap.add_argument("--by", help="who decided the rescope (with --rescope)")
     a = ap.parse_args()
+
+    if a.rescope is not None:
+        if not (a.rescope.strip() and (a.by or "").strip()):
+            ap.error("--rescope needs a reason and --by someone")
+        rec = write_rebaseline(json.loads((ROOT / "data" / "board.json").read_text()),
+                               a.by, a.rescope)
+        if rebaseline() is None:
+            print(f"data/{REBASELINE} was written but is not whole (an empty board?): "
+                  f"the gate will ignore it", file=sys.stderr)
+            return 1
+        print(f"wrote data/{REBASELINE}: on {rec['on']}, {rec['postings']} postings at "
+              f"{rec['hiring']} companies with an opening")
+        return 0
 
     board_src = json.loads((ROOT / "data" / "board.json").read_text())
     objections = sanity_check(board_src)
