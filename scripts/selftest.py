@@ -17277,6 +17277,572 @@ def check_the_scope_review_reads_the_company_before_its_roles() -> int:
     return errors
 
 
+# --- the daily role review, run by GitHub Actions (scripts/review_roles.py) ---------
+#
+# Owner, 2026-12-08: "fix please. move the review to github". The local scheduled task
+# stopped every day at a permission prompt; the review now runs in role-review.yml with
+# the model through llm.py. Every check below drives the reviewer in a sandbox (a
+# throwaway data directory, the model and the network stubbed): nothing is asked of a
+# model, nothing is fetched, and nothing in data/ is written.
+
+_RR_ACME, _RR_BCO, _RR_CCO = "selftest-rr-acme", "selftest-rr-bco", "selftest-rr-cco"
+_RR_PUBLIC = f"{_RR_ACME}::Account Executive, Public Sector"
+_RR_ACME_AE = f"{_RR_ACME}::Account Executive"
+_RR_BCO_AE = f"{_RR_BCO}::Account Executive"
+_RR_CCO_SE = f"{_RR_CCO}::Sales Executive"
+_RR_ACME_SD = f"{_RR_ACME}::Sales Director"
+_RR_ADS = {
+    _RR_ACME_SD: "This seller covers retail banks in Ohio.",
+    _RR_PUBLIC: "You will sell our platform to cities, counties and K-12 districts across Ohio.",
+    _RR_ACME_AE: "Our commercial team sells to retail banks and credit unions in the Midwest.",
+}
+_RR_PROFILE = {
+    "does": "Sells payments software.", "buyers": "mixed", "buyers_why": "Banks and cities both buy.",
+    "generic_title_rule": "A generic seat here is unclear.", "confidence": "high",
+    "gov_line": ["Public Sector"], "gov_markers": ["Public Sector"], "non_gov_markers": ["Commercial"],
+    "federal_markers": ["Federal"],
+    "sources": [{"url": "https://acme.example.invalid/about", "quote": "We serve banks and cities."}]}
+_RR_FAIL = object()          # a model stub's answer meaning "the request came back with nothing"
+
+
+def _rr_files(profiles=None, reviews=None, scope=None) -> dict:
+    """A board of four openings at three companies: ACME is profiled mixed (so held until
+    read), BCO has no profile, CCO none either; BCO's opening has waited longest."""
+    def row(cid, title, first_seen):
+        return {"id": f"{cid}::{title}::x", "opening_id": f"{cid}::{title}", "company_id": cid,
+                "company": cid.split("-")[-1].upper(), "title": title, "quota_carrying": True,
+                "is_us": True, "location": "Columbus, OH",
+                "url": f"https://jobs.example.invalid/{cid}/{len(title)}", "first_seen": first_seen}
+    board = {"generated": "2026-12-08", "postings": [
+        row(_RR_ACME, "Account Executive, Public Sector", "2026-12-01"),
+        row(_RR_ACME, "Account Executive", "2026-12-01"),
+        row(_RR_ACME, "Sales Director", "2026-12-02"),
+        row(_RR_BCO, "Account Executive", "2026-11-20"),
+        row(_RR_CCO, "Sales Executive", "2026-12-05")]}
+    cos = [{"id": c, "name": c.split("-")[-1].upper(), "website": f"https://{c}.example.invalid",
+            "ats": {"type": "greenhouse", "ref": c}, "description": f"{c} makes software.", "sector": "S"}
+           for c in (_RR_ACME, _RR_BCO, _RR_CCO)]
+    return {"board.json": board, "held_roles.json": {"roles": []}, "companies.json": cos,
+            "scope_decisions.json": scope or {}, "scope_reviews.json": reviews or {},
+            "scope_profiles.json": {_RR_ACME: _RR_PROFILE} if profiles is None else profiles}
+
+
+def _rr_openings(user: str) -> list:
+    """The opening ids a stubbed model was asked about, in order."""
+    return [ln.split(": ", 1)[1] for ln in user.splitlines() if ln.startswith("opening_id: ")]
+
+
+@contextlib.contextmanager
+def _rr_world(files: dict, answer, *, key: str = "sk-ant-selftest", ads=None, pages=None, sites=None):
+    """The reviewer in a sandbox: scope_review, build_board, admin and the journal read and
+    write a throwaway directory, llm.ask is `answer(system, user, kind)` (each answer
+    billed one cent, _RR_FAIL billed nothing), and the network is three stubs that
+    record what was asked of them."""
+    import build_board as bb
+    import llm
+    import review_roles as rr
+    import scope_review as sr
+    w = types.SimpleNamespace(asks=[], fetched=[], tmp=None)
+
+    def ask(system, user, kind, *, thinking, model=llm.DEFAULT_MODEL, max_tokens=4000, tools=None):
+        w.asks.append((kind, user))
+        got = answer(system, user, kind)
+        if got is _RR_FAIL:
+            return None
+        llm._calls += 1
+        llm._spent += 0.01
+        return got
+
+    def fetch_ads(want, cos):
+        w.fetched.append(("ads", sorted(want)))
+        return {k: v for k, v in (ads or {}).items() if k in want}
+
+    def posting_text(url):
+        w.fetched.append(("page", url))
+        return (pages or {}).get(url, "")
+
+    def site_pages(co):
+        w.fetched.append(("site", co.get("id")))
+        return [dict(p) for p in (sites or {}).get(co.get("id"), [])]
+
+    keep = (sr.DATA, bb.DATA, llm.LOG, llm.ask, llm.key, llm._calls, llm._spent,
+            rr.fetch_ads, rr.posting_text, rr.site_pages)
+    w.out = io.StringIO()
+    with _sandbox_admin(files) as tmp, contextlib.redirect_stdout(w.out):
+        try:
+            sr.DATA = bb.DATA = tmp
+            llm.LOG = tmp / "llm_log.jsonl"
+            llm.ask, llm.key = ask, (lambda: key)
+            llm._calls, llm._spent = 0, 0.0
+            rr.fetch_ads, rr.posting_text, rr.site_pages = fetch_ads, posting_text, site_pages
+            w.tmp = tmp
+            yield w
+        finally:
+            (sr.DATA, bb.DATA, llm.LOG, llm.ask, llm.key, llm._calls, llm._spent,
+             rr.fetch_ads, rr.posting_text, rr.site_pages) = keep
+
+
+def _rr_bytes(tmp: pathlib.Path) -> dict:
+    return {p.name: p.read_bytes() for p in sorted(tmp.iterdir()) if p.is_file() and not p.name.startswith(".")}
+
+
+def check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text() -> int:
+    """review_roles.ground: the model is believed about nothing it cannot show.
+
+    A quote counts only when it is found (whitespace, case, quotes and dashes
+    normalised) in the text sent for THAT opening, and names somebody: not only a
+    seller's title words and places. THE ASYMMETRIC RULE: a B2B or FEDERAL call without
+    one becomes UNCLEAR. At a company held until read a SLED or MIXED call without one
+    becomes UNCLEAR too (it would put the role on the board on the vendor's word);
+    elsewhere it keeps its verdict and loses the quote, so every quote on file is one
+    code found. An id not in the brief, a second row for one opening, a verdict nobody
+    knows and a row with no reason are dropped; an opening the model skipped is simply
+    absent, and is read on the next run. What is kept has addresses and phone numbers
+    removed (the repository is public)."""
+    import review_roles as rr
+    errors = 0
+    sent = {"a": "Account Executive\nColumbus, OH\nOur commercial team sells to retail banks and credit unions.",
+            "b": "Account Executive, Federal\nWashington, DC\nYou will sell to the Department of Defense.",
+            "c": "Account Executive\nAustin, TX\nYou will grow accounts with city halls and counties.",
+            "d": "Account Executive\nRemote", "e": "Territory Manager\nOhio"}
+    rows = [
+        {"opening_id": "a", "verdict": "B2B", "why": "banks", "quote": "“Sells to retail  BANKS”."},
+        {"opening_id": "b", "verdict": "FEDERAL", "why": "DoD", "quote": "the Department of Defense"},
+        {"opening_id": "c", "verdict": "b2b", "why": "words from another opening",
+         "quote": "retail banks and credit unions"},
+        {"opening_id": "d", "verdict": "B2B", "why": "a generic title", "quote": "Account Executive"},
+        {"opening_id": "e", "verdict": "FEDERAL", "why": "no quote at all", "quote": ""},
+        {"opening_id": "ghost", "verdict": "B2B", "why": "x", "quote": "retail banks"},
+        {"opening_id": "a", "verdict": "SLED", "why": "the same opening twice", "quote": ""},
+        "not a row",
+    ]
+    got, n = rr.ground(rows, sent, held=False)
+    by = {r["opening_id"]: r for r in got}
+    want = {"a": ("B2B", True), "b": ("FEDERAL", True), "c": ("UNCLEAR", False),
+            "d": ("UNCLEAR", False), "e": ("UNCLEAR", False)}
+    for k, (v, quoted) in want.items():
+        r = by.get(k) or {}
+        if r.get("verdict") != v or bool(r.get("quote")) != quoted:
+            errors += fail(f"ground() made opening {k!r} {r.get('verdict')!r} with quote {r.get('quote')!r}; "
+                           f"wanted {v} {'with' if quoted else 'without'} one: a B2B or FEDERAL call stands "
+                           f"only on words found in THAT opening's own text that name its buyers")
+    if set(by) != set(want) or len(got) != 5:
+        errors += fail(f"ground() kept {sorted(by)}: an id not in the brief, a second row for one opening "
+                       f"and a row that is not one are dropped")
+    if not any("made UNCLEAR" in why for why in n):
+        errors += fail(f"ground() does not count what it made UNCLEAR: {dict(n)}")
+    # held until read: SLED and MIXED need the role's own words; elsewhere they keep their verdict
+    rows = [{"opening_id": "c", "verdict": "SLED", "why": "city halls", "quote": "city halls and counties"},
+            {"opening_id": "a", "verdict": "SLED", "why": "the vendor sells to government",
+             "quote": "We serve cities"},
+            {"opening_id": "d", "verdict": "MIXED", "why": "both", "quote": ""},
+            {"opening_id": "e", "verdict": "UNCLEAR", "why": "no ad", "quote": "Territory Manager"}]
+    for held, want in ((True, {"c": ("SLED", True), "a": ("UNCLEAR", False), "d": ("UNCLEAR", False),
+                               "e": ("UNCLEAR", False)}),
+                       (False, {"c": ("SLED", True), "a": ("SLED", False), "d": ("MIXED", False),
+                                "e": ("UNCLEAR", False)})):
+        got, _ = rr.ground(rows, sent, held=held)
+        by = {r["opening_id"]: (r["verdict"], bool(r["quote"])) for r in got}
+        if by != want:
+            errors += fail(f"ground(held={held}) gave {by}; wanted {want}: at a company held until read a "
+                           f"SLED or MIXED call needs a quote found in the role's own text, and anywhere a "
+                           f"quote nobody found is not kept")
+    # the opening the model skipped is not in what is applied
+    got, _ = rr.ground([{"opening_id": "a", "verdict": "B2B", "why": "x", "quote": "retail banks"}], sent, False)
+    if [r["opening_id"] for r in got] != ["a"]:
+        errors += fail("ground() invented a verdict for an opening the model did not answer")
+    # the text sent is the text grounded: title, places, ad and page, and nothing else
+    item = {"title": "AE", "places": ["Columbus, OH"], "ad": "the ad text", "page": "the page text",
+            "description": "OUR OWN WORDS", "url": "https://x.example.invalid/a"}
+    text = rr.opening_text(item)
+    if not all(s in text for s in ("AE", "Columbus, OH", "the ad text", "the page text")) \
+            or "OUR OWN WORDS" in text or "x.example.invalid" in text:
+        errors += fail("opening_text() is not the role's own title, places, ad and page: a quote must "
+                       "come from the role, never from our description of the company or its link")
+    kept = rr.clean("Call 614-555-0100 or " + "jane" + "@" + "acme-realmail.io for details", 200)
+    if "555" in kept or "@" in kept:
+        errors += fail(f"clean() kept a phone number or an address: {kept!r}")
+    return errors
+
+
+def check_the_ci_role_review_applies_the_skeptics_verdict() -> int:
+    """The verdict applied is the skeptic's where it gives one, else the reader's.
+
+    review_roles.merge, and the whole chain in a sandbox: the reader's calls, the skeptic
+    handed only the B2B, FEDERAL, SLED and MIXED ones (never an UNCLEAR, and a row it
+    returns for an opening it was not asked about is ignored), the grounding, and the
+    landing through scope_review.apply (a B2B ruling with its quote, every verdict read
+    once in scope_reviews.json, by agent:role-review-ci-<date>). A company whose answer
+    is not a list of verdicts is left for the next run; a dry run writes nothing."""
+    import review_roles as rr
+    errors = 0
+    reader = [{"opening_id": "x", "verdict": "B2B", "why": "r", "quote": "rq"},
+              {"opening_id": "y", "verdict": "SLED", "why": "r", "quote": ""},
+              {"opening_id": "z", "verdict": "SLED", "why": "r", "quote": "zq"},
+              {"opening_id": "w", "verdict": "MIXED", "why": "r", "quote": "wq"},
+              {"opening_id": "v", "verdict": "B2B", "why": "r", "quote": "vq"}]
+    skeptic = [{"opening_id": "x", "verdict": "SLED", "why": "s", "quote": "sq"},
+               {"opening_id": "y", "verdict": "B2B", "why": "s", "quote": "banks"},
+               {"opening_id": "z", "verdict": "sled", "why": "s", "quote": ""},
+               {"opening_id": "v", "verdict": "REFUTED", "why": "s"}]
+    got = {r["opening_id"]: (r["verdict"], r["quote"]) for r in rr.merge(reader, skeptic)}
+    want = {"x": ("SLED", "sq"), "y": ("B2B", "banks"), "z": ("SLED", "zq"), "w": ("MIXED", "wq"), "v": (None, "")}
+    if got != want:
+        errors += fail(f"merge() gave {got}; wanted {want}: the skeptic's verdict wins where it gives one, "
+                       f"the reader's stands where it is silent, a skeptic that agrees without a quote keeps "
+                       f"the reader's, and a skeptic row with no verdict leaves the opening for the next run")
+
+    def answer(system, user, kind):
+        ids = _rr_openings(user)
+        if kind == "role-review":
+            calls = {_RR_PUBLIC: ("SLED", "cities, counties and K-12 districts"),
+                     _RR_ACME_AE: ("SLED", ""), _RR_ACME_SD: ("UNCLEAR", ""),
+                     _RR_BCO_AE: ("B2B", "Account Executive"),
+                     _RR_CCO_SE: ("UNCLEAR", "")}
+            return {"verdicts": [{"opening_id": k, "verdict": calls[k][0], "why": "reader", "quote": calls[k][1]}
+                                 for k in ids]}
+        if kind == "role-review-skeptic":
+            out = []
+            for k in ids:
+                if k == _RR_ACME_AE:        # refuted: the ad names private buyers
+                    out.append({"opening_id": k, "verdict": "B2B", "why": "skeptic: banks",
+                                "quote": "sells to retail banks and credit unions"})
+                else:                       # upheld, no quote of its own: the reader's stands
+                    out.append({"opening_id": k, "verdict": "B2B" if k == _RR_BCO_AE else "SLED",
+                                "why": "skeptic", "quote": ""})
+            # a row about an opening the skeptic was not handed (the reader called it UNCLEAR)
+            if _RR_PUBLIC in ids:
+                out.append({"opening_id": _RR_ACME_SD, "verdict": "B2B", "why": "x", "quote": "retail banks"})
+            return {"verdicts": out}
+        return None
+    with _rr_world(_rr_files(), answer, ads=_RR_ADS) as w:
+        rep = rr.run(budget=rr.Budget(max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
+        reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
+        scope = json.loads((w.tmp / "scope_decisions.json").read_text())
+        skeptic_asked = sorted({k for kind, user in w.asks if kind == "role-review-skeptic"
+                                for k in _rr_openings(user)})
+        journal_rows = (w.tmp / "admin_journal.jsonl").read_text().splitlines()
+    got = {k: (v.get("verdict"), bool(v.get("quote"))) for k, v in reviews.items()}
+    want = {_RR_PUBLIC: ("SLED", True), _RR_ACME_AE: ("B2B", True), _RR_ACME_SD: ("UNCLEAR", False),
+            _RR_BCO_AE: ("UNCLEAR", False), _RR_CCO_SE: ("UNCLEAR", False)}
+    if got != want:
+        errors += fail(f"the review recorded {got}; wanted {want}: the skeptic's B2B on the commercial "
+                       f"seat, the reader's SLED it upheld, a B2B on a generic title made UNCLEAR, and the "
+                       f"skeptic's word on an opening it was not asked about ignored")
+    if skeptic_asked != sorted([_RR_PUBLIC, _RR_ACME_AE, _RR_BCO_AE]):
+        errors += fail(f"the skeptic was asked about {skeptic_asked}: every B2B, FEDERAL, SLED and MIXED "
+                       f"call, and no UNCLEAR one")
+    if set(scope) != {_RR_ACME_AE} or scope[_RR_ACME_AE].get("in_scope") is not False \
+            or scope[_RR_ACME_AE].get("by") != "agent:role-review-ci-selftest" \
+            or "retail banks" not in scope[_RR_ACME_AE].get("saw", {}).get("description", ""):
+        errors += fail(f"scope_decisions.json after the review: {scope}: one B2B ruling, by the CI reviewer, "
+                       f"with the quote it came off on")
+    if not journal_rows or rep["rc"]:
+        errors += fail("the review's writes were not journalled through scope_review.apply")
+    # a company whose answer is not a list of verdicts is left for the next run
+    def broken(system, user, kind):
+        if kind == "role-review" and _RR_ACME_AE in _rr_openings(user):
+            return {"oops": "not verdicts"}
+        return answer(system, user, kind)
+    with _rr_world(_rr_files(), broken, ads=_RR_ADS) as w:
+        rr.run(budget=rr.Budget(max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
+        left = json.loads((w.tmp / "scope_reviews.json").read_text())
+    if _RR_ACME_AE in left or _RR_PUBLIC in left or _RR_BCO_AE not in left:
+        errors += fail(f"an answer that was not a list of verdicts recorded {sorted(left)}: that company's "
+                       f"openings are left unread for the next run, the others are kept")
+    # a dry run reads and judges and writes nothing
+    with _rr_world(_rr_files(), answer, ads=_RR_ADS) as w:
+        before = _rr_bytes(w.tmp)
+        rep = rr.run(budget=rr.Budget(max_usd=5), dry_run=True, by="agent:role-review-ci-selftest")
+        after = _rr_bytes(w.tmp)
+    if before != after or not rep["accepted"]:
+        errors += fail(f"a dry run changed {sorted(k for k in after if before.get(k) != after[k])} "
+                       f"(or read nothing): it reads and judges, and writes nothing")
+    # nothing in the reviewer writes a decision file itself: the doors do
+    src = (ROOT / "scripts" / "review_roles.py").read_text()
+    for door in ("save_decisions", "write_atomic", "journal.record"):
+        if door in src:
+            errors += fail(f"review_roles.py calls {door} itself: verdicts land through "
+                           f"scope_review.apply and profiles through store_profiles, never by hand")
+    return errors
+
+
+def check_the_ci_role_review_stops_before_its_caps() -> int:
+    """Calls and dollars per run, checked BEFORE every call, and a clean stop.
+
+    A call whose worst case would pass the dollar cap, or one past the call cap, is
+    never made; a request that comes back with nothing and costs nothing (no credit, a
+    bad key) stops the run so it is not asked again in a loop; caps that are not real
+    numbers are the defaults and the dollar cap never passes llm.py's; and a run that
+    stops leaves every opening it did not read unrecorded, for the next run, having
+    read the one that waited longest first."""
+    import llm
+    import review_roles as rr
+    errors = 0
+    keep = (llm.ask, llm._calls, llm._spent)
+    asked = []
+
+    def ask(system, user, kind, *, thinking, model=llm.DEFAULT_MODEL, max_tokens=4000, tools=None):
+        asked.append(kind)
+        llm._calls += 1
+        llm._spent += 0.01
+        return {"verdicts": []}
+    try:
+        llm.ask = ask
+        b = rr.Budget(max_calls=2, max_usd=100)
+        got = [rr.call(b, "s", "u", "k", 100)[1] for _ in range(3)]
+        if got != ["ok", "ok", "cap"] or len(asked) != 2 or "cap" not in b.stopped:
+            errors += fail(f"a run capped at 2 calls made {len(asked)} ({got}): the cap is asked before the call")
+        asked.clear()
+        b = rr.Budget(max_calls=100, max_usd=1.0)
+        b.usd = 1.0 - rr.estimate("s", "u", 3000) / 2
+        if rr.call(b, "s", "u", "k", 3000)[1] != "cap" or asked:
+            errors += fail("a call whose worst case would pass the dollar cap was made: a cap that stops the "
+                           "NEXT call has already paid for the one that broke it")
+        asked.clear()
+        llm.ask = lambda *a, **k: (asked.append("x"), None)[1]          # nothing back, nothing billed
+        b = rr.Budget(max_calls=100, max_usd=100)
+        first, second = rr.call(b, "s", "u", "k", 100)[1], rr.call(b, "s", "u", "k", 100)[1]
+        if (first, second) != ("failed", "cap") or len(asked) != 1 or not b.failed:
+            errors += fail(f"a request that came back with nothing and cost nothing gave {(first, second)} "
+                           f"after {len(asked)} ask(s): it stops the run, so a spent balance is not asked "
+                           f"again and again")
+    finally:
+        llm.ask, llm._calls, llm._spent = keep
+    keep_env = {k: os.environ.get(k) for k in ("ROLE_REVIEW_MAX_USD", "ROLE_REVIEW_MAX_CALLS")}
+    try:
+        for raw in ("nan", "inf", "-inf", "lots"):
+            os.environ["ROLE_REVIEW_MAX_USD"] = raw
+            if rr.caps_from().max_usd != rr.MAX_USD:
+                errors += fail(f"ROLE_REVIEW_MAX_USD={raw!r} gave a cap of {rr.caps_from().max_usd}: a cap that "
+                               f"is not a real number is the default")
+        os.environ["ROLE_REVIEW_MAX_USD"], os.environ["ROLE_REVIEW_MAX_CALLS"] = "1e9", "-5"
+        c = rr.caps_from()
+        if c.max_usd > llm.MAX_SPEND or c.max_calls != 0 or rr.caps_from(usd="0.75").max_usd != 0.75:
+            errors += fail(f"caps_from gave ${c.max_usd} and {c.max_calls} calls: the dollar cap never passes "
+                           f"llm.py's own, none is below zero, and a flag beats the environment")
+    finally:
+        for k, v in keep_env.items():
+            if v is None:
+                os.environ.pop(k, None)
+            else:
+                os.environ[k] = v
+
+    def answer(system, user, kind):
+        return {"verdicts": [{"opening_id": k, "verdict": "UNCLEAR", "why": "no ad", "quote": ""}
+                             for k in _rr_openings(user)]}
+    # two calls: the company whose opening waited longest is read, the rest wait
+    with _rr_world(_rr_files(), answer) as w:
+        rep = rr.run(budget=rr.Budget(max_calls=2, max_usd=5), dry_run=False, by="agent:role-review-ci-selftest")
+        read = sorted(json.loads((w.tmp / "scope_reviews.json").read_text()))
+        n = len(w.asks)
+    if read != [_RR_BCO_AE] or n != 1 or not rep["accepted"]:
+        errors += fail(f"a run with room for one company read {read} in {n} call(s): the opening that waited "
+                       f"longest first, and the rest left unrecorded for the next run")
+    # no room for even one: nothing asked, nothing fetched, nothing written
+    with _rr_world(_rr_files(), answer) as w:
+        before = _rr_bytes(w.tmp)
+        rr.run(budget=rr.Budget(max_calls=100, max_usd=0.0001), dry_run=False, by="agent:role-review-ci-selftest")
+        after, n, fetched = _rr_bytes(w.tmp), len(w.asks), list(w.fetched)
+    if n or fetched or before != after:
+        errors += fail(f"a run with no room for one call made {n} call(s), fetched {fetched} or wrote "
+                       f"{sorted(k for k in after if before.get(k) != after[k])}")
+    return errors
+
+
+def check_the_ci_role_review_with_no_key_changes_nothing() -> int:
+    """No key is not an error (llm.py's rule): nothing is asked, nothing is fetched,
+    nothing changes, and the run exits 0 saying so."""
+    import review_roles as rr
+    errors = 0
+
+    def answer(system, user, kind):
+        raise AssertionError("a model was asked with no key")
+    with _rr_world(_rr_files(), answer, key="") as w:
+        before = _rr_bytes(w.tmp)
+        out = w.tmp / "summary.md"
+        rc = rr.main(["--summary", str(out), "--max-usd", "5"])
+        said = out.read_text() if out.exists() else ""
+        out.unlink(missing_ok=True)
+        after = _rr_bytes(w.tmp)
+        asks, fetched = len(w.asks), list(w.fetched)
+    if rc != 0 or asks or fetched or before != after or "nothing changed" not in said:
+        errors += fail(f"with no key the review exited {rc}, asked {asks}, fetched {fetched}, changed "
+                       f"{sorted(k for k in after if before.get(k) != after[k])} and said {said[:80]!r}: no "
+                       f"key asks nothing, fetches nothing, changes nothing and says so")
+    return errors
+
+
+def check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find() -> int:
+    """A company profile lands only when two independent reads agree on who buys and
+    every quote in both is found by code on the page it names.
+
+    Owner, 2026-11-30: understand the company before its roles. A new mixed or
+    business-first profile holds the company's sellers until read, so a profile that
+    is wrong hides real SLED jobs: one read is not enough, a quote the page does not
+    carry is not evidence, a page that was not read is not a source, and "unknown" is
+    not a profile. A landed one goes through scope_review.store_profiles (journalled),
+    the company is held from that moment (its SLED call with no quote of its own waits),
+    and the run's summary names it."""
+    import review_roles as rr
+    errors = 0
+    pages = [{"url": "https://bco.example.invalid/", "text": "BCO builds lending software.\n"
+              "We sell to retail banks, credit unions and insurers across the US."},
+             {"url": "https://bco.example.invalid/customers", "text": "Our customers include county "
+              "treasurers and a few city finance offices."}]
+    known = {_RR_BCO}
+    good = dict(_RR_PROFILE, buyers="business-first", sources=[
+        {"url": "https://bco.example.invalid/", "quote": "We sell to retail banks, credit unions and insurers"}])
+    other = dict(good, buyers="mixed", sources=[
+        {"url": "https://bco.example.invalid/customers", "quote": "county treasurers and a few city finance offices"}])
+    cases = (
+        ("two agreeing, grounded", [good, dict(good)], "business-first"),
+        ("two disagreeing", [good, other], None),
+        ("a quote not on its page", [good, dict(good, sources=[{"url": "https://bco.example.invalid/",
+                                                                "quote": "We sell to every state in the union"}])], None),
+        ("a quote on another page", [good, dict(good, sources=[{"url": "https://bco.example.invalid/customers",
+                                                                "quote": "We sell to retail banks"}])], None),
+        ("a source that was not read", [good, dict(good, sources=[{"url": "https://elsewhere.example.invalid/",
+                                                                   "quote": "We sell to retail banks"}])], None),
+        ("both unknown", [dict(good, buyers="unknown", sources=[])] * 2, None),
+        ("one read", [good], None),
+        ("a read that is not a profile", [good, None], None),
+    )
+    for label, reads, want in cases:
+        prof, why = rr.agree(_RR_BCO, reads, pages, known)
+        if (prof or {}).get("buyers") != want or (prof is None and not why):
+            errors += fail(f"agree() on {label}: {(prof or {}).get('buyers')!r} ({why!r}); wanted {want!r}")
+
+    def answer(system, user, kind):
+        if kind == "role-profile":
+            return dict(good)
+        ids = _rr_openings(user)
+        return {"verdicts": [{"opening_id": k, "verdict": "SLED", "why": "the vendor sells to government",
+                              "quote": ""} for k in ids]}
+    sites = {_RR_BCO: pages}
+    with _rr_world(_rr_files(), answer, sites=sites) as w:
+        rep = rr.run(budget=rr.Budget(max_usd=5, max_profiles=1), dry_run=False, by="agent:role-review-ci-selftest")
+        profs = json.loads((w.tmp / "scope_profiles.json").read_text())
+        reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
+        n_prof = sum(1 for kind, _ in w.asks if kind == "role-profile")
+        text = rr.summary(rep, rr.Budget(), "2026-12-08")
+    if profs.get(_RR_BCO, {}).get("buyers") != "business-first" \
+            or profs[_RR_BCO].get("by") != "agent:role-review-ci-selftest" or n_prof != 2:
+        errors += fail(f"two agreeing grounded reads ({n_prof} asked) did not land BCO's profile through "
+                       f"store_profiles: {profs.get(_RR_BCO)}")
+    if (reviews.get(_RR_BCO_AE) or {}).get("verdict") != "UNCLEAR":
+        errors += fail(f"BCO's 'Account Executive' was recorded {reviews.get(_RR_BCO_AE)} after BCO was profiled "
+                       f"business-first: held from that moment, a SLED call with no quote of its own is UNCLEAR")
+    if "BCO" not in text.split("### Company profiles landed")[-1].split("###")[0]:
+        errors += fail("the run's summary does not name the profile it landed (a new business-first profile "
+                       "takes that company's unread sellers off the board)")
+
+    def disagree(system, user, kind):
+        if kind == "role-profile":
+            disagree.n += 1
+            return dict(good) if disagree.n == 1 else dict(other)
+        return answer(system, user, kind)
+    disagree.n = 0
+    with _rr_world(_rr_files(), disagree, sites=sites) as w:
+        rr.run(budget=rr.Budget(max_usd=5, max_profiles=1), dry_run=False, by="agent:role-review-ci-selftest")
+        profs = json.loads((w.tmp / "scope_profiles.json").read_text())
+        reviews = json.loads((w.tmp / "scope_reviews.json").read_text())
+    if _RR_BCO in profs or (reviews.get(_RR_BCO_AE) or {}).get("verdict") != "SLED":
+        errors += fail(f"two reads that disagree landed {profs.get(_RR_BCO)} (or held BCO anyway): no profile, "
+                       f"and the company stays as it was")
+    return errors
+
+
+def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> int:
+    """role-review.yml, read as the structure it is (_mini_yaml).
+
+    It runs after the nightly refresh SUCCEEDS (its workflow_run names refresh.yml's own
+    name, on this repository's main) and by hand (a dollar box and a dry run); it is in
+    govtech-dock-data with cancel-in-progress false; the key reaches ONE step, the
+    review, and no typed input is pasted into a command; it self-tests before spending,
+    says what it may spend, redraws and self-tests again before the commit, and a failed
+    self-test pushes nothing; and it stages only what the review writes (its ALLOWED
+    list, tried here on paths it must take and paths it must refuse), as the bot,
+    rebasing through merge_decisions.py."""
+    errors = 0
+    path = ROOT / ".github" / "workflows" / "role-review.yml"
+    if not path.exists():
+        return fail("no .github/workflows/role-review.yml: nothing runs the daily role review")
+    yml = path.read_text()
+    wf = _mini_yaml(yml)
+    refresh = _mini_yaml((ROOT / ".github" / "workflows" / "refresh.yml").read_text())
+    on = wf.get("on") or {}
+    run_on = on.get("workflow_run") or {}
+    if set(on) != {"workflow_run", "workflow_dispatch"} or run_on.get("workflows") != [refresh.get("name")] \
+            or run_on.get("types") != ["completed"]:
+        errors += fail(f"role-review.yml runs on {sorted(on)} after {run_on.get('workflows')} "
+                       f"({run_on.get('types')}): after the nightly refresh ({refresh.get('name')!r}, its name in "
+                       f"refresh.yml) completes, and by hand - nothing else")
+    inputs = (on.get("workflow_dispatch") or {}).get("inputs") or {}
+    if set(inputs) != {"max_usd", "dry_run"} or (inputs.get("dry_run") or {}).get("type") != "boolean":
+        errors += fail(f"role-review.yml's dispatch takes {sorted(inputs)}: a dollar box and a dry run")
+    jobs = wf.get("jobs") or {}
+    job = jobs.get("review") or {}
+    cond = re.sub(r"\s+", " ", str(job.get("if") or ""))
+    if list(jobs) != ["review"] or "github.event.workflow_run.conclusion == 'success'" not in cond \
+            or "head_repository.full_name == github.repository" not in cond \
+            or "github.event_name == 'workflow_dispatch'" not in cond:
+        errors += fail(f"role-review.yml's job runs when {cond!r}: only after a refresh that succeeded, on "
+                       f"this repository, or by hand")
+    conc = wf.get("concurrency") or {}
+    if conc.get("group") != "govtech-dock-data" or conc.get("cancel-in-progress") != "false" \
+            or wf.get("permissions") != {"contents": "write"}:
+        errors += fail(f"role-review.yml's concurrency is {conc} and permissions {wf.get('permissions')}: the "
+                       f"data group every committing job shares, never cancelled mid-run, contents: write only")
+    steps = job.get("steps") or []
+    keyed = [st for st in steps if "ANTHROPIC_API_KEY" in (st.get("env") or {})]
+    if len(keyed) != 1 or "python scripts/review_roles.py" not in (keyed[0].get("run") or "") \
+            or "--limits" in (keyed[0].get("run") or "") \
+            or keyed[0]["env"]["ANTHROPIC_API_KEY"] != "${{ secrets.ANTHROPIC_API_KEY }}" \
+            or yml.count("secrets.") != 1:
+        errors += fail(f"role-review.yml hands the key to {[k.get('name') for k in keyed]}: one step, the "
+                       f"review itself, and no other secret anywhere in the file")
+    if any("${{" in (st.get("run") or "") for st in steps) or any(st.get("continue-on-error") for st in steps):
+        errors += fail("a role-review.yml command has an input pasted into it (every `${{ }}` belongs in env), "
+                       "or a step may fail without stopping the job")
+
+    def at(want):
+        return next((i for i, st in enumerate(steps) if want in (st.get("run") or "")), -1)
+    tests = [i for i, st in enumerate(steps) if (st.get("run") or "").strip() == "python scripts/selftest.py"]
+    review, rebuild, commit = at("--commit-message"), at("quick_rebuild.py --write"), at("git push")
+    if len(tests) != 2 or not (tests[0] < at("llm.py --check") < review < rebuild < tests[1] < commit) \
+            or at("review_roles.py --limits") > review:
+        errors += fail("role-review.yml is not: self-test, say what may be spent, review, redraw, self-test "
+                       "again, commit - in that order")
+    for i in (rebuild, tests[1] if len(tests) == 2 else -1):
+        if i < 0 or "dry_run" not in str(steps[i].get("if") or ""):
+            errors += fail("the redraw and the second self-test should skip only on a dry run")
+    body = steps[commit].get("run") if commit >= 0 else ""
+    m = re.search(r"ALLOWED='([^']+)'", body or "")
+    if not m:
+        return errors + fail("role-review.yml's commit step has no ALLOWED list of the paths the review writes")
+    allowed = re.compile(m.group(1))
+    must = ["data/scope_decisions.json", "data/scope_reviews.json", "data/scope_profiles.json",
+            "data/held_roles.json", "data/board.json", "data/llm_log.jsonl", "data/admin_journal.jsonl",
+            "data/journal_archive/2026-12.jsonl", "data/detail/acme.json"]
+    never = ["data/companies.json", "data/agent_proposals.json", "data/admin_journal.archive.jsonl",
+             "data/detail/sub/x.json", "scripts/review_roles.py", ".github/workflows/role-review.yml",
+             "data/scope_reviews.json.bak", "xdata/board.json", "data/site_pages/acme.json"]
+    if [p for p in must if not allowed.search(p)] or [p for p in never if allowed.search(p)]:
+        errors += fail(f"role-review.yml's ALLOWED list refuses {[p for p in must if not allowed.search(p)]} "
+                       f"or takes {[p for p in never if allowed.search(p)]}: exactly what the review writes")
+    flat = re.sub(r"\\\n\s*", " ", body or "")
+    for need in ('grep -Ev "$ALLOWED"', "git reset -q", "git add -A -- data", 'user.name "govtech-dock-bot"',
+                 "git pull --rebase origin main || (python scripts/merge_decisions.py --resolve",
+                 "git add -- data/llm_log.jsonl"):
+        if need not in re.sub(r"\s+", " ", flat):
+            errors += fail(f"role-review.yml's commit step does not say {need!r}")
+    if commit >= 0 and steps[commit].get("if"):
+        errors += fail("role-review.yml's commit step runs under a condition of its own: it must follow a "
+                       "passing self-test and nothing else")
+    return errors
+
+
 def check_the_blocked_sources_tab_reads_its_log() -> int:
     """The "Blocked sources" tab shows data/blocked_sources.json and nothing hides a row.
 
@@ -81238,7 +81804,7 @@ def check_the_nightly_resolver_carries_the_crawl_onto_a_desk_publish() -> int:
     finally:
         MD.ROOT = keep_root
         shutil.rmtree(tmp, ignore_errors=True)
-    for wf in ("refresh.yml", "discovery.yml", "news.yml", "write-profiles.yml"):
+    for wf in ("refresh.yml", "discovery.yml", "news.yml", "write-profiles.yml", "role-review.yml"):
         # comment lines out: the files explain the old `git pull --rebase`
         y = "\n".join(ln for ln in (ROOT / ".github" / "workflows" / wf).read_text()
                       .splitlines() if not ln.lstrip().startswith("#"))
@@ -87884,6 +88450,12 @@ def main() -> int:
     errors += check_show_all_opens_the_department_page()
     errors += check_the_daily_scope_review_reads_once_and_rules_only_on_quotes()
     errors += check_the_scope_review_reads_the_company_before_its_roles()
+    errors += check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text()
+    errors += check_the_ci_role_review_applies_the_skeptics_verdict()
+    errors += check_the_ci_role_review_stops_before_its_caps()
+    errors += check_the_ci_role_review_with_no_key_changes_nothing()
+    errors += check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find()
+    errors += check_the_role_review_workflow_follows_the_refresh_and_holds_the_key()
     errors += check_the_sourced_web_shortlist_wins_over_the_roster_one()
     errors += check_a_competitor_source_quote_is_read_off_the_page_not_its_source()
     errors += check_a_web_shortlist_keeps_its_edges_at_intake()
