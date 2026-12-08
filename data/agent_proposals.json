@@ -24528,7 +24528,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:ad-astra-information-systems": {
   "kind": "profile",
@@ -44333,7 +44333,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:sand": {
   "kind": "profile",
@@ -57366,7 +57366,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:apply-government-solutions": {
   "kind": "profile",
@@ -62010,7 +62010,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:alden-systems": {
   "kind": "profile",
@@ -98448,7 +98448,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:focal-forensics-redaction": {
   "kind": "profile",
@@ -109749,7 +109749,7 @@
   "evidence": "https://hapara.com (solutions summary, feature sections, FAQ, footer)",
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:hitachi-energy": {
   "kind": "profile",
@@ -112186,7 +112186,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:infosense": {
   "kind": "profile",
@@ -113678,7 +113678,7 @@
   "evidence": "https://www.goodsamapp.org and https://www.goodsamapp.org/about",
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:government-window": {
   "kind": "profile",
@@ -525462,7 +525462,7 @@
   "status": "accepted",
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:halcyon": {
   "kind": "profile",
@@ -525650,7 +525650,7 @@
   "status": "accepted",
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:atlasview": {
   "kind": "profile",
@@ -530826,7 +530826,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:buzz-solutions": {
   "kind": "profile",
@@ -533178,7 +533178,7 @@
   "status": "accepted",
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:hotwash": {
   "kind": "profile",
@@ -548614,7 +548614,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:deskofficer-inc": {
   "kind": "profile",
@@ -550392,7 +550392,7 @@
   "status": "accepted",
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:omen-ai": {
   "kind": "profile",
@@ -551143,7 +551143,7 @@
   "status": "accepted",
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:woods-poole-economics-inc": {
   "kind": "profile",
@@ -557494,7 +557494,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "profile:topodot": {
   "kind": "profile",
@@ -557604,7 +557604,7 @@
   },
   "ruled_by": "agent:writeup-retry-2026-12-08",
   "ruled_on": "2026-12-08",
-  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up scan passed"
+  "ruled_why": "page-text reader (every kept sentence carries a snippet copied from the company's own page, verified by script); flagged sentences cut; the door re-judged each text against the pages on disk; record-vs-write-up check read item by item in session (the API scan was blocked by the usage limit)"
  },
  "buyer:high-desert-traffic": {
   "kind": "buyer",
