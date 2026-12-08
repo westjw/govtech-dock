@@ -33,6 +33,10 @@ WHAT IT CHECKS, and each one is a way this has actually gone wrong or could:
     Cloudflare build that failed left an old site live with a good board
     sitting unpublished - and GitHub emails nobody about a failed check from
     an app (launch audit, 2026-10-06). See deploy_faults().
+  - the daily role review still reaches main. It runs only after a refresh
+    that succeeded, and a refresh that went red after its data commit left
+    the day's roles on main with no review and nobody told. See
+    role_review_faults().
 
 It asserts nothing about whether the numbers are GOOD. A quiet week is a quiet
 week. It only reports the shapes that mean the machinery stopped.
@@ -44,6 +48,7 @@ import datetime as dt
 import json
 import os
 import pathlib
+import re
 import sys
 import time
 import urllib.request
@@ -203,6 +208,81 @@ def deploy_status(env=None, fetch=None, now=None) -> list[tuple[str, str, bool]]
                  f"{type(e).__name__}: {e}", False)]
 
 
+# THE DAILY ROLE REVIEW (.github/workflows/role-review.yml) runs only after a nightly
+# refresh that SUCCEEDED. Three days with no review on main is the machinery, not a
+# blip: one or two red refreshes in a row are the next night's review's to catch up
+# (it reads the oldest openings first).
+ROLE_REVIEW_DAYS = 3
+ROLE_REVIEW_WORKFLOW = ".github/workflows/role-review.yml"
+# The review's own commit, as review_roles.main writes it ("Role review 2026-12-09: 12
+# read, 3 off ..."). An allow-list of that one shape: never its dry run's ("Role review
+# <date> (dry run): ..."), which reads nothing onto the board, nor the keep-bill step's
+# ("Role review <date>: not committed; ..."), which means the review failed.
+ROLE_REVIEW_COMMIT = re.compile(r"^Role review \d{4}-\d{2}-\d{2}: \d+ read\b")
+# Pages of 100 of main's commits asked for (125 were made on main's busiest day so far).
+ROLE_REVIEW_PAGES = 10
+
+
+def role_review_faults(env=None, fetch=None, now=None, root=None) -> list[tuple[str, str, bool]]:
+    """No role review has reached main in ROLE_REVIEW_DAYS days (pre-push review, 2026-12-08).
+
+    role-review.yml follows only a refresh that concluded success, on purpose. But 6 of
+    the 30 refreshes before 2026-12-08 went red, every one in a step AFTER its data
+    commit: that day's roles were on main, no review ran, and nothing said so, which is
+    the silence the review was moved to GitHub to end (owner, 2026-12-08: "fix please.
+    move the review to github"). So this asks GitHub whether a commit of the review's
+    own (ROLE_REVIEW_COMMIT) reached main in the last three days. Three nights with
+    nothing new to read would also show here, and a board with no new role in three
+    days is worth a look too.
+
+    ONLY ONCE role-review.yml IS ON MAIN (this job checks main out), and only once it
+    has been there the whole window: the window starts at the oldest commit on main that
+    touched it, so a review that has not had three nights yet is not called stopped.
+
+    Only in GitHub Actions (GITHUB_TOKEN and GITHUB_REPOSITORY set), like
+    deploy_status. A failed question is SOFT and says "could not ask GitHub", which
+    watchdog.yml reads as "leave any open issue open"."""
+    env = os.environ if env is None else env
+    root = ROOT if root is None else pathlib.Path(root)
+    if not (root / ROLE_REVIEW_WORKFLOW).exists():
+        return []
+    token, repo = env.get("GITHUB_TOKEN"), env.get("GITHUB_REPOSITORY")
+    if not token or not repo:
+        return []
+    fetch = fetch or _github(token)
+    now = now or dt.datetime.now(dt.timezone.utc)
+    since = now - dt.timedelta(days=ROLE_REVIEW_DAYS)
+    try:
+        page, full = 0, True
+        while full and page < ROLE_REVIEW_PAGES:
+            page += 1
+            commits = fetch(f"/repos/{repo}/commits?sha=main&since={since:%Y-%m-%dT%H:%M:%SZ}"
+                            f"&per_page=100&page={page}")
+            if any(ROLE_REVIEW_COMMIT.match(str((c.get("commit") or {}).get("message") or ""))
+                   for c in commits):
+                return []
+            full = len(commits) >= 100
+        if full:
+            return [("could not ask GitHub whether the role review ran",
+                     f"main has more than {ROLE_REVIEW_PAGES * 100} commits in {ROLE_REVIEW_DAYS} days and "
+                     f"no role review among them; read the role-review runs in Actions", False)]
+        touched = fetch(f"/repos/{repo}/commits?sha=main&per_page=100"
+                        f"&path={urllib.request.quote(ROLE_REVIEW_WORKFLOW)}")
+        dates = [d for d in (_when(((c.get("commit") or {}).get("committer") or {}).get("date"))
+                             for c in touched) if d]
+        if len(touched) < 100 and (not dates or min(dates) > since):
+            return []
+        return [(f"no role review has reached main in {ROLE_REVIEW_DAYS} days",
+                 "role-review.yml reads each night's new roles after a nightly refresh that SUCCEEDED. "
+                 "No commit of its own (\"Role review <date>: N read ...\") is on main since "
+                 f"{since:%Y-%m-%d %H:%M} UTC: the refreshes went red (a red refresh starts no "
+                 "review, though its roles reached main), the review itself failed every night (its "
+                 "runs in Actions say why: no key, the API refusing), or it was switched off. Roles "
+                 "are going unread; run it by hand from Actions (role-review, Run workflow)", True)]
+    except Exception as e:                       # noqa: BLE001 - see docstring
+        return [("could not ask GitHub whether the role review ran", f"{type(e).__name__}: {e}", False)]
+
+
 def load(p: pathlib.Path, default=None):
     try:
         return json.loads(p.read_text())
@@ -284,6 +364,8 @@ def check() -> list[dict]:
     for what, why, hard in workday_snapshot_faults():
         bad(what, why, hard)
     for what, why, hard in deploy_faults():
+        bad(what, why, hard)
+    for what, why, hard in role_review_faults():
         bad(what, why, hard)
     return out
 

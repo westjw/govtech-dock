@@ -17661,8 +17661,10 @@ def check_the_ci_role_review_applies_the_skeptics_verdict() -> int:
             errors += fail(f"a skeptic that {label} ruled {off} off and recorded "
                            f"{sorted(k for k in read if k.startswith(_RR_ACME))}: a call the skeptic was handed "
                            f"and gave no verdict for is left for the next run, never applied on the reader's word")
-    # a dry run reads and judges and writes nothing
-    with _rr_world(_rr_files(), answer, ads=_RR_ADS) as w:
+    # a dry run reads and judges and writes nothing (its calls go under kinds of their own:
+    # check_the_ci_role_review_dry_run_leaves_the_nights_cap_and_a_capped_run_says_so)
+    with _rr_world(_rr_files(), lambda s_, u, kind: answer(s_, u, kind.removesuffix(rr.DRY_RUN_KIND)),
+                   ads=_RR_ADS) as w:
         before = _rr_bytes(w.tmp)
         rep = rr.run(budget=rr.Budget(max_usd=5), dry_run=True, by="agent:role-review-ci-selftest")
         after = _rr_bytes(w.tmp)
@@ -17816,6 +17818,85 @@ def check_the_ci_role_review_stops_before_its_caps() -> int:
     if n or fetched or before != after:
         errors += fail(f"a run with no room for one call made {n} call(s), fetched {fetched} or wrote "
                        f"{sorted(k for k in after if before.get(k) != after[k])}")
+    return errors
+
+
+def check_the_ci_role_review_dry_run_leaves_the_nights_cap_and_a_capped_run_says_so() -> int:
+    """A dry run never takes the night's per-day cap, and a run its cap stops before its
+    first call says so first.
+
+    Pre-push review, 2026-12-08: spent_today() counted every role-review, skeptic and
+    profile line of the day, so a dry-run dispatch earlier the same day left the
+    refresh's run about $0: it stopped before its first call, landed nothing, stayed
+    green, and a day's reading was lost with nobody told. A dry run lands nothing, so
+    its calls go under kinds of their own (review_roles.DRY_RUN_KIND, still in
+    llm_log.jsonl for llm.py --spend) that spent_today() does not count; and a run its
+    cap stops before its first call with openings waiting leads its summary with
+    NOTHING WAS READ (and a ::warning:: on the run). A run that read and then hit its
+    cap, or had nothing to read, does not say it.
+
+    In the sandbox, with the stubbed model logging each call as llm.ask does."""
+    import llm
+    import review_roles as rr
+    errors = 0
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+
+    def answer(system, user, kind):
+        return {"verdicts": [{"opening_id": k, "verdict": "UNCLEAR", "why": "no ad", "quote": ""}
+                             for k in _rr_openings(user)]}
+    keep_env = os.environ.pop("ROLE_REVIEW_PER_DAY", None)
+    try:
+        with _rr_world(_rr_files(), answer) as w:
+            stub = llm.ask
+
+            def ask(system, user, kind, **kw):
+                got = stub(system, user, kind, **kw)
+                llm._log({"at": now, "kind": kind, "model": rr.MODEL, "in": 100, "out": 10, "usd": 0.7,
+                          "ok": True, "stop": "end_turn"})
+                return got
+            llm.ask = ask
+            rep = rr.run(budget=rr.Budget(max_usd=5), dry_run=True, by="agent:role-review-ci-selftest")
+            kinds = sorted({k for k, _ in w.asks})
+            logged = llm.read_log()
+            night = rr.caps_from(usd="2.00", per_day=True)
+        if not rep["accepted"] or not kinds or any(not k.endswith(rr.DRY_RUN_KIND) or k in rr.REVIEW_KINDS
+                                                   for k in kinds) \
+                or sorted({r["kind"] for r in logged}) != kinds or sum(r["usd"] for r in logged) < 2:
+            errors += fail(f"a dry run asked under {kinds} and logged {sorted({r['kind'] for r in logged})}: its "
+                           f"calls go under kinds of their own (DRY_RUN_KIND), kept in llm_log.jsonl")
+        if night.max_usd != 2.0 or night.day_note:
+            errors += fail(f"after a ${sum(r['usd'] for r in logged):.2f} dry run today the refresh's run may "
+                           f"spend ${night.max_usd:.2f} of $2.00 ({night.day_note!r}): a dry run lands nothing, "
+                           f"so it takes none of the night's per-day cap")
+        # the review's own spend today still comes off, and a run left too little says so FIRST
+        with _rr_world(_rr_files(), answer) as w:
+            (w.tmp / "llm_log.jsonl").write_text(json.dumps({"at": now, "kind": rr.KIND_READ, "usd": 1.99}) + "\n")
+            out = w.tmp / "summary.md"
+            rc = rr.main(["--per-day", "--max-usd", "2.00", "--summary", str(out)])
+            said, log, asks = out.read_text(), w.out.getvalue(), len(w.asks)
+        head = said.split("\n- Waiting", 1)[0]
+        if rc != 0 or asks or "NOTHING WAS READ" not in head or "earlier run today" not in head \
+                or "::warning::NOTHING WAS READ" not in log:
+            errors += fail(f"a refresh's run left $0.01 of its day asked {asks} time(s) and led its summary with "
+                           f"{head.strip()[-160:]!r}: a run its cap stops before its first call says NOTHING WAS "
+                           f"READ first, and warns on the run")
+        # a run that read and then hit its cap, and a run with nothing to read, do not say it
+        with _rr_world(_rr_files(), answer) as w:
+            out = w.tmp / "summary.md"
+            rr.main(["--per-day", "--max-usd", "2.00", "--max-calls", "2", "--summary", str(out)])
+            read_said, read_asks = out.read_text(), len(w.asks)
+        with _rr_world({**_rr_files(), "board.json": {"generated": "2026-12-08", "postings": []}}, answer) as w:
+            out = w.tmp / "summary.md"
+            rr.main(["--max-usd", "0", "--summary", str(out)])
+            empty_said = out.read_text()
+        if "NOTHING WAS READ" in read_said or "NOTHING WAS READ" in empty_said or not read_asks \
+                or "- Stopped:" not in read_said:
+            errors += fail("a run that read and then hit its cap, or one with nothing to read, said NOTHING WAS "
+                           "READ: it is said only when openings waited and the cap stopped the run before its "
+                           "first call")
+    finally:
+        if keep_env is not None:
+            os.environ["ROLE_REVIEW_PER_DAY"] = keep_env
     return errors
 
 
@@ -18302,6 +18383,120 @@ def check_the_role_review_workflow_follows_the_refresh_and_holds_the_key() -> in
         errors += fail("role-review.yml's last step does not keep the bill: whenever the review's commit did "
                        "not happen (if: always() && steps.commit.outcome != 'success'), it puts main back, "
                        "adds the lines this run appended to data/llm_log.jsonl, and commits that file alone")
+    return errors
+
+
+def check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_nothing() -> int:
+    """A night that landed nothing and billed nothing pushes nothing; any bill is pushed.
+
+    Pre-push review, 2026-12-08: with the Console's monthly limit reached every call
+    comes back http 400, llm.py logs it at $0, and the commit step pushed a "0 read,
+    $0.00" commit to the PUBLIC main every night (a Cloudflare build each time) while
+    the alarm step failed the run. Now the commit step commits nothing when the review
+    landed nothing (its `landed` output, mapped into the step's env) AND no line it
+    appended to data/llm_log.jsonl bills more than $0 (llm.py --billed-since HEAD: a
+    line that cannot be read as one counts as billed). It exits 0, so the alarm still
+    fails the run and the keep-bill step stays skipped.
+
+    llm.billed on its own, then the commit step's own shell (read out of role-review.yml
+    with its env mapping) run under bash -eo pipefail in a throwaway clone of a
+    throwaway origin: the limit night pushes nothing and exits 0; a billed night that
+    landed nothing, and a night with a line that is not JSON, push their lines; a
+    night that landed verdicts pushes them even when its new lines bill $0. And the
+    alarm step right after it (no condition of its own) still exits non-zero on the
+    review's alarm file and 0 without it."""
+    import llm
+    errors = 0
+    lines = [json.dumps({"usd": 0.0}), json.dumps({"usd": 0.0001}), "{not json", json.dumps({"kind": "x"}),
+             json.dumps({"usd": "nan"}), json.dumps([1]), "", json.dumps({"usd": 0})]
+    if llm.billed(lines) != 5:
+        errors += fail(f"llm.billed counted {llm.billed(lines)} of 5 billed lines: only a line whose own usd "
+                       f"is exactly $0 is free; one that is not JSON, has no usd or a usd that is not a number "
+                       f"counts as billed")
+    wf = _mini_yaml((ROOT / ".github" / "workflows" / "role-review.yml").read_text())
+    steps = (((wf.get("jobs") or {}).get("review") or {}).get("steps")) or []
+    step = next((st for st in steps if st.get("id") == "commit"), None)
+    if not step or not shutil.which("bash") or not shutil.which("git"):
+        return errors + fail("role-review.yml has no commit step (id commit), or bash or git is missing here: "
+                             "the commit step's shell cannot be tried")
+    free = {"at": "2026-12-09T09:00:00+00:00", "kind": "role-profile", "model": llm.DEFAULT_MODEL, "in": 0,
+            "out": 0, "usd": 0.0, "ok": False, "stop": "failed: http 400: usage limit"}
+    paid = dict(free, kind="role-review", **{"in": 3000, "out": 300, "usd": 0.0123, "ok": True, "stop": "end_turn"})
+    # (label, lines appended, landed, verdicts written, must push)
+    cases = [("the Console-limit night: one $0 line, nothing landed", [json.dumps(free, sort_keys=True)],
+              "false", False, False),
+             ("a dry run's $0 line", [json.dumps(free, sort_keys=True)], "false", False, False),
+             ("a billed night that landed nothing", [json.dumps(paid, sort_keys=True),
+                                                      json.dumps(free, sort_keys=True)], "false", False, True),
+             ("a night with a spend line that is not JSON", ["{not json"], "false", False, True),
+             ("a night that landed verdicts, its new line $0", [json.dumps(free, sort_keys=True)], "true", True,
+              True)]
+    for label, new, landed, verdicts, push in cases:
+        with tempfile.TemporaryDirectory(prefix="selftest-rr-commit-") as t:
+            tmp = pathlib.Path(t)
+            origin, seed, work, runner, bin_ = (tmp / n for n in ("origin.git", "seed", "work", "runner", "bin"))
+            for d in (seed / "data", seed / "scripts", runner, bin_, tmp / "home"):
+                d.mkdir(parents=True)
+            (bin_ / "python").symlink_to(sys.executable)
+            env = {"PATH": f"{bin_}{os.pathsep}{os.environ.get('PATH', '')}", "HOME": str(tmp / "home"),
+                   "GIT_CONFIG_NOSYSTEM": "1", "GIT_TERMINAL_PROMPT": "0", "RUNNER_TEMP": str(runner)}
+
+            def git(*a, cwd=tmp):
+                return subprocess.run(["git", "-c", "user.name=selftest", "-c", "user.email=selftest",
+                                       *a], cwd=cwd, env=env, capture_output=True, text=True)
+            (seed / "data" / "llm_log.jsonl").write_text(json.dumps(dict(paid, at="2026-12-07T09:00:00+00:00"),
+                                                                    sort_keys=True) + "\n")
+            (seed / "data" / "scope_reviews.json").write_text("{}\n")
+            shutil.copy(ROOT / "scripts" / "llm.py", seed / "scripts" / "llm.py")
+            git("init", "-q", "--bare", str(origin))
+            git("init", "-q", str(seed))
+            git("checkout", "-q", "-b", "main", cwd=seed)
+            git("add", "-A", cwd=seed)
+            git("commit", "-q", "-m", "seed", cwd=seed)
+            git("push", "-q", str(origin), "main:main", cwd=seed)
+            git("--git-dir", str(origin), "symbolic-ref", "HEAD", "refs/heads/main")
+            git("clone", "-q", "-b", "main", str(origin), str(work))
+            before = git("rev-parse", "main", cwd=origin).stdout.strip()
+            # what the review step leaves behind
+            with (work / "data" / "llm_log.jsonl").open("a") as fh:
+                fh.write("".join(ln + "\n" for ln in new))
+            if verdicts:
+                (work / "data" / "scope_reviews.json").write_text('{"selftest::AE": {"verdict": "SLED"}}\n')
+            (runner / "commit.txt").write_text("Role review 2026-12-09: selftest\n")
+            for k, v in (step.get("env") or {}).items():
+                env[k] = landed if "steps.review.outputs.landed" in v else "true" if (
+                    "inputs.dry_run" in v and label.startswith("a dry run")) else ""
+            r = subprocess.run(["bash", "-eo", "pipefail", "-c", step.get("run") or ""], cwd=work, env=env,
+                               capture_output=True, text=True)
+            after = git("rev-parse", "main", cwd=origin).stdout.strip()
+            pushed = git("diff", "--name-only", before, after, cwd=origin).stdout.split() if after != before else []
+            spend = [ln for ln in git("diff", "-U0", before, after, "--", "data/llm_log.jsonl",
+                                      cwd=origin).stdout.splitlines()
+                     if ln.startswith("+") and not ln.startswith("+++")] if pushed else []
+        want = (sorted(["data/llm_log.jsonl"] + (["data/scope_reviews.json"] if verdicts else []))
+                if push else [])
+        if r.returncode != 0 or sorted(pushed) != want or (push and len(spend) != len(new)):
+            errors += fail(f"role-review.yml's commit step on {label}: exit {r.returncode}, pushed {pushed} "
+                           f"({len(spend)} spend line(s)); wanted exit 0 and {want or 'nothing'}: a night that "
+                           f"landed nothing and billed nothing pushes nothing (the alarm still fails the run), "
+                           f"and every billed or unreadable line, and every verdict, is pushed. "
+                           f"{(r.stdout + r.stderr).strip()[-300:]}")
+    # AND THE ALARM STILL FAILS THE RUN: the step after the commit, with no condition of its
+    # own (so it runs after a commit that pushed nothing), exits non-zero on the alarm file
+    i = steps.index(step)
+    alarm = steps[i + 1] if i + 1 < len(steps) else {}
+    rcs = []
+    for ring in (True, False):
+        with tempfile.TemporaryDirectory(prefix="selftest-rr-alarm-") as t:
+            if ring:
+                (pathlib.Path(t) / "alarm.txt").write_text("role review: the model did not answer\n")
+            rcs.append(subprocess.run(["bash", "-eo", "pipefail", "-c", alarm.get("run") or "exit 1"], cwd=t,
+                                      env={"PATH": os.environ.get("PATH", ""), "RUNNER_TEMP": t},
+                                      capture_output=True, text=True).returncode)
+    if alarm.get("if") or '"$RUNNER_TEMP/alarm.txt"' not in (alarm.get("run") or "") or rcs[0] == 0 or rcs[1] != 0:
+        errors += fail(f"the step after role-review.yml's commit ({alarm.get('name')!r}, if {alarm.get('if')!r}) "
+                       f"exited {rcs} with and without the review's alarm: it runs after every commit step that "
+                       f"succeeded and fails the run when the model stopped answering")
     return errors
 
 
@@ -46951,6 +47146,103 @@ def check_watchdog_sees_a_failed_deploy() -> int:
     if "checks: read" not in wf or "GITHUB_TOKEN: ${{ github.token }}" not in wf:
         errors += fail("watchdog.yml does not give the check step a token that can "
                        "read check runs, so the deploy question is never asked")
+    return errors
+
+
+def check_watchdog_sees_a_role_review_that_did_not_run() -> int:
+    """Three days with no role review on main opens the watchdog issue.
+
+    role-review.yml follows only a nightly refresh that concluded success, and 6 of
+    the 30 refreshes before 2026-12-08 went red after their data commit: the day's
+    roles were on main, no review ran, and nobody was told (pre-push review,
+    2026-12-08). watchdog.role_review_faults asks GitHub for a commit of the review's
+    own on main in ROLE_REVIEW_DAYS days, driven here against a fake GitHub: the
+    review's own commit (the shape review_roles.main writes) clears it, on any page;
+    a dry run's or the keep-bill step's does not; it says nothing until role-review.yml
+    is on main and has been for the whole window, nothing outside Actions, a soft
+    "could not ask GitHub" note when GitHub does not answer (watchdog.yml then leaves
+    the issue open); and check() carries what it finds."""
+    import datetime as _dt
+    import review_roles as rr
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import watchdog
+    errors = 0
+    now = _dt.datetime(2026, 12, 12, 15, 0, tzinfo=_dt.timezone.utc)
+    env = {"GITHUB_TOKEN": "t", "GITHUB_REPOSITORY": "o/r"}
+    # the review's commit messages as its own code writes them, and the keep-bill step's
+    msgs = {}
+    for label, argv in (("review", []), ("dry", ["--dry-run"])):
+        with _rr_world(_rr_files(), lambda *a: None, key="") as w:
+            out = w.tmp / "commit.txt"
+            rr.main(argv + ["--commit-message", str(out), "--max-usd", "0"])
+            msgs[label] = out.read_text().strip()
+    yml = (ROOT / ".github" / "workflows" / "role-review.yml").read_text()
+    if 'git commit -q -m "Role review $(date +%F): not committed;' not in yml:
+        errors += fail("role-review.yml's keep-bill step no longer commits 'Role review <date>: not committed; "
+                       "...': the watchdog's ROLE_REVIEW_COMMIT must still tell it from a review")
+    msgs["keep"] = "Role review 2026-12-11: not committed; its spend log only (2 line(s))"
+    other = [{"commit": {"message": f"Refresh 2026-12-{d}", "committer": {"date": f"2026-12-{d}T10:00:00Z"}}}
+             for d in (10, 11, 12)]
+
+    def gh(window, added="2026-12-01T00:00:00Z", pages=None):
+        def fetch(path):
+            asked.append(path)
+            if "path=" in path:
+                return [{"commit": {"committer": {"date": added}}}] if added else []
+            if pages:
+                return pages[int(re.search(r"[?&]page=(\d+)", path).group(1)) - 1]
+            return window
+        return fetch
+
+    def review(m):
+        return {"commit": {"message": m + "\n\nCo-Authored-By: x", "committer": {"date": "2026-12-11T12:00:00Z"}}}
+    with tempfile.TemporaryDirectory() as t:
+        root = pathlib.Path(t)
+        asked = []
+        if watchdog.role_review_faults(env=env, fetch=gh(other), now=now, root=root) or asked:
+            errors += fail("the watchdog asked about the role review before role-review.yml was on main")
+        (root / ".github" / "workflows").mkdir(parents=True)
+        (root / ".github" / "workflows" / "role-review.yml").write_text("name: role-review\n")
+        full_page = [other[0]] * 100
+        cases = [
+            ("the review's own commit on main", gh(other + [review(msgs["review"])]), []),
+            ("only a dry run's commit", gh(other + [review(msgs["dry"])]), [True]),
+            ("only the keep-bill step's commit", gh(other + [review(msgs["keep"])]), [True]),
+            ("no review at all", gh(other), [True]),
+            ("no review, role-review.yml on main a day", gh(other, added="2026-12-11T09:00:00Z"), []),
+            ("no review, role-review.yml's history not given", gh(other, added=""), []),
+            ("the review's commit on the second page", gh(None, pages=[full_page, [review(msgs["review"])]]), []),
+            ("no review in more commits than it asks for", gh(None, pages=[full_page] * watchdog.ROLE_REVIEW_PAGES),
+             [False]),
+        ]
+        for label, fetch, want in cases:
+            asked = []
+            got = watchdog.role_review_faults(env=env, fetch=fetch, now=now, root=root)
+            if [h for _, _, h in got] != want:
+                errors += fail(f"watchdog on '{label}': faults {got}, expected {want}")
+        asked = []
+        watchdog.role_review_faults(env=env, fetch=gh(other), now=now, root=root)
+        if not asked or "since=2026-12-09T15:00:00Z" not in asked[0] or "sha=main" not in asked[0]:
+            errors += fail(f"the watchdog asked {asked[:1]}: main's commits of the last "
+                           f"{watchdog.ROLE_REVIEW_DAYS} days")
+
+        def boom(path):
+            raise OSError("api down")
+        got = watchdog.role_review_faults(env=env, fetch=boom, now=now, root=root)
+        if [h for _, _, h in got] != [False] or "could not ask GitHub" not in got[0][0]:
+            errors += fail(f"a GitHub API failure is not a soft 'could not ask GitHub' note: {got}")
+        if watchdog.role_review_faults(env={}, fetch=boom, now=now, root=root):
+            errors += fail("role_review_faults asked GitHub outside Actions, with no token")
+    # check() carries it, and a hard one fails the watchdog
+    keep = (watchdog.role_review_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults)
+    try:
+        watchdog.deploy_faults = watchdog.workday_snapshot_faults = lambda *a, **k: []
+        watchdog.role_review_faults = lambda *a, **k: [("no role review has reached main in 3 days", "x", True)]
+        got = watchdog.check()
+    finally:
+        watchdog.role_review_faults, watchdog.deploy_faults, watchdog.workday_snapshot_faults = keep
+    if not any(f["what"].startswith("no role review") and f["hard"] for f in got):
+        errors += fail(f"watchdog.check() did not carry the role review's fault: {got}")
     return errors
 
 
@@ -89417,6 +89709,7 @@ def main() -> int:
     errors += check_alerts_page_cannot_be_framed()
     errors += check_watchdog_is_independent()
     errors += check_watchdog_sees_a_failed_deploy()
+    errors += check_watchdog_sees_a_role_review_that_did_not_run()
     errors += check_queue_history_is_append_only()
     errors += check_capture_flags_nav_without_dropping_sellers()
     errors += check_worklist_leads_with_evidence()
@@ -89870,6 +90163,7 @@ def main() -> int:
     errors += check_the_ci_role_review_grounds_every_quote_in_the_roles_own_text()
     errors += check_the_ci_role_review_applies_the_skeptics_verdict()
     errors += check_the_ci_role_review_stops_before_its_caps()
+    errors += check_the_ci_role_review_dry_run_leaves_the_nights_cap_and_a_capped_run_says_so()
     errors += check_the_ci_role_review_with_no_key_changes_nothing()
     errors += check_the_ci_role_review_lands_a_profile_only_on_two_agreeing_reads_it_can_find()
     errors += check_the_ci_role_review_never_reads_a_list_of_jobs_as_one_roles_page()
@@ -89877,6 +90171,7 @@ def main() -> int:
     errors += check_the_ci_role_review_does_not_buy_a_workday_second_look()
     errors += check_a_ruling_on_one_requisition_covers_the_role()
     errors += check_the_role_review_workflow_follows_the_refresh_and_holds_the_key()
+    errors += check_the_role_review_commits_nothing_on_a_night_that_landed_and_billed_nothing()
     errors += check_the_sourced_web_shortlist_wins_over_the_roster_one()
     errors += check_a_competitor_source_quote_is_read_off_the_page_not_its_source()
     errors += check_a_web_shortlist_keeps_its_edges_at_intake()
