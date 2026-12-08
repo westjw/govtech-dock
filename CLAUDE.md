@@ -9351,6 +9351,14 @@ produced nothing", which the board counts as not read.
   MAX_MINUTES, the browser budget on the step and its default (4); the steady
   place and its re-judging (2); and the keep step, its condition, the data
   commit's id, its spend-line dedupe, its cache copy and its reset to main (6).
+  The pre-push review's low findings (2026-12-08): 29 breakages in a
+  throwaway worktree, each caught by its check - the keep step's copy over
+  main's cache, its conflict side, `--carry`'s file list and the bill kept
+  when the cache cannot be carried (4); each part of `own_place` (8); the
+  clock's gate on a draw (2); the drawn none_posted confirm and the listings'
+  share (2); on_file's three guards, alone and together (4); and the browser's
+  environment at each of the five launch sites, with `os.environ`, and with
+  `browser_env` keeping too much or too little (9).
 
 **Workday is one service, paced as one** (2026-11-16). Each Workday tenant is
 a host of its own, so the per-host gate (`ats._host_gate`) never paced

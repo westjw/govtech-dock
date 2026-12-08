@@ -272,8 +272,9 @@ def carry(path: str, start_file: str, mine_file: str) -> int:
     for c in conflicts:
         print(f"  {c}: main's record stands", file=sys.stderr)
     (ROOT / path).write_text(json.dumps(merged, **CARRY[path]) + "\n")
-    print(f"  {path}: carried {sum(1 for k in mine if mine.get(k) != start.get(k))} record(s) "
-          f"the run changed onto main's {len(main)}; {len(merged)} now")
+    changed = sum(1 for k in set(mine) | set(start) if mine.get(k) != start.get(k))
+    print(f"  {path}: carried the {changed} record(s) the run changed (added, rewrote or "
+          f"dropped) onto main's {len(main)}; {len(merged)} now")
     return 0
 
 
