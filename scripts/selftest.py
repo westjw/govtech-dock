@@ -15281,6 +15281,8 @@ FEDERAL_CASES = [
     ("Deployment Strategist, New Grad - Intel, US Government", True),
     ("Operations Analyst - US Government Security", True),
     ("Year at Palantir - Forward Deployed Software Engineer, Internship - USG", True),
+    ("Account Executive - University System of Georgia (USG)", False),   # a state system, ours
+    ("Implementation Consultant, USG (Georgia higher education)", False),
     ("Senior Solutions Architect I, Pre-Sales - US Government Defense & Intelligence", True),
     ("Support Engineer, U.S. Government Support (SHIFT)", True),
     ("Account Manager, US Gov", True),
@@ -19288,6 +19290,24 @@ def check_a_role_that_is_not_a_sellers_waits_until_its_company_is_understood() -
         v = bb.out_of_scope(title, f"{cid}::{title}::r", f"{cid}::{title}", {}, False, hold[cid], frozenset())
         if v != want:
             errors += fail(f"out_of_scope says {v!r} for {what} ({title!r} at {cid!r}); it should say {want!r}")
+    # THE US PLACES ABOVE ARE SELLERS' TITLES, which show at an unprofiled company whatever
+    # NOT_OUR_GOV says (blind review of the fix, 2026-12-08): ask the pattern itself, and
+    # the same place on a title that is not a seller's, which only a placing title shows
+    for title in ("Account Executive, State & Local Government - Austin, TX",
+                  "Account Executive, Local Government - Germantown, MD",
+                  "Account Executive, Local Government - Victoria, TX",
+                  "Account Manager, Public Sector - New England",
+                  "Account Executive, State Government - Commonwealth of Virginia",
+                  "Account Executive, Tribal Government (American Indian Nations)",
+                  "Account Executive, Local Government - International Falls, MN"):
+        hit = bb.NOT_OUR_GOV.search(title)
+        if hit:
+            errors += fail(f"NOT_OUR_GOV reads {hit.group(0)!r} in {title!r} as another country's government")
+        other = "Implementation Consultant" + title[title.index(","):]
+        v = bb.out_of_scope(other, f"none::{other}::r", f"none::{other}", {}, False, hold["none"], frozenset())
+        if v is not None:
+            errors += fail(f"out_of_scope says {v!r} for {other!r} at an unprofiled company: a US place "
+                           f"read as abroad keeps a role that is not a seller's off the board")
     # a ruling wins both ways, a read shows it, sled_only and a hand capture are as they were
     oid = "none::" + eng
     if bb.out_of_scope(eng, oid + "::r", oid, {oid: {"in_scope": True}}, False, hold["none"]) is not None:
@@ -19465,7 +19485,9 @@ def check_a_government_first_profiles_private_lines_wait() -> int:
     for cid, title in REVIEW_12_08_PRIVATE_LINES:
         oid = f"{cid}::{title}"
         v = bb.out_of_scope(title, oid + "::r", oid, {}, False, roles.hold_for(cid, real), frozenset())
-        if v != "unread":
+        # waiting, or off as federal: FEDERAL_ROLE takes EAB's armed-forces lines off by their
+        # own words since 2026-12-08, before any profile is asked
+        if v not in ("unread", "federal"):
             errors += fail(f"{title!r} at {cid} ({(real.get(cid) or {}).get('buyers')}) shows as SLED work "
                            f"({v!r}); its own profile names that line private or federal")
     return errors
@@ -19657,13 +19679,13 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
                        f"wait for let_in with its note")
     cap3 = {p["title"]: (p.get("found_on"), p.get("waited_since")) for p in board3["postings"]
             if p.get("source") == "manual"}
-    if rc3 != 0 or shown3 != dict(shown1, **{"Field Engineer": "2026-12-09", "Field Technician": "2026-12-09"}) \
+    if rc3 != 0 or shown3 != dict(shown1, **{"Field Engineer": "2026-12-09", "Field Technician": "2026-12-10"}) \
             or cap3 != {"Field Engineer": ("2026-12-09", "2026-11-24"), "Field Technician": ("2026-12-10", None)}:
         errors += fail(f"two captures, one of a waiting posting, redrawn (rc {rc3}), show as {shown3} (found_on, "
                        f"waited_since: {cap3}): a redraw dates what it draws first by the night of the crawl it "
-                       f"redraws (12-09), as that crawl dates its rows, never by a waiting note's date or the "
-                       f"day found, which it keeps as found_on, beside the night the board first read the "
-                       f"waiting one (its note's, 11-24)")
+                       f"redraws (12-09), as that crawl dates its rows, never by a waiting note's date and never "
+                       f"before the day a person found it (the Field Technician, found 12-10, is 12-10), which it "
+                       f"keeps as found_on, beside the night the board first read the waiting one (its note's, 11-24)")
     want4 = {"Account Executive": "2026-11-02", "Software Engineer": "2026-11-01",
              "Customer Success Manager": "2026-11-05", "Customer Success Manager @ Denver, CO": "2026-11-07",
              "Data Analyst": "2026-12-10", "Product Manager": "2026-12-10",
@@ -43033,7 +43055,7 @@ def check_the_watchdog_takes_the_rescope_record_too() -> int:
         snap("2026-12-09", 3000)
         board("2026-12-09", 3000)
         for bad, why in ((dict(scope="sellers-only"), "another scope's name"),
-                         (dict(on="2027-12-08"), "a date a year ahead"),
+                         (dict(on=(dt.date.today() + dt.timedelta(days=365)).isoformat()), "a date a year ahead"),
                          (dict(postings=0), "no postings")):
             record(**bad)
             if not cliff():

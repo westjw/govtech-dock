@@ -2950,6 +2950,12 @@ function waitingWhy(o){
 /* The company card's corner for a company with nothing open whose roles wait:
    "N waiting" for the roles a nightly read reaches, "N not listed" where none
    of them is (2026-12-08). */
+/* The card's corner for a company whose only postings are a listed giant's,
+   read on the giant's own board (on_giants_board, 2026-12-08), or "". */
+function giantsCorner(o){
+  const g=Object.entries(o.on_giants_board||{}).filter(e=>e[1]).map(e=>e[0]).sort();
+  return g.length?"on "+g.join(" and ")+"'s board":"";
+}
 function waitingCorner(o){
   const w=waitingSplit(o)[0];
   return w?w.toLocaleString()+" waiting":(o.unread_waiting||0).toLocaleString()+" not listed";
@@ -6892,7 +6898,7 @@ function drawCos(){
   /* Companies riding through the hiring filter on their name alone. Counted
      rather than assumed, and printed, because a row with nothing open sitting
      in a list headed "Hiring now" has to explain itself on the spot. */
-  const namedIdle=hiringOnly?rows.filter(o=>!(o.open_roles>0)).length:0;
+  const namedIdle=hiringOnly?rows.filter(o=>!(o.open_roles>0)&&!giantsCorner(o)).length:0;
   /* Counted off the rows that SURVIVED every filter, not off the match, so
      the sentence never explains a company the page is not showing. */
   const onScreen=new Set(rows.map(o=>o.id));
@@ -7123,7 +7129,10 @@ function coCard(o,q,cls,withSector){
   // the conference tags already have their own figure in the foot
   const desc=(o.description||"").split(" - exhibited at ")[0];
   const nconf=(o.conferences||[o.conference]).filter(Boolean).length;
-  const ph=o.phase&&boardState(o)==="read"?" &middot; "+esc(o.phase):"";
+  // the phase reads their whole hiring, roles not listed here too (phase_unlisted,
+  // 2026-12-08): the card says so, as the role view and the story do
+  const ph=o.phase&&boardState(o)==="read"?" &middot; "+esc(o.phase)
+    +(o.phase_unlisted?", counting roles not listed here":""):"";
   const parts=[];
   if(o.quota_roles&&o.open_roles&&!o.no_board_on_file&&!unreadable)
     parts.push(`${o.quota_roles.toLocaleString()} seller role${o.quota_roles===1?"":"s"}`);
@@ -7153,7 +7162,11 @@ function coCard(o,q,cls,withSector){
             /* "waiting" only where a nightly read reaches the roles, else
                "not listed" (waitingCorner, 2026-12-08) */
             ?`<span class="cocard-st">${waitingCorner(o)}</span>`
-            :`<span class="cocard-st">nothing open</span>`}</span></span>
+            /* their postings are a listed giant's, read under it (on_giants_board,
+               2026-12-08): "nothing open" would be false about their careers page */
+            :giantsCorner(o)
+              ?`<span class="cocard-st">${esc(giantsCorner(o))}</span>`
+              :`<span class="cocard-st">nothing open</span>`}</span></span>
     ${desc?`<span class="cocard-d" id="cd-${esc(o.id)}">${esc(desc)}</span>`:""}
     ${foot?`<span class="cocard-f">${foot}</span>`:""}`;
   a.querySelector(".tile")?.setAttribute("aria-hidden","true");

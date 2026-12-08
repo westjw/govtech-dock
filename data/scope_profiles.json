@@ -7032,9 +7032,13 @@
    "Stadium",
    "Langone",
    "Advertising",
-   "Media Sales"
+   "Media Sales",
+   "Property",
+   "Properties",
+   "Residential",
+   "Stadiums"
   ],
-  "note": "2026-12-08, lead, review of 2026-12-08: private_markers added: the hotel, resort, stadium and advertising lines this profile calls not SLED. Langone was added by the lead for the NYU Langone shuttle on the board, read as an employer program of the Properties line this profile names; the profile does not name it."
+  "note": "2026-12-08, lead, review of 2026-12-08: private_markers added: the hotel, resort, stadium and advertising lines this profile calls not SLED. Langone was added by the lead for the NYU Langone shuttle on the board, read as an employer program of the Properties line this profile names; the profile does not name it. Property, Properties, Residential and Stadiums added later the same day (blind check of the fix): the profile names property and residential programs as not SLED; no Circuit title on the board or waiting carried them."
  },
  "claroty": {
   "does": "Claroty sells cyber-physical systems (CPS/OT/IoT) security: xDome, Continuous Threat Detection and Secure Access. Its buyers are industrial manufacturers, hospitals and health systems, commercial facilities (data centers, retail, buildings), and the public sector, meaning US federal (defense, civilian, federal healthcare, tribal) and state, local and education.",
@@ -7671,7 +7675,8 @@
   "non_gov_markers": [],
   "federal_markers": [
    "Armed Forces",
-   "Military Recruitment"
+   "Military Recruitment",
+   "Military Recruiting"
   ],
   "sources": [
    {
@@ -7692,7 +7697,7 @@
   "private_markers": [
    "Seramount"
   ],
-  "note": "2026-12-08, lead, review of 2026-12-08: federal_markers and private_markers added. The board carries Armed Forces and military recruitment roles (a federal buyer) and a Seramount role (its research line for corporate employers), which the pages read did not show."
+  "note": "2026-12-08, lead, review of 2026-12-08: federal_markers and private_markers added. The board carries Armed Forces and military recruitment roles (a federal buyer) and a Seramount role (its research line for corporate employers), which the pages read did not show. The lead's word 'Military Recruit' matched nothing under whole-word matching, so it is written 'Military Recruitment' and 'Military Recruiting'."
  },
  "eagleview": {
   "does": "EagleView sells aerial imagery, property data and 3D roof and property measurement reports. Its buyers are roofing and solar contractors, insurers and claims adjusters, utilities, telecom, real estate and construction firms, and local, state and federal government agencies (assessment, GIS, public safety, public works, emergency management).",

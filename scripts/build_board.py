@@ -638,7 +638,10 @@ FEDERAL_ROLE = re.compile(
     # "Market", "Competitive", "Crime" or "Criminal Intelligence". Military recruiting only
     # as EAB names what it sells ("Military Recruitment & Marketing Solutions"): a
     # "Talent Acquisition Partner, Military Recruiting" hires veterans for the company.
-    r"\bU\.\s?S\.\s*gov(ernment|t)?\b|\bUS\s+gov(ernment|t)?\b|\bUSG\b|"
+    r"\bU\.\s?S\.\s*gov(ernment|t)?\b|\bUS\s+gov(ernment|t)?\b|"
+    # "USG" never in a title that names a university or Georgia: the University System of
+    # Georgia (USG) is a state system and a buyer this board is for (blind review of the fix)
+    r"^(?!.*\b(universit(y|ies)|georgia)\b).*?\bUSG\b|"
     r"(?<!business )(?<!artificial )(?<!public )(?<!safety )(?<!location )(?<!market )"
     r"(?<!competitive )(?<!crime )(?<!criminal )"
     r"\b(defen[cs]e|military|intelligence|national security)"
@@ -2367,7 +2370,8 @@ def date_captures(postings: list[dict], day: str) -> None:
     person found it stays in `found_on` (manual_row)."""
     for p in postings:
         if p.get("source") == "manual":
-            p["first_seen"] = day
+            # never before the day a person found it (blind check of the fix, 2026-12-08)
+            p["first_seen"] = max(day, p.get("found_on") or day)
 
 
 def load_hq_employers() -> dict | None:
@@ -2649,6 +2653,7 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
     by_address = None
     for p in postings:
         was = prev.get(p["id"]) or legacy.get(p.get("opening_id"))
+        exact = bool(prev.get(p["id"]))      # the capture guard below reads only this match
         if not was:
             job = ats.jobscore_posting(p.get("url"))
             was = jobs.get((p.get("company_id"), job[1])) if job else None
@@ -2661,8 +2666,11 @@ def carry_first_seen(postings: list[dict], prev_postings: list[dict],
         # after the digest kept a date every window had passed: 143 of the 263 in manual.json
         # reached no daily digest. A capture's date off the last board counts once a
         # snapshot, the crawl's own record of what it listed, holds it; until then the crawl
-        # dates it tonight. The day a person found it is `found_on`.
-        if was and nights is not None and p.get("source") == "manual" and p["id"] not in nights:
+        # dates it tonight. The day a person found it is `found_on`. Only the exact-id match
+        # off the last board: a date carried by the JobScore job id, the posting key or the
+        # legacy id follows a posting the board listed under another id, and dropping it
+        # mailed that posting again as new (blind check of the fix, 2026-12-08).
+        if exact and was and nights is not None and p.get("source") == "manual" and p["id"] not in nights:
             was = None
         # a snapshot only ever moves a date EARLIER, never past one held
         night = (nights or {}).get(p["id"])
