@@ -264,7 +264,12 @@ with the company cards").
   this", over "Regional push · 73 roles opened in 60 days · 22 regions"). The
   stat strip is three cells, in co() and on the static /c/ page; selftest
   fails if either draws one again. The board-level phase (o.phase, "selling:
-  a go-to-market push") is a different measurement and stays.
+  a go-to-market push") is a different measurement and stays. Since 2026-12-08 it
+  reads the company's whole board, roles shown, waiting and let in (not yet drawn) alike,
+  each opening once (`build_board.mark_waiting`, `hiring_phase`), and is null where roles
+  dropped with no note (a giant's cut, sled_only, federal, one opening per ruling out)
+  could change it; the role view, the story and Market intel say so (`phase_unlisted`).
+  `check_a_company_phase_reads_its_whole_hiring`.
 - **Round corners are the conferences design's exception to --radius.** They
   stay inside the bar, its popover and the cards; toggles, selects and chips
   outside them stay square. The home front page carries the exception with
@@ -2303,7 +2308,13 @@ rulings on those counts:
   filter does not keep"); since 2026-12-08 the board says how many OPENINGS wait apart from
   that (`unread_waiting` on the organization, `build_board.mark_waiting`, set by the crawl and
   the redraw from the notes they write), for the site to say "N roles wait to be read". There
-  is no desk queue yet where a person can rule a waiting role in.
+  is no desk queue yet where a person can rule a waiting role in. Since 2026-12-08 the site
+  promises a read only where one comes: `unlisted` ({why: n}, `build_board.no_read_why`)
+  counts the waiting roles no nightly read reaches (a non-seller at a mixed, business-first,
+  government-first-by-marker or "unknown" company; a seller placed outside the US; any role
+  at an unprofiled company whose every waiting role is), and those are "not listed", with
+  why (scope_note, scopeNote, waitingWhy, the card's "N not listed").
+  `check_a_waiting_role_is_promised_only_the_read_it_gets`.
   On the 2026-11-30 board the hold took 70 roles off the
   671 on the default (67 unclear and 3 mixed reads with no words behind them, at the 25
   profiled companies and the giants) and not one of the 363 SLED ones read. The daily
@@ -2488,7 +2499,9 @@ rulings on those counts:
     IBM and Oracle readers search sales terms only and the ten giants keep sellers only, so
     a company read that way says "searched for sales roles only" / "sales roles only"
     (`salesOnlyRead`, `build_site.sales_only_read`). `brand.WHAT` / `_brand.js WHAT`;
-    landing, alerts and README carry it word for word, `check_brand`.
+    landing, alerts and README carry it word for word, `check_brand`, which since
+    2026-12-08 also fails an "every role" / "all (SLED) jobs" claim in the README, those
+    pages' prose and every string index.html writes ("All SLED roles" only as the label).
   - `/s/<state>` lists every SLED role with a desk in the state; feed.xml carries every
     role first seen on the run; company role groups go biggest first.
   - Alerts: the quota tick shows only under "Sales & marketing", and quota-only with
@@ -8478,11 +8491,13 @@ fires.
     Fixed at the next crawl; a redraw does not recompute `is_us`.
   - **The front page counts openings**: the sector buttons, a measured
     widest requisition instead of a frozen "93 cities", and "Hiring hardest"
-    by the `quota_roles` the Companies tab shows. **A debut is one on any
+    by the `quota_roles` the Companies tab shows (`open_roles` since 2026-12-08,
+    on boards we read). **A debut is one on any
     record** (`sellers_before` reads data/history and data/hiring_history;
     `seller_debut` on the org), never "not on today's board".
   - **feed.xml has no silent cap** and links at the canonical's encoding;
-    the no-JS page counts quota-carrying openings in the US.
+    the no-JS page counts quota-carrying openings in the US (since 2026-12-08
+    every opening not placed outside the US, every family).
   - **A deal sentence cut at the research's 400 characters prints to its
     last whole sentence** (`deal_text`), without "(Correction: ...)" notes;
     Run by counts `published_count`, not staged registry rows.

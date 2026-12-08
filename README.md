@@ -4,10 +4,11 @@ Open roles at technology companies that serve state and local government and edu
 
 A public job board for people looking for govtech companies or roles, and for
 the companies hiring them, with the map of companies behind it: who they are,
-what they sell, and **who's hiring right now**. The jobs list opens on every
-SLED role; the quota-carrying sales roles are one filter. Live at the domain named in
-`data/brand.json`. Started as a spreadsheet built in Claude Cowork; this repo
-is the app: a JSON database, a static site, and a deterministic refresh engine.
+what they sell, and **who's hiring right now**. The jobs list opens on SLED roles
+of every kind, not only sales; the quota-carrying sales roles are one filter. Live
+at the domain named in `data/brand.json`. Started as a spreadsheet built in Claude
+Cowork; this repo is the app: a JSON database, a static site, and a deterministic
+refresh engine.
 
 The name, tagline, domain and palette live in `data/brand.json` and nowhere
 else. (The git remote is still `westjw/govtech-dock`; that is an identifier,

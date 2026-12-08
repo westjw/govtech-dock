@@ -1049,6 +1049,31 @@ def phase(families: dict) -> str:
     return "mixed: building and selling at once"
 
 
+# THE FAMILIES THE PHASE TURNS ON, one of each kind (phase() above): a seller's, a
+# builder's, a delivery role's, and one that only adds to the total
+_PHASE_POLES = ("gtm", "engineering", "cs", "other")
+
+
+def hiring_phase(families: dict, cut: int) -> "str | None":
+    """phase() of a company's WHOLE hiring (2026-12-08), or None where it cannot be read.
+
+    `families` counts each opening once: the roles shown and the roles that wait to be
+    read (mark_waiting). `cut` is at most how many of its roles this board drops and
+    keeps no note of: a listed giant's non-sellers, a sled_only title filter's drops, a
+    person's ruling out, federal roles. Their families are not known, so the phase is
+    given only where it reads the same whichever family every one of them is in (each
+    region of phase() is convex, so testing each family at its extreme tests every mix
+    of them); otherwise None, and the site gives no phase rather than a tilted one."""
+    base = phase(families)
+    if cut > 0:
+        for fam in _PHASE_POLES:
+            f = collections.Counter(families)
+            f[fam] += cut
+            if phase(f) != base:
+                return None
+    return base
+
+
 
 
 def _event_tags(source: str | None, issued: set | None = None) -> list:
@@ -1295,7 +1320,8 @@ def count_openings(postings: list[dict], orgs: list[dict]) -> dict[str, list[dic
         o["quota_roles"] = e["quota"]
         o["quota_postings"] = e["quota_postings"]
         o["families"] = dict(e["families"])
-        o["phase"] = phase(e["families"])
+        # (the phase is not set here: it reads the company's whole hiring, the roles that
+        # wait to be read too, so mark_waiting sets it once the notes are known; 2026-12-08)
     return groups
 
 
@@ -1839,19 +1865,112 @@ def org_record(c: dict, companies: list, ctx: dict, crawl: dict) -> dict:
     return o
 
 
-def mark_waiting(orgs: list[dict], notes: list) -> None:
+def no_read_why(note: dict, profiles, home: set) -> "str | None":
+    """Why NO NIGHTLY READ reaches the role behind a waiting note, or None where one does
+    (review finding #17, 2026-12-08), so the site promises a read only where one comes
+    (build_site.scope_note). The daily review reads SELLERS not placed outside the US
+    (scope_review.review_set), and works out who buys from a company only where nobody
+    has yet and one of its waiting roles is not placed outside the US
+    (review_roles.staff_queue). So:
+      "abroad"   a seller placed outside the US; or any role at a company nobody has
+                 worked out whose every waiting role is placed outside the US (`home`:
+                 the companies with a waiting role that is not)
+      "b2b"      not a seller's, at a company that also sells to businesses
+                 (roles.HOLD_BUYERS)
+      "marker"   not a seller's, at a government-first company: such a role waits only
+                 where its title carries one of the profile's own markers of work
+                 outside state and local government (roles.hold_for)
+      "unknown"  not a seller's, at a company a person profiled as "unknown" (no read
+                 lands one, review_roles.agree; nothing reads it again)
+    A listed giant keeps no note of a role that is not a seller's (roles.giant_drops).
+    On a profile file that will not read (`profiles` None, a crawl failing open) only a
+    seller placed outside the US is told apart."""
+    cid, title = note.get("company_id"), note.get("title") or ""
+    if roles.is_quota_carrying(title):
+        return "abroad" if note.get("is_us") is False else None
+    if roles.sled_giant(cid) or not isinstance(profiles, dict):
+        return None
+    prof = profiles.get(cid)
+    if not isinstance(prof, dict):
+        return None if cid in home else "abroad"
+    buyers = prof.get("buyers")
+    if buyers in roles.HOLD_BUYERS:
+        return "b2b"
+    if buyers in roles.STAFF_SHOW_BUYERS:
+        return "marker"
+    return "unknown"
+
+
+# the reasons no_read_why gives, in the order the site says them (build_site.scope_note)
+NO_READ = ("b2b", "marker", "abroad", "unknown")
+
+
+def mark_waiting(orgs: list[dict], notes: list, postings: list = (), profiles=None,
+                 scope: dict | None = None, let_in: list = ()) -> None:
     """`unread_waiting` on a company with roles WAITING TO BE READ (HOLD UNTIL READ, every
     family since 2026-12-08): how many OPENINGS, one note each in data/held_roles.json,
     whatever their place. A key only where there is one, removed where there is none;
     the crawl and the redraw both set it from the notes they write, so the two agree.
     Those openings' postings are inside the company's offtopic_dropped as before (a
     count of postings, and the card's "our public-sector title filter does not keep");
-    this lets a card say "N roles wait to be read" apart from that."""
-    n = collections.Counter(r.get("company_id") for r in _one_per_opening(notes))
+    this lets a card say "N roles wait to be read" apart from that.
+
+    `unlisted` (2026-12-08), {why: how many} of those NO NIGHTLY READ REACHES
+    (no_read_why: "b2b", "marker", "abroad", "unknown"; `profiles` is
+    data/scope_profiles.json), so the site must not promise one (build_site.scope_note).
+    A key only where there is one, as unread_waiting; the rest wait for a read.
+
+    And `phase`, THE COMPANY'S WHOLE HIRING (hiring_phase, 2026-12-08): the openings shown
+    (`postings`), the ones waiting, and the ones LET IN that no crawl has drawn yet
+    (`let_in`, held_roles.json's: a redraw after the nightly review lets in the roles of a
+    company it understood as government-first, and the next crawl draws them), each
+    counted once. Read off the roles shown alone, a company whose engineers wait while its
+    sellers show read as a sales push (Echodyne, Genetec, UKG: review finding #8). A role
+    this board drops with no note is dropped only by a listed giant's cut, a sled_only
+    title filter, a person's ruling out (`scope`, data/scope_decisions.json) or the federal
+    rule (out_of_scope, giant_cut), so only there can the phase turn on roles nobody
+    counted: at most every federal posting, every dropped posting past one per waiting
+    opening at a giant or a sled_only company, and one opening per ruling out (a ruling is
+    keyed by one posting or one opening, out_of_scope). `phase_unlisted`, where a phase
+    is given: how many of the roles it reads are not listed here (waiting or let in), so
+    the site can say the phase counts them."""
+    one = _one_per_opening(notes)
+    n = collections.Counter(r.get("company_id") for r in one)
+    rulings_out = collections.Counter(str(k).split("::")[0] for k, v in (scope or {}).items()
+                                      if not (v or {}).get("in_scope"))
+    seen = collections.defaultdict(set)
+    for p in postings:
+        seen[p.get("company_id")].add(p.get("opening_id"))
+    others = collections.defaultdict(collections.Counter)
+    for r in list(one) + list(let_in or ()):
+        cid, oid = r.get("company_id"), r.get("opening_id")
+        if oid not in seen[cid]:
+            seen[cid].add(oid)
+            others[cid][roles.family(r.get("title") or "") or "other"] += 1
+    home = {r.get("company_id") for r in one if r.get("is_us") is not False}
+    unlisted = collections.defaultdict(collections.Counter)
+    for r in one:
+        why = no_read_why(r, profiles, home)
+        if why:
+            unlisted[r.get("company_id")][why] += 1
     for o in orgs:
+        cid = o.get("id")
         o.pop("unread_waiting", None)
-        if n.get(o.get("id")):
-            o["unread_waiting"] = n[o["id"]]
+        o.pop("unlisted", None)
+        o.pop("phase_unlisted", None)
+        if n.get(cid):
+            o["unread_waiting"] = n[cid]
+        if unlisted.get(cid):
+            o["unlisted"] = {k: unlisted[cid][k] for k in NO_READ if unlisted[cid][k]}
+        # what the board dropped and kept no note of, at most (see above)
+        cut = o.get("federal_dropped") or 0
+        if roles.sled_giant(cid) or o.get("sled_only"):
+            cut += max(0, (o.get("offtopic_dropped") or 0) - n.get(cid, 0))
+        else:
+            cut += rulings_out.get(cid, 0)
+        o["phase"] = hiring_phase(collections.Counter(o.get("families") or {}) + others[cid], cut)
+        if o["phase"] and others[cid]:
+            o["phase_unlisted"] = sum(others[cid].values())
 
 
 def scope_profiles(strict: bool = False) -> dict | None:
@@ -3723,7 +3842,9 @@ def main() -> int:
             let_in.append(r)
     # how many roles wait at each company, from the notes about to be written (the redraw
     # sets it the same way)
-    mark_waiting(payload["organizations"], held_rows)
+    # (and each company's phase, over its roles shown, waiting and let in alike)
+    mark_waiting(payload["organizations"], held_rows, payload["postings"], profiles, scope,
+                 let_in=let_in)
 
 
     DATA.mkdir(exist_ok=True)

@@ -605,7 +605,10 @@ def redraw() -> dict:
                                                    giants),
                           on_file)
     # how many roles wait at each company, from these notes (the crawl sets it the same way)
-    bb.mark_waiting(payload["organizations"], notes)
+    # (and each company's phase, over its roles shown, waiting and let in alike: a role
+    # let in tonight is drawn by the next crawl, and is the company's hiring till then)
+    bb.mark_waiting(payload["organizations"], notes, payload["postings"], profiles, scope,
+                    let_in=let_in)
     changed, new, removed = detail_changes(bodies)
     same = (_without_mark(payload) == _without_mark(prev))
     return {"payload": payload, "bodies": bodies, "prev": prev, "ruled": ruled,

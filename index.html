@@ -2891,8 +2891,33 @@ function noneListed(o){
   if(!r||r.kind!=="none_posted")return "";
   return "No roles listed on their careers page"+(r.on?" (read "+r.on+")":"")+".";
 }
+/* WHY A ROLE THAT WAITS IS NOT LISTED where no nightly read reaches it (build_
+   board.no_read_why, 2026-12-08): the clause after "N roles are not listed:",
+   for one role and for more; build_site.NOT_LISTED is the same words, in the
+   same order. */
+const NOT_LISTED={
+  b2b:Array(2).fill("they also sell to businesses, and this board lists only their roles tied to state and local government"),
+  marker:["its title names work outside state and local government","their titles name work outside state and local government"],
+  abroad:["it is placed outside the US, where we do not read a role to see whether it is tied to state and local government",
+          "they are placed outside the US, where we do not read a role to see whether it is tied to state and local government"],
+  unknown:Array(2).fill("we could not work out who buys from them")};
+/* [how many of a company's waiting roles a nightly read reaches, [[why, how
+   many]] of the rest]: unread_waiting and unlisted (build_board.mark_waiting),
+   the rest never more than what waits. build_site.waiting_split is the same. */
+function waitingSplit(o){
+  let left=o.unread_waiting||0;
+  const u=o.unlisted&&typeof o.unlisted==="object"?o.unlisted:{}, rest=[];
+  for(const why of Object.keys(NOT_LISTED)){
+    const k=Math.min(parseInt(u[why],10)||0,left);
+    if(k>0){rest.push([why,k]);left-=k;}
+  }
+  return [left,rest];
+}
 function scopeNote(o){
-  const fed=o.federal_dropped||0, off=o.offtopic_dropped||0, wait=o.unread_waiting||0;
+  // by case (2026-12-08): a role no nightly read reaches (unlisted) is said
+  // to be not listed, and why, and promised no read
+  const [wait,rest]=waitingSplit(o);
+  const fed=o.federal_dropped||0, off=o.offtopic_dropped||0;
   // a listed giant's postings, read on the giant's own board (on_giants_board, 2026-12-08)
   const giants=Object.entries(o.on_giants_board||{}).filter(e=>e[1])
     .sort((a,b)=>a[0]<b[0]?-1:a[0]>b[0]?1:0);
@@ -2904,7 +2929,30 @@ function scopeNote(o){
   if(fed)bits.push(`${fed} federal posting${fed===1?"":"s"}, which belong${fed===1?"s":""} on a federal board`);
   return (bits.length?"Of what their board lists, this board leaves out "+bits.join(" and ")+".":"")
     +giants.map(([name,n],i)=>`${bits.length||i?" ":""}Their board lists ${n} posting${n===1?"":"s"} from ${name}'s own job board, which we read under ${name}.`).join("")
-    +(wait?` ${wait} of their role${wait===1?" waits":"s wait"} to be read: we do not yet know who buys from them, or they sell to businesses as well, so a role shows here once it has been read.`:"");
+    +(wait?` ${wait} of their roles wait${wait===1?"s":""} to be read: we do not yet know who buys from them, or they sell to businesses as well, so a role shows here once it has been read.`:"")
+    +rest.map(([why,k],i)=>` ${k} ${i||wait?"other role"+(k===1?"":"s"):"of their roles"} ${k===1?"is":"are"} not listed: ${NOT_LISTED[why][k===1?0:1]}.`).join("");
+}
+/* Why a company shows no roles when its roles wait or are not listed, for
+   emptyJobs' "because ...", by the same cases as scopeNote (2026-12-08), the
+   reason first: the roles a nightly read reaches wait to be read; the rest
+   are promised no read. */
+const NOT_LISTED_BECAUSE={
+  b2b:(n,who,one)=>`they also sell to businesses and this board lists only their roles tied to state and local government, so ${n} ${who} ${one?"is":"are"} not listed`,
+  marker:(n,who,one)=>`${n} ${who} ${one?"carries a title":"carry titles"} naming work outside state and local government, so ${one?"it is":"they are"} not listed`,
+  abroad:(n,who,one)=>`${n} ${who} ${one?"is":"are"} placed outside the US, where we do not read a role to see whether it is tied to state and local government, so ${one?"it is":"they are"} not listed`,
+  unknown:(n,who,one)=>`we could not work out who buys from them, so ${n} ${who} ${one?"is":"are"} not listed`};
+function waitingWhy(o){
+  const [wait,rest]=waitingSplit(o);
+  const parts=wait?[`${wait} of their roles wait${wait===1?"s":""} to be read: we do not yet know who buys from them, or they sell to businesses as well`]:[];
+  rest.forEach(([why,k])=>parts.push(NOT_LISTED_BECAUSE[why](k,parts.length?"other role"+(k===1?"":"s"):"of their roles",k===1)));
+  return parts.length>1?parts.slice(0,-1).join("; ")+"; and "+parts[parts.length-1]:(parts[0]||"");
+}
+/* The company card's corner for a company with nothing open whose roles wait:
+   "N waiting" for the roles a nightly read reaches, "N not listed" where none
+   of them is (2026-12-08). */
+function waitingCorner(o){
+  const w=waitingSplit(o)[0];
+  return w?w.toLocaleString()+" waiting":(o.unread_waiting||0).toLocaleString()+" not listed";
 }
 /* The figure as printed: a number, or a dash when nobody could count. Roles
    captured by hand are a floor and still print. */
@@ -3185,7 +3233,12 @@ function roleView(id){
           company overall is mixed" stood over a company page that refuses to
           read a hiring phase from 52 days of record, and over boards nobody
           could read ("too few openings to read") (launch audit 2) */""}
+    ${/* the phase reads their WHOLE board, the roles that wait or are not
+          listed here too (build_board.mark_waiting, 2026-12-08), so it says so
+          where some are not listed: "5 roles open, all sellers" beside
+          "building" is not a contradiction once the sentence says why */""}
     ${o.phase&&boardState(o)==="read"?`<div class="kv">Their open roles read as <strong>${esc(o.phase)}</strong>${
+      o.phase_unlisted?", counting their roles not listed here":""}${
       o.open_roles?` — ${o.open_roles} role${o.open_roles===1?"":"s"} open, ${o.quota_roles||0} carrying a number`:""}.</div>`:""}
     ${/* BRIEFER HERE THAN ON THE COMPANY CARD, and expandable. A role card is
           read to answer "is this job worth my afternoon", and five paragraphs
@@ -4114,7 +4167,7 @@ function emptyJobs(quotaOnly,fam,where,setAside,q,noQuota,noWhere){
         : o.unreadable ? `their board would not read on the last run (${esc(o.unreadable)})`
         : o.enumerable===false ? "their board is live but its roles cannot be read automatically"
         : o.scan_lead ? "a sales title appears in the text of their careers page, but no posting loaded for our reader"
-        : o.unread_waiting ? `${o.unread_waiting} of their role${o.unread_waiting===1?" waits":"s wait"} to be read: we do not yet know who buys from them, or they sell to businesses as well`
+        : o.unread_waiting ? waitingWhy(o)
         // a listed giant's postings, read on the giant's own board (on_giants_board, 2026-12-08)
         : Object.keys(o.on_giants_board||{}).length ? Object.entries(o.on_giants_board).sort()
             .map(([g,n])=>`their board lists ${n} posting${n===1?"":"s"} from ${esc(g)}'s own job board, which we read under ${esc(g)}`).join(", and ")
@@ -7083,7 +7136,9 @@ function coCard(o,q,cls,withSector){
           ?`<span class="cocard-k">${o.open_roles.toLocaleString()}</span>
             <span class="cocard-u">open</span>`
           :o.unread_waiting
-            ?`<span class="cocard-st">${o.unread_waiting.toLocaleString()} waiting</span>`
+            /* "waiting" only where a nightly read reaches the roles, else
+               "not listed" (waitingCorner, 2026-12-08) */
+            ?`<span class="cocard-st">${waitingCorner(o)}</span>`
             :`<span class="cocard-st">nothing open</span>`}</span></span>
     ${desc?`<span class="cocard-d" id="cd-${esc(o.id)}">${esc(desc)}</span>`:""}
     ${foot?`<span class="cocard-f">${foot}</span>`:""}`;
@@ -7178,7 +7233,7 @@ function companyStory(o, mine){
       if(fam.length>3)top.push(`and ${fam.length-3} more area${fam.length-3===1?"":"s"}`);
       b+=` The mix: ${top.join("; ")}.`;
     }
-    if(o.phase&&boardState(o)==="read")b+=` That reads as ${o.phase.replace(/^[a-z]+:\s*/,"")}.`;
+    if(o.phase&&boardState(o)==="read")b+=` ${o.phase_unlisted?"With their roles not listed here counted too, that":"That"} reads as ${o.phase.replace(/^[a-z]+:\s*/,"")}.`;
     P.push(b);
   }
 
@@ -8027,7 +8082,11 @@ function intel(){
   // boards, not companies: six share another company's board and carry no
   // roles of their own, which made 443 "boards we read" beside 437
   const readOrgs=D.organizations.filter(o=>boardState(o)==="read"&&!o.shares_board_with);
-  readOrgs.forEach(o=>{const k=(o.phase||"").split(":")[0];byPhase[k]=(byPhase[k]||0)+1;});
+  // a company's phase reads its whole board, the roles not listed here too, and
+  // is null where roles this board drops uncounted could change it (build_board.
+  // hiring_phase, 2026-12-08): those are counted as no phase, never as a phase
+  const NO_PHASE="no phase: roles this board leaves out could change it";
+  readOrgs.forEach(o=>{const k=o.phase?o.phase.split(":")[0]:NO_PHASE;byPhase[k]=(byPhase[k]||0)+1;});
   const hiring=D.organizations.filter(o=>o.open_roles>0).length;
   const handRead=D.organizations.filter(o=>boardState(o)==="unread"&&o.open_roles>0).length;
   const topGtm=[...D.organizations].sort((a,b)=>(b.families?.gtm||0)-(a.families?.gtm||0)).slice(0,8);
@@ -8048,6 +8107,8 @@ function intel(){
       <div class="card"><div class="bignum">${unreadableCount().toLocaleString()}</div><div class="lbl">boards unreadable</div></div>
     </div>
     <h2 style="font-size:13px">Where the hiring is, by function</h2>
+    <p class="hint" style="max-width:74ch;margin-top:0">These count the roles listed on this board
+      only. A company's roles that we do not list are not in them.</p>
     ${fams.map(([f,n])=>`<div class="kv"><span style="display:inline-block;width:34px;text-align:right">${n}</span>
       <span class="barfill" style="width:${Math.max(6,Math.round(n/maxF*300))}px"></span>
       ${esc(FAM[f]||f)}</div>`).join("")}
@@ -8073,14 +8134,16 @@ function intel(){
     ${Object.entries(byPhase).sort((a,b)=>b[1]-a[1]).map(([k,n])=>
       `<div class="kv"><strong>${n}</strong> ${esc(k)}</div>`).join("")}
     <div style="display:flex;gap:34px;flex-wrap:wrap;margin-top:20px">
-      <div><h2 style="font-size:13px">Biggest GTM pushes</h2>
+      <div><h2 style="font-size:13px">Most sales &amp; marketing roles listed</h2>
         <div id="i-gtm"></div></div>
-      <div><h2 style="font-size:13px">Biggest engineering builds</h2>
+      <div><h2 style="font-size:13px">Most engineering roles listed</h2>
         <div id="i-eng"></div></div>
     </div>
     <p class="hint">Hiring composition is the signal. A company hiring mostly engineers is
     building; one hiring mostly sellers is pushing go to market; one hiring mostly delivery
-    and support is absorbing customers it already won. ${unreadableCount().toLocaleString()} boards are
+    and support is absorbing customers it already won. A company's phase reads its whole board, the
+    roles we do not list included, and none is given where roles we leave out uncounted could
+    change it. ${unreadableCount().toLocaleString()} boards are
     ones our reader cannot open, a standing state rather than this run's failures, so those
     companies show no count rather than a zero${handRead?`, except ${handRead.toLocaleString()} whose
     roles a person captured by hand`:""}.</p>`;

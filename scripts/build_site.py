@@ -1475,13 +1475,50 @@ def none_listed(o: dict) -> str:
             + (f" (read {r['on']})" if r.get("on") else "") + ".")
 
 
+# WHY A ROLE THAT WAITS IS NOT LISTED, where no nightly read reaches it (build_board.
+# no_read_why; review finding #17 and its second round, 2026-12-08): the clause after
+# "N roles are not listed:", for one role and for more, in build_board.NO_READ's order.
+# index.html's NOT_LISTED is the same words.
+NOT_LISTED = {
+    "b2b": ("they also sell to businesses, and this board lists only their roles tied to "
+            "state and local government",) * 2,
+    "marker": ("its title names work outside state and local government",
+               "their titles name work outside state and local government"),
+    "abroad": ("it is placed outside the US, where we do not read a role to see whether it "
+               "is tied to state and local government",
+               "they are placed outside the US, where we do not read a role to see whether "
+               "it is tied to state and local government"),
+    "unknown": ("we could not work out who buys from them",) * 2,
+}
+
+
+def waiting_split(o: dict) -> tuple:
+    """(how many of a company's waiting roles a nightly read reaches, [(why, how many)] of
+    the rest): its `unread_waiting` and `unlisted` (build_board.mark_waiting), the rest
+    never more than what waits. index.html's waitingSplit() is the same."""
+    left = o.get("unread_waiting") or 0
+    u = o.get("unlisted") if isinstance(o.get("unlisted"), dict) else {}
+    rest = []
+    for why in NOT_LISTED:
+        k = min(int(u.get(why) or 0), left)
+        if k > 0:
+            rest.append((why, k))
+            left -= k
+    return left, rest
+
+
 def scope_note(o: dict) -> str:
     """Why a board we read shows fewer roles than it lists, or "". The board
     is not empty; this board leaves some of it out, and says how many and why.
     index.html's scopeNote() is the same sentence."""
     fed = o.get("federal_dropped") or 0
     off = o.get("offtopic_dropped") or 0
-    wait = o.get("unread_waiting") or 0
+    # BY CASE (2026-12-08, review finding #17): a role a nightly read reaches waits to be
+    # read; one no read reaches (`unlisted`, build_board.no_read_why: not a seller's at a
+    # company that also sells to businesses, or whose title names its work outside state
+    # and local government; placed outside the US; at a company nobody could work out) is
+    # said to be not listed, and why, with no promise of a read.
+    wait, rest = waiting_split(o)
     # a listed giant's postings their board lists, left off because we read them on the
     # giant's own board (build_board's on_giants_board, 2026-12-08): never the title filter
     giants = sorted((k, n) for k, n in (o.get("on_giants_board") or {}).items() if n)
@@ -1509,9 +1546,12 @@ def scope_note(o: dict) -> str:
         out += ((" " if out else "") + f"Their board lists {n} posting{'' if n == 1 else 's'} "
                 f"from {name}'s own job board, which we read under {name}.")
     if wait:
-        out += (f" {wait} of their role{' waits' if wait == 1 else 's wait'} to be read: we do "
+        out += (f" {wait} of their roles wait{'s' if wait == 1 else ''} to be read: we do "
                 f"not yet know who buys from them, or they sell to businesses as well, so a "
                 f"role shows here once it has been read.")
+    for i, (why, k) in enumerate(rest):
+        who = ("other role" + ("" if k == 1 else "s")) if (i or wait) else "of their roles"
+        out += f" {k} {who} {'is' if k == 1 else 'are'} not listed: {NOT_LISTED[why][k != 1]}."
     return out
 
 

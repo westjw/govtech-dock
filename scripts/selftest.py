@@ -20137,6 +20137,27 @@ def check_the_feed_and_the_no_js_page_say_what_is_true() -> int:
     return errors
 
 
+def check_the_rules_file_dates_the_counts_it_describes() -> int:
+    """CLAUDE.md's launch-fix lines say what changed on 2026-12-08 (review finding #19).
+
+    The second launch audit's entries said "Hiring hardest" ranks by `quota_roles` and the
+    no-JS page counts quota-carrying openings; since 2026-12-08 the first ranks by
+    `open_roles` on boards we read and the second counts every opening not placed outside
+    the US. CLAUDE.md steers later sessions, so a rule left undated next to its dated
+    siblings invites "fixing" the code back to sellers only. Each such line carries its
+    "since 2026-12-08" note within the same sentence.
+    """
+    text = " ".join((ROOT / "CLAUDE.md").read_text().split())
+    errors = 0
+    for stale in ('"Hiring hardest" by the `quota_roles` the Companies tab shows',
+                  "the no-JS page counts quota-carrying openings in the US"):
+        at = text.find(stale)
+        if at >= 0 and "since 2026-12-08" not in text[at:at + len(stale) + 70]:
+            errors += fail(f"CLAUDE.md still says {stale!r} with no note of what it has "
+                           f"counted since 2026-12-08")
+    return errors
+
+
 def check_a_cut_sentence_is_never_printed_cut() -> int:
     """Ownership prints whole sentences and no internal note; Run by counts
     published events.
@@ -38512,6 +38533,198 @@ def check_a_role_shown_after_a_takeover_is_mailed_once() -> int:
                            f"daily subscriber is not mailed the handed-over seller again")
     return errors
 
+
+def _harness_on(board: dict) -> dict:
+    """jobcard_harness.mjs's JSON over `board` instead of the committed data/board.json: the
+    page and the harness copied into a scratch folder of their own (no link back to data/),
+    so a check can run the page's own functions over a board this suite derived."""
+    import subprocess
+    tmp = pathlib.Path(tempfile.mkdtemp(prefix="gtd-selftest-harness-"))
+    try:
+        (tmp / "scripts").mkdir()
+        (tmp / "data").mkdir()
+        shutil.copy(ROOT / "index.html", tmp / "index.html")
+        shutil.copy(ROOT / "scripts" / "jobcard_harness.mjs", tmp / "scripts" / "jobcard_harness.mjs")
+        (tmp / "data" / "board.json").write_text(json.dumps(board))
+        r = subprocess.run(["node", str(tmp / "scripts" / "jobcard_harness.mjs")],
+                           capture_output=True, text=True, timeout=300, cwd=str(tmp))
+        try:
+            return json.loads(r.stdout)
+        except ValueError:
+            return {"errors": [f"no JSON: {r.stderr[-300:]}"]}
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def _waiting_marked_board() -> dict:
+    """The committed board with build_board.mark_waiting run again over the committed notes
+    (and roles let in), profiles and rulings, in memory: what the next redraw writes for
+    unread_waiting, unlisted, phase and phase_unlisted, whatever the committed board.json
+    was drawn by."""
+    import build_board as bb
+    board = json.loads((DATA / "board.json").read_text())
+    held = json.loads((DATA / "held_roles.json").read_text()) if (DATA / "held_roles.json").exists() else {}
+    scope_p = DATA / "scope_decisions.json"
+    bb.mark_waiting(board["organizations"], held.get("roles") or [], board["postings"],
+                    bb.scope_profiles(strict=True),
+                    json.loads(scope_p.read_text()) if scope_p.exists() else {},
+                    let_in=held.get("let_in") or [])
+    return board
+
+
+def check_a_company_phase_reads_its_whole_hiring() -> int:
+    """A COMPANY'S PHASE READS ITS WHOLE HIRING, NOT THE SLICE THE BOARD SHOWS (2026-12-08).
+
+    Review finding #8: the phase ("selling: a go-to-market push") was read off the roles
+    shown, and since the board holds every family's unread roles back, a company whose
+    sellers show while its engineers wait read as a sales push: Echodyne (51 engineering,
+    12 sales on the old board) showed 5 sellers and was called selling, and so were
+    Genetec, UKG, Motorola Solutions, Verkada and Xylem; Market intel's "Company phase"
+    counts inverted (148 selling / 199 building became 67 / 27). build_board.mark_waiting
+    now reads the roles shown and the ones waiting, each opening once, and gives NO phase
+    (null) where roles the board dropped with no note (a giant's cut, a sled_only filter,
+    a ruling out, federal) could change the reading (hiring_phase). Driven on a fixture;
+    then the page: Market intel counts a null phase as "no phase", never as a blank row,
+    says its function bars cover the roles listed, and the role view and the company story
+    say the phase counts the roles not listed here.
+
+    SECOND ROUND (2026-12-08): a ruling out drops ONE opening at most (it is keyed by a
+    posting or an opening), so it adds one to what nobody counted, not every dropped posting
+    past the waiting openings, which nulled the phase of Genetec and UKG (one ruling each,
+    28 and 42 postings of slack) and of 31 more; a hand capture ruled out is in no drop
+    count, so the bound is the rulings themselves, never fewer. And the roles LET IN that no
+    crawl has drawn yet count: the redraw after the nightly review lets in the roles of a
+    company it understood as government-first, and without them ICEYE (4 sellers shown,
+    178 let in) read "selling" until the next crawl.
+    """
+    import build_board as bb
+    errors = 0
+
+    def held(cid, title, n=0):
+        oid = bb.opening_id(cid, title)
+        return {"id": f"{oid}::{n}", "opening_id": oid, "company_id": cid, "title": title,
+                "is_us": True}
+
+    def shown(cid, fams):
+        # one posting per opening, its family as count_openings counts it
+        rows = []
+        for fam, k in fams.items():
+            rows += [{"company_id": cid, "opening_id": f"{cid}::{fam} {i}"} for i in range(k)]
+        return rows
+
+    eng = [f"Software Engineer {i}" for i in range(30)]
+    orgs = [
+        # sellers shown, engineers waiting (Echodyne's shape), two postings of slack
+        {"id": "zz-waits", "families": {"gtm": 5}, "offtopic_dropped": 32},
+        # an opening shown AND waiting is one opening: 6 engineering, 3 sales reads building
+        {"id": "zz-twice", "families": {"engineering": 6, "gtm": 3}},
+        # a listed giant: its non-sellers are cut for good and never noted
+        {"id": "axon", "families": {"gtm": 11}, "offtopic_dropped": 400},
+        # a person ruled four roles out here: four openings nobody counted can turn 8 to 3
+        {"id": "zz-ruled", "families": {"engineering": 6, "gtm": 3}, "offtopic_dropped": 10},
+        # ONE ruling out, over waiting roles posted in many places: one opening at most
+        {"id": "zz-ruled1", "families": {"engineering": 6, "gtm": 3}, "offtopic_dropped": 40},
+        # a ruling, and a hand capture it dropped that no drop count holds: two openings
+        {"id": "zz-hand", "families": {"engineering": 5, "gtm": 2}, "offtopic_dropped": 1},
+        # sellers shown, engineers LET IN that no crawl has drawn yet (ICEYE's redraw)
+        {"id": "zz-letin", "families": {"gtm": 4}},
+        # the same counts with no ruling: the 8 are the waiting openings' other postings
+        {"id": "zz-slack", "families": {"engineering": 6, "gtm": 3}, "offtopic_dropped": 10},
+        # federal roles are dropped with no note: one cannot turn 10 engineers, five can
+        {"id": "zz-fed1", "families": {"engineering": 10, "gtm": 3}, "federal_dropped": 1},
+        {"id": "zz-fed5", "families": {"engineering": 10, "gtm": 3}, "federal_dropped": 5},
+        {"id": "zz-only", "families": {"data": 2}, "offtopic_dropped": 50, "sled_only": True},
+        {"id": "zz-few", "families": {"gtm": 1}},
+    ]
+    for o in orgs:
+        o["phase"] = bb.phase(o["families"])          # what count_openings used to leave
+    postings = []
+    for o in orgs:
+        postings += shown(o["id"], o["families"])
+    notes = ([held("zz-waits", t) for t in eng]
+             + [{**held("zz-twice", "x"), "opening_id": "zz-twice::gtm 0", "title": "Account Executive"}]
+             + [held("axon", "Account Executive", i) for i in range(3)]
+             + [held("zz-ruled", "Backend Engineer"), held("zz-ruled", "Platform Engineer")]
+             + [held("zz-slack", "Backend Engineer"), held("zz-slack", "Platform Engineer")]
+             + [held("zz-ruled1", "Backend Engineer", i) for i in range(15)]
+             + [held("zz-ruled1", "Platform Engineer", i) for i in range(15)])
+    let_in = ([held("zz-letin", f"Software Engineer {i}") for i in range(30)]
+              # one let in twice, and one that is shown already: each counted once
+              + [held("zz-letin", "Software Engineer 0", 1),
+                 {**held("zz-letin", "x"), "opening_id": "zz-letin::gtm 0", "title": "Engineer"}])
+    scope = {**{f"zz-ruled::Account Executive {i}": {"in_scope": False} for i in range(4)},
+             "zz-ruled1::Account Executive, Mid-Market": {"in_scope": False},
+             "zz-hand::Account Executive, SMB": {"in_scope": False},
+             "zz-hand::Senior Account Executive::ab12": {"in_scope": False},
+             # rulings IN drop nothing: four of them must not null zz-slack
+             **{f"zz-slack::Sales Engineer {i}": {"in_scope": True} for i in range(4)}}
+    bb.mark_waiting(orgs, notes, postings, {}, scope, let_in=let_in)
+    got = {o["id"]: o["phase"] for o in orgs}
+    want = {"zz-waits": "building", "zz-twice": "building", "axon": None, "zz-ruled": None,
+            "zz-ruled1": "building", "zz-hand": None, "zz-letin": "building",
+            "zz-slack": "building", "zz-fed1": "building", "zz-fed5": None, "zz-only": None,
+            "zz-few": "too few"}
+    for cid, w in want.items():
+        g = got[cid]
+        if (g is None) != (w is None) or (w is not None and not g.startswith(w)):
+            errors += fail(f"{cid}: the phase is {g!r}, it should read {w or 'no phase'}: the phase "
+                           f"reads the roles shown and waiting, each opening once, and is none "
+                           f"where roles dropped with no note could change it")
+    # the site's "counting their roles not listed here" rides on phase_unlisted: the roles
+    # the phase reads that are not shown, waiting or let in, each once
+    pu = {o["id"]: o.get("phase_unlisted") for o in orgs}
+    if (pu["zz-letin"], pu["zz-waits"], pu["zz-twice"], pu["zz-few"], pu["axon"]) != (30, 30, None, None, None):
+        errors += fail(f"phase_unlisted is {pu}: it should count the roles a phase reads that are "
+                       f"not listed here (30 let in, 30 waiting), once each, and be absent where "
+                       f"none is or no phase is given")
+    # the crawl and the redraw both hand the phase the roles let in
+    for rel, call in (("build_board.py", "mark_waiting("), ("quick_rebuild.py", "bb.mark_waiting(")):
+        code = _code_only(ROOT / "scripts" / rel)
+        at = [m.start() for m in re.finditer(re.escape(call), code)
+              if not code[max(0, m.start() - 4):m.start()].endswith("def ")]
+        if not at or not all("let_in=let_in" in code[i:code.find(")", code.find("scope", i)) + 1]
+                             for i in at):
+            errors += fail(f"{rel} calls mark_waiting without the roles let in (let_in=let_in): a "
+                           f"redraw after the nightly review reads the phase off the sellers shown")
+    # count_openings no longer stamps a phase of its own (one place sets it)
+    o2 = [{"id": "zz-c", "phase": "kept"}]
+    bb.count_openings([{"company_id": "zz-c", "opening_id": "zz-c::a", "title": "Account Executive",
+                        "family": "gtm"}], o2)
+    if o2[0]["phase"] != "kept":
+        errors += fail("count_openings sets a phase from the roles shown again; mark_waiting reads "
+                       "the whole hiring and is the one place it is set")
+
+    # THE PAGE, over the committed board marked again (no file is written)
+    js = re.sub(r"/\*.*?\*/", "", (ROOT / "index.html").read_text(), flags=re.S)
+    for needle, why in (('o.phase_unlisted?", counting their roles not listed here":""', "the role view"),
+                        ('${o.phase_unlisted?"With their roles not listed here counted too, that":"That"} reads as',
+                         "the company story")):
+        if needle not in js:
+            errors += fail(f"{why} states the phase as if it read the roles listed alone")
+    if not shutil.which("node"):
+        print("  SKIP: node is not installed here, so Market intel was not drawn")
+        return errors
+    import build_site as bs
+    board = _waiting_marked_board()
+    h = _harness_on(board)
+    intel = (h.get("front") or {}).get("intel") or ""
+    if h.get("errors") or not intel:
+        return errors + fail(f"Market intel could not be drawn: {h.get('errors')}")
+    read = [o for o in board["organizations"]
+            if bs.board_state(o) == "read" and not o.get("shares_board_with")]
+    rows = dict((k, int(n)) for n, k in re.findall(r'<div class="kv"><strong>(\d+)</strong> ([^<]*)</div>',
+                                                   intel.split("Company phase", 1)[-1].split("<div style", 1)[0]))
+    want_rows = collections.Counter((o["phase"].split(":")[0] if o.get("phase")
+                                     else "no phase: roles this board leaves out could change it")
+                                    for o in read)
+    if rows != dict(want_rows):
+        errors += fail(f"Market intel's Company phase rows are {rows}; the boards we read say "
+                       f"{dict(want_rows)} (a null phase is 'no phase', never a blank row)")
+    if "These count the roles listed on this board" not in intel:
+        errors += fail("Market intel's function bars do not say they count the roles listed here")
+    return errors
+
+
 def check_a_redraw_is_the_crawl_without_the_fetch() -> int:
     """quick_rebuild draws the board build_board.main() draws, byte for byte.
 
@@ -39293,6 +39506,44 @@ def check_brand() -> int:
         if page.exists() and old_line.lower() in page.read_text().lower():
             bad += fail(f"{rel} still describes the board as every open "
                         f"sales role; it carries every SLED role now")
+    # NEVER "EVERY ROLE" WHERE A READER READS IT (review finding #18, 2026-12-08): the
+    # giants keep sellers only and some boards are read for sales roles alone, so the
+    # README (the public repo's front page), the pages' own prose (scripts, styles and
+    # comments set aside) and every string index.html writes never say the board carries
+    # every role or all jobs, a word between or not ("all SLED jobs", second round). The
+    # owner's name for the list's default view, "All SLED roles", is a label: allowed
+    # where it stands alone, quoted or as a heading, never as a sentence's claim.
+    claim = re.compile(r"\bevery (sled |open |govtech |kind of |sort of )?(role|job)s?\b(?! board)"
+                       r"|\ball (the )?(sled |open |govtech |kinds of |sorts of )?(role|job)s\b", re.I)
+    label = re.compile(r"(^|[\"'\u201c>])All SLED roles(?=$|[\"'\u201d<])")
+    # where index.html says "all" of something relative to a filter or to what it carries
+    page_ok = ("showing all roles:", "all the SLED roles it carries")
+
+    def prose_of(rel, text):
+        if rel == "index.html":
+            body = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", " ", text,
+                          flags=re.S | re.I)
+            strings = [t[1:-1] for m in re.finditer(r"<script\b[^>]*>(.*?)</script>", text, re.S | re.I)
+                       for t in _js_tokens(m.group(1)) if t[:1] in "'\"`"]
+            return [body] + strings
+        if rel.endswith(".html"):
+            text = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", " ", text,
+                          flags=re.S | re.I)
+        return [text]
+
+    for rel in ("README.md", "landing.html", "alerts.html", "claim.html", "index.html"):
+        page = ROOT / rel
+        if not page.exists():
+            continue
+        for part in prose_of(rel, page.read_text()):
+            flat = label.sub(r"\1", " ".join(part.split()))
+            for ok in page_ok if rel == "index.html" else ():
+                flat = flat.replace(ok, "")
+            m = claim.search(flat)
+            if m:
+                bad += fail(f"{rel} claims {m.group(0)!r}: never 'every role' or 'all jobs' "
+                            f"(data/brand.json's _what_comment)")
+                break
     return bad
 
 
@@ -83027,6 +83278,7 @@ def check_a_company_card_keeps_the_rows_honesty() -> int:
     over every company on the committed board.
     """
     import urllib.parse
+    import build_site as bs
     h = _harness()
     cards = h.get("coCards") or {}
     if h.get("errors") or not cards:
@@ -83054,12 +83306,14 @@ def check_a_company_card_keeps_the_rows_honesty() -> int:
             ok = cell == "board not readable"
         # every open role since 2026-12-08 (sellers first until then); the
         # sellers among them in the foot; then the roles that wait to be
-        # read, so a company whose roles all wait never reads as not hiring
+        # read, so a company whose roles all wait never reads as not hiring,
+        # and "not listed" where no read reaches any of them (build_site.waiting_split)
         elif n:
             ok = cell == f"{n:,} open" and (not q or f"{q:,} seller role{'' if q == 1 else 's'}"
                                              in c["html"])
         elif o.get("unread_waiting"):
-            ok = cell == f"{o['unread_waiting']:,} waiting"
+            w, reached = o["unread_waiting"], bs.waiting_split(o)[0]
+            ok = cell == (f"{reached:,} waiting" if reached else f"{w:,} not listed")
         else:
             ok = cell == "nothing open"
         if not ok:
@@ -83085,6 +83339,235 @@ def check_a_company_card_keeps_the_rows_honesty() -> int:
     if bad:
         errors += fail(f"{len(bad)} company card(s) say something their row would not: {bad[:4]}")
     return errors
+
+
+def check_a_waiting_role_is_promised_only_the_read_it_gets() -> int:
+    """THE WAITING NOTE PROMISES A READ ONLY WHERE ONE HAPPENS (2026-12-08).
+
+    Review finding #17: every waiting role was said to "wait to be read ... a role shows
+    here once it has been read", but the daily review reads sellers only and the review
+    profiles only companies nobody has profiled, so a role that is not a seller's at a
+    company already profiled as also selling to businesses (mixed or business-first) is
+    read by nothing: 6,212 such openings at 143 companies, and Flock Safety's page (11 of
+    them, none open) promised a read that never comes.
+
+    SECOND ROUND: the review reads no seller placed outside the US and profiles no company
+    whose every waiting role is (ICEYE's 178, Civica's 36: 916 openings at 99 companies),
+    and a government-first company's role that waits because its title carries one of the
+    profile's markers is read by nothing either (Aventiv's "Program Manager, BOP"). So
+    build_board.mark_waiting counts every waiting role no read reaches, by why
+    (`unlisted`, build_board.no_read_why); build_site.scope_note and index.html's
+    scopeNote, emptyJobs' waitingWhy and the company card's corner (waitingCorner) say
+    those are not listed, and why, with no promise; the rest still wait to be read. Driven
+    on a fixture; then the page's own functions over the committed board marked again,
+    every company and the cases written onto copies of real records.
+    """
+    import copy
+    import build_board as bb
+    import build_site as bs
+    errors = 0
+
+    def held(cid, title, us=True, n=1):
+        oid = bb.opening_id(cid, title)
+        return {"id": f"{oid}::{n}", "opening_id": oid, "company_id": cid, "title": title, "is_us": us}
+
+    profiles = {"zz-mixed": {"buyers": "mixed"}, "zz-bfirst": {"buyers": "business-first"},
+                "zz-gov": {"buyers": "government-first", "federal_markers": ["BOP"]},
+                "zz-unk": {"buyers": "unknown"}, "axon": {"buyers": "mixed"}}
+    notes = [held("zz-mixed", "Software Engineer"), held("zz-mixed", "Data Scientist"),
+             held("zz-mixed", "Account Executive"), held("zz-mixed", "Account Executive, EMEA", False),
+             held("zz-bfirst", "Software Engineer"),
+             # nobody has worked out who buys: a read of the company comes, as one waiting
+             # role is not placed outside the US (its Munich engineer is reached with it)
+             held("zz-unprof", "Software Engineer"), held("zz-unprof", "Platform Engineer, Munich", False),
+             # nobody has, and every waiting role is placed outside the US: no read comes
+             held("zz-abroad", "Software Engineer, Berlin", False), held("zz-abroad", "Designer", False),
+             # one opening posted in Munich and in Denver is the Denver one, and reached
+             held("zz-unprof2", "Data Engineer", False, 1), held("zz-unprof2", "Data Engineer", True, 2),
+             held("axon", "Account Executive"), held("axon", "Account Executive, Ontario", False),
+             # government-first: a role waits there only where its title carries a marker
+             held("zz-gov", "Program Manager, BOP"), held("zz-gov", "Account Executive, BOP"),
+             held("zz-unk", "Software Engineer")]
+    orgs = [{"id": i, "unlisted": {"b2b": 9}}
+            for i in ("zz-mixed", "zz-bfirst", "zz-unprof", "zz-abroad", "zz-unprof2", "axon",
+                      "zz-gov", "zz-unk", "zz-none")]
+    bb.mark_waiting(orgs, notes, [], profiles, {})
+    got = {o["id"]: (o.get("unread_waiting"), o.get("unlisted")) for o in orgs}
+    want = {"zz-mixed": (4, {"b2b": 2, "abroad": 1}), "zz-bfirst": (1, {"b2b": 1}),
+            "zz-unprof": (2, None), "zz-abroad": (2, {"abroad": 2}), "zz-unprof2": (1, None),
+            "axon": (2, {"abroad": 1}), "zz-gov": (2, {"marker": 1}), "zz-unk": (1, {"unknown": 1}),
+            "zz-none": (None, None)}
+    if got != want:
+        errors += fail(f"waiting and not-listed counts are {got}, want {want}: a seller not placed "
+                       f"outside the US, and any role at a company nobody has worked out with a "
+                       f"waiting role not placed outside the US, wait to be read; every other "
+                       f"waiting role is not listed, by why; a count gone is removed")
+    if tuple(bs.NOT_LISTED) != bb.NO_READ:
+        errors += fail(f"build_site.NOT_LISTED words {tuple(bs.NOT_LISTED)}, but no_read_why gives "
+                       f"{bb.NO_READ}: a reason with no words is said as a read to come")
+    bb.mark_waiting(orgs, notes, [], None, {})
+    if {o["id"]: o.get("unlisted") for o in orgs if o.get("unlisted")} != {
+            "zz-mixed": {"abroad": 1}, "axon": {"abroad": 1}}:
+        errors += fail("with no profiles to read (a crawl failing open) a company is still said to "
+                       "sell to businesses, or a seller placed outside the US is promised a read")
+
+    # the sentence, case by case
+    cases = {
+        "b2b": ({"offtopic_dropped": 12, "unread_waiting": 11, "unlisted": {"b2b": 11}},
+                ["11 of their roles are not listed: they also sell to businesses, and this board "
+                 "lists only their roles tied to state and local government."],
+                ["to be read", "once it has been read", "that wait or that"]),
+        "both": ({"offtopic_dropped": 13, "unread_waiting": 13, "unlisted": {"b2b": 12}},
+                 ["1 of their roles waits to be read", "12 other roles are not listed: they also sell"],
+                 []),
+        "read": ({"offtopic_dropped": 5, "unread_waiting": 5},
+                 ["5 of their roles wait to be read", "that wait or that"], ["not listed"]),
+        "one": ({"offtopic_dropped": 2, "unread_waiting": 1, "unlisted": {"b2b": 1}},
+                ["1 of their roles is not listed"], ["to be read"]),
+        "marker": ({"offtopic_dropped": 1, "unread_waiting": 1, "unlisted": {"marker": 1}},
+                   ["1 of their roles is not listed: its title names work outside state and "
+                    "local government."], ["to be read", "we do not yet know who buys"]),
+        "abroad": ({"offtopic_dropped": 40, "unread_waiting": 36, "unlisted": {"abroad": 36}},
+                   ["36 of their roles are not listed: they are placed outside the US, where we "
+                    "do not read a role to see whether it is tied to state and local government."],
+                   ["to be read", "that wait or that"]),
+        "unknown": ({"offtopic_dropped": 3, "unread_waiting": 3, "unlisted": {"unknown": 3}},
+                    ["3 of their roles are not listed: we could not work out who buys from them."],
+                    ["to be read"]),
+        "every": ({"offtopic_dropped": 30, "unread_waiting": 10,
+                   "unlisted": {"abroad": 2, "b2b": 5, "marker": 1, "unknown": 1}},
+                  ["1 of their roles waits to be read", "5 other roles are not listed: they also",
+                   "1 other role is not listed: its title", "2 other roles are not listed: they are "
+                   "placed outside the US", "1 other role is not listed: we could not"], []),
+        # never more not listed than what waits
+        "over": ({"offtopic_dropped": 3, "unread_waiting": 2, "unlisted": {"b2b": 2, "abroad": 4}},
+                 ["2 of their roles are not listed: they also sell"], ["placed outside", "to be read"]),
+    }
+    for k, (o, must, never) in cases.items():
+        s = bs.scope_note(o)
+        for m in must:
+            if m not in s:
+                errors += fail(f"scope_note ({k}) does not say {m!r}: {s!r}")
+        for m in never:
+            if m in s:
+                errors += fail(f"scope_note ({k}) says {m!r}: {s!r}")
+        if re.search(r"\b(profile|held|unread|queue|model)\b", s, re.I) or "United States" in s:
+            errors += fail(f"scope_note ({k}) uses an internal word or 'United States': {s!r}")
+
+    if not shutil.which("node"):
+        print("  SKIP: node is not installed here, so scopeNote was not run")
+        return errors
+    board = _waiting_marked_board()
+    live = board["organizations"]
+    base = next((o for o in live if bs.board_state(o) == "read" and not o.get("open_roles")
+                 and not o.get("unread_waiting") and not o.get("shares_board_with")), None)
+    if base is None:
+        return errors + fail("no read company with nothing open to copy the cases onto")
+    for k, (fields, _m, _n) in cases.items():
+        o = copy.deepcopy(base)
+        for f in ("unread_waiting", "unlisted"):
+            o.pop(f, None)
+        o.update(fields, id=f"zz-case-{k}", name=f"Zz Case {k}")
+        live.append(o)
+    h = _harness_on(board)
+    if h.get("errors") or not h.get("boards"):
+        return errors + fail(f"index.html would not run over the marked board: {h.get('errors')}")
+    js = h["boards"]
+    differ = [o["id"] for o in live if js.get(o["id"]) != [bs.board_state(o), bs.open_count(o), bs.scope_note(o)]]
+    if differ:
+        errors += fail(f"scopeNote and scope_note disagree on {len(differ)} companies, e.g. {differ[:3]}")
+    corner = re.compile(r'class="cocard-n"[^>]*>(.*?)</span></span>', re.S)
+    bad = []
+    for o in live:
+        w, reached = o.get("unread_waiting") or 0, bs.waiting_split(o)[0]
+        if not w or o.get("open_roles") or bs.board_state(o) != "read":
+            continue
+        m = corner.search((h.get("coCards") or {}).get(o["id"], {}).get("html", ""))
+        cell = " ".join(html.unescape(re.sub(r"<[^>]+>", " ", m.group(1))).split()) if m else ""
+        if cell != (f"{reached:,} waiting" if reached else f"{w:,} not listed"):
+            bad.append(f"{o['id']} ({w} waiting, {reached} reached): {cell!r}")
+    if bad:
+        errors += fail(f"{len(bad)} company card corners promise a read none gets, e.g. {bad[:3]}")
+    # emptyJobs' "because ...", for each case: the page's own waitingWhy, run in node
+    why_js = _js_run_functions(["NOT_LISTED", "waitingSplit", "NOT_LISTED_BECAUSE", "waitingWhy"],
+                               {k: f for k, (f, _m, _n) in cases.items()}, "waitingWhy")
+    want_why = {
+        "b2b": "they also sell to businesses and this board lists only their roles tied to state and "
+               "local government, so 11 of their roles are not listed",
+        "marker": "1 of their roles carries a title naming work outside state and local government, "
+                  "so it is not listed",
+        "abroad": "36 of their roles are placed outside the US, where we do not read a role to see "
+                  "whether it is tied to state and local government, so they are not listed",
+        "unknown": "we could not work out who buys from them, so 3 of their roles are not listed",
+        "read": "5 of their roles wait to be read: we do not yet know who buys from them, or they sell "
+                "to businesses as well",
+    }
+    if not isinstance(why_js, dict):
+        errors += fail(f"waitingWhy would not run: {why_js}")
+    else:
+        for k, w in want_why.items():
+            if why_js.get(k) != w:
+                errors += fail(f"waitingWhy ({k}) says {why_js.get(k)!r}, want {w!r}")
+        ev = why_js.get("every") or ""
+        if ev.count("; ") != 4 or "; and we could not work out" not in ev or "to be read" in ev.split(";")[1]:
+            errors += fail(f"waitingWhy (every case) does not say each reason once, the read first: {ev!r}")
+        for k, v in why_js.items():
+            if re.search(r"\b(profile|held|unread|queue|model)\b", v or "", re.I):
+                errors += fail(f"waitingWhy ({k}) uses an internal word: {v!r}")
+    src = re.sub(r"/\*.*?\*/", "", (ROOT / "index.html").read_text(), flags=re.S)
+    ej = src[src.index("function emptyJobs("):]
+    ej = ej[:ej.index("\nfunction ")]
+    if ": o.unread_waiting ? waitingWhy(o)" not in ej or "wait to be read" in ej:
+        errors += fail("emptyJobs words the waiting roles itself instead of by case (waitingWhy)")
+    return errors
+
+
+def _js_run_functions(names: list, inputs: dict, call: str):
+    """{key: call(input)} from index.html's own top-level `function`/`const` definitions
+    named in `names`, run in node with nothing else of the page: a check can run one of the
+    page's pure functions over cases of its own. An error string where node fails."""
+    import subprocess
+    src = (ROOT / "index.html").read_text()
+    script = "\n".join(m.group(1) for m in re.finditer(r"<script\b[^>]*>(.*?)</script>", src, re.S | re.I))
+    parts = []
+    for name in names:
+        m = re.search(rf"^(?:function {re.escape(name)}\(|const {re.escape(name)}=)", script, re.M)
+        if not m:
+            return f"index.html defines no {name}"
+        fn, depth = script[m.end() - 1] == "(", 0
+        # to the end of the definition: the brace closing a function's body, or the `;`
+        # ending a const
+        k = script.index("{", m.end()) if fn else m.end()
+        while k < len(script):
+            c = script[k]
+            if c in "'\"`":
+                k = _js_skip(script, k)
+                continue
+            if script.startswith("//", k) or script.startswith("/*", k):
+                # a comment ("the board's scope") is no string and no brace
+                e = script.find("\n" if script[k + 1] == "/" else "*/", k + 2)
+                k = len(script) if e < 0 else e + (1 if script[k + 1] == "/" else 2)
+                continue
+            if c in "{([":
+                depth += 1
+            elif c in "})]":
+                depth -= 1
+                if depth == 0 and fn:
+                    k += 1
+                    break
+            elif c == ";" and depth == 0:
+                k += 1
+                break
+            k += 1
+        parts.append(script[m.start():k])
+    prog = ("\n".join(parts) + f"\nconst IN={json.dumps(inputs)};\nconst OUT={{}};\n"
+            f"for(const k of Object.keys(IN))OUT[k]={call}(IN[k]);\n"
+            "process.stdout.write(JSON.stringify(OUT));\n")
+    r = subprocess.run(["node", "-e", prog], capture_output=True, text=True, timeout=60)
+    try:
+        return json.loads(r.stdout)
+    except ValueError:
+        return f"node: {r.stderr[-300:]}"
 
 
 def check_a_second_listing_sits_on_its_shelf() -> int:
@@ -92616,6 +93099,7 @@ def main() -> int:
     errors += check_a_redraw_is_the_crawl_without_the_fetch()
     errors += check_a_board_taken_over_hands_over_its_waiting_roles()
     errors += check_a_role_shown_after_a_takeover_is_mailed_once()
+    errors += check_a_company_phase_reads_its_whole_hiring()
     errors += check_a_ruled_out_company_is_left_alone()
     errors += check_main_builds_orgs_through_org_record()
     errors += check_quick_rebuild_never_reads_a_board()
@@ -92694,6 +93178,7 @@ def main() -> int:
     errors += check_the_job_card_says_what_the_posting_says()
     errors += check_a_zero_is_only_printed_when_a_board_was_read()
     errors += check_a_company_card_keeps_the_rows_honesty()
+    errors += check_a_waiting_role_is_promised_only_the_read_it_gets()
     errors += check_a_second_listing_sits_on_its_shelf()
     errors += check_the_companies_tab_offers_add_a_company()
     errors += check_a_role_can_be_flagged_for_job_hunter()
@@ -92858,6 +93343,7 @@ def main() -> int:
     errors += check_a_redraw_keeps_a_waiting_openings_earliest_date()
     errors += check_a_conference_fact_is_read_never_guessed()
     errors += check_the_feed_and_the_no_js_page_say_what_is_true()
+    errors += check_the_rules_file_dates_the_counts_it_describes()
     errors += check_a_cut_sentence_is_never_printed_cut()
     errors += check_an_unread_board_is_never_described_as_read()
     errors += check_reading_text_is_never_set_in_fog()
