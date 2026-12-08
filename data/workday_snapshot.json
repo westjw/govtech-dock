@@ -2,7 +2,7 @@
  "_comment": "Written by scripts/workday_snapshot.py on the owner's machine; read by ats.fetch when GOVTECH_DOCK_WORKDAY_SNAPSHOT=1 (refresh.yml). Never edit by hand.",
  "boards": {
   "[\"adtran\", \"wd3\", \"ADTRAN\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -91,7 +91,7 @@
    ]
   },
   "[\"alteryx\", \"wd108\", \"AlteryxCareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -327,7 +327,7 @@
    ]
   },
   "[\"americanfidelity\", \"wd5\", \"External\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -661,7 +661,7 @@
    ]
   },
   "[\"aveva\", \"wd3\", \"AVEVA_careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -1016,16 +1016,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "3 Locations",
-     "title": "Head of Revenue Operations",
-     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/London-Cannon-Street/Head-of-Revenue-Operations_R016122"
+     "location": "Lake Forest, California, United States of America",
+     "title": "Revenue Analyst",
+     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Lake-Forest-California-United-States-of-America/Revenue-Analyst_R015043"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Lake Forest, California, United States of America",
-     "title": "Revenue Analyst",
-     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Lake-Forest-California-United-States-of-America/Revenue-Analyst_R015043"
+     "location": "3 Locations",
+     "title": "Head of Revenue Operations",
+     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/London-Cannon-Street/Head-of-Revenue-Operations_R016122"
     },
     {
      "comp": null,
@@ -1124,6 +1124,13 @@
      "location": "3 Locations",
      "title": "Lead Development Manager \u2013 North Asia (China, Japan, Korea)",
      "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Kuala-Lumpur-Malaysia/Lead-Development-Manager---North-Asia--China--Japan--Korea-_R014455"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "3 Locations",
+     "title": "Senior Manager, People Services, APAC",
+     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Kuala-Lumpur-Malaysia/Senior-Manager---People-Services_R016353"
     },
     {
      "comp": null,
@@ -1331,13 +1338,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Bangalore, India",
-     "title": "Senior Marketing Specialist, Demand Generation Operations",
-     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Bangalore-India/Senior-Marketing-Specialist--Demand-Generation-Operations_R015992"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Hyderabad, India",
      "title": "Senior Consultant - AVEVA PI + PMAS System",
      "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Hyderabad-India/Senior-Consultant_R014392-1"
@@ -1345,21 +1345,21 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Houston, Texas, United States of America",
-     "title": "Software Development Engineer",
-     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Houston-Texas-United-States-of-America/Software-Development-Engineer_R015198-1"
+     "location": "Bangalore, India",
+     "title": "Senior Marketing Specialist, Demand Generation Operations",
+     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Bangalore-India/Senior-Marketing-Specialist--Demand-Generation-Operations_R015992"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Senior Software Engineer, Windows-on-Linux Compatibility (Technical Lead)",
-     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Beijing-China/Senior-Software-Engineer--Windows-on-Linux-Compatibility--Technical-Lead-_R015885-1"
+     "location": "Houston, Texas, United States of America",
+     "title": "Software Development Engineer",
+     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/AVEVA_careers/job/Houston-Texas-United-States-of-America/Software-Development-Engineer_R015198-1"
     }
    ]
   },
   "[\"aveva\", \"wd3\", \"ETAP_Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -1385,16 +1385,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Delhi, India",
-     "title": "Team Lead - R&D",
-     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/Delhi-India/Team-Lead---R-D_R015871"
+     "location": "7 Locations",
+     "title": "Sales Engineer",
+     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/Home-Office-California-United-States-of-America/Sales-Engineer_R013115"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "7 Locations",
-     "title": "Sales Engineer",
-     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/Home-Office-California-United-States-of-America/Sales-Engineer_R013115"
+     "location": "Delhi, India",
+     "title": "Team Lead - R&D",
+     "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/Delhi-India/Team-Lead---R-D_R015871"
     },
     {
      "comp": null,
@@ -1539,7 +1539,7 @@
    ]
   },
   "[\"badgermeter\", \"wd5\", \"us_careersite\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -1754,7 +1754,7 @@
    ]
   },
   "[\"baicommunications\", \"wd3\", \"External\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -1822,7 +1822,7 @@
    ]
   },
   "[\"bb\", \"wd3\", \"BlackBerry\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -2084,7 +2084,7 @@
    ]
   },
   "[\"blackbaud\", \"wd1\", \"ExternalCareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -2362,13 +2362,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Hyderabad - India (Skytech)",
-     "title": "Revenue Operations Analyst",
-     "url": "https://blackbaud.wd1.myworkdayjobs.com/en-US/ExternalCareers/job/Hyderabad---India-Skytech/Revenue-Operations-Analyst_R0014626-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Remote - United Kingdom",
      "title": "Senior Financial Analyst, GTM",
      "url": "https://blackbaud.wd1.myworkdayjobs.com/en-US/ExternalCareers/job/Remote---United-Kingdom/Senior-Financial-Analyst--GTM_R0014706"
@@ -2502,7 +2495,7 @@
    ]
   },
   "[\"bonterra\", \"wd1\", \"bonterratech\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -2584,7 +2577,7 @@
    ]
   },
   "[\"bostondynamics\", \"wd1\", \"Boston_Dynamics\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -2820,7 +2813,7 @@
    ]
   },
   "[\"cloudera\", \"wd5\", \"External_Career\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -2972,6 +2965,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Singapore > Singapore",
+     "title": "Forward Deployed AI Engineer, Singapore",
+     "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/Singapore--Singapore/Forward-Deployed-AI-Engineer_261079"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Netherlands-Remote",
      "title": "Solutions Engineer - Netherlands",
      "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/Netherlands-Remote/Solutions-Engineer---Netherlands_261423-1"
@@ -2982,6 +2982,13 @@
      "location": "India > Mumbai > Remote",
      "title": "Presales Solutions Engineer",
      "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/India--Mumbai--Remote/Presales-Solutions-Engineer_261525"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "2 Locations",
+     "title": "Partner Solutions Engineer",
+     "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/France-Remote/Partner-Solutions-Engineer_261605-1"
     },
     {
      "comp": null,
@@ -3035,7 +3042,7 @@
    ]
   },
   "[\"crowdstrike\", \"wd5\", \"crowdstrikecareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -3071,6 +3078,62 @@
      "location": "India - Mumbai",
      "title": "Regional Sales Engineer - Mumbai",
      "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/India---Mumbai/Regional-Sales-Engineer---Mumbai_R31067"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Spain - Madrid",
+     "title": "Sr. Progam Manager - Technology Excellence & Resilience",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Spain---Madrid/Sr-Progam-Manager---Technology-Excellence---Resilience_R30077"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "UAE - Remote",
+     "title": "Corporate Account Executive (Remote, UAE)",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/UAE---Remote/Corporate-Account-Executive--Remote--UAE-_R30890"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Netherlands - Remote",
+     "title": "Regional Sales Director (Remote, NLD)",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Netherlands---Remote/Regional-Sales-Director--Remote--NLD-_R31163"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "United Kingdom - Remote",
+     "title": "Regional Sales Manager, New Accounts (Remote, GBR)",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/United-Kingdom---Remote/Regional-Sales-Manager--New-Accounts--Remote--GBR-_R31132"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "United Kingdom - Remote",
+     "title": "Regional Sales Director UK&I",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/United-Kingdom---Remote/Regional-Sales-Director-UK-I_R31162"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Germany - Remote",
+     "title": "Regional Sales Director (Remote, DEU)",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Germany---Remote/Regional-Sales-Director--Remote--DEU-_R31164"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "South Korea - Remote",
+     "title": "Sr. Technical Account Manager (Remote, KOR)",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/South-Korea---Remote/Sr-Technical-Account-Manager--Remote-_R31043"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "2 Locations",
+     "title": "Corporate Account Executive (Remote, DOM)",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Peru---Remote/Corporate-Account-Executive--Remote--DOM-_R31199"
     },
     {
      "comp": null,
@@ -3379,13 +3442,6 @@
      "location": "7 Locations",
      "title": "Specialist Sales Manager, Counter Adversary Operations (Remote, AUS)",
      "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Australia---Sydney/Specialist-Sales-Manager--Counter-Adversary-Operations--Remote--AUS-_R30794"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "South Korea - Remote",
-     "title": "Sr. Technical Account Manager (Remote)",
-     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/South-Korea---Remote/Sr-Technical-Account-Manager--Remote-_R31043"
     },
     {
      "comp": null,
@@ -4076,6 +4132,27 @@
     {
      "comp": null,
      "jd": "",
+     "location": "2 Locations",
+     "title": "Regional Enablement Lead - Japan",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Japan---Tokyo/Regional-Enablement-Lead---Japan_R31097-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "2 Locations",
+     "title": "Solution Architect, Channel - Benelux (Remote)",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Netherlands---Remote/Solution-Architect--Channel---Benelux--Remote-_R31143"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "2 Locations",
+     "title": "Sr. Technical Account Manager (Remote)",
+     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Spain---Remote/Sr-Technical-Account-Manager--Remote-_R30859"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Australia - Remote, QL",
      "title": "Regional Sales Manager - Public Sector, QLD (Remote, AUS)",
      "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Australia---Remote-QL/Regional-Sales-Manager---Public-Sector--QLD--Remote--AUS-_R28788"
@@ -4370,13 +4447,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Sr. Technical Account Manager (Remote)",
-     "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/Spain---Remote/Sr-Technical-Account-Manager--Remote-_R30859"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "India - Pune",
      "title": "Workplace Services Coordinator (9:00 PM - 06:00 AM IST)",
      "url": "https://crowdstrike.wd5.myworkdayjobs.com/en-US/crowdstrikecareers/job/India---Pune/Workplace-Services-Coordinator--9-00-PM---06-00-AM-IST-_R30256"
@@ -4517,7 +4587,7 @@
    ]
   },
   "[\"cubic\", \"wd1\", \"cubic_USA_careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -4732,7 +4802,7 @@
    ]
   },
   "[\"dataminr\", \"wd12\", \"Dataminr\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -4828,7 +4898,7 @@
    ]
   },
   "[\"diligent\", \"wd115\", \"Diligent_Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -5004,6 +5074,13 @@
      "location": "Office: Munich",
      "title": "Senior Account Executive",
      "url": "https://diligent.wd115.myworkdayjobs.com/en-US/Diligent_Careers/job/Office--Munich/Senior-Account-Executive_R-100307"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Office: London",
+     "title": "Solutions Sales Director - Risk & Audit (Spanish Speaking)",
+     "url": "https://diligent.wd115.myworkdayjobs.com/en-US/Diligent_Careers/job/Office--London/Solutions-Sales-Director---Risk---Audit--Spanish-Speaking-_R-100561"
     },
     {
      "comp": null,
@@ -5211,7 +5288,7 @@
    ]
   },
   "[\"dtn\", \"wd1\", \"DTN_Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -5314,7 +5391,7 @@
    ]
   },
   "[\"eset\", \"wd3\", \"ESET_External\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -5336,6 +5413,13 @@
      "location": "Prague",
      "title": "Senior Key Account Manager for Corporate Solutions (m/f/n)",
      "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Prague/Senior-Key-Account-Manager-for-Corporate-Solutions_JR-04595"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "2 Locations",
+     "title": "Customer Success Manager (m/w/d)",
+     "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Germany/Customer-Success-Manager_JR-05130"
     },
     {
      "comp": null,
@@ -5417,13 +5501,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Digital Retention Manager (m/w/d)",
-     "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Munich/Digital-Retention-Manager--m-w-d-_JR-05903"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Bratislava",
      "title": "Technical Account Manager (m/f/n)",
      "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Bratislava/Technical-Account-Manager--m-f-n-_JR-05625"
@@ -5448,13 +5525,6 @@
      "location": "Prague",
      "title": "Podpora z\u00e1kazn\u00edk\u016f v ESET na cca 12 hodin t\u00fddn\u011b",
      "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Prague/Podpora-zkaznk-v-ESET-na-cca-12-hodin-tdn_JR-06141"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Bratislava",
-     "title": "Global Talent Acquisition Specialist (m/f/n) - Maternity/Parental Leave Cover",
-     "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Bratislava/Global-Talent-Acquisition-Specialist--m-f-n----Maternity-Parental-Leave-Cover_JR-06137"
     },
     {
      "comp": null,
@@ -5536,7 +5606,7 @@
    ]
   },
   "[\"flir\", \"wd1\", \"flircareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -5856,6 +5926,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "UK - Chelmsford (TDY)",
+     "title": "Head of Procurement",
+     "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/UK---Chelmsford-TDY/Head-of-Procurement_REQ32033"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "US - Torrance, CA",
      "title": "Production Planner",
      "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Torrance-CA/Production-Planner_REQ37636"
@@ -5866,13 +5943,6 @@
      "location": "US - Torrance, CA",
      "title": "Production Planner (Temp)",
      "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/US---Torrance-CA/Production-Planner--Temp-_REQ37637"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "UK - Chelmsford (TDY)",
-     "title": "Head of Procurement",
-     "url": "https://flir.wd1.myworkdayjobs.com/en-US/flircareers/job/UK---Chelmsford-TDY/Head-of-Procurement_REQ32033"
     },
     {
      "comp": null,
@@ -6717,7 +6787,7 @@
    ]
   },
   "[\"genesys\", \"wd1\", \"Genesys\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -7093,16 +7163,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Amsterdam (Flexible)",
-     "title": "Customer Success Director",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Amsterdam-Flexible/Customer-Success-Director_JR111439-2"
+     "location": "Stockholm, Sweden",
+     "title": "Senior Partner Sales Manager",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Stockholm-Sweden/Senior-Partner-Sales-Manager_JR112153"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Stockholm, Sweden",
-     "title": "Senior Partner Sales Manager",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Stockholm-Sweden/Senior-Partner-Sales-Manager_JR112153"
+     "location": "Amsterdam (Flexible)",
+     "title": "Customer Success Director",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Amsterdam-Flexible/Customer-Success-Director_JR111439-2"
     },
     {
      "comp": null,
@@ -7149,13 +7219,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "8 Locations",
-     "title": "Business Development Representative",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Arizona-USA/Business-Development-Representative_JR112873"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Manila (Flexible)",
      "title": "Senior Customer Success Manager",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Manila-Flexible/Senior-Customer-Success-Manager_JR112534-2"
@@ -7177,6 +7240,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "8 Locations",
+     "title": "Business Development Representative",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Arizona-USA/Business-Development-Representative_JR112873"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Virtual Office (Indiana)",
      "title": "Business Finance Manager - Customer Success",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Virtual-Office-Indiana/Business-Finance-Manager---Customer-Success_JR112106-1"
@@ -7187,13 +7257,6 @@
      "location": "2 Locations",
      "title": "Senior Business Development Representative",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Sao-Paulo-Flexible/Business-Development-Representative_JR112059-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Tokyo (Flexible)",
-     "title": "Business Development Representative \u30d3\u30b8\u30cd\u30b9\u30fb\u30c7\u30d9\u30ed\u30c3\u30d7\u30e1\u30f3\u30c8\u30fb\u30ec\u30d7\u30ec\u30bc\u30f3\u30bf\u30c6\u30a3\u30d6\uff08BDR\uff09",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Tokyo-Flexible/Business-Development-Representative_JR112285"
     },
     {
      "comp": null,
@@ -7212,6 +7275,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Tokyo (Flexible)",
+     "title": "Business Development Representative \u30d3\u30b8\u30cd\u30b9\u30fb\u30c7\u30d9\u30ed\u30c3\u30d7\u30e1\u30f3\u30c8\u30fb\u30ec\u30d7\u30ec\u30bc\u30f3\u30bf\u30c6\u30a3\u30d6\uff08BDR\uff09",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Tokyo-Flexible/Business-Development-Representative_JR112285"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "23 Locations",
      "title": "Manager, Business Development, Public Sector",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Texas-USA/Manager--Business-Development--Public-Sector_JR113316"
@@ -7226,6 +7296,20 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Manila (Flexible)",
+     "title": "Senior Manager, Customer Success (Digital Lead)",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Manila-Flexible/Senior-Manager--Customer-Success--Digital-Lead-_JR112553-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Manila (Flexible)",
+     "title": "Manager, APAC Order Management",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Manila-Flexible/Manager--APAC-Order-Management_JR112642-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Germany",
      "title": "Business Development Representative",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Germany/Business-Development-Representative_JR112452-2"
@@ -7233,9 +7317,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Manila (Flexible)",
-     "title": "Senior Manager, Customer Success (Digital Lead)",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Manila-Flexible/Senior-Manager--Customer-Success--Digital-Lead-_JR112553-1"
+     "location": "Indianapolis (Flexible)",
+     "title": "Senior Manager, Global Technology Alliance Marketing",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Indianapolis-Flexible/Senior-Manager--Global-Technology-Alliance-Marketing_JR113232"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "2 Locations",
+     "title": "Sales AI Transformation Director",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Virtual-Office-Illinois/Sales-AI-Transformation-Director_JR113303"
     },
     {
      "comp": null,
@@ -7254,23 +7345,9 @@
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Sales AI Transformation Director",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Virtual-Office-Illinois/Sales-AI-Transformation-Director_JR113303"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Indianapolis (Flexible)",
-     "title": "Senior Manager, Global Technology Alliance Marketing",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Indianapolis-Flexible/Senior-Manager--Global-Technology-Alliance-Marketing_JR113232"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Manila (Flexible)",
-     "title": "Manager, APAC Order Management",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Manila-Flexible/Manager--APAC-Order-Management_JR112642-1"
+     "location": "Santiago, Chile",
+     "title": "Business Development Representative",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Santiago-Chile/Business-Development-Representative_JR112330-1"
     },
     {
      "comp": null,
@@ -7278,13 +7355,6 @@
      "location": "Paris, France",
      "title": "Sales Pipeline & Deal Support Apprentice",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Paris-France/Sales-Pipeline---Deal-Support-Apprentice_JR113175"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Santiago, Chile",
-     "title": "Business Development Representative",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Santiago-Chile/Business-Development-Representative_JR112330-1"
     },
     {
      "comp": null,
@@ -7317,20 +7387,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "6 Locations",
-     "title": "Principal Solution Consultant",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Oregon-USA/Senior-Principal-Solution-Consultant_JR113052"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "3 Locations",
-     "title": "Senior Principal Solution Consultant",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Texas-USA/Senior-Principal-Solution-Consultant_JR113057-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "5 Locations",
      "title": "AI Forward Deployed Engineer",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Virtual-Office-Arizona/AI-Forward-Deployed-Engineer_JR113260"
@@ -7341,6 +7397,20 @@
      "location": "4 Locations",
      "title": "Industry Marketing Director, Financial Services",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/North-Carolina-USA/Industry-Marketing-Director--Financial-Services_JR112968-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "6 Locations",
+     "title": "Principal Solution Consultant",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Oregon-USA/Senior-Principal-Solution-Consultant_JR113052"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "3 Locations",
+     "title": "Senior Principal Solution Consultant",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Texas-USA/Senior-Principal-Solution-Consultant_JR113057-1"
     },
     {
      "comp": null,
@@ -7415,20 +7485,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Virtual Office (Mexico)",
-     "title": "Sr Engineer, Data Platform and Governance",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Virtual-Office-Mexico/Sr-Engineer--Data-Platform-and-Governance_JR112385-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Mexico City (Flexible)",
-     "title": "Senior Engineer, Data Platform & Governance",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Mexico-City-Flexible/Senior-Engineer--Data-Platform---Governance_JR112900-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "4 Locations",
      "title": "Senior AI Architect (Pre-Sales)",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Arizona-USA/Senior-AI-Architect--Pre-Sales-_JR113102"
@@ -7450,16 +7506,23 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Amsterdam (Flexible)",
-     "title": "Professional Services Sales Director",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Amsterdam-Flexible/Professional-Services-Sales-Director_JR110957"
+     "location": "Virtual Office (Mexico)",
+     "title": "Sr Engineer, Data Platform and Governance",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Virtual-Office-Mexico/Sr-Engineer--Data-Platform-and-Governance_JR112385-1"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Senior Manager, Salesforce & ServiceNow Marketing Alliance Leader",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/California-USA/Senior-Manager--Salesforce---ServiceNow-Marketing-Alliance-Leader_JR113006"
+     "location": "Mexico City (Flexible)",
+     "title": "Senior Engineer, Data Platform & Governance",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Mexico-City-Flexible/Senior-Engineer--Data-Platform---Governance_JR112900-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Amsterdam (Flexible)",
+     "title": "Professional Services Sales Director",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Amsterdam-Flexible/Professional-Services-Sales-Director_JR110957"
     },
     {
      "comp": null,
@@ -7478,9 +7541,23 @@
     {
      "comp": null,
      "jd": "",
+     "location": "2 Locations",
+     "title": "Senior Manager, Salesforce & ServiceNow Marketing Alliance Leader",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/California-USA/Senior-Manager--Salesforce---ServiceNow-Marketing-Alliance-Leader_JR113006"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Madrid (Flexible)",
      "title": "Director Solutions Consulting South East",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Madrid-Flexible/Director-Solutions-Consulting-South-East_JR112535-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Delhi, India",
+     "title": "Senior Solution Consultant",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Delhi-India/Senior-Solution-Consultant_JR113250"
     },
     {
      "comp": null,
@@ -7590,16 +7667,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Dubai (Flexible)",
-     "title": "Sr. Receivables Management Specialist",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Dubai-Flexible/Sr-Receivables-Management-Specialist_JR112977-1"
+     "location": "3 Locations",
+     "title": "Experience Acceleration Developer",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Indianapolis-IN-USA/Experience-Acceleration-Developer_JR112910"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "3 Locations",
-     "title": "Experience Acceleration Developer",
-     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Indianapolis-IN-USA/Experience-Acceleration-Developer_JR112910"
+     "location": "Dubai (Flexible)",
+     "title": "Sr. Receivables Management Specialist",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Dubai-Flexible/Sr-Receivables-Management-Specialist_JR112977-1"
     },
     {
      "comp": null,
@@ -7632,6 +7709,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "4 Locations",
+     "title": "Senior Software Engineer (Node.js + JavaScript/TypeScript ,AWS)",
+     "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/Virtual-Office-Tamil-Nadu/Senior-Software-Engineer--Nodejs---JavaScript-TypeScript--AWS-_JR112654-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "France",
      "title": "Lead AI Solutions Architect, Customer Success",
      "url": "https://genesys.wd1.myworkdayjobs.com/en-US/Genesys/job/France/Lead-AI-Solutions-Architect--Customer-Success_JR112976-1"
@@ -7646,7 +7730,7 @@
    ]
   },
   "[\"giro\", \"wd10\", \"GIRO\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -7791,7 +7875,7 @@
    ]
   },
   "[\"harriscomputer\", \"wd3\", \"1\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -7894,16 +7978,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Pennsylvania, United States",
-     "title": "Sales and Marketing Operations Lead",
-     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Pennsylvania-United-States/Sales-and-Marketing-Operations-Lead_R0044058-2"
+     "location": "Quebec, Canada",
+     "title": "Responsable du d\u00e9veloppement des affaires",
+     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Quebec-Canada/Responsable-du-dveloppement-des-affaires_R0043499-1"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Quebec, Canada",
-     "title": "Responsable du d\u00e9veloppement des affaires",
-     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Quebec-Canada/Responsable-du-dveloppement-des-affaires_R0043499-1"
+     "location": "Pennsylvania, United States",
+     "title": "Sales and Marketing Operations Lead",
+     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Pennsylvania-United-States/Sales-and-Marketing-Operations-Lead_R0044058-2"
     },
     {
      "comp": null,
@@ -7922,16 +8006,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Remote - Ontario - 37.5",
-     "title": "Senior Manager, U.S. Tax",
-     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Remote---Ontario---375/Senior-Manager--US-Tax_R0046769-2"
+     "location": "Quebec, Canada",
+     "title": "Repr\u00e9sentant(e) aux ventes",
+     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Quebec-Canada/Reprsentant-e--aux-ventes_R0475088-2"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Quebec, Canada",
-     "title": "Repr\u00e9sentant(e) aux ventes",
-     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Quebec-Canada/Reprsentant-e--aux-ventes_R0475088-2"
+     "location": "Remote - Ontario - 37.5",
+     "title": "Senior Manager, U.S. Tax",
+     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Remote---Ontario---375/Senior-Manager--US-Tax_R0046769-2"
     },
     {
      "comp": null,
@@ -8048,16 +8132,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Remote Pune-Baroda, India",
-     "title": "Sr Architect (Servicenow ITOM)",
-     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Remote-Pune-Baroda-India/Sr-Architect--Servicenow-ITOM-_R0475146-1"
+     "location": "12 Locations",
+     "title": "(Remote) Project Manager, Professional Services",
+     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Quebec-Canada/XMLNAME--Remote--Project-Manager--Professional-Services_R0046835-2"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "12 Locations",
-     "title": "(Remote) Project Manager, Professional Services",
-     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Quebec-Canada/XMLNAME--Remote--Project-Manager--Professional-Services_R0046835-2"
+     "location": "Remote Pune-Baroda, India",
+     "title": "Sr Architect (Servicenow ITOM)",
+     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Remote-Pune-Baroda-India/Sr-Architect--Servicenow-ITOM-_R0475146-1"
     },
     {
      "comp": null,
@@ -8329,13 +8413,6 @@
      "comp": null,
      "jd": "",
      "location": "Remote Pune-Baroda, India",
-     "title": "Sr Systems Engineer",
-     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Remote-Pune-Baroda-India/Sr-Systems-Engineer_R0047325-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Remote Pune-Baroda, India",
      "title": "Architect",
      "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Remote-Pune-Baroda-India/Architect_R0047341-1"
     },
@@ -8384,16 +8461,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "52 Locations",
-     "title": "Administrative Assistant",
-     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Quebec-Canada/Administrative-Assistant_R0041072-1"
+     "location": "2 Locations",
+     "title": "Talent Acquisition Advisor",
+     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Oklahoma-United-States/Talent-Acquisition-Advisor_R0475361"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Talent Acquisition Advisor",
-     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Oklahoma-United-States/Talent-Acquisition-Advisor_R0475361"
+     "location": "52 Locations",
+     "title": "Administrative Assistant",
+     "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Quebec-Canada/Administrative-Assistant_R0041072-1"
     },
     {
      "comp": null,
@@ -8454,11 +8531,11 @@
    ]
   },
   "[\"harriscomputer\", \"wd3\", \"Smartworks\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": []
   },
   "[\"itron\", \"wd5\", \"Itron\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -8673,15 +8750,8 @@
    ]
   },
   "[\"kyriba\", \"wd5\", \"Kyriba-Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Tokyo",
-     "title": "Senior Account Executive",
-     "url": "https://kyriba.wd5.myworkdayjobs.com/en-US/Kyriba-Careers/job/Tokyo/Senior-Account-Executive_R-06440-1"
-    },
     {
      "comp": null,
      "jd": "",
@@ -8804,7 +8874,7 @@
    ]
   },
   "[\"lytx\", \"wd1\", \"Lytx\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -8844,7 +8914,7 @@
    ]
   },
   "[\"merative\", \"wd12\", \"External_Career_Site\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -8975,7 +9045,7 @@
    ]
   },
   "[\"mitel\", \"wd3\", \"mitelcareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -9288,7 +9358,7 @@
    ]
   },
   "[\"modaxo\", \"wd3\", \"Modaxo\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -9342,11 +9412,11 @@
    ]
   },
   "[\"modaxo\", \"wd3\", \"TransTrack\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": []
   },
   "[\"modivcare\", \"wd1\", \"careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -9393,7 +9463,7 @@
    ]
   },
   "[\"motorolasolutions\", \"wd5\", \"Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -9566,13 +9636,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Chicago, IL, More...",
-     "title": "Revenue Analyst",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Revenue-Analyst_R70758"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Melbourne, Australia",
      "title": "IT Channel Account Manager, Cloud Video & Access Control",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Melbourne-Australia/IT-Channel-Account-Manager--Cloud-Video---Access-Control_R70138"
@@ -9583,6 +9646,13 @@
      "location": "Taipei, Taiwan",
      "title": "Senior Account Manager",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Taipei-Taiwan/Senior-Account-Manager_R70823-2"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Chicago, IL, More...",
+     "title": "Revenue Analyst",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Revenue-Analyst_R70758"
     },
     {
      "comp": null,
@@ -9636,6 +9706,20 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Kansas Remote Work",
+     "title": "Channel Account Manager (Kansas/Western Missouri)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Kansas-Remote-Work/Channel-Account-Manager--Kansas-Western-Missouri-_R70323"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Offsite France (ZFR99)",
+     "title": "Retail Vertical Channel Account Manager - Continental Europe",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Offsite-France-ZFR99/Retail-Vertical-Channel-Account-Manager---Continental-Europe_R66488"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "North Carolina Remote Work, More...",
      "title": "Software Customer Service Manager",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/North-Carolina-Remote-Work/Software-Customer-Service-Manager_R69576"
@@ -9650,51 +9734,9 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Kansas Remote Work",
-     "title": "Channel Account Manager (Kansas/Western Missouri)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Kansas-Remote-Work/Channel-Account-Manager--Kansas-Western-Missouri-_R70323"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Jakarta, Indonesia",
-     "title": "Customer Support Manager",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Jakarta-Indonesia/Customer-Support-Manager_R68183"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Offsite France (ZFR99)",
-     "title": "Retail Vertical Channel Account Manager - Continental Europe",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Offsite-France-ZFR99/Retail-Vertical-Channel-Account-Manager---Continental-Europe_R66488"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Chicago, IL",
-     "title": "Customer Engagement Specialist",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Customer-Engagement-Specialist_R71349"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "San Diego, CA, More...",
-     "title": "Presales Business Manager: DoD SkillBridge",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/San-Diego-CA/Presales-Business-Manager--DoD-SkillBridge_R68667"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Ireland Offsite (ZEI99)",
      "title": "Retail Vertical Channel Account Manager - Continental Europe",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Ireland-Offsite-ZEI99/Retail-Vertical-Channel-Account-Manager---Continental-Europe_R66511-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Quebec Remote Work",
-     "title": "Customer Engagement Specialist / Sp\u00e9cialiste de l'engagement client",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Quebec-Remote-Work/Customer-Engagement-Specialist_R70848-1"
     },
     {
      "comp": null,
@@ -9713,6 +9755,34 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Jakarta, Indonesia",
+     "title": "Customer Support Manager",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Jakarta-Indonesia/Customer-Support-Manager_R68183"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Chicago, IL",
+     "title": "Customer Engagement Specialist",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Customer-Engagement-Specialist_R71349"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "San Diego, CA, More...",
+     "title": "Presales Business Manager: DoD SkillBridge",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/San-Diego-CA/Presales-Business-Manager--DoD-SkillBridge_R68667"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Quebec Remote Work",
+     "title": "Customer Engagement Specialist / Sp\u00e9cialiste de l'engagement client",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Quebec-Remote-Work/Customer-Engagement-Specialist_R70848-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Illinois Remote Work, More...",
      "title": "Customer Success Manager - Central Region - US Remote",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Illinois-Remote-Work/Customer-Success-Manager--Remote--Central-_R70295"
@@ -9723,6 +9793,20 @@
      "location": "Westminster, CO, More...",
      "title": "Associate Customer Success Manager",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Westminster-CO/Associate-Customer-Success-Manager_R70784"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Illinois, US Offsite, More...",
+     "title": "Senior Account Manager - DoD (Japan Expat Assignment)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Illinois-US-Offsite/Senior-Account-Manager---DoD--Japan-Expat-Assignment-_R69479"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Netherlands Offsite (ZNL99)",
+     "title": "Channel Account Manager - Video Security & Access Control (Netherlands)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Netherlands-Offsite-ZNL99/Channel-Account-Manager---Avigilon--Netherlands-_R66871"
     },
     {
      "comp": null,
@@ -9748,23 +9832,9 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Illinois, US Offsite, More...",
-     "title": "Senior Account Manager - DoD (Japan Expat Assignment)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Illinois-US-Offsite/Senior-Account-Manager---DoD--Japan-Expat-Assignment-_R69479"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Ontario Remote Work",
      "title": "Customer Success Advocate",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Ontario-Remote-Work/Customer-Success-Advocate_R70102-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Netherlands Offsite (ZNL99)",
-     "title": "Channel Account Manager - Video Security & Access Control (Netherlands)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Netherlands-Offsite-ZNL99/Channel-Account-Manager---Avigilon--Netherlands-_R66871"
     },
     {
      "comp": null,
@@ -10056,16 +10126,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Krakow, Poland",
-     "title": "Senior UX Designer",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Krakow-Poland/Senior-UX-Designer_R69500"
+     "location": "Chicago, IL",
+     "title": "Senior Manager, Strategic Portfolio & PMO",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Senior-Manager--Strategic-Portfolio---PMO_R70424-1"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Chicago, IL",
-     "title": "Senior Manager, Strategic Portfolio & PMO",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Senior-Manager--Strategic-Portfolio---PMO_R70424-1"
+     "location": "Krakow, Poland",
+     "title": "Senior UX Designer",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Krakow-Poland/Senior-UX-Designer_R69500"
     },
     {
      "comp": null,
@@ -10287,16 +10357,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Washington, US Offsite",
-     "title": "PROJECT MANAGER - WASHINGTON STATE",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Washington-US-Offsite/PROJECT-MANAGER---WASHINGTON-STATE_R69682"
+     "location": "Irvine, CA, More...",
+     "title": "Director of Product Management - Tactical Communications & Integrated Solutions",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Irvine-CA/Director-of-Product-Management---Tactical-Communications---Integrated-Solutions_R70525"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Irvine, CA, More...",
-     "title": "Director of Product Management - Tactical Communications & Integrated Solutions",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Irvine-CA/Director-of-Product-Management---Tactical-Communications---Integrated-Solutions_R70525"
+     "location": "Washington, US Offsite",
+     "title": "PROJECT MANAGER - WASHINGTON STATE",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Washington-US-Offsite/PROJECT-MANAGER---WASHINGTON-STATE_R69682"
     },
     {
      "comp": null,
@@ -10322,6 +10392,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Vancouver, Canada",
+     "title": "Technical Product Manager",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Vancouver-Canada/Technical-Product-Manager_R69909"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Bangalore, India",
      "title": "IT - Full Stack Developer",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Bangalore-India/IT---Full-Stack-Developer_R67142"
@@ -10339,13 +10416,6 @@
      "location": "Plantation, FL",
      "title": "Senior Program Manager",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Plantation-FL/Senior-Program-Manager_R70310"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Vancouver, Canada",
-     "title": "Technical Product Manager",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Vancouver-Canada/Technical-Product-Manager_R69909"
     },
     {
      "comp": null,
@@ -10465,6 +10535,13 @@
      "location": "Jakarta, Indonesia",
      "title": "Sales Manager",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Jakarta-Indonesia/Sales-Manager_R69976"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Almaty, Kazakhstan (ZKA02)",
+     "title": "Sales Engineer",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Almaty-Kazakhstan-ZKA02/Sales-Engineer_R71326"
     },
     {
      "comp": null,
@@ -10647,6 +10724,13 @@
      "location": "Chicago, IL, More...",
      "title": "Global Channel Sales Operations - Process & Automation Specialist",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Global-Channel-Sales-Operations---Process---Automation-Specialist_R70635"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "United Kingdom Offsite (ZUK99)",
+     "title": "Vertical Sales Specialist \u2013 Special Operations & Tactical Communications",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/United-Kingdom-Offsite-ZUK99/Vertical-Sales-Specialist---Special-Operations---Tactical-Communications_R71459"
     },
     {
      "comp": null,
@@ -10896,13 +10980,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Krakow, Poland, More...",
-     "title": "Product Planning Consultant",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Krakow-Poland/Product-Planning-Consultant_R69557"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Buenos Aires, Ar - bus cntr (ZAR20)",
      "title": "Customer Support & Field Engineer",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Buenos-Aires-Ar---bus-cntr-ZAR20/Customer-Support---Field-Engineer_R69063"
@@ -11127,13 +11204,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Penang, Malaysia",
-     "title": "Financial Analyst",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Penang-Malaysia/Financial-Analyst_R70604"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "New Hampshire, US Offsite, More...",
      "title": "Product Manager",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/New-Hampshire-US-Offsite/Product-Manager_R68164"
@@ -11326,13 +11396,6 @@
      "location": "New Hampshire, US Offsite, More...",
      "title": "Principal Product Manager, AI-Powered Security Operations",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/New-Hampshire-US-Offsite/Principal-Product-Manager--AI-Powered-Security-Operations_R67193-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Melbourne, Australia",
-     "title": "Graduate Engineer",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Melbourne-Australia/Graduate-Engineer_R68934"
     },
     {
      "comp": null,
@@ -11708,16 +11771,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Washington DC Remote Work, More...",
-     "title": "Sr Manager Field Service - Washington, D.C",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Washington-DC-Remote-Work/Sr-Manager-Field-Service_R69800"
+     "location": "Vancouver, Canada, More...",
+     "title": "Senior Business System Analyst (Order Management) (Canada Remote)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Vancouver-Canada/Senior-Business-System-Analyst--Order-Management---Canada-Remote-_R69579"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Vancouver, Canada, More...",
-     "title": "Senior Business System Analyst (Order Management) (Canada Remote)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Vancouver-Canada/Senior-Business-System-Analyst--Order-Management---Canada-Remote-_R69579"
+     "location": "Washington DC Remote Work, More...",
+     "title": "Sr Manager Field Service - Washington, D.C",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Washington-DC-Remote-Work/Sr-Manager-Field-Service_R69800"
     },
     {
      "comp": null,
@@ -11939,16 +12002,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Krakow, Poland, More...",
-     "title": "Java Engineer (DevOps Focus)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Krakow-Poland/Java-Engineer--DevOps-Focus-_R69814"
+     "location": "Schaumburg, IL, More...",
+     "title": "Analyst, Operations Excellence (US Remote)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Schaumburg-IL/Analyst--Operations-Excellence--US-Remote-_R68768-1"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Schaumburg, IL, More...",
-     "title": "Analyst, Operations Excellence (US Remote)",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Schaumburg-IL/Analyst--Operations-Excellence--US-Remote-_R68768-1"
+     "location": "Krakow, Poland, More...",
+     "title": "Java Engineer (DevOps Focus)",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Krakow-Poland/Java-Engineer--DevOps-Focus-_R69814"
     },
     {
      "comp": null,
@@ -11977,20 +12040,6 @@
      "location": "Los Angeles, CA",
      "title": "Human Resources Generalist",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Los-Angeles-CA/Human-Resources-Generalist_R69614-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Chicago, IL, More...",
-     "title": "RF Engineer - Entry Level",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/RF-Engineer---Entry-Level_R68842-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Chicago, IL, More...",
-     "title": "RF Engineer - Entry Level",
-     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/RF-Engineer_R68424"
     },
     {
      "comp": null,
@@ -12026,6 +12075,20 @@
      "location": "Schaumburg, IL, More...",
      "title": "Service Readiness Architect (US Remote)",
      "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Schaumburg-IL/Service-Readiness-Architect--US-Remote-_R69646"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Chicago, IL, More...",
+     "title": "RF Engineer - Entry Level",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/RF-Engineer---Entry-Level_R68842-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Chicago, IL, More...",
+     "title": "RF Engineer - Entry Level",
+     "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/RF-Engineer_R68424"
     },
     {
      "comp": null,
@@ -12100,7 +12163,7 @@
    ]
   },
   "[\"mrisoftware\", \"wd501\", \"External_CareerSite\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -12224,13 +12287,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "London, UK Office",
-     "title": "Senior Product Manager IV",
-     "url": "https://mrisoftware.wd501.myworkdayjobs.com/en-US/External_CareerSite/job/London-UK-Office/Senior-Product-Manager-IV_R-108390"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Sydney, Australia Office",
      "title": "Product Manager (Palace - Property Management Products)",
      "url": "https://mrisoftware.wd501.myworkdayjobs.com/en-US/External_CareerSite/job/Sydney-Australia-Office/Product-Manager--Palace---Property-Management-Products-_R-109896"
@@ -12336,7 +12392,7 @@
    ]
   },
   "[\"muellerwaterproducts\", \"wd5\", \"Mueller\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -12551,7 +12607,7 @@
    ]
   },
   "[\"nelnet\", \"wd1\", \"MyNelnet\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -12675,7 +12731,7 @@
    ]
   },
   "[\"oclc\", \"wd1\", \"OCLC_Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -12736,8 +12792,15 @@
    ]
   },
   "[\"paloaltonetworks\", \"wd5\", \"panwexternalcareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Office - India - Bangalore Bagmane Tech Park",
+     "title": "Principal Professional Services Engineer",
+     "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---India---Bangalore-Bagmane-Tech-Park/Principal-Professional-Services-Engineer_JR-010816"
+    },
     {
      "comp": null,
      "jd": "",
@@ -15023,6 +15086,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "4 Locations",
+     "title": "Director, Senior Customer Trust & AI Governance Counsel",
+     "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/New-York-City-United-States-of-America/Director--Senior-Customer-Trust---AI-Governance-Counsel_JR-025124-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Santa Clara, United States of America",
      "title": "Senior Manager of Technical Partnerships",
      "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Santa-Clara-United-States-of-America/Senior-Manager-of-Technical-Partnerships_JR-023219"
@@ -15467,13 +15537,6 @@
      "location": "Office - France - Paris",
      "title": "Cortex & Cloud Sales Specialist - Public Sector",
      "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Office---France---Paris/Cortex---Cloud-Sales-Specialist_JR-024754-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Hanoi, Vietnam",
-     "title": "Solutions Consultant 2",
-     "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Hanoi-Vietnam/Solutions-Consultant-2--Government-_JR-021723"
     },
     {
      "comp": null,
@@ -17809,13 +17872,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Paris, France",
-     "title": "Channel Cortex Domain Consultant",
-     "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Paris-France/Channel-Cortex-Domain-Consultant-Southern-Europe_JR-023635"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "4 Locations",
      "title": "Account Manager, Enterprise Browser",
      "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Atlanta-United-States-of-America/Account-Manager--Enterprise-Browser_JR-024061-1"
@@ -19009,13 +19065,6 @@
      "location": "Remote - USA - UT",
      "title": "Accelerator Architect",
      "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Remote---USA---UT/Accelerator-Architect_JR-018129"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "",
-     "title": "",
-     "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers"
     },
     {
      "comp": null,
@@ -20420,7 +20469,7 @@
    ]
   },
   "[\"pluralsight\", \"wd1\", \"Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -20474,7 +20523,7 @@
    ]
   },
   "[\"proofpoint\", \"wd5\", \"proofpointcareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -20608,6 +20657,13 @@
      "location": "Tokyo, Japan",
      "title": "Senior Named Account Manager, Tokyo",
      "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Tokyo-Japan/Senior-Named-Account-Manager--Tokyo_R14854"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Utrecht, Netherlands",
+     "title": "Sr. Named Account Manager, Netherlands",
+     "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Utrecht-Netherlands/Sr-Named-Account-Manager--Netherlands_R14999"
     },
     {
      "comp": null,
@@ -20766,6 +20822,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Riyadh, Saudi Arabia",
+     "title": "Regional Account Manager, Saudi Arabia",
+     "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Riyadh-Saudi-Arabia/Regional-Account-Manager--Saudi-Arabia_R14997"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "11 Locations",
      "title": "Technical Account Manager - Data Security",
      "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/New-York/Technical-Account-Manager---Data-Security_R15018"
@@ -20881,13 +20944,6 @@
      "location": "5 Locations",
      "title": "AVP, Collaboration Security- Sales Specialists",
      "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/California/AVP--Collaboration-Security--Sales-Specialists_R14812"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Sydney, Australia",
-     "title": "Business Development Representative, Australia and New Zealand",
-     "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Sydney-Australia/Business-Development-Representative--Australia-and-New-Zealand_R14828"
     },
     {
      "comp": null,
@@ -21095,16 +21151,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "5 Locations",
-     "title": "Staff Product Marketing Manager - Data Security",
-     "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Sunnyvale-CA/Staff-Product-Marketing-Manager---DLP_R14407"
+     "location": "Sunnyvale, CA",
+     "title": "Senior Financial Analyst \u2013 Customer Office",
+     "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Sunnyvale-CA/Senior-Financial-Analyst---Customer-Office_R14958"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Sunnyvale, CA",
-     "title": "Senior Financial Analyst \u2013 Customer Office",
-     "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Sunnyvale-CA/Senior-Financial-Analyst---Customer-Office_R14958"
+     "location": "5 Locations",
+     "title": "Staff Product Marketing Manager - Data Security",
+     "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Sunnyvale-CA/Staff-Product-Marketing-Manager---DLP_R14407"
     },
     {
      "comp": null,
@@ -21417,7 +21473,7 @@
    ]
   },
   "[\"qualifacts\", \"wd5\", \"Qualifacts_External_Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -21443,7 +21499,7 @@
    ]
   },
   "[\"repay\", \"wd115\", \"REPAYCareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -21518,7 +21574,7 @@
    ]
   },
   "[\"sailpoint\", \"wd1\", \"SailPoint\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -21859,16 +21915,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "United States",
-     "title": "VP, Enterprise Technology & Agentic Experience (IT - Business Applications)",
-     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/United-States/VP--Enterprise-Technology---Agentic-Experience--Business-Applications-_R014452"
+     "location": "Remote (Canada)",
+     "title": "Customer Success Manager",
+     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-Canada/Customer-Success-Manager_R014382"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Remote (Canada)",
-     "title": "Customer Success Manager",
-     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-Canada/Customer-Success-Manager_R014382"
+     "location": "United States",
+     "title": "VP, Enterprise Technology & Agentic Experience (IT - Business Applications)",
+     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/United-States/VP--Enterprise-Technology---Agentic-Experience--Business-Applications-_R014452"
     },
     {
      "comp": null,
@@ -21894,16 +21950,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "PM - Market Adoption",
-     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/United-States/PM---Market-Adoption_R014219"
+     "location": "Remote (United Kingdom)",
+     "title": "Partner Development Manager",
+     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-United-Kingdom/Partner-Development-Manager_R014435"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Remote (United Kingdom)",
-     "title": "Partner Development Manager",
-     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-United-Kingdom/Partner-Development-Manager_R014435"
+     "location": "2 Locations",
+     "title": "PM - Market Adoption",
+     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/United-States/PM---Market-Adoption_R014219"
     },
     {
      "comp": null,
@@ -22013,16 +22069,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Pune, India",
-     "title": "Office Administrator",
-     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Pune-India/Office-Administrator_R014192"
+     "location": "Remote (Mexico)",
+     "title": "Senior SOX Analyst",
+     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-Mexico/Senior-SOX-Analyst_R014583"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Remote (Mexico)",
-     "title": "Senior SOX Analyst",
-     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-Mexico/Senior-SOX-Analyst_R014583"
+     "location": "Pune, India",
+     "title": "Office Administrator",
+     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Pune-India/Office-Administrator_R014192"
     },
     {
      "comp": null,
@@ -22041,16 +22097,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Remote (Japan)",
-     "title": "Principal Agentic Technologist",
-     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-Japan/Principal-Solutions-Consultant_R013365"
+     "location": "Remote (India)",
+     "title": "Senior Solution Engineer",
+     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-India/Senior-Solution-Engineer_R014342"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Remote (India)",
-     "title": "Senior Solution Engineer",
-     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-India/Senior-Solution-Engineer_R014342"
+     "location": "Remote (Japan)",
+     "title": "Principal Agentic Technologist",
+     "url": "https://sailpoint.wd1.myworkdayjobs.com/en-US/SailPoint/job/Remote-Japan/Principal-Solutions-Consultant_R013365"
     },
     {
      "comp": null,
@@ -22167,7 +22223,7 @@
    ]
   },
   "[\"sharecare\", \"wd1\", \"Sharecare_Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -22193,7 +22249,7 @@
    ]
   },
   "[\"smiinc\", \"wd108\", \"smicareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -22205,7 +22261,7 @@
    ]
   },
   "[\"streamlinehealthcare\", \"wd501\", \"Streamline_Healthcare_External_Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -22238,7 +22294,7 @@
    ]
   },
   "[\"syniverse\", \"wd1\", \"SyniverseCareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -22257,7 +22313,7 @@
    ]
   },
   "[\"thales\", \"wd3\", \"Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -22353,13 +22409,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Meudon",
-     "title": "Executive Assistant - PMO (F/H)",
-     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Meudon/Executive-Assistant---PMO--F-H-_R0336261-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Singapore Suntec 2 Temasek Blv",
      "title": "Technical Account Manager",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Singapore-Suntec-2-Temasek-Blv/Technical-Account-Manager_R0350132"
@@ -22377,6 +22426,13 @@
      "location": "Zaventem_EXC",
      "title": "Senior Account Manager",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Zaventem_EXC/Senior-Account-Manager_R0338313-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Meudon",
+     "title": "Executive Assistant - PMO (F/H)",
+     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Meudon/Executive-Assistant---PMO--F-H-_R0336261-1"
     },
     {
      "comp": null,
@@ -22447,13 +22503,6 @@
      "location": "VIC - 80 Collins",
      "title": "Technical Account Manager - AU & Japan",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/VIC---80-Collins/Technical-Account-Manager---AU---Japan_R0343819"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Brussels",
-     "title": "EU Defense Director",
-     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Brussels/EU-Defense-Director_R0346560"
     },
     {
      "comp": null,
@@ -22822,13 +22871,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Singapore Suntec 2 Temasek Blv",
-     "title": "Deal Desk Strategist",
-     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Singapore-Suntec-2-Temasek-Blv/Deal-Desk-Strategist_R0350591"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Orlando",
      "title": "Regional Marketing Director Americas",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Orlando/Regional-Marketing-Director-Americas_R0340738-2"
@@ -22885,6 +22927,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Ottawa",
+     "title": "Sub-Discipline Manager - IVVQ",
+     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Ottawa/Sub-Discipline-Manager---IVVQ_R0331316-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Austin",
      "title": "Technical Project Manager (PMP)",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Austin/Project-Manager--Technical--PMP_R0335807-1"
@@ -22895,13 +22944,6 @@
      "location": "Austin",
      "title": "Security AI Ops Engineer",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Austin/Security-AI-Ops-Engineer_R0340342-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Ottawa",
-     "title": "Sub-Discipline Manager - IVVQ",
-     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Ottawa/Sub-Discipline-Manager---IVVQ_R0331316-1"
     },
     {
      "comp": null,
@@ -22990,16 +23032,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Tubize",
-     "title": "Service Center Team Leader",
-     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Tubize/Service-Center-Team-Leader_R0343589"
+     "location": "Noida",
+     "title": "Configuration Management Analyst",
+     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Noida/Configuration-Management-Analyst_R0347415"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Noida",
-     "title": "Configuration Management Analyst",
-     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Noida/Configuration-Management-Analyst_R0347415"
+     "location": "Tubize",
+     "title": "Service Center Team Leader",
+     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Tubize/Service-Center-Team-Leader_R0343589"
     },
     {
      "comp": null,
@@ -23168,13 +23210,6 @@
      "location": "Bangalore",
      "title": "Lead - PCB CAD Designer",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Bangalore/Lead---PCB-CAD-Designer_R0349358-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Eagle Farm",
-     "title": "Senior PMO Specialist / Planner",
-     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Eagle-Farm/Senior-PMO-Specialist---Planner_R0344447-1"
     },
     {
      "comp": null,
@@ -24783,6 +24818,13 @@
      "comp": null,
      "jd": "",
      "location": "Palaiseau",
+     "title": "STAGE \u2013 Ing\u00e9nieur Structuration et caract\u00e9risation de mat\u00e9riaux di\u00e9lectriques, saphir et diamant pour des applications optroniques (H/F) - 6 mois",
+     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Palaiseau/STAGE---Ingnieur-Structuration-et-caractrisation-de-matriaux-dilectriques--saphir-et-diamant-pour-des-applications-optroniques--H-F----6-mois_R0347776-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Palaiseau",
      "title": "Ing\u00e9nieur caract\u00e9risation de composants RF hyperfr\u00e9quence (H/F)",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Palaiseau/Ingnieur-caractrisation-de-composants-RF-hyperfrquence--H-F-_R0337247-1"
     },
@@ -24915,13 +24957,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Gennevilliers",
-     "title": "STAGE - Charg\u00e9(e) de Communication et Marketing Digital - F/H",
-     "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Gennevilliers/Stage---Marketing-et-communication---F-H_R0343425-1"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Roma DSP",
      "title": "senior power electronics engineer",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Roma-DSP/senior-power-electronics-engineer_R0333656"
@@ -24972,7 +25007,7 @@
      "comp": null,
      "jd": "",
      "location": "Limours",
-     "title": "Charg\u00e9 d\u2019exp\u00e9dition \u2013 Transport Critique F/H",
+     "title": "CDD - Charg\u00e9 d\u2019exp\u00e9dition \u2013 Transport Critique F/H",
      "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Limours/Charg-d-expdition----Transport-Critique-F-H_R0347712-1"
     },
     {
@@ -25132,8 +25167,29 @@
    ]
   },
   "[\"thomsonreuters\", \"wd5\", \"External_Career_Site\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
+    {
+     "comp": null,
+     "jd": "",
+     "location": "",
+     "title": "Customer Success Manager",
+     "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Sweden-Gothenburg/Customer-Success-Manager_JREQ205845-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "",
+     "title": "Retention & Renewal Analytics - CS Lead",
+     "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/India-Bengaluru-Karnataka/Retention---Renewal-Analytics---CS-Lead_JREQ205273"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "",
+     "title": "Director, Japan Strategic Partnerships",
+     "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Japan-Tokyo/Director--Japan-Strategic-Partnerships_JREQ203363"
+    },
     {
      "comp": null,
      "jd": "",
@@ -25420,13 +25476,6 @@
      "location": "",
      "title": "Senior Privacy Engineer \u2013 Automation & Data Mapping",
      "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/India-Bengaluru-Karnataka/Senior-Privacy-Engineer---Automation---Data-Mapping_JREQ204436"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "",
-     "title": "Customer Success Manager",
-     "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/Sweden-Gothenburg/Customer-Success-Manager_JREQ205845-1"
     },
     {
      "comp": null,
@@ -26321,6 +26370,13 @@
      "comp": null,
      "jd": "",
      "location": "",
+     "title": "Billing Specialist (C2C)",
+     "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/India-Bengaluru-Karnataka/Billing-Specialist--C2C-_JREQ206063"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "",
      "title": "Business Development Manager, Legal",
      "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/New-Zealand-Wellington/Business-Development-Manager--Legal_JREQ205726"
     },
@@ -27132,8 +27188,22 @@
    ]
   },
   "[\"tricentis\", \"wd1\", \"Tricentis_Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
+    {
+     "comp": null,
+     "jd": "",
+     "location": "SE - Stockholm",
+     "title": "Account Director \u2013 Nordics",
+     "url": "https://tricentis.wd1.myworkdayjobs.com/en-US/Tricentis_Careers/job/SE---Stockholm/Account-Director---Nordics_JR105963"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "2 Locations",
+     "title": "Senior Customer Value Consultant",
+     "url": "https://tricentis.wd1.myworkdayjobs.com/en-US/Tricentis_Careers/job/US---Atlanta/Customer-Value-Consultant_JR106058"
+    },
     {
      "comp": null,
      "jd": "",
@@ -27189,20 +27259,6 @@
      "location": "US - Atlanta",
      "title": "Customer Value Consultant",
      "url": "https://tricentis.wd1.myworkdayjobs.com/en-US/Tricentis_Careers/job/US---Atlanta/Customer-Value-Consultant_JR106017"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "2 Locations",
-     "title": "Customer Value Consultant",
-     "url": "https://tricentis.wd1.myworkdayjobs.com/en-US/Tricentis_Careers/job/US---Atlanta/Customer-Value-Consultant_JR106058"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "SE - Stockholm",
-     "title": "Account Director \u2013 Nordics",
-     "url": "https://tricentis.wd1.myworkdayjobs.com/en-US/Tricentis_Careers/job/SE---Stockholm/Account-Director---Nordics_JR105963"
     },
     {
      "comp": null,
@@ -27368,7 +27424,7 @@
    ]
   },
   "[\"trimble\", \"wd1\", \"TrimbleCareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -27730,6 +27786,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Germany - Remote",
+     "title": "Field Sales Representative, Vertrieb Region Nord Deutschland",
+     "url": "https://trimble.wd1.myworkdayjobs.com/en-US/TrimbleCareers/job/Germany---Remote/Field-Sales-Representative--Vertrieb-Region-Nord-Deutschland_R57062"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "UK - Remote",
      "title": "Senior Analyst, Revenue Analytics",
      "url": "https://trimble.wd1.myworkdayjobs.com/en-US/TrimbleCareers/job/UK---Remote/Senior-Analyst--Revenue-Analytics_R53346"
@@ -27919,7 +27982,7 @@
    ]
   },
   "[\"valmont\", \"wd1\", \"ValmontCareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -27995,15 +28058,15 @@
      "comp": null,
      "jd": "",
      "location": "Omaha NE",
-     "title": "Vice President & General Manager - North America Telecom",
-     "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Omaha-NE/Vice-President---General-Manager---North-America-Telecom_R29334"
+     "title": "Vice President Utility Operations",
+     "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Omaha-NE/Vice-President-Utility-Operations_R29437"
     },
     {
      "comp": null,
      "jd": "",
      "location": "Omaha NE",
-     "title": "Vice President Utility Operations",
-     "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Omaha-NE/Vice-President-Utility-Operations_R29437"
+     "title": "Vice President & General Manager - North America Telecom",
+     "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Omaha-NE/Vice-President---General-Manager---North-America-Telecom_R29334"
     },
     {
      "comp": null,
@@ -28316,16 +28379,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Elkhart IN",
-     "title": "Plant Manager",
-     "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Elkhart-IN/Plant-Manager_R29160-1"
+     "location": "Tampa FL",
+     "title": "Quality Control Coordinator",
+     "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Tampa-FL/Quality-Control-Coordinator_R29487"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Tampa FL",
-     "title": "Quality Control Coordinator",
-     "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Tampa-FL/Quality-Control-Coordinator_R29487"
+     "location": "Elkhart IN",
+     "title": "Plant Manager",
+     "url": "https://valmont.wd1.myworkdayjobs.com/en-US/ValmontCareers/job/Elkhart-IN/Plant-Manager_R29160-1"
     },
     {
      "comp": null,
@@ -28358,7 +28421,7 @@
    ]
   },
   "[\"vanderlande\", \"wd3\", \"careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -28433,6 +28496,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Pune, India",
+     "title": "Global HR Compliance Specialist",
+     "url": "https://vanderlande.wd3.myworkdayjobs.com/en-US/careers/job/Pune-India/Global-HR-Compliance-Specialist_JR37851-2"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Daventry",
      "title": "Maintenance Manager",
      "url": "https://vanderlande.wd3.myworkdayjobs.com/en-US/careers/job/Daventry/Maintenance-Manager_JR36820-2"
@@ -28461,16 +28531,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "London",
-     "title": "Construction Manager UK&I (Automated Systems Installation)",
-     "url": "https://vanderlande.wd3.myworkdayjobs.com/en-US/careers/job/London/Construction-Leader-UK-I_JR36874-1"
+     "location": "London, United Kingdom",
+     "title": "Integration Engineer",
+     "url": "https://vanderlande.wd3.myworkdayjobs.com/en-US/careers/job/London-United-Kingdom/Integration-Engineer_JR38252-1"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "London, United Kingdom",
-     "title": "Integration Engineer",
-     "url": "https://vanderlande.wd3.myworkdayjobs.com/en-US/careers/job/London-United-Kingdom/Integration-Engineer_JR38252-1"
+     "location": "London",
+     "title": "Construction Manager UK&I (Automated Systems Installation)",
+     "url": "https://vanderlande.wd3.myworkdayjobs.com/en-US/careers/job/London/Construction-Leader-UK-I_JR36874-1"
     },
     {
      "comp": null,
@@ -28671,7 +28741,7 @@
    ]
   },
   "[\"veritone\", \"wd1\", \"Veritone_Career_Site\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -28690,7 +28760,7 @@
    ]
   },
   "[\"volarisgroup\", \"wd3\", \"Intellicene\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -28709,7 +28779,7 @@
    ]
   },
   "[\"wastequip\", \"wd108\", \"Wastequip_Careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -28735,7 +28805,7 @@
    ]
   },
   "[\"wellsky\", \"wd1\", \"WellSkyCareers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -28789,7 +28859,7 @@
    ]
   },
   "[\"workday\", \"wd5\", \"Workday\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -28969,16 +29039,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Medium Enterprise Account Executive, Customer Base",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Medium-Enterprise-Account-Executive--Customer-Base_JR-0110836"
+     "location": "United Kingdom, London",
+     "title": "Account Executive Customer Base Majors Accounts PBS",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Account-Executive-Customer-Base-Majors-Accounts-PBS_JR-0112004-1"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "3 Locations",
-     "title": "Large Enterprise Customer Base Account Executive",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-San-Francisco/Large-Enterprise-Customer-Base-Account-Executive_JR-0111062"
+     "location": "2 Locations",
+     "title": "Medium Enterprise Account Executive, Customer Base",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Medium-Enterprise-Account-Executive--Customer-Base_JR-0110836"
     },
     {
      "comp": null,
@@ -29007,13 +29077,6 @@
      "location": "USA, GA, Atlanta",
      "title": "Medium Enterprise Account Executive, Customer Base",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-GA-Atlanta/Medium-Enterprise-Account-Executive--Customer-Base_JR-0110902"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "Finland, Helsinki",
-     "title": "Senior Enterprise Account Executive, Customer Base",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Finland-Helsinki/Senior-Enterprise-Account-Executive--Customer-Base_JR-0111929-1"
     },
     {
      "comp": null,
@@ -29243,6 +29306,13 @@
      "comp": null,
      "jd": "",
      "location": "2 Locations",
+     "title": "Account Executive Customer Base, Large Enterprise - Public Services Housing UKI",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Account-Executive-Customer-Base--Large-Enterprise---Public-Services-UKI_JR-0111944"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "2 Locations",
      "title": "Senior Account Executive - Platform (Workday Extend and Workday Data Cloud)",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Senior-Account-Executive---Platform--Workday-Extend-and-Workday-Data-Cloud-_JR-0111547"
     },
@@ -29354,13 +29424,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Costa Rica",
-     "title": "Junior Business Analyst, Accounting Growth Support Team",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Costa-Rica/Junior-Business-Analyst--Accounting-Growth-Support-Team_JR-0111773"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "2 Locations",
      "title": "Sr Services Executive - Dirigeant sup\u00e9rieur des services",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Canada-QC-Montreal/Sr-Services-Executive---Dirigeant-suprieur-des-services_JR-0111014"
@@ -29410,13 +29473,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "3 Locations",
-     "title": "Principal Business Analyst, Source to Pay",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal-Business-Analyst--Source-to-Pay_JR-0109544"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Australia, VIC, Melbourne",
      "title": "Principal Managing Partner",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Australia-VIC-Melbourne/Principal-Managing-Partner_JR-0110905-1"
@@ -29424,9 +29480,9 @@
     {
      "comp": null,
      "jd": "",
-     "location": "19 Locations",
-     "title": "Senior Partner Sales",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Senior-Partner-Sales_JR-0111146"
+     "location": "3 Locations",
+     "title": "Principal Business Analyst, Source to Pay",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal-Business-Analyst--Source-to-Pay_JR-0109544"
     },
     {
      "comp": null,
@@ -29441,6 +29497,13 @@
      "location": "United Kingdom, London",
      "title": "Solution Consultant",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Solution-Consultant_JR-0110760"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "19 Locations",
+     "title": "Senior Partner Sales",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Senior-Partner-Sales_JR-0111146"
     },
     {
      "comp": null,
@@ -29466,6 +29529,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Denmark, Copenhagen",
+     "title": "Sr Partner Alliances Manager",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Denmark-Copenhagen/Sr-Partner-Alliances-Manager_JR-0112002-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Singapore",
      "title": "Business Development Representative - Hong Kong",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Singapore/Business-Development-Representative---Hong-Kong_JR-0111386"
@@ -29487,13 +29557,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "DEU, Remote",
-     "title": "Senior HCM Solution Consultant - German Medium Enterprise (Mittelstand)",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/DEU-Remote/Senior-HCM-Solution-Consultant---German-Medium-Enterprise--Mittelstand-_JR-0110649"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Poland, Warsaw",
      "title": "Senior Project Manager, WSP Delivery",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Poland-Warsaw/Senior-Project-Manager--WSP-Delivery_JR-0109388"
@@ -29501,16 +29564,23 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Costa Rica",
-     "title": "Principal Business Analyst \u2013 Order-to-Cash",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Costa-Rica/Principal-Business-Analyst---Order-to-Cash_JR-0111562"
+     "location": "Japan, Tokyo",
+     "title": "Sr Solution Consultant - Adaptive Planning/FINS",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Japan-Tokyo/Sr-Solution-Consultant--Planning-_JR-0102980"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Japan, Tokyo",
-     "title": "Sr Solution Consultant - Adaptive Planning/FINS",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Japan-Tokyo/Sr-Solution-Consultant--Planning-_JR-0102980"
+     "location": "DEU, Remote",
+     "title": "Senior HCM Solution Consultant - German Medium Enterprise (Mittelstand)",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/DEU-Remote/Senior-HCM-Solution-Consultant---German-Medium-Enterprise--Mittelstand-_JR-0110649"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Costa Rica",
+     "title": "Principal Business Analyst \u2013 Order-to-Cash",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Costa-Rica/Principal-Business-Analyst---Order-to-Cash_JR-0111562"
     },
     {
      "comp": null,
@@ -29536,13 +29606,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Ireland, Dublin",
-     "title": "Principal Forward Deployed Engineer (FDE), Software Development",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Ireland-Dublin/Forward-Deployed-Engineer--FDE---Software-Development_JR-0111348"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "Japan, Tokyo",
      "title": "Success Plan Engagement Manager",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Japan-Tokyo/Sr-Success-Plan-Engagement-Manager_JR-0108860"
@@ -29550,9 +29613,9 @@
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Principal Product Manager, Spend Management (Finance Applications)",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal-Product-Manager--Spend-Management--Finance-Applications-_JR-0109850-1"
+     "location": "Ireland, Dublin",
+     "title": "Principal Forward Deployed Engineer (FDE), Software Development",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Ireland-Dublin/Forward-Deployed-Engineer--FDE---Software-Development_JR-0111348"
     },
     {
      "comp": null,
@@ -29565,8 +29628,8 @@
      "comp": null,
      "jd": "",
      "location": "2 Locations",
-     "title": "Regional Sales Director, Medium Enterprise Customer Base - FSI",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Regional-Sales-Director--FSI_JR-0111140"
+     "title": "Principal Product Manager, Spend Management (Finance Applications)",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal-Product-Manager--Spend-Management--Finance-Applications-_JR-0109850-1"
     },
     {
      "comp": null,
@@ -29574,6 +29637,13 @@
      "location": "Singapore",
      "title": "Sr Partner Manager, Regional System Integrators",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Singapore/Sr-Partner-Manager--Regional-System-Integrators_JR-0112013"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "2 Locations",
+     "title": "Regional Sales Director, Medium Enterprise Customer Base - FSI",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Regional-Sales-Director--FSI_JR-0111140"
     },
     {
      "comp": null,
@@ -29662,13 +29732,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Ireland, Dublin",
-     "title": "Business Development Representative Nordics (Norwegian, Swedish or Danish)",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Ireland-Dublin/Corporate-Sales-Development-Nordics--Norwegian--Swedish---Dutch-_JR-0095228"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "2 Locations",
      "title": "Senior Principal GTM Change Enablement",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/GTM-Change-Enablement-Senior-Principal_JR-0110724-1"
@@ -29697,16 +29760,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "53 Locations",
-     "title": "Financials Solutions Consultant - Professional Services",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-Remote/Senior-Financials-Solutions-Consultant---Professional-Services_JR-0109875"
+     "location": "USA, CA, Pleasanton",
+     "title": "Principal Product Manager, Enterprise Applications",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal-Product-Manager--Enterprise-Applications_JR-0108799"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "USA, CA, Pleasanton",
-     "title": "Principal Product Manager, Enterprise Applications",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Principal-Product-Manager--Enterprise-Applications_JR-0108799"
+     "location": "53 Locations",
+     "title": "Financials Solutions Consultant - Professional Services",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-Remote/Senior-Financials-Solutions-Consultant---Professional-Services_JR-0109875"
     },
     {
      "comp": null,
@@ -29767,6 +29830,20 @@
     {
      "comp": null,
      "jd": "",
+     "location": "Malaysia, Kuala Lumpur",
+     "title": "Enterprise Architect",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Malaysia-Kuala-Lumpur/Enterprise-Architect_JR-0112049"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "Hong Kong",
+     "title": "Enterprise Architect",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Hong-Kong/Enterprise-Architect_JR-0112050"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "USA, CA, Pleasanton",
      "title": "Distinguished Enterprise Technology Architect",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Distinguished-Enterprise-Technology-Architect_JR-0111115-2"
@@ -29823,16 +29900,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "Sweden, Stockholm",
-     "title": "Solution Consultant HCM (Presales)",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Sweden-Stockholm/Solution-Consultant-HCM--Presales-_JR-0110417"
+     "location": "2 Locations",
+     "title": "Compensation Business Partner P&T",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-GA-Atlanta/Compensation-Business-Partner-P-T_JR-0111186"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Compensation Business Partner P&T",
-     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-GA-Atlanta/Compensation-Business-Partner-P-T_JR-0111186"
+     "location": "Sweden, Stockholm",
+     "title": "Solution Consultant HCM (Presales)",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Sweden-Stockholm/Solution-Consultant-HCM--Presales-_JR-0110417"
     },
     {
      "comp": null,
@@ -29970,6 +30047,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "IND.Pune",
+     "title": "Machine Learning Engineer",
+     "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/INDPune/Machine-Learning-Engineer_JR-0111307-1"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "Canada, ON, Toronto",
      "title": "Enterprise DataOps & Governance Platform Product Owner",
      "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Canada-ON-Toronto/Enterprise-DataOps---Governance-Platform-Product-Owner_JR-0110858-1"
@@ -30082,7 +30166,7 @@
    ]
   },
   "[\"workiva\", \"wd503\", \"careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -30276,16 +30360,16 @@
     {
      "comp": null,
      "jd": "",
-     "location": "2 Locations",
-     "title": "Lead Customer Success Manager",
-     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/London/Lead-Customer-Success-Manager_R12773"
+     "location": "Hong Kong",
+     "title": "Partner & Alliances Director \u2014 Hong Kong & Taiwan",
+     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Hong-Kong/Partner---Alliances-Director---Hong-Kong---Taiwan_R12197"
     },
     {
      "comp": null,
      "jd": "",
-     "location": "Hong Kong",
-     "title": "Partner & Alliances Director \u2014 Hong Kong & Taiwan",
-     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Hong-Kong/Partner---Alliances-Director---Hong-Kong---Taiwan_R12197"
+     "location": "2 Locations",
+     "title": "Lead Customer Success Manager",
+     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/London/Lead-Customer-Success-Manager_R12773"
     },
     {
      "comp": null,
@@ -30307,13 +30391,6 @@
      "location": "2 Locations",
      "title": "Senior Sales Manager - GRC APAC",
      "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Sydney/Senior-Sales-Manager--GRC-_R12769"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "London",
-     "title": "Senior Solutions Consultant - Financial Services",
-     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/London/Senior-Solutions-Consultant---Financial-Services_R12540"
     },
     {
      "comp": null,
@@ -30374,6 +30451,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "2 Locations",
+     "title": "Customer Success Manager",
+     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/London/Customer-Success-Manager_R12790"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "USA - Remote",
      "title": "Product Marketing Operations Director",
      "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Product-Marketing-Operations-Director_R12867"
@@ -30382,22 +30466,8 @@
      "comp": null,
      "jd": "",
      "location": "2 Locations",
-     "title": "Customer Success Manager",
-     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/London/Customer-Success-Manager_R12790"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "2 Locations",
      "title": "Customer Success Manager-Spanish Speaking",
      "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Madrid/Customer-Success-Manager-Iberia_R12728"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "USA - Remote",
-     "title": "Senior Director of Strategic Planning and Analysis",
-     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Senior-Director-of-Strategic-Planning-and-Analysis_R12754-1"
     },
     {
      "comp": null,
@@ -30412,6 +30482,13 @@
      "location": "USA - Remote",
      "title": "Sales Manager - Governance, Risk & Compliance",
      "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Sales-Manager---Governance--Risk---Compliance_R12613"
+    },
+    {
+     "comp": null,
+     "jd": "",
+     "location": "USA - Remote",
+     "title": "Senior Director of Strategic Planning and Analysis",
+     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Senior-Director-of-Strategic-Planning-and-Analysis_R12754-1"
     },
     {
      "comp": null,
@@ -30465,13 +30542,6 @@
     {
      "comp": null,
      "jd": "",
-     "location": "3 Locations",
-     "title": "Solutions Architect",
-     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Remote---Netherlands/Solutions-Architect_R12376"
-    },
-    {
-     "comp": null,
-     "jd": "",
      "location": "2 Locations",
      "title": "Product Success Manager - GRC",
      "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Singapore/Product-Success-Manager---GRC_R12465"
@@ -30507,6 +30577,13 @@
     {
      "comp": null,
      "jd": "",
+     "location": "USA - Remote",
+     "title": "Principal BT Product Manager",
+     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Principal-BT-Product-Manager_R12705"
+    },
+    {
+     "comp": null,
+     "jd": "",
      "location": "2 Locations",
      "title": "Solutions Architect-GRC",
      "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Amsterdam/Solutions-Architect_R12322"
@@ -30517,13 +30594,6 @@
      "location": "2 Locations",
      "title": "Solutions Architect GRC-12 Month Fixed Term Contract",
      "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Amsterdam/Associate-Solutions-Architect-12-Month-Fixed-Term-Contract_R12451"
-    },
-    {
-     "comp": null,
-     "jd": "",
-     "location": "USA - Remote",
-     "title": "Principal BT Product Manager",
-     "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Principal-BT-Product-Manager_R12705"
     },
     {
      "comp": null,
@@ -30584,7 +30654,7 @@
    ]
   },
   "[\"xylem\", \"wd5\", \"xylem-careers\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -32255,7 +32325,7 @@
    ]
   },
   "[\"zoll\", \"wd5\", \"ZOLLMedicalCorp\"]": {
-   "read_at": "2026-12-08T04:40:04+00:00",
+   "read_at": "2026-12-08T12:12:11+00:00",
    "rows": [
     {
      "comp": null,
@@ -33170,5 +33240,5 @@
    ]
   }
  },
- "generated": "2026-12-08T04:40:04+00:00"
+ "generated": "2026-12-08T12:12:11+00:00"
 }
