@@ -28,6 +28,15 @@
    "url": "https://www.coreview.com/blog/five-microsoft-365-attack-vectors"
   },
   {
+   "date": "2026-11-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-07",
+   "headline": "CoreView launches free Tenant Observer for Microsoft 365",
+   "kind": "product",
+   "kind_rule": "launches",
+   "url": "https://www.coreview.com/news/coreview-launches-free-tenant-observer"
+  },
+  {
    "date": "2026-11-09",
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.coreview.com/blog/new-ai-threats-facing-microsoft-365-tenants"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Four Ways to Monitor Entra ID Conditional Access Policy Changes \u2013 Full Step-by-Step Instructions and Hidden Gaps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.coreview.com/blog/four-ways-to-monitor-entra-id-conditional-access-policy-changes"
   }
  ],
  "profile": {

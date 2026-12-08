@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "WeaveGrid provides a DERMS platform called DISCO that gives utilities visibility and pinpoint control of local grid capacity wherever constraints hit. The software sends individualized signals to EVs, home batteries, and other flexible loads to align electric loads with network capacity. WeaveGrid operates distribution optimization programs that are meant to be cost-effective and support load growth on existing infrastructure.",
+   "WeaveGrid describes itself as an ecosystem enabler that helps utilities manage rapid load growth without overbuilding the grid. The company takes a grid-first approach to help utilities manage growth, improve the customer experience, and avoid unnecessary infrastructure upgrades."
+  ],
+  "quote": {
+   "text": "DISCO aligns electric loads with network capacity from the bottom up.",
+   "url": "https://www.weavegrid.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.weavegrid.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.weavegrid.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.weavegrid.com/"
+   ],
+   [
+    "https://www.weavegrid.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

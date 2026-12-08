@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "What happens after an accessibility audit?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/what-happens-after-an-accessibility-audit/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://granicus.com/blog/the-new-shape-of-digital-government-nominations-now-open-for-the-2027-granicus-digital-government-awards/"
-  },
-  {
-   "date": "2026-09-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Building a future where every experience leads to better outcomes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/building-a-future-where-every-experience-leads-to-better-outcomes/"
   }
  ],
  "profile": {

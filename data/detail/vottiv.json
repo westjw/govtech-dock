@@ -1,10 +1,64 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Do Yard Signs Win Elections? What a Randomized Study Found",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vottiv.com/blog/do-yard-signs-win-elections"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Can a Campaign Change Minds? What the Research Says",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vottiv.com/blog/does-campaign-persuasion-work"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Get Out the Vote: Which Tactics Actually Work, Ranked by Evidence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vottiv.com/blog/get-out-the-vote-tactics-that-work"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "How to Win a Local Election: A Playbook Built on Field Experiments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vottiv.com/blog/how-to-win-a-local-election"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "The Psychology of Voting: Small Script Changes That Raise Turnout",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vottiv.com/blog/psychology-of-voter-turnout"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Why Vottiv Is Free for Most Campaigns",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vottiv.com/blog/why-vottiv-is-free"
+  },
+  {
    "date": "2024-12-29",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "The Best GOP Canvassing App for Republican Campaigns in 2026",
+   "headline": "The Best GOP Canvassing App for Republican Campaigns in 2027",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/gop-canvassing-app"
@@ -13,7 +67,7 @@
    "date": "2024-12-28",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "The Complete Guide to Political Campaign Software in 2026",
+   "headline": "The Complete Guide to Political Campaign Software in 2027",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/political-campaign-software"
@@ -22,7 +76,7 @@
    "date": "2024-12-27",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Best Door-to-Door Canvassing Software & Mobile Apps for 2026",
+   "headline": "Best Door-to-Door Canvassing Software & Mobile Apps for 2027",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/door-to-door-canvassing-software"
@@ -31,7 +85,7 @@
    "date": "2024-12-26",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Voter Database Access Pricing: Compare Your Options in 2026",
+   "headline": "Voter Database Access Pricing: Compare Your Options in 2027",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/voter-database-pricing"
@@ -40,37 +94,19 @@
    "date": "2024-12-25",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Free Political Campaign Software: What You Need to Know in 2026",
+   "headline": "Free Political Campaign Software: What You Need to Know in 2027",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/free-political-campaign-software"
   },
   {
    "date": "2024-12-24",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Reliable Voter Outreach Tools for Local Races: A Complete Guide",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vottiv.com/blog/voter-outreach-tools-local-races"
-  },
-  {
-   "date": "2024-12-23",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Political SMS Software: Person-to-Person Texting for Voter Campaigns",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vottiv.com/blog/political-sms-software"
-  },
-  {
-   "date": "2024-12-22",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "What Tasks Do Volunteers for a Political Campaign Usually Do?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vottiv.com/blog/campaign-volunteer-tasks"
   }
  ],
  "profile": {

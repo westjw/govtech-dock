@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-11-24",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-11-23",
    "headline": "Visit us at the Swedish Road Safety Days",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-11-23",
    "headline": "Sensys Gatso \u2013 Expects a strong end to the year",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "Queensland Contract Highlighted Across Key Industry Media",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-10-01",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "Visit Sensys Gatso at the Australasian Road Safety Conference!",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-09-25",
-   "date_source": "time",
+   "date_source": "index-text",
    "first_seen": "2026-11-10",
    "headline": "Interview with CEO Lewis Miller",
    "kind": "press",

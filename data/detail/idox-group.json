@@ -108,5 +108,33 @@
    "kind_rule": "as Chief",
    "url": "https://www.idoxgroup.com/news/jonathan-legdon-ceo-appointment/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Idox writes software for government bodies and for industry, built around processes that have to satisfy regulation. On the government side that means planning and building control, environmental health and licensing, with further products for elections, social services and health information.",
+   "The regulatory case management line stretches across planning, building control, environmental health, trading standards, licensing and public sector housing. It is offered in the cloud or on premise, with a reporting layer that shows current operational figures. A second business handles address data, keeping records in the British Standard format and distributing national gazetteer datasets. Services can add their own local records with unique property and street reference numbers, so crews can be sent to places the national dataset does not list.",
+   "The customer base is local authorities across the United Kingdom. The gazetteer system is described as being in use at half of Great Britain's emergency services. Recent news announces a new chief executive as the company moves into private ownership."
+  ],
+  "quote": {
+   "text": "Our specialist software solutions power the performance of government and industry, driving productivity and a better experience for everyone.",
+   "url": "https://www.idoxgroup.com/about-us/"
+  },
+  "sources": [],
+  "paragraph_sources": [
+   [
+    "https://www.idoxgroup.com"
+   ],
+   [
+    "https://www.idoxgroup.com/solutions/regulatory-services/",
+    "https://www.idoxgroup.com/solutions/address-data-solutions/emergency-services"
+   ],
+   [
+    "https://www.idoxgroup.com/solutions/regulatory-services/",
+    "https://www.idoxgroup.com/solutions/address-data-solutions/emergency-services",
+    "https://www.idoxgroup.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

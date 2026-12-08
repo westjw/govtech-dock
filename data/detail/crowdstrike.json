@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "LLM-Assisted Campaign Against Apereo CAS Demonstrates Iterative AI Capabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-observed-llm-assisted-campaign-against-apereo-cas/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "CrowdStrike Integrates SGNL into Falcon to Advance Continuous Identity",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-integrates-sgnl-into-falcon/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/patch-tuesday-analysis-november-2026/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-25",
-   "headline": "CrowdStrike Accelerates the Shift to the Agentic SOC",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-leader-2026-gartner-mq-isoc/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "index-text",
-   "first_seen": "2026-11-26",
-   "headline": "Securing Employees\u2019 AI Use Requires a Unified Architecture",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/securing-employees-ai-use-requires-unified-architecture/"
   }
  ],
  "profile": {

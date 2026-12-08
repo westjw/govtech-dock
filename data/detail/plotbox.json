@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Funeral Home Chain of Custody and Cremation Management: Trust in Every Case",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://plotbox.com/blog/funeral-home-chain-of-custody-and-cremation-management"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://plotbox.com/blog/dont-lose-trust-a-better-way-to-manage-cemetery-trust-funds"
-  },
-  {
-   "date": "2026-02-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Why Enterprise Cemetery Operations Outgrow Legacy Technology",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://plotbox.com/blog/why-enterprise-cemetery-operations-outgrow-legacy-technology"
   }
  ],
  "profile": {

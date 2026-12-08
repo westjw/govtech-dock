@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "This year in FM trends: How lessons from 2026 should shape priorities for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/this-year-in-fm-trends-2026/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/the-three-big-questions-at-ifma-world-workplace-2026/"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Microsoft Ignite 2026: Your workplace in Microsoft 365",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/microsoft-ignite-2026/"
   }
  ],
  "profile": {

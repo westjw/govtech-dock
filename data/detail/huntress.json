@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "ARTEX Intrusions: Noisy Signs Defenders Can Spot | Huntress",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/detecting-artex-intrusions"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/handling-the-nist-800-171-rev-3-transition"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Detecting Timeroasting the Hard Way",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/detecting-timeroasting"
   }
  ],
  "profile": {

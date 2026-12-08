@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "How Accurate Are AI Skills Assessments? 7 Questions to Ask",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-assessment-accuracy"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "AI Skills Assessment for Reskilling Programs: Measure Before and After",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-assessment-for-reskilling"
+  },
+  {
    "date": "2026-12-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "AI Skills Test for Sales Roles: Scenarios and Scoring",
    "kind": "press",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Enterprise AI Readiness Assessment: What to Measure First",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "TestGorilla Alternatives for Hiring in the AI Era (2026)",
    "kind": "press",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Free AI Readiness Assessment Template (With Scoring)",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Codility Alternatives for Assessing AI Skills in 2026",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-fluency-test"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "AI Capability vs AI Readiness: What Each One Measures",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-capability-vs-ai-readiness"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "How to measure the ROI of AI upskilling",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-measure-ai-upskilling-roi"
   }
  ],
  "profile": {

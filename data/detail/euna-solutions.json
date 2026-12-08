@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "State of Alabama Streamlines Budgeting and Reporting Across Nearly 200 Agencies with Euna Budget",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/alabama-executive-budget-office-euna-budget/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eunasolutions.com/resources/avivo-minnesota-nonprofit-euna-budget/"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "How Are You Handling Direct Purchasing Processes Today?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/how-procurement-software-automates-direct-purchasing/"
   }
  ],
  "profile": {

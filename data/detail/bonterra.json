@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "What\u2019s next in social good?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/whats-next-in-social-good"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "Methodology: Bonterra\u2019s 2027 Predictions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bonterratech.com/blog/methodology-bonterras-2027-predictions"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bonterratech.com/blog/volunteer-recruitment"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "index-text",
-   "first_seen": "2026-10-07",
-   "headline": "8 creative fundraising goal tracker ideas to inspire your donors",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/fundraising-goal-tracker-ideas"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Being Bonterra: Juan Zapata on heritage as a building block and the power of \u201cwe\u201d",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bonterratech.com/blog/being-bonterra-juan-zapata-on-heritage-as-a-building-block-and-the-power-of-we"
   }
  ],
  "profile": {

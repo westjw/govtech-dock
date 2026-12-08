@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "The 2026 AI Threat Landscape: From AI-Assisted Cybercrime to Autonomous Attacks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/the-2026-ai-threat-landscape-from-ai-assisted-cybercrime-to-autonomous-attacks/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/ai-threat-report-monthly/"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Inside the Fraud Underground: Key Takeaways for Retail and Financial Services Teams",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/inside-the-fraud-underground-key-takeaways-for-retail-and-financial-services-teams/"
   }
  ],
  "profile": {

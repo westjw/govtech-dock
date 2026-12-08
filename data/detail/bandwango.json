@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "From Visitor Passes to Event Ticketing for Their Tourism Summit: How eXplore Lawrence Maximizes Their Bandwango License",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/from-visitor-passes-to-event-ticketing-for-their-tourism-summit-how-explore-lawrence-maximizes-their-bandwango-license"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "index-text",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/holiday-pass-ideas-that-drive-visitation-lessons-from-successful-destination-campaigns"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "index-text",
-   "first_seen": "2026-10-13",
-   "headline": "The Partnership Was There. The Proof Wasn't.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/the-partnership-was-there-the-proof-wasnt"
   }
  ],
  "profile": {

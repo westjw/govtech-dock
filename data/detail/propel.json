@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Holiday assistance programs that can help families this Christmas",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.propel.app/blog/holiday-assistance-programs-that-can-help-families-this-christmas/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Where to find free holiday food baskets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.propel.app/blog/where-to-find-free-holiday-food-baskets/"
+  },
+  {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Where to get a free or discounted Christmas tree",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "Need help paying rent? Here are options that can help",
    "kind": "press",
@@ -28,17 +46,8 @@
    "url": "https://www.propel.app/blog/help-paying-rent-options-that-can-help/"
   },
   {
-   "date": "2026-11-24",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "Propel and GiveDirectly $100 cash support FAQs: How it works, who\u2019s eligible, and more",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.propel.app/blog/give-directly-cash-transfers/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
+   "date": "2026-11-16",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What\u2019s changing with Medicaid in Ohio?",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What\u2019s changing with Medicaid in Louisiana?",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What\u2019s changing with Medicaid in Illinois?",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.propel.app/blog/what-is-changing-with-medicaid-in-california/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Propel is sending $1 million to SNAP families missing benefits this Thanksgiving",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.propel.app/blog/thanskgiving-bridge-fund/"
   }
  ],
  "profile": {

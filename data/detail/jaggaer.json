@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Demand Forecasts Only Work If Your Suppliers Are Ready: Onboard Now, Scale Later",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/supplier-onboarding-before-demand-upswing"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jaggaer.com/blog/gulf-petrochemical-procurement-priorities"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "What Are AI Workers? From AI Assistant to AI Workforce in Procurement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/what-are-ai-workers"
   }
  ],
  "profile": {

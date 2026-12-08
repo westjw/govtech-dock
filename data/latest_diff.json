@@ -1,76 +1,90 @@
 {
-  "date": "2026-12-07",
-  "previous": "2026-12-06",
+  "date": "2026-12-08",
+  "previous": "2026-12-07",
   "changes": [
     {
-      "company": "City Detect",
-      "id": "city-detect",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Executive (Remote)"
-    },
-    {
-      "company": "The Weather Company",
-      "id": "the-weather-company",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Senior Technical Account Manager (Andover, MA)"
-    },
-    {
-      "company": "Neology",
-      "id": "neology",
+      "company": "Recycle Track Systems (RTS)",
+      "id": "recycle-track-systems",
       "from": "None found",
-      "to": "Yes",
-      "note": "Business Development Manager, neoF (Austin, Texas, Uni)"
+      "to": "Sales (non-AE)",
+      "note": "Strategic Partnership Manager (Key only"
     },
     {
-      "company": "Qualifacts",
-      "id": "qualifacts",
+      "company": "BusPatrol",
+      "id": "buspatrol",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Vice President, Revenue Operations only"
+    },
+    {
+      "company": "Citylogix",
+      "id": "citylogix",
+      "from": "None found",
+      "to": "Sales (non-AE)",
+      "note": "Responsable de la r\u00e9ussite client  only"
+    },
+    {
+      "company": "Avolve Software",
+      "id": "avolve-software",
       "from": "Yes",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "FIDO Tech",
-      "id": "fido-tech",
+      "company": "PSTrax",
+      "id": "pstrax",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "TeamGenius",
+      "id": "teamgenius",
+      "from": "Sales (non-AE)",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Trilliant",
+      "id": "trilliant",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "Copenhagen Optimization",
-      "id": "copenhagen-optimization",
+      "company": "FAIRTIQ",
+      "id": "fairtiq",
       "from": "None found",
       "to": "Sales (non-AE)",
-      "note": "Director of Sales, EMEA only"
+      "note": "Head of Strategic Accounts only"
     },
     {
-      "company": "Clearfield",
-      "id": "clearfield",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
+      "company": "Campspot",
+      "id": "campspot",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Director, Customer Success only"
     },
     {
-      "company": "EverTrue",
-      "id": "evertrue",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "EBSCO Information Services",
-      "id": "ebsco-information-services",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Sr Account Executive, Corporate"
-    },
-    {
-      "company": "Cribl, Inc",
-      "id": "cribl-inc",
+      "company": "ADB SAFEGATE",
+      "id": "adb-safegate",
       "from": "Yes",
       "to": "Unknown",
-      "note": "HTTP 404 for https://boards-api.greenhou"
+      "note": "page scan found no listings"
+    },
+    {
+      "company": "GE Vernova",
+      "id": "ge-vernova",
+      "from": "Unknown",
+      "to": "Yes",
+      "note": "AE-type role (page scan) [page scan - verify]"
+    },
+    {
+      "company": "Tellabs",
+      "id": "tellabs",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Sales Account Executive ENT - West (Dallas, TX, US)"
     }
   ]
 }

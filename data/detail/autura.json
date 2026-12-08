@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "What Unclaimed Vehicles Say About a Community",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.autura.com/insights/what-unclaimed-vehicles-say-about-a-community"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Autura Statement on Recent Las Vegas Towing Coverage",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-09-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "What Public Safety Agencies Are Prioritizing for Next Fiscal Year\u2019s Budget",
    "kind": "press",
@@ -91,22 +100,13 @@
    "url": "https://www.autura.com/insights/a-q-and-a-about-m-and-a-in-the-towing-industry"
   },
   {
-   "date": "2026-08-14",
+   "date": "2026-08-17",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "2026 State of Towing Report Is Coming Soon: Share Your Data and Help Shape the Industry",
+   "headline": "Why We Rebuilt Autura Marketplace",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.autura.com/insights/2026-state-of-towing-report-is-coming-soon-share-your-data-and-help-shape-the-industry"
-  },
-  {
-   "date": "2026-08-11",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "From Tow to Title: How Connected Municipal Impound Lots Are More Efficient and Profitable",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.autura.com/insights/from-tow-to-title-how-connected-municipal-impound-lots-are-more-efficient-and-profitable"
+   "url": "https://www.autura.com/insights/why-we-rebuilt-autura-marketplace"
   }
  ],
  "profile": {

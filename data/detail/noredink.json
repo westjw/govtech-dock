@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "NoRedInk is a writing platform built for Grades 3 to 12 that helps teachers deliver writing instruction through modeling, scaffolding, practice, and feedback. The platform includes adaptive skill-building exercises, lightweight writing prompts, scaffolded essays, and guided reviews that give students practice opportunities. It also offers a Language Support Suite with translations, simplified definitions, and text-to-speech to help English learners access grade-level writing tasks.",
+   "A dedicated elementary version for Grades 3 to 5 provides adaptive exercises, video-based tutorials, and flexible diagnostics tied to standards. NoRedInk Premium is sold only to schools and districts rather than to individual homeschool users or parents."
+  ],
+  "quote": {
+   "text": "NoRedInk is used in 60% of US school districts",
+   "url": "https://www.noredink.com/product/elementary-grades-3-5/"
+  },
+  "sources": [
+   {
+    "url": "https://www.noredink.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noredink.com/product/overview/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noredink.com/product/read-write-reason/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noredink.com/product/elementary-grades-3-5/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.noredink.com"
+   ],
+   [
+    "https://www.noredink.com/product/elementary-grades-3-5/",
+    "https://www.noredink.com/product/read-write-reason/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Enrollment Conversion Rate: How to Improve Inquiry-to-Enrollment Conversion",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/enrollment-conversion-rate/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "What Is a Nontraditional Student? How Colleges Can Recruit and Support Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/nontraditional-students/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "What Is Reverse Transfer? How It Works for Colleges and Students",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/reverse-transfer/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Enrollment Forecasting: How Colleges Predict Enrollment and Plan Ahead",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/enrollment-forecasting-2/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/admissions-metrics-kpis/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Digital Transformation in Higher Education: Strategy, Examples, and Roadmap",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/digital-transformation-in-higher-education/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-05",
-   "headline": "College Enrollment Statistics: Trends, Demographics, and Predictions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/college-enrollment-statistics/"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-01",
-   "headline": "Enrollment Workflows in Higher Education: A Guide to Optimization",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-enrollment-workflow-optimization/"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-01",
-   "headline": "How AI Improves Multilingual Student Support in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/https-goedmo-com-ai-multilingual-student-support/"
   }
  ],
  "profile": {

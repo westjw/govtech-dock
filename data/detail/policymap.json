@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Same Data, Smarter Questions: How AI Is Changing Library Strategic Planning",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "http://www.policymap.com/blog/how-ai-is-changing-library-strategic-planning"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "json-ld",
    "first_seen": "2026-11-23",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "http://www.policymap.com/blog/california-state-libraries-policymap-webinar"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "A Deeper Look at Gerrymandering",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "http://www.policymap.com/blog/a-deeper-look-at-gerrymandering"
   }
  ],
  "profile": {

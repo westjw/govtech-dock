@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "Why \"on time\" means something different for operations than for you, the passenger",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.airportlabs.com/post/why-on-time-means-something-different-for-operations-than-for-you-the-passenger"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.airportlabs.com/post/fids-offline-mode-what-happens-when-the-flight-data-stops"
-  },
-  {
-   "date": "2026-08-14",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "FIDS Resilience: What Happens to Your Screens When One Component Fails",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.airportlabs.com/post/fids-resilience-what-happens-to-your-screens-when-one-component-fails"
   }
  ],
  "profile": {

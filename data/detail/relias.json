@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "How to Implement Behavioral Health Compliance Best Practices",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/behavioral-health-compliance"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Crisis Response Planning: A Guide for Behavioral Health Providers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/crisis-response-planning"
+  },
+  {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "How to Conduct Preference Assessments in ABA Settings",
    "kind": "press",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Autism Social Skills Training: Evidence-Based Strategies and Examples",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Help Your Clients Get the Most Out of ABA Parent Training",
    "kind": "press",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "The Impact of Collective Trauma and How Behavioral Health Organizations Can Help",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Elopement in Children With Autism",
    "kind": "press",
@@ -47,7 +65,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "How to Become a Trauma-Informed Organization",
    "kind": "press",
@@ -56,7 +74,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "How to Use Elicit-Provide-Elicit in Motivational Interviewing",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.relias.com/blog/oars-motivational-interviewing"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "How to Improve Patient Experience (and Healthcare System Performance)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/how-to-improve-patient-experience-and-healthcare-system-performance"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-10",
-   "headline": "Ambulatory Surgery Center Marketing: Strategies to Grow Your ASC",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/ambulatory-surgery-center-marketing"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-07",
+   "headline": "Inside the Black Box: Understanding How Command Center Works",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sewerai.com/resources/inside-the-black-box-understanding-how-command-center-works"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "card-date",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sewerai.com/resources/how-to-evaluate-an-ai-sewer-inspection-vendor"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "card-date",
-   "first_seen": "2026-09-28",
-   "headline": "SewerAI Launches Command Center: Turning Inspection Data Into Reports, Maps, and Rehab Plans in Minutes",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.sewerai.com/resources/sewerai-launches-command-center"
   }
  ],
  "profile": {

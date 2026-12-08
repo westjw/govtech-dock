@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "How public sector leaders can control AI token costs and prevent budget overruns",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.elastic.co/blog/public-sector-ai-token-cost-control"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.elastic.co/blog/elastic-cloud-serverless-now-available-azure-toronto"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Java4Shell Remote Code Execution (RCE) Vulnerability - CVE-2026-114938",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.elastic.co/blog/java4shell-remote-code-execution-rce-vulnerability"
   }
  ],
  "profile": {

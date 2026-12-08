@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Merge and 3verest partner to offer Merge PACS, VNA, MUV, and Cardio in 3verest sovereign private cloud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.merative.com/newsroom/3verest-partnership"
+  },
+  {
    "date": "2026-11-29",
    "date_source": "json-ld",
    "first_seen": "2026-11-29",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Introducing",
    "url": "https://www.merative.com/blog/introducing-truven-meridian-a-new-way-to-put-the-power-of-truven-to-work"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Merge Community Snapshot: Your 5-minute recap for September 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.merative.com/newsroom/merge-community-snapshot-september-2026"
   }
  ],
  "profile": {

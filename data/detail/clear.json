@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "CLEAR Travel Tips: How Early Should You Get to the Airport?",
    "kind": "press",

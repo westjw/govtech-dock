@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Healthcare finance system readiness: reporting, process, or software?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/healthcare-finance-system-readiness-check/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "How Morning Brew Inc. moves to a two-day close as it scales",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/how-morning-brew-inc-moves-to-a-two-day-close-as-it-scales/"
+  },
+  {
    "date": "2026-12-04",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Growing fast but short on cash? The cash flow challengesfacing professional services firms",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/warehouse-management-system/"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "A buyer\u2019s guide to enterprise business intelligence (BI) solutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/enterprise-bi-solutions/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "card-date",
-   "first_seen": "2026-11-18",
-   "headline": "Medicaid work requirement: how to stress-test a behavioral health revenue forecast",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/behavioral-health-medicaid-work-requirement-revenue-stress-test/"
   }
  ]
 }

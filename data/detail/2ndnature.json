@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Stormwater BMP Performance Tracking: Measures and Methods",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/stormwater-bmp-performance-tracking-measures-and-methods/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Water Stewardship Data Platforms for Clearer Reporting",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/water-stewardship-data-platforms-for-clearer-reporting/"
+  },
+  {
    "date": "2026-12-06",
    "date_source": "json-ld",
    "first_seen": "2026-12-06",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/stormwater-compliance-dashboard-features-for-permit-tracking/"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Stormwater Scenario Planning Software for Comparing Results",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-scenario-planning-software-for-comparing-results/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "GIS software for MS4 permits: examples linking inspections to assets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/gis-software-for-ms4-permits-examples-linking-inspections-to-assets/"
   }
  ],
  "profile": {

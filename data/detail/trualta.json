@@ -1,112 +1,112 @@
 {
  "news": [
   {
-   "date": "2026-12-03",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "\u201cI Need To Vent\u201d: Where Caregivers Can Talk Honestly",
+   "first_seen": "2026-12-08",
+   "headline": "How To Find Elder Care Services Near Me",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/i-need-to-vent-caregivers-talk-honestly/"
+   "url": "https://www.trualta.com/resources/blog/how-to-find-elder-care-services-near-me/"
   },
   {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "\u201cI Don\u2019t Want To Be A Caregiver Anymore\u201d",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/i-dont-want-to-be-a-caregiver-anymore/"
-  },
-  {
-   "date": "2026-12-03",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Equipment For Stroke Patients At Home",
+   "first_seen": "2026-12-08",
+   "headline": "Top 10 Activities For Seniors With Dementia",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/equipment-for-stroke-patients-at-home/"
+   "url": "https://www.trualta.com/resources/blog/top-10-activities-for-seniors-with-dementia/"
   },
   {
-   "date": "2026-12-03",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Trualta Caregiver Forum: Support, Advice & Community",
+   "first_seen": "2026-12-08",
+   "headline": "The Patient Bill Of Rights Explained For Caregivers",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/trualta-caregiver-forum-support-advice-community/"
+   "url": "https://www.trualta.com/resources/blog/the-patient-bill-of-rights-explained-for-caregivers/"
   },
   {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Nature-Inspired Sensory Activities For Dementia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/nature-inspired-sensory-activities-for-dementia/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "How To Track Dementia Behaviors And Find The Trigger",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/how-to-track-dementia-behavior-find-trigger/"
-  },
-  {
-   "date": "2026-12-02",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Activities For Grandchildren And Grandparents With Dementia",
+   "first_seen": "2026-12-08",
+   "headline": "Dementia And Being Mean To Family: What Helps And What Does Not",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/activities-for-dementia-patients-their-grandchildren/"
+   "url": "https://www.trualta.com/resources/blog/dementia-and-being-mean-to-family-what-helps-what-doesnt/"
   },
   {
-   "date": "2026-12-02",
+   "date": "2026-12-08",
    "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Best Activities For Dementia Patients To Stay Engaged",
+   "first_seen": "2026-12-08",
+   "headline": "Bed Rails For Seniors: When They Help And When They Are Dangerous",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/best-activities-for-dementia-patients-to-stay-engaged/"
+   "url": "https://www.trualta.com/resources/blog/bed-rails-for-seniors/"
   },
   {
-   "date": "2026-12-02",
+   "date": "2026-12-07",
    "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Rocker Knives: Cutting Food With One Hand",
+   "first_seen": "2026-12-07",
+   "headline": "10 Signs Death Is Near In Dementia: A Caregiver\u2019s Guide",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/rocker-knife-cutting-food-hand/"
+   "url": "https://www.trualta.com/resources/blog/10-signs-death-is-near-dementia-caregiver-guide/"
   },
   {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "How Much Do Family Members Get Paid For Caregiving?",
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Is A Portable Wheelchair Ramp Safe For Everyday Use?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/how-much-do-family-members-get-paid-for-caregiving/"
+   "url": "https://www.trualta.com/resources/blog/is-a-portable-wheelchair-ramp-safe-for-everyday-use/"
   },
   {
-   "date": "2026-12-02",
-   "date_source": "time",
-   "first_seen": "2026-12-02",
-   "headline": "Grief Quotes For Caregivers",
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "How Much Does a Hospital Bed Rental Cost?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/grief-quotes-for-caregivers/"
+   "url": "https://www.trualta.com/resources/blog/how-much-does-hospital-bed-rental-cost/"
   },
   {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "Anoxic Brain Injury: How Long Does Recovery Take?",
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Transfer Pole vs. Grab Bars: Which Is Better for Home Mobility?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/anoxic-brain-injury-how-long-does-recovery-take/"
+   "url": "https://www.trualta.com/resources/blog/transfer-pole-vs-grab-bars-which-better-for-home-mobility/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "What To Say To Someone With Cancer: A Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/what-to-say-to-someone-with-cancer-a-guide/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "On National Cancer Survivors Day, We Celebrate Caregivers Too",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/on-national-cancer-survivor-day-we-celebrate-caregivers-too/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Autistic Pride Day: How Caregivers Can Show Up",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/autistic-pride-day-how-caregivers-can-show-up/"
   }
  ],
  "profile": {

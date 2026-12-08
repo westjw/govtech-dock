@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-04",
+   "headline": "Myth vs. reality: 10 Myths about AI in critical event management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.everbridge.com/blog/10-risks-shaping-resilience-in-2027/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -26,15 +35,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.everbridge.com/blog/the-readiness-gap-how-poor-handoffs-slow-organizational-resilience/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Myth vs. reality: 10 Myths about AI in critical event management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.everbridge.com/blog/10-risks-shaping-resilience-in-2027/"
   },
   {
    "date": "2026-11-04",

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "5 ways smarter inspection targeting improves your combined ratio",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nearmap.com/blog/5-ways-smarter-inspection-targeting-improves-your-combined-ratio"
+  },
+  {
    "date": "2026-11-04",
    "date_source": "json-ld",
    "first_seen": "2026-11-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nearmap.com/blog/accurate-materials-pricing-through-itel-total-price"
-  },
-  {
-   "date": "2026-08-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Nearmap Labs: Your transport to the future of property intelligence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nearmap.com/blog/nearmap-labs-your-transport-to-the-future-of-property-intelligence"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Getting quotes just got easier",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/whats-new-getting-quotes-just-got-easier"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/what-ai-means-to-municipal-procurement"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Stand Out To Government Buyers: Takeaways From The TXShare Office Hours Session",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/stand-out-to-government-buyers-takeaways-from-the-txshare-office-hours-session"
   }
  ],
  "profile": {

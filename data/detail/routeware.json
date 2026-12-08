@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "Food Waste Collection Rounds Only Pay Off When the Caddies Come Out",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://routeware.com/blog/food-waste-collection-rounds-for-uk-councils/"
+  },
+  {
    "date": "2026-11-26",
    "date_source": "index-text",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://routeware.com/resources/news/smart-technologies-help-municipalities-optimize-waste-collection-routes-and-reduce-costs/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Waste Management Analytics: What to Track and How AI Can Help",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://routeware.com/blog/waste-management-analytics-what-to-track-how-ai-helps/"
   }
  ],
  "profile": {

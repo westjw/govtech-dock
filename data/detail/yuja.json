@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "Upper Iowa University Adopts YuJa Verity to Facilitate Scalable Assessment Integrity December 7, 2026 | < 1 min read",
+   "kind": "contract",
+   "kind_rule": "Adopts",
+   "url": "https://www.yuja.com/blog/news/upper-iowa-university-yuja-verity/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Adopts",
    "url": "https://www.yuja.com/blog/news/santa-monica-college-yuja-civicguard/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "YuJa EqualGround v26.8.0 Release \u2013 Expanded LiveFix Capabilities, A New Office Add-In, and More\u2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.yuja.com/blog/yuja-equalground-v26-8-0-release/"
   }
  ],
  "profile": {

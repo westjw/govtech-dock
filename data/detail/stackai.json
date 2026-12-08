@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "time",
+   "first_seen": "2026-12-07",
+   "headline": "Streamline Vendor Procurement and Onboarding With StackAI and Asana",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.stackai.com/blog/streamline-vendor-procurement-and-onboarding-with-stackai-and-asana"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "time",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.stackai.com/blog/mcp-for-regulated-enterprises"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Build What Your Workflow Needs With Custom Actions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.stackai.com/blog/build-what-your-workflow-needs-with-custom-actions"
   }
  ],
  "profile": {

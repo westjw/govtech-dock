@@ -1,8 +1,35 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Accelerating Vector Search in the Lakehouse with Vector Optimization",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/accelerating-vector-search-lakehouse-vector-optimization"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "How Verana Health accelerated clinical research and patient treatments with Databricks Genie",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-verana-health-accelerated-clinical-research-and-patient-treatments-databricks-genie"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/ltap-action-lakebase-postgres-now-supports-real-time-analytics-live-operational-data"
+  },
+  {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Fair and adaptive admission control for multi-tenant systems",
    "kind": "press",
@@ -11,7 +38,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "How to read Unity Catalog Iceberg tables on GCP",
    "kind": "press",
@@ -20,7 +47,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "How partners use Lakebase Postgres branching on Azure Databricks",
    "kind": "press",
@@ -29,7 +56,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
    "kind": "press",
@@ -65,7 +92,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Reaching for the right tool: A practitioner's guide to ad-tech data collaboration",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/build-end-end-ml-workflows-genie-code"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "Incremental rewind with Spark Declarative Pipelines",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/incremental-rewind-spark-declarative-pipelines"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "How we ship terabyte LLM models 50x faster",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-we-ship-terabyte-llm-models-50x-faster"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Scaling oncology data extraction with Databricks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/scaling-oncology-data-extraction-databricks"
   }
  ],
  "profile": {

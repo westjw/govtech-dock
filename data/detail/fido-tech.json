@@ -1,10 +1,37 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "FIDO Tech recognised as an Oxford Gold Standard Internship Host for 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fido.tech/news/fido-tech-awarded-iso-14001-certification-for-commitment-to-environmental-excellence-2/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-08",
+   "headline": "FIDO Tech recognised as an Oxford Gold Standard Internship Host for 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fido.tech/news/fido-tech-recognised-as-an-oxford-gold-standard-internship-host-for-2026/"
+  },
+  {
+   "date": "2026-11-26",
+   "date_source": "card-date",
+   "first_seen": "2026-12-07",
+   "headline": "Tom Norman joins FIDO Tech as Business Development Manager for the UK and APAC Diane Fagan Nov 26, 2026 Read 2 min",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://fido.tech/news/tom-norman-joins-fido-tech-as-business-development-manager-for-the-uk-and-apac/"
+  },
+  {
    "date": "2026-10-30",
    "date_source": "card-date",
    "first_seen": "2026-10-31",
-   "headline": "FIDO Tech awarded ISO 14001 certification for commitment to environmental excellence",
+   "headline": "FIDO Tech awarded ISO 14001 certification for commitment to environmental excellence Matt Green Oct 30, 2026 Read 3 min",
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/news/fido-tech-awarded-iso-14001-certification-for-commitment-to-environmental-excellence/"
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://fido.tech/news/mobilize-non-leak-staff-and-unlock-hidden-field-resource/"
-  },
-  {
-   "date": "2026-07-21",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "Mobilize non-leak staff and unlock hidden field resource",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://fido.tech/articles/blog/mobilize-non-leak-staff-and-unlock-hidden-field-resource/"
-  },
-  {
-   "date": "2026-07-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Alex Leyland joins FIDO Tech as Operations Director",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://fido.tech/news/alex-leyland-fido-operations-director/"
-  },
-  {
-   "date": "2026-07-14",
-   "date_source": "card-date",
-   "first_seen": "2026-09-10",
-   "headline": "Alex Leyland joins FIDO Tech as Operations Director",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://fido.tech/articles/news/alex-leyland-fido-operations-director/"
   }
  ],
  "profile": {

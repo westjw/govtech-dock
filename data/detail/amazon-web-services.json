@@ -99,5 +99,48 @@
    "kind_rule": null,
    "url": "https://aws.amazon.com/blogs/media/tackling-next-gen-stats-how-aws-is-using-ai-to-advance-sports-analytics-with-the-nfl/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Amazon Web Services sells cloud computing and artificial intelligence services, offered as a catalog of more than 240 of them. Its buyers range from startups to enterprises, and the company says it has been at this for 20 years. The site also sorts what it sells by industry.",
+   "The service runs on a global footprint the company puts at 124 Availability Zones inside 39 geographic regions. North America accounts for 31 of those zones across nine regions, plus 31 edge network locations and three edge cache locations. The North American list includes an AWS GovCloud region.",
+   "On top of raw infrastructure, AWS packages products for particular jobs, such as Amazon Connect Customer for customer experience work. For smaller companies it points to ready-to-deploy tools that automate repetitive tasks, improve customer interactions and generate content. Its AI services are priced pay-as-you-go."
+  ],
+  "quote": {
+   "text": "The AWS Cloud spans 124 Availability Zones within 39 Geographic Regions",
+   "url": "https://aws.amazon.com"
+  },
+  "sources": [
+   {
+    "url": "https://aws.amazon.com",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://aws.amazon.com/smart-business/solutions/artificial-intelligence-small-medium-business/?nc2=h_dsc_ex_s4",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://aws.amazon.com/products/developer-tools/agent-toolkit-for-aws/?nc2=h_dsc_ex_s5",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://aws.amazon.com/products/connect/customer/?nc2=h_prod_fs_cnct",
+    "fetched_on": "2026-09-03"
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://aws.amazon.com"
+   ],
+   [
+    "https://aws.amazon.com"
+   ],
+   [
+    "https://aws.amazon.com/products/connect/customer/?nc2=h_prod_fs_cnct",
+    "https://aws.amazon.com/smart-business/solutions/artificial-intelligence-small-medium-business/?nc2=h_dsc_ex_s4"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

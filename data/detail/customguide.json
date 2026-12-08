@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CustomGuide offers customizable, LMS-ready training courses covering compliance, security, drugs and alcohol, bias and diversity, and professional skills topics. The company also provides branded cheat sheets, an AI-assisted course builder, skill assessments, and SCORM-compliant exports as part of an all-in-one training platform. Customers can customize and share these cheat sheets with their own logo for onboarding and everyday reference.",
+   "The homepage states the company is used by over 3,000 organizations, including schools and public libraries that left testimonials about the training."
+  ],
+  "quote": {
+   "text": "Like Canva \u2014 but for Courses.",
+   "url": "https://www.customguide.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.customguide.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.customguide.com/about-us",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.customguide.com/",
+    "https://www.customguide.com/about-us"
+   ],
+   [
+    "https://www.customguide.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

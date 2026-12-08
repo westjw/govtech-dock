@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "After the AI hype: Is your university ready for 2027?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.terminalfour.com/blog/posts/after-the-ai-hype-is-your-university-ready-for-2027.html"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.terminalfour.com/blog/posts/ai-recommendations-the-trust-gap-your-website-cant-fill-alone.html"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "Celebrating 100 years? Give people something to talk about",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.terminalfour.com/blog/posts/celebrating-100-years-give-people-something-to-talk-about.html"
   }
  ],
  "profile": {

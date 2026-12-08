@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-07",
+   "headline": "GE Vernova secures contract to support reliable electricity supply for Newfoundland and Labrador",
+   "kind": "contract",
+   "kind_rule": "secures contract",
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-contract-support-reliable-electricity-supply-newfoundland"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "card-date",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gevernova.com/news/press-releases/ge-vernova-continues-wind-energy-expansion-germany-new-order-stadtwerke-heidenheim"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "card-date",
-   "first_seen": "2026-11-06",
-   "headline": "GE Vernova to support India\u2019s energy transition with 6 GW HVDC transmission project",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-support-india-energy-transition-6-gw-hvdc-transmission-project"
   }
  ]
 }

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-11-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-09",
+   "headline": "75 Ways to Build Classroom Community.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.briskteaching.com/post/75-ways-to-build-classroom-community"
+  },
+  {
    "date": "2026-10-15",
    "date_source": "json-ld",
    "first_seen": "2026-10-16",
@@ -35,15 +44,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.briskteaching.com/post/how-brisk-fits-any-classroom"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "75 Ways to Build Classroom Community.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.briskteaching.com/post/75-ways-to-build-classroom-community"
   },
   {
    "date": "2026-09-11",

@@ -108,5 +108,47 @@
    "kind_rule": null,
    "url": "https://fairtiq.com/en/knowledge-hub/press-releases/fairtiq-and-partners-gain-major-recognition-at-transport-ticketing-global-2026-for-mobile-pay-as-you-go-excellence"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "A passenger opens the app at the start of a journey and closes it at the end, without naming an origin, a destination or a fare zone. The fare charged is the cheapest one available for the route actually travelled.",
+   "Operators choose how to deploy it, launching the ready-made app, embedding the technology in an app they already run, or commissioning a tailored build. The app handles check-in and check-out, check-in and be-out, and be-in and be-out models. A tap product runs on the same backend for riders who cannot or would rather not travel with a smartphone. Operators also get dashboards covering travel patterns, behaviour and network performance.",
+   "FAIRTIQ was founded in 2016 in Bern, Switzerland. It counts more than 150 people on staff and is run by co-founder Gian-Mattia Schucan alongside Co-CEO Anne Mellano. For public buyers in Britain, the company publishes a Net Zero commitment for 31 December 2045 under Procurement Policy Note 06/21."
+  ],
+  "quote": {
+   "text": "The easiest public transport ticket for travellers.",
+   "url": "https://fairtiq.com"
+  },
+  "sources": [
+   {
+    "url": "https://fairtiq.com",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://fairtiq.com/en/products",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://fairtiq.com/en/knowledge-hub/tag/case-study",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://fairtiq.com/en/about-us",
+    "fetched_on": "2026-09-03"
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://fairtiq.com"
+   ],
+   [
+    "https://fairtiq.com/en/products"
+   ],
+   [
+    "https://fairtiq.com/en/about-us"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

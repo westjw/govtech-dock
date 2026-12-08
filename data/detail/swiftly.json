@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "How KC Streetcar replaced its CAD/AVL system with Swiftly in twelve weeks, just in time for the World Cup",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.goswift.ly/blog/kc-streetcar-case-study"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/transforming-transit-with-high-quality-data"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "Get started with transit data therapy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.goswift.ly/blog/3-lessons-from-hundreds-of-data-therapy-sessions"
   }
  ],
  "profile": {

@@ -37,6 +37,15 @@
    "url": "https://www.augintel.us/resources/allegheny-county-dhs-uses-nlp-to-unlock-the-data-in-case-notes-saving-caseworkers-time-better-serving-families"
   },
   {
+   "date": "2026-10-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-07",
+   "headline": "Unlocking the Unstructured: How Narrative Analytics is Completing the Promise of Data Driven Child Welfare",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.augintel.us/blog/unlocking-the-unstructured-how-narrative-analytics-is-completing-the-promise-of-data-driven-child-welfare"
+  },
+  {
    "date": "2026-09-24",
    "date_source": "near-h1",
    "first_seen": "2026-10-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.augintel.us/posts/risk-stratification-and-rate-negotiation-augmented-by-clinical-nlp-by-dr-kristine-mccoy"
-  },
-  {
-   "date": "2024-08-20",
-   "date_source": "near-h1",
-   "first_seen": "2026-09-05",
-   "headline": "Rising social risk in patients with serious mental illness (and other complex conditions) by Dr. Kristine McCoy",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.augintel.us/posts/rising-social-risk-in-patients-with-serious-mental-illness-and-other-complex-conditions-dr-kristine-mccoy"
   }
  ],
  "profile": {

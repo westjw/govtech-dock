@@ -108,5 +108,50 @@
    "kind_rule": null,
    "url": "https://www.quorum.us/blog/the-2026-lame-duck-session-what-can-still-pass-before-the-new-congress/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Quorum sells software to government affairs and public affairs teams, putting policy research and campaign execution in one system. Its stated buyers range from Fortune 500 companies to growing nonprofits. The company puts the count at more than 2,000 public affairs teams.",
+   "The tracking side follows legislation and regulation across Congress, all 50 states, select countries, and the European Union. A patented assistant called Quincy runs across the product. A CRM built for public affairs records engagements with legislators and their staff. Grassroots teams get customizable action centers with built-in texting and email. PAC teams can handle daily operations and file state and federal compliance reports.",
+   "Published case studies describe how the Sierra Club tracks bills in all 50 states. Another covers the Air Force Office of Legislative Affairs, which faced knowledge gaps as action officers rotated positions. On security, the company states SOC 2 Type II certification and compliance with GDPR and CCPA."
+  ],
+  "quote": {
+   "text": "Track legislation, regulations, and conversation on Capitol Hill.",
+   "url": "https://www.quorum.us"
+  },
+  "sources": [
+   {
+    "url": "https://www.quorum.us",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://www.quorum.us/about/why-quorum/",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://www.quorum.us/solutions/legislative-tracking/",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://www.quorum.us/solutions/grassroots-advocacy/",
+    "fetched_on": "2026-09-03"
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.quorum.us",
+    "https://www.quorum.us/about/why-quorum/",
+    "https://www.quorum.us/solutions/grassroots-advocacy/"
+   ],
+   [
+    "https://www.quorum.us/about/why-quorum/"
+   ],
+   [
+    "https://www.quorum.us",
+    "https://www.quorum.us/about/why-quorum/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

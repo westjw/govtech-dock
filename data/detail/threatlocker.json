@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "4 steps to turn cybersecurity compliance requirements into enforceable controls",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/4-steps-to-turn-cybersecurity-compliance-requirements-into-enforceable-controls"
+  },
+  {
    "date": "2026-12-04",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "How to build a robust lights-out checklist",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/more-than-10-new-ransomware-groups-emerge-in-30-days-whats-driving-the-surge"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "card-date",
-   "first_seen": "2026-11-17",
-   "headline": "How to reduce alert fatigue without missing real threats",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/how-to-reduce-alert-fatigue-without-missing-real-threats"
   }
  ],
  "profile": {

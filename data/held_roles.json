@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07",
+ "generated": "2026-12-08",
  "roles": [
   {
    "id": "agiloft::Enterprise Account Executive - Southeast::2398dec1",
@@ -262,19 +262,6 @@
    "source": "ats"
   },
   {
-   "id": "blackbaud::Sales Enterprise Account Executive, Social Impact - Canada::a31f45b5",
-   "opening_id": "blackbaud::Sales Enterprise Account Executive, Social Impact - Canada",
-   "company": "Blackbaud",
-   "company_id": "blackbaud",
-   "title": "Sales Enterprise Account Executive, Social Impact - Canada",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Remote - Canada",
-   "url": "https://blackbaud.wd1.myworkdayjobs.com/en-US/ExternalCareers/job/Remote---Canada/Enterprise-Account-Executive_R0014638",
-   "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
    "id": "bonterra::EA-Account Executive, National Campaigns::276f8780",
    "opening_id": "bonterra::EA-Account Executive, National Campaigns",
    "company": "Bonterra",
@@ -285,32 +272,6 @@
    "location": "Remote, United States",
    "url": "https://bonterra.wd1.myworkdayjobs.com/en-US/bonterratech/job/Remote-United-States/EA-Account-Executive--National-Campaigns_R2026-0403",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "cloudflare::Account Executive - Startups, Nordics (opens in a new tab) Sales \u00b7 , Sweden Today Date posted:::dae5c0da",
-   "opening_id": "cloudflare::Account Executive - Startups, Nordics (opens in a new tab) Sales \u00b7 , Sweden Today Date posted:",
-   "company": "Cloudflare",
-   "company_id": "cloudflare",
-   "title": "Account Executive - Startups, Nordics (opens in a new tab) Sales \u00b7 , Sweden Today Date posted:",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "December 7, 2026",
-   "url": "https://boards.greenhouse.io/cloudflare/jobs/8370889?gh_jid=8370889",
-   "first_seen": "2026-12-07",
-   "source": "ats"
-  },
-  {
-   "id": "cloudflare::Senior Account Executive - Digital Natives and Startups, Sweden (opens in a new tab) Sales \u00b7 , Sweden Today Date posted:::36f6458a",
-   "opening_id": "cloudflare::Senior Account Executive - Digital Natives and Startups, Sweden (opens in a new tab) Sales \u00b7 , Sweden Today Date posted:",
-   "company": "Cloudflare",
-   "company_id": "cloudflare",
-   "title": "Senior Account Executive - Digital Natives and Startups, Sweden (opens in a new tab) Sales \u00b7 , Sweden Today Date posted:",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "December 7, 2026",
-   "url": "https://boards.greenhouse.io/cloudflare/jobs/8418877?gh_jid=8418877",
-   "first_seen": "2026-12-07",
    "source": "ats"
   },
   {
@@ -496,6 +457,19 @@
    "source": "ats"
   },
   {
+   "id": "diligent::Solutions Sales Director - Risk & Audit (Spanish Speaking)::ed6d5151",
+   "opening_id": "diligent::Solutions Sales Director - Risk & Audit (Spanish Speaking)",
+   "company": "Diligent (BoardDocs)",
+   "company_id": "diligent",
+   "title": "Solutions Sales Director - Risk & Audit (Spanish Speaking)",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Office: London",
+   "url": "https://diligent.wd115.myworkdayjobs.com/en-US/Diligent_Careers/job/Office--London/Solutions-Sales-Director---Risk---Audit--Spanish-Speaking-_R-100561",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "diligent::Solutions Sales Executive II::090acf84",
    "opening_id": "diligent::Solutions Sales Executive II",
    "company": "Diligent (BoardDocs)",
@@ -636,6 +610,19 @@
    "location": "Dublin, Ireland",
    "url": "https://emeacareers-docusign.icims.com/jobs/30531/login",
    "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "docusign-inc::Account Executive, Small to Medium Business Install::2c7b0b08",
+   "opening_id": "docusign-inc::Account Executive, Small to Medium Business Install",
+   "company": "Docusign Inc.",
+   "company_id": "docusign-inc",
+   "title": "Account Executive, Small to Medium Business Install",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Seattle, Washington",
+   "url": "https://uscareers-docusign.icims.com/jobs/29773/login",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -847,16 +834,198 @@
    "source": "ats"
   },
   {
-   "id": "fiserv::Account Manager::3f554520",
+   "id": "fiserv::Account Manager::c44a0896",
    "opening_id": "fiserv::Account Manager",
    "company": "Fiserv",
    "company_id": "fiserv",
    "title": "Account Manager",
    "quota_carrying": true,
    "is_us": true,
+   "location": "Milwaukee, Wisconsin, United States of America",
+   "url": "https://careers.fiserv.com/us/en/job/R-10406787/Account-Manager",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager -Fort Meyers ,FL::6d463168",
+   "opening_id": "fiserv::Account Manager -Fort Meyers ,FL",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager -Fort Meyers ,FL",
+   "quota_carrying": true,
+   "is_us": true,
    "location": "Remote, Florida",
-   "url": "https://careers.fiserv.com/us/en/job/R-10406947/Account-Manager",
-   "first_seen": "2026-12-07",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408290/Account-Manager-Fort-Meyers-FL",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager -Jacksonville, FL::113280f8",
+   "opening_id": "fiserv::Account Manager -Jacksonville, FL",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager -Jacksonville, FL",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, Florida",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408295/Account-Manager-Jacksonville-FL",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager -Tampa, FL::fd80d516",
+   "opening_id": "fiserv::Account Manager -Tampa, FL",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager -Tampa, FL",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, Florida",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408291/Account-Manager-Tampa-FL",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager Orlando, FL::99424f9a",
+   "opening_id": "fiserv::Account Manager Orlando, FL",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager Orlando, FL",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, Florida",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408292/Account-Manager-Orlando-FL",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager- Cleveland, OH::81339bd2",
+   "opening_id": "fiserv::Account Manager- Cleveland, OH",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager- Cleveland, OH",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, Ohio",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408299/Account-Manager-Cleveland-OH",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager- Detroit, MI::82f57a7c",
+   "opening_id": "fiserv::Account Manager- Detroit, MI",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager- Detroit, MI",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, Michigan",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408298/Account-Manager-Detroit-MI",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager- Los Angeles, CA::10439275",
+   "opening_id": "fiserv::Account Manager- Los Angeles, CA",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager- Los Angeles, CA",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, California",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408296/Account-Manager-Los-Angeles-CA",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager- Minneapolis, MN::268c0ee9",
+   "opening_id": "fiserv::Account Manager- Minneapolis, MN",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager- Minneapolis, MN",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, Minnesota",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408304/Account-Manager-Minneapolis-MN",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager- Sacramento, CA::de3cbe94",
+   "opening_id": "fiserv::Account Manager- Sacramento, CA",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager- Sacramento, CA",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, California",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408297/Account-Manager-Sacramento-CA",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager- Seattle,WA::23c6e406",
+   "opening_id": "fiserv::Account Manager- Seattle,WA",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager- Seattle,WA",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, Washington",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408300/Account-Manager-Seattle-WA",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager-Fort Worth, TX::a0e3860c",
+   "opening_id": "fiserv::Account Manager-Fort Worth, TX",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager-Fort Worth, TX",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, Texas",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408303/Account-Manager-Fort-Worth-TX",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager-Long Island, NY::ce3ece82",
+   "opening_id": "fiserv::Account Manager-Long Island, NY",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager-Long Island, NY",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, New York",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408301/Account-Manager-Long-Island-NY",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager-New Orleans, LA::5c3257a1",
+   "opening_id": "fiserv::Account Manager-New Orleans, LA",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager-New Orleans, LA",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, Louisiana",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408302/Account-Manager-New-Orleans-LA",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "fiserv::Account Manager-Washington, DC::b58504d1",
+   "opening_id": "fiserv::Account Manager-Washington, DC",
+   "company": "Fiserv",
+   "company_id": "fiserv",
+   "title": "Account Manager-Washington, DC",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote, District of Columbia",
+   "url": "https://careers.fiserv.com/us/en/job/R-10408305/Account-Manager-Washington-DC",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -987,19 +1156,6 @@
    "location": "Jefferson City, Missouri, United States of America",
    "url": "https://careers.fiserv.com/us/en/job/R-10404120/SC-Outside-Sales-Representative-Springfield",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Sales Executive (m/w/d) \u2013 Digital Payment Solutions::916d0dd4",
-   "opening_id": "fiserv::Sales Executive (m/w/d) \u2013 Digital Payment Solutions",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Sales Executive (m/w/d) \u2013 Digital Payment Solutions",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Remote, Germany",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407400/Sales-Executive-m-w-d-Digital-Payment-Solutions",
-   "first_seen": "2026-11-29",
    "source": "ats"
   },
   {
@@ -1380,16 +1536,16 @@
    "source": "ats"
   },
   {
-   "id": "harris::Territory Sales Manager - Labor & Delivery::be5f248d",
+   "id": "harris::Territory Sales Manager - Labor & Delivery::e75f66d4",
    "opening_id": "harris::Territory Sales Manager - Labor & Delivery",
    "company": "Harris",
    "company_id": "harris",
    "title": "Territory Sales Manager - Labor & Delivery",
    "quota_carrying": true,
    "is_us": null,
-   "location": "6 Locations",
+   "location": "14 Locations",
    "url": "https://harriscomputer.wd3.myworkdayjobs.com/en-US/1/job/Colorado-United-States/Regional-Sales-Manager_R0047447-2",
-   "first_seen": "2026-12-04",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -1429,6 +1585,19 @@
    "location": "",
    "url": "https://careers-hyland.icims.com/jobs/14963/account-executive---cross-industry-%28midwest%29/job?in_iframe=1",
    "first_seen": "2026-12-01",
+   "source": "ats"
+  },
+  {
+   "id": "hyland::Account Executive - Healthcare::076d38ba",
+   "opening_id": "hyland::Account Executive - Healthcare",
+   "company": "Hyland",
+   "company_id": "hyland",
+   "title": "Account Executive - Healthcare",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "",
+   "url": "https://careers-hyland.icims.com/jobs/14562/account-executive---healthcare/job?in_iframe=1",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -1575,6 +1744,19 @@
    "source": "ats"
   },
   {
+   "id": "ifs::Account Executive (Commercial), Benelux::65e78b17",
+   "opening_id": "ifs::Account Executive (Commercial), Benelux",
+   "company": "IFS (Ultimo)",
+   "company_id": "ifs",
+   "title": "Account Executive (Commercial), Benelux",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Nunspeet, Gelderland",
+   "url": "https://jobs.smartrecruiters.com/IFS1/744000165962744",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "ifs::Account Executive (Install Base)::a5cc92a8",
    "opening_id": "ifs::Account Executive (Install Base)",
    "company": "IFS (Ultimo)",
@@ -1715,6 +1897,19 @@
    "location": "London, England",
    "url": "https://jobs.smartrecruiters.com/IFS1/744000131717429",
    "first_seen": "2026-09-27",
+   "source": "ats"
+  },
+  {
+   "id": "ifs::Account Executive \u2013 Strategic Accounts (Install Base), Benelux::cc33439f",
+   "opening_id": "ifs::Account Executive \u2013 Strategic Accounts (Install Base), Benelux",
+   "company": "IFS (Ultimo)",
+   "company_id": "ifs",
+   "title": "Account Executive \u2013 Strategic Accounts (Install Base), Benelux",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Nunspeet, Gelderland",
+   "url": "https://jobs.smartrecruiters.com/IFS1/744000165963408",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -1900,6 +2095,19 @@
    "source": "ats"
   },
   {
+   "id": "ifs::Sales Director, Key Accounts - Nordics::6da44fc8",
+   "opening_id": "ifs::Sales Director, Key Accounts - Nordics",
+   "company": "IFS (Ultimo)",
+   "company_id": "ifs",
+   "title": "Sales Director, Key Accounts - Nordics",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Oslo",
+   "url": "https://jobs.smartrecruiters.com/IFS1/744000165981398",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "ifs::Sales Executive - AI solutions::293df12c",
    "opening_id": "ifs::Sales Executive - AI solutions",
    "company": "IFS (Ultimo)",
@@ -1910,19 +2118,6 @@
    "location": "Melbourne, Victoria",
    "url": "https://jobs.smartrecruiters.com/IFS1/744000145964504",
    "first_seen": "2026-09-27",
-   "source": "ats"
-  },
-  {
-   "id": "ifs::Senior Account Executive (Commercial), Benelux::3f3a64d1",
-   "opening_id": "ifs::Senior Account Executive (Commercial), Benelux",
-   "company": "IFS (Ultimo)",
-   "company_id": "ifs",
-   "title": "Senior Account Executive (Commercial), Benelux",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Nunspeet, Gelderland",
-   "url": "https://jobs.smartrecruiters.com/IFS1/744000163335419",
-   "first_seen": "2026-11-24",
    "source": "ats"
   },
   {
@@ -1975,19 +2170,6 @@
    "location": "London, England",
    "url": "https://jobs.smartrecruiters.com/IFS1/744000156011500",
    "first_seen": "2026-10-17",
-   "source": "ats"
-  },
-  {
-   "id": "ifs::Senior Account Executive \u2013 Strategic Accounts (Install Base), Benelux::92fbec49",
-   "opening_id": "ifs::Senior Account Executive \u2013 Strategic Accounts (Install Base), Benelux",
-   "company": "IFS (Ultimo)",
-   "company_id": "ifs",
-   "title": "Senior Account Executive \u2013 Strategic Accounts (Install Base), Benelux",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Nunspeet, Gelderland",
-   "url": "https://jobs.smartrecruiters.com/IFS1/744000162558799",
-   "first_seen": "2026-11-20",
    "source": "ats"
   },
   {
@@ -2079,6 +2261,19 @@
    "location": "London",
    "url": "https://www.comeet.com/jobs/kaltura/E2.00D/account-manager-education/58.37D",
    "first_seen": "2026-11-30",
+   "source": "ats"
+  },
+  {
+   "id": "kaltura-inc::Education Account Manager::4a20ba3f",
+   "opening_id": "kaltura-inc::Education Account Manager",
+   "company": "Kaltura Inc",
+   "company_id": "kaltura-inc",
+   "title": "Education Account Manager",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Israel",
+   "url": "https://www.comeet.com/jobs/kaltura/E2.00D/education-account-manager/25.571",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -2446,6 +2641,19 @@
    "source": "ats"
   },
   {
+   "id": "motorola-solutions::Account Manager - Software::2da19d6b",
+   "opening_id": "motorola-solutions::Account Manager - Software",
+   "company": "Motorola Solutions",
+   "company_id": "motorola-solutions",
+   "title": "Account Manager - Software",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Florida Remote Work",
+   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Florida-Remote-Work/Senior-Account-Manager---Software_R70658",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "motorola-solutions::Channel Account Executive - French speaker::ccf22705",
    "opening_id": "motorola-solutions::Channel Account Executive - French speaker",
    "company": "Motorola Solutions",
@@ -2576,19 +2784,6 @@
    "source": "ats"
   },
   {
-   "id": "motorola-solutions::Mid-Market Account Executive \u2013 Cloud Software Sales::d0dc104d",
-   "opening_id": "motorola-solutions::Mid-Market Account Executive \u2013 Cloud Software Sales",
-   "company": "Motorola Solutions",
-   "company_id": "motorola-solutions",
-   "title": "Mid-Market Account Executive \u2013 Cloud Software Sales",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Chicago, IL, More...",
-   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Chicago-IL/Mid-Market-Account-Executive---Cloud-Software-Sales_R68439",
-   "first_seen": "2026-09-30",
-   "source": "ats"
-  },
-  {
    "id": "motorola-solutions::Regional Sales Director - CAM - DACH::f234954a",
    "opening_id": "motorola-solutions::Regional Sales Director - CAM - DACH",
    "company": "Motorola Solutions",
@@ -2651,6 +2846,19 @@
    "location": "Denmark Offsite (ZDK99), More...",
    "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Denmark-Offsite-ZDK99/Regional-Sales-Manager---Scandinavia_R70932",
    "first_seen": "2026-11-20",
+   "source": "ats"
+  },
+  {
+   "id": "motorola-solutions::Regional Sales Manager, Partnerships Development::307fb58f",
+   "opening_id": "motorola-solutions::Regional Sales Manager, Partnerships Development",
+   "company": "Motorola Solutions",
+   "company_id": "motorola-solutions",
+   "title": "Regional Sales Manager, Partnerships Development",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Ft. Lauderdale, FL (FL87), More...",
+   "url": "https://motorolasolutions.wd5.myworkdayjobs.com/en-US/Careers/job/Ft-Lauderdale-FL-FL87/Regional-Sales-Manager--Partnerships-Development_R71397",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -3070,19 +3278,6 @@
    "source": "ats"
   },
   {
-   "id": "oracle::Account Executive::c24612ee",
-   "opening_id": "oracle::Account Executive",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Account Executive",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "GENEVA, Switzerland",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352410",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
    "id": "oracle::Account Executive (Consulting)::0859a99a",
    "opening_id": "oracle::Account Executive (Consulting)",
    "company": "Oracle",
@@ -3148,19 +3343,6 @@
    "source": "ats"
   },
   {
-   "id": "oracle::Applications Sales Representative V::3392db3f",
-   "opening_id": "oracle::Applications Sales Representative V",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "Applications Sales Representative V",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351174",
-   "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
    "id": "oracle::Channel Sales Representative III::0a60ee35",
    "opening_id": "oracle::Channel Sales Representative III",
    "company": "Oracle",
@@ -3197,6 +3379,19 @@
    "location": "United States",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352115",
    "first_seen": "2026-12-04",
+   "source": "ats"
+  },
+  {
+   "id": "oracle::Corporate Account Executive, Consumer Services \u2014 NetSuite::1ebdd7fa",
+   "opening_id": "oracle::Corporate Account Executive, Consumer Services \u2014 NetSuite",
+   "company": "Oracle",
+   "company_id": "oracle",
+   "title": "Corporate Account Executive, Consumer Services \u2014 NetSuite",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Nashville, TN, United States",
+   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/353216",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -3265,19 +3460,6 @@
    "source": "ats"
   },
   {
-   "id": "oracle::NA Sales Representative - ERP Applications, Hi Tech::39b50050",
-   "opening_id": "oracle::NA Sales Representative - ERP Applications, Hi Tech",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "NA Sales Representative - ERP Applications, Hi Tech",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352752",
-   "first_seen": "2026-12-05",
-   "source": "ats"
-  },
-  {
    "id": "oracle::NA Sales Representative, Applications - Opower::46a3a909",
    "opening_id": "oracle::NA Sales Representative, Applications - Opower",
    "company": "Oracle",
@@ -3291,6 +3473,45 @@
    "source": "ats"
   },
   {
+   "id": "oracle::NA Sales Representative, Data Platform::3fa97a1d",
+   "opening_id": "oracle::NA Sales Representative, Data Platform",
+   "company": "Oracle",
+   "company_id": "oracle",
+   "title": "NA Sales Representative, Data Platform",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "United States",
+   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/346736",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "oracle::NA Sales Representative, Data Platform - Financial Services & Insurance::41888a5a",
+   "opening_id": "oracle::NA Sales Representative, Data Platform - Financial Services & Insurance",
+   "company": "Oracle",
+   "company_id": "oracle",
+   "title": "NA Sales Representative, Data Platform - Financial Services & Insurance",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Philadelphia, PA, United States",
+   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/345692",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "oracle::NetSuite - Regional Sales Director - Business Services vertical - West::5daabc71",
+   "opening_id": "oracle::NetSuite - Regional Sales Director - Business Services vertical - West",
+   "company": "Oracle",
+   "company_id": "oracle",
+   "title": "NetSuite - Regional Sales Director - Business Services vertical - West",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Austin, TX, United States",
+   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/351933",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "oracle::NetSuite Account Manager::352403fb",
    "opening_id": "oracle::NetSuite Account Manager",
    "company": "Oracle",
@@ -3300,19 +3521,6 @@
    "is_us": true,
    "location": "New York, NY, United States",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352233",
-   "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "oracle::NetSuite Account Manager - Chicago::6997728a",
-   "opening_id": "oracle::NetSuite Account Manager - Chicago",
-   "company": "Oracle",
-   "company_id": "oracle",
-   "title": "NetSuite Account Manager - Chicago",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Chicago, IL, United States",
-   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/352490",
    "first_seen": "2026-12-04",
    "source": "ats"
   },
@@ -3392,6 +3600,19 @@
    "location": "ZAPOPAN, JALISCO, Mexico",
    "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/349534",
    "first_seen": "2026-11-30",
+   "source": "ats"
+  },
+  {
+   "id": "oracle::Oracle NetSuite Corporate Account Executive - Healthcare, Hospitality, and Life Sciences::6e1b76db",
+   "opening_id": "oracle::Oracle NetSuite Corporate Account Executive - Healthcare, Hospitality, and Life Sciences",
+   "company": "Oracle",
+   "company_id": "oracle",
+   "title": "Oracle NetSuite Corporate Account Executive - Healthcare, Hospitality, and Life Sciences",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "United States",
+   "url": "https://eeho.fa.us2.oraclecloud.com/hcmUI/CandidateExperience/en/sites/CX_45001/job/346985",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -3677,19 +3898,6 @@
    "is_us": false,
    "location": "Paris, France",
    "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Paris-France/Global-Account-Manager_JR-023985",
-   "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "palo-alto-networks::Identity Account Executive - Carolinas::5736a813",
-   "opening_id": "palo-alto-networks::Identity Account Executive - Carolinas",
-   "company": "Palo Alto Networks",
-   "company_id": "palo-alto-networks",
-   "title": "Identity Account Executive - Carolinas",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "2 Locations",
-   "url": "https://paloaltonetworks.wd5.myworkdayjobs.com/en-US/panwexternalcareers/job/Charlotte-United-States-of-America/Identity-Account-Executive---Carolinas_JR-022586",
    "first_seen": "2026-11-30",
    "source": "ats"
   },
@@ -4708,6 +4916,19 @@
    "source": "ats"
   },
   {
+   "id": "precisely::Strategic Renewals Account Manager::4d58f79a",
+   "opening_id": "precisely::Strategic Renewals Account Manager",
+   "company": "Precisely",
+   "company_id": "precisely",
+   "title": "Strategic Renewals Account Manager",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "United States",
+   "url": "https://www.precisely.com/careers-and-culture/us-jobs/job/4759270005?gh_jid=4759270005",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "prepass::Account Executive::37c30e29",
    "opening_id": "prepass::Account Executive",
    "company": "PrePass",
@@ -4916,6 +5137,19 @@
    "source": "ats"
   },
   {
+   "id": "routeware::Account Executive - Private Haulers (Central)::d99f1589",
+   "opening_id": "routeware::Account Executive - Private Haulers (Central)",
+   "company": "Routeware",
+   "company_id": "routeware",
+   "title": "Account Executive - Private Haulers (Central)",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "",
+   "url": "https://ats.rippling.com/routeware-careers/jobs",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "samsara::Account Executive, Commercial - Mexico::cab5c273",
    "opening_id": "samsara::Account Executive, Commercial - Mexico",
    "company": "Samsara",
@@ -4939,32 +5173,6 @@
    "location": "Remote - Germany",
    "url": "https://www.samsara.com/company/careers/roles/8395384?gh_jid=8395384&gh_board=samsara",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "samsara::Core Account Executive - DACH::566022cf",
-   "opening_id": "samsara::Core Account Executive - DACH",
-   "company": "Samsara",
-   "company_id": "samsara",
-   "title": "Core Account Executive - DACH",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Remote - Germany",
-   "url": "https://www.samsara.com/company/careers/roles/8395114?gh_jid=8395114&gh_board=samsara",
-   "first_seen": "2026-11-24",
-   "source": "ats"
-  },
-  {
-   "id": "samsara::Core Account Executive - France::eacaee4d",
-   "opening_id": "samsara::Core Account Executive - France",
-   "company": "Samsara",
-   "company_id": "samsara",
-   "title": "Core Account Executive - France",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Remote - France",
-   "url": "https://www.samsara.com/company/careers/roles/8395112?gh_jid=8395112&gh_board=samsara",
-   "first_seen": "2026-11-24",
    "source": "ats"
   },
   {
@@ -4994,16 +5202,16 @@
    "source": "ats"
   },
   {
-   "id": "samsara::Customer Success Account Manager, Digital - German::6746f534",
+   "id": "samsara::Customer Success Account Manager, Digital - German::e5897de5",
    "opening_id": "samsara::Customer Success Account Manager, Digital - German",
    "company": "Samsara",
    "company_id": "samsara",
    "title": "Customer Success Account Manager, Digital - German",
    "quota_carrying": true,
    "is_us": false,
-   "location": "Remote - UK",
-   "url": "https://www.samsara.com/company/careers/roles/8353162?gh_jid=8353162&gh_board=samsara",
-   "first_seen": "2026-11-07",
+   "location": "Remote - Germany",
+   "url": "https://www.samsara.com/company/careers/roles/8417008?gh_jid=8417008&gh_board=samsara",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -5137,6 +5345,32 @@
    "source": "ats"
   },
   {
+   "id": "samsara::Specialist Seller - Enterprise Select - (AI Products)::18b4312d",
+   "opening_id": "samsara::Specialist Seller - Enterprise Select - (AI Products)",
+   "company": "Samsara",
+   "company_id": "samsara",
+   "title": "Specialist Seller - Enterprise Select - (AI Products)",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "Remote - CA; Remote - NY; Remote - OH; Remote - TX",
+   "url": "https://www.samsara.com/company/careers/roles/8325410?gh_jid=8325410&gh_board=samsara",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "samsara::Specialist Seller - Enterprise Select -(AI Products)::70c0ffa9",
+   "opening_id": "samsara::Specialist Seller - Enterprise Select -(AI Products)",
+   "company": "Samsara",
+   "company_id": "samsara",
+   "title": "Specialist Seller - Enterprise Select -(AI Products)",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "Remote - CA; Remote - NC",
+   "url": "https://www.samsara.com/company/careers/roles/8325411?gh_jid=8325411&gh_board=samsara",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "samsara::Specialist Seller, Enterprise Core (AI Products)::21d77ac8",
    "opening_id": "samsara::Specialist Seller, Enterprise Core (AI Products)",
    "company": "Samsara",
@@ -5160,6 +5394,32 @@
    "location": "Remote - CA; Remote - NC",
    "url": "https://www.samsara.com/company/careers/roles/8325409?gh_jid=8325409&gh_board=samsara",
    "first_seen": "2026-12-01",
+   "source": "ats"
+  },
+  {
+   "id": "samsara::Specialist Seller, Enterprise Select (AI Products)::60d0f099",
+   "opening_id": "samsara::Specialist Seller, Enterprise Select (AI Products)",
+   "company": "Samsara",
+   "company_id": "samsara",
+   "title": "Specialist Seller, Enterprise Select (AI Products)",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote - US",
+   "url": "https://www.samsara.com/company/careers/roles/7292081?gh_jid=7292081&gh_board=samsara",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "sap-concur::SAP Concur- Solution Sales Executive, Key Accounts::5ce2037e",
+   "opening_id": "sap-concur::SAP Concur- Solution Sales Executive, Key Accounts",
+   "company": "SAP Concur",
+   "company_id": "sap-concur",
+   "title": "SAP Concur- Solution Sales Executive, Key Accounts",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "",
+   "url": "https://jobs.sap.com/en/jobs/744000166023986/sap-concur-solution-sales-executive-key-accounts/",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -5251,6 +5511,19 @@
    "location": "Remote, Colombia",
    "url": "https://careers.snowflake.com/us/en/job/SNCOUS4A581F83CEF64033A7C8CDC157BC49F9EXTERNALENUS98F2F7E147FC41469F7288D68D7E2C0F/Account-Executive-Colombia",
    "first_seen": "2026-12-07",
+   "source": "ats"
+  },
+  {
+   "id": "snowflake::Account Executive, Enterprise Acquisition - Digital Natives::5efe80fd",
+   "opening_id": "snowflake::Account Executive, Enterprise Acquisition - Digital Natives",
+   "company": "Snowflake",
+   "company_id": "snowflake",
+   "title": "Account Executive, Enterprise Acquisition - Digital Natives",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Menlo Park, California, United States",
+   "url": "https://careers.snowflake.com/us/en/job/SNCOUSF183F06E510E4A26ACB4FCF9B852D0CBEXTERNALENUS47F5B7AFEB5640CCB5E92881B602A2F8/Account-Executive-Enterprise-Acquisition-Digital-Natives",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -5618,19 +5891,6 @@
    "source": "ats"
   },
   {
-   "id": "thomson-reuters::Sales Manager, Tax Mid-Market::9eeb37a3",
-   "opening_id": "thomson-reuters::Sales Manager, Tax Mid-Market",
-   "company": "Thomson Reuters",
-   "company_id": "thomson-reuters",
-   "title": "Sales Manager, Tax Mid-Market",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "",
-   "url": "https://thomsonreuters.wd5.myworkdayjobs.com/en-US/External_Career_Site/job/United-States-of-America-Ann-Arbor-Michigan/Sales-Manager--Tax-Mid-Market_JREQ206016",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
    "id": "thomson-reuters::Specialty Sales Executive, MLF::9f07f760",
    "opening_id": "thomson-reuters::Specialty Sales Executive, MLF",
    "company": "Thomson Reuters",
@@ -5761,6 +6021,19 @@
    "source": "ats"
   },
   {
+   "id": "trimble::Field Sales Representative, Vertrieb Region Nord Deutschland::a247ddcd",
+   "opening_id": "trimble::Field Sales Representative, Vertrieb Region Nord Deutschland",
+   "company": "Trimble",
+   "company_id": "trimble",
+   "title": "Field Sales Representative, Vertrieb Region Nord Deutschland",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Germany - Remote",
+   "url": "https://trimble.wd1.myworkdayjobs.com/en-US/TrimbleCareers/job/Germany---Remote/Field-Sales-Representative--Vertrieb-Region-Nord-Deutschland_R57062",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "trimble::Sales Manager - New Logo::f2e9b2ee",
    "opening_id": "trimble::Sales Manager - New Logo",
    "company": "Trimble",
@@ -5813,6 +6086,19 @@
    "source": "ats"
   },
   {
+   "id": "ukg::Account Executive (Inside Sales) - UK & DACH markets::c241bd35",
+   "opening_id": "ukg::Account Executive (Inside Sales) - UK & DACH markets",
+   "company": "UKG",
+   "company_id": "ukg",
+   "title": "Account Executive (Inside Sales) - UK & DACH markets",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Barcelona,Spain; Barcelona, Spain",
+   "url": "https://apply.ukg.com/careers/job/893397682786",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "ukg::Account Executive - Brazil::40f02911",
    "opening_id": "ukg::Account Executive - Brazil",
    "company": "UKG",
@@ -5822,19 +6108,6 @@
    "is_us": false,
    "location": "Brazil",
    "url": "https://apply.ukg.com/careers/job/893398235388",
-   "first_seen": "2026-10-21",
-   "source": "ats"
-  },
-  {
-   "id": "ukg::Account Executive - UKI Market::c241bd35",
-   "opening_id": "ukg::Account Executive - UKI Market",
-   "company": "UKG",
-   "company_id": "ukg",
-   "title": "Account Executive - UKI Market",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Barcelona,Spain; Barcelona, Spain",
-   "url": "https://apply.ukg.com/careers/job/893397682786",
    "first_seen": "2026-10-21",
    "source": "ats"
   },
@@ -5927,6 +6200,19 @@
    "location": "United States",
    "url": "https://apply.ukg.com/careers/job/893398637548",
    "first_seen": "2026-11-26",
+   "source": "ats"
+  },
+  {
+   "id": "ukg::Install Base Account Executive - Mid-market::b72405d4",
+   "opening_id": "ukg::Install Base Account Executive - Mid-market",
+   "company": "UKG",
+   "company_id": "ukg",
+   "title": "Install Base Account Executive - Mid-market",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "United States",
+   "url": "https://apply.ukg.com/careers/job/893399114369",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -6138,19 +6424,6 @@
    "source": "ats"
   },
   {
-   "id": "workday::Account Executive - Identity (Southeast)::1c190273",
-   "opening_id": "workday::Account Executive - Identity (Southeast)",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "Account Executive - Identity (Southeast)",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "5 Locations",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-GA-Atlanta/Account-Executive---Identity_JR-0111150",
-   "first_seen": "2026-11-21",
-   "source": "ats"
-  },
-  {
    "id": "workday::Account Executive - Identity - Canada::feb009ec",
    "opening_id": "workday::Account Executive - Identity - Canada",
    "company": "Workday",
@@ -6164,6 +6437,32 @@
    "source": "ats"
   },
   {
+   "id": "workday::Account Executive - Large Enterprise UKI, RHT::0342d893",
+   "opening_id": "workday::Account Executive - Large Enterprise UKI, RHT",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Account Executive - Large Enterprise UKI, RHT",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Account-Executive---Large-Enterprise-UKI--RHT_JR-0110676",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Account Executive Customer Base Majors Accounts PBS::cc00cfcd",
+   "opening_id": "workday::Account Executive Customer Base Majors Accounts PBS",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Account Executive Customer Base Majors Accounts PBS",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "United Kingdom, London",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Account-Executive-Customer-Base-Majors-Accounts-PBS_JR-0112004-1",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "workday::Account Executive Customer Base, Commercial RHT::de76436b",
    "opening_id": "workday::Account Executive Customer Base, Commercial RHT",
    "company": "Workday",
@@ -6174,6 +6473,19 @@
    "location": "United Kingdom, London",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Account-Executive-Customer-Base--Commercial-RHT_JR-0111976",
    "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Account Executive Customer Base, Large Enterprise - Public Services Housing UKI::6ea20c72",
+   "opening_id": "workday::Account Executive Customer Base, Large Enterprise - Public Services Housing UKI",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Account Executive Customer Base, Large Enterprise - Public Services Housing UKI",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Account-Executive-Customer-Base--Large-Enterprise---Public-Services-UKI_JR-0111944",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -6216,32 +6528,6 @@
    "source": "ats"
   },
   {
-   "id": "workday::Account Executive, Identity (Northeast)::795fb098",
-   "opening_id": "workday::Account Executive, Identity (Northeast)",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "Account Executive, Identity (Northeast)",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "10 Locations",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-NY-New-York-City/Account-Executive---Identity_JR-0111149",
-   "first_seen": "2026-11-05",
-   "source": "ats"
-  },
-  {
-   "id": "workday::Account Executive, oCFO::9eb19154",
-   "opening_id": "workday::Account Executive, oCFO",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "Account Executive, oCFO",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "13 Locations",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-TX-Austin/Account-Executive--oCFO_JR-0112267",
-   "first_seen": "2026-12-05",
-   "source": "ats"
-  },
-  {
    "id": "workday::Enterprise Account Executive - Financial Services Industry::64fdfb35",
    "opening_id": "workday::Enterprise Account Executive - Financial Services Industry",
    "company": "Workday",
@@ -6252,19 +6538,6 @@
    "location": "Singapore",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Singapore/Enterprise-Account-Executive---Financial-Services-Industry_JR-0111926-1",
    "first_seen": "2026-11-25",
-   "source": "ats"
-  },
-  {
-   "id": "workday::Enterprise Account Executive - Identity (C1.ai) - Financial Services::050b496e",
-   "opening_id": "workday::Enterprise Account Executive - Identity (C1.ai) - Financial Services",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "Enterprise Account Executive - Identity (C1.ai) - Financial Services",
-   "quota_carrying": true,
-   "is_us": null,
-   "location": "12 Locations",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Remote/Enterprise-Account-Executive---Identity--C1ai----Financial-Services_JR-0112170",
-   "first_seen": "2026-12-04",
    "source": "ats"
   },
   {
@@ -6294,6 +6567,19 @@
    "source": "ats"
   },
   {
+   "id": "workday::Large Enterprise Customer Base Healthcare Account Executive - Identity::e0fe0c5b",
+   "opening_id": "workday::Large Enterprise Customer Base Healthcare Account Executive - Identity",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Large Enterprise Customer Base Healthcare Account Executive - Identity",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "11 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Large-Enterprise-Customer-Base-Healthcare-Account-Executive---Identity_JR-0112360",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "workday::Medium Enterprise Account Executive - Identity (C1.ai) - Diversified Industries::aef12b8b",
    "opening_id": "workday::Medium Enterprise Account Executive - Identity (C1.ai) - Diversified Industries",
    "company": "Workday",
@@ -6304,6 +6590,45 @@
    "location": "15 Locations",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Medium-Enterprise-Account-Executive---Identity--C1ai----Diversified-Industries_JR-0112264",
    "first_seen": "2026-12-05",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Medium Enterprise Account Executive - Identity (C1.ai) - Financial Services::a78b83ff",
+   "opening_id": "workday::Medium Enterprise Account Executive - Identity (C1.ai) - Financial Services",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Medium Enterprise Account Executive - Identity (C1.ai) - Financial Services",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "14 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Enterprise-Account-Executive---Identity--C1ai----Financial-Services_JR-0112170",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Medium Enterprise Account Executive, Customer Base - (Tech & Media)::eb152062",
+   "opening_id": "workday::Medium Enterprise Account Executive, Customer Base - (Tech & Media)",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Medium Enterprise Account Executive, Customer Base - (Tech & Media)",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "3 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-UT-Salt-Lake-City/Medium-Enterprise-Account-Executive--Customer-Based----Tech---Media-_JR-0111962",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
+   "id": "workday::Medium Enterprise Account Executive, Customer Base - MFG::eb15a417",
+   "opening_id": "workday::Medium Enterprise Account Executive, Customer Base - MFG",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Medium Enterprise Account Executive, Customer Base - MFG",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "4 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-MA-Boston/Medium-Enterprise-Account-Executive--Customer-Based---MFG_JR-0111955",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -6346,6 +6671,19 @@
    "source": "ats"
   },
   {
+   "id": "workday::Medium Enterprise Customer Base Account Executive - Professional Business Services::b2d0f084",
+   "opening_id": "workday::Medium Enterprise Customer Base Account Executive - Professional Business Services",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Medium Enterprise Customer Base Account Executive - Professional Business Services",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Medium-Enterprise-Customer-Base-Account-Executive---Professional-Business-Services_JR-0112371",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "workday::Regional Sales Director - Identity::20eff856",
    "opening_id": "workday::Regional Sales Director - Identity",
    "company": "Workday",
@@ -6359,16 +6697,16 @@
    "source": "ats"
   },
   {
-   "id": "workday::Regional Sales Director - Public Services UKI::ada6b9a0",
-   "opening_id": "workday::Regional Sales Director - Public Services UKI",
+   "id": "workday::Regional Sales Director, Medium Enterprise Customer Base - FSI::dcb13c3f",
+   "opening_id": "workday::Regional Sales Director, Medium Enterprise Customer Base - FSI",
    "company": "Workday",
    "company_id": "workday",
-   "title": "Regional Sales Director - Public Services UKI",
+   "title": "Regional Sales Director, Medium Enterprise Customer Base - FSI",
    "quota_carrying": true,
    "is_us": null,
    "location": "2 Locations",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Regional-Sales-Director---Public-Services-UKI_JR-0111549-1",
-   "first_seen": "2026-12-04",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-IL-Chicago/Regional-Sales-Director--FSI_JR-0111140",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -6411,6 +6749,19 @@
    "source": "ats"
   },
   {
+   "id": "workday::Senior Account Executive - Platform (Workday Extend and Workday Data Cloud)::4849cbb2",
+   "opening_id": "workday::Senior Account Executive - Platform (Workday Extend and Workday Data Cloud)",
+   "company": "Workday",
+   "company_id": "workday",
+   "title": "Senior Account Executive - Platform (Workday Extend and Workday Data Cloud)",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "2 Locations",
+   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/United-Kingdom-London/Senior-Account-Executive---Platform--Workday-Extend-and-Workday-Data-Cloud-_JR-0111547",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "workday::Senior Account Executive, Customer Base::7f57019c",
    "opening_id": "workday::Senior Account Executive, Customer Base",
    "company": "Workday",
@@ -6447,19 +6798,6 @@
    "location": "Malaysia, Kuala Lumpur",
    "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Malaysia-Kuala-Lumpur/Senior-Account-Executive--Malaysia_JR-0111000",
    "first_seen": "2026-10-21",
-   "source": "ats"
-  },
-  {
-   "id": "workday::Senior Enterprise Account Executive, Customer Base::e7a6978b",
-   "opening_id": "workday::Senior Enterprise Account Executive, Customer Base",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "Senior Enterprise Account Executive, Customer Base",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Finland, Helsinki",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/Finland-Helsinki/Senior-Enterprise-Account-Executive--Customer-Base_JR-0111929-1",
-   "first_seen": "2026-11-24",
    "source": "ats"
   },
   {
@@ -6502,16 +6840,16 @@
    "source": "ats"
   },
   {
-   "id": "xylem::Aftermarket Territory Manager \u2013 Treatment::b4151816",
+   "id": "xylem::Aftermarket Territory Manager \u2013 Treatment::61c6f0ae",
    "opening_id": "xylem::Aftermarket Territory Manager \u2013 Treatment",
    "company": "Xylem",
    "company_id": "xylem",
    "title": "Aftermarket Territory Manager \u2013 Treatment",
    "quota_carrying": true,
    "is_us": null,
-   "location": "6 Locations",
-   "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Charlotte-North-Carolina/Aftermarket-Territory-Manager---Treatment_R50735",
-   "first_seen": "2026-10-07",
+   "location": "7 Locations",
+   "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Waukesha-Ridgeview-Wisconsin/Aftermarket-Territory-Manager---Treatment_R51751",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -6554,6 +6892,19 @@
    "source": "ats"
   },
   {
+   "id": "xylem::Regional Sales Manager \u2013 Transport Business (Flygt Pumps) | Middle East::ec4207d4",
+   "opening_id": "xylem::Regional Sales Manager \u2013 Transport Business (Flygt Pumps) | Middle East",
+   "company": "Xylem",
+   "company_id": "xylem",
+   "title": "Regional Sales Manager \u2013 Transport Business (Flygt Pumps) | Middle East",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Budapest",
+   "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Budapest/Regional-Sales-Manager_R43593",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "xylem::Sales Manager Treatment - Vietnam & Philippines::3e872172",
    "opening_id": "xylem::Sales Manager Treatment - Vietnam & Philippines",
    "company": "Xylem",
@@ -6590,6 +6941,19 @@
    "location": "4 Locations",
    "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Lainate/Service-Inside-Sales-Representative--WI-Transport_R50950",
    "first_seen": "2026-11-19",
+   "source": "ats"
+  },
+  {
+   "id": "xylem::sales representative::112217f0",
+   "opening_id": "xylem::sales representative",
+   "company": "Xylem",
+   "company_id": "xylem",
+   "title": "sales representative",
+   "quota_carrying": true,
+   "is_us": null,
+   "location": "Antofagasta Parque Logistico La Portada",
+   "url": "https://xylem.wd5.myworkdayjobs.com/en-US/xylem-careers/job/Antofagasta-Parque-Logistico-La-Portada/sales-representative_R51969",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {
@@ -6840,6 +7204,19 @@
    "source": "ats"
   },
   {
+   "id": "zoll-medical::Territory Manager- Germany::f987fb1a",
+   "opening_id": "zoll-medical::Territory Manager- Germany",
+   "company": "ZOLL Medical",
+   "company_id": "zoll-medical",
+   "title": "Territory Manager- Germany",
+   "quota_carrying": true,
+   "is_us": false,
+   "location": "Germany (Remote)",
+   "url": "https://zoll.wd5.myworkdayjobs.com/en-US/ZOLLMedicalCorp/job/Germany-Remote/Territory-Manager--Germany_R21028",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "zoll-medical::Territory Manager: Respiratory Care, Northern Germany::2c4c4449",
    "opening_id": "zoll-medical::Territory Manager: Respiratory Care, Northern Germany",
    "company": "ZOLL Medical",
@@ -6970,19 +7347,6 @@
    "source": "ats"
   },
   {
-   "id": "zscaler::Account Executive, Enterprise - AI::6e6802e7",
-   "opening_id": "zscaler::Account Executive, Enterprise - AI",
-   "company": "Zscaler",
-   "company_id": "zscaler",
-   "title": "Account Executive, Enterprise - AI",
-   "quota_carrying": true,
-   "is_us": false,
-   "location": "Tokyo, JPN",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5233185007",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
    "id": "zscaler::Account Executive, Industry - Nagoya::8699d674",
    "opening_id": "zscaler::Account Executive, Industry - Nagoya",
    "company": "Zscaler",
@@ -7048,19 +7412,6 @@
    "source": "ats"
   },
   {
-   "id": "zscaler::Associate Product Sales Account Executive::4d82116d",
-   "opening_id": "zscaler::Associate Product Sales Account Executive",
-   "company": "Zscaler",
-   "company_id": "zscaler",
-   "title": "Associate Product Sales Account Executive",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Remote - USA",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5262579007",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
    "id": "zscaler::Commercial Account Executive - Berlin::31bc8d56",
    "opening_id": "zscaler::Commercial Account Executive - Berlin",
    "company": "Zscaler",
@@ -7097,19 +7448,6 @@
    "location": "France - Update Location; Ville de Paris, FRA",
    "url": "https://job-boards.greenhouse.io/zscaler/jobs/5298605007",
    "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
-   "id": "zscaler::Product Sales Account Executive::2ead229f",
-   "opening_id": "zscaler::Product Sales Account Executive",
-   "company": "Zscaler",
-   "company_id": "zscaler",
-   "title": "Product Sales Account Executive",
-   "quota_carrying": true,
-   "is_us": true,
-   "location": "Remote - USA",
-   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5312433007",
-   "first_seen": "2026-12-03",
    "source": "ats"
   },
   {
@@ -7240,6 +7578,19 @@
    "location": "Canada - Update Location",
    "url": "https://job-boards.greenhouse.io/zscaler/jobs/5241329007",
    "first_seen": "2026-11-20",
+   "source": "ats"
+  },
+  {
+   "id": "zscaler::Specialist Account Executive - Sec Ops::2ead229f",
+   "opening_id": "zscaler::Specialist Account Executive - Sec Ops",
+   "company": "Zscaler",
+   "company_id": "zscaler",
+   "title": "Specialist Account Executive - Sec Ops",
+   "quota_carrying": true,
+   "is_us": true,
+   "location": "Remote - USA",
+   "url": "https://job-boards.greenhouse.io/zscaler/jobs/5312433007",
+   "first_seen": "2026-12-08",
    "source": "ats"
   },
   {

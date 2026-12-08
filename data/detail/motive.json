@@ -1,8 +1,26 @@
 {
  "news": [
   {
-   "date": "2026-11-21",
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Why three organizations switched to Motive from Geotab, Lytx, and Samsara",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomotive.com/blog/why-fleets-switch-to-motive/"
+  },
+  {
+   "date": "2026-12-07",
    "date_source": "time",
+   "first_seen": "2026-12-07",
+   "headline": "How AI shortens to-do lists for fleet safety leaders and their teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gomotive.com/blog/cut-fleet-safety-busywork-with-ai/"
+  },
+  {
+   "date": "2026-11-21",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "Top 7 AI trends transforming fleet safety in 2027.",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gomotive.com/blog/motive-routeware-partnership/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "time",
-   "first_seen": "2026-11-10",
-   "headline": "Motive Agents for field services teams: Tell Agents the goal. They handle the rest.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomotive.com/blog/ai-agents-for-landscaping-field-service/"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "time",
-   "first_seen": "2026-11-03",
-   "headline": "Why landscaping fleet safety scores decline after driver training \u2014 and what to do next.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gomotive.com/blog/landscaping-fleet-safety-scores/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "card-date",
+   "first_seen": "2026-12-07",
+   "headline": "Seneca A Force Multiplier for America\u2019s Firefighters Today, we are launching AX-1, our next generation of autonomous multi-mission aircraft. \u2192",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.seneca.com/news/a-force-multiplier/"
+  },
+  {
    "date": "2026-02-23",
    "date_source": "time",
    "first_seen": "2026-09-05",

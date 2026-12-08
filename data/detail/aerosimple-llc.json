@@ -108,5 +108,42 @@
    "kind_rule": null,
    "url": "https://www.aerosimple.com/blog/multi-level-approvals-without-bottlenecks"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Aerosimple sells a cloud platform that pulls an airport's operations, compliance, maintenance, safety and revenue work into a single system. The pitch is modernising airport operations by retiring paper processes in favour of digital workflows and inspections. Rather than one product it is a catalogue of modules arranged into suites over a shared data spine.",
+   "Every suite reads and writes the same assets, people, locations and documents. The digital transformation suite covers inspections and checklist design, form building, workflow automation and document management. Maintenance modules handle airfield and non-airfield work orders, preventive maintenance and labor hour tracking. Safety modules cover hazard management, risk assessment, corrective actions and audits. Part 139 compliance management and wildlife and birdstrike management appear as modules of their own.",
+   "For regulators, the platform offers a self-inspection program with discrepancy tracking and records meant to survive an inspection visit. It also claims the full safety management pillars of policy, risk management, assurance and promotion. The company says it was built by aviation experts with more than a hundred years of industry experience. It states that more than 170 airports across 15 countries use the platform. Deployment is offered in United States, European and Middle East regions. European customers are offered occurrence reporting and data residency options."
+  ],
+  "quote": null,
+  "sources": [
+   {
+    "url": "https://www.aerosimple.com/",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://www.aerosimple.com/about",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://www.aerosimple.com/solutions",
+    "fetched_on": "2026-09-03"
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.aerosimple.com/about",
+    "https://www.aerosimple.com/solutions"
+   ],
+   [
+    "https://www.aerosimple.com/solutions"
+   ],
+   [
+    "https://www.aerosimple.com/",
+    "https://www.aerosimple.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

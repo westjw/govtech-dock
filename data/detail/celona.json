@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-01",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-08",
+   "headline": "Converged Wi-Fi 7 and private 5G warehouse design",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://celona.io/resources/converged-wi-fi-7-and-private-5g-warehouse-design"
+  },
+  {
    "date": "2026-11-19",
    "date_source": "near-h1",
    "first_seen": "2026-11-21",
@@ -17,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://celona.io/resources/why-physical-ai-demands-converged-wireless"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-08",
+   "headline": "RF design for Celona Orion Wi-Fi 7 + private 5G converged network",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://celona.io/resources/rf-design-for-a-converged-wi-fi-7-and-private-5g-network"
   },
   {
    "date": "2026-11-05",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://celona.io/resources/celona-orion-wi-fi-portfolio"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "Celona at Transform 2026: The Last Mile of Edge AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://celona.io/resources/celona-at-transform-2026-the-last-mile-of-edge-ai"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "near-h1",
-   "first_seen": "2026-10-08",
-   "headline": "Always on: High availability private 5G edge clusters with zero-downtime upgrades",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://celona.io/resources/private-5g-high-availability-edge-clusters"
   }
  ],
  "profile": {

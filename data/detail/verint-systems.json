@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Customers Are Sending Personal AI Agents. Is Your Contact Center Ready?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verint.com/blog/personal-ai-agents-customer-service/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.verint.com/resources/verint-master-class-how-ai-transforms-quality-scoring-into-quality-excellence/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "Beyond Recording: Turning Compliance Data into Conduct Risk Intelligence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.verint.com/blog/compliance-data-conduct-risk-intelligence/"
   }
  ]
 }

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "How to Evaluate 9-1-1 Leadership Potential0",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.govworx.ai/resources/blog/how-to-evaluate-9-1-1-leadership-potential0"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -91,22 +100,13 @@
    "url": "https://www.govworx.ai/resources/blog/closing-the-gap-why-wellness-cant-be-an-afterthought-in-9-1-1"
   },
   {
-   "date": "2026-04-28",
+   "date": "2026-06-16",
    "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "Why Eliminating \u201cThe Middle\u201d in Public Safety Is a Risk We Can\u2019t Afford",
+   "first_seen": "2026-12-08",
+   "headline": "True AI-Driven QA/QI in 9-1-1 Is Not About Reading a Transcript",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.govworx.ai/resources/blog/why-eliminating-the-middle-in-public-safety-is-a-risk-we-cant-afford"
-  },
-  {
-   "date": "2026-04-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "9-1-1 Education Month: GovWorx Commitment to Continuous Learning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.govworx.ai/resources/blog/9-1-1-education-month-govworx-commitment-to-continuous-learning-qnaur"
+   "url": "https://www.govworx.ai/resources/blog/true-ai-driven-qa-qi-911"
   }
  ],
  "profile": {

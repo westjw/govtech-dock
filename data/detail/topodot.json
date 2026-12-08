@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "TopoDOT provides point cloud processing software that helps production teams extract deliverables from survey data for infrastructure projects. The software is applied to transportation corridor data, railway projects, and utility corridors, extracting features such as pavement, rail and catenary systems, and transmission towers. A separate tool called TopoShare organizes and governs survey data across acquisition methods including mobile mapping, terrestrial scanning, and UAV capture.",
+   "TopoDOT also offers consulting services to help organizations adopt its software and governance tools without disrupting active production work. The consulting work spans data organization, governance administration, deliverable production, and ongoing collaboration between survey and operations teams."
+  ],
+  "quote": {
+   "text": "For any LiDAR that we get, no matter what, we use TopoDOT for extraction, end product results, and deliverables.",
+   "url": "https://www.topodot.com/solutions/topodot"
+  },
+  "sources": [
+   {
+    "url": "https://www.topodot.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.topodot.com/solutions/topodot",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.topodot.com/solutions/toposhare",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.topodot.com/solutions/consulting",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.topodot.com/solutions/topodot",
+    "https://www.topodot.com/solutions/toposhare"
+   ],
+   [
+    "https://www.topodot.com/solutions/consulting"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

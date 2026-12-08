@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "ARC explained: The email passport stamp you didn\u2019t know you needed",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.data-axle.com/resources/blog/authenticated-received-chain-arc-email/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",

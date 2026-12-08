@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "The 90-Day Maintenance Program: How to Master a CMMS Rollout",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/90-day-maintenance-program"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://limblecmms.com/blog/facilities-management"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-09",
-   "headline": "How Much Scale Can Your CMMS Actually Handle?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/building-a-scalable-cmms"
   }
  ],
  "profile": {

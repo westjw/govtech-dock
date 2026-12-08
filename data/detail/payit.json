@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "Earning government\u2019s trust starts with listening, PayIt CEO says",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://payitgov.com/news/earning-governments-trust-starts-with-listening-payit-ceo-says/"
+  },
+  {
    "date": "2026-10-28",
    "date_source": "index-text",
    "first_seen": "2026-10-28",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://payitgov.com/blog/digital-government-discovery-in-the-ai-era/"
-  },
-  {
-   "date": "2026-08-24",
-   "date_source": "time",
-   "first_seen": "2026-09-11",
-   "headline": "How investing in the resident experience enables digital government automation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://payitgov.com/blog/how-investing-in-the-resident-experience-enables-digital-government-automation/"
   }
  ],
  "profile": {

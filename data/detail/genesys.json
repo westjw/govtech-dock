@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Retail Agent Kits: Turn Holiday Rush Into an AI Roadmap | Genesys",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.genesys.com/blog/post/the-holiday-rush-is-a-retailers-ai-roadmap-six-new-agent-kits-get-you-started"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.genesys.com/blog/post/rethinking-legacy-cx-is-still-working-enough"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "card-date",
-   "first_seen": "2026-10-30",
-   "headline": "Empowering people to transform customer experience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.genesys.com/blog/post/empowering-people-to-transform-customer-experience"
   }
  ],
  "profile": {

@@ -2,9 +2,9 @@
  "news": [
   {
    "date": "2026-05-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
-   "headline": "Fire 12 May 2026 LODD Liability and Health-Safe Fire Alerting: A Guide This article maps the workers' comp exposure, legal liability, and ISO rating impact of continuing to operate legacy alerting sys",
+   "headline": "Fire 12 May 2026 LODD liability and health-safe fire alerting: A guide This article maps the workers' comp exposure, legal liability, and ISO rating impact of continuing to operate legacy alerting sys",
    "kind": "press",
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/cost-of-inaction-cardiac-risk-lodd-liability-health-safe-alerting"
@@ -13,7 +13,7 @@
    "date": "2026-05-05",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "Fire 5 May 2026 Total Cost of Ownership: Fire Station Alerting What to budget, what to negotiate, and what your legacy system is actually costing you. A full TCO breakdown for fire station alerting sy",
+   "headline": "Fire 5 May 2026 Total cost of ownership: Fire station alerting What to budget, what to negotiate, and what your legacy system is actually costing you. A full TCO breakdown for fire station alerting sy",
    "kind": "press",
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/total-cost-of-ownership-fire-station-alerting-systems"
@@ -22,7 +22,7 @@
    "date": "2026-04-28",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "AES 28 Apr 2026 Aircraft Emergency System ROI and AIP Funding The board-level case for AES investment: Part 139 risk, AIP grant eligibility, ISO rating gains, and the liability of manual notification ",
+   "headline": "AES 28 Apr 2026 Aircraft Emergency System ROI and AIP funding The board-level case for AES investment: Part 139 risk, AIP grant eligibility, ISO rating gains, and the liability of manual notification ",
    "kind": "press",
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/making-the-case-for-aircraft-emergency-system-investment-roi-aip-funding-and-risk-reduction-westnet"
@@ -31,7 +31,7 @@
    "date": "2026-04-21",
    "date_source": "index-text",
    "first_seen": "2026-09-05",
-   "headline": "Dispatch 21 Apr 2026 How to Evaluate Dispatch Alerting Systems for PSAPs An evaluation framework for communications center leaders. Six categories and the questions that separate reliable dispatch ale",
+   "headline": "Dispatch 21 Apr 2026 How to evaluate dispatch alerting systems for PSAPs An evaluation framework for communications center leaders. Six categories and the questions that separate reliable dispatch ale",
    "kind": "press",
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/how-to-evaluate-dispatch-alerting-systems-psap-directors"
@@ -40,7 +40,7 @@
    "date": "2026-04-14",
    "date_source": "index-text",
    "first_seen": "2026-09-10",
-   "headline": "Fire 14 Apr 2026 The Business Case for a Station Alerting Upgrade How fire chiefs build the budget case for an alerting upgrade: ROI, NFPA compliance risk, crew health liability, and GSA and Sourcewel",
+   "headline": "Fire 14 Apr 2026 The business case for a station alerting upgrade How fire chiefs build the budget case for an alerting upgrade: ROI, NFPA compliance risk, crew health liability, and GSA and Sourcewel",
    "kind": "press",
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/business-case-fire-station-alerting-system-upgrade"
@@ -67,16 +67,16 @@
    "date": "2026-04-12",
    "date_source": "card-date",
    "first_seen": "2026-09-10",
-   "headline": "Westnet Public Safety Acquires Low Voltage Installations Westnet expands its fire station alerting services in Colorado with the acquisition of Low Voltage Installations, adding local support and inst",
+   "headline": "Westnet Public Safety acquires Low Voltage Installations Westnet expands its fire station alerting services in Colorado with the acquisition of Low Voltage Installations, adding local support and inst",
    "kind": "funding",
-   "kind_rule": "Acquires",
+   "kind_rule": "acquires",
    "url": "https://westnetpublicsafety.com/blog/westnet-acquires-low-voltage-installations"
   },
   {
    "date": "2026-04-07",
    "date_source": "index-text",
    "first_seen": "2026-10-20",
-   "headline": "Fire 7 Apr 2026 Health-Friendly Alerting: Protecting Firefighter Wellness Sudden alert tones are a documented cardiovascular stressor. Learn how ramped tones, dorm remotes, and red lighting reduce the",
+   "headline": "Fire 7 Apr 2026 Health-friendly alerting: Protecting firefighter wellness Sudden alert tones are a documented cardiovascular stressor. Learn how ramped tones, dorm remotes, and red lighting reduce the",
    "kind": "press",
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/health-friendly-alerting-protecting-firefighter-wellness-westnet"
@@ -85,7 +85,7 @@
    "date": "2026-03-31",
    "date_source": "index-text",
    "first_seen": "2026-10-20",
-   "headline": "Fire 31 Mar 2026 How Modular Alerting Systems Reduce Response Times Modular fire station alerting cuts response times by removing manual dispatch steps, delivering zoned alerts, and building in automa",
+   "headline": "Fire 31 Mar 2026 How modular alerting systems reduce response times Modular fire station alerting cuts response times by removing manual dispatch steps, delivering zoned alerts, and building in automa",
    "kind": "press",
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/how-modular-alerting-systems-reduce-response-times-westnet"
@@ -94,7 +94,7 @@
    "date": "2026-03-24",
    "date_source": "index-text",
    "first_seen": "2026-10-20",
-   "headline": "Fire 24 Mar 2026 Retrofitting Existing Fire Stations with Smart Alerting Solutions Upgrade legacy fire station alerting without shutting down operations. A practical guide to modular retrofits, crew h",
+   "headline": "Fire 24 Mar 2026 Retrofitting existing fire stations with smart alerting solutions Upgrade legacy fire station alerting without shutting down operations. A practical guide to modular retrofits, crew h",
    "kind": "press",
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/retrofitting-existing-fire-stations-smart-alerting-solutions"
@@ -103,7 +103,7 @@
    "date": "2026-03-17",
    "date_source": "index-text",
    "first_seen": "2026-10-20",
-   "headline": "Fire 17 Mar 2026 The Future of Alerting: IoT, Zoning, and Predictive Dispatch Explore how IoT integration, intelligent zoning, and predictive dispatch are shaping the future of fire station alerting s",
+   "headline": "Fire 17 Mar 2026 The future of alerting: IoT, zoning, and predictive dispatch Explore how IoT integration, intelligent zoning, and predictive dispatch are shaping the future of fire station alerting s",
    "kind": "press",
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/future-of-alerting-iot-zoning-predictive-dispatch"

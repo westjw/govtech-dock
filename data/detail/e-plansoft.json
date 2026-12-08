@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Challenges to Expect When Implementing AI for Plan Review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.eplansoft.com/resources/ai-plan-review-challenges"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.eplansoft.com/resources/the-best-plan-review-software-top-vendors-by-use-case"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "How Standard Comments Should Work in Electronic Plan Review",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.eplansoft.com/resources/why-plan-review-teams-keep-reworking-the-same-comments"
   }
  ],
  "profile": {

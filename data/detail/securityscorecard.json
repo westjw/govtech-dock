@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SecurityScorecard offers an AI-driven platform for managing third-party cyber risk across an organization's vendor ecosystem. The platform, called TITAN AI, unifies continuous vendor monitoring, automated risk assessments, and threat intelligence into one workflow. It is built to run an end-to-end third-party risk management program rather than simply produce reports.",
+   "One product, TITAN Watch, gives organizations a security rating and continuously monitors the security posture of vendors and other third parties. The platform also includes AI agents that automate tasks such as portfolio analysis, outreach, remediation planning, and reporting for security teams."
+  ],
+  "quote": {
+   "text": "The AI operating system for end-to-end third-party cyber risk management. Continuous, predictive, and built to run the program, not just report on it.",
+   "url": "https://securityscorecard.com/platform/"
+  },
+  "sources": [
+   {
+    "url": "https://securityscorecard.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://securityscorecard.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://securityscorecard.com/product/titan-watch/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://securityscorecard.com/product/titan-assess/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://securityscorecard.com/",
+    "https://securityscorecard.com/platform/"
+   ],
+   [
+    "https://securityscorecard.com/product/titan-watch/",
+    "https://securityscorecard.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -10,6 +10,15 @@
    "url": "https://4sightlabs.com/resources/constant-observation-monitoring-jail"
   },
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-22",
+   "headline": "Automated Inmate Check Documentation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://4sightlabs.com/resources/automated-inmate-checks-draft-review-nov20-2026"
+  },
+  {
    "date": "2026-11-22",
    "date_source": "json-ld",
    "first_seen": "2026-11-22",
@@ -26,15 +35,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://4sightlabs.com/resources/detainee-welfare-monitoring-draft-review-nov20-2026"
-  },
-  {
-   "date": "2026-11-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-22",
-   "headline": "Automated Inmate Check Documentation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://4sightlabs.com/resources/automated-inmate-checks-draft-review-nov20-2026"
   },
   {
    "date": "2026-11-20",

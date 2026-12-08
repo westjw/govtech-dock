@@ -10,6 +10,15 @@
    "url": "https://www.infor.com/blog/your-most-experienced-employees-are-your-ai-advantage"
   },
   {
+   "date": "2026-12-07",
+   "date_source": "og:published",
+   "first_seen": "2026-12-08",
+   "headline": "Infor Pathway Case Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/resources/infor-pathway-case-management"
+  },
+  {
    "date": "2026-12-06",
    "date_source": "json-ld",
    "first_seen": "2026-12-06",
@@ -17,6 +26,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/blog/multi-entity-finance-management"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "og:published",
+   "first_seen": "2026-12-08",
+   "headline": "Connect gaming with Infor Portico Hospitality AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/resources/infor-portico-hospitality-ai-for-gaming"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Improving workplace efficiency in distribution: From customer questions to confident decisions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/blog/improving-workplace-efficiency-in-distribution"
   },
   {
    "date": "2026-12-02",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/connect-f-b-plant-to-plan"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "og:published",
-   "first_seen": "2026-11-25",
-   "headline": "Infor SunSystems CFO checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/resources/infor-sunsystems-cfo-checklist"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Manage the complexity of public sector HR",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/resources/manage-complexity-of-public-sector-hr"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "Use AI with confidence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/resources/use-ai-with-confidence"
   }
  ],
  "profile": {

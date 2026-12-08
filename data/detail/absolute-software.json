@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-02",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "How Long Should Ransomware Recovery Take?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/how-long-should-ransomware-recovery-take"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
@@ -17,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/compliance-automation-for-enterprise-it-teams-explained"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "What Are the Best Autonomous Endpoint Management Solutions?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/what-are-the-best-autonomous-endpoint-management-solutions"
   },
   {
    "date": "2026-11-13",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/absolute-secure-endpoint-agent-for-linux-now-generally-available-plus-ai-performance-insights-and-more"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "Best Endpoint Management Software for Enterprises in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/best-endpoint-management-software-for-enterprises-in-2026"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "Laptop Tracking Software: How to Track and Recover a Lost Laptop",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/laptop-tracking-software-how-to-track-and-recover-a-lost-laptop"
   }
  ],
  "profile": {

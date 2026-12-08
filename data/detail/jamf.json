@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-07",
+   "headline": "LawfulRAT: a Rust-based macOS RAT that labels its remote control sessions as lawful support",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jamf.com/blog/lawfulrat-macos-rat/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/jamf-wins-mobile-security-solution-of-the-year/"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-11-11",
-   "headline": "How Lean IT Teams Can Improve DEX Without Adding Headcount",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jamf.com/blog/how-lean-it-teams-improve-dex-without-adding-headcount/"
   }
  ]
 }

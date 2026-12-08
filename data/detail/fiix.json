@@ -108,5 +108,48 @@
    "kind_rule": null,
    "url": "https://fiixsoftware.com/maintenance-news/news/rockwell-automation-fiix-cmms-named-a-leader/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Fiix sells maintenance management software that gives teams tools to plan maintenance and data to make it more efficient. The company says more than 4,500 maintenance teams use it to keep their equipment running.",
+   "Work orders and work requests are created, completed and optimized in one place rather than on paper. An inventory module is pitched at storeroom control, getting the right parts at the right time for the right price. A parts forecaster reads historical data to predict what will be needed for upcoming work. A mobile app lets technicians work from anywhere, including where there is no internet connection. Among the security features the company lists is SOC 2 Type 2 compliance.",
+   "Fiix says over 4,100 maintenance teams have used the software to reduce downtime, pass audits and cut inventory costs. Published case studies include a European agri-manufacturer that cut downtime."
+  ],
+  "quote": {
+   "text": "4,500+ maintenance teams use Fiix to keep their equipment running at its best",
+   "url": "https://fiixsoftware.com"
+  },
+  "sources": [
+   {
+    "url": "https://fiixsoftware.com",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://fiixsoftware.com/resource-center/case-studies/",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://fiixsoftware.com/about-us/partnerships/",
+    "fetched_on": "2026-09-03"
+   },
+   {
+    "url": "https://fiixsoftware.com/customers/",
+    "fetched_on": "2026-09-03"
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://fiixsoftware.com"
+   ],
+   [
+    "https://fiixsoftware.com"
+   ],
+   [
+    "https://fiixsoftware.com/customers/",
+    "https://fiixsoftware.com/resource-center/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

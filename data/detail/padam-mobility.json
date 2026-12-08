@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "D\u00e9clarer une route barr\u00e9e : la fonctionnalit\u00e9 qui fiabilise le r\u00e9seau",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.padam-mobility.com/blog/declarer-une-route-barree-la-fonctionnalite-qui-fiabilise-le-reseau"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.padam-mobility.com/blog/autriche-une-mobilite-plus-intelligente-pour-le-burgenland"
-  },
-  {
-   "date": "2026-02-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Carbon impact of Demand-responsive transport : the avoided emissions perspective",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.padam-mobility.com/en/blog/carbon-impact-of-demand-responsive-transport-drt-the-avoided-emissions-perspective"
   }
  ],
  "profile": {

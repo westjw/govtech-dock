@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "KorTerra provides cloud-based damage prevention software that manages the 811 ticket lifecycle for organizations responsible for underground infrastructure. The platform screens, routes, documents, and completes locate tickets, combining field productivity tools with risk controls and reporting. A Field App lets locators work tickets even with spotty connectivity, while a separate Risk Management capability tags high-risk tickets near critical assets for closer review.",
+   "Utilities, pipeline operators, telecommunications providers, municipalities, and contract locators use the platform to manage locate requests from intake through completion."
+  ],
+  "quote": {
+   "text": "KorTerra's solution is being used to prevent millions in asset damages across North America.",
+   "url": "https://korterra.com/products"
+  },
+  "sources": [
+   {
+    "url": "https://korterra.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://korterra.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://korterra.com/products/locate-management",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://korterra.com",
+    "https://korterra.com/products"
+   ],
+   [
+    "https://korterra.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-02",
-   "date_source": "card-date",
+   "date_source": "near-h1",
    "first_seen": "2026-12-02",
    "headline": "NSA advisory and post-quantum scare is a warning for break and inspect",
    "kind": "press",

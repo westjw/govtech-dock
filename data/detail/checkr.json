@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Checkr operates an AI-powered verification platform that combines AI with human experts to produce background check reports for hiring decisions. The platform also automates income, employment, and asset verification for mortgage lenders, and provides state agencies with real-time wage, self-employed, gig, education, and volunteer data for eligibility verification. Checkr additionally offers tenant screening, risk intelligence for insurance and platform companies, and a product called Continuous Checks that monitors workers' criminal and driving records on an ongoing basis.",
+   "Checkr's verifications support use cases across hiring, lending, leasing, and risk intelligence."
+  ],
+  "quote": {
+   "text": "The AI-powered verification platform for high-stakes decisions.",
+   "url": "https://checkr.com/"
+  },
+  "sources": [
+   {
+    "url": "https://checkr.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://checkr.com/company",
+    "fetched_on": null
+   },
+   {
+    "url": "https://checkr.com/products/continuous-checks",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://checkr.com/",
+    "https://checkr.com/products/continuous-checks"
+   ],
+   [
+    "https://checkr.com/company"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

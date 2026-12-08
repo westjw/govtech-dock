@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "November World in 10: From Soil Moisture Recovery to Emerging Dry Spells",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://earthdaily.com/blog/november-world-in-10-from-soil-moisture-recovery-to-emerging-dry-spells"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://earthdaily.com/blog/people-behind-the-data-kelly-olsen-on-finding-meaning-in-change"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-28",
-   "headline": "EarthDaily Recognized as Top Science-Grade Satellite Data Solution in Canada 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://earthdaily.com/blog/earthdaily-recognized-as-top-science-grade-satellite-data-solution-in-canada-2026"
   }
  ],
  "profile": {

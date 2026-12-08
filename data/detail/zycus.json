@@ -37,6 +37,15 @@
    "url": "https://zycus.com/press-releases/zycus-named-a-leader-in-the-2026-gartner-magic-quadrant-for-source-to-pay-suites"
   },
   {
+   "date": "2025-09-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-07",
+   "headline": "Zycus Recognized as A Customers\u2019 Choice in 2025 Gartner\u00ae Peer Insights\u2122 \u201cVoice of the Customer\u201d for Source-to-Pay Suites",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zycus.com/press-releases/zycus-named-customers-choice-in-2025-gartner-peer-insights"
+  },
+  {
    "date": "2025-09-04",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://zycus.com/press-releases/zycus-ai-council-charts-the-course-of-generative-ai-in-procurement"
-  },
-  {
-   "date": "2023-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Resort Lifestyle Communities Elevates Procurement and Supplier Management with Zycus' AI-Driven Solutions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://zycus.com/press-releases/resort-lifestyle-communities-elevates-procurement-and-supplier-management-with-zycus-ai-driven-solutions"
   }
  ],
  "profile": {
