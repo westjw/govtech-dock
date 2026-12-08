@@ -87350,12 +87350,13 @@ def check_page_reader_never_puts_a_contact_line_on_the_board() -> int:
     bare = "careers" + "@" + "acmegov"
     phone = "(202) 555" + "-0143"
     abroad = "+44 20 " + "7946 0958"
-    text = (_PR_LISTING + "\nEmail: " + mailbox + "\nSupport: " + phone + "\nCall us: "
-            + abroad + "\n" + bare + "\nField Technician\nSales: " + mailbox + "\n")
+    text = (_PR_LISTING + "\nEmail: " + mailbox + "\nPhone the Austin office: " + phone
+            + "\nCall us: " + abroad + "\n" + bare + "\nField Technician\nSales: " + mailbox
+            + "\n")
     answer = {"page_kind": "listings", "none_quote": "", "roles": [
         dict(r) for r in _PR_LISTING_ANSWER["roles"]] + [
         {"title": "Email: " + mailbox, "location": "", "url": ""},
-        {"title": "Support: " + phone, "location": "", "url": ""},
+        {"title": "Phone the Austin office: " + phone, "location": "", "url": ""},
         {"title": "Call us: " + abroad, "location": "", "url": ""},
         {"title": bare, "location": "", "url": ""},
         {"title": "Field Technician", "location": "Sales: " + mailbox, "url": ""}]}
