@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "NeutralAiz builds a multi-modal AI platform that processes voice, text, graphics, live data, and institutional knowledge to deliver contextual intelligence for operational environments. The platform is built around Anderra agents, which are combined into an orchestration layer that executes complex, multi-step workflows. Specific applications include EngageIQ for non-emergency police response triage, a training simulation tool for officer scenario-based learning, Chair\u00b2 for litigation intelligence, and Conduit for warehouse and inventory flow.",
+   "The company targets organizations across law enforcement, municipal and government operations, sales and service call centers, distribution and wholesale, and retail. For municipal clients, the platform aims to streamline citizen services and optimize resource allocation across government operations. The system is described as deployable alongside existing infrastructure without requiring prior AI maturity or in-house expertise."
+  ],
+  "quote": {
+   "text": "Multi-Modal AI That Operates in Your World",
+   "url": "https://neutralaiz.com/"
+  },
+  "sources": [
+   {
+    "url": "https://neutralaiz.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://neutralaiz.com/"
+   ],
+   [
+    "https://neutralaiz.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

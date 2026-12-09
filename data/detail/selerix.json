@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Selerix provides a benefits administration platform called BenSelect that manages enrollment, eligibility, and the full benefits lifecycle for employers. The platform includes decision support and education tools to help employees choose and understand their benefits. It also connects with payroll, HRIS, and carrier systems to keep eligibility, elections, and deductions synchronized.",
+   "Selerix also sells Engage, a communication tool that delivers personalized, year-round benefits messaging through email, SMS, and an employee portal. The company provides compliance support for ACA and COBRA, including a self-service ACA Express option and full-service support with dedicated experts. These solutions are offered to employers, brokers and resellers, and carriers as part of a connected benefits ecosystem."
+  ],
+  "quote": {
+   "text": "Selerix brings enrollment, engagement, integrations, compliance, and tenured support together into a single, connected experience brokers and employers can rely on.",
+   "url": "https://selerix.com/solutions/benefits-administration/"
+  },
+  "sources": [
+   {
+    "url": "https://selerix.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://selerix.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://selerix.com/solutions/benefits-administration/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://selerix.com/solutions/employee-communication/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://selerix.com/solutions/benefits-administration/"
+   ],
+   [
+    "https://selerix.com/solutions/employee-communication/",
+    "https://selerix.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

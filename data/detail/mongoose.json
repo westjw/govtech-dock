@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Mongoose provides an engagement platform used by colleges and universities to reach students through text, chat, and AI agents. The platform connects meaningfully through personalized messaging across multiple channels and sits above an institution's existing CRM. AI Agents handle routine follow-up tasks like applications, enrollment, registration, and advising, escalating to staff when a student needs a human.",
+   "The product serves three main functions within higher education institutions: admissions outreach, student success monitoring, and advancement or donor engagement. For admissions, the platform guides prospective students through stages of the process by answering questions and prompting action. For advancement teams, it supports outreach to alumni and donors to help giving campaigns and donor stewardship at scale."
+  ],
+  "quote": {
+   "text": "The Secure AI Engagement Platform for Education",
+   "url": "https://hellomongoose.com"
+  },
+  "sources": [
+   {
+    "url": "https://hellomongoose.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://hellomongoose.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://hellomongoose.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://hellomongoose.com/case-study/notre-dame-online-enrollment-growth//",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://hellomongoose.com",
+    "https://hellomongoose.com/about-us/"
+   ],
+   [
+    "https://hellomongoose.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

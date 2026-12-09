@@ -63,5 +63,43 @@
    "kind_rule": null,
    "url": "https://www.tripspark.com/blog/codefest-2025/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "TripSpark provides scheduling and dispatching software, in-vehicle hardware, and passenger technologies for transit operations. Its solutions cover fixed route, paratransit, microtransit, rideshare, and non-emergency medical transportation services. The company builds a healthier community with software customizable for non-emergency medical transportation, and offers campus fixed route tools for colleges and universities.",
+   "The fixed route product, Streets, combines scheduling, dispatching, routing, in-vehicle mobile data terminals, and rider-facing portals into one system. The paratransit product, Novus, uses a scheduling algorithm developed over two decades for eligibility-based riders. RidePro manages ridesharing and alternative commuting programs, matching travelers with rides and generating required reports."
+  ],
+  "quote": {
+   "text": "Moving People Together",
+   "url": "https://www.tripspark.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.tripspark.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tripspark.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tripspark.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.tripspark.com/why-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.tripspark.com"
+   ],
+   [
+    "https://www.tripspark.com/solutions/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

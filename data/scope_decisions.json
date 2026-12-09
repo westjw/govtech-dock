@@ -11218,5 +11218,17 @@
    "company": "UVeye",
    "description": "selling UVeye automated vehicle inspection technology to auto dealerships and independent service shops in your region"
   }
+ },
+ "jaggaer::Strategic Account Manager (Remote)": {
+  "in_scope": false,
+  "on": "2026-12-09",
+  "at": "2026-12-09T00:35:00-05:00",
+  "by": "agent:role-review-ci-2026-12-09",
+  "why": "B2B: The role's own text names manufacturing customers explicitly as its portfolio, with no public sector or higher-ed buyers mentioned at all in the ad.",
+  "saw": {
+   "title": "Strategic Account Manager (Remote)",
+   "company": "JAGGAER",
+   "description": "manage and grow a portfolio of 5\u20138 of our largest manufacturing customers across North America and sell into net new enterprise accounts"
+  }
  }
 }

@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Renaissance provides assessment and instruction software for pre-K through grade 12 schools, including Star Assessments, FastBridge, DnA, SchoolCity, and other tools covering reading, math, early literacy, and social-emotional behavior. The DnA product lets educators build standards-based assessments using a large item bank spanning ELA, math, science, and history, with reporting meant to guide classroom and district decisions. FastBridge combines curriculum-based measures and computer-adaptive tests to screen and monitor progress in reading, math, and social-emotional behavior within a multi-tier support framework.",
+   "These tools connect to the curricula schools already use and integrate with student information systems and learning management systems common in schools."
+  ],
+  "quote": {
+   "text": "DnA empowers educators to build standards-based assessments and transform classroom results into actionable insights that strengthen formative practices and guide instruction and district decisions.",
+   "url": "https://www.renaissance.com/products/assessment/dna/"
+  },
+  "sources": [
+   {
+    "url": "https://www.renaissance.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.renaissance.com/products/assessment/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.renaissance.com/products/assessment/dna/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.renaissance.com/products/assessment/fastbridge/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.renaissance.com/products/assessment/",
+    "https://www.renaissance.com/products/assessment/dna/",
+    "https://www.renaissance.com/products/assessment/fastbridge/"
+   ],
+   [
+    "https://www.renaissance.com/products/assessment/dna/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

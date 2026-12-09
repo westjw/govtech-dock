@@ -108,5 +108,40 @@
    "kind_rule": null,
    "url": "https://www.verint.com/resources/verint-master-class-how-ai-transforms-quality-scoring-into-quality-excellence/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Verint sells a contact center AI platform that combines automation, analytics, and workforce engagement tools for customer experience operations. Its product set includes bots that automate call summaries and quality evaluations, speech analytics, workforce management, and an open AI platform called Da Vinci built on a CX Data Hub. Case studies describe deployments such as Wrap Up Bot summarizing calls for agents and Quality Bot automating call evaluations for compliance and performance review.",
+   "Case study listings reference government and public services customers alongside private sector clients."
+  ],
+  "quote": {
+   "text": "Verint\u2019s CX Automation Platform brings AI, automation, and analytics together in one place",
+   "url": "https://www.verint.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.verint.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.verint.com/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.verint.com/case-studies/axa-health-shaves-60-seconds-from-aht-with-ai-powered-verint-platform/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.verint.com/",
+    "https://www.verint.com/case-studies/axa-health-shaves-60-seconds-from-aht-with-ai-powered-verint-platform/"
+   ],
+   [
+    "https://www.verint.com/case-studies/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

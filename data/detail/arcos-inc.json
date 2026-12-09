@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Arcos provides an AI-powered operational platform that brings together crews, work, schedules, and assets for electric, gas, water, airline, and other critical infrastructure operators. The suite automates crew callouts by applying union, regulatory, and business rules so qualified crews can be assembled quickly for both routine work and emergency response. It also covers crew and event logistics, tracking native, contractor, and mutual aid crews with two-way communication, lodging coordination, and convoy tracking during major events.",
+   "Beyond mobilization, the platform digitizes field work with guided job packets, mobile updates, and GIS-based documentation across inspections, repairs, storm work, and construction."
+  ],
+  "quote": {
+   "text": "Arcos brings the right team, work, schedule, and assets together on a single AI-powered platform creating the situational awareness that drives operational productivity",
+   "url": "https://www.arcos-inc.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.arcos-inc.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.arcos-inc.com/solutions?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.arcos-inc.com/solutions/resource-management/crew-callout?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.arcos-inc.com/solutions/resource-management/crew-and-event-logistics?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.arcos-inc.com/",
+    "https://www.arcos-inc.com/solutions/resource-management/crew-callout?hsLang=en",
+    "https://www.arcos-inc.com/solutions/resource-management/crew-and-event-logistics?hsLang=en"
+   ],
+   [
+    "https://www.arcos-inc.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

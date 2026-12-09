@@ -2170,18 +2170,18 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "senstar::Regional Sales Manager - Northwestern US": {
-  "verdict": "MIXED",
-  "why": "Regional rep for perimeter security sold to public and private sites alike. Not read.",
+  "verdict": "UNCLEAR",
+  "why": "The ad is a generic regional sales manager description with no mention of specific verticals, buyers, or public-sector customers; Senstar is held-until-read and this role does not name any buyers.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "senstar::Regional Sales Manager - Southwestern US": {
-  "verdict": "MIXED",
-  "why": "Regional rep for perimeter security sold to public and private sites alike. Not read.",
+  "verdict": "UNCLEAR",
+  "why": "The ad is a generic regional sales manager description with no mention of specific verticals, buyers, or public-sector customers; Senstar is held-until-read and this role does not name any buyers.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "bidgely::Sales Director": {
   "verdict": "MIXED",
@@ -3213,11 +3213,11 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "jaggaer::Strategic Account Manager (Remote)": {
-  "verdict": "MIXED",
-  "why": "Account management at a vendor with large higher-ed/public-sector and commercial customer bases; not read.",
-  "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "verdict": "B2B",
+  "why": "The role's own text names manufacturing customers explicitly as its portfolio, with no public sector or higher-ed buyers mentioned at all in the ad.",
+  "quote": "manage and grow a portfolio of 5\u20138 of our largest manufacturing customers across North America and sell into net new enterprise accounts",
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "jaggaer::Support Account Manager (Remote)": {
   "verdict": "UNCLEAR",
@@ -3416,11 +3416,11 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "vetro::Strategic Account Manager": {
-  "verdict": "MIXED",
-  "why": "Existing network-operator accounts, both private ISPs and municipal/utility broadband; not read.",
+  "verdict": "UNCLEAR",
+  "why": "The ad describes generic account management for 'network operators' without naming public-sector or government accounts specifically, so at this held-until-read company it stays unclear.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "yuja::Account Executive": {
   "verdict": "SLED",
@@ -4761,10 +4761,10 @@
  },
  "quorum::Account Manager": {
   "verdict": "UNCLEAR",
-  "why": "Company line cites 'over 50% of the Fortune 100', but the role does not say whether its accounts are corporate or government offices.",
-  "quote": "an opportunity to act as a trusted advisor to the world's leading public affairs teams",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "The ad describes a generic account management role serving public affairs teams broadly, with no indication accounts are government agencies versus corporate/nonprofit clients.",
+  "quote": null,
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "xplor-recreation::Account Executive - Direct Sales": {
   "verdict": "B2B",
@@ -5475,10 +5475,10 @@
  },
  "droneshield::Inside Sales Representative": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad places the role at the Sydney HQ, working with the Australian, Asia-Pac, LATAM, European and Middle Eastern sales teams. That contradicts the Warrenton, VA listing, and the ad names no buyers for the role. My read of the posting page showed only site boilerplate, no ad. No quote would carry FEDERAL.",
+  "why": "The ad places the role at the Sydney HQ working with international regional sales teams (Asia-Pac, LATAM, Europe, Middle East), and names military organisations, government agencies, airports and law enforcement broadly without identifying US state/local buyers.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "droneshield::Regional Sales Manager \u2013 West Coast": {
   "verdict": "MIXED",
@@ -6007,10 +6007,10 @@
  },
  "jaggaer::Enterprise Account Executive (Remote)": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad counts public sector and higher education among JAGGAER's 'global enterprises', so 'large enterprise organizations' does not name private buyers. The CPO, COO and CFO personas also exist at states and universities. No segment or sector is given for the territory.",
+  "why": "No vertical, sector, or public-sector language is named; the ad only mentions 'large enterprise organizations' with no quote tying it to SLED buyers, so at this held-until-read company it stays unclear.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "jamf::Account Executive | HCLS | New Logo": {
   "verdict": "B2B",
@@ -8520,10 +8520,10 @@
  },
  "eagleview::Sr. Strategic Account Manager": {
   "verdict": "UNCLEAR",
-  "why": "Stays UNCLEAR, now with the ad read. The posting page is a script shell, so on 11-25 I read the ad from EagleView's careers job feed (careers.eagleview.com/api/jobs, the Jibe feed the nightly crawler reads). The Customer Success seat owns 'complex, strategic enterprise accounts', which is a tier, not a buyer. The ad twice prefers property-insurance experience: 'Experience in the Property Insurance industry is highly preferred' and 'familiarity with carrier workflows'. No county assessor, GIS office, utility or other public buyer appears in the role; government shows up only in the company blur",
-  "quote": "Preferred Property Insurance industry experience, including familiarity with carrier workflows, industry partners, market conditions, and relevant practices.",
-  "on": "2026-11-25",
-  "by": "agent:scope-review-2026-11-25"
+  "why": "The ad emphasizes Property Insurance experience preferred and complex enterprise accounts without naming government, state/local, or public sector buyers specifically for this seat.",
+  "quote": null,
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "intrado-life-safety::Sales Account Executive": {
   "verdict": "UNCLEAR",

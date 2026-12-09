@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "HERE provides mapping and location technology, including map data, real-time traffic and navigation services for connected and autonomous vehicles. Its solutions cover EV routing and charging, fleet tour planning, asset tracking and location-aware services built on APIs and tools. HERE also offers HERE Location Reasoning, a geospatial intelligence service deployed through AWS Marketplace that grounds AI agents in map data, live traffic, geocoding and route optimization.",
+   "Automakers use HERE's map and navigation technology to power vehicle systems, as shown by its collaboration with NIO on European navigation and autopilot features. Enterprise and developer customers access HERE's data through AWS Marketplace and agentic coding tools such as Kiro."
+  ],
+  "quote": {
+   "text": "HLR connects AI systems to the reasoning needed for real-world applications, including high-quality map data, live traffic, geocoding, place discovery, passenger and commercial vehicle route optimization and EV charging intelligence.",
+   "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws"
+  },
+  "sources": [
+   {
+    "url": "https://www.here.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.here.com/solutions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.here.com/solutions",
+    "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws"
+   ],
+   [
+    "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
+    "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "ICEYE operates a satellite constellation using synthetic aperture radar technology to monitor changes anywhere on Earth. For defense and intelligence organizations, the company provides space-based ISR, including a deployable ground unit and 25 cm resolution imagery. A software product called Object Detection & Identification merges SAR imagery with AI to classify vessels, aircraft and vehicles for defense and security users.",
+   "ICEYE also sells natural catastrophe monitoring, providing near real-time hazard and damage data for commercial and non-commercial organizations. The company also markets flood monitoring to banks to reduce flood-driven credit losses and to utilities and energy companies for similar hazard insight."
+  ],
+  "quote": {
+   "text": "ICEYE owns the world's largest and most advanced SAR (synthetic aperture radar) satellite constellation.",
+   "url": "https://www.iceye.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.iceye.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.iceye.com/defense-and-intelligence/products/intelligence-software?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.iceye.com/solutions?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.iceye.com/solutions/insurance?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.iceye.com",
+    "https://www.iceye.com/defense-and-intelligence/products/intelligence-software?hsLang=en"
+   ],
+   [
+    "https://www.iceye.com/solutions?hsLang=en",
+    "https://www.iceye.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

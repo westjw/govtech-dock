@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://firstechpayments.com/blog/how-merchant-service-providers-serve-your-business"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "FirsTech provides electronic payment processing that accepts ACH, credit cards, and digital payments with real-time processing. The company also automates check processing through a lockbox solution that speeds deposits and gives real-time access to payment data. A separate integrated receivables offering automates cash application and reconciliation to streamline accounts receivable.",
+   "FirsTech serves banks and credit unions, utilities, billers, healthcare offices, insurance companies, and government and municipalities. For municipalities and governmental agencies, the company offers flexibility and integration along with a network of in-person payment locations. The solutions page lists key industries served including utility providers, insurance, collections, healthcare, and government, aiming to improve efficiency and constituent service."
+  ],
+  "quote": {
+   "text": "Secure, automated receivables solutions that accelerate payments, reduce costs, enhance customer experience, and improve cash flow.",
+   "url": "https://firstechpayments.com/"
+  },
+  "sources": [
+   {
+    "url": "https://firstechpayments.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://firstechpayments.com/solutions?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://firstechpayments.com/solutions/lockbox-solutions?hsLang=en",
+    "fetched_on": null
+   },
+   {
+    "url": "https://firstechpayments.com/solutions/merchant-services?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://firstechpayments.com/"
+   ],
+   [
+    "https://firstechpayments.com/",
+    "https://firstechpayments.com/solutions?hsLang=en"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

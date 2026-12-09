@@ -54,5 +54,40 @@
    "kind_rule": "introduces",
    "url": "https://thomasbuiltbuses.com/resources/news/thomas-built-buses-introduces-wattson-2025-10-21/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Thomas Built Buses manufactures school, activity, commercial and childcare buses from its base in High Point, North Carolina. The company serves communities and schools across the U.S. and Canada through a network of independently owned dealerships, and operates as a subsidiary of Daimler Truck North America. Its lineup includes the all-electric Saf-T-Liner C2 Jouley, part of a broader push into safety systems like camera packages and pedestrian detection.",
+   "The company also introduced a Type A product line called MyBus, designed for childcare and activity centers, churches and service organizations. Beyond manufacturing, Thomas Built supports bus owners throughout the life of their vehicles, from maintenance guidance to customer care."
+  ],
+  "quote": {
+   "text": "We serve communities and schools throughout the U.S. and Canada through our network of independently owned dealerships.",
+   "url": "https://thomasbuiltbuses.com/about-us/"
+  },
+  "sources": [
+   {
+    "url": "https://www.thomasbuiltbuses.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://thomasbuiltbuses.com/about-us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://thomasbuiltbuses.com/about-us/company-history/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://thomasbuiltbuses.com/about-us/"
+   ],
+   [
+    "https://thomasbuiltbuses.com/about-us/company-history/",
+    "https://thomasbuiltbuses.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

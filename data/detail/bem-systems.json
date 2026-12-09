@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "BEM Systems offers a family of software solutions to simplify the management of complex infrastructure projects and operations. It partnered with the Texas Department of Transportation to implement PAECETrak for Statewide Real Estate Services Software. It also partnered with the North Carolina Department of Transportation to implement PAECETrak for a Right-of-Way Workflow Tracking System, and the Wisconsin Department of Transportation upgraded to PAECETrak V2 after years of use.",
+   "Founded in 1990, BEM Systems is an environmental, engineering, and information management firm providing environmental services to federal, state and local government agencies. Its technical practice areas focus on environmental management planning and compliance, remediation, and natural and water resources, delivered through planning, compliance, permitting and remediation services. BEM works with federal and state agencies such as NASA, large infrastructure organizations such as NJ TRANSIT, branches of the Department of Defense, and select private-sector organizations."
+  ],
+  "quote": {
+   "text": "BEM offers a family of state-of-the-art software solutions to simplify the management of complex infrastructure projects and operations.",
+   "url": "https://bemsys.com"
+  },
+  "sources": [
+   {
+    "url": "https://bemsys.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://bemsys.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://bemsys.com"
+   ],
+   [
+    "https://bemsys.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

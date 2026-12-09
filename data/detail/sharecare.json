@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://about.sharecare.com/press-releases/sharecare-surpasses-1-million-hours-of-home-care-delivered-to-veterans-through-u-s-department-of-veterans-affairs-community-care-network/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Sharecare offers AskMD, a platform that reads a user's health history, coverage, and records to generate a personalized health plan. The tool answers health questions in plain language, compares prescription prices, and recommends doctors based on a person's insurance network. It is built for individual consumers as well as for employers and health plans, life sciences and pharma companies, and government agencies funding resident programs.",
+   "For employers and health plans, Sharecare positions AskMD as a front-end navigation layer over existing benefits, programs, and provider networks. The platform is meant to route employees to advocacy, well-being, behavioral health, and chronic condition programs they already have access to. Sharecare describes working with benefits leaders and health plans to map benefits, network, and programs into a single navigation experience."
+  ],
+  "quote": {
+   "text": "Start with your question. End with the right plan.",
+   "url": "https://www.sharecare.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.sharecare.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://askmd.sharecare.com/en/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sharecare.com/solutions/for-you",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sharecare.com/solutions/employer",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sharecare.com/",
+    "https://www.sharecare.com/solutions/for-you"
+   ],
+   [
+    "https://www.sharecare.com/solutions/employer"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }
