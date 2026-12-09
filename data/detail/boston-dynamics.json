@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Introducing Visual Vibration Inspection",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://bostondynamics.com/blog/introducing-visual-vibration-inspection/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://bostondynamics.com/news/inside-the-robotics-race/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Robot Hands for Modern AI and Real Work",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://bostondynamics.com/blog/robot-hands-for-modern-ai-and-real-work/"
   }
  ],
  "profile": {

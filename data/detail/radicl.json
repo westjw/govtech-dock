@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "EP 134 \u2014 Varda\u2019s Delian Asparouhov On Why Commercial Focus Builds Stronger Defense Capabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/varda-delian-asparouhov-why-commercial-builds-stronger-defense"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "RADICL Launches RAID Team to Combat Advanced Cyberthreats",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://radicl.com/resources/radicl-launches-raid-team-to-combat-advanced-cyberthreats"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -17,6 +35,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicl.com/resources/alto-cirra-andrew-verda-defense-drone-tech-cloud-seeding"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-02",
+   "headline": "Network Segmentation: Stopping Cyberthreats Before They Spread",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/network-segmentation-stopping-cyberthreats-before-they-spread"
   },
   {
    "date": "2026-11-24",
@@ -55,6 +82,24 @@
    "url": "https://radicl.com/resources/skylight-kyle-bond-real-barrier-in-defense"
   },
   {
+   "date": "2026-11-19",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-19",
+   "headline": "Sender Reputation Isn't the Same as Email Safety",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/sender-reputation-isnt-the-same-as-email-safety"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-18",
+   "headline": "Trojanized jQuery on a Compromised Storefront Runs Operator-Pushed JavaScript over a WebSocket",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://radicl.com/resources/trojanized-jquery-on-a-compromised-storefront-runs-operator-pushed-javascript-over-a-websocket-1"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "json-ld",
    "first_seen": "2026-11-13",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://radicl.com/resources/signal-noise-volume-19-incident-spotlight-and-veterans-day-special-edition"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "EP 129 \u2014 REGENT's Billy Thalheimer On Building The Boat That Can Fly By Fixing What Held Back Wing-In-Ground Craft",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/regents-billy-thalheimer-on-the-boat-that-can-fly"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "A Card Skimmer Hiding in Plain Sight",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/a-card-skimmer-hiding-in-plain-sight"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Black October: Signal & Noise Special Edition",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/black-october-signal-noise-special-edition"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Free App, Rented Connection",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/free-app-rented-connection"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-22",
-   "headline": "EP 126 \u2014 Catalyx Space's Rifath Shaarook On Why Compliance And Picking The Right Licenses Are The Hardest Part Of Space And Defense",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://radicl.com/resources/catalyx-space-rifath-shaarook-compliance-licenses-space-defense"
   }
  ],
  "profile": {

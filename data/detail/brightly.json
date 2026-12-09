@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-09-30",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-05",
    "headline": "AI aspirations vs. operational reality: Overcoming implementation anxieties",
    "kind": "press",

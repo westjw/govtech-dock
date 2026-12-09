@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Answer on time. Get seen first",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://civicmarketplace.com/news/responsive-supplier-badge"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://civicmarketplace.com/news/how-prince-william-county-handled-nearly-40-000-resident-conversations-with-ai-in-its-first-year"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "What AI means to municipal procurement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://civicmarketplace.com/news/what-ai-means-to-municipal-procurement"
   }
  ],
  "profile": {

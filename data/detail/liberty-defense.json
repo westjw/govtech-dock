@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "What a Metal Detector Can\u2019t See: Non-Metallic Threat Detection at the Security Checkpoint",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://libertydefense.com/resources/insights/non-metallic-threat-detection/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "time",
    "first_seen": "2026-12-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://libertydefense.com/news/liberty-defense-expands-aviation-footprint-with-new-hexwave-award-at-major-international-airport/"
-  },
-  {
-   "date": "2026-06-11",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "Proactive Security Measures to Protect Communities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://libertydefense.com/resources/insights/proactive-security-measures-to-protect-communities/"
   }
  ],
  "profile": {

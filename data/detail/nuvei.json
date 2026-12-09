@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Personal agents are already buying. Who decides which ones to trust?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.nuvei.com/posts/personal-agents-are-already-buying-who-decides-which-ones-to-trust"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.nuvei.com/posts/the-top-up-is-not-a-renewal-what-ai-companies-need-to-get-european-payments-right"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "How Europe pays: The real cost of one-size-fits-all payments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.nuvei.com/posts/how-europe-pays-the-real-cost-of-one-size-fits-all-payments-webinar"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "EMS Care Coordination Software: What It Does and How to Choose It",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/ems-care-coordination-software/"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/how-mobile-integrated-healthcare-supports-population-health/"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Alternative Response Programs for Your Community: Five Models and How to Choose",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/alternative-response-programs-five-models-how-to-choose/"
   }
  ],
  "profile": {

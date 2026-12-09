@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "The December product update \u2192",
+   "kind": "product",
+   "kind_rule": "update",
+   "url": "https://www.longeye.com/blog/product-update-dec-2026"
+  },
+  {
    "date": "2026-11-24",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "Clearer roles and access in Longeye",
    "kind": "press",
@@ -13,14 +22,14 @@
    "date": "2026-11-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-03",
-   "headline": "The November product update \u2192",
+   "headline": "November Product Update \ud83e\udd83",
    "kind": "product",
-   "kind_rule": "update",
+   "kind_rule": "Update",
    "url": "https://www.longeye.com/blog/product-update-nov-2026"
   },
   {
-   "date": "2026-11-10",
-   "date_source": "time",
+   "date": "2026-10-08",
+   "date_source": "json-ld",
    "first_seen": "2026-10-14",
    "headline": "October Product Update \ud83c\udf42",
    "kind": "product",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-09-14",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "Product Update Danielle Man \u00b7 September 2026",
    "kind": "product",
@@ -73,8 +82,8 @@
    "url": "https://www.longeye.com/blog/funding-investigative-technology-fy26-cops-tep"
   },
   {
-   "date": "2026-06-12",
-   "date_source": "time",
+   "date": "2026-06-05",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Can Investigators Use AI Without Breaking CJIS?",
    "kind": "press",
@@ -82,8 +91,8 @@
    "url": "https://www.longeye.com/blog/ai-without-breaking-cjis"
   },
   {
-   "date": "2026-06-05",
-   "date_source": "time",
+   "date": "2026-06-04",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Product Update Danielle Man \u00b7 June 4, 2026 June Product Update Summer is here, and so are a few new things: relationship graphs, a dedicated Drafts page for your reports, and sharper CSAM detection.",
    "kind": "product",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Update",
    "url": "https://www.longeye.com/blog/product-update-may-2026"
-  },
-  {
-   "date": "2026-05-06",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "The Washington Post: Detectives test out a potential crime-fighting partner: AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.longeye.com/blog/washington-post-detectives-crime-fighting-ai"
   }
  ],
  "profile": {

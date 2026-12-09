@@ -10,6 +10,15 @@
    "url": "https://www.imagetrend.com/blog/hospital-ems-data-patient-pathways/"
   },
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "When Every Call Counts, Agencies Count on ImageTrend: Three G2 Winter 2027 Badges for EMS and Fire Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imagetrend.com/blog/winter-2027-g2-badges/"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imagetrend.com/blog/compliance-gaps-ontario-ems/"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-06",
-   "headline": "EMS World 2026 Recap: Big Stages, Bold Ideas and Real Talk",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imagetrend.com/blog/ems-world-expo-2026-recap/"
   }
  ],
  "profile": {

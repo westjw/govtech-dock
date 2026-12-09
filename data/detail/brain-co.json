@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Brain Co. Raises $150 Million Series B Led by Kleiner Perkins",
+   "kind": "funding",
+   "kind_rule": "Raises $150 Million Series B",
+   "url": "https://brain.co/blog/brain-co-raises-150-million-series-b"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "The Hidden Tax on Human Ambition",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brain.co/blog/the-hidden-tax-on-human-ambition"
+  },
+  {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "We Built Our Own Document Parser. Here's How It Stacks Up.",
    "kind": "press",
@@ -10,22 +28,13 @@
    "url": "https://brain.co/blog/we-built-our-own-document-parser"
   },
   {
-   "date": "2026-12-02",
-   "date_source": "index-text",
+   "date": "2026-11-18",
+   "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "How We Build, Ship, and Support Software with AI Agents",
    "kind": "press",
    "kind_rule": null,
    "url": "https://brain.co/blog/how-we-build-ship-and-support-software-with-ai-agents"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-10-06",
-   "headline": "A Design System with Judgment",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://brain.co/blog/a-design-system-with-judgment"
   },
   {
    "date": "2026-11-11",
@@ -65,7 +74,16 @@
   },
   {
    "date": "2026-10-06",
-   "date_source": "index-text",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-06",
+   "headline": "A Design System with Judgment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://brain.co/blog/a-design-system-with-judgment"
+  },
+  {
+   "date": "2026-10-01",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Knighthead Life Selects Brain Co. to Power Annuity Operations",
    "kind": "contract",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://brain.co/blog/summer-platform-engineering-intern-brain-co"
-  },
-  {
-   "date": "2026-08-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "What to Build Before You Can Talk to Users",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://brain.co/blog/nobody-wrote-down-the-user-find-them-anyways"
-  },
-  {
-   "date": "2026-07-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "A Table of Contents for Wayward AI Agents",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://brain.co/blog/your-agent-isn-t-dumb-it-s-just-lost"
   }
  ],
  "profile": {

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Weekly Vulnerability Prioritization Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/weekly-vulnerability-prioritization-report/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Insider Threats in 2026: Recruitment Trends, Targeted Industries, and 2027 Outlook",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/insider-threats-in-2026-recruitment-trends-targeted-industries-and-2027-outlook/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/the-flashpoint-threat-intelligence-brief-middle-east/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Insider Threat Report: Dark Web Recruitment & Access Trends",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/insider-threat-report-dark-web-recruitment-access-trends/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "AI Threat Report: How Artificial Intelligence Is Used Across Illicit Communities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/ai-threat-report-monthly/"
   }
  ],
  "profile": {

@@ -10,6 +10,15 @@
    "url": "https://eunasolutions.com/resources/alabama-executive-budget-office-euna-budget/"
   },
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Predictions for 2027 Webinar | Live Webinar",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/payment-predictions-for-2027-webinar/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eunasolutions.com/resources/how-federal-regulatory-changes-impact-sam-gov-compliance/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "How Avivo Turned a $3.2 Million Deficit into a Culture of Shared Ownership with Euna Budget",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/avivo-minnesota-nonprofit-euna-budget/"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Recycling in 2026: What we learned from 89 billion waste items",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "How to choose AI waste analytics for your recovery facility: the 2026 buyer\u2019s guide",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-05",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-05",
    "headline": "Climate Week NYC 2026: waste is an unmeasured domestic resource",
    "kind": "press",

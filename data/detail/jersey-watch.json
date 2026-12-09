@@ -1,58 +1,13 @@
 {
  "news": [
   {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "6 Best Sports Team Payment Apps | Jersey Watch Guide",
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Sports Club CRM: Managing Players, Rosters, and Family Communication",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/sports-team-payment-apps"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Getting Started with Jersey Watch: Sports League Management Software Setup Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/getting-started-on-jersey-watch"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "How to Run a Youth Sports Background Check",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/guide-to-youth-sports-background-checks"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Start a Youth Baseball League in 9 Steps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/how-to-start-a-youth-baseball-league"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "How to Start a Travel Softball Team From Scratch",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/how-to-start-a-travel-softball-team"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Simple Team Roster Template for Any Sport",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jerseywatch.com/blog/team-roster-template"
+   "url": "https://www.jerseywatch.com/blog/crm-for-sports-clubs"
   },
   {
    "date": "2026-11-04",
@@ -107,6 +62,51 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jerseywatch.com/blog/playmetrics-alternatives"
+  },
+  {
+   "date": "2026-10-21",
+   "date_source": "index-text",
+   "first_seen": "2026-10-28",
+   "headline": "The Five Jobs Behind Managing a Baseball Team Well",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/how-to-manage-a-baseball-team"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-20",
+   "headline": "Turn tryout results into your roster",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/feature-release-create-teams"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "index-text",
+   "first_seen": "2026-10-20",
+   "headline": "What's the Best Way to Split Teams After Tryouts?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/how-to-split-players-into-teams-after-tryouts"
+  },
+  {
+   "date": "2026-10-20",
+   "date_source": "index-text",
+   "first_seen": "2026-10-24",
+   "headline": "5 Best Softball Website Templates for Teams & Leagues",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/softball-website-template"
+  },
+  {
+   "date": "2026-10-18",
+   "date_source": "index-text",
+   "first_seen": "2026-10-16",
+   "headline": "Youth Sports Registration Checklist: A Week-by-Week Timeline",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jerseywatch.com/blog/youth-sports-registration-checklist"
   }
  ],
  "profile": {

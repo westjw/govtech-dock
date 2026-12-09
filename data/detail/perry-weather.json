@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Tornado Watch vs. Warning, As Explained by a Meteorologist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://perryweather.com/resources/tornado-watch-vs-warning/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://perryweather.com/resources/how-the-pga-jr-league-plans-for-unexpected-weather/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-19",
-   "headline": "What is California Assembly Bill 2503?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://perryweather.com/resources/what-is-california-assembly-bill-2503/"
   }
  ],
  "profile": {

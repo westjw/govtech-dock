@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "Do Yard Signs Win Elections? What a Randomized Study Found",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "Can a Campaign Change Minds? What the Research Says",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "Get Out the Vote: Which Tactics Actually Work, Ranked by Evidence",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "How to Win a Local Election: A Playbook Built on Field Experiments",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "The Psychology of Voting: Small Script Changes That Raise Turnout",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "Why Vottiv Is Free for Most Campaigns",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2024-12-24",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-09-05",
    "headline": "Reliable Voter Outreach Tools for Local Races: A Complete Guide",
    "kind": "press",

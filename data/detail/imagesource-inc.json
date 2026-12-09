@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-07-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "ILINX 9.7 Demo: Indirect Cost Rate Proposals",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-07-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "ILINX 9.7 Demo: Global Search",
    "kind": "press",

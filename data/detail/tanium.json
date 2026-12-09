@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Gartner IOCS 2026: The New IT Operations Playbook for the Agentic Era",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-17",
    "headline": "Java4Shell (CVE-2026-114938): Tanium Is Tracking Closely, and Helping You Find Every Java Runtime",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-12",
    "headline": "Real time isn't a setting, it's a design.",
    "kind": "press",

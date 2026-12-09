@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "EarthDaily Deploys Satellite-Based Production Intelligence at National Scale in Ukraine",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://earthdaily.com/blog/earthdaily-deploys-satellite-based-production-intelligence-at-national-scale-in-ukraine"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "EarthDaily Recognized as Top Geospatial Intelligence and Mission Data Analytics Platform 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://earthdaily.com/blog/earthdaily-us-di-recognized-as-top-geospatial-intelligence-and-mission-data-analytics-platform-2026"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://earthdaily.com/blog/october-world-in-10-from-soybean-planting-uncertainty-to-winter-wheat-concerns"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "COP31's Accountability Challenge: Unequal Access to Climate Evidence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://earthdaily.com/blog/cop31s-accountability-challenge-unequal-access-to-climate-evidence"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "People Behind the Data: Kelly Olsen on Finding Meaning in Change",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://earthdaily.com/blog/people-behind-the-data-kelly-olsen-on-finding-meaning-in-change"
   }
  ],
  "profile": {

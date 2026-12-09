@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-05-12",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "Fire 12 May 2026 LODD liability and health-safe fire alerting: A guide This article maps the workers' comp exposure, legal liability, and ISO rating impact of continuing to operate legacy alerting sys",
    "kind": "press",

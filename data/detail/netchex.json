@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "5 Best GNSA Alternatives for Healthcare and Hospitality Employers in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/best-gnsa-alternatives/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Netchex vs. GNSA: Which HR and Payroll Platform Is Right for Your Business in 2026?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/netchex-vs-gnsa/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
@@ -56,7 +74,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Netchex vs. Complete Payroll Services: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -65,7 +83,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Netchex Takes No. 1 in G2 Workforce Management Momentum Report, Outranking Payroll Generalists",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/when-to-switch-payroll-providers/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Netchex vs. Platinum Group: Which HR and Payroll Platform Is Right for Your Business in 2026?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/netchex-vs-platinum-group/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "5 Best Primepoint Alternatives for New Jersey and Philadelphia-Area Employers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/best-primepoint-alternatives/"
   }
  ],
  "profile": {

@@ -10,8 +10,17 @@
    "url": "https://www.trmlabs.com/resources/webinars"
   },
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "UK Beacon Sprint 2026: Results, Impact, and What\u2019s Next",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trmlabs.com/resources/blog/uk-beacon-sprint-2026-results-impact"
+  },
+  {
    "date": "2026-12-04",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Russia\u2019s Global Sanctions Evasion Expands Into Uzbekistan via Asterium Exchange",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "TRM Labs Supports FBI, HSI, and TDC in Operations Against Financially Motivated Sextortion",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.trmlabs.com/resources/blog/trm-labs-launches-beacon-concierge-to-help-law-enforcement-worldwide-interdict-and-seize-illicit-crypto-funds-on-any-chain-in-any-asset"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "TRM Labs Launches Disruption Awards, Celebrating the People and Partnerships Disrupting Crime Together",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.trmlabs.com/resources/blog/trm-labs-launches-disruption-awards-celebrating-the-people-and-partnerships-disrupting-crime-together"
   }
  ],
  "profile": {

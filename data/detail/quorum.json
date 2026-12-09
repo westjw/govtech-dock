@@ -1,8 +1,8 @@
 {
  "news": [
   {
-   "date": "2026-12-03",
-   "date_source": "index-text",
+   "date": "2026-12-08",
+   "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Introducing Quincy Hub: The Command Center for AI Agents in Government Affairs",
    "kind": "product",
@@ -10,8 +10,17 @@
    "url": "https://www.quorum.us/blog/introducing-quincy-hub/"
   },
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Close the Cycle With a Plan: Your Year-End PAC Report and Next Cycle\u2019s Goals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.quorum.us/blog/close-the-cycle-with-a-plan-your-year-end-pac-report-and-next-cycles-goals/"
+  },
+  {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "New Members to Watch: The 120th Congress",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "What AI Can Prep for a Hill Meeting, and What It Can\u2019t",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How Does Your PAC Stack Up? Benchmark It Against Peers",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "What We Learned at NABPAC: Five Post-Election Takeaways for PAC Teams",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Map the New Congress as One Team",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "KPIs for a Lawmaker\u2019s Office: How to Show What You Delivered",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Hiring Your First Legislative Staff",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Who Decides What: Decision Trees for a Lawmaker\u2019s Office",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Working With Colleagues: Caucuses, Committees, and Coalitions",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.quorum.us/blog/how-to-set-up-a-new-lawmakers-office-a-90-day-plan/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "The 2026 Lame-Duck Session: What Can Still Pass Before the New Congress",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.quorum.us/blog/the-2026-lame-duck-session-what-can-still-pass-before-the-new-congress/"
   }
  ],
  "profile": {

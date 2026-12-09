@@ -14697,7 +14697,7 @@
      "why": "both sell sensor-plus-AI water quality monitoring as a service to water authorities"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "items",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-20",
@@ -17336,7 +17336,7 @@
      "why": "Public-sector HR buying hiring workflow software"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -17409,7 +17409,7 @@
      "why": "Employers buying payroll and HR software"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "items",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -24763,7 +24763,7 @@
      "why": "Government agencies buying budgeting and performance software"
     }
    ],
-   "news_state": "unread",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -24838,7 +24838,7 @@
      "why": "County recorders buying land records software"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -53155,7 +53155,7 @@
      "why": "Agencies buying microtransit scheduling software"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "items",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -55397,7 +55397,7 @@
     "Amazon"
    ],
    "competitors": null,
-   "news_state": "none_found",
+   "news_state": "items",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
@@ -301011,7 +301011,7 @@
   "unchecked": 114
  },
  "redrawn": {
-  "at": "2026-12-08T23:54:16Z",
-  "inputs": "a10ce9537571117d1c1bd6d1a34a5c42d3f8469b62b379fc5a2120d1b67e33f6"
+  "at": "2026-12-09T01:28:37Z",
+  "inputs": "dacc2d1396cd0625b2792d7630bd6475e146da6d2f00e2cba352ffdee2572667"
  }
 }

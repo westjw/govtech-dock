@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "Alcatraz and ColorID partner to bring intelligent, privacy-first facial authentication to connected identity solutions",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "Inside the November 2026 Alcatraz Release \u00b7 Everything New in RockOS 4.6 and Rock Cortex 3.7",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-20",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-20",
    "headline": "No Lines, Just the Music: Alcatraz Brings Frictionless VIP Access to UNTOLD 2026",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-03-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-05",
    "headline": "How Alcatraz and Genea work together to advance identity-first access control",
    "kind": "press",

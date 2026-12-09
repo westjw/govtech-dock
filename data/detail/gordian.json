@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "og:published",
+   "first_seen": "2026-12-08",
+   "headline": "How to Build a Capital Plan That Aligns Facilities, Funding and Strate...",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gordian.com/resources/how-to-build-a-capital-plan/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "og:published",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gordian.com/resources/chapman-university-facilities-data-strategic-decisions/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "og:published",
-   "first_seen": "2026-11-05",
-   "headline": "Indiana Schools Revamp Running Tracks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gordian.com/resources/indiana-schools-revamp-running-tracks/"
   }
  ],
  "profile": {
