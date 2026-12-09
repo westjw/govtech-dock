@@ -645,10 +645,10 @@
  },
  "filevine::Enterprise Account Executive \u203a": {
   "verdict": "UNCLEAR",
-  "why": "From the posting page (read). Filevine serves law firms and also prosecutors, public defenders, states and municipalities; this ad does not say which ones the role covers.",
-  "quote": "Sell Filevine to clients seeking case management solutions, particularly in the legal vertical.",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "The posting page is only the generic site menu/navigation; it does not state which segment (law firms or government) this specific role covers.",
+  "quote": null,
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "filevine::Enterprise Account Executive, Corporate \u203a": {
   "verdict": "B2B",
@@ -2199,17 +2199,17 @@
  },
  "explorance::Account Manager": {
   "verdict": "UNCLEAR",
-  "why": "Nice-to-have only, with no buyer segment named. Posting is Amman, Jordan, with travel across the region: outside the US.",
-  "quote": "Experience with higher education customers.",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "Higher education is listed only as a nice-to-have, not the role's actual territory; the ad names no buyer segment and is based in Jordan.",
+  "quote": null,
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "explorance::Responsable de compte / Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Higher ed is only a nice-to-have, and the ad names no buyer segment. Montr\u00e9al, Canada, so outside the US in any case.",
-  "quote": "Exp\u00e9rience de vente dans le secteur de l'enseignement sup\u00e9rieur ou aupr\u00e8s d'organisations \u00e0 la structure complexe",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "No buyer segment named; generic SaaS B2B new-logo hunting role in Montreal with no mention of higher education or public sector.",
+  "quote": null,
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "ebsco-information-services::Regional Sales Manager, K12 & Public Libraries - DC, DE, KY, PA, NJ, VA, and WV": {
   "verdict": "SLED",
@@ -3150,11 +3150,11 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "perry-weather::Senior Account Manager": {
-  "verdict": "MIXED",
-  "why": "Account management across the customer base (schools, parks, construction, commercial).",
+  "verdict": "UNCLEAR",
+  "why": "This account manager covers a book of the largest strategic accounts broadly without naming schools, districts, cities, or parks specifically; the ad's own words don't settle public vs private split for this book.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "mentimeter::Account Executive": {
   "verdict": "B2B",
@@ -3255,11 +3255,11 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "delinea::Regional Sales Director": {
-  "verdict": "MIXED",
-  "why": "Generic regional sales leader at a horizontal vendor; not read.",
+  "verdict": "UNCLEAR",
+  "why": "This leads Commercial Account Executives selling to 'a corporate IT audience' with no SLED or education language, but the title itself is generic and the company is held until read; nothing in the ad names public-sector buyers.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "delinea::Strategic Account Manager - Southeast": {
   "verdict": "MIXED",
@@ -4614,17 +4614,17 @@
  },
  "survalent-technology::Account Executive, Market Expansion": {
   "verdict": "UNCLEAR",
-  "why": "No ad in feed; survalent.com refuses this crawler in robots.txt, so it was not read.",
+  "why": "Company is held until read and no ad or posting text is available to supply the role's own words naming public-sector buyers.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "survalent-technology::Regional Sales Manager": {
   "verdict": "UNCLEAR",
-  "why": "No ad in feed; survalent.com refuses this crawler in robots.txt, so it was not read. The posting file name says Europe.",
-  "quote": "URL: 'Regional_Sales_Manager_Europe_2026.pdf'",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "Company is held until read and no ad or posting text is available; title alone (Europe-named file) does not provide a SLED or MIXED quote.",
+  "quote": null,
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "adtran::Sales Account Manager (M/W/D) DACH": {
   "verdict": "B2B",
@@ -5419,10 +5419,10 @@
  },
  "dzs::Inside Sales Representative": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad stops after 110 characters and names no buyers. My read of the Paylocity page got only an 'unsupported browser' notice, with no ad. DZS sells to municipal utilities and private carriers alike.",
+  "why": "No ad text is available and the generic title gives no indication of which buyer segment this role targets; DZS is held until read and this role has not been shown to be SLED or MIXED.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "dailypay::Account Executive, SME": {
   "verdict": "B2B",
@@ -5440,17 +5440,17 @@
  },
  "delinea::Enterprise Sales Development Representative": {
   "verdict": "UNCLEAR",
-  "why": "Agree. 'Large Enterprise and Strategic Accounts' is a size tier and 'IT decision-makers' is a persona, not a buyer type. Delinea also sells to universities and public agencies, and no ad words name businesses. Leans B2B.",
+  "why": "Targets 'Large Enterprise and Strategic Accounts' and 'IT decision-makers', which are size tiers and personas, not a buyer type naming public or private sector.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "delinea::Regional Partner Sales Manager": {
   "verdict": "UNCLEAR",
-  "why": "Agree. This is a channel role over resellers, distributors, SIs and technology partners. The only end buyers named are 'IT/security buyers', which does not settle public or private.",
+  "why": "A channel role managing resellers, distributors and SIs with demand-gen targeting 'IT/security buyers', which does not name public or private end customers.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "delinea::Strategic Account Manager": {
   "verdict": "B2B",
@@ -5678,17 +5678,17 @@
  },
  "filevine::Mid- Market Account Executive (Time and Billing) \u203a": {
   "verdict": "UNCLEAR",
-  "why": "Refuted (page read). Half of the B2B quote, 'By Firm Size Big Law Mid-Size Small Solo', is Filevine's site menu, not the ad. The same menu lists Prosecutors, Public Defenders, States & Municipalities and Attorneys General. The readable ad says only 'clients seeking case management solutions, particularly in the legal vertical'. 'Mid-Market' is a size tier: the first reader held the same word UNCLEAR for the Mid-Market Inside Sales seat. Leans B2B, since time and billing is a law-firm product, but no ad or title words name the buyers.",
+  "why": "The posting page shown is only the generic site navigation, with no role-specific text naming government, prosecutors, public defenders, or law firms as this role's buyers.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "filevine::Mid-Market Inside Sales Account Executive \u203a": {
   "verdict": "UNCLEAR",
-  "why": "Agree (page read). The role works an existing book of Filevine customers 'across practice areas', and Filevine's practice areas include prosecutors, public defenders and states and municipalities. Leans B2B.",
+  "why": "No role-specific ad text identifies whether this account executive works government accounts or law-firm accounts; the page is just the generic navigation menu.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "filevine::Outside Sales Representative - Midwest \u203a": {
   "verdict": "B2B",
@@ -6049,17 +6049,17 @@
  },
  "logicmonitor::Account Executive, Strategic Enterprise": {
   "verdict": "UNCLEAR",
-  "why": "Agree. I tried the Greenhouse address once and it redirected to the same logicmonitor.com careers page, whose first 6,000 characters are navigation. That navigation lists Public Sector among LogicMonitor's industries, so the 'Strategic Enterprise' size label stays unsettled.",
+  "why": "The posting page is only site navigation with no role-specific text naming SLED or education buyers, so under the held-until-read rule this stays unclear.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "logicmonitor::Sr. Account Executive, Strategic Enterprise": {
   "verdict": "UNCLEAR",
-  "why": "Agree. I tried the Greenhouse address once and it redirected to the same logicmonitor.com careers page, which shows only navigation. That navigation lists Public Sector among the industries LogicMonitor sells to, so 'Strategic Enterprise' does not say whether the accounts are companies.",
+  "why": "The posting page is only site navigation with no role-specific text naming SLED or education buyers, so under the held-until-read rule this stays unclear.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "mcm-technology-llc::Regional Sales Manager - Mid-Atlantic": {
   "verdict": "SLED",
@@ -6126,10 +6126,10 @@
  },
  "mentimeter::Account Manager": {
   "verdict": "UNCLEAR",
-  "why": "Agree. I read the posting page: a Toronto hybrid role that expands Mentimeter's existing Enterprise ('HighTouch') customers across North America. It never says whether they are companies, universities or public bodies, and Mentimeter sells campus-wide plans to universities.",
+  "why": "The posting describes growth and renewals for existing Enterprise 'HighTouch' customers across North America, but never states whether those customers are businesses, universities or public bodies.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "merative::Account Executive, Springbuk": {
   "verdict": "B2B",
@@ -6336,17 +6336,17 @@
  },
  "perry-weather::Senior Account Executive, Emerging Markets": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The markets it 'may include' are mostly private industries (mining, logistics, data centers, sports, live events), but they also include airports, which in the US are mostly public. The ad does not commit to any of them, so B2B against MIXED is not settled.",
-  "quote": "These markets may include mining, industrial services, transportation and logistics, airports and aviation, data centers, professional sports, entertainment, and large-scale live events.",
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "why": "The listed emerging markets (mining, industrial services, logistics, data centers, pro sports, entertainment, live events, airports/aviation) are mostly private-sector; airports are a stretch but the ad never commits to public buyers specifically, so SLED/MIXED is not established with the role's own words.",
+  "quote": null,
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "perry-weather::Senior Account Executive, Energy": {
   "verdict": "UNCLEAR",
-  "why": "Changed from B2B. The quoted line only describes the hire's past experience (refining, petrochemical, LNG, midstream, power generation). The role's own market list adds 'utilities', and the ad never says investor-owned or public; public utilities are SLED buyers, and Texas, where this Dallas company sits, has large municipal ones. The buyers are mostly private energy companies, but the ad does not settle B2B against MIXED. That is the same open question that kept the Emerging Markets role (airports) and the Motorola mid-market role (utilities) UNCLEAR.",
-  "quote": "Evaluate market opportunities across upstream, midstream, downstream, LNG, utilities, and related energy operations",
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "why": "The role targets upstream, midstream, downstream, LNG and utilities within the energy vertical; utilities can be public or investor-owned and the ad doesn't specify public utilities, so this is not settled as SLED or MIXED by the role's own words.",
+  "quote": null,
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "perry-weather::Senior Account Executive, Manufacturing": {
   "verdict": "B2B",
@@ -7400,10 +7400,10 @@
  },
  "emphasys-software::Sales Manager, FinTech": {
   "verdict": "UNCLEAR",
-  "why": "Agree. I read the careers page: it has no posting text, only links to the five divisions (public housing, housing finance, SymPro, housing locator, LSS). The title does not say which buyers a FinTech sales manager serves.",
+  "why": "Title names only 'FinTech' with no ad text; this could tie to the lender division or housing finance agencies, and the profile notes FinTech roles exist for lenders, so no quote settles buyers.",
   "quote": null,
-  "on": "2026-11-21",
-  "by": "agent:scope-review-2026-11-21"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "everbridge::Senior Account Executive - Southeast": {
   "verdict": "B2B",

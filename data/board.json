@@ -4473,8 +4473,8 @@
    "state": null,
    "approx_count": 180,
    "companies": 35,
-   "hiring": 16,
-   "open_roles": 190
+   "hiring": 15,
+   "open_roles": 177
   },
   {
    "tag": "ASBO School Business 2026",
@@ -4628,7 +4628,7 @@
    "approx_count": null,
    "companies": 6,
    "hiring": 2,
-   "open_roles": 109
+   "open_roles": 106
   },
   {
    "tag": "Kentucky League of Cities 2026",
@@ -4861,8 +4861,8 @@
    "state": null,
    "approx_count": 35,
    "companies": 25,
-   "hiring": 7,
-   "open_roles": 76
+   "hiring": 6,
+   "open_roles": 75
   },
   {
    "tag": "NAGC 2026",
@@ -4926,8 +4926,8 @@
    "state": null,
    "approx_count": null,
    "companies": 58,
-   "hiring": 8,
-   "open_roles": 182
+   "hiring": 7,
+   "open_roles": 178
   },
   {
    "tag": "ACCG Advancing Georgia's Counties 2026",
@@ -5346,7 +5346,7 @@
    "approx_count": null,
    "companies": 26,
    "hiring": 7,
-   "open_roles": 71
+   "open_roles": 68
   },
   {
    "tag": "SALGBA 2026",
@@ -5584,8 +5584,8 @@
    "state": null,
    "approx_count": 221,
    "companies": 80,
-   "hiring": 25,
-   "open_roles": 314
+   "hiring": 23,
+   "open_roles": 300
   },
   {
    "tag": "NASFAA 2026",
@@ -5974,7 +5974,7 @@
    "approx_count": null,
    "companies": 13,
    "hiring": 5,
-   "open_roles": 37
+   "open_roles": 36
   },
   {
    "tag": "URISA GIS-Pro 2026",
@@ -6040,7 +6040,7 @@
    "approx_count": null,
    "companies": 25,
    "hiring": 7,
-   "open_roles": 322
+   "open_roles": 320
   },
   {
    "tag": "NAHRO 2026",
@@ -6061,8 +6061,8 @@
    "state": null,
    "approx_count": null,
    "companies": 22,
-   "hiring": 3,
-   "open_roles": 7
+   "hiring": 2,
+   "open_roles": 3
   },
   {
    "tag": "PSHRA 2026",
@@ -6149,8 +6149,8 @@
    "state": null,
    "approx_count": null,
    "companies": 146,
-   "hiring": 34,
-   "open_roles": 219
+   "hiring": 32,
+   "open_roles": 177
   },
   {
    "tag": "GMIS International 2026",
@@ -6172,7 +6172,7 @@
    "approx_count": 36,
    "companies": 17,
    "hiring": 8,
-   "open_roles": 235
+   "open_roles": 208
   },
   {
    "tag": "PTI 2026",
@@ -6216,7 +6216,7 @@
    "approx_count": 80,
    "companies": 27,
    "hiring": 15,
-   "open_roles": 250
+   "open_roles": 245
   },
   {
    "tag": "AJA 2027",
@@ -6424,7 +6424,7 @@
    "approx_count": null,
    "companies": 18,
    "hiring": 5,
-   "open_roles": 26
+   "open_roles": 21
   },
   {
    "tag": "IMLA 2026",
@@ -7436,8 +7436,8 @@
    "state": null,
    "approx_count": null,
    "companies": 163,
-   "hiring": 40,
-   "open_roles": 386
+   "hiring": 39,
+   "open_roles": 379
   },
   {
    "tag": "AAPA 2026",
@@ -8156,7 +8156,7 @@
    "approx_count": null,
    "companies": 90,
    "hiring": 17,
-   "open_roles": 280
+   "open_roles": 253
   },
   {
    "tag": "SWANA WASTECON 2025",
@@ -9403,15 +9403,15 @@
  "manual_postings": 118,
  "manual_already_fetched": 0,
  "totals": {
-  "postings": 2914,
-  "quota_carrying_postings": 1088,
-  "openings": 2515,
-  "quota_carrying": 902,
-  "us": 1596,
-  "non_us": 511,
+  "postings": 2821,
+  "quota_carrying_postings": 995,
+  "openings": 2426,
+  "quota_carrying": 813,
+  "us": 1563,
+  "non_us": 458,
   "families": {
    "engineering": 365,
-   "gtm": 1174,
+   "gtm": 1085,
    "ops": 51,
    "field": 217,
    "ga": 115,
@@ -9423,27 +9423,27 @@
    "policy": 8
   },
   "sectors": {
-   "Public Safety": 412,
+   "Public Safety": 374,
    "Public Works": 184,
    "Transit & Parking": 232,
-   "General Gov": 751,
-   "Parks & Rec": 32,
+   "General Gov": 727,
+   "Parks & Rec": 31,
    "K-12 Schools": 199,
-   "Utilities & Energy": 34,
+   "Utilities & Energy": 29,
    "Courts & Justice": 14,
-   "Airports & Aviation": 79,
-   "Health & Human Services": 333,
-   "Higher Education": 236,
-   "Housing & Community Dev": 9
+   "Airports & Aviation": 76,
+   "Health & Human Services": 331,
+   "Higher Education": 224,
+   "Housing & Community Dev": 5
   },
-  "pay_stated": 740,
-  "pay_stated_postings": 845,
+  "pay_stated": 730,
+  "pay_stated_postings": 835,
   "pay_source": {
    "ats": 412,
-   "text": 433
+   "text": 423
   },
-  "jd_read_postings": 1498,
-  "jd_unread_postings": 1416
+  "jd_read_postings": 1441,
+  "jd_unread_postings": 1380
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -11200,7 +11200,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -11368,6 +11367,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -11696,6 +11698,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   },
    "phase_unlisted": 7
   },
   {
@@ -11829,7 +11834,6 @@
    "source": "IACP 2026; NSA 2026; APCO 2026; Illinois Chapter of APCO 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6,
    "phase_unlisted": 6
   },
   {
@@ -11957,18 +11961,18 @@
     "IAEM 2026"
    ],
    "conference": "AAAE 2026",
-   "open_roles": 5,
-   "open_postings": 6,
-   "quota_roles": 5,
-   "quota_postings": 6,
+   "open_roles": 2,
+   "open_postings": 3,
+   "quota_roles": 2,
+   "quota_postings": 3,
    "families": {
-    "gtm": 5
+    "gtm": 2
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 16,
+   "offtopic_dropped": 19,
    "federal_dropped": 1,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -11983,7 +11987,11 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 14
+   "unread_waiting": 17,
+   "unlisted": {
+    "b2b": 14,
+    "abroad": 2
+   }
   },
   {
    "id": "rave-mobile-safety",
@@ -12558,6 +12566,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -13916,7 +13927,6 @@
    "source": "direct add; TRB 2027",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 15,
    "phase_unlisted": 15
   },
   {
@@ -14090,7 +14100,6 @@
    "source": "PWX 2026; ICMA 2026; NLC City Summit 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -16019,7 +16028,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -16359,7 +16367,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -17285,6 +17292,9 @@
    "claimed": null,
    "read_since": "2026-08-18",
    "unread_waiting": 13,
+   "unlisted": {
+    "b2b": 13
+   },
    "phase_unlisted": 13
   },
   {
@@ -18510,6 +18520,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   },
    "phase_unlisted": 7
   },
   {
@@ -18676,7 +18689,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -19340,7 +19352,6 @@
    "source": "direct add; NAPT Summit 2026; NSBA 2026; ASBO School Business 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -19680,7 +19691,6 @@
    "source": "direct add",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -22201,6 +22211,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -24397,7 +24410,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 6,
    "phase_unlisted": 6
   },
   {
@@ -25701,7 +25713,6 @@
    "source": "ICMA 2025; 3CMA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -27378,7 +27389,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -28548,6 +28558,9 @@
    "claimed": null,
    "read_since": "2026-08-18",
    "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   },
    "phase_unlisted": 6
   },
   {
@@ -30423,6 +30436,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   },
    "phase_unlisted": 7
   },
   {
@@ -30789,7 +30805,6 @@
    "source": "direct add; NASS Winter/Summer 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6,
    "phase_unlisted": 6
   },
   {
@@ -32373,6 +32388,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   },
    "phase_unlisted": 6
   },
   {
@@ -34142,6 +34160,9 @@
    "claimed": null,
    "read_since": "2026-08-18",
    "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   },
    "phase_unlisted": 7
   },
   {
@@ -34290,7 +34311,6 @@
    "claimed": null,
    "checked_by_hand": "2026-09-03",
    "read_since": "2026-08-28",
-   "unread_waiting": 7,
    "phase_unlisted": 5
   },
   {
@@ -34951,7 +34971,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 10,
    "phase_unlisted": 10
   },
   {
@@ -35672,7 +35691,6 @@
    "source": "IACP 2026; NSA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 8,
    "phase_unlisted": 8
   },
   {
@@ -35726,18 +35744,18 @@
     "IACP 2026"
    ],
    "conference": "IACP 2026",
-   "open_roles": 4,
-   "open_postings": 4,
-   "quota_roles": 4,
-   "quota_postings": 4,
+   "open_roles": 1,
+   "open_postings": 1,
+   "quota_roles": 1,
+   "quota_postings": 1,
    "families": {
-    "gtm": 4
+    "gtm": 1
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 24,
+   "offtopic_dropped": 27,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -35752,7 +35770,11 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-10-09",
-   "unread_waiting": 22
+   "unread_waiting": 25,
+   "unlisted": {
+    "b2b": 22,
+    "abroad": 3
+   }
   },
   {
    "id": "magnet-forensics",
@@ -36147,6 +36169,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 11,
+   "unlisted": {
+    "b2b": 11
+   },
    "phase_unlisted": 11
   },
   {
@@ -37687,18 +37712,16 @@
     "ACA Congress 2026"
    ],
    "conference": "IACP 2026",
-   "open_roles": 4,
-   "open_postings": 4,
-   "quota_roles": 4,
-   "quota_postings": 4,
-   "families": {
-    "gtm": 4
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 70,
+   "offtopic_dropped": 74,
    "federal_dropped": 3,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -37712,9 +37735,12 @@
    "source": "IACP 2026; ACA Congress 2026",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-10-09",
-   "unread_waiting": 66,
-   "phase_unlisted": 66
+   "unread_waiting": 70,
+   "unlisted": {
+    "b2b": 66,
+    "abroad": 4
+   },
+   "phase_unlisted": 70
   },
   {
    "id": "boston-dynamics",
@@ -41995,7 +42021,10 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 7
+   "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   }
   },
   {
    "id": "brain-co",
@@ -43561,7 +43590,6 @@
    "source": "direct add; Michigan Sheriffs Association 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6,
    "phase_unlisted": 6
   },
   {
@@ -43873,8 +43901,7 @@
    "posts_at": null,
    "source": "NSA 2026; ACA Congress 2026",
    "researched": true,
-   "claimed": null,
-   "unread_waiting": 5
+   "claimed": null
   },
   {
    "id": "4sight-labs",
@@ -55984,6 +56011,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 11,
+   "unlisted": {
+    "b2b": 11
+   },
    "phase_unlisted": 11
   },
   {
@@ -58924,6 +58954,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 8,
+   "unlisted": {
+    "b2b": 8
+   },
    "phase_unlisted": 8
   },
   {
@@ -59463,7 +59496,6 @@
    "source": "ICMA 2025; IMLA 2026; Maryland Municipal League 2026; APA California Chapter 2026; APA Texas Chapter 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 11,
    "phase_unlisted": 11
   },
   {
@@ -61935,20 +61967,20 @@
     "EDUCAUSE 2026"
    ],
    "conference": "NSA 2026",
-   "open_roles": 32,
-   "open_postings": 34,
-   "quota_roles": 28,
-   "quota_postings": 28,
+   "open_roles": 5,
+   "open_postings": 7,
+   "quota_roles": 1,
+   "quota_postings": 1,
    "families": {
     "other": 1,
-    "gtm": 30,
+    "gtm": 3,
     "cs": 1
    },
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 116,
+   "offtopic_dropped": 143,
    "federal_dropped": 3,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -61963,8 +61995,12 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-11-15",
-   "unread_waiting": 100,
-   "phase_unlisted": 100
+   "unread_waiting": 127,
+   "unlisted": {
+    "b2b": 100,
+    "abroad": 8
+   },
+   "phase_unlisted": 127
   },
   {
    "id": "noti-fly-inc",
@@ -62190,18 +62226,16 @@
     "ICMA 2025"
    ],
    "conference": "ICMA 2025",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 62,
+   "offtopic_dropped": 63,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -62215,8 +62249,12 @@
    "source": "ICMA 2025",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 45,
-   "phase_unlisted": 45
+   "unread_waiting": 46,
+   "unlisted": {
+    "b2b": 45,
+    "abroad": 1
+   },
+   "phase_unlisted": 46
   },
   {
    "id": "osintpilot",
@@ -67821,6 +67859,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 9,
+   "unlisted": {
+    "b2b": 9
+   },
    "phase_unlisted": 9
   },
   {
@@ -73483,18 +73524,16 @@
    "competitors_checked_on": "2026-09-02",
    "conferences": [],
    "conference": null,
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 9,
+   "offtopic_dropped": 10,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -73508,7 +73547,11 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 8
+   "unread_waiting": 9,
+   "unlisted": {
+    "b2b": 8,
+    "abroad": 1
+   }
   },
   {
    "id": "shadowdragon",
@@ -74482,7 +74525,10 @@
    "source": "competitor sweep; SWANA WASTECON 2025",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 5
+   "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   }
   },
   {
    "id": "netradyne",
@@ -74553,6 +74599,9 @@
    "claimed": null,
    "read_since": "2026-08-19",
    "unread_waiting": 30,
+   "unlisted": {
+    "b2b": 30
+   },
    "phase_unlisted": 30
   },
   {
@@ -74701,7 +74750,6 @@
    "source": "competitor sweep; NAFA I&E 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -78823,6 +78871,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   },
    "phase_unlisted": 7
   },
   {
@@ -81415,7 +81466,6 @@
    "source": "competitor sweep; Healthcare IT Connect 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 8,
    "phase_unlisted": 8
   },
   {
@@ -83893,7 +83943,6 @@
    "source": "competitor sweep; GFOA 2026; Maryland Municipal League 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -88338,18 +88387,18 @@
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
    "conference": null,
-   "open_roles": 2,
-   "open_postings": 2,
-   "quota_roles": 2,
-   "quota_postings": 2,
+   "open_roles": 1,
+   "open_postings": 1,
+   "quota_roles": 1,
+   "quota_postings": 1,
    "families": {
-    "gtm": 2
+    "gtm": 1
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 8,
+   "offtopic_dropped": 9,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -88363,7 +88412,11 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 5
+   "read_since": "2026-09-04",
+   "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 5
+   }
   },
   {
    "id": "hunter-industries",
@@ -89346,6 +89399,9 @@
    "claimed": null,
    "read_since": "2026-08-27",
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -91956,7 +92012,6 @@
    "source": "competitor sweep; CoSN 2026; EDUCAUSE 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -94728,6 +94783,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -96621,19 +96679,18 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 2,
-   "open_postings": 2,
-   "quota_roles": 1,
-   "quota_postings": 1,
+   "open_roles": 1,
+   "open_postings": 1,
+   "quota_roles": 0,
+   "quota_postings": 0,
    "families": {
-    "ga": 1,
-    "gtm": 1
+    "ga": 1
    },
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 7,
+   "offtopic_dropped": 8,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -96654,8 +96711,12 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 6,
-   "phase_unlisted": 6
+   "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 6,
+    "abroad": 1
+   },
+   "phase_unlisted": 7
   },
   {
    "id": "parkhub",
@@ -96723,6 +96784,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 8,
+   "unlisted": {
+    "b2b": 8
+   },
    "phase_unlisted": 8
   },
   {
@@ -97883,7 +97947,6 @@
    "source": "competitor sweep; APHSA 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -98367,7 +98430,10 @@
    "source": "competitor sweep; USAging 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 6
+   "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   }
   },
   {
    "id": "foothold-technology",
@@ -98593,7 +98659,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -99196,8 +99261,7 @@
    "posts_at": null,
    "source": "competitor sweep",
    "researched": null,
-   "claimed": null,
-   "unread_waiting": 5
+   "claimed": null
   },
   {
    "id": "mtm",
@@ -99396,6 +99460,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -105573,6 +105640,9 @@
    "claimed": null,
    "read_since": "2026-09-03",
    "unread_waiting": 27,
+   "unlisted": {
+    "b2b": 27
+   },
    "phase_unlisted": 27
   },
   {
@@ -108502,7 +108572,6 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -112329,6 +112398,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -113024,7 +113096,6 @@
    "source": "competitor sweep; AWWA ACE 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -115597,6 +115668,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 8,
+   "unlisted": {
+    "b2b": 8
+   },
    "phase_unlisted": 8
   },
   {
@@ -115903,6 +115977,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   },
    "phase_unlisted": 6
   },
   {
@@ -116369,18 +116446,16 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 2,
-   "open_postings": 2,
-   "quota_roles": 2,
-   "quota_postings": 2,
-   "families": {
-    "gtm": 2
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 10,
+   "offtopic_dropped": 12,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -116394,9 +116469,12 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "read_since": "2026-08-19",
-   "unread_waiting": 9,
-   "phase_unlisted": 9
+   "unread_waiting": 11,
+   "unlisted": {
+    "b2b": 9,
+    "abroad": 1
+   },
+   "phase_unlisted": 11
   },
   {
    "id": "notlost",
@@ -117263,7 +117341,6 @@
    "source": "competitor sweep; APPA Public Power 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 9,
    "phase_unlisted": 9
   },
   {
@@ -117747,7 +117824,10 @@
    "source": "competitor sweep; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 15
+   "unread_waiting": 15,
+   "unlisted": {
+    "b2b": 15
+   }
   },
   {
    "id": "energyhub",
@@ -123680,6 +123760,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   },
    "phase_unlisted": 6
   },
   {
@@ -126484,12 +126567,12 @@
     "NSGIC 2026"
    ],
    "conference": "NSGIC 2026",
-   "open_roles": 5,
-   "open_postings": 10,
-   "quota_roles": 2,
-   "quota_postings": 2,
+   "open_roles": 4,
+   "open_postings": 9,
+   "quota_roles": 1,
+   "quota_postings": 1,
    "families": {
-    "gtm": 3,
+    "gtm": 2,
     "engineering": 1,
     "product": 1
    },
@@ -126497,7 +126580,7 @@
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 93,
+   "offtopic_dropped": 94,
    "federal_dropped": 4,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -126511,7 +126594,11 @@
    "source": "competitor sweep; NSGIC 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 64
+   "unread_waiting": 65,
+   "unlisted": {
+    "b2b": 64,
+    "abroad": 1
+   }
   },
   {
    "id": "maxar-intelligence",
@@ -129439,7 +129526,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -130804,18 +130890,16 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 11,
+   "offtopic_dropped": 12,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -130829,8 +130913,11 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "read_since": "2026-08-20",
-   "unread_waiting": 10
+   "unread_waiting": 11,
+   "unlisted": {
+    "b2b": 10,
+    "abroad": 1
+   }
   },
   {
    "id": "dzs",
@@ -130958,6 +131045,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -131871,18 +131961,16 @@
     "EDUCAUSE 2026"
    ],
    "conference": "NACUBO 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 8,
+   "offtopic_dropped": 9,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -131896,7 +131984,10 @@
    "source": "competitor sweep; NACUBO 2026; EDUCAUSE 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 8
+   "unread_waiting": 9,
+   "unlisted": {
+    "b2b": 8
+   }
   },
   {
    "id": "anthropic",
@@ -135747,7 +135838,6 @@
    "source": "conference sweep: NACUBO 2026; NASFAA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 8,
    "phase_unlisted": 8
   },
   {
@@ -135947,7 +136037,6 @@
    "source": "conference sweep: GFOA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -137968,7 +138057,6 @@
    "source": "conference sweep: PLA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -138622,7 +138710,6 @@
    "source": "conference sweep: NACUBO 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 9,
    "phase_unlisted": 9
   },
   {
@@ -139732,7 +139819,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-23",
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -140478,6 +140564,9 @@
    "claimed": null,
    "read_since": "2026-08-29",
    "unread_waiting": 8,
+   "unlisted": {
+    "b2b": 8
+   },
    "phase_unlisted": 8
   },
   {
@@ -140780,6 +140869,9 @@
    "claimed": null,
    "read_since": "2026-08-23",
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -143531,7 +143623,6 @@
    "source": "conference sweep: NASWA 2025",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 35,
    "phase_unlisted": 35
   },
   {
@@ -149058,7 +149149,6 @@
    "source": "conference sweep: NACUBO 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -150333,7 +150423,6 @@
    "source": "conference sweep: CoSN 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -150862,6 +150951,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   },
    "phase_unlisted": 6
   },
   {
@@ -153389,6 +153481,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 29,
+   "unlisted": {
+    "b2b": 29
+   },
    "phase_unlisted": 29
   },
   {
@@ -154108,7 +154203,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-23",
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -155503,7 +155597,6 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6,
    "phase_unlisted": 6
   },
   {
@@ -159913,6 +160006,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   },
    "phase_unlisted": 6
   },
   {
@@ -160369,18 +160465,18 @@
     "EDUCAUSE 2026"
    ],
    "conference": "EDUCAUSE 2026",
-   "open_roles": 7,
-   "open_postings": 8,
-   "quota_roles": 7,
-   "quota_postings": 8,
+   "open_roles": 2,
+   "open_postings": 2,
+   "quota_roles": 2,
+   "quota_postings": 2,
    "families": {
-    "gtm": 7
+    "gtm": 2
    },
    "phase": "mixed: building and selling at once",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 55,
+   "offtopic_dropped": 61,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -160394,8 +160490,12 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 14,
-   "phase_unlisted": 14
+   "unread_waiting": 19,
+   "unlisted": {
+    "b2b": 14,
+    "abroad": 4
+   },
+   "phase_unlisted": 19
   },
   {
    "id": "alteryx-inc",
@@ -161441,18 +161541,18 @@
     "MESC 2026"
    ],
    "conference": "NASCIO 2026",
-   "open_roles": 8,
-   "open_postings": 8,
-   "quota_roles": 8,
-   "quota_postings": 8,
+   "open_roles": 3,
+   "open_postings": 3,
+   "quota_roles": 3,
+   "quota_postings": 3,
    "families": {
-    "gtm": 8
+    "gtm": 3
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 22,
+   "offtopic_dropped": 27,
    "federal_dropped": 2,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -161466,7 +161566,11 @@
    "source": "conference sweep: NASCIO 2026; MESC 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 16
+   "unread_waiting": 21,
+   "unlisted": {
+    "b2b": 16,
+    "abroad": 5
+   }
   },
   {
    "id": "cloudflare",
@@ -162967,18 +163071,16 @@
     "GFOA 2026"
    ],
    "conference": "GFOA 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "mixed: building and selling at once",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 6,
+   "offtopic_dropped": 7,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -162992,9 +163094,12 @@
    "source": "conference sweep: GFOA 2026",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-10-20",
-   "unread_waiting": 5,
-   "phase_unlisted": 5
+   "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 5,
+    "abroad": 1
+   },
+   "phase_unlisted": 6
   },
   {
    "id": "firstech",
@@ -163229,18 +163334,18 @@
     "EDUCAUSE 2026"
    ],
    "conference": "EDUCAUSE 2026",
-   "open_roles": 7,
-   "open_postings": 7,
-   "quota_roles": 7,
-   "quota_postings": 7,
+   "open_roles": 1,
+   "open_postings": 1,
+   "quota_roles": 1,
+   "quota_postings": 1,
    "families": {
-    "gtm": 7
+    "gtm": 1
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 14,
+   "offtopic_dropped": 20,
    "federal_dropped": 2,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -163255,7 +163360,11 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-10-20",
-   "unread_waiting": 13
+   "unread_waiting": 19,
+   "unlisted": {
+    "b2b": 13,
+    "abroad": 4
+   }
   },
   {
    "id": "businessolver",
@@ -164942,19 +165051,18 @@
     "Healthcare IT Connect 2026"
    ],
    "conference": "Healthcare IT Connect 2026",
-   "open_roles": 3,
-   "open_postings": 3,
-   "quota_roles": 2,
-   "quota_postings": 2,
+   "open_roles": 1,
+   "open_postings": 1,
+   "quota_roles": 0,
+   "quota_postings": 0,
    "families": {
-    "gtm": 2,
     "exec": 1
    },
    "phase": "mixed: building and selling at once",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 90,
+   "offtopic_dropped": 92,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -164968,8 +165076,12 @@
    "source": "conference sweep: Healthcare IT Connect 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 84,
-   "phase_unlisted": 84
+   "unread_waiting": 86,
+   "unlisted": {
+    "b2b": 84,
+    "abroad": 2
+   },
+   "phase_unlisted": 86
   },
   {
    "id": "kahoot",
@@ -166425,6 +166537,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   },
    "phase_unlisted": 7
   },
   {
@@ -166463,18 +166578,16 @@
     "3CMA 2026"
    ],
    "conference": "3CMA 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 10,
+   "offtopic_dropped": 11,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -166488,8 +166601,11 @@
    "source": "conference sweep: 3CMA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 9,
-   "phase_unlisted": 9
+   "unread_waiting": 10,
+   "unlisted": {
+    "b2b": 9
+   },
+   "phase_unlisted": 10
   },
   {
    "id": "paymentvision",
@@ -167413,18 +167529,16 @@
     "GFOA 2026"
    ],
    "conference": "GFOA 2026",
-   "open_roles": 1,
-   "open_postings": 2,
-   "quota_roles": 1,
-   "quota_postings": 2,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 8,
+   "offtopic_dropped": 10,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -167438,7 +167552,10 @@
    "source": "conference sweep: GFOA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6
+   "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 6
+   }
   },
   {
    "id": "sage",
@@ -169238,18 +169355,18 @@
     "GFOA 2026"
    ],
    "conference": "NACUBO 2026",
-   "open_roles": 17,
-   "open_postings": 18,
-   "quota_roles": 16,
-   "quota_postings": 17,
+   "open_roles": 5,
+   "open_postings": 6,
+   "quota_roles": 4,
+   "quota_postings": 5,
    "families": {
-    "gtm": 17
+    "gtm": 5
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 50,
+   "offtopic_dropped": 62,
    "federal_dropped": 1,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -169263,7 +169380,11 @@
    "source": "conference sweep: NACUBO 2026; GFOA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 42
+   "unread_waiting": 54,
+   "unlisted": {
+    "b2b": 42,
+    "abroad": 9
+   }
   },
   {
    "id": "10-8-systems",
@@ -171683,6 +171804,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 13,
+   "unlisted": {
+    "b2b": 13
+   },
    "phase_unlisted": 13
   },
   {
@@ -177904,6 +178028,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 10,
+   "unlisted": {
+    "b2b": 10
+   },
    "phase_unlisted": 10
   },
   {
@@ -180845,18 +180972,16 @@
     "NAHRO 2026"
    ],
    "conference": "NAHRO 2026",
-   "open_roles": 4,
-   "open_postings": 4,
-   "quota_roles": 4,
-   "quota_postings": 4,
-   "families": {
-    "gtm": 4
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 25,
+   "offtopic_dropped": 29,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -180870,7 +180995,11 @@
    "source": "conference sweep: NAHRO 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 23
+   "unread_waiting": 27,
+   "unlisted": {
+    "b2b": 23,
+    "abroad": 2
+   }
   },
   {
    "id": "yardi-systems",
@@ -184185,18 +184314,16 @@
     "DISTRIBUTECH 2026"
    ],
    "conference": "DISTRIBUTECH 2026",
-   "open_roles": 3,
-   "open_postings": 5,
-   "quota_roles": 3,
-   "quota_postings": 5,
-   "families": {
-    "gtm": 3
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 20,
+   "offtopic_dropped": 25,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -184210,7 +184337,11 @@
    "source": "conference sweep: DISTRIBUTECH 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 20
+   "unread_waiting": 23,
+   "unlisted": {
+    "b2b": 20,
+    "abroad": 3
+   }
   },
   {
    "id": "pci-energy-solutions",
@@ -185717,18 +185848,16 @@
     "EDUCAUSE 2026"
    ],
    "conference": "EDUCAUSE 2026",
-   "open_roles": 3,
-   "open_postings": 3,
-   "quota_roles": 3,
-   "quota_postings": 3,
-   "families": {
-    "gtm": 3
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 7,
+   "offtopic_dropped": 10,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -185742,8 +185871,11 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6,
-   "phase_unlisted": 6
+   "unread_waiting": 9,
+   "unlisted": {
+    "b2b": 6
+   },
+   "phase_unlisted": 9
   },
   {
    "id": "knowbe4",
@@ -186008,6 +186140,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 12,
+   "unlisted": {
+    "b2b": 12
+   },
    "phase_unlisted": 12
   },
   {
@@ -189155,7 +189290,6 @@
    "source": "research pass: GovWire 150 (2027)",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6,
    "phase_unlisted": 6
   },
   {
@@ -200627,70 +200761,6 @@
    "opening_locations": 2
   },
   {
-   "id": "everbridge::Account Executive::dc6df098",
-   "opening_id": "everbridge::Account Executive",
-   "company": "Everbridge",
-   "company_id": "everbridge",
-   "title": "Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "United Kingdom",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-13",
-   "url": "https://jobs.lever.co/everbridge/68e7ef8b-ad1a-4d72-837a-3a9bcd297bdf",
-   "sector": "Public Safety",
-   "category": "Emergency Mgmt",
-   "also": null,
-   "first_seen": "2026-11-14",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "everbridge::Account Manager::b4e800c7",
-   "opening_id": "everbridge::Account Manager",
-   "company": "Everbridge",
-   "company_id": "everbridge",
-   "title": "Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "United Kingdom",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-19",
-   "url": "https://jobs.lever.co/everbridge/0a1e16f6-8787-4905-afed-90a68f60a900",
-   "sector": "Public Safety",
-   "category": "Emergency Mgmt",
-   "also": null,
-   "first_seen": "2026-11-19",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "everbridge::Associate Account Executive, State & Local Government - West::d8dd9418",
    "opening_id": "everbridge::Associate Account Executive, State & Local Government - West",
    "company": "Everbridge",
@@ -200811,47 +200881,6 @@
    "first_seen": "2026-12-04",
    "source": "ats",
    "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "everbridge::Senior Account Executive, New Business - South Central::b980b137",
-   "opening_id": "everbridge::Senior Account Executive, New Business - South Central",
-   "company": "Everbridge",
-   "company_id": "everbridge",
-   "title": "Senior Account Executive, New Business - South Central",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 125000,
-    "max": 130000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$125,000 - $130,000"
-   },
-   "comp_floor": 125000,
-   "comp_period": "year",
-   "posted": "2026-10-09",
-   "url": "https://jobs.lever.co/everbridge/4e70f198-51eb-4812-b942-ecc7f8dc5b3f",
-   "sector": "Public Safety",
-   "category": "Emergency Mgmt",
-   "also": null,
-   "first_seen": "2026-10-29",
-   "source": "ats",
-   "opening_postings": 1,
    "opening_locations": 1
   },
   {
@@ -235724,108 +235753,6 @@
    "opening_locations": 1
   },
   {
-   "id": "cellebrite::Associate Account Executive::a7f68971",
-   "opening_id": "cellebrite::Associate Account Executive",
-   "company": "Cellebrite",
-   "company_id": "cellebrite",
-   "title": "Associate Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "junior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Petah Tikva",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "hybrid",
-   "location": "Israel - Petah Tikva",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "url": "https://www.comeet.com/jobs/Cellebrite/C3.00F/associate-account-executive/E0.470",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "cellebrite::Head of Enterprise Sales::92063d22",
-   "opening_id": "cellebrite::Head of Enterprise Sales",
-   "company": "Cellebrite",
-   "company_id": "cellebrite",
-   "title": "Head of Enterprise Sales",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "leadership",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Singapore",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "hybrid",
-   "location": "Singapore",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "url": "https://www.comeet.com/jobs/Cellebrite/C3.00F/head-of-enterprise-sales/0C.D61",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-11-29",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "cellebrite::Sales Manager::528f7b14",
-   "opening_id": "cellebrite::Sales Manager",
-   "company": "Cellebrite",
-   "company_id": "cellebrite",
-   "title": "Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Noida",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "hybrid",
-   "location": "India",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "url": "https://www.comeet.com/jobs/Cellebrite/C3.00F/sales-manager/E3.475",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-11-29",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "magnet-forensics::Enterprise Account Executive \u2013 North Asia::5902797d",
    "opening_id": "magnet-forensics::Enterprise Account Executive \u2013 North Asia",
    "company": "Magnet Forensics",
@@ -238416,134 +238343,6 @@
    "source": "ats",
    "opening_postings": 3,
    "opening_locations": 3
-  },
-  {
-   "id": "echodyne::Regional Sales Manager - India::85ecec02",
-   "opening_id": "echodyne::Regional Sales Manager - India",
-   "company": "Echodyne",
-   "company_id": "echodyne",
-   "title": "Regional Sales Manager - India",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - India",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-12-01",
-   "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4729673006",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "echodyne::Regional Sales Manager - LATAM::5ca2113d",
-   "opening_id": "echodyne::Regional Sales Manager - LATAM",
-   "company": "Echodyne",
-   "company_id": "echodyne",
-   "title": "Regional Sales Manager - LATAM",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - Miami Area",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-13",
-   "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4729129006",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-11-14",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "echodyne::Regional Sales Manager - Taiwan::43a2ea6d",
-   "opening_id": "echodyne::Regional Sales Manager - Taiwan",
-   "company": "Echodyne",
-   "company_id": "echodyne",
-   "title": "Regional Sales Manager - Taiwan",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - Taiwan",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-12",
-   "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4728948006",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-11-13",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "echodyne::Regional Sales Manager - UAE::aeec73ab",
-   "opening_id": "echodyne::Regional Sales Manager - UAE",
-   "company": "Echodyne",
-   "company_id": "echodyne",
-   "title": "Regional Sales Manager - UAE",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Abu Dhabi",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-12-01",
-   "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4731953006",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
   },
   {
    "id": "robin-radar-systems::Regional Account Manager - Eastern Europe::09667a09",
@@ -241477,846 +241276,6 @@
    "opening_locations": 1
   },
   {
-   "id": "ninjaone::Account Executive, Customer Base::9dfb16a4",
-   "opening_id": "ninjaone::Account Executive, Customer Base",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, Customer Base",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Austin",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Austin, Texas, United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4512892009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Account Executive, Mid Market Eastern Canada::47caafc5",
-   "opening_id": "ninjaone::Account Executive, Mid Market Eastern Canada",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, Mid Market Eastern Canada",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": null,
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Texas, USA",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4474874009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Account Executive, Mid Market Midwest::34fa7761",
-   "opening_id": "ninjaone::Account Executive, Mid Market Midwest",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, Mid Market Midwest",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": "Midwest",
-    "stated": true
-   },
-   "office": {
-    "city": "Austin",
-    "state": "TX"
-   },
-   "states": [],
-   "region": "Midwest",
-   "work_mode": "not stated",
-   "location": "Austin, Texas, United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4474871009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Account Executive, Mid Market Northern California::c5f08f54",
-   "opening_id": "ninjaone::Account Executive, Mid Market Northern California",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, Mid Market Northern California",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "CA"
-    ],
-    "region": "West",
-    "stated": true
-   },
-   "office": {
-    "city": "Austin",
-    "state": "TX"
-   },
-   "states": [
-    "CA"
-   ],
-   "region": "West",
-   "work_mode": "not stated",
-   "location": "Austin, Texas, United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4474723009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Account Executive, Mid Market Pennsylvania/New Jersey::8fd9d201",
-   "opening_id": "ninjaone::Account Executive, Mid Market Pennsylvania/New Jersey",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, Mid Market Pennsylvania/New Jersey",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "NJ",
-     "PA"
-    ],
-    "region": "Northeast",
-    "stated": true
-   },
-   "office": null,
-   "states": [
-    "NJ",
-    "PA"
-   ],
-   "region": "Northeast",
-   "work_mode": "not stated",
-   "location": "Austin, Texas, United States; New Jersey, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 100000,
-    "max": 200000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$100,000 \u2014 $200,000 USD"
-   },
-   "comp_floor": 100000,
-   "comp_period": "year",
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4482424009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Account Executive, Mid Market Southeast::918d16c6",
-   "opening_id": "ninjaone::Account Executive, Mid Market Southeast",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, Mid Market Southeast",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": "Southeast",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "TX"
-   },
-   "states": [],
-   "region": "Southeast",
-   "work_mode": "not stated",
-   "location": "Texas, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4474703009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Account Executive, MSP::9b4ac298",
-   "opening_id": "ninjaone::Account Executive, MSP",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, MSP",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Austin",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Austin, Texas, United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-04",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4472362009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Account Executive, MSP - Mid Market::bf54aa08",
-   "opening_id": "ninjaone::Account Executive, MSP - Mid Market",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, MSP - Mid Market",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Austin",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Austin, Texas, United States; Texas, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-30",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4526750009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Account Executive, SMB::b2baf577",
-   "opening_id": "ninjaone::Account Executive, SMB",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, SMB",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Austin",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Austin, Texas, United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-04",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4469783009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Account Executive, SMB - Japan::a53ea8cb",
-   "opening_id": "ninjaone::Account Executive, SMB - Japan",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Account Executive, SMB - Japan",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Tokyo, Chiyoda, Japan",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-23",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4518268009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Channel Account Manager::d9d4a0df",
-   "opening_id": "ninjaone::Channel Account Manager",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Channel Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Canada",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4512116009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-08",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Channel Account Manager - Massachusetts::561be3d3",
-   "opening_id": "ninjaone::Channel Account Manager - Massachusetts",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Channel Account Manager - Massachusetts",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "MA"
-    ],
-    "region": "Northeast",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "MA"
-   },
-   "states": [
-    "MA"
-   ],
-   "region": "Northeast",
-   "work_mode": "not stated",
-   "location": "Massachusetts, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4511298009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Channel Account Manager, North East::30719049",
-   "opening_id": "ninjaone::Channel Account Manager, North East",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Channel Account Manager, North East",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": "Northeast",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "MA"
-   },
-   "states": [],
-   "region": "Northeast",
-   "work_mode": "not stated",
-   "location": "Massachusetts, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4511242009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Channel Account Manager, NY::d7eeaf3e",
-   "opening_id": "ninjaone::Channel Account Manager, NY",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Channel Account Manager, NY",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [
-     "NY"
-    ],
-    "region": "Northeast",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "NY"
-   },
-   "states": [
-    "NY"
-   ],
-   "region": "Northeast",
-   "work_mode": "not stated",
-   "location": "New York, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 132000,
-    "max": 220000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$132,000 \u2014 $220,000 USD"
-   },
-   "comp_floor": 132000,
-   "comp_period": "year",
-   "posted": "2026-11-18",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4511276009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Enterprise Account Executive::33a36f60",
-   "opening_id": "ninjaone::Enterprise Account Executive",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Enterprise Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "North America",
-   "is_us": null,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4458927009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Enterprise Account Executive - English::7c410782",
-   "opening_id": "ninjaone::Enterprise Account Executive - English",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Enterprise Account Executive - English",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United Kingdom",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4480963009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Enterprise Account Executive- GA & AL::0a5e9eb7",
-   "opening_id": "ninjaone::Enterprise Account Executive- GA & AL",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Enterprise Account Executive- GA & AL",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [
-     "AL",
-     "GA"
-    ],
-    "region": "Southeast",
-    "stated": true
-   },
-   "office": null,
-   "states": [
-    "AL",
-    "GA"
-   ],
-   "region": "Southeast",
-   "work_mode": "not stated",
-   "location": "Georgia, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4459105009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Enterprise Account Executive - MI & OH::fb127d8b",
-   "opening_id": "ninjaone::Enterprise Account Executive - MI & OH",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Enterprise Account Executive - MI & OH",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [
-     "MI",
-     "OH"
-    ],
-    "region": "Midwest",
-    "stated": true
-   },
-   "office": null,
-   "states": [
-    "MI",
-    "OH"
-   ],
-   "region": "Midwest",
-   "work_mode": "not stated",
-   "location": "Michigan, USA; Ohio, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4459023009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Enterprise Account Executive, MSP::93d20d17",
-   "opening_id": "ninjaone::Enterprise Account Executive, MSP",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Enterprise Account Executive, MSP",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 150000,
-    "max": 150000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$150,000 \u2014 $150,000 USD"
-   },
-   "comp_floor": 150000,
-   "comp_period": "year",
-   "posted": "2026-11-17",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4510804009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Enterprise Account Executive - Singapore::10712c9a",
-   "opening_id": "ninjaone::Enterprise Account Executive - Singapore",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Enterprise Account Executive - Singapore",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Singapore",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-15",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4506331009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Enterprise Account Executive, TN::3f3c5d69",
-   "opening_id": "ninjaone::Enterprise Account Executive, TN",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Enterprise Account Executive, TN",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [
-     "TN"
-    ],
-    "region": "Southeast",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "TN"
-   },
-   "states": [
-    "TN"
-   ],
-   "region": "Southeast",
-   "work_mode": "not stated",
-   "location": "Tennessee, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4474630009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Enterprise Account Executive, TX::6cd6aa69",
-   "opening_id": "ninjaone::Enterprise Account Executive, TX",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Enterprise Account Executive, TX",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [
-     "TX"
-    ],
-    "region": "Southwest",
-    "stated": true
-   },
-   "office": {
-    "city": null,
-    "state": "TX"
-   },
-   "states": [
-    "TX"
-   ],
-   "region": "Southwest",
-   "work_mode": "not stated",
-   "location": "Texas, USA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4474671009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Enterprise Sales Manager::65eef3de",
-   "opening_id": "ninjaone::Enterprise Sales Manager",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Enterprise Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Sydney, New South Wales, Australia",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4514068009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "ninjaone::Enterprise Solutions Engineer, SLED::b66ee1c6",
    "opening_id": "ninjaone::Enterprise Solutions Engineer, SLED",
    "company": "NinjaOne",
@@ -242397,76 +241356,6 @@
    "source": "ats",
    "opening_postings": 2,
    "opening_locations": 2
-  },
-  {
-   "id": "ninjaone::Named Channel Account Manager, Insight & Dell::87678cfe",
-   "opening_id": "ninjaone::Named Channel Account Manager, Insight & Dell",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Named Channel Account Manager, Insight & Dell",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Austin",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Austin, Texas, United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4511186009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Sales Manager, MSP::f6e30631",
-   "opening_id": "ninjaone::Sales Manager, MSP",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Sales Manager, MSP",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Austin",
-    "state": "TX"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Austin, Texas, United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4469614009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
   },
   {
    "id": "ninjaone::Senior Public Sector Marketing Coordinator::c4ada070",
@@ -242610,105 +241499,6 @@
    "category": "Suppliers & Services",
    "also": null,
    "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Team Lead Account Executive - Italy & Spain::91e30cb6",
-   "opening_id": "ninjaone::Team Lead Account Executive - Italy & Spain",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Team Lead Account Executive - Italy & Spain",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Berlin, Germany",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-05",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4479038009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "ninjaone::Team Lead, Account Executive - Singapore::79288087",
-   "opening_id": "ninjaone::Team Lead, Account Executive - Singapore",
-   "company": "NinjaOne",
-   "company_id": "ninjaone",
-   "title": "Team Lead, Account Executive - Singapore",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Singapore",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-10",
-   "url": "https://job-boards.greenhouse.io/ninjaone/jobs/4488090009",
-   "sector": "Public Safety",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "nuvei::Underwriting Account Manager::ddba7f38",
-   "opening_id": "nuvei::Underwriting Account Manager",
-   "company": "Nuvei",
-   "company_id": "nuvei",
-   "title": "Underwriting Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Nicosia",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Nicosia",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://apply.workable.com/j/D36D15CA11",
-   "sector": "General Gov",
-   "category": "Suppliers & Services",
-   "also": null,
-   "first_seen": "2026-11-20",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -246576,38 +245366,6 @@
    "opening_locations": 1
   },
   {
-   "id": "babel-street::Sr. Account Executive::71939ac1",
-   "opening_id": "babel-street::Sr. Account Executive",
-   "company": "Babel Street",
-   "company_id": "babel-street",
-   "title": "Sr. Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Australian Capital Territory, Australia",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-08-25",
-   "url": "https://job-boards.greenhouse.io/babelstreet/jobs/8156314",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "netradyne::Enterprise Core Account Executive (West)::4821ed9b",
    "opening_id": "netradyne::Enterprise Core Account Executive (West)",
    "company": "Netradyne",
@@ -248358,37 +247116,6 @@
    "opening_locations": 1
   },
   {
-   "id": "rain-bird::International Sales Manager::ea4cfb27",
-   "opening_id": "rain-bird::International Sales Manager",
-   "company": "Rain Bird",
-   "company_id": "rain-bird",
-   "title": "International Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.rainbird.com/corporate/careers/international-sales-manager-5520",
-   "sector": "Parks & Rec",
-   "category": "Grounds, Irrigation & Turf",
-   "also": null,
-   "first_seen": "2026-09-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "rain-bird::Regional Sales Manager - Landscape::9a872c5b",
    "opening_id": "rain-bird::Regional Sales Manager - Landscape",
    "company": "Rain Bird",
@@ -249176,47 +247903,6 @@
    "comp_period": "year",
    "posted": "2026-11-25",
    "url": "https://spothero.com/careers/8414678/?gh_jid=8414678",
-   "sector": "Airports & Aviation",
-   "category": "Parking & Ground Transport",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "spothero::Senior Growth Manager (Account Manager), Montreal::d3385653",
-   "opening_id": "spothero::Senior Growth Manager (Account Manager), Montreal",
-   "company": "SpotHero",
-   "company_id": "spothero",
-   "title": "Senior Growth Manager (Account Manager), Montreal",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Montreal, Quebec, Canada",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": {
-    "min": 75000,
-    "max": 94000,
-    "currency": "CAD",
-    "period": "year",
-    "source": "text",
-    "raw": "between $75,000 - $94,000 CAD"
-   },
-   "comp_floor": 75000,
-   "comp_period": "year",
-   "posted": "2026-11-23",
-   "url": "https://spothero.com/careers/8412362/?gh_jid=8412362",
    "sector": "Airports & Aviation",
    "category": "Parking & Ground Transport",
    "also": null,
@@ -264612,94 +263298,6 @@
    "opening_locations": 1
   },
   {
-   "id": "pointr::Senior Account Manager, Strategic EMEA Accounts::9ea7fe2c",
-   "opening_id": "pointr::Senior Account Manager, Strategic EMEA Accounts",
-   "company": "Pointr",
-   "company_id": "pointr",
-   "title": "Senior Account Manager, Strategic EMEA Accounts",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "London",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "hybrid",
-   "location": "London Office",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": {
-    "min": 72000,
-    "max": 88000,
-    "currency": "GBP",
-    "period": "year",
-    "source": "text",
-    "raw": "\u00a372,000\u2013\u00a388,000"
-   },
-   "comp_floor": 72000,
-   "comp_period": "year",
-   "posted": "2026-09-14",
-   "url": "https://jobs.ashbyhq.com/pointr/7ec8a44f-3a60-443a-bedf-9f59978a5800",
-   "sector": "Airports & Aviation",
-   "category": "Terminal & Passenger Experience",
-   "also": null,
-   "first_seen": "2026-09-14",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "pointr::Sr. Enterprise Account Executive::ab4de87f",
-   "opening_id": "pointr::Sr. Enterprise Account Executive",
-   "company": "Pointr",
-   "company_id": "pointr",
-   "title": "Sr. Enterprise Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Boston",
-    "state": "MA"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "hybrid",
-   "location": "Boston Office",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 115000,
-    "max": 140000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$115,000\u2013$140,000"
-   },
-   "comp_floor": 115000,
-   "comp_period": "year",
-   "posted": "2026-10-13",
-   "url": "https://jobs.ashbyhq.com/pointr/4b2fd651-e59c-4f04-9558-624b8e058c8b",
-   "sector": "Airports & Aviation",
-   "category": "Terminal & Passenger Experience",
-   "also": null,
-   "first_seen": "2026-10-14",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "ge-vernova::Account Manager (Power Transmission) WA::a20a55f6",
    "opening_id": "ge-vernova::Account Manager (Power Transmission) WA",
    "company": "GE Vernova",
@@ -267593,38 +266191,6 @@
    "opening_locations": 1
   },
   {
-   "id": "planet-labs::Account Executive, Defence & Intelligence::11f3db39",
-   "opening_id": "planet-labs::Account Executive, Defence & Intelligence",
-   "company": "Planet Labs",
-   "company_id": "planet-labs",
-   "title": "Account Executive, Defence & Intelligence",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Japan, Remote",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-02-17",
-   "url": "https://job-boards.greenhouse.io/planetlabs/jobs/7564777",
-   "sector": "General Gov",
-   "category": "Strategy & Performance",
-   "also": null,
-   "first_seen": "2026-11-19",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "planet-labs::Account Executive, Texas::c08c82bb",
    "opening_id": "planet-labs::Account Executive, Texas",
    "company": "Planet Labs",
@@ -269081,37 +267647,6 @@
    "opening_locations": 1
   },
   {
-   "id": "adtran::Senior Sales Manager DACH OSA (M/F/D)::9addea61",
-   "opening_id": "adtran::Senior Sales Manager DACH OSA (M/F/D)",
-   "company": "Adtran",
-   "company_id": "adtran",
-   "title": "Senior Sales Manager DACH OSA (M/F/D)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Munich, Germany",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "url": "https://adtran.wd3.myworkdayjobs.com/en-US/ADTRAN/job/Munich-Germany/XMLNAME--Senior--Business-Development-Manager-DACH-OSA_R004884",
-   "sector": "Utilities & Energy",
-   "category": "Broadband & Connectivity",
-   "also": null,
-   "first_seen": "2026-08-23",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "3-gis::Senior Account Executive \u2013 Utilities::4f84b62b",
    "opening_id": "3-gis::Senior Account Executive \u2013 Utilities",
    "company": "3-GIS",
@@ -269231,40 +267766,6 @@
    "category": "Broadband & Connectivity",
    "also": null,
    "first_seen": "2026-11-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "boldyn-networks::Convention Service Sales Representative::cb096737",
-   "opening_id": "boldyn-networks::Convention Service Sales Representative",
-   "company": "Boldyn Networks",
-   "company_id": "boldyn-networks",
-   "title": "Convention Service Sales Representative",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Los Angeles",
-    "state": "CA"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "onsite",
-   "location": "Los Angeles Convention Center, Los Angeles, CA (Onsite)",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://baicommunications.wd3.myworkdayjobs.com/en-US/External/job/Los-Angeles-Convention-Center-Los-Angeles-CA-Onsite/Convention-Service-Sales-Representative_JR1569-1",
-   "sector": "Utilities & Energy",
-   "category": "Broadband & Connectivity",
-   "also": null,
-   "first_seen": "2026-12-04",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -280207,105 +278708,6 @@
    "opening_locations": 1
   },
   {
-   "id": "action1::Account Executive - LATAM (Chile-Based)::bf02f2b3",
-   "opening_id": "action1::Account Executive - LATAM (Chile-Based)",
-   "company": "Action1",
-   "company_id": "action1",
-   "title": "Account Executive - LATAM (Chile-Based)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://apply.workable.com/j/BC2A8676A8",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-19",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "action1::Account Executive - LATAM (Chile-Based)::2808ecd4",
-   "opening_id": "action1::Account Executive - LATAM (Chile-Based)",
-   "company": "Action1",
-   "company_id": "action1",
-   "title": "Account Executive - LATAM (Chile-Based)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Santiago",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Santiago",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://apply.workable.com/j/BC2A8676A8",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-19",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "action1::Account Executive - LATAM (Mexico - Based)::4367718f",
-   "opening_id": "action1::Account Executive - LATAM (Mexico - Based)",
-   "company": "Action1",
-   "company_id": "action1",
-   "title": "Account Executive - LATAM (Mexico - Based)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-18",
-   "url": "https://apply.workable.com/j/796297C840",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-19",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "action1::Account Executive - SLED::95d4edbc",
    "opening_id": "action1::Account Executive - SLED",
    "company": "Action1",
@@ -280374,102 +278776,6 @@
    "category": "IT & AI Platforms",
    "also": null,
    "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "action1::Account Executive - UK::f8aeccad",
-   "opening_id": "action1::Account Executive - UK",
-   "company": "Action1",
-   "company_id": "action1",
-   "title": "Account Executive - UK",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-10-07",
-   "url": "https://apply.workable.com/j/0422354383",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "action1::Account Manager, MSP (Australia)::33cc7638",
-   "opening_id": "action1::Account Manager, MSP (Australia)",
-   "company": "Action1",
-   "company_id": "action1",
-   "title": "Account Manager, MSP (Australia)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-12-08",
-   "url": "https://apply.workable.com/j/5E24E14ADE",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-12-08",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "action1::Account Manager, MSP (U.S.)::c372f230",
-   "opening_id": "action1::Account Manager, MSP (U.S.)",
-   "company": "Action1",
-   "company_id": "action1",
-   "title": "Account Manager, MSP (U.S.)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-12-08",
-   "url": "https://apply.workable.com/j/DB8A0865DF",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-12-08",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0
@@ -280935,161 +279241,6 @@
    "category": "IT & AI Platforms",
    "also": null,
    "first_seen": "2026-11-12",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "cloudera::Sales Account Manager: Financial Services::65eba0af",
-   "opening_id": "cloudera::Sales Account Manager: Financial Services",
-   "company": "Cloudera",
-   "company_id": "cloudera",
-   "title": "Sales Account Manager: Financial Services",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Brazil > Sao Paulo",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/Brazil--Sao-Paulo/Sales-Account-Manager--Financial-Services_261220",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "cloudera::Sr Sales Executive::cf8ac993",
-   "opening_id": "cloudera::Sr Sales Executive",
-   "company": "Cloudera",
-   "company_id": "cloudera",
-   "title": "Sr Sales Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Germany-Remote",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/Germany-Remote/Sr-Sales-Executive_261522-1",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-10",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "cloudera::Sales Executive, Applied AI::45d8a7da",
-   "opening_id": "cloudera::Sales Executive, Applied AI",
-   "company": "Cloudera",
-   "company_id": "cloudera",
-   "title": "Sales Executive, Applied AI",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "UK-Remote",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/UK-Remote/Sales-Executive--Applied-AI_261426-1",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "cloudera::Sales Executive, Applied AI, Cloudera\u2013Mistral Partnership::dbaf7a22",
-   "opening_id": "cloudera::Sales Executive, Applied AI, Cloudera\u2013Mistral Partnership",
-   "company": "Cloudera",
-   "company_id": "cloudera",
-   "title": "Sales Executive, Applied AI, Cloudera\u2013Mistral Partnership",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Singapore > Singapore",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/Singapore--Singapore/Sales-Executive--Applied-AI--Cloudera-Mistral-Partnership_261482-1",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-30",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "cloudera::Senior Sales Account Manager::9061a2db",
-   "opening_id": "cloudera::Senior Sales Account Manager",
-   "company": "Cloudera",
-   "company_id": "cloudera",
-   "title": "Senior Sales Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "France-Remote",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://cloudera.wd5.myworkdayjobs.com/en-US/External_Career/job/France-Remote/Senior-Sales-Account-Manager_261529-1",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-12-01",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -284602,38 +282753,6 @@
    "opening_locations": 1
   },
   {
-   "id": "finquery::Senior Account Executive::5eb473b5",
-   "opening_id": "finquery::Senior Account Executive",
-   "company": "FinQuery",
-   "company_id": "finquery",
-   "title": "Senior Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "hybrid",
-   "location": "London",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-10-30",
-   "url": "https://jobs.lever.co/finquery/81132f2d-742b-408b-acfb-fe5a5dde4053",
-   "sector": "General Gov",
-   "category": "Finance & ERP",
-   "also": null,
-   "first_seen": "2026-11-13",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "fiserv::Delivery Consultant \u2013 Government Solutions::7d627026",
    "opening_id": "fiserv::Delivery Consultant \u2013 Government Solutions",
    "company": "Fiserv",
@@ -284734,201 +282853,6 @@
    "category": "IT & AI Platforms",
    "also": null,
    "first_seen": "2026-11-23",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "gigamon::Regional Sales Director - North Carolina and South Carolina::dc1707ef",
-   "opening_id": "gigamon::Regional Sales Director - North Carolina and South Carolina",
-   "company": "Gigamon",
-   "company_id": "gigamon",
-   "title": "Regional Sales Director - North Carolina and South Carolina",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [
-     "NC",
-     "SC"
-    ],
-    "region": "Southeast",
-    "stated": true
-   },
-   "office": null,
-   "states": [
-    "NC",
-    "SC"
-   ],
-   "region": "Southeast",
-   "work_mode": "not stated",
-   "location": "2 Locations",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/gigamon/job/oCR2AfwP",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-23",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "gigamon::Regional Sales Director - San Francisco Bay Area::b5aee7c6",
-   "opening_id": "gigamon::Regional Sales Director - San Francisco Bay Area",
-   "company": "Gigamon",
-   "company_id": "gigamon",
-   "title": "Regional Sales Director - San Francisco Bay Area",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Santa Clara",
-    "state": "CA"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Santa Clara, California",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/gigamon/job/oXS2Afwb",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-23",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "gigamon::Regional Sales Director - Thailand::9ef95490",
-   "opening_id": "gigamon::Regional Sales Director - Thailand",
-   "company": "Gigamon",
-   "company_id": "gigamon",
-   "title": "Regional Sales Director - Thailand",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Thailand",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/gigamon/job/oE8EAfwK",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-23",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "gigamon::Regional Sales Director, Australia North::2741ba40",
-   "opening_id": "gigamon::Regional Sales Director, Australia North",
-   "company": "Gigamon",
-   "company_id": "gigamon",
-   "title": "Regional Sales Director, Australia North",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Sydney, Australia",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/gigamon/job/orLIAfwe",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-23",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "gigamon::Senior Channel Account Manager::65d7e6d4",
-   "opening_id": "gigamon::Senior Channel Account Manager",
-   "company": "Gigamon",
-   "company_id": "gigamon",
-   "title": "Senior Channel Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "India",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/gigamon/job/ooE7Afwt",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-25",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "gigamon::Senior Sales Director, EMEA North::85dba8ce",
-   "opening_id": "gigamon::Senior Sales Director, EMEA North",
-   "company": "Gigamon",
-   "company_id": "gigamon",
-   "title": "Senior Sales Director, EMEA North",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "London, United Kingdom",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/gigamon/job/oKh7Afws",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-25",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -285601,76 +283525,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0
-  },
-  {
-   "id": "innovaccer::4426-Senior Account Executive- Sales::c762fae2",
-   "opening_id": "innovaccer::4426-Senior Account Executive- Sales",
-   "company": "innovaccer",
-   "company_id": "innovaccer",
-   "title": "4426-Senior Account Executive- Sales",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Noida",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Noida",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-07-22",
-   "url": "https://apply.workable.com/j/0691A98087",
-   "sector": "Health & Human Services",
-   "category": "Public Health",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "innovaccer::4794-Account Executive - Sales::56840176",
-   "opening_id": "innovaccer::4794-Account Executive - Sales",
-   "company": "innovaccer",
-   "company_id": "innovaccer",
-   "title": "4794-Account Executive - Sales",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Noida",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Noida",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-10-28",
-   "url": "https://apply.workable.com/j/1CA8DFEFDE",
-   "sector": "Health & Human Services",
-   "category": "Public Health",
-   "also": null,
-   "first_seen": "2026-11-12",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
   },
   {
    "id": "innovaccer::Area Vice President Sales (Public Sector)::a7e75b1e",
@@ -287058,38 +284912,6 @@
    "opening_locations": 1
   },
   {
-   "id": "pantheon::Enterprise Account Executive::5fe09447",
-   "opening_id": "pantheon::Enterprise Account Executive",
-   "company": "Pantheon",
-   "company_id": "pantheon",
-   "title": "Enterprise Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "United States (Remote)",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-09-16",
-   "url": "https://pantheon.io/about/careers/detail?gh_jid=8202241",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "pluralsight::Enterprise Growth Account Executive, DACH::db63b1fa",
    "opening_id": "pluralsight::Enterprise Growth Account Executive, DACH",
    "company": "Pluralsight",
@@ -287186,68 +285008,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
-  },
-  {
-   "id": "repay::Enterprise Sales Executive::33924df0",
-   "opening_id": "repay::Enterprise Sales Executive",
-   "company": "REPAY",
-   "company_id": "repay",
-   "title": "Enterprise Sales Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "2 Locations",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://repay.wd115.myworkdayjobs.com/en-US/REPAYCareers/job/Atlanta-Headquarters/Enterprise-Sales-Executive_JR728",
-   "sector": "General Gov",
-   "category": "Procurement & Payments",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "repay::Enterprise Sales Executive::d45e44bc",
-   "opening_id": "repay::Enterprise Sales Executive",
-   "company": "REPAY",
-   "company_id": "repay",
-   "title": "Enterprise Sales Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - US",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://repay.wd115.myworkdayjobs.com/en-US/REPAYCareers/job/Remote---US/Enterprise-Sales-Executive_JR656",
-   "sector": "General Gov",
-   "category": "Procurement & Payments",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
   },
   {
    "id": "sailpoint::Account Executive- SLED::40b0db44",
@@ -288019,37 +285779,6 @@
    "opening_locations": 1
   },
   {
-   "id": "workiva::Senior Account Executive - Toronto::6ba231ab",
-   "opening_id": "workiva::Senior Account Executive - Toronto",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Senior Account Executive - Toronto",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "2 Locations",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Remote---ON/Senior-Account-Executive---Toronto_R12333",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "workiva::Senior Account Executive - SLED::9206e063",
    "opening_id": "workiva::Senior Account Executive - SLED",
    "company": "Workiva",
@@ -288112,254 +285841,6 @@
    "opening_locations": 1
   },
   {
-   "id": "workiva::Solution Sales Executive, GRC::99402825",
-   "opening_id": "workiva::Solution Sales Executive, GRC",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Solution Sales Executive, GRC",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - UK",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Remote---UK/Solution-Sales-Executive--GRC_R12683",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-10-27",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Senior Solution Sales Executive - Sustainability::7909f6a2",
-   "opening_id": "workiva::Senior Solution Sales Executive - Sustainability",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Senior Solution Sales Executive - Sustainability",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - UK",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Remote---UK/Senior-Solution-Sales-Executive---Sustainability_R12759",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-11-06",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Partner Sales Executive - UK Financial Services & Investment::f451ed12",
-   "opening_id": "workiva::Partner Sales Executive - UK Financial Services & Investment",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Partner Sales Executive - UK Financial Services & Investment",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - UK",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Remote---UK/Partner-Sales-Executive---UK-Financial-Services---Investment_R12784",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-11-10",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Senior Solution Sales Executive, GRC - DACH::e32c6140",
-   "opening_id": "workiva::Senior Solution Sales Executive, GRC - DACH",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Senior Solution Sales Executive, GRC - DACH",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - Germany",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Remote---Germany/Senior-Solution-Sales-Executive--GRC---DACH_R12174",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Solution Sales Executive - Governance, Risk, and Compliance::0895c2f0",
-   "opening_id": "workiva::Solution Sales Executive - Governance, Risk, and Compliance",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Solution Sales Executive - Governance, Risk, and Compliance",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "USA - Remote",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Solution-Sales-Executive---Governance--Risk--and-Compliance_R11787",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Solution Sales Executive - Governance, Risk & Compliance (Mexico)::c9b83783",
-   "opening_id": "workiva::Solution Sales Executive - Governance, Risk & Compliance (Mexico)",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Solution Sales Executive - Governance, Risk & Compliance (Mexico)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - Mexico",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Remote---Mexico/Solution-Sales-Executive---Governance--Risk---Compliance--Mexico-_R12343",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Senior Solution Sales Executive - Governance, Risk & Compliance::6ba22e0c",
-   "opening_id": "workiva::Senior Solution Sales Executive - Governance, Risk & Compliance",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Senior Solution Sales Executive - Governance, Risk & Compliance",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "USA - Remote",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Senior-Solution-Sales-Executive---Governance--Risk---Compliance_R12671",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Senior Solution Sales Executive - Capital Markets, EMEA::536f5a6a",
-   "opening_id": "workiva::Senior Solution Sales Executive - Capital Markets, EMEA",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Senior Solution Sales Executive - Capital Markets, EMEA",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "London",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/London/Senior-Solution-Sales-Executive---Capital-Markets--EMEA_R12876",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "workiva::Solution Sales Executive - Governance, Risk & Compliance - Public Sector::0120b79a",
    "opening_id": "workiva::Solution Sales Executive - Governance, Risk & Compliance - Public Sector",
    "company": "Workiva",
@@ -288386,68 +285867,6 @@
    "category": "Business & Finance",
    "also": null,
    "first_seen": "2026-12-08",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Senior Solution Sales Executive - Governance, Risk, and Compliance (Central Canada)::224f7b82",
-   "opening_id": "workiva::Senior Solution Sales Executive - Governance, Risk, and Compliance (Central Canada)",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Senior Solution Sales Executive - Governance, Risk, and Compliance (Central Canada)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Canada - Remote",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Canada---Remote/Senior-Solution-Sales-Executive---Governance--Risk--and-Compliance--Central-Canada-_R12367",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Senior Sales Manager - GRC APAC::29d70b85",
-   "opening_id": "workiva::Senior Sales Manager - GRC APAC",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Senior Sales Manager - GRC APAC",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "2 Locations",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/Sydney/Senior-Sales-Manager--GRC-_R12769",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-11-12",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -288510,37 +285929,6 @@
    "category": "Business & Finance",
    "also": null,
    "first_seen": "2026-12-08",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "workiva::Sales Manager - Governance, Risk & Compliance::aecb9151",
-   "opening_id": "workiva::Sales Manager - Governance, Risk & Compliance",
-   "company": "Workiva",
-   "company_id": "workiva",
-   "title": "Sales Manager - Governance, Risk & Compliance",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "USA - Remote",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://workiva.wd503.myworkdayjobs.com/en-US/careers/job/USA---Remote/Sales-Manager---Governance--Risk---Compliance_R12613",
-   "sector": "Higher Education",
-   "category": "Business & Finance",
-   "also": null,
-   "first_seen": "2026-10-20",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -290361,130 +287749,6 @@
    "opening_locations": 1
   },
   {
-   "id": "mri-software::Sales Manager, FM and Energy Management Software::c16417ce",
-   "opening_id": "mri-software::Sales Manager, FM and Energy Management Software",
-   "company": "MRI Software",
-   "company_id": "mri-software",
-   "title": "Sales Manager, FM and Energy Management Software",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "US Remote",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://mrisoftware.wd501.myworkdayjobs.com/en-US/External_CareerSite/job/US-Remote/Sales-Manager_R-109238",
-   "sector": "Housing & Community Dev",
-   "category": "Housing & Assistance",
-   "also": null,
-   "first_seen": "2026-12-05",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "mri-software::SaaS Sales (Business Development Manager | Account Manager)::ad53bca6",
-   "opening_id": "mri-software::SaaS Sales (Business Development Manager | Account Manager)",
-   "company": "MRI Software",
-   "company_id": "mri-software",
-   "title": "SaaS Sales (Business Development Manager | Account Manager)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Singapore Office",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://mrisoftware.wd501.myworkdayjobs.com/en-US/External_CareerSite/job/Singapore-Office/Enterprise-SaaS-Sales_R-109720",
-   "sector": "Housing & Community Dev",
-   "category": "Housing & Assistance",
-   "also": null,
-   "first_seen": "2026-11-12",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "mri-software::Account Executive, Energy & Facility Management Software::d301bce0",
-   "opening_id": "mri-software::Account Executive, Energy & Facility Management Software",
-   "company": "MRI Software",
-   "company_id": "mri-software",
-   "title": "Account Executive, Energy & Facility Management Software",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "3 Locations",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://mrisoftware.wd501.myworkdayjobs.com/en-US/External_CareerSite/job/Cleveland-Ohio-Office/Account-Executive--Energy---Facility-Management-Software_R-109310",
-   "sector": "Housing & Community Dev",
-   "category": "Housing & Assistance",
-   "also": null,
-   "first_seen": "2026-10-25",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "mri-software::Account Manager (Software-as-a-Service)::425f42d6",
-   "opening_id": "mri-software::Account Manager (Software-as-a-Service)",
-   "company": "MRI Software",
-   "company_id": "mri-software",
-   "title": "Account Manager (Software-as-a-Service)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "London, UK Office",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://mrisoftware.wd501.myworkdayjobs.com/en-US/External_CareerSite/job/London-UK-Office/Account-Manager--Software-as-a-Service-_R-109899",
-   "sector": "Housing & Community Dev",
-   "category": "Housing & Assistance",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "here-technologies::Lead Account Executive, State & Local Government::93c2015b",
    "opening_id": "here-technologies::Lead Account Executive, State & Local Government",
    "company": "HERE Technologies",
@@ -290909,161 +288173,6 @@
    "opening_locations": 1
   },
   {
-   "id": "etap-operation-technology::Account Manager - ETAP::5a6e865d",
-   "opening_id": "etap-operation-technology::Account Manager - ETAP",
-   "company": "ETAP",
-   "company_id": "etap-operation-technology",
-   "title": "Account Manager - ETAP",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Madrid, Spain",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/Madrid-Spain/Account-Manager---ETAP_R016158",
-   "sector": "Utilities & Energy",
-   "category": "Grid & Energy",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "etap-operation-technology::Account Manager - ETAP::b3a14574",
-   "opening_id": "etap-operation-technology::Account Manager - ETAP",
-   "company": "ETAP",
-   "company_id": "etap-operation-technology",
-   "title": "Account Manager - ETAP",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Madrid, Spain",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/Madrid-Spain/Account-Manager---ETAP_R016320",
-   "sector": "Utilities & Energy",
-   "category": "Grid & Energy",
-   "also": null,
-   "first_seen": "2026-12-07",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "etap-operation-technology::KA Sales Manager::824b754b",
-   "opening_id": "etap-operation-technology::KA Sales Manager",
-   "company": "ETAP",
-   "company_id": "etap-operation-technology",
-   "title": "KA Sales Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "ETAP IGE Nanjing",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/ETAP-IGE-Nanjing/KA-Sales-Manager_R014821",
-   "sector": "Utilities & Energy",
-   "category": "Grid & Energy",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "etap-operation-technology::Inside Sales Representative (m/f/d)::c0acc3a4",
-   "opening_id": "etap-operation-technology::Inside Sales Representative (m/f/d)",
-   "company": "ETAP",
-   "company_id": "etap-operation-technology",
-   "title": "Inside Sales Representative (m/f/d)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "2 Locations",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/Copenhagen-Denmark/Sales-Engineer_R014602",
-   "sector": "Utilities & Energy",
-   "category": "Grid & Energy",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "etap-operation-technology::Inside Sales Representative (m/f/d)::4503ab17",
-   "opening_id": "etap-operation-technology::Inside Sales Representative (m/f/d)",
-   "company": "ETAP",
-   "company_id": "etap-operation-technology",
-   "title": "Inside Sales Representative (m/f/d)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Copenhagen, Denmark",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/Copenhagen-Denmark/Inside-Sales-Representative--m-f-d-_R014296",
-   "sector": "Utilities & Energy",
-   "category": "Grid & Energy",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
    "id": "blumira::Channel Account Manager::8f3704e8",
    "opening_id": "blumira::Channel Account Manager",
    "company": "Blumira",
@@ -291272,135 +288381,6 @@
    "category": "Workforce & Labor",
    "also": null,
    "first_seen": "2026-11-30",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "halcyon::Enterprise Account Executive::6924d19f",
-   "opening_id": "halcyon::Enterprise Account Executive",
-   "company": "Halcyon",
-   "company_id": "halcyon",
-   "title": "Enterprise Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Chicago",
-    "state": "IL"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Chicago, IL",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 120000,
-    "max": 160000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$120,000 - $160,000"
-   },
-   "comp_floor": 120000,
-   "comp_period": "year",
-   "posted": "2025-12-01",
-   "url": "https://job-boards.greenhouse.io/halcyon/jobs/5721057004",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-15",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "halcyon::Enterprise Account Executive, Northeast::e315e8ea",
-   "opening_id": "halcyon::Enterprise Account Executive, Northeast",
-   "company": "Halcyon",
-   "company_id": "halcyon",
-   "title": "Enterprise Account Executive, Northeast",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": "Northeast",
-    "stated": true
-   },
-   "office": null,
-   "states": [],
-   "region": "Northeast",
-   "work_mode": "not stated",
-   "location": "Boston",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 140000,
-    "max": 160000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$140,000 - $160,000"
-   },
-   "comp_floor": 140000,
-   "comp_period": "year",
-   "posted": "2026-07-28",
-   "url": "https://job-boards.greenhouse.io/halcyon/jobs/6127785004",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-15",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "halcyon::Enterprise Account Executive, Southeast::530200c5",
-   "opening_id": "halcyon::Enterprise Account Executive, Southeast",
-   "company": "Halcyon",
-   "company_id": "halcyon",
-   "title": "Enterprise Account Executive, Southeast",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": "Southeast",
-    "stated": true
-   },
-   "office": {
-    "city": "Atlanta",
-    "state": "GA"
-   },
-   "states": [],
-   "region": "Southeast",
-   "work_mode": "not stated",
-   "location": "Atlanta, GA",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 120000,
-    "max": 160000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$120,000 - $160,000"
-   },
-   "comp_floor": 120000,
-   "comp_period": "year",
-   "posted": "2026-10-05",
-   "url": "https://job-boards.greenhouse.io/halcyon/jobs/6006331004",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-20",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -301011,7 +297991,7 @@
   "unchecked": 114
  },
  "redrawn": {
-  "at": "2026-12-09T01:28:37Z",
-  "inputs": "dacc2d1396cd0625b2792d7630bd6475e146da6d2f00e2cba352ffdee2572667"
+  "at": "2026-12-09T03:52:48Z",
+  "inputs": "d7797f0c8690c7e871561999c9bef31044904640158b0d8e791208aa188dc6fb"
  }
 }
