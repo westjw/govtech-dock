@@ -99,5 +99,44 @@
    "kind_rule": null,
    "url": "https://www.smartsheet.com/content-center/news/smartsheet-research-reveals-traditional-thinking-metrics-holding-ai-adoption"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Smartsheet offers an AI-powered work management platform that brings intelligence to the projects, portfolios, and processes that run a business. The platform provides project and portfolio management, resource planning, centralized dashboards, and content management tools. It includes flexible views such as Timeline, Grid, Card, Gantt, or Calendar for tracking and visualizing work.",
+   "Smartsheet AI is embedded across the platform and connects to external AI tools so teams can get answers and take action from live project data. Features like Smart Assist, Smart Columns, and Dashboard Builder let users summarize data, surface risks, and generate stakeholder-ready dashboards automatically."
+  ],
+  "quote": {
+   "text": "AI that connects systems, runs projects, and helps teams act faster",
+   "url": "https://www.smartsheet.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.smartsheet.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartsheet.com/platform",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartsheet.com/platform/features/ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.smartsheet.com/platform/features",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.smartsheet.com/platform",
+    "https://www.smartsheet.com/"
+   ],
+   [
+    "https://www.smartsheet.com/platform/features/ai"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "How Flock Helps Police, Texas EquuSearch Find Missing Children Faster",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Safety is One of the Strongest Economic Drivers for American Families",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "An Important Update on Our Team",
    "kind": "product",

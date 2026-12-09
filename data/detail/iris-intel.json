@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "IRIS provides a workflow platform that centralizes intelligence requests, public records, forensic requests, and analytical support for law enforcement agencies. The platform also centralizes intelligence collection, suspicious activity reporting, and threat assessments to support information sharing. It extends to broader operational workflows such as IT ticketing, equipment requests, grants, and administrative processes within an agency.",
+   "The system is hosted on a government cloud environment and is built to align with criminal justice information security requirements. It provides role-based access control and complete audit trails intended for inspections and legal review."
+  ],
+  "quote": {
+   "text": "IRIS turns operational activity into measurable, verifiable outcomes.",
+   "url": "https://www.irisintelgroup.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.irisintelgroup.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.irisintelgroup.com/"
+   ],
+   [
+    "https://www.irisintelgroup.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

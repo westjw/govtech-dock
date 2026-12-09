@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Hoopla lets public library patrons borrow audiobooks, eBooks, comics, movies, TV, magazines, and music through a screen of their choice using a library card. The service is the digital arm of Midwest Tape, which has long supplied entertainment media products to public libraries across North America. Hoopla also works with content providers, inviting them to add titles to its digital collection to reach library cardholders worldwide.",
+   "On the partner side, hoopla positions itself as connecting content from major studios and independent creators to patrons through library partnerships. It frames libraries as a market offering flexible licensing and predictable demand for content owners."
+  ],
+  "quote": {
+   "text": "Hoopla puts your public library at your fingertips. Anytime. Everywhere!",
+   "url": "https://www.hoopladigital.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.hoopladigital.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hoopladigital.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://partner.hoopladigital.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hoopladigital.com",
+    "https://www.hoopladigital.com/about"
+   ],
+   [
+    "https://partner.hoopladigital.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

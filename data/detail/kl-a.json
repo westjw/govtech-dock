@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "KL&A builds custom software and provides consulting services for government agencies. Its Women, Infants & Children solution is a customizable WIC management information system built to support states. It also offers customizable software to support state-specific Medicaid needs within Third Party Liability, including new solutions, modules, or added functionality.",
+   "KL&A provides a bulk text messaging platform called Artisan for government teams to send high-volume text and voice messages. It also sells software to manage Freedom of Information Act requests, covering receiving, processing, and publishing them. The company is also a Government Verified Atlassian Solution Partner, supporting federal, state, and local agencies with Atlassian's toolset."
+  ],
+  "quote": {
+   "text": "This innovative WIC MIS empowers states with a customizable tool designed to support an ever-changing program.",
+   "url": "https://kunzleigh.com/"
+  },
+  "sources": [
+   {
+    "url": "https://kunzleigh.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://kunzleigh.com/about/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://kunzleigh.com/about/our-team/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://kunzleigh.com/about/our-approach/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://kunzleigh.com/about/",
+    "https://kunzleigh.com/"
+   ],
+   [
+    "https://kunzleigh.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -4,15 +4,6 @@
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
-   "headline": "Weekly Vulnerability Prioritization Report",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/weekly-vulnerability-prioritization-report/"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
    "headline": "Insider Threats in 2026: Recruitment Trends, Targeted Industries, and 2027 Outlook",
    "kind": "press",
    "kind_rule": null,
@@ -35,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/2027-threat-forecast-when-ai-accelerates-the-attack-chain/"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-08",
+   "headline": "Weekly Vulnerability Prioritization Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/weekly-vulnerability-prioritization-report/"
   },
   {
    "date": "2026-12-03",

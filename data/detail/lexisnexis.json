@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "LexisNexis provides legal and professional solutions aimed at law firms, corporations, government agencies and academic institutions seeking legal research, news and business insights. The company also describes its offering as solutions for professionals who shape the world, positioning its tools for use by those operating in legal and professional contexts.",
+   "A separate line of business targets companies and government agencies with data analytics covering compliance, customer acquisition, fraud detection, health outcomes, identity solutions, investigation, receivables management, risk decisioning and workflow optimization."
+  ],
+  "quote": {
+   "text": "Solutions for professionals who shape the world.",
+   "url": "https://www.lexisnexis.com/en-us/gateway.page"
+  },
+  "sources": [
+   {
+    "url": "https://www.lexisnexis.com/en-us/gateway.page",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.lexisnexis.com/en-us/gateway.page"
+   ],
+   [
+    "https://www.lexisnexis.com/en-us/gateway.page"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

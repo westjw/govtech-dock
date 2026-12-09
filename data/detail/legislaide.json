@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Legislaide provides attorney-advised legislative review, drafting, and tracking for cities and counties. Its Statutory Review checks every law enacted in a state's latest legislative session against every section of a municipal code and flags provisions that conflict or need updating. A Knowledge Assistant lets staff ask questions of a city's code, plans, agendas and minutes in plain English, then draft ordinances, resolutions and staff reports from the cited answers.",
+   "Legislative Tracking follows state bills as they move and provides an AI analysis of what each one means for local government. The National Ordinance Library allows searching more than 100,000 ordinances from municipalities nationwide by topic, size, and state. The company describes its mission as helping an agency stay aligned with state law after sessions that can affect dozens or hundreds of local ordinance provisions."
+  ],
+  "quote": {
+   "text": "Legislaide provides attorney-advised legislative review, drafting, and tracking for cities and counties.",
+   "url": "https://www.legislaide.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.legislaide.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.legislaide.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.legislaide.com/customers/greene-county-va",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.legislaide.com/customers",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.legislaide.com"
+   ],
+   [
+    "https://www.legislaide.com",
+    "https://www.legislaide.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Genetec builds a unified physical security platform covering video management, access control, and automatic license plate recognition. Its video management software offers forensic search, analytics, and a map-based interface for monitoring activity across sites. The access control line manages doors and cardholders and can be deployed on-premises, in the cloud, or both.",
+   "The AutoVu line adds automatic license plate recognition through fixed and mobile devices that detect wanted or unpermitted vehicles. AutoVu has served parking management organizations, law enforcement agencies, and critical infrastructure facilities for more than two decades. All of these products can be combined into a single platform so that video, access, and license plate data appear in one interface."
+  ],
+  "quote": {
+   "text": "The AutoVu\u2122 automatic license plate recognition (ALPR) system alerts you to wanted or unpermitted vehicles, even when you\u2019re not looking for them.",
+   "url": "https://www.genetec.com/products/unified-security/autovu"
+  },
+  "sources": [
+   {
+    "url": "https://www.genetec.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.genetec.com/products/video-management",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.genetec.com/products/access-control",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.genetec.com/products/unified-security/autovu",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.genetec.com/products/video-management",
+    "https://www.genetec.com/products/access-control"
+   ],
+   [
+    "https://www.genetec.com/products/unified-security/autovu"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

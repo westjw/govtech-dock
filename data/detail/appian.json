@@ -1,0 +1,38 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Appian provides a platform that orchestrates AI agents, systems, and people to automate business processes without requiring code. Appian combines process orchestration, data fabric, and AI agents so organizations can give AI agents governed access to enterprise data and coordinate handoffs across AI, humans, and systems.",
+   "Appian positions its AI capabilities for complex, document-intensive enterprise workflows including claim intake and resolution, regulatory compliance and investigation, customer service triage, operational exception handling, and account health monitoring. The platform is built to meet strict global regulatory and security standards for enterprise customers operating at scale."
+  ],
+  "quote": {
+   "text": "Orchestrate AI agents, systems, and people from a unified platform.",
+   "url": "https://appian.com/"
+  },
+  "sources": [
+   {
+    "url": "https://appian.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://appian.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://appian.com/products/platform/artificial-intelligence",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://appian.com/",
+    "https://appian.com/products/platform/artificial-intelligence"
+   ],
+   [
+    "https://appian.com/products/platform/artificial-intelligence",
+    "https://appian.com/products"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

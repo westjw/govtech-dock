@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Operative IQ provides compliance and logistics management software built for Fire, EMS, Police, and Clinical Operations. The platform connects inventory, assets, narcotics tracking, and workforce management into one system built for the unique needs of public safety operations. Specific modules include inventory and asset management, smart vending machines and lockers for narcotics chain of custody, whole blood management, fleet maintenance tracking, and certification and credential management.",
+   "The company also offers RFID-based tools for automating inventory counts, asset verification, and narcotics monitoring. A mobile interface called Operative IQ Front Line is designed for field personnel to complete tasks and stay connected to operations. The platform is positioned to help organizations meet accreditation requirements and standards such as NIMS/ICS and ISO PPC ratings."
+  ],
+  "quote": {
+   "text": "Operative IQ exists to support that mission by giving you the tools to stay organized, accountable, and ready.",
+   "url": "https://www.operativeiq.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.operativeiq.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.operativeiq.com/"
+   ],
+   [
+    "https://www.operativeiq.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

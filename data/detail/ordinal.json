@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Ordinal is an AI platform built for local government, providing tools that help city staff streamline operations using approved documents and data. Its core offering is a research assistant that answers staff questions using only municipal code, GIS data, policies, and procedures, with a citation attached to every answer. A companion public-facing chatbot, Ordinal Connect, answers resident questions in plain language directly on a city website, drawing from the same approved sources.",
+   "The company also offers a Report Assistant that generates staff reports, agendas, and meeting notes from a city's own documents and templates."
+  ],
+  "quote": {
+   "text": "Ordinal is an AI platform for local government with tools that help city staff streamline operations through approved documents and data.",
+   "url": "https://www.ordinalforgov.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.ordinalforgov.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ordinalforgov.com/platform/research-assistant-city-ai-knowledge-base",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ordinalforgov.com/platform/ordinal-connect-ai-chatbot",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.ordinalforgov.com/platform/code-library-city-code-lookup",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.ordinalforgov.com",
+    "https://www.ordinalforgov.com/platform/research-assistant-city-ai-knowledge-base",
+    "https://www.ordinalforgov.com/platform/ordinal-connect-ai-chatbot"
+   ],
+   [
+    "https://www.ordinalforgov.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

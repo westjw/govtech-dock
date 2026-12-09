@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "Your most experienced employees are your AI advantage",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-06",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-06",
    "headline": "Multi-entity finance: Why your spreadsheet is doing the job your software should be doing",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Improving workplace efficiency in distribution: From customer questions to confident decisions",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "How global manufacturer Oglaend System is building a standardized, intelligent operation with Infor Velocity Suite",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "Infor Named a Gartner\u00ae Magic Quadrant\u2122 Leader for the Sixth Year. Here's Why the Core Matters in the Age of ERX.",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "Rural health transformation funding is moving. Interoperability should come first.",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "2027 Fashion and retail trends: Is your business ready for intelligence at scale?",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Talent assessments: What happens when you hire the wrong employee",
    "kind": "press",

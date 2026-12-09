@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "High Desert Traffic provides expert support and maintenance for traffic data management systems, helping teams regardless of what system they currently use. Their Jackalope software was built on decades of industry experience along with input from FHWA and feedback from users across many states. The company frames the product as a way to avoid the costly consequences of incorrect traffic data reporting.",
+   "Jackalope was developed after lessons learned from an earlier program called TRADAS, with the goal of making traffic data management simpler."
+  ],
+  "quote": {
+   "text": "Built on 25 years\u2019 experience, direct input from FHWA, and ongoing feedback from users across many states, Jackalope makes it easier to get the information you need faster.",
+   "url": "https://hdtraf.com/"
+  },
+  "sources": [
+   {
+    "url": "https://hdtraf.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://hdtraf.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://hdtraf.com/"
+   ],
+   [
+    "https://hdtraf.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

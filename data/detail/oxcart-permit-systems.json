@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Oxcart Permit Systems provides an online platform built for easy management of highway permitting by local government. The system is designed for the unique challenges of permitting specialized transportation, the largest and heaviest vehicles on the highways, alongside right-of-way permitting for driveway installations and underground utilities. It also covers towing permits that provide accountability to towing companies during relocation and repossession, as well as alarm permits for residential and commercial customers.",
+   "The platform offers an online interface for requesting local highway permits along with electronic document management, GIS mapping for route selection, email and text notifications, and an integrated payment solution for credit and debit cards. The service is positioned to eliminate manual processes such as faxing, invoicing, phone calls and spreadsheets for jurisdictions handling oversize, overweight, right-of-way and utility permits."
+  ],
+  "quote": {
+   "text": "It's free. It's online. It's simple. And it's only just begun.",
+   "url": "https://www.oxcartpermits.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.oxcartpermits.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.oxcartpermits.com/"
+   ],
+   [
+    "https://www.oxcartpermits.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

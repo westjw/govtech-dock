@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CIMCON connects streetlights, distribution transformers and residential meters on a single IoT platform, offering remote control, metering, fault detection and predictive analytics at city scale. The smart street lighting line uses intelligent photocontrol nodes with a NEMA 7-pin socket and a central management platform for remote on/off and dimming, per-luminaire metering, automatic fault detection, GPS and OTA updates.",
+   "A prepaid smart metering line offers single-phase residential meters with STS prepayment, keypad or remote token recharge, emergency credit, remote disconnect/reconnect and tamper detection. A digital transformer monitoring line gives real-time visibility into pole-mounted distribution transformers, covering primary and secondary currents, oil temperature and pressure, tilt and impact, oscillography, failure prediction and theft detection."
+  ],
+  "quote": {
+   "text": "El poste es el borde de su red. Nosotros lo hacemos inteligente.",
+   "url": "https://cimconlighting.com"
+  },
+  "sources": [
+   {
+    "url": "https://cimconlighting.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://cimconlighting.com"
+   ],
+   [
+    "https://cimconlighting.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

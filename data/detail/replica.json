@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Replica synthesizes diverse datasets into a privacy-preserving replica of the real world, covering trip data across modes, driver behavior, demographics, land use, and consumer spending. On top of this data, the company offers applications for measuring the impact of safety projects, simulating road closures, analyzing transit demand and equity, and scoring infrastructure projects for grant applications. The company gives agencies data, applications, and scenario modeling tools to understand how people, infrastructure, and communities interact, supporting work across safety, mobility, infrastructure, planning, and investment.",
+   "Its primary focus is helping public agencies plan, prioritize, and invest, while it also works with consulting firms, mobility companies, and infrastructure organizations. It has supported hundreds of organizations including Caltrans, Georgia DOT, Illinois DOT, the MTA, and Waymo."
+  ],
+  "quote": {
+   "text": "Data that mirrors the real-world. Our platform synthesizes diverse datasets into a usable, privacy-preserving, replica of the real-world.",
+   "url": "https://replicahq.com/"
+  },
+  "sources": [
+   {
+    "url": "https://replicahq.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://replicahq.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://replicahq.com/",
+    "https://replicahq.com/about"
+   ],
+   [
+    "https://replicahq.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

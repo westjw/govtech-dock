@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "ParkZilla operates a software-first parking platform that lets people list driveways or lots and lets drivers reserve parking in advance. The platform is pitched as a way to turn underused space into income for homeowners and small lot owners, with set pricing and no contracts or equipment. It is also described as useful for restaurants, retail, churches, and offices looking to monetize unused parking during off hours.",
+   "For cities, ParkZilla offers a replacement for physical parking meters using virtual meters and digital permits and passes, without added hardware. For venues and events, the company offers pre-sold parking and VIP spot options intended to reduce congestion and increase per-event revenue. The about page summarizes the company as serving homeowners, businesses, venues, and cities, scaling from a single driveway to a downtown district."
+  ],
+  "quote": {
+   "text": "Modern parking. Without the hardware.",
+   "url": "https://parkzilla.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://parkzilla.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://parkzilla.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://parkzilla.com/"
+   ],
+   [
+    "https://parkzilla.com/",
+    "https://parkzilla.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

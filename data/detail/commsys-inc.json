@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CommSys builds middleware technology that speeds CJIS access for CAD, RMS and Mobile Applications used in public safety. The company connects mission-critical CJIS, Nlets and NCIC information with public safety systems, and also provides alarm integration tools that interface self-monitored alarms with dispatch. Its core CJIS integration solutions are aimed at technology partners building CAD, RMS and mobile applications.",
+   "One product, ConnectCIC, provides a transaction engine and developer toolkit offering state, local and regional interfaces, scalable from a single user to thousands. ConnectCIC supports queries on people, vehicles, guns, articles and boats, along with transaction packages for wanted and missing persons, criminal history, and extended motor vehicle records."
+  ],
+  "quote": {
+   "text": "CJIS Access is our Primary Focus. Serving Public Safety since 1989.",
+   "url": "https://commsys.com/"
+  },
+  "sources": [
+   {
+    "url": "https://commsys.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://commsys.com/Solutions/CJIS-Integration",
+    "fetched_on": null
+   },
+   {
+    "url": "https://commsys.com/Solutions/CJIS-Integration/ConnectCIC",
+    "fetched_on": null
+   },
+   {
+    "url": "https://commsys.com/Solutions/CJIS-Integration/CLIPS-Full-Terminal",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://commsys.com/",
+    "https://commsys.com/Solutions/CJIS-Integration"
+   ],
+   [
+    "https://commsys.com/Solutions/CJIS-Integration/ConnectCIC"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

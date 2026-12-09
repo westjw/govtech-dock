@@ -1,0 +1,40 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Equifax operates The Work Number, which provides instant, FCRA-compliant employment and income verification for government agencies. Government agencies use this service to automate eligibility verification for public assistance programs.",
+   "The programs served include SNAP, Medicaid, TANF, SSA, and HUD housing assistance. The service also supports child support enforcement agencies collecting on support orders. A qualifying buyer is a government agency granting a low-income benefit or service, or in some cases a nonprofit or private company administering such a program under government contract."
+  ],
+  "quote": {
+   "text": "The Work Number provides instant, FCRA-compliant employment and income verification for government agencies.",
+   "url": "https://theworknumber.com/solutions/industries/government-verification"
+  },
+  "sources": [
+   {
+    "url": "https://theworknumber.com/solutions/industries/government-verification",
+    "fetched_on": null
+   },
+   {
+    "url": "https://theworknumber.com/solutions/industries/automotive-verification",
+    "fetched_on": null
+   },
+   {
+    "url": "https://theworknumber.com/solutions/industries/consumer-finance-verification",
+    "fetched_on": null
+   },
+   {
+    "url": "https://theworknumber.com/solutions/industries/credit-card-verification",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://theworknumber.com/solutions/industries/government-verification"
+   ],
+   [
+    "https://theworknumber.com/solutions/industries/government-verification"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

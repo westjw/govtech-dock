@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.island.io/blog/how-moving-to-net-nativeaot-broke-and-saved-our-plugin-system"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Island sells an Enterprise Browser that builds access, security, and productivity controls directly into the browsing experience for enterprise users. The product is positioned to replace older remote-access infrastructure like VPNs and virtual desktops by giving organizations granular control and visibility over how data is accessed and used. It is used to secure third-party contractor access, enabling bring-your-own-device setups, and to simplify onboarding during mergers and acquisitions.",
+   "Island markets the browser as giving IT and security teams visibility into web activity across managed and unmanaged devices, feeding data into existing SIEM and analytics tools."
+  ],
+  "quote": {
+   "text": "Where access, security, and AI-powered productivity create the perfect conditions for work to thrive.",
+   "url": "https://www.island.io"
+  },
+  "sources": [
+   {
+    "url": "https://www.island.io",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.island.io/solutions/3rd-party-contractors",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.island.io/solutions/byod-workforce",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.island.io/solutions/m-a-onboarding",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.island.io",
+    "https://www.island.io/solutions/byod-workforce",
+    "https://www.island.io/solutions/3rd-party-contractors"
+   ],
+   [
+    "https://www.island.io/solutions/3rd-party-contractors"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

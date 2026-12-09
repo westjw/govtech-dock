@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Roundabout sells AI software for traffic signals that uses existing cameras to detect every car, bike, bus, and pedestrian at an intersection and determine signal changes accordingly. The system is positioned to reduce wait times and improve safety, with claimed reductions in red-light running and pedestrian wait times at intersections running the product. It also provides a live dashboard giving visibility into counts, wait times, and safety metrics across an entire network of intersections.",
+   "The product has been installed at a bottleneck intersection in Marin County, California, where afternoon rush hour wait times fell. The Town of San Anselmo commissioned an independent engineering firm to evaluate the installation after Roundabout was deployed there. A Public Works Director for that town commented favorably on the reduced wasted time at the signal compared to other traffic lights."
+  ],
+  "quote": {
+   "text": "Traffic signals that see like you",
+   "url": "https://www.roundabout.tech/"
+  },
+  "sources": [
+   {
+    "url": "https://www.roundabout.tech/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.roundabout.tech/"
+   ],
+   [
+    "https://www.roundabout.tech/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -99,5 +99,36 @@
    "kind_rule": null,
    "url": "https://www.omnigo.com/blog/quartermaster5b-cfa-accreditation-equipment-inventory"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Omnigo provides incident management software for public safety and security professionals, covering the full lifecycle from planning and response to reporting, investigation, and resolution. The software helps teams collect and report incident data accurately, with fields that auto-populate and prompts tied to compliance requirements, and it supports investigations through a unified view of evidence and case data.",
+   "Omnigo has delivered safety and security software for over 20 years to Corporate, Courts, Education, Gaming, Healthcare, Hospitality, and Public Safety industries under product names including ITI, iTrak, QueTel, ReportExec, and Rhodium. Every product purchase includes Omnigo EverSure, a combination of training, consulting, and support services meant to protect and increase the value of a customer's investment over time."
+  ],
+  "quote": {
+   "text": "Call Open to Case Close",
+   "url": "https://www.omnigo.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.omnigo.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.omnigo.com/about-us?hsLang=en",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.omnigo.com"
+   ],
+   [
+    "https://www.omnigo.com/about-us?hsLang=en",
+    "https://www.omnigo.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

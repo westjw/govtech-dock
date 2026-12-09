@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Vimo provides cloud-based SaaS platforms that help state agencies deliver health insurance and public benefits. The company builds technology for state-based marketplaces, helping states transition from HealthCare.gov to independent marketplaces. Its systems also support Medicaid eligibility and enrollment, combining automation with human-centered design across agency programs.",
+   "Vimo's work extends to SNAP, TANF, unemployment insurance, energy assistance, and integrated case management for safety-net programs. It also serves child welfare, child care, and child support programs, partnering with agencies to support staff and timely assistance to families. State-based marketplace services are currently provided to nine named states, serving millions of consumers each year."
+  ],
+  "quote": {
+   "text": "Technology Solutions Built for Government & Designed for People",
+   "url": "https://www.vimo.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.vimo.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vimo.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vimo.com/about/our-story",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.vimo.com/about/leadership",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.vimo.com/"
+   ],
+   [
+    "https://www.vimo.com/",
+    "https://www.vimo.com/about/our-story"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "GovEase operates an online bidding platform built for tax sale auctions, replacing the older practice of gathering bidders inside a courthouse. The company positions its platform as a way to modernize property auctions across the country. GovEase also emphasizes support for bidders throughout the auction process, from registration through final payment.",
+   "The company is based in Mississippi and describes two decades of experience building applications for public interaction with government. A customer quote on the homepage describes the platform as the answer to delinquent tax sale needs, pointing to the tax sale process as the core use case."
+  ],
+  "quote": {
+   "text": "Rethink your tax sale.",
+   "url": "https://www.govease.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.govease.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.govease.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.govease.com/"
+   ],
+   [
+    "https://www.govease.com/about",
+    "https://www.govease.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

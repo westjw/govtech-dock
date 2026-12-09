@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "The service is described as a resource for classical music programming, including live events from prestigious halls plus a video-on-demand catalogue of concerts, operas, and ballets. Library patrons are directed to enhance their experience through a dedicated app, created by first setting up an individual account on the website. The setup process requires creating an account, downloading the app, and logging in on the app with that same individual account.",
+   "The page notes support from a European cultural funding body alongside a national film and cinema organization, pointing to a France- and Europe-linked production context for the service."
+  ],
+  "quote": {
+   "text": "The world\u2019s premier resource for classical music programming: stunning live events from the world\u2019s most prestigious halls, plus thousands of concerts, operas, ballets, and more in our VOD catalogue!",
+   "url": "https://edu.medici.tv"
+  },
+  "sources": [
+   {
+    "url": "https://edu.medici.tv",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://edu.medici.tv"
+   ],
+   [
+    "https://edu.medici.tv"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

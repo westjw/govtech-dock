@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Tornado Watch vs. Warning, As Explained by a Meteorologist",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "How Long Do Thunderstorms Last? Data from 650,000+ Storm Events",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Polar Vortex Cold Weather Forecast: What the Record-Early Disruption Means for Winter 2026\u201327",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-23",
    "headline": "Wind Chill Calculator, Chart & Current Forecast",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-13",
    "headline": "4 Best Automatic Weather Stations, Ranked",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "Why Was 2026 a Quiet Hurricane Season?",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-04",
    "headline": "Lightning Delay Rules: When to Stop, Reset the Clock, and Resume Activity",
    "kind": "press",

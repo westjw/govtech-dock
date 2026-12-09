@@ -1,0 +1,42 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Netskope sells Netskope One, a cloud-native platform that converges security and networking services for secure access to cloud, web, private applications, and AI. The platform includes Netskope One SASE, which combines Security Service Edge with SD-WAN into a single-vendor solution tailored for midmarket to large enterprises. Security Service Edge components include a secure web gateway, cloud access security broker, private access replacing legacy VPNs, firewall as a service, and remote browser isolation.",
+   "Customer stories on the homepage describe enterprise clients using the platform for data protection, zero trust compliance, and unified secure access."
+  ],
+  "quote": {
+   "text": "Secure and accelerate cloud, data, and AI everywhere",
+   "url": "https://www.netskope.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.netskope.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.netskope.com/products/ai-products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.netskope.com/products/secure-access-service-edge",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.netskope.com/products/security-service-edge",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.netskope.com",
+    "https://www.netskope.com/products/secure-access-service-edge",
+    "https://www.netskope.com/products/security-service-edge"
+   ],
+   [
+    "https://www.netskope.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

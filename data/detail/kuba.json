@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Kuba provides mobility solutions deployed in cities and regions, built on technology combined with decades of transit experience. The company positions its systems as adaptable and quick to deploy for transit operators. Kuba frames its purpose around enabling travel for riders and drivers rather than describing a specific product line.",
+   "Kuba is part of the ICM group of companies, which it says supports organisations focused on social impact. The company describes efficient public transport as connected to broader social goals such as access to healthcare, education and employment."
+  ],
+  "quote": {
+   "text": "Modern transport needs modern solutions.",
+   "url": "https://www.kubapay.com/en/company/"
+  },
+  "sources": [
+   {
+    "url": "https://www.kubapay.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.kubapay.com/en/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.kubapay.com",
+    "https://www.kubapay.com/en/company/"
+   ],
+   [
+    "https://www.kubapay.com/en/company/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

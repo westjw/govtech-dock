@@ -1926,10 +1926,10 @@
  },
  "rain-bird::International Sales Manager": {
   "verdict": "UNCLEAR",
-  "why": "From the posting page (read). Buyers not named beyond distributors and key accounts, and the territory is Iberia and Italy, outside the US.",
-  "quote": "through direct sales, distributors, partners, and key accounts ... in Iberia and Italy",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "This is an international (Iberia/Italy) distributor-facing sales role with no named buyers in the page content and no US state or local government markers; the page is largely navigation boilerplate.",
+  "quote": null,
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "rain-bird::Regional Sales Manager": {
   "verdict": "B2B",
@@ -3402,11 +3402,11 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "pointr::Sr. Enterprise Account Executive": {
-  "verdict": "MIXED",
-  "why": "At a horizontal wayfinding vendor, 'Enterprise' may span workplaces, healthcare, airports and universities; not read.",
+  "verdict": "UNCLEAR",
+  "why": "The ad specifically targets hospitals and health systems in a healthcare vertical, which is business-first per the company profile; there is no mention of government, municipal, or public-sector buyers, so it cannot be called SLED or MIXED without a qualifying quote, but held-until-read status prevents a B2B call too since the focus here is to surface only SLED/MIXED with quotes.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "vetro::Enterprise Account Executive": {
   "verdict": "MIXED",
@@ -5216,17 +5216,17 @@
  },
  "canonical::Open Source Enterprise Sales / Alliances": {
   "verdict": "UNCLEAR",
-  "why": "Against B2B: the posting hires for two jobs, and the quote covers only the Alliances half (partner businesses). The Enterprise Sales half 'own[s] the relationships with our direct customers' and 'will work across either a region or a vertical'. It names no buyer, and Canonical also sells to schools, universities and government. The ad does not settle which buyers the hire would sell to.",
+  "why": "The ad names no public-sector buyer and describes Enterprise Sales and Alliances roles targeting enterprise/technology markets generally; Canonical is held until read and this role lacks a quote naming SLED buyers.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "canonical::Open Source Enterprise Sales Manager - North America": {
   "verdict": "UNCLEAR",
-  "why": "Against B2B: the only quote was the title. This ad defines Canonical's 'Enterprise Sales' as its direct-sales team ('own the relationships with our direct customers', 'across either a region or a vertical'), so 'Enterprise' names the sales motion, not private buyers. The ad names no buyer for the North America direct team, and Canonical also sells to schools, universities and government.",
+  "why": "This regional sales manager role describes leading a direct enterprise sales team with no mention of education, government or state/local buyers, so it stays unclear at this held-until-read company.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "canonical::Partner Sales Director - Global System Integrator (GSI)": {
   "verdict": "B2B",
@@ -5545,10 +5545,10 @@
  },
  "emburse::Associate Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The role books meetings for Mid-Market and Enterprise AEs on 'enterprise accounts' and 'finance personas', and names no buyer type. Emburse courts public buyers (NIGP, NACUBO). Leans B2B.",
+  "why": "The ad names no public-sector buyers, focusing on enterprise accounts, finance personas and Mid-Market/Enterprise AE support with no SLED, state/local or education mention.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "emburse::Senior Account Executive, SMB": {
   "verdict": "B2B",
@@ -5629,10 +5629,10 @@
  },
  "everbridge::Senior Account Executive, New Business - South Central": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad names only personas: Security, IT, Risk, Business Continuity, Emergency Management, Procurement. Those exist in both companies and governments. 'B2B' and 'mid-market or enterprise accounts' describe the experience asked for, not the buyers. Leans B2B.",
+  "why": "The ad names only generic personas (Security, IT, Risk, Business Continuity, Emergency Management, Procurement) and describes enterprise B2B sales experience without naming government or public-sector buyers, so at this held-until-read company it stays unclear.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "everlaw::Enterprise Account Executive (State, Local, and Education) - Mid-Atlantic & Southeast": {
   "verdict": "SLED",
@@ -5734,17 +5734,17 @@
  },
  "gigamon::Regional Sales Director - North Carolina and South Carolina": {
   "verdict": "UNCLEAR",
-  "why": "agree (page re-read): the role is a geographic territory plus named accounts, with no buyer type given. 'Major enterprise accounts' is a line about the candidate's background, not the role's buyers, and the page says Gigamon also serves 'hundreds of governments and educational organizations'.",
+  "why": "Territory and named-accounts role with no buyer type specified; the ad's mention of governments and educational organizations describes Gigamon's overall customer base, not this role's assignment.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "gigamon::Regional Sales Director - San Francisco Bay Area": {
   "verdict": "UNCLEAR",
-  "why": "agree (page re-read): a territory and named-accounts role. The page mentions only 'major accounts' and names no sector, at a vendor serving both Fortune 100 enterprises and hundreds of governments and schools.",
+  "why": "Territory and named-accounts role with no sector specified in the role description itself, at a company with mixed public and private buyers.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "givebacks::District Account Executive": {
   "verdict": "SLED",
@@ -5881,24 +5881,24 @@
  },
  "halcyon::Enterprise Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "agree: an IL/WI geographic territory AE. The ad names only size segments ('high-profile accounts with SMBs', the company's 'mid-market and enterprise customers') and unnamed 'key verticals', at a vendor that also sells to state and local governments and schools. That fits B2B or MIXED, so it is not settled.",
+  "why": "A territory AE role for IL/WI naming only size segments (SMB, mid-market, enterprise) and unnamed key verticals, with no public-sector or education qualifier; held-until-read company requires a quote naming public buyers, which this ad lacks.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "halcyon::Enterprise Account Executive, Northeast": {
   "verdict": "UNCLEAR",
-  "why": "agree: same territory ad for the Northeast. It names size segments and SMBs but no sector, and public accounts in the region are neither named nor excluded.",
+  "why": "Same generic territory AE template with no sector or buyer-type qualifier, no mention of government or education; nothing to confirm SLED or MIXED at this held-until-read company.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "halcyon::Enterprise Account Executive, Southeast": {
   "verdict": "UNCLEAR",
-  "why": "agree: same territory ad for the Southeast. It names size segments and SMBs but no sector, and public accounts in the region are neither named nor excluded.",
+  "why": "Same generic territory AE template naming only account size (SMBs, high-profile accounts) with no public-sector or education wording; held-until-read company needs a quote this ad does not provide.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
  },
  "harris::Account Manager": {
   "verdict": "UNCLEAR",
@@ -14521,6 +14521,13 @@
   "verdict": "SLED",
   "why": "The title explicitly names Public Sector as the territory, which is the role's own words settling the matter despite the lack of a company profile.",
   "quote": "Solution Sales Executive - Governance, Risk & Compliance - Public Sector",
+  "on": "2026-12-08",
+  "by": "agent:role-review-ci-2026-12-08"
+ },
+ "zoll-medical::Territory Manager - Melbourne": {
+  "verdict": "UNCLEAR",
+  "why": "Bare generic title with no ad text and company is held until read; cannot tell which ZOLL unit this role sits in.",
+  "quote": null,
   "on": "2026-12-08",
   "by": "agent:role-review-ci-2026-12-08"
  }

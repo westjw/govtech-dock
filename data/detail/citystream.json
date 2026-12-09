@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CityStream provides a set of tools built for municipal clerks to reduce workload and keep processes compliant. The agenda management product offers a drag and drop agenda builder along with multi-year planning and task management. An AI assistant within the platform surfaces files and drafts responses grounded in the clerk's own sources.",
+   "The live meeting management product runs council meetings, covering streaming, minutes, and voting. It includes compliance support tied to accessibility law and open-meeting rules such as the Brown Act and SB 707."
+  ],
+  "quote": {
+   "text": "Give your clerks software that prevents errors, not software that only documents them",
+   "url": "https://citystream.com/products/live-meeting-management"
+  },
+  "sources": [
+   {
+    "url": "https://citystream.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://citystream.com/products/agenda-management",
+    "fetched_on": null
+   },
+   {
+    "url": "https://citystream.com/products/live-meeting-management",
+    "fetched_on": null
+   },
+   {
+    "url": "https://citystream.com/products/boards-and-commissions",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://citystream.com/",
+    "https://citystream.com/products/agenda-management"
+   ],
+   [
+    "https://citystream.com/products/live-meeting-management"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

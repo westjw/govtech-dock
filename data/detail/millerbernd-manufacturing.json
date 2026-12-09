@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://www.millerbernd.com/who-we-are/news/lasting-lessons"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Millerbernd designs and fabricates circular steel products and transportation infrastructure, including light and traffic poles. Its product lines include large mast arm traffic structures, lighting poles and structures, high mast interstate exchange lighting, high mast lighting, decorative lighting structures, and street and area lighting. The company positions itself as a source for high mast DOT and area lighting.",
+   "The company traces its product history from steel rings for generators to lighting towers for athletic fields and eventually street lighting poles. High rise highway lighting was introduced in 1969 with an installation on an interstate highway, intended to reduce the number of poles and improve ground-level lighting. By the early 1970s the company had expanded its pole-related offerings to include traffic signal poles, power transmission poles, substation structures, athletic field poles, coal field poles, parking lot poles, and street lighting poles."
+  ],
+  "quote": {
+   "text": "Millerbernd is Your One Source for High Mast DOT and Area Lighting",
+   "url": "https://www.millerbernd.com/who-we-are"
+  },
+  "sources": [
+   {
+    "url": "https://www.millerbernd.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.millerbernd.com/who-we-are",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.millerbernd.com/who-we-are/our-team",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.millerbernd.com/who-we-are/our-story",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.millerbernd.com",
+    "https://www.millerbernd.com/who-we-are"
+   ],
+   [
+    "https://www.millerbernd.com/who-we-are/our-story"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

@@ -108,5 +108,44 @@
    "kind_rule": null,
    "url": "https://secto.io/blog/trusted-redirects-oauth-as-a-phishing-handoff/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Secto is a browser security extension that blocks credential theft, fake CAPTCHA attacks and risky extensions, and keeps sensitive data out of AI tools. It adds a browser layer to existing security stacks, working alongside email gateways, EDR and network proxies rather than replacing them. Specific features include Credential Harness for catching work passwords typed into untrusted sites, phishing defense against cloned sign-in pages, ClickFix defense against fake human-verification attacks, and shadow AI governance for unapproved AI apps.",
+   "The product deploys as a managed browser extension through existing device management tools and integrates with common identity providers. It is described as built specifically for public sector and other regulated organizations. The company is SOC 2 Type II audited and offers a Microsoft Sentinel connector along with multi-tenant workspaces for managed service providers."
+  ],
+  "quote": {
+   "text": "Secto blocks credential theft, fake CAPTCHA attacks and risky extensions, and keeps sensitive data out of AI tools.",
+   "url": "https://secto.io/"
+  },
+  "sources": [
+   {
+    "url": "https://secto.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://secto.io/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://secto.io/platform/credential-harness",
+    "fetched_on": null
+   },
+   {
+    "url": "https://secto.io/platform/phishing-defense",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://secto.io/"
+   ],
+   [
+    "https://secto.io/",
+    "https://secto.io/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

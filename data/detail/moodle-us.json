@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Moodle offers Moodle LMS, a flexible learning management system for designing and delivering courses, alongside Moodle Workplace, an enterprise platform for employee training and onboarding. The company also provides Moodle Services covering hosting, customisation, migration, and training for organisations that want help running their Moodle sites.",
+   "Moodle LMS is positioned for classrooms, K-12 schools, universities, colleges, academies, and vocational training providers. A university customer in Peru used Moodle LMS to scale its virtual campus from thirty thousand to more than eighty five thousand students."
+  ],
+  "quote": {
+   "text": "Create engaging learning experiences with adaptable, secure Moodle solutions designed for your organisation.",
+   "url": "https://moodle.com/us/"
+  },
+  "sources": [
+   {
+    "url": "https://moodle.com/us/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://moodle.com/products/lms/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://moodle.com/products/workplace/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://moodle.com/case-studies/universidad-cesar-vallejo-clementina/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://moodle.com/products/lms/"
+   ],
+   [
+    "https://moodle.com/products/lms/",
+    "https://moodle.com/case-studies/universidad-cesar-vallejo-clementina/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

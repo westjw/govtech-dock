@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "CodeComply offers one AI platform covering every stage of permitting, from design through submission, review, and approval, automating code checks so plans move faster. The platform analyzes plans against ICC, NFPA, ADA, FHA, and local codes, and offers continuous code checks during design along with version comparison tools for reviewers.",
+   "The company describes three products covering both sides of the permitting counter: one for applicants checking submissions before intake, one for building department reviewers, and one for architects and engineers testing designs before submission. It is built to work alongside the permitting portal a jurisdiction already uses rather than replace it."
+  ],
+  "quote": {
+   "text": "Permits in days, not months.",
+   "url": "https://www.codecomply.ai"
+  },
+  "sources": [
+   {
+    "url": "https://www.codecomply.ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://codecomply.ai/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.codecomply.ai"
+   ],
+   [
+    "https://codecomply.ai/company/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

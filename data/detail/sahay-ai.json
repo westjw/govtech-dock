@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Scout Robotics builds sensor pods that mount on existing vehicles to continuously scan infrastructure rather than relying on periodic manual inspections. The pods fuse LiDAR, thermal imaging, and high-resolution video to detect defects and measure track conditions, with edge AI processing data on the vehicle for instant alerts. Detected defects and metadata sync to a cloud platform and mobile app so field crews receive alerts and can prioritize maintenance.",
+   "The company positions its product across several infrastructure sectors, including rail and transit operators running automated inspection on revenue trains. It also addresses freight corridors and terminal infrastructure, airport runways, and city infrastructure maintenance planning. The stated aim is to replace reactive, periodic inspection with continuous condition-based maintenance for these infrastructure networks."
+  ],
+  "quote": {
+   "text": "Scout Robotics is an infrastructure autonomy company. We build the hardware and software that enables industrial networks to inspect themselves.",
+   "url": "https://scoutrobo.com/"
+  },
+  "sources": [
+   {
+    "url": "https://scoutrobo.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://scoutrobo.com/"
+   ],
+   [
+    "https://scoutrobo.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

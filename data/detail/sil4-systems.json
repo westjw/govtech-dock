@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SIL4 Systems designs embedded platforms for safety control systems rated to Safety Integrity Level 4, along with design consulting for rail transit and industrial applications. Its product line includes Vital On-Board Control computers, IEEE and FRA compliant event recorders, crash hardened memory modules, and rail-ready networking equipment such as managed switches and routers. The company also offers an Intrusion Detection and Prevention System built to IEC 62443 and MITRE ATT&CK standards with AI-enabled anomaly detection for onboard networks.",
+   "Beyond hardware, SIL4 Systems provides safety-lifecycle consulting, cybersecurity assessments, training, and environmental test lab services for safety-critical systems. The company is also developing AI vision systems for passenger counting, highway crossing safety, driver assistance, and pedestrian collision avoidance, plus a cloud telemetry device. Its retrofit offerings include a VME Safety Platform and a Brake Control Unit that have operated in daily heavy-rail revenue service."
+  ],
+  "quote": {
+   "text": "SIL4 Systems Inc. builds the hardware, software, and safety cases that keep trains moving.",
+   "url": "https://sil4systems.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://sil4systems.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://sil4systems.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://sil4systems.com/about"
+   ],
+   [
+    "https://sil4systems.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

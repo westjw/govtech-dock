@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Palantir builds platforms for integrating, managing, and securing data, layered with applications for human-driven, machine-assisted analysis. The software is positioned to power real-time, AI-driven decisions across government and commercial enterprises. Organizations use Palantir's tools for investigative and operational work, including uncovering trafficking rings and tracking disease outbreaks.",
+   "Public institutions, commercial enterprises, and non-profit organizations are named as the groups the company aims to serve with its data tools. Prosecutors, public health officials, and oversight authorities are named as using the technology for their work."
+  ],
+  "quote": {
+   "text": "We believe in augmenting human intelligence, not replacing it.",
+   "url": "https://www.palantir.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://www.palantir.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.palantir.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.palantir.com/about/",
+    "https://www.palantir.com/"
+   ],
+   [
+    "https://www.palantir.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "profile": {
+  "paragraphs": [
+   "MOEV.AI is a cloud-native platform built with artificial intelligence and machine learning, purpose-built for bus and truck fleet operators, delivering coordinated charging, yard management, and dispatch in one system. The platform dynamically schedules and balances EV charging across a depot to reduce energy costs and demand charges while keeping every vehicle ready for service. It also analyzes real-time telematics, terrain, driver behavior, traffic, and weather data to predict vehicle range and automatically dispatch the optimal vehicle for each route.",
+   "On the products page, MOEV.AI is described as a cloud-native AI and machine-learning platform designed for transit bus fleets that unifies data from telematics, CAD/AVL, enterprise asset and fuel management systems, chargers, and other sources. Its predictive models forecast each vehicle's remaining range and energy needs for every block or route, then assign the ideal bus and generate cost-efficient charging schedules. The system also calculates optimal parking and charger assignments and coordinates fueling, cleaning, and maintenance workflows to reduce operating costs and boost fleet availability."
+  ],
+  "quote": {
+   "text": "MOEV.AI is a cloud-native AI and machine-learning platform designed for transit bus fleets",
+   "url": "https://www.moev.ai/products"
+  },
+  "sources": [
+   {
+    "url": "https://moev.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.moev.ai/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.moev.ai/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://moev.ai/"
+   ],
+   [
+    "https://www.moev.ai/products"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "911inform provides emergency notification and location software that alerts dispatchers, first responders, and on-site personnel within seconds of a 911 call placed inside a geofenced building. The system pinpoints the emergency location with close accuracy and then hands connected-building controls, including video feeds, voice systems, and door access, to dispatch and emergency response teams.",
+   "The company also offers interactive mapping, panic buttons, cellular location discovery, and visitor management tools for building safety and guest administration. These tools are positioned for schools and universities, workplaces, government environments, healthcare facilities, large public venues, and houses of worship."
+  ],
+  "quote": {
+   "text": "Know More. Act Faster.",
+   "url": "https://inform.911inform.com/"
+  },
+  "sources": [
+   {
+    "url": "https://inform.911inform.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://inform.911inform.com/"
+   ],
+   [
+    "https://inform.911inform.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://westnetpublicsafety.com/blog/future-of-alerting-iot-zoning-predictive-dispatch"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Westnet makes fire station alerting, dispatch alerting, and aircraft emergency systems used by fire stations, police departments, and airport emergency services. Its fire station alerting product line is modular and customizable, incorporating LED lighting and other features for responder health and safety. A separate dispatch platform integrates with CAD systems and includes Automated Voice Dispatch to speed call processing.",
+   "Westnet also sells a patented Aircraft Emergency Systems product that alerts all responding agencies at an airport simultaneously during an emergency. The company offers engineering, design, installation, and ongoing maintenance services alongside its alerting hardware."
+  ],
+  "quote": {
+   "text": "AES provides airports of all sizes with a modernized safety alerting solution that simultaneously alerts all responding agencies to an airport emergency",
+   "url": "https://westnetpublicsafety.com"
+  },
+  "sources": [
+   {
+    "url": "https://westnetpublicsafety.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://westnetpublicsafety.com"
+   ],
+   [
+    "https://westnetpublicsafety.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

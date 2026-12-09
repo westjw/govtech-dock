@@ -81,5 +81,44 @@
    "kind_rule": null,
    "url": "https://www.everlaw.com/blog/striking-the-balance-part-two-leveraging-technology-training-and-talent-in/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Everlaw provides a cloud platform that unifies evidence, document review, and case strategy for litigation and investigations. The platform includes tools such as Deep Dive for natural-language search across large document sets, Coding Suggestions for automating first-pass review, and Storybuilder for building case narratives. It also connects to external AI applications so legal teams can work within Everlaw or through other tools while staying anchored to the same evidentiary record.",
+   "Everlaw serves law firms, corporations, and government agencies handling litigation, investigations, and public records work. For government offices specifically, the company positions the platform as a way to modernize litigation, investigations, and public records request handling. A separate offering targets federal legal, investigative, and FOIA teams."
+  ],
+  "quote": {
+   "text": "Capture near-instant insights in even the most complex data, with powerful analytics, leading AI, and robust trial preparation tools",
+   "url": "https://www.everlaw.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.everlaw.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.everlaw.com/product/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.everlaw.com/product/everlaw-ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.everlaw.com/product/everlaw-ai/deep-dive/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.everlaw.com/product/",
+    "https://www.everlaw.com/product/everlaw-ai/"
+   ],
+   [
+    "https://www.everlaw.com/product/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

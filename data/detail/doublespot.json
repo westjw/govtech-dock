@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "DoubleSpot offers a single platform meant to replace multiple separate systems used in recreation operations. The platform covers memberships, programs, and facility rentals as core functions in one place. The system is described as powered by AI rather than built from manual or disconnected tools.",
+   "On its about page, the company frames its purpose as a facility management solution focused on user experience for its community. That same statement positions the product around helping people connect, engage, and thrive within the community it serves."
+  ],
+  "quote": {
+   "text": "Manage your recreation operations, all in one place.",
+   "url": "https://doublespot.com"
+  },
+  "sources": [
+   {
+    "url": "https://doublespot.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://doublespot.com/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://doublespot.com"
+   ],
+   [
+    "https://doublespot.com/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

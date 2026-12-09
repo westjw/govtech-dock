@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Knightscope builds autonomous security robots, emergency communication devices, and sensors that patrol sites continuously, paired with an AI orchestration platform called Signals that logs every patrol and sensor check. The company also supplies licensed Augmented Security Agents, armed and unarmed, who work in the field alongside AI-enabled analysts in a remote operations center, all connected through the Signals platform.",
+   "The hardware and software are described as being engineered toward federal cybersecurity standards, targeting FedRAMP High and DoD Impact Level 5 in partnership with Palantir FedStart."
+  ],
+  "quote": {
+   "text": "Knightscope is building the nation's first Autonomous Security Force.",
+   "url": "https://www.knightscope.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.knightscope.com",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.knightscope.com"
+   ],
+   [
+    "https://www.knightscope.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

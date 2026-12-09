@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "What a Metal Detector Can\u2019t See: Non-Metallic Threat Detection at the Security Checkpoint",
    "kind": "press",

@@ -1,0 +1,43 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Newsela offers a cross-curricular learning suite spanning ELA, Social Studies, STEM, and Writing, combining content, scaffolds, and reporting. The content library includes differentiated texts, videos, simulations, and data sets drawn from many content partners. Social studies materials include primary sources, maps, and current event articles, with state-specific editions for places like Texas, New York, and California.",
+   "Alongside content, Newsela sells assessment and data tools, including Balanced Assessment by Formative and Schoolytics analytics, aimed at district and classroom decision-making. These tools are positioned for school districts, with reporting built for admin, teacher, and student levels. The company states it is used across many districts nationwide."
+  ],
+  "quote": {
+   "text": "Trusted by 1,000+ Districts Nationwide",
+   "url": "https://newsela.com"
+  },
+  "sources": [
+   {
+    "url": "https://newsela.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://newsela.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://newsela.com/products/ela",
+    "fetched_on": null
+   },
+   {
+    "url": "https://newsela.com/products/social-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://newsela.com/products",
+    "https://newsela.com",
+    "https://newsela.com/products/social-studies"
+   ],
+   [
+    "https://newsela.com",
+    "https://newsela.com/products/ela"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

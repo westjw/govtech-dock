@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://www.salesforce.com/news/stories/aws-salesforce-enterprise-ai-expansion/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Salesforce sells a customer relationship management platform built around AI agents working alongside human teams. Its product line covers sales, service, marketing, and commerce functions as distinct clouds. The company also offers a unified data and analytics layer meant to turn information into insight across an organization.",
+   "Salesforce organizes offerings around a platform for building and connecting data, apps, and agents. It markets this platform to developers and enterprises wanting to build custom apps, portals, and agentic workflows. The homepage also lists tailored solutions for government, naming state and local, and defense and national security buyers among many industries served."
+  ],
+  "quote": {
+   "text": "Humans with Agents drive customer success together.",
+   "url": "https://www.salesforce.com/?bc=HL"
+  },
+  "sources": [
+   {
+    "url": "https://www.salesforce.com/?bc=HL",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.salesforce.com/platform/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.salesforce.com/?bc=HL"
+   ],
+   [
+    "https://www.salesforce.com/platform/",
+    "https://www.salesforce.com/?bc=HL"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

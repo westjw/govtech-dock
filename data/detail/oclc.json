@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "OCLC offers technology solutions, research, and community programs intended to help libraries meet changing needs. Its product line includes OCLC Meridian for linked data, EZproxy for delivering e-content to users, and WorldShare Management Services, a library services platform. WMS is described as a fully integrated library services platform designed to meet the changing needs of modern libraries.",
+   "OCLC's customers span public libraries, academic libraries, special libraries, research libraries, groups and consortia, and schools. Services for academic libraries include tools to catalog and share collections using WorldCat, described as the world's largest and most diverse representation of library collections. WebJunction offers free webinars, courses, and resources to help staff at public libraries with skill-building and training."
+  ],
+  "quote": {
+   "text": "Because what is known must be shared.",
+   "url": "https://www.oclc.org/en/home.html?redirect=true"
+  },
+  "sources": [
+   {
+    "url": "https://www.oclc.org/en/home.html?redirect=true",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.oclc.org/en/about/awards.html?cmpcat=md_ab&cmpid=md_ab_awards",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.oclc.org/en/about/values.html?cmpcat=md_ab&cmpid=md_ab_values",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.oclc.org/en/about/finance.html?cmpcat=md_ab&cmpid=md_ab_finance",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.oclc.org/en/home.html?redirect=true"
+   ],
+   [
+    "https://www.oclc.org/en/home.html?redirect=true",
+    "https://www.oclc.org/en/about/values.html?cmpcat=md_ab&cmpid=md_ab_values"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

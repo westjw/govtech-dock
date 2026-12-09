@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/resilience-guide-corporate-ethics"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Diligent sells a platform for governance, risk and compliance that centralizes board and executive decision-making materials. The company offers AI tools that automate board meeting preparation, including building agendas, compiling board books and generating minutes. Diligent AI also provides risk management and compliance capabilities meant to give organizations real-time insight into their risk posture.",
+   "Diligent's customer base includes a large share of major corporations, as the company states that most Fortune 500 companies use its products. The platform is used broadly by directors, executives and governance professionals across organizations of varying sizes."
+  ],
+  "quote": {
+   "text": "Centralize governance, risk and compliance in one AI platform.",
+   "url": "https://www.diligent.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.diligent.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.diligent.com/platform/diligent-ai",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.diligent.com/company/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.diligent.com/company/newsroom",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.diligent.com/",
+    "https://www.diligent.com/platform/diligent-ai"
+   ],
+   [
+    "https://www.diligent.com/",
+    "https://www.diligent.com/platform/diligent-ai"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

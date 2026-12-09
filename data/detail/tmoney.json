@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Tmoney provides mobile payment services letting users tag their phone to pay for bus, metro, taxi, and convenience store purchases. The company also offers turnkey AFC system implementation, consulting, and operation and management services as part of its global business.",
+   "Tmoney has operated Seoul's public transportation payment system for over 20 years and introduced a BE-IN BE-OUT solution called Tagless. Tagless uses BLE and other embedded sensors within smartphones so riders can pay without tagging a card or phone at metro gates or on buses. The company's AFC system is tailored to diverse fare policies, cultural contexts, and fare media including cards, mobile phones, and wearable devices."
+  ],
+  "quote": {
+   "text": "Tmoney, The perfect solution",
+   "url": "https://eng.tmoney.co.kr/en/aeb/main/main/readMain.dev"
+  },
+  "sources": [
+   {
+    "url": "https://eng.tmoney.co.kr/en/aeb/main/main/readMain.dev",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://eng.tmoney.co.kr/en/aeb/main/main/readMain.dev"
+   ],
+   [
+    "https://eng.tmoney.co.kr/en/aeb/main/main/readMain.dev"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

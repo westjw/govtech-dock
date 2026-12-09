@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Traction Rec provides an AI-powered recreation and member management CRM built on Salesforce. The platform supports membership operations, program registration, billing, and self-service tools for members to access programs online. It is positioned to reduce administrative workload for staff while giving members digital check-in and self-service capabilities.",
+   "The company builds its product specifically for community centers and nonprofit organizations that often lack access to the same technology as for-profit organizations. Traction Rec describes its approach as bridging the gap between nonprofits and technology by leveraging the Salesforce platform."
+  ],
+  "quote": {
+   "text": "Empower your community with the only AI-powered recreation and member management CRM, built on Salesforce.",
+   "url": "https://tractionrec.com"
+  },
+  "sources": [
+   {
+    "url": "https://tractionrec.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://tractionrec.com/our-story",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://tractionrec.com"
+   ],
+   [
+    "https://tractionrec.com/our-story"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

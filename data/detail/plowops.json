@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "PlowOps is a digital platform built exclusively for public works departments to manage snow plow fleets, replacing paper maps, radios, and inadequate AVL systems. The platform combines dispatch, route assignment, blade and material tracking, and automated shift reporting into one system accessible from a central command view and in-cab tablets. It also includes a public-facing embeddable portal so residents can look up when their street was last plowed, which municipalities report reduces inbound calls.",
+   "Beyond winter plowing, the same system supports year-round public works operations including street sweeping, municipal mowing, leaf and tree management, pothole repair, and parks and trail operations."
+  ],
+  "quote": {
+   "text": "When we really need PlowOps, there isn't any substitution for it.",
+   "url": "https://plowops.com/"
+  },
+  "sources": [
+   {
+    "url": "https://plowops.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://plowops.com/"
+   ],
+   [
+    "https://plowops.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

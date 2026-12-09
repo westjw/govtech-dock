@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "UK Beacon Sprint 2026: Results, Impact, and What\u2019s Next",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-05",
    "headline": "Russia\u2019s Global Sanctions Evasion Expands Into Uzbekistan via Asterium Exchange",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-05",
    "headline": "TRM Labs Supports FBI, HSI, and TDC in Operations Against Financially Motivated Sextortion",
    "kind": "press",

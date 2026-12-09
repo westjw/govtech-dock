@@ -4474,7 +4474,7 @@
    "approx_count": 180,
    "companies": 35,
    "hiring": 15,
-   "open_roles": 177
+   "open_roles": 175
   },
   {
    "tag": "ASBO School Business 2026",
@@ -4715,8 +4715,8 @@
    "state": null,
    "approx_count": 129,
    "companies": 57,
-   "hiring": 22,
-   "open_roles": 295
+   "hiring": 21,
+   "open_roles": 294
   },
   {
    "tag": "North Carolina League of Municipalities 2027",
@@ -4805,8 +4805,8 @@
    "state": null,
    "approx_count": null,
    "companies": 51,
-   "hiring": 21,
-   "open_roles": 277
+   "hiring": 20,
+   "open_roles": 276
   },
   {
    "tag": "AACE 2026",
@@ -4927,7 +4927,7 @@
    "approx_count": null,
    "companies": 58,
    "hiring": 7,
-   "open_roles": 178
+   "open_roles": 177
   },
   {
    "tag": "ACCG Advancing Georgia's Counties 2026",
@@ -5014,8 +5014,8 @@
    "state": null,
    "approx_count": null,
    "companies": 72,
-   "hiring": 22,
-   "open_roles": 266
+   "hiring": 21,
+   "open_roles": 265
   },
   {
    "tag": "NACo Legislative 2026",
@@ -5585,7 +5585,7 @@
    "approx_count": 221,
    "companies": 80,
    "hiring": 23,
-   "open_roles": 300
+   "open_roles": 298
   },
   {
    "tag": "NASFAA 2026",
@@ -6149,8 +6149,8 @@
    "state": null,
    "approx_count": null,
    "companies": 146,
-   "hiring": 32,
-   "open_roles": 177
+   "hiring": 31,
+   "open_roles": 170
   },
   {
    "tag": "GMIS International 2026",
@@ -6171,8 +6171,8 @@
    "state": null,
    "approx_count": 36,
    "companies": 17,
-   "hiring": 8,
-   "open_roles": 208
+   "hiring": 7,
+   "open_roles": 207
   },
   {
    "tag": "PTI 2026",
@@ -6535,8 +6535,8 @@
    "state": null,
    "approx_count": null,
    "companies": 6,
-   "hiring": 3,
-   "open_roles": 4
+   "hiring": 2,
+   "open_roles": 2
   },
   {
    "tag": "APA West Virginia Chapter 2026",
@@ -7436,8 +7436,8 @@
    "state": null,
    "approx_count": null,
    "companies": 163,
-   "hiring": 39,
-   "open_roles": 379
+   "hiring": 38,
+   "open_roles": 377
   },
   {
    "tag": "AAPA 2026",
@@ -7574,7 +7574,7 @@
    "approx_count": null,
    "companies": 50,
    "hiring": 13,
-   "open_roles": 213
+   "open_roles": 211
   },
   {
    "tag": "NASPO 2026",
@@ -8156,7 +8156,7 @@
    "approx_count": null,
    "companies": 90,
    "hiring": 17,
-   "open_roles": 253
+   "open_roles": 252
   },
   {
    "tag": "SWANA WASTECON 2025",
@@ -8499,8 +8499,8 @@
    "state": null,
    "approx_count": null,
    "companies": 16,
-   "hiring": 6,
-   "open_roles": 49
+   "hiring": 5,
+   "open_roles": 48
   },
   {
    "tag": "ASTHO 2026",
@@ -8937,8 +8937,8 @@
    "state": null,
    "approx_count": 80,
    "companies": 58,
-   "hiring": 15,
-   "open_roles": 91
+   "hiring": 14,
+   "open_roles": 90
   },
   {
    "tag": "ISTELive 2026",
@@ -9403,15 +9403,15 @@
  "manual_postings": 118,
  "manual_already_fetched": 0,
  "totals": {
-  "postings": 2821,
-  "quota_carrying_postings": 995,
-  "openings": 2426,
-  "quota_carrying": 813,
-  "us": 1563,
-  "non_us": 458,
+  "postings": 2796,
+  "quota_carrying_postings": 970,
+  "openings": 2405,
+  "quota_carrying": 792,
+  "us": 1552,
+  "non_us": 450,
   "families": {
    "engineering": 365,
-   "gtm": 1085,
+   "gtm": 1064,
    "ops": 51,
    "field": 217,
    "ga": 115,
@@ -9423,27 +9423,27 @@
    "policy": 8
   },
   "sectors": {
-   "Public Safety": 374,
+   "Public Safety": 372,
    "Public Works": 184,
    "Transit & Parking": 232,
-   "General Gov": 727,
+   "General Gov": 721,
    "Parks & Rec": 31,
-   "K-12 Schools": 199,
-   "Utilities & Energy": 29,
+   "K-12 Schools": 198,
+   "Utilities & Energy": 26,
    "Courts & Justice": 14,
-   "Airports & Aviation": 76,
+   "Airports & Aviation": 74,
    "Health & Human Services": 331,
-   "Higher Education": 224,
+   "Higher Education": 217,
    "Housing & Community Dev": 5
   },
-  "pay_stated": 730,
-  "pay_stated_postings": 835,
+  "pay_stated": 728,
+  "pay_stated_postings": 833,
   "pay_source": {
-   "ats": 412,
-   "text": 423
+   "ats": 411,
+   "text": 422
   },
-  "jd_read_postings": 1441,
-  "jd_unread_postings": 1380
+  "jd_read_postings": 1432,
+  "jd_unread_postings": 1364
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -10884,7 +10884,6 @@
    "source": "IACP 2026; NSA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -11037,7 +11036,6 @@
    "source": "IACP 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -11411,7 +11409,7 @@
      "why": "911 centers buying live video and AI call-handling assistance"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "items",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -16452,7 +16450,6 @@
    "claimed": null,
    "checked_by_hand": "2026-09-09",
    "read_since": "2026-09-09",
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -17419,7 +17416,7 @@
      "why": "Employers buying payroll and HR software"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -17532,7 +17529,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -18857,6 +18853,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -19114,7 +19113,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -21353,6 +21351,9 @@
    "claimed": null,
    "read_since": "2026-09-04",
    "unread_waiting": 19,
+   "unlisted": {
+    "b2b": 19
+   },
    "phase_unlisted": 19
   },
   {
@@ -28325,7 +28326,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-10-26",
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -30299,6 +30299,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -30891,7 +30894,6 @@
    "source": "direct add",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -33690,7 +33692,6 @@
    "source": "PWX 2026; Connecticut Conference of Municipalities 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -35827,18 +35828,16 @@
     "IACP 2026"
    ],
    "conference": "IACP 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 30,
+   "offtopic_dropped": 31,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -35852,8 +35851,11 @@
    "source": "IACP 2026",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-10-09",
-   "unread_waiting": 24
+   "unread_waiting": 25,
+   "unlisted": {
+    "b2b": 24,
+    "abroad": 1
+   }
   },
   {
    "id": "msab",
@@ -37026,7 +37028,10 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 7
+   "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   }
   },
   {
    "id": "facetec",
@@ -37632,18 +37637,18 @@
     "ACA Congress 2026"
    ],
    "conference": "IACP 2026",
-   "open_roles": 2,
-   "open_postings": 5,
-   "quota_roles": 2,
-   "quota_postings": 5,
+   "open_roles": 1,
+   "open_postings": 3,
+   "quota_roles": 1,
+   "quota_postings": 3,
    "families": {
-    "gtm": 2
+    "gtm": 1
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 15,
+   "offtopic_dropped": 17,
    "federal_dropped": 2,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -37658,7 +37663,10 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-09-08",
-   "unread_waiting": 14
+   "unread_waiting": 15,
+   "unlisted": {
+    "b2b": 14
+   }
   },
   {
    "id": "echodyne",
@@ -37945,7 +37953,6 @@
    "source": "IACP 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -38113,8 +38120,7 @@
    "posts_at": null,
    "source": "IACP 2026; ACA Congress 2026",
    "researched": true,
-   "claimed": null,
-   "unread_waiting": 5
+   "claimed": null
   },
   {
    "id": "milo-range",
@@ -38414,7 +38420,10 @@
    "source": "IACP 2026; IAFC FRI 2026; APCO 2026; Illinois Chapter of APCO 2026; FDIC International 2026; FDIC International 2027",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 9
+   "unread_waiting": 9,
+   "unlisted": {
+    "b2b": 9
+   }
   },
   {
    "id": "benchmark-analytics",
@@ -39180,8 +39189,7 @@
    "researched": true,
    "claimed": null,
    "checked_by_hand": "2026-09-26",
-   "read_since": "2026-08-28",
-   "unread_waiting": 5
+   "read_since": "2026-08-28"
   },
   {
    "id": "active911",
@@ -40871,6 +40879,9 @@
    "claimed": null,
    "read_since": "2026-09-02",
    "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   },
    "phase_unlisted": 4
   },
   {
@@ -40989,19 +41000,18 @@
     "GFOA 2026"
    ],
    "conference": "NIGP 2026",
-   "open_roles": 3,
-   "open_postings": 3,
-   "quota_roles": 2,
-   "quota_postings": 2,
+   "open_roles": 1,
+   "open_postings": 1,
+   "quota_roles": 0,
+   "quota_postings": 0,
    "families": {
-    "product": 1,
-    "gtm": 2
+    "product": 1
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 3,
+   "offtopic_dropped": 5,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -41015,7 +41025,11 @@
    "source": "NIGP 2026; NACUBO 2026; GFOA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3
+   "read_since": "2026-09-02",
+   "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 3
+   }
   },
   {
    "id": "paymentworks",
@@ -42684,7 +42698,6 @@
    "source": "NSA 2026; Michigan Sheriffs Association 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -44119,7 +44132,6 @@
    "source": "NSA 2026; Michigan Sheriffs Association 2026; ACA Congress 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -45082,6 +45094,9 @@
    "claimed": null,
    "read_since": "2026-08-18",
    "unread_waiting": 30,
+   "unlisted": {
+    "b2b": 30
+   },
    "phase_unlisted": 30
   },
   {
@@ -51284,7 +51299,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-28",
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -51598,7 +51612,7 @@
      "why": "Transit agencies buying video surveillance with AI analytics"
     }
    ],
-   "news_state": "none_found",
+   "news_state": "unread",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -53182,7 +53196,7 @@
      "why": "Agencies buying microtransit scheduling software"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -53804,7 +53818,6 @@
    "source": "APTA 2026; ITS America 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -53960,6 +53973,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 8,
+   "unlisted": {
+    "b2b": 8
+   },
    "phase_unlisted": 8
   },
   {
@@ -55424,7 +55440,7 @@
     "Amazon"
    ],
    "competitors": null,
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
@@ -55881,7 +55897,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 49,
    "phase_unlisted": 49
   },
   {
@@ -58880,7 +58895,6 @@
    "source": "IACP 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -59110,7 +59124,7 @@
    "acquired": null,
    "also_known_as": null,
    "competitors": null,
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-09-02",
@@ -61429,7 +61443,6 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -63729,7 +63742,7 @@
    "acquired": null,
    "also_known_as": null,
    "competitors": null,
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": true,
    "competitors_checked_on": "2026-10-22",
@@ -64011,18 +64024,16 @@
     "NCSL Legislative Summit 2026"
    ],
    "conference": "NACo 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 6,
+   "offtopic_dropped": 7,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -64036,7 +64047,10 @@
    "source": "NACo 2026; ICMA 2026; NLC City Summit 2026; NCSL Legislative Summit 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 5
+   "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 5
+   }
   },
   {
    "id": "radicl",
@@ -66537,6 +66551,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -67590,6 +67607,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 13,
+   "unlisted": {
+    "b2b": 13
+   },
    "phase_unlisted": 13
   },
   {
@@ -69274,6 +69294,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -71517,7 +71540,10 @@
    "source": "AAAE 2026; AAAE 2027",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 4
+   "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   }
   },
   {
    "id": "ufa-inc",
@@ -71596,6 +71622,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   },
    "phase_unlisted": 4
   },
   {
@@ -74862,7 +74891,7 @@
      "why": "Municipal fleets buying vehicle maintenance and inspection software"
     }
    ],
-   "news_state": "items",
+   "news_state": "none_found",
    "news_checked_on": "2026-12-08",
    "competitors_none_found": null,
    "competitors_checked_on": "2026-10-22",
@@ -80235,18 +80264,16 @@
     "DISTRIBUTECH 2026"
    ],
    "conference": "DISTRIBUTECH 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "mixed: building and selling at once",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 4,
+   "offtopic_dropped": 5,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -80260,10 +80287,11 @@
    "source": "competitor sweep; DISTRIBUTECH 2026",
    "researched": null,
    "claimed": null,
-   "read_since": "2026-09-08",
-   "seller_debut": true,
-   "unread_waiting": 3,
-   "phase_unlisted": 3
+   "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 3
+   },
+   "phase_unlisted": 4
   },
   {
    "id": "selc-ireland",
@@ -82133,7 +82161,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -82987,8 +83014,7 @@
    "posts_at": null,
    "source": "competitor sweep; ASBO School Business 2026",
    "researched": null,
-   "claimed": null,
-   "unread_waiting": 13
+   "claimed": null
   },
   {
    "id": "tcp-software",
@@ -84147,7 +84173,6 @@
    "source": "competitor sweep; NASWA 2025; NCSEA 2026; NCSEA Policy Forum 2027",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -96640,6 +96665,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   },
    "phase_unlisted": 6
   },
   {
@@ -98988,7 +99016,10 @@
    "source": "competitor sweep; NatCon 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 4
+   "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   }
   },
   {
    "id": "getinsured",
@@ -99906,6 +99937,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   },
    "phase_unlisted": 4
   },
   {
@@ -101191,6 +101225,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -102619,7 +102656,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -105485,18 +105521,16 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 2,
-   "open_postings": 2,
-   "quota_roles": 2,
-   "quota_postings": 2,
-   "families": {
-    "gtm": 2
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 7,
+   "offtopic_dropped": 9,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -105510,9 +105544,11 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "read_since": "2026-08-19",
-   "unread_waiting": 7,
-   "phase_unlisted": 7
+   "unread_waiting": 9,
+   "unlisted": {
+    "b2b": 7
+   },
+   "phase_unlisted": 9
   },
   {
    "id": "dedrone-by-axon",
@@ -106492,7 +106528,6 @@
    "source": "competitor sweep; APPA Probation 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -110201,7 +110236,6 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -112550,7 +112584,10 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 13
+   "unread_waiting": 13,
+   "unlisted": {
+    "b2b": 13
+   }
   },
   {
    "id": "centeredge-software",
@@ -112703,6 +112740,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   },
    "phase_unlisted": 4
   },
   {
@@ -116344,6 +116384,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -117480,6 +117523,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   },
    "phase_unlisted": 4
   },
   {
@@ -117680,6 +117726,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 14,
+   "unlisted": {
+    "b2b": 14
+   },
    "phase_unlisted": 14
   },
   {
@@ -117756,6 +117805,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -117904,6 +117956,9 @@
    "claimed": null,
    "read_since": "2026-08-19",
    "unread_waiting": 15,
+   "unlisted": {
+    "b2b": 15
+   },
    "phase_unlisted": 15
   },
   {
@@ -119589,7 +119644,10 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 10
+   "unread_waiting": 10,
+   "unlisted": {
+    "b2b": 10
+   }
   },
   {
    "id": "all-funeral-services",
@@ -130495,18 +130553,18 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 2,
-   "open_postings": 2,
-   "quota_roles": 2,
-   "quota_postings": 2,
+   "open_roles": 1,
+   "open_postings": 1,
+   "quota_roles": 1,
+   "quota_postings": 1,
    "families": {
-    "gtm": 2
+    "gtm": 1
    },
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 6,
+   "offtopic_dropped": 7,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -130521,8 +130579,11 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 6,
-   "phase_unlisted": 6
+   "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 6
+   },
+   "phase_unlisted": 7
   },
   {
    "id": "iqgeo",
@@ -131647,18 +131708,16 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 1,
-   "open_postings": 2,
-   "quota_roles": 1,
-   "quota_postings": 2,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 3,
+   "offtopic_dropped": 5,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -131672,8 +131731,11 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 3,
-   "phase_unlisted": 3
+   "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 3
+   },
+   "phase_unlisted": 4
   },
   {
    "id": "ospinsight",
@@ -133958,6 +134020,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   },
    "phase_unlisted": 4
   },
   {
@@ -141505,7 +141570,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-09-03",
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -141772,6 +141836,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -142906,6 +142973,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 4
+   },
    "phase_unlisted": 4
   },
   {
@@ -144700,6 +144770,9 @@
    "claimed": null,
    "read_since": "2026-09-02",
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -145173,7 +145246,6 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -150882,6 +150954,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -156375,7 +156450,6 @@
    "source": "conference sweep: GFOA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -159693,7 +159767,6 @@
    "researched": true,
    "claimed": null,
    "news_by": "inductivehealth.com",
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -163611,7 +163684,6 @@
    "source": "conference sweep: NAPT Summit 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -163736,18 +163808,16 @@
     "EDUCAUSE 2026"
    ],
    "conference": "EDUCAUSE 2026",
-   "open_roles": 7,
-   "open_postings": 7,
-   "quota_roles": 7,
-   "quota_postings": 7,
-   "families": {
-    "gtm": 7
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 23,
+   "offtopic_dropped": 30,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -163761,7 +163831,11 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 23
+   "unread_waiting": 30,
+   "unlisted": {
+    "b2b": 23,
+    "abroad": 4
+   }
   },
   {
    "id": "gitlab",
@@ -165010,6 +165084,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 10,
+   "unlisted": {
+    "b2b": 10
+   },
    "phase_unlisted": 10
   },
   {
@@ -169187,6 +169264,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -169292,18 +169372,16 @@
     "GMIS International 2026"
    ],
    "conference": "GMIS International 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 6,
+   "offtopic_dropped": 7,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -169317,8 +169395,10 @@
    "source": "conference sweep: GMIS International 2026",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-11-20",
-   "unread_waiting": 6
+   "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 6
+   }
   },
   {
    "id": "workiva",
@@ -172275,6 +172355,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -172826,7 +172909,10 @@
    "source": "conference sweep: SALGBA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3
+   "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   }
   },
   {
    "id": "stackai",
@@ -173192,18 +173278,16 @@
     "CoSN 2026"
    ],
    "conference": "CoSN 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "mixed: building and selling at once",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 4,
+   "offtopic_dropped": 5,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -173217,10 +173301,11 @@
    "source": "conference sweep: CoSN 2026",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-11-29",
-   "seller_debut": true,
-   "unread_waiting": 4,
-   "phase_unlisted": 4
+   "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 4
+   },
+   "phase_unlisted": 5
   },
   {
    "id": "trafera",
@@ -174703,7 +174788,6 @@
    "source": "conference sweep: ASBO School Business 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 16,
    "phase_unlisted": 16
   },
   {
@@ -174989,7 +175073,6 @@
    "source": "conference sweep: CEC Convention 2027",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -176639,7 +176722,6 @@
    "source": "conference sweep: NCSL Legislative Summit 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -177757,6 +177839,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -178707,7 +178792,6 @@
    "source": "research pass: GovTech 100 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -179337,7 +179421,6 @@
    "source": "research pass: GovTech 100 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -179864,7 +179947,6 @@
    "source": "research pass: housing research 2026-10-20",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -186226,6 +186308,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -186647,6 +186732,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 3
+   },
    "phase_unlisted": 3
   },
   {
@@ -187950,18 +188038,16 @@
     "Smart Cities Connect 2026"
    ],
    "conference": "Smart Cities Connect 2026",
-   "open_roles": 2,
-   "open_postings": 4,
-   "quota_roles": 2,
-   "quota_postings": 4,
-   "families": {
-    "gtm": 2
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 36,
+   "offtopic_dropped": 40,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -187975,8 +188061,12 @@
    "source": "conference sweep: Smart Cities Connect 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 32,
-   "phase_unlisted": 32
+   "unread_waiting": 34,
+   "unlisted": {
+    "b2b": 32,
+    "abroad": 2
+   },
+   "phase_unlisted": 34
   },
   {
    "id": "deepmatrix",
@@ -188652,7 +188742,6 @@
    "source": "research pass: GovWire 150 (2027)",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -189598,7 +189687,6 @@
    "source": "research pass: GovWire 150 (2027)",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -190476,7 +190564,6 @@
    "source": "research pass: competitor research 2026-12-01",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -193070,7 +193157,6 @@
    "source": "research pass: competitor research 2026-12-04",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -235753,38 +235839,6 @@
    "opening_locations": 1
   },
   {
-   "id": "magnet-forensics::Enterprise Account Executive \u2013 North Asia::5902797d",
-   "opening_id": "magnet-forensics::Enterprise Account Executive \u2013 North Asia",
-   "company": "Magnet Forensics",
-   "company_id": "magnet-forensics",
-   "title": "Enterprise Account Executive \u2013 North Asia",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Japan",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-09-21",
-   "url": "https://jobs.lever.co/magnetforensics/dd9fcd02-0997-48a4-829f-e4a3eeccfa85",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-10-30",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "cognyte::Account Manager::204bb456",
    "opening_id": "cognyte::Account Manager",
    "company": "Cognyte",
@@ -238173,73 +238227,6 @@
    "opening_locations": 1
   },
   {
-   "id": "droneshield::Inside Sales Representative::0467ff35",
-   "opening_id": "droneshield::Inside Sales Representative",
-   "company": "DroneShield",
-   "company_id": "droneshield",
-   "title": "Inside Sales Representative",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Sydney, New South Wales, Australia",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-02",
-   "url": "https://www.droneshield.com/open-positions?gh_jid=4008799201",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-11-03",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "droneshield::Inside Sales Representative::3aa0c35c",
-   "opening_id": "droneshield::Inside Sales Representative",
-   "company": "DroneShield",
-   "company_id": "droneshield",
-   "title": "Inside Sales Representative",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Warrenton",
-    "state": "VA"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Warrenton, Virginia, United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-16",
-   "url": "https://www.droneshield.com/open-positions?gh_jid=4009683201",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-11-18",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
    "id": "droneshield::Regional Sales Manager, Public Safety and Critical Infrastructure \u2013 West Coast::b588c229",
    "opening_id": "droneshield::Regional Sales Manager, Public Safety and Critical Infrastructure \u2013 West Coast",
    "company": "DroneShield",
@@ -239155,68 +239142,6 @@
    "category": "Procurement & Payments",
    "also": null,
    "first_seen": "2026-11-17",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "jaggaer::Enterprise Account Executive (Remote)::9ad4acea",
-   "opening_id": "jaggaer::Enterprise Account Executive (Remote)",
-   "company": "JAGGAER",
-   "company_id": "jaggaer",
-   "title": "Enterprise Account Executive (Remote)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://careers-jaggaer.icims.com/jobs/4184/enterprise-account-executive-%28remote%29/job?in_iframe=1",
-   "sector": "General Gov",
-   "category": "Procurement & Payments",
-   "also": null,
-   "first_seen": "2026-10-31",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "jaggaer::Strategic Account Manager (Remote)::77e1507b",
-   "opening_id": "jaggaer::Strategic Account Manager (Remote)",
-   "company": "JAGGAER",
-   "company_id": "jaggaer",
-   "title": "Strategic Account Manager (Remote)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://careers-jaggaer.icims.com/jobs/4116/strategic-account-manager-%28remote%29/job?in_iframe=1",
-   "sector": "General Gov",
-   "category": "Procurement & Payments",
-   "also": null,
-   "first_seen": "2026-09-02",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0
@@ -244413,50 +244338,6 @@
    "opening_locations": 1
   },
   {
-   "id": "quorum::Account Manager::c66bb827",
-   "opening_id": "quorum::Account Manager",
-   "company": "Quorum",
-   "company_id": "quorum",
-   "title": "Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Washington",
-    "state": "DC"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Washington D.C.",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 65000,
-    "max": 80000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "$65,000 - $80,000"
-   },
-   "comp_floor": 65000,
-   "comp_period": "year",
-   "posted": "2025-06-22",
-   "url": "https://jobs.ashbyhq.com/quorum/b1af87f0-eaab-43a9-bbfd-25d6b2b391c0",
-   "sector": "General Gov",
-   "category": "Strategy & Performance",
-   "also": null,
-   "first_seen": "2026-08-26",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "tanium::Director of Strategic Accounts - Northern California/Nevada SLED::6dbd0315",
    "opening_id": "tanium::Director of Strategic Accounts - Northern California/Nevada SLED",
    "company": "Tanium",
@@ -245711,37 +245592,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
-  },
-  {
-   "id": "trilliant::Inside Sales Representative::5496fa4b",
-   "opening_id": "trilliant::Inside Sales Representative",
-   "company": "Trilliant",
-   "company_id": "trilliant",
-   "title": "Inside Sales Representative",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://trilliant.com/careers/inside-sales-representative/",
-   "sector": "Utilities & Energy",
-   "category": "Street Lighting & Poles",
-   "also": null,
-   "first_seen": "2026-12-08",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
   },
   {
    "id": "regroup-mass-notification::Saas Account Executive::7b99ec57",
@@ -261872,74 +261722,6 @@
    "opening_locations": 1
   },
   {
-   "id": "senstar::Regional Sales Manager - Northwestern US::91c06192",
-   "opening_id": "senstar::Regional Sales Manager - Northwestern US",
-   "company": "Senstar",
-   "company_id": "senstar",
-   "title": "Regional Sales Manager - Northwestern US",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Portland",
-    "state": "OR"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Portland, Oregon, United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://senstar.bamboohr.com/careers/178",
-   "sector": "Airports & Aviation",
-   "category": "Security & Screening",
-   "also": null,
-   "first_seen": "2026-09-02",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "senstar::Regional Sales Manager - Southwestern US::8a760443",
-   "opening_id": "senstar::Regional Sales Manager - Southwestern US",
-   "company": "Senstar",
-   "company_id": "senstar",
-   "title": "Regional Sales Manager - Southwestern US",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Las Vegas",
-    "state": "NV"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Las Vegas, Nevada, United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://senstar.bamboohr.com/careers/179",
-   "sector": "Airports & Aviation",
-   "category": "Security & Screening",
-   "also": null,
-   "first_seen": "2026-09-02",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "hidden-level::Head of Government Relations::ffdfaed4",
    "opening_id": "hidden-level::Head of Government Relations",
    "company": "Hidden Level",
@@ -267454,41 +267236,6 @@
    "opening_locations": 1
   },
   {
-   "id": "vetro::Strategic Account Manager::b8db7da8",
-   "opening_id": "vetro::Strategic Account Manager",
-   "company": "VETRO",
-   "company_id": "vetro",
-   "title": "Strategic Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Portland",
-    "state": "ME"
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Portland, ME",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "posted": "2026-10-05",
-   "url": "https://vetro-fibermap-inc.breezy.hr/p/19fbbeb2a364-strategic-account-manager",
-   "sector": "Utilities & Energy",
-   "category": "Broadband & Connectivity",
-   "also": null,
-   "first_seen": "2026-09-02",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "ookla::Partner Account Manager::983b703f",
    "opening_id": "ookla::Partner Account Manager",
    "company": "Ookla",
@@ -267676,68 +267423,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0
-  },
-  {
-   "id": "vitruvi-software::Senior Account Executive::bf01198a",
-   "opening_id": "vitruvi-software::Senior Account Executive",
-   "company": "Vitruvi Software",
-   "company_id": "vitruvi-software",
-   "title": "Senior Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://fresnelsoftware.bamboohr.com/careers/219",
-   "sector": "Utilities & Energy",
-   "category": "Broadband & Connectivity",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
-  },
-  {
-   "id": "vitruvi-software::Senior Account Executive::a06682e1",
-   "opening_id": "vitruvi-software::Senior Account Executive",
-   "company": "Vitruvi Software",
-   "company_id": "vitruvi-software",
-   "title": "Senior Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://fresnelsoftware.bamboohr.com/careers/220",
-   "sector": "Utilities & Energy",
-   "category": "Broadband & Connectivity",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 1
   },
   {
    "id": "celona::Regional Sales Director-Southeast::b771bb8a",
@@ -282858,223 +282543,6 @@
    "opening_locations": 1
   },
   {
-   "id": "eset-llc::Key Account Executive::8828d98c",
-   "opening_id": "eset-llc::Key Account Executive",
-   "company": "ESET LLC",
-   "company_id": "eset-llc",
-   "title": "Key Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Boston",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Boston/Key-Account-Executive_JR-06189",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "eset-llc::Senior Key Account Manager for Corporate Solutions (m/f/n)::9f11882e",
-   "opening_id": "eset-llc::Senior Key Account Manager for Corporate Solutions (m/f/n)",
-   "company": "ESET LLC",
-   "company_id": "eset-llc",
-   "title": "Senior Key Account Manager for Corporate Solutions (m/f/n)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Prague",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Prague/Senior-Key-Account-Manager-for-Corporate-Solutions_JR-04595",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "eset-llc::Inside Channel Account Manager (MSP Focus)::27716604",
-   "opening_id": "eset-llc::Inside Channel Account Manager (MSP Focus)",
-   "company": "ESET LLC",
-   "company_id": "eset-llc",
-   "title": "Inside Channel Account Manager (MSP Focus)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Boston",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Boston/Inside-Channel-Account-Manager_JR-05984-1",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "eset-llc::Inside Channel Account Manager -MSP Focus::27200ccc",
-   "opening_id": "eset-llc::Inside Channel Account Manager -MSP Focus",
-   "company": "ESET LLC",
-   "company_id": "eset-llc",
-   "title": "Inside Channel Account Manager -MSP Focus",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Boston",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Boston/Inside-Channel-Account-Manager-I_JR-06062",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "eset-llc::Senior Channel Account Manager (m/f/n)::dd4c85ba",
-   "opening_id": "eset-llc::Senior Channel Account Manager (m/f/n)",
-   "company": "ESET LLC",
-   "company_id": "eset-llc",
-   "title": "Senior Channel Account Manager (m/f/n)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Copenhagen",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Copenhagen/Senior-Channel-Account-Manager--m-f-n-_JR-06145",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "eset-llc::Channel Account Manager, Singapore::99ab97c8",
-   "opening_id": "eset-llc::Channel Account Manager, Singapore",
-   "company": "ESET LLC",
-   "company_id": "eset-llc",
-   "title": "Channel Account Manager, Singapore",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Singapore",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Singapore/Channel-Account-Manager--Singapore_JR-05970",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "eset-llc::Channel Sales Account Manager::07671696",
-   "opening_id": "eset-llc::Channel Sales Account Manager",
-   "company": "ESET LLC",
-   "company_id": "eset-llc",
-   "title": "Channel Sales Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Sydney",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://eset.wd3.myworkdayjobs.com/en-US/ESET_External/job/Sydney/Channel-Sales-Account-Manager_JR-05264",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "gitlab::Business Development Representative, SLED - West::7b1b9fe2",
    "opening_id": "gitlab::Business Development Representative, SLED - West",
    "company": "GitLab",
@@ -285716,38 +285184,6 @@
    "opening_locations": 1
   },
   {
-   "id": "wasabi-technologies::Channel Sales Director::c13fd576",
-   "opening_id": "wasabi-technologies::Channel Sales Director",
-   "company": "Wasabi Technologies",
-   "company_id": "wasabi-technologies",
-   "title": "Channel Sales Director",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United States of America",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-12-07",
-   "url": "https://job-boards.greenhouse.io/wasabi/jobs/5503096008",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-12-07",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "workiva::Senior Account Executive - SLED::90e0cfa6",
    "opening_id": "workiva::Senior Account Executive - SLED",
    "company": "Workiva",
@@ -286612,50 +286048,6 @@
    "category": "Emergency Mgmt",
    "also": null,
    "first_seen": "2026-12-04",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "tellabs::Sales Account Executive ENT - Western U.S. Territory::8b4a0353",
-   "opening_id": "tellabs::Sales Account Executive ENT - Western U.S. Territory",
-   "company": "Tellabs",
-   "company_id": "tellabs",
-   "title": "Sales Account Executive ENT - Western U.S. Territory",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": "West",
-    "stated": true
-   },
-   "office": {
-    "city": "Dallas",
-    "state": "TX"
-   },
-   "states": [],
-   "region": "West",
-   "work_mode": "not stated",
-   "location": "Dallas, TX, US",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": {
-    "min": 90000,
-    "max": 130000,
-    "currency": "USD",
-    "period": "year",
-    "source": "ats",
-    "raw": "90000.00 to 130000.00 (USD) Annually"
-   },
-   "comp_floor": 90000,
-   "comp_period": "year",
-   "posted": "2024-10-10",
-   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=02cc7f99-d206-41fe-85a1-00118d3c789b&ccId=19000101_000001&jobId=9200818177396_1&lang=en_US",
-   "sector": "K-12 Schools",
-   "category": "Operations & SIS",
-   "also": null,
-   "first_seen": "2026-12-08",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -288828,134 +288220,6 @@
    "comp_period": "year",
    "posted": "2026-10-23",
    "url": "https://job-boards.greenhouse.io/zscaler/jobs/5262111007",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "sonicwall::Inside Territory Manager- Dutch Speaker::47952f2d",
-   "opening_id": "sonicwall::Inside Territory Manager- Dutch Speaker",
-   "company": "SonicWall",
-   "company_id": "sonicwall",
-   "title": "Inside Territory Manager- Dutch Speaker",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote, Netherlands",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-06-09",
-   "url": "https://job-boards.greenhouse.io/sonicwall/jobs/7993286",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-20",
-   "source": "ats",
-   "opening_postings": 3,
-   "opening_locations": 3
-  },
-  {
-   "id": "sonicwall::Inside Territory Manager- Dutch Speaker::b6bdfe6e",
-   "opening_id": "sonicwall::Inside Territory Manager- Dutch Speaker",
-   "company": "SonicWall",
-   "company_id": "sonicwall",
-   "title": "Inside Territory Manager- Dutch Speaker",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote, Ireland",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-07-14",
-   "url": "https://job-boards.greenhouse.io/sonicwall/jobs/8065321",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-20",
-   "source": "ats",
-   "opening_postings": 3,
-   "opening_locations": 3
-  },
-  {
-   "id": "sonicwall::Inside Territory Manager- Dutch Speaker::45172492",
-   "opening_id": "sonicwall::Inside Territory Manager- Dutch Speaker",
-   "company": "SonicWall",
-   "company_id": "sonicwall",
-   "title": "Inside Territory Manager- Dutch Speaker",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote, United Kingdom",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-10-01",
-   "url": "https://job-boards.greenhouse.io/sonicwall/jobs/8245802",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-20",
-   "source": "ats",
-   "opening_postings": 3,
-   "opening_locations": 3
-  },
-  {
-   "id": "sonicwall::Territory Manager::fd37c32a",
-   "opening_id": "sonicwall::Territory Manager",
-   "company": "SonicWall",
-   "company_id": "sonicwall",
-   "title": "Territory Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote, Southern Germany",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-08-26",
-   "url": "https://job-boards.greenhouse.io/sonicwall/jobs/8090769",
    "sector": "General Gov",
    "category": "IT & AI Platforms",
    "also": null,
@@ -297991,7 +297255,7 @@
   "unchecked": 114
  },
  "redrawn": {
-  "at": "2026-12-09T03:52:48Z",
-  "inputs": "d7797f0c8690c7e871561999c9bef31044904640158b0d8e791208aa188dc6fb"
+  "at": "2026-12-09T04:52:04Z",
+  "inputs": "92738f95548adb18d41209fade230fd896cf03aa5e69d5275475d95eeb903d6c"
  }
 }

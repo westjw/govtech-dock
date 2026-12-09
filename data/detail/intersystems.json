@@ -27,5 +27,36 @@
    "kind_rule": null,
    "url": "https://www.intersystems.com/resources/production-plan-optimization-for-repackaging/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "InterSystems sells a data platform built around interoperability, enabling organizations to connect data across silos. Its offerings include a cloud-first data platform for building AI-enabled applications, a digital health development platform supporting healthcare data standards, and a healthcare-grade integration engine for exchanging health data between systems. The company also offers a fully managed solution that streamlines access to data across silos, delivering a single source of data to all consumers.",
+   "The company's software powers applications across healthcare, financial services, and supply chain, among other industries. Health solutions from InterSystems are built on a common set of interoperability services supporting major health data standards."
+  ],
+  "quote": {
+   "text": "Built with Interoperability at the Core",
+   "url": "https://www.intersystems.com/products/?ct=products-us&q=&f0=00000198-8514-dff8-adf8-a7b51bd20000&v=true/"
+  },
+  "sources": [
+   {
+    "url": "https://www.intersystems.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.intersystems.com/products/?ct=products-us&q=&f0=00000198-8514-dff8-adf8-a7b51bd20000&v=true/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.intersystems.com/products/?ct=products-us&q=&f0=00000198-8514-dff8-adf8-a7b51bd20000&v=true/"
+   ],
+   [
+    "https://www.intersystems.com/",
+    "https://www.intersystems.com/products/?ct=products-us&q=&f0=00000198-8514-dff8-adf8-a7b51bd20000&v=true/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

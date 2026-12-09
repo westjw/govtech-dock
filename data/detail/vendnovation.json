@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "VendNovation provides cloud-based vending management software that gives organizations centralized control and real-time visibility into product dispensing. The company integrates smart vending machines, smart lockers, kiosks, and accessories with this software to enable user authentication, credit card payments, transaction reporting, and inventory management. It also offers a conversion kit that turns existing vending equipment into connected, smart-control systems without full replacement.",
+   "These dispensing solutions are positioned for a range of industries including PPE and MRO supply delivery, harm reduction supplies, medical supplies and narcotics control, student health services, school cafeterias, IT asset distribution, and public safety gear."
+  ],
+  "quote": {
+   "text": "Our cloud-based vending management software enables organizations to have centralized control and real-time visibility into product dispensing from anywhere at any time.",
+   "url": "https://vendnovation.com"
+  },
+  "sources": [
+   {
+    "url": "https://vendnovation.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://vendnovation.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://vendnovation.com"
+   ],
+   [
+    "https://vendnovation.com"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

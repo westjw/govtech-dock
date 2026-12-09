@@ -27,5 +27,44 @@
    "kind_rule": null,
    "url": "https://www.qlik.com/blog/trust-traceability-and-choice-what-we-believe-our-2026-idc-marketscape-leader-recognition-means-for-your-data"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Qlik sells a data integration and analytics platform that combines data movement, data quality, and AI-powered analytics tools. The platform includes Qlik Cloud Analytics for dashboards and exploration, and Qlik Talend Cloud for delivering data across an organization. Customers can use Qlik Answers to ask questions about their data and automate reports shared across teams.",
+   "Qlik also provides technology-specific integrations, moving data in real time into cloud platforms such as AWS and Microsoft Azure. On Azure, Qlik automates real-time data ingestion, streaming, cataloging, and publishing so analytics-ready data is quickly consumable."
+  ],
+  "quote": {
+   "text": "Seamless data integration and powerful Agentic Al analytics to drive better business decisions",
+   "url": "https://www.qlik.com"
+  },
+  "sources": [
+   {
+    "url": "https://www.qlik.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.qlik.com/us/platform/technology/amazon-web-services",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.qlik.com/us/platform/technology/microsoft-azure-migration",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.qlik.com/us/platform/technology/sap",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.qlik.com"
+   ],
+   [
+    "https://www.qlik.com/us/platform/technology/amazon-web-services",
+    "https://www.qlik.com/us/platform/technology/microsoft-azure-migration"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

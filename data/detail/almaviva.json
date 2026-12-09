@@ -108,5 +108,31 @@
    "kind_rule": null,
    "url": "https://www.almaviva.it/it/chi-siamo/media/news/ambasciatori-delleccellenza-italiana-nel-mondo"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Almaviva operates as a group spanning multiple sectors, including transport and logistics, public administration, finance and insurance, defense and homeland security, and water and utilities. In the transport domain the group describes expertise in rail and local public transport, offering a complete range of solutions and services for integrated local transport and intermodal logistics. The group also promotes a mobility platform, referenced as expanding into North America.",
+   "Almaviva positions itself alongside public administrations pursuing digital transformation, emphasizing accessibility, transparency and interoperability between institutions and citizens. It also serves the financial and insurance services industry, describing a long-running role guiding the technological evolution of finance ecosystems."
+  ],
+  "quote": {
+   "text": "L\u2019innovazione che fa viaggiare",
+   "url": "https://www.almaviva.it"
+  },
+  "sources": [
+   {
+    "url": "https://www.almaviva.it",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.almaviva.it"
+   ],
+   [
+    "https://www.almaviva.it"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

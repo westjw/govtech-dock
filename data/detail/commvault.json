@@ -63,5 +63,31 @@
    "kind_rule": "Intent to Acquire",
    "url": "https://www.commvault.com/news/commvault-announces-intent-to-acquire-data-and-ai-security-company-satori-cyber"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Commvault offers a platform covering data protection, cyber recovery, identity resilience, and data and AI security. The platform includes cleanpoint identification and threat hunting and response capabilities for cyber recovery, along with identity recovery for identity resilience. It also addresses AI-related resilience through data discovery, data and AI access governance, and AI data resilience tools.",
+   "Commvault organizes its offerings by industry, explicitly naming Government among the industries addressed. It also lists high-risk data handling for government as a specific environment or use case on its site. The company further supports cloud-native and SaaS environments such as AWS and Microsoft 365, alongside directory services like Active Directory."
+  ],
+  "quote": {
+   "text": "AI recovery for AI vulnerability.",
+   "url": "https://www.commvault.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.commvault.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.commvault.com/"
+   ],
+   [
+    "https://www.commvault.com/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

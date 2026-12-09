@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-10-31",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-31",
    "headline": "Getting Every Rider Ready for a Big Transit Network Change",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-10-31",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-31",
    "headline": "A big bet on transit.",
    "kind": "press",

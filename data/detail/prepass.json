@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "PrePass operates a weigh station bypass and toll payment service for trucking fleets across North America. The service is built for private fleets, for-hire carriers, and owner-operators, offering bundled toll billing and electronic pre-screening. Fleets can use transponders or mobile apps to bypass weigh stations and avoid toll plaza delays.",
+   "Beyond fleet customers, PrePass builds and operates bypass infrastructure for state transportation and enforcement agencies at no cost to the states. The PrePass Safety Alliance works directly with state agencies and law enforcement to expand the nationwide highway screening system. This infrastructure arm supports efficient screening and enforcement and shares data meant to target roadway safety risks."
+  ],
+  "quote": {
+   "text": "We are North America\u2019s most comprehensive and widely used weigh station bypass, and toll payment service.",
+   "url": "https://prepass.com/"
+  },
+  "sources": [
+   {
+    "url": "https://prepass.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://prepass.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://prepass.com/"
+   ],
+   [
+    "https://prepass.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

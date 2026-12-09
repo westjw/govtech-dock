@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Hirsch provides a security platform that unifies access control, video, and intrusion systems into one ecosystem for organizations managing physical sites. The company builds its offering around government-grade security standards developed over decades, including federal certifications and hardware such as the ScramblePad. Hirsch serves organizations across airports, seaports, critical infrastructure, government agencies, hospitals, schools, and corporations.",
+   "The product catalog lists physical access control hardware including smart card readers, controllers, and credentials, as well as video analytics and intrusion detection systems. Specific items include card readers, microcontrollers, and software systems such as a security management platform and passwordless authentication tools."
+  ],
+  "quote": {
+   "text": "Federal-level security is not just a promise, it's a proven standard.",
+   "url": "https://www.hirschsecure.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.hirschsecure.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.hirschsecure.com/us/en-us/products",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.hirschsecure.com/"
+   ],
+   [
+    "https://www.hirschsecure.com/us/en-us/products"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

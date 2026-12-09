@@ -19,6 +19,15 @@
    "url": "https://www.quorum.us/blog/close-the-cycle-with-a-plan-your-year-end-pac-report-and-next-cycles-goals/"
   },
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Quorum MCP Beta: A Secure Way to Connect Quorum to Your Team\u2019s AI Tools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.quorum.us/blog/quorum-mcp-beta-a-secure-way-to-connect-quorum-to-your-teams-ai-tools/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-16",
    "headline": "Working With Colleagues: Caucuses, Committees, and Coalitions",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.quorum.us/blog/working-with-colleagues-caucuses-committees-and-coalitions/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "How to Set Up a New Lawmaker\u2019s Office: A 90-Day Plan",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.quorum.us/blog/how-to-set-up-a-new-lawmakers-office-a-90-day-plan/"
   }
  ],
  "profile": {

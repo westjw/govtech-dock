@@ -108,5 +108,43 @@
    "kind_rule": null,
    "url": "https://www.rapid7.com/blog/post/etr-cve-2026-109618-and-cve-2026-109619-critical-unauthenticated-remote-code-execution-in-php/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Rapid7 offers a unified cybersecurity platform spanning managed detection and response, exposure management, attack surface management, SIEM, cloud security and threat intelligence. The platform provides continuous monitoring of an organization's digital estate, discovering assets, prioritizing exposures and pinpointing threats across hybrid and multi-cloud environments. A managed detection and response service offers continuous monitoring with incident response support.",
+   "Surface Command and Exposure Command products discover internet-facing and internal assets, uncover shadow IT, and prioritize remediation based on business context and threat likelihood."
+  ],
+  "quote": {
+   "text": "The only endpoint to cloud, unified cybersecurity platform",
+   "url": "http://www.rapid7.com"
+  },
+  "sources": [
+   {
+    "url": "http://www.rapid7.com",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.rapid7.com/platform/",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.rapid7.com/products/command/attack-surface-management-asm/",
+    "fetched_on": null
+   },
+   {
+    "url": "http://www.rapid7.com/products/command/exposure-management/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "http://www.rapid7.com"
+   ],
+   [
+    "http://www.rapid7.com/products/command/attack-surface-management-asm/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

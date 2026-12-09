@@ -108,5 +108,36 @@
    "kind_rule": null,
    "url": "https://totara.com/resources/the-lms-decision-when-to-stay-when-to-switch/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Totara sells a fully customisable learning management system that handles compliance, training and onboarding at scale. The platform covers recurring assessments, onboarding and reporting across different industries and levels of complexity. An AI feature called BuildAI converts policies and documents into trackable learning content.",
+   "The company positions dedicated offerings for healthcare organisations focused on audits, compliance costs and staff retention. It also offers a version built for government workforce development and employee performance. Totara's customers range from small companies to multinational corporations, government agencies, and organisations in highly regulated sectors, delivered through a network of certified partners."
+  ],
+  "quote": {
+   "text": "Totara is a global learning platform trusted by over 1,500 organisations and 21 million users worldwide.",
+   "url": "https://totara.com/about/"
+  },
+  "sources": [
+   {
+    "url": "https://www.totara.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://totara.com/about/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.totara.com"
+   ],
+   [
+    "https://www.totara.com",
+    "https://totara.com/about/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

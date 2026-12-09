@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Firescape provides a wildfire risk intelligence platform built for electric utilities that turns wildfire, weather, vegetation, and infrastructure data into decisions aimed at reducing ignitions. The platform integrates real-time data, weather forecasting, and infrastructure analysis to give utilities situational awareness and early warning alerts of escalating risk conditions. Named tools include the FLARE engine for predicting where to apply mitigation at the sub-circuit level, the GridWatch dashboard for real-time monitoring, and the VALOR simulator for testing mitigation investment scenarios.",
+   "Firescape was founded by two scientists from Sandia National Labs with backgrounds in wildfire science and remote sensing, and is headquartered in Albuquerque, New Mexico. Its stated mission is to aid electric utilities in safeguarding critical infrastructure and the communities they serve by proactively managing and mitigating wildfire risks."
+  ],
+  "quote": {
+   "text": "Firescape turns complex wildfire risk data into real-time, circuit-level intelligence utilities can act on immediately",
+   "url": "https://www.firescape.ai/"
+  },
+  "sources": [
+   {
+    "url": "https://www.firescape.ai/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.firescape.ai/about",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.firescape.ai/"
+   ],
+   [
+    "https://www.firescape.ai/about"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

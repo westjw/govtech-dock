@@ -1,0 +1,37 @@
+{
+ "profile": {
+  "paragraphs": [
+   "ISeeChange operates a platform where residents share real-time observations of extreme weather, from flooded streets to heat waves. These crowdsourced reports are combined with sensor data and processed with AI to generate insights that help cities, engineers, and utilities prioritize investments and design weather-resilient infrastructure. The homepage describes the tool as hyperlocal data and AI that optimizes infrastructure maintenance, emergency management, and risk modeling for communities and industries.",
+   "Case studies show the platform used to centralize service requests, track pump outages, and monitor flooding during storms in a municipal setting. Other reported uses include tracking indoor heat impacts among renters and training environmental stewards to document regional weather and climate changes over time."
+  ],
+  "quote": {
+   "text": "ISeeChange is a platform for extreme weather data and community engagement.",
+   "url": "https://partners.iseechange.com/about-us"
+  },
+  "sources": [
+   {
+    "url": "https://www.iseechange.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://partners.iseechange.com/about-us",
+    "fetched_on": null
+   },
+   {
+    "url": "https://partners.iseechange.com/case-studies",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://partners.iseechange.com/about-us",
+    "https://www.iseechange.com/"
+   ],
+   [
+    "https://partners.iseechange.com/case-studies"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

@@ -108,5 +108,45 @@
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/music-app-race-conditions-tcc-bypass/"
   }
- ]
+ ],
+ "profile": {
+  "paragraphs": [
+   "Jamf delivers Apple management and security designed for organizations with any number of Mac, iPhone, iPad, Apple Watch, Vision Pro or Apple TV devices. The company offers distinct solutions for Mac, mobile, K-12 schools and small business, each built around managing and securing Apple devices. Its MDM solutions give organizations tools to manage Apple devices at scale, automate configuration, and deploy devices securely from shrink wrap to end of life.",
+   "Jamf also provides security features including compliance and vulnerability management, threat detection and response, endpoint protection, and zero trust network access. For small businesses, the Elevate offering handles device enrollment, app deployment, OS updates, and security policy configuration automatically through guided workflows."
+  ],
+  "quote": {
+   "text": "Jamf delivers enterprise Apple management and security designed for today\u2019s workplace.",
+   "url": "https://www.jamf.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.jamf.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.jamf.com/solutions/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.jamf.com/solutions/jamf-for-small-business/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.jamf.com/solutions/jamf-for-mac/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.jamf.com/",
+    "https://www.jamf.com/solutions/"
+   ],
+   [
+    "https://www.jamf.com/solutions/",
+    "https://www.jamf.com/solutions/jamf-for-small-business/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
 }

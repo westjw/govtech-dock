@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "Why three organizations switched to Motive from Geotab, Lytx, and Samsara",
    "kind": "press",

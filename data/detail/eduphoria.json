@@ -1,0 +1,43 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Eduphoria builds education software for K-12 districts, including Aware for authoring, administering, and analyzing online assessments. Aware includes a secure LockDown Browser for test administration and data visualization tools for analyzing results. The company also offers Strive, a teacher evaluation and professional growth management system covering the cycle from goal creation to summative evaluation.",
+   "A third product, Beacon, supports curriculum planning by letting instructional teams collaborate on scope and sequence and curriculum activities. Strive also produces exports that contain data fields required for Teacher Incentive Allotment applications in Texas."
+  ],
+  "quote": {
+   "text": "Author, administer, and analyze your online assessments in one dynamic application.",
+   "url": "https://www.eduphoria.com/products/aware"
+  },
+  "sources": [
+   {
+    "url": "https://www.eduphoria.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eduphoria.com/products",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eduphoria.com/products/aware",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.eduphoria.com/products/strive",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.eduphoria.com/products",
+    "https://www.eduphoria.com/products/aware",
+    "https://www.eduphoria.com/products/strive"
+   ],
+   [
+    "https://www.eduphoria.com/products",
+    "https://www.eduphoria.com/products/strive"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}

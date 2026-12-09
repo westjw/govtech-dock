@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "NoteActive offers a mobile digital logging solution that replaces paper logs with searchable digital records. The platform is built as a cloud-connected logbook that combines risk mitigation, compliance assurance, and operational efficiency. NoteActive positions its digital logging platform as useful across corrections, transportation, and healthcare record-keeping.",
+   "The company also markets an AI layer built into its documentation platform that adapts to workflows and regulatory needs. Its stated mission is to help businesses move away from paper-based processes toward real-time digital data accessibility."
+  ],
+  "quote": {
+   "text": "What you save digitally today, will tell your story tomorrow.",
+   "url": "https://www.noteactive.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.noteactive.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.noteactive.com/about-us/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.noteactive.com/"
+   ],
+   [
+    "https://www.noteactive.com/",
+    "https://www.noteactive.com/about-us/"
+   ]
+  ],
+  "written_on": "2026-12-08",
+  "by_kind": "site"
+ }
+}
