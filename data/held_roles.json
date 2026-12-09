@@ -602,21 +602,6 @@
    "source": "ats"
   },
   {
-   "id": "active911::Software Engineer (Active Comms)::ee886c7c",
-   "opening_id": "active911::Software Engineer (Active Comms)",
-   "company": "Active911",
-   "company_id": "active911",
-   "title": "Software Engineer (Active Comms)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Philomath, Oregon",
-   "url": "http://www.active911.com/careers/4024645009?gh_jid=4024645009",
-   "first_seen": "2026-11-11",
-   "source": "ats"
-  },
-  {
    "id": "adobe::2027 Intern - AI & Architecture::b3c30575",
    "opening_id": "adobe::2027 Intern - AI & Architecture",
    "company": "Adobe",
@@ -3677,21 +3662,6 @@
    "source": "ats"
   },
   {
-   "id": "aeries-software::Sales Development Representative (SDR) Eagle, Orange, CA, US \u2022 Full Time 40 hours - BE::9e5d85be",
-   "opening_id": "aeries-software::Sales Development Representative (SDR) Eagle, Orange, CA, US \u2022 Full Time 40 hours - BE",
-   "company": "Aeries Software",
-   "company_id": "aeries-software",
-   "title": "Sales Development Representative (SDR) Eagle, Orange, CA, US \u2022 Full Time 40 hours - BE",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "",
-   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=37c4fafb-e1e2-4540-ae12-08dc228f3f77&ccId=19000101_000001&lang=en_US&selectedMenuKey=CurrentOpenings&jobId=582965",
-   "first_seen": "2026-10-22",
-   "source": "ats"
-  },
-  {
    "id": "agiloft::Enterprise Account Executive - Southeast::2398dec1",
    "opening_id": "agiloft::Enterprise Account Executive - Southeast",
    "company": "Agiloft",
@@ -5354,21 +5324,6 @@
    "location": "Cebu, Philippines Full Time",
    "url": "https://www.amcsgroup.com/careers/software-support-engineer-213527/",
    "first_seen": "2026-10-27",
-   "source": "ats"
-  },
-  {
-   "id": "ameelio::Senior Software Engineer::18ae8c63",
-   "opening_id": "ameelio::Senior Software Engineer",
-   "company": "Ameelio",
-   "company_id": "ameelio",
-   "title": "Senior Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://job-boards.greenhouse.io/ameelio/jobs/4552705008",
-   "first_seen": "2026-08-19",
    "source": "ats"
   },
   {
@@ -7217,21 +7172,6 @@
    "source": "ats"
   },
   {
-   "id": "augintel::Senior Software Engineer (Python, Typescript) - Full Stack::8c2fa830",
-   "opening_id": "augintel::Senior Software Engineer (Python, Typescript) - Full Stack",
-   "company": "Augintel",
-   "company_id": "augintel",
-   "title": "Senior Software Engineer (Python, Typescript) - Full Stack",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Chicago, IL",
-   "url": "https://augintel-us.breezy.hr/p/8735c984fec4-senior-software-engineer-python-typescript-full-stack",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
    "id": "auror::(Senior) Engineering Lead (Subject Recognition / Edge)::824d3b6c",
    "opening_id": "auror::(Senior) Engineering Lead (Subject Recognition / Edge)",
    "company": "Auror",
@@ -7394,36 +7334,6 @@
    "location": "Remote - New Zealand",
    "url": "https://jobs.ashbyhq.com/auror/7ae24139-4248-4017-a234-06ba0f4e68d0",
    "first_seen": "2026-10-16",
-   "source": "ats"
-  },
-  {
-   "id": "autura::Data Operations Associate::d6a1a3f1",
-   "opening_id": "autura::Data Operations Associate",
-   "company": "Autura",
-   "company_id": "autura",
-   "title": "Data Operations Associate",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Chattanooga, Cleveland, Kansas City, Dallas, Houston",
-   "url": "https://autura.com/careers?gh_jid=5470341008",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
-   "id": "autura::Sales Development Representative::e9156da5",
-   "opening_id": "autura::Sales Development Representative",
-   "company": "Autura",
-   "company_id": "autura",
-   "title": "Sales Development Representative",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Cleveland, Ohio",
-   "url": "https://autura.com/careers?gh_jid=4135935008",
-   "first_seen": "2026-11-11",
    "source": "ats"
   },
   {
@@ -10967,6 +10877,36 @@
    "source": "ats"
   },
   {
+   "id": "blr::Strategic Learning Partner (Sales Account Executive)::03aca3f4",
+   "opening_id": "blr::Strategic Learning Partner (Sales Account Executive)",
+   "company": "BLR",
+   "company_id": "blr",
+   "title": "Strategic Learning Partner (Sales Account Executive)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://simplifycompliance.applytojob.com/apply/pbBcWmln9V/Strategic-Learning-Partner-Sales-Account-Executive",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "blumira::Channel Account Manager::8f3704e8",
+   "opening_id": "blumira::Channel Account Manager",
+   "company": "Blumira",
+   "company_id": "blumira",
+   "title": "Channel Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Remote, United States",
+   "url": "https://job-boards.greenhouse.io/blumira/jobs/6282530004",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "blumira::Senior Solution Engineer, Pre-Sales::12a3906a",
    "opening_id": "blumira::Senior Solution Engineer, Pre-Sales",
    "company": "Blumira",
@@ -12719,6 +12659,21 @@
    "location": "San Francisco Bay Area",
    "url": "https://jobs.ashbyhq.com/brainco/01a07fe7-c0f7-433d-99bc-6e4fa317fd9b",
    "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "brandkit::B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)::3adffc36",
+   "opening_id": "brandkit::B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)",
+   "company": "Brandkit",
+   "company_id": "brandkit",
+   "title": "B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://brandkit.com/job-sales",
+   "first_seen": "2026-11-30",
    "source": "ats"
   },
   {
@@ -18647,81 +18602,6 @@
    "source": "ats"
   },
   {
-   "id": "centegix::Chief Customer Officer::4d2fdc58",
-   "opening_id": "centegix::Chief Customer Officer",
-   "company": "Centegix",
-   "company_id": "centegix",
-   "title": "Chief Customer Officer",
-   "family": "exec",
-   "quota_carrying": false,
-   "seniority": "leadership",
-   "is_us": true,
-   "location": "Atlanta, GA",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
-   "first_seen": "2026-10-28",
-   "source": "ats"
-  },
-  {
-   "id": "centegix::Customer Support Analyst::4d2fdc58",
-   "opening_id": "centegix::Customer Support Analyst",
-   "company": "Centegix",
-   "company_id": "centegix",
-   "title": "Customer Support Analyst",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Atlanta, GA",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
-   "first_seen": "2026-11-12",
-   "source": "ats"
-  },
-  {
-   "id": "centegix::Customer Trainer (Part-Time/Travel)::b9964e8c",
-   "opening_id": "centegix::Customer Trainer (Part-Time/Travel)",
-   "company": "Centegix",
-   "company_id": "centegix",
-   "title": "Customer Trainer (Part-Time/Travel)",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Remote Worker - N/A",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
-   "first_seen": "2026-11-19",
-   "source": "ats"
-  },
-  {
-   "id": "centegix::Senior Test Engineer::79f3d1e1",
-   "opening_id": "centegix::Senior Test Engineer",
-   "company": "Centegix",
-   "company_id": "centegix",
-   "title": "Senior Test Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Annapolis, MD",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
-   "first_seen": "2026-09-08",
-   "source": "ats"
-  },
-  {
-   "id": "centegix::Technical Support Analyst::c19d78c0",
-   "opening_id": "centegix::Technical Support Analyst",
-   "company": "Centegix",
-   "company_id": "centegix",
-   "title": "Technical Support Analyst",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Atlanta",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
-   "first_seen": "2026-11-12",
-   "source": "ats"
-  },
-  {
    "id": "checkr::AV & Event Specialist II::e596b2e5",
    "opening_id": "checkr::AV & Event Specialist II",
    "company": "Checkr",
@@ -19334,21 +19214,6 @@
    "location": "West Palm Beach",
    "url": "https://recruiting.paylocity.com/recruiting/jobs/All/8fd19852-1c86-4dc6-b447-a9d04e59f12e/TFR-Transit-Inc",
    "first_seen": "2026-11-23",
-   "source": "ats"
-  },
-  {
-   "id": "civic-roundtable::Senior Product Manager::8e5b3ab0",
-   "opening_id": "civic-roundtable::Senior Product Manager",
-   "company": "Civic Roundtable",
-   "company_id": "civic-roundtable",
-   "title": "Senior Product Manager",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Boston",
-   "url": "https://jobs.ashbyhq.com/Civic%20Roundtable/65b556d4-738d-42b9-9213-26d48f7d60e5",
-   "first_seen": "2026-11-20",
    "source": "ats"
   },
   {
@@ -19994,21 +19859,6 @@
    "location": "Boston",
    "url": "https://jobs.ashbyhq.com/civilgrid/8fda4773-a81f-4e96-b27e-c12c1b53a969",
    "first_seen": "2026-12-05",
-   "source": "ats"
-  },
-  {
-   "id": "civix::Client Support Specialist::793dafc1",
-   "opening_id": "civix::Client Support Specialist",
-   "company": "Civix",
-   "company_id": "civix",
-   "title": "Client Support Specialist",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Ontario",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/2debcfe0-b190-4b27-9573-3800c3c0e003/Civix",
-   "first_seen": "2026-10-25",
    "source": "ats"
   },
   {
@@ -21764,21 +21614,6 @@
    "location": "Tampa, FL or Panama City, FL",
    "url": "https://recruiting.paylocity.com/recruiting/jobs/All/1216de4a-91b8-44ff-b746-5f6d3c341ca7/Clearspeed-Job-Opportunities",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "clearview-ai::Senior Software Engineer::a9f04fa4",
-   "opening_id": "clearview-ai::Senior Software Engineer",
-   "company": "Clearview AI",
-   "company_id": "clearview-ai",
-   "title": "Senior Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "New York, NY",
-   "url": "https://clearview.pinpointhq.com/en/postings/2b17bd79-1ae9-461d-bd7c-9af7f72d4883",
-   "first_seen": "2026-11-22",
    "source": "ats"
   },
   {
@@ -24047,6 +23882,21 @@
    "source": "ats"
   },
   {
+   "id": "coreview::Channel Account Manager - Benelux/Nordics::95726738",
+   "opening_id": "coreview::Channel Account Manager - Benelux/Nordics",
+   "company": "CoreView",
+   "company_id": "coreview",
+   "title": "Channel Account Manager - Benelux/Nordics",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Remote - EMEA",
+   "url": "https://job-boards.greenhouse.io/coreview/jobs/4407080009",
+   "first_seen": "2026-10-20",
+   "source": "ats"
+  },
+  {
    "id": "coreview::Data Engineer- UK::5f60a32b",
    "opening_id": "coreview::Data Engineer- UK",
    "company": "CoreView",
@@ -24089,6 +23939,36 @@
    "location": "United Kingdom",
    "url": "https://job-boards.greenhouse.io/coreview/jobs/4510655009",
    "first_seen": "2026-11-23",
+   "source": "ats"
+  },
+  {
+   "id": "coreview::Enterprise Account Executive - Italy::3dfdf195",
+   "opening_id": "coreview::Enterprise Account Executive - Italy",
+   "company": "CoreView",
+   "company_id": "coreview",
+   "title": "Enterprise Account Executive - Italy",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Italy",
+   "url": "https://job-boards.greenhouse.io/coreview/jobs/4407125009",
+   "first_seen": "2026-10-20",
+   "source": "ats"
+  },
+  {
+   "id": "coreview::Enterprise Account Executive - UK/Northern Europe::e9b27faa",
+   "opening_id": "coreview::Enterprise Account Executive - UK/Northern Europe",
+   "company": "CoreView",
+   "company_id": "coreview",
+   "title": "Enterprise Account Executive - UK/Northern Europe",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "United Kingdom",
+   "url": "https://job-boards.greenhouse.io/coreview/jobs/4519083009",
+   "first_seen": "2026-11-25",
    "source": "ats"
   },
   {
@@ -27212,21 +27092,6 @@
    "source": "ats"
   },
   {
-   "id": "cybernut::Community & Brand Manager::b3ad5613",
-   "opening_id": "cybernut::Community & Brand Manager",
-   "company": "CyberNut",
-   "company_id": "cybernut",
-   "title": "Community & Brand Manager",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Los Angeles",
-   "url": "https://jobs.ashbyhq.com/cybernut/b1fbcb23-26e2-4cd7-8df5-2b107516de5e",
-   "first_seen": "2026-10-21",
-   "source": "ats"
-  },
-  {
    "id": "cyclomedia::(Senior) Internal Communications Specialist (d/f/m)::04a72e70",
    "opening_id": "cyclomedia::(Senior) Internal Communications Specialist (d/f/m)",
    "company": "Cyclomedia",
@@ -28184,21 +28049,6 @@
    "location": "Arlington, VA",
    "url": "https://dataminr.wd12.myworkdayjobs.com/en-US/Dataminr/job/Arlington-VA/Vice-President--Product-Marketing--Defense-_JR2136",
    "first_seen": "2026-11-06",
-   "source": "ats"
-  },
-  {
-   "id": "deckard-technologies::RevOps Analyst \u2013 San Diego::eedf72e7",
-   "opening_id": "deckard-technologies::RevOps Analyst \u2013 San Diego",
-   "company": "Deckard Technologies",
-   "company_id": "deckard-technologies",
-   "title": "RevOps Analyst \u2013 San Diego",
-   "family": "ops",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "",
-   "url": "https://deckard.bamboohr.com/careers/54",
-   "first_seen": "2026-11-28",
    "source": "ats"
   },
   {
@@ -32327,21 +32177,6 @@
    "source": "ats"
   },
   {
-   "id": "dominion-voting-systems::Technical Lead (Illinois)::a07ba783",
-   "opening_id": "dominion-voting-systems::Technical Lead (Illinois)",
-   "company": "Liberty Vote",
-   "company_id": "dominion-voting-systems",
-   "title": "Technical Lead (Illinois)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Remote - IL",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/d26bc2af-65c9-44bc-8038-5ec10cc05f98/Liberty-Vote-USA-Inc",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
    "id": "dossier-systems::Field Service Engineer::41a45b6c",
    "opening_id": "dossier-systems::Field Service Engineer",
    "company": "Dossier Systems",
@@ -33479,21 +33314,6 @@
    "location": "Sydney",
    "url": "https://www.droneshield.com/open-positions?gh_jid=4006357201",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "droplet::Sales Development Representative::e5639d24",
-   "opening_id": "droplet::Sales Development Representative",
-   "company": "Droplet",
-   "company_id": "droplet",
-   "title": "Sales Development Representative",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Draper, UT",
-   "url": "https://job-boards.greenhouse.io/droplet/jobs/4018597007",
-   "first_seen": "2026-12-01",
    "source": "ats"
   },
   {
@@ -36119,51 +35939,6 @@
    "location": "Kirkland, WA",
    "url": "https://job-boards.greenhouse.io/echodynecorp/jobs/4692719006",
    "first_seen": "2026-10-09",
-   "source": "ats"
-  },
-  {
-   "id": "edlio::Tech Lead::2b87ec81",
-   "opening_id": "edlio::Tech Lead",
-   "company": "Edlio",
-   "company_id": "edlio",
-   "title": "Tech Lead",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/69f44fb2-1a57-4506-9b55-579f368d0272/Edlio-LLC",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
-   "id": "edupoint-educational-systems::Product Expert::fd7f5790",
-   "opening_id": "edupoint-educational-systems::Product Expert",
-   "company": "Edupoint Educational Systems",
-   "company_id": "edupoint-educational-systems",
-   "title": "Product Expert",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Mesa",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/7cf5a91f-5c3d-40dd-af0a-66c0d84f3727/Edupoint-Educational-Systems-LLC",
-   "first_seen": "2026-11-04",
-   "source": "ats"
-  },
-  {
-   "id": "edwin::Staff Engineer::840edd6a",
-   "opening_id": "edwin::Staff Engineer",
-   "company": "Edwin",
-   "company_id": "edwin",
-   "title": "Staff Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Santa Monica",
-   "url": "https://jobs.ashbyhq.com/edwin/f795f9b9-4af5-4a9b-8ada-71f3f30a5d8b",
-   "first_seen": "2026-09-02",
    "source": "ats"
   },
   {
@@ -44342,21 +44117,6 @@
    "source": "ats"
   },
   {
-   "id": "for-the-record::Customer Success Manager::6ca30c56",
-   "opening_id": "for-the-record::Customer Success Manager",
-   "company": "For The Record (FTR)",
-   "company_id": "for-the-record",
-   "title": "Customer Success Manager",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.tylertech.com/careers/job-listings/customer-success-manager-26-25426-01",
-   "first_seen": "2026-08-23",
-   "source": "ats"
-  },
-  {
    "id": "fortuna-health::Operations Lead::f1648676",
    "opening_id": "fortuna-health::Operations Lead",
    "company": "Fortuna Health",
@@ -44699,21 +44459,6 @@
    "location": "Remote",
    "url": "https://job-boards.greenhouse.io/frontlinewildfire/jobs/4529008009",
    "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
-   "id": "futurefit-ai::Software Engineer::3e025cec",
-   "opening_id": "futurefit-ai::Software Engineer",
-   "company": "FutureFit AI",
-   "company_id": "futurefit-ai",
-   "title": "Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Remote (North America)",
-   "url": "https://jobs.ashbyhq.com/futurefitai/df12191c-3c81-4750-9a17-4e6f94181599",
-   "first_seen": "2026-11-20",
    "source": "ats"
   },
   {
@@ -52082,21 +51827,6 @@
    "source": "ats"
   },
   {
-   "id": "givebacks::Market Development Associate::9e6d6112",
-   "opening_id": "givebacks::Market Development Associate",
-   "company": "Givebacks",
-   "company_id": "givebacks",
-   "title": "Market Development Associate",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": null,
-   "location": "",
-   "url": "https://ats.rippling.com/givebacks/jobs",
-   "first_seen": "2026-10-30",
-   "source": "ats"
-  },
-  {
    "id": "givepulse::Client Success and Support Coordinator (Support Team)::74bc3a2f",
    "opening_id": "givepulse::Client Success and Support Coordinator (Support Team)",
    "company": "GivePulse",
@@ -53174,6 +52904,21 @@
    "location": "Remote, Europe",
    "url": "https://job-boards.greenhouse.io/halcyon/jobs/6255831004",
    "first_seen": "2026-11-25",
+   "source": "ats"
+  },
+  {
+   "id": "handtevy::Mid-Market Account Executive::764aa564",
+   "opening_id": "handtevy::Mid-Market Account Executive",
+   "company": "Handtevy",
+   "company_id": "handtevy",
+   "title": "Mid-Market Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://handtevy.bamboohr.com/careers/110",
+   "first_seen": "2026-12-03",
    "source": "ats"
   },
   {
@@ -58275,21 +58020,6 @@
    "source": "ats",
    "family": "gtm",
    "seniority": "junior"
-  },
-  {
-   "id": "icev::Certification Print & Fulfillment Coordinator::cdc6bc6c",
-   "opening_id": "icev::Certification Print & Fulfillment Coordinator",
-   "company": "iCEV",
-   "company_id": "icev",
-   "title": "Certification Print & Fulfillment Coordinator",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "iCEV",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/646acf7b-3795-46d1-8ec6-8ec7238debd9/CEV-MULTIMEDIA-LTD",
-   "first_seen": "2026-11-11",
-   "source": "ats"
   },
   {
    "id": "iceye::AIT Engineer - Electronics::fcf5ad92",
@@ -66122,6 +65852,21 @@
    "source": "ats"
   },
   {
+   "id": "intrado-life-safety::Sales Account Executive::e2dbb258",
+   "opening_id": "intrado-life-safety::Sales Account Executive",
+   "company": "Intrado Life & Safety",
+   "company_id": "intrado-life-safety",
+   "title": "Sales Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "United States",
+   "url": "https://careers-intrado.icims.com/jobs/4689/login",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
    "id": "intrado-life-safety::Senior Product Manager, NGCS ESInet::634e8b0a",
    "opening_id": "intrado-life-safety::Senior Product Manager, NGCS ESInet",
    "company": "Intrado Life & Safety",
@@ -69032,6 +68777,21 @@
    "source": "ats"
   },
   {
+   "id": "kahoot::Account Executive (UK)::2060830f",
+   "opening_id": "kahoot::Account Executive (UK)",
+   "company": "Kahoot!",
+   "company_id": "kahoot",
+   "title": "Account Executive (UK)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Copenhagen",
+   "url": "https://apply.workable.com/j/72D8850967",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
    "id": "kahoot::Mobile QA/Tester::39d46f89",
    "opening_id": "kahoot::Mobile QA/Tester",
    "company": "Kahoot!",
@@ -69043,6 +68803,36 @@
    "is_us": false,
    "location": "Wroc\u0142aw",
    "url": "https://apply.workable.com/j/A959A172F0",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "kahoot::Sales Executive SME (French-speaking)::06ca1e57",
+   "opening_id": "kahoot::Sales Executive SME (French-speaking)",
+   "company": "Kahoot!",
+   "company_id": "kahoot",
+   "title": "Sales Executive SME (French-speaking)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Oslo",
+   "url": "https://apply.workable.com/j/F5C99DA5FC",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "kahoot::Senior Account Executive, Education (France)::2d3dbffc",
+   "opening_id": "kahoot::Senior Account Executive, Education (France)",
+   "company": "Kahoot!",
+   "company_id": "kahoot",
+   "title": "Senior Account Executive, Education (France)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Paris",
+   "url": "https://apply.workable.com/j/629067C10D",
    "first_seen": "2026-11-28",
    "source": "ats"
   },
@@ -69554,21 +69344,6 @@
    "location": "Remote Worker - N/A",
    "url": "https://recruiting.paylocity.com/recruiting/jobs/All/32766867-387c-4368-bcd8-ac080acd1e62/KEY-DATA",
    "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "klir::Senior Customer Success Manager::15fcbcb8",
-   "opening_id": "klir::Senior Customer Success Manager",
-   "company": "Klir",
-   "company_id": "klir",
-   "title": "Senior Customer Success Manager",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://ats.rippling.com/klir/jobs",
-   "first_seen": "2026-09-17",
    "source": "ats"
   },
   {
@@ -72842,21 +72617,6 @@
    "source": "ats"
   },
   {
-   "id": "longeye::Member of Technical Staff::bab1aba7",
-   "opening_id": "longeye::Member of Technical Staff",
-   "company": "Longeye",
-   "company_id": "longeye",
-   "title": "Member of Technical Staff",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://ats.rippling.com/longeye/jobs",
-   "first_seen": "2026-08-19",
-   "source": "ats"
-  },
-  {
    "id": "luminator-technology-group::Customer Quality Engineer::98764683",
    "opening_id": "luminator-technology-group::Customer Quality Engineer",
    "company": "Luminator Technology Group",
@@ -73229,21 +72989,6 @@
    "location": "",
    "url": "https://luminatortechnologygroup.applytojob.com/apply/S8sRvIyaIw/Technical-Support-Specialist-With-German-Poland",
    "first_seen": "2026-12-04",
-   "source": "ats"
-  },
-  {
-   "id": "lyt::Controller::060d85c0",
-   "opening_id": "lyt::Controller",
-   "company": "LYT",
-   "company_id": "lyt",
-   "title": "Controller",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "USA",
-   "url": "https://lyt.applicantpro.com/jobs/4195801",
-   "first_seen": "2026-11-22",
    "source": "ats"
   },
   {
@@ -76397,21 +76142,6 @@
    "source": "ats"
   },
   {
-   "id": "merit::Senior Product Manager::d28da4e9",
-   "opening_id": "merit::Senior Product Manager",
-   "company": "Merit",
-   "company_id": "merit",
-   "title": "Senior Product Manager",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Remote \u00b7 U.S.",
-   "url": "https://www.aspiretech.us/jobs/sr-product-manager?hsLang=es-us",
-   "first_seen": "2026-10-25",
-   "source": "ats"
-  },
-  {
    "id": "metropolis::Assistant Account Executive (Houston)::eddc68be",
    "opening_id": "metropolis::Assistant Account Executive (Houston)",
    "company": "Metropolis",
@@ -77699,81 +77429,6 @@
    "location": "Abilene, Texas, United States",
    "url": "https://milsoft.bamboohr.com/careers/56",
    "first_seen": "2026-09-16",
-   "source": "ats"
-  },
-  {
-   "id": "minga::Chief Financial Officer::4c0a712e",
-   "opening_id": "minga::Chief Financial Officer",
-   "company": "Minga",
-   "company_id": "minga",
-   "title": "Chief Financial Officer",
-   "family": "exec",
-   "quota_carrying": false,
-   "seniority": "leadership",
-   "is_us": false,
-   "location": "Kelowna, British Columbia, Canada",
-   "url": "https://minga.bamboohr.com/careers/123",
-   "first_seen": "2026-11-17",
-   "source": "ats"
-  },
-  {
-   "id": "minga::Customer Support Representative::81b03fec",
-   "opening_id": "minga::Customer Support Representative",
-   "company": "Minga",
-   "company_id": "minga",
-   "title": "Customer Support Representative",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Toronto, Ontario, Canada",
-   "url": "https://minga.bamboohr.com/careers/124",
-   "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
-   "id": "minga::Director, Marketing & Growth::84799de6",
-   "opening_id": "minga::Director, Marketing & Growth",
-   "company": "Minga",
-   "company_id": "minga",
-   "title": "Director, Marketing & Growth",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "Vancouver, British Columbia, Canada",
-   "url": "https://minga.bamboohr.com/careers/120",
-   "first_seen": "2026-10-28",
-   "source": "ats"
-  },
-  {
-   "id": "minga::Sales Development Representative - SDR (BDR)::4f26ee67",
-   "opening_id": "minga::Sales Development Representative - SDR (BDR)",
-   "company": "Minga",
-   "company_id": "minga",
-   "title": "Sales Development Representative - SDR (BDR)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": null,
-   "location": "",
-   "url": "https://minga.bamboohr.com/careers/119",
-   "first_seen": "2026-10-29",
-   "source": "ats"
-  },
-  {
-   "id": "minga::VP of Finance::38be9e1f",
-   "opening_id": "minga::VP of Finance",
-   "company": "Minga",
-   "company_id": "minga",
-   "title": "VP of Finance",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "leadership",
-   "is_us": false,
-   "location": "Kelowna, British Columbia, Canada",
-   "url": "https://minga.bamboohr.com/careers/122",
-   "first_seen": "2026-11-17",
    "source": "ats"
   },
   {
@@ -88532,21 +88187,6 @@
    "source": "ats"
   },
   {
-   "id": "neology::Business Development Manager, neoFleet::1a9536f0",
-   "opening_id": "neology::Business Development Manager, neoFleet",
-   "company": "Neology",
-   "company_id": "neology",
-   "title": "Business Development Manager, neoFleet",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Austin, Texas, United States",
-   "url": "https://neology.bamboohr.com/careers/101",
-   "first_seen": "2026-12-07",
-   "source": "ats"
-  },
-  {
    "id": "netdocuments::Business Development Representative::ecbdb21e",
    "opening_id": "netdocuments::Business Development Representative",
    "company": "NetDocuments",
@@ -95312,21 +94952,6 @@
    "source": "ats"
   },
   {
-   "id": "off-duty-management::Collections Specialist::d02ce05c",
-   "opening_id": "off-duty-management::Collections Specialist",
-   "company": "Off Duty Management",
-   "company_id": "off-duty-management",
-   "title": "Collections Specialist",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://offdutymanagement.bamboohr.com/careers/115",
-   "first_seen": "2026-11-12",
-   "source": "ats"
-  },
-  {
    "id": "onestream::AI Architect::d5a42b36",
    "opening_id": "onestream::AI Architect",
    "company": "OneStream",
@@ -97427,21 +97052,6 @@
    "source": "ats"
   },
   {
-   "id": "packback::Senior Product Manager::e731db53",
-   "opening_id": "packback::Senior Product Manager",
-   "company": "Packback",
-   "company_id": "packback",
-   "title": "Senior Product Manager",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "",
-   "url": "https://apply.workable.com/j/9FD04304CC",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
    "id": "padam-mobility::Site Reliability Engineer (SRE) Product&Tech Paris CDI::eb18a66d",
    "opening_id": "padam-mobility::Site Reliability Engineer (SRE) Product&Tech Paris CDI",
    "company": "Padam Mobility",
@@ -97469,21 +97079,6 @@
    "location": "",
    "url": "https://padam-mobility.welcomekit.co/jobs/apprentie-customer-success_paris",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "paladin-drones::Sales Development Representative (SDR)::bd40543d",
-   "opening_id": "paladin-drones::Sales Development Representative (SDR)",
-   "company": "Paladin Drones",
-   "company_id": "paladin-drones",
-   "title": "Sales Development Representative (SDR)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": null,
-   "location": "",
-   "url": "https://paladindrones.applytojob.com/apply/GjE9E3ps4v/Sales-Development-Representative-SDR",
-   "first_seen": "2026-09-03",
    "source": "ats"
   },
   {
@@ -101357,111 +100952,6 @@
    "source": "ats"
   },
   {
-   "id": "paybyphone::Client Account Management - Northern England (Field-Based / Remote)::f65e1a2f",
-   "opening_id": "paybyphone::Client Account Management - Northern England (Field-Based / Remote)",
-   "company": "PayByPhone",
-   "company_id": "paybyphone",
-   "title": "Client Account Management - Northern England (Field-Based / Remote)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Northern England, United Kingdom",
-   "url": "https://paybyphone.bamboohr.com/careers/82",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "paybyphone::Global Product Marketing Manager::8054f37e",
-   "opening_id": "paybyphone::Global Product Marketing Manager",
-   "company": "PayByPhone",
-   "company_id": "paybyphone",
-   "title": "Global Product Marketing Manager",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://paybyphone.bamboohr.com/careers/80",
-   "first_seen": "2026-10-14",
-   "source": "ats"
-  },
-  {
-   "id": "paybyphone::Manager, Software Development (Vehicle Services)::a55b0c6a",
-   "opening_id": "paybyphone::Manager, Software Development (Vehicle Services)",
-   "company": "PayByPhone",
-   "company_id": "paybyphone",
-   "title": "Manager, Software Development (Vehicle Services)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://paybyphone.bamboohr.com/careers/79",
-   "first_seen": "2026-10-09",
-   "source": "ats"
-  },
-  {
-   "id": "paybyphone::Revenue and Billing Analyst::0d5e375b",
-   "opening_id": "paybyphone::Revenue and Billing Analyst",
-   "company": "PayByPhone",
-   "company_id": "paybyphone",
-   "title": "Revenue and Billing Analyst",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://paybyphone.bamboohr.com/careers/84",
-   "first_seen": "2026-12-05",
-   "source": "ats"
-  },
-  {
-   "id": "paybyphone::Sales Development Manager ( Hatfield)::8a1cf074",
-   "opening_id": "paybyphone::Sales Development Manager ( Hatfield)",
-   "company": "PayByPhone",
-   "company_id": "paybyphone",
-   "title": "Sales Development Manager ( Hatfield)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://paybyphone.bamboohr.com/careers/83",
-   "first_seen": "2026-11-17",
-   "source": "ats"
-  },
-  {
-   "id": "paybyphone::Sales Development Manager \u2013 Northern England (Field-Based / Remote)::928dfe25",
-   "opening_id": "paybyphone::Sales Development Manager \u2013 Northern England (Field-Based / Remote)",
-   "company": "PayByPhone",
-   "company_id": "paybyphone",
-   "title": "Sales Development Manager \u2013 Northern England (Field-Based / Remote)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Northern England, United Kingdom",
-   "url": "https://paybyphone.bamboohr.com/careers/81",
-   "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "paybyphone::Site Reliability Engineer::7ec33e36",
-   "opening_id": "paybyphone::Site Reliability Engineer",
-   "company": "PayByPhone",
-   "company_id": "paybyphone",
-   "title": "Site Reliability Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://paybyphone.bamboohr.com/careers/74",
-   "first_seen": "2026-09-02",
-   "source": "ats"
-  },
-  {
    "id": "paymentworks::Sales Development Representative::df38c462",
    "opening_id": "paymentworks::Sales Development Representative",
    "company": "PaymentWorks",
@@ -104669,21 +104159,6 @@
    "location": "Richmond",
    "url": "https://apply.workable.com/j/22265CE930",
    "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
-   "id": "procurated::Customer Success::aeaae3c5",
-   "opening_id": "procurated::Customer Success",
-   "company": "Procurated",
-   "company_id": "procurated",
-   "title": "Customer Success",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://home.procurated.com/job-category/customer-success/",
-   "first_seen": "2026-09-16",
    "source": "ats"
   },
   {
@@ -108767,6 +108242,21 @@
    "source": "ats"
   },
   {
+   "id": "recycle-track-systems::Strategic Partnership Manager (Key Account Manager)::14018eb7",
+   "opening_id": "recycle-track-systems::Strategic Partnership Manager (Key Account Manager)",
+   "company": "Recycle Track Systems (RTS)",
+   "company_id": "recycle-track-systems",
+   "title": "Strategic Partnership Manager (Key Account Manager)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://ats.rippling.com/rts-careers/jobs",
+   "first_seen": "2026-12-08",
+   "source": "ats"
+  },
+  {
    "id": "recycle-track-systems::Strategic Partnership Specialist (Customer Care)::14018eb7",
    "opening_id": "recycle-track-systems::Strategic Partnership Specialist (Customer Care)",
    "company": "Recycle Track Systems (RTS)",
@@ -108779,21 +108269,6 @@
    "location": "",
    "url": "https://ats.rippling.com/rts-careers/jobs",
    "first_seen": "2026-08-23",
-   "source": "ats"
-  },
-  {
-   "id": "red-rover::Internship Opportunities::d600f774",
-   "opening_id": "red-rover::Internship Opportunities",
-   "company": "Red Rover",
-   "company_id": "red-rover",
-   "title": "Internship Opportunities",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Remote Worker - N/A",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/a3fbac0b-3201-4394-94af-0e56c9cf36d3/Red-Rover-Technologies",
-   "first_seen": "2026-10-02",
    "source": "ats"
   },
   {
@@ -108824,6 +108299,21 @@
    "location": "Buenos Aires, Argentina",
    "url": "https://regroup.bamboohr.com/careers/91",
    "first_seen": "2026-12-05",
+   "source": "ats"
+  },
+  {
+   "id": "regroup-mass-notification::Saas Account Executive::7b99ec57",
+   "opening_id": "regroup-mass-notification::Saas Account Executive",
+   "company": "Regroup Mass Notification",
+   "company_id": "regroup-mass-notification",
+   "title": "Saas Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://regroup.bamboohr.com/careers/56",
+   "first_seen": "2026-10-15",
    "source": "ats"
   },
   {
@@ -114347,66 +113837,6 @@
    "source": "ats"
   },
   {
-   "id": "schoolyear::Desktop Software Engineer::627c16a7",
-   "opening_id": "schoolyear::Desktop Software Engineer",
-   "company": "Schoolyear",
-   "company_id": "schoolyear",
-   "title": "Desktop Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://www.schoolyear.com/careers/desktop-software-engineer-electron-c-os-internals",
-   "first_seen": "2026-09-01",
-   "source": "ats"
-  },
-  {
-   "id": "schoolyear::Office & Operations Manager::363c261b",
-   "opening_id": "schoolyear::Office & Operations Manager",
-   "company": "Schoolyear",
-   "company_id": "schoolyear",
-   "title": "Office & Operations Manager",
-   "family": "ops",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.schoolyear.com/careers/office-operations-manager",
-   "first_seen": "2026-08-28",
-   "source": "ats"
-  },
-  {
-   "id": "schoolyear::Senior Information Security Officer::c8bf7037",
-   "opening_id": "schoolyear::Senior Information Security Officer",
-   "company": "Schoolyear",
-   "company_id": "schoolyear",
-   "title": "Senior Information Security Officer",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.schoolyear.com/careers/senior-information-security-officer",
-   "first_seen": "2026-12-07",
-   "source": "ats"
-  },
-  {
-   "id": "schoolyear::Test Platform Engineer \u2013 Desktop & Web (IC)::fec4ee9e",
-   "opening_id": "schoolyear::Test Platform Engineer \u2013 Desktop & Web (IC)",
-   "company": "Schoolyear",
-   "company_id": "schoolyear",
-   "title": "Test Platform Engineer \u2013 Desktop & Web (IC)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://www.schoolyear.com/careers/software-engineer-in-test",
-   "first_seen": "2026-09-01",
-   "source": "ats"
-  },
-  {
    "id": "securityscorecard::Country Manager, Japan::96677bca",
    "opening_id": "securityscorecard::Country Manager, Japan",
    "company": "SecurityScorecard",
@@ -114584,126 +114014,6 @@
    "location": "Remote (United States)",
    "url": "https://job-boards.greenhouse.io/securityscorecard/jobs/8039043",
    "first_seen": "2026-11-15",
-   "source": "ats"
-  },
-  {
-   "id": "securly::Senior HR Leader::1118b314",
-   "opening_id": "securly::Senior HR Leader",
-   "company": "Securly",
-   "company_id": "securly",
-   "title": "Senior HR Leader",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "Pune City, Maharashtra, India",
-   "url": "https://www.securly.com/job-description?gh_jid=8334932",
-   "first_seen": "2026-10-30",
-   "source": "ats"
-  },
-  {
-   "id": "securly::Senior Product Manager \u2013 Platform & Data::80dcfa85",
-   "opening_id": "securly::Senior Product Manager \u2013 Platform & Data",
-   "company": "Securly",
-   "company_id": "securly",
-   "title": "Senior Product Manager \u2013 Platform & Data",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "US Remote",
-   "url": "https://www.securly.com/job-description?gh_jid=8384535",
-   "first_seen": "2026-11-13",
-   "source": "ats"
-  },
-  {
-   "id": "securly::Senior SDET (Python, Playwright, pytest)::51391def",
-   "opening_id": "securly::Senior SDET (Python, Playwright, pytest)",
-   "company": "Securly",
-   "company_id": "securly",
-   "title": "Senior SDET (Python, Playwright, pytest)",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "Pune City, Maharashtra, India",
-   "url": "https://www.securly.com/job-description?gh_jid=8331968",
-   "first_seen": "2026-11-26",
-   "source": "ats"
-  },
-  {
-   "id": "securly::Senior Software Engineer \u2013 AI Chat Platform (Go, LLM Integrations)::ccf58b61",
-   "opening_id": "securly::Senior Software Engineer \u2013 AI Chat Platform (Go, LLM Integrations)",
-   "company": "Securly",
-   "company_id": "securly",
-   "title": "Senior Software Engineer \u2013 AI Chat Platform (Go, LLM Integrations)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": false,
-   "location": "Pune, Maharashtra, India",
-   "url": "https://www.securly.com/job-description?gh_jid=8407005",
-   "first_seen": "2026-11-21",
-   "source": "ats"
-  },
-  {
-   "id": "seesaw::Digital Customer Success Manager::8fa9c3f5",
-   "opening_id": "seesaw::Digital Customer Success Manager",
-   "company": "Seesaw",
-   "company_id": "seesaw",
-   "title": "Digital Customer Success Manager",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Remote, United Kingdom",
-   "url": "https://job-boards.greenhouse.io/seesaw/jobs/4724052006",
-   "first_seen": "2026-11-17",
-   "source": "ats"
-  },
-  {
-   "id": "seesaw::Engineering Manager, Core Systems::3deb388a",
-   "opening_id": "seesaw::Engineering Manager, Core Systems",
-   "company": "Seesaw",
-   "company_id": "seesaw",
-   "title": "Engineering Manager, Core Systems",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "Canada",
-   "url": "https://job-boards.greenhouse.io/seesaw/jobs/4723905006",
-   "first_seen": "2026-11-17",
-   "source": "ats"
-  },
-  {
-   "id": "seesaw::Professional Development & Training Specialist, Contractor::29a154ef",
-   "opening_id": "seesaw::Professional Development & Training Specialist, Contractor",
-   "company": "Seesaw",
-   "company_id": "seesaw",
-   "title": "Professional Development & Training Specialist, Contractor",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": false,
-   "location": "London, England, United Kingdom",
-   "url": "https://job-boards.greenhouse.io/seesaw/jobs/4718147006",
-   "first_seen": "2026-11-17",
-   "source": "ats"
-  },
-  {
-   "id": "seesaw::Software Engineer, Backend::2c3edb60",
-   "opening_id": "seesaw::Software Engineer, Backend",
-   "company": "Seesaw",
-   "company_id": "seesaw",
-   "title": "Software Engineer, Backend",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "USA",
-   "url": "https://job-boards.greenhouse.io/seesaw/jobs/4708763006",
-   "first_seen": "2026-11-17",
    "source": "ats"
   },
   {
@@ -117355,6 +116665,21 @@
    "family": "engineering",
    "quota_carrying": false,
    "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://ats.rippling.com/smarty/jobs",
+   "first_seen": "2026-10-20",
+   "source": "ats"
+  },
+  {
+   "id": "smarty::Enterprise Account Executive::63c36894",
+   "opening_id": "smarty::Enterprise Account Executive",
+   "company": "smarty",
+   "company_id": "smarty",
+   "title": "Enterprise Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
    "is_us": null,
    "location": "",
    "url": "https://ats.rippling.com/smarty/jobs",
@@ -121547,6 +120872,21 @@
    "source": "ats"
   },
   {
+   "id": "social-news-desk::Sales Account Executive::d60eff73",
+   "opening_id": "social-news-desk::Sales Account Executive",
+   "company": "Social News Desk",
+   "company_id": "social-news-desk",
+   "title": "Sales Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "USA (Remote)",
+   "url": "https://jobs.ashbyhq.com/snd/45a80201-2c9d-49ac-8d07-2758835f1c9a",
+   "first_seen": "2026-08-18",
+   "source": "ats"
+  },
+  {
    "id": "social-news-desk::Senior Full Stack JavaScript Developer (SSR / Front-End Leaning)::d32724a2",
    "opening_id": "social-news-desk::Senior Full Stack JavaScript Developer (SSR / Front-End Leaning)",
    "company": "Social News Desk",
@@ -124052,21 +123392,6 @@
    "source": "ats"
   },
   {
-   "id": "swing-education::Product Engineer::cc56105e",
-   "opening_id": "swing-education::Product Engineer",
-   "company": "Swing Education",
-   "company_id": "swing-education",
-   "title": "Product Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://swingeducation.com/job-description/?gh_jid=5439161008",
-   "first_seen": "2026-09-30",
-   "source": "ats"
-  },
-  {
    "id": "syniverse::Solutions Engineer::9d144309",
    "opening_id": "syniverse::Solutions Engineer",
    "company": "Syniverse",
@@ -124169,21 +123494,6 @@
    "location": "Canada",
    "url": "https://www.comeet.com/jobs/sysaid/43.00A/senior-director-customer-growth--retention/68.96F",
    "first_seen": "2026-11-29",
-   "source": "ats"
-  },
-  {
-   "id": "systems-methods-inc::Vice President of Human Resources::f542578f",
-   "opening_id": "systems-methods-inc::Vice President of Human Resources",
-   "company": "Systems & Methods, Inc.",
-   "company_id": "systems-methods-inc",
-   "title": "Vice President of Human Resources",
-   "family": "exec",
-   "quota_carrying": false,
-   "seniority": "leadership",
-   "is_us": null,
-   "location": "GA HQ",
-   "url": "https://smiinc.wd108.myworkdayjobs.com/en-US/smicareers/job/GA-HQ/Vice-President-of-Human-Resources_JR100340-1",
-   "first_seen": "2026-10-20",
    "source": "ats"
   },
   {
@@ -124754,21 +124064,6 @@
    "location": "Paris",
    "url": "https://job-boards.greenhouse.io/talkdesk2/jobs/8263029",
    "first_seen": "2026-10-20",
-   "source": "ats"
-  },
-  {
-   "id": "talkingpoints::Partner Success Manager::f73f7167",
-   "opening_id": "talkingpoints::Partner Success Manager",
-   "company": "TalkingPoints",
-   "company_id": "talkingpoints",
-   "title": "Partner Success Manager",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Miami, Florida, United States",
-   "url": "https://talkingpts.bamboohr.com/careers/169",
-   "first_seen": "2026-11-20",
    "source": "ats"
   },
   {
@@ -133352,21 +132647,6 @@
    "source": "ats"
   },
   {
-   "id": "thentia::Sales Development Representative::1bdcfd77",
-   "opening_id": "thentia::Sales Development Representative",
-   "company": "Thentia",
-   "company_id": "thentia",
-   "title": "Sales Development Representative",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Austin, Texas, United States",
-   "url": "https://thentia.bamboohr.com/careers/506",
-   "first_seen": "2026-12-05",
-   "source": "ats"
-  },
-  {
    "id": "therap-services::Assistant Business Development Consultant (opens in a new tab)::6ba50627",
    "opening_id": "therap-services::Assistant Business Development Consultant (opens in a new tab)",
    "company": "Therap Services",
@@ -133635,21 +132915,6 @@
    "source": "ats",
    "family": "gtm",
    "seniority": "senior"
-  },
-  {
-   "id": "three-one::Senior Business Development Officer (BDO)::60fe09f0",
-   "opening_id": "three-one::Senior Business Development Officer (BDO)",
-   "company": "three+one",
-   "company_id": "three-one",
-   "title": "Senior Business Development Officer (BDO)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://ats.rippling.com/threeone/jobs",
-   "first_seen": "2026-09-12",
-   "source": "ats"
   },
   {
    "id": "top-hat::Group Product Manager::37a99364",
@@ -141842,6 +141107,21 @@
    "source": "ats"
   },
   {
+   "id": "veovo::Sales Director Americas::ebd1ad13",
+   "opening_id": "veovo::Sales Director Americas",
+   "company": "Veovo",
+   "company_id": "veovo",
+   "title": "Sales Director Americas",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "US-based within the East Coast region, United States",
+   "url": "https://gentrack.bamboohr.com/careers/1400",
+   "first_seen": "2026-09-08",
+   "source": "ats"
+  },
+  {
    "id": "verato::Associate Analyst::c5d445e2",
    "opening_id": "verato::Associate Analyst",
    "company": "verato",
@@ -141899,6 +141179,21 @@
    "location": "Irvine, CA",
    "url": "https://veritone.wd1.myworkdayjobs.com/en-US/Veritone_Career_Site/job/Irvine-CA/Director--Business-Development---Deal-Lead---Commercial_R0134",
    "first_seen": "2026-10-09",
+   "source": "ats"
+  },
+  {
+   "id": "veritone::Junior Media Account Executive::db2a97f2",
+   "opening_id": "veritone::Junior Media Account Executive",
+   "company": "Veritone",
+   "company_id": "veritone",
+   "title": "Junior Media Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "junior",
+   "is_us": false,
+   "location": "London, UK",
+   "url": "https://veritone.wd1.myworkdayjobs.com/en-US/Veritone_Career_Site/job/London-UK/Junior-Media-Account-Executive_R0203",
+   "first_seen": "2026-11-06",
    "source": "ats"
   },
   {
@@ -147497,21 +146792,6 @@
    "source": "ats"
   },
   {
-   "id": "votingworks::Quality Engineer::043ce826",
-   "opening_id": "votingworks::Quality Engineer",
-   "company": "VotingWorks",
-   "company_id": "votingworks",
-   "title": "Quality Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Bellingham, WA",
-   "url": "https://votingworks.breezy.hr/p/c8ef0cf00773-quality-engineer",
-   "first_seen": "2026-12-08",
-   "source": "ats"
-  },
-  {
    "id": "wasabi-technologies::Channel Sales Director::c13fd576",
    "opening_id": "wasabi-technologies::Channel Sales Director",
    "company": "Wasabi Technologies",
@@ -150883,21 +150163,6 @@
    "is_us": null,
    "location": "",
    "url": "https://www.wpsparking.com/en/about-wps/careers/us/product-support-specialist",
-   "first_seen": "2026-10-25",
-   "source": "ats"
-  },
-  {
-   "id": "wps-parking-solutions::Regional Sales Representative::e781fb7a",
-   "opening_id": "wps-parking-solutions::Regional Sales Representative",
-   "company": "WPS Parking Solutions",
-   "company_id": "wps-parking-solutions",
-   "title": "Regional Sales Representative",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.wpsparking.com/en/about-wps/careers/us/regional-sales-representative-usa",
    "first_seen": "2026-10-25",
    "source": "ats"
   },
@@ -158926,6 +158191,14 @@
    "first_seen": "2026-12-05"
   },
   {
+   "id": "active911::Software Engineer (Active Comms)::ee886c7c",
+   "opening_id": "active911::Software Engineer (Active Comms)",
+   "company_id": "active911",
+   "title": "Software Engineer (Active Comms)",
+   "url": "http://www.active911.com/careers/4024645009?gh_jid=4024645009",
+   "first_seen": "2026-11-11"
+  },
+  {
    "id": "ad-astra-information-systems::Chief Technology Office::e166bb55",
    "opening_id": "ad-astra-information-systems::Chief Technology Office",
    "company_id": "ad-astra-information-systems",
@@ -158964,6 +158237,14 @@
    "title": "Release Manager",
    "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=494ef77f-89dc-46b0-9ada-272945a487a1&ccId=19000101_000001&jobId=9200936987238_1&lang=en_US",
    "first_seen": "2026-10-08"
+  },
+  {
+   "id": "aeries-software::Sales Development Representative (SDR) Eagle, Orange, CA, US \u2022 Full Time 40 hours - BE::9e5d85be",
+   "opening_id": "aeries-software::Sales Development Representative (SDR) Eagle, Orange, CA, US \u2022 Full Time 40 hours - BE",
+   "company_id": "aeries-software",
+   "title": "Sales Development Representative (SDR) Eagle, Orange, CA, US \u2022 Full Time 40 hours - BE",
+   "url": "https://workforcenow.adp.com/mascsr/default/mdf/recruitment/recruitment.html?cid=37c4fafb-e1e2-4540-ae12-08dc228f3f77&ccId=19000101_000001&lang=en_US&selectedMenuKey=CurrentOpenings&jobId=582965",
+   "first_seen": "2026-10-22"
   },
   {
    "id": "agate-software::Business Development Representative \u2013 Hybrid in Okemos, MI [BDR-2026-10]::5e9c0242",
@@ -159044,6 +158325,14 @@
    "title": "Senior Cloud Operations Engineer (Hybrid)",
    "url": "https://summittechnologygroup.applytojob.com/apply/bxCUeC649j/Senior-Cloud-Operations-Engineer-Hybrid",
    "first_seen": "2026-11-28"
+  },
+  {
+   "id": "ameelio::Senior Software Engineer::18ae8c63",
+   "opening_id": "ameelio::Senior Software Engineer",
+   "company_id": "ameelio",
+   "title": "Senior Software Engineer",
+   "url": "https://job-boards.greenhouse.io/ameelio/jobs/4552705008",
+   "first_seen": "2026-08-19"
   },
   {
    "id": "american-fidelity::AI Solutions Consultant::331e45a4",
@@ -159622,6 +158911,14 @@
    "first_seen": "2026-10-08"
   },
   {
+   "id": "augintel::Senior Software Engineer (Python, Typescript) - Full Stack::8c2fa830",
+   "opening_id": "augintel::Senior Software Engineer (Python, Typescript) - Full Stack",
+   "company_id": "augintel",
+   "title": "Senior Software Engineer (Python, Typescript) - Full Stack",
+   "url": "https://augintel-us.breezy.hr/p/8735c984fec4-senior-software-engineer-python-typescript-full-stack",
+   "first_seen": "2026-11-20"
+  },
+  {
    "id": "aurelian::Engineering Manager::e8451ef7",
    "opening_id": "aurelian::Engineering Manager",
    "company_id": "aurelian",
@@ -159684,6 +158981,22 @@
    "title": "Product Manager",
    "url": "https://jobs.ashbyhq.com/Authorium/071c88de-ea35-4511-8a2c-8269acba4bb4",
    "first_seen": "2026-11-19"
+  },
+  {
+   "id": "autura::Data Operations Associate::d6a1a3f1",
+   "opening_id": "autura::Data Operations Associate",
+   "company_id": "autura",
+   "title": "Data Operations Associate",
+   "url": "https://autura.com/careers?gh_jid=5470341008",
+   "first_seen": "2026-11-20"
+  },
+  {
+   "id": "autura::Sales Development Representative::e9156da5",
+   "opening_id": "autura::Sales Development Representative",
+   "company_id": "autura",
+   "title": "Sales Development Representative",
+   "url": "https://autura.com/careers?gh_jid=4135935008",
+   "first_seen": "2026-11-11"
   },
   {
    "id": "axon::Account Executive, Mid City (Northeast)::37ed4e70",
@@ -160350,6 +159663,46 @@
    "first_seen": "2026-08-18"
   },
   {
+   "id": "centegix::Chief Customer Officer::4d2fdc58",
+   "opening_id": "centegix::Chief Customer Officer",
+   "company_id": "centegix",
+   "title": "Chief Customer Officer",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
+   "first_seen": "2026-10-28"
+  },
+  {
+   "id": "centegix::Customer Support Analyst::4d2fdc58",
+   "opening_id": "centegix::Customer Support Analyst",
+   "company_id": "centegix",
+   "title": "Customer Support Analyst",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
+   "first_seen": "2026-11-12"
+  },
+  {
+   "id": "centegix::Customer Trainer (Part-Time/Travel)::b9964e8c",
+   "opening_id": "centegix::Customer Trainer (Part-Time/Travel)",
+   "company_id": "centegix",
+   "title": "Customer Trainer (Part-Time/Travel)",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
+   "first_seen": "2026-11-19"
+  },
+  {
+   "id": "centegix::Senior Test Engineer::79f3d1e1",
+   "opening_id": "centegix::Senior Test Engineer",
+   "company_id": "centegix",
+   "title": "Senior Test Engineer",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
+   "first_seen": "2026-09-08"
+  },
+  {
+   "id": "centegix::Technical Support Analyst::c19d78c0",
+   "opening_id": "centegix::Technical Support Analyst",
+   "company_id": "centegix",
+   "title": "Technical Support Analyst",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/50a02ba4-65ae-4e06-a8ee-62a30814529c/34ED-LLC",
+   "first_seen": "2026-11-12"
+  },
+  {
    "id": "city-detect::Business Development Representative::9b5de639",
    "opening_id": "city-detect::Business Development Representative",
    "company_id": "city-detect",
@@ -160422,6 +159775,22 @@
    "first_seen": "2026-11-10"
   },
   {
+   "id": "civic-roundtable::Senior Product Manager::8e5b3ab0",
+   "opening_id": "civic-roundtable::Senior Product Manager",
+   "company_id": "civic-roundtable",
+   "title": "Senior Product Manager",
+   "url": "https://jobs.ashbyhq.com/Civic%20Roundtable/65b556d4-738d-42b9-9213-26d48f7d60e5",
+   "first_seen": "2026-11-20"
+  },
+  {
+   "id": "civix::Client Support Specialist::793dafc1",
+   "opening_id": "civix::Client Support Specialist",
+   "company_id": "civix",
+   "title": "Client Support Specialist",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/2debcfe0-b190-4b27-9573-3800c3c0e003/Civix",
+   "first_seen": "2026-10-25"
+  },
+  {
    "id": "classlink::AI Designer, IC2::d00638c4",
    "opening_id": "classlink::AI Designer, IC2",
    "company_id": "classlink",
@@ -160476,6 +159845,14 @@
    "title": "Senior Agentic Data Engineer, IC3",
    "url": "https://recruiting.paylocity.com/recruiting/jobs/All/13331849-87b2-4cc9-a4bf-5880f11fe8ab/Classlink-Inc",
    "first_seen": "2026-12-08"
+  },
+  {
+   "id": "clearview-ai::Senior Software Engineer::a9f04fa4",
+   "opening_id": "clearview-ai::Senior Software Engineer",
+   "company_id": "clearview-ai",
+   "title": "Senior Software Engineer",
+   "url": "https://clearview.pinpointhq.com/en/postings/2b17bd79-1ae9-461d-bd7c-9af7f72d4883",
+   "first_seen": "2026-11-22"
   },
   {
    "id": "clever::Developer Docs::f1c5394f",
@@ -160558,6 +159935,14 @@
    "first_seen": "2026-12-03"
   },
   {
+   "id": "cybernut::Community & Brand Manager::b3ad5613",
+   "opening_id": "cybernut::Community & Brand Manager",
+   "company_id": "cybernut",
+   "title": "Community & Brand Manager",
+   "url": "https://jobs.ashbyhq.com/cybernut/b1fbcb23-26e2-4cd7-8df5-2b107516de5e",
+   "first_seen": "2026-10-21"
+  },
+  {
    "id": "cybersoft-technologies::Business Analyst Cybersoft Technologies Houston, TX Full Time Posted 3 months ago::4e966239",
    "opening_id": "cybersoft-technologies::Business Analyst Cybersoft Technologies Houston, TX Full Time Posted 3 months ago",
    "company_id": "cybersoft-technologies",
@@ -160614,6 +159999,14 @@
    "first_seen": "2026-09-30"
   },
   {
+   "id": "deckard-technologies::RevOps Analyst \u2013 San Diego::eedf72e7",
+   "opening_id": "deckard-technologies::RevOps Analyst \u2013 San Diego",
+   "company_id": "deckard-technologies",
+   "title": "RevOps Analyst \u2013 San Diego",
+   "url": "https://deckard.bamboohr.com/careers/54",
+   "first_seen": "2026-11-28"
+  },
+  {
    "id": "devnet-inc::.Net Developer::83edbad7",
    "opening_id": "devnet-inc::.Net Developer",
    "company_id": "devnet-inc",
@@ -160668,6 +160061,30 @@
    "title": "Web Application Developer",
    "url": "https://www.devnetinc.com/jobs/web-application-developer/",
    "first_seen": "2026-08-23"
+  },
+  {
+   "id": "dominion-voting-systems::Technical Lead (Illinois)::a07ba783",
+   "opening_id": "dominion-voting-systems::Technical Lead (Illinois)",
+   "company_id": "dominion-voting-systems",
+   "title": "Technical Lead (Illinois)",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/d26bc2af-65c9-44bc-8038-5ec10cc05f98/Liberty-Vote-USA-Inc",
+   "first_seen": "2026-09-02"
+  },
+  {
+   "id": "droplet::Sales Development Representative::e5639d24",
+   "opening_id": "droplet::Sales Development Representative",
+   "company_id": "droplet",
+   "title": "Sales Development Representative",
+   "url": "https://job-boards.greenhouse.io/droplet/jobs/4018597007",
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "edlio::Tech Lead::2b87ec81",
+   "opening_id": "edlio::Tech Lead",
+   "company_id": "edlio",
+   "title": "Tech Lead",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/69f44fb2-1a57-4506-9b55-579f368d0272/Edlio-LLC",
+   "first_seen": "2026-09-02"
   },
   {
    "id": "edmunds-govtech::Data Analyst::982a0cf0",
@@ -160732,6 +160149,22 @@
    "title": "Implementation Manager",
    "url": "https://jobs.ashbyhq.com/edsights/ce026538-a5d7-4b81-a5fb-6ea648c65596",
    "first_seen": "2026-11-17"
+  },
+  {
+   "id": "edupoint-educational-systems::Product Expert::fd7f5790",
+   "opening_id": "edupoint-educational-systems::Product Expert",
+   "company_id": "edupoint-educational-systems",
+   "title": "Product Expert",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/7cf5a91f-5c3d-40dd-af0a-66c0d84f3727/Edupoint-Educational-Systems-LLC",
+   "first_seen": "2026-11-04"
+  },
+  {
+   "id": "edwin::Staff Engineer::840edd6a",
+   "opening_id": "edwin::Staff Engineer",
+   "company_id": "edwin",
+   "title": "Staff Engineer",
+   "url": "https://jobs.ashbyhq.com/edwin/f795f9b9-4af5-4a9b-8ada-71f3f30a5d8b",
+   "first_seen": "2026-09-02"
   },
   {
    "id": "element451::Brand & Marketing Designer::9c9f5497",
@@ -161166,6 +160599,14 @@
    "first_seen": "2026-11-12"
   },
   {
+   "id": "for-the-record::Customer Success Manager::6ca30c56",
+   "opening_id": "for-the-record::Customer Success Manager",
+   "company_id": "for-the-record",
+   "title": "Customer Success Manager",
+   "url": "https://www.tylertech.com/careers/job-listings/customer-success-manager-26-25426-01",
+   "first_seen": "2026-08-23"
+  },
+  {
    "id": "fotokite::EMEA Major Accounts Executive::70f682d1",
    "opening_id": "fotokite::EMEA Major Accounts Executive",
    "company_id": "fotokite",
@@ -161204,6 +160645,14 @@
    "title": "Senior Software Engineer, Generalist",
    "url": "https://fotokite.bamboohr.com/careers/165",
    "first_seen": "2026-11-12"
+  },
+  {
+   "id": "futurefit-ai::Software Engineer::3e025cec",
+   "opening_id": "futurefit-ai::Software Engineer",
+   "company_id": "futurefit-ai",
+   "title": "Software Engineer",
+   "url": "https://jobs.ashbyhq.com/futurefitai/df12191c-3c81-4750-9a17-4e6f94181599",
+   "first_seen": "2026-11-20"
   },
   {
    "id": "general-code::Accounting Manager::c49cd4b3",
@@ -161252,6 +160701,14 @@
    "title": "Mechatronics Technician",
    "url": "https://getgroupna.bamboohr.com/careers/132",
    "first_seen": "2026-11-28"
+  },
+  {
+   "id": "givebacks::Market Development Associate::9e6d6112",
+   "opening_id": "givebacks::Market Development Associate",
+   "company_id": "givebacks",
+   "title": "Market Development Associate",
+   "url": "https://ats.rippling.com/givebacks/jobs",
+   "first_seen": "2026-10-30"
   },
   {
    "id": "goalbook::Customer Success, Southern California (Greater Los Angeles or San Diego Regions)::785b7d40",
@@ -161678,6 +161135,14 @@
    "first_seen": "2026-11-10"
   },
   {
+   "id": "icev::Certification Print & Fulfillment Coordinator::cdc6bc6c",
+   "opening_id": "icev::Certification Print & Fulfillment Coordinator",
+   "company_id": "icev",
+   "title": "Certification Print & Fulfillment Coordinator",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/646acf7b-3795-46d1-8ec6-8ec7238debd9/CEV-MULTIMEDIA-LTD",
+   "first_seen": "2026-11-11"
+  },
+  {
    "id": "imagesource-inc::Business Development Manager::910d1a6a",
    "opening_id": "imagesource-inc::Business Development Manager",
    "company_id": "imagesource-inc",
@@ -162046,6 +161511,14 @@
    "first_seen": "2026-12-08"
   },
   {
+   "id": "klir::Senior Customer Success Manager::15fcbcb8",
+   "opening_id": "klir::Senior Customer Success Manager",
+   "company_id": "klir",
+   "title": "Senior Customer Success Manager",
+   "url": "https://ats.rippling.com/klir/jobs",
+   "first_seen": "2026-09-17"
+  },
+  {
    "id": "leotech::AI Enablement Platform Engineer::3e819a86",
    "opening_id": "leotech::AI Enablement Platform Engineer",
    "company_id": "leotech",
@@ -162100,6 +161573,22 @@
    "title": "Technical Support Specialist",
    "url": "https://job-boards.greenhouse.io/lightspeedsystems/jobs/7986520003",
    "first_seen": "2026-09-05"
+  },
+  {
+   "id": "longeye::Member of Technical Staff::bab1aba7",
+   "opening_id": "longeye::Member of Technical Staff",
+   "company_id": "longeye",
+   "title": "Member of Technical Staff",
+   "url": "https://ats.rippling.com/longeye/jobs",
+   "first_seen": "2026-08-19"
+  },
+  {
+   "id": "lyt::Controller::060d85c0",
+   "opening_id": "lyt::Controller",
+   "company_id": "lyt",
+   "title": "Controller",
+   "url": "https://lyt.applicantpro.com/jobs/4195801",
+   "first_seen": "2026-11-22"
   },
   {
    "id": "magicschool::Head of Engineering::b1e5466c",
@@ -162310,6 +161799,14 @@
    "first_seen": "2026-10-01"
   },
   {
+   "id": "merit::Senior Product Manager::d28da4e9",
+   "opening_id": "merit::Senior Product Manager",
+   "company_id": "merit",
+   "title": "Senior Product Manager",
+   "url": "https://www.aspiretech.us/jobs/sr-product-manager?hsLang=es-us",
+   "first_seen": "2026-10-25"
+  },
+  {
    "id": "metrc::Accounting Manager::8b4d8b3b",
    "opening_id": "metrc::Accounting Manager",
    "company_id": "metrc",
@@ -162332,6 +161829,46 @@
    "title": "Customer Success Manager / Senior Programmer (California Resident)",
    "url": "https://recruiting.paylocity.com/recruiting/jobs/All/823acbc8-bd11-43c8-9065-40669c227ad2/Metrc-LLC",
    "first_seen": "2026-11-20"
+  },
+  {
+   "id": "minga::Chief Financial Officer::4c0a712e",
+   "opening_id": "minga::Chief Financial Officer",
+   "company_id": "minga",
+   "title": "Chief Financial Officer",
+   "url": "https://minga.bamboohr.com/careers/123",
+   "first_seen": "2026-11-17"
+  },
+  {
+   "id": "minga::Customer Support Representative::81b03fec",
+   "opening_id": "minga::Customer Support Representative",
+   "company_id": "minga",
+   "title": "Customer Support Representative",
+   "url": "https://minga.bamboohr.com/careers/124",
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "minga::Director, Marketing & Growth::84799de6",
+   "opening_id": "minga::Director, Marketing & Growth",
+   "company_id": "minga",
+   "title": "Director, Marketing & Growth",
+   "url": "https://minga.bamboohr.com/careers/120",
+   "first_seen": "2026-10-28"
+  },
+  {
+   "id": "minga::Sales Development Representative - SDR (BDR)::4f26ee67",
+   "opening_id": "minga::Sales Development Representative - SDR (BDR)",
+   "company_id": "minga",
+   "title": "Sales Development Representative - SDR (BDR)",
+   "url": "https://minga.bamboohr.com/careers/119",
+   "first_seen": "2026-10-29"
+  },
+  {
+   "id": "minga::VP of Finance::38be9e1f",
+   "opening_id": "minga::VP of Finance",
+   "company_id": "minga",
+   "title": "VP of Finance",
+   "url": "https://minga.bamboohr.com/careers/122",
+   "first_seen": "2026-11-17"
   },
   {
    "id": "modern-campus::Contracts Specialist::adec6c0c",
@@ -162510,6 +162047,14 @@
    "first_seen": "2026-09-16"
   },
   {
+   "id": "neology::Business Development Manager, neoFleet::1a9536f0",
+   "opening_id": "neology::Business Development Manager, neoFleet",
+   "company_id": "neology",
+   "title": "Business Development Manager, neoFleet",
+   "url": "https://neology.bamboohr.com/careers/101",
+   "first_seen": "2026-12-07"
+  },
+  {
    "id": "newsela::Contractor: Customer Support Representative (Philippines, US hours)::9fe123c9",
    "opening_id": "newsela::Contractor: Customer Support Representative (Philippines, US hours)",
    "company_id": "newsela",
@@ -162550,6 +162095,14 @@
    "first_seen": "2026-11-24"
   },
   {
+   "id": "off-duty-management::Collections Specialist::d02ce05c",
+   "opening_id": "off-duty-management::Collections Specialist",
+   "company_id": "off-duty-management",
+   "title": "Collections Specialist",
+   "url": "https://offdutymanagement.bamboohr.com/careers/115",
+   "first_seen": "2026-11-12"
+  },
+  {
    "id": "overdrive::Marketing & Sales Operations Specialist (Mid-Level)::d4355974",
    "opening_id": "overdrive::Marketing & Sales Operations Specialist (Mid-Level)",
    "company_id": "overdrive",
@@ -162588,6 +162141,22 @@
    "title": "Technical Support Specialist",
    "url": "https://jobs.jobvite.com/overdrive/job/ooobBfwi",
    "first_seen": "2026-12-05"
+  },
+  {
+   "id": "packback::Senior Product Manager::e731db53",
+   "opening_id": "packback::Senior Product Manager",
+   "company_id": "packback",
+   "title": "Senior Product Manager",
+   "url": "https://apply.workable.com/j/9FD04304CC",
+   "first_seen": "2026-11-20"
+  },
+  {
+   "id": "paladin-drones::Sales Development Representative (SDR)::bd40543d",
+   "opening_id": "paladin-drones::Sales Development Representative (SDR)",
+   "company_id": "paladin-drones",
+   "title": "Sales Development Representative (SDR)",
+   "url": "https://paladindrones.applytojob.com/apply/GjE9E3ps4v/Sales-Development-Representative-SDR",
+   "first_seen": "2026-09-03"
   },
   {
    "id": "panorama-education::Chief of Staff to the CEO::0cb5e828",
@@ -162646,6 +162215,62 @@
    "first_seen": "2026-11-20"
   },
   {
+   "id": "paybyphone::Client Account Management - Northern England (Field-Based / Remote)::f65e1a2f",
+   "opening_id": "paybyphone::Client Account Management - Northern England (Field-Based / Remote)",
+   "company_id": "paybyphone",
+   "title": "Client Account Management - Northern England (Field-Based / Remote)",
+   "url": "https://paybyphone.bamboohr.com/careers/82",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "id": "paybyphone::Global Product Marketing Manager::8054f37e",
+   "opening_id": "paybyphone::Global Product Marketing Manager",
+   "company_id": "paybyphone",
+   "title": "Global Product Marketing Manager",
+   "url": "https://paybyphone.bamboohr.com/careers/80",
+   "first_seen": "2026-10-14"
+  },
+  {
+   "id": "paybyphone::Manager, Software Development (Vehicle Services)::a55b0c6a",
+   "opening_id": "paybyphone::Manager, Software Development (Vehicle Services)",
+   "company_id": "paybyphone",
+   "title": "Manager, Software Development (Vehicle Services)",
+   "url": "https://paybyphone.bamboohr.com/careers/79",
+   "first_seen": "2026-10-09"
+  },
+  {
+   "id": "paybyphone::Revenue and Billing Analyst::0d5e375b",
+   "opening_id": "paybyphone::Revenue and Billing Analyst",
+   "company_id": "paybyphone",
+   "title": "Revenue and Billing Analyst",
+   "url": "https://paybyphone.bamboohr.com/careers/84",
+   "first_seen": "2026-12-05"
+  },
+  {
+   "id": "paybyphone::Sales Development Manager ( Hatfield)::8a1cf074",
+   "opening_id": "paybyphone::Sales Development Manager ( Hatfield)",
+   "company_id": "paybyphone",
+   "title": "Sales Development Manager ( Hatfield)",
+   "url": "https://paybyphone.bamboohr.com/careers/83",
+   "first_seen": "2026-11-17"
+  },
+  {
+   "id": "paybyphone::Sales Development Manager \u2013 Northern England (Field-Based / Remote)::928dfe25",
+   "opening_id": "paybyphone::Sales Development Manager \u2013 Northern England (Field-Based / Remote)",
+   "company_id": "paybyphone",
+   "title": "Sales Development Manager \u2013 Northern England (Field-Based / Remote)",
+   "url": "https://paybyphone.bamboohr.com/careers/81",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "id": "paybyphone::Site Reliability Engineer::7ec33e36",
+   "opening_id": "paybyphone::Site Reliability Engineer",
+   "company_id": "paybyphone",
+   "title": "Site Reliability Engineer",
+   "url": "https://paybyphone.bamboohr.com/careers/74",
+   "first_seen": "2026-09-02"
+  },
+  {
    "id": "payit::Client Success Manager (Northeast)::0948e630",
    "opening_id": "payit::Client Success Manager (Northeast)",
    "company_id": "payit",
@@ -162676,6 +162301,14 @@
    "title": "Software Developer \u00bb",
    "url": "https://www.policeapp.com/Careers/Positions/software-developer",
    "first_seen": "2026-09-19"
+  },
+  {
+   "id": "procurated::Customer Success::aeaae3c5",
+   "opening_id": "procurated::Customer Success",
+   "company_id": "procurated",
+   "title": "Customer Success",
+   "url": "https://home.procurated.com/job-category/customer-success/",
+   "first_seen": "2026-09-16"
   },
   {
    "id": "project-lead-the-way::Customer Campaign Manager::57bc7d89",
@@ -162966,6 +162599,14 @@
    "first_seen": "2026-12-08"
   },
   {
+   "id": "red-rover::Internship Opportunities::d600f774",
+   "opening_id": "red-rover::Internship Opportunities",
+   "company_id": "red-rover",
+   "title": "Internship Opportunities",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/a3fbac0b-3201-4394-94af-0e56c9cf36d3/Red-Rover-Technologies",
+   "first_seen": "2026-10-02"
+  },
+  {
    "id": "redmane-technology::Application Support Developer::9e232071",
    "opening_id": "redmane-technology::Application Support Developer",
    "company_id": "redmane-technology",
@@ -163190,6 +162831,38 @@
    "first_seen": "2026-11-17"
   },
   {
+   "id": "schoolyear::Desktop Software Engineer::627c16a7",
+   "opening_id": "schoolyear::Desktop Software Engineer",
+   "company_id": "schoolyear",
+   "title": "Desktop Software Engineer",
+   "url": "https://www.schoolyear.com/careers/desktop-software-engineer-electron-c-os-internals",
+   "first_seen": "2026-09-01"
+  },
+  {
+   "id": "schoolyear::Office & Operations Manager::363c261b",
+   "opening_id": "schoolyear::Office & Operations Manager",
+   "company_id": "schoolyear",
+   "title": "Office & Operations Manager",
+   "url": "https://www.schoolyear.com/careers/office-operations-manager",
+   "first_seen": "2026-08-28"
+  },
+  {
+   "id": "schoolyear::Senior Information Security Officer::c8bf7037",
+   "opening_id": "schoolyear::Senior Information Security Officer",
+   "company_id": "schoolyear",
+   "title": "Senior Information Security Officer",
+   "url": "https://www.schoolyear.com/careers/senior-information-security-officer",
+   "first_seen": "2026-12-07"
+  },
+  {
+   "id": "schoolyear::Test Platform Engineer \u2013 Desktop & Web (IC)::fec4ee9e",
+   "opening_id": "schoolyear::Test Platform Engineer \u2013 Desktop & Web (IC)",
+   "company_id": "schoolyear",
+   "title": "Test Platform Engineer \u2013 Desktop & Web (IC)",
+   "url": "https://www.schoolyear.com/careers/software-engineer-in-test",
+   "first_seen": "2026-09-01"
+  },
+  {
    "id": "sdl::Business Development Representative::879394eb",
    "opening_id": "sdl::Business Development Representative",
    "company_id": "sdl",
@@ -163204,6 +162877,70 @@
    "title": "Implementation Analyst",
    "url": "https://ats.rippling.com/sdl/jobs",
    "first_seen": "2026-09-23"
+  },
+  {
+   "id": "securly::Senior HR Leader::1118b314",
+   "opening_id": "securly::Senior HR Leader",
+   "company_id": "securly",
+   "title": "Senior HR Leader",
+   "url": "https://www.securly.com/job-description?gh_jid=8334932",
+   "first_seen": "2026-10-30"
+  },
+  {
+   "id": "securly::Senior Product Manager \u2013 Platform & Data::80dcfa85",
+   "opening_id": "securly::Senior Product Manager \u2013 Platform & Data",
+   "company_id": "securly",
+   "title": "Senior Product Manager \u2013 Platform & Data",
+   "url": "https://www.securly.com/job-description?gh_jid=8384535",
+   "first_seen": "2026-11-13"
+  },
+  {
+   "id": "securly::Senior SDET (Python, Playwright, pytest)::51391def",
+   "opening_id": "securly::Senior SDET (Python, Playwright, pytest)",
+   "company_id": "securly",
+   "title": "Senior SDET (Python, Playwright, pytest)",
+   "url": "https://www.securly.com/job-description?gh_jid=8331968",
+   "first_seen": "2026-11-26"
+  },
+  {
+   "id": "securly::Senior Software Engineer \u2013 AI Chat Platform (Go, LLM Integrations)::ccf58b61",
+   "opening_id": "securly::Senior Software Engineer \u2013 AI Chat Platform (Go, LLM Integrations)",
+   "company_id": "securly",
+   "title": "Senior Software Engineer \u2013 AI Chat Platform (Go, LLM Integrations)",
+   "url": "https://www.securly.com/job-description?gh_jid=8407005",
+   "first_seen": "2026-11-21"
+  },
+  {
+   "id": "seesaw::Digital Customer Success Manager::8fa9c3f5",
+   "opening_id": "seesaw::Digital Customer Success Manager",
+   "company_id": "seesaw",
+   "title": "Digital Customer Success Manager",
+   "url": "https://job-boards.greenhouse.io/seesaw/jobs/4724052006",
+   "first_seen": "2026-11-17"
+  },
+  {
+   "id": "seesaw::Engineering Manager, Core Systems::3deb388a",
+   "opening_id": "seesaw::Engineering Manager, Core Systems",
+   "company_id": "seesaw",
+   "title": "Engineering Manager, Core Systems",
+   "url": "https://job-boards.greenhouse.io/seesaw/jobs/4723905006",
+   "first_seen": "2026-11-17"
+  },
+  {
+   "id": "seesaw::Professional Development & Training Specialist, Contractor::29a154ef",
+   "opening_id": "seesaw::Professional Development & Training Specialist, Contractor",
+   "company_id": "seesaw",
+   "title": "Professional Development & Training Specialist, Contractor",
+   "url": "https://job-boards.greenhouse.io/seesaw/jobs/4718147006",
+   "first_seen": "2026-11-17"
+  },
+  {
+   "id": "seesaw::Software Engineer, Backend::2c3edb60",
+   "opening_id": "seesaw::Software Engineer, Backend",
+   "company_id": "seesaw",
+   "title": "Software Engineer, Backend",
+   "url": "https://job-boards.greenhouse.io/seesaw/jobs/4708763006",
+   "first_seen": "2026-11-17"
   },
   {
    "id": "simpligov::Customer Operations & Automation Manager::216c7f34",
@@ -163358,6 +163095,14 @@
    "first_seen": "2026-08-28"
   },
   {
+   "id": "swing-education::Product Engineer::cc56105e",
+   "opening_id": "swing-education::Product Engineer",
+   "company_id": "swing-education",
+   "title": "Product Engineer",
+   "url": "https://swingeducation.com/job-description/?gh_jid=5439161008",
+   "first_seen": "2026-09-30"
+  },
+  {
    "id": "symbium::Product Manager::6a78bf4e",
    "opening_id": "symbium::Product Manager",
    "company_id": "symbium",
@@ -163372,6 +163117,22 @@
    "title": "Senior Software Engineer",
    "url": "https://symbium.com/careers/senior-software-engineer",
    "first_seen": "2026-08-20"
+  },
+  {
+   "id": "systems-methods-inc::Vice President of Human Resources::f542578f",
+   "opening_id": "systems-methods-inc::Vice President of Human Resources",
+   "company_id": "systems-methods-inc",
+   "title": "Vice President of Human Resources",
+   "url": "https://smiinc.wd108.myworkdayjobs.com/en-US/smicareers/job/GA-HQ/Vice-President-of-Human-Resources_JR100340-1",
+   "first_seen": "2026-10-20"
+  },
+  {
+   "id": "talkingpoints::Partner Success Manager::f73f7167",
+   "opening_id": "talkingpoints::Partner Success Manager",
+   "company_id": "talkingpoints",
+   "title": "Partner Success Manager",
+   "url": "https://talkingpts.bamboohr.com/careers/169",
+   "first_seen": "2026-11-20"
   },
   {
    "id": "tango-tango-inc::Design Engineer::6efc1917",
@@ -163500,6 +163261,22 @@
    "title": "Software Engineer",
    "url": "https://www.tek84.com/jobs/software-engineer/",
    "first_seen": "2026-08-23"
+  },
+  {
+   "id": "thentia::Sales Development Representative::1bdcfd77",
+   "opening_id": "thentia::Sales Development Representative",
+   "company_id": "thentia",
+   "title": "Sales Development Representative",
+   "url": "https://thentia.bamboohr.com/careers/506",
+   "first_seen": "2026-12-05"
+  },
+  {
+   "id": "three-one::Senior Business Development Officer (BDO)::60fe09f0",
+   "opening_id": "three-one::Senior Business Development Officer (BDO)",
+   "company_id": "three-one",
+   "title": "Senior Business Development Officer (BDO)",
+   "url": "https://ats.rippling.com/threeone/jobs",
+   "first_seen": "2026-09-12"
   },
   {
    "id": "trualta::Care Coach (Part-Time)::9133049e",
@@ -163740,6 +163517,22 @@
    "title": "Senior Systems Administrator",
    "url": "https://www.virtra.com/job/senior-systems-administrator/",
    "first_seen": "2026-11-16"
+  },
+  {
+   "id": "votingworks::Quality Engineer::043ce826",
+   "opening_id": "votingworks::Quality Engineer",
+   "company_id": "votingworks",
+   "title": "Quality Engineer",
+   "url": "https://votingworks.breezy.hr/p/c8ef0cf00773-quality-engineer",
+   "first_seen": "2026-12-08"
+  },
+  {
+   "id": "wps-parking-solutions::Regional Sales Representative::e781fb7a",
+   "opening_id": "wps-parking-solutions::Regional Sales Representative",
+   "company_id": "wps-parking-solutions",
+   "title": "Regional Sales Representative",
+   "url": "https://www.wpsparking.com/en/about-wps/careers/us/regional-sales-representative-usa",
+   "first_seen": "2026-10-25"
   },
   {
    "id": "xello::Business Development Representative (BDR)::b1414c9f",

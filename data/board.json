@@ -4030,8 +4030,8 @@
    "state": null,
    "approx_count": 250,
    "companies": 62,
-   "hiring": 15,
-   "open_roles": 221
+   "hiring": 13,
+   "open_roles": 219
   },
   {
    "tag": "Illinois Chapter of APCO 2026",
@@ -4052,8 +4052,8 @@
    "state": "Illinois",
    "approx_count": null,
    "companies": 23,
-   "hiring": 7,
-   "open_roles": 168
+   "hiring": 6,
+   "open_roles": 167
   },
   {
    "tag": "NENA 2026",
@@ -4861,8 +4861,8 @@
    "state": null,
    "approx_count": 35,
    "companies": 25,
-   "hiring": 6,
-   "open_roles": 75
+   "hiring": 5,
+   "open_roles": 74
   },
   {
    "tag": "NAGC 2026",
@@ -5345,8 +5345,8 @@
    "state": null,
    "approx_count": null,
    "companies": 26,
-   "hiring": 6,
-   "open_roles": 66
+   "hiring": 5,
+   "open_roles": 65
   },
   {
    "tag": "SALGBA 2026",
@@ -5630,8 +5630,8 @@
    "state": null,
    "approx_count": null,
    "companies": 35,
-   "hiring": 14,
-   "open_roles": 190
+   "hiring": 13,
+   "open_roles": 189
   },
   {
    "tag": "IAFC FRI 2026",
@@ -6039,8 +6039,8 @@
    "state": null,
    "approx_count": null,
    "companies": 25,
-   "hiring": 7,
-   "open_roles": 320
+   "hiring": 6,
+   "open_roles": 319
   },
   {
    "tag": "NAHRO 2026",
@@ -6149,8 +6149,8 @@
    "state": null,
    "approx_count": null,
    "companies": 146,
-   "hiring": 30,
-   "open_roles": 168
+   "hiring": 29,
+   "open_roles": 165
   },
   {
    "tag": "GMIS International 2026",
@@ -6171,8 +6171,8 @@
    "state": null,
    "approx_count": 36,
    "companies": 17,
-   "hiring": 7,
-   "open_roles": 207
+   "hiring": 6,
+   "open_roles": 206
   },
   {
    "tag": "PTI 2026",
@@ -6216,7 +6216,7 @@
    "approx_count": 80,
    "companies": 27,
    "hiring": 14,
-   "open_roles": 243
+   "open_roles": 240
   },
   {
    "tag": "AJA 2027",
@@ -7436,8 +7436,8 @@
    "state": null,
    "approx_count": null,
    "companies": 163,
-   "hiring": 37,
-   "open_roles": 375
+   "hiring": 36,
+   "open_roles": 374
   },
   {
    "tag": "AAPA 2026",
@@ -7963,8 +7963,8 @@
    "state": null,
    "approx_count": 19,
    "companies": 3,
-   "hiring": 2,
-   "open_roles": 14
+   "hiring": 1,
+   "open_roles": 13
   },
   {
    "tag": "CTAA EXPO 2026",
@@ -8045,8 +8045,8 @@
    "state": null,
    "approx_count": null,
    "companies": 13,
-   "hiring": 4,
-   "open_roles": 31
+   "hiring": 3,
+   "open_roles": 30
   },
   {
    "tag": "SNA ANC 2027",
@@ -9403,15 +9403,15 @@
  "manual_postings": 118,
  "manual_already_fetched": 0,
  "totals": {
-  "postings": 2772,
-  "quota_carrying_postings": 946,
-  "openings": 2383,
-  "quota_carrying": 770,
-  "us": 1546,
-  "non_us": 443,
+  "postings": 2748,
+  "quota_carrying_postings": 922,
+  "openings": 2366,
+  "quota_carrying": 753,
+  "us": 1542,
+  "non_us": 436,
   "families": {
    "engineering": 365,
-   "gtm": 1042,
+   "gtm": 1025,
    "ops": 51,
    "field": 217,
    "ga": 115,
@@ -9423,27 +9423,27 @@
    "policy": 8
   },
   "sectors": {
-   "Public Safety": 366,
-   "Public Works": 182,
+   "Public Safety": 363,
+   "Public Works": 181,
    "Transit & Parking": 231,
-   "General Gov": 719,
-   "Parks & Rec": 30,
+   "General Gov": 711,
+   "Parks & Rec": 29,
    "K-12 Schools": 197,
    "Utilities & Energy": 23,
    "Courts & Justice": 14,
-   "Airports & Aviation": 69,
+   "Airports & Aviation": 68,
    "Health & Human Services": 331,
-   "Higher Education": 217,
+   "Higher Education": 214,
    "Housing & Community Dev": 4
   },
-  "pay_stated": 728,
-  "pay_stated_postings": 833,
+  "pay_stated": 727,
+  "pay_stated_postings": 832,
   "pay_source": {
    "ats": 411,
-   "text": 422
+   "text": 421
   },
-  "jd_read_postings": 1421,
-  "jd_unread_postings": 1351
+  "jd_read_postings": 1410,
+  "jd_unread_postings": 1338
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -12149,6 +12149,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 2
+   },
    "phase_unlisted": 2
   },
   {
@@ -13002,18 +13005,16 @@
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
    "conference": null,
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 2,
+   "offtopic_dropped": 3,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -13027,10 +13028,11 @@
    "source": "direct add",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-08-18",
-   "seller_debut": true,
-   "unread_waiting": 2,
-   "phase_unlisted": 2
+   "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 2
+   },
+   "phase_unlisted": 3
   },
   {
    "id": "econolite",
@@ -14595,7 +14597,6 @@
    "source": "direct add; AWWA ACE 2026; WEFTEC 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -16871,7 +16872,6 @@
    "source": "direct add; GFOA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -18786,7 +18786,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-09-08",
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -19216,7 +19215,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -25281,7 +25279,6 @@
    "source": "ICMA 2025; NACo 2026; ICMA 2026; NLC City Summit 2026; ICC 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -25943,18 +25940,16 @@
     "NSBA 2026"
    ],
    "conference": "ICMA 2025",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 1,
+   "offtopic_dropped": 2,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -25968,8 +25963,11 @@
    "source": "ICMA 2025; 3CMA 2026; NSBA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 1
+   },
+   "phase_unlisted": 2
   },
   {
    "id": "revize",
@@ -29020,7 +29018,6 @@
    "source": "NACo 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -36545,6 +36542,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 2
+   },
    "phase_unlisted": 2
   },
   {
@@ -36874,8 +36874,7 @@
    "posts_at": null,
    "source": "IACP 2026; North Carolina Sheriffs' Association 2026",
    "researched": true,
-   "claimed": null,
-   "unread_waiting": 1
+   "claimed": null
   },
   {
    "id": "veritone",
@@ -36936,18 +36935,16 @@
     "IACP 2026"
    ],
    "conference": "IACP 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 1,
+   "offtopic_dropped": 2,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -36961,8 +36958,11 @@
    "source": "IACP 2026",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-10-09",
-   "unread_waiting": 1
+   "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 1,
+    "abroad": 1
+   }
   },
   {
    "id": "dataminr",
@@ -37417,7 +37417,6 @@
    "source": "IACP 2026; FDIC International 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -38791,7 +38790,6 @@
    "source": "IACP 2026; NSA 2026; ICMA 2026; NLC City Summit 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -39271,7 +39269,6 @@
    "source": "IACP 2026; NSA 2026; APCO 2026; FDIC International 2026; FDIC International 2027",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -39802,7 +39799,6 @@
    "researched": true,
    "claimed": null,
    "checked_by_hand": "2026-09-26",
-   "unread_waiting": 2,
    "phase_unlisted": 2
   },
   {
@@ -41109,7 +41105,10 @@
    "source": "NIGP 2026; GFOA 2026; ASBO School Business 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1
+   "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   }
   },
   {
    "id": "procurated",
@@ -41175,7 +41174,6 @@
    "source": "NIGP 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -45397,6 +45395,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -45996,6 +45997,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -51080,7 +51084,6 @@
    "source": "APTA 2026; IAFC FRI 2026; FDIC International 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -60209,7 +60212,10 @@
    "source": "APTA 2026; AAAE 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1
+   "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   }
   },
   {
    "id": "intelligent-clinical-systems-llc",
@@ -61260,7 +61266,6 @@
    "source": "IACP 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -65563,8 +65568,7 @@
    "posts_at": null,
    "source": "ICMA 2025; NCSEA 2026; NCSEA Policy Forum 2027",
    "researched": null,
-   "claimed": null,
-   "unread_waiting": 1
+   "claimed": null
   },
   {
    "id": "tootris-child-care-solutions",
@@ -68323,6 +68327,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -75897,7 +75904,6 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 7,
    "phase_unlisted": 7
   },
   {
@@ -82023,18 +82029,16 @@
     "IAEM 2026"
    ],
    "conference": "APCO 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "mixed: building and selling at once",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 3,
+   "offtopic_dropped": 4,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -82048,9 +82052,11 @@
    "source": "competitor sweep; APCO 2026; IAEM 2026",
    "researched": null,
    "claimed": null,
-   "read_since": "2026-08-19",
-   "unread_waiting": 3,
-   "phase_unlisted": 3
+   "unread_waiting": 4,
+   "unlisted": {
+    "b2b": 3
+   },
+   "phase_unlisted": 4
   },
   {
    "id": "onsolve",
@@ -84411,7 +84417,6 @@
    "researched": null,
    "claimed": null,
    "checked_by_hand": "2026-09-08",
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -84741,7 +84746,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -84982,7 +84986,6 @@
    "source": "competitor sweep; NASS Winter/Summer 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -90026,7 +90029,6 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -90208,7 +90210,6 @@
    "source": "competitor sweep; CoSN 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -91383,7 +91384,6 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-09-02",
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -91535,7 +91535,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -91604,7 +91603,6 @@
    "source": "competitor sweep; ASBO School Business 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -91662,7 +91660,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -92620,6 +92617,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -94045,18 +94045,16 @@
    "competitors_checked_on": "2026-10-20",
    "conferences": [],
    "conference": null,
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 1,
+   "offtopic_dropped": 2,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -94070,8 +94068,11 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 1
+   },
+   "phase_unlisted": 2
   },
   {
    "id": "cuseum",
@@ -95372,18 +95373,16 @@
     "FDIC International 2026"
    ],
    "conference": "FDIC International 2027",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 2,
+   "offtopic_dropped": 3,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -95397,9 +95396,11 @@
    "source": "competitor sweep; FDIC International 2027; FDIC International 2026",
    "researched": null,
    "claimed": null,
-   "read_since": "2026-08-19",
-   "unread_waiting": 2,
-   "phase_unlisted": 2
+   "unread_waiting": 3,
+   "unlisted": {
+    "b2b": 2
+   },
+   "phase_unlisted": 3
   },
   {
    "id": "beyond-lucid-technologies",
@@ -96104,18 +96105,16 @@
     "Illinois Chapter of APCO 2026"
    ],
    "conference": "APCO 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "building: hiring mostly engineers and product",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 5,
+   "offtopic_dropped": 6,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -96129,9 +96128,11 @@
    "source": "competitor sweep; APCO 2026; Illinois Chapter of APCO 2026",
    "researched": null,
    "claimed": null,
-   "read_since": "2026-08-19",
-   "unread_waiting": 5,
-   "phase_unlisted": 5
+   "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 5
+   },
+   "phase_unlisted": 6
   },
   {
    "id": "geocomm",
@@ -96406,6 +96407,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 6,
+   "unlisted": {
+    "b2b": 6
+   },
    "phase_unlisted": 6
   },
   {
@@ -97272,7 +97276,7 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 3,
+   "unread_waiting": 2,
    "unlisted": {
     "b2b": 2
    }
@@ -97557,7 +97561,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -100485,7 +100488,10 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1
+   "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   }
   },
   {
    "id": "questcdn",
@@ -106968,7 +106974,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -111872,6 +111877,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -115062,18 +115070,16 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 1,
+   "offtopic_dropped": 2,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -115087,8 +115093,11 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 1
+   },
+   "phase_unlisted": 2
   },
   {
    "id": "blip-systems",
@@ -121004,7 +121013,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -127988,7 +127996,6 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-19",
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -130254,6 +130261,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -131214,6 +131224,9 @@
    "researched": null,
    "claimed": null,
    "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 5
+   },
    "phase_unlisted": 5
   },
   {
@@ -133930,7 +133943,6 @@
    "source": "conference sweep: CoSN 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 5,
    "phase_unlisted": 5
   },
   {
@@ -135707,7 +135719,6 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -137152,7 +137163,6 @@
    "source": "conference sweep: CoSN 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -144309,7 +144319,6 @@
    "source": "conference sweep: APHSA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -147312,7 +147321,6 @@
    "source": "conference sweep: CoSN 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -148549,6 +148557,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -149025,6 +149036,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 7
+   },
    "phase_unlisted": 7
   },
   {
@@ -150244,7 +150258,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-09-02",
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -153311,7 +153324,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-09-02",
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -157979,7 +157991,6 @@
    "source": "conference sweep: APHSA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -161456,18 +161467,16 @@
     "PRIMA 2026"
    ],
    "conference": "PRIMA 2026",
-   "open_roles": 1,
-   "open_postings": 6,
-   "quota_roles": 1,
-   "quota_postings": 6,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 3,
+   "offtopic_dropped": 9,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -161481,8 +161490,11 @@
    "source": "conference sweep: PRIMA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 1
+   },
+   "phase_unlisted": 2
   },
   {
    "id": "canva",
@@ -161612,6 +161624,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -161996,18 +162011,18 @@
     "NASCIO 2026"
    ],
    "conference": "NASCIO 2026",
-   "open_roles": 5,
-   "open_postings": 5,
-   "quota_roles": 4,
-   "quota_postings": 4,
+   "open_roles": 2,
+   "open_postings": 2,
+   "quota_roles": 1,
+   "quota_postings": 1,
    "families": {
-    "gtm": 5
+    "gtm": 2
    },
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 8,
+   "offtopic_dropped": 11,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -162021,8 +162036,13 @@
    "source": "conference sweep: NASCIO 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 7,
-   "phase_unlisted": 7
+   "read_since": "2026-10-20",
+   "unread_waiting": 10,
+   "unlisted": {
+    "b2b": 7,
+    "abroad": 3
+   },
+   "phase_unlisted": 10
   },
   {
    "id": "cornerstone-ondemand",
@@ -162805,6 +162825,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 2
+   },
    "phase_unlisted": 2
   },
   {
@@ -164537,18 +164560,16 @@
     "Healthcare IT Connect 2026"
    ],
    "conference": "Healthcare IT Connect 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 7,
+   "offtopic_dropped": 8,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -164562,7 +164583,10 @@
    "source": "conference sweep: Healthcare IT Connect 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6
+   "unread_waiting": 7,
+   "unlisted": {
+    "b2b": 6
+   }
   },
   {
    "id": "zagaran-software",
@@ -165259,18 +165283,16 @@
     "EDUCAUSE 2026"
    ],
    "conference": "EDUCAUSE 2026",
-   "open_roles": 3,
-   "open_postings": 5,
-   "quota_roles": 3,
-   "quota_postings": 5,
-   "families": {
-    "gtm": 3
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 9,
+   "offtopic_dropped": 14,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -165284,8 +165306,12 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 5,
-   "phase_unlisted": 5
+   "unread_waiting": 8,
+   "unlisted": {
+    "b2b": 5,
+    "abroad": 3
+   },
+   "phase_unlisted": 8
   },
   {
    "id": "kaltura-inc",
@@ -174755,7 +174781,6 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-10-30",
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -176102,6 +176127,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -178014,6 +178042,9 @@
    "claimed": null,
    "read_since": "2026-10-25",
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -179605,7 +179636,6 @@
    "source": "research pass: GovTech 100 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -180444,6 +180474,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -180504,6 +180537,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -181570,6 +181606,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -182876,6 +182915,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -185416,18 +185458,16 @@
     "GMIS International 2026"
    ],
    "conference": "GMIS International 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 1,
+   "offtopic_dropped": 2,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -185441,10 +185481,11 @@
    "source": "conference sweep: GMIS International 2026",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-11-15",
-   "seller_debut": true,
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 2,
+   "unlisted": {
+    "b2b": 1
+   },
+   "phase_unlisted": 2
   },
   {
    "id": "boomi",
@@ -187294,6 +187335,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -187665,6 +187709,9 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -189299,7 +189346,6 @@
    "source": "research pass: GovWire 150 (2027)",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -189508,7 +189554,6 @@
    "source": "research pass: GovWire 150 (2027)",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 4,
    "phase_unlisted": 4
   },
   {
@@ -201166,37 +201211,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
-  },
-  {
-   "id": "recycle-track-systems::Strategic Partnership Manager (Key Account Manager)::14018eb7",
-   "opening_id": "recycle-track-systems::Strategic Partnership Manager (Key Account Manager)",
-   "company": "Recycle Track Systems (RTS)",
-   "company_id": "recycle-track-systems",
-   "title": "Strategic Partnership Manager (Key Account Manager)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://ats.rippling.com/rts-careers/jobs",
-   "sector": "Public Works",
-   "category": "Waste & Recycling",
-   "also": null,
-   "first_seen": "2026-12-08",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
   },
   {
    "id": "econolite::Field Service Representative-Carolinas::7d60fa04",
@@ -231957,41 +231971,6 @@
    "opening_locations": 1
   },
   {
-   "id": "social-news-desk::Sales Account Executive::d60eff73",
-   "opening_id": "social-news-desk::Sales Account Executive",
-   "company": "Social News Desk",
-   "company_id": "social-news-desk",
-   "title": "Sales Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "United States",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "USA (Remote)",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2025-12-10",
-   "url": "https://jobs.ashbyhq.com/snd/45a80201-2c9d-49ac-8d07-2758835f1c9a",
-   "sector": "General Gov",
-   "category": "Citizen Services",
-   "also": null,
-   "first_seen": "2026-08-18",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "escribe::Account Executive, eScribe::49892931",
    "opening_id": "escribe::Account Executive, eScribe",
    "company": "eScribe",
@@ -238189,37 +238168,6 @@
    "category": "Police",
    "also": null,
    "first_seen": "2026-11-22",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "veritone::Junior Media Account Executive::db2a97f2",
-   "opening_id": "veritone::Junior Media Account Executive",
-   "company": "Veritone",
-   "company_id": "veritone",
-   "title": "Junior Media Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "junior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "London, UK",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://veritone.wd1.myworkdayjobs.com/en-US/Veritone_Career_Site/job/London-UK/Junior-Media-Account-Executive_R0203",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-11-06",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -245374,37 +245322,6 @@
    "opening_locations": 1
   },
   {
-   "id": "regroup-mass-notification::Saas Account Executive::7b99ec57",
-   "opening_id": "regroup-mass-notification::Saas Account Executive",
-   "company": "Regroup Mass Notification",
-   "company_id": "regroup-mass-notification",
-   "title": "Saas Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://regroup.bamboohr.com/careers/56",
-   "sector": "General Gov",
-   "category": "Citizen Services",
-   "also": null,
-   "first_seen": "2026-10-15",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "iworq-systems::Account Executive - GovTech Software Sales::1240c34c",
    "opening_id": "iworq-systems::Account Executive - GovTech Software Sales",
    "company": "iWorQ Systems",
@@ -247053,37 +246970,6 @@
    "opening_locations": 1
   },
   {
-   "id": "brandkit::B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)::3adffc36",
-   "opening_id": "brandkit::B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)",
-   "company": "Brandkit",
-   "company_id": "brandkit",
-   "title": "B2B SaaS BD/Sales Executive (Hybrid, Base Salary + Commission)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "hybrid",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://brandkit.com/job-sales",
-   "sector": "Parks & Rec",
-   "category": "Destination Marketing & Tourism",
-   "also": null,
-   "first_seen": "2026-11-30",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "ifs::Regional Account Executive, Energy & Utilities - EAM, Field Service Management::4b4f27c4",
    "opening_id": "ifs::Regional Account Executive, Energy & Utilities - EAM, Field Service Management",
    "company": "IFS (Ultimo)",
@@ -247189,37 +247075,6 @@
    "opening_locations": 1
   },
   {
-   "id": "handtevy::Mid-Market Account Executive::764aa564",
-   "opening_id": "handtevy::Mid-Market Account Executive",
-   "company": "Handtevy",
-   "company_id": "handtevy",
-   "title": "Mid-Market Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://handtevy.bamboohr.com/careers/110",
-   "sector": "Public Safety",
-   "category": "EMS",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "tablet-command::Regional Account Executive::1ec1152f",
    "opening_id": "tablet-command::Regional Account Executive",
    "company": "Tablet Command",
@@ -247291,47 +247146,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0
-  },
-  {
-   "id": "intrado-life-safety::Sales Account Executive::e2dbb258",
-   "opening_id": "intrado-life-safety::Sales Account Executive",
-   "company": "Intrado Life & Safety",
-   "company_id": "intrado-life-safety",
-   "title": "Sales Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": {
-    "min": 90000,
-    "max": 100000,
-    "currency": "USD",
-    "period": "year",
-    "source": "text",
-    "raw": "between $90,000 and $100,000"
-   },
-   "comp_floor": 90000,
-   "comp_period": "year",
-   "posted": "2026-11-03",
-   "url": "https://careers-intrado.icims.com/jobs/4689/login",
-   "sector": "Public Safety",
-   "category": "EMS",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
   },
   {
    "id": "spothero::Corporate Counsel, Public Sector & Regulatory::91fe12cf",
@@ -262556,40 +262370,6 @@
    "category": "Transportation",
    "also": null,
    "first_seen": "2026-12-08",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "veovo::Sales Director Americas::ebd1ad13",
-   "opening_id": "veovo::Sales Director Americas",
-   "company": "Veovo",
-   "company_id": "veovo",
-   "title": "Sales Director Americas",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "US-based within the East Coast region",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "US-based within the East Coast region, United States",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://gentrack.bamboohr.com/careers/1400",
-   "sector": "Airports & Aviation",
-   "category": "Terminal & Passenger Experience",
-   "also": null,
-   "first_seen": "2026-09-08",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -278043,192 +277823,6 @@
    "opening_locations": 1
   },
   {
-   "id": "blr::Strategic Learning Partner (Sales Account Executive)::7ac9abe7",
-   "opening_id": "blr::Strategic Learning Partner (Sales Account Executive)",
-   "company": "BLR",
-   "company_id": "blr",
-   "title": "Strategic Learning Partner (Sales Account Executive)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://simplifycompliance.applytojob.com/apply/22SWTUNQgy/Strategic-Learning-Partner-Sales-Account-Executive",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 6,
-   "opening_locations": 0
-  },
-  {
-   "id": "blr::Strategic Learning Partner (Sales Account Executive)::9387bba5",
-   "opening_id": "blr::Strategic Learning Partner (Sales Account Executive)",
-   "company": "BLR",
-   "company_id": "blr",
-   "title": "Strategic Learning Partner (Sales Account Executive)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://simplifycompliance.applytojob.com/apply/uHtrBdsE42/Strategic-Learning-Partner-Sales-Account-Executive",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 6,
-   "opening_locations": 0
-  },
-  {
-   "id": "blr::Strategic Learning Partner (Sales Account Executive)::cc098259",
-   "opening_id": "blr::Strategic Learning Partner (Sales Account Executive)",
-   "company": "BLR",
-   "company_id": "blr",
-   "title": "Strategic Learning Partner (Sales Account Executive)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://simplifycompliance.applytojob.com/apply/VbxmndCNhN/Strategic-Learning-Partner-Sales-Account-Executive",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 6,
-   "opening_locations": 0
-  },
-  {
-   "id": "blr::Strategic Learning Partner (Sales Account Executive)::c9ae8217",
-   "opening_id": "blr::Strategic Learning Partner (Sales Account Executive)",
-   "company": "BLR",
-   "company_id": "blr",
-   "title": "Strategic Learning Partner (Sales Account Executive)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://simplifycompliance.applytojob.com/apply/R9iM7Z36FK/Strategic-Learning-Partner-Sales-Account-Executive",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 6,
-   "opening_locations": 0
-  },
-  {
-   "id": "blr::Strategic Learning Partner (Sales Account Executive)::c1d7a5bf",
-   "opening_id": "blr::Strategic Learning Partner (Sales Account Executive)",
-   "company": "BLR",
-   "company_id": "blr",
-   "title": "Strategic Learning Partner (Sales Account Executive)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://simplifycompliance.applytojob.com/apply/jPuTQ02us9/Strategic-Learning-Partner-Sales-Account-Executive",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 6,
-   "opening_locations": 0
-  },
-  {
-   "id": "blr::Strategic Learning Partner (Sales Account Executive)::03aca3f4",
-   "opening_id": "blr::Strategic Learning Partner (Sales Account Executive)",
-   "company": "BLR",
-   "company_id": "blr",
-   "title": "Strategic Learning Partner (Sales Account Executive)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://simplifycompliance.applytojob.com/apply/pbBcWmln9V/Strategic-Learning-Partner-Sales-Account-Executive",
-   "sector": "General Gov",
-   "category": "HR & Workforce",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 6,
-   "opening_locations": 0
-  },
-  {
    "id": "cloudera::Account Executive - SLED::f700ff73",
    "opening_id": "cloudera::Account Executive - SLED",
    "company": "Cloudera",
@@ -278322,38 +277916,6 @@
    "opening_locations": 1
   },
   {
-   "id": "coreview::Channel Account Manager - Benelux/Nordics::95726738",
-   "opening_id": "coreview::Channel Account Manager - Benelux/Nordics",
-   "company": "CoreView",
-   "company_id": "coreview",
-   "title": "Channel Account Manager - Benelux/Nordics",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote - EMEA",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-09-23",
-   "url": "https://job-boards.greenhouse.io/coreview/jobs/4407080009",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "coreview::Channel Account Manager- West::6c36360c",
    "opening_id": "coreview::Channel Account Manager- West",
    "company": "CoreView",
@@ -278381,70 +277943,6 @@
    "category": "IT & AI Platforms",
    "also": null,
    "first_seen": "2026-10-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "coreview::Enterprise Account Executive - Italy::3dfdf195",
-   "opening_id": "coreview::Enterprise Account Executive - Italy",
-   "company": "CoreView",
-   "company_id": "coreview",
-   "title": "Enterprise Account Executive - Italy",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Italy",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-09-23",
-   "url": "https://job-boards.greenhouse.io/coreview/jobs/4407125009",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "coreview::Enterprise Account Executive - UK/Northern Europe::e9b27faa",
-   "opening_id": "coreview::Enterprise Account Executive - UK/Northern Europe",
-   "company": "CoreView",
-   "company_id": "coreview",
-   "title": "Enterprise Account Executive - UK/Northern Europe",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "United Kingdom",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-25",
-   "url": "https://job-boards.greenhouse.io/coreview/jobs/4519083009",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-25",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -282293,37 +281791,6 @@
    "opening_locations": 1
   },
   {
-   "id": "smarty::Enterprise Account Executive::63c36894",
-   "opening_id": "smarty::Enterprise Account Executive",
-   "company": "smarty",
-   "company_id": "smarty",
-   "title": "Enterprise Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://ats.rippling.com/smarty/jobs",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-10-20",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "hyland::Account Executive - Education::9ee8c73d",
    "opening_id": "hyland::Account Executive - Education",
    "company": "Hyland",
@@ -282416,181 +281883,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 0
-  },
-  {
-   "id": "kahoot::Account Executive (UK)::2060830f",
-   "opening_id": "kahoot::Account Executive (UK)",
-   "company": "Kahoot!",
-   "company_id": "kahoot",
-   "title": "Account Executive (UK)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Copenhagen",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Copenhagen",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-20",
-   "url": "https://apply.workable.com/j/72D8850967",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "kahoot::Account Executive (UK)::c2f9825e",
-   "opening_id": "kahoot::Account Executive (UK)",
-   "company": "Kahoot!",
-   "company_id": "kahoot",
-   "title": "Account Executive (UK)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Oslo",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Oslo",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-11-20",
-   "url": "https://apply.workable.com/j/72D8850967",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "kahoot::Sales Executive SME (French-speaking)::90e16fdb",
-   "opening_id": "kahoot::Sales Executive SME (French-speaking)",
-   "company": "Kahoot!",
-   "company_id": "kahoot",
-   "title": "Sales Executive SME (French-speaking)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Copenhagen",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Copenhagen",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-05-18",
-   "url": "https://apply.workable.com/j/F5C99DA5FC",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "kahoot::Sales Executive SME (French-speaking)::06ca1e57",
-   "opening_id": "kahoot::Sales Executive SME (French-speaking)",
-   "company": "Kahoot!",
-   "company_id": "kahoot",
-   "title": "Sales Executive SME (French-speaking)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Oslo",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Oslo",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-05-18",
-   "url": "https://apply.workable.com/j/F5C99DA5FC",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 2,
-   "opening_locations": 2
-  },
-  {
-   "id": "kahoot::Senior Account Executive, Education (France)::2d3dbffc",
-   "opening_id": "kahoot::Senior Account Executive, Education (France)",
-   "company": "Kahoot!",
-   "company_id": "kahoot",
-   "title": "Senior Account Executive, Education (France)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": {
-    "city": "Paris",
-    "state": null
-   },
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Paris",
-   "is_us": false,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-06-01",
-   "url": "https://apply.workable.com/j/629067C10D",
-   "sector": "Higher Education",
-   "category": "IT & Administration",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
   },
   {
    "id": "kaltura-inc::Enterprise Account Executive, Education::22df09b8",
@@ -286824,38 +286116,6 @@
    "category": "Grid & Energy",
    "also": null,
    "first_seen": "2026-11-01",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "blumira::Channel Account Manager::8f3704e8",
-   "opening_id": "blumira::Channel Account Manager",
-   "company": "Blumira",
-   "company_id": "blumira",
-   "title": "Channel Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote, United States",
-   "is_us": true,
-   "jd_seen": true,
-   "comp": null,
-   "posted": "2026-12-07",
-   "url": "https://job-boards.greenhouse.io/blumira/jobs/6282530004",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-12-08",
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
@@ -296519,7 +295779,7 @@
   "unchecked": 114
  },
  "redrawn": {
-  "at": "2026-12-09T05:35:12Z",
-  "inputs": "ee2d04a23deda6b0fb537f8c06a8bb8f16396dcdd43e10ea538cc774a466be23"
+  "at": "2026-12-09T06:11:21Z",
+  "inputs": "69ea8db624a1fff8329d4c35f3244ddffd36a2ef82c2367562fcb9b7cfe6cf68"
  }
 }

@@ -715,10 +715,10 @@
  },
  "ookla::Sales Director - ANZA": {
   "verdict": "UNCLEAR",
-  "why": "No ad in the feed and the posting page was not read (read budget of 20 pages spent on other items); title alone does not settle the buyer. Title places it in Australia/New Zealand, outside the US whatever the buyer.",
-  "quote": "Title \"ANZA\"",
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "FEDERAL not shown by the role's own words, so unclear: The role is explicitly territorial to ANZA (Australia/New Zealand), selling to telecom operators, regulators and government agencies in that region; this is foreign government/business sales, out of scope for a US SLED board regardless of the mixed buyer base.",
+  "quote": null,
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "ookla::Sales Director - Enterprise": {
   "verdict": "B2B",
@@ -2164,10 +2164,10 @@
  },
  "wps-parking-solutions::Regional Sales Representative": {
   "verdict": "MIXED",
-  "why": "Regional rep for parking equipment sold to airports, cities and private operators alike. Not read.",
-  "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "why": "The posting states WPS USA Corp, the entity this regional role sells for, supports government, institutional and commercial customers, which is a direct quote from the role's own ad naming public-sector buyers alongside private ones.",
+  "quote": "WPS USA Corp supports government, institutional and commercial customers.",
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "senstar::Regional Sales Manager - Northwestern US": {
   "verdict": "UNCLEAR",
@@ -3325,18 +3325,18 @@
   "by": "agent:sled-review-2026-10-27"
  },
  "inveris-training-solutions::Sales Account Executive": {
-  "verdict": "SLED",
-  "why": "Training-systems vendor whose territory AEs sell to law enforcement agencies. The vendor also has military (federal) customers.",
+  "verdict": "UNCLEAR",
+  "why": "Generic Account Executive title at a company that sells to Defense, Public Safety and Commercial markets, with no segment specified in this ad; cannot tell if this seat is public safety, defense or commercial.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "inveris-training-solutions::Sales Account Executive - U.S. Northeast": {
-  "verdict": "SLED",
-  "why": "Regional territory AE at a law-enforcement training vendor.",
+  "verdict": "UNCLEAR",
+  "why": "Regional AE title with no market segment named; the ad does not specify whether this territory is Public Safety, Defense, or Commercial.",
   "quote": null,
-  "on": "2026-10-27",
-  "by": "agent:sled-review-2026-10-27"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "monday-com::Account Executive Mid-Market": {
   "verdict": "B2B",
@@ -5874,10 +5874,10 @@
  },
  "haivision::Sr. Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "agree (page re-read): the first 6,000 characters are only site menus. They list Government and Public Safety alongside Broadcast, Defense, Finance & Banking and Energy & Utilities, so a generic title with no ad text stays unsettled.",
+  "why": "Page content is only site navigation/menu listing multiple industries (Government, Public Safety, Broadcast, Defense, Finance, Energy) with no role-specific ad text to settle the buyer segment.",
   "quote": null,
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "halcyon::Enterprise Account Executive": {
   "verdict": "UNCLEAR",
@@ -6392,10 +6392,10 @@
  },
  "rhombus-systems::Channel Account Manager - East": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The ad names only reseller partners in the Northeast and never the end buyers. The vendor sells to schools, public agencies and businesses alike, so nothing settles it.",
-  "quote": "develop and nurture a defined set of reseller partners",
-  "on": "2026-11-19",
-  "by": "agent:scope-review-2026-11-19"
+  "why": "The ad only describes managing reseller partners and never names the end buyers or sectors sold into, so it does not settle whether this is SLED-facing at a mixed-buyer company.",
+  "quote": null,
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "rhombus-systems::Enterprise Account Executive - HQ": {
   "verdict": "B2B",
@@ -7190,17 +7190,17 @@
  },
  "atlassian::Enterprise sales solutions and Atlassian's future": {
   "verdict": "UNCLEAR",
-  "why": "Agree. This is not a job opening. The link is a careers-blog article that now redirects to Atlassian's candidate resource hub, so there is no role or buyer to judge. The owner may want to drop it as a non-opening rather than as B2B.",
+  "why": "This is not a job opening but a redirected careers-blog page with generic product navigation; there is no role or buyer to judge and the company is held until read.",
   "quote": null,
-  "on": "2026-11-21",
-  "by": "agent:scope-review-2026-11-21"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "atlassian::Scaling to enterprise: how you can impact our approach to enterprise sales": {
   "verdict": "UNCLEAR",
-  "why": "Agree. This is not a job opening. The link is a careers-blog article that now redirects to Atlassian's candidate resource hub, so there is no role or buyer to judge. The owner may want to drop it as a non-opening rather than as B2B.",
+  "why": "This is not a job opening but a redirected careers-blog page with generic product navigation; there is no role or buyer to judge and the company is held until read.",
   "quote": null,
-  "on": "2026-11-21",
-  "by": "agent:scope-review-2026-11-21"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "badger-meter::Account Manager- Private Water": {
   "verdict": "B2B",
@@ -7708,10 +7708,10 @@
  },
  "t2-systems::Channel Sales Manager": {
   "verdict": "UNCLEAR",
-  "why": "Agree. The role recruits and manages 'Resellers and Operators' and says 'Experience as a Parking Operator a plus'. Those partners are businesses, but the ad never names the end buyers, and T2 sells to universities and cities as well as private parking. The ad does not settle it.",
+  "why": "The role manages channel partners, resellers, and operators but never names the end buyers (government or commercial), so it does not settle the question.",
   "quote": null,
-  "on": "2026-11-21",
-  "by": "agent:scope-review-2026-11-21"
+  "on": "2026-12-09",
+  "by": "agent:role-review-ci-2026-12-09"
  },
  "t2-systems::Regional Sales Manager": {
   "verdict": "SLED",
