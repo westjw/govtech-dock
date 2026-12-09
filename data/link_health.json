@@ -1,9 +1,10 @@
 {
- "checked_on": "2026-12-02",
+ "checked_on": "2026-12-09",
  "counts": {
-  "moved": 145,
-  "ok": 2963,
-  "unread": 273
+  "moved": 147,
+  "ok": 2994,
+  "spam": 2,
+  "unread": 278
  },
  "links": {
   "365labs": [
@@ -22,6 +23,16 @@
     "status": 502,
     "title": "",
     "url": "https://www.365labs.com/careers"
+   }
+  ],
+  "aatral-vr-ar-training": [
+   {
+    "field": "board",
+    "final": "https://aatral.io/careers/",
+    "kind": "spam",
+    "status": 200,
+    "title": "ASIA200 : Ulasan Umum tentang Togel untuk Pembaca dalam Tinjauan Umum x asia200",
+    "url": "https://aatral.io/careers/"
    }
   ],
   "abilis-solutions": [
@@ -151,7 +162,7 @@
     "status": null,
     "title": "",
     "url": "https://alcherax.com",
-    "why": "secure connection failed"
+    "why": "connection dropped"
    }
   ],
   "alertsense": [
@@ -173,16 +184,6 @@
     "status": 200,
     "title": "Almaviva - Home page",
     "url": "https://www.almaviva.it"
-   }
-  ],
-  "altumint-inc": [
-   {
-    "field": "board",
-    "final": "https://altumint.com/careers/",
-    "kind": "unread",
-    "status": 404,
-    "title": "",
-    "url": "https://altumint.com/careers/"
    }
   ],
   "am": [
@@ -260,6 +261,16 @@
     "why": "timed out"
    }
   ],
+  "apx-data": [
+   {
+    "field": "website",
+    "final": "https://www.apxdata.com",
+    "kind": "unread",
+    "status": 500,
+    "title": "",
+    "url": "https://www.apxdata.com"
+   }
+  ],
   "aquarius-spectrum": [
    {
     "field": "website",
@@ -293,7 +304,7 @@
     "field": "website",
     "final": "https://www.aspentech.com/en/products/digital-grid-management",
     "kind": "unread",
-    "status": 403,
+    "status": 500,
     "title": "",
     "url": "https://www.aspentech.com/en/products/digital-grid-management"
    }
@@ -367,7 +378,7 @@
     "status": null,
     "title": "",
     "url": "https://www.avuetech.com",
-    "why": "secure connection failed"
+    "why": "connection dropped"
    }
   ],
   "axiom-cemetery-management-solutions": [
@@ -585,16 +596,6 @@
     "why": "connection dropped"
    }
   ],
-  "canonical": [
-   {
-    "field": "website",
-    "final": "https://canonical.com/",
-    "kind": "unread",
-    "status": 503,
-    "title": "",
-    "url": "https://canonical.com/"
-   }
-  ],
   "canva": [
    {
     "field": "website",
@@ -645,6 +646,17 @@
     "title": "",
     "url": "https://castus.tv",
     "why": "connection dropped"
+   }
+  ],
+  "catapult-ems": [
+   {
+    "field": "website",
+    "final": "https://catapultems.com",
+    "kind": "unread",
+    "status": null,
+    "title": "",
+    "url": "https://catapultems.com",
+    "why": "timed out"
    }
   ],
   "causeway-one-network": [
@@ -832,6 +844,26 @@
     "url": "https://www.comsof.com"
    }
   ],
+  "concourse-tech": [
+   {
+    "field": "website",
+    "final": "https://concoursetech.com",
+    "kind": "unread",
+    "status": 429,
+    "title": "",
+    "url": "https://concoursetech.com"
+   }
+  ],
+  "connx": [
+   {
+    "field": "board",
+    "final": "https://connxai.com/careers",
+    "kind": "unread",
+    "status": 404,
+    "title": "",
+    "url": "https://connxai.com/careers"
+   }
+  ],
   "consat": [
    {
     "field": "board",
@@ -862,6 +894,16 @@
     "url": "https://coprocure.us"
    }
   ],
+  "cotiviti": [
+   {
+    "field": "website",
+    "final": "https://www.structurehealth.com/",
+    "kind": "moved",
+    "status": 200,
+    "title": "Structure Health I The Healthcare Infrastructure Company",
+    "url": "https://www.cotiviti.com/"
+   }
+  ],
   "courbanize": [
    {
     "field": "website",
@@ -887,6 +929,11 @@
     "field": "website",
     "final": "https://www.ctsoftware.com",
     "kind": "unread",
+    "plain_http": {
+     "final": "http://www.ctsoftware.com/",
+     "kind": "ok",
+     "title": "Web Page Under Construction"
+    },
     "status": null,
     "title": "",
     "url": "https://www.ctsoftware.com",
@@ -912,6 +959,16 @@
     "status": 404,
     "title": "",
     "url": "https://www.daifuku.com/airport/"
+   }
+  ],
+  "datacampus": [
+   {
+    "field": "website",
+    "final": "https://www.datacampus.com/",
+    "kind": "moved",
+    "status": 200,
+    "title": "DataCampus - The Data Platform for Higher Education",
+    "url": "https://hidatacampus.com"
    }
   ],
   "daxko": [
@@ -1056,7 +1113,7 @@
     "final": "https://zhone.com/",
     "kind": "moved",
     "status": 200,
-    "title": "Gigabit Connectivity Everywhere - Zhone",
+    "title": "Powering the Future of Connectivity - Zhone",
     "url": "https://www.dzsi.com"
    }
   ],
@@ -1086,22 +1143,6 @@
     "status": 200,
     "title": "Jobs at Brivo | Brivo Careers",
     "url": "https://een.com/careers"
-   }
-  ],
-  "ease-health": [
-   {
-    "field": "website",
-    "final": "https://easehealth.com",
-    "kind": "unread",
-    "plain_http": {
-     "final": "https://easehealth.com/",
-     "kind": "ok",
-     "title": "Behavioral Health Software for CRM, EHR & Billing | Ease Health"
-    },
-    "status": null,
-    "title": "",
-    "url": "https://easehealth.com",
-    "why": "connection dropped"
    }
   ],
   "easyvote-solutions": [
@@ -1189,7 +1230,7 @@
     "final": "https://www.escapetech.com",
     "kind": "unread",
     "plain_http": {
-     "final": "https://www.frontlineeducation.com/escape",
+     "final": "https://www.frontlineeducation.com/escape/",
      "kind": "moved",
      "title": "Escape Technology, now part of Frontline Education"
     },
@@ -1237,7 +1278,31 @@
     "url": "https://www.evolvtechnology.com/careers"
    }
   ],
+  "exodigo": [
+   {
+    "field": "website",
+    "final": "https://www.exodigo.com",
+    "kind": "unread",
+    "status": 429,
+    "title": "",
+    "url": "https://www.exodigo.com"
+   }
+  ],
   "faster": [
+   {
+    "field": "website",
+    "final": "https://fasterasset.com",
+    "kind": "unread",
+    "plain_http": {
+     "final": "https://fasterasset.com/",
+     "kind": "ok",
+     "title": "FASTER | Fleet Management Software Solutions"
+    },
+    "status": null,
+    "title": "",
+    "url": "https://fasterasset.com",
+    "why": "timed out"
+   },
    {
     "field": "board",
     "final": "https://fasterasset.com/careers",
@@ -1297,6 +1362,16 @@
     "url": "https://www.gofmx.com"
    }
   ],
+  "fortem-technologies": [
+   {
+    "field": "board",
+    "final": "https://www.linkedin.com/jobs/search/?currentJobId=2980017271&f_C=10640207&geoId=92000000",
+    "kind": "unread",
+    "status": 429,
+    "title": "",
+    "url": "https://www.linkedin.com/jobs/search/?currentJobId=2980017271&f_C=10640207&geoId=92000000"
+   }
+  ],
   "frogparking": [
    {
     "field": "website",
@@ -1353,22 +1428,6 @@
     "status": 200,
     "title": "Civix | Transforming the Public Sector",
     "url": "https://www.gcrincorporated.com"
-   }
-  ],
-  "gecko": [
-   {
-    "field": "website",
-    "final": "https://www.geckoengage.com",
-    "kind": "unread",
-    "plain_http": {
-     "final": "https://geckoengage.com/",
-     "kind": "ok",
-     "title": "CRM built for Student Engagement backed by AI | Gecko"
-    },
-    "status": null,
-    "title": "",
-    "url": "https://www.geckoengage.com",
-    "why": "connection dropped"
    }
   ],
   "general-code": [
@@ -1468,6 +1527,16 @@
     "status": 403,
     "title": "",
     "url": "https://www.govdeals.com"
+   }
+  ],
+  "government-window": [
+   {
+    "field": "board",
+    "final": "https://www.governmentwindow.com/careers.html",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://www.governmentwindow.com/careers.html"
    }
   ],
   "govos": [
@@ -1648,6 +1717,22 @@
     "url": "https://hidglobal.com"
    }
   ],
+  "hitachi-energy": [
+   {
+    "field": "board",
+    "final": "https://www.hitachienergy.com/careers/",
+    "kind": "unread",
+    "plain_http": {
+     "final": "https://www.hitachienergy.com/careers",
+     "kind": "ok",
+     "title": "Careers | Hitachi Energy"
+    },
+    "status": null,
+    "title": "",
+    "url": "https://www.hitachienergy.com/careers/",
+    "why": "timed out"
+   }
+  ],
   "holon": [
    {
     "field": "website",
@@ -1707,17 +1792,6 @@
     "url": "https://identakid.com"
    }
   ],
-  "ier": [
-   {
-    "field": "website",
-    "final": "https://www.ier.com",
-    "kind": "unread",
-    "status": null,
-    "title": "",
-    "url": "https://www.ier.com",
-    "why": "timed out"
-   }
-  ],
   "ifs": [
    {
     "field": "website",
@@ -1731,10 +1805,10 @@
   "imagesoft": [
    {
     "field": "website",
-    "final": "https://partners.i3verticals.com/",
+    "final": "https://www.i3verticals.com/",
     "kind": "moved",
     "status": 200,
-    "title": "i3 Verticals Partners",
+    "title": "Software Solutions at i3 Verticals",
     "url": "https://imagesoftinc.com"
    }
   ],
@@ -1784,6 +1858,24 @@
     "status": 200,
     "title": "Command and Planning Solution | Omnigo",
     "url": "https://www.irtsoftware.com"
+   }
+  ],
+  "inctrl-solutions": [
+   {
+    "field": "website",
+    "final": "https://inctrl.com/",
+    "kind": "unread",
+    "status": 503,
+    "title": "",
+    "url": "https://inctrl.com/"
+   },
+   {
+    "field": "board",
+    "final": "https://inctrl.com/careers/",
+    "kind": "unread",
+    "status": 503,
+    "title": "",
+    "url": "https://inctrl.com/careers/"
    }
   ],
   "infrahub": [
@@ -1887,17 +1979,6 @@
     "title": "",
     "url": "https://itcurves.net",
     "why": "certificate is for another address"
-   }
-  ],
-  "ito-health": [
-   {
-    "field": "website",
-    "final": "https://www.itohealth.org",
-    "kind": "unread",
-    "status": null,
-    "title": "",
-    "url": "https://www.itohealth.org",
-    "why": "connection dropped"
    }
   ],
   "iworq-systems": [
@@ -2331,6 +2412,16 @@
     "url": "https://www.mprest.com/"
    }
   ],
+  "mtw-solutions-llc": [
+   {
+    "field": "board",
+    "final": "https://www.mtwsolutions.com/about/careers",
+    "kind": "unread",
+    "status": 404,
+    "title": "",
+    "url": "https://www.mtwsolutions.com/about/careers"
+   }
+  ],
   "mutualink": [
    {
     "field": "website",
@@ -2349,17 +2440,6 @@
     "status": 200,
     "title": "MyGovernmentOnline (MGO) \u2014 Permitting, Code Enforcement & Public Works",
     "url": "https://www.mygovernmentonline.org"
-   }
-  ],
-  "myvolunteer": [
-   {
-    "field": "website",
-    "final": "https://myvolunteer.com",
-    "kind": "unread",
-    "status": null,
-    "title": "",
-    "url": "https://myvolunteer.com",
-    "why": "certificate not trusted"
    }
   ],
   "navblue": [
@@ -2406,22 +2486,6 @@
     "status": 403,
     "title": "",
     "url": "https://www.necam.com"
-   }
-  ],
-  "nectir": [
-   {
-    "field": "website",
-    "final": "https://www.nectir.io",
-    "kind": "unread",
-    "plain_http": {
-     "final": "https://www.nectir.io/",
-     "kind": "ok",
-     "title": "Nectir AI \u2014 AI Assistants for Higher Ed and High Schools | Nectir"
-    },
-    "status": null,
-    "title": "",
-    "url": "https://www.nectir.io",
-    "why": "connection dropped"
    }
   ],
   "neology": [
@@ -2512,6 +2576,16 @@
     "url": "https://nordsense.com/job"
    }
   ],
+  "northwoods": [
+   {
+    "field": "website",
+    "final": "https://teamnorthwoods.com",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://teamnorthwoods.com"
+   }
+  ],
   "notraffic": [
    {
     "field": "website",
@@ -2542,6 +2616,16 @@
     "title": "",
     "url": "https://numina.co",
     "why": "certificate is for another address"
+   }
+  ],
+  "nuvei": [
+   {
+    "field": "website",
+    "final": "https://www.nuvei.com/",
+    "kind": "spam",
+    "status": 200,
+    "title": "Nuvei | The infrastructure for every payment, everywhere",
+    "url": "https://www.nuvei.com"
    }
   ],
   "nwave-technologies": [
@@ -2634,6 +2718,16 @@
     "url": "https://www.ospinsight.com"
    }
   ],
+  "paradigm-software-llc": [
+   {
+    "field": "board",
+    "final": "https://www.paradigmsoftware.com/Company/Careers",
+    "kind": "unread",
+    "status": 404,
+    "title": "",
+    "url": "https://www.paradigmsoftware.com/Company/Careers"
+   }
+  ],
   "park-assist": [
    {
     "field": "website",
@@ -2683,6 +2777,22 @@
     "url": "https://passportworkforce.com/careers"
    }
   ],
+  "peregrine": [
+   {
+    "field": "website",
+    "final": "https://www.peregrine.io",
+    "kind": "unread",
+    "plain_http": {
+     "final": "https://peregrine.io/",
+     "kind": "ok",
+     "title": "Peregrine data integration platform"
+    },
+    "status": null,
+    "title": "",
+    "url": "https://www.peregrine.io",
+    "why": "connection dropped"
+   }
+  ],
   "pikmykid": [
    {
     "field": "board",
@@ -2722,6 +2832,16 @@
     "title": "",
     "url": "https://www.platinumtr.com",
     "why": "timed out"
+   }
+  ],
+  "playeasy": [
+   {
+    "field": "website",
+    "final": "https://www.playeasy.com",
+    "kind": "unread",
+    "status": 403,
+    "title": "",
+    "url": "https://www.playeasy.com"
    }
   ],
   "point": [
@@ -2818,7 +2938,7 @@
     "final": "https://job-boards.greenhouse.io/axon?gh_src=cnbcaz9k3us&keyword=Prepared",
     "kind": "moved",
     "status": 200,
-    "title": "page_title",
+    "title": "Jobs at Axon",
     "url": "https://www.prepared911.com/careers"
    }
   ],
@@ -2864,6 +2984,14 @@
    }
   ],
   "projectmates": [
+   {
+    "field": "website",
+    "final": "https://www.projectmates.com",
+    "kind": "unread",
+    "status": 502,
+    "title": "",
+    "url": "https://www.projectmates.com"
+   },
    {
     "field": "board",
     "final": "https://www.projectmates.com/careers",
@@ -2988,22 +3116,6 @@
     "status": 200,
     "title": "ReadSpeaker",
     "url": "https://www.readspeaker.com/careers/"
-   }
-  ],
-  "ready-net": [
-   {
-    "field": "website",
-    "final": "https://ready.net",
-    "kind": "unread",
-    "plain_http": {
-     "final": "https://ready.net/",
-     "kind": "ok",
-     "title": "AI-Ready Infrastructure & Services | Ready.net"
-    },
-    "status": null,
-    "title": "",
-    "url": "https://ready.net",
-    "why": "connection dropped"
    }
   ],
   "rec1": [
@@ -3382,22 +3494,6 @@
     "url": "https://www.aristotlek12.com"
    }
   ],
-  "sewerai": [
-   {
-    "field": "website",
-    "final": "https://www.sewerai.com",
-    "kind": "unread",
-    "plain_http": {
-     "final": "https://www.sewerai.com/",
-     "kind": "ok",
-     "title": "SewerAI | Command the Underground"
-    },
-    "status": null,
-    "title": "",
-    "url": "https://www.sewerai.com",
-    "why": "connection dropped"
-   }
-  ],
   "shakespeare-composite-structures": [
    {
     "field": "website",
@@ -3424,6 +3520,17 @@
     "status": 404,
     "title": "",
     "url": "https://sifinetworks.com/corporate/available-career-opportunities-sifi-networks"
+   }
+  ],
+  "simtech-solutions": [
+   {
+    "field": "website",
+    "final": "https://www.simtechsolutions.com",
+    "kind": "unread",
+    "status": null,
+    "title": "",
+    "url": "https://www.simtechsolutions.com",
+    "why": "timed out"
    }
   ],
   "sirsidynix": [
@@ -3454,6 +3561,16 @@
     "status": 403,
     "title": "",
     "url": "https://www.smartmatic.com"
+   }
+  ],
+  "smowl": [
+   {
+    "field": "website",
+    "final": "https://smowl.net",
+    "kind": "unread",
+    "status": 520,
+    "title": "",
+    "url": "https://smowl.net"
    }
   ],
   "snowflake": [
@@ -3592,18 +3709,10 @@
   ],
   "streametric": [
    {
-    "field": "website",
-    "final": "https://streametric.io",
-    "kind": "unread",
-    "status": 403,
-    "title": "",
-    "url": "https://streametric.io"
-   },
-   {
     "field": "board",
     "final": "https://streametric.io/careers",
     "kind": "unread",
-    "status": 403,
+    "status": 404,
     "title": "",
     "url": "https://streametric.io/careers"
    }
@@ -3772,22 +3881,6 @@
     "why": "connection dropped"
    }
   ],
-  "systems-software": [
-   {
-    "field": "website",
-    "final": "https://ssivt.com",
-    "kind": "unread",
-    "plain_http": {
-     "final": "https://ssivt.com/",
-     "kind": "ok",
-     "title": "Utility CIS & Billing Software | Systems & Software"
-    },
-    "status": null,
-    "title": "",
-    "url": "https://ssivt.com",
-    "why": "connection dropped"
-   }
-  ],
   "tarana-wireless": [
    {
     "field": "website",
@@ -3808,20 +3901,14 @@
     "url": "https://flir.com"
    }
   ],
-  "thinkverse": [
+  "thales": [
    {
     "field": "website",
-    "final": "https://www.thinkverse.com",
+    "final": "https://thalesgroup.com",
     "kind": "unread",
-    "plain_http": {
-     "final": "https://www.thinkverse.com/",
-     "kind": "ok",
-     "title": "Thinkverse | AI Math Tutor & Teaching Assistant"
-    },
-    "status": null,
+    "status": 403,
     "title": "",
-    "url": "https://www.thinkverse.com",
-    "why": "connection dropped"
+    "url": "https://thalesgroup.com"
    }
   ],
   "thoroughtec-simulation-usa-inc": [
@@ -3919,15 +4006,10 @@
     "field": "website",
     "final": "https://www.turbodata.com",
     "kind": "unread",
-    "plain_http": {
-     "final": "http://www.turbodata.com/",
-     "kind": "ok",
-     "title": "Turbo Data Systems | Citation processing and enforcement"
-    },
     "status": null,
     "title": "",
     "url": "https://www.turbodata.com",
-    "why": "certificate not trusted"
+    "why": "timed out"
    }
   ],
   "twiage": [
@@ -4058,22 +4140,6 @@
     "why": "timed out"
    }
   ],
-  "verdant": [
-   {
-    "field": "website",
-    "final": "https://www.verdantapp.com",
-    "kind": "unread",
-    "plain_http": {
-     "final": "https://www.verdantapp.com/",
-     "kind": "ok",
-     "title": "Local Government Permitting & Planning Software | Verdant"
-    },
-    "status": null,
-    "title": "",
-    "url": "https://www.verdantapp.com",
-    "why": "connection dropped"
-   }
-  ],
   "vermont-systems": [
    {
     "field": "website",
@@ -4123,22 +4189,6 @@
     "status": null,
     "title": "",
     "url": "https://viqsolutions.com",
-    "why": "connection dropped"
-   }
-  ],
-  "virtower-llc": [
-   {
-    "field": "website",
-    "final": "https://virtower.com",
-    "kind": "unread",
-    "plain_http": {
-     "final": "https://virtower.com/",
-     "kind": "ok",
-     "title": "Virtower\u2122 | Airport Operations Tracking"
-    },
-    "status": null,
-    "title": "",
-    "url": "https://virtower.com",
     "why": "connection dropped"
    }
   ],
