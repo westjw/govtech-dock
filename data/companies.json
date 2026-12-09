@@ -28472,7 +28472,75 @@
     ],
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
-    "ats_note": "wired 2026-11-27: zencity.io/careers embeds the board; the board names \"Zencity\"; 2 postings read"
+    "ats_note": "wired 2026-11-27: zencity.io/careers embeds the board; the board names \"Zencity\"; 2 postings read",
+    "profile": {
+      "paragraphs": [
+        "Zencity offers local government teams a platform that consolidates resident feedback into one source for defensible insight. The Listen product monitors social media, local news, Nextdoor and 311 requests in one real-time feed classified for a jurisdiction. The Ask product runs statistically representative surveys and turns resident input into decision-ready evidence.",
+        "Local governments use the platform to ground budget and investment decisions in resident feedback rather than assumptions. More than 600 local governments globally are described as using this AI-native infrastructure for community-driven workflows."
+      ],
+      "quote": {
+        "text": "Powering the work of government with community voices",
+        "url": "https://zencity.io"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://zencity.io",
+          "quote": "Zencity gives government teams the defensible insight to listen, understand, reach and act on what their community needs."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://zencity.io/product/listen",
+          "quote": "Monitor social media, local news, Nextdoor and 311 in one real-time feed, classified automatically for your jurisdiction."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://zencity.io/product/ask",
+          "quote": "Run statistically representative surveys, build your own engagements and turn resident input into decision-ready evidence, all in one platform."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://zencity.io/product/listen",
+          "quote": "Ground investment decisions in what residents actually need, not assumptions."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://zencity.io",
+          "quote": "Join over 600 local governments globally using AI-native infrastructure for community-driven workflows."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://zencity.io",
+          "sha": "3710996d1a384582",
+          "fetched_on": null
+        },
+        {
+          "url": "https://zencity.io/product/listen",
+          "sha": "76044effcba45c0b",
+          "fetched_on": null
+        },
+        {
+          "url": "https://zencity.io/product/ask",
+          "sha": "1782fecd7edbc3db",
+          "fetched_on": null
+        },
+        {
+          "url": "https://zencity.io/product/communicate",
+          "sha": "f4b2936d613f1a77",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "citibot",
@@ -72985,7 +73053,71 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "The company describes itself as a provider of vision-based AI solutions for commercial vehicles. It positions its work around road safety and the operation of commercial vehicle fleets. It maintains offices in multiple countries including a US location in Houston, Texas, alongside sites in China, Japan, Singapore, the UAE, the Netherlands, and Brazil.",
+        "The email preference page references content areas tied to its offerings, including video telematics and fleet operations solutions. It also references practical content on fleet safety, driver risk, and operational topics tied to commercial vehicle operations. Customer stories referenced on this page describe real-world uses of its solutions in commercial vehicle operations."
+      ],
+      "quote": {
+        "text": "A Global Leading Provider of Vision-based Al Solutions for Commercial Vehicles",
+        "url": "https://www.streamax.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.streamax.com",
+          "quote": "Provider of vision-based Al solutions for"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.streamax.com",
+          "quote": "To be the Most Reliable Guardian of Road Safety"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.streamax.com",
+          "quote": "18702 Kieth Harrow Blvd, Suite C, Houston, TX 77084\uff0c Houston\uff0c TX 77084\uff0c US"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.streamax.com/about/email-preference-center.html",
+          "quote": "Video Telematics & Fleet"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.streamax.com/about/email-preference-center.html",
+          "quote": "telematics, fleet safety, driver risk, AIoT, fleet visibility, and operational"
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.streamax.com/about/email-preference-center.html",
+          "quote": "Studies Real-world uses of Streamax solutions in"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.streamax.com",
+          "sha": "2dc26c7904427f1b",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.streamax.com/about/email-preference-center.html",
+          "sha": "b7e78630d9881dcd",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "protran-technology",
@@ -81383,7 +81515,81 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Bentley Systems provides engineering software for infrastructure design, construction, and operations, including CAD, construction planning, and geotechnical analysis tools. Its MicroStation product is used to design, manage, and deliver infrastructure projects with 3D geospatial context and automation. SYNCHRO 4D helps teams plan, schedule, and manage construction projects by linking schedules to 3D models.",
+        "PLAXIS 2D is geotechnical finite element analysis software used to model soil and rock behavior for construction safety. The company organizes its offerings around industries such as cities and government, energy, buildings, and water systems. MicroStation is marketed to engineers, architects, and construction professionals for creating 2D drawings and 3D models of infrastructure projects."
+      ],
+      "quote": {
+        "text": "An open ecosystem of engineering software, data, and AI for the people who make infrastructure possible.",
+        "url": "https://www.bentley.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.bentley.com/en/products/microstation/",
+          "quote": "Trusted CAD software for infrastructure projects"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.bentley.com/en/products/microstation/",
+          "quote": "Power, flexibility, automation, and 3D geospatial context to design, manage, and deliver projects efficiently."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.bentley.com/en/products/synchro-4d/",
+          "quote": "SYNCHRO 4D helps teams plan, schedule, and manage construction projects in a visual 4D environment."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.bentley.com/en/products/plaxis-2d/",
+          "quote": "Use PLAXIS\u202f2D to run stress\u2013strain analysis of soil and rock and model deformation and soil\u2013structure interaction."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.bentley.com",
+          "quote": "Modernize public infrastructure with connected data and AI-powered digital twins to deliver safer, more resilient communities."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.bentley.com/en/products/microstation/",
+          "quote": "MicroStation is used by engineers, architects, and construction professionals to create precise 2D drawings and 3D models for infrastructure projects."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.bentley.com",
+          "sha": "f52af1393be43e81",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.bentley.com/en/products/microstation/",
+          "sha": "1140212eea06088c",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.bentley.com/en/products/synchro-4d/",
+          "sha": "96ac391cb87677fa",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.bentley.com/en/products/plaxis-2d/",
+          "sha": "9a0b1f5415032a6e",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "blackrainbow-inc",
@@ -90722,7 +90928,66 @@
     "researched": false,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "NeutralAiz builds a multi-modal AI platform that processes voice, text, graphics, live data, and institutional knowledge to deliver contextual intelligence for operational environments. The platform is built around Anderra agents, which are combined into an orchestration layer that executes complex, multi-step workflows. Specific applications include EngageIQ for non-emergency police response triage, a training simulation tool for officer scenario-based learning, Chair\u00b2 for litigation intelligence, and Conduit for warehouse and inventory flow.",
+        "The company targets organizations across law enforcement, municipal and government operations, sales and service call centers, distribution and wholesale, and retail. For municipal clients, the platform aims to streamline citizen services and optimize resource allocation across government operations. The system is described as deployable alongside existing infrastructure without requiring prior AI maturity or in-house expertise."
+      ],
+      "quote": {
+        "text": "Multi-Modal AI That Operates in Your World",
+        "url": "https://neutralaiz.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://neutralaiz.com/",
+          "quote": "Unlike generic AI tools, NeutralAiz is purpose-built for operational environments. Our system processes voice, text, graphics, live data, and institutional knowledge simultaneously \u2014 delivering contextual intelligence exactly when your team needs it."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://neutralaiz.com/",
+          "quote": "Combined in orchestration, they form a capable platform that executes complex, multi-step workflows at machine speed \u2014 providing a purpose-built alternative to static, single-model AI tools."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://neutralaiz.com/",
+          "quote": "Intelligent triage, automated routing, and real-time guidance for non-emergency police response \u2014 powered by Anderra\u2122 agents."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://neutralaiz.com/",
+          "quote": "NeutralAiz is built for organizations where the stakes are high and the work is complex."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://neutralaiz.com/",
+          "quote": "Streamline citizen services, optimize resource allocation, and improve response times across municipal and government operations."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://neutralaiz.com/",
+          "quote": "NeutralAiz integrates into existing operations \u2014 no prior AI infrastructure, data maturity, or in-house expertise required."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://neutralaiz.com/",
+          "sha": "02d0a442135b9609",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "new-in-blue",
@@ -138163,7 +138428,75 @@
     },
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "Transfinder provides a suite of software for school transportation operations, including routing, field trip management, fleet maintenance, and parent communication. Its core routing product, Routefinder PLUS, is web-based software for building and optimizing school bus routes. Servicefinder covers fleet and asset management, including work orders, parts inventory, and vehicle history for maintenance teams.",
+        "Stopfinder is a parent-facing app that provides real-time bus location and schedule information along with two-way messaging with transportation departments. Transfinder also offers hardware and telematics integrated with its software so drivers can manage forms, substitutions, and navigation from the vehicle."
+      ],
+      "quote": {
+        "text": "School bus routing software, like no other on the market today",
+        "url": "https://www.transfinder.com/solutions/Routefinder_PLUS"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.transfinder.com/solutions/",
+          "quote": "Transfinder provides a comprehensive suite of tools including routing software (Routefinder PLUS), parent communication (Stopfinder), driver navigation (Wayfinder), and fleet maintenance (Servicefinder)."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.transfinder.com/solutions/Routefinder_PLUS",
+          "quote": "School bus routing software, like no other on the market today"
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.transfinder.com/solutions/",
+          "quote": "From work orders and parts inventory to vehicle history and compliance , everything your team needs is where they expect it to be."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.transfinder.com/solutions/Stopfinder",
+          "quote": "Stopfinder enables registered users (subscribers) to see their children\u2019s bus schedules in real-time."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.transfinder.com/solutions/",
+          "quote": "Transfinder offers a fully integrated solution by providing not only the software solutions to manage transportation operations districtwide but the hardware as well for drivers to manage form submissions, vehicle substitutions, route navigation as well as tracking student ridership."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.transfinder.com",
+          "sha": "e11a14684f407404",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.transfinder.com/solutions/",
+          "sha": "e9a64bce15b9c716",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.transfinder.com/solutions/Routefinder_PLUS",
+          "sha": "1095e80d07891913",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.transfinder.com/solutions/Stopfinder",
+          "sha": "76b6c1afb9ad39c6",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "everdriven",
@@ -160070,7 +160403,66 @@
     "competitors_checked_on": "2026-10-22",
     "competitors_none_found": false,
     "ats_note": "unwired 2026-11-29: the html board 'https://raptortech.com/about-us/careers/' is Raptor Technologies's, not LobbyGuard Solutions's - 'LobbyGuard is Part of Raptor Technologies' (raptortech.com/lobbyguard) | lobbyguard.com resolves to https://raptortech.com/lobbyguard/ | 'Careers - Raptor Technologies\u00ae' (page on file)",
-    "board_owner": "Raptor Technologies"
+    "board_owner": "Raptor Technologies",
+    "profile": {
+      "paragraphs": [
+        "LobbyGuard, now part of Raptor Technologies, provides digital visitor screening to prevent unauthorized access to campus. The broader product set spans emergency alerting and management tools, including a wearable panic button with a direct connection to 911. It also covers campus movement tools such as volunteer management, dismissal management, and a digital hall pass to keep student movement accountable.",
+        "The company offers student wellbeing products, including tools to proactively identify concerns for earlier intervention. It additionally provides professional program management and compliance services to build and sustain custom school safety programs. The site states these products are used by a large number of schools and meet FERPA and SOC 2 standards."
+      ],
+      "quote": {
+        "text": "LobbyGuard is Part of Raptor Technologies",
+        "url": "https://lobbyguard.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://lobbyguard.com",
+          "quote": "Digitally screen every visitor to prevent unauthorized access to campus."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://lobbyguard.com",
+          "quote": "Alerts route directly to 911 on a dedicated network for faster response."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://lobbyguard.com",
+          "quote": "Keep student movement safe and accountable."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://lobbyguard.com",
+          "quote": "Proactively identify student wellbeing concerns for earlier, consistent interventions."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://lobbyguard.com",
+          "quote": "Expert-led services to build and sustain custom school safety programs at scale."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://lobbyguard.com",
+          "quote": "Trusted by 60,000+ schools to meet FERPA & SOC 2 standards ."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://lobbyguard.com",
+          "sha": "ea6cfe9e0b527e36",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "singlewire-software",
@@ -169949,7 +170341,81 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "TripSpark provides scheduling and dispatching software, in-vehicle hardware, and passenger technologies for transit operations. Its solutions cover fixed route, paratransit, microtransit, rideshare, and non-emergency medical transportation services. The company builds a healthier community with software customizable for non-emergency medical transportation, and offers campus fixed route tools for colleges and universities.",
+        "The fixed route product, Streets, combines scheduling, dispatching, routing, in-vehicle mobile data terminals, and rider-facing portals into one system. The paratransit product, Novus, uses a scheduling algorithm developed over two decades for eligibility-based riders. RidePro manages ridesharing and alternative commuting programs, matching travelers with rides and generating required reports."
+      ],
+      "quote": {
+        "text": "Moving People Together",
+        "url": "https://www.tripspark.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.tripspark.com",
+          "quote": "Scheduling and dispatching software, in-vehicle hardware, and passenger technologies."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.tripspark.com",
+          "quote": "TripSpark\u2019s solutions help you streamline operations and maximize service for fixed route, paratransit, microtransit, and rideshare."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.tripspark.com",
+          "quote": "Build a healthier, happier community with our best-in-class software that\u2019s entirely customizable for your agency\u2019s Non-Emergency Medical Transportation."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.tripspark.com/solutions/",
+          "quote": "TripSpark\u2019s fixed route software Streets incorporates everything your operation needs under one umbrella."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.tripspark.com/solutions/",
+          "quote": "TripSpark\u2019s software Novus employs an industry-leading algorithm developed over two decades."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.tripspark.com/solutions/",
+          "quote": "TripSpark\u2019s ridesharing management software, RidePro, is an easy-to-use web-based solution that manages and delivers ridesharing and alternative commuting programs."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.tripspark.com",
+          "sha": "e26fdf884124c945",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.tripspark.com/solutions/",
+          "sha": "a462449974e2ff94",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.tripspark.com/about-us/",
+          "sha": "19762ea2a2f71230",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.tripspark.com/why-us/",
+          "sha": "670a9c710ffce42c",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "unitegps",
@@ -171127,7 +171593,70 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Thomas Built Buses manufactures school, activity, commercial and childcare buses from its base in High Point, North Carolina. The company serves communities and schools across the U.S. and Canada through a network of independently owned dealerships, and operates as a subsidiary of Daimler Truck North America. Its lineup includes the all-electric Saf-T-Liner C2 Jouley, part of a broader push into safety systems like camera packages and pedestrian detection.",
+        "The company also introduced a Type A product line called MyBus, designed for childcare and activity centers, churches and service organizations. Beyond manufacturing, Thomas Built supports bus owners throughout the life of their vehicles, from maintenance guidance to customer care."
+      ],
+      "quote": {
+        "text": "We serve communities and schools throughout the U.S. and Canada through our network of independently owned dealerships.",
+        "url": "https://thomasbuiltbuses.com/about-us/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://thomasbuiltbuses.com/about-us/",
+          "quote": "Thomas Built Buses is a leading manufacturer of school, activity, commercial and childcare buses based in High Point, North Carolina."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://thomasbuiltbuses.com/about-us/",
+          "quote": "We serve communities and schools throughout the U.S. and Canada through our network of independently owned dealerships."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://thomasbuiltbuses.com/about-us/",
+          "quote": "Over the years, we\u2019ve led the industry with our robust safety system offerings, such as the NS PV360 camera package, Saf-T-Zone\u2122 Pedestrian Detection and Auto-Reversing Doors."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://thomasbuiltbuses.com/about-us/company-history/",
+          "quote": "In 2009, Thomas Built Buses launched its MyBus \u00ae Type A product, which is specifically designed for childcare and activity centers, churches and service organizations."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://thomasbuiltbuses.com/about-us/",
+          "quote": "We\u2019re not just here to provide school buses. We want to give bus owners everything they need over the entire course of their ownership journey."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.thomasbuiltbuses.com",
+          "sha": "a6eeee372b9755f3",
+          "fetched_on": null
+        },
+        {
+          "url": "https://thomasbuiltbuses.com/about-us/",
+          "sha": "1d1f0d2a34eee251",
+          "fetched_on": null
+        },
+        {
+          "url": "https://thomasbuiltbuses.com/about-us/company-history/",
+          "sha": "932584007f8633e1",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "ic-bus",
@@ -179765,7 +180294,65 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "The company operates as a cooperative delivering a fully integrated suite of utility solutions rather than disconnected systems. Its core office systems cover customer information, financial information, and geographic information functions needed to run day-to-day utility operations. It also provides analytics, cybersecurity, omnichannel engagement, and field coordination tools built for utility operations.",
+        "Field solutions from an affiliated systems group help align office staff and field crews. The organization also frames itself as a cooperative technology provider under the NISC name following a merger with Meridian Cooperative."
+      ],
+      "quote": {
+        "text": "Our cooperative delivers choice, flexibility, and enterprise\u2011wide efficiency through a fully integrated suite of utility solutions.",
+        "url": "https://www.sedata.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.sedata.com",
+          "quote": "Our cooperative delivers choice, flexibility, and enterprise\u2011wide efficiency through a fully integrated suite of utility solutions."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.sedata.com",
+          "quote": "Our core CIS, FIS, and GIS suites provide utilities with the functionality needed to run day\u2011to\u2011day operations efficiently, with extensible features that support growth and modernization."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.sedata.com",
+          "quote": "We provide advanced analytics tools that help utilities turn data into actionable insights, enabling smarter decisions, better forecasting, and improved operational performance, regardless of utility size."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.sedata.com",
+          "quote": "Our field solutions from Futura Systems, improve coordination between office teams and field crews by keeping people, processes, and technology aligned."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.sedata.com",
+          "quote": "Meridian Cooperative is now NISC"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sedata.com",
+          "sha": "db05ac87ee423499",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sedata.com/solutions/",
+          "sha": "266a67fc6e33e336",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "tantalus-systems",
@@ -180027,7 +180614,69 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Sentient Energy provides grid modernization solutions and services that enable data-driven decisions, helping utilities address power delivery challenges. The MM3ai System combines line sensors, advanced analytics, and cloud-based software to generate reports on impending outages, elevated harmonics, abnormal fault conditions, and distance to fault estimates. A dedicated harmonics solution uses the MM3ai System to identify feeders with elevated harmonic levels through a weekly report.",
+        "Sentient Energy's solutions are deployed globally by utilities of various sizes and are used by large North American utilities."
+      ],
+      "quote": {
+        "text": "Sentient Energy is a provider of grid modernization solutions and services that enable data-driven decisions",
+        "url": "https://www.sentient-energy.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.sentient-energy.com",
+          "quote": "Sentient Energy is a provider of grid modernization solutions and services that enable data-driven decisions, helping utilities safely and reliably address power delivery challenges while meeting the clean energy electrification and customer needs of a transformed distribution grid."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.sentient-energy.com/products/mm3ai-system/",
+          "quote": "The system combines advanced analytics, line sensors, and cloud-based software to provide utilities with reports containing predictive indicators of impending outages, detection of elevated harmonics levels, abnormal fault conditions, and automated distance to fault estimates."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.sentient-energy.com/solutions/harmonics/",
+          "quote": "The MM3ai System generates a weekly report of feeder harmonics activity using a redlight approach for areas \u00a0 with elevated harmonics."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.sentient-energy.com",
+          "quote": "Sentient Energy\u2019s grid transformation solutions are used globally by utilities of various sizes \u2013 and deployed in over 25 of North America\u2019s largest utilities."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sentient-energy.com",
+          "sha": "582d413fef6ca936",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sentient-energy.com/solutions/harmonics/",
+          "sha": "dd4bc72d3462ea67",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sentient-energy.com/products/ample-analytics-platform/",
+          "sha": "4612f9986ce0c3f0",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sentient-energy.com/products/mm3ai-system/",
+          "sha": "6499d50b7dc0fbea",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "camus-energy",
@@ -256743,7 +257392,81 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "FirsTech provides electronic payment processing that accepts ACH, credit cards, and digital payments with real-time processing. The company also automates check processing through a lockbox solution that speeds deposits and gives real-time access to payment data. A separate integrated receivables offering automates cash application and reconciliation to streamline accounts receivable.",
+        "FirsTech serves banks and credit unions, utilities, billers, healthcare offices, insurance companies, and government and municipalities. For municipalities and governmental agencies, the company offers flexibility and integration along with a network of in-person payment locations. The solutions page lists key industries served including utility providers, insurance, collections, healthcare, and government, aiming to improve efficiency and constituent service."
+      ],
+      "quote": {
+        "text": "Secure, automated receivables solutions that accelerate payments, reduce costs, enhance customer experience, and improve cash flow.",
+        "url": "https://firstechpayments.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://firstechpayments.com/",
+          "quote": "Streamline electronic payments with secure, real-time processing. Accept ACH, credit cards, and digital payments while reducing manual effort, accelerating cash flow, and enhancing the customer experience."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://firstechpayments.com/",
+          "quote": "Automate check processing with Firstech\u2019s lockbox solution. Reduce manual handling, accelerate deposits, improve accuracy, and gain real-time access to payment data for better cash flow management."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://firstechpayments.com/",
+          "quote": "Streamline accounts receivable by automating payment processing, cash application, and reconciliation. Accelerate cash flow, reduce manual effort, improve accuracy, and gain real-time financial insights."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://firstechpayments.com/",
+          "quote": "Government and Municipalities"
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://firstechpayments.com/",
+          "quote": "Municipalities and governmental agencies get flexibility and integration with full focus on customer needs. We provide 5,000 in-person payment locations, retail partnerships, and currency exchanges across the country."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://firstechpayments.com/solutions?hsLang=en",
+          "quote": "Increase efficiency, reduce costs, strengthen tracking and control, and enhance constituent service."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://firstechpayments.com/",
+          "sha": "4f78007afdb613be",
+          "fetched_on": null
+        },
+        {
+          "url": "https://firstechpayments.com/solutions?hsLang=en",
+          "sha": "da691db91e906f9e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://firstechpayments.com/solutions/lockbox-solutions?hsLang=en",
+          "sha": "832ee9b41b3db426",
+          "fetched_on": null
+        },
+        {
+          "url": "https://firstechpayments.com/solutions/merchant-services?hsLang=en",
+          "sha": "af31be3d5b8b999c",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "fiserv",
@@ -272756,7 +273479,81 @@
     "researched": true,
     "competitors": [],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": true
+    "competitors_none_found": true,
+    "profile": {
+      "paragraphs": [
+        "Sharecare offers AskMD, a platform that reads a user's health history, coverage, and records to generate a personalized health plan. The tool answers health questions in plain language, compares prescription prices, and recommends doctors based on a person's insurance network. It is built for individual consumers as well as for employers and health plans, life sciences and pharma companies, and government agencies funding resident programs.",
+        "For employers and health plans, Sharecare positions AskMD as a front-end navigation layer over existing benefits, programs, and provider networks. The platform is meant to route employees to advocacy, well-being, behavioral health, and chronic condition programs they already have access to. Sharecare describes working with benefits leaders and health plans to map benefits, network, and programs into a single navigation experience."
+      ],
+      "quote": {
+        "text": "Start with your question. End with the right plan.",
+        "url": "https://www.sharecare.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.sharecare.com/",
+          "quote": "AskMD reads your history, your coverage, and your records, then gives you a plan you can act on today"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.sharecare.com/solutions/for-you",
+          "quote": "AskMD recommends safe options, from care at home to talking with a doctor or using virtual care, along with how your coverage may help."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.sharecare.com/",
+          "quote": "Meet residents where their health questions start and guide them to the programs you fund."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.sharecare.com/solutions/employer",
+          "quote": "Your company benefits are only as good as your employee\u2019s ability to use them. AskMD closes that gap."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.sharecare.com/solutions/employer",
+          "quote": "Advocacy, well-being, behavioral health, chronic condition programs, and challenges stop being tiles people ignore."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://www.sharecare.com/solutions/employer",
+          "quote": "We'll map your benefits, network, and programs into one calm navigation experience."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.sharecare.com/",
+          "sha": "0087d44d66a6bad4",
+          "fetched_on": null
+        },
+        {
+          "url": "https://askmd.sharecare.com/en/about",
+          "sha": "67c4addbdaa323fd",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sharecare.com/solutions/for-you",
+          "sha": "bc04d79cd9c3b795",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.sharecare.com/solutions/employer",
+          "sha": "1afc4cc03bad0b2d",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "stackai",
@@ -273511,7 +274308,64 @@
       }
     ],
     "competitors_checked_on": "2026-10-22",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Verint sells a contact center AI platform that combines automation, analytics, and workforce engagement tools for customer experience operations. Its product set includes bots that automate call summaries and quality evaluations, speech analytics, workforce management, and an open AI platform called Da Vinci built on a CX Data Hub. Case studies describe deployments such as Wrap Up Bot summarizing calls for agents and Quality Bot automating call evaluations for compliance and performance review.",
+        "Case study listings reference government and public services customers alongside private sector clients."
+      ],
+      "quote": {
+        "text": "Verint\u2019s CX Automation Platform brings AI, automation, and analytics together in one place",
+        "url": "https://www.verint.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.verint.com/",
+          "quote": "Verint\u2019s CX Automation Platform brings AI, automation, and analytics together in one place \u2013 so you can elevate every interaction, unlock capacity, and drive measurable ROI from day one."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.verint.com/",
+          "quote": "Power your AI agents with an open approach to AI, built on CX-specific intelligence and flexible enough to work with the models you choose."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.verint.com/case-studies/axa-health-shaves-60-seconds-from-aht-with-ai-powered-verint-platform/",
+          "quote": "More than 1100 AXA Health agents are using Verint Wrap Up Bot to summarize customer calls."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.verint.com/case-studies/",
+          "quote": "Government Video Manchester City Council Achieves 58% Online Channel Shift with Verint"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.verint.com/",
+          "sha": "57d215db9a3525cc",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.verint.com/case-studies/",
+          "sha": "0bbc0b2e7a3b0e86",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.verint.com/case-studies/axa-health-shaves-60-seconds-from-aht-with-ai-powered-verint-platform/",
+          "sha": "2f8a97e7acf7b6c2",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "wex",
@@ -284612,7 +285466,75 @@
     "sells_to_gov": "unclear",
     "buyer_source": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
     "buyer_checked_on": "2026-12-03",
-    "scope_note": "The pages name automotive manufacturers and cloud/AI platform partners as buyers or collaborators but do not mention any government agency, city, county or transportation department as a customer."
+    "scope_note": "The pages name automotive manufacturers and cloud/AI platform partners as buyers or collaborators but do not mention any government agency, city, county or transportation department as a customer.",
+    "profile": {
+      "paragraphs": [
+        "HERE provides mapping and location technology, including map data, real-time traffic and navigation services for connected and autonomous vehicles. Its solutions cover EV routing and charging, fleet tour planning, asset tracking and location-aware services built on APIs and tools. HERE also offers HERE Location Reasoning, a geospatial intelligence service deployed through AWS Marketplace that grounds AI agents in map data, live traffic, geocoding and route optimization.",
+        "Automakers use HERE's map and navigation technology to power vehicle systems, as shown by its collaboration with NIO on European navigation and autopilot features. Enterprise and developer customers access HERE's data through AWS Marketplace and agentic coding tools such as Kiro."
+      ],
+      "quote": {
+        "text": "HLR connects AI systems to the reasoning needed for real-world applications, including high-quality map data, live traffic, geocoding, place discovery, passenger and commercial vehicle route optimization and EV charging intelligence.",
+        "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.here.com/solutions",
+          "quote": "Create quality experiences for software defined vehicles (including EVs), enhance companion apps, provide commercial drivers with real-time information for safe and efficient navigation, and more."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.here.com/solutions",
+          "quote": "Deploy electric and mixed fleets for middle-mile and last-mile operations with a fleet solution that includes EV-aware routing and charge point predictions."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws",
+          "quote": "HLR connects AI systems to the reasoning needed for real-world applications, including high-quality map data, live traffic, geocoding, place discovery, passenger and commercial vehicle route optimization and EV charging intelligence."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
+          "quote": "NIO is adopting HERE's streaming map capabilities to deliver fresher map content across European markets."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws",
+          "quote": "Availability in AWS Marketplace provides AWS customers with the ability to streamline the purchase and management of HLR within their AWS Marketplace account."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.here.com",
+          "sha": "c2798a618db884ac",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.here.com/about/press-releases/here-technologies-expands-access-to-here-location-reasoning-hlr-delivering-geospatial-intelligence-for-real-world-ai-with-aws",
+          "sha": "3c0e0cad7b139927",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.here.com/about/press-releases/nio-and-here-technologies-expand-european-collaboration-to-support-fresher-maps-and-navigation-on-autopilot-driving-experiences",
+          "sha": "e6fe86519641d40e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.here.com/solutions",
+          "sha": "b4d10302ed3aa7d3",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "arcos-inc",
@@ -284636,7 +285558,69 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Arcos provides an AI-powered operational platform that brings together crews, work, schedules, and assets for electric, gas, water, airline, and other critical infrastructure operators. The suite automates crew callouts by applying union, regulatory, and business rules so qualified crews can be assembled quickly for both routine work and emergency response. It also covers crew and event logistics, tracking native, contractor, and mutual aid crews with two-way communication, lodging coordination, and convoy tracking during major events.",
+        "Beyond mobilization, the platform digitizes field work with guided job packets, mobile updates, and GIS-based documentation across inspections, repairs, storm work, and construction."
+      ],
+      "quote": {
+        "text": "Arcos brings the right team, work, schedule, and assets together on a single AI-powered platform creating the situational awareness that drives operational productivity",
+        "url": "https://www.arcos-inc.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.arcos-inc.com/",
+          "quote": "Arcos brings the right team, work, schedule, and assets together on a single AI-powered platform creating the situational awareness that drives operational productivity, from daily planned work to emergency response and back again."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.arcos-inc.com/solutions/resource-management/crew-callout?hsLang=en",
+          "quote": "Arcos automates crew callouts with a rules-driven engine that instantly applies union, regulatory, and business rules."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.arcos-inc.com/solutions/resource-management/crew-and-event-logistics?hsLang=en",
+          "quote": "Seamlessly track, onboard, and dispatch all crews\u2014native, contractors, and mutual aid\u2014with powerful capabilities for two-way communications and lodging."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.arcos-inc.com/",
+          "quote": "Give your crews a streamlined mobile experience across inspections, repairs, storm work, and construction\u2014 raising adoption and lowering overhead."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.arcos-inc.com/",
+          "sha": "7efe71c6530f2a87",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.arcos-inc.com/solutions?hsLang=en",
+          "sha": "e5ce3c659d9dc0ef",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.arcos-inc.com/solutions/resource-management/crew-callout?hsLang=en",
+          "sha": "12a655b8ec18f0cd",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.arcos-inc.com/solutions/resource-management/crew-and-event-logistics?hsLang=en",
+          "sha": "51106134027d1381",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "aveva-software-llc",
@@ -287028,7 +288012,75 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "Ubiik makes wireless infrastructure hardware, software and connectivity for utilities and smart cities, including private LTE base stations, mesh radios and smart meter modules. The company builds private network solutions spanning LTE-M, NB-IoT, and Weightless LPWAN technologies for applications ranging from smart metering to distribution automation. Its product catalog includes LTE base stations, antennas, and radios built for a range of frequency bands and regional spectrum allocations.",
+        "The company also sells voice backhaul radios, as shown by deployments used during emergency conditions like a cyclone that cut off other communications. Ubiik supplies complete vertical solutions covering utilities, smart energy, smart factory, and smart city applications."
+      ],
+      "quote": {
+        "text": "We provide the hardware, software, and connectivity powering modern utilities and smart cities.",
+        "url": "https://www.ubiik.com/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.ubiik.com/",
+          "quote": "We provide the hardware, software, and connectivity powering modern utilities and smart cities."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.ubiik.com/",
+          "quote": "Smart utilities are shifting toward private LTE networks, but a one-size-fits-all model isn\u2019t the reality for a modern grid."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.ubiik.com/products/",
+          "quote": "Australia , ISM-TDD , License-free"
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.ubiik.com/",
+          "quote": "The Ubiik MimoLink\u2122 voice backhaul links situated in that area emerged unscathed from a weather event which is predicted to involve the most expensive clean-up on record from a Southern Hemisphere storm."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.ubiik.com/about-us/",
+          "quote": "We provide complete vertical solutions for utilities, smart energy, smart factory, and smart city applications"
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.ubiik.com/",
+          "sha": "dd2f84091f29a37d",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.ubiik.com/about-us/",
+          "sha": "24550295069ecb9b",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.ubiik.com/products/",
+          "sha": "fc9f3644e4484065",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.ubiik.com/case-studies/",
+          "sha": "6650578bc9a6fbcd",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "check4tech-corp",
@@ -293787,7 +294839,81 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-01",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Selerix provides a benefits administration platform called BenSelect that manages enrollment, eligibility, and the full benefits lifecycle for employers. The platform includes decision support and education tools to help employees choose and understand their benefits. It also connects with payroll, HRIS, and carrier systems to keep eligibility, elections, and deductions synchronized.",
+        "Selerix also sells Engage, a communication tool that delivers personalized, year-round benefits messaging through email, SMS, and an employee portal. The company provides compliance support for ACA and COBRA, including a self-service ACA Express option and full-service support with dedicated experts. These solutions are offered to employers, brokers and resellers, and carriers as part of a connected benefits ecosystem."
+      ],
+      "quote": {
+        "text": "Selerix brings enrollment, engagement, integrations, compliance, and tenured support together into a single, connected experience brokers and employers can rely on.",
+        "url": "https://selerix.com/solutions/benefits-administration/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://selerix.com/solutions/benefits-administration/",
+          "quote": "BenSelect is a trusted benefits administration system with a reputation for tackling real-world complexity"
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://selerix.com/solutions/benefits-administration/",
+          "quote": "BenSelect includes a built-in education layer with multilingual benefit videos and multi-channel delivery that meets employees where they are: before, during, and after enrollment."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://selerix.com/solutions/benefits-administration/",
+          "quote": "BenSelect connects cleanly across HRIS, payroll, and carrier partners to keep eligibility, elections, and deductions in sync."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://selerix.com/solutions/employee-communication/",
+          "quote": "Selerix Engage delivers communication across multiple channels \u2014 including email, SMS, and an employee portal \u2014 so your messages reach employees where they\u2019re most likely to absorb them."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://selerix.com/solutions/",
+          "quote": "For employers who prefer to manage ACA reporting themselves, ACA Express provides a guided, self-service path from data upload through filing."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://selerix.com/solutions/",
+          "quote": "Our hands-on expertise, innovative tools, and dedicated support are here to simplify your processes, empower your team, and ensure your success at every step."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://selerix.com/",
+          "sha": "62855785d63b4f9e",
+          "fetched_on": null
+        },
+        {
+          "url": "https://selerix.com/solutions/",
+          "sha": "1f21796a7eaf6a4a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://selerix.com/solutions/benefits-administration/",
+          "sha": "cf7a38e9b84598ea",
+          "fetched_on": null
+        },
+        {
+          "url": "https://selerix.com/solutions/employee-communication/",
+          "sha": "edd0115609353ddf",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "diffit",
@@ -294423,7 +295549,75 @@
     "vendor_type": "GovTech Product",
     "source": "conference sweep: DISTRIBUTECH 2026",
     "researched": true,
-    "ats_note": "wired 2026-11-19: iceye.com/careers/positions loads its jobs from the board; the board names \"ICEYE\"; 190 postings read"
+    "ats_note": "wired 2026-11-19: iceye.com/careers/positions loads its jobs from the board; the board names \"ICEYE\"; 190 postings read",
+    "profile": {
+      "paragraphs": [
+        "ICEYE operates a satellite constellation using synthetic aperture radar technology to monitor changes anywhere on Earth. For defense and intelligence organizations, the company provides space-based ISR, including a deployable ground unit and 25 cm resolution imagery. A software product called Object Detection & Identification merges SAR imagery with AI to classify vessels, aircraft and vehicles for defense and security users.",
+        "ICEYE also sells natural catastrophe monitoring, providing near real-time hazard and damage data for commercial and non-commercial organizations. The company also markets flood monitoring to banks to reduce flood-driven credit losses and to utilities and energy companies for similar hazard insight."
+      ],
+      "quote": {
+        "text": "ICEYE owns the world's largest and most advanced SAR (synthetic aperture radar) satellite constellation.",
+        "url": "https://www.iceye.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.iceye.com",
+          "quote": "ICEYE owns the world's largest and most advanced SAR (synthetic aperture radar) satellite constellation. We deliver continuous monitoring capabilities to detect and respond to changes in any location on Earth."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.iceye.com",
+          "quote": "Persistent, all-weather space-based ISR for defense and intelligence organizations worldwide. From on-demand access to fully sovereign national systems."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.iceye.com/defense-and-intelligence/products/intelligence-software?hsLang=en",
+          "quote": "The ODI\u00a0product merges ICEYE imagery with advanced AI to give you automatically analyzed imagery - vessels, aircraft, and vehicles are classified with better than 90% accuracy."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.iceye.com/solutions?hsLang=en",
+          "quote": "ICEYE\u2019s natural catastrophe monitoring solutions provide near real-time hazard and damage data for commercial and non-commercial organizations alike."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://www.iceye.com",
+          "quote": "Use observed, near-real-time flood data to reduce flood-driven credit losses."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.iceye.com",
+          "sha": "07185bba537c27f0",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.iceye.com/defense-and-intelligence/products/intelligence-software?hsLang=en",
+          "sha": "2f6fbb16bdc5a03a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.iceye.com/solutions?hsLang=en",
+          "sha": "e2f24b089bc706ca",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.iceye.com/solutions/insurance?hsLang=en",
+          "sha": "89e78ea80706629d",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "itineris",
@@ -297585,7 +298779,81 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-02",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Mongoose provides an engagement platform used by colleges and universities to reach students through text, chat, and AI agents. The platform connects meaningfully through personalized messaging across multiple channels and sits above an institution's existing CRM. AI Agents handle routine follow-up tasks like applications, enrollment, registration, and advising, escalating to staff when a student needs a human.",
+        "The product serves three main functions within higher education institutions: admissions outreach, student success monitoring, and advancement or donor engagement. For admissions, the platform guides prospective students through stages of the process by answering questions and prompting action. For advancement teams, it supports outreach to alumni and donors to help giving campaigns and donor stewardship at scale."
+      ],
+      "quote": {
+        "text": "The Secure AI Engagement Platform for Education",
+        "url": "https://hellomongoose.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://hellomongoose.com",
+          "quote": "Mongoose is the engagement platform higher ed trusts to reach every student. AI handles the routine, so your team can focus on the conversations that matter."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://hellomongoose.com/about-us/",
+          "quote": "Connects meaningfully through personalized, empathy-driven messaging at scale, across Text, WhatsApp, and Web Chat."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://hellomongoose.com",
+          "quote": "Mongoose AI Agents keep every student moving forward through applications, enrollment, registration, advising, and beyond. Automatically. At scale. So no one slips through the cracks."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://hellomongoose.com",
+          "quote": "Whether your team supports enrollment, student success, or advancement, Mongoose gives you one place to manage conversations, see which students need attention, and let AI Agents handle the routine follow-up."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://hellomongoose.com",
+          "quote": "Mongoose guides them through every stage of admissions, answering questions, prompting action, and making sure no one gets lost along the way."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://hellomongoose.com",
+          "quote": "Mongoose meets them where they are, with personalized outreach that actually gets through, so your advancement team can engage more alumni, support giving campaigns, and steward donors at scale, focused on the relationships that move gifts forward."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://hellomongoose.com",
+          "sha": "ccdcc3b3bb9c878a",
+          "fetched_on": null
+        },
+        {
+          "url": "https://hellomongoose.com/case-studies/",
+          "sha": "8fcc62c6f143d5a6",
+          "fetched_on": null
+        },
+        {
+          "url": "https://hellomongoose.com/about-us/",
+          "sha": "5fc803de671840cf",
+          "fetched_on": null
+        },
+        {
+          "url": "https://hellomongoose.com/case-study/notre-dame-online-enrollment-growth//",
+          "sha": "8fe2dbe3617e9fe5",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "turnitin",
@@ -298370,7 +299638,69 @@
     ],
     "competitors_method": "web",
     "competitors_checked_on": "2026-12-02",
-    "competitors_none_found": false
+    "competitors_none_found": false,
+    "profile": {
+      "paragraphs": [
+        "Renaissance provides assessment and instruction software for pre-K through grade 12 schools, including Star Assessments, FastBridge, DnA, SchoolCity, and other tools covering reading, math, early literacy, and social-emotional behavior. The DnA product lets educators build standards-based assessments using a large item bank spanning ELA, math, science, and history, with reporting meant to guide classroom and district decisions. FastBridge combines curriculum-based measures and computer-adaptive tests to screen and monitor progress in reading, math, and social-emotional behavior within a multi-tier support framework.",
+        "These tools connect to the curricula schools already use and integrate with student information systems and learning management systems common in schools."
+      ],
+      "quote": {
+        "text": "DnA empowers educators to build standards-based assessments and transform classroom results into actionable insights that strengthen formative practices and guide instruction and district decisions.",
+        "url": "https://www.renaissance.com/products/assessment/dna/"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://www.renaissance.com/products/assessment/",
+          "quote": "With the flexibility to choose the best fit for students and the backing of industry-leading research, our assessment tools help educators understand learning, drive instruction, and plan interventions with confidence."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://www.renaissance.com/products/assessment/dna/",
+          "quote": "DnA empowers educators to build standards-based assessments and transform classroom results into actionable insights that strengthen formative practices and guide instruction and district decisions."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://www.renaissance.com/products/assessment/fastbridge/",
+          "quote": "FastBridge uses curriculum-based measures (CBM) and computer-adaptive tests (CAT) to deliver valid, reliable data for screening and progress monitoring across reading, math, and social-emotional behavior (SEB)."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://www.renaissance.com/products/assessment/dna/",
+          "quote": "DnA integrates with your SIS, state assessments, and other assessment tools, including SEL screeners, giving you the flexibility to import or export data."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://www.renaissance.com",
+          "sha": "40efc6f546a0fd30",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.renaissance.com/products/assessment/",
+          "sha": "0ae36cf9b7960755",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.renaissance.com/products/assessment/dna/",
+          "sha": "9bc64cb3bb4ce838",
+          "fetched_on": null
+        },
+        {
+          "url": "https://www.renaissance.com/products/assessment/fastbridge/",
+          "sha": "f1146c3a98c1dfb7",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "edmentum",
@@ -300793,7 +302123,71 @@
     "govtech": true,
     "vendor_type": "GovTech Product",
     "source": "research pass: competitor research 2026-12-04",
-    "researched": true
+    "researched": true,
+    "profile": {
+      "paragraphs": [
+        "BEM Systems offers a family of software solutions to simplify the management of complex infrastructure projects and operations. It partnered with the Texas Department of Transportation to implement PAECETrak for Statewide Real Estate Services Software. It also partnered with the North Carolina Department of Transportation to implement PAECETrak for a Right-of-Way Workflow Tracking System, and the Wisconsin Department of Transportation upgraded to PAECETrak V2 after years of use.",
+        "Founded in 1990, BEM Systems is an environmental, engineering, and information management firm providing environmental services to federal, state and local government agencies. Its technical practice areas focus on environmental management planning and compliance, remediation, and natural and water resources, delivered through planning, compliance, permitting and remediation services. BEM works with federal and state agencies such as NASA, large infrastructure organizations such as NJ TRANSIT, branches of the Department of Defense, and select private-sector organizations."
+      ],
+      "quote": {
+        "text": "BEM offers a family of state-of-the-art software solutions to simplify the management of complex infrastructure projects and operations.",
+        "url": "https://bemsys.com"
+      },
+      "provenance": [
+        {
+          "p": 0,
+          "s": 0,
+          "url": "https://bemsys.com",
+          "quote": "BEM offers a family of state-of-the-art software solutions to simplify the management of complex infrastructure projects and operations."
+        },
+        {
+          "p": 0,
+          "s": 1,
+          "url": "https://bemsys.com",
+          "quote": "We are pleased to announce our partnership with the Texas State Department of Transportation(TxDOT) to implement PAECETrak for Statewide Real Estate Services Software."
+        },
+        {
+          "p": 0,
+          "s": 2,
+          "url": "https://bemsys.com",
+          "quote": "to implement PAECETrak for Right-of-Way Workflow Tracking System."
+        },
+        {
+          "p": 1,
+          "s": 0,
+          "url": "https://bemsys.com/about",
+          "quote": "Founded in 1990, BEM Systems, Inc. (BEM) is\u00a0an environmental, engineering, and information management firm providing comprehensive environmental services to federal, state and local government agencies."
+        },
+        {
+          "p": 1,
+          "s": 1,
+          "url": "https://bemsys.com/about",
+          "quote": "With an emphasis on innovative data management solutions, BEM delivers comprehensive environmental planning, compliance, permitting, and remediation services."
+        },
+        {
+          "p": 1,
+          "s": 2,
+          "url": "https://bemsys.com/about",
+          "quote": "This includes federal and state agencies (e.g., NASA), large infrastructure organizations (e.g., NJ TRANSIT), and various branches of the Department of Defense. We also offer our services to select private-sector organizations."
+        }
+      ],
+      "sources": [
+        {
+          "url": "https://bemsys.com",
+          "sha": "58babf9174acd956",
+          "fetched_on": null
+        },
+        {
+          "url": "https://bemsys.com/about",
+          "sha": "227dc72fb2ce6cdc",
+          "fetched_on": null
+        }
+      ],
+      "written_on": "2026-12-08",
+      "by": "claude-sonnet-5:write-profiles",
+      "ruled_by": "agent:writeup-retry-2026-12-09",
+      "ruled_on": "2026-12-08"
+    }
   },
   {
     "id": "codecomply-ai",
