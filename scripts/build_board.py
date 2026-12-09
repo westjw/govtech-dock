@@ -1934,7 +1934,9 @@ def mark_waiting(orgs: list[dict], notes: list, postings: list = (), profiles=No
     rule (out_of_scope, giant_cut), so only there can the phase turn on roles nobody
     counted: at most every federal posting, every dropped posting past one per waiting
     opening at a giant or a sled_only company, and one opening per ruling out (a ruling is
-    keyed by one posting or one opening, out_of_scope). `phase_unlisted`, where a phase
+    keyed by one posting or one opening, out_of_scope). A board searched for sales roles
+    only (roles.SALES_ONLY_ATS) gets no phase at all: the search never saw the rest of its
+    hiring, and nothing counts what it missed. `phase_unlisted`, where a phase
     is given: how many of the roles it reads are not listed here (waiting or let in), so
     the site can say the phase counts them."""
     one = _one_per_opening(notes)
@@ -1971,6 +1973,13 @@ def mark_waiting(orgs: list[dict], notes: list, postings: list = (), profiles=No
             cut += max(0, (o.get("offtopic_dropped") or 0) - n.get(cid, 0))
         else:
             cut += rulings_out.get(cid, 0)
+        # A BOARD WE SEARCH FOR SALES ROLES ONLY (roles.SALES_ONLY_ATS: Workday, Phenom,
+        # Amazon, IBM, Oracle) never fetched the rest of the company's hiring, and no count
+        # bounds what it missed, so its sellers read as a sales push: no phase (blind
+        # review of the merged branch, 2026-12-08)
+        if o.get("ats") in roles.SALES_ONLY_ATS:
+            o["phase"] = None
+            continue
         o["phase"] = hiring_phase(collections.Counter(o.get("families") or {}) + others[cid], cut)
         if o["phase"] and others[cid]:
             o["phase_unlisted"] = sum(others[cid].values())
@@ -2141,6 +2150,12 @@ def us_of(loc: str, title: str, hint) -> bool | None:
             # A named country that is not the US. Length-capped so a
             # sentence in a country field cannot assert "not US".
             us = False
+    elif us is False and hint and str(hint.get("country") or "").strip().lower().replace(".", "") \
+            in ("us", "usa", "united states", "united states of america") \
+            and roles.namesakes_only(loc, title):
+        # the board says the US, and the only foreign word is a city the US has too:
+        # "Ontario" with country US is Ontario, California (2026-12-08)
+        us = True
     return us
 
 

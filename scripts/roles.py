@@ -65,6 +65,14 @@ ROLE_LABEL = {
     "other": "Other",
 }
 
+# BOARDS WE SEARCH FOR SALES ROLES ONLY: these platforms are queried by sales terms or
+# categories (scripts/ats.py: fetch_workday's "account executive" and "sales",
+# PHENOM_TERMS, AMAZONJOBS_SEARCHES, IBMC_AREA, oracle_sales), so the board never sees
+# the rest of such a company's hiring. build_site.sales_only_read says so on the page, and
+# build_board.mark_waiting gives such a company no hiring phase (2026-12-08). index.html's
+# SALES_ONLY_ATS is the same set (selftest::check_role_labels).
+SALES_ONLY_ATS = frozenset({"workday", "phenom", "amazonjobs", "ibmcareers", "oracle"})
+
 # THE GIANTS THAT SELL TO STATE AND LOCAL GOVERNMENT (owner, 2026-11-29).
 # The wiring door skips a board of about 500+ open roles (wire_found.GIANT,
 # his ruling of 2026-11-18). On 2026-11-29 he LIFTED that skip for the giants
@@ -650,7 +658,7 @@ NON_US = re.compile(
     # (?<!New ) England: "Associate Account Executive (New England)" in
     # Providence, RI was placed outside the US (launch audit 2, 2026-10-09)
     r"\b(EMEA|APAC|LATAM|United Kingdom|\bUK\b|(?<!New )England|Scotland|Wales|Ireland|"
-    r"London|Manchester|Dublin|Limerick|Cork|Paris|France|Berlin|Munich|Germany|"
+    r"(?<!New )London|Manchester|Dublin|Limerick|Cork|Paris|France|Berlin|Munich|Germany|"
     r"Madrid|Barcelona|Spain|Amsterdam|Netherlands|Brussels|Belgium|Zurich|"
     r"Switzerland|Stockholm|Sweden|Oslo|Norway|Copenhagen|Denmark|Helsinki|"
     r"Warsaw|Poland|Prague|Budapest|Hungary|Vienna|Austria|Lisbon|Portugal|"
@@ -680,7 +688,41 @@ NON_US = re.compile(
     r"Abu Dhabi|\bUAE\b|Qatar|Doha|Riyadh|Saudi|Kuwait|Bahrain|Amman|Jordan|"
     r"Lima|Peru|Bogot[aá]|Quito|Ecuador|Montevideo|Uruguay|Asunci[oó]n|"
     r"San Jos[eé], Costa Rica|Costa Rica|Panama|Guatemala|Santo Domingo|"
-    r"Dominican Republic|Guadalajara|Monterrey|Mexico City|CDMX)\b", re.I)
+    r"Dominican Republic|Guadalajara|Monterrey|Mexico City|CDMX|"
+    # THE BOARD'S OWN SPELLINGS, 2026-12-08 (blind review of the all-roles board: 35
+    # foreign rows showed in the US view on is_us None). Places as the boards write them -
+    # "Frankfurt region", "München", "Gurugram, IND", "Office - Barrie, On", "Zaventem_EXC",
+    # "Mississauga, Ontario" - and UKI (the UK and Ireland, "Enterprise Account Manager,
+    # UKI"). Ontario and Stuttgart are US namesakes: "Ontario, CA" is California's,
+    # "Stuttgart, AR" Arkansas's, and a board saying country US settles them (namesakes_only);
+    # Lake Ontario is a lake.
+    r"Frankfurt|M[uü]nchen|Muenchen|Stuttgart|D[uü]sseldorf|Deutschland|Groenlo|Vilvoorde|"
+    r"Zaventem|Nanjing|Gurugram|Barrie|(?<!Lake )Ontario|UKI|"
+    # read as US states by the code after them ("Chennai, TN, IN", "Noida, UP, IN",
+    # "Bremen, Europe, DE") or by a "US" in the title ("Noida" / "(US Shift)"), and
+    # the native names of namesakes ("Roma", "Torino", "Warszawa", "PRAHA"); Bremen
+    # (Georgia, Indiana) and Roma (Texas) are US namesakes
+    r"Chennai|Noida|(?<!New )Bremen|Roma|Torino|Warszawa|Praha|"
+    # provinces a held note names bare ("Quebec Remote Work", "Victoria, British Columbia");
+    # not New Brunswick, which New Jersey has a city of and boards write bare
+    r"Qu[eé]bec|British Columbia)\b", re.I)
+# A EUROPEAN GENDER TAG in a title: "(m/w/d)", "(w/m/d)", "(f/m/d)", "(m/w/x)", "(d/f/m)",
+# "(m/f/n)", "(H/F)", "(F/H)" are how German, Austrian, Swiss, Dutch and French ads are
+# written by law; Dutch "(m/v/x)", Austrian "(m/w/div.)", French bare "F/H" or "F/H/X".
+# Each three-part one names m and carries d, x or n (divers, non-binary): "(M/W/F)"
+# (Monday, Wednesday, Friday) and "(D/W/N)" (days, weekends, nights) are US shift tags.
+# Read after the places (is_us): a location naming the US wins over it.
+GENDER_TAG = re.compile(r"\((?=[^)]{0,16}m)(?=[^)]{0,16}[dxn])[mwfdv]\s?/\s?[mwfdv]\s?/\s?"
+                        r"(?:[mwfdxn]|div\.?|divers)\)|"
+                        r"(?<![\w/])\(?(?:h\s?/\s?f|f\s?/\s?h)(?:\s?/\s?[xn])?\)?(?![\w/])", re.I)
+# The US by name, for a tagged ad: a code after a comma is as often the country's own
+# ("Hamburg, DE", "Laval, QC, CA"), and "us" in "Join us" is a word
+_US_WORD = re.compile(r"(?<![\w.])(?:USA|US|U\.S\.(?:A\.)?|(?i:United\s+States(?:\s+of\s+America)?))(?!\w)")
+# a state code after a comma in a tagged ad, except the countries' own such ads come from
+# or name ("Hamburg, DE", "Laval, QC, CA", "Pune, MH, IN")
+_TAGGED_STATE = re.compile(r",\s*(?!(?:DE|CA|IN)\b)(?:" + "A[LKZR]|C[OT]|FL|GA|HI|I[DLA]|K[SY]|LA|M[EDAINSOT]|"
+                           r"N[EVHJMYCD]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY]|DC" + r")\b")
+_JUST_MODE = re.compile(r"^\W*(?:(?:remote|hybrid|home\s*office|homeoffice|anywhere|virtual|flexible)\W*)*$", re.I)
 # A location that names the US only to exclude it. "Remote (Outside of United
 # States)" read as a US posting on its country name, and went to Google as a
 # remote job open to US applicants (second review, 2026-10-08).
@@ -756,6 +798,53 @@ STATE_NAMES = {
 STATE_NAME_RE = re.compile(
     r"\b(" + "|".join(re.escape(n) for n in sorted(STATE_NAMES)
                        if n not in AMBIGUOUS_STATE_NAMES) + r")\b", re.I)
+# A US STATE BESIDE A NAMESAKE, for _us_namesake, read inside the location or the title
+# alone (never the location's last word with the title's first: "London" + "SC Cleared
+# Developer" is not London, South Carolina). A code in capitals or a name in any case,
+# Georgia too (after a namesake it is the state: "Athens, Georgia"):
+# - after a comma, past an optional " County" or " City": "Manchester, NH", "Dublin,
+#   California", "Ontario County, NY", "Panama City, FL", "Dublin, Ohio, United States";
+# - joined by an underscore, as boards name an office: "FL_Melbourne_Office",
+#   "OH_Dublin_Office", "Dublin_Ohio_Remote".
+# A bare space or a bracket is not enough: "PARIS LA DEFENSE", "SANDYFORD, CO DUBLIN",
+# "London OR Dublin", "Amsterdam (NH)" are not US (second blind review, 2026-12-08).
+_US_CODE = (r"A[LKZR]|C[AOT]|DE|FL|GA|HI|I[DLNA]|K[SY]|LA|M[EDAINSOT]|N[EVHJMYCD]|O[HKR]|"
+            r"PA|RI|S[CD]|T[NX]|UT|V[TA]|W[AVIY]|DC")
+_US_NAME = "|".join(re.escape(n).replace(r"\ ", r"\s+")
+                    for n in sorted(STATE_NAMES, key=len, reverse=True))
+_NAMESAKE_AFTER = re.compile(r"(?P<county>\s+(?i:county|city))?\s*,\s*"
+                             r"(?:(?P<us>(?:(?i:United\s+States|USA)|US)\b|U\.S\.(?:A\.)?)|(?P<code>" + _US_CODE
+                             + r")\b|(?P<name>(?i:" + _US_NAME + r"))\b)")
+# "Stuttgart AR", "Roma TX 78584": a code with no comma, ending the place (not "PARIS LA DEFENSE")
+_NAMESAKE_AFTER_BARE = re.compile(r"\s+(?P<code>" + _US_CODE + r")(?=\s*$|\s*[,;(]|\s+\d)")
+_NAMESAKE_AFTER_OFFICE = re.compile(r"_(?:(?P<code>" + _US_CODE + r")|(?P<name>(?i:" + _US_NAME
+                                    + r")))(?=_|\s|$)")
+_NAMESAKE_BEFORE_OFFICE = re.compile(r"(?:^|[\s(/,;_])(?:(?P<code>" + _US_CODE + r")|(?P<name>(?i:"
+                                     + _US_NAME + r")))_$")
+# a state name that is also a city: after a namesake it is the next place in a list
+# ("London, New York", "London, Washington DC") unless the country follows it
+_CITY_STATE_NAMES = {"new york", "washington"}
+# THE COUNTRY FIRST, then the state, then the city: "US-California-Ontario" (Cloudera's
+# Workday board writes "US-California-San Jose"), "United States, California, Ontario".
+# The state is needed: "United States, London" is a list of two places.
+# ...or the country, a dash or a bar, then the city: "US - Atlanta" (Tricentis's Workday
+# board), "United States - Milpitas (Hybrid)", "US | Ontario"; a comma alone is a list
+_US_FIRST_CITY = re.compile(r"(?:^|[\s,;(/])(?:US|USA|(?i:United\s+States(?:\s+of\s+America)?))\s*[-|]\s*$")
+_US_FIRST = re.compile(r"(?:^|[\s,;(/])(?:US|USA|(?i:United\s+States(?:\s+of\s+America)?))\s*[-,/|]\s*"
+                       r"(?:" + _US_CODE + r"|(?i:" + _US_NAME + r"))\s*[-,/|]\s*$")
+_US_AFTER = re.compile(r"\s*,\s*(?:(?i:United\s+States|USA|US)\b|U\.S\.)")
+# a place and a comma before: "Waterloo, Ontario" names the province - unless that place
+# ends in a US state, where Ontario starts the next place ("Riverside, CA, Ontario, CA")
+# what a posting writes after a namesake to say which one it is: a code ("London, GB",
+# "Melbourne, VIC", "Vancouver, CA") or a foreign place ("Panama City, Panama"); another
+# city of a territory, a shift or a sector says nothing ("Melbourne, Orlando & Tampa")
+# a work mode before the comma is no place: "(Hybrid, Ontario)", "-Hybrid, Ontario, CA"
+_MODE_BEFORE = re.compile(r"(?<!\w)(?i:remote|hybrid|on-?site|in[- ]office|office|flexible|home|virtual)\s*,\s*$")
+_LIST_SEP = re.compile(r";|\||\bor\b|\band\b|&")
+_COMMA_AFTER = re.compile(r"(?:\s+(?i:city|county))?\s*,\s*")
+_QUALIFIED = re.compile(_COMMA_AFTER.pattern + r"[A-Z]{2,3}\b")
+_PLACE_BEFORE = re.compile(r"[A-Za-z][\w .'-]*,\s*$")
+_STATE_BEFORE = re.compile(r"(?:^|[\s,(/;])(?:" + _US_CODE + r"|(?i:" + _US_NAME + r"))\s*,\s*$")
 
 REGIONS = {
     "Northeast": {"NY","NJ","CT","MA","PA","RI","VT","NH","ME","MD","DE","DC"},
@@ -1066,22 +1155,95 @@ US_PREFIX = re.compile(r"\s*(?:US|USA)\s*[-,/]\s*(A[LKZR]|C[AOT]|DE|FL|GA|HI|I[D
 # names: "Tel-Aviv, IL" must stay Israel, IL being its country code too.
 US_NAMESAKES = {"manchester", "dublin", "melbourne", "paris", "athens", "rome",
                 "cairo", "lima", "london", "vancouver", "berlin", "warsaw",
-                "amsterdam", "milan", "belgrade", "panama"}
+                "amsterdam", "milan", "belgrade", "panama", "ontario", "stuttgart",
+                "bremen", "roma", "praha", "vienna"}
 
 
 # A namesake's own COUNTRY code that is also a US state code: "Vancouver, CA"
 # and "London, CA" are Canada, "Berlin, DE" Germany, "Panama, PA" Panama.
 # Boards do write ISO codes - "Melbourne, AU", "London, GB", "Dublin, IE".
-_NAMESAKE_HOME = {"vancouver": "CA", "london": "CA", "berlin": "DE", "panama": "PA"}
+_NAMESAKE_HOME = {"vancouver": "CA", "london": "CA", "berlin": "DE", "panama": "PA",
+                  "stuttgart": "DE", "bremen": "DE"}
 
 
-def _us_namesake(blob: str, m: "re.Match") -> bool:
-    """Whether a NON_US hit is a US city of the same name, by its state code."""
+def _ontario_province(seg: str, m: "re.Match", after) -> bool:
+    """Ontario after a place and a comma is the province ("Waterloo, Ontario, CA"), unless
+    that place ends in a US state ("Riverside, CA, Ontario"), names Ontario itself (ADP's
+    "Ontario, Ontario, CA, US", a venue's "Ontario Convention Center, Ontario, CA"), or a
+    county follows it, or a US state ("Snake River Plant, Ontario, OR"), or "CA" and the US
+    ("Remote, US, Ontario, CA, US")."""
+    if m.group(0).lower() != "ontario" or not _PLACE_BEFORE.search(seg, 0, m.start()) \
+            or _MODE_BEFORE.search(seg, 0, m.start()):
+        return False
+    item = seg[:m.start()]
+    item = item[max(item.rfind(";"), item.rfind("|")) + 1:]
+    # a state after it is the US's unless it is "CA", Canada's code as well as California's
+    us_state = after and (after.group("name") or after.group("code") not in (None, "CA"))
+    return not _STATE_BEFORE.search(seg, 0, m.start()) and "ontario" not in item.lower() \
+        and not (after and (after.group("county") or us_state or _US_AFTER.match(seg, after.end())))
+
+
+def _qualified(seg: str, raw: str, m: "re.Match") -> bool:
+    """Whether the posting says itself which place a namesake is: a code or a foreign place
+    after a comma, or Ontario as the province. Neither a board's country nor another mention
+    settles it. The same name after the comma, a US city by its state, is the place itself
+    written twice (ADP's "Minneapolis, Minneapolis, MN, US")."""
+    after = _COMMA_AFTER.match(seg, m.end())
+    nxt = after and NON_US.match(seg, after.end())
+    if nxt and nxt.group(0).lower() == m.group(0).lower() and _us_namesake(seg, raw, nxt):
+        return False
+    return bool(_QUALIFIED.match(seg, m.end())) or bool(nxt) \
+        or _ontario_province(seg, m, _NAMESAKE_AFTER.match(seg, m.end()))
+
+
+def _us_namesake(seg: str, raw: str, m: "re.Match") -> bool:
+    """Whether a NON_US hit is a US city of the same name, by the US state written beside
+    it in the same part (the location or the title): `seg` is that part as matched, `raw`
+    the same text with its underscores (an office name's joins). A namesake's own country
+    code is not its state ("Vancouver, CA", "Berlin, DE", "Stuttgart, DE"), and Ontario
+    after a place and a comma is the province ("Waterloo, Ontario, CA")."""
     name = m.group(0).lower()
     if name not in US_NAMESAKES:
         return False
-    st = STATE.match(blob, m.end())
-    return bool(st) and st.group(1) != _NAMESAKE_HOME.get(name)
+    if _US_FIRST.search(seg, 0, m.start()) \
+            or (_US_FIRST_CITY.search(seg, 0, m.start()) and not _QUALIFIED.match(seg, m.end())):
+        return True
+    after = _NAMESAKE_AFTER.match(seg, m.end())
+    if _ontario_province(seg, m, after):
+        return False
+    st = after or _NAMESAKE_AFTER_BARE.match(seg, m.end()) or _NAMESAKE_AFTER_OFFICE.match(raw, m.end()) \
+        or _NAMESAKE_BEFORE_OFFICE.search(raw, 0, m.start())
+    if not st:
+        return False
+    if st.groupdict().get("us"):
+        return True
+    state = st.groupdict().get("name") and " ".join(st.group("name").lower().split())
+    # after a comma it may be the next city of a list; a county's state, or an office
+    # name's, is not ("Ontario County, New York", "Vancouver_Washington_Office")
+    if state in _CITY_STATE_NAMES and st is after and not after.group("county") \
+            and not _US_AFTER.match(seg, st.end()):
+        return False
+    code = st.group("code") or STATE_NAMES.get(state)
+    return code != _NAMESAKE_HOME.get(name)
+
+
+def namesakes_only(location_text: str, title: str = "") -> bool:
+    """Whether every place is_us reads as foreign here is a US namesake (London, Ontario,
+    Stuttgart ...) and nothing else says foreign: then a board's own word that the posting
+    is in the US decides it (build_board.us_of, ats._abroad). "Ontario" from a board whose
+    posting says country US is Ontario, California (blind review of 2026-12-08)."""
+    blob = f"{location_text or ''} {title or ''}".replace("_", " ")
+    hits = 0
+    for raw in (location_text or "", title or ""):
+        seg = raw.replace("_", " ")
+        for h in NON_US.finditer(seg):
+            # a namesake the posting qualifies itself is settled by what it wrote, not by the
+            # board: "London, GB", "Melbourne, VIC", "Mississauga, Ontario" stay abroad
+            if h.group(0).lower() not in US_NAMESAKES \
+                    or (_qualified(seg, raw, h) and not _us_namesake(seg, raw, h)):
+                return False
+            hits += 1
+    return bool(hits) and not NOT_US.search(blob) and not GENDER_TAG.search(title or "")
 
 
 def is_us(location_text: str, title: str = "") -> bool | None:
@@ -1090,15 +1252,55 @@ def is_us(location_text: str, title: str = "") -> bool | None:
     None matters: a posting with no location should be visibly unknown rather
     than silently dropped from a US view. Guessing 'not US' hides real openings.
     """
-    blob = f"{location_text or ''} {title or ''}"
+    # an underscore joins words in some boards' office names ("Colorado_Remote",
+    # "Australia_Melbour_Office", "IN_Indianapolis_HQ"), and \b does not split on it
+    raw_loc, raw_title = location_text or "", title or ""
+    loc, ttl = raw_loc.replace("_", " "), raw_title.replace("_", " ")
+    blob = f"{loc} {ttl}"
     if not blob.strip():
         return None
     # "US - FL - Melbourne Facility" names its country first (Badger Meter)
-    if US_PREFIX.match(location_text or ""):
+    if US_PREFIX.match(raw_loc):
         return True
-    if NOT_US.search(blob) or any(not _us_namesake(blob, m)
-                                  for m in NON_US.finditer(blob)):
+    # "Ontario" alone is the province or California's city: unknown, shown in the US view,
+    # unless the board's own country settles it (build_board.us_of). Civix's Paylocity
+    # board writes it so, and sends no country.
+    if loc.strip().lower() == "ontario":
+        return is_us("", title)
+    # a namesake is read beside its own part's state; one the other part settled is the
+    # same place where this part names it bare ("Melbourne, FL" / "Territory Manager -
+    # Melbourne", and the other way round), and so is one this part settles within the same
+    # place of a list ("Bremen Office, Bremen, GA, US"; not "London, KY; London"), never one
+    # the posting qualifies ("Dublin, IE")
+    found, segs = [], {False: loc, True: ttl}
+    for in_title, seg, raw in ((False, loc, raw_loc), (True, ttl, raw_title)):
+        for m in NON_US.finditer(seg):
+            found.append((in_title, m.group(0).lower(), _us_namesake(seg, raw, m),
+                          _qualified(seg, raw, m), m.start(), m.end()))
+    settled = {(part, name) for part, name, ok, *_ in found if ok}
+
+    def same_place(part, name, s, e):
+        return any(p == part and n == name and ok and not _LIST_SEP.search(segs[part], min(e, e2), max(s, s2))
+                   for p, n, ok, _, s2, e2 in found)
+    foreign = any(not ok and (q or ((not part, name) not in settled and not same_place(part, name, s, e)))
+                  for part, name, ok, q, s, e in found)
+    if NOT_US.search(blob) or foreign:
         return False
+    if found:
+        # every foreign word here is a US city of that name, by the US state written
+        # beside it ("OH_Dublin_Office", "Athens, Georgia", "Panama City, FL"): the US
+        return True
+    if GENDER_TAG.search(ttl):
+        # a German, Austrian, Swiss, Dutch or French ad: the US only where its location
+        # says it ("Chicago, IL", "Texas Remote Work", "Remote, USA"), never by a code its
+        # own countries share ("Hamburg, DE") or a state inside a foreign name ("Maine-et-
+        # Loire", "Crans-Montana"); one naming the US only in its title, from nowhere in
+        # particular, is unknown
+        if _US_WORD.search(loc) or US_CITY.search(loc) or _TAGGED_STATE.search(loc) \
+                or any(not re.match(r"-[a-z]", loc[n.end():]) and loc[n.start() - 1:n.start()] != "-"
+                       for n in STATE_NAME_RE.finditer(loc)):
+            return True
+        return None if _US_WORD.search(ttl) and _JUST_MODE.match(loc) else False
     if US_HINT.search(blob) or STATE.search(blob) or US_CITY.search(blob):
         return True
     # STATE only matches a comma-prefixed two-letter code, so "Texas Remote

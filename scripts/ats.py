@@ -502,6 +502,10 @@ def _abroad(row: dict) -> bool:
             us = True
         elif len(k) <= 24:
             us = False
+    elif us is False and isinstance(hint, dict) \
+            and str(hint.get("country") or "").strip().lower().replace(".", "") in _US_COUNTRY \
+            and _roles.namesakes_only(row.get("location") or "", (row.get("title") or "").strip()):
+        us = True       # as build_board.us_of: a US namesake on a board that says the US
     return us is False
 
 

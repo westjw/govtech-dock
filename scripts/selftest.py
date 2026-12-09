@@ -10160,13 +10160,9 @@ def check_the_adp_reader_reads_its_whole_board() -> int:
     import roles
 
     def board_us(row):
-        # is_us as build_board reads a fetched row: roles.is_us of its place
-        # and title, and where they settle nothing, office_hint's country
-        us = roles.is_us(row["location"], row["title"])
-        k = str(((row.get("office_hint") or {}).get("country")) or "").strip().lower().replace(".", "")
-        if us is None and k:
-            us = True if k in ats._US_COUNTRY else (False if len(k) <= 24 else None)
-        return us
+        # is_us as build_board reads a fetched row: its own us_of, so the two never drift
+        import build_board
+        return build_board.us_of(row["location"], row["title"], row.get("office_hint"))
     places = [  # (label, the address block's (cityName, region), the place, is_us on the board)
         (" Calgary, AB, CA", ("Calgary", "AB"), "Calgary, AB, Canada", False),     # Userful's row
         (" US", ("", ""), "US", True),                                              # Userful's row
@@ -17228,10 +17224,190 @@ def check_a_us_city_named_for_a_foreign_one_stays_in_the_us() -> int:
             ("Vancouver, CA", "AE", False), ("London, CA", "AE", False),
             ("Berlin, DE", "AE", False), ("Dublin, CA", "AE", True),
             ("London", "AE", False),
-            ("Miami", "Enterprise Account Executive (LATAM)", False)):
+            ("Miami", "Enterprise Account Executive (LATAM)", False),
+            # THE BLIND REVIEWS OF 2026-12-08. Places the boards write that read as unknown,
+            # each decided here by the new word alone (no Toronto, Canada or Paris beside it)
+            ("Mississauga, Ontario", "AE", False), ("Waterloo / Ontario", "AE", False),
+            ("Remote - Ontario", "AE", False), ("Shop, Barrie - Ontario", "Technician", False),
+            ("Office - Barrie, On", "Accounting Technician", False),
+            ("Gurugram, Haryana", "AE", False), ("Groenlo", "DevOps Engineer", False),
+            ("Vilvoorde", "Account Executive Belux", False), ("Zaventem_EXC", "AE", False),
+            ("Monterrey", "AE", False), ("ETAP IGE Nanjing", "AE", False),
+            ("Frankfurt region", "Hub Manager", False), ("Stuttgart", "AE", False),
+            ("München", "Partner Account Manager", False), ("Muenchen", "AE", False),
+            ("Düsseldorf, North Rhine-Westphalia", "AE", False),
+            ("Bonn, Nordrhein-Westfalen, Deutschland", "Consultant", False),
+            ("Remote", "Account Executive, UKI", False), ("Australia_Melbour_Office", "AE", False),
+            # a European gender tag decides a place nothing else settles...
+            ("Remote", "Softwareentwickler (m/w/d)", False), ("2 Locations", "Sales Engineer - medior (m/f/n)", False),
+            ("Villebon-sur-Yvette", "Sales manager Europe - (F/H)", False),
+            # Dutch, Austrian, spaced and bare French ones too...
+            ("Utrecht", "Accountmanager (m/v/x)", False), ("Wien", "Vertrieb (m/w/div.)", False),
+            ("Remote", "Sales (m / w / d)", False), ("Toulouse", "Assistant d'equipe F/H", False),
+            ("Orleans", "Ingenieur Support Technique - Controle d'acces F/H/X", False),
+            ("Remote", "Technician - F/HVAC", None), ("Fort Worth, TX", "Avionics Tech/F-35 Program", True),
+            ("Gennevilliers", "STAGE - Sales Support - F / H", False), ("Remote", "Vertrieb (m/w/divers)", False),
+            ("Remote", "Vertrieb (m/w/div)", False),
+            # ...whatever a code after a comma, a US company's name or a word in the title says...
+            ("Hamburg, DE", "Vertriebsleiter (m/w/d)", False), ("Laval, QC, CA", "Conseiller aux ventes (H/F)", False),
+            ("Angers, Maine-et-Loire", "Technicien (H/F)", False),
+            ("2 Locations", "Key Account Manager (m/w/d) Phoenix Contact", False),
+            ("Remote", "Join us! Sales Manager (m/w/d)", False),
+            ("DITZINGEN SRA OME", "Export Sales Manager USA (m/w/d)", False),
+            ("Remote", "Account Executive USA (m/w/d)", None),       # the US, from nowhere in particular
+            ("Hybrid", "Account Executive USA (m/w/d)", None), ("", "Account Executive USA (m/w/d)", None),
+            ("Home Office", "Key Account Manager USA (m/w/d)", None), ("Crans-Montana", "Verkaufsleiter (m/w/d)", False),
+            # ...never a location naming the US, and "(M/W/F)" or "(D/W/N)" in a US ad is a shift
+            ("Chicago, IL", "Field Service Engineer (m/w/d)", True), ("Texas Remote Work", "AE (m/w/d)", True),
+            ("Remote, USA", "Vertriebsleiter (m/w/d)", True), ("UNITED STATES", "Sales Engineer (m/w/d)", True),
+            ("U.S.", "AE (m/w/d)", True), ("Indiana-Remote", "Service Techniker (m/w/d)", True),
+            ("Springfield, IL", "Engineer (m/w/d)", True), ("Plano, TX", "Sales Rep (M/F/D)", True),
+            ("Plano, TX", "911 Dispatcher (D/M/N)", True), ("Plano, TX", "Radio Technician - H/F", True),
+            ("Houston, TX", "School Bus Driver (M/W/F)", True), ("Remote", "Dispatcher (M/W/F)", None),
+            ("Remote", "Nurse (D/W/N)", None),
+            # a namesake beside a US state is the US city: after a comma (past " County" or
+            # " City"), or joined by an underscore as an office is named
+            ("Ontario, CA", "Field Technician", True), ("Ontario, California, United States", "AE", True),
+            ("Ontario, United States", "AE", True), ("Ontario County, NY", "AE", True),
+            ("Canandaigua, Ontario County, NY", "AE", True), ("Riverside, CA, Ontario, CA", "AE", True),
+            ("Fontana, California, Ontario, California", "AE", True),
+            ("Stuttgart, AR", "AE", True), ("Stuttgart, Arkansas", "AE", True),
+            ("Dublin, California, United States", "Cloud Support Engineer", True),
+            ("Paris, Texas", "AE", True), ("Athens, Georgia", "AE", True), ("Tbilisi, Georgia", "AE", None),
+            ("Tampa, FL or Panama City, FL", "Client Partnership Liaison", True), ("Panama City", "AE", False),
+            ("Rome, New York, USA", "AE", True), ("Vancouver, Washington, United States", "AE", True),
+            ("Rome, New York, US", "AE", True), ("London, US", "AE", True), ("Dublin , OH", "AE", True),
+            ("Ontario County, New York", "AE", True), ("Remote, Dublin, OH", "AE", True),
+            ("Columbus, Dublin, Ohio", "AE", True),
+            # the country first, then the state (Cloudera's Workday board: "US-California-San Jose")
+            ("US-California-Ontario", "AE", True), ("United States, California, Ontario", "AE", True),
+            ("United States-Arkansas-Stuttgart", "AE", True), ("United States, London", "AE", False),
+            ("Rochester, NY", "Account Manager - Lake Ontario Region", True),
+            # a bare namesake is settled by the other part, either way, never a qualified one
+            ("Melbourne", "Territory Manager - Melbourne, FL", True),
+            ("Dublin, OH", "Account Executive - Dublin, IE", False),
+            ("Melbourne, FL", "Territory Manager - Melbourne, Orlando & Tampa", True),
+            # a place written twice in one part is one place (ADP: "Minneapolis, Minneapolis, MN,
+            # US"; Workday venues: "Los Angeles Convention Center, Los Angeles, CA (Onsite)")...
+            ("Roma, Roma, TX, US", "AE", True), ("Ontario, Ontario, CA, US", "AE", True),
+            ("Bremen Office, Bremen, GA, US", "AE", True), ("Ontario Convention Center, Ontario, CA (Onsite)", "AE", True),
+            ("Stuttgart Convention Center, Stuttgart, AR (Onsite)", "AE", True),
+            # ...and Ontario before a state and the US is California's, wherever it sits in a list
+            ("Remote, US, Ontario, CA, US", "AE", True), ("Ontario, CA; Waterloo, Ontario, CA", "AE", False),
+            ("New York, New York, United States, Ontario, California, United States", "AE", True),
+            # Ashby's "US | Georgia | Atlanta", and Workday's "City ST" with no comma
+            ("US | California | Ontario", "AE", True), ("US | Georgia | Bremen", "AE", True),
+            ("Stuttgart AR", "AE", True), ("Roma TX 78584", "AE", True), ("PARIS LA DEFENSE", "AE", False),
+            ("Berlin DE", "AE", False), ("London ON", "AE", False),
+            # provinces held notes name bare
+            ("Quebec Remote Work", "Sr. CX Strategist", False), ("Victoria, British Columbia", "AE", False),
+            ("Vienna, Virginia, United States", "AE", True), ("Vienna, VA", "AE", True), ("Vienna", "AE", False),
+            # the country, a dash or a bar, then the city (Tricentis: "US - Atlanta")
+            ("US - Ontario", "AE", True), ("United States - London (Hybrid)", "AE", True),
+            ("US | Stuttgart", "AE", True), ("UK - London", "AE", False),
+            # a US state after Ontario, except "CA" (Canada's code as well), is the US
+            ("Snake River Plant, Ontario, OR (Onsite)", "AE", True), ("Toyota Arena, Ontario, California", "AE", True),
+            # a work mode before Ontario is no place (CrowdStrike: "(Hybrid, Austin)"; Gainwell:
+            # "(Onsite, Oklahoma City, OK)"; Proofpoint: "-Hybrid, Draper, UT")
+            ("USA - Ontario, CA", "Territory Account Executive (Hybrid, Ontario)", True),
+            ("Ontario, CA, US, 91761", "Help Desk Technician Assistant (Onsite, Ontario, CA)", True),
+            ("Ontario, CA", "Public Sector Account Manager -Hybrid, Ontario, CA", True),
+            ("Ontario, U.S.", "AE", True), ("Roma, U.S.A.", "AE", True), ("US - Dublin, IE", "AE", False),
+            ("Dublin, OH", "Field Engineer (Dublin, Columbus)", True),
+            # Itron's Workday board: "United States of America, South Carolina, West Union"
+            ("United States of America, Ohio, Dublin", "AE", True),
+            ("United States of America, California, Ontario", "AE", True),
+            ("US-California-San Jose; London", "AE", False), ("CAMPUS - CA - London", "AE", False),
+            ("Indiana-Remote", "AE", True), ("Fort Wayne, Indiana", "AE", True),
+            ("New Bremen", "AE", None), ("Praha, TX", "AE", True),
+            # foreign cities a code or a title's "US" made American (real rows, 2026-12-08)
+            ("Chennai, TN, IN, 600032", "Advisor Application Designer", False),   # gainwell
+            ("Noida, UP, IN", "Project Manager", False),                          # landis-gyr
+            ("Noida", "Associate / Sr. Associate - Business Partnering (US Shift)", False),
+            ("Bremen, Europe, DE", "Field Installation Technician", False),       # powerfleet
+            ("Bremen, GA", "AE", True), ("Bremen, DE", "AE", False), ("Roma", "Bid Manager", False),
+            ("Roma, TX", "AE", True), ("Torino", "Bid - Proposal manager", False),
+            ("WARSZAWA", "Senior Application Security Sales Engineer", False), ("PRAHA", "x", False),
+            ("FL_Melbourne_Office", "AE", True), ("OH_Dublin_Office", "AE", True), ("CA_Ontario_Office", "AE", True),
+            ("Dublin_Ohio_Remote", "AE", True), ("Ohio_Dublin_Office", "AE", True),
+            ("Vancouver_Washington_Office", "AE", True),
+            ("CA_Vancouver_Office", "AE", False), ("DE_Berlin", "AE", False), ("UK_London_Office", "AE", False),
+            ("DE_Stuttgart_Office", "AE", False), ("Stuttgart, DE", "AE", False),
+            # ...never a word of the title beside the location's last ("London" + "SC
+            # Cleared ..." is not South Carolina), a capital inside a foreign place, or the
+            # next city of a list
+            ("London", "SC Cleared Software Developer", False), ("London", "US Public Sector Account Executive", False),
+            ("Dublin", "AR Specialist", False), ("PARIS LA DEFENSE", "AE", False),
+            ("SANDYFORD, CO DUBLIN", "AE", False), ("London OR Dublin", "AE", False),
+            ("Amsterdam (NH)", "AE", False), ("London, New York", "AE", False),
+            ("London, Washington DC", "AE", False), ("London, or Remote", "AE", False),
+            ("Ontario, CAN", "AE", False), ("London, KY; London", "AE", False),
+            # Ontario after a place and a comma is the province, whatever follows; alone, it is
+            # either, and unknown until the board's own country says (below)
+            ("Waterloo, Ontario, CA", "AE", False), ("MISSISSAUGA, ONTARIO, CA", "AE", False),
+            ("Toronto, Ontario", "AE", False), ("Ontario", "Client Support Specialist", None),
+            ("Ontario", "Account Executive, California", True),
+            # a namesake the location settled is the same city where the title names it again,
+            # and New London is the US one
+            ("Melbourne, FL", "Territory Manager - Melbourne", True), ("Melbourne, FL", "Territory Manager - Dublin", False),
+            ("", "Field Appraiser (New London County)", None), ("New London, CT", "AE", True),
+            ("Monterey, CA", "AE", True), ("Frankfort, KY", "AE", True),
+            ("Colorado_Remote", "Solutions Engineer", True)):
         got = r.is_us(loc, title)
         if got is not want:
             errors += fail(f"is_us({loc!r}, {title!r}) is {got}, not {want}")
+    # THE BOARD'S OWN COUNTRY settles a namesake (build_board.us_of and ats._abroad, read
+    # the same way): Ontario from a board that says US is California's; a foreign word that
+    # is not a US city name (LATAM, Toronto) still wins, and a hint naming another country
+    # changes nothing
+    import build_board as bb
+    import ats
+    for loc, title, hint, want in (
+            ("Ontario", "Field Technician", {"city": "Ontario", "state": "CA", "country": "US"}, True),
+            ("Stuttgart", "Account Executive", {"country": "United States"}, True),
+            ("London", "Account Executive", {"country": "GB"}, False),
+            ("Ontario", "Field Technician", {"country": "CA"}, False),
+            ("Miami", "Enterprise Account Executive (LATAM)", {"country": "US"}, False),
+            ("Toronto", "Account Executive", {"country": "US"}, False),
+            ("London / Toronto", "Account Executive", {"country": "US"}, False),
+            ("London (Outside of United States)", "Account Executive", {"country": "US"}, False),
+            ("Stuttgart", "Account Executive", {"country": "U.S.A"}, True),
+            ("London", "SC Cleared Software Developer", {"country": "GB"}, False),
+            # a foreign word in the title, or a gender tag, is foreign whatever the board says
+            ("London", "Account Executive, UKI", {"country": "US"}, False),
+            ("London", "Vertriebsleiter (m/w/d)", {"country": "US"}, False),
+            # ...and so is a namesake the posting qualifies itself
+            ("London, GB", "AE", {"country": "US"}, False), ("Melbourne, VIC", "AE", {"country": "US"}, False),
+            ("Mississauga, Ontario", "AE", {"country": "US"}, False),
+            ("Panama City, Panama", "AE", {"country": "US"}, False),
+            # ...but a work mode after the comma, or a US state before Ontario, qualifies nothing
+            ("Ontario, Remote", "AE", {"country": "US"}, True), ("Dublin, Hybrid", "AE", {"country": "US"}, True),
+            ("Riverside, CA, Ontario", "AE", {"country": "US"}, True), ("Dublin, Office", "AE", {"country": "US"}, True),
+            ("Dublin, OH", "Account Executive - London", {"country": "US"}, True),
+            ("Vancouver, CA", "AE", {"country": "US"}, False),
+            ("Roma", "AE", {"country": "US"}, True),
+            ("Remote", "Account Executive", {"country": "US"}, True)):
+        got = bb.us_of(loc, title, hint)
+        abroad = ats._abroad({"location": loc, "title": title, "office_hint": hint})
+        if got is not want or abroad is not (want is False):
+            errors += fail(f"{loc!r} / {title!r} with the board's country {hint}: us_of {got}, abroad "
+                           f"{abroad}, not {want}")
+    # A HAND CAPTURE KEEPS THE is_us IT WAS CAPTURED WITH (manual.json; the crawl never reads it
+    # again), so a rule that moves must move them too: Gainwell's "(Hybrid - Dublin, OH)" sat in
+    # manual.json as abroad for months under a rule that said the US. Where the rule decides on
+    # the text kept, the capture says the same (a place cut short, "; and 2 more", is skipped)
+    cut = re.compile(r"; and \d+ more$|More\.\.\.$|\+\d+ more…?$")
+    stale = []
+    for p in json.loads((DATA / "manual.json").read_text()).get("postings", []):
+        if "is_us" not in p or cut.search(p.get("location") or ""):
+            continue
+        rule = r.is_us(p.get("location"), p.get("title"))
+        if rule is not None and rule is not p["is_us"]:
+            stale.append(f"{p.get('company_id')}: {p.get('title')!r} at {p.get('location')!r} is "
+                         f"{p['is_us']}, the rule says {rule}")
+    if stale:
+        errors += fail(f"{len(stale)} hand capture(s) in data/manual.json keep an is_us the rule no "
+                       f"longer gives - rewrite them where it decides: {stale[:3]}")
     return errors
 
 
@@ -19490,6 +19666,23 @@ def check_a_government_first_profiles_private_lines_wait() -> int:
         if v not in ("unread", "federal"):
             errors += fail(f"{title!r} at {cid} ({(real.get(cid) or {}).get('buyers')}) shows as SLED work "
                            f"({v!r}); its own profile names that line private or federal")
+    # THE PROFILE'S OWN MARKER STILL CARRIES ONE: every EAB row above is off by FEDERAL_ROLE's
+    # words, so the profile's federal_markers would go untested on the real file. A seat
+    # FEDERAL_ROLE does not name ("Military Recruiting" alone) waits on the profile only.
+    t = "Account Director, Military Recruiting"
+    oid = "eab::" + t
+    if bb.FEDERAL_ROLE.search(t):
+        errors += fail(f"FEDERAL_ROLE now names {t!r}: pick a seat only the profile's marker holds")
+    v = bb.out_of_scope(t, oid + "::r", oid, {}, False, roles.hold_for("eab", real), frozenset())
+    if v != "unread":
+        errors += fail(f"{t!r} at eab is {v!r}: EAB's own federal_markers no longer hold its "
+                       f"recruiting seats back")
+    # ...and the marker is what holds it: without it the seat shows, EAB being government-first
+    bare = dict(real, eab=dict(real.get("eab") or {}, federal_markers=[]))
+    v = bb.out_of_scope(t, oid + "::r", oid, {}, False, roles.hold_for("eab", bare), frozenset())
+    if v is not None:
+        errors += fail(f"{t!r} at eab, its profile's federal_markers emptied, is {v!r}, not shown: "
+                       f"something else holds it, so the check above does not test the marker")
     return errors
 
 
@@ -19584,6 +19777,9 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
     fe = row(pg, "Field Engineer", 1, "Austin, TX", "2026-11-24")                     # waits at a page read, not in full
     sa = row(pg, "Solutions Architect", 2, "Austin, TX", "x")                         # captured; no fetcher sees it
     ft = row(pg, "Field Technician", 3, "Austin, TX", "x")                            # captured after midnight
+    # captured on 12-08, before the crawl the redraw redraws: the redraw's own dating
+    # (date_captures at that crawl's night) is all that keeps it from 12-08's window
+    fs = row(pg, "Field Supervisor", 5, "Austin, TX", "x")
     note = lambda r: bb.held_note({"id": r["company_id"], "name": r["company"]}, r["id"], r["opening_id"],
                                   r["title"], r["location"], r["url"], r["first_seen"], True)
     on_board = [ae, eng, csm_a, csm_d]
@@ -19628,7 +19824,7 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
         # 3. 12-09, after that night's digest: a person captures the waiting Field Engineer by
         #    hand, and just after midnight a Field Technician, and a redraw draws both; then one
         #    more on 12-09, and nobody redraws
-        caps = [capture(fe, "2026-12-09"), capture(ft, "2026-12-10")]
+        caps = [capture(fe, "2026-12-09"), capture(ft, "2026-12-10"), capture(fs, "2026-12-08")]
         (tmp / "manual.json").write_text(json.dumps({"postings": caps, "checks": {}}))
         rc3, text3 = _redraw_quietly(["--write"])
         shown3, _, _, board3, _ = state(tmp)
@@ -19679,19 +19875,22 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
                        f"wait for let_in with its note")
     cap3 = {p["title"]: (p.get("found_on"), p.get("waited_since")) for p in board3["postings"]
             if p.get("source") == "manual"}
-    if rc3 != 0 or shown3 != dict(shown1, **{"Field Engineer": "2026-12-09", "Field Technician": "2026-12-10"}) \
-            or cap3 != {"Field Engineer": ("2026-12-09", "2026-11-24"), "Field Technician": ("2026-12-10", None)}:
-        errors += fail(f"two captures, one of a waiting posting, redrawn (rc {rc3}), show as {shown3} (found_on, "
+    if rc3 != 0 or shown3 != dict(shown1, **{"Field Engineer": "2026-12-09", "Field Technician": "2026-12-10",
+                                             "Field Supervisor": "2026-12-09"}) \
+            or cap3 != {"Field Engineer": ("2026-12-09", "2026-11-24"), "Field Technician": ("2026-12-10", None),
+                        "Field Supervisor": ("2026-12-08", None)}:
+        errors += fail(f"three captures, one of a waiting posting, redrawn (rc {rc3}), show as {shown3} (found_on, "
                        f"waited_since: {cap3}): a redraw dates what it draws first by the night of the crawl it "
                        f"redraws (12-09), as that crawl dates its rows, never by a waiting note's date and never "
-                       f"before the day a person found it (the Field Technician, found 12-10, is 12-10), which it "
-                       f"keeps as found_on, beside the night the board first read the waiting one (its note's, 11-24)")
+                       f"before the day a person found it (the Field Technician, found 12-10, is 12-10; the Field "
+                       f"Supervisor, found 12-08 before that crawl, is the crawl's 12-09), which it keeps as "
+                       f"found_on, beside the night the board first read the waiting one (its note's, 11-24)")
     want4 = {"Account Executive": "2026-11-02", "Software Engineer": "2026-11-01",
              "Customer Success Manager": "2026-11-05", "Customer Success Manager @ Denver, CO": "2026-11-07",
              "Data Analyst": "2026-12-10", "Product Manager": "2026-12-10",
              "Implementation Specialist": "2026-12-10", "Implementation Specialist @ Denver, CO": "2026-12-10",
              "Support Engineer @ Denver, CO": "2026-12-10", "Field Engineer": "2026-12-10",
-             "Solutions Architect": "2026-12-10", "Field Technician": "2026-12-10"}
+             "Solutions Architect": "2026-12-10", "Field Technician": "2026-12-10", "Field Supervisor": "2026-12-10"}
     if shown4 != want4 or waits4 != {"Field Engineer": "2026-11-24"} or let4:
         errors += fail(f"crawl 12-10 shows {shown4} (waits {waits4}, lets in {let4}); a role let in is dated "
                        f"the night it first shows on the board (every posting of it), so is a capture no "
@@ -19708,7 +19907,8 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
                        f"opening first waited ({want_w}: the Denver posting of a two-city opening too, and the "
                        f"opening's earlier night where one posting showed earlier), and no other row")
     found = {p["title"]: p.get("found_on") for p in board4["postings"] if p.get("source") == "manual"}
-    if found != {"Field Engineer": "2026-12-09", "Solutions Architect": "2026-12-09", "Field Technician": "2026-12-10"}:
+    if found != {"Field Engineer": "2026-12-09", "Solutions Architect": "2026-12-09", "Field Technician": "2026-12-10",
+                 "Field Supervisor": "2026-12-08"}:
         errors += fail(f"the captures carry found_on {found}; each keeps the day a person found it, which the "
                        f"role page prints as 'found by hand on', whatever night the board first listed it")
     if rc5 != 0 or board5["postings"] != board4["postings"]:
@@ -19717,7 +19917,7 @@ def check_a_role_let_in_from_waiting_is_dated_the_night_it_first_shows() -> int:
                        f"row's dates never move once drawn, first_seen, waited_since and found_on alike")
     # every cadence's next digest carries each newly shown opening exactly once, and nothing old
     new = {"Data Analyst", "Product Manager", "Implementation Specialist", "Support Engineer", "Field Engineer",
-           "Solutions Architect", "Field Technician"}
+           "Solutions Architect", "Field Technician", "Field Supervisor"}
     for cadence, last in (("daily", "2026-12-09"), ("twice", "2026-12-08"), ("weekly", "2026-12-02")):
         sub, times, places = {"cadence": cadence, "last_sent": last, "min_count": 1, "worldwide": True}, \
             collections.Counter(), {}
@@ -23239,6 +23439,18 @@ def check_a_capture_says_only_what_is_true() -> int:
         if c2["first_seen"] != want:
             errors += fail(f"a capture on the last board under 12-09, the crawl of 12-10, snapshots {nights}: "
                            f"dated {c2['first_seen']}, not {want}")
+    # THE GUARD READS ONLY AN EXACT-ID MATCH: a capture matched to the last board through
+    # another key (here the legacy company::title id) is the same opening the board has
+    # listed since then, and keeps that night though no snapshot names its new id
+    c3 = dict(cap, first_seen="2026-12-10")
+    if cap.get("opening_id") == cap["id"]:
+        errors += fail("a capture's id is its bare opening id, so the legacy match below tests nothing")
+    bb.carry_first_seen([c3], [{"id": cap["opening_id"], "company_id": "x", "title": cap["title"],
+                                "first_seen": "2026-12-09"}], {"y::z": "2026-12-01"})
+    if c3["first_seen"] != "2026-12-09":
+        errors += fail(f"a capture matched to the last board by its legacy id, not its own, was dated "
+                       f"{c3['first_seen']}, not the board's 2026-12-09: the snapshot guard is for "
+                       f"exact-id matches only")
     if shutil.which("node"):
         src = (ROOT / "index.html").read_text()
         fn = src[src.index("function byHandText"):src.index("/*lightMark:start*/")]
@@ -38176,6 +38388,15 @@ def check_manual_merge_never_doubles_a_fetched_row() -> int:
         errors += fail("build_board.main() no longer merges manual.json through "
                        "merge_manual(), so nothing guarantees it skips a manual "
                        "row whose id the fetcher already carries")
+    # THE REDRAW. quick_rebuild merges manual.json too, and must hand it the
+    # giants' boards: without them a capture of a giant's non-selling role
+    # (Axon's board, filed under Prepared) lands on a redraw though the crawl
+    # holds it. Pinned 2026-12-08 after a merge nearly dropped the argument.
+    redraw = _code_only(ROOT / "scripts" / "quick_rebuild.py")
+    if "bb.merge_manual(postings, man, orgs, scope, giants)" not in redraw:
+        errors += fail("quick_rebuild no longer merges manual.json through "
+                       "merge_manual() with the giants' boards, so a redraw can "
+                       "let in a captured role the crawl holds")
     if 'seen_ids = {p["id"] for p in postings}' not in merge \
             or 'if row["id"] in seen_ids:' not in merge or "manual_dupes += 1" not in merge:
         errors += fail("build_board.merge_manual() no longer skips a manual row "
@@ -38764,6 +38985,11 @@ def check_a_company_phase_reads_its_whole_hiring() -> int:
         {"id": "zz-fed5", "families": {"engineering": 10, "gtm": 3}, "federal_dropped": 5},
         {"id": "zz-only", "families": {"data": 2}, "offtopic_dropped": 50, "sled_only": True},
         {"id": "zz-few", "families": {"gtm": 1}},
+        # a Workday board, searched for sales roles only: its other hiring was never fetched
+        # and nothing counts it, so no phase (blind review of the merge, 2026-12-08)
+        # (it still counts what waits there: the stale counts below are redone, not kept)
+        {"id": "zz-workday", "ats": "workday", "families": {"gtm": 6, "engineering": 1},
+         "unread_waiting": 99, "phase_unlisted": 9},
     ]
     for o in orgs:
         o["phase"] = bb.phase(o["families"])          # what count_openings used to leave
@@ -38776,7 +39002,8 @@ def check_a_company_phase_reads_its_whole_hiring() -> int:
              + [held("zz-ruled", "Backend Engineer"), held("zz-ruled", "Platform Engineer")]
              + [held("zz-slack", "Backend Engineer"), held("zz-slack", "Platform Engineer")]
              + [held("zz-ruled1", "Backend Engineer", i) for i in range(15)]
-             + [held("zz-ruled1", "Platform Engineer", i) for i in range(15)])
+             + [held("zz-ruled1", "Platform Engineer", i) for i in range(15)]
+             + [held("zz-workday", f"Data Engineer {i}") for i in range(5)])
     let_in = ([held("zz-letin", f"Software Engineer {i}") for i in range(30)]
               # one let in twice, and one that is shown already: each counted once
               + [held("zz-letin", "Software Engineer 0", 1),
@@ -38792,13 +39019,31 @@ def check_a_company_phase_reads_its_whole_hiring() -> int:
     want = {"zz-waits": "building", "zz-twice": "building", "axon": None, "zz-ruled": None,
             "zz-ruled1": "building", "zz-hand": None, "zz-letin": "building",
             "zz-slack": "building", "zz-fed1": "building", "zz-fed5": None, "zz-only": None,
-            "zz-few": "too few"}
+            "zz-few": "too few", "zz-workday": None}
     for cid, w in want.items():
         g = got[cid]
         if (g is None) != (w is None) or (w is not None and not g.startswith(w)):
             errors += fail(f"{cid}: the phase is {g!r}, it should read {w or 'no phase'}: the phase "
                            f"reads the roles shown and waiting, each opening once, and is none "
-                           f"where roles dropped with no note could change it")
+                           f"where roles dropped with no note could change it"
+                           + (" or the board is searched for sales roles only (roles.SALES_ONLY_ATS)"
+                              if cid == "zz-workday" else ""))
+    # a board searched for sales roles only gets no phase, and still the count of what
+    # waits there: the stale counts are redone, not carried, and no phase_unlisted is left
+    wd = next(o for o in orgs if o["id"] == "zz-workday")
+    if wd.get("unread_waiting") != 5 or "phase_unlisted" in wd:
+        errors += fail(f"a sales-only board's company kept unread_waiting {wd.get('unread_waiting')} "
+                       f"(5 wait) or phase_unlisted {wd.get('phase_unlisted')}: mark_waiting must "
+                       f"count its waiting roles before it gives it no phase")
+    # every reader in the set, not Workday alone, and a board read whole keeps its phase
+    import roles
+    each = [{"id": f"zz-{a}", "ats": a, "families": {"gtm": 6, "engineering": 1}}
+            for a in sorted(roles.SALES_ONLY_ATS)] + [{"id": "zz-gh", "ats": "greenhouse",
+                                                       "families": {"gtm": 6, "engineering": 1}}]
+    bb.mark_waiting(each, [], [r for o in each for r in shown(o["id"], o["families"])], {}, {})
+    if [o["id"] for o in each if o.get("phase")] != ["zz-gh"]:
+        errors += fail(f"phases {[(o['id'], o.get('phase')) for o in each]}: a board searched for sales "
+                       f"roles only ({sorted(roles.SALES_ONLY_ATS)}) gives no phase, one read whole does")
     # the site's "counting their roles not listed here" rides on phase_unlisted: the roles
     # the phase reads that are not shown, waiting or let in, each once
     pu = {o["id"]: o.get("phase_unlisted") for o in orgs}
@@ -83502,6 +83747,8 @@ def check_a_company_card_keeps_the_rows_honesty() -> int:
     corner = re.compile(r'class="cocard-n"[^>]*>(.*?)</span></span>\s*(?:<span class="cocard-[df]"|$)', re.S)
     no_board = ("site turned our reader away", "not looked for yet", "no public board found")
     bad = []
+    phased = {True: 0, False: 0}
+    unread_phased = 0
     for o in orgs:
         c = cards.get(o["id"])
         if not c:
@@ -83546,6 +83793,22 @@ def check_a_company_card_keeps_the_rows_honesty() -> int:
             bad.append(f"{o['id']}: the description still carries its exhibited-at tail")
         if c["href"] != "?co=" + urllib.parse.quote(o["id"], safe="-_.!~*'()"):
             bad.append(f"{o['id']}: links to {c['href']!r}")
+        # the phase reads their whole hiring, roles not listed here too (2026-12-08): the
+        # card says so exactly where some are, as the role view and the story do
+        if o.get("phase") and state == "read":
+            said = _html.escape(o["phase"], quote=False)     # led by " &middot; " after other parts
+            tail = ", counting roles not listed here"
+            if (said + tail in c["html"]) != bool(o.get("phase_unlisted")) or said not in c["html"]:
+                bad.append(f"{o['id']}: phase {o['phase']!r}, phase_unlisted "
+                           f"{bool(o.get('phase_unlisted'))}, card says {said in c['html']}"
+                           f"/{(said + tail) in c['html']}")
+            phased[bool(o.get("phase_unlisted"))] += 1
+        elif o.get("phase") and _html.escape(o["phase"], quote=False) in c["html"]:
+            # a board nobody could read (or none on file) gives a phase nothing: the card says none
+            bad.append(f"{o['id']} ({state}): the card prints the phase {o['phase']!r} of a board not read")
+            unread_phased += 1
+        elif o.get("phase"):
+            unread_phased += 1
     if "on 1 exhibitor list" not in (cards.get("__legacy") or {}).get("html", ""):
         bad.append("a record with only the legacy `conference` field is not counted on one list")
     # the strip ranks open roles only where a board was read: a card saying
@@ -83554,6 +83817,16 @@ def check_a_company_card_keeps_the_rows_honesty() -> int:
     draw = src[src.index("function drawCos("):src.index("function coCard(")]
     if draw.count('o.open_roles>0&&boardState(o)==="read"') < 2:
         bad.append("the spotlight (or its count) ranks companies on boards we could not read")
+    if not (phased[True] and phased[False]):
+        bad.append(f"the board has {phased[True]} phased card(s) counting roles not listed and "
+                   f"{phased[False]} not, so the phase wording went untested both ways")
+    if not unread_phased:
+        bad.append("no company on a board not read carries a phase, so the card's guard went untested")
+    # the count of named companies with no open roles leaves out a giant's subsidiary, whose
+    # card reads "on Axon's board" (giantsCorner, 2026-12-08); it still counts the cards that
+    # say "board not readable" or "N waiting", which have no open roles listed either
+    if "rows.filter(o=>!(o.open_roles>0)&&!giantsCorner(o)).length" not in draw:
+        bad.append("drawCos counts a company on a giant's board among those with nothing open")
     if bad:
         errors += fail(f"{len(bad)} company card(s) say something their row would not: {bad[:4]}")
     return errors

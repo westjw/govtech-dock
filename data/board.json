@@ -9408,7 +9408,7 @@
   "openings": 2515,
   "quota_carrying": 902,
   "us": 1596,
-  "non_us": 488,
+  "non_us": 511,
   "families": {
    "engineering": 365,
    "gtm": 1174,
@@ -10318,7 +10318,7 @@
    "families": {
     "gtm": 22
    },
-   "phase": "mixed: building and selling at once",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -10341,8 +10341,7 @@
    "unlisted": {
     "b2b": 286,
     "abroad": 24
-   },
-   "phase_unlisted": 318
+   }
   },
   {
    "id": "flock-safety",
@@ -11625,7 +11624,7 @@
    "unread_waiting": 83,
    "unlisted": {
     "b2b": 62,
-    "abroad": 14
+    "abroad": 13
    }
   },
   {
@@ -13982,7 +13981,7 @@
    "families": {
     "gtm": 2
    },
-   "phase": "mixed: building and selling at once",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -14004,8 +14003,7 @@
    "unread_waiting": 52,
    "unlisted": {
     "b2b": 52
-   },
-   "phase_unlisted": 52
+   }
   },
   {
    "id": "cyvl",
@@ -14268,7 +14266,7 @@
    "unread_waiting": 167,
    "unlisted": {
     "b2b": 157,
-    "abroad": 4
+    "abroad": 5
    }
   },
   {
@@ -14338,7 +14336,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "building: hiring mostly engineers and product",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -14359,8 +14357,7 @@
    "unread_waiting": 28,
    "unlisted": {
     "b2b": 28
-   },
-   "phase_unlisted": 28
+   }
   },
   {
    "id": "mueller-water-products",
@@ -14420,7 +14417,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "mixed: building and selling at once",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -14441,8 +14438,7 @@
    "unread_waiting": 27,
    "unlisted": {
     "b2b": 22
-   },
-   "phase_unlisted": 27
+   }
   },
   {
    "id": "120water",
@@ -19928,7 +19924,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "building: hiring mostly engineers and product",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -19947,8 +19943,7 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 26,
-   "phase_unlisted": 26
+   "unread_waiting": 26
   },
   {
    "id": "clever-devices",
@@ -21119,7 +21114,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "building: hiring mostly engineers and product",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -21140,8 +21135,7 @@
    "unread_waiting": 28,
    "unlisted": {
     "b2b": 28
-   },
-   "phase_unlisted": 28
+   }
   },
   {
    "id": "gridware",
@@ -36911,7 +36905,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "too few openings to read",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -36930,8 +36924,7 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-10-09",
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 1
   },
   {
    "id": "dataminr",
@@ -37774,7 +37767,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "building: hiring mostly engineers and product",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -37795,8 +37788,7 @@
    "unread_waiting": 31,
    "unlisted": {
     "b2b": 31
-   },
-   "phase_unlisted": 31
+   }
   },
   {
    "id": "bounce-imaging",
@@ -49120,7 +49112,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "building: hiring mostly engineers and product",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -49141,8 +49133,7 @@
    "unread_waiting": 20,
    "unlisted": {
     "abroad": 20
-   },
-   "phase_unlisted": 20
+   }
   },
   {
    "id": "ivu-traffic-technologies",
@@ -49287,7 +49278,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -49306,8 +49297,7 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 6,
-   "phase_unlisted": 6
+   "unread_waiting": 6
   },
   {
    "id": "vontas",
@@ -49733,7 +49723,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "too few openings to read",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -55162,7 +55152,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "building: hiring mostly engineers and product",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -55184,8 +55174,7 @@
    "unlisted": {
     "b2b": 182,
     "abroad": 8
-   },
-   "phase_unlisted": 190
+   }
   },
   {
    "id": "ai-rgus",
@@ -56361,7 +56350,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -56384,8 +56373,7 @@
    "unlisted": {
     "b2b": 24,
     "abroad": 1
-   },
-   "phase_unlisted": 25
+   }
   },
   {
    "id": "blackrainbow-inc",
@@ -60146,7 +60134,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "too few openings to read",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -60164,8 +60152,7 @@
    "source": "APTA 2026; AAAE 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 1
   },
   {
    "id": "intelligent-clinical-systems-llc",
@@ -63720,7 +63707,7 @@
    "families": {
     "gtm": 41
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -63738,8 +63725,7 @@
    "source": "NACo 2026; EDUCAUSE 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 82,
-   "phase_unlisted": 82
+   "unread_waiting": 82
   },
   {
    "id": "pulse-transit-software",
@@ -63923,7 +63909,7 @@
     "gtm": 9,
     "other": 2
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -63945,8 +63931,7 @@
    "unlisted": {
     "b2b": 97,
     "abroad": 12
-   },
-   "phase_unlisted": 110
+   }
   },
   {
    "id": "quorum",
@@ -65495,7 +65480,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "too few openings to read",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -65513,8 +65498,7 @@
    "source": "ICMA 2025; NCSEA 2026; NCSEA Policy Forum 2027",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
-   "phase_unlisted": 1
+   "unread_waiting": 1
   },
   {
    "id": "tootris-child-care-solutions",
@@ -67247,7 +67231,7 @@
    "unread_waiting": 139,
    "unlisted": {
     "b2b": 100,
-    "abroad": 24
+    "abroad": 27
    }
   },
   {
@@ -74480,7 +74464,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -74498,8 +74482,7 @@
    "source": "competitor sweep; SWANA WASTECON 2025",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 5,
-   "phase_unlisted": 5
+   "unread_waiting": 5
   },
   {
    "id": "netradyne",
@@ -82937,7 +82920,7 @@
    "families": {
     "gtm": 5
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -82955,8 +82938,7 @@
    "source": "competitor sweep; ASBO School Business 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 13,
-   "phase_unlisted": 13
+   "unread_waiting": 13
   },
   {
    "id": "tcp-software",
@@ -98839,7 +98821,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "too few openings to read",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -98857,8 +98839,7 @@
    "source": "competitor sweep; NatCon 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 3,
-   "phase_unlisted": 3
+   "unread_waiting": 3
   },
   {
    "id": "streamline-healthcare-solutions",
@@ -98924,7 +98905,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -98942,8 +98923,7 @@
    "source": "competitor sweep; NatCon 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 4,
-   "phase_unlisted": 4
+   "unread_waiting": 4
   },
   {
    "id": "getinsured",
@@ -99199,7 +99179,7 @@
    "families": {
     "policy": 1
    },
-   "phase": "building: hiring mostly engineers and product",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -99217,8 +99197,7 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 5,
-   "phase_unlisted": 5
+   "unread_waiting": 5
   },
   {
    "id": "mtm",
@@ -104870,7 +104849,7 @@
    "families": {
     "gtm": 17
    },
-   "phase": "mixed: building and selling at once",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -104888,8 +104867,7 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 132,
-   "phase_unlisted": 132
+   "unread_waiting": 132
   },
   {
    "id": "bruker-detection",
@@ -105096,7 +105074,7 @@
    "families": {
     "gtm": 27
    },
-   "phase": "mixed: building and selling at once",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -105114,8 +105092,7 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 336,
-   "phase_unlisted": 336
+   "unread_waiting": 336
   },
   {
    "id": "clear",
@@ -115384,7 +115361,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "absorbing: delivery and support for customers already won",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -115406,8 +115383,7 @@
    "unlisted": {
     "b2b": 39,
     "abroad": 1
-   },
-   "phase_unlisted": 40
+   }
   },
   {
    "id": "beumer-group",
@@ -125512,7 +125488,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "too few openings to read",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -125534,8 +125510,7 @@
    "unread_waiting": 2,
    "unlisted": {
     "b2b": 2
-   },
-   "phase_unlisted": 2
+   }
   },
   {
    "id": "otto-environmental-systems",
@@ -131903,7 +131878,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -131921,8 +131896,7 @@
    "source": "competitor sweep; NACUBO 2026; EDUCAUSE 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 8,
-   "phase_unlisted": 8
+   "unread_waiting": 8
   },
   {
    "id": "anthropic",
@@ -134760,7 +134734,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "building: hiring mostly engineers and product",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -134778,8 +134752,7 @@
    "source": "conference sweep: PLA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 8,
-   "phase_unlisted": 8
+   "unread_waiting": 8
   },
   {
    "id": "recollect",
@@ -136664,7 +136637,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "too few openings to read",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -138765,7 +138738,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "mixed: building and selling at once",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -138787,8 +138760,7 @@
    "unread_waiting": 15,
    "unlisted": {
     "b2b": 12
-   },
-   "phase_unlisted": 15
+   }
   },
   {
    "id": "unimarket",
@@ -152635,7 +152607,7 @@
    "families": {
     "gtm": 4
    },
-   "phase": "mixed: building and selling at once",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -152658,8 +152630,7 @@
    "unlisted": {
     "b2b": 74,
     "abroad": 1
-   },
-   "phase_unlisted": 77
+   }
   },
   {
    "id": "system-innovators",
@@ -160474,7 +160445,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -160496,8 +160467,7 @@
    "unlisted": {
     "b2b": 19,
     "abroad": 2
-   },
-   "phase_unlisted": 22
+   }
   },
   {
    "id": "altumint-inc",
@@ -161421,9 +161391,6 @@
    "researched": true,
    "claimed": null,
    "unread_waiting": 1,
-   "unlisted": {
-    "abroad": 1
-   },
    "phase_unlisted": 1
   },
   {
@@ -162106,7 +162073,7 @@
     "field": 1,
     "other": 1
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -162124,8 +162091,7 @@
    "source": "conference sweep: NASCIO 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 105,
-   "phase_unlisted": 105
+   "unread_waiting": 105
   },
   {
    "id": "cvent-inc",
@@ -163668,7 +163634,7 @@
    "families": {
     "gtm": 7
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -163686,8 +163652,7 @@
    "source": "conference sweep: EDUCAUSE 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 23,
-   "phase_unlisted": 23
+   "unread_waiting": 23
   },
   {
    "id": "gitlab",
@@ -167455,7 +167420,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -167473,8 +167438,7 @@
    "source": "conference sweep: GFOA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6,
-   "phase_unlisted": 6
+   "unread_waiting": 6
   },
   {
    "id": "sage",
@@ -168160,7 +168124,7 @@
     "gtm": 4,
     "engineering": 1
    },
-   "phase": "mixed: building and selling at once",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -168182,8 +168146,7 @@
    "unlisted": {
     "b2b": 251,
     "abroad": 25
-   },
-   "phase_unlisted": 276
+   }
   },
   {
    "id": "socure",
@@ -169011,7 +168974,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -169033,8 +168996,7 @@
    "unlisted": {
     "b2b": 19,
     "abroad": 4
-   },
-   "phase_unlisted": 23
+   }
   },
   {
    "id": "truv",
@@ -169283,7 +169245,7 @@
    "families": {
     "gtm": 17
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -169301,8 +169263,7 @@
    "source": "conference sweep: NACUBO 2026; GFOA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 42,
-   "phase_unlisted": 42
+   "unread_waiting": 42
   },
   {
    "id": "10-8-systems",
@@ -170452,7 +170413,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -170474,8 +170435,7 @@
    "unlisted": {
     "b2b": 34,
     "abroad": 9
-   },
-   "phase_unlisted": 47
+   }
   },
   {
    "id": "empyrean",
@@ -170736,7 +170696,7 @@
    "families": {
     "gtm": 7
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -170758,8 +170718,7 @@
    "unlisted": {
     "b2b": 76,
     "abroad": 19
-   },
-   "phase_unlisted": 95
+   }
   },
   {
    "id": "higherground-inc",
@@ -172725,7 +172684,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "too few openings to read",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -172743,8 +172702,7 @@
    "source": "conference sweep: SALGBA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 3,
-   "phase_unlisted": 3
+   "unread_waiting": 3
   },
   {
    "id": "stackai",
@@ -172994,7 +172952,7 @@
    "families": {
     "gtm": 1
    },
-   "phase": "too few openings to read",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -173016,8 +172974,7 @@
    "unread_waiting": 1,
    "unlisted": {
     "abroad": 1
-   },
-   "phase_unlisted": 1
+   }
   },
   {
    "id": "systems-definition-inc",
@@ -177598,7 +177555,7 @@
    "families": {
     "gtm": 2
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -177616,8 +177573,7 @@
    "source": "conference sweep: IAEM 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 6,
-   "phase_unlisted": 6
+   "unread_waiting": 6
   },
   {
    "id": "duress",
@@ -181406,7 +181362,7 @@
    "quota_roles": 0,
    "quota_postings": 0,
    "families": {},
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -181428,8 +181384,7 @@
    "unlisted": {
     "b2b": 55,
     "abroad": 19
-   },
-   "phase_unlisted": 80
+   }
   },
   {
    "id": "claroty",
@@ -184237,7 +184192,7 @@
    "families": {
     "gtm": 3
    },
-   "phase": "selling: a go-to-market push",
+   "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
@@ -184255,8 +184210,7 @@
    "source": "conference sweep: DISTRIBUTECH 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 20,
-   "phase_unlisted": 20
+   "unread_waiting": 20
   },
   {
    "id": "pci-energy-solutions",
@@ -201700,7 +201654,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Australia_Melbour_Office",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-08-05",
@@ -201732,7 +201686,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "North Carolina_Remote",
-   "is_us": null,
+   "is_us": true,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-08-26",
@@ -201764,7 +201718,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Tennessee_Remote_Central",
-   "is_us": null,
+   "is_us": true,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-08-26",
@@ -201796,7 +201750,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "New York_Remote",
-   "is_us": null,
+   "is_us": true,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-03-16",
@@ -221513,7 +221467,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Frankfurt region",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-10-14",
@@ -221550,7 +221504,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Frankfurt region",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-10-14",
@@ -222970,7 +222924,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Frankfurt region",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-09-22",
@@ -223007,7 +222961,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Frankfurt region",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-10-14",
@@ -224151,7 +224105,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Frankfurt region",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-10-14",
@@ -224188,7 +224142,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Frankfurt region",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-10-14",
@@ -239191,7 +239145,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Colorado_Remote",
-   "is_us": null,
+   "is_us": true,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-07-15",
@@ -243958,7 +243912,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "2 Locations",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": false,
    "comp": null,
    "url": "https://proofpoint.wd5.myworkdayjobs.com/en-US/proofpointcareers/job/Reading-England/Enterprise-Account-Manager--UKI_R14879",
@@ -256615,7 +256569,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Chennai, TN, IN, 600032",
-   "is_us": true,
+   "is_us": false,
    "jd_seen": false,
    "comp": null,
    "posted": "2026-11-20",
@@ -257796,7 +257750,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Chennai, TN, IN, 600032 +1 more\u2026",
-   "is_us": true,
+   "is_us": false,
    "jd_seen": false,
    "comp": null,
    "posted": "2026-11-17",
@@ -262374,7 +262328,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Zaventem_EXC",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": false,
    "comp": null,
    "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Zaventem_EXC/Senior-Account-Manager_R0338313-1",
@@ -262901,7 +262855,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Villebon-sur-Yvette",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": false,
    "comp": null,
    "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Villebon-sur-Yvette/Sales-manager-Europe----F-H-_R0350799-1",
@@ -263025,7 +262979,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "M\u00fcnchen",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": false,
    "comp": null,
    "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Mnchen/Regional-Sales-Manager--Identity---Access-Management--f-m-d-_R0308984",
@@ -263118,7 +263072,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "M\u00fcnchen",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": false,
    "comp": null,
    "url": "https://thales.wd3.myworkdayjobs.com/en-US/Careers/job/Mnchen/Partner-Account-Manager_R0348880-1",
@@ -268824,7 +268778,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "",
-   "is_us": false,
+   "is_us": null,
    "jd_seen": false,
    "comp": null,
    "url": "https://vgsi.applytojob.com/apply/7OMzuco17m/Field-Appraiser-New-London-County",
@@ -291035,7 +290989,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "ETAP IGE Nanjing",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": false,
    "comp": null,
    "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/ETAP-IGE-Nanjing/KA-Sales-Manager_R014821",
@@ -291066,7 +291020,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "2 Locations",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": false,
    "comp": null,
    "url": "https://aveva.wd3.myworkdayjobs.com/en-US/ETAP_Careers/job/Copenhagen-Denmark/Sales-Engineer_R014602",
@@ -291803,7 +291757,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Gurugram, IND",
-   "is_us": null,
+   "is_us": false,
    "jd_seen": true,
    "comp": null,
    "posted": "2026-08-07",
@@ -297716,7 +297670,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Shop, Barrie - Ontario",
-   "is_us": null,
+   "is_us": false,
    "url": "https://labriegroup.com/careers/service-technician-labrie-group-solutions",
    "sector": "Public Works",
    "category": "Waste & Recycling",
@@ -297748,7 +297702,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Office - Barrie, On",
-   "is_us": null,
+   "is_us": false,
    "url": "https://labriegroup.com/careers/accounting-technician-labrie-group-solutions",
    "sector": "Public Works",
    "category": "Waste & Recycling",
@@ -298580,7 +298534,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Groenlo",
-   "is_us": null,
+   "is_us": false,
    "url": "https://www.nedap.com/en/careers/vacancies/junior-technical-support-engineer-a0tsl00000aeqbciac",
    "sector": "Airports & Aviation",
    "category": "Parking & Ground Transport",
@@ -298612,7 +298566,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Groenlo",
-   "is_us": null,
+   "is_us": false,
    "url": "https://www.nedap.com/en/careers/vacancies/interim-program-manager-access-control-a0tsl00000c5anmiau",
    "sector": "Airports & Aviation",
    "category": "Parking & Ground Transport",
@@ -298644,7 +298598,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Groenlo",
-   "is_us": null,
+   "is_us": false,
    "url": "https://www.nedap.com/en/careers/vacancies/senior-backend-developer-go-a0tsl00000wqcbviar",
    "sector": "Airports & Aviation",
    "category": "Parking & Ground Transport",
@@ -298676,7 +298630,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Groenlo",
-   "is_us": null,
+   "is_us": false,
    "url": "https://www.nedap.com/en/careers/vacancies/enterprise-trust-lead-a0tsl00000c1sy9iaa",
    "sector": "Airports & Aviation",
    "category": "Parking & Ground Transport",
@@ -298708,7 +298662,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Vilvoorde",
-   "is_us": null,
+   "is_us": false,
    "url": "https://www.nedap.com/en/careers/vacancies/account-executive-belux-a0tsl00000n2nuuian",
    "sector": "Airports & Aviation",
    "category": "Parking & Ground Transport",
@@ -298740,7 +298694,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Groenlo",
-   "is_us": null,
+   "is_us": false,
    "url": "https://www.nedap.com/en/careers/vacancies/devops-engineer-a0tsl00000c8mokiae",
    "sector": "Airports & Aviation",
    "category": "Parking & Ground Transport",
@@ -298772,7 +298726,7 @@
    "region": null,
    "work_mode": "not stated",
    "location": "Groenlo",
-   "is_us": null,
+   "is_us": false,
    "url": "https://www.nedap.com/en/careers/vacancies/head-of-marketing-a0tsl00000q8ziyiar",
    "sector": "Airports & Aviation",
    "category": "Parking & Ground Transport",
@@ -301057,7 +301011,7 @@
   "unchecked": 114
  },
  "redrawn": {
-  "at": "2026-12-08T22:18:51Z",
-  "inputs": "24a3223f2fcdd9dc578ee2fdcabb10e0d0a9c32b742d01c86e2fb0bea71363bc"
+  "at": "2026-12-08T23:54:16Z",
+  "inputs": "a10ce9537571117d1c1bd6d1a34a5c42d3f8469b62b379fc5a2120d1b67e33f6"
  }
 }

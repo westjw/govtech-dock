@@ -1052,7 +1052,7 @@ FAM_ORDER = {k: i for i, k in enumerate(FAM)}
 # listed giant keeps its sellers only (roles.SLED_GIANTS, owner 2026-11-29).
 # A company page says so instead of "all N readable". index.html salesOnlyRead
 # is the same rule (selftest::check_role_labels).
-SALES_ONLY_ATS = frozenset({"workday", "phenom", "amazonjobs", "ibmcareers", "oracle"})
+SALES_ONLY_ATS = _roles.SALES_ONLY_ATS     # one set, in roles.py since 2026-12-08
 
 
 def sales_only_read(o: dict) -> str:
