@@ -83307,7 +83307,9 @@ def check_the_company_story_writes_each_role_label_as_labelled() -> int:
              "const whereSummary=null;\n" + html[i:j + 2]
              + f"\nconst O={json.dumps(orgs)};\n"
              "console.log(JSON.stringify(O.map(o=>companyStory(o,[])[1]||'')));\n")
-    r = subprocess.run(["node", "-e", probe], capture_output=True, text=True, timeout=60)
+    # the probe carries every company on the board (~0.8 MB): it goes in on stdin, since
+    # Linux refuses one argument past 128 KB ("Argument list too long", CI 2026-12-09)
+    r = subprocess.run(["node", "-"], input=probe, capture_output=True, text=True, timeout=60)
     if r.returncode != 0:
         return fail(f"companyStory threw under node: {r.stderr[:200]}")
     said = json.loads(r.stdout)
@@ -84054,7 +84056,7 @@ def _js_run_functions(names: list, inputs: dict, call: str):
     prog = ("\n".join(parts) + f"\nconst IN={json.dumps(inputs)};\nconst OUT={{}};\n"
             f"for(const k of Object.keys(IN))OUT[k]={call}(IN[k]);\n"
             "process.stdout.write(JSON.stringify(OUT));\n")
-    r = subprocess.run(["node", "-e", prog], capture_output=True, text=True, timeout=60)
+    r = subprocess.run(["node", "-"], input=prog, capture_output=True, text=True, timeout=60)
     try:
         return json.loads(r.stdout)
     except ValueError:
