@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "What 1,000 fleet and operations leaders expect from 2027.",
    "kind": "press",

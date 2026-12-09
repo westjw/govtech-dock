@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "UK NCAP: A New Era of Collective Defence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.paloaltonetworks.com/blog/2026/12/uk-ncap-a-new-era-of-collective-defence/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.paloaltonetworks.com/blog/2026/11/guiding-customers-through-critical-php-vulnerabilities/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "New Cortex XDR Integration with Claude Cowork Secures Desktop AI Agents",
-   "kind": "product",
-   "kind_rule": "Integration with",
-   "url": "https://www.paloaltonetworks.com/blog/2026/11/new-cortex-xdr-integration-with-claude-cowork-secures-desktop-ai-agents/"
   }
  ],
  "profile": {

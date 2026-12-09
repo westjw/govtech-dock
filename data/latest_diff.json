@@ -1,90 +1,118 @@
 {
-  "date": "2026-12-08",
-  "previous": "2026-12-07",
+  "date": "2026-12-09",
+  "previous": "2026-12-08",
   "changes": [
-    {
-      "company": "Recycle Track Systems (RTS)",
-      "id": "recycle-track-systems",
-      "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "Strategic Partnership Manager (Key only"
-    },
     {
       "company": "BusPatrol",
       "id": "buspatrol",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Vice President, Revenue Operations only"
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Regional Sales Manager - Southeast (Florida)"
+    },
+    {
+      "company": "Kaizen Labs",
+      "id": "kaizen-labs",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "ruled out of scope by owner on 2026-12-08"
     },
     {
       "company": "Citylogix",
       "id": "citylogix",
-      "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "Responsable de la r\u00e9ussite client  only"
+      "from": "Sales (non-AE)",
+      "to": "Unknown",
+      "note": "HTTP 404 for https://ats.rippling.com/ci"
     },
     {
-      "company": "Avolve Software",
-      "id": "avolve-software",
+      "company": "Spare",
+      "id": "spare",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Director, Enterprise Account Manag only"
+    },
+    {
+      "company": "Starbridge",
+      "id": "starbridge",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "ruled out of scope by owner on 2026-12-08"
+    },
+    {
+      "company": "Aristotle International",
+      "id": "aristotle-international",
+      "from": "None found",
+      "to": "Sales (non-AE)",
+      "note": "Sales Engineer, Identity Verificat only"
+    },
+    {
+      "company": "Intrado Life & Safety",
+      "id": "intrado-life-safety",
       "from": "Yes",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "PSTrax",
-      "id": "pstrax",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "TeamGenius",
-      "id": "teamgenius",
-      "from": "Sales (non-AE)",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Trilliant",
-      "id": "trilliant",
-      "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "FAIRTIQ",
-      "id": "fairtiq",
+      "company": "Qualifacts",
+      "id": "qualifacts",
       "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "Head of Strategic Accounts only"
+      "to": "Yes",
+      "note": "Account Executive- Strategic Data (3 Locations)"
     },
     {
-      "company": "Campspot",
-      "id": "campspot",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Director, Customer Success only"
-    },
-    {
-      "company": "ADB SAFEGATE",
-      "id": "adb-safegate",
+      "company": "Singlewire Software",
+      "id": "singlewire-software",
       "from": "Yes",
       "to": "Unknown",
       "note": "page scan found no listings"
     },
     {
-      "company": "GE Vernova",
-      "id": "ge-vernova",
+      "company": "EAB",
+      "id": "eab",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "StarRez",
+      "id": "starrez",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Enterprise Account Executive (US - Remote)"
+    },
+    {
+      "company": "Collabrios Health",
+      "id": "collabrios-health",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "Altumint, Inc.",
+      "id": "altumint-inc",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "Tellabs",
-      "id": "tellabs",
+      "company": "KEV Group",
+      "id": "kev-group",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "HTTP 404 for https://boards-api.greenhou"
+    },
+    {
+      "company": "Aclima",
+      "id": "aclima",
       "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Sales Account Executive ENT - West (Dallas, TX, US)"
+      "to": "None found",
+      "note": ""
+    },
+    {
+      "company": "PrePass",
+      "id": "prepass",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Sr. Analyst, GTM Systems only"
     }
   ]
 }

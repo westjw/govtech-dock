@@ -16,5 +16,1135 @@
   "roles": [],
   "tried": "2026-12-08",
   "url": "https://www.247software.com/careers-india"
+ },
+ "2getthere": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "7e33f0883d483bf6630602d3a3a3786fb4b375183d7cdcfdc5708f8f35d0df81",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Utrecht, Netherlands",
+    "title": "Team Lead IV&V – Autonomous Transport Systems",
+    "url": "https://2getthere.eu/about-us/careers/team-lead-ivv-autonomous-transport-systems"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://2getthere.eu/about-us/careers",
+  "via": "plain"
+ },
+ "2ndnature": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "8fd5a3f7474fa0b5c5177791900264f96011db1b00edea664323c22861d30c39",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.2ndnaturewater.com/careers",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "3rd-eye": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "7b2f8910b49bbfd967182b5337376d217d3da3742ef14b15a3ef010558cbf814",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.3rdeyecam.com/company/careers",
+  "via": "drawn"
+ },
+ "911-inform": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "76312a409e7bd1dfc827a893187f0b854e62b6bd83004096a30f63de7eebde9e",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://inform.911inform.com/careers.html",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "aatral-vr-ar-training": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "7a5878d0958249d08165eb0e3aea5718832535642ccca52d55fb4e5e1bab9255",
+  "kind": "not_a_careers_page",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://aatral.io/careers/",
+  "via": "drawn"
+ },
+ "abnormal-ai": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "65a7d3ef9fe3a8fb0a27cfa7e6da2c52013c8a8df1543c0dfb1dfe45f3da518c",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://abnormal.ai/careers",
+  "via": "drawn"
+ },
+ "abre": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "d92e090a538f41b6e0db9d0e1eae0b68a863da53343f60d411cc704120b9d3aa",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Regional Account Executive- Remote, US (East or West Territory)",
+    "url": "https://jobs.abre.com/regional-account-executive-2/"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://jobs.abre.com/",
+  "via": "drawn"
+ },
+ "accelerate-learning": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "ee34121e1745a0225efe2473507278e8450fc9d450a9bf6907ed7cdc6a61ccf6",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://acceleratelearning.com/careers/",
+  "via": "drawn"
+ },
+ "accesse11": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "77b1ecb2afad319f2e6d90779adf34717779e21b222611717c7b164a69b913d0",
+  "kind": "none_posted",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://accesse11.com/careers/",
+  "via": "drawn",
+  "why": "quoted"
+ },
+ "accipiter-radar-technologies": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "24ba91d3c170144f7351f104f5a454d1d2c14d0554ba70e279902e332587d573",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.accipiterradar.com/company/careers/",
+  "via": "drawn"
+ },
+ "achieveit": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "eb55d34f531d81fd25e114f1678f389314829a671442ed38422da2b9e32c2a02",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.achieveit.com/careers",
+  "via": "drawn"
+ },
+ "aci-worldwide": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "4051032151c4e1d251e7d5d61dfcbd173a5812db241533449af14cdd55ebb29b",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.aciworldwide.com/about-aci/careers",
+  "via": "drawn"
+ },
+ "active-network": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "ee07efd9aef0ec084541d2e2b7e9d8d8536f3111dd0a4b617c004c20450e5772",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.activenetwork.com/careers",
+  "via": "drawn"
+ },
+ "activu-corporation": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "1482110f8dcddb2ec9216330830dfd3080951ae7f1667158f7aa2f08ceba00d7",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.activu.com/careers",
+  "via": "drawn"
+ },
+ "adb-safegate": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "26011af02330cc074b28ca92a20c2e79c74145c990cb86cc57b5f9d15c9cf8cd",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://adbsafegate.com/about/career",
+  "via": "drawn"
+ },
+ "ads-environmental-services": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "31b52667037ace8c8895982730e7826edb8032a9beb7d965d86c0933b81eda13",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.adsenv.com/about-us/ads-careers",
+  "via": "drawn"
+ },
+ "adsystech": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "cce57e0f55a9a61d5b5793a78949ea6ce80366365a454b0d14d4b231408a1089",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Project Analyst",
+    "url": "https://www.adsystech.com/analyst"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://www.adsystech.com/careers",
+  "via": "plain"
+ },
+ "advanced-utility-systems": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "cc0e836dababeaaf43e684069a5e88add65c907be5b05a5e8f7e5c1cf72838e2",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.advancedutility.com/about/careers",
+  "via": "drawn"
+ },
+ "adventfs": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "8f9591cbeb8929496e80a1a18d14fe9a49dd20843948840941a0d154fbd96dd7",
+  "kind": "not_a_careers_page",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.adventfs.com/about/careers",
+  "via": "drawn"
+ },
+ "aequitas-solutions": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "a31ea8c2145999c66e04dd0264d166806ed9ec3f0afb308455acf8d5e64bdc27",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.myaequitas.com/careers/",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "aesys": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "5a45662d164f6c2e6d38b8d971b489cf18e6c43a093da29f3ee3b1b997b90a0c",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.aesys.com/careers",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "affordablehousing-com": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "12911369d026d5d0315a65f8102ed8d5d60593e68dc5358615a6f788395f3baa",
+  "kind": "not_a_careers_page",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.affordablehousing.com/join-us/",
+  "via": "drawn"
+ },
+ "agents-of-discovery": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "e89df7b9464219c1c0826dec05ddc938feece5d6135ba4410472e7d8db6bfcbe",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://agentsofdiscovery.com/careers/",
+  "via": "drawn",
+  "why": "the page has a job-shaped link"
+ },
+ "airbadge": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "0238810df61c30fdeacef0fdd6e28387b2ee919568c1c9e2d8ed1cdcd0c0edf8",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "AirBadge Application Specialist: open to candidates based on the West Coast",
+    "url": "https://airbadge.us/experienced-trusted-agent-or-credentialing-office-professional/"
+   },
+   {
+    "location": "",
+    "title": "Work from Home Opportunity for Experienced Web Application Developer",
+    "url": "https://airbadge.us/web-application-developer/"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://airbadge.us/careers",
+  "via": "plain"
+ },
+ "aiwaysion": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "0471a19fa44905ea4c5d868e73f858a64d0097d0c02b61bd8d011ed83dadca0f",
+  "kind": "not_a_careers_page",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.aiwaysion.com/about/careers",
+  "via": "drawn"
+ },
+ "alcatraz": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "8036fafa109284a1a4a5b51971e4e8fa0d7b2b5bddeca76dcb637b5e16fc347a",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "San Francisco Bay Area, CA, USA",
+    "title": "Internal Legal Counsel",
+    "url": "https://jobs.recruit.charliehr.com/alcatrazai/internal-legal-counsel/view-job?q=desc"
+   },
+   {
+    "location": "Cupertino, CA, USA",
+    "title": "Technical Support Engineer",
+    "url": "https://jobs.recruit.charliehr.com/alcatrazai/technical-support-engineer/view-job?q=desc"
+   },
+   {
+    "location": "Cupertino, CA, USA",
+    "title": "Staff / Principal Hardware Product Manager",
+    "url": "https://jobs.recruit.charliehr.com/alcatrazai/staff-principal-hardware-product-manager/view-job?q=desc"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://www.alcatraz.ai/careers",
+  "via": "plain"
+ },
+ "alden-systems": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "4ec579740f7123409625167bfe5430ee673020e1647366abb1acd9f2e3d390fa",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Senior Software Implementation Specialist",
+    "url": "https://www.aldensys.com/hubfs/Alden%20Job%20Postings/Alden_Senior_Software_Implementation_Specialist.pdf"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://www.aldensys.com/careers",
+  "via": "plain"
+ },
+ "alivia-analytics": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "c0641b4c46af486dfba2302341f1e27f70e6aa4d70bf8296ac1920badabb8555",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.aliviaanalytics.com/about/culture-careers/",
+  "via": "drawn"
+ },
+ "alpharoute": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "80f056ddbdd05b7f0e90eb106aed91b28688862f4a181c0125f3109e2710908f",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://alpharoute.com/careers/",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "altumint-inc": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "ed308413906222bd65c976013aa9f667b0cb080a88dde714e2f28dabff8ac3a0",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Director of Account Management",
+    "url": "https://pod4.app.loxo.co/job/NDA1NDYta3BpZWVuYXBiYTJzcXJxYw=="
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://altumint.com/careers/",
+  "via": "plain"
+ },
+ "amerlux": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "2096d20bed545b60183b95e433c45344cb5348a2b1a8318f2a59fc0cb864841b",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://amerlux.com/careers/",
+  "via": "drawn"
+ },
+ "appian": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "392336df77c0fa61882a715d71afee32c916c455f72ae0d3a3e934dbd4ce68f8",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://careers.appian.com/",
+  "via": "drawn"
+ },
+ "applied-information": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "597a46477a34e8cf243d1f4631c1b50469fae44e3138ae4e2551c365384a44e9",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://appinfoinc.com/careers",
+  "via": "drawn"
+ },
+ "appsanywhere": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "fadf53a90282504438c8b808580e240a8ad919b6759309181f26425d44b1aeba",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.appsanywhere.com/company/careers",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "aquanuity-inc": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "08c4185a9ce9aa94ec3db214ff1798ef796ca0e87e0e81f87e00345b862f5c30",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Digital Water Specialist (multiple openings)",
+    "url": "https://aquanuity.com/about/careers/"
+   },
+   {
+    "location": "",
+    "title": "Sales Director (multiple openings)",
+    "url": "https://aquanuity.com/about/careers/"
+   },
+   {
+    "location": "",
+    "title": "Assistant Finance Manager",
+    "url": "https://aquanuity.com/about/careers/"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://aquanuity.com/about/careers/",
+  "via": "plain"
+ },
+ "aquasight": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "e51da69e8917d5e79a17fc260454d2a41fd2208257304a3aa494cf6dbe2493a1",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Software Director (Hybrid)",
+    "url": "https://www.aquasight.io/careers"
+   },
+   {
+    "location": "",
+    "title": "Account Executive - East Coast (Hybrid)",
+    "url": "https://www.aquasight.io/careers"
+   },
+   {
+    "location": "",
+    "title": "Customer Success Manager (Hybrid)",
+    "url": "https://www.aquasight.io/careers"
+   },
+   {
+    "location": "",
+    "title": "Senior On-Boarding Manager (Hybrid)",
+    "url": "https://www.aquasight.io/careers"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://www.aquasight.io/careers",
+  "via": "plain"
+ },
+ "aquatic-informatics": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "af6ccb9c0e0f67846e6dc93ea4202cf40c8bcee0b27a0790e0bcdbdd0dde6c9b",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://aquaticinformatics.com/about-aquatic-informatics/careers/",
+  "via": "drawn"
+ },
+ "assaia-international": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "f4adc661a2b4576b9b02352ab13e4bb90a916550d0d08e196f9e7fc12fb6331b",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Remote",
+    "title": "Global Head of Customer Success",
+    "url": "https://www.assaia.com/careers/global-head-of-customer-success"
+   },
+   {
+    "location": "",
+    "title": "Spontaneous Applications",
+    "url": "https://www.assaia.com/careers/spontaneous-applications"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://assaia.com/company/careers",
+  "via": "plain"
+ },
+ "assetworks": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "e81e803b94533d7d25ecd7d64cfdf76efcdd7eed7b99e30d4732306df6c1af99",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.assetworks.com/careers",
+  "via": "drawn"
+ },
+ "asterra": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "d6ff8b6646e32988984a585e522e2065a5628423cb344c8452c0fa7fa544fc95",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://asterra.io/about/careers/",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "astral8": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 2,
+  "hash": "7ee80e358dbca0b9684b0c70d01fb21913fd07bc99d1f7feb7aa8045e24d95b0",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://astral8.io/careers",
+  "via": "drawn",
+  "why": "more than half the roles are not on the page"
+ },
+ "atac-corporation": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "0ad07be53257811805a30a2173b70683cea89eb0d74a493302baad4817c5dd95",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Senior Aviation Analyst",
+    "url": "https://www.atac.com/careers/"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://www.atac.com/careers/",
+  "via": "plain"
+ },
+ "athena-security": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "a0b133055afd593035228724527811a241beec9bfda9e427c6871c8b0bc6491d",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Sales Development Representative (SDR)",
+    "url": "https://www.athena-security.com/company/careers/"
+   },
+   {
+    "location": "",
+    "title": "Executive Assistant (Marin County, CA)",
+    "url": "https://www.athena-security.com/company/careers/"
+   },
+   {
+    "location": "",
+    "title": "Technical Product Marketer",
+    "url": "https://www.athena-security.com/company/careers/"
+   },
+   {
+    "location": "",
+    "title": "Account Manager",
+    "url": "https://www.athena-security.com/company/careers/"
+   },
+   {
+    "location": "",
+    "title": "Account Executive",
+    "url": "https://www.athena-security.com/company/careers/"
+   },
+   {
+    "location": "",
+    "title": "Enterprise Sales Development Representative",
+    "url": "https://www.athena-security.com/company/careers/"
+   },
+   {
+    "location": "",
+    "title": "Quality Assurance & Technical Operations Technician",
+    "url": "https://www.athena-security.com/company/careers/"
+   },
+   {
+    "location": "",
+    "title": "Purchasing & Logistics Manager",
+    "url": "https://www.athena-security.com/company/careers/"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://athena-security.com/careers",
+  "via": "plain"
+ },
+ "ativion": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "ee46786f4497f906b38d24c62acc31fb05de64a79c9035a553bc86192c15be2b",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.ativion.com/careers/",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "atlasview": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "3baf409de534455515cd8971b19d82b5cf470adde9982fbbdfcea1d6a492f827",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://atlasview.co/careers",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "attenti": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "0845ccd0b21824f2c46b8cfafa350d717eb69b5d40301ac406e009646344b3f2",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "ISRAEL - Tel Aviv-Yafo, Tel Aviv District",
+    "title": "Database Administrator",
+    "url": "https://www.attentigroup.com/careers/database-administrator/"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://attentigroup.com/careers",
+  "via": "plain"
+ },
+ "aurrigo": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 3,
+  "hash": "7fc9219c2a8edd7b56013ddb8700232dfd175a249986ef296a7f5606d9879ed4",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://aurrigo.com/careers/",
+  "via": "drawn",
+  "why": "more than half the roles are not on the page"
+ },
+ "auve-tech": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "784e48f1af0fd1539e7d43bac3644cd22a8da6dcbc10790adc9cc9ab223a9205",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://auve.tech/company/careers/",
+  "via": "drawn"
+ },
+ "avail-technologies": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "c527e26a915a7eff931a0ee77ff17d45d9abc3fcbc866a6f76d01b84fffa9dba",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Field Engineer II",
+    "url": "https://availtec.com/careers/field-engineer-ii/"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://availtec.com/archive-careers/",
+  "via": "plain"
+ },
+ "awe-learning": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "abeb0b2cb35e3ba100368bb29eb653a17d60f45e6c2d382cfaeff8637f0ddae5",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://awelearning.com/careers/",
+  "via": "drawn",
+  "why": "the page has a job-shaped link"
+ },
+ "axon-vibe": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "ed4a6e0a485912379707e2d20898dc045e712af85a9d395e3d6a37b3fd09cabd",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://axonvibe.com/career",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "azuga": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "3e950089b50ecd07042bc2e27576ed8c135ea61737735e56879850b81e526288",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.azuga.com/careers",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "b2gnow": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "33ca6d1c6d552b3052089a0cb84df13cf10c6ebfb7ef7e1baf1d567684473d3e",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://b2gnow.com/careers",
+  "via": "drawn"
+ },
+ "ballotready": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "20d95e110b99b26e215fb7cc7aba8c69873ca8e3d8c173db26cec9edfd1f7735",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Contract Researcher",
+    "url": "https://www.linkedin.com/jobs/search/?currentJobId=3810116571&keywords=BallotReady&origin=BLENDED_SEARCH_RESULT_NAVIGATION_JOB_CARD&originToLandingJobPostings=3810116571"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://www.ballotready.org/careers",
+  "via": "plain"
+ },
+ "baseform": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "59e05e3b579bd4b6a7535ea6ff0221e446a93e8c3e08ad31d95fe581a5dbf620",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://baseform.com/np4/careers.html",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "basemap": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "b84288d5288e0df659232648fea5a0e64d2275e05eb9301e901e854561feca5d",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Guildford",
+    "title": "WPF Desktop Developer",
+    "url": "https://basemap.co.uk/careers/wpf-desktop-developer"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://basemap.co.uk/careers",
+  "via": "plain"
+ },
+ "battle-motors": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "7f2b02ab6c0953feff9101bc81ec0d24fc0f719b05ed2ccb65f0199b088f19bd",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://battlemotors.com/careers",
+  "via": "drawn"
+ },
+ "beam-global": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "88bc900142521d4cce0642dd5b9ffbed2754f28fb18ba03afdbd408c9487bd20",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "San Diego",
+    "title": "Sales Executive",
+    "url": "https://beamforall.com/careers/sales-executive/"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://beamforall.com/careers",
+  "via": "plain"
+ },
+ "bell-and-howell": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "e5178e5387d5cae4c59d1fe7308bf05e4388b1046800461a6b74e9a05cb79376",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://bellhowell.net/about-us/career/",
+  "via": "drawn"
+ },
+ "bentek": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "60612b39e3949441d35472ab6d8cdb6e8a7158616afe3bb84ade1b9ff2552536",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.mybentek.com/about/careers",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "beumer-group": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "44591abb004249aded1889ce7c10bd771c5814f1ab720c9f62177334b1eba9ec",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.beumergroup.com/careers",
+  "via": "drawn"
+ },
+ "bi-incorporated": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "a9f0c49132b35b216a48cbe0cfdc06a48d7655647a426a76e495bd61a53b7d17",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://bi.com/careers/",
+  "via": "drawn"
+ },
+ "biarri-networks": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "63a237a27994b7c1d5a66da2ade3a7d3ba982c832e96b3f1ed697b7df0ef7134",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://biarrinetworks.com/work-with-us?hsLang=en",
+  "via": "drawn"
+ },
+ "bitco-software": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "07677badfe0e7299674345ce66c5570e7f45832b1b85272152e7a54b2f03538f",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.bitcosoftware.com/about-us/careers",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "black-creek-integrated-systems": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "a2ccead3ef1666126c746d459b54f53f8fc07a0f901ca069dee89b415eb3021e",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.blackcreekisc.com/careers",
+  "via": "drawn"
+ },
+ "black-mountain-software": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "8bfe05ba1677f678ebacf96e2a054233cb1fd6784c50cad6572d162a727c1985",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.blackmountainsoftware.com/careers",
+  "via": "drawn"
+ },
+ "blackboard": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "de2fb4e334410b51ab45ac1775fa5f568db1735db260a2f95c65a6ab3fb2b731",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.blackboard.com/company/careers",
+  "via": "drawn"
+ },
+ "blitz": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "a4989f302e956c3cd673197a84810fceb86e16b479db3bfde89955048683d6c2",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Remote",
+    "title": "Senior Interior Designer",
+    "url": "https://blitzpermits.ai/careers"
+   }
+  ],
+  "tried": "2026-12-09",
+  "url": "https://blitzpermits.ai/careers",
+  "via": "drawn"
+ },
+ "blocksi": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "6e810ea9f0f7ee0b4bb230635c7520a5c81aa0d07df5a6abcb752c947309e76a",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://blocksi.net/careers",
+  "via": "drawn",
+  "why": "the page has a job-shaped link"
+ },
+ "blue-voice": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "0d956cbf3385877a09dc09ecb53e411c085af235b8de45b56b153d89ada97062",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://bluevoice.io/careers",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "blyncsy": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "0d715e1ed192dec6a79110df1953a1998ce850fc4bd510c101b7b7a42358bb63",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://blyncsy.com/careers/",
+  "via": "drawn"
+ },
+ "bondlink": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "3cba4ecc5ed29453b5372799d7670cf39406b26f3a6b5b678e32a84c0c19b45c",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.bondlink.com/about-us/careers",
+  "via": "drawn"
+ },
+ "boodlebox": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "f563cfdaee472b77f67a6ea813466af2e05de0ab81d22ed7fc5f5d2519b5a0b0",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://boodlebox.ai/careers",
+  "via": "drawn"
+ },
+ "book-systems": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "6709256ed9fc9d6ae20a05ce7bd0fa4630ba881839e10dc5a3536c26bd404c85",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.booksys.com/company/careers",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "bounce-imaging": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "7e770a7b1c87f6ed2b898cb2b0d2834579175ec3fa5db22979cc71b6e2292598",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://bounceimaging.com/careers",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "brainfuse": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "9155753c13b04654ccbd985a9f110aa7fc55ac845b13ab2b5e0c1f1028be1e76",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://home.brainfuse.com/jobs/",
+  "via": "drawn",
+  "why": "no sentence says nothing is open, and reading a page as empty without one is off (PAGE_READER_UNQUOTED=1 turns it on)"
+ },
+ "buspas": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "1d1682e2dc68482b0dea8227042cae05fcee80ddedd54ffdd883e05bd2741a57",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://buspas.com/careers",
+  "via": "drawn"
+ },
+ "busplanner": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "be9843a9b0a623e2bcdf67fc394fd40ec4b2446efccf206bef63cce8a4a9dc40",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://busplanner.com/company/careers/",
+  "via": "drawn"
+ },
+ "byga": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "6d23984eef71db9d590ab0f89922dbedb2912a8cb8b41755bb19f3da312e73c0",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://byga.net/careers",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "bytemark": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "a83e5238fd9b39577cdf49e0337f2391a13e4fcac1a2014e49d5c14025fdaa76",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.bytemark.co/openpositions",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "caliper-corporation": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "a366635ca3dd4c970efe757cc6a977f61ba55e9d317977e5b3769f196a619f18",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.caliper.com/jobs.htm",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "calix": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "eb4e081f3502796e9f683e68acab0594aa8c5b3f576272dbe90d073fac4255c0",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://www.calix.com/careers/china.html",
+  "via": "drawn",
+  "why": "the page is longer than what was read (its text or its links were cut), and a list may follow the cut"
+ },
+ "calsense": {
+  "asked": "2026-12-09",
+  "checked": "2026-12-09",
+  "dropped": 0,
+  "hash": "67e09c0fae09e2610671389facc56b554bcab443be2ed501626431217ff14ce0",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-09",
+  "url": "https://calsense.com/careers",
+  "via": "drawn",
+  "why": "the page has a job-shaped link"
  }
 }

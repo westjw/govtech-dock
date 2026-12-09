@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Plastics industry ERP buyer\u2019s guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.infor.com/resources/plastics-industry-erp-buyer-s-guide"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "index-text",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.infor.com/resources/build-your-ai-roadmap-with-infor-fdes"
-  },
-  {
-   "date": "2026-11-26",
-   "date_source": "og:published",
-   "first_seen": "2026-11-26",
-   "headline": "Connect the F&B plant to the plan",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.infor.com/resources/connect-f-b-plant-to-plan"
   }
  ],
  "profile": {
