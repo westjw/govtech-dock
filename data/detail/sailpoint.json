@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "SailPoint Announces Fiscal Third Quarter 2027 Results",
    "kind": "press",
@@ -10,8 +10,26 @@
    "url": "https://www.sailpoint.com/press-releases/sailpoint-announces-fiscal-third-quarter-2027-results"
   },
   {
-   "date": "2026-12-01",
+   "date": "2026-12-08",
    "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "A tale of two maturities: Humans got five years. Agents get one.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sailpoint.com/blog/horizons-tale-of-two-maturities"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "What SAP\u2019s GitHub incident shows about containing a stolen developer token",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sailpoint.com/blog/sap-github-token-incident-nhi-security"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "index-text",
    "first_seen": "2026-12-01",
    "headline": "SailPoint Collaborates with AWS to Secure and Govern AI Agent Identities in Real-time",
    "kind": "press",
@@ -19,8 +37,35 @@
    "url": "https://www.sailpoint.com/press-releases/sailpoint-aws-ai-agent-identity-security"
   },
   {
-   "date": "2026-11-24",
+   "date": "2026-12-01",
    "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Thailand's AI compliance wave is coming: How identity governance can help",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sailpoint.com/blog/thailand-ai-compliance-identity-governance"
+  },
+  {
+   "date": "2026-12-01",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The Cursor breach ran on non-human identities from start to finish",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sailpoint.com/blog/cursor-breach-non-human-identities"
+  },
+  {
+   "date": "2026-11-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Your identity solution, your way: Introducing Software as a Service (SaaS) UI plug-ins",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.sailpoint.com/blog/saas-ui-plug-ins"
+  },
+  {
+   "date": "2026-11-24",
+   "date_source": "index-text",
    "first_seen": "2026-11-24",
    "headline": "SailPoint Unveils 2027 Identity Security Predictions: The Era of \"Ungoverned Agentic AI\" Ends as Legal Baselines, Executive Accountability, and Intent Redefine the Enterprise",
    "kind": "product",
@@ -28,8 +73,17 @@
    "url": "https://www.sailpoint.com/press-releases/sailpoint-2027-identity-security-predictions"
   },
   {
-   "date": "2026-11-23",
+   "date": "2026-11-24",
    "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The great agentic reckoning: SailPoint\u2019s 2027 identity security predictions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sailpoint.com/blog/2027-identity-security-predictions-agentic-reckoning"
+  },
+  {
+   "date": "2026-11-23",
+   "date_source": "index-text",
    "first_seen": "2026-11-23",
    "headline": "SailPoint Named a Leader in the 2026 IDC MarketScape for Worldwide Augmented Identity Security Solutions",
    "kind": "press",
@@ -37,76 +91,22 @@
    "url": "https://www.sailpoint.com/press-releases/sailpoint-leader-2026-idc-marketscape-augmented-identity-security"
   },
   {
-   "date": "2026-11-12",
+   "date": "2026-11-23",
    "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How a global consumer goods leader secures human and non-human identities across a multi-brand estate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sailpoint.com/blog/how-a-global-consumer-goods-leader-secures-human-and-non-human-identities-across-a-multi-brand-estate"
+  },
+  {
+   "date": "2026-11-12",
+   "date_source": "index-text",
    "first_seen": "2026-11-12",
    "headline": "SailPoint Announces Date of Fiscal Third Quarter 2027 Earnings Conference Call and Participation in Upcoming Investor Conference",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sailpoint.com/press-releases/sailpoint-fiscal-q3-2027-earnings-call"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "SailPoint Announces Modernization Capabilities for both Cloud and On-Premises Identity Security",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sailpoint.com/press-releases/sailpoint-announces-modernization-capabilities-for-both-cloud-and-on-premises-identity-security"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "SailPoint Report Finds 79% of Enterprises Run AI Agents in Production, Yet Only 2% Have Deployed Purpose-built Security",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sailpoint.com/press-releases/sailpoint-horizons-identity-security-ai-adoption-gap"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "From Chaos to Control: SailPoint Unlocks a Secure Agentic Era with Autonomous Identity Security",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sailpoint.com/press-releases/sailpoint-unlocks-a-secure-agentic-era-with-autonomous-identity-security"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "Harbor Pilot Access Request Agent",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sailpoint.com/blog/access-requests-reimagined-less-friction-cleaner-governance-faster-work"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "SailPoint IdentityIQ\u00ae 9.0: A modern foundation for the world's most complex enterprises",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sailpoint.com/blog/sailpoint-identityiq-9-0-a-modern-foundation-for-the-world-s-most-complex-enterprises"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "Closing the loop: Toward autonomous identity security posture management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sailpoint.com/blog/closing-the-loop-toward-autonomous-identity-security-posture-management"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-31",
-   "headline": "From chaos to control: SailPoint brings autonomous identity security to every human, non-human, and AI agent identity",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sailpoint.com/blog/from-chaos-to-control-sailpoint-autonomous-identity-security"
   }
  ],
  "profile": {

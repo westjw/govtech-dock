@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Grant Compliance Checklist for Better Oversight",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.fluxx.io/blog/grant-compliance-checklist"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.fluxx.io/blog/donor-advised-fund-vs-private-foundation"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "A Day Born from Tragedy, Built for Good: 25 Years of 9/11 Day with Jay Winuk",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.fluxx.io/blog/25-years-of-911-day-with-jay-winuk"
   }
  ],
  "profile": {

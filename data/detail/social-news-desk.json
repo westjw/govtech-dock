@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "One Story Card, Every Station\u2019s Logo",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socialnewsdesk.com/blog/one-story-card-every-stations-logo/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.socialnewsdesk.com/blog/how-ai-workflows-help-newsrooms-scale-publishing/"
-  },
-  {
-   "date": "2026-09-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "How WFMZ-TV / 69NEWS Publishes Breaking News Faster with Social News Desk",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.socialnewsdesk.com/blog/how-wfmz-tv-69news-publishes-breaking-news-faster-with-social-news-desk/"
   }
  ],
  "profile": {

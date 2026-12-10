@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "CrowdStrike Named a Market Shaper in the Gartner\u00ae Emerging Market Quadrant for AI TRiSM Services as of November 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-named-market-shaper-gartner-emerging-market-quadrant-ai-trism-services/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "The Rise of ARTEX: How Security Leaders Must Respond",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/rise-of-artex-how-security-leaders-must-respond/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "CrowdStrike Responds to Mass Opportunistic Exploitation of CVE-2026-142748 (NemesIIS) Globally",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-responds-to-exploitation-nemesiis/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "index-text",
    "first_seen": "2026-12-08",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-agents-of-chaos-challenge-winners-and-findings/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "How Session Token Theft Works and How CrowdStrike Stops It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/how-session-token-theft-works-how-crowdstrike-stops-it/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "CrowdStrike Secures AI Agents and the AWS Workloads Behind Them",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-secures-ai-agents-and-aws-workloads/"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "index-text",
-   "first_seen": "2026-11-30",
-   "headline": "At AWS re:Invent, CrowdStrike Connects Build to Runtime to Secure the Cloud AI Runs On",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-connects-build-to-runtime-aws-reinvent/"
   }
  ],
  "profile": {

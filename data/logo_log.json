@@ -9874,5 +9874,14 @@
   "url": "https://www.pltw.org/hubfs/mjtw-assets/logos/br26_PLTW%20Logo%20Primary%20Accent.svg",
   "sha256": "6406c151356c5ecb51913fab692d2b97ed1eeb9d3bef10f486aab9e1e90e8552",
   "review": true
+ },
+ "abre": {
+  "ok": true,
+  "note": "https://abre.com/wp-content/uploads/2026/08/cropped-abre-icon-halo-512-192x192.png",
+  "site": "https://abre.com",
+  "on": "2026-12-10",
+  "via": "declared-icon",
+  "url": "https://abre.com/wp-content/uploads/2026/08/cropped-abre-icon-halo-512-192x192.png",
+  "sha256": "99a126b16324df63b4bcc99e56065e60ffc52746241f543e3bc5ced9335501b6"
  }
 }

@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Responding to Attackers Without Breaking Your CMMC Change Control Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/cmmc-change-control"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Drupal Webshell Attack Builds a Microsoft 365 Phishing Page",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/drupal-webshell-attack"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Exploitation of NemesIIS (CVE-2026-142748) Targets IIS Servers Running ASP.NET",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/nemesiis-exploitation-iis-aspnet"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/managed-espm-endpoint-attack-prevention"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Three Attacks, Zero Exploits: When the Victim Does the Attacker's Job",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/three-attacks-zero-exploits-microsoft-365"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Huntress EU Data Hosting: What Phase 1 Means",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/eu-data-hosting"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Why Resilience Has to Come First",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/why-resilience-has-to-come-first"
   }
  ],
  "profile": {

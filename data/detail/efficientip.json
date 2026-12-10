@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "2027 Network Infrastructure Predictions: Six Shifts for DNS, IPAM and Automation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/2027-network-infrastructure-predictions/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://efficientip.com/blog/ddi-ai-driven-operations-use-cases/"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "IPAM best practices for simpler network operations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/ipam-best-practices-simplifying-network-management/"
   }
  ],
  "profile": {

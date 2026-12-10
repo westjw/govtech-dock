@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "AI Governance Needs More Than Policy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.igel.com/blog/ai-governance-endpoint-security/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.igel.com/blog/ai-worms-zero-trust-critical-infrastructure-security/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "When Cyberattacks Reach the Physical World: Protecting Legacy Infrastructure Without Replacing It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.igel.com/blog/when-cyberattacks-reach-the-physical-world-protecting-legacy-infrastructure-without-replacing-it/"
   }
  ],
  "profile": {

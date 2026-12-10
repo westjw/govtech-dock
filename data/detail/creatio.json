@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "Creatio Brings Its Vision for AI-Native Enterprise Transformation to GITEX Global 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25120"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "Creatio Named a Leader in Large Enterprise CRM by QKS Group",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25121"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "time",
    "first_seen": "2026-12-03",
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "Releases",
    "url": "https://www.creatio.com/company/news/25074"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "time",
-   "first_seen": "2026-11-05",
-   "headline": "Creatio Celebrates Award-Winning AI Solutions at Agent Arena Finale",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.creatio.com/company/news/25062"
-  },
-  {
-   "date": "2026-10-27",
-   "date_source": "time",
-   "first_seen": "2026-10-27",
-   "headline": "Creatio Releases Financial Services Edition of The State of Enterprise AI Adoption Report, Revealing How Financial Institutions Are Scaling AI",
-   "kind": "product",
-   "kind_rule": "Releases",
-   "url": "https://www.creatio.com/company/news/25048"
   }
  ],
  "profile": {

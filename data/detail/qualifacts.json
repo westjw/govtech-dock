@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Evaluate Your CCBHC Technology Readiness: Health Information Technology Checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.qualifacts.com/resources/ccbhc-readiness-health-information-technology-checklist/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
@@ -35,15 +44,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.qualifacts.com/resources/san-diego-youth-services-selects-qualifacts-behavioral-health-analytics/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "CCBHC Criteria Readiness | Health Information Technology Checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.qualifacts.com/resources/ccbhc-readiness-health-information-technology-checklist/"
   },
   {
    "date": "2026-11-16",

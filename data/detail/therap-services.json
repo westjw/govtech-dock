@@ -1,7 +1,16 @@
 {
  "news": [
   {
-   "date": "2026-12-04",
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Supported Employment Documentation: Tracking Job Coaching, Wages, and VR Outcomes",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.therapservices.net/blog/supported-employment-documentation-tracking-job-coaching-wages-and-vr-outcomes/"
+  },
+  {
+   "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Incident Reporting Software for Human Services: What to Look For",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.therapservices.net/blog/electronic-mars-vs-paper-what-actually-changes-for-your-agency/"
-  },
-  {
-   "date": "2026-10-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-18",
-   "headline": "What is an Incident Report (GER) and Why Timing Matters",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.therapservices.net/blog/what-is-an-incident-report-ger-and-why-timing-matters/"
   }
  ],
  "profile": {

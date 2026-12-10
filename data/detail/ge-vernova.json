@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-09",
+   "headline": "GE Vernova to modernize Shin Oita power station with advanced gas turbine technology in Japan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-modernize-shin-oita-power-station-advanced-gas-turbine-technology-japan"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "card-date",
+   "first_seen": "2026-12-09",
+   "headline": "GE Vernova sets GUINNESS WORLD RECORDS\u2122 title for \u201cLongest Toy Circuit\u201d to Inspire the Next Generation of Innovators",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-sets-guinness-world-recordstm-title-longest-toy-circuit-inspire-next"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "card-date",
    "first_seen": "2026-12-07",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gevernova.com/news/press-releases/ge-vernova-advances-hydrogen-capabilities-aeroderivative-gas-turbines-new-milestones"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "GE Vernova to spotlight electrification, energy security and local collaboration as Climate Supporter of COP31 in T\u00fcrkiye",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-spotlight-electrification-energy-security-local-collaboration-climate"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "card-date",
-   "first_seen": "2026-11-10",
-   "headline": "GE Vernova continues wind energy expansion in Germany with new order from Stadtwerke Heidenheim AG",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gevernova.com/news/press-releases/ge-vernova-continues-wind-energy-expansion-germany-new-order-stadtwerke-heidenheim"
   }
  ]
 }

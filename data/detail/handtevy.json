@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "ScanSafe\u2122 Wins 2026 EMS World Innovation Award as Handtevy Brings Barcode Medication Safety to the Ambulance and the Emergency Department",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.handtevy.com/news/scansafe-ems-world-innovation-award/"
+  },
+  {
    "date": "2026-11-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.handtevy.com/news/virginia-state-outfit-ems-agengies-with-handtev/"
-  },
-  {
-   "date": "2021-04-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "More Children\u2019s Lives Will Be Saved as Utah Partners with Handtevy for All EMS Agencies in the State",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.handtevy.com/news/more-childrens-lives-will-be-saved-as-utah-partners-with-handtevy-for-all-ems-agencies-in-the-state/"
   }
  ],
  "profile": {

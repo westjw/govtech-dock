@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "NemesIIS (CVE-2026-142748) exploitation targets ASP.NET machine keys",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/blog/nemesiis-exploitation-targets-asp-net-machine-keys"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "An Inkling that looped transformers change the game for Mini Thinking Machines",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/blog/an-inkling-that-looped-transformers-change-the-game-for-mini-thinking-machines"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "NemesIIS (CVE-2026-142748) exploitation targets ASP.NET machine keys",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/nemesiis-exploitation-targets-asp-net-machine-keys"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The VERDICT is in: Sophos at Black Hat Europe 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/blog/the-verdict-is-in-sophos-at-black-hat-europe-2026"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The VERDICT is in: Sophos at Black Hat Europe 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sophos.com/en-us/blog/the-verdict-is-in-sophos-at-black-hat-europe-2026"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -62,51 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sophos.com/en-us/blog/backstage-at-an-artex-financial-campaign"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Access granted: Backstage at an ARTEX financial campaign",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/backstage-at-an-artex-financial-campaign"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "Malware in, verdict out: Sophos at AVAR 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/malware-in-verdict-out-sophos-at-avar-2026"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "Malware in, verdict out: Sophos at AVAR 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/malware-in-verdict-out-sophos-at-avar-2026"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Proof-of-concept exploit code available for Ghostscript \u2018Upload2Shell\u2019 vulnerability (CVE-2026-125396)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/en-us/blog/proof-of-concept-available-for-ghostscript-upload2shell"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Proof-of-concept exploit code available for Ghostscript \u2018Upload2Shell\u2019 vulnerability (CVE-2026-125396)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sophos.com/blog/proof-of-concept-available-for-ghostscript-upload2shell"
   }
  ],
  "profile": {

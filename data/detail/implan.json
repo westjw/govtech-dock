@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-09",
+   "headline": "Zoom In on Europe: An Overview of IMPLAN Europe Subnational Regions",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://implan.com/resources/blog/europe-subnational-regions/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "card-date",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://implan.com/resources/blog/fake-implan-analysis-ai/"
-  },
-  {
-   "date": "2026-08-19",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "Forward Linkages Cross the Border: MRIO Comes to IMPLAN\u2019s Downstream Guides",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://implan.com/resources/blog/forward-linkages-mrio/"
   }
  ],
  "profile": {

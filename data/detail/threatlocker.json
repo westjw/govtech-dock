@@ -1,8 +1,35 @@
 {
  "news": [
   {
-   "date": "2026-12-08",
+   "date": "2026-12-09",
    "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "ThreatLocker Threat Intelligence on NemesIIS zero-day: Proof of concept and how to protect yourself",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/threatlocker-threat-intelligence-on-nemesiis-zero-day-proof-of-concept-and-how-to-protect-yourself"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How to securely deploy AI coding assistants",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/how-to-securely-deploy-ai-coding-assistants"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-09",
+   "headline": "NemesIIS zero-day: Patch info and urgent security steps for unauthenticated RCE vulnerability on .NET Framework",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/nemesiis-zero-day-patch-info-and-urgent-security-steps-for-unauthenticated-rce-vulnerability-on-net-framework"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "card-date",
    "first_seen": "2026-12-08",
    "headline": "Open ports and opened files: How software vulnerabilities get exploited",
    "kind": "press",
@@ -10,8 +37,17 @@
    "url": "https://www.threatlocker.com/blog/open-ports-and-opened-files-how-software-vulnerabilities-get-exploited"
   },
   {
+   "date": "2026-12-08",
+   "date_source": "card-date",
+   "first_seen": "2026-12-09",
+   "headline": "Patch Tuesday recap, December 8, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.threatlocker.com/blog/patch-tuesday-recap-december-8-2026"
+  },
+  {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-07",
    "headline": "4 steps to turn cybersecurity compliance requirements into enforceable controls",
    "kind": "press",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.threatlocker.com/blog/what-is-finger-exe-and-how-can-attackers-abuse-it"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "card-date",
-   "first_seen": "2026-11-24",
-   "headline": "Why cybersecurity tool sprawl makes security harder to manage",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/why-cybersecurity-tool-sprawl-makes-security-harder-to-manage"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "card-date",
-   "first_seen": "2026-11-23",
-   "headline": "Why healthcare organizations remain prime ransomware targets",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/why-healthcare-organizations-remain-prime-ransomware-targets"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "How attackers abuse OAuth permissions to maintain access",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/how-attackers-abuse-oauth-permissions-to-maintain-access"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "card-date",
-   "first_seen": "2026-11-19",
-   "headline": "Proof of Concept for FastUnlock, Windows lock screen bypass from Nightmare Eclipse",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.threatlocker.com/blog/proof-of-concept-for-fastunlock-windows-lock-screen-bypass-from-nightmare-eclipse"
   }
  ],
  "profile": {

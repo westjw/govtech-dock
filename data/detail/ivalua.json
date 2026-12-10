@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-10-05",
+   "headline": "Ultimate Guide to Supplier Relationship Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/supplier-relationship-management/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The Role of AI in Sourcing and Procurement [2026]",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ivalua.com/blog/the-role-of-ai-in-sourcing-and-procurement-2026/"
+  },
+  {
    "date": "2026-12-05",
    "date_source": "json-ld",
    "first_seen": "2026-12-06",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ivalua.com/blog/procurement-automation-the-what-why-and-how/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Purchasing Software: Key Features, Benefits, and Enterprise Use Cases",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/purchasing-software/"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Optimizing Your Procurement Process: Best Practices, Technologies & Strategies to Succeed",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ivalua.com/blog/optimizing-your-procurement-process-best-practices-technologies-strategies-to-succeed/"
   }
  ],
  "profile": {

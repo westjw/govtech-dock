@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Inside the External Identity Attack Surface Series: Former Xcel Energy Deputy CSO Jim Somborovich on the Evolution of Identity Risk",
    "kind": "press",
@@ -10,8 +10,8 @@
    "url": "https://vanishid.com/resources/blog/inside-the-external-identity-attack-surface-series-jim-somborovich/"
   },
   {
-   "date": "2026-12-02",
-   "date_source": "index-text",
+   "date": "2026-12-01",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Cybersecurity For Healthcare Protects More Than Patient Records",
    "kind": "press",
@@ -19,8 +19,8 @@
    "url": "https://vanishid.com/resources/blog/cybersecurity-for-healthcare-protects-more-than-patient-records/"
   },
   {
-   "date": "2026-12-01",
-   "date_source": "index-text",
+   "date": "2026-11-23",
+   "date_source": "json-ld",
    "first_seen": "2026-11-23",
    "headline": "Family Targets, Deepfakes, and Reused Passwords: What 75 AI Leaders\u2019 Exposure Reveals",
    "kind": "press",

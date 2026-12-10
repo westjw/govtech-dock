@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Crisis Communication: Designing an Effective Emergency Message",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://alertus.com/blog/crisis-communication-designing-an-effective-emergency-message"
+  },
+  {
    "date": "2026-11-25",
    "date_source": "json-ld",
    "first_seen": "2026-11-25",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://alertus.com/blog/enhancing-west-virginia-school-safety-navigating-house-bill-4798"
-  },
-  {
-   "date": "2026-08-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Evolution of Safety: Key Factors Accelerating the MNS Industry",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://alertus.com/blog/the-evolution-of-safety-key-factors-accelerating-the-mns-industry"
   }
  ],
  "profile": {

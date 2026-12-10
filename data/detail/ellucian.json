@@ -1,13 +1,31 @@
 {
  "news": [
   {
-   "date": "2026-12-03",
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Student Success and Retention, Thought Leadership",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/student-retention-institutional-transformation"
+  },
+  {
+   "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "Artificial Intelligence, Thought Leadership",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/blog/before-you-buy-ai-for-higher-education-12-questions-every-institution-should-ask"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "How Institutions Use Engagement Scoring to Strengthen Alumni Connections",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ellucian.com/blog/universities-strengthen-alumni-connections-engagement-scoring"
   },
   {
    "date": "2026-12-01",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ellucian.com/newsroom/ellucian-student-named-best-saas-product-education-2026-saas-awards"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Artificial Intelligence, Business Operations and Efficiency, Change Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/aligning-people-platforms-ai-change-higher-education"
-  },
-  {
-   "date": "2026-09-21",
-   "date_source": "index-text",
-   "first_seen": "2026-11-10",
-   "headline": "How I Found the Motivation to Keep Going in My Studies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ellucian.com/blog/finding-motivation-and-resilience-student"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Smartsheet Launches Plugin for Google Cloud\u2019s Gemini Agent",
+   "kind": "product",
+   "kind_rule": "Launches",
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-launches-plugin-google-clouds-gemini-agent"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "dateline",
    "first_seen": "2026-12-01",

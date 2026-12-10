@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Don't let Next.js become a shadow IT headache",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://pantheon.io/blog/dont-let-nextjs-become-shadow-it-headache"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://pantheon.io/blog/pantheon-achieves-iso-27001-certification"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "time",
-   "first_seen": "2026-11-03",
-   "headline": "Pantheon Debuts Website Management AI Agent to Advance More Efficient, Mission-Driven Digital Operations for the United Nations, in Collaboration with Google Cloud",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://pantheon.io/press-releases/pantheon-debuts-website-management-ai-agent"
   }
  ],
  "profile": {

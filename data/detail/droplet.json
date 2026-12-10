@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "Streamlining Processes in Chicopee Public Schools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://droplet.io/blog/streamlining-processes-in-chicopee-with-digital-forms-and-workflow-automation"
+  },
+  {
    "date": "2025-08-19",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://droplet.io/blog/tech-we-couldnt-live-without"
-  },
-  {
-   "date": "2025-08-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "3 Critical Human Resource Workflows You Need to Automate in 2025 (and How to Do It)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://droplet.io/blog/3-hr-workflows-you-need"
   }
  ],
  "profile": {

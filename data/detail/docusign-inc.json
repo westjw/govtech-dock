@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Navigating California\u2019s 2027 SaaS Sales Tax",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.docusign.com/blog/california-saas-sales-tax-2027"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/financial-institutions-can-now-use-mobile-drivers-licenses-to-meet-cip-requirements"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "How to Transform Fragmented Agreement Tools into a Strategic Enterprise Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.docusign.com/blog/how-to-transform-fragmented-agreement-tools-into-a-strategic-enterprise-platform"
   }
  ],
  "profile": {

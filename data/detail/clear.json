@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "CLEAR Travel Tips: Holiday Travel Checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/holiday-travel-checklist"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "CLEAR Travel Tips: Should You Wrap a Christmas Gift Before You Fly?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/should-you-wrap-a-christmas-gift-before-you-fly"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "CLEAR Travel Tips: Flying with Family",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/flying-with-family"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "card-date",
    "first_seen": "2026-12-04",
@@ -11,7 +38,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "CLEAR Travel Tips: Flying with a Dog",
    "kind": "press",
@@ -25,7 +52,7 @@
    "headline": "CLEAR Travel Tips: How Early Should You Get to the Airport?",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://clearme.com/blog/how-early-should-i-get-to-the-airport"
+   "url": "https://www.clearme.com/blog/how-early-should-i-get-to-the-airport"
   },
   {
    "date": "2026-12-01",
@@ -64,15 +91,6 @@
    "url": "https://clearme.com/blog/thanksgiving-travel-checklist"
   },
   {
-   "date": "2026-11-24",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "CLEAR and Disney\u2019s \u201cHexed\u201d Team Up to Help Families Enjoy the Magic of Stress-Free Holiday Travel",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/clear-disney-hexed-family-travel"
-  },
-  {
    "date": "2026-11-23",
    "date_source": "card-date",
    "first_seen": "2026-11-24",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/busiest-travel-days-of-the-year"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Flying on Thanksgiving Day: What to Know Before You Book",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/flying-on-thanksgiving-day"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "CLEAR Destination Guide: NYC on a Layover",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/nyc-on-a-layover"
   }
  ],
  "profile": {

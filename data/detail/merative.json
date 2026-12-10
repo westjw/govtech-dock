@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Truven Insight Edge Accelerates Healthcare Insights with Expert-Guided AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.merative.com/newsroom/truven-insight-edge-accelerates-healthcare-insights-with-expert-guided-ai"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -13,7 +22,7 @@
    "date": "2026-11-29",
    "date_source": "json-ld",
    "first_seen": "2026-11-29",
-   "headline": "Merge expands partner ecosystem with Softek Illuminate to deliver actionable intelligence from across the patient record",
+   "headline": "Merge partners with Softek Illuminate to deliver actionable intelligence from across the patient record",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.merative.com/newsroom/merge-partners-softek-illuminate"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.merative.com/blog/cancer-trends-by-age-what-employers-and-health-plans-need-to-know"
-  },
-  {
-   "date": "2026-10-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-07",
-   "headline": "Introducing Truven Meridian: A new way to put the power of Truven to work",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.merative.com/blog/introducing-truven-meridian-a-new-way-to-put-the-power-of-truven-to-work"
   }
  ],
  "profile": {

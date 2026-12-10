@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "LogicMonitor Acquires Openlayer to Put Trusted AI to Work. READ MORE",
+   "kind": "funding",
+   "kind_rule": "Acquires",
+   "url": "https://www.logicmonitor.com/press/logicmonitor-acquires-openlayer-to-put-trusted-ai-to-work"
+  },
+  {
    "date": "2026-03-11",
    "date_source": "json-ld",
    "first_seen": "2026-10-21",

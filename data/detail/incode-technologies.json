@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Incode joins the Global Anti-Scam Alliance in Mexico and Brazil",
+   "kind": "leadership",
+   "kind_rule": "joins the",
+   "url": "https://incode.com/newsroom/incode-global-anti-scam-alliance/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -17,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/blog/eudi-wallet-and-amlr-requirements-for-customer-verification-in-2027/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Incode and Purdue Lab to Build Deepfake Detection Benchmark",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/press/incode-and-purdue-lab-to-build-deepfake-detection-benchmark/"
   },
   {
    "date": "2026-12-03",
@@ -49,7 +67,7 @@
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-02",
-   "headline": "Incode wins 27 G2 badges, leading identity verification in Winter 2027",
+   "headline": "Incode wins 23 G2 badges, leading identity verification in Winter 2027",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/newsroom/incode-g2-winter-2027-badges/"
@@ -83,30 +101,12 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Incode Extends Fraud Protection to AI Agents With Biometric Liveness",
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/press/biometric-update-incode-know-your-agent-liveness/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Introducing Incode Know Your Agent, the end-to-end trust layer for AI agents, built on human identity",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://incode.com/blog/introducing-incode-know-your-agent/"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-17",
-   "headline": "Incode launches Incode Know Your Agent to anchor AI agent trust in verified human identity",
-   "kind": "product",
-   "kind_rule": "launches",
-   "url": "https://incode.com/newsroom/incode-launches-incode-know-your-agent-to-anchor-ai-agent-trust-in-verified-human-identity/"
   }
  ],
  "profile": {

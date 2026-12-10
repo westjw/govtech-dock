@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Be Careful What You Optimize For \u2013 The Biggest AI ROI Often Comes from Unexpected Places",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.verint.com/blog/measuring-ai-roi-voice-of-customer/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.verint.com/resources/how-to-turn-customer-conversations-into-impactful-roi-with-cx-intelligence/"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Verint Master Class: How AI Transforms Quality Scoring into Quality Excellence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.verint.com/resources/verint-master-class-how-ai-transforms-quality-scoring-into-quality-excellence/"
   }
  ],
  "profile": {

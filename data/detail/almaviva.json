@@ -46,6 +46,15 @@
    "url": "https://www.almaviva.it/it/chi-siamo/media/news/mercatino-di-natale-digital-edition"
   },
   {
+   "date": "2026-04-12",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Almaviva Main Parner del Premio Nazionale per l\u2019Innovazione 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.almaviva.it/it/chi-siamo/media/news/almaviva-main-parner-del-premio-nazionale-linnovazione-2026"
+  },
+  {
    "date": "2026-04-11",
    "date_source": "index-text",
    "first_seen": "2026-11-20",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.almaviva.it/it/chi-siamo/media/news/roberto-scaramella-su-mf"
-  },
-  {
-   "date": "2026-01-12",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "\u201cAmbasciatori dell\u2019Eccellenza Italiana nel Mondo\u201d",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.almaviva.it/it/chi-siamo/media/news/ambasciatori-delleccellenza-italiana-nel-mondo"
   }
  ],
  "profile": {

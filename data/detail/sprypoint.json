@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "SpryPoint and Workday Deliver Certified Badged Integration, Built for Utilities and Public Sector Organizations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sprypoint.com/news/sprypoint-and-workday-deliver-certified-badged-integration-built-for-utilities-and-public-sector-organizations/"
+  },
+  {
    "date": "2026-11-18",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Partners with the City",
    "url": "https://www.sprypoint.com/news/sprypoint-partners-with-the-city-of-west-jordan-utah/"
-  },
-  {
-   "date": "2026-01-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "How Leading Utilities Are Redefining Customer Experience",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sprypoint.com/insights/how-leading-utilities-are-redefining-customer-experience/"
   }
  ],
  "profile": {

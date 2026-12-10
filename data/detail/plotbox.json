@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Simplifying Deathcare Payments with PlotBox Pay and Automated Payments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://plotbox.com/blog/simplifying-deathcare-payments-with-plotbox-pay-and-automated-payments"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://plotbox.com/blog/transforming-deathcare-5-reasons-to-visit-plotbox-at-iccfa-2026"
-  },
-  {
-   "date": "2026-03-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Don\u2019t Lose Trust: A Better Way to Manage Cemetery Trust Funds",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://plotbox.com/blog/dont-lose-trust-a-better-way-to-manage-cemetery-trust-funds"
   }
  ],
  "profile": {

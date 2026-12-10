@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Netchex vs. Abacus Payroll: Which HR and Payroll Platform Is Right for Your Business in 2026?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/netchex-vs-abacus-payroll/"
+  },
+  {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "5 Best GNSA Alternatives for Healthcare and Hospitality Employers in 2026",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Netchex vs. GNSA: Which HR and Payroll Platform Is Right for Your Business in 2026?",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "10 Best Tip Pool Calculators for Restaurants (2026)",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Payroll Backup Plan for When the Only Person Who Knows It Is Out",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "Payroll Price Creep: Spotting Per-Employee Fees Before Renewal",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-05",
    "headline": "How to Compare Payroll Quotes When Every Vendor Prices Differently",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "5 Best Complete Payroll Services Alternatives for Arkansas Businesses in 2026",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/best-platinum-group-alternatives/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "When to Switch Payroll Providers, and When Waiting Is the Smarter Call",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/when-to-switch-payroll-providers/"
   }
  ],
  "profile": {

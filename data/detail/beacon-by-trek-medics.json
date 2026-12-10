@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2024-11-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beacon in the Six Days of Ghent",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2024-10-21",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Job Opportunity: Technical Support Specialist",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2024-02-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Beacon Shines Brighter Than Ever: Crisis Response Platform Sees Stellar Growth",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2024-01-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-05",
    "headline": "Behavioral Health Sales & Development Internship (Paid)",
    "kind": "press",

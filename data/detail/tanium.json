@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "NemesIIS (CVE-2026-142748): Tanium Is Tracking Closely, and Helping You Find Every Exposed IIS Server",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/blog/nemesiis-cve-2026-142748-find-every-exposed-iis-server"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "TeamViewer (CVE-2026-125690): How Tanium Helps You Find and Patch Every Instance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/blog/teamviewer-cve-2026-125690-find-and-patch-every-instance"
+  },
+  {
    "date": "2026-12-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Gartner IOCS 2026: The New IT Operations Playbook for the Agentic Era",
    "kind": "press",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "card-date",
+   "date_source": "og:published",
    "first_seen": "2026-11-25",
    "headline": "Tanium Converge 2026 Defined a New Era for IT and Security: Real-time Visibility. Agentic Defense.",
    "kind": "press",
@@ -47,7 +65,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "card-date",
+   "date_source": "og:published",
    "first_seen": "2026-11-17",
    "headline": "Tanium Honors Top Global Partners for Growth and Innovation at Converge 2026",
    "kind": "press",
@@ -56,7 +74,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Java4Shell (CVE-2026-114938): Tanium Is Tracking Closely, and Helping You Find Every Java Runtime",
    "kind": "press",
@@ -65,7 +83,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "card-date",
+   "date_source": "og:published",
    "first_seen": "2026-11-17",
    "headline": "Tanium Launches AgentSight to Observe and Govern AI Across Endpoints",
    "kind": "product",
@@ -83,30 +101,12 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Real time isn't a setting, it's a design.",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/sccm-real-time"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "5 questions manufacturing companies should be asking about their technology",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/resources/5-technology-questions-for-manufacturing-companies"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "card-date",
-   "first_seen": "2026-11-03",
-   "headline": "Tanium Joins OpenAI Trusted Access for Cyber Program to Strengthen Platform Security with Frontier AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/press-releases/tanium-joins-openai-trusted-access-for-cyber-program-to-strengthen-platform-security-with-frontier-ai"
   }
  ],
  "profile": {

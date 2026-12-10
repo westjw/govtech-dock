@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Euna Solutions Announces Eunaverse 2027 Customer Conference, September 20\u201322, 2027, in Orlando",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/eunaverse-2027-euna-solutions-customer-conference/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eunasolutions.com/resources/how-to-detect-fraudulent-surety-bonds/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "How Federal Executive Orders and FAR Revisions Impact SAM.gov Compliance Requirements",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/how-federal-regulatory-changes-impact-sam-gov-compliance/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Family Engagement Lessons from Two Districts Cutting Chronic Absenteeism",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.schoolstatus.com/blog/family-engagement-trust-chronic-absenteeism"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "index-text",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.schoolstatus.com/blog/bullying-and-attendance"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "Same Data, Every Building: How One Texas District Built Real Attendance Visibility",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.schoolstatus.com/blog/east-central-isd-chronic-absenteeism-case-study"
   }
  ],
  "profile": {

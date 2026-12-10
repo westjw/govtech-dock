@@ -1,8 +1,44 @@
 {
  "news": [
   {
-   "date": "2026-12-08",
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Chair Exercises For Seniors: A Caregiver\u2019s Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/chair-exercises-for-seniors-caregivers-guide/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "What Is the Rancho Los Amigos Scale?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/what-is-the-rancho-los-amigos-scale/"
+  },
+  {
+   "date": "2026-12-09",
    "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "20 Questions To Ask Your Oncologist: A Caregiver\u2019s Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/20-questions-to-ask-your-oncologist-a-caregivers-guide/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Fall Risk Assessment: When And Why To Schedule One",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.trualta.com/resources/blog/fall-risk-assessment-when-and-why/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "How To Find Elder Care Services Near Me",
    "kind": "press",
@@ -11,7 +47,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Top 10 Activities For Seniors With Dementia",
    "kind": "press",
@@ -38,7 +74,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Bed Rails For Seniors: When They Help And When They Are Dangerous",
    "kind": "press",
@@ -65,48 +101,12 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "How Much Does a Hospital Bed Rental Cost?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.trualta.com/resources/blog/how-much-does-hospital-bed-rental-cost/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "Transfer Pole vs. Grab Bars: Which Is Better for Home Mobility?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/transfer-pole-vs-grab-bars-which-better-for-home-mobility/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "What To Say To Someone With Cancer: A Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/what-to-say-to-someone-with-cancer-a-guide/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "On National Cancer Survivors Day, We Celebrate Caregivers Too",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/on-national-cancer-survivor-day-we-celebrate-caregivers-too/"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "Autistic Pride Day: How Caregivers Can Show Up",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.trualta.com/resources/blog/autistic-pride-day-how-caregivers-can-show-up/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Diversion and Alternatives to Arrest: What Changed in 2025 and 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.julota.com/news/alternatives-to-arrest-what-changed-2025-2026/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.julota.com/news/the-overlooked-mvp-of-law-enforcement-and-behavioral-health-programs/"
-  },
-  {
-   "date": "2026-10-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-26",
-   "headline": "How Mobile Integrated Healthcare Supports Population Health",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.julota.com/news/how-mobile-integrated-healthcare-supports-population-health/"
   }
  ],
  "profile": {

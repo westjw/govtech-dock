@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Connect every transportation question to the right next step",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/connect-every-transportation-question-to-the-right-next-step/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://granicus.com/blog/protecting-governments-role-as-the-source-of-truth-in-an-ai-driven-world/"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "The new shape of digital government: Nominations now open for the 2027 Granicus Digital Government Awards",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/the-new-shape-of-digital-government-nominations-now-open-for-the-2027-granicus-digital-government-awards/"
   }
  ],
  "profile": {

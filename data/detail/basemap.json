@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "30 Days, 30 Maps: How Basemap Took on the 2026 Map Challenge",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://basemap.co.uk/news/30-days-30-maps-how-basemap-took-on-the-2026-map-challenge"
+  },
+  {
    "date": "2026-08-17",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://basemap.co.uk/news/the-impact-of-hammersmith-bridge-closure-on-journey-times"
-  },
-  {
-   "date": "2023-05-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Is London a 20 Minute City?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://basemap.co.uk/news/is-london-a-20-minute-city"
   }
  ],
  "profile": {

@@ -10,6 +10,15 @@
    "url": "https://www.relias.com/blog/trauma-informed-workplace"
   },
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Disability and Suicide: Why They\u2019re Linked and How to Help",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/disability-and-suicide"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.relias.com/blog/person-centered-planning"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "The CRAFFT Screening Tool: What It Is and How to Use It",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/crafft-screening-tool"
   }
  ],
  "profile": {

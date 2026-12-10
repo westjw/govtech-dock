@@ -3,6 +3,15 @@
   {
    "date": "2026-12-09",
    "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Cognyte Reports Strong Third Quarter Results with Double-Digit Revenue Growth and Significantly Expanding Profitability",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cognyte.com/news/cognyte-reports-strong-third-quarter-results-with-double-digit-revenue-growth-and-significantly-expanding-profitability/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
    "first_seen": "2026-11-23",
    "headline": "Cognyte to Announce Third Quarter FYE27 Financial Results on December 9, 2026",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Secures ~$10 Million Contract",
    "url": "https://www.cognyte.com/news/cognyte-secures-10-million-contract-with-long-standing-apac-national-security-customer/"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-10",
-   "headline": "Cognyte Reports Strong Second Quarter Results with Accelerating Software Growth and Expanding Profitability",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.cognyte.com/news/cognyte-reports-strong-second-quarter-results-with-accelerating-software-growth-and-expanding-profitability/"
   }
  ],
  "profile": {

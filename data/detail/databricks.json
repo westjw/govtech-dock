@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Running real-time analytics directly on Postgres storage",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/running-real-time-analytics-directly-postgres-storage"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Rows and columns, one lake: choosing between Lakebase Postgres and Lakehouse",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/rows-and-columns-one-lake-choosing-between-lakebase-postgres-and-lakehouse"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How we cut our coding agent costs by 50% in production with Unity Gateway Smart Router",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/how-we-cut-our-coding-agent-costs-50-production-unity-gateway-smart-router"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Spark is now the best engine for batch and real-time processing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/spark-now-best-engine-batch-and-real-time-processing"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -10,8 +46,26 @@
    "url": "https://www.databricks.com/blog/your-next-growth-channel-bring-your-app-databricks-marketplace"
   },
   {
-   "date": "2026-12-07",
+   "date": "2026-12-08",
    "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "SQL: The Supply Chain Scanner Gets a Sequel",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/sql-supply-chain-scanner-gets-sequel"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Databricks Expands Middle East Presence with New Office in the UAE",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/databricks-expands-middle-east-presence-new-office-uae"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "Accelerating Vector Search in the Lakehouse with Vector Optimization",
    "kind": "press",
@@ -20,7 +74,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "How Verana Health accelerated clinical research and patient treatments with Databricks Genie",
    "kind": "press",
@@ -29,7 +83,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data",
    "kind": "press",
@@ -53,60 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/how-read-unity-catalog-iceberg-tables-gcp"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "How partners use Lakebase Postgres branching on Azure Databricks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-partners-use-lakebase-postgres-branching-azure-databricks"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-03",
-   "headline": "One attempt isn't enough: Letting coding agents try again changes the leaderboard",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/one-attempt-isnt-enough-letting-coding-agents-try-again-changes-leaderboard"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Beyond the semantic model: composable metrics for AI agents",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/beyond-semantic-model-composable-metrics-ai-agents"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "How OpenAlex went from week-long batches to daily releases on Databricks",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-openalex-went-week-long-batches-daily-releases-databricks"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Efficient column updates: add and update columns 10x faster",
-   "kind": "product",
-   "kind_rule": "updates",
-   "url": "https://www.databricks.com/blog/efficient-column-updates-add-and-update-columns-10x-faster"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-04",
-   "headline": "Reaching for the right tool: A practitioner's guide to ad-tech data collaboration",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/reaching-right-tool-practitioners-guide-ad-tech-data-collaboration"
   }
  ],
  "profile": {

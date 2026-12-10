@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-08",
+   "headline": "Read the whats, wheres, whens, whys, and hows about using Emburse for digital transformation of Finance, Procurement, Travel, and AP.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emburse.com/blog/backup2"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Emburse AI Index: 2026 Year-End Review and 2027 Outlook",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emburse.com/blog/ai-index-2026-year-end-review-2027-outlook"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -8,15 +26,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/what-it-will-take-to-make-airline-retailing-work"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "time",
-   "first_seen": "2026-12-08",
-   "headline": "Read the whats, wheres, whens, whys, and hows about using Emburse for digital transformation of Finance, Procurement, Travel, and AP.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emburse.com/blog/backup2"
   },
   {
    "date": "2026-11-23",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "The Last Mile of Finance Technology: What Should Your Vendor Deliver, and What Should You Build?",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "The Modern CFO's Playbook: Building AI-Powered Finance for Tomorrow",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-10-23",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "How CFOs Can Use AI to Make Finance Faster and Smarter",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-10-23",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-24",
    "headline": "5 Ways CFOs Can Future-Proof Their Finance Team in 2027",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emburse.com/blog/how-cybersecurity-builds-lasting-trust"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "card-date",
-   "first_seen": "2026-10-08",
-   "headline": "Emburse Named a Leader in Three 2026 IDC MarketScape Reports for AI-Enabled Accounts Payable and Embedded Payments",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emburse.com/company/news/emburse-named-a-leader-in-three-2026-idc-marketscape-reports-for-ai-enabled-accounts-payable-and-embedded-payments"
   }
  ],
  "profile": {

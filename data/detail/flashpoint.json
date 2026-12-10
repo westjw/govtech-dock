@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Financial Sector Threat Landscape: Ransomware Attacks Rise 51% in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/financial-sector-threat-landscape-ransomware-attacks-rise-51-in-2026/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/insider-threats-in-2026-recruitment-trends-targeted-industries-and-2027-outlook/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-08",
+   "headline": "Weekly Vulnerability Prioritization Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://flashpoint.io/blog/weekly-vulnerability-prioritization-report/"
   },
   {
    "date": "2026-12-07",
@@ -26,15 +44,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/2027-threat-forecast-when-ai-accelerates-the-attack-chain/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-08",
-   "headline": "Weekly Vulnerability Prioritization Report",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/weekly-vulnerability-prioritization-report/"
   },
   {
    "date": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://flashpoint.io/blog/ai-penetration-testing-frameworks-are-becoming-tools-for-cybercriminals/"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "The Flashpoint Threat Intelligence Brief: Middle East",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://flashpoint.io/blog/the-flashpoint-threat-intelligence-brief-middle-east/"
   }
  ],
  "profile": {

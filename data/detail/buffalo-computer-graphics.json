@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "A Buyer's Guide to Emergency Management Plan Development",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/emergency-management-plan-development-guide"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Risk Assessment Emergency Management: Purpose, Process, and Methodologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/risk-assessment-emergency-management"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bcgeng.com/blog/gis-software-for-emergency-management-why-it-is-critical"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-05",
-   "headline": "What Is Interoperability in Emergency Management?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/interoperability-in-emergency-management-why-it-matters"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "index-text",
-   "first_seen": "2026-11-03",
-   "headline": "What Is ECDIS and Why Electronic Charting Matters for Modern Vessels",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/electronic-chart-display-and-information-system-ecdis-guide"
   }
  ],
  "profile": {

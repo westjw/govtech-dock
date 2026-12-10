@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Omnissa CEO Amit Singh: Post-quantum is \"the Y2K moment\"",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/omnissa-ceo-amit-singh-post-quantum-y2k-moment/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Imprivata EAM now supports Omnissa Horizon Cloud",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/imprivata-eam-now-supports-omnissa-horizon-cloud/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-24",
    "headline": "Why cost cutting falls short in financial services IT",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-11-23",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-11-23",
    "headline": "What major IT outages reveal about digital resilience",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-safe-place-to-run-for-ai/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-04",
-   "headline": "Zero Trust for AI agents: Containing the agentic endpoint",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-zero-trust/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "card-date",
-   "first_seen": "2026-11-05",
-   "headline": "Omnissa DEX Agent for end users: AI that fixes, not flags",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/omnissa-one-emea-2026-dex-agents-for-end-users/"
   }
  ],
  "profile": {

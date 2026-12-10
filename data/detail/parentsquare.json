@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Introducing Content Moderation: Building Trust Through Safer School Communication",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.parentsquare.com/blog/content-moderation-for-schools/"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "json-ld",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.parentsquare.com/blog/school-attendance-team-roles/"
-  },
-  {
-   "date": "2026-09-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "How to Keep the Families You Already Have",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.parentsquare.com/blog/student-retention-keep-families-you-have/"
   }
  ],
  "profile": {

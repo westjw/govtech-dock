@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Best School Transportation Software for Special Needs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-school-transportation-software-for-special-needs"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Best School Routing Platforms for IT-Led Districts",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.busboss.com/blog/best-school-routing-platforms-for-it-led-districts"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.busboss.com/blog/best-school-bus-audit-ready-software-for-districts"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "School Transportation Software Evaluation Guide 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/school-transportation-software-evaluation-guide-2026"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "Best School Bus Dispatch Tools for Live Route Changes",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.busboss.com/blog/best-school-bus-dispatch-tools-for-live-route-changes"
   }
  ],
  "profile": {

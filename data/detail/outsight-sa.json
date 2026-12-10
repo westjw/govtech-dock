@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What airport security teams need from Spatial Intelligence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.outsight.ai/insights/what-airport-security-teams-need-from-spatial-intelligence/"
+  },
+  {
    "date": "2026-12-02",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-02",
    "headline": "Schneider Electric and Outsight collaborate to advance passenger-centric airport operations",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Outsight wins the Grand Prize at the Nebius and NVIDIA Physical AI Awards",
    "kind": "press",
@@ -20,16 +29,16 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
-   "headline": "Outsight, Intel and Microsoft bring Dynamic World Models to the Enterprise Edge",
+   "headline": "World Models at the Edge with Intel and Microsoft",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.outsight.ai/insights/outsight-intel-and-microsoft-bring-dynamic-world-models-to-the-edge/"
   },
   {
    "date": "2026-11-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-07",
    "headline": "Outsight obtains ENS certification for its Spatial Intelligence Platform",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-10-15",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-16",
    "headline": "Selected for French Tech 2030",
    "kind": "contract",
@@ -46,8 +55,8 @@
    "url": "https://www.outsight.ai/insights/outsight-joins-the-french-tech-2030-programme/"
   },
   {
-   "date": "2026-10-15",
-   "date_source": "time",
+   "date": "2026-10-08",
+   "date_source": "json-ld",
    "first_seen": "2026-10-08",
    "headline": "Outsight and Enchanted Tools bring Beyond Line-of-Sight awareness to Service Robots",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-07",
    "headline": "Outsight acquires GRASP Aviation Innovation",
    "kind": "funding",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-09-28",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Costa Rica's SJO airport expands Outsight's Spatial Intelligence to new terminal areas",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-09-23",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Outsight accelerates in Asia-Pacific: new Singapore hub",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-09-20",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-10-05",
    "headline": "Outsight crosses 280 million passengers under real-time measurement, from the busiest US hubs to Singapore Changi",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.outsight.ai/insights/jerry-zeephat-joins-outsight-as-principal-senior-product-manager/"
-  },
-  {
-   "date": "2026-08-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Outsight named in the Gartner Hype Cycle for Physical AI, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.outsight.ai/insights/outsight-named-in-the-gartner-hype-cycle-for-physical-ai-2026/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Where Can I Buy Government Surplus Vehicles Online?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://municibid.com/blog/where-to-buy-government-surplus-vehicles-online"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://municibid.com/blog/skid-steer-rental-cost-analysis-buy-vs-rent"
-  },
-  {
-   "date": "2026-07-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Government Surplus Recovery: Why Some Agencies Underperform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://municibid.com/blog/government-surplus-recovery-why-agencies-underperform"
   }
  ],
  "profile": {

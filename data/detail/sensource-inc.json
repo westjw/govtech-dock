@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-04-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Metadata Properties Explained: How Structured Data Improves Sensor Accuracy and Insights",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-01-29",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "SenSource Receives Modern Library Award",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2025-09-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "How Real-Time Ride Notifications Could Transform the Amusement Park Guest Experience",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2025-08-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Unboxing the Outdoor Sensor",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2025-07-29",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Back to School: How Universities Are Using Traffic Data to Improve Campus Planning",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2025-07-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Maintaining Detection: How SenSource Ensures Reliable Data",
    "kind": "press",
@@ -55,40 +55,58 @@
    "url": "https://sensourceinc.com/blog/maintaining-detection-how-sensource-ensures-reliable-data/"
   },
   {
-   "date": "2022-09-26",
+   "date": "2025-06-16",
    "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Privacy Settings for People Counting Cameras",
+   "first_seen": "2026-12-09",
+   "headline": "2025 Torch Award for Marketplace Trust",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://sensourceinc.com/blog/people-counting-sensor-privacy-settings/"
+   "url": "https://sensourceinc.com/blog/2025-torch-award-for-marketplace-trust/"
   },
   {
-   "date": "2022-06-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "How to Schedule Reports in Vea Analytics Platform",
+   "date": "2025-06-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Adult & Child Counts: People Counting Data Explained",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://sensourceinc.com/blog/how-to-schedule-reports-in-vea-analytics-platform/"
+   "url": "https://sensourceinc.com/blog/adult-child-counts-people-counting-data-explained/"
   },
   {
-   "date": "2022-06-09",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Employee Spotlight \u2013 Mike Cavicchi",
+   "date": "2025-05-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Why Investing in Technology Makes Sense During Uncertain Economic Times",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://sensourceinc.com/blog/employee-spotlight-mike-cavicchi/"
+   "url": "https://sensourceinc.com/blog/why-investing-in-technology-makes-sense-during-uncertain-economic-times/"
   },
   {
-   "date": "2022-06-05",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "How to Set \u201cHours of Operation\u201d in Vea Analytics Platform",
+   "date": "2025-01-31",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "People Counting Data Explained: U-Turn Traffic",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://sensourceinc.com/blog/how-to-set-hours-of-operation-in-vea-analytics-platform/"
+   "url": "https://sensourceinc.com/blog/u-turn-traffic/"
+  },
+  {
+   "date": "2024-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "End of Year Foot Traffic Reports",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sensourceinc.com/blog/end-of-year-foot-traffic-reports/"
+  },
+  {
+   "date": "2024-10-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Understanding Office People Counters: A Key to Optimizing Space",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://sensourceinc.com/blog/office-people-counters/"
   }
  ],
  "profile": {

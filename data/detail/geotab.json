@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "AI agent security: three risks and three controls for governing AI agents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/ai-agent-security/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-29",
    "headline": "9 best DOT compliance software tools for fleets [2026]",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/otr-trucking/"
-  },
-  {
-   "date": "2026-10-28",
-   "date_source": "index-text",
-   "first_seen": "2026-10-28",
-   "headline": "How to start a trucking business: Step-by-step guide for owner operators",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/how-to-start-a-trucking-business/"
   }
  ],
  "profile": {

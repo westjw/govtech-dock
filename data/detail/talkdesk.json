@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-04",
    "headline": "Your chatbot isn't helping, it's hiding. Here's what actually showing up looks like.",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-02",
    "headline": "What healthcare payers want from AI, and where they are drawing the line.",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-17",
    "headline": "The prescription starts the journey: Introducing Life Sciences Experience Cloud",
    "kind": "product",

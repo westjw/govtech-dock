@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Eptura Named a Leader in IDC MarketScape for AI-Enabled CMMS Applications",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/news/eptura-named-leader-idc-cmms-2026/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Booked but empty: How to identify and fix meeting room availability problems",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/how-to-identify-and-fix-meeting-room-availability-problems/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How to plan shutdown maintenance with safety, uptime, and restart readiness",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eptura.com/discover-more/blog/planning-shutdown-maintenance-with-readiness/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eptura.com/discover-more/blog/digital-inspection-checklists/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Need better workflows and asset intelligence? Start with stronger work order automation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/work-order-automation/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-16",
-   "headline": "What 44% of employees in a seven-country survey say about workspace availability",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/what-employees-say-about-workspace-availability/"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-13",
-   "headline": "The three big questions for FM leaders at IFMA World Workplace 2026 (and where to find the answers)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eptura.com/discover-more/blog/the-three-big-questions-at-ifma-world-workplace-2026/"
   }
  ],
  "profile": {

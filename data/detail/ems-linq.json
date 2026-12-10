@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Breaking Down the USDA Proposed School Meal Rule",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.linq.com/blog/breaking-down-the-usda-proposed-school-meal-rule/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/how-production-based-purchasing-makes-school-food-procurement-predictable/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "Online School Store Purchases (and 7 Other Things Families Can Pay for with the App They Use for Meals)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.linq.com/blog/online-school-store-purchases-and-7-other-things-families-can-pay-for-with-the-app-they-use-for-meals/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Australian Defence Science and Technology Group testing demonstrates Oscilloquartz sub-nanosecond GNSS-independent timing over 293km",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.adtran.com/en/newsroom/press-releases/20261209-australian-defence-science-and-technology-group-testing-demonstrates-oscilloquartz"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "time",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.adtran.com/en/newsroom/press-releases/20260819-oscilloquartz-expands-us-aerospace-defense-and-government-presence-to-address-rising-demand"
-  },
-  {
-   "date": "2026-08-19",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "SAP strengthens its cloud infrastructure in Germany with BSI-approved Layer 1 encryption from Adva Network Security",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.adtran.com/en/newsroom/press-releases/20260819-sap-strengthens-its-cloud-infrastructure-in-germany-with-bsi-approved-layer-1-encryption"
   }
  ],
  "profile": {

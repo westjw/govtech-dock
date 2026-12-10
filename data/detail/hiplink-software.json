@@ -28,6 +28,78 @@
    "url": "https://www.hiplink.com/resources/product-library"
   },
   {
+   "date": "2025-12-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Why \u201cFast\u201d Isn\u2019t Enough in Critical Communication",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hiplink.com/resources/blog/why-fast-isnt-enough-critical-communication"
+  },
+  {
+   "date": "2025-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "7 Best Practices for Alarm Management in Hospital Operations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hiplink.com/resources/blog/hospital-alarm-best-practices"
+  },
+  {
+   "date": "2025-11-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Checklist: What to Demand from Your Next Alerting Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hiplink.com/resources/blog/alerting-platform-checklist"
+  },
+  {
+   "date": "2025-10-29",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Hospital Alarm Management: 5 Alarm Categories Operations Leaders Need to Coordinate",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hiplink.com/resources/blog/hospital-alarm-management-5-key-alarms"
+  },
+  {
+   "date": "2025-10-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The Evolution of Critical Alerting: From Paging Roots to Multi-Channel Resilience",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hiplink.com/resources/blog/paging-to-multi-channel-alerting"
+  },
+  {
+   "date": "2025-09-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The Hidden Cost of Missed Facility Alarms in Hospitals",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hiplink.com/resources/blog/hospital-facility-alarms-hidden-costs"
+  },
+  {
+   "date": "2025-08-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Why Hospitals Need Multi-Channel Alerting for Operational Response",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hiplink.com/resources/blog/why-hospitals-need-multi-channel-alerting"
+  },
+  {
+   "date": "2025-08-12",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How to Build a Hospital Alarm Response Workflow",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.hiplink.com/resources/blog/hospital-alarm-management-best-practices"
+  },
+  {
    "date": "2019-07-29",
    "date_source": "json-ld",
    "first_seen": "2026-10-27",
@@ -35,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.hiplink.com/resources/blog/secure-reliable-messaging-and-ransomware"
-  },
-  {
-   "date": "2019-07-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "The Spirit of Competition Is at the Heart of HipLink",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hiplink.com/resources/blog/the-spirit-of-competition-is-at-the-heart-of-hiplink"
-  },
-  {
-   "date": "2019-07-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "AT&T's Global Supplier Diversity Program selected HipLink: From the company archive",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hiplink.com/resources/blog/at-t-s-global-supplier-diversity-program-selects-hiplink"
-  },
-  {
-   "date": "2019-07-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "How Safelite Centralized On-Call IT Alerts with HipLink",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hiplink.com/resources/blog/the-safelite-group-streamlines-critical-alerts-with-hiplink-software"
-  },
-  {
-   "date": "2019-06-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Large Event Communication: Lessons From Multi-Agency Coordination at the 2014 FIFA World Cup",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hiplink.com/resources/blog/hiplink-partners-with-tcs-nasdaq-tsys-to-provide-unified-critical-communications"
-  },
-  {
-   "date": "2019-06-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "CAD-to-Responder Alerting: Lessons From Tooele County Public Safety",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hiplink.com/resources/blog/hiplink-critical-in-maintaining-public-safety-for-army-chemical-waste-facility"
-  },
-  {
-   "date": "2019-05-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "How Grace Hospital Addressed Alarm Fatigue with Direct Bedside Alerts",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hiplink.com/resources/blog/at-grace-hospital-hiplink-provides-critical-alerts-eliminating-alarm-fatigue"
-  },
-  {
-   "date": "2015-06-26",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "Automated Voice Alerts: Why Voicemail Timing Matters in Critical Communication",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.hiplink.com/resources/blog/hiplink-issued-patent-for-delivery-of-critical-voice-communications"
   }
  ],
  "profile": {

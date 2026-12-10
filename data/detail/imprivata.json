@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Identity Security Signals: Autonomous cyberattacks, ransomware resilience, and the urgency of securing access",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.imprivata.com/blog/identity-security-signals-autonomous-cyberattacks-ransomware-resilience-and-urgency-securing"
+  },
+  {
    "date": "2026-12-04",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-04",
    "headline": "Who should have access to criminal justice information? Rethinking access control in public safety",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Keep care moving: Fast, secure access for independent hospitals, medical practices, and specialty clinics",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "What the reported NCIC security incident means for law enforcement agencies",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "This everyday task may be costing your organization thousands of working hours",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "Identity Security Signals: AI-powered threats, access governance gaps, authentication friction, and the growing need for cyber resilience",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "Imprivata Wins 2026 Top InfoSec Innovator Award for AI Security and Governance",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-26",
    "headline": "Imprivata Recognized for the First Time in the Gartner\u00ae Magic Quadrant\u2122 for Privileged Access Management",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.imprivata.com/blog/make-secure-access-easier-wherever-work-happens"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "Authentication Issues Cost Frontline Organizations Thousands of Working Hours Each Year According to Research from Imprivata and FIDO Alliance",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.imprivata.com/company/press/authentication-issues-cost-frontline-organizations-thousands-working-hours-each-year"
   }
  ],
  "profile": {

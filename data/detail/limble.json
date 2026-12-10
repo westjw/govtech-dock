@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Easy Enough For Technicians, Powerful Enough For Managers: Why You Don't Have To Choose",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/why-you-dont-have-to-choose"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The CMMS Adoption Gap: Why Only 39% of Teams Use the System They Bought",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://limblecmms.com/blog/the-cmms-adoption-gap"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://limblecmms.com/news/state-of-maintenance-report"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Limble Acquires FM360\u2019s Professional Services Business, Names Founder John Rimer VP of Professional Services",
-   "kind": "funding",
-   "kind_rule": "Acquires",
-   "url": "https://limblecmms.com/news/professional-services-fm360-team"
-  },
-  {
-   "date": "2026-09-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Complete Guide to Facilities Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://limblecmms.com/blog/facilities-management"
   }
  ],
  "profile": {

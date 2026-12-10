@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The Science of Reading for Public Libraries: A Practical Implementation Guide",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://decodablereads.com/blog/science-of-reading-for-public-libraries"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How Do I Choose the Right Decodable Texts for My Child?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://decodablereads.com/blog/choose-right-decodable-texts-for-child"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Building and Organizing a Decodable Book Collection for Your Public Library",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://decodablereads.com/blog/decodable-book-collections-for-public-libraries"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How Public Libraries Can Launch a Science of Reading Tutoring Program Without Overloading Staff",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://decodablereads.com/blog/library-volunteer-reading-tutoring-programs"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://decodablereads.com/blog/scarboroughs-reading-rope-explained"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "What Is Structured Literacy and Why Does It Matter?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://decodablereads.com/blog/what-is-structured-literacy"
-  },
-  {
-   "date": "2026-10-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-18",
-   "headline": "How Does the Science of Reading Support Struggling and Beginning Readers?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://decodablereads.com/blog/science-of-reading-struggling-beginning-readers"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-16",
-   "headline": "How Can I Apply Science of Reading Strategies at Home and in the Classroom?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://decodablereads.com/blog/apply-science-of-reading-strategies-home-classroom"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-13",
-   "headline": "Why Is Phonics Instruction Essential for Developing Strong Readers?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://decodablereads.com/blog/why-phonics-instruction-is-essential"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "VertiGIS Celebrates GeoIN MINT Award 2026 for GeoMINT@School",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.vertigis.com/news/vertigis-celebrates-geoin-mint-award-2026-for-geomintschool/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.vertigis.com/de/news/stadtwerke-baden-baden-zukunftssicher-vernetzt-mit-vertigis-networks/"
-  },
-  {
-   "date": "2026-06-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "VertiGIS Neo Enters Its Next Phase, Powering Real-Time, AI-Driven Geospatial Workflows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.vertigis.com/news/vertigis-neo-enters-its-next-phase-powering-real-time-ai-driven-geospatial-workflows/"
   }
  ],
  "profile": {

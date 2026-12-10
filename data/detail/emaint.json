@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-06-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Predictive maintenance tools and how best to use them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/predictive-maintenance-tools-and-how-best-use-them"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "A Simple Guide to the Top 13 Benefits of CMMS Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/simple-guide-top-13-benefits-cmms-software"
+  },
+  {
+   "date": "2026-06-30",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What is maintenance management software? Benefits and examples",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/what-maintenance-management-software-benefits-and-examples"
+  },
+  {
    "date": "2026-06-15",
    "date_source": "json-ld",
    "first_seen": "2026-09-05",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emaint.com/resources/blog/maintenance-metrics-5-core-kpis-track-2026"
-  },
-  {
-   "date": "2026-01-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "What is CMMS Software? Meaning, Benefits, How it Works",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emaint.com/resources/blog/what-cmms-software-meaning-benefits-how-it-works"
-  },
-  {
-   "date": "2025-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "8 Common Causes of Equipment Failure, Plus Prevention Strategies",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emaint.com/resources/blog/8-common-causes-equipment-failure-plus-prevention-strategies"
-  },
-  {
-   "date": "2025-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "eMaint Product News & Updates: October 2025",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.emaint.com/resources/blog/emaint-product-news-updates-october-2025"
   }
  ],
  "profile": {

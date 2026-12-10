@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-10",
+   "headline": "Mind the Gap: Why the Higher Ed Skills Problem Is a Design Problem",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/mind-gap-why-higher-ed-skills-problem-design-problem"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "near-h1",
    "first_seen": "2026-12-07",
@@ -8,6 +17,24 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.instructure.com/resources/blog/how-to-support-your-closing-college-or-university"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-09",
+   "headline": "Who Sets the Standard on Online Learning Quality?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/who-sets-standard-online-learning-quality"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "near-h1",
+   "first_seen": "2026-12-09",
+   "headline": "Move Beyond AI Detection for Fairer Canvas Integrity Workflows",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.instructure.com/resources/blog/move-beyond-ai-detection-fairer-canvas-integrity-workflows"
   },
   {
    "date": "2026-11-30",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.instructure.com/resources/blog/why-transfer-and-dual-enrollment-students-lose-credits"
-  },
-  {
-   "date": "2026-11-07",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-04",
-   "headline": "nebulaONE\u00ae Courses brings approved Canvas materials into AI chat",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/nebulaone-courses-brings-approved-canvas-materials-ai-chat"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-05",
-   "headline": "Openness Is More Than an On/Off Switch",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/openness-more-than-onoff-switch"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "near-h1",
-   "first_seen": "2026-11-03",
-   "headline": "What Micro Internships Do for Persistence and Career Readiness",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.instructure.com/resources/blog/what-micro-internships-do-persistence-and-career-readiness"
   }
  ],
  "profile": {

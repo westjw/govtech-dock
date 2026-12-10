@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "AI Literacy Across the Curriculum: What Every University Should Be Teaching",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://writesea.com/blog/ai-literacy-across-university-curriculum/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://writesea.com/blog/why-career-readiness-is-becoming-a-university-ranking-metric/"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How Universities Can Measure AI Readiness Across Campus",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://writesea.com/blog/how-universities-can-measure-ai-readiness-across-campus/"
   }
  ],
  "profile": {

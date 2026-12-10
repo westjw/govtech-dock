@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Western Piedmont Community College Selects YuJa Panorama to Enhance Accessibility for Learners December 9, 2026 | < 1 min read",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.yuja.com/blog/news/western-piedmont-community-college-yuja-panorama/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "index-text",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.yuja.com/blog/news/the-university-of-vermont-yuja-panorama/"
-  },
-  {
-   "date": "2026-11-16",
-   "date_source": "index-text",
-   "first_seen": "2026-11-16",
-   "headline": "Santa Monica College Adopts YuJa CivicGuard to Elevate Course Document Accessibility November 16, 2026 | < 1 min read",
-   "kind": "contract",
-   "kind_rule": "Adopts",
-   "url": "https://www.yuja.com/blog/news/santa-monica-college-yuja-civicguard/"
   }
  ],
  "profile": {

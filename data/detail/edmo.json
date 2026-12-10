@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "The State of Admissions Automation in Higher Education: Key Findings and Trends for 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/state-of-admissions-automation-in-higher-ed/"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -46,6 +55,15 @@
    "url": "https://goedmo.com/blog/student-enrollment-process/"
   },
   {
+   "date": "2026-12-04",
+   "date_source": "index-text",
+   "first_seen": "2026-11-06",
+   "headline": "Digital Transformation in Higher Education: Strategy, Examples, and Roadmap",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://goedmo.com/blog/digital-transformation-in-higher-education/"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://goedmo.com/blog/prior-learning-assessment/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "What Is Unified Enrollment? A Guide to Building a Connected Enrollment System in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/unified-enrollment-higher-education/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Admissions Metrics and KPIs: What Every Enrollment Team Should Track",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://goedmo.com/blog/admissions-metrics-kpis/"
   }
  ],
  "profile": {

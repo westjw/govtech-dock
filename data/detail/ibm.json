@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "IBM is supporting research into using quantum computers to predict drug metabolism",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ibm.com/quantum/blog/q4bio-2-0"
+  },
+  {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Writing quantum code with generative AI",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "Celebrating the future of computing on the Genesis Mission's first anniversary",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "The year of advantage\u2014and what comes next",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-06",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-06",
    "headline": "Chicago\u2019s bid to lead the country in quantum computing",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "ORNL, IBM, and AMD launch co-design platform for quantum error correction",
    "kind": "product",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ibm.com/quantum/blog/ibm-nedo-challenge-2026"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "Qiskit SDK v2.6 release summary",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ibm.com/quantum/blog/qiskit-2-6-release-summary"
   }
  ],
  "profile": {

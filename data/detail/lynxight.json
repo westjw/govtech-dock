@@ -1,7 +1,25 @@
 {
  "news": [
   {
-   "date": "2026-11-19",
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "The AI Backbone for Aquatic Operations: Lynxight\u2019s Breakthrough Platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lynxight.com/blog/the-ai-backbone-for-aquatic-operations-lynxights-breakthrough-platform"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "How a pool entry alert helped save a four-year-old at Solabadet",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lynxight.com/blog/solabadet-pool-entry-alert"
+  },
+  {
+   "date": "2026-11-22",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
    "headline": "Which pools will stay open?",
@@ -17,15 +35,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/outdoor-pool-camera-design-complexities"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The AI Backbone for Aquatic Operations: Lynxight\u2019s Breakthrough Platform",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lynxight.com/blog/the-ai-backbone-for-aquatic-operations-lynxights-breakthrough-platform"
   },
   {
    "date": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lynxight.com/blog/silent-drowning-why-its-so-easy-to-miss"
-  },
-  {
-   "date": "2026-06-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Shallow Water Blackouts Shallow water blackouts are silent and fast. Here's what pool operators and swimmers need to know, and how to reduce the risk.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lynxight.com/blog/shallow-water-blackouts"
   }
  ],
  "profile": {

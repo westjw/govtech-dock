@@ -1,118 +1,76 @@
 {
-  "date": "2026-12-09",
-  "previous": "2026-12-08",
+  "date": "2026-12-10",
+  "previous": "2026-12-09",
   "changes": [
     {
-      "company": "BusPatrol",
-      "id": "buspatrol",
+      "company": "Clariti",
+      "id": "clariti",
       "from": "Sales (non-AE)",
       "to": "Yes",
-      "note": "Regional Sales Manager - Southeast (Florida)"
-    },
-    {
-      "company": "Kaizen Labs",
-      "id": "kaizen-labs",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "ruled out of scope by owner on 2026-12-08"
+      "note": "Account Executive (US and Canada) (US (Remote) and Ca)"
     },
     {
       "company": "Citylogix",
       "id": "citylogix",
-      "from": "Sales (non-AE)",
-      "to": "Unknown",
-      "note": "HTTP 404 for https://ats.rippling.com/ci"
+      "from": "Unknown",
+      "to": "Sales (non-AE)",
+      "note": "Responsable de la r\u00e9ussite client  only"
     },
     {
       "company": "Spare",
       "id": "spare",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Director, Enterprise Account Manag only"
-    },
-    {
-      "company": "Starbridge",
-      "id": "starbridge",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "ruled out of scope by owner on 2026-12-08"
-    },
-    {
-      "company": "Aristotle International",
-      "id": "aristotle-international",
-      "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "Sales Engineer, Identity Verificat only"
-    },
-    {
-      "company": "Intrado Life & Safety",
-      "id": "intrado-life-safety",
-      "from": "Yes",
+      "from": "Sales (non-AE)",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Qualifacts",
-      "id": "qualifacts",
+      "company": "Knightscope",
+      "id": "knightscope",
       "from": "None found",
-      "to": "Yes",
-      "note": "Account Executive- Strategic Data (3 Locations)"
+      "to": "Unknown",
+      "note": "non-JSON response"
+    },
+    {
+      "company": "SchoolMint",
+      "id": "schoolmint",
+      "from": "None found",
+      "to": "Sales (non-AE)",
+      "note": "Sales Development Representative only"
+    },
+    {
+      "company": "Neology",
+      "id": "neology",
+      "from": "Yes",
+      "to": "None found",
+      "note": ""
     },
     {
       "company": "Singlewire Software",
       "id": "singlewire-software",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "EAB",
-      "id": "eab",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "StarRez",
-      "id": "starrez",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Enterprise Account Executive (US - Remote)"
-    },
-    {
-      "company": "Collabrios Health",
-      "id": "collabrios-health",
-      "from": "Yes",
-      "to": "None found",
-      "note": ""
-    },
-    {
-      "company": "Altumint, Inc.",
-      "id": "altumint-inc",
       "from": "Unknown",
       "to": "Yes",
       "note": "AE-type role (page scan) [page scan - verify]"
     },
     {
-      "company": "KEV Group",
-      "id": "kev-group",
+      "company": "GE Vernova",
+      "id": "ge-vernova",
       "from": "Yes",
       "to": "Unknown",
-      "note": "HTTP 404 for https://boards-api.greenhou"
+      "note": "page scan found no listings"
     },
     {
-      "company": "Aclima",
-      "id": "aclima",
+      "company": "Collabrios Health",
+      "id": "collabrios-health",
+      "from": "None found",
+      "to": "Yes",
+      "note": "Strategic Account Executive, Gover (Remote Worker - N/)"
+    },
+    {
+      "company": "Pluralsight",
+      "id": "pluralsight",
       "from": "Sales (non-AE)",
       "to": "None found",
       "note": ""
-    },
-    {
-      "company": "PrePass",
-      "id": "prepass",
-      "from": "Yes",
-      "to": "Sales (non-AE)",
-      "note": "Sr. Analyst, GTM Systems only"
     }
   ]
 }

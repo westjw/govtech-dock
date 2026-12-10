@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How hospitals can prepare for the future of prior authorization for post-acute care",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/blog/how-hospitals-can-prepare-for-the-future-of-prior-authorization-for-post-acute-care/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://wellsky.com/resources/on-demand-webinars/"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Building, learning, and connection on full display at DevDays + Solutions Summit 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/blog/building-learning-and-connection-on-full-display-at-devdays-solutions-summit-2026/"
   }
  ],
  "profile": {

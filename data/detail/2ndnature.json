@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Common MS4 Reporting Mistakes in Inspections and Outreach",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/common-ms4-reporting-mistakes-in-inspections-and-outreach/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Municipal NPDES Compliance Software for Reporting and Permit Limits",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/municipal-npdes-compliance-software-for-reporting-and-permit-limits/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/troubleshoot-stormwater-reporting-data-for-accurate-records/"
-  },
-  {
-   "date": "2026-11-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "How to Optimize Stormwater Data Dashboards for Better Decisions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/how-to-optimize-stormwater-data-dashboards-for-better-decisions/"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Stormwater Compliance Dashboard Features for Permit Tracking",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/stormwater-compliance-dashboard-features-for-permit-tracking/"
   }
  ],
  "profile": {

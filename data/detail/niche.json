@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "From Place to Progress: How Student Reviews of Colleges Have Changed Since 2019 December 9, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.niche.com/blog/from-place-to-progress-how-student-reviews-of-colleges-have-changed-since-2019/"
+  },
+  {
    "date": "2026-11-13",
    "date_source": "index-text",
    "first_seen": "2026-11-13",
-   "headline": "The Price of Uncertainty: Clarity, Not Just Cost, Shapes How Students Feel About College Debt November 13, 2026",
+   "headline": "The Price of Uncertainty: Clarity, Not Just Cost, Shapes How Students Feel About College Debt November 13, 2026 Read",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.niche.com/blog/the-price-of-uncertainty-clarity-not-just-cost-shapes-how-students-feel-about-college-debt/"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.niche.com/blog/colleges-with-the-best-dorms-2027/"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "index-text",
-   "first_seen": "2026-09-10",
-   "headline": "Best Colleges for AI-Resistant Majors in 2027 September 9, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.niche.com/blog/best-colleges-for-ai-resistant-majors-in-2027/"
   }
  ],
  "profile": {

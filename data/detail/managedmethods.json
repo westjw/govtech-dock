@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What\u2019s The Best Content Filter For Schools?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/content-filter-for-schools/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "The K\u201312 Buyer\u2019s Guide to Web Filtering and Classroom Management Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://managedmethods.com/blog/k12-web-filtering-classroom-management-buyers-guide/"
+  },
+  {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Understanding CIPA Compliance for K-12 Schools",
    "kind": "press",
@@ -10,17 +28,8 @@
    "url": "https://managedmethods.com/blog/the-k-12-guide-to-cipa-compliant-content-filters/"
   },
   {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-05",
-   "headline": "Introducing Email Threat Intelligence: A Smarter Way to Understand Phishing Risk in K-12",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://managedmethods.com/blog/email-threat-intelligence-k12-phishing-analytics/"
-  },
-  {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "What K\u201312 IT Leaders Really Need From a Web Filter",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-01",
    "headline": "Don\u2019t Get Caught By This $400 Xbox Gift Card Scam",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "In the News | ManagedMethods Wins 2026 LTC Alliance Award",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "Cybersecurity for Schools: Top Models For K-12 School Districts",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "In The News | ManagedMethods Launches Cloud Admin to Simplify Google Workspace Management for K-12 IT Teams",
    "kind": "product",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Cloud Security Checklist For K-12 Schools",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Choosing Classroom Technology: A Friendly Guide for K\u201312 Teams",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-11-05",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-05",
    "headline": "A Guide to Digital Rights and Responsibilities for Educators and Students",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://managedmethods.com/blog/classroom-management-tools-for-teachers/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "How Phishing Attacks Turn Into School District Data Breaches",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://managedmethods.com/blog/how-phishing-attacks-turn-into-school-district-data-breaches/"
   }
  ],
  "profile": {

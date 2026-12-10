@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Transitioning to quantum-safe encryption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://delinea.com/blog/quantum-safe-encryption"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Access is the real AI risk in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://delinea.com/blog/ai-agent-risk-in-2027-cybersecurity-predictions"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -22,7 +40,7 @@
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
-   "headline": "Detect Privileged Misuse in Microsoft Sentinel Faster",
+   "headline": "Detect privileged misuse in Microsoft Sentinel faster",
    "kind": "press",
    "kind_rule": null,
    "url": "https://delinea.com/blog/what-your-soc-should-see-after-a-privileged-identity-signs-in"
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://delinea.com/blog/the-railway-security-incident"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "What happens when coding agents inherit your pipeline\u2019s permissions?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://delinea.com/blog/when-coding-agents-inherit-your-pipelines-permissions"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Node2Shell and eMudhra: two unrelated problems, one Node.js release",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://delinea.com/blog/node2shell-and-emudhra-2-unrelated-problems-1-node.js-release"
   }
  ],
  "profile": {

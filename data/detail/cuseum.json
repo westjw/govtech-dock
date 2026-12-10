@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "card-date",
+   "first_seen": "2026-12-09",
+   "headline": "Introducing MLES Starter: targeted member messaging for every Cuseum customer",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://cuseum.com/blog/introducing-mles-starter"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "card-date",
    "first_seen": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cuseum.com/blog/apple-wallet-poster-membership-cards"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "card-date",
-   "first_seen": "2026-10-09",
-   "headline": "AZA 2026 Recap: Quick Wins for Zoo and Aquarium Membership",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cuseum.com/blog/aza-2026-zoo-aquarium-membership-quick-wins"
   }
  ],
  "profile": {

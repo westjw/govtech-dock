@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How Workforce Software Supports a Safer, Healthier Workplace",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.univerus.com/post/how-workforce-software-supports-a-safer-healthier-workplace"
+  },
+  {
    "date": "2026-10-19",
    "date_source": "json-ld",
    "first_seen": "2026-10-19",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.univerus.com/post/common-challenges-local-governments-face-and-the-role-of-modern-software"
-  },
-  {
-   "date": "2026-01-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Univerus Acquires Capital Networks Limited to Strengthen Growing Media Portfolio",
-   "kind": "funding",
-   "kind_rule": "Acquires",
-   "url": "https://www.univerus.com/post/univerus-acquires-capital-networks-limited-to-strengthen-growing-media-portfolio"
   }
  ],
  "profile": {

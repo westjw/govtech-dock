@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "A Christmas Carol for the Agentic Age",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.druidai.com/blog/a-christmas-carol-for-the-agentic-age"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "time",
    "first_seen": "2026-12-07",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Nobody called Jordan: Grading a higher-ed admissions AI agent",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-09-04",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "The claim the dashboard missed: grading a P&C insurance AI agent",
    "kind": "press",
@@ -74,7 +83,7 @@
   },
   {
    "date": "2026-08-01",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "Healthcare call center automation: How agentic AI fixes patient access",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-07-31",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "AI governance in higher education: A framework for academic and operational AI",
    "kind": "press",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-07-31",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-10-21",
    "headline": "How AI in college admissions covers what your staff can\u2019t",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.druidai.com/blog/ai-in-college-admissions"
-  },
-  {
-   "date": "2026-07-31",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "What student engagement platforms do after hours",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.druidai.com/blog/student-engagement-platforms"
   }
  ],
  "profile": {

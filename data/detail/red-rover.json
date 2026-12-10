@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Meet the 2027 Substitute Management Symposium Keynote Speaker: Kristin Scroggin",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redroverk12.com/blog/meet-the-2027-substitute-management-symposium-keynote-speaker-kristin-scroggin"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Red Rover Forecasts What K-12 Districts will Need to Prioritize in 2027: Leave, Pay Transparency and Connected Systems Top the List",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.redroverk12.com/blog/red-rover-forecasts-what-k-12-districts-will-need-to-prioritize-in-2027-leave-pay-transparency-and-connected-systems-top-the-list"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.redroverk12.com/blog/why-k-12-needs-a-room-built-for-hr-and-payroll-leaders"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "Best K-12 Applicant Tracking Software Compared",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.redroverk12.com/blog/best-k-12-applicant-tracking-software-compared"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "Why K-12 HR Records Become Fragmented (and How Districts Pull Them Back Together)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.redroverk12.com/blog/why-k-12-hr-records-become-fragmented-and-how-districts-pull-them-back-together"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Space Planning Winning at Workplace Tetris: Shifting the Space You Have To Fit Your 2027 Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.skedda.com/blog/2027-office-space-planning"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "time",
    "first_seen": "2026-12-07",
@@ -10,7 +19,7 @@
    "url": "https://www.skedda.com/blog/office-space-calculator-run-out-of-desks"
   },
   {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Features & Updates November 2026 Release Roundup",
@@ -39,11 +48,11 @@
   {
    "date": "2026-11-19",
    "date_source": "time",
-   "first_seen": "2026-11-05",
-   "headline": "Features & Updates Nov 4, 2026",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.skedda.com/blog/october-2026-release-roundup"
+   "first_seen": "2026-11-17",
+   "headline": "Workplace Analytics & Utilization Nov 13, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.skedda.com/blog/5-ways-to-put-your-skedda-booking-data-to-work"
   },
   {
    "date": "2026-11-13",
@@ -53,6 +62,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skedda.com/blog/desk-sharing"
+  },
+  {
+   "date": "2026-11-13",
+   "date_source": "time",
+   "first_seen": "2026-11-05",
+   "headline": "Features & Updates Nov 4, 2026",
+   "kind": "product",
+   "kind_rule": "Updates",
+   "url": "https://www.skedda.com/blog/october-2026-release-roundup"
   },
   {
    "date": "2026-11-04",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.skedda.com/blog/signs-youve-outgrown-office-space"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "time",
-   "first_seen": "2026-10-08",
-   "headline": "Features & Updates Oct 7, 2026",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.skedda.com/blog/september-2026-release-roundup"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "time",
-   "first_seen": "2026-10-05",
-   "headline": "Features & Updates Sep 23, 2026",
-   "kind": "product",
-   "kind_rule": "Updates",
-   "url": "https://www.skedda.com/blog/skedda-api-booking-data"
   }
  ],
  "profile": {

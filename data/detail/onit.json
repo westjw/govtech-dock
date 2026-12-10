@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-02",
+   "date": "2026-12-09",
    "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Is Procurement Holding Up Your Outside Counsel RFP Process?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.onit.com/blog/procurement-outside-counsel-rfp/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "og:published",
    "first_seen": "2026-12-02",
    "headline": "The January Pile-Up: Why the Best Time to Run Your Outside Counsel RFPs Is Before the Year Ends",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-11-24",
    "headline": "What $71.9M in Outside Counsel Invoices Reveals About Billing Guideline Compliance",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date_source": "og:published",
    "first_seen": "2026-11-16",
    "headline": "Why a Lower Hourly Rate Doesn\u2019t Always Mean Lower Legal Spend",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "json-ld",
+   "date_source": "og:published",
    "first_seen": "2026-11-10",
    "headline": "How Should In-House Legal Teams Prepare for Rising Consumer Protection Litigation?",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "og:published",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Why Legal Ops Teams Are Asking Questions Instead of Running Reports",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.onit.com/blog/board-ready-legal-reporting/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "og:published",
-   "first_seen": "2026-10-21",
-   "headline": "The Hidden Cost of Disconnected Legal Operations in Higher Education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.onit.com/blog/the-hidden-cost-of-disconnected-legal-ops/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-06",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "October 2026: Apps Gone Live",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://stqry.com/blog/october-2026-apps-gone-live"
+  },
+  {
    "date": "2026-11-29",
    "date_source": "time",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://stqry.com/blog/sustainability-in-museums"
-  },
-  {
-   "date": "2026-07-28",
-   "date_source": "time",
-   "first_seen": "2026-09-05",
-   "headline": "How Visit Finger Lakes Turned Historic Markers Into a Virtual Museum Without Walls",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://stqry.com/blog/how-visit-finger-lakes-turned-historic-markers-into-a-virtual-museum-without-walls"
   }
  ],
  "profile": {

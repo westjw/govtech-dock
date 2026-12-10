@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Casepoint Selected by the Department of War to Modernize UAP Records Review, FOIA, Declassification",
+   "kind": "contract",
+   "kind_rule": "Selected by",
+   "url": "https://www.casepoint.com/press/casepoint-selected-by-department-of-war-to-modernize-uap-records-review-foia-declassification/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casepoint.com/blog/demystifying-security-claims-military-grade-security-corporate-legal-teams/"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "index-text",
-   "first_seen": "2026-10-05",
-   "headline": "When PDF-Centric FOIA Workflows Start To Break Down",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casepoint.com/blog/when-pdf-centric-foia-workflows-start-to-break-down/"
   }
  ],
  "profile": {

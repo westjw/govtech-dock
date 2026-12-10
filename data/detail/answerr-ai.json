@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Claude vs ChatGPT (2026): Differences, Strengths and Which to Use",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/claude-vs-chatgpt"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Gemini vs ChatGPT (2026): Which AI Assistant Should You Use?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/gemini-vs-chatgpt"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "DeepSeek vs ChatGPT (2026): Cost, Performance and Privacy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/deepseek-vs-chatgpt"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Questions to Ask in an Interview: 35 Smart Questions (2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/questions-to-ask-in-an-interview"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Interview Questions: 50 Common Questions and How to Answer Them",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/interview-questions"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "How to choose a university AI governance platform: a 2026 checklist",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/university-ai-governance-platform-checklist"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "AI Interviewer: What It Is, How It Works and What It Can't Assess",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-interviewer"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/ai-work-sample-test"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "AI Competency Assessment: Frameworks, Methods and a Sample Rubric",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-competency-assessment"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "How Accurate Are AI Skills Assessments? 7 Questions to Ask",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-assessment-accuracy"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-07",
-   "headline": "AI Skills Assessment for Reskilling Programs: Measure Before and After",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-assessment-for-reskilling"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-05",
-   "headline": "AI Skills Test for Sales Roles: Scenarios and Scoring",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-skills-test-for-sales"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-05",
-   "headline": "Enterprise AI Readiness Assessment: What to Measure First",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/enterprise-ai-readiness-assessment"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-05",
-   "headline": "TestGorilla Alternatives for Hiring in the AI Era (2026)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/testgorilla-alternatives"
-  },
-  {
-   "date": "2026-12-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-05",
-   "headline": "Free AI Readiness Assessment Template (With Scoring)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-readiness-assessment-template"
   }
  ],
  "profile": {

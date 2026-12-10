@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "time",
+   "first_seen": "2026-12-09",
+   "headline": "Australian Defence Science and Technology Group testing demonstrates Oscilloquartz sub-nanosecond GNSS-independent timing over 293km",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oscilloquartz.com/en/newsroom/press-releases/20261209-australian-defence-science-and-technology-group-testing-demonstrates-oscilloquartz"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "time",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oscilloquartz.com/en/newsroom/blog/20260731-why-quantum-computing-depends-on-atomic-level-timing"
-  },
-  {
-   "date": "2026-07-31",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Why precision timing matters in public safety communications",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.oscilloquartz.com/en/newsroom/blog/20260731-why-precision-timing-matters-in-public-safety-communications"
   }
  ],
  "profile": {

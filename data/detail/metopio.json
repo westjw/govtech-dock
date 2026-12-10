@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Why National Averages Undersell (or Oversell) Your Community's Health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://metopio.com/blog/why-national-averages-undersell-or-oversell-your-communitys-health"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "json-ld",
    "first_seen": "2026-11-21",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://metopio.com/blog/metopio-vs-a-generic-bi-dashboard"
-  },
-  {
-   "date": "2026-09-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "Beyond the RHTP Buzz: Is Your Rural Community Ready to Scale What Works?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://metopio.com/blog/beyond-the-rhtp-buzz"
   }
  ],
  "profile": {

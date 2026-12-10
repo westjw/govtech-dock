@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "D2L Research Minute: Rethinking Assessment With Specifications Grading",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/d2l-research-minute-rethinking-assessment-with-specifications-grading/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Why now is the time to uncomplicate learning content creation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.d2l.com/blog/native-lms-authoring/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.d2l.com/newsroom/bcnet-expands-access-to-ai-powered-learning-with-d2l-brightspace/"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "The CEO perspective: What association leaders believe about the future of learning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/what-association-leaders-believe-about-the-future-of-learning/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Pros and cons of AI in education",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.d2l.com/blog/pros-and-cons-ai-education/"
   }
  ],
  "profile": {

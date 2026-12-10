@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Edupoint\u2019s Synergy Education Platform Earns Platinum in THE Journal\u2019s 2026 Product of the Year Awards",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.edupoint.com/Company/News/edupoints-synergy-education-platform-earns-platinum-in-the-journals-2026-product-of-the-year-awards"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Cumberland County School District (TN) Selects Synergy SIS to Replace Skyward SIS",
+   "kind": "contract",
+   "kind_rule": "Selects",
+   "url": "https://www.edupoint.com/Company/News/cumberland-county-school-district-tn-selects-synergy-sis-to-replace-skyward-sis"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -74,7 +92,7 @@
   },
   {
    "date": "2026-10-14",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-15",
    "headline": "Shawnee Mission School District (KS) Selects Synergy Education Platform",
    "kind": "contract",
@@ -83,30 +101,12 @@
   },
   {
    "date": "2026-10-13",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-14",
    "headline": "Lewis County Schools (TN) Selects Synergy Student Information System",
    "kind": "contract",
    "kind_rule": "Selects",
    "url": "https://www.edupoint.com/Company/News/lewis-county-schools-tn-selects-synergy-student-information-system"
-  },
-  {
-   "date": "2026-08-25",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Port Chester Public Schools (NY) Selects Synergy Education Platform to Replace eSchoolPlus SIS",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.edupoint.com/Company/News/port-chester-public-schools-ny-selects-synergy-education-platform-to-replace-eschoolplus-sis"
-  },
-  {
-   "date": "2026-08-18",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Warren County Schools (TN) Selects Synergy Education Platform to Replace Skyward SIS",
-   "kind": "contract",
-   "kind_rule": "Selects",
-   "url": "https://www.edupoint.com/Company/News/warren-county-schools-tn-selects-synergy-education-platform-to-replace-skyward-sis"
   }
  ],
  "profile": {

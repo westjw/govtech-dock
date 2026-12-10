@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-12-09",
+   "headline": "Sharenting Over the Holidays: What to Share and What to Keep in the Family",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bark.us/blog/child-privacy-holiday-season/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "index-text",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bark.us/blog/big-tech-lawsuits/"
-  },
-  {
-   "date": "2026-10-21",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "How Do I Know My Kid Is Ready To Trick-or-Treat Without Me?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bark.us/blog/what-age-can-kids-trick-or-treat-alone/"
   }
  ],
  "profile": {

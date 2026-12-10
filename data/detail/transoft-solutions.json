@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Transoft Aviation: 2026 Year in Review",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transoftsolutions.com/aviation/resources/blog/transoft-aviation-2026-year-in-review/"
+  },
+  {
    "date": "2026-12-02",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "now available",
    "url": "https://www.transoftsolutions.com/news/guidesign-2026-is-now-available/"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "GuideSIGN 2026 is now available",
-   "kind": "product",
-   "kind_rule": "now available",
-   "url": "https://www.transoftsolutions.com/au/news/guidesign-2026-is-now-available/"
   }
  ],
  "profile": {

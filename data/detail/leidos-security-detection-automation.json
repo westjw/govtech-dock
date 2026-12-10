@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Leidos to expand U.S. Navy undersea autonomy with Sea Dart production",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/leidos-expand-us-navy-undersea-autonomy-sea-dart-production"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "What it takes to build the future of air traffic control",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leidos.com/insights/what-it-takes-build-future-air-traffic-control"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "introduces",
    "url": "https://leidos.com/insights/leidos-introduces-headway-dispatch-ai-agent-oversight"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Leidos delivers strong Q3, enhances 2026 outlook for third straight quarter",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-delivers-strong-q3-enhances-2026-outlook-third-straight-quarter"
-  },
-  {
-   "date": "2026-11-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Leidos mobilizes supply chain to scale production of thousands of U.S. cruise missiles",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leidos.com/insights/leidos-mobilizes-supply-chain-scale-production-thousands-us-cruise-missiles"
   }
  ]
 }

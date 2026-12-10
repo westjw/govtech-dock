@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "og:published",
+   "first_seen": "2026-12-10",
+   "headline": "3 Foundational Principles for Building a Capital Plan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.gordian.com/resources/3-foundational-principles-for-building-a-capital-plan/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "og:published",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.gordian.com/resources/building-the-case-for-healthcare-facility-priorities/"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "og:published",
-   "first_seen": "2026-11-05",
-   "headline": "Turning Facilities Data Into Strategic Decisions at Ch...",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.gordian.com/resources/chapman-university-facilities-data-strategic-decisions/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-09",
+   "headline": "Meet Anticipate: A Clear Next Step for Every Student",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://gravyty.com/resources/news/anticipate-agentic-ai-for-admissions/"
+  },
+  {
    "date": "2026-11-23",
    "date_source": "index-text",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://gravyty.com/blog/student-disengagement-warning-signs/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How to Get More from Your Existing Donors: A Playbook by Donor Type",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://gravyty.com/blog/donor-retention-strategies-playbook-by-donor-type/"
   }
  ],
  "profile": {
