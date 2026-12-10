@@ -5351,21 +5351,6 @@
    "source": "ats"
   },
   {
-   "id": "amazon-web-services::Global Account Manager, Energy, AWS Industries::e32a60b2",
-   "opening_id": "amazon-web-services::Global Account Manager, Energy, AWS Industries",
-   "company": "Amazon Web Services (AWS)",
-   "company_id": "amazon-web-services",
-   "title": "Global Account Manager, Energy, AWS Industries",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "US, GA, Atlanta",
-   "url": "https://www.amazon.jobs/en/jobs/10624946/global-account-manager-energy-aws-industries",
-   "first_seen": "2026-12-10",
-   "source": "ats"
-  },
-  {
    "id": "amazon-web-services::Pr ProServe Account Executive - Financial Services, NAMER FINANCIAL SERVICES, Pr. ProServe Account Manager::f55bbf2f",
    "opening_id": "amazon-web-services::Pr ProServe Account Executive - Financial Services, NAMER FINANCIAL SERVICES, Pr. ProServe Account Manager",
    "company": "Amazon Web Services (AWS)",
@@ -5381,21 +5366,6 @@
    "source": "ats"
   },
   {
-   "id": "amazon-web-services::Principal Account Executive, CPG::c0e26764",
-   "opening_id": "amazon-web-services::Principal Account Executive, CPG",
-   "company": "Amazon Web Services (AWS)",
-   "company_id": "amazon-web-services",
-   "title": "Principal Account Executive, CPG",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "US, IL, Chicago; US, TN, Nashville; US, GA, Atlanta; US, NY, New York; US, TX, Houston; US, TX, Dallas",
-   "url": "https://www.amazon.jobs/en/jobs/10624459/principal-account-executive-cpg",
-   "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
    "id": "amazon-web-services::Principal ProServe Account Executive, US TVHS::0cad0007",
    "opening_id": "amazon-web-services::Principal ProServe Account Executive, US TVHS",
    "company": "Amazon Web Services (AWS)",
@@ -5407,21 +5377,6 @@
    "is_us": true,
    "location": "US, VA, Herndon; US, VA, Arlington; US, GA, Atlanta; US, NY, New York; US, CO, Denver; US, MN, Minneapolis; US, TX, Dallas",
    "url": "https://www.amazon.jobs/en/jobs/10625182/principal-proserve-account-executive-us-tvhs",
-   "first_seen": "2026-12-10",
-   "source": "ats"
-  },
-  {
-   "id": "amazon-web-services::Sr. Global Account Manager, AWSI, Retail/CPG::3d75a2fb",
-   "opening_id": "amazon-web-services::Sr. Global Account Manager, AWSI, Retail/CPG",
-   "company": "Amazon Web Services (AWS)",
-   "company_id": "amazon-web-services",
-   "title": "Sr. Global Account Manager, AWSI, Retail/CPG",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "US, OR, Portland",
-   "url": "https://www.amazon.jobs/en/jobs/10614202/sr-global-account-manager-awsi-retail-cpg",
    "first_seen": "2026-12-10",
    "source": "ats"
   },
@@ -7046,86 +7001,6 @@
    "source": "ats"
   },
   {
-   "id": "aquanuity-inc::Assistant Finance Manager::94a438e7",
-   "opening_id": "aquanuity-inc::Assistant Finance Manager",
-   "company": "Aquanuity, Inc.",
-   "company_id": "aquanuity-inc",
-   "title": "Assistant Finance Manager",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": null,
-   "location": "",
-   "url": "https://aquanuity.com/about/careers/",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "aquanuity-inc::Digital Water Specialist (multiple openings)::94a438e7",
-   "opening_id": "aquanuity-inc::Digital Water Specialist (multiple openings)",
-   "company": "Aquanuity, Inc.",
-   "company_id": "aquanuity-inc",
-   "title": "Digital Water Specialist (multiple openings)",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://aquanuity.com/about/careers/",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "aquasight::Customer Success Manager (Hybrid)::56422797",
-   "opening_id": "aquasight::Customer Success Manager (Hybrid)",
-   "company": "Aquasight",
-   "company_id": "aquasight",
-   "title": "Customer Success Manager (Hybrid)",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.aquasight.io/careers",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "aquasight::Senior On-Boarding Manager (Hybrid)::56422797",
-   "opening_id": "aquasight::Senior On-Boarding Manager (Hybrid)",
-   "company": "Aquasight",
-   "company_id": "aquasight",
-   "title": "Senior On-Boarding Manager (Hybrid)",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.aquasight.io/careers",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "aquasight::Software Director (Hybrid)::56422797",
-   "opening_id": "aquasight::Software Director (Hybrid)",
-   "company": "Aquasight",
-   "company_id": "aquasight",
-   "title": "Software Director (Hybrid)",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.aquasight.io/careers",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "archistar::Sales Development Representative - North America::18a55589",
    "opening_id": "archistar::Sales Development Representative - North America",
    "company": "Archistar",
@@ -7558,6 +7433,54 @@
    "is_us": null,
    "location": "",
    "url": "https://www.atac.com/careers/",
+   "first_seen": "2026-12-09",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "athena-security::Account Executive::e4eaed3d",
+   "opening_id": "athena-security::Account Executive",
+   "company": "Athena Security",
+   "company_id": "athena-security",
+   "title": "Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.athena-security.com/company/careers/",
+   "first_seen": "2026-12-09",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "athena-security::Account Manager::e4eaed3d",
+   "opening_id": "athena-security::Account Manager",
+   "company": "Athena Security",
+   "company_id": "athena-security",
+   "title": "Account Manager",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.athena-security.com/company/careers/",
+   "first_seen": "2026-12-09",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "athena-security::Enterprise Sales Development Representative::e4eaed3d",
+   "opening_id": "athena-security::Enterprise Sales Development Representative",
+   "company": "Athena Security",
+   "company_id": "athena-security",
+   "title": "Enterprise Sales Development Representative",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.athena-security.com/company/careers/",
    "first_seen": "2026-12-09",
    "source": "ats",
    "read_by": "page-reader"
@@ -24888,6 +24811,22 @@
    "source": "ats"
   },
   {
+   "id": "connixt::Account Executive::daa50be3",
+   "opening_id": "connixt::Account Executive",
+   "company": "Connixt",
+   "company_id": "connixt",
+   "title": "Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.connixt.com/careers/sales-executive/",
+   "first_seen": "2026-12-10",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "convey::Customer Operations Associate::cfed2353",
    "opening_id": "convey::Customer Operations Associate",
    "company": "Convey",
@@ -31237,54 +31176,6 @@
    "url": "https://diligent.wd115.myworkdayjobs.com/en-US/Diligent_Careers/job/Office--London/Technical-Solutions-Engineer-II_R-100282",
    "first_seen": "2026-12-03",
    "source": "ats"
-  },
-  {
-   "id": "divot-assets::Inventory Specialist::6c058429",
-   "opening_id": "divot-assets::Inventory Specialist",
-   "company": "Divot Assets",
-   "company_id": "divot-assets",
-   "title": "Inventory Specialist",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://divotassets.com/careers/",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "divot-assets::Product Manager::6c058429",
-   "opening_id": "divot-assets::Product Manager",
-   "company": "Divot Assets",
-   "company_id": "divot-assets",
-   "title": "Product Manager",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://divotassets.com/careers/",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "divot-assets::Software Support Specialist::6c058429",
-   "opening_id": "divot-assets::Software Support Specialist",
-   "company": "Divot Assets",
-   "company_id": "divot-assets",
-   "title": "Software Support Specialist",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://divotassets.com/careers/",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "docusign-inc::AI Engineer::4bd72343",
@@ -43957,96 +43848,6 @@
    "source": "ats"
   },
   {
-   "id": "fiserv::Outside Sales Representative (BC) - Alsip & Griffith, IN::d06a4082",
-   "opening_id": "fiserv::Outside Sales Representative (BC) - Alsip & Griffith, IN",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative (BC) - Alsip & Griffith, IN",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Springfield, Illinois, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407681/Outside-Sales-Representative-BC-Alsip-Griffith-IN",
-   "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Outside Sales Representative (BC) - Goose Island & Sauganash::92128fd3",
-   "opening_id": "fiserv::Outside Sales Representative (BC) - Goose Island & Sauganash",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative (BC) - Goose Island & Sauganash",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Springfield, Illinois, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407679/Outside-Sales-Representative-BC-Goose-Island-Sauganash",
-   "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Outside Sales Representative (BC) - Gurnee::8a09a589",
-   "opening_id": "fiserv::Outside Sales Representative (BC) - Gurnee",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative (BC) - Gurnee",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Springfield, Illinois, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407676/Outside-Sales-Representative-BC-Gurnee",
-   "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Outside Sales Representative (BC) - Lombard & Des Plaines::0f74db2b",
-   "opening_id": "fiserv::Outside Sales Representative (BC) - Lombard & Des Plaines",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative (BC) - Lombard & Des Plaines",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Springfield, Illinois, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407671/Outside-Sales-Representative-BC-Lombard-Des-Plaines",
-   "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Outside Sales Representative (BC) - Toledo::8c1846f5",
-   "opening_id": "fiserv::Outside Sales Representative (BC) - Toledo",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative (BC) - Toledo",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Columbus, Ohio, United States of America",
-   "url": "https://careers.fiserv.com/us/en/job/R-10407668/Outside-Sales-Representative-BC-Toledo",
-   "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
-   "id": "fiserv::Outside Sales Representative - Greater Boston Area::d902d9de",
-   "opening_id": "fiserv::Outside Sales Representative - Greater Boston Area",
-   "company": "Fiserv",
-   "company_id": "fiserv",
-   "title": "Outside Sales Representative - Greater Boston Area",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Remote, Massachusetts",
-   "url": "https://careers.fiserv.com/us/en/job/R-10408703/Outside-Sales-Representative-Greater-Boston-Area",
-   "first_seen": "2026-12-10",
-   "source": "ats"
-  },
-  {
    "id": "fiserv::Pricing Advisor::bb615c1a",
    "opening_id": "fiserv::Pricing Advisor",
    "company": "Fiserv",
@@ -54574,21 +54375,6 @@
    "location": "Remote, Europe",
    "url": "https://job-boards.greenhouse.io/halcyon/jobs/6255831004",
    "first_seen": "2026-11-25",
-   "source": "ats"
-  },
-  {
-   "id": "handtevy::Mid-Market Account Executive::764aa564",
-   "opening_id": "handtevy::Mid-Market Account Executive",
-   "company": "Handtevy",
-   "company_id": "handtevy",
-   "title": "Mid-Market Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://handtevy.bamboohr.com/careers/110",
-   "first_seen": "2026-12-03",
    "source": "ats"
   },
   {
@@ -65839,21 +65625,6 @@
    "location": "Remote in Eagan, MN",
    "url": "https://careers.jobscore.com/careers/imagetrend/jobs/associate-technical-implementation-specialist-dyopZYYkDpUAs47shr78Eo",
    "first_seen": "2026-12-10",
-   "source": "ats"
-  },
-  {
-   "id": "imagetrend::Enterprise Sales Director, Fire & EMS::0c3a1f23",
-   "opening_id": "imagetrend::Enterprise Sales Director, Fire & EMS",
-   "company": "ImageTrend",
-   "company_id": "imagetrend",
-   "title": "Enterprise Sales Director, Fire & EMS",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Remote in Eagan, MN",
-   "url": "https://careers.jobscore.com/careers/imagetrend/jobs/enterprise-sales-director-fire-ems-cF176AFDDk65dBdsEpiNqM",
-   "first_seen": "2026-12-09",
    "source": "ats"
   },
   {
@@ -123667,21 +123438,6 @@
    "source": "ats"
   },
   {
-   "id": "social-news-desk::Sales Account Executive::d60eff73",
-   "opening_id": "social-news-desk::Sales Account Executive",
-   "company": "Social News Desk",
-   "company_id": "social-news-desk",
-   "title": "Sales Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "USA (Remote)",
-   "url": "https://jobs.ashbyhq.com/snd/45a80201-2c9d-49ac-8d07-2758835f1c9a",
-   "first_seen": "2026-08-18",
-   "source": "ats"
-  },
-  {
    "id": "social-news-desk::Senior Full Stack JavaScript Developer (SSR / Front-End Leaning)::d32724a2",
    "opening_id": "social-news-desk::Senior Full Stack JavaScript Developer (SSR / Front-End Leaning)",
    "company": "Social News Desk",
@@ -150772,21 +150528,6 @@
    "source": "ats"
   },
   {
-   "id": "workday::Large Enterprise | Customer Base | Account Executive | Manufacturing::6781c188",
-   "opening_id": "workday::Large Enterprise | Customer Base | Account Executive | Manufacturing",
-   "company": "Workday",
-   "company_id": "workday",
-   "title": "Large Enterprise | Customer Base | Account Executive | Manufacturing",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "USA, CA, Pleasanton",
-   "url": "https://workday.wd5.myworkdayjobs.com/en-US/Workday/job/USA-CA-Pleasanton/Large-Enterprise---Customer-Base---Account-Executive---Manufacturing_JR-0112322",
-   "first_seen": "2026-12-09",
-   "source": "ats"
-  },
-  {
    "id": "workday::Machine Learning Engineer::16ee0f1c",
    "opening_id": "workday::Machine Learning Engineer",
    "company": "Workday",
@@ -160959,6 +160700,86 @@
  ],
  "let_in": [
   {
+   "id": "aquanuity-inc::Assistant Finance Manager::94a438e7",
+   "opening_id": "aquanuity-inc::Assistant Finance Manager",
+   "company_id": "aquanuity-inc",
+   "title": "Assistant Finance Manager",
+   "url": "https://aquanuity.com/about/careers/",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "aquanuity-inc::Digital Water Specialist (multiple openings)::94a438e7",
+   "opening_id": "aquanuity-inc::Digital Water Specialist (multiple openings)",
+   "company_id": "aquanuity-inc",
+   "title": "Digital Water Specialist (multiple openings)",
+   "url": "https://aquanuity.com/about/careers/",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "aquasight::Customer Success Manager (Hybrid)::56422797",
+   "opening_id": "aquasight::Customer Success Manager (Hybrid)",
+   "company_id": "aquasight",
+   "title": "Customer Success Manager (Hybrid)",
+   "url": "https://www.aquasight.io/careers",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "aquasight::Senior On-Boarding Manager (Hybrid)::56422797",
+   "opening_id": "aquasight::Senior On-Boarding Manager (Hybrid)",
+   "company_id": "aquasight",
+   "title": "Senior On-Boarding Manager (Hybrid)",
+   "url": "https://www.aquasight.io/careers",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "aquasight::Software Director (Hybrid)::56422797",
+   "opening_id": "aquasight::Software Director (Hybrid)",
+   "company_id": "aquasight",
+   "title": "Software Director (Hybrid)",
+   "url": "https://www.aquasight.io/careers",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "divot-assets::Inventory Specialist::6c058429",
+   "opening_id": "divot-assets::Inventory Specialist",
+   "company_id": "divot-assets",
+   "title": "Inventory Specialist",
+   "url": "https://divotassets.com/careers/",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "divot-assets::Product Manager::6c058429",
+   "opening_id": "divot-assets::Product Manager",
+   "company_id": "divot-assets",
+   "title": "Product Manager",
+   "url": "https://divotassets.com/careers/",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "divot-assets::Software Support Specialist::6c058429",
+   "opening_id": "divot-assets::Software Support Specialist",
+   "company_id": "divot-assets",
+   "title": "Software Support Specialist",
+   "url": "https://divotassets.com/careers/",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "handtevy::Mid-Market Account Executive::764aa564",
+   "opening_id": "handtevy::Mid-Market Account Executive",
+   "company_id": "handtevy",
+   "title": "Mid-Market Account Executive",
+   "url": "https://handtevy.bamboohr.com/careers/110",
+   "first_seen": "2026-12-03"
+  },
+  {
+   "id": "imagetrend::Enterprise Sales Director, Fire & EMS::0c3a1f23",
+   "opening_id": "imagetrend::Enterprise Sales Director, Fire & EMS",
+   "company_id": "imagetrend",
+   "title": "Enterprise Sales Director, Fire & EMS",
+   "url": "https://careers.jobscore.com/careers/imagetrend/jobs/enterprise-sales-director-fire-ems-cF176AFDDk65dBdsEpiNqM",
+   "first_seen": "2026-12-09"
+  },
+  {
    "id": "kev-group::Business Development Representative::52a1e9d9",
    "opening_id": "kev-group::Business Development Representative",
    "company_id": "kev-group",
@@ -161085,6 +160906,14 @@
    "title": "Vice President, Payments",
    "url": "https://kevgroup.com/open-positions/?gh_jid=5319157007",
    "first_seen": "2026-12-08"
+  },
+  {
+   "id": "social-news-desk::Sales Account Executive::d60eff73",
+   "opening_id": "social-news-desk::Sales Account Executive",
+   "company_id": "social-news-desk",
+   "title": "Sales Account Executive",
+   "url": "https://jobs.ashbyhq.com/snd/45a80201-2c9d-49ac-8d07-2758835f1c9a",
+   "first_seen": "2026-08-18"
   }
  ]
 }

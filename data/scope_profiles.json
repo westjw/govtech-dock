@@ -25893,5 +25893,325 @@
   ],
   "read_on": "2026-12-09",
   "by": "agent:role-review-ci-2026-12-09"
+ },
+ "abre": {
+  "does": "Sells a K-12 data intelligence platform (analytics, dashboards, an AI analytics agent, finance/operations views, student support and family engagement tools) to school districts and their administrators, teachers, finance staff, and school boards.",
+  "buyers_why": "The pages are entirely oriented around K-12 public school districts: named customers (Birmingham City Schools, El Paso ISD, Little Rock School District), FERPA/COPPA compliance as a 'School Official' under district direction, and workflows for principals, superintendents, boards of education, and district finance teams. No commercial or consumer customer base is mentioned.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Abre almost certainly refers to a role selling to K-12 public school districts (education buyers), since the entire product and customer base described is school-district-facing; there is no indication of commercial accounts.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "K-12 data intelligence platform for school districts"
+  ],
+  "gov_markers": [
+   "school district",
+   "K-12",
+   "superintendent",
+   "board of education",
+   "principal",
+   "director of accountability",
+   "chief academic officer"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://abre.com/",
+    "quote": "FERPA & COPPA compliant \u2014 Abre acts as a School Official under district direction and never sells or monetizes student data."
+   },
+   {
+    "url": "https://abre.com/",
+    "quote": "Birmingham City Schools Mason City Schools Upper Arlington Schools El Paso ISD Asheville City Schools Little Rock School District"
+   },
+   {
+    "url": "https://abre.com/solutions/finance-and-operations/",
+    "quote": "Abre helps finance and operations leaders connect spending, programs, staffing, tools, and outcomes."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "aquanuity-inc": {
+  "does": "Sells AquaTwin, an AI-powered digital twin software suite (built on Esri ArcGIS Pro) for water, wastewater and stormwater hydraulic modeling, surge/transient analysis, flood modeling, and asset/capital planning, to water utilities and their engineering consultants.",
+  "buyers_why": "The pages repeatedly describe the product as serving 'water and wastewater utilities' to manage infrastructure, capital planning, and community resilience, which in the US are overwhelmingly public (municipal/county/special district) entities, though engineering consultants (private firms serving those utilities) are also named as users.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Aquanuity most likely sells AquaTwin software to public water/wastewater utilities and the engineering consultants who serve them, since no separate commercial product line or industry is mentioned on these pages.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "water utilities",
+   "wastewater utilities"
+  ],
+  "gov_markers": [
+   "utility",
+   "utilities",
+   "public works",
+   "water distribution system",
+   "capital improvement plan",
+   "governing bodies"
+  ],
+  "non_gov_markers": [
+   "engineering consultants"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://aquanuity.com/products/aquatwin-asset/",
+    "quote": "It lets utilities automate inspection work, measure asset performance, determine remaining useful life for all assets, evaluate infrastructure capacity shortfalls under population growth and climate variability"
+   },
+   {
+    "url": "https://aquanuity.com/products/aquatwin-water/",
+    "quote": "The software can effectively be used by both water utilities and their engineering consultants in all phases of the water infrastructure asset lifecycle"
+   },
+   {
+    "url": "https://aquanuity.com/products/aquatwin-asset/",
+    "quote": "Develop optimal capital improvement plan and budget to gain governing bodies and stakeholders buy-in, and get better financial ratings and lower financing costs"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "aquasight": {
+  "does": "Sells an AI-powered software platform (digital twin, asset management/capital planning, forecasting) to water and wastewater utilities for operations, asset risk, and infrastructure decision-making.",
+  "buyers_why": "The pages describe utility customers almost exclusively, including named municipal utilities and officials (e.g., Dearborn Heights mayor, City of Allen Park Public Services Director, Boston, Haverhill, Warren), references to council, SRF submissions, rate cases, and regulatory/consent decree reporting\u2014all hallmarks of public water/wastewater utilities, which are predominantly government-owned entities.",
+  "generic_title_rule": "A generic title like 'Account Executive' here almost certainly targets municipal and public water/wastewater utility buyers (city/county utilities, public works, water districts), since the company's entire customer base described on its site consists of such utilities rather than private businesses.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "utilities",
+   "water and wastewater utilities"
+  ],
+  "gov_markers": [
+   "utility",
+   "utilities",
+   "city",
+   "council",
+   "SRF",
+   "public services director",
+   "municipal",
+   "water/wastewater utility"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.aquasight.io/",
+    "quote": "Trusted by over 120 utilities"
+   },
+   {
+    "url": "https://www.aquasight.io/solutions/asset-management-water-wastewater",
+    "quote": "whether you're maintaining hydrants, forecasting budgets for council, or preparing for SRF submissions"
+   },
+   {
+    "url": "https://www.aquasight.io/solutions/asset-management-water-wastewater",
+    "quote": "Tom Murray, Public Services Director"
+   },
+   {
+    "url": "https://www.aquasight.io/solutions/asset-management-water-wastewater",
+    "quote": "Justify investments with up-to-date, defensible capital and risk data\u2014ready for council, regulators, or SRF submissions."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "athena-security": {
+  "does": "Sells AI-powered weapons detection systems (Apollo 500), AI-assisted X-ray baggage scanners, visitor management, holographic security officers, and AR alert glasses for entryway security screening, marketed to healthcare facilities, casinos, schools, courthouses, government buildings, and businesses across North America.",
+  "buyers_why": "The pages show a client mix spanning healthcare systems (Duke Health, Franciscan Health, Memorial Hermann, Jefferson Regional Medical Center), casinos (ParkWest), and schools/government (Lamar Consolidated ISD Police Department, courthouses, government buildings), with no indication government/education buyers dominate over healthcare and casino/business clients.",
+  "generic_title_rule": "A generic title like 'Account Executive' is not tied to a specific buyer segment on these pages; it would likely cover selling across healthcare, casino, school, and government accounts rather than a dedicated SLED-only seat.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Our Healthcare Security Solutions describes systems 'for high-security environme"
+  ],
+  "gov_markers": [
+   "schools",
+   "courthouses",
+   "government buildings",
+   "K-12",
+   "ISD Police Department",
+   "AB 2975 California compliance"
+  ],
+  "non_gov_markers": [
+   "healthcare providers",
+   "casinos",
+   "warehouse distribution facilities",
+   "hospitals",
+   "Duke Health",
+   "Jefferson Regional Medical Center"
+  ],
+  "federal_markers": [
+   "Adheres to Federal Detection Standards",
+   "DHS best practices",
+   "DHS compliance documentation"
+  ],
+  "sources": [
+   {
+    "url": "https://www.athena-security.com/",
+    "quote": "Trusted by leading healthcare providers, casinos, schools, warehouse distribution facilities and other business types across North America."
+   },
+   {
+    "url": "https://www.athena-security.com/industries/healthcare/",
+    "quote": "Security leaders at Duke Health, Memorial Hermann, and Lamar Consolidated ISD trust Athena to protect their people."
+   },
+   {
+    "url": "https://www.athena-security.com/industries/healthcare/",
+    "quote": "Designed for high-security environments like courthouses and government buildings, Athena helps prevent weapons from entering sensitive areas while maintaining a professional and orderly experience."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "collabrios-health": {
+  "does": "Sells EHR, claims/TPA, analytics and case management software to PACE organizations and to government aging/disability agencies, HCBS and LTSS programs, Adult Protective Services, Adult Day Services and Medicaid Community Programs.",
+  "buyers_why": "Site describes two markets: PACE organizations (often nonprofit or government-affiliated community care providers) and 'Community Care' explicitly sold to government agencies (aging and disability agencies, HCBS/LTSS programs, Adult Protective Services, Medicaid Community Programs). Customer quotes include county and regional government aging offices. No private commercial market is mentioned.",
+  "generic_title_rule": "A generic title like 'Account Executive' here most likely targets PACE organizations and/or state and local government aging, disability and Medicaid community care agencies, since those are the only two markets described.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "Collabrios Community Care",
+   "for government, HCBS and community partners"
+  ],
+  "gov_markers": [
+   "government",
+   "HCBS",
+   "LTSS",
+   "Adult Protective Services",
+   "Adult Day Services",
+   "Medicaid Community Programs",
+   "aging and disability agencies",
+   "State Units on Aging",
+   "Area Agencies on Aging"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://collabrios.com/",
+    "quote": "Collabrios Community Care connects government,\ncommunity, provider, and healthcare partners to coordinate\nservices that help people live safely and independently."
+   },
+   {
+    "url": "https://collabrios.com/",
+    "quote": "Data pulled on waiting lists and what happened to clients while waiting has been critical to our state, local and federal advocacy and resulted in additional funding."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "connixt": {
+  "does": "Connixt sells iMarq, a mobile-first asset maintenance and MRO software platform (with an AI assistant, iBot) for digitizing inspections, work orders and compliance, marketed to transit, rail, fleet, manufacturing, construction, and facilities/warehouse operators.",
+  "buyers_why": "The homepage lists public transit agencies, rail, and fleets alongside manufacturing, heavy engineering, construction, and warehouses/facilities as target industries. The only detailed case study is LA Metro, a major public transit agency, but customer quotes also reference a private grocery retailer (Loblaw) and a private trucking company (Mid South Transport), showing real commercial accounts exist alongside government/transit ones.",
+  "generic_title_rule": "A generic title like Account Executive is not tied to a specific buyer segment by the pages; reps could be selling into either public transit/rail agencies or private fleet, manufacturing, and facilities companies, so buyer orientation must be inferred from territory or vertical assignment, not the title alone.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "transit",
+   "rail",
+   "public transit agency",
+   "state of good repair",
+   "DOT compliance"
+  ],
+  "non_gov_markers": [
+   "fleets",
+   "manufacturing",
+   "heavy engineering",
+   "facilities",
+   "warehouses",
+   "construction"
+  ],
+  "federal_markers": [
+   "FRA compliance",
+   "Transport Canada SMS"
+  ],
+  "sources": [
+   {
+    "url": "https://www.connixt.com/",
+    "quote": "serving fleets, rail, transit, manufacturing, heavy engineering, and facilities"
+   },
+   {
+    "url": "https://www.connixt.com/customers/la-metro/",
+    "quote": "LA Metro carries over 1.3 million people daily on its fleet of 2,200 buses and over 400 rail cars"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "deccan-international": {
+  "does": "Sells decision-support software (deployment analysis, predictive modeling, move-up recommendations, run-card automation) to Fire and EMS departments, which are public safety agencies run by state and local government",
+  "buyers_why": "The pages describe products exclusively for Fire & EMS agencies/departments, which are state and local government public safety functions. References to elected officials, community budgets, mutual-aid agreements and CAD systems confirm a government customer base with no mention of private-sector or consumer customers.",
+  "generic_title_rule": "A generic title like Account Executive at Deccan International would mean selling to Fire & EMS departments, which are state and local government agencies, since that is the company's sole customer base",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Fire & EMS departments",
+   "Fire & EMS agencies"
+  ],
+  "gov_markers": [
+   "Fire",
+   "EMS",
+   "department",
+   "agency",
+   "municipal",
+   "county",
+   "accreditation",
+   "CAD",
+   "mutual-aid",
+   "elected officials"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://deccanintl.com/",
+    "quote": "Custom-built to meet the unique needs of each department, Deccan International\u2019s decision-support software applications help Fire & EMS departments improve their response times, optimize their resources and defend their budgets."
+   },
+   {
+    "url": "https://deccanintl.com/solutions/",
+    "quote": "Deccan International helps Fire & EMS agencies solve complex operational challenges using predictive analytics, real-time intelligence, and decision-support software."
+   },
+   {
+    "url": "https://deccanintl.com/solutions/budget/",
+    "quote": "Elected officials and the community members they serve demand tangible evidence to base their financial decisions on \u2013 they want proof."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "divot-assets": {
+  "does": "Sells fixed asset tracking software (K12 Asset Pro), physical inventory audit services, barcode asset tags, consulting, and staff training exclusively to K-12 public school districts for GASB-34 compliance and grant reporting.",
+  "buyers_why": "Pages repeatedly state the company serves public school districts for fixed asset tracking, compliance with GASB-34 and Federal Title I grant requirements, with no mention of private-sector or consumer customers.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Divot Assets almost certainly targets K-12 public school district buyers (business officials, asset/inventory managers), since the company's entire customer base is public education.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "K-12 Fixed Asset Inventory Management",
+   "Asset Management Software",
+   "Physical Inventory Audits"
+  ],
+  "gov_markers": [
+   "K-12",
+   "public school districts",
+   "district",
+   "GASB-34",
+   "Title I grants",
+   "State and Federal regulations"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "Federal Title I grants",
+   "Federal funds",
+   "State and Federal regulations"
+  ],
+  "sources": [
+   {
+    "url": "https://divotassets.com/",
+    "quote": "#1 trusted provider for fixed asset tracking software and physical inventories in public education."
+   },
+   {
+    "url": "https://divotassets.com/",
+    "quote": "Maintaining an accurate accounting and location of all your district's fixed assets is required for GASB-34 compliance, but annual audits are also critical to ensure that you continue to receive Federal Title I grants"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
  }
 }

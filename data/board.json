@@ -4717,7 +4717,7 @@
    "approx_count": 129,
    "companies": 57,
    "hiring": 26,
-   "open_roles": 328
+   "open_roles": 325
   },
   {
    "tag": "North Carolina League of Municipalities 2027",
@@ -4807,7 +4807,7 @@
    "approx_count": null,
    "companies": 51,
    "hiring": 24,
-   "open_roles": 306
+   "open_roles": 303
   },
   {
    "tag": "AACE 2026",
@@ -4928,7 +4928,7 @@
    "approx_count": null,
    "companies": 58,
    "hiring": 12,
-   "open_roles": 198
+   "open_roles": 195
   },
   {
    "tag": "ACCG Advancing Georgia's Counties 2026",
@@ -5654,7 +5654,7 @@
    "approx_count": null,
    "companies": 40,
    "hiring": 18,
-   "open_roles": 244
+   "open_roles": 241
   },
   {
    "tag": "ICC 2026",
@@ -7438,7 +7438,7 @@
    "approx_count": null,
    "companies": 163,
    "hiring": 49,
-   "open_roles": 450
+   "open_roles": 447
   },
   {
    "tag": "AAPA 2026",
@@ -7767,7 +7767,7 @@
    "approx_count": null,
    "companies": 52,
    "hiring": 18,
-   "open_roles": 54
+   "open_roles": 51
   },
   {
    "tag": "PWX 2026",
@@ -8501,7 +8501,7 @@
    "approx_count": null,
    "companies": 16,
    "hiring": 7,
-   "open_roles": 57
+   "open_roles": 54
   },
   {
    "tag": "ASTHO 2026",
@@ -9117,8 +9117,8 @@
    "state": null,
    "approx_count": null,
    "companies": 136,
-   "hiring": 25,
-   "open_roles": 342
+   "hiring": 24,
+   "open_roles": 338
   },
   {
    "tag": "NAST 2026",
@@ -9404,15 +9404,15 @@
  "manual_postings": 117,
  "manual_already_fetched": 1,
  "totals": {
-  "postings": 3506,
-  "quota_carrying_postings": 951,
-  "openings": 3020,
-  "quota_carrying": 777,
-  "us": 1859,
+  "postings": 3499,
+  "quota_carrying_postings": 944,
+  "openings": 3013,
+  "quota_carrying": 770,
+  "us": 1856,
   "non_us": 537,
   "families": {
    "engineering": 514,
-   "gtm": 1167,
+   "gtm": 1160,
    "ops": 76,
    "field": 278,
    "ga": 160,
@@ -9424,12 +9424,12 @@
    "policy": 10
   },
   "sectors": {
-   "Public Safety": 485,
+   "Public Safety": 482,
    "Public Works": 221,
-   "Transit & Parking": 335,
+   "Transit & Parking": 334,
    "General Gov": 859,
    "Parks & Rec": 37,
-   "K-12 Schools": 316,
+   "K-12 Schools": 313,
    "Utilities & Energy": 33,
    "Courts & Justice": 20,
    "Airports & Aviation": 68,
@@ -9444,7 +9444,7 @@
    "text": 527
   },
   "jd_read_postings": 1771,
-  "jd_unread_postings": 1735
+  "jd_unread_postings": 1728
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -10524,18 +10524,18 @@
     "FDIC International 2026"
    ],
    "conference": "IACP 2026",
-   "open_roles": 6,
-   "open_postings": 6,
-   "quota_roles": 5,
-   "quota_postings": 5,
+   "open_roles": 3,
+   "open_postings": 3,
+   "quota_roles": 2,
+   "quota_postings": 2,
    "families": {
-    "gtm": 6
+    "gtm": 3
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 88,
+   "offtopic_dropped": 91,
    "federal_dropped": 7,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -11310,7 +11310,7 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 6,
+   "unread_waiting": 5,
    "unlisted": {
     "b2b": 5
    },
@@ -26044,7 +26044,7 @@
    "source": "ICMA 2025; 3CMA 2026; NSBA 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 2,
+   "unread_waiting": 1,
    "unlisted": {
     "b2b": 1
    },
@@ -50203,18 +50203,16 @@
     "APTA 2026"
    ],
    "conference": "APTA 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": null,
+   "offtopic_dropped": 1,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -50232,7 +50230,8 @@
     "kind": "listings",
     "on": "2026-12-10"
    },
-   "seller_debut": true
+   "unread_waiting": 1,
+   "phase_unlisted": 1
   },
   {
    "id": "interloc-solutions",
@@ -55713,7 +55712,7 @@
    "source": "ICMA 2025; NACM 2026; AIRA 2026; EDUCAUSE 2026; NASWA 2025; ITS America 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 8
+   "unread_waiting": 5
   },
   {
    "id": "ambient-ai",
@@ -67560,7 +67559,7 @@
    "researched": null,
    "claimed": null,
    "read_since": "2026-08-20",
-   "unread_waiting": 146,
+   "unread_waiting": 145,
    "unlisted": {
     "b2b": 105,
     "abroad": 27
@@ -95718,7 +95717,7 @@
    "source": "competitor sweep; FDIC International 2027; FDIC International 2026",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 3,
+   "unread_waiting": 2,
    "unlisted": {
     "b2b": 2
    },
@@ -104290,18 +104289,16 @@
    "competitors_checked_on": "2026-10-22",
    "conferences": [],
    "conference": null,
-   "open_roles": 3,
-   "open_postings": 3,
-   "quota_roles": 3,
-   "quota_postings": 3,
-   "families": {
-    "gtm": 3
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 5,
+   "offtopic_dropped": 8,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -104326,9 +104323,11 @@
     "kind": "listings",
     "on": "2026-12-10"
    },
-   "read_since": "2026-08-19",
-   "unread_waiting": 5,
-   "phase_unlisted": 5
+   "unread_waiting": 8,
+   "unlisted": {
+    "b2b": 5
+   },
+   "phase_unlisted": 8
   },
   {
    "id": "xtract-one-technologies",
@@ -114888,7 +114887,6 @@
     "kind": "listings",
     "on": "2026-12-10"
    },
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -143846,7 +143844,6 @@
     "kind": "listings",
     "on": "2026-12-10"
    },
-   "unread_waiting": 2,
    "phase_unlisted": 2
   },
   {
@@ -163997,7 +163994,7 @@
    "source": "conference sweep: NASWA 2025",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 161,
+   "unread_waiting": 155,
    "unlisted": {
     "b2b": 129,
     "abroad": 5
@@ -176364,7 +176361,6 @@
     "on": "2026-12-10"
    },
    "seller_debut": true,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -197216,68 +197212,6 @@
    "opening_locations": 0
   },
   {
-   "id": "skydio::View & Apply for Sales Director, Emerging Markets at US Remote::835cf56e",
-   "opening_id": "skydio::View & Apply for Sales Director, Emerging Markets at US Remote",
-   "company": "Skydio",
-   "company_id": "skydio",
-   "title": "View & Apply for Sales Director, Emerging Markets at US Remote",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.skydio.com/jobs/6b84efe9-5804-4ea6-8e71-03b4d4178fff/?gh_jid=6b84efe9-5804-4ea6-8e71-03b4d4178fff",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "skydio::View & Apply for Sales Director, Site Security at US Remote::4bc86ffb",
-   "opening_id": "skydio::View & Apply for Sales Director, Site Security at US Remote",
-   "company": "Skydio",
-   "company_id": "skydio",
-   "title": "View & Apply for Sales Director, Site Security at US Remote",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.skydio.com/jobs/8ace811c-afdf-41ac-bb6d-59f0de6a11aa/?gh_jid=8ace811c-afdf-41ac-bb6d-59f0de6a11aa",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "skydio::View & Apply for Sales Director, Utilities at US Remote::52f9e8b9",
    "opening_id": "skydio::View & Apply for Sales Director, Utilities at US Remote",
    "company": "Skydio",
@@ -197300,37 +197234,6 @@
    "jd_seen": false,
    "comp": null,
    "url": "https://www.skydio.com/jobs/42514cee-ed2a-4f32-aae3-3b497edbf72b/?gh_jid=42514cee-ed2a-4f32-aae3-3b497edbf72b",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "skydio::View & Apply for Strategic Account Manager \u2013 Enterprise Security at US Remote::a6daf780",
-   "opening_id": "skydio::View & Apply for Strategic Account Manager \u2013 Enterprise Security at US Remote",
-   "company": "Skydio",
-   "company_id": "skydio",
-   "title": "View & Apply for Strategic Account Manager \u2013 Enterprise Security at US Remote",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.skydio.com/jobs/4538c882-3ff9-479a-8400-caa9b8506066/?gh_jid=4538c882-3ff9-479a-8400-caa9b8506066",
    "sector": "Public Safety",
    "category": "Police",
    "also": null,
@@ -249831,38 +249734,6 @@
    "opening_locations": 1
   },
   {
-   "id": "connixt::Account Executive::daa50be3",
-   "opening_id": "connixt::Account Executive",
-   "company": "Connixt",
-   "company_id": "connixt",
-   "title": "Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.connixt.com/careers/sales-executive/",
-   "sector": "Transit & Parking",
-   "category": "Fleet & Operations",
-   "also": null,
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "lyt::Senior Account Executive, Western Region::c6175ddd",
    "opening_id": "lyt::Senior Account Executive, Western Region",
    "company": "LYT",
@@ -278188,102 +278059,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
-  },
-  {
-   "id": "athena-security::Account Manager::e4eaed3d",
-   "opening_id": "athena-security::Account Manager",
-   "company": "Athena Security",
-   "company_id": "athena-security",
-   "title": "Account Manager",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.athena-security.com/company/careers/",
-   "sector": "K-12 Schools",
-   "category": "School Safety",
-   "also": null,
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "athena-security::Account Executive::e4eaed3d",
-   "opening_id": "athena-security::Account Executive",
-   "company": "Athena Security",
-   "company_id": "athena-security",
-   "title": "Account Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.athena-security.com/company/careers/",
-   "sector": "K-12 Schools",
-   "category": "School Safety",
-   "also": null,
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "athena-security::Enterprise Sales Development Representative::e4eaed3d",
-   "opening_id": "athena-security::Enterprise Sales Development Representative",
-   "company": "Athena Security",
-   "company_id": "athena-security",
-   "title": "Enterprise Sales Development Representative",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.athena-security.com/company/careers/",
-   "sector": "K-12 Schools",
-   "category": "School Safety",
-   "also": null,
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
   },
   {
    "id": "xtract-one-technologies::Regional Sales Manager::3dc51b77",
@@ -323163,5 +322938,9 @@
   "page read": 43,
   "blocked": 192,
   "unchecked": 114
+ },
+ "redrawn": {
+  "at": "2026-12-10T22:37:19Z",
+  "inputs": "5b899bf80f0514531df078df3ecb2ae4ddec8bf84f080ccd92887f04f6c05000"
  }
 }

@@ -11230,5 +11230,161 @@
    "company": "JAGGAER",
    "description": "manage and grow a portfolio of 5\u20138 of our largest manufacturing customers across North America and sell into net new enterprise accounts"
   }
+ },
+ "amazon-web-services::Principal Account Executive, CPG": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: The role explicitly manages Retail and CPG vertical commercial accounts, a non-gov industry segment per AWS's profile, with no mention of public-sector buyers.",
+  "saw": {
+   "title": "Principal Account Executive, CPG",
+   "company": "Amazon Web Services (AWS)",
+   "description": "The Account Manager is responsible for managing end-to-end customer relationships within the Retail and CPG vertical, driving cloud adoption and revenue growth"
+  }
+ },
+ "amazon-web-services::Global Account Manager, Energy, AWS Industries": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: The ad names a single Fortune 500 Energy/Oil and Gas company as the customer, a private commercial enterprise buyer with no public-sector mention.",
+  "saw": {
+   "title": "Global Account Manager, Energy, AWS Industries",
+   "company": "Amazon Web Services (AWS)",
+   "description": "help manage our global customer relationship with one of our Fortune 500 Energy customers"
+  }
+ },
+ "amazon-web-services::Sr. Global Account Manager, AWSI, Retail/CPG": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: The role is built around a single named Fortune 500 consumer brand in Retail/CPG, a private commercial account with no public-sector buyers mentioned.",
+  "saw": {
+   "title": "Sr. Global Account Manager, AWSI, Retail/CPG",
+   "company": "Amazon Web Services (AWS)",
+   "description": "lead and grow our relationship with one of our most strategic customers: a global Fortune 500 consumer brand headquartered in the Pacific Northwest"
+  }
+ },
+ "fiserv::Outside Sales Representative (BC) - Alsip & Griffith, IN": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: This Clover Restaurant Depot field role sells POS systems to restaurant owners and business owners, a commercial merchant seat with no government buyers named.",
+  "saw": {
+   "title": "Outside Sales Representative (BC) - Alsip & Griffith, IN",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "fiserv::Outside Sales Representative (BC) - Goose Island & Sauganash": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: Same Restaurant Depot Clover template selling to restaurant and business owners, with no public-sector buyer named in the ad.",
+  "saw": {
+   "title": "Outside Sales Representative (BC) - Goose Island & Sauganash",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "fiserv::Outside Sales Representative (BC) - Gurnee": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: Restaurant Depot Clover field role explicitly targeting restaurant and business owners, matching the company's non-gov merchant markers.",
+  "saw": {
+   "title": "Outside Sales Representative (BC) - Gurnee",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "fiserv::Outside Sales Representative (BC) - Lombard & Des Plaines": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: Clover Restaurant Depot role selling POS to business owners/restauranteurs, a private commercial merchant seat.",
+  "saw": {
+   "title": "Outside Sales Representative (BC) - Lombard & Des Plaines",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "fiserv::Outside Sales Representative (BC) - Toledo": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: Same Restaurant Depot Clover merchant sales role targeting restaurant owners, no public buyers named.",
+  "saw": {
+   "title": "Outside Sales Representative (BC) - Toledo",
+   "company": "Fiserv",
+   "description": "Proactively engage with business owners & restauranteurs within Restaurant Depot"
+  }
+ },
+ "fiserv::Outside Sales Representative - Greater Boston Area": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: Ad explicitly names merchants and restaurant/business owners as the buyers for this Clover Restaurant Depot field role.",
+  "saw": {
+   "title": "Outside Sales Representative - Greater Boston Area",
+   "company": "Fiserv",
+   "description": "collaborating with Restaurant Depot locations to introduce Clover to merchants, sparking success wherever you go"
+  }
+ },
+ "workday::Large Enterprise | Customer Base | Account Executive | Manufacturing": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: Manufacturing is explicitly listed as a commercial, non-government vertical in the company's profile, and the title carries no SLED or public-sector marker.",
+  "saw": {
+   "title": "Large Enterprise | Customer Base | Account Executive | Manufacturing",
+   "company": "Workday",
+   "description": "Large Enterprise | Customer Base | Account Executive | Manufacturing"
+  }
+ },
+ "skydio::View & Apply for Sales Director, Emerging Markets at US Remote": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: The ad names the team's buyers as private industrial sectors (manufacturing, construction, oil and gas, mining, agriculture, waste) with no public-sector buyers mentioned for this role.",
+  "saw": {
+   "title": "View & Apply for Sales Director, Emerging Markets at US Remote",
+   "company": "Skydio",
+   "description": "The team sells into manufacturing, architecture, engineering and construction, oil and gas, telecom and digital infrastructure, mining, agriculture, and waste"
+  }
+ },
+ "skydio::View & Apply for Sales Director, Site Security at US Remote": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: The ad describes the buyers as enterprises deploying drones over fulfillment centers, data centers, distribution hubs, and campuses, all private commercial sites.",
+  "saw": {
+   "title": "View & Apply for Sales Director, Site Security at US Remote",
+   "company": "Skydio",
+   "description": "the largest enterprises in the country are looking towards deployment of technology, robotics, and AI to augment and improve their security posture"
+  }
+ },
+ "skydio::View & Apply for Strategic Account Manager \u2013 Enterprise Security at US Remote": {
+  "in_scope": false,
+  "on": "2026-12-10",
+  "at": "2026-12-10T17:37:08-05:00",
+  "by": "agent:role-review-ci-2026-12-10",
+  "why": "B2B: The ad explicitly defines the named accounts as the largest enterprises in the US with no public-sector buyers named.",
+  "saw": {
+   "title": "View & Apply for Strategic Account Manager \u2013 Enterprise Security at US Remote",
+   "company": "Skydio",
+   "description": "you'll own a named set of the largest enterprises in the US"
+  }
  }
 }
