@@ -26213,5 +26213,462 @@
   ],
   "read_on": "2026-12-10",
   "by": "agent:role-review-ci-2026-12-10"
+ },
+ "aatral-vr-ar-training": {
+  "does": "Sells VR/AR/XR enterprise training, simulation, and inspection software (safety training, crane simulators, flight/maintenance training, AR-guided inspection) to industrial and defence sectors such as aerospace, steel, automotive, manufacturing, and energy companies.",
+  "buyers_why": "Page 1 names industries served as Defence & Aerospace, Steel, Power, Automotive, Infrastructure, Manufacturing, Energy & Process Industries, with a quoted testimonial from Tata Power. These are private industrial enterprises and defence programs, not state/local government or education buyers. No mention of cities, counties, K-12, or public universities appears anywhere.",
+  "generic_title_rule": "A generic title like Account Executive at Aatral most likely targets private industrial enterprise buyers (steel, automotive, manufacturing, energy, aerospace/defence contractors) rather than US state/local government or education agencies, since the pages show no SLED-specific sales motion.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "Defence & Aerospace",
+   "Steel",
+   "Automotive",
+   "Manufacturing",
+   "Energy & Process Industries",
+   "Infrastructure"
+  ],
+  "federal_markers": [
+   "Defence",
+   "iDEX-ready solution thinking",
+   "MoU with HAL"
+  ],
+  "sources": [
+   {
+    "url": "https://aatral.io/",
+    "quote": "Aatral serves defence and aerospace, automotive, manufacturing, steel, energy and infrastructure teams \u2014 wherever the stakes are highest."
+   },
+   {
+    "url": "https://aatral.io/",
+    "quote": "4D & VR Experience Centre is a Quantum leap when it comes to Safety Training in Power Sector Mr. Sanjay Banga President,Tata Power"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "alcatraz": {
+  "does": "Sells Rock X, an AI-powered 3D facial-authentication and tailgating-detection device that replaces or augments badge readers and turnstiles, integrating with existing access control panels (Wiegand/OSDP) and platforms like Genetec, LenelS2 and C\u2022CURE, for corporate, data center, stadium, utility, healthcare, education and critical infrastructure sites.",
+  "buyers_why": "Case studies and testimonials name enterprise, financial, corporate HQ, stadium, cruise line, energy/pipeline, and tech-company customers. Industry list includes data centers, financial institutions, corporate offices, manufacturing, healthcare, higher education, stadiums, real estate/multi-tenant, and critical infrastructure (energy/utilities, defense facilities referencing CFATS/NERC CIP). Education and government/public-safety references appear only as one line among many commercial verticals, with no public-sector customer named.",
+  "generic_title_rule": "A bare title like Account Executive almost certainly denotes a general enterprise/commercial security sales seat covering corporate, financial, healthcare, stadium, and critical-infrastructure accounts, not a dedicated state/local government or education seat; the pages show no SLED-specific titles or teams.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "higher education",
+   "campus",
+   "utilities",
+   "critical infrastructure",
+   "civilian and defense facilities"
+  ],
+  "non_gov_markers": [
+   "enterprise",
+   "corporate security",
+   "financial institutions",
+   "data centers",
+   "stadiums and arenas",
+   "trading floors",
+   "manufacturing",
+   "real estate",
+   "cruise line"
+  ],
+  "federal_markers": [
+   "defense facilities",
+   "CFATS",
+   "NERC CIP"
+  ],
+  "sources": [
+   {
+    "url": "https://www.alcatraz.ai/",
+    "quote": "Facial authentication now protects the perimeter of our most secure spaces, so employees, players, and staff move through without keys or badges."
+   },
+   {
+    "url": "https://www.alcatraz.ai/solutions",
+    "quote": "Meet CFATS, FERPA, and NERC CIP-aligned requirements while replacing badges at civilian and defense facilities."
+   },
+   {
+    "url": "https://www.alcatraz.ai/solutions/biometric-turnstile",
+    "quote": "A major technology company deployed Alcatraz across its facilities worldwide."
+   },
+   {
+    "url": "https://www.alcatraz.ai/solutions/biometric-turnstile",
+    "quote": "A North American energy company implemented Alcatraz at corporate turnstiles to replace legacy systems."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "cardinality-ai": {
+  "does": "Sells AI-enabled SaaS case management software (child care/WIC, mental health, vaccine administration, workforce development, judicial case management, etc.) to state and local government health and human services agencies, nonprofits, and healthcare providers.",
+  "buyers_why": "Pages repeatedly describe serving 'government agencies', state HHS programs, caseworkers across multiple states and agencies, and won AWS 'State or Local Government Partner of the Year'; nonprofits/healthcare providers are mentioned as minor additional users but government agencies are the core and repeated customer type.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Cardinality.ai almost certainly refers to a state/local government or education HHS-focused seller, since the company's entire product suite and customer base is built around state and local government health and human services agencies.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "government agencies",
+   "state and local government"
+  ],
+  "gov_markers": [
+   "state agency",
+   "county",
+   "HHS",
+   "caseworker",
+   "human services",
+   "state and local government"
+  ],
+  "non_gov_markers": [
+   "nonprofits",
+   "healthcare providers"
+  ],
+  "federal_markers": [
+   "federal mandates and specifications"
+  ],
+  "sources": [
+   {
+    "url": "https://cardyai.com/about-us",
+    "quote": "Cardinality.ai is the modernization alternative that innovative states are using to better serve citizens."
+   },
+   {
+    "url": "https://cardyai.com/about-us",
+    "quote": "Cardinality.ai has been recognized as a top AWS Partner with the Government Competency who has delivered innovative mission-based wins for State and/or Local Governments."
+   },
+   {
+    "url": "https://cardyai.com/products",
+    "quote": "Our smart, configurable SaaS solutions were built specifically for health, workforce, and human services based on federal mandates and specifications"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "cobblestone-software": {
+  "does": "Sells CobbleStone Contract Insight, a contract lifecycle management (CLM) software platform with AI-driven features (VISDOM), covering contract authoring, review, approvals, e-signature, and compliance tracking, in cloud and on-premise editions sold to organizations across government and private industry.",
+  "buyers_why": "The pages describe general CLM software for 'enterprise' and industry-agnostic use, with testimonials from a private manufacturer (Rapattoni), a pharmaceutical company (Chiesi), a biotech firm (Intarcia), and one public utility board (Brownsville Public Utilities Board). No dedicated government/public-sector page or SLED-specific language appears in the supplied pages, though the one public-sector testimonial and references to 'industries' suggest some government customers alongside a majority of business clients.",
+  "generic_title_rule": "A generic title like 'Account Executive' here most likely refers to a general enterprise software sales role covering CLM customers across industries (private business, healthcare, utilities, etc.); nothing on these pages ties generic titles specifically to government or SLED accounts.",
+  "buyers": "mixed",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "enterprise",
+   "industries",
+   "ERP, CRM, and financial systems",
+   "...legal and procurement teams"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.cobblestonesoftware.com/solutions/contract-management-software",
+    "quote": "Diane S. Materials/Warehouse Manager at Brownsville Public Utilities Board"
+   },
+   {
+    "url": "https://www.cobblestonesoftware.com/solutions/contract-management-software",
+    "quote": "Mackenzie M. Rapattoni Corporation"
+   },
+   {
+    "url": "https://www.cobblestonesoftware.com/solutions/contract-management-ai",
+    "quote": "Join the world's most sophisticated legal and procurement teams."
+   },
+   {
+    "url": "https://www.cobblestonesoftware.com/",
+    "quote": "Designed to support a wide range of industries"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "collective-data": {
+  "does": "Sells a configurable cloud-based fleet, asset, and inventory/quartermaster management software platform for vehicle maintenance, inspections, equipment tracking, and officer training/certification, marketed primarily to police departments, sheriff's offices, municipal fleets, counties, and other public safety and government agencies, with some private fleet customers also cited.",
+  "buyers_why": "The homepage and solution pages are dominated by city, county, sheriff's office, police department, state patrol, and public school customers (Fort Lauderdale, Hays County Sheriff, Middlesex County, Chatham County Police, Colorado State Patrol, Marion County Public Schools, Raleigh Police). The Quartermaster product is explicitly built for 'law enforcement and public safety.' A few private fleet clients (Foster Fuels, Speedy Transport, Schmitty & Sons) appear as testimonials, but government/public safety agencies are clearly the primary and most emphasized customer base.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Collective Data almost certainly targets state/local government and public safety buyers (police, sheriff, county fleet, municipal, school district fleets), since that is the company's core and most emphasized market, unless explicitly labeled for private fleet/commercial accounts.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Quartermaster Asset Management for Public Safety Agencies",
+   "Fleet Management Solutions for government and high-demand organizations"
+  ],
+  "gov_markers": [
+   "police department",
+   "sheriff's office",
+   "county",
+   "city of",
+   "public safety",
+   "state patrol",
+   "municipal fleet",
+   "public schools"
+  ],
+  "non_gov_markers": [
+   "private fleet",
+   "transport group",
+   "fuels",
+   "business"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://collectivedata.com/",
+    "quote": "For more than 25 years, the nation\u2019s most elite private companies and government agencies have trusted Collective Data to provide intuitive, effective software solutions."
+   },
+   {
+    "url": "https://collectivedata.com/solutions/quartermaster/",
+    "quote": "Collective Data\u2019s quartermaster asset management software is designed specifically for law enforcement and public safety."
+   },
+   {
+    "url": "https://collectivedata.com/solutions/quartermaster/",
+    "quote": "Asset and Inventory Management for Public Safety Agencies"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "crowdstrike": {
+  "does": "Sells the Falcon cybersecurity platform (endpoint, cloud, identity, SIEM, and AI agent/runtime security) primarily to large commercial enterprises; marketed as 'trusted by the Fortune 500' with customer stories from retail and hospitality brands.",
+  "buyers_why": "The provided pages emphasize Fortune 500 enterprise customers and commercial case studies (Travel + Leisure, ALDO Group, TaylorMade) with no mention of state/local government, education, or public sector buyers. The user's description notes SLED presence (NASCIO exhibit) but this is not shown on the pages given.",
+  "generic_title_rule": "A generic title like 'Account Executive' at CrowdStrike most likely denotes a commercial/enterprise sales seat unless explicitly paired with public sector, state/local government, or education terms, since the pages shown emphasize enterprise and Fortune 500 customers.",
+  "buyers": "business-first",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "Fortune 500",
+   "enterprise",
+   "Travel + Leisure",
+   "ALDO Group",
+   "TaylorMade"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.crowdstrike.com/en-us/",
+    "quote": "TRUSTED BY THE FORTUNE 500"
+   },
+   {
+    "url": "https://www.crowdstrike.com/en-us/",
+    "quote": "Travel + Leisure Builds Future-Ready Security with AI and CrowdStrike Falcon\u00ae Next-Gen SIEM"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "detect-inc": {
+  "does": "Makes avian/drone detection radar systems (MERLIN, HARRIER, DroneWatcher) for bird-strike avoidance, wind energy risk assessment, airspace/marine security, and drone defense, sold worldwide to airports, military, wind energy firms, and research institutions.",
+  "buyers_why": "Customers include airports (many government-owned, e.g. Warsaw-Modlin, likely US municipal/state airports), the US Department of Defense (federal), NASA (federal), and private-sector wind energy/environmental firms (e.g. Integral, Vigilant Aerospace). No clear predominance of state/local government buyers; federal defense and commercial wind energy are significant.",
+  "generic_title_rule": "A generic title like 'Account Executive' likely covers sales across airport, defense, security, and wind-energy/environmental sectors broadly, not specifically state/local government; buyer segment would need to be specified separately.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "airport",
+   "aviation safety"
+  ],
+  "non_gov_markers": [
+   "wind energy",
+   "renewable energy",
+   "environmental protection",
+   "industrial bird control"
+  ],
+  "federal_markers": [
+   "Department of Defense",
+   "NASA",
+   "military",
+   "MILSPEC"
+  ],
+  "sources": [
+   {
+    "url": "https://detect-inc.com/about-us/",
+    "quote": "The U. S. Department of Defense has purchased twenty MERLIN systems to date based on a documented record of improved aircrew safety, reduced aircraft-birdstrike damage and increased mission readiness."
+   },
+   {
+    "url": "https://detect-inc.com/about-us/",
+    "quote": "NASA in 2006, after evaluation and on-site testing of various bird radar technologies, selected DeTect\u2019s MERLIN system to support space launch safety for the $2 billion space shuttle for 22 launches"
+   },
+   {
+    "url": "https://detect-inc.com/",
+    "quote": "Mazovian Airport Warsaw-Modlin recommends DeTect, Inc. in the scope of the execution of the order for the production, modernization and preparation for changing the location of the Merlin bird monitoring radar."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "doorman": {
+  "does": "Sells phone-blocking, attendance and classroom-management software (DoorTags, SIS integration) to K-12 schools and districts to curb cell phone distraction and automate attendance tracking.",
+  "buyers_why": "The pages describe sales exclusively to public K-12 schools and districts (e.g. 'Trusted by 50 schools & districts nationwide', a named public school superintendent testimonial), with no mention of private businesses, consumers, or federal agencies as customers.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Doorman almost certainly means selling to K-12 public school districts and administrators, since the company's entire customer base shown is schools/districts rather than businesses.",
+  "buyers": "government-first",
+  "confidence": "medium",
+  "gov_line": [
+   "schools & districts"
+  ],
+  "gov_markers": [
+   "school",
+   "district",
+   "K-12",
+   "superintendent",
+   "classroom",
+   "SIS"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://doorman.school/",
+    "quote": "Trusted by 50 schools & districts nationwide"
+   },
+   {
+    "url": "https://doorman.school/",
+    "quote": "Superintendent, Middlesex County Magnet Schools"
+   },
+   {
+    "url": "https://doorman.school/mission",
+    "quote": "We learn directly from the administrators that feel this pain."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "e-ring-software-solutions-inc": {
+  "does": "Sells CAMA (computer-assisted mass appraisal) software and AI-driven tools for property tax administration, including deed processing, valuation, billing/collections, and a citizen service portal, to local government assessor, appraisal, and tax collector offices.",
+  "buyers_why": "The site is built entirely around local government offices: assessors, appraisal offices, tax collectors and treasurers, and 'public service and the front counter' for residents. Products address deed processing, property valuation, tax billing and citizen portals, all core local government functions. No commercial or consumer market is mentioned.",
+  "generic_title_rule": "A generic title like 'Account Executive' at this company almost certainly refers to a government-facing sales seat selling CAMA/property tax software to local assessor, appraisal, and tax collector offices, since no commercial product line exists.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "local government",
+   "Assessors and appraisal offices",
+   "Tax collectors and treasurers"
+  ],
+  "gov_markers": [
+   "assessor",
+   "appraisal office",
+   "tax collector",
+   "treasurer",
+   "local government",
+   "county",
+   "resident services",
+   "front counter"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.ering-cad.com/",
+    "quote": "Complete AI transformation for local government, built into every product, from deed processing to the front counter."
+   },
+   {
+    "url": "https://www.ering-cad.com/",
+    "quote": "Assessors and appraisal offices Process deeds, verify sales, value every parcel and defend it on appeal."
+   },
+   {
+    "url": "https://www.ering-cad.com/",
+    "quote": "Tax collectors and treasurers Bill, collect, reconcile and settle, with payments online and at the counter."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "onestream": {
+  "does": "OneStream sells a unified enterprise performance management (EPM) software platform for financial close, consolidation, planning, forecasting, reporting and governed AI agents, aimed at corporate Finance/CFO departments across large enterprises.",
+  "buyers_why": "The pages describe a platform 'Built for the Office of the CFO' and showcase customer stories exclusively from large private corporations (Cox Enterprises, Comcast, General Dynamics). There is no mention of state/local government, education, or public sector buyers anywhere on these pages, despite our own notes about a GFOA exhibit.",
+  "generic_title_rule": "A generic title like 'Account Executive' at OneStream almost certainly targets enterprise corporate Finance/CFO buyers in the private sector; the pages give no evidence of distinct state/local government or education sales seats.",
+  "buyers": "business-first",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "Office of the CFO",
+   "enterprise",
+   "Finance team",
+   "corporate Finance"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.onestream.com/",
+    "quote": "General Dynamics achieved 45x faster financial consolidation across divisions, giving its Finance team a single source of truth for reporting"
+   },
+   {
+    "url": "https://www.onestream.com/",
+    "quote": "Comcast unified reporting across global entities and multiple ERP systems with a single unified platform, giving global finance teams one accurate and complete version of reality."
+   },
+   {
+    "url": "https://www.onestream.com/",
+    "quote": "Built for the Office of the CFO. Finance runs better when everything is connected."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "sovra": {
+  "does": "Source-to-contract procurement software platform (BidNet Direct, Periscope S2G) connecting US and Canadian government agencies (states, cities, counties, school districts, public colleges) with suppliers; serves both sides: agencies managing intake-to-contract workflows and vendors seeking government bid opportunities",
+  "buyers_why": "Pages consistently describe the platform as 'purpose-built for government procurement,' citing public agency customers (City of Boulder, City of Newburgh, Seminole State College, Fulton County GA, City of Seguin) and a network of 7000+ government agencies; the supplier side exists only to transact with these government buyers, not as an independent commercial market.",
+  "generic_title_rule": "A generic title like 'Account Executive' at SOVRA most likely refers to selling the procurement platform either to government agencies (state/local/education buyers) or to suppliers who sell into government contracts; without 'federal' or private-sector modifiers, it should be read as state/local government-sector-focused given the company's core market.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Government Buyers",
+   "Public Sector Solutions",
+   "Capital Program Owners"
+  ],
+  "gov_markers": [
+   "government buyers",
+   "public agencies",
+   "public procurement",
+   "state and local",
+   "school districts",
+   "public entities",
+   "government agencies"
+  ],
+  "non_gov_markers": [
+   "qualified suppliers",
+   "vendor network",
+   "supplier solutions"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.sovra.com/",
+    "quote": "SOVRA Solutions Connect Government Buyers with Qualified Suppliers"
+   },
+   {
+    "url": "https://www.sovra.com/government-buyers/solutions/procurement-management/intake/",
+    "quote": "SOVRA Intake is purpose\u2011built for public \u2011sector procurement and aligns with the transparency, fairness, and compliance norms of U.S. and Canadian states, provinces, and local governments"
+   },
+   {
+    "url": "https://www.sovra.com/government-buyers/solutions/procurement-management/source-network/",
+    "quote": "Government Sourcing Software that Connects You to Over 1M+ Suppliers"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "traction-rec": {
+  "does": "Provides a Salesforce-native membership and recreation management CRM software to nonprofit community centers such as YMCAs, JCCs, and Boys & Girls Clubs for managing memberships, registrations, facility bookings, and check-ins.",
+  "buyers_why": "Customers named on the pages (YMCA of San Diego County, Memphis & The Mid-South YMCA, San Francisco JCC, Mandel JCC, Boys & Girls Clubs of America) are private nonprofit community organizations, not government agencies. However, some YMCAs, JCCs, and rec centers operate in partnership with or as extensions of municipal parks & recreation departments, and the company's own description ties it to NRPA (public parks and recreation) trade shows, suggesting some public-sector-adjacent exposure, though the pages themselves describe nonprofit, not government, buyers.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Traction Rec most likely targets nonprofit community centers (YMCAs, JCCs, Boys & Girls Clubs) rather than state/local government agencies specifically; the pages show no distinct government-labeled sales seats.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [],
+  "non_gov_markers": [
+   "YMCA",
+   "JCC",
+   "Boys & Girls Clubs",
+   "nonprofit",
+   "community center",
+   "membership management"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://tractionrec.com/",
+    "quote": "AI is not replacing relationships, it's supporting the work we do. That's huge for us."
+   },
+   {
+    "url": "https://tractionrec.com/our-story",
+    "quote": "That\u2019s why we set out to bridge the gap between nonprofits and their technology."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
  }
 }
