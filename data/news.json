@@ -363,7 +363,7 @@
   "state": "items"
  },
  "24-7-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-02",
@@ -594,7 +594,7 @@
   "state": "items"
  },
  "2getthere": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-25",
@@ -690,8 +690,17 @@
   "state": "items"
  },
  "2ndnature": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-11",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Automate MS4 Reporting with Dashboards and Annual Report Tools",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.2ndnaturewater.com/blog/automate-ms4-reporting-with-dashboards-and-annual-report-tools/"
+   },
    {
     "date": "2026-12-10",
     "date_source": "json-ld",
@@ -907,21 +916,12 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.2ndnaturewater.com/blog/ms4-annual-report-requirements-a-practical-guide-for-2026/"
-   },
-   {
-    "date": "2026-10-09",
-    "date_source": "json-ld",
-    "first_seen": "2026-10-09",
-    "headline": "Stormwater Compliance Data Challenges: Causes, Risks, and Practical Solutions",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.2ndnaturewater.com/blog/stormwater-compliance-data-challenges-causes-risks-and-practical-solutions/"
    }
   ],
   "state": "items"
  },
  "3-gis": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-19",
@@ -1152,7 +1152,7 @@
   "state": "items"
  },
  "3am-innovations": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-28",
@@ -1356,7 +1356,7 @@
   "state": "items"
  },
  "3rd-eye": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-06",
@@ -2915,7 +2915,7 @@
   "state": "none_found"
  },
  "accesso-technology-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-29",
@@ -3287,7 +3287,7 @@
   "state": "none_found"
  },
  "accruent": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-21",
@@ -3518,7 +3518,7 @@
   "state": "items"
  },
  "acentra-health": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-30",
@@ -3908,7 +3908,7 @@
   "state": "none_found"
  },
  "aci-worldwide": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -4139,7 +4139,7 @@
   "state": "items"
  },
  "aclara-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -4380,7 +4380,7 @@
   "state": "items"
  },
  "actionfigure": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-18",
@@ -4646,12 +4646,12 @@
   "state": "none_found"
  },
  "actuate-ai": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "acuity-brands": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -4661,7 +4661,7 @@
   "state": "none_found"
  },
  "ad-astra-information-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -4744,7 +4744,7 @@
   "state": "items"
  },
  "adb-safegate": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-06-04",
@@ -4824,7 +4824,7 @@
   "state": "items"
  },
  "ads-environmental-services": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-20",
@@ -5024,7 +5024,7 @@
   "state": "none_found"
  },
  "adtran": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -5210,12 +5210,12 @@
   "state": "items"
  },
  "advanced-utility-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "aeries-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -5742,12 +5742,12 @@
   "state": "items"
  },
  "agileassets": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "agiloft": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -5988,17 +5988,17 @@
   "state": "none_found"
  },
  "aidkit": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "aira": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "airdna": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-25",
@@ -6074,7 +6074,7 @@
    },
    {
     "date": "2026-05-13",
-    "date_source": "json-ld",
+    "date_source": "near-h1",
     "first_seen": "2026-10-05",
     "headline": "high and low seasons",
     "kind": "press",
@@ -6110,7 +6110,7 @@
    },
    {
     "date": "2026-03-09",
-    "date_source": "json-ld",
+    "date_source": "near-h1",
     "first_seen": "2026-10-22",
     "headline": "on Airbnb vs renting out",
     "kind": "press",
@@ -6229,7 +6229,7 @@
   "state": "items"
  },
  "airgarage": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-16",
@@ -6415,7 +6415,7 @@
   "state": "items"
  },
  "airportlabs": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -7014,12 +7014,12 @@
   "state": "items"
  },
  "alden-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "alertus-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-10",
@@ -7250,7 +7250,7 @@
   "state": "items"
  },
  "all-funeral-services": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-04-08",
@@ -8425,7 +8425,7 @@
   "state": "items"
  },
  "ameelio": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-06-01",
@@ -8485,7 +8485,7 @@
   "state": "items"
  },
  "american-legal-publishing": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-06-18",
@@ -8500,7 +8500,7 @@
   "state": "items"
  },
  "amerlux": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-06-17",
@@ -8901,7 +8901,7 @@
   "state": "unread"
  },
  "amplifund": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-11-18",
@@ -9257,7 +9257,7 @@
   "state": "none_found"
  },
  "angeltrack": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -9724,13 +9724,22 @@
   "state": "items"
  },
  "anterix": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "anthropic": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.anthropic.com/news/risk-report-updates"
+   },
    {
     "date": "2026-12-05",
     "date_source": "index-text",
@@ -9823,7 +9832,7 @@
    },
    {
     "date": "2026-10-26",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-26",
     "headline": "Anthropic files S-1 with the SEC for proposed initial public offering",
     "kind": "press",
@@ -9946,15 +9955,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.anthropic.com/news/genesis-mission-commitment"
-   },
-   {
-    "date": "2026-10-08",
-    "date_source": "index-text",
-    "first_seen": "2026-10-09",
-    "headline": "Introducing the Anthropic Cyber Mission",
-    "kind": "product",
-    "kind_rule": "Introducing",
-    "url": "https://www.anthropic.com/news/anthropic-cyber-mission"
    }
   ],
   "state": "items"
@@ -10057,12 +10057,12 @@
   "state": "items"
  },
  "apply4-technology": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "apporto": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-16",
@@ -10075,7 +10075,7 @@
    },
    {
     "date": "2025-10-27",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Apporto Launches AI Product Suite to Empower AI Tutoring and Academic Integrity in Higher Education",
     "kind": "product",
@@ -10093,7 +10093,7 @@
    },
    {
     "date": "2025-08-13",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Apporto Recognized in the 2025 Gartner\u00ae Magic Quadrant\u2122 for Desktop as a Service (DaaS)",
     "kind": "press",
@@ -10111,7 +10111,7 @@
    },
    {
     "date": "2024-09-17",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Gartner Recognizes Apporto in the 2024 Magic Quadrant for Desktop as a Service (DaaS)",
     "kind": "press",
@@ -10120,7 +10120,7 @@
    },
    {
     "date": "2024-08-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Apporto Joins IGEL Ready Program as a Technology Partner",
     "kind": "press",
@@ -10129,7 +10129,7 @@
    },
    {
     "date": "2024-08-13",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Apporto & 10ZiG Empower Workforces with Secure, Cost-Effective Virtual Desktop and Endpoint Combination Solution",
     "kind": "press",
@@ -10138,7 +10138,7 @@
    },
    {
     "date": "2024-07-15",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Apporto Named Preferred Partner by Microsoft for Azure Lab Services Transition",
     "kind": "press",
@@ -10174,7 +10174,7 @@
    },
    {
     "date": "2024-02-27",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Apporto launches a low cost solution to help stranded VMware Horizon customers",
     "kind": "product",
@@ -10183,7 +10183,7 @@
    },
    {
     "date": "2023-09-08",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Apporto Recognized in Gartner\u2019s 2023 Magic Quadrant for Desktop as a Service (DaaS)",
     "kind": "press",
@@ -10192,7 +10192,7 @@
    },
    {
     "date": "2023-03-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Phil Morgan joins Apporto as the Managing Director of Apporto, UK",
     "kind": "leadership",
@@ -10248,7 +10248,7 @@
   "state": "items"
  },
  "appsanywhere": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -10394,7 +10394,7 @@
   "state": "none_found"
  },
  "aquanuity-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-15",
@@ -10427,11 +10427,11 @@
   "state": "items"
  },
  "aquasight": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-05",
     "headline": "The Al was never the hard part. Trust was.",
     "kind": "press",
@@ -10532,12 +10532,12 @@
   "state": "items"
  },
  "aquatic-informatics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "archistar": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-30",
@@ -10891,7 +10891,7 @@
   "state": "none_found"
  },
  "aristotle-international": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-11-29",
@@ -10940,7 +10940,7 @@
    },
    {
     "date": "2024-10-29",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Most Effective Way to Reach Early Voters",
     "kind": "press",
@@ -10949,7 +10949,7 @@
    },
    {
     "date": "2024-10-25",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Understanding Trends in Absentee Voting",
     "kind": "press",
@@ -10958,7 +10958,7 @@
    },
    {
     "date": "2024-10-24",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "\u201cDouble Negative\u201d Voters and How to Reach Them",
     "kind": "press",
@@ -10967,7 +10967,7 @@
    },
    {
     "date": "2024-10-23",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "How to Use Voter Data for Fundraising",
     "kind": "press",
@@ -10976,7 +10976,7 @@
    },
    {
     "date": "2024-10-22",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Advocacy Via Thought Leadership",
     "kind": "press",
@@ -11418,11 +11418,11 @@
   "state": "unread"
  },
  "arrivalist": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-29",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-10-30",
     "headline": "North Dakota Tourism & Arrivalist Featured at Destinations International",
     "kind": "press",
@@ -11431,7 +11431,7 @@
    },
    {
     "date": "2026-07-14",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-09-05",
     "headline": "Digital Remedy Partners with Arrivalist",
     "kind": "press",
@@ -11440,7 +11440,7 @@
    },
    {
     "date": "2025-11-12",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-09-05",
     "headline": "Enhancing Your Arrivalist Experience: A Stronger Foundation for Geolocation Insights",
     "kind": "press",
@@ -11449,7 +11449,7 @@
    },
    {
     "date": "2025-06-16",
-    "date_source": "json-ld",
+    "date_source": "time",
     "first_seen": "2026-09-05",
     "headline": "Jacob Pewitt Yancey Joins Arrivalist",
     "kind": "press",
@@ -11719,7 +11719,7 @@
   "state": "none_found"
  },
  "assaia-international": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-09",
@@ -12205,17 +12205,17 @@
   "state": "items"
  },
  "atac-corporation": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "athena-security": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "ativion": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -12471,7 +12471,7 @@
   "state": "items"
  },
  "augintel": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-17",
@@ -12654,6 +12654,15 @@
     "url": "https://www.augintel.us/blog/national-human-trafficking-prevention-month"
    },
    {
+    "date": "2023-09-22",
+    "date_source": "near-h1",
+    "first_seen": "2026-12-11",
+    "headline": "Washington County, PA Uses Augintel to Help Child Welfare Caseworkers",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.augintel.us/resources/washington-county-pennsylvania-uses-augintel-to-help-child-welfare-caseworkers"
+   },
+   {
     "date": "2023-08-02",
     "date_source": "near-h1",
     "first_seen": "2026-09-05",
@@ -12688,15 +12697,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.augintel.us/posts/dont-put-families-in-a-box"
-   },
-   {
-    "date": "2022-10-13",
-    "date_source": "near-h1",
-    "first_seen": "2026-11-17",
-    "headline": "Families Don't Fit in Boxes",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.augintel.us/blog/families-dont-fit-in-boxes"
    }
   ],
   "state": "items"
@@ -12745,17 +12745,17 @@
   "state": "none_found"
  },
  "aurrigo": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "authorium": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "autoagent": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-01",
@@ -13181,7 +13181,7 @@
   "state": "items"
  },
  "auve-tech": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -13191,17 +13191,17 @@
   "state": "none_found"
  },
  "aventiv-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "avenu-insights-analytics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "averhealth": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -13438,7 +13438,7 @@
   "state": "none_found"
  },
  "azavar": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2021-10-21",
@@ -14220,7 +14220,7 @@
   "state": "unread"
  },
  "balancing-act": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -14240,7 +14240,7 @@
   "state": "items"
  },
  "ballottrax": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -14250,8 +14250,17 @@
   "state": "none_found"
  },
  "bandwango": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-08",
+    "date_source": "index-text",
+    "first_seen": "2026-12-11",
+    "headline": "Valentine's Day Passes: Turning a Holiday Into an Opportunity for Year-Round Exploration",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.bandwango.com/resources/valentines-day-passes-turning-a-holiday-into-an-opportunity-for-year-round-exploration"
+   },
    {
     "date": "2026-12-07",
     "date_source": "index-text",
@@ -14467,21 +14476,12 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bandwango.com/resources/how-visit-pa-turned-strategic-partnerships-into-56-000-creamery-visits-and-16-000-newsletter-sign-ups"
-   },
-   {
-    "date": "2026-08-23",
-    "date_source": "index-text",
-    "first_seen": "2026-09-05",
-    "headline": "Experience Grand Rapids is Using Bandwango Passes to Gain and Retain Partners",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.bandwango.com/resources/experience-grand-rapids-is-using-bandwango-passes-to-gain-and-retain-partners"
    }
   ],
   "state": "items"
  },
  "banyan-water": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-04-23",
@@ -14568,7 +14568,7 @@
   "state": "items"
  },
  "bark-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -15508,7 +15508,7 @@
   "state": "items"
  },
  "beacon-by-trek-medics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-11-26",
@@ -16327,7 +16327,7 @@
   "state": "none_found"
  },
  "beumer-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-05",
@@ -16450,7 +16450,7 @@
   "state": "items"
  },
  "beyond-lucid-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-05-21",
@@ -16564,12 +16564,12 @@
   "state": "items"
  },
  "bi-incorporated": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "biarri-networks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-09",
@@ -17163,7 +17163,7 @@
   "state": "items"
  },
  "bibliu": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-22",
@@ -17399,7 +17399,7 @@
   "state": "none_found"
  },
  "bidgely": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-05",
@@ -17663,7 +17663,7 @@
   "state": "items"
  },
  "bigbear-ai": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-10",
@@ -18035,7 +18035,7 @@
   "state": "items"
  },
  "binti": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-06-16",
@@ -18059,7 +18059,7 @@
   "state": "none_found"
  },
  "bitfocus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -18481,7 +18481,7 @@
   "state": "items"
  },
  "black-mountain-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -18668,7 +18668,7 @@
   "state": "none_found"
  },
  "blackboard": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-09",
@@ -18725,7 +18725,7 @@
   "state": "none_found"
  },
  "blaise-transit": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-12-16",
@@ -19061,7 +19061,7 @@
   "state": "items"
  },
  "blocksi": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -19204,7 +19204,7 @@
   "state": "none_found"
  },
  "blueconduit": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-13",
@@ -19491,8 +19491,17 @@
   "state": "none_found"
  },
  "boldyn-networks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Installed Is Not Operated: What Public-Sector Technology Leaders Should Require from a Convention Center Network Partner",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.boldyn.com/blog/installed-is-not-operated"
+   },
    {
     "date": "2026-12-04",
     "date_source": "json-ld",
@@ -19708,26 +19717,17 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.boldyn.com/news/boldyn-networks-delivers-indoor-5g-infrastructure-at-two-leading-hospitals-in-rome-and-milan"
-   },
-   {
-    "date": "2026-07-27",
-    "date_source": "index-text",
-    "first_seen": "2026-09-05",
-    "headline": "Chicago Fire FC taps MLS supplier Boldyn Networks to realize its vision for McDonald's Park",
-    "kind": "contract",
-    "kind_rule": "taps",
-    "url": "https://www.boldyn.com/news/chicago-fire-fc-taps-mls-supplier-boldyn-networks-to-realize-its-vision-for-mcdonalds-park"
    }
   ],
   "state": "items"
  },
  "bond-sports": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
  "bondlink": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-02",
@@ -19823,12 +19823,12 @@
   "state": "items"
  },
  "bonfire-interactive": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
  "bonterra": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -20059,7 +20059,7 @@
   "state": "items"
  },
  "boodlebox": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-20",
@@ -20281,7 +20281,7 @@
   "state": "items"
  },
  "bookking": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-19",
@@ -21194,7 +21194,7 @@
   "state": "items"
  },
  "brainfreeze": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-09-03",
@@ -21227,12 +21227,12 @@
   "state": "none_found"
  },
  "brainfuse": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "brandkit": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -21760,7 +21760,7 @@
   "state": "items"
  },
  "brisk-teaching": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-13",
@@ -21991,7 +21991,7 @@
   "state": "items"
  },
  "bruker-detection": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -22001,8 +22001,17 @@
   "state": "none_found"
  },
  "buffalo-computer-graphics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "index-text",
+    "first_seen": "2026-12-11",
+    "headline": "What Does an ICS Trained FEMA Certified Support Team Actually Do?",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.bcgeng.com/blog/ics-trained-fema-certified-support"
+   },
    {
     "date": "2026-12-09",
     "date_source": "index-text",
@@ -22218,21 +22227,12 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.bcgeng.com/blog/national-incident-management-system-guide"
-   },
-   {
-    "date": "2026-09-30",
-    "date_source": "index-text",
-    "first_seen": "2026-10-05",
-    "headline": "What Is Maritime Simulation and Why Training Facilities Need It",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.bcgeng.com/blog/maritime-simulation-training-facilities"
    }
   ],
   "state": "items"
  },
  "bullard": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-08-14",
@@ -22252,8 +22252,17 @@
   "state": "none_found"
  },
  "busboss": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "School Bus Software for Parent and Ridership Visibility",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.busboss.com/blog/school-bus-software-for-parent-and-ridership-visibility"
+   },
    {
     "date": "2026-12-09",
     "date_source": "json-ld",
@@ -22469,15 +22478,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.busboss.com/blog/school-routing-software-performance-on-district-networks"
-   },
-   {
-    "date": "2026-11-05",
-    "date_source": "json-ld",
-    "first_seen": "2026-11-06",
-    "headline": "How to Fix Student Boarding Verification Accuracy",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.busboss.com/blog/how-to-fix-student-boarding-verification-accuracy"
    }
   ],
   "state": "items"
@@ -23007,7 +23007,7 @@
   "state": "none_found"
  },
  "bytecurve": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -23474,7 +23474,7 @@
   "state": "unread"
  },
  "caliper-corporation": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-24",
@@ -23621,11 +23621,11 @@
   "state": "items"
  },
  "cambium-networks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-15",
-    "date_source": "og:published",
+    "date_source": "json-ld",
     "first_seen": "2026-10-16",
     "headline": "Univastu Acquisition of Cambium Networks\u2019 ePMP, Enterprise and cnMaestro",
     "kind": "funding",
@@ -23849,7 +23849,7 @@
     "url": "https://www.cambiumnetworks.com/blog/cambium-networks-announces-compliance-with-minimum-bid-price-rule-and-appointment-of-interim-chief-financial-officer/"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "campdoc": {
   "checked_on": "2026-12-11",
@@ -24125,7 +24125,7 @@
   "state": "items"
  },
  "campminder": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-07-07",
@@ -24356,7 +24356,7 @@
   "state": "items"
  },
  "campusiq": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -24421,7 +24421,7 @@
   "state": "items"
  },
  "camus-energy": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-08",
@@ -25227,7 +25227,7 @@
   "state": "none_found"
  },
  "careloop-health": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -25237,7 +25237,7 @@
   "state": "unread"
  },
  "carmanah-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-14",
@@ -25302,7 +25302,7 @@
   "state": "none_found"
  },
  "casebase": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-10",
@@ -25371,8 +25371,89 @@
   "state": "items"
  },
  "casebook-pbc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "How to Solve Gaps in Service With Human Services Data",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.casebook.net/blog/how-to-solve-gaps-in-service-with-human-services-data/"
+   },
+   {
+    "date": "2026-12-08",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "10 Homeless Case Management Best Practices To Implement",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.casebook.net/blog/10-homeless-case-management-best-practices-to-implement/"
+   },
+   {
+    "date": "2026-12-07",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Social Work Assessment: A Guide for Case Managers on How to Conduct One Effectively",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.casebook.net/blog/assessments-a-guide-for-case-managers-on-how-to-conduct-them-effectively/"
+   },
+   {
+    "date": "2026-12-06",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "The Role of Culturally Responsive Case Management in Tribal TANF",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.casebook.net/blog/the-role-of-culturally-responsive-case-management-in-tribal-tanf/"
+   },
+   {
+    "date": "2026-12-06",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "AI for Social Work: What Practitioners and Clients Need to Know",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.casebook.net/blog/bringing-ai-into-social-work-what-it-means-for-practitioners-and-clients/"
+   },
+   {
+    "date": "2026-12-05",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Social Work Case Notes: How To Write Them Clearly and Effectively",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.casebook.net/blog/social-work-case-notes-how-to-write-them-clearly-and-effectively/"
+   },
+   {
+    "date": "2026-12-05",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Client Records Management: How to Keep Full Client Records With Case Management Software",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.casebook.net/blog/full-client-records-with-case-management-software/"
+   },
+   {
+    "date": "2026-12-04",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "10 Features to Look for in Case Management Systems for Human Services",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.casebook.net/blog/10-features-to-look-for-in-case-management-systems-for-human-services/"
+   },
+   {
+    "date": "2026-12-02",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Nonprofit Intake Forms: What to Include and How to Streamline the Process",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.casebook.net/blog/nonprofit-intake-forms-what-to-include-and-how-to-streamline-the-process/"
+   },
    {
     "date": "2026-11-03",
     "date_source": "json-ld",
@@ -25516,87 +25597,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.casebook.net/blog/mental-health-awareness-month-how-to-support-social-workers/"
-   },
-   {
-    "date": "2026-05-13",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Caseload Management Strategies for Human Services Professionals",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.casebook.net/blog/caseload-management-strategies-for-human-services-professionals/"
-   },
-   {
-    "date": "2026-05-07",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Mental Health Awareness Month Activities for School Social Workers",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.casebook.net/blog/12-mental-health-month-activities-for-schools/"
-   },
-   {
-    "date": "2026-04-30",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "A Guide to the Case Management Process: Steps and Strategies",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.casebook.net/blog/a-guide-to-the-case-management-process-steps-and-strategies/"
-   },
-   {
-    "date": "2025-12-12",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Nonprofit Case Management Software: The Key to Smarter, More Impactful Operations",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.casebook.net/blog/case-management-software-for-nonprofits-how-casebook-can-improve-efficiency-and-outcomes/"
-   },
-   {
-    "date": "2024-09-19",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Casebook PBC Helps Student-Focused Nonprofit Streamline Operations, Expand Services, and Prepare for Back-to-School Surge",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.casebook.net/news/casebook-pbc-helps-student-focused-nonprofit-streamline-operations-expand-services-and-prepare-for-back-to-school-surge/"
-   },
-   {
-    "date": "2024-04-25",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Survey: Case Management Software Reduced Time Spent on Program Audits by 66%",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.casebook.net/news/case-management-software-reduced-time-spent-on-program-audits-by-66/"
-   },
-   {
-    "date": "2024-02-22",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Casebook PBC Recognized in \u201cImpact 100\u201d as one of America\u2019s most Impactful Places to Work For in Human Services Technology",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.casebook.net/news/casebook-pbc-recognized-in-impact-100-as-one-of-americas-most-impactful-places-to-work-for-in-human-services-technology/"
-   },
-   {
-    "date": "2024-01-22",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "How to Improve Your Case Management Workflow",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.casebook.net/blog/how-to-improve-your-case-management-workflow/"
-   },
-   {
-    "date": "2024-01-08",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Casebook PBC Shines in GovTech 100 List 2024: Revolutionizing Human Services through software",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.casebook.net/news/casebook-pbc-shines-in-govtech-100-list-2024-revolutionizing-human-services-through-software/"
    }
   ],
   "state": "items"
@@ -25607,7 +25607,7 @@
   "state": "none_found"
  },
  "casepoint": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -25838,7 +25838,7 @@
   "state": "items"
  },
  "caseworthy": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -26379,7 +26379,7 @@
   "state": "items"
  },
  "celona": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -26841,7 +26841,7 @@
   "state": "items"
  },
  "centeredge-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-25",
@@ -27458,11 +27458,11 @@
   "state": "none_found"
  },
  "chess-health": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-02",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-10",
     "headline": "CHESS Health\u2019s Rewards Engine Named a Winner in Inaugural Behavioral Health Business Product of the Year Awards",
     "kind": "press",
@@ -27660,7 +27660,7 @@
    },
    {
     "date": "2025-10-07",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "CHESS Health Launches TouchPoint to Enable Multi-Channel Patient Engagement",
     "kind": "product",
@@ -28115,7 +28115,7 @@
   "state": "items"
  },
  "chorus-innovations": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-05-20",
@@ -28510,7 +28510,7 @@
   "state": "items"
  },
  "circuit": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-18",
@@ -28687,7 +28687,7 @@
   "state": "items"
  },
  "cirrus-identity": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-04",
@@ -28944,7 +28944,7 @@
   "state": "none_found"
  },
  "citizenserve": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -29171,7 +29171,7 @@
   "state": "items"
  },
  "citygrows": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2022-09-16",
@@ -29382,7 +29382,7 @@
   "state": "none_found"
  },
  "cityview": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -29849,7 +29849,7 @@
   "state": "items"
  },
  "civica": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -29869,7 +29869,7 @@
   "state": "none_found"
  },
  "civitas-learning": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-13",
@@ -30454,13 +30454,22 @@
   "state": "items"
  },
  "classdojo": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "classlink": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-01",
+    "headline": "What's New in ClassLink: Device-Level Login for macOS and CSV Uploads for OneData",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.classlink.com/blog/classlink-products-dec-2026"
+   },
    {
     "date": "2026-12-01",
     "date_source": "json-ld",
@@ -30469,15 +30478,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.classlink.com/blog/partnering-with-classlink-dec-2026"
-   },
-   {
-    "date": "2026-12-01",
-    "date_source": "json-ld",
-    "first_seen": "2026-12-01",
-    "headline": "What's New in ClassLink: Device-Level Login for macOS and CSV Uploads for OneData",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.classlink.com/blog/classlink-products-dec-2026"
    },
    {
     "date": "2026-12-01",
@@ -30672,8 +30672,17 @@
   "state": "items"
  },
  "clear": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "CLEAR Travel Tips: Holiday Travel Tips From CLEAR and Expedia",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://clearme.com/blog/holiday-travel-tips"
+   },
    {
     "date": "2026-12-09",
     "date_source": "json-ld",
@@ -30889,21 +30898,12 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://clearme.com/blog/airport-guides-dfw"
-   },
-   {
-    "date": "2026-11-02",
-    "date_source": "json-ld",
-    "first_seen": "2026-11-12",
-    "headline": "CLEAR Airport Guide: Dallas Fort-Worth International Airport",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://clearme.com/blog/airport-guide-dfw"
    }
   ],
   "state": "items"
  },
  "clearfield": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -31670,7 +31670,7 @@
   "state": "items"
  },
  "clearworld": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -31680,7 +31680,7 @@
   "state": "none_found"
  },
  "clever": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -32070,7 +32070,7 @@
   "state": "items"
  },
  "cleverciti": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-01-29",
@@ -33127,7 +33127,7 @@
   "state": "none_found"
  },
  "cognisen": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-04",
@@ -33436,7 +33436,7 @@
   "state": "items"
  },
  "cogsdale-corporation": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-01-22",
@@ -33769,7 +33769,7 @@
   "state": "items"
  },
  "collectionhq": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-03",
@@ -34150,7 +34150,7 @@
   "state": "items"
  },
  "collegenet": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-29",
@@ -34729,7 +34729,7 @@
   "state": "items"
  },
  "compass-iot": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-03",
@@ -34817,12 +34817,12 @@
   "state": "unread"
  },
  "computronix": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "comtech": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -35998,7 +35998,7 @@
   "state": "items"
  },
  "convey": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-04-28",
@@ -36109,7 +36109,7 @@
   "state": "items"
  },
  "copenhagen-optimization": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-01-13",
@@ -36160,7 +36160,7 @@
   "state": "items"
  },
  "copperleaf-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-23",
@@ -36391,13 +36391,22 @@
   "state": "items"
  },
  "coprocure": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "index-text",
+    "first_seen": "2026-12-11",
+    "headline": "10 AI Prompts for Selling to Public Agencies",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://coprocure.us/about/resources/10-ai-prompts-for-selling-to-public-agencies"
+   },
    {
     "date": "2026-11-20",
     "date_source": "index-text",
     "first_seen": "2026-11-21",
-    "headline": "recap November 20, 2026 How to buy what you need, faster: a Pavilion walkthrough Resource title Read more",
+    "headline": "How to buy what you need, faster: a Pavilion walkthrough",
     "kind": "press",
     "kind_rule": null,
     "url": "https://coprocure.us/about/resources/how-to-buy-what-you-need-faster-pavilion-walkthrough"
@@ -36608,21 +36617,12 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://coprocure.us/about/resources/euna-solutions-announces-technology-partnership-with-pavilion-to-fast-track-procurement-for-state-and-local-government"
-   },
-   {
-    "date": "2023-06-01",
-    "date_source": "near-h1",
-    "first_seen": "2026-09-05",
-    "headline": "Five minutes with ... Mariel Reed",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://coprocure.us/about/resources/five-minutes-with-mariel-reed"
    }
   ],
   "state": "items"
  },
  "core-business-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-25",
@@ -36635,7 +36635,7 @@
    },
    {
     "date": "2026-08-19",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Florida House Bill 967: What Local Government Finance Leaders Need to Know About Online Payments",
     "kind": "press",
@@ -36644,7 +36644,7 @@
    },
    {
     "date": "2026-08-04",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Why Residents Don\u2019t Pay Online (It\u2019s Not What You Think)",
     "kind": "press",
@@ -36653,7 +36653,7 @@
    },
    {
     "date": "2026-07-09",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Four Questions Every Local Government Should Ask Before Renewing Their Payment Contract",
     "kind": "press",
@@ -36734,7 +36734,7 @@
    },
    {
     "date": "2025-11-24",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "The Foundation of Service: Achieving 99.9% Reliability and Zero Data Breaches",
     "kind": "press",
@@ -36853,7 +36853,7 @@
   "state": "items"
  },
  "core-solutions-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -37357,7 +37357,7 @@
   "state": "items"
  },
  "corporater": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-19",
@@ -37485,12 +37485,12 @@
   "state": "none_found"
  },
  "corrisoft": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "corti": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-17",
@@ -37781,7 +37781,7 @@
   "state": "items"
  },
  "costquest-associates": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-25",
@@ -37839,12 +37839,12 @@
   "state": "none_found"
  },
  "cp-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "craft-education": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -38537,17 +38537,17 @@
   "state": "items"
  },
  "crediblemind": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "cree-lighting": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "crisisgo": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-01-12",
@@ -38783,7 +38783,7 @@
   "state": "none_found"
  },
  "crowdriff": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-05",
@@ -39245,7 +39245,7 @@
   "state": "items"
  },
  "csg-forte": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-14",
@@ -39355,12 +39355,12 @@
   "state": "none_found"
  },
  "cues": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "cumulus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -39728,7 +39728,7 @@
   "state": "items"
  },
  "current-lighting-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -39964,7 +39964,7 @@
   "state": "items"
  },
  "cuseum": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -40195,7 +40195,7 @@
   "state": "items"
  },
  "cusi": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -40493,7 +40493,7 @@
   "state": "items"
  },
  "cybersoft-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-04-02",
@@ -41315,7 +41315,7 @@
   "state": "items"
  },
  "d2l": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -41546,7 +41546,7 @@
   "state": "items"
  },
  "d4h-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-01-17",
@@ -41909,7 +41909,7 @@
   "state": "items"
  },
  "damarel-systems-international": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-01",
@@ -42956,7 +42956,7 @@
   "state": "none_found"
  },
  "daupler": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-21",
@@ -43684,7 +43684,7 @@
   "state": "items"
  },
  "decodable-reads": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -43915,7 +43915,7 @@
   "state": "items"
  },
  "dedrone-by-axon": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-10-18",
@@ -44143,7 +44143,7 @@
   "state": "items"
  },
  "deerfield-solutions-llc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-02-11",
@@ -44167,7 +44167,7 @@
   "state": "items"
  },
  "deighton-associates": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-05-21",
@@ -44218,7 +44218,7 @@
   "state": "items"
  },
  "deledao": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-12",
@@ -44740,7 +44740,7 @@
   "state": "items"
  },
  "demandstar": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-06-26",
@@ -44782,12 +44782,12 @@
   "state": "items"
  },
  "democracy-live": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "democracy-works": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-10",
@@ -45245,7 +45245,7 @@
   "state": "none_found"
  },
  "derq": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -45451,12 +45451,12 @@
   "state": "items"
  },
  "detect-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "devnet-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -45906,7 +45906,7 @@
   "state": "none_found"
  },
  "disaster-tech": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-02-11",
@@ -46265,7 +46265,7 @@
   "state": "items"
  },
  "diversified-computer-services": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2023-12-12",
@@ -46580,7 +46580,7 @@
   "state": "items"
  },
  "door2door": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2020-06-16",
@@ -47100,7 +47100,7 @@
   "state": "items"
  },
  "droplet": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -47703,12 +47703,12 @@
   "state": "items"
  },
  "dtn": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "duett-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-01-08",
@@ -47909,27 +47909,27 @@
   "state": "items"
  },
  "durham-school-services": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "dzs": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "e-j-ward": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "e-one": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "e-plansoft": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -48160,12 +48160,12 @@
   "state": "items"
  },
  "eab": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "eagle-eye-networks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-02-03",
@@ -48627,7 +48627,7 @@
   "state": "items"
  },
  "earth-networks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2019-05-29",
@@ -49122,19 +49122,19 @@
   "state": "items"
  },
  "easyvote-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2020-09-14",
     "date_source": "json-ld",
     "first_seen": "2026-10-24",
-    "headline": "Different jurisdictions. Different challenges. One shared goal: simpler, smarter election management.",
+    "headline": "Keep up with the election technology industry through Government Technology\u2019s Election Tech channel, powered by EasyVote Solutions.",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.easyvotesolutions.com/resources/case-studies/"
    }
   ],
-  "state": "none_found"
+  "state": "items"
  },
  "ebsco-information-services": {
   "checked_on": "2026-12-10",
@@ -49161,7 +49161,7 @@
   "state": "none_found"
  },
  "eccovia": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -49643,7 +49643,7 @@
   "state": "none_found"
  },
  "ecivis": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-10-30",
@@ -49916,7 +49916,7 @@
   "state": "none_found"
  },
  "ecolane": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -50122,8 +50122,17 @@
   "state": "items"
  },
  "ecopia-ai": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Building a Citywide Sidewalk and Curb Ramp Inventory for ADA Transition Plans Without Field Surveys",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.ecopiatech.com/resources/blog/pedestrian-mapping-ada-transition-plan-sidewalk-inventory"
+   },
    {
     "date": "2026-12-06",
     "date_source": "json-ld",
@@ -50339,21 +50348,12 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.ecopiatech.com/resources/blog/transforming-transportation-equity-with-ai-powered-mapping-data"
-   },
-   {
-    "date": "2026-08-15",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-09",
-    "headline": "The Ultimate Guide to Geospatial Data Quality",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.ecopiatech.com/resources/blog/the-ultimate-guide-to-geospatial-data-quality"
    }
   ],
   "state": "items"
  },
  "ecourtdate": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -50387,7 +50387,7 @@
   "state": "items"
  },
  "edlio": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-24",
@@ -50555,7 +50555,7 @@
   "state": "items"
  },
  "edmo": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -50786,7 +50786,7 @@
   "state": "items"
  },
  "edmunds-govtech": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-22",
@@ -50891,7 +50891,7 @@
   "state": "items"
  },
  "edovo": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-19",
@@ -51122,11 +51122,11 @@
   "state": "items"
  },
  "edupoint-educational-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-10",
     "headline": "Edupoint\u2019s Synergy Education Platform Earns Platinum in THE Journal\u2019s 2026 Product of the Year Awards",
     "kind": "press",
@@ -51135,7 +51135,7 @@
    },
    {
     "date": "2026-12-09",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-09",
     "headline": "Cumberland County School District (TN) Selects Synergy SIS to Replace Skyward SIS",
     "kind": "contract",
@@ -51144,7 +51144,7 @@
    },
    {
     "date": "2026-12-08",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-08",
     "headline": "Manchester City Schools (TN) Selects Synergy Education Platform to Replace Skyward SIS",
     "kind": "contract",
@@ -51153,7 +51153,7 @@
    },
    {
     "date": "2026-11-03",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-03",
     "headline": "Sunnyside Unified School District (AZ) Selects Synergy Education Platform to Replace PowerSchool SIS",
     "kind": "contract",
@@ -51162,7 +51162,7 @@
    },
    {
     "date": "2026-11-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-03",
     "headline": "Sumner County Schools (TN) Selects Synergy Education Platform to Replace Skyward SIS",
     "kind": "contract",
@@ -51171,7 +51171,7 @@
    },
    {
     "date": "2026-10-30",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-31",
     "headline": "Macon County Schools (TN) Selects Synergy Student Information System to Replace Skyward SIS",
     "kind": "contract",
@@ -51180,7 +51180,7 @@
    },
    {
     "date": "2026-10-21",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-22",
     "headline": "Charlottesville City Schools (VA) Selects Synergy Education Platform to Replace PowerSchool SIS and Canvas LMS",
     "kind": "contract",
@@ -51189,7 +51189,7 @@
    },
    {
     "date": "2026-10-20",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-21",
     "headline": "Encinitas Union School District (CA) Selects Synergy Student Information System to Replace PowerSchool SIS",
     "kind": "contract",
@@ -51198,7 +51198,7 @@
    },
    {
     "date": "2026-10-16",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-16",
     "headline": "Fountain Hills Unified School District (AZ) Selects Synergy Student Information System",
     "kind": "contract",
@@ -51207,7 +51207,7 @@
    },
    {
     "date": "2026-10-15",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-15",
     "headline": "Three More Skyward and Aspen SIS Districts in Tennessee Select Synergy Education Platform",
     "kind": "press",
@@ -52283,12 +52283,12 @@
   "state": "items"
  },
  "electro-scan": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "element451": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-04",
@@ -52519,7 +52519,7 @@
   "state": "items"
  },
  "elenium-automation": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-05",
@@ -52651,7 +52651,7 @@
   "state": "items"
  },
  "eleos-health": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-03",
@@ -52711,7 +52711,7 @@
   "state": "items"
  },
  "eleven-x": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-05-19",
@@ -52933,7 +52933,7 @@
   "state": "items"
  },
  "ellucian": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -53395,7 +53395,7 @@
   "state": "items"
  },
  "emaint": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-06-30",
@@ -53477,6 +53477,24 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.emaint.com/resources/blog/what-equipment-maintenance-definition-examples-benefits"
+   },
+   {
+    "date": "2026-05-25",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "6 Effective Maintenance Planning and Scheduling Tips",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.emaint.com/resources/blog/6-effective-maintenance-planning-and-scheduling-tips"
+   },
+   {
+    "date": "2026-05-25",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "OOE Metrics and Their Value in Manufacturing Explained",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.emaint.com/resources/blog/ooe-metrics-and-their-value-manufacturing-explained"
    },
    {
     "date": "2026-05-22",
@@ -53590,7 +53608,7 @@
   "state": "items"
  },
  "embross": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2020-03-10",
@@ -53917,7 +53935,7 @@
   "state": "items"
  },
  "emerge-knowledge": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -54095,8 +54113,17 @@
   "state": "items"
  },
  "ems-linq": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Holiday Favorites from School Nutrition Teams",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.linq.com/blog/holiday-favorites-from-school-nutrition-teams/"
+   },
    {
     "date": "2026-12-09",
     "date_source": "json-ld",
@@ -54312,15 +54339,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.linq.com/blog/proven-ways-to-boost-your-average-daily-participation-adp-and-diversify-cafeteria-revenue/"
-   },
-   {
-    "date": "2026-09-01",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Less is More: What You Get with One App for School Payments",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.linq.com/blog/less-is-more-what-you-get-with-one-app-for-school-payments/"
    }
   ],
   "state": "items"
@@ -54350,7 +54368,7 @@
   "state": "items"
  },
  "energycap": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-02",
@@ -54581,7 +54599,7 @@
   "state": "items"
  },
  "energyhub": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -55153,7 +55171,7 @@
   "state": "items"
  },
  "envirosight": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -55399,7 +55417,7 @@
   "state": "none_found"
  },
  "epermithub": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -55808,7 +55826,7 @@
   "state": "items"
  },
  "eptura": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-10",
@@ -55956,7 +55974,7 @@
    },
    {
     "date": "2026-11-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-10",
     "headline": "Eptura Advances Unified Worktech Platform with New AI, Benchmarking, and Enterprise Integrations",
     "kind": "press",
@@ -56001,7 +56019,7 @@
    },
    {
     "date": "2026-11-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-03",
     "headline": "Eptura Names First Chief AI Officer",
     "kind": "leadership",
@@ -56144,7 +56162,7 @@
   "state": "items"
  },
  "equivant": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -57522,7 +57540,7 @@
   "state": "items"
  },
  "everark": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -57745,7 +57763,7 @@
   "state": "none_found"
  },
  "everestlabs": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-03",
@@ -58063,7 +58081,7 @@
   "state": "none_found"
  },
  "everspot": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-12-10",
@@ -58105,7 +58123,7 @@
   "state": "items"
  },
  "evertrue": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -58567,7 +58585,7 @@
   "state": "items"
  },
  "evreka": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-30",
@@ -58885,7 +58903,7 @@
   "state": "items"
  },
  "executive-information-services": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-24",
@@ -59095,7 +59113,7 @@
   "state": "items"
  },
  "exevision-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-11-04",
@@ -59119,7 +59137,7 @@
   "state": "items"
  },
  "explorance": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -60043,7 +60061,7 @@
   "state": "items"
  },
  "facilitron": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -60166,7 +60184,7 @@
   "state": "none_found"
  },
  "fairfax-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-01-25",
@@ -60331,17 +60349,17 @@
   "state": "unread"
  },
  "fast-enterprises": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "ferrara-fire-apparatus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "fido-tech": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -60926,7 +60944,7 @@
   "state": "items"
  },
  "fiix": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-24",
@@ -61208,7 +61226,7 @@
   "state": "items"
  },
  "finalsite": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-17",
@@ -61631,7 +61649,7 @@
   "state": "none_found"
  },
  "first-student": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -62149,7 +62167,7 @@
   "state": "none_found"
  },
  "flash": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-13",
@@ -62778,12 +62796,12 @@
   "state": "items"
  },
  "flow-labs": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "fluxx": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-10",
@@ -63476,7 +63494,7 @@
   "state": "items"
  },
  "follett-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -63486,7 +63504,7 @@
   "state": "none_found"
  },
  "foothold-technology": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-27",
@@ -63699,7 +63717,7 @@
   "state": "items"
  },
  "for-the-record": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -63940,7 +63958,7 @@
   "state": "items"
  },
  "fort-orange-press": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -64176,7 +64194,7 @@
   "state": "items"
  },
  "fortuna-health": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-24",
@@ -64469,7 +64487,7 @@
   "state": "none_found"
  },
  "freebee": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-05-29",
@@ -64583,7 +64601,7 @@
   "state": "items"
  },
  "frequentis": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-09-10",
@@ -64861,7 +64879,7 @@
   "state": "none_found"
  },
  "fulcrum": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-03",
@@ -64909,6 +64927,15 @@
     "url": "https://www.fulcrumapp.com/blog/spatial-networks-iso-27001-certification/"
    },
    {
+    "date": "2026-11-17",
+    "date_source": "json-ld",
+    "first_seen": "2026-11-17",
+    "headline": "The Company Behind Fulcrum, Spatial Networks, Inc., Achieves ISO/IEC 27001:2022 Certification for Information Security",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.fulcrumapp.com/newsroom/spatial-networks-achieves-iso-27001-certification/"
+   },
+   {
     "date": "2026-11-10",
     "date_source": "json-ld",
     "first_seen": "2026-11-10",
@@ -64946,21 +64973,21 @@
    },
    {
     "date": "2026-10-21",
-    "date_source": "index-text",
-    "first_seen": "2026-11-17",
-    "headline": "The Company Behind Fulcrum, Spatial Networks, Inc., Achieves ISO/IEC 27001:2022 Certification for Information Security",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.fulcrumapp.com/newsroom/spatial-networks-achieves-iso-27001-certification/"
-   },
-   {
-    "date": "2026-10-21",
     "date_source": "json-ld",
     "first_seen": "2026-10-22",
     "headline": "How the Fulcrum and Slalom partnership brings AI to utility field operations",
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.fulcrumapp.com/blog/fulcrum-slalom-partnership/"
+   },
+   {
+    "date": "2026-10-21",
+    "date_source": "json-ld",
+    "first_seen": "2026-10-22",
+    "headline": "Fulcrum and Slalom Bring AI Transformation to Utility Field Operations",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.fulcrumapp.com/newsroom/fulcrum-slalom-partnership/"
    },
    {
     "date": "2026-10-14",
@@ -64991,15 +65018,6 @@
    },
    {
     "date": "2026-09-29",
-    "date_source": "index-text",
-    "first_seen": "2026-10-22",
-    "headline": "Fulcrum and Slalom Bring AI Transformation to Utility Field Operations",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.fulcrumapp.com/newsroom/fulcrum-slalom-partnership/"
-   },
-   {
-    "date": "2026-09-29",
     "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "Fulcrum and Overstory, working the same problem from both ends",
@@ -65008,8 +65026,8 @@
     "url": "https://www.fulcrumapp.com/blog/fulcrum-and-overstory-partnership/"
    },
    {
-    "date": "2026-09-15",
-    "date_source": "index-text",
+    "date": "2026-09-29",
+    "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "Overstory and Fulcrum Partner to Deliver Closed-Loop Risk Reduction for Utilities",
     "kind": "press",
@@ -65026,8 +65044,8 @@
     "url": "https://www.fulcrumapp.com/blog/fulcrum-mcp-connector-ai-toolkit/"
    },
    {
-    "date": "2026-09-02",
-    "date_source": "index-text",
+    "date": "2026-09-15",
+    "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "Fulcrum Announces MCP & AI Toolkit That Let Field Teams Create Fully-Featured, End-to-End Digital Workflows Through AI",
     "kind": "press",
@@ -65042,6 +65060,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.fulcrumapp.com/blog/woolpert-and-fulcrum-partnership-for-vegetation-risk-management/"
+   },
+   {
+    "date": "2026-09-02",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Fulcrum and Woolpert Connect Utility Vegetation Risk Data Straight to the Crews Who Act on It",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.fulcrumapp.com/newsroom/fulcrum-woolpert-partnership/"
    },
    {
     "date": "2026-08-31",
@@ -65078,15 +65105,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.fulcrumapp.com/blog/lead-service-line-inventory-and-lcrr-compliance/"
-   },
-   {
-    "date": "2026-08-03",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "Wildnote teams: Your field data shouldn\u2019t wait for a handoff",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.fulcrumapp.com/blog/fulcrum-workflow-automations-the-handoff-that-runs-itself/"
    }
   ],
   "state": "items"
@@ -65161,7 +65179,7 @@
   "state": "items"
  },
  "fybr": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-14",
@@ -65230,7 +65248,7 @@
   "state": "items"
  },
  "fyld": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-10",
@@ -65593,7 +65611,7 @@
   "state": "items"
  },
  "gainwell-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-12",
@@ -65617,7 +65635,7 @@
   "state": "none_found"
  },
  "galaxy-digital": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-14",
@@ -65848,7 +65866,7 @@
   "state": "items"
  },
  "gallagher-security": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -65858,7 +65876,7 @@
   "state": "unread"
  },
  "ge-vernova": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -66320,7 +66338,7 @@
   "state": "unread"
  },
  "general-code": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-06-18",
@@ -66335,7 +66353,7 @@
   "state": "items"
  },
  "genesis-educational-services": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -66721,7 +66739,7 @@
   "state": "items"
  },
  "geographic-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -67188,7 +67206,7 @@
   "state": "none_found"
  },
  "getinsured": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -67198,7 +67216,7 @@
   "state": "none_found"
  },
  "gimlet": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -67988,7 +68006,7 @@
   "state": "items"
  },
  "givecard": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2023-10-09",
@@ -68075,7 +68093,7 @@
   "state": "items"
  },
  "givepulse": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -68306,7 +68324,7 @@
   "state": "items"
  },
  "gl-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -68321,12 +68339,12 @@
   "state": "none_found"
  },
  "global-traffic-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "glydways": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -69212,7 +69230,7 @@
   "state": "items"
  },
  "govbuilt": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-11-25",
@@ -69292,7 +69310,7 @@
   "state": "none_found"
  },
  "govos": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -70032,7 +70050,7 @@
   "state": "items"
  },
  "govstack": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-21",
@@ -70722,7 +70740,7 @@
   "state": "none_found"
  },
  "gps-insight": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -70953,7 +70971,7 @@
   "state": "none_found"
  },
  "grab": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-10",
@@ -71226,7 +71244,7 @@
   "state": "none_found"
  },
  "grant-street-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -71368,7 +71386,7 @@
   "state": "none_found"
  },
  "gravyty": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -71614,7 +71632,7 @@
   "state": "none_found"
  },
  "greenq": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -71843,7 +71861,7 @@
   "state": "items"
  },
  "gridics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-27",
@@ -72074,7 +72092,7 @@
   "state": "items"
  },
  "gridunity": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-13",
@@ -72586,12 +72604,12 @@
   "state": "none_found"
  },
  "gworks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "haas-alert": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-10",
@@ -72660,7 +72678,7 @@
   "state": "items"
  },
  "hach": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -72830,7 +72848,7 @@
   "state": "items"
  },
  "handtevy": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -73307,12 +73325,12 @@
   "state": "items"
  },
  "hapco": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "harmari": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-07",
@@ -73543,7 +73561,7 @@
   "state": "items"
  },
  "harmonize": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-10-13",
@@ -74352,12 +74370,12 @@
   "state": "items"
  },
  "health-e-pro": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "heil-environmental": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-08",
@@ -74534,7 +74552,7 @@
   "state": "items"
  },
  "heimdall-power": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-22",
@@ -74765,7 +74783,7 @@
   "state": "items"
  },
  "heliocampus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2023-01-17",
@@ -74991,7 +75009,7 @@
   "state": "none_found"
  },
  "hhaexchange": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-03",
@@ -75390,7 +75408,7 @@
   "state": "items"
  },
  "hidden-level": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-15",
@@ -75631,7 +75649,7 @@
   "state": "none_found"
  },
  "highland-electric-fleets": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -75813,7 +75831,7 @@
   "state": "items"
  },
  "hitachi-energy": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-17",
@@ -75996,7 +76014,7 @@
   "state": "items"
  },
  "honest-jobs": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-02-27",
@@ -76038,7 +76056,7 @@
   "state": "items"
  },
  "honorlock": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-10",
@@ -77032,7 +77050,7 @@
   "state": "none_found"
  },
  "hydropoint-data-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-23",
@@ -77224,6 +77242,24 @@
     "url": "https://www.hydropoint.com/newsroom/hydropoint-named-to-fast-companys-annual-list-of-the-worlds-10-most-innovative-corporate-social-responsibility-companies-for-2022/"
    },
    {
+    "date": "2021-06-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Design Specifications & Drawings",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.hydropoint.com/baseline/resources/design-specifications/"
+   },
+   {
+    "date": "2021-06-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "View research and studies",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.hydropoint.com/weathertrak/resources/research-and-studies/"
+   },
+   {
     "date": "2021-06-08",
     "date_source": "json-ld",
     "first_seen": "2026-12-09",
@@ -77256,7 +77292,7 @@
   "state": "none_found"
  },
  "i-am-responding": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -77728,7 +77764,7 @@
   "state": "items"
  },
  "ic-bus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -77964,7 +78000,7 @@
   "state": "items"
  },
  "ideascale": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-06-09",
@@ -78132,7 +78168,7 @@
   "state": "items"
  },
  "idemia": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-17",
@@ -78368,7 +78404,7 @@
   "state": "none_found"
  },
  "identiv": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -78433,7 +78469,7 @@
   "state": "items"
  },
  "idox-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-16",
@@ -80162,7 +80198,7 @@
   "state": "none_found"
  },
  "in-situ": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-06",
@@ -80357,7 +80393,7 @@
   "state": "unread"
  },
  "inclusion-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2023-12-06",
@@ -80405,8 +80441,8 @@
     "url": "https://inclusionsolutions.com/press/inclusion-solutions-announces-new-fuelcall-customers-leon-county-florida-disabled-population-continues-demand-ada-compliance-accessibility/"
    },
    {
-    "date": "2017-08-10",
-    "date_source": "json-ld",
+    "date": "2016-11-08",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Appleton Alderperson Uses BallotCall\u2122 Success as Template for Enhanced Storefront Accessibility",
     "kind": "press",
@@ -80414,8 +80450,8 @@
     "url": "https://inclusionsolutions.com/press/appleton-alderperson-uses-ballotcall-success-template-enhanced-storefront-accessibility/"
    },
    {
-    "date": "2017-08-10",
-    "date_source": "json-ld",
+    "date": "2016-08-02",
+    "date_source": "index-text",
     "first_seen": "2026-09-05",
     "headline": "Freshii Assist Makes an Impact with Customers Needing Extra Assistance",
     "kind": "press",
@@ -80799,7 +80835,7 @@
   "state": "none_found"
  },
  "infobase": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-28",
@@ -81375,12 +81411,12 @@
   "state": "items"
  },
  "inform-gmbh": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "infosense": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-06-30",
@@ -81649,7 +81685,7 @@
   "state": "none_found"
  },
  "initlive": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-04",
@@ -82064,7 +82100,7 @@
   "state": "none_found"
  },
  "instructure": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -82757,7 +82793,7 @@
   "state": "items"
  },
  "intellicampus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -82993,7 +83029,7 @@
   "state": "items"
  },
  "intelligent-video-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -83716,7 +83752,7 @@
   "state": "items"
  },
  "intrado-life-safety": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-19",
@@ -83952,11 +83988,20 @@
   "state": "none_found"
  },
  "invoke-learning": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Migrating Your Systems? Don't Leave Your Data Behind.",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://invokelearning.com/resources/blog/migrating-your-systems-dont-leave-your-data-behind"
+   },
+   {
     "date": "2026-10-21",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-10-22",
     "headline": "Stop Overcomplicating Your Data Strategy. Start Answering Questions.",
     "kind": "press",
@@ -83965,7 +84010,7 @@
    },
    {
     "date": "2026-09-16",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "WANTED: Your Institutional Data: Dead or Alive",
     "kind": "press",
@@ -83974,7 +84019,7 @@
    },
    {
     "date": "2026-05-15",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Unlocking the Power of Your Datalake in Higher Education",
     "kind": "press",
@@ -83983,7 +84028,7 @@
    },
    {
     "date": "2026-05-08",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Navigating Higher Education's Defining Decade",
     "kind": "press",
@@ -83992,7 +84037,7 @@
    },
    {
     "date": "2026-04-30",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Cut Costs and Improve Student Success. You Can Have Both.",
     "kind": "press",
@@ -84001,7 +84046,7 @@
    },
    {
     "date": "2026-04-22",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "You Can't Govern What You Can't See: Why Data Snapshotting Comes First",
     "kind": "press",
@@ -84010,7 +84055,7 @@
    },
    {
     "date": "2026-03-17",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "The Data Freeze is Killing Your Reporting Season. There's a Better Way.",
     "kind": "press",
@@ -84019,7 +84064,7 @@
    },
    {
     "date": "2026-02-27",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "The Hidden Cost of Untrusted Data",
     "kind": "press",
@@ -84156,12 +84201,12 @@
   "state": "items"
  },
  "ionwave-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
  "iqgeo": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-24",
@@ -84917,7 +84962,7 @@
   "state": "none_found"
  },
  "ivalua": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -84966,7 +85011,7 @@
    },
    {
     "date": "2026-11-25",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-11-26",
     "headline": "Ivalua and Altares Dun & Bradstreet Bring Trusted Supplier Intelligence into AI-Powered Procurement",
     "kind": "press",
@@ -84975,7 +85020,7 @@
    },
    {
     "date": "2026-11-19",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-11-21",
     "headline": "Ivalua Named Solution Provider of the Year at the Procurement Leaders APAC Awards for the Second Time in Three Years",
     "kind": "press",
@@ -84984,7 +85029,7 @@
    },
    {
     "date": "2026-11-19",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-11-21",
     "headline": "Ivalua opens new Milan office to support accelerating growth in Italy",
     "kind": "press",
@@ -85047,7 +85092,7 @@
    },
    {
     "date": "2026-10-27",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-10-28",
     "headline": "Ivalua Named a Leader in Supplier Value Management Platforms, Q4 2026 Evaluation by Independent Research Firm",
     "kind": "press",
@@ -85056,7 +85101,7 @@
    },
    {
     "date": "2026-10-15",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-10-16",
     "headline": "Businesses waste $1.5 million a year on manual work AI could do",
     "kind": "press",
@@ -85110,7 +85155,7 @@
    },
    {
     "date": "2026-09-25",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "Ivalua Recognized for Employee Happiness, Perks, and Work-Life Balance",
     "kind": "press",
@@ -85119,7 +85164,7 @@
    },
    {
     "date": "2026-09-22",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "Ivalua Named a Leader in the IDC MarketScape: Worldwide AI-Enabled Direct Spend",
     "kind": "press",
@@ -85148,7 +85193,7 @@
   "state": "items"
  },
  "iworq-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -85339,7 +85384,7 @@
   "state": "items"
  },
  "jadu": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-06",
@@ -85432,6 +85477,15 @@
     "url": "https://blog.jadu.net/blog/from-chaos-to-calm"
    },
    {
+    "date": "2025-12-15",
+    "date_source": "time",
+    "first_seen": "2026-12-11",
+    "headline": "Reorganisation that works: The digital priorities that will shape England\u2019s new authorities",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.jadu.net/blog/reorganisation-that-works-the-digital-priorities-that-will-shape-englands-new-authorities"
+   },
+   {
     "date": "2025-11-17",
     "date_source": "time",
     "first_seen": "2026-12-10",
@@ -85486,6 +85540,15 @@
     "url": "https://blog.jadu.net/blog/the-digital-layer-building-ai-ready-organisations"
    },
    {
+    "date": "2024-05-13",
+    "date_source": "time",
+    "first_seen": "2026-12-11",
+    "headline": "How to Make Numerical Data in Web Content More Accessible",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.jadu.net/blog/how-to-make-numerical-data-in-web-content-more-accessible"
+   },
+   {
     "date": "2024-03-25",
     "date_source": "time",
     "first_seen": "2026-12-10",
@@ -85502,6 +85565,24 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://blog.jadu.net/blog/predicting-outcomes-and-anticipating-how-users-needs-will-change-our-roles-as-digital-leaders"
+   },
+   {
+    "date": "2021-01-19",
+    "date_source": "time",
+    "first_seen": "2026-12-11",
+    "headline": "Jadu Library assets used the most during 2020",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.jadu.net/blog/jadu-library-assets-used-most-during-the-pandemic"
+   },
+   {
+    "date": "2020-07-20",
+    "date_source": "time",
+    "first_seen": "2026-12-11",
+    "headline": "Local Government of Queensland Hit Milestone with Jadu",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://blog.jadu.net/blog/local-government-of-queensland-hit-milestone-with-jadu"
    },
    {
     "date": "2020-04-22",
@@ -85756,7 +85837,7 @@
   "state": "items"
  },
  "jailcore": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -85992,8 +86073,17 @@
   "state": "items"
  },
  "jdp": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Healthcare Background Screening: How to Hire Faster and Safer",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.jdp.com/blog/healthcare-background-screening-how-to-hire-faster-and-safer/"
+   },
    {
     "date": "2026-12-07",
     "date_source": "json-ld",
@@ -86209,15 +86299,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.jdp.com/blog/usopc-background-check-policy-updates/"
-   },
-   {
-    "date": "2026-10-01",
-    "date_source": "json-ld",
-    "first_seen": "2026-10-05",
-    "headline": "Where is Marijuana Legal in 2026? A Guide for Employers",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.jdp.com/blog/where-is-marijuana-legal-in-2026-a-guide-for-employers/"
    }
   ],
   "state": "items"
@@ -86720,7 +86801,7 @@
   "state": "none_found"
  },
  "journal-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-02",
@@ -86893,7 +86974,7 @@
   "state": "none_found"
  },
  "jsg-monitoring": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-02",
@@ -87097,7 +87178,7 @@
   "state": "items"
  },
  "juganu": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -87564,7 +87645,7 @@
   "state": "items"
  },
  "jupiter-intelligence": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-12",
@@ -87714,7 +87795,7 @@
   "state": "items"
  },
  "juryq": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -87779,7 +87860,7 @@
   "state": "none_found"
  },
  "justfoia": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-27",
@@ -88010,7 +88091,7 @@
   "state": "items"
  },
  "justice-av-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -88402,7 +88483,7 @@
   "state": "items"
  },
  "k16-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -88575,7 +88656,7 @@
   "state": "none_found"
  },
  "kahua": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-03",
@@ -89192,17 +89273,17 @@
   "state": "unread"
  },
  "kana-health": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "kando": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "kapsch-trafficcom": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-08-27",
@@ -89651,7 +89732,7 @@
   "state": "none_found"
  },
  "katapult-engineering": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-02",
@@ -90512,7 +90593,7 @@
   "state": "items"
  },
  "key-data-dashboard": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-08",
@@ -90979,7 +91060,7 @@
   "state": "none_found"
  },
  "kisters": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -91466,7 +91547,7 @@
   "state": "none_found"
  },
  "konveio": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -91884,7 +91965,7 @@
   "state": "items"
  },
  "kubra": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-13",
@@ -92487,7 +92568,7 @@
   "state": "items"
  },
  "labrie-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-23",
@@ -92814,7 +92895,7 @@
   "state": "items"
  },
  "ladris-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-21",
@@ -93276,7 +93357,7 @@
   "state": "items"
  },
  "landis-gyr": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -93527,7 +93608,7 @@
   "state": "items"
  },
  "lazarus-cemetery-mapping": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-14",
@@ -93934,17 +94015,17 @@
   "state": "items"
  },
  "learnwise-ai": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "ledvance": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "legalserver": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-12",
@@ -94094,8 +94175,17 @@
   "state": "items"
  },
  "leidos-security-detection-automation": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "Advancing cancer care, from the lab to the community",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://leidos.com/insights/advancing-cancer-care-lab-community"
+   },
    {
     "date": "2026-12-09",
     "date_source": "json-ld",
@@ -94311,15 +94401,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://leidos.com/insights/how-cognitive-security-can-protect-judgment-ai-use"
-   },
-   {
-    "date": "2026-10-14",
-    "date_source": "json-ld",
-    "first_seen": "2026-10-14",
-    "headline": "MOD extends Leidos LCST contract, continuing critical logistics support to UK defence",
-    "kind": "contract",
-    "kind_rule": "extends Leidos LCST contract",
-    "url": "https://leidos.com/insights/mod-extends-leidos-lcst-contract-continuing-critical-logistics-support-uk-defence"
    }
   ],
   "state": "items"
@@ -94760,7 +94841,7 @@
   "state": "items"
  },
  "leotek-electronics-usa": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-06-13",
@@ -95226,7 +95307,7 @@
   "state": "none_found"
  },
  "library-ideas-llc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-09",
@@ -95331,7 +95412,7 @@
   "state": "items"
  },
  "library-market": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-31",
@@ -95952,7 +96033,7 @@
   "state": "items"
  },
  "lightspeed-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -96183,7 +96264,7 @@
   "state": "items"
  },
  "limble": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -96645,7 +96726,7 @@
   "state": "items"
  },
  "linevision": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -96936,12 +97017,12 @@
   "state": "none_found"
  },
  "lion-electric": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
-  "state": "unread"
+  "state": "none_found"
  },
  "lion-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-31",
@@ -97553,7 +97634,7 @@
   "state": "items"
  },
  "localintel": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -98835,7 +98916,7 @@
   "state": "items"
  },
  "lynxight": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-10",
@@ -98958,7 +99039,7 @@
   "state": "items"
  },
  "lyssn": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -99952,11 +100033,11 @@
   "state": "none_found"
  },
  "managedmethods": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-10",
     "headline": "What\u2019s The Best Content Filter For Schools?",
     "kind": "press",
@@ -99965,7 +100046,16 @@
    },
    {
     "date": "2026-12-10",
-    "date_source": "json-ld",
+    "date_source": "index-text",
+    "first_seen": "2026-12-11",
+    "headline": "Introducing Email Threat Intelligence: A Smarter Way to Understand Phishing Risk in K-12",
+    "kind": "product",
+    "kind_rule": "Introducing",
+    "url": "https://managedmethods.com/blog/email-threat-intelligence-k12-phishing-analytics/"
+   },
+   {
+    "date": "2026-12-09",
+    "date_source": "index-text",
     "first_seen": "2026-12-10",
     "headline": "The K\u201312 Buyer\u2019s Guide to Web Filtering and Classroom Management Software",
     "kind": "press",
@@ -99974,7 +100064,7 @@
    },
    {
     "date": "2026-12-03",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-03",
     "headline": "Understanding CIPA Compliance for K-12 Schools",
     "kind": "press",
@@ -99983,7 +100073,7 @@
    },
    {
     "date": "2026-12-02",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-03",
     "headline": "What K\u201312 IT Leaders Really Need From a Web Filter",
     "kind": "press",
@@ -99992,7 +100082,7 @@
    },
    {
     "date": "2026-12-01",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-01",
     "headline": "Don\u2019t Get Caught By This $400 Xbox Gift Card Scam",
     "kind": "press",
@@ -100001,7 +100091,7 @@
    },
    {
     "date": "2026-11-24",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-24",
     "headline": "In the News | ManagedMethods Wins 2026 LTC Alliance Award",
     "kind": "press",
@@ -100010,7 +100100,7 @@
    },
    {
     "date": "2026-11-19",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-19",
     "headline": "Cybersecurity for Schools: Top Models For K-12 School Districts",
     "kind": "press",
@@ -100019,7 +100109,7 @@
    },
    {
     "date": "2026-11-18",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-19",
     "headline": "In The News | ManagedMethods Launches Cloud Admin to Simplify Google Workspace Management for K-12 IT Teams",
     "kind": "product",
@@ -100028,7 +100118,7 @@
    },
    {
     "date": "2026-11-12",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-12",
     "headline": "Cloud Security Checklist For K-12 Schools",
     "kind": "press",
@@ -100037,7 +100127,7 @@
    },
    {
     "date": "2026-11-11",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-12",
     "headline": "Choosing Classroom Technology: A Friendly Guide for K\u201312 Teams",
     "kind": "press",
@@ -100046,7 +100136,7 @@
    },
    {
     "date": "2026-11-05",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-05",
     "headline": "A Guide to Digital Rights and Responsibilities for Educators and Students",
     "kind": "press",
@@ -100169,15 +100259,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://managedmethods.com/blog/in-the-news-msn-september-ai-phishing/"
-   },
-   {
-    "date": "2026-09-10",
-    "date_source": "index-text",
-    "first_seen": "2026-09-10",
-    "headline": "How the Best Web Content Filtering Software Helps Schools Manage AI Tools Safely",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://managedmethods.com/blog/manage-ai-tools-with-the-best-web-content-filtering-software/"
    }
   ],
   "state": "items"
@@ -100737,7 +100818,7 @@
   "state": "items"
  },
  "marketplace-city": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-23",
@@ -101265,7 +101346,7 @@
   "state": "items"
  },
  "maxar-intelligence": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-07-09",
@@ -101334,7 +101415,7 @@
   "state": "items"
  },
  "maximus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -102128,12 +102209,12 @@
   "state": "items"
  },
  "mdf-commerce": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "meadow": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-18",
@@ -102364,7 +102445,7 @@
   "state": "items"
  },
  "measures-for-justice": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-09",
@@ -102483,12 +102564,12 @@
   "state": "none_found"
  },
  "meescan-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "memorial-business-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -102553,12 +102634,12 @@
   "state": "items"
  },
  "menulogic-k12": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "merative": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -103239,7 +103320,7 @@
   "state": "items"
  },
  "metrasens": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-11-30",
@@ -103714,7 +103795,7 @@
   "state": "none_found"
  },
  "millerbernd-manufacturing": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-13",
@@ -103860,7 +103941,7 @@
   "state": "none_found"
  },
  "milsoft-utility-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-03-27",
@@ -103875,7 +103956,7 @@
   "state": "none_found"
  },
  "minga": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-06",
@@ -104337,7 +104418,7 @@
   "state": "items"
  },
  "missionsquare-retirement": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -104578,7 +104659,7 @@
   "state": "unread"
  },
  "mjm-innovations": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -104814,7 +104895,7 @@
   "state": "items"
  },
  "modivcare": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-07",
@@ -104924,7 +105005,7 @@
   "state": "none_found"
  },
  "momentus-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -105242,7 +105323,7 @@
   "state": "none_found"
  },
  "moovit": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-05-11",
@@ -106493,7 +106574,7 @@
   "state": "none_found"
  },
  "mtm": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -106657,7 +106738,7 @@
   "state": "items"
  },
  "muni-link": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-23",
@@ -107509,8 +107590,17 @@
   "state": "items"
  },
  "myoneflow": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-11",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "New Data: What State Workforce CIOs Are Prioritizing in 2027",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.myoneflow.com/blog/new-data-what-state-workforce-cios-are-prioritizing-in-2027"
+   },
    {
     "date": "2026-12-04",
     "date_source": "json-ld",
@@ -107519,6 +107609,15 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.myoneflow.com/blog/medicaid-snap-work-requirements-workforce-boards"
+   },
+   {
+    "date": "2026-12-03",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-03",
+    "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
    },
    {
     "date": "2026-11-26",
@@ -107555,15 +107654,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.myoneflow.com/blog/government-case-management-software-security-requirements"
-   },
-   {
-    "date": "2026-11-06",
-    "date_source": "index-text",
-    "first_seen": "2026-12-03",
-    "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
    },
    {
     "date": "2026-10-30",
@@ -107726,15 +107816,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.myoneflow.com/blog/5-reasons-to-combine-case-management-with-fiscal-tracking"
-   },
-   {
-    "date": "2023-07-14",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "proactive WIOA compliance practices",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.myoneflow.com/blog/acing-the-audit"
    }
   ],
   "state": "items"
@@ -107827,7 +107908,7 @@
   "state": "items"
  },
  "mysidewalk": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-05",
@@ -108285,7 +108366,7 @@
   "state": "items"
  },
  "n2n-services": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-08",
@@ -108516,7 +108597,7 @@
   "state": "items"
  },
  "nallian": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-26",
@@ -108567,7 +108648,7 @@
   "state": "items"
  },
  "navblue": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-23",
@@ -108600,7 +108681,7 @@
   "state": "unread"
  },
  "navigate360": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-20",
@@ -108831,7 +108912,7 @@
   "state": "items"
  },
  "navya": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -109067,7 +109148,7 @@
   "state": "items"
  },
  "neara": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-29",
@@ -109100,7 +109181,7 @@
   "state": "none_found"
  },
  "nearmap": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -109331,7 +109412,7 @@
   "state": "items"
  },
  "nedap-identification-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-08",
@@ -109400,7 +109481,7 @@
   "state": "items"
  },
  "nelnet-campus-commerce": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-19",
@@ -109763,7 +109844,7 @@
   "state": "none_found"
  },
  "neptune-technology-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -110526,7 +110607,7 @@
   "state": "items"
  },
  "neubrain": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-09",
@@ -110813,7 +110894,7 @@
   "state": "none_found"
  },
  "new-way-trucks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-05-14",
@@ -110855,7 +110936,7 @@
   "state": "items"
  },
  "nexar": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-08",
@@ -111308,7 +111389,7 @@
   "state": "items"
  },
  "next-chapter-technology-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -111770,7 +111851,7 @@
   "state": "none_found"
  },
  "niche": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -112214,7 +112295,7 @@
   "state": "items"
  },
  "nimble": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -112306,7 +112387,7 @@
   "state": "none_found"
  },
  "nisc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-30",
@@ -112465,7 +112546,7 @@
   "state": "items"
  },
  "nobel-systems-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-20",
@@ -112606,7 +112687,7 @@
   "state": "items"
  },
  "noggin": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -112837,17 +112918,17 @@
   "state": "items"
  },
  "nordsense": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "norix-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "northstar-utilities-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-03-05",
@@ -112961,11 +113042,11 @@
   "state": "items"
  },
  "northwoods": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-30",
-    "date_source": "json-ld",
+    "date_source": "card-date",
     "first_seen": "2026-12-01",
     "headline": "A Look Back: Our Top 5 Most-Read Blogs of 2026",
     "kind": "press",
@@ -113037,7 +113118,7 @@
    },
    {
     "date": "2026-09-23",
-    "date_source": "card-date",
+    "date_source": "json-ld",
     "first_seen": "2026-10-05",
     "headline": "Camp Northwoods: Taking Time to Recharge and Reconnect",
     "kind": "press",
@@ -113046,7 +113127,7 @@
    },
    {
     "date": "2026-09-04",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-09",
     "headline": "What if Finding the Answer Didn\u2019t Mean Searching an Entire Case File?",
     "kind": "press",
@@ -113091,7 +113172,7 @@
    },
    {
     "date": "2026-07-14",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Meet the Team Shaping What\u2019s Next at Northwoods",
     "kind": "press",
@@ -113197,7 +113278,7 @@
   "state": "none_found"
  },
  "novo-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -113698,12 +113779,12 @@
   "state": "items"
  },
  "nuventive": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "nuvve": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -113713,7 +113794,7 @@
   "state": "none_found"
  },
  "objective-corporation": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-29",
@@ -114157,7 +114238,7 @@
   "state": "none_found"
  },
  "ohmio-automotion": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -114272,7 +114353,7 @@
   "state": "items"
  },
  "omnilert": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -114898,7 +114979,7 @@
   "state": "none_found"
  },
  "one-concern": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2023-08-30",
@@ -115698,7 +115779,7 @@
   "state": "items"
  },
  "onsolve": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -115718,7 +115799,7 @@
   "state": "items"
  },
  "onstrategy": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -115978,16 +116059,16 @@
   "state": "items"
  },
  "ookla": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "open-point": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
-    "date": "2026-11-03",
-    "date_source": "index-text",
+    "date": "2026-11-01",
+    "date_source": "json-ld",
     "first_seen": "2026-11-03",
     "headline": "Introducing Voicemail Hotline: More Ways For Your Community To Be Heard",
     "kind": "product",
@@ -116052,12 +116133,12 @@
   "state": "items"
  },
  "openai": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "opencounter": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2023-03-14",
@@ -116162,7 +116243,7 @@
   "state": "items"
  },
  "opendatasoft": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-03-19",
@@ -116599,12 +116680,12 @@
   "state": "none_found"
  },
  "opti": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "oracle-utilities": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -117058,7 +117139,7 @@
   "state": "items"
  },
  "oset-institute": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-06-19",
@@ -117630,12 +117711,12 @@
   "state": "items"
  },
  "ovarro": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "overdrive": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -117808,7 +117889,7 @@
   "state": "items"
  },
  "overstory": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-29",
@@ -118132,7 +118213,7 @@
   "state": "none_found"
  },
  "pairin": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -118373,7 +118454,7 @@
   "state": "items"
  },
  "pani-energy": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-06-21",
@@ -119302,7 +119383,7 @@
   "state": "none_found"
  },
  "pantonium": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -119598,7 +119679,7 @@
   "state": "items"
  },
  "parkhub": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -120478,7 +120559,7 @@
   "state": "items"
  },
  "patter-compass": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-19",
@@ -120796,7 +120877,7 @@
   "state": "items"
  },
  "pawlytics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -121080,7 +121161,7 @@
   "state": "items"
  },
  "paynearme": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -121275,7 +121356,7 @@
   "state": "items"
  },
  "pcs-revenue-control-systems-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -122107,7 +122188,7 @@
   "state": "items"
  },
  "permitify": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -122117,7 +122198,7 @@
   "state": "none_found"
  },
  "perrone-robotics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-11-26",
@@ -122522,7 +122603,7 @@
   "state": "items"
  },
  "phoenix-graphics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-25",
@@ -122690,7 +122771,7 @@
   "state": "items"
  },
  "pierce-manufacturing": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-23",
@@ -122849,7 +122930,7 @@
   "state": "items"
  },
  "pikmykid": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-09",
@@ -123081,17 +123162,17 @@
   "state": "unread"
  },
  "planet-labs": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "planstreet": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "player-s-health": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-20",
@@ -123178,7 +123259,7 @@
   "state": "unread"
  },
  "playgarden-prep-online": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2023-04-28",
@@ -123758,7 +123839,7 @@
   "state": "items"
  },
  "pointr": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-03",
@@ -124267,7 +124348,7 @@
   "state": "items"
  },
  "pom": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -124590,7 +124671,7 @@
   "state": "items"
  },
  "potential-ly": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2023-02-13",
@@ -126152,7 +126233,7 @@
   "state": "items"
  },
  "propel": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -126383,7 +126464,7 @@
   "state": "items"
  },
  "propelus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -126769,12 +126850,12 @@
   "state": "items"
  },
  "protech-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "proudcity": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -127405,7 +127486,7 @@
   "state": "none_found"
  },
  "pulse-for-good": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-04-14",
@@ -127611,12 +127692,12 @@
   "state": "none_found"
  },
  "purvis-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "q-free": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -127654,7 +127735,7 @@
   "state": "items"
  },
  "qpr-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-19",
@@ -127885,7 +127966,7 @@
   "state": "items"
  },
  "qualifacts": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -128116,7 +128197,7 @@
   "state": "items"
  },
  "qualo": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -128685,7 +128766,7 @@
   "state": "items"
  },
  "radicle-health": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-24",
@@ -128808,7 +128889,7 @@
   "state": "items"
  },
  "radio-engineering-industries": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -128818,7 +128899,7 @@
   "state": "none_found"
  },
  "rain-bird": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-23",
@@ -128941,7 +129022,7 @@
   "state": "items"
  },
  "rapid-flow-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -129105,7 +129186,7 @@
   "state": "items"
  },
  "rapiddeploy": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -130341,7 +130422,7 @@
   "state": "items"
  },
  "recidiviz": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-03",
@@ -130500,12 +130581,12 @@
   "state": "items"
  },
  "recollect": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "reconnect-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2022-03-09",
@@ -130520,7 +130601,7 @@
   "state": "none_found"
  },
  "recycle-coach": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-24",
@@ -130910,7 +130991,7 @@
   "state": "items"
  },
  "red-rover": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -131382,7 +131463,7 @@
   "state": "none_found"
  },
  "regrid": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-03",
@@ -131514,7 +131595,7 @@
   "state": "items"
  },
  "regroup-mass-notification": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-24",
@@ -132213,7 +132294,7 @@
   "state": "items"
  },
  "render-networks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -132314,12 +132395,12 @@
   "state": "items"
  },
  "resourcex": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "respondus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -132526,7 +132607,7 @@
   "state": "unread"
  },
  "rezcomm": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-03-01",
@@ -132605,7 +132686,7 @@
   "state": "none_found"
  },
  "rhombus-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-01",
@@ -132710,12 +132791,12 @@
   "state": "items"
  },
  "rhythm-engineering": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
-  "state": "unread"
+  "state": "none_found"
  },
  "ridango": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -132803,7 +132884,7 @@
   "state": "none_found"
  },
  "rl-core-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -133068,7 +133149,7 @@
   "state": "none_found"
  },
  "roller": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -133243,7 +133324,7 @@
    },
    {
     "date": "2026-08-26",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-09-05",
     "headline": "Dina built We Rock the Spectrum so no child would be left out. Then growth uncovered a barrier no one expected.",
     "kind": "press",
@@ -133948,7 +134029,7 @@
   "state": "unread"
  },
  "s-c-electric": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -133958,12 +134039,12 @@
   "state": "none_found"
  },
  "sacs-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "sadako-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -134435,7 +134516,7 @@
   "state": "items"
  },
  "sagitec-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-02",
@@ -134902,7 +134983,7 @@
   "state": "items"
  },
  "salamander-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -135927,7 +136008,7 @@
   "state": "none_found"
  },
  "sandata-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -135937,7 +136018,7 @@
   "state": "none_found"
  },
  "saraworks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -136193,22 +136274,22 @@
   "state": "items"
  },
  "schoolday": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "schoolmint": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "schoolpass": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "schoolstatus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -136365,7 +136446,7 @@
    },
    {
     "date": "2026-09-15",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-05",
     "headline": "New Book Gives District Leaders a Practical Framework for Improving Chronic Absenteeism\u2014and a Comprehensive Look at State-Level Attendance Policies",
     "kind": "press",
@@ -136439,12 +136520,12 @@
   "state": "items"
  },
  "schoolyear": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "schreder": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-03-15",
@@ -136605,7 +136686,7 @@
   "state": "items"
  },
  "scribbles-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -136615,7 +136696,7 @@
   "state": "none_found"
  },
  "scylla-ai": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -136788,7 +136869,7 @@
   "state": "none_found"
  },
  "searidge-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -136912,7 +136993,7 @@
   "state": "unread"
  },
  "secure-schools": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-22",
@@ -137121,7 +137202,7 @@
   "state": "none_found"
  },
  "sedc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2021-03-06",
@@ -137133,7 +137214,7 @@
     "url": "https://www.sedata.com/news/identity/"
    }
   ],
-  "state": "unread"
+  "state": "items"
  },
  "seneca": {
   "checked_on": "2026-12-11",
@@ -137414,7 +137495,7 @@
   "state": "items"
  },
  "senstar": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-13",
@@ -137510,7 +137591,7 @@
   "state": "items"
  },
  "sensys-gatso-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-24",
@@ -137696,7 +137777,7 @@
   "state": "items"
  },
  "sentinel-offender-services": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -138196,7 +138277,7 @@
   "state": "none_found"
  },
  "sepco": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-10-01",
@@ -139095,7 +139176,7 @@
   "state": "none_found"
  },
  "shotl": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-02",
@@ -139326,7 +139407,7 @@
   "state": "items"
  },
  "sifi-networks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -139477,12 +139558,12 @@
   "state": "none_found"
  },
  "signify": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "silverblaze": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-15",
@@ -139702,7 +139783,7 @@
   "state": "none_found"
  },
  "simpligov": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -139712,7 +139793,7 @@
   "state": "none_found"
  },
  "simplyanalytics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-01-23",
@@ -139727,7 +139808,7 @@
   "state": "none_found"
  },
  "singlewire-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -139958,7 +140039,7 @@
   "state": "items"
  },
  "sirsidynix": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -140209,7 +140290,7 @@
   "state": "none_found"
  },
  "skedda": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -140440,7 +140521,7 @@
   "state": "items"
  },
  "skillsmart": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-05-19",
@@ -140987,7 +141068,7 @@
   "state": "items"
  },
  "skyward": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-03-03",
@@ -141180,7 +141261,7 @@
   "state": "items"
  },
  "smartworks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -142808,7 +142889,7 @@
   "state": "none_found"
  },
  "soter-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-02-09",
@@ -143756,7 +143837,7 @@
   "state": "items"
  },
  "sparkrock": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-23",
@@ -144047,7 +144128,7 @@
   "state": "items"
  },
  "spider-strategies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-28",
@@ -144460,7 +144541,7 @@
   "state": "none_found"
  },
  "spothero": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-02-13",
@@ -144475,12 +144556,12 @@
   "state": "items"
  },
  "springbrook-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "sprypoint": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -144657,7 +144738,7 @@
   "state": "none_found"
  },
  "srs-computing": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -145461,7 +145542,7 @@
   "state": "none_found"
  },
  "station-boss": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-07-08",
@@ -145784,7 +145865,7 @@
   "state": "none_found"
  },
  "steadyiq": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -146103,7 +146184,7 @@
   "state": "items"
  },
  "sterling-volunteers": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2023-04-19",
@@ -146163,12 +146244,12 @@
   "state": "none_found"
  },
  "sternberg-lighting": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "stqry": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-06",
@@ -146518,7 +146599,7 @@
   "state": "none_found"
  },
  "streamline": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-09-18",
@@ -146614,12 +146695,12 @@
   "state": "items"
  },
  "streamline-healthcare-solutions": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "streetlight-data": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -146639,7 +146720,7 @@
   "state": "items"
  },
  "student-transportation-of-america": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -146875,7 +146956,7 @@
   "state": "items"
  },
  "submittable": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-29",
@@ -147347,7 +147428,7 @@
   "state": "none_found"
  },
  "survalent-technology": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -147819,7 +147900,7 @@
   "state": "items"
  },
  "swimeye": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -147858,12 +147939,12 @@
   "state": "items"
  },
  "swyft-cities": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "synect": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-02",
@@ -147910,7 +147991,7 @@
   "state": "unread"
  },
  "syrinix": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-12",
@@ -148174,7 +148255,7 @@
   "state": "items"
  },
  "syscon-justice-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -148425,7 +148506,7 @@
   "state": "none_found"
  },
  "tablet-command": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -148671,7 +148752,7 @@
   "state": "items"
  },
  "tagmaster": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-05-13",
@@ -148758,7 +148839,7 @@
   "state": "none_found"
  },
  "talitrix": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-30",
@@ -149121,7 +149202,7 @@
   "state": "items"
  },
  "talkingpoints": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -149357,12 +149438,12 @@
   "state": "items"
  },
  "tantalus-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "tav-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-04-21",
@@ -149395,17 +149476,17 @@
   "state": "items"
  },
  "tax-management-associates": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "tcare-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "teamdynamix": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-09",
@@ -150033,7 +150114,7 @@
   "state": "none_found"
  },
  "telensa": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-04-15",
@@ -150062,12 +150143,12 @@
   "state": "none_found"
  },
  "telos-corporation": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "tempest": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -150077,7 +150158,7 @@
   "state": "none_found"
  },
  "terminalfour": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -150287,7 +150368,7 @@
   "state": "items"
  },
  "textbehind": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -150297,7 +150378,7 @@
   "state": "none_found"
  },
  "the-library-corporation": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -150562,7 +150643,7 @@
   "state": "items"
  },
  "the-sidwell-company": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2017-03-21",
@@ -150682,7 +150763,7 @@
   "state": "none_found"
  },
  "thentia": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2024-07-10",
@@ -150733,7 +150814,7 @@
   "state": "items"
  },
  "therap-services": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-08",
@@ -150979,7 +151060,7 @@
   "state": "items"
  },
  "thomas-built-buses": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-17",
@@ -151270,7 +151351,7 @@
   "state": "none_found"
  },
  "thor-guard": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -151516,12 +151597,12 @@
   "state": "none_found"
  },
  "timelygrader": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "tind": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-04",
@@ -151676,7 +151757,7 @@
   "state": "none_found"
  },
  "titan-hst": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -151927,7 +152008,7 @@
   "state": "none_found"
  },
  "track-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -152479,7 +152560,7 @@
   "state": "items"
  },
  "trafx-research": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -152535,7 +152616,7 @@
   "state": "items"
  },
  "transcend": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-05",
@@ -152654,7 +152735,7 @@
   "state": "none_found"
  },
  "transfinder": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-12",
@@ -152878,7 +152959,7 @@
   "state": "items"
  },
  "transloc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-25",
@@ -153576,7 +153657,7 @@
   "state": "items"
  },
  "trapeze-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-02-10",
@@ -153600,12 +153681,12 @@
   "state": "items"
  },
  "traumasoft": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "tribute-technology": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -153627,7 +153708,7 @@
    },
    {
     "date": "2026-10-21",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-04",
     "headline": "Tech Insider October 2026 | See You at NFDA, New Webinar & AI Event Creation",
     "kind": "press",
@@ -153636,7 +153717,7 @@
    },
    {
     "date": "2026-10-07",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-04",
     "headline": "Facebook Is Limiting Link Posts: What It Means for Your Obituaries",
     "kind": "press",
@@ -153672,7 +153753,7 @@
    },
    {
     "date": "2026-06-16",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-12-09",
     "headline": "Trend ReCON 2026 Recap: Funeral Directors Connect and Learn in Nashville",
     "kind": "press",
@@ -153914,16 +153995,16 @@
   "state": "items"
  },
  "trihedral-engineering": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "trilliant": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-03",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-11-03",
     "headline": "Trilliant Showcases Why the Next Generation of AMI is Being Defined by Choice at Enlit Europe 2026",
     "kind": "press",
@@ -153941,7 +154022,7 @@
    },
    {
     "date": "2026-09-20",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-10-05",
     "headline": "Trilliant Returns to Enlit Asia 2026 with a Focus on Flexible, Future-Ready Grid Modernization",
     "kind": "press",
@@ -153950,7 +154031,7 @@
    },
    {
     "date": "2026-09-11",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-11",
     "headline": "Trilliant Congratulates Tenaga Nasional Berhad on Multiple Wins at the PIKOM Digital Excellence Awards",
     "kind": "press",
@@ -153968,7 +154049,7 @@
    },
    {
     "date": "2026-03-04",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-11",
     "headline": "Discover What\u2019s Next in Grid Modernization at TechAdvantage 2026",
     "kind": "press",
@@ -153977,7 +154058,7 @@
    },
    {
     "date": "2026-02-19",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-11",
     "headline": "Powering Grid Intelligence at Trilliant Video",
     "kind": "press",
@@ -153986,7 +154067,7 @@
    },
    {
     "date": "2026-01-28",
-    "date_source": "json-ld",
+    "date_source": "index-text",
     "first_seen": "2026-09-11",
     "headline": "Trilliant is Powering Grid Intelligence at DISTRIBUTECH 2026",
     "kind": "press",
@@ -154101,7 +154182,7 @@
   "state": "none_found"
  },
  "trinnex": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-09",
@@ -154152,7 +154233,7 @@
   "state": "items"
  },
  "tripshot": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-01",
@@ -154383,7 +154464,7 @@
   "state": "items"
  },
  "tripspark-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-08-28",
@@ -154683,7 +154764,7 @@
   "state": "items"
  },
  "trualta": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -154759,7 +154840,7 @@
    },
    {
     "date": "2026-12-08",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-12-08",
     "headline": "Bed Rails For Seniors: When They Help And When They Are Dangerous",
     "kind": "press",
@@ -155339,12 +155420,12 @@
   "state": "none_found"
  },
  "tvilight": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "tybera-development-group": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -155854,7 +155935,7 @@
   "state": "none_found"
  },
  "unimarket": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-23",
@@ -156058,7 +156139,7 @@
   "state": "none_found"
  },
  "unison": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -156168,7 +156249,7 @@
   "state": "items"
  },
  "univerus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -156314,7 +156395,7 @@
   "state": "none_found"
  },
  "upkeep": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-19",
@@ -156545,7 +156626,7 @@
   "state": "items"
  },
  "uplight": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-18",
@@ -156746,7 +156827,7 @@
   "state": "items"
  },
  "urbanfootprint": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2017-10-10",
@@ -156771,12 +156852,12 @@
   "state": "none_found"
  },
  "us-digital-designs": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "utilidata": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -156877,7 +156958,7 @@
   "state": "items"
  },
  "uveye": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -156920,12 +157001,12 @@
   "state": "items"
  },
  "vaisala": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "valmont-industries": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "unread"
  },
@@ -156935,7 +157016,7 @@
   "state": "none_found"
  },
  "vanderlande": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -157651,7 +157732,7 @@
   "state": "items"
  },
  "velosimo": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-03",
@@ -158123,7 +158204,7 @@
   "state": "items"
  },
  "veovo": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-28",
@@ -158228,7 +158309,7 @@
   "state": "items"
  },
  "veracity": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-10-28",
@@ -158827,7 +158908,7 @@
   "state": "none_found"
  },
  "verity": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -159382,7 +159463,7 @@
   "state": "items"
  },
  "vertigis": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -159613,12 +159694,12 @@
   "state": "items"
  },
  "vetro": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "vexcel-imaging": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-20",
@@ -160298,12 +160379,12 @@
   "state": "items"
  },
  "vibrant-planet": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "vidcruiter": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-17",
@@ -160544,8 +160625,17 @@
   "state": "none_found"
  },
  "virtual-peaker": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "json-ld",
+    "first_seen": "2026-12-11",
+    "headline": "From Pilot to Program: 6 Takeaways from Our Scaling Demand Response in 2027 Webinar",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://virtual-peaker.com/blog/from-pilot-to-program-6-takeaways-from-our-scaling-demand-response-in-2027-webinar/"
+   },
    {
     "date": "2026-11-24",
     "date_source": "index-text",
@@ -160557,7 +160647,7 @@
    },
    {
     "date": "2026-11-18",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-18",
     "headline": "Your Control Room & Your Demand Flexibility Program Teams Want the Same Thing. They Just Haven\u2019t Met.",
     "kind": "press",
@@ -160566,7 +160656,7 @@
    },
    {
     "date": "2026-11-13",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-13",
     "headline": "Why Is Grid Modernization so Expensive?",
     "kind": "press",
@@ -160575,7 +160665,7 @@
    },
    {
     "date": "2026-11-11",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-11",
     "headline": "Winter Is the New Summer: How Utilities Can Use Demand Flexibility to Manage Winter Peaks",
     "kind": "press",
@@ -160584,7 +160674,7 @@
    },
    {
     "date": "2026-11-05",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-05",
     "headline": "Transparency is Key: Utility Customers Want To Know",
     "kind": "press",
@@ -160593,7 +160683,7 @@
    },
    {
     "date": "2026-11-04",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-11-04",
     "headline": "Energy Arbitrage for the Masses: How Small Utilities Can Win in Big Markets",
     "kind": "press",
@@ -160602,7 +160692,7 @@
    },
    {
     "date": "2026-10-30",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-30",
     "headline": "The Difference Between Grid-Edge DERMS & Grid DERMS",
     "kind": "press",
@@ -160611,7 +160701,7 @@
    },
    {
     "date": "2026-10-28",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-28",
     "headline": "Relying on BTM Distributed Energy Resources (DERs) is Nothing To Fear: Addressing 8 Common Challenges For Utilities",
     "kind": "press",
@@ -160620,7 +160710,7 @@
    },
    {
     "date": "2026-10-23",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-24",
     "headline": "53% More Firm Capacity: Closing the Gap in Demand Response\u2019s Final Hour",
     "kind": "press",
@@ -160629,7 +160719,7 @@
    },
    {
     "date": "2026-10-21",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-22",
     "headline": "Water Heaters Aren\u2019t Just a Demand Flexibility Resource, They\u2019re a Portfolio Multiplier",
     "kind": "press",
@@ -160638,7 +160728,7 @@
    },
    {
     "date": "2026-10-16",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-17",
     "headline": "Buy Low, Use High: Energy Arbitrage Explained",
     "kind": "press",
@@ -160647,7 +160737,7 @@
    },
    {
     "date": "2026-10-14",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-15",
     "headline": "9 Hidden Costs of Staying with Legacy Direct Load Control (DLC) Systems vs. a Grid-Edge DERMS",
     "kind": "press",
@@ -160656,7 +160746,7 @@
    },
    {
     "date": "2026-10-09",
-    "date_source": "index-text",
+    "date_source": "json-ld",
     "first_seen": "2026-10-09",
     "headline": "Distribution Constraint Management Made Easy: What is Localized Dispatch?",
     "kind": "press",
@@ -160694,7 +160784,7 @@
     "date": "2026-09-25",
     "date_source": "json-ld",
     "first_seen": "2026-10-05",
-    "headline": "What is a Distributed Energy Resource (DER)?",
+    "headline": "distributed energy resources (DERs)",
     "kind": "press",
     "kind_rule": null,
     "url": "https://virtual-peaker.com/blog/distributed-energy-resource/"
@@ -160761,15 +160851,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://virtual-peaker.com/blog/how-to-future-proof-your-virtual-power-plant-vpp/"
-   },
-   {
-    "date": "2026-08-28",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-05",
-    "headline": "What is Demand Response?",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://virtual-peaker.com/blog/what-is-demand-response/"
    }
   ],
   "state": "items"
@@ -160853,7 +160934,7 @@
   "state": "items"
  },
  "vitalsource": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-04",
@@ -161084,12 +161165,12 @@
   "state": "items"
  },
  "vitronic": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "vitruvi-software": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-03",
@@ -161335,7 +161416,7 @@
   "state": "items"
  },
  "voatz": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -161477,7 +161558,7 @@
   "state": "none_found"
  },
  "volgistics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-07",
@@ -161713,7 +161794,7 @@
   "state": "none_found"
  },
  "votingworks": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -161850,7 +161931,7 @@
   "state": "items"
  },
  "voyatek": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-09-10",
@@ -161991,7 +162072,7 @@
   "state": "items"
  },
  "vr-systems": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -162065,7 +162146,7 @@
   "state": "items"
  },
  "waste-robotics": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-12-19",
@@ -162179,12 +162260,12 @@
   "state": "items"
  },
  "wastequip": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "waterly-inc": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-08-04",
@@ -162350,13 +162431,22 @@
   "state": "none_found"
  },
  "weatherstem": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "wellsky": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-10",
+    "date_source": "time",
+    "first_seen": "2026-12-11",
+    "headline": "Client success snapshot: StoneGate Senior Living",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://wellsky.com/resources/success-stories/"
+   },
    {
     "date": "2026-12-08",
     "date_source": "json-ld",
@@ -162449,7 +162539,7 @@
    },
    {
     "date": "2026-11-09",
-    "date_source": "time",
+    "date_source": "json-ld",
     "first_seen": "2026-11-10",
     "headline": "What is outsourced revenue cycle management for DME?",
     "kind": "press",
@@ -162572,15 +162662,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://wellsky.com/blog/why-access-to-more-patient-data-isnt-enough-to-improve-care-transitions/"
-   },
-   {
-    "date": "2026-09-09",
-    "date_source": "json-ld",
-    "first_seen": "2026-09-10",
-    "headline": "Competitive bidding and more: A DME briefing",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://wellsky.com/blog/competitive-bidding-and-more-a-dme-briefing/"
    }
   ],
   "state": "items"
@@ -163375,7 +163456,7 @@
   "state": "items"
  },
  "whoosh": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2025-12-29",
@@ -163740,7 +163821,7 @@
   "state": "none_found"
  },
  "wooclap": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-27",
@@ -164357,7 +164438,7 @@
   "state": "items"
  },
  "writesea": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -164721,7 +164802,7 @@
   "state": "none_found"
  },
  "xtract-one-technologies": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-25",
@@ -164831,7 +164912,7 @@
   "state": "none_found"
  },
  "yuja": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-09",
@@ -165062,7 +165143,7 @@
   "state": "items"
  },
  "zabble": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
@@ -165403,8 +165484,17 @@
   "state": "items"
  },
  "zartico": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
+   {
+    "date": "2026-12-07",
+    "date_source": "index-text",
+    "first_seen": "2026-12-11",
+    "headline": "Beyond the Trail: Visit Wausau's Approach to Outdoor Recreation and Community Investment",
+    "kind": "press",
+    "kind_rule": null,
+    "url": "https://www.zartico.com/blog/the-holiday-economy-how-christmas-towns-create-lasting-value"
+   },
    {
     "date": "2026-11-11",
     "date_source": "index-text",
@@ -165620,15 +165710,6 @@
     "kind": "press",
     "kind_rule": null,
     "url": "https://www.zartico.com/blog/skift-data-and-ai-summit-recap"
-   },
-   {
-    "date": "2025-05-30",
-    "date_source": "index-text",
-    "first_seen": "2026-09-05",
-    "headline": "Summer Travel Outlook 2025",
-    "kind": "press",
-    "kind_rule": null,
-    "url": "https://www.zartico.com/blog/partnering-for-purpose-real-media-insight-and-impact"
    }
   ],
   "state": "items"
@@ -165639,12 +165720,12 @@
   "state": "none_found"
  },
  "zenner-usa": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [],
   "state": "none_found"
  },
  "zeptive": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-12-05",
@@ -166335,7 +166416,7 @@
   "state": "none_found"
  },
  "zycus": {
-  "checked_on": "2026-12-10",
+  "checked_on": "2026-12-11",
   "items": [
    {
     "date": "2026-11-18",
