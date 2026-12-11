@@ -28036,5 +28036,256 @@
   ],
   "read_on": "2026-12-10",
   "by": "agent:role-review-ci-2026-12-10"
+ },
+ "electrical-grid-monitoring": {
+  "does": "Sells powerline sensors (Multi-Sense Units) and the Meta-Alert analytics platform to electric utilities for fault detection, power quality monitoring, and dynamic line rating across transmission and distribution infrastructure.",
+  "buyers_why": "Pages state EGM works exclusively with electric utilities, scaling 'from co-ops to the largest IOUs' and from 'electric cooperatives and municipal utilities to the largest investor-owned systems.' This spans publicly-owned (municipal, cooperative) and privately-owned (investor-owned) utilities, so buyers include both government/public-sector entities and private businesses, not overwhelmingly one or the other.",
+  "generic_title_rule": "A generic title like 'Account Executive' at EGM most likely covers the utility market broadly, selling to whichever mix of municipal, cooperative, and investor-owned utilities is assigned, without clear separation into government-only or business-only seats based on the pages.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [],
+  "gov_markers": [
+   "municipal utilities",
+   "electric cooperatives",
+   "co-ops"
+  ],
+  "non_gov_markers": [
+   "investor-owned",
+   "IOUs"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://egm.net/about/",
+    "quote": "The same platform scales efficiently from electric cooperatives and municipal utilities to the largest investor-owned systems."
+   },
+   {
+    "url": "https://egm.net/about/",
+    "quote": "EGM works only with electric utilities, so our technology and support are focused on the challenges utility teams face every day."
+   }
+  ],
+  "read_on": "2026-12-11",
+  "by": "agent:role-review-ci-2026-12-11"
+ },
+ "eproval": {
+  "does": "Eproval sells SaaS software for managing special event, film, and complex permit application and approval workflows, used by city governments, convention/visitor bureaus, and university campus event offices across North America.",
+  "buyers_why": "Site is built entirely around city government clients (Denver, Boulder, Columbus, Albuquerque) with permitting offices, film liaisons, and special events departments. Case studies and testimonials are exclusively from city officials, convention and visitors bureaus, and a parks department. Company page states the platform was developed to manage permitting in local government event offices.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Eproval would almost certainly be a government-focused sales seat, since the entire customer base shown is cities, local government agencies, and public event/permitting offices; there is no evidence of a separate commercial sales track.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "local government event offices",
+   "cities & agencies"
+  ],
+  "gov_markers": [
+   "city",
+   "cities",
+   "local government",
+   "special events office",
+   "film office",
+   "convention and visitors bureau",
+   "parks & recreation department",
+   "permitting"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.eproval.com/",
+    "quote": "Trusted by Cities & Agencies Across North America"
+   },
+   {
+    "url": "https://www.eproval.com/case-studies/",
+    "quote": "Real Cities. Real Results."
+   },
+   {
+    "url": "https://www.eproval.com/company/",
+    "quote": "Eproval was developed to manage the processing of permits in local government event offices."
+   }
+  ],
+  "read_on": "2026-12-11",
+  "by": "agent:role-review-ci-2026-12-11"
+ },
+ "eta": {
+  "does": "Sells cloud-hosted CAD/AVL and transit operations software (dispatch, real-time vehicle tracking, rider information, APC/ridership reporting, onboard hardware/MDTs, analytics) to public transit agencies.",
+  "buyers_why": "All content addresses transit agencies, dispatchers, planners, agency executives, NTD/federal funding audits, board meetings, and public transit case studies (e.g. TARTA). No commercial/private-sector customer segment is mentioned anywhere.",
+  "generic_title_rule": "A generic title like Account Executive at ETA would be a government-facing seat selling CAD/AVL and transit software to public transit agencies (cities, counties, transit authorities), since the company has no stated commercial customer base.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Transit agencies",
+   "Agencies"
+  ],
+  "gov_markers": [
+   "transit agency",
+   "agencies",
+   "NTD certification",
+   "federal funding audits",
+   "board meetings",
+   "public transit"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [
+   "NTD certification",
+   "federal funding audits"
+  ],
+  "sources": [
+   {
+    "url": "https://etatransit.com/",
+    "quote": "Agencies choose ETA\u2019s transit technology to support the service their communities rely on every day: buses, trains, shuttles, campuses, airports, and regional networks."
+   },
+   {
+    "url": "https://etatransit.com/solutions/cad-avl/",
+    "quote": "Modern CAD/AVL for agencies ready to replace aging systems"
+   },
+   {
+    "url": "https://etatransit.com/solutions/cad-avl/",
+    "quote": "Automated reporting: Scheduled reports for board meetings and federal funding audits."
+   }
+  ],
+  "read_on": "2026-12-11",
+  "by": "agent:role-review-ci-2026-12-11"
+ },
+ "fort-orange-press": {
+  "does": "Print and mail services company offering ballot printing, election mailing, data management and tracking for state and local election officials, plus print/mail services for political campaigns, healthcare, nonprofit and commercial clients.",
+  "buyers_why": "The homepage lists election services for federal, state, county, and local governments as one of several lines of business alongside political campaigns, healthcare, membership organizations, and general commercial clients. The dedicated election page frames the company as a long-standing election/ballot printing partner for states and counties, but this is one vertical among several non-government ones.",
+  "generic_title_rule": "A generic title like Account Executive likely covers print/mail sales broadly across verticals (election, campaign, healthcare, nonprofit, commercial) unless paired with an election or government-specific qualifier.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Election Printing and Mailing Services"
+  ],
+  "gov_markers": [
+   "election official",
+   "county",
+   "jurisdiction",
+   "state",
+   "ballot",
+   "voter registration"
+  ],
+  "non_gov_markers": [
+   "healthcare",
+   "membership",
+   "fundraising",
+   "political campaign",
+   "nonprofit",
+   "business"
+  ],
+  "federal_markers": [
+   "federal"
+  ],
+  "sources": [
+   {
+    "url": "https://www.fortorangepress.com/",
+    "quote": "Fort Orange Press offers the production, printing, and mailing of all essential documents for federal, state, county, and local governments."
+   },
+   {
+    "url": "https://www.fortorangepress.com/solutions/election-printing-and-mailing-services/",
+    "quote": "Partner with states to uphold Democracy by ensuring that every ballot is printed and mailed according to the highest standards of accuracy, security and transparency."
+   }
+  ],
+  "read_on": "2026-12-11",
+  "by": "agent:role-review-ci-2026-12-11"
+ },
+ "gogov": {
+  "does": "Software platform for citizen/resident request management, permits, code enforcement, and resident notifications, sold to cities, towns, counties, special districts, and school districts.",
+  "buyers_why": "The pages repeatedly describe serving cities, towns, counties, water/fire/parks/utility districts, and school districts, with customer stories and testimonials exclusively from municipal staff (city managers, code compliance supervisors, utility clerks). No commercial/private-sector customers are mentioned.",
+  "generic_title_rule": "A generic title like 'Account Executive' at GOGov almost certainly targets state and local government/education accounts (cities, counties, towns, districts, school systems), since that is the entirety of its described customer base.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "Local Government",
+   "Public Sector"
+  ],
+  "gov_markers": [
+   "city",
+   "town",
+   "county",
+   "municipality",
+   "school district",
+   "agency",
+   "government",
+   "resident",
+   "code enforcement",
+   "citizen requests"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.gogovapps.com/",
+    "quote": "We support cities, towns, and counties of all sizes as they modernize service delivery, improve internal workflows, and better communicate with residents."
+   },
+   {
+    "url": "https://www.gogovapps.com/customers",
+    "quote": "Meet some of the hundreds using GOGov to increase efficiency and build a stronger community"
+   }
+  ],
+  "read_on": "2026-12-11",
+  "by": "agent:role-review-ci-2026-12-11"
+ },
+ "govhost": {
+  "does": "Sells CAD (computer-aided dispatch), RMS (records management), jail management software, evidence tracking and citation tools to law enforcement and public safety agencies.",
+  "buyers_why": "Pages describe products built for police departments, dispatch centers, and jails, with case studies naming a city police department (Valdosta PD) and repeated language of serving 'agencies' and 'public safety teams' with no mention of commercial customers.",
+  "generic_title_rule": "A generic title like Account Executive at GovHost almost certainly sells CAD/RMS/JMS software to police, sheriff, and other public safety government agencies, since the company has no stated commercial product line.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "public safety agencies",
+   "government agencies"
+  ],
+  "gov_markers": [
+   "public safety",
+   "law enforcement",
+   "sheriff",
+   "police department",
+   "agency",
+   "government"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.govhost.com/",
+    "quote": "GovHost empowers government agencies to navigate complex challenges with expert guidance and innovative solutions."
+   },
+   {
+    "url": "https://www.govhost.com/about-us",
+    "quote": "GovHost is purpose-built for public safety agencies that need modern, dependable tools and a partner who's there when it matters."
+   }
+  ],
+  "read_on": "2026-12-11",
+  "by": "agent:role-review-ci-2026-12-11"
+ },
+ "govsense": {
+  "does": "Sells a cloud ERP/GRP (Government Resource Planning) software suite built on Oracle NetSuite to local governments, covering finance, budgeting, utility billing, payroll, asset management, GIS, inspections, planning, permitting and licensing.",
+  "buyers_why": "Pages repeatedly describe the product as built specifically for local governments and jurisdictions, with no mention of private-sector or consumer customers; all use cases (utility billing, permitting, code enforcement, GIS) are municipal government functions.",
+  "generic_title_rule": "A generic title like Account Executive at GovSense almost certainly targets city and county government buyers, since the entire product line and customer base described is local government jurisdictions.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "local government software",
+   "GRP (Government Resource Planning) solutions"
+  ],
+  "gov_markers": [
+   "jurisdictions",
+   "local government",
+   "community",
+   "local governments"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://govsense.com/",
+    "quote": "GovSense is built on Oracle NetSuite for local governments and has everything you need to empower your community."
+   },
+   {
+    "url": "https://govsense.com/about-us/",
+    "quote": "GovSense built the first unified, true-cloud solution designed specifically for local government"
+   }
+  ],
+  "read_on": "2026-12-11",
+  "by": "agent:role-review-ci-2026-12-11"
  }
 }

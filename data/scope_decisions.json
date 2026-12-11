@@ -11386,5 +11386,29 @@
    "company": "Skydio",
    "description": "you'll own a named set of the largest enterprises in the US"
   }
+ },
+ "kaltura-inc::Sales Director, Tech": {
+  "in_scope": false,
+  "on": "2026-12-11",
+  "at": "2026-12-11T18:42:13-05:00",
+  "by": "agent:role-review-ci-2026-12-11",
+  "why": "B2B: The ad explicitly names the Tech/High-Tech sector including SaaS companies, tech corporations and ISVs as the target buyers, a commercial vertical with no public-sector mention.",
+  "saw": {
+   "title": "Sales Director, Tech",
+   "company": "Kaltura Inc",
+   "description": "solely focused on penetrating the Tech and High-Tech sector across (including leading SaaS companies, global tech corporations, and ISVs)"
+  }
+ },
+ "perry-weather::Sales Director, Emerging Markets": {
+  "in_scope": false,
+  "on": "2026-12-11",
+  "at": "2026-12-11T18:42:13-05:00",
+  "by": "agent:role-review-ci-2026-12-11",
+  "why": "B2B: The role explicitly focuses on Manufacturing, Energy and other emerging commercial verticals, not public-sector buyers; no quote names schools, cities, or parks for this team.",
+  "saw": {
+   "title": "Sales Director, Emerging Markets",
+   "company": "Perry Weather",
+   "description": "This team will focus primarily on Manufacturing, Energy, and other Emerging Markets, where we've established early customer traction"
+  }
  }
 }

@@ -38485,6 +38485,22 @@
    "source": "ats"
   },
   {
+   "id": "electrical-grid-monitoring::Technical Sales Director::9feb23eb",
+   "opening_id": "electrical-grid-monitoring::Technical Sales Director",
+   "company": "Electrical Grid Monitoring",
+   "company_id": "electrical-grid-monitoring",
+   "title": "Technical Sales Director",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://egm.net/careers/technical-sales-director/",
+   "first_seen": "2026-12-11",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
    "id": "embross::Field Service Technician::3bcec392",
    "opening_id": "embross::Field Service Technician",
    "company": "Embross",
@@ -39551,22 +39567,6 @@
    "url": "https://ats.rippling.com/epicio/jobs",
    "first_seen": "2026-12-04",
    "source": "ats"
-  },
-  {
-   "id": "eproval::Implementation Consultant::18d87f75",
-   "opening_id": "eproval::Implementation Consultant",
-   "company": "Eproval",
-   "company_id": "eproval",
-   "title": "Implementation Consultant",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.eproval.com/careers/",
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "eptura::Account Executive::b4c24969",
@@ -46046,6 +46046,22 @@
    "is_us": null,
    "location": "",
    "url": "https://www.fortorangepress.com/?post_type=job_listing&p=548",
+   "first_seen": "2026-12-11",
+   "source": "ats",
+   "read_by": "page-reader"
+  },
+  {
+   "id": "fort-orange-press::Senior Sales Executive::f6098f39",
+   "opening_id": "fort-orange-press::Senior Sales Executive",
+   "company": "Fort Orange Press",
+   "company_id": "fort-orange-press",
+   "title": "Senior Sales Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": null,
+   "location": "",
+   "url": "https://www.fortorangepress.com/?post_type=job_listing&p=569",
    "first_seen": "2026-12-11",
    "source": "ats",
    "read_by": "page-reader"
@@ -53949,54 +53965,6 @@
    "read_by": "page-reader"
   },
   {
-   "id": "gogov::Product Manager::ed55f01e",
-   "opening_id": "gogov::Product Manager",
-   "company": "GOGov",
-   "company_id": "gogov",
-   "title": "Product Manager",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.linkedin.com/jobs/view/4490779709/",
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "gogov::Sales Development Rep (Entry Level)::e218b7d3",
-   "opening_id": "gogov::Sales Development Rep (Entry Level)",
-   "company": "GOGov",
-   "company_id": "gogov",
-   "title": "Sales Development Rep (Entry Level)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.linkedin.com/jobs/view/4482755372/",
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "gogov::Software Engineer::98ef3b4a",
-   "opening_id": "gogov::Software Engineer",
-   "company": "GOGov",
-   "company_id": "gogov",
-   "title": "Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.linkedin.com/jobs/view/4496659490/",
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "goodvision::Marketing Specialist::6bfe8205",
    "opening_id": "goodvision::Marketing Specialist",
    "company": "GoodVision",
@@ -54010,38 +53978,6 @@
    "url": "https://apply.workable.com/j/ABD5FDAE86",
    "first_seen": "2026-11-28",
    "source": "ats"
-  },
-  {
-   "id": "govhost::Vice President Of Sales::a7962d4d",
-   "opening_id": "govhost::Vice President Of Sales",
-   "company": "GovHost",
-   "company_id": "govhost",
-   "title": "Vice President Of Sales",
-   "family": "exec",
-   "quota_carrying": false,
-   "seniority": "leadership",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.govhost.com/careers",
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "govsense::NetSuite Consultant::e1f42105",
-   "opening_id": "govsense::NetSuite Consultant",
-   "company": "GovSense",
-   "company_id": "govsense",
-   "title": "NetSuite Consultant",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://govsense.com/careers-2/",
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "govspend::Sales Development Representative::13cd62e2",
@@ -71297,21 +71233,6 @@
    "location": "United States",
    "url": "https://www.comeet.com/jobs/kaltura/E2.00D/sales-development-representative/E1.47A",
    "first_seen": "2026-11-30",
-   "source": "ats"
-  },
-  {
-   "id": "kaltura-inc::Sales Director, Tech::6925e7aa",
-   "opening_id": "kaltura-inc::Sales Director, Tech",
-   "company": "Kaltura Inc",
-   "company_id": "kaltura-inc",
-   "title": "Sales Director, Tech",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "United States",
-   "url": "https://www.comeet.com/jobs/kaltura/E2.00D/sales-director-tech/78.476",
-   "first_seen": "2026-12-11",
    "source": "ats"
   },
   {
@@ -103292,21 +103213,6 @@
    "location": "Perry Weather Office",
    "url": "https://jobs.ashbyhq.com/perryweather/12d84e8a-894f-4c41-b1b5-9510bc35e7d7",
    "first_seen": "2026-11-07",
-   "source": "ats"
-  },
-  {
-   "id": "perry-weather::Sales Director, Emerging Markets::3e68ee8e",
-   "opening_id": "perry-weather::Sales Director, Emerging Markets",
-   "company": "Perry Weather",
-   "company_id": "perry-weather",
-   "title": "Sales Director, Emerging Markets",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Perry Weather Office",
-   "url": "https://jobs.ashbyhq.com/perryweather/8ad30c38-c3c0-4866-8c74-1ffb99137c81",
-   "first_seen": "2026-12-11",
    "source": "ats"
   },
   {
@@ -145760,36 +145666,6 @@
    "source": "ats"
   },
   {
-   "id": "verkada::Enterprise Account Executive (Dallas-Fort Worth - Education)::47568336",
-   "opening_id": "verkada::Enterprise Account Executive (Dallas-Fort Worth - Education)",
-   "company": "Verkada",
-   "company_id": "verkada",
-   "title": "Enterprise Account Executive (Dallas-Fort Worth - Education)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Dallas, TX United States",
-   "url": "https://job-boards.greenhouse.io/verkada/jobs/5282307007",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
-   "id": "verkada::Enterprise Account Executive (Rio Grande Valley - LED)::5894b187",
-   "opening_id": "verkada::Enterprise Account Executive (Rio Grande Valley - LED)",
-   "company": "Verkada",
-   "company_id": "verkada",
-   "title": "Enterprise Account Executive (Rio Grande Valley - LED)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Texas, United States",
-   "url": "https://job-boards.greenhouse.io/verkada/jobs/5309868007",
-   "first_seen": "2026-12-11",
-   "source": "ats"
-  },
-  {
    "id": "verkada::Enterprise Account Executive (Toronto)::48c81a68",
    "opening_id": "verkada::Enterprise Account Executive (Toronto)",
    "company": "Verkada",
@@ -162292,6 +162168,54 @@
  ],
  "let_in": [
   {
+   "id": "eproval::Implementation Consultant::18d87f75",
+   "opening_id": "eproval::Implementation Consultant",
+   "company_id": "eproval",
+   "title": "Implementation Consultant",
+   "url": "https://www.eproval.com/careers/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "gogov::Product Manager::ed55f01e",
+   "opening_id": "gogov::Product Manager",
+   "company_id": "gogov",
+   "title": "Product Manager",
+   "url": "https://www.linkedin.com/jobs/view/4490779709/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "gogov::Sales Development Rep (Entry Level)::e218b7d3",
+   "opening_id": "gogov::Sales Development Rep (Entry Level)",
+   "company_id": "gogov",
+   "title": "Sales Development Rep (Entry Level)",
+   "url": "https://www.linkedin.com/jobs/view/4482755372/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "gogov::Software Engineer::98ef3b4a",
+   "opening_id": "gogov::Software Engineer",
+   "company_id": "gogov",
+   "title": "Software Engineer",
+   "url": "https://www.linkedin.com/jobs/view/4496659490/",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "govhost::Vice President Of Sales::a7962d4d",
+   "opening_id": "govhost::Vice President Of Sales",
+   "company_id": "govhost",
+   "title": "Vice President Of Sales",
+   "url": "https://www.govhost.com/careers",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "govsense::NetSuite Consultant::e1f42105",
+   "opening_id": "govsense::NetSuite Consultant",
+   "company_id": "govsense",
+   "title": "NetSuite Consultant",
+   "url": "https://govsense.com/careers-2/",
+   "first_seen": "2026-12-11"
+  },
+  {
    "id": "kev-group::Business Development Representative::52a1e9d9",
    "opening_id": "kev-group::Business Development Representative",
    "company_id": "kev-group",
@@ -162418,6 +162342,22 @@
    "title": "Vice President, Payments",
    "url": "https://kevgroup.com/open-positions/?gh_jid=5319157007",
    "first_seen": "2026-12-08"
+  },
+  {
+   "id": "verkada::Enterprise Account Executive (Dallas-Fort Worth - Education)::47568336",
+   "opening_id": "verkada::Enterprise Account Executive (Dallas-Fort Worth - Education)",
+   "company_id": "verkada",
+   "title": "Enterprise Account Executive (Dallas-Fort Worth - Education)",
+   "url": "https://job-boards.greenhouse.io/verkada/jobs/5282307007",
+   "first_seen": "2026-12-11"
+  },
+  {
+   "id": "verkada::Enterprise Account Executive (Rio Grande Valley - LED)::5894b187",
+   "opening_id": "verkada::Enterprise Account Executive (Rio Grande Valley - LED)",
+   "company_id": "verkada",
+   "title": "Enterprise Account Executive (Rio Grande Valley - LED)",
+   "url": "https://job-boards.greenhouse.io/verkada/jobs/5309868007",
+   "first_seen": "2026-12-11"
   }
  ]
 }

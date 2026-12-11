@@ -4673,8 +4673,8 @@
    "state": "Maryland",
    "approx_count": null,
    "companies": 18,
-   "hiring": 9,
-   "open_roles": 214
+   "hiring": 8,
+   "open_roles": 213
   },
   {
    "tag": "New York Conference of Mayors 2027",
@@ -9405,15 +9405,15 @@
  "manual_postings": 115,
  "manual_already_fetched": 3,
  "totals": {
-  "postings": 3472,
-  "quota_carrying_postings": 855,
-  "openings": 3015,
-  "quota_carrying": 709,
+  "postings": 3470,
+  "quota_carrying_postings": 853,
+  "openings": 3013,
+  "quota_carrying": 707,
   "us": 1867,
   "non_us": 477,
   "families": {
    "engineering": 538,
-   "gtm": 1105,
+   "gtm": 1103,
    "ops": 76,
    "field": 278,
    "ga": 165,
@@ -9428,10 +9428,10 @@
    "Public Safety": 487,
    "Public Works": 224,
    "Transit & Parking": 337,
-   "General Gov": 803,
+   "General Gov": 802,
    "Parks & Rec": 36,
    "K-12 Schools": 320,
-   "Utilities & Energy": 37,
+   "Utilities & Energy": 36,
    "Courts & Justice": 20,
    "Airports & Aviation": 70,
    "Health & Human Services": 438,
@@ -9445,7 +9445,7 @@
    "text": 516
   },
   "jd_read_postings": 1770,
-  "jd_unread_postings": 1702
+  "jd_unread_postings": 1700
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -23388,7 +23388,6 @@
     "on": "2026-12-11"
    },
    "seller_debut": true,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -29994,7 +29993,6 @@
     "on": "2026-12-11"
    },
    "seller_debut": true,
-   "unread_waiting": 3,
    "phase_unlisted": 3
   },
   {
@@ -36992,7 +36990,7 @@
    "source": "IACP 2026; EDUCAUSE 2026; Maryland Municipal League 2026",
    "researched": true,
    "claimed": null,
-   "unread_waiting": 279,
+   "unread_waiting": 277,
    "unlisted": {
     "b2b": 243,
     "abroad": 34
@@ -40671,7 +40669,7 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-08-18",
-   "unread_waiting": 17,
+   "unread_waiting": 16,
    "unlisted": {
     "b2b": 13
    }
@@ -86568,18 +86566,16 @@
     "Maryland Municipal League 2026"
    ],
    "conference": "Maryland Municipal League 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 4,
+   "offtopic_dropped": 5,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -86604,9 +86600,11 @@
     "kind": "listings",
     "on": "2026-12-11"
    },
-   "read_since": "2026-08-28",
-   "unread_waiting": 4,
-   "phase_unlisted": 4
+   "unread_waiting": 5,
+   "unlisted": {
+    "b2b": 4
+   },
+   "phase_unlisted": 5
   },
   {
    "id": "bell-and-howell",
@@ -150149,7 +150147,6 @@
     "on": "2026-12-11"
    },
    "seller_debut": true,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -165084,7 +165081,6 @@
     "on": "2026-12-11"
    },
    "seller_debut": true,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -166197,12 +166193,12 @@
    "researched": true,
    "claimed": null,
    "read_since": "2026-11-14",
-   "unread_waiting": 26,
+   "unread_waiting": 25,
    "unlisted": {
     "b2b": 22,
     "abroad": 3
    },
-   "phase_unlisted": 26
+   "phase_unlisted": 25
   },
   {
    "id": "kl-a",
@@ -185243,18 +185239,16 @@
     "DISTRIBUTECH 2026"
    ],
    "conference": "DISTRIBUTECH 2026",
-   "open_roles": 1,
-   "open_postings": 1,
-   "quota_roles": 1,
-   "quota_postings": 1,
-   "families": {
-    "gtm": 1
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "too few openings to read",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": null,
+   "offtopic_dropped": 1,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -185272,7 +185266,8 @@
     "kind": "listings",
     "on": "2026-12-11"
    },
-   "seller_debut": true
+   "unread_waiting": 1,
+   "phase_unlisted": 1
   },
   {
    "id": "ensight-plus-llc",
@@ -263556,38 +263551,6 @@
    "opening_locations": 1
   },
   {
-   "id": "fort-orange-press::Senior Sales Executive::f6098f39",
-   "opening_id": "fort-orange-press::Senior Sales Executive",
-   "company": "Fort Orange Press",
-   "company_id": "fort-orange-press",
-   "title": "Senior Sales Executive",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.fortorangepress.com/?post_type=job_listing&p=569",
-   "sector": "General Gov",
-   "category": "Elections",
-   "also": null,
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "sensys-gatso-group::Area Sales Manager (Nederlands, Engels & Duits)::33275b20",
    "opening_id": "sensys-gatso-group::Area Sales Manager (Nederlands, Engels & Duits)",
    "company": "Sensys Gatso Group",
@@ -312002,38 +311965,6 @@
    "opening_locations": 1
   },
   {
-   "id": "electrical-grid-monitoring::Technical Sales Director::9feb23eb",
-   "opening_id": "electrical-grid-monitoring::Technical Sales Director",
-   "company": "Electrical Grid Monitoring",
-   "company_id": "electrical-grid-monitoring",
-   "title": "Technical Sales Director",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": null,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://egm.net/careers/technical-sales-director/",
-   "sector": "Utilities & Energy",
-   "category": "Grid & Energy",
-   "also": null,
-   "first_seen": "2026-12-11",
-   "source": "ats",
-   "read_by": "page-reader",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
    "id": "boomi::SLED Partner Sales Director::41d98fce",
    "opening_id": "boomi::SLED Partner Sales Director",
    "company": "Boomi",
@@ -322464,5 +322395,9 @@
   "page read": 73,
   "blocked": 192,
   "unchecked": 114
+ },
+ "redrawn": {
+  "at": "2026-12-11T23:42:23Z",
+  "inputs": "2261750d41195e63f6962ee6015c6b5529bb9fee7fc2014167d595914552d7da"
  }
 }
