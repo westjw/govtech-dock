@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Digital Contagion: How AI Is Transforming Supply Chain Cyber Risk",
    "kind": "press",

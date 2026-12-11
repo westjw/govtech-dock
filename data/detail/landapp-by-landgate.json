@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Top States for Solar Energy",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.landapp.com/post/top-states-for-solar-energy"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-05",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.landapp.com/post/how-to-rezone-your-property-a-step-by-step-guide"
-  },
-  {
-   "date": "2026-10-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "Texas Border Wall Sparks Landowner Dispute: The Fight Over Property Lines, Land Rights and Eminent Domain",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.landapp.com/post/texas-border-wall-sparks-landowner-dispute-the-fight-over-property-lines-land-rights-and-eminent-d"
   }
  ],
  "profile": {

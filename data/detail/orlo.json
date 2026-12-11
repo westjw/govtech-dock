@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "12 Councils into Two: How Surrey Comms is Navigating Local Government Reorganisation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://orlo.tech/blog/12-councils-into-two-how-surrey-comms-is-navigating-local-government-reorganisation/"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://orlo.tech/blog/best-media-monitoring-tools-for-public-sector-organisations/"
-  },
-  {
-   "date": "2026-09-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "How Local Councils Can Use a Multi-Channel Approach to Get Trustworthy News to Communities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://orlo.tech/blog/how-local-councils-can-use-a-multi-channel-approach-to-get-trustworthy-news-to-communities/"
   }
  ],
  "profile": {

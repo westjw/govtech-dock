@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Squeezing More Out of Every Square Metre: Designing Parking in Dense Urban Sites",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transoftsolutions.com/civil-and-transportation/resources/blog/squeezing-more-out-of-every-square-metre-designing-parking-in-dense-urban-sites/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Transoft Solutions Recognised as Technology Partner as Kenya Advances iRAP Road Safety Assessments",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transoftsolutions.com/transportation-safety-operations/resources/blog/transoft-solutions-recognised-as-technology-partner-as-kenya-advances-irap-road-safety-assessments/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -8,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.transoftsolutions.com/aviation/resources/blog/transoft-aviation-2026-year-in-review/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "How to Apply AiRAP to Your Next Project with VERALYTIX Scan",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.transoftsolutions.com/transportation-safety-operations/resources/blog/how-to-apply-airap-to-your-next-project-with-veralytix-scan/"
   },
   {
    "date": "2026-12-02",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.transoftsolutions.com/civil-and-transportation/resources/blog/roundabout-works-2026-from-geometry-to-ground-truth-designing-roundabouts-that-work-in-the-field/"
-  },
-  {
-   "date": "2026-09-28",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Transoft Solutions Launches InSTRATO",
-   "kind": "product",
-   "kind_rule": "Launches",
-   "url": "https://www.transoftsolutions.com/news/transoft-solutions-launches-instrato/"
-  },
-  {
-   "date": "2026-09-16",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-27",
-   "headline": "TORUS 2026: New Update Now Available",
-   "kind": "product",
-   "kind_rule": "Update",
-   "url": "https://www.transoftsolutions.com/civil-and-transportation/resources/blog/torus-2026-new-update-now-available/"
-  },
-  {
-   "date": "2026-09-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-10",
-   "headline": "GuideSIGN 2026 is now available",
-   "kind": "product",
-   "kind_rule": "now available",
-   "url": "https://www.transoftsolutions.com/news/guidesign-2026-is-now-available/"
   }
  ],
  "profile": {

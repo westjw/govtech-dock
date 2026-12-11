@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Holiday Favorites from School Nutrition Teams",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.linq.com/blog/holiday-favorites-from-school-nutrition-teams/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.linq.com/blog/site-level-school-nutrition-profit-and-loss-running-school-cafeterias-like-a-business/"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-21",
-   "headline": "How Production-Based Purchasing Makes School Food Procurement Predictable",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.linq.com/blog/how-production-based-purchasing-makes-school-food-procurement-predictable/"
   }
  ],
  "profile": {

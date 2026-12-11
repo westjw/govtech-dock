@@ -1,0 +1,32 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Reportwell offers a software platform aimed at addressing compliance and operational complexity for schools, agencies, authorizers, counties, and districts. The platform consolidates workflows, documents, and processes into one system rather than requiring separate tools. Two distinct products are offered, one for operational workflows and one for legal and regulatory intelligence.",
+   "The company was founded by people with backgrounds as education agency leaders and school founders, who built the software to address problems they experienced firsthand. The leadership team includes former school leaders, state agency board members, copyeditors, and policy experts."
+  ],
+  "quote": {
+   "text": "Consolidate your workflows, documents, and processes into a single, integrated platform that works together.",
+   "url": "https://www.reportwell.io/"
+  },
+  "sources": [
+   {
+    "url": "https://www.reportwell.io/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.reportwell.io/company",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.reportwell.io/"
+   ],
+   [
+    "https://www.reportwell.io/company"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

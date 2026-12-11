@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-01",
+   "headline": "What's New in ClassLink: Device-Level Login for macOS and CSV Uploads for OneData",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.classlink.com/blog/classlink-products-dec-2026"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -8,15 +17,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.classlink.com/blog/partnering-with-classlink-dec-2026"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "What's New in ClassLink: Device-Level Login for macOS and CSV Uploads for OneData",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.classlink.com/blog/classlink-products-dec-2026"
   },
   {
    "date": "2026-12-01",

@@ -1,0 +1,33 @@
+{
+ "profile": {
+  "paragraphs": [
+   "HomeBoost sells a DIY home energy assessment kit that homeowners order to scan their own homes for energy leaks, missing insulation, and inefficient appliances. The kit includes lent professional-grade tools, a prepaid return envelope, and unlimited access to the HomeBoost app to scan appliances, HVAC, and water heaters. Submitted scans are reviewed by BPI-Certified Home Energy professionals who produce a personalized report with DIY fixes and contractor recommendations.",
+   "Beyond the consumer kit, HomeBoost offers software aimed at professional auditors to automate reports and scale their crews. HomeBoost also pitches a program to modernize energy efficiency offerings for organizations seeking to increase customer engagement at scale."
+  ],
+  "quote": {
+   "text": "Save 10% or more on your home energy bills",
+   "url": "https://www.homeboost.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.homeboost.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.homeboost.com/products/boostbox",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.homeboost.com/",
+    "https://www.homeboost.com/products/boostbox"
+   ],
+   [
+    "https://www.homeboost.com/"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

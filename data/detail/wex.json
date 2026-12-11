@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "What is a dependent care FSA?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.wexinc.com/resources/blog/what-is-a-dependent-care-fsa/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "index-text",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.wexinc.com/resources/blog/wex-earns-three-2026-marcom-awards-including-platinum-for-social-media-and-influencer-marketing/"
-  },
-  {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-11-19",
-   "headline": "How can businesses encourage suppliers to accept virtual card payments?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.wexinc.com/resources/blog/virtual-cards-5-ways-to-fast-track-supplier-enablement/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "What Does an ICS Trained FEMA Certified Support Team Actually Do?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bcgeng.com/blog/ics-trained-fema-certified-support"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bcgeng.com/blog/gis-emergency-management-what-it-is-and-why-it-matters"
-  },
-  {
-   "date": "2026-11-05",
-   "date_source": "index-text",
-   "first_seen": "2026-11-06",
-   "headline": "Why GIS Software for Emergency Management Is Critical for Modern Incident Response",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bcgeng.com/blog/gis-software-for-emergency-management-why-it-is-critical"
   }
  ],
  "profile": {

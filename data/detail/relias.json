@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "7 Direct Support Professional Skills You Need to Succeed as a DSP",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Supporting the Healthcare Workforce During the Busiest Season",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "How to Become a Trauma-Informed Workplace",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Disability and Suicide: Why They\u2019re Linked and How to Help",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "How to Implement Behavioral Health Compliance Best Practices",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "Crisis Response Planning: A Guide for Behavioral Health Providers",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "How to Conduct Preference Assessments in ABA Settings",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Autism Social Skills Training: Evidence-Based Strategies and Examples",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Help Your Clients Get the Most Out of ABA Parent Training",
    "kind": "press",

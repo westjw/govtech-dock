@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "EM1 provides an agentic AI assistant that builds a to-do list and works through planning tasks step by step. The assistant grounds its answers in a knowledge base, an EM1 library, and vetted web sites. EM1 also maintains a doctrine and lessons-learned library with standards, examples, and templates for the field.",
+   "The platform offers AI-assisted plan reviews and compliance checks against pre-built crosswalks for emergency operations plans, hazard mitigation plans, school safety, and Tier 2 reporting. Reviews keep a human in the loop, allowing status adjustments and notes, with exports to PDF for sharing or meeting statutory audit requirements. Union County's emergency management director used the crosswalk feature to compare municipal plans against county templates in seconds rather than hours."
+  ],
+  "quote": {
+   "text": "The go-to\u00a0place to find doctrine, standards, examples, and templates.",
+   "url": "https://em1.com/"
+  },
+  "sources": [
+   {
+    "url": "https://em1.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://em1.com/customers",
+    "fetched_on": null
+   },
+   {
+    "url": "https://em1.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://em1.com/customers/union-county-plan-modernization-2",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://em1.com/"
+   ],
+   [
+    "https://em1.com/",
+    "https://em1.com/customers/union-county-plan-modernization-2"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

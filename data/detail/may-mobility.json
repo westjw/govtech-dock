@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "New May Mobility Study Finds 65% of U.S. Consumers Believe Autonomous Vehicles Are as Safe as or Safer Than Human Drivers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://maymobility.com/en/news/new-may-mobility-study-finds-65-of-u-s-consumers-believe-autonomous-vehicles-are-as-safe-as-or-safer-than-human-drivers"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "near-h1",
    "first_seen": "2026-11-17",
@@ -98,15 +107,6 @@
    "kind": "funding",
    "kind_rule": "Business Combination",
    "url": "https://maymobility.com/en/resources/may-mobility-and-acp-holdings-acquisition-corp-business-combination-investor-presentation"
-  },
-  {
-   "date": "2026-09-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-28",
-   "headline": "WildCity: An AV\u2019s Digital Proving Ground",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://maymobility.com/posts/wildcity-an-avs-digital-proving-ground/"
   }
  ],
  "profile": {

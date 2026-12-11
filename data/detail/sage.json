@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-10",
    "headline": "EHR to general ledger reconciliation for behavioral health",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-07",
    "headline": "Healthcare finance system readiness: reporting, process, or software?",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-07",
    "headline": "How Morning Brew Inc. moves to a two-day close as it scales",
    "kind": "press",

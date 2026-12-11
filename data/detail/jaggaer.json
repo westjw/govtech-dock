@@ -1,6 +1,42 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "4 Benefits of Greater Procurement Visibility Across the Workflow in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/procurement-visibility-benefits"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Procurement vs. Purchasing: What\u2019s the Difference?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/procurement-vs-purchasing"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Comparing Supply Chain AI Agents in 2027: Where Do Platforms Draw the Line on Autonomy?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/supply-chain-ai-agents"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "AI Direction in Source-to-Pay: Where the Industry Is Actually Heading in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jaggaer.com/blog/ai-in-source-to-pay"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jaggaer.com/blog/procurement-orchestration-definition-examples"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "Supplier Performance Management Solutions: 2027 Guide to Trends, Scorecards and AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/supplier-performance-management-solutions"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Intake to Procure Explained: From Request to Purchase Order in Five Steps",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/intake-to-procure-explained"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Intake to Procure vs Procure to Pay: What Is the Difference?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/intake-to-procure-vs-procure-to-pay"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Turnaround, CapEx, and Supplier Risk: Procurement\u2019s New Priorities for Gulf Petrochemical Producers",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jaggaer.com/blog/gulf-petrochemical-procurement-priorities"
   }
  ],
  "profile": {

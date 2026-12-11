@@ -10,7 +10,7 @@
    "url": "https://www.bibliotheca.com/blog/ai-for-librarians-use-cases/"
   },
   {
-   "date": "2026-09-25",
+   "date": "2026-09-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "RFID in Libraries: What Changes After Conversion",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-08-24",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Inside Mesa Gateway, the World\u2019s Best New Public Library",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-07-29",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Writing an AI Policy: What Worked at Two Libraries",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-07-13",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Inside ALA 2026: What We Saw and Heard in Chicago",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-07-09",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Building Community Before the Challenge Arrives",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-06-23",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Koha RFID Integration: Faster Circulation Workflows at the Library Desk",
    "kind": "press",

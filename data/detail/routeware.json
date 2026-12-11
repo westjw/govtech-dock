@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-04",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Food Waste Collection Rounds Only Pay Off When the Caddies Come Out",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Waste Management Dispatch Software Puts the Whole Day on One Live Board",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-11-24",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-30",
    "headline": "Route Dispatching in Waste Collection: How Live Tracking and AI Analytics Help Dispatchers",
    "kind": "press",

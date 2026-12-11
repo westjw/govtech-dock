@@ -1,13 +1,67 @@
 {
  "news": [
   {
+   "date": "2026-11-20",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "BM Technologies and Socure expand partnership to help more aid reach real students",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socure.com/blog/bm-technologies-socure-partnership-idv-plus"
+  },
+  {
+   "date": "2026-11-18",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "AI companion growth depends on getting age assurance right",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socure.com/blog/ai-companion-law-age-assurance"
+  },
+  {
+   "date": "2026-11-17",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "What is know your agent (KYA)? How to verify AI agents",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socure.com/blog/know-your-agent"
+  },
+  {
    "date": "2026-11-10",
    "date_source": "json-ld",
    "first_seen": "2026-11-10",
-   "headline": "AI Shopping Agents on Black Friday: Your Best Customer May Look Like a Bot",
+   "headline": "AI shopping agents on Black Friday: Your best customer may look like a bot",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.socure.com/blog/ai-shopping-agents-on-black-friday"
+  },
+  {
+   "date": "2026-11-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "It took one fake recruiter to reach billions in Binance wallets",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socure.com/blog/binance-hack-fake-recruiter"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "SAFE for Kids Act: Age assurance beyond social media",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socure.com/blog/safe-for-kids-act-age-assurance"
+  },
+  {
+   "date": "2026-11-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "The next marketplace customer isn't human. It\u2019s an AI agent.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socure.com/blog/agentic-commerce-ai-agent-trust"
   },
   {
    "date": "2026-10-27",
@@ -19,22 +73,40 @@
    "url": "https://www.socure.com/blog/introducing-agent-intelligence"
   },
   {
-   "date": "2023-12-20",
+   "date": "2026-10-20",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "Socure Experts Forecast 2024 Industry Trends",
+   "first_seen": "2026-12-11",
+   "headline": "Fight fraud globally without rebuilding your strategy market by market",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.socure.com/blog/socure-experts-forecast-2024-industry-trends"
+   "url": "https://www.socure.com/blog/fight-fraud-globally-phone-email-riskscores"
   },
   {
-   "date": "2023-10-26",
+   "date": "2026-10-13",
    "date_source": "json-ld",
-   "first_seen": "2026-11-19",
-   "headline": "The Fraud Next Door: Confronting the True Scale of First-Party Fraud",
+   "first_seen": "2026-12-11",
+   "headline": "The fraud already inside your accounts is burning up millions",
    "kind": "press",
    "kind_rule": null,
-   "url": "https://www.socure.com/blog/confronting-the-true-scale-of-first-party-fraud"
+   "url": "https://www.socure.com/blog/fraud-already-inside-your-accounts-is-burning-up-millions"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "FinCEN clarifies digital ID for CIP: How Socure is putting mDL verification to work",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.socure.com/blog/fincen-digital-id-cip-guidance"
+  },
+  {
+   "date": "2026-10-13",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Introducing DocV Omega: Verify the identity, not just the ID.",
+   "kind": "product",
+   "kind_rule": "Introducing",
+   "url": "https://www.socure.com/blog/docv-omega-contextual-document-verification"
   }
  ],
  "profile": {

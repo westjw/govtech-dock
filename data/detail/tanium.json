@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Fighting AI with AI: What ARTEX Taught Us About Machine-Speed Attacks",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/blog/fighting-ai-with-ai-artex-machine-speed-attacks"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Real time, at real scale.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.tanium.com/blog/sccm-real-time-at-scale"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -13,7 +31,7 @@
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
-   "headline": "TeamViewer (CVE-2026-125690): How Tanium Helps You Find and Patch Every Instance",
+   "headline": "Critical TeamViewer flaw (CVSS 10.0) allows remote code execution. Find and patch every instance.",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/teamviewer-cve-2026-125690-find-and-patch-every-instance"
@@ -40,7 +58,7 @@
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
-   "headline": "The post-quantum clock just sped up. Start by finding every certificate.",
+   "headline": "The post-quantum clock just sped up. Start with what you have.",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.tanium.com/blog/post-quantum-clock-start-with-what-you-have"
@@ -89,24 +107,6 @@
    "kind": "product",
    "kind_rule": "Launches",
    "url": "https://www.tanium.com/press-releases/tanium-launches-agentsight-to-observe-and-govern-ai-across-endpoints"
-  },
-  {
-   "date": "2026-11-13",
-   "date_source": "card-date",
-   "first_seen": "2026-11-13",
-   "headline": "Tanium Converge 2026 Brings Global IT and Cybersecurity Leaders Together to Accelerate the Journey from Reactive to Autonomous",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/press-releases/tanium-converge-2026-brings-global-it-and-cybersecurity-leaders-together"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-12",
-   "headline": "Real time isn't a setting, it's a design.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.tanium.com/blog/sccm-real-time"
   }
  ],
  "profile": {

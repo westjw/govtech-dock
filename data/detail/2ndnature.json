@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Automate MS4 Reporting with Dashboards and Annual Report Tools",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.2ndnaturewater.com/blog/automate-ms4-reporting-with-dashboards-and-annual-report-tools/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.2ndnaturewater.com/blog/reduce-ms4-reporting-workload-with-better-record-systems/"
-  },
-  {
-   "date": "2026-11-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Troubleshoot Stormwater Reporting Data for Accurate Records",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.2ndnaturewater.com/blog/troubleshoot-stormwater-reporting-data-for-accurate-records/"
   }
  ],
  "profile": {

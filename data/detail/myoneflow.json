@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "New Data: What State Workforce CIOs Are Prioritizing in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/new-data-what-state-workforce-cios-are-prioritizing-in-2027"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/medicaid-snap-work-requirements-workforce-boards"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-03",
+   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
   },
   {
    "date": "2026-11-26",
@@ -44,15 +62,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/government-case-management-software-security-requirements"
-  },
-  {
-   "date": "2026-11-06",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Part 30 Apprenticeship Rule: 5 Changes for Sponsors by",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/part-30-apprenticeship-rule"
   },
   {
    "date": "2026-10-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.myoneflow.com/blog/workforce-outcomes-tracking-measure-what-matters"
-  },
-  {
-   "date": "2026-08-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Braided Funding vs. Blended Funding: How Workforce Organizations Track, Manage, and Scale Multiple Grants",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.myoneflow.com/blog/braided-funding-guide-for-workforce-development"
   }
  ],
  "profile": {

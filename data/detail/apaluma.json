@@ -1,0 +1,39 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Apaluma maintains a single live record per site for major energy and infrastructure projects, covering the span from initial application through ongoing operations. The record draws together permits, environmental studies, map layers and monitoring reports, each cited to its source. Real-time environmental monitoring from a site is transmitted directly to regulators as part of this record.",
+   "The platform is built on ArcGIS technology from Esri and pulls in public records from sources such as county assessors, HIFLD, FEMA, EPA, USFWS, USGS and state environment departments. The company states the platform is currently live with state environmental and regulatory agencies. It describes the shared record as a common source of evidence for developers, regulators and communities."
+  ],
+  "quote": {
+   "text": "Apaluma maintains a single live record per site, with every permit, environmental study, map layer, and monitoring report cited to its source.",
+   "url": "https://www.apaluma.com/about"
+  },
+  "sources": [
+   {
+    "url": "https://www.apaluma.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.apaluma.com/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.apaluma.com/platform",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.apaluma.com/",
+    "https://www.apaluma.com/platform"
+   ],
+   [
+    "https://www.apaluma.com/",
+    "https://www.apaluma.com/about",
+    "https://www.apaluma.com/platform"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

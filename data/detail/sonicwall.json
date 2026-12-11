@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "SonicWall sells firewalls designed for businesses of every size, from small offices to large enterprises. The firewall lineup spans the TZ Series for small to mid-size business or branch offices, the NSa Series, the NSsp Series for large distributed enterprises and data centers, and the NSv virtual firewall series for hybrid and multi-cloud environments.",
+   "SonicWall positions its products for SMBs, managed service providers, and IT teams managing hybrid environments. A centralized console called SonicWall Unified Management lets IT teams and MSPs manage firewalls, switches, endpoints, and access points from one place."
+  ],
+  "quote": {
+   "text": "SonicWall is a partner-first unified cybersecurity portfolio that helps SMBs, MSPs, and IT teams consolidate network, endpoint, cloud, and threat response across hybrid environments",
+   "url": "https://www.sonicwall.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.sonicwall.com/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sonicwall.com/products/sonicwall-unified-management",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sonicwall.com/products/firewalls",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.sonicwall.com/solutions/use-cases/hybrid-mesh-firewall",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.sonicwall.com/products/firewalls"
+   ],
+   [
+    "https://www.sonicwall.com/",
+    "https://www.sonicwall.com/products/sonicwall-unified-management"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

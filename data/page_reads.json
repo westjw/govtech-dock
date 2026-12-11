@@ -19,7 +19,7 @@
  },
  "2getthere": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "7e33f0883d483bf6630602d3a3a3786fb4b375183d7cdcfdc5708f8f35d0df81",
   "kind": "listings",
@@ -93,7 +93,7 @@
  },
  "abre": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "d92e090a538f41b6e0db9d0e1eae0b68a863da53343f60d411cc704120b9d3aa",
   "kind": "listings",
@@ -104,7 +104,7 @@
     "url": "https://jobs.abre.com/regional-account-executive-2/"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://jobs.abre.com/",
   "via": "drawn"
  },
@@ -121,12 +121,12 @@
  },
  "accesse11": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "77b1ecb2afad319f2e6d90779adf34717779e21b222611717c7b164a69b913d0",
   "kind": "none_posted",
   "roles": [],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://accesse11.com/careers/",
   "via": "drawn",
   "why": "quoted"
@@ -210,7 +210,7 @@
  },
  "adsystech": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "cce57e0f55a9a61d5b5793a78949ea6ce80366365a454b0d14d4b231408a1089",
   "kind": "listings",
@@ -296,7 +296,7 @@
  },
  "airbadge": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "0238810df61c30fdeacef0fdd6e28387b2ee919568c1c9e2d8ed1cdcd0c0edf8",
   "kind": "listings",
@@ -329,7 +329,7 @@
  },
  "alcatraz": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "8036fafa109284a1a4a5b51971e4e8fa0d7b2b5bddeca76dcb637b5e16fc347a",
   "kind": "listings",
@@ -356,7 +356,7 @@
  },
  "alden-systems": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "4ec579740f7123409625167bfe5430ee673020e1647366abb1acd9f2e3d390fa",
   "kind": "listings",
@@ -396,7 +396,7 @@
  },
  "altumint-inc": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "ed308413906222bd65c976013aa9f667b0cb080a88dde714e2f28dabff8ac3a0",
   "kind": "listings",
@@ -458,7 +458,7 @@
  },
  "aquanuity-inc": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "08c4185a9ce9aa94ec3db214ff1798ef796ca0e87e0e81f87e00345b862f5c30",
   "kind": "listings",
@@ -485,7 +485,7 @@
  },
  "aquasight": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "e51da69e8917d5e79a17fc260454d2a41fd2208257304a3aa494cf6dbe2493a1",
   "kind": "listings",
@@ -528,7 +528,7 @@
  },
  "assaia-international": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "f4adc661a2b4576b9b02352ab13e4bb90a916550d0d08e196f9e7fc12fb6331b",
   "kind": "listings",
@@ -585,7 +585,7 @@
  },
  "atac-corporation": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "0ad07be53257811805a30a2173b70683cea89eb0d74a493302baad4817c5dd95",
   "kind": "listings",
@@ -602,7 +602,7 @@
  },
  "athena-security": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "30ccb207a4511fd716adf50f74268be982972fd74cafc923dcad8ac83640c5b9",
   "kind": "listings",
@@ -677,24 +677,19 @@
   "why": "the page has lines that read as job titles"
  },
  "attenti": {
-  "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
   "dropped": 0,
-  "hash": "ed113cda2a3c4fa5a548139be5eed68fe00bcaaeceb7341f223d4261a2e7bdbc",
+  "hash": "0845ccd0b21824f2c46b8cfafa350d717eb69b5d40301ac406e009646344b3f2",
   "kind": "listings",
   "roles": [
    {
     "location": "ISRAEL - Tel Aviv-Yafo, Tel Aviv District",
     "title": "Database Administrator",
     "url": "https://www.attentigroup.com/careers/database-administrator/"
-   },
-   {
-    "location": "ISRAEL - Tel Aviv-Yafo, Tel Aviv District",
-    "title": "Database Administrator",
-    "url": "https://www.attentigroup.com/careers/database-administrator-2/"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://attentigroup.com/careers",
   "via": "plain"
  },
@@ -723,7 +718,7 @@
  },
  "avail-technologies": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "c527e26a915a7eff931a0ee77ff17d45d9abc3fcbc866a6f76d01b84fffa9dba",
   "kind": "listings",
@@ -787,7 +782,7 @@
  },
  "ballotready": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "20d95e110b99b26e215fb7cc7aba8c69873ca8e3d8c173db26cec9edfd1f7735",
   "kind": "listings",
@@ -816,7 +811,7 @@
  },
  "basemap": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "b84288d5288e0df659232648fea5a0e64d2275e05eb9301e901e854561feca5d",
   "kind": "listings",
@@ -843,10 +838,10 @@
   "via": "drawn"
  },
  "beam-global": {
-  "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
   "dropped": 0,
-  "hash": "b45f7c6c9e493922c28f1ce6b90865f0a9f154373f16be7d6dad55562b8e7ec8",
+  "hash": "cd0207213ab1187c2f88a9e443bc38fc1930261a4f43025787d0f3306b7e84a9",
   "kind": "listings",
   "roles": [
    {
@@ -855,7 +850,7 @@
     "url": "https://beamforall.com/careers/sales-executive/"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://beamforall.com/careers",
   "via": "plain"
  },
@@ -962,7 +957,7 @@
  },
  "blitz": {
   "asked": "2026-12-09",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "a4989f302e956c3cd673197a84810fceb86e16b479db3bfde89955048683d6c2",
   "kind": "listings",
@@ -973,7 +968,7 @@
     "url": "https://blitzpermits.ai/careers"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://blitzpermits.ai/careers",
   "via": "drawn"
  },
@@ -1165,7 +1160,7 @@
  },
  "canibuild": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "89a4be55fe72b77264ad342119ad4337c391c62a2666d8587c079faf766ac849",
   "kind": "listings",
@@ -1186,7 +1181,7 @@
     "url": "https://apply.workable.com/j/4CAB063014"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://canibuild.com/en-us/careers",
   "via": "drawn"
  },
@@ -1203,7 +1198,7 @@
  },
  "cardinality-ai": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "a60c2661580a81be401a82b6fa20f5a0c34f9e714577166bf377c1a947991398",
   "kind": "listings",
@@ -1517,7 +1512,7 @@
  },
  "cobblestone-software": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "1ec8eee5065332330e1545409ae5577dff64c9f1904d9e9c7a2c2b7f42cebdc0",
   "kind": "listings",
@@ -1548,7 +1543,7 @@
     "url": "https://www.indeed.com/viewjob?jk=86378846f7ea9d50"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://www.cobblestonesoftware.com/company/careers",
   "via": "drawn"
  },
@@ -1566,7 +1561,7 @@
  },
  "collective-data": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "0086df30efbc14e7368f13be8123320f0e76fbadc0798afaa07f40b55607b964",
   "kind": "listings",
@@ -1593,7 +1588,7 @@
  },
  "colorado-time-systems": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "d9b67264dfea1086cafc68be06898364fdf4d6f699d639d79710c7b8f5904c55",
   "kind": "listings",
@@ -1615,7 +1610,7 @@
  },
  "common-sense-ai": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "cb016cada039b690c2b04d43a798c2c819c3a494a3127bcd8d8850cbd1062a86",
   "kind": "listings",
@@ -1631,7 +1626,7 @@
     "url": "https://www.commonsensetech.ai/careers"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://www.commonsensetech.ai/careers",
   "via": "drawn"
  },
@@ -1682,7 +1677,7 @@
  },
  "connixt": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "b5a56daccb76033a62567a94c13b41d55560553083db316258eea08ac889fc6e",
   "kind": "listings",
@@ -1693,7 +1688,7 @@
     "url": "https://www.connixt.com/careers/sales-executive/"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://www.connixt.com/careers",
   "via": "drawn"
  },
@@ -1732,7 +1727,7 @@
  },
  "correctek-inc": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "3e9e16ade3465bad7fc297c1f86953e992e227c38743d0b9200665fe2e6866dc",
   "kind": "listings",
@@ -1766,7 +1761,7 @@
  },
  "corveris": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "88b602daa93997e39d6a920d3ae5209901268c1c36a52269c059b206467d7f76",
   "kind": "listings",
@@ -1805,12 +1800,17 @@
   "why": "the page has lines that read as job titles"
  },
  "courtreserve": {
-  "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
   "dropped": 0,
-  "hash": "7d0327af529f98bacc57253e19f4a1aa9020786712475c0e8e28716157003934",
+  "hash": "7f98bde4aa4eca46ddab47d0ff7d42fe6b6f8eb8afb0252490266828dcd73ab9",
   "kind": "listings",
   "roles": [
+   {
+    "location": "",
+    "title": "Business Development Representative - Birmingham",
+    "url": "https://courtreserve.com/about/"
+   },
    {
     "location": "",
     "title": "Event & Tradeshow Manager (Marketing)",
@@ -1825,20 +1825,15 @@
     "location": "",
     "title": "Director of Partnerships & Integrations",
     "url": "https://courtreserve.com/about/"
-   },
-   {
-    "location": "",
-    "title": "Business Development Representative - Birmingham",
-    "url": "https://courtreserve.com/about/"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://courtreserve.com/about",
   "via": "drawn"
  },
  "courtsmart": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "521add9c6b2ff1872e17aabd454f2b611817b62c67572c2bcadd51efc970bcca",
   "kind": "listings",
@@ -1967,7 +1962,7 @@
  },
  "cyberfox": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "98fa5f638a36836b1b1346bdd57d4aaffabed4c6aac6eb24641e8052a4106553",
   "kind": "listings",
@@ -2020,12 +2015,12 @@
  },
  "damarel-systems-international": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "ff2f4cc585965bab47e2ac47994cebab3861ea52932542c1d8b074936d34dc8a",
   "kind": "none_posted",
   "roles": [],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://www.damarel.com/careers/",
   "via": "drawn",
   "why": "quoted"
@@ -2043,7 +2038,7 @@
  },
  "darwin-ai": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "e7b01f0975e5b9d0462da594609fc87b473e6e6cf5525e2e735b9ae7510f5654",
   "kind": "listings",
@@ -2098,7 +2093,7 @@
  },
  "deccan-international": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "adf388f9047756427f147644a16e0254cd18c34c708998180e88eed4b592fc35",
   "kind": "listings",
@@ -2119,7 +2114,7 @@
     "url": "https://deccanintl.com/who-we-are/careers/"
    }
   ],
-  "tried": "2026-12-10",
+  "tried": "2026-12-11",
   "url": "https://deccanintl.com/who-we-are/careers/",
   "via": "drawn"
  },
@@ -2159,7 +2154,7 @@
  },
  "deleteme": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "c41fd790eca8c2f37bd558d32beb7363297f42d3afc0ccdc5e2876099e8347f6",
   "kind": "listings",
@@ -2181,7 +2176,7 @@
  },
  "delta-bravo-ai": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "2a11b98eb227dddbd86e04d0c79d3db55dff901846a4291f9edabe919036f930",
   "kind": "listings",
@@ -2226,7 +2221,7 @@
  },
  "detect-inc": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 1,
   "hash": "b0ea816f3f3e5573a87d4db773fabd186c757809e7adee4a603c92047f51d246",
   "kind": "listings",
@@ -2309,7 +2304,7 @@
  },
  "divot-assets": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "1e1c420a3cfb504d5c5fa1dd4ec8a0fb6c404642007d13d193556729bd467184",
   "kind": "listings",
@@ -2352,7 +2347,7 @@
  },
  "doorman": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "ae62db49913faee69cf3ed73da77ac148bc477b39c2d3c3cfafb83cdbdb83ce0",
   "kind": "listings",
@@ -2384,7 +2379,7 @@
  },
  "druid-ai": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "6e794c7ec3001a7c35ba9238f4f9482fb02003fdbb7695084e9c81a873112b49",
   "kind": "listings",
@@ -2401,7 +2396,7 @@
  },
  "dryad-networks": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "fa97332922c663077f4bf91d053ef48cd0b280dfac40650981d09c4c9bc8b7be",
   "kind": "listings",
@@ -2429,7 +2424,7 @@
  },
  "e-plansoft": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "7f1d5291e5bd67822c616f9a0b1b19a434e126a3cefbaa8213ba85beacc780c9",
   "kind": "listings",
@@ -2456,7 +2451,7 @@
  },
  "e-ring-software-solutions-inc": {
   "asked": "2026-12-10",
-  "checked": "2026-12-10",
+  "checked": "2026-12-11",
   "dropped": 0,
   "hash": "e3579971173d8b3e4dd5c1b698b311c9d1ade438167b65611966166c93c42e5b",
   "kind": "listings",
@@ -2495,6 +2490,1333 @@
   "roles": [],
   "tried": "2026-12-10",
   "url": "https://easymetering.com/careers/",
+  "via": "drawn"
+ },
+ "ebridge-procurement": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "c859b3a831ec83b3ded4837e1eb3cd5297f09682d48114d28c83eeee9b8a2a64",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Business Development Manager",
+    "url": "https://www.ebridgeglobal.com/Business-Development-Manager-KY-IN-OH"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.ebridgeprocurement.com/about/careers",
+  "via": "plain"
+ },
+ "eco-counter": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "4a198b7ae4b1bab0980125467efed010ba9f5f6b8fc16024fe7f83a756be6598",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.eco-counter.com/about-us/careers-us/",
+  "via": "drawn"
+ },
+ "ecolane": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "49ed0758aa4e559d55c038f89e48362f5758806a3cd0f9193626b73da2eadf81",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.ecolane.com/about-ecolane/careers",
+  "via": "drawn"
+ },
+ "economic-impact-catalyst": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "a24208505b708c798873069b144c9cf7de095a774cf6035ccb64c54e110b585b",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.economicimpactcatalyst.com/careers",
+  "via": "drawn"
+ },
+ "ecourtdate": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "a0d34474faae12b997572dca962ac997e97eec186432da4cd4d6ea14e5630bcd",
+  "kind": "none_posted",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://ecourtdate.com/careers",
+  "via": "drawn",
+  "why": "quoted"
+ },
+ "ecube-labs": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "ffc84f1fbe51f9310aee5ee92b6e5154f4eb761ad773f1f3a5e4c294834b75b9",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.ecubelabs.com/careers/",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "edgital": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "32d7a981e288d841ea16a4feaff32d6f6900f8a3429815e9e0a6abf4049b59df",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Civil Engineer Transportation Infrastructure – Digital Roads & Smart City (m/f/d)",
+    "url": "https://www.hochtief.de/karriere/jobboerse/stellenbeschreibung?jobId=25638&jobTitle=Projektmanager%20digitale%20Stra%C3%9Feninfrastruktur%20(m%2Fw%2Fd)"
+   },
+   {
+    "location": "",
+    "title": "Civil Engineer Transportation Infrastructure & Product Requirements Manager (m/f/d)",
+    "url": "https://www.hochtief.de/karriere/jobboerse/stellenbeschreibung?jobId=26995&jobTitle=Bauingenieur%20Verkehrswesen%20%26%20Product%20Requirements%20Manager%20(m%2Fw%2Fd)"
+   },
+   {
+    "location": "",
+    "title": "Director Global GtM Strategy (m/f/d)",
+    "url": "https://www.hochtief.de/karriere/jobboerse/stellenbeschreibung?jobId=26460&jobTitle=Director%20Global%20GtM%20Strategy%20(m%2Fw%2Fd)"
+   },
+   {
+    "location": "",
+    "title": "Engineering Operations Engineer (m/f/d)",
+    "url": "https://www.hochtief.com/careers/job-search/job-description?jobId=27184&jobTitle=Engineering%20Operations%20Engineer%20(d%2Fm%2Fw)"
+   },
+   {
+    "location": "",
+    "title": "Applied AI Engineer / Machine Learning Engineer (m/f/d)",
+    "url": "https://www.hochtief.de/karriere/jobboerse/stellenbeschreibung?jobId=26990&jobTitle=Applied%20AI%20Engineer%20%2F%20Machine%20Learning%20Engineer%20(m%2Fw%2Fd)"
+   },
+   {
+    "location": "",
+    "title": "Working Student Sales / Business Development at EDGITAL – SaaS / B2B (m/f/d)",
+    "url": "https://www.hochtief.de/karriere/jobboerse/stellenbeschreibung?jobId=26490&jobTitle=Werkstudent%20Sales%2FVertrieb%20bei%20EDGITAL%20-%20SaaS%2FB2B%20(d%2Fm%2Fw)"
+   },
+   {
+    "location": "",
+    "title": "Sales Manager SaaS (m/f/d)",
+    "url": "https://www.hochtief.de/karriere/jobboerse/stellenbeschreibung?jobId=26750&jobTitle=Sales%20Manager%20SaaS%20(m%2Fw%2Fd)%20"
+   },
+   {
+    "location": "",
+    "title": "Quality Assurance Engineer (m/f/d)",
+    "url": "https://www.hochtief.de/karriere/jobboerse/stellenbeschreibung?jobId=26964&jobTitle=Quality%20Assurance%20Engineer%20(m%2Fw%2Fd)"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://edgital.io/en/career/",
+  "via": "plain"
+ },
+ "edmi": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "abf2a1e1c6c46eb31cd80b602a7a104dd54859e0d05824fc0d1a26f4b78d3728",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.edmi-meters.com/careers/",
+  "via": "drawn"
+ },
+ "edmo": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "8f8fa194d7e9760b357475390e8017917b9051145213f0e8f22607bb12855ebc",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://goedmo.com/career/",
+  "via": "drawn"
+ },
+ "efficientip": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "3022b6f8a79ddf4461e7b3c4636e94cd799b7d3496a3961cbe808e91c825ca31",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://efficientip.com/careers/",
+  "via": "drawn"
+ },
+ "effigov": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "c16d1ae999ff9492199ed223ecd3d9ac229b9cd49685d8c1f87ddcaa67b4fcd6",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "San Francisco, CA, US",
+    "title": "Founding Engineer",
+    "url": "https://www.ycombinator.com/companies/effigov/jobs/ZtQu2FO-founding-engineer"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.effigov.com/careers",
+  "via": "plain"
+ },
+ "ekin-smart-city-technologies": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "560a72ad5d6f117eb9ca513375388fe786dd07f19648e210359baab250d8dfd6",
+  "kind": "not_a_careers_page",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.ekin.com/about/jobs",
+  "via": "drawn"
+ },
+ "electrical-grid-monitoring": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "06f0afc8e579621acc503899b69f5c2827b366cfe06e50eb751bafaa5a4de3cd",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Technical Sales Director",
+    "url": "https://egm.net/careers/technical-sales-director/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://egm.net/careers/",
+  "via": "plain"
+ },
+ "electro-scan": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "f9ad32e9cede697145f2ba0672ec600ffa495f200d73285305551a631d80fda9",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.electroscan.com/careers",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "eleos-health": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "58ddbda074a96b35a7b64f491ed238a5b2ff4876339f96fcc19f17a51da104b5",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://eleos.health/career/",
+  "via": "drawn"
+ },
+ "emerge-knowledge": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "8ece4fa0db2e32e38ecd9448b5be6813b9bc57dcc87c7e6536bd0e86ca449d5f",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.re-trac.com/careers/",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "empyrean": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "757bac854e9f478e4e741162db01490573fc94860e1e96a7d59261049cb27c2a",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://goempyrean.com/company/careers",
+  "via": "drawn"
+ },
+ "encartele": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "a1adee18fe727463e2d2449b0c6fb70cb22793e24561dc1842cd6919d6648c1a",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.encartele.net/careers",
+  "via": "drawn"
+ },
+ "engage-by-cell": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "a56c3cde456b2c09c94b9e3cabf100031ff616f0206248a9b5cecb627edcd425",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Outside Tech Sales Consultant",
+    "url": "https://www.engagebycell.com/careers"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.engagebycell.com/careers",
+  "via": "plain"
+ },
+ "enkon-information-systems-inc": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "b70fd19cab77e2c62e8d01f359c168f92c44887dda8e7c0ee3fbec820cbc91a4",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.enkon.com/career",
+  "via": "drawn",
+  "why": "a link leads to a document"
+ },
+ "ensight-technologies": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "666de5007542476894c54104e768d489aad4a6d666c0ec29f36e44036918216b",
+  "kind": "not_a_careers_page",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.ensight-technologies.com/careers",
+  "via": "drawn"
+ },
+ "entrinsik-inc": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "916e29500dfb1a89273fb6d4ecd7d76ee25e01a942d04f9d977b1fd602795478",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Raleigh, NC",
+    "title": "ERP Report Analyst",
+    "url": "https://www.entrinsik.com/careers/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://entrinsik.com/careers/",
+  "via": "plain"
+ },
+ "epermithub": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "d03c98e614dc2a45d791eb6bdef1abca15bd8aa8ccf7aadf8dc3862a0a63061c",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Senior Technical Consultant/Solution Architect",
+    "url": "https://www.epermithub.com/careers/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.epermithub.com/careers",
+  "via": "plain"
+ },
+ "epoch-solutions-group": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "9bdc57a30c8134f9cf5b0789191a95e17ed339c65d8acb6e485870528f886657",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://epochsg.com/careers/",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "eproval": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "33e477e4f8d55a412ba73a4cda1af23023816d7b067400f428f143426d448463",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Account Manager Sales",
+    "url": "https://www.eproval.com/careers/"
+   },
+   {
+    "location": "",
+    "title": "Implementation Consultant",
+    "url": "https://www.eproval.com/careers/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.eproval.com/careers",
+  "via": "plain"
+ },
+ "esmart-systems-as": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "076c6e6b19c074d98935d1ca8b4213cc7559524236729ffb5f02ab53020d4c75",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.esmartsystems.com/about/careers/",
+  "via": "drawn"
+ },
+ "eta": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "348ba512a650a2824ca53b63f5fc1fef011e10a5239c9df04239894785145f27",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Remote (US)",
+    "title": "Account Executive — Public Transit Technology",
+    "url": "https://etatransit.com/company/careers/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://etatransit.com/company/careers/",
+  "via": "plain"
+ },
+ "etrak-recreation-software": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "fe6253ee97f76f34f7768806ca90ff82581e8626d66a82c3102d31ddac3de1ad",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://etrak.com/careers/",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "everestlabs": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "392e0ca67351d6f705e73c555f5bde2bba7c9ec498f6a6eb3101eb433f44bb5e",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Sales & Deployment Engineer (Robotics + Navigator)",
+    "url": "https://everestlabs.ai/careers/sales-deployment-engineer-robotics-navigator"
+   },
+   {
+    "location": "",
+    "title": "AI Engineer",
+    "url": "https://everestlabs.ai/careers/ai-engineer"
+   },
+   {
+    "location": "",
+    "title": "Software Engineer",
+    "url": "https://everestlabs.ai/careers/software-engineer"
+   },
+   {
+    "location": "",
+    "title": "Robotics Development Engineer",
+    "url": "https://everestlabs.ai/careers/robotics-development-engineer"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.everestlabs.ai/company/careers",
+  "via": "plain"
+ },
+ "evluma": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "e5c4288c2b37446dd47baffc294924460b2dad5f050b542b18adcf6ecac61398",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://evluma.com/about/careers",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "evreka": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "b7429d4831d823ce7d909c9979b524f479b0af25cd8bb07936e1d2ba482820c9",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Remote",
+    "title": "General Application (Part-Time / Internship)",
+    "url": "https://evreka.co/career/general-application-part-time-internship/"
+   },
+   {
+    "location": "Remote",
+    "title": "General Application (Full-Time)",
+    "url": "https://evreka.co/career/general-application-full-time/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://evreka.co/career/",
+  "via": "plain"
+ },
+ "exacom-inc": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "3b5cd4800a263c06c0efb04d0bd5db6b735c7fdb49f641303f68157da5b33594",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://exacom.com/careers/",
+  "via": "drawn"
+ },
+ "executive-information-services": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "420398fcbbf97fdf2d36c63e1d1e7eb1dc7bece26eb79f9270129ae00d7255a6",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "JUNIOR SOFTWARE DEVELOPER",
+    "url": "https://www.goeis.net/companycareers"
+   },
+   {
+    "location": "",
+    "title": "SUPPORT SERVICES TECHNICIAN",
+    "url": "https://www.goeis.net/companycareers"
+   },
+   {
+    "location": "",
+    "title": "SENIOR SOFTWARE DEVELOPER",
+    "url": "https://www.goeis.net/companycareers"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.goeis.net/companycareers",
+  "via": "drawn"
+ },
+ "experian": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "458cfcfc1aa25dd19b3fcaefb265a2168c16f250fe3bd23cd731151dd784c5e3",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.experian.com/careers/",
+  "via": "drawn"
+ },
+ "exygy": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "248ef3bf02bfc94150d2cf813034ee9d7e8b717b0bc899676ca4127b440356b2",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Design Engineer",
+    "url": "https://exygy.com/job-listings/design-engineer"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://exygy.com/careers",
+  "via": "plain"
+ },
+ "eyeride": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "00f5df51347e111ef6c243f5c70ffde7786c3e0e196b4a242689305a957fde60",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://eyeride.io/careers/",
+  "via": "drawn"
+ },
+ "ezfacility": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "c526e9c7a4e05dd56d3383da390ca2c162b80ff6e3c44c238da48ace1e2ef9a4",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.ezfacility.com/careers",
+  "via": "drawn"
+ },
+ "facilitron": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "e703e90a1d7406906dee16504bb6b93f10d5202947e4d89c5883f78b9ac7eceb",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Front End / Mobile Software Engineer",
+    "url": "https://www.facilitron.com/resources/careers"
+   },
+   {
+    "location": "",
+    "title": "Back End Software Engineer",
+    "url": "https://www.facilitron.com/resources/careers"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.facilitron.com/resources/careers",
+  "via": "plain"
+ },
+ "fairfax-software": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "df469049bffaad1f4cf766af5f7bed4f300fd21533c3fc29806b6d0aa323e42f",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://fairfaxsoftware.com/home/about-us/career-opportunities/",
+  "via": "drawn",
+  "why": "a link leads to a document"
+ },
+ "farragut": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "e40b12e2632c9005ae65a446f5109264e5593270e191b94ba93e8c26f0be6494",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://farragut.com/careers/",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "felt": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "c545829ca0256a69c8c3c53c04158ae9f74d9b45a8a31d14bda428a6a9e28851",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Senior Demand Generation Manager",
+    "url": "https://felt.com/careers"
+   },
+   {
+    "location": "In-Office, Oakland, CA",
+    "title": "Senior Product Marketing Manager",
+    "url": "https://felt.com/careers"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://felt.com/careers",
+  "via": "plain"
+ },
+ "ferrara-fire-apparatus": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "5784f6cfcde73d66a1f332d98c52703ce1275d26d27e330ab602260bfe0e9695",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.ferrarafire.com/careers",
+  "via": "drawn"
+ },
+ "fido-tech": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "1e29dde0958acf116d473f21d14560a36ab94fcfd0859a03955774872e8ee34d",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Leak Detection Technician (USA)",
+    "url": "https://fido.tech/careers/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://fido.tech/careers",
+  "via": "plain"
+ },
+ "fieldware": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "1ac67de38725d47b9b7bef47a67d9c8a524ad8f538f34683dd639a8361a3d66a",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://fieldware.com/careers",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "fiix": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "a0a3c18d24ef54f1a57cd3886f9054b3c761421041529ce9ce257e5323e56a07",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://fiixsoftware.com/careers",
+  "via": "drawn"
+ },
+ "firescape-inc": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "207aa76836dc7b4b945e0057fce5256a399b71abf6dec3bc05ca2aca992300cd",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Remote (Albuquerque, NM office available)",
+    "title": "Founding Account Executive",
+    "url": "https://www.firescape.ai/careers/founding-account-executive"
+   },
+   {
+    "location": "Remote (Albuquerque, NM office available)",
+    "title": "Director of Business Development",
+    "url": "https://www.firescape.ai/careers/director-of-business-development"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.firescape.ai/careers",
+  "via": "plain"
+ },
+ "first-student": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 4,
+  "hash": "d81a67e37728737db514e914597f3d4d645ee11d2d3075609e9a24ffef886fc7",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://firststudentinc.com/careers",
+  "via": "drawn",
+  "why": "more than half the roles are not on the page"
+ },
+ "fleetwatch-by-s-a-systems-inc": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "6cc5341cf227d1ab022001cdbad4108570d28f5e30c85709e0ac89c29f0b80db",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://fleetwatch.com/careers.html",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "flightbi": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "13babc991feac7673acef7dd66876f1afb91d3b9d9f6ab61f8a7b0be52ecd03e",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://flightbi.com/join-us/",
+  "via": "drawn",
+  "why": "no sentence says nothing is open, and reading a page as empty without one is off (PAGE_READER_UNQUOTED=1 turns it on)"
+ },
+ "focus-school-software": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "971795f4a1ca0c795fd427239dd8c59eb96fcbda59375c94cec0d30fc265408a",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://focusschoolsoftware.com/careers",
+  "via": "drawn",
+  "why": "a job board is linked on the page"
+ },
+ "fort-orange-press": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "d025865d8e761039e58b6cd6bba07c1ab60ae4dc18623252452e18fa2853456e",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Senior Sales Executive",
+    "url": "https://www.fortorangepress.com/?post_type=job_listing&p=569"
+   },
+   {
+    "location": "",
+    "title": "Financial Controller",
+    "url": "https://www.fortorangepress.com/?post_type=job_listing&p=548"
+   },
+   {
+    "location": "",
+    "title": "Vice President of Election Services",
+    "url": "https://www.fortorangepress.com/?post_type=job_listing&p=543"
+   },
+   {
+    "location": "",
+    "title": "EFI Pace Estimator",
+    "url": "https://www.fortorangepress.com/?post_type=job_listing&p=535"
+   },
+   {
+    "location": "",
+    "title": "Election Services Project Manager",
+    "url": "https://www.fortorangepress.com/?post_type=job_listing&p=534"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.fortorangepress.com/careers",
+  "via": "plain"
+ },
+ "forward": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "5440771dbe2eb39913918b83df9a883c3f247788dd94f9b4c1efc80252b1f83f",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.forwardplatform.com/careers",
+  "via": "drawn"
+ },
+ "forward-thinking-systems": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "9f302110c15306188a4ec944b6076e95be343ad867d874566804571bfbac3b26",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Accounting Clerk",
+    "url": "https://www.ftsgps.com/careers/accounting-clerk/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.ftsgps.com/careers",
+  "via": "plain"
+ },
+ "frequentis": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "f90f78c6951261dcfe5aa0b836220ab653010447a2fdd196063583c367d9d059",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.frequentis.com/careers",
+  "via": "drawn"
+ },
+ "fulcrum": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "4ff850822d73cf984f0727cb104f8b707bc20884b50e242e9da7b31b24d98d26",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.fulcrumapp.com/careers",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "fundview": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "488f3da4382400acc70bf63ddc0b7114f591ffa45a0c25b92d4890601d25f50f",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://fundviewsoftware.com/careers",
+  "via": "drawn"
+ },
+ "fyld": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "e8444f26cde1b835298641db3c9fa2b97cc777c216dcefcf182364047b8d87bb",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Calgary, AB",
+    "title": "Pilot Project Manager",
+    "url": "https://www.linkedin.com/jobs/view/4051026324/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://fyld.ai/career",
+  "via": "plain"
+ },
+ "gaggle": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "dbde5087e7475c391fc0bac11e1a69d42ade16ac484c57bf7e82cac295a8567c",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.gaggle.net/careers",
+  "via": "drawn"
+ },
+ "gallagher-security": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "ed2e5db46a26bcb8211cdb102e9db9b817d43cca49ec9a78743d0e96a2f908de",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://security.gallagher.com/en-US/Careers",
+  "via": "drawn"
+ },
+ "genesis-educational-services": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "a9757167d64e3a49035ef56d2525295b4e17abde5630815544c6bd1ffe4b0e1c",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Payroll & Budgetary Accounting Systems Support – Call Center",
+    "url": "https://www.genesisedu.com/about/careers/schoolfi-careers/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.genesisedu.com/careers",
+  "via": "plain"
+ },
+ "genfare": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "2138a97ee580ba5260ada46cb9050e78784b1afdbd27c5176eb3cabb1269e302",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://genfare.com/careers/",
+  "via": "drawn"
+ },
+ "geocivix": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 1,
+  "hash": "b046b66d5bcea9ed6c602a3ef6c320ac2c3d2aabe77259472ec8d1df36300fb4",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.geocivix.com/careers",
+  "via": "drawn",
+  "why": "more than half the roles are not on the page"
+ },
+ "geocomm": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "07ca0adc13b4581014a529460f1b57ab8024181cbf0f9a5e4100365c3492f81b",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.geocomm.com/careers/",
+  "via": "drawn"
+ },
+ "geosatis": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "7a2612168165b0b13dd30562c4396fbf9bd3f4582f3895f791c0d9d3efeb6f2a",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Chicago",
+    "title": "Marketing Specialist Remote",
+    "url": "https://geo-satis.com/en/careers/"
+   },
+   {
+    "location": "Chicago",
+    "title": "Marketing Specialist Full Time",
+    "url": "https://geo-satis.com/en/careers/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://geo-satis.com/en/careers/",
+  "via": "plain"
+ },
+ "gis-webtech": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "60d08ea2e0ebea9e00996c0c9e13bec776a19780c90a801a43b5a62eb8169bfb",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://giswebtech.com/careers",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "gl-solutions": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "a4da618a3aa707fefb1e4ef0b86ea71fd35b55b12131912063b533621103b2d0",
+  "kind": "none_posted",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://glsolutions.com/careers",
+  "via": "drawn",
+  "why": "quoted"
+ },
+ "go-vocal": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "033797a161170e11421bd8948834632740baf37c90453c78b501d63c0814ad59",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Amsterdam , Noord-Holland , Netherlands",
+    "title": "Business Development Manager Netherlands",
+    "url": "https://jobs.govocal.com/o/business-development-manager-netherlands-5"
+   },
+   {
+    "location": "1000 , Brussels , Belgium",
+    "title": "Value Added Reseller (VAR) Partnership",
+    "url": "https://jobs.govocal.com/o/value-added-reseller-var-partnership"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://jobs.govocal.com",
+  "via": "plain"
+ },
+ "gogov": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "6349a5a4f31ba35cd889ebd55621df6aa7b0db9370b5a1f2e2127a15ebd98a0e",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Product Manager",
+    "url": "https://www.linkedin.com/jobs/view/4490779709/"
+   },
+   {
+    "location": "",
+    "title": "Sales Development Rep (Entry Level)",
+    "url": "https://www.linkedin.com/jobs/view/4482755372/"
+   },
+   {
+    "location": "",
+    "title": "Software Engineer",
+    "url": "https://www.linkedin.com/jobs/view/4496659490/"
+   },
+   {
+    "location": "",
+    "title": "Account Executive",
+    "url": "https://www.linkedin.com/jobs/view/4463879049/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.gogovapps.com/careers",
+  "via": "plain"
+ },
+ "gomeddo": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "ebb0bcf87d260a3ffa494d7d692f10a198b43ff30631fe886b6140fb3b18ab2f",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "Laren , Noord-Holland, Netherlands",
+    "title": "Experienced Sales Manager",
+    "url": "https://www.gomeddo.com/vacancies/experienced-sales-manager"
+   },
+   {
+    "location": "Laren , Noord-Holland, Netherlands",
+    "title": "Open application",
+    "url": "https://www.gomeddo.com/vacancies/open-sollicitatie"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.gomeddo.com/company/careers",
+  "via": "plain"
+ },
+ "govai": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "e85d2ccd22317ed5bac303b97c7667ac7c5e5c190e6947791c00eb5e75ba84e5",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://govai.com/careers",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "govhost": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 1,
+  "hash": "61f4b56bb5e7c99d2ad5b1f07675886282fdf306904641946b4681a05f5a8069",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Vice President Of Sales",
+    "url": "https://www.govhost.com/careers"
+   },
+   {
+    "location": "",
+    "title": "Account Executive, Southeast - Public Safety Software & Services",
+    "url": "https://www.govhost.com/careers"
+   },
+   {
+    "location": "",
+    "title": "Account Executive, Midwest - Public Safety Software and Services",
+    "url": "https://www.govhost.com/careers"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.govhost.com/careers",
+  "via": "plain"
+ },
+ "govsense": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "53aa9e537eecdfcb58febf794be6c1098bf5b66fc1a663a6f16781f689972544",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "NetSuite Consultant",
+    "url": "https://govsense.com/careers-2/"
+   },
+   {
+    "location": "Remote",
+    "title": "Account Executive",
+    "url": "https://govsense.com/careers-2/"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://govsense.com/careers/",
+  "via": "plain"
+ },
+ "graph-aware-limited": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "e6e74316f5fbd6b784bf47dfc26b4259070c252085f98bc69b0445843cda5bd5",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://graphaware.com/careers/",
+  "via": "drawn"
+ },
+ "gray-decision-intelligence": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "f0ee08b76debd98fc175a27a39106d6c642b58aff48ccea91e50ad50f6243396",
+  "kind": "not_a_careers_page",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.graydi.us/career-insights-widget",
+  "via": "drawn"
+ },
+ "greensight": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "9ce194d9d83a819bacee6dd49a0269799dfea492e10187970e769b74ac67e8e9",
+  "kind": "listings",
+  "roles": [
+   {
+    "location": "",
+    "title": "Simulation Engineer",
+    "url": "https://www.greensightag.com/job-listings/simulation-engineer"
+   },
+   {
+    "location": "",
+    "title": "Robotics Project Manager & Customer Support Lead",
+    "url": "https://www.greensightag.com/job-listings/robotics-project-manager-customer-support-lead"
+   },
+   {
+    "location": "",
+    "title": "Electromechanical Engineer (Hybrid Propulsion)",
+    "url": "https://www.greensightag.com/job-listings/electromechanical-engineer-jybrid-propulsion"
+   },
+   {
+    "location": "",
+    "title": "Mechanical Assembly Technician",
+    "url": "https://www.greensightag.com/job-listings/mechanical-assembly-technician"
+   },
+   {
+    "location": "",
+    "title": "Senior Mechanical Engineer",
+    "url": "https://www.greensightag.com/job-listings/senior-mechanical-engineer"
+   },
+   {
+    "location": "",
+    "title": "Robotics Technician",
+    "url": "https://www.greensightag.com/job-listings/robotics-technician"
+   }
+  ],
+  "tried": "2026-12-11",
+  "url": "https://www.greensightag.com/career/career",
+  "via": "plain"
+ },
+ "gridmatrix": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "7265a3259df71651cba2961dab594436bffc4d36c8dd8bc41b99447ebd89f8ce",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.gridmatrix.com/join-us",
+  "via": "drawn",
+  "why": "a link is about jobs and leads somewhere else"
+ },
+ "gridtwin": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "9ac5bac2444effcb3970c9641041b8ff3694b008d22c225783fec48586cd9962",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://home.gridtwin.com/careers",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "gtechna": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "223ce477865527946f3fa8540cebef9921d0a189856409c7ce360e36b986db23",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.gtechna.com/about/careers",
+  "via": "drawn"
+ },
+ "guard1": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "f301e758739cee4a21c4dac7f2c7b0ed7c77badfc3523f1d2a20ec1701de9e47",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.guard1.com/about/careers/",
+  "via": "drawn"
+ },
+ "gworks": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "bbf98ab4aeae394688aecc6c61f190ca4e4d7ff0c73d6ca1b122cdc0e709cec3",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.gworks.com/company/careers",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "haas-alert": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 2,
+  "hash": "6d1d2ab455233f306e9ef5ea05c26f594fd4ed752306050b36c05684b06f5000",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.haasalert.com/careers",
+  "via": "drawn",
+  "why": "more than half the roles are not on the page"
+ },
+ "hach": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "8e67233e1d76de78c3f73c2cd7005b99cb3fc74e231fab6d0055c825cf391c5c",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.hach.com/careers",
+  "via": "drawn"
+ },
+ "halda": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "81c2f4eb5e4c7c3de2bfc189054e024922bd2b4b15c7af14a0dee2ed56ea3a26",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.halda.ai/careers",
+  "via": "drawn"
+ },
+ "hapara": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "6314e1e2dfb5abf1baaa3aefc77165b6fcdfc21ff9686a04c243e2a5631f05bd",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://hapara.com/careers/",
+  "via": "drawn",
+  "why": "the page has a job-shaped link"
+ },
+ "harmonize": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "d9614c3b36569272425ae0e0966f3a6a9f1142d58a16e962facfe89568bb05b8",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://harmonizelearning.com/about/careers/",
+  "via": "drawn",
+  "why": "the page has lines that read as job titles"
+ },
+ "haven-connect": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "1db78f19e5205d062ad7814a2af24f34cbdfef5e582ce27c39b236ad94003aec",
+  "kind": "rejected",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.havenconnect.com/careers",
+  "via": "drawn",
+  "why": "the page has a frame, which is where a board is embedded"
+ },
+ "hdata": {
+  "asked": "2026-12-11",
+  "checked": "2026-12-11",
+  "dropped": 0,
+  "hash": "59b162844355bfc43cbbbb0eaa638089f7de423bf9c8c9c2d71c929fb74dd807",
+  "kind": "unclear",
+  "roles": [],
+  "tried": "2026-12-11",
+  "url": "https://www.hdata.com/careers",
   "via": "drawn"
  }
 }

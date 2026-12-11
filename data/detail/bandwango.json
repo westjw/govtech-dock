@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-08",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "Valentine's Day Passes: Turning a Holiday Into an Opportunity for Year-Round Exploration",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.bandwango.com/resources/valentines-day-passes-turning-a-holiday-into-an-opportunity-for-year-round-exploration"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "index-text",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.bandwango.com/resources/more-ways-to-make-your-next-campaign-count-new-bandwango-features-and-ideas-to-try"
-  },
-  {
-   "date": "2026-10-15",
-   "date_source": "index-text",
-   "first_seen": "2026-10-19",
-   "headline": "What Is a Mobile Pass? A Guide for Destinations and Local Organizations",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.bandwango.com/resources/what-is-a-mobile-pass-a-guide-for-destinations-and-local-organizations"
   }
  ],
  "profile": {

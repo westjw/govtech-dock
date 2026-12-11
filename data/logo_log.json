@@ -9883,5 +9883,24 @@
   "via": "declared-icon",
   "url": "https://abre.com/wp-content/uploads/2026/08/cropped-abre-icon-halo-512-192x192.png",
   "sha256": "99a126b16324df63b4bcc99e56065e60ffc52746241f543e3bc5ced9335501b6"
+ },
+ "deccan-international": {
+  "ok": true,
+  "note": "https://deccanintl.com/wp-content/themes/deccan/library/images/deccan-logo-1.png",
+  "site": "https://deccanintl.com",
+  "on": "2026-12-11",
+  "via": "markup-logo",
+  "url": "https://deccanintl.com/wp-content/themes/deccan/library/images/deccan-logo-1.png",
+  "sha256": "65696fb1107582259601c8a433f81f4d59947b6f06e19a47a3f062144ead550d",
+  "review": true
+ },
+ "divot-assets": {
+  "ok": true,
+  "note": "https://divotassets.com/wp-content/uploads/2024/11/cropped-DA-Logo-Mark-in-BoxPNG-192x192.png",
+  "site": "https://divotassets.com/",
+  "on": "2026-12-11",
+  "via": "declared-icon",
+  "url": "https://divotassets.com/wp-content/uploads/2024/11/cropped-DA-Logo-Mark-in-BoxPNG-192x192.png",
+  "sha256": "e92bf45088d8dd3d4ea6f34c208536af0b8ade14c3c64703369034f69cc75dc0"
  }
 }

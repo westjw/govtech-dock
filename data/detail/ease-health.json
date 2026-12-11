@@ -1,6 +1,87 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Washington Apple Health Residential SUD and Detox Billing",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/washington-apple-health-residential-sud-billing"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Florida SUD Staffing and Caseload Rules by Level of Care",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/florida-sud-staffing-caseload-rules"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Illinois SUD Program Relocation: 30-Day Notice and Fees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/illinois-sud-program-relocation-notice"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Michigan Medicaid Work Requirements and the SUD Exemption",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/michigan-medicaid-work-requirements-sud-exemption"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Alabama Partial Hospitalization Program Rules: MH vs SUD",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/alabama-partial-hospitalization-program-rules"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "North Carolina Medicaid Residential SUD Billing: H0012/H0013",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/north-carolina-medicaid-residential-sud-billing"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Pennsylvania Medicaid ASAM Rate Floors for SUD Care",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/pennsylvania-medicaid-asam-rate-floors"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Ohio Medicaid Managed Care Claims: Filing and Dispute Rules",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/ohio-medicaid-managed-care-claims-filing-disputes"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Texas Medicaid Residential SUD and Detox Billing Rules",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://easehealth.com/blog/texas-medicaid-residential-sud-billing"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "near-h1",
    "first_seen": "2026-11-11",
@@ -26,87 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://easehealth.com/blog/behavioral-health-billing-software-vs-billing-service"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "EHR Medication Tracking at Methadone Treatment Sites",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/ehr-medication-tracking-methadone-treatment"
-  },
-  {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Counseling and IOP at Methadone Treatment Facilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/otp-counseling-and-iop-services"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Co-Occurring Programs at Residential SUD Facilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/residential-sud-co-occurring-programs"
-  },
-  {
-   "date": "2026-11-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-11",
-   "headline": "Outside Records at Mental Health Telehealth Facilities",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/mental-health-telehealth-outside-records"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Texas Behavioral Health Locations: Reconcile CMBHS Setup",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/texas-cmbhs-provider-location-ehr-mapping"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Texas CMBHS and a New EHR: Define Coexistence",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/texas-cmbhs-ehr-coexistence-workflow"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Texas CMBHS Batch Errors: Preserve Correction Ownership",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/texas-cmbhs-batch-error-correction-ehr"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "School-Year Demand: Plan Behavioral Health Intake",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/school-year-behavioral-health-intake-demand-planning"
-  },
-  {
-   "date": "2026-11-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-03",
-   "headline": "Rhode Island CCBHC Shadow Billing: Map Source Services",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://easehealth.com/blog/rhode-island-ccbhc-shadow-billing-service-reconciliation"
   }
  ],
  "profile": {

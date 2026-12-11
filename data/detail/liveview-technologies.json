@@ -37,6 +37,15 @@
    "url": "https://www.lvt.com/blog/lvt-q3-2026-product-updates"
   },
   {
+   "date": "2026-12-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Shifting Loss Prevention Strategy from Reactive Recording to Active Deterrence",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/shifting-loss-prevention-strategy-from-reactive-recording-to-active-deterrence"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/blog/the-intelligent-deterrence-package"
-  },
-  {
-   "date": "2026-11-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-30",
-   "headline": "Beyond the Rollover Budget: Optimizing Physical Security Budget Spend",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/beyond-the-rollover-budget-optimizing-physical-security-budget-spend"
   }
  ],
  "profile": {

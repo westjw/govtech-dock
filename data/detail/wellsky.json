@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Client success snapshot: StoneGate Senior Living",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://wellsky.com/resources/success-stories/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "What is outsourced revenue cycle management for DME?",
    "kind": "press",
    "kind_rule": null,
    "url": "https://wellsky.com/blog/what-is-outsourced-revenue-cycle-management-for-dme/"
-  },
-  {
-   "date": "2026-11-09",
-   "date_source": "time",
-   "first_seen": "2026-10-13",
-   "headline": "Competitive bidding and the steps to submit your bid",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://wellsky.com/resources/on-demand-webinars/"
   }
  ],
  "profile": {

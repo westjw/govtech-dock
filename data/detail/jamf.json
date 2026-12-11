@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "Reducing student confusion with flexible authentication",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jamf.com/blog/k12-single-sign-on-student-logins/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "index-text",
    "first_seen": "2026-12-10",
@@ -28,6 +37,15 @@
    "url": "https://www.jamf.com/blog/lawfulrat-macos-rat/"
   },
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-03",
+   "headline": "Workbrew, Homebrew and Node.js: the Jamf App Catalog isn\u2019t just for apps anymore",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jamf.com/blog/command-line-tools-now-in-the-jamf-app-catalog/"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "index-text",
    "first_seen": "2026-12-04",
@@ -35,15 +53,6 @@
    "kind": "product",
    "kind_rule": "update",
    "url": "https://www.jamf.com/blog/ai-governance-visibility-devices-users/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Workbrew joins the Jamf App Catalog!",
-   "kind": "leadership",
-   "kind_rule": "joins the",
-   "url": "https://www.jamf.com/blog/command-line-tools-now-in-the-jamf-app-catalog/"
   },
   {
    "date": "2026-12-02",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.jamf.com/blog/ai-cant-clone-iam-vendor-moat/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "Now available: JNUC 2026 session videos!",
-   "kind": "product",
-   "kind_rule": "Now available",
-   "url": "https://www.jamf.com/blog/jnuc-session-videos-now-available/"
   }
  ],
  "profile": {

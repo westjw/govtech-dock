@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Inside Cognyte: The AI-Powered Technology Helping Make the World Safer",
    "kind": "press",
@@ -11,12 +11,21 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Cognyte Reports Strong Third Quarter Results with Double-Digit Revenue Growth and Significantly Expanding Profitability",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cognyte.com/news/cognyte-reports-strong-third-quarter-results-with-double-digit-revenue-growth-and-significantly-expanding-profitability/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "index-text",
+   "first_seen": "2026-11-23",
+   "headline": "Cognyte to Announce Third Quarter FYE27 Financial Results on December 9, 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.cognyte.com/news/cognyte-to-announce-third-quarter-fye27-financial-results-on-december-9-2026/"
   },
   {
    "date": "2026-11-29",
@@ -26,15 +35,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.cognyte.com/blog/agentic-workflows/"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-23",
-   "headline": "Cognyte to Announce Third Quarter FYE27 Financial Results on December 9, 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.cognyte.com/news/cognyte-to-announce-third-quarter-fye27-financial-results-on-december-9-2026/"
   },
   {
    "date": "2026-11-11",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-10-29",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-29",
    "headline": "Cognyte Awarded New Federal and State Law Enforcement Contracts, Expanding US Presence",
    "kind": "contract",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-21",
    "headline": "Cognyte Expands Military Footprint with $20+ Million Framework Agreement with Tier-1 Ministry of Defense",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-09-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-05",
    "headline": "Cognyte Renews $20+ Million Annual Agreement with Tier-1 National Security Agency",
    "kind": "contract",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-09-22",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-09-28",
    "headline": "Cognyte Signs ~$20 Million AI-Powered Expansion with EMEA National Security Customer",
    "kind": "press",

@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-09",
    "headline": "Incode and Purdue Lab to Build Deepfake Detection Benchmark",
    "kind": "press",

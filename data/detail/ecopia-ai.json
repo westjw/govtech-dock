@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Building a Citywide Sidewalk and Curb Ramp Inventory for ADA Transition Plans Without Field Surveys",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ecopiatech.com/resources/blog/pedestrian-mapping-ada-transition-plan-sidewalk-inventory"
+  },
+  {
    "date": "2026-12-06",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ecopiatech.com/resources/blog/top-5-applications-for-3d-gis-data"
-  },
-  {
-   "date": "2026-08-15",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-09",
-   "headline": "Partnerships Partnership Profile: Vantor",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ecopiatech.com/resources/blog/partnership-profile-maxar-technologies"
   }
  ],
  "profile": {

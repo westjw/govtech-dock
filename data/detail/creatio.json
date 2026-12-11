@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Creatio Brings Enterprise AI to Life at The AI Summit New York 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.creatio.com/company/news/25124"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "time",
    "first_seen": "2026-12-10",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.creatio.com/company/news/25078"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "time",
-   "first_seen": "2026-11-12",
-   "headline": "Creatio Releases UK Edition of The State of Enterprise AI Adoption Report, Finding 83% of Surveyed Organizations Are Already Using AI Beyond Pilots",
-   "kind": "product",
-   "kind_rule": "Releases",
-   "url": "https://www.creatio.com/company/news/25074"
   }
  ],
  "profile": {

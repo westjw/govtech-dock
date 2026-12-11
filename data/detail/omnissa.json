@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Workspace ONE Assist Session Summaries capture every fix",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/workspace-one-assist-session-summaries-capture-every-fix/"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "DISA publishes an official STIG for Omnissa Horizon",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.omnissa.com/newsroom/blog/disa-publishes-official-stig-omnissa-horizon/"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -19,15 +37,6 @@
    "url": "https://www.omnissa.com/newsroom/blog/ai-accelerates-linux-vulnerability-discovery/"
   },
   {
-   "date": "2026-12-10",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-10",
-   "headline": "Workspace ONE Assist Session Summaries capture every fix",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/workspace-one-assist-session-summaries-capture-every-fix/"
-  },
-  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -37,8 +46,8 @@
    "url": "https://www.omnissa.com/newsroom/blog/imprivata-eam-now-supports-omnissa-horizon-cloud/"
   },
   {
-   "date": "2026-12-05",
-   "date_source": "json-ld",
+   "date": "2026-12-04",
+   "date_source": "card-date",
    "first_seen": "2026-12-05",
    "headline": "Horizon Agent for macOS: Apple silicon access in Horizon 8",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.omnissa.com/newsroom/blog/horizon-8-2609/"
-  },
-  {
-   "date": "2026-11-12",
-   "date_source": "card-date",
-   "first_seen": "2026-11-12",
-   "headline": "What is digital friction? How it affects your business",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.omnissa.com/newsroom/blog/what-is-digital-friction/"
   }
  ],
  "profile": {

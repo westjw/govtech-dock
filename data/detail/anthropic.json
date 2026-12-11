@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Updating the alignment and AI R&D risk assessments from our August Risk Report",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  {
    "date": "2026-12-05",
    "date_source": "index-text",
    "first_seen": "2026-10-21",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-10-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-10-26",
    "headline": "Anthropic files S-1 with the SEC for proposed initial public offering",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.anthropic.com/news/s1-sec"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-24",
-   "headline": "Donating Agent Skills to the Agentic AI Foundation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.anthropic.com/news/donating-agent-skills-to-the-agentic-ai-foundation"
   }
  ],
  "profile": {

@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "The Hidden Tax on Human Ambition",
    "kind": "press",
@@ -19,8 +19,8 @@
    "url": "https://brain.co/blog/the-hidden-tax-on-human-ambition"
   },
   {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
+   "date": "2026-12-08",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "We Built Our Own Document Parser. Here's How It Stacks Up.",
    "kind": "press",
@@ -28,8 +28,8 @@
    "url": "https://brain.co/blog/we-built-our-own-document-parser"
   },
   {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
+   "date": "2026-12-02",
+   "date_source": "index-text",
    "first_seen": "2026-11-18",
    "headline": "How We Build, Ship, and Support Software with AI Agents",
    "kind": "press",
@@ -37,8 +37,8 @@
    "url": "https://brain.co/blog/how-we-build-ship-and-support-software-with-ai-agents"
   },
   {
-   "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date": "2026-11-18",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "Tishman Speyer Builds on AI Strategy Through Partnership with Brain Co.",
    "kind": "press",

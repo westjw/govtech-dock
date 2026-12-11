@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "Beyond the Trail: Visit Wausau's Approach to Outdoor Recreation and Community Investment",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.zartico.com/blog/the-holiday-economy-how-christmas-towns-create-lasting-value"
+  },
+  {
    "date": "2026-11-11",
    "date_source": "index-text",
    "first_seen": "2026-12-07",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.zartico.com/blog/the-right-varietal-of-visitors"
-  },
-  {
-   "date": "2025-09-02",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "How Zartico Fuels Destination Madison's Data-Driven Campaign Success",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.zartico.com/blog/a-predictable-victory-nfl-draft-green-bay"
   }
  ],
  "profile": {

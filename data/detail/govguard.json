@@ -1,0 +1,28 @@
+{
+ "profile": {
+  "paragraphs": [
+   "GovGuard builds AI agents that automate government workflows, starting with public records requests under FOIA. The platform is described as being for FOIA discovery and response, moving a request from intake to a redacted release. Each request is routed automatically to the right department based on type, records, and prior handling, and agents find responsive records across email, documents, and shared systems before ranking them by relevance.",
+   "The system flags personal and sensitive details and ties each one to a statutory exemption, then drafts a response letter in the agency's own templates with exemptions cited for staff review. The FAQ explains that the system connects securely to a city's archives, and when a request comes in, agents pinpoint relevant documents, auto-flag sensitive information, and draft the response letter for city staff. Records can be ingested from a wide variety of file types including emails and email archives, PDFs, documents and spreadsheets, uploaded directly or pulled from Microsoft 365."
+  ],
+  "quote": {
+   "text": "The platform for FOIA discovery and response.",
+   "url": "https://www.govguard.com/"
+  },
+  "sources": [
+   {
+    "url": "https://www.govguard.com/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.govguard.com/"
+   ],
+   [
+    "https://www.govguard.com/"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

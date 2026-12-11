@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-09-05",
+   "headline": "How Durham Region Transit improved reliability and streamlined costs by unlocking the power of their data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.goswift.ly/blog/durham-region-transit-case-study"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -53,15 +62,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.goswift.ly/blog/simplify-ntd-reporting"
-  },
-  {
-   "date": "2026-10-13",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Durham Region Transit improved reliability and streamlined costs by unlocking the power of their data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.goswift.ly/blog/durham-region-transit-case-study"
   },
   {
    "date": "2026-09-23",

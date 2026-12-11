@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Installed Is Not Operated: What Public-Sector Technology Leaders Should Require from a Convention Center Network Partner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.boldyn.com/blog/installed-is-not-operated"
+  },
+  {
    "date": "2026-12-04",
    "date_source": "json-ld",
    "first_seen": "2026-12-04",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.boldyn.com/news/radford-university-resets-the-student-experience-with-connectivity-that-feels-like-home"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "index-text",
-   "first_seen": "2026-10-22",
-   "headline": "Boldyn Networks partners with Pilot Fiber to further enhance connectivity throughout the Northeast",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.boldyn.com/news/boldyn-networks-partners-with-pilot-fiber-to-further-enhance-connectivity-throughout-the-northeast"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-13",
    "headline": "ITO Health Launches HealthEligible to Help Rhode Island Families Access Benefits Before the Holidays",
    "kind": "product",

@@ -1,6 +1,69 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "AI Skills Test for Data Analysts: Scenarios and Scoring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-test-for-data-analysts"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "AI Skills Test for Software Engineers: Scenarios and Scoring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-test-for-software-engineers"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "What Is a Skills Assessment? Types, Examples and How to Run One",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/what-is-a-skills-assessment"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Construct Validity in Hiring Assessments, Explained Simply",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/construct-validity-in-hiring-assessments"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "AI Skills Assessment for Students: What to Measure and How",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-assessment-for-students"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "AI Capability Assessment Template: Task, Questions and Rubric",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-capability-assessment-template"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "AI Skills Test for Marketing Roles: Scenarios and Scoring",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://answerr.ai/blog/ai-skills-test-for-marketing"
+  },
+  {
    "date": "2026-12-10",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -44,69 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://answerr.ai/blog/questions-to-ask-in-an-interview"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "Interview Questions: 50 Common Questions and How to Answer Them",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/interview-questions"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "How to choose a university AI governance platform: a 2026 checklist",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/university-ai-governance-platform-checklist"
-  },
-  {
-   "date": "2026-12-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-09",
-   "headline": "AI Interviewer: What It Is, How It Works and What It Can't Assess",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-interviewer"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "Who Scores an AI Skills Assessment, and What Happens if the Score Is Wrong?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/who-scores-ai-skills-assessment"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "AI Proficiency Assessment: How to Test What Level Someone Works At With AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/ai-proficiency-assessment"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "Do Self-Assessments Measure AI Skills? What the Research Shows",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/self-assessment-vs-performance-ai-skills"
-  },
-  {
-   "date": "2026-12-08",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-08",
-   "headline": "How to Assess Critical Thinking in Candidates Who Use AI",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://answerr.ai/blog/how-to-assess-critical-thinking-with-ai"
   }
  ],
  "profile": {

@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Taking Control of AWS NAT Gateway Costs Through Better Traffic Visibility",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-03",
    "headline": "Ethiad Rail and Citymapper partner to make end-to-end journey planning easier across the UAE",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Voters keep saying yes to transit.",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "A win at the polls",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-17",
    "headline": "Via launches two new services and expands a third service in New Jersey",
    "kind": "product",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-10",
    "headline": "Designing Service-to-Service Networking - Via's Internal Communication Layer",
    "kind": "press",

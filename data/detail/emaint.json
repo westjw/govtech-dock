@@ -82,6 +82,24 @@
    "url": "https://www.emaint.com/resources/blog/what-equipment-maintenance-definition-examples-benefits"
   },
   {
+   "date": "2026-05-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "6 Effective Maintenance Planning and Scheduling Tips",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/6-effective-maintenance-planning-and-scheduling-tips"
+  },
+  {
+   "date": "2026-05-25",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "OOE Metrics and Their Value in Manufacturing Explained",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.emaint.com/resources/blog/ooe-metrics-and-their-value-manufacturing-explained"
+  },
+  {
    "date": "2026-05-22",
    "date_source": "json-ld",
    "first_seen": "2026-11-14",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.emaint.com/resources/blog/5-top-eam-software-benefits"
-  },
-  {
-   "date": "2026-05-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-14",
-   "headline": "How CMMS Helps Teams with Successful BRC (BRCGS) Audits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emaint.com/resources/blog/how-cmms-helps-teams-successful-brc-brcgs-audits"
-  },
-  {
-   "date": "2026-03-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Maintenance metrics: 5 core KPIs to track in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.emaint.com/resources/blog/maintenance-metrics-5-core-kpis-track-2026"
   }
  ],
  "profile": {

@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-10-21",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "Tech Insider October 2026 | See You at NFDA, New Webinar & AI Event Creation",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-10-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-04",
    "headline": "Facebook Is Limiting Link Posts: What It Means for Your Obituaries",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-06-16",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Trend ReCON 2026 Recap: Funeral Directors Connect and Learn in Nashville",
    "kind": "press",

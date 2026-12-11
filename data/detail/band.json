@@ -1,0 +1,39 @@
+{
+ "profile": {
+  "paragraphs": [
+   "BAND is a group communication app built as a central hub for teams, schools, and organizations. The app combines posts, announcements, and calendars so members see updates and get notified on their phones. It also supports instant messaging and private sharing of files, photos, and videos within a group. Admins can run polls, attendance, and sign-ups instead of using email to gather responses.",
+   "Group leaders can create separate chat rooms to keep a main feed focused and can livestream events or hold meetings through the app. Admins can also remove members, delete content, and adjust permissions for posting, commenting, and chatting. Users quoted on the site include a high school principal, an athletic director, a performing arts director, and a soccer association program manager describing how they use BAND to coordinate schedules and events."
+  ],
+  "quote": null,
+  "sources": [
+   {
+    "url": "https://www.band.us/about/intro",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.band.us/about",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.band.us/about/features",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.band.us/about/features/post",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.band.us/about",
+    "https://www.band.us/about/intro"
+   ],
+   [
+    "https://www.band.us/about",
+    "https://www.band.us/about/intro"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

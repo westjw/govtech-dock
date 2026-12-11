@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Innovaccer Launches Rasd to Cut GCC Hospital Reporting From Weeks to Hours and End Manual Paperwork",
    "kind": "product",
@@ -10,8 +10,8 @@
    "url": "https://innovaccer.com/news/innovaccer-launches-rasd-to-cut-gcc-hospital-reporting-from-weeks-to-hours-and-end-manual-paperwork"
   },
   {
-   "date": "2026-11-16",
-   "date_source": "json-ld",
+   "date": "2026-11-23",
+   "date_source": "index-text",
    "first_seen": "2026-11-13",
    "headline": "By 2030, Health Systems That Moved First on AI Will Do Three Times the Work With the Same People, New Innovaccer-CHIME Survey Finds",
    "kind": "press",
@@ -19,8 +19,8 @@
    "url": "https://innovaccer.com/news/by-2030-health-systems-that-moved-first-on-ai-will-do-three-times-the-work-with-the-same-people-new-innovaccer-chime-survey-finds"
   },
   {
-   "date": "2026-10-27",
-   "date_source": "json-ld",
+   "date": "2026-11-11",
+   "date_source": "index-text",
    "first_seen": "2026-10-27",
    "headline": "MDX Hawai\u2019i Selects Innovaccer to Unify Population Health Across Hawai\u2019i's Provider Network",
    "kind": "contract",

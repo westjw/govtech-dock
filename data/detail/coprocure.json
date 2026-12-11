@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-11",
+   "headline": "10 AI Prompts for Selling to Public Agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://coprocure.us/about/resources/10-ai-prompts-for-selling-to-public-agencies"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
-   "headline": "recap November 20, 2026 How to buy what you need, faster: a Pavilion walkthrough Resource title Read more",
+   "headline": "How to buy what you need, faster: a Pavilion walkthrough",
    "kind": "press",
    "kind_rule": null,
    "url": "https://coprocure.us/about/resources/how-to-buy-what-you-need-faster-pavilion-walkthrough"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://coprocure.us/about/resources/the-great-procurement-bake-off-baking-compliance-into-every-purchase"
-  },
-  {
-   "date": "2026-07-15",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Procurement's Got Talent: How 3 Procurement Leaders Use Pavilion Differently",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://coprocure.us/about/resources/procurements-got-talent-how-3-different"
   }
  ],
  "profile": {

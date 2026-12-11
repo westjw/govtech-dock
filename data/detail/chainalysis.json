@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Earning Trust in the New Era of Cyberthreats",
    "kind": "press",
@@ -28,8 +28,8 @@
    "url": "https://www.chainalysis.com/blog/earning-trust-in-the-new-era-of-cyberthreats/"
   },
   {
-   "date": "2026-12-07",
-   "date_source": "index-text",
+   "date": "2026-12-03",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "The Chainalysis 2026 Geography of Crypto Report (Part 1 of 2): Podcast Ep. 177",
    "kind": "press",
@@ -37,8 +37,8 @@
    "url": "https://www.chainalysis.com/blog/2026-geography-of-crypto-report-part-1-ep-177/"
   },
   {
-   "date": "2026-12-07",
-   "date_source": "index-text",
+   "date": "2026-11-25",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "Chainalysis Nodes London 2026: Chain, Our AI Workspace \u2018Tips the Scales\u2019 for Defenders",
    "kind": "press",
@@ -46,8 +46,8 @@
    "url": "https://www.chainalysis.com/blog/nodes-london-2026-chain-ai-workspace/"
   },
   {
-   "date": "2026-11-25",
-   "date_source": "index-text",
+   "date": "2026-11-19",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "How Chain, Our AI Workspace, Helps Investigators Fight Crime",
    "kind": "press",
@@ -55,17 +55,8 @@
    "url": "https://www.chainalysis.com/blog/how-chain-our-ai-workspace-helps-investigators-fight-crime/"
   },
   {
-   "date": "2026-11-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-30",
-   "headline": "Updated Nov 10: Chainalysis Security Incident Information",
-   "kind": "product",
-   "kind_rule": "Updated",
-   "url": "https://www.chainalysis.com/blog/security-incident-october-30/"
-  },
-  {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Refugees, ATMs, and Tax Shifts: What\u2019s Driving Crypto in Eastern Europe",
    "kind": "press",
@@ -101,12 +92,21 @@
   },
   {
    "date": "2026-11-09",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "Western Europe\u2019s $2 Trillion Crypto Economy Holds Firm",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.chainalysis.com/blog/western-europe-crypto-adoption-2026/"
+  },
+  {
+   "date": "2026-11-03",
+   "date_source": "json-ld",
+   "first_seen": "2026-11-04",
+   "headline": "DPRK Hackers Perfected Their Fake Interview Playbook Over Dozens of Attacks Before Binance",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.chainalysis.com/blog/binance-hack-dprk-employment-fraud/"
   }
  ],
  "profile": {

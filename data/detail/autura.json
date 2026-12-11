@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "What the 2026 State of Towing Report Means for Your Tow Business in 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.autura.com/insights/what-the-2026-state-of-towing-report-means-for-your-tow-business-in-2027"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.autura.com/insights/a-q-and-a-about-m-and-a-in-the-towing-industry"
-  },
-  {
-   "date": "2026-08-17",
-   "date_source": "index-text",
-   "first_seen": "2026-09-05",
-   "headline": "Why We Rebuilt Autura Marketplace",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.autura.com/insights/why-we-rebuilt-autura-marketplace"
   }
  ],
  "profile": {

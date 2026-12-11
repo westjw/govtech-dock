@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-10",
    "headline": "How Prashant Jaiswal built Motive Ask AI to turn fleet data into instant answers",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Lost or stolen fleet card? What to do next \u2014 and how to prevent unauthorized purchases",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "What 1,000 fleet and operations leaders expect from 2027.",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-08",
    "headline": "Prevent pedestrian collisions with AI-powered Pedestrian Warning.",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "Why three organizations switched to Motive from Geotab, Lytx, and Samsara",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-07",
    "headline": "How AI shortens to-do lists for fleet safety leaders and their teams",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-21",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-25",
    "headline": "Top 7 AI trends transforming fleet safety in 2027.",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "How lawn care companies can use work orders to reduce missed maintenance tasks.",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-19",
    "headline": "Meet the product manager behind Motive MCP, helping keep AI accurate.",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-18",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-18",
    "headline": "How Motive Card helps organizations identify suspicious fuel purchases.",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-11-17",
    "headline": "Condition-based maintenance for fleets: Reduce downtime and repairs",
    "kind": "press",

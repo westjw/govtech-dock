@@ -1,6 +1,87 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "How to Solve Gaps in Service With Human Services Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/how-to-solve-gaps-in-service-with-human-services-data/"
+  },
+  {
+   "date": "2026-12-08",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "10 Homeless Case Management Best Practices To Implement",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/10-homeless-case-management-best-practices-to-implement/"
+  },
+  {
+   "date": "2026-12-07",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Social Work Assessment: A Guide for Case Managers on How to Conduct One Effectively",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/assessments-a-guide-for-case-managers-on-how-to-conduct-them-effectively/"
+  },
+  {
+   "date": "2026-12-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "The Role of Culturally Responsive Case Management in Tribal TANF",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/the-role-of-culturally-responsive-case-management-in-tribal-tanf/"
+  },
+  {
+   "date": "2026-12-06",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "AI for Social Work: What Practitioners and Clients Need to Know",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/bringing-ai-into-social-work-what-it-means-for-practitioners-and-clients/"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Social Work Case Notes: How To Write Them Clearly and Effectively",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/social-work-case-notes-how-to-write-them-clearly-and-effectively/"
+  },
+  {
+   "date": "2026-12-05",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Client Records Management: How to Keep Full Client Records With Case Management Software",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/full-client-records-with-case-management-software/"
+  },
+  {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "10 Features to Look for in Case Management Systems for Human Services",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/10-features-to-look-for-in-case-management-systems-for-human-services/"
+  },
+  {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Nonprofit Intake Forms: What to Include and How to Streamline the Process",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.casebook.net/blog/nonprofit-intake-forms-what-to-include-and-how-to-streamline-the-process/"
+  },
+  {
    "date": "2026-11-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-19",
@@ -26,87 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.casebook.net/blog/audit-readiness-for-human-services-a-compliance-checklist/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Outcomes Tracking and Management Software: A Buyer\u2019s Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/outcomes-tracking-and-management-software-a-buyers-guide/"
-  },
-  {
-   "date": "2026-10-09",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "What SOC 2 Means When Choosing Case Management Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/what-soc-2-means-when-choosing-case-management-software/"
-  },
-  {
-   "date": "2026-10-05",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "How Human Services Software Transforms Client Management",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/how-human-services-software-transforms-client-management/"
-  },
-  {
-   "date": "2026-10-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Confidentiality in Social Work: Protecting Client Trust",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/data-security-why-does-client-privacy-matter/"
-  },
-  {
-   "date": "2026-10-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "When to Switch From Spreadsheets to Case Management Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/when-to-switch-from-spreadsheets-to-case-management-software/"
-  },
-  {
-   "date": "2026-09-22",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Why Interoperability Matters in Social Service Software",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/why-interoperability-matters-in-social-service-software/"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "HIPAA-Compliant Case Management Software: Key Features",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/ipaa-compliant-case-management-software-key-features/"
-  },
-  {
-   "date": "2026-09-17",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-15",
-   "headline": "HIPAA-Compliant Case Management Software: Key Features",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/hipaa-compliant-case-management-software-key-features/"
-  },
-  {
-   "date": "2026-09-11",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Compliance Case Management: How to Stay Audit-Ready",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.casebook.net/blog/compliance-case-management-how-to-stay-audit-ready/"
   }
  ],
  "profile": {

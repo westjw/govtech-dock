@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "5 Best B2E Solutions Alternatives for Wisconsin and Midwest Employers in 2026",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/best-b2e-solutions-alternatives/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Netchex vs. B2E Solutions: Which HR and Payroll Platform Is Right for Your Business in 2026?",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/netchex-vs-b2e-solutions/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-10",
@@ -8,6 +26,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/netchex-vs-abacus-payroll/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "5 Best Abacus Payroll Alternatives for South Jersey and Philadelphia-Area Businesses",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://netchex.com/blog/best-abacus-payroll-alternatives/"
   },
   {
    "date": "2026-12-08",
@@ -47,7 +74,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "Payroll Price Creep: Spotting Per-Employee Fees Before Renewal",
    "kind": "press",
@@ -56,7 +83,7 @@
   },
   {
    "date": "2026-12-04",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "How to Compare Payroll Quotes When Every Vendor Prices Differently",
    "kind": "press",
@@ -65,7 +92,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-03",
    "headline": "5 Best Complete Payroll Services Alternatives for Arkansas Businesses in 2026",
    "kind": "press",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://netchex.com/blog/move-payroll-history-new-provider/"
-  },
-  {
-   "date": "2026-12-03",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Netchex vs. Complete Payroll Services: Which HR and Payroll Platform Is Right for Your Business in 2026?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/netchex-vs-complete-payroll-services/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "Netchex Takes No. 1 in G2 Workforce Management Momentum Report, Outranking Payroll Generalists",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/g2-workforce-management-momentum-winter-2027/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-03",
-   "headline": "5 Best Platinum Group Alternatives for North Carolina Businesses in 2026",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://netchex.com/blog/best-platinum-group-alternatives/"
   }
  ],
  "profile": {

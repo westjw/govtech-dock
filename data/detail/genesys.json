@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Persona Studio: The Voice Customers Expect | Genesys Arena",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.genesys.com/blog/post/callers-hear-tone-before-words-make-sure-your-virtual-agent-gets-it-right"
+  },
+  {
+   "date": "2026-12-11",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "Who's Liable When an AI Agent Moves The Money? | Genesys",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.genesys.com/blog/post/whos-liable-when-an-ai-agent-moves-the-money"
+  },
+  {
    "date": "2026-12-07",
    "date_source": "json-ld",
    "first_seen": "2026-12-07",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.genesys.com/blog/post/beyond-the-cost-of-ai-when-ai-succeeds-value-has-to-scale-too"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "AI Turns WFM Into Workforce Orchestration | Genesys",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.genesys.com/blog/post/how-ai-turns-workforce-management-into-workforce-orchestration"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-30",
-   "headline": "Rethinking Legacy CX: Is \u201cStill Working\u201d Enough? | Genesys",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.genesys.com/blog/post/rethinking-legacy-cx-is-still-working-enough"
   }
  ],
  "profile": {

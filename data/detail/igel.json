@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-10",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-12-10",
    "headline": "Forrester\u2019s 2027 Budget Guidance: Rethinking What Counts as High Risk",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "og:published",
+   "date_source": "index-text",
    "first_seen": "2026-11-17",
    "headline": "The FAA Disruption Is a Warning: America Must Engineer for Cyber Survivability",
    "kind": "press",

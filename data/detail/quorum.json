@@ -1,8 +1,8 @@
 {
  "news": [
   {
-   "date": "2026-12-08",
-   "date_source": "index-text",
+   "date": "2026-12-10",
+   "date_source": "json-ld",
    "first_seen": "2026-09-09",
    "headline": "Introducing Quincy Hub: The Command Center for AI Agents in Government Affairs",
    "kind": "product",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Close the Cycle With a Plan: Your Year-End PAC Report and Next Cycle\u2019s Goals",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Quorum MCP Beta: A Secure Way to Connect Quorum to Your Team\u2019s AI Tools",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "New Members to Watch: The 120th Congress",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "What AI Can Prep for a Hill Meeting, and What It Can\u2019t",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2026-12-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "How Does Your PAC Stack Up? Benchmark It Against Peers",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Map the New Congress as One Team",
    "kind": "press",

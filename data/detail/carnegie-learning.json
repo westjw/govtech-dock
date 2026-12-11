@@ -1,0 +1,41 @@
+{
+ "profile": {
+  "paragraphs": [
+   "Carnegie Learning provides K-12 education technology, curriculum, and professional learning solutions for schools. Its Clear family of solutions covers math, literacy, and world languages, aligned to academic standards for classroom use. A services team supports classrooms with tutoring and professional growth offerings alongside the curriculum products.",
+   "The company originated from learning science research and has built software including MATHia and Fast ForWord over time. It later expanded into K-12 literacy, ELA, and world languages through a merger and acquisitions. It also acquired Scientific Learning, known for its Fast ForWord reading and language software program."
+  ],
+  "quote": {
+   "text": "Aligned to your standards, Clear K-12 curriculum solutions help students develop the conceptual understanding they need to succeed now and in the future.",
+   "url": "https://www.carnegielearning.com/solutions"
+  },
+  "sources": [
+   {
+    "url": "https://www.carnegielearning.com",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.carnegielearning.com/solutions",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.carnegielearning.com/why-cl/case-studies/",
+    "fetched_on": null
+   },
+   {
+    "url": "https://www.carnegielearning.com/company/",
+    "fetched_on": null
+   }
+  ],
+  "paragraph_sources": [
+   [
+    "https://www.carnegielearning.com/company/",
+    "https://www.carnegielearning.com/solutions"
+   ],
+   [
+    "https://www.carnegielearning.com/company/"
+   ]
+  ],
+  "written_on": "2026-12-11",
+  "by_kind": "site"
+ }
+}

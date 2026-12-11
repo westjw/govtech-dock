@@ -1,76 +1,97 @@
 {
-  "date": "2026-12-10",
-  "previous": "2026-12-09",
+  "date": "2026-12-11",
+  "previous": "2026-12-10",
   "changes": [
     {
-      "company": "Clariti",
-      "id": "clariti",
-      "from": "Sales (non-AE)",
-      "to": "Yes",
-      "note": "Account Executive (US and Canada) (US (Remote) and Ca)"
-    },
-    {
-      "company": "Citylogix",
-      "id": "citylogix",
-      "from": "Unknown",
+      "company": "Accela",
+      "id": "accela",
+      "from": "Yes",
       "to": "Sales (non-AE)",
-      "note": "Responsable de la r\u00e9ussite client  only"
+      "note": "Account Director only"
     },
     {
-      "company": "Spare",
-      "id": "spare",
+      "company": "Partage",
+      "id": "partage",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "network error: HTTPSConnectionPool(host="
+    },
+    {
+      "company": "BS&A Software",
+      "id": "bs-a-software",
       "from": "Sales (non-AE)",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Knightscope",
-      "id": "knightscope",
-      "from": "None found",
-      "to": "Unknown",
-      "note": "non-JSON response"
-    },
-    {
-      "company": "SchoolMint",
-      "id": "schoolmint",
-      "from": "None found",
-      "to": "Sales (non-AE)",
-      "note": "Sales Development Representative only"
-    },
-    {
-      "company": "Neology",
-      "id": "neology",
+      "company": "T2 Systems",
+      "id": "t2-systems",
       "from": "Yes",
       "to": "None found",
       "note": ""
     },
     {
-      "company": "Singlewire Software",
-      "id": "singlewire-software",
+      "company": "Hazel (hazelai.com)",
+      "id": "hazel",
       "from": "Unknown",
-      "to": "Yes",
-      "note": "AE-type role (page scan) [page scan - verify]"
-    },
-    {
-      "company": "GE Vernova",
-      "id": "ge-vernova",
-      "from": "Yes",
-      "to": "Unknown",
-      "note": "page scan found no listings"
-    },
-    {
-      "company": "Collabrios Health",
-      "id": "collabrios-health",
-      "from": "None found",
-      "to": "Yes",
-      "note": "Strategic Account Executive, Gover (Remote Worker - N/)"
-    },
-    {
-      "company": "Pluralsight",
-      "id": "pluralsight",
-      "from": "Sales (non-AE)",
       "to": "None found",
       "note": ""
+    },
+    {
+      "company": "March Networks",
+      "id": "march-networks",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Sales Engineer - Mexico only"
+    },
+    {
+      "company": "Octave",
+      "id": "octave",
+      "from": "Yes",
+      "to": "Unknown",
+      "note": "https://careers.octave.com: 3 of the pos"
+    },
+    {
+      "company": "Transoft Solutions",
+      "id": "transoft-solutions",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Customer Success Representative only"
+    },
+    {
+      "company": "WellSky",
+      "id": "wellsky",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Account Executive IV - Home Health (2 Locations)"
+    },
+    {
+      "company": "McNeilus",
+      "id": "mcneilus",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: HTTPConnectionPool(host='"
+    },
+    {
+      "company": "Radicle Health",
+      "id": "radicle-health",
+      "from": "Yes",
+      "to": "Sales (non-AE)",
+      "note": "Customer Success Manager only"
+    },
+    {
+      "company": "GIS WebTech",
+      "id": "gis-webtech",
+      "from": "None found",
+      "to": "Unknown",
+      "note": "network error: robots.txt on giswebtech."
+    },
+    {
+      "company": "Wasabi Technologies",
+      "id": "wasabi-technologies",
+      "from": "Sales (non-AE)",
+      "to": "Yes",
+      "note": "Commercial Account Executive, New  (United Kingdom)"
     }
   ]
 }

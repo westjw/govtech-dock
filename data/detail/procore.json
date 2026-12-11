@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Capital Management FAQs: What owners ask about Capital Planning and Funding Sources",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.procore.com/blog/capital-management-faqs"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "Plan it, fund it, trace it: A walkthrough of Capital Management in Procore",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.procore.com/blog/capital-management-walkthrough"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "time",
    "first_seen": "2026-11-17",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.procore.com/blog/procore-boards-adds-ai-powered-smartbench-for-daily-crew-assignments"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "time",
-   "first_seen": "2026-10-22",
-   "headline": "AI that understands the job, not just the document",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.procore.com/blog/ai-that-understands-the-job-not-just-the-document"
-  },
-  {
-   "date": "2026-10-22",
-   "date_source": "time",
-   "first_seen": "2026-10-22",
-   "headline": "Introducing the Procore Agent Marketplace: An ecosystem for agentic AI in construction",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://www.procore.com/blog/introducing-ai-agent-marketplace"
   }
  ],
  "profile": {

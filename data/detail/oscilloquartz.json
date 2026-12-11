@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-11",
+   "date_source": "time",
+   "first_seen": "2026-12-11",
+   "headline": "White Rabbit 101: What it is and why it matters",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.oscilloquartz.com/en/newsroom/blog/20261211-white-rabbit-101-what-it-is-and-why-it-matters"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "time",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.oscilloquartz.com/en/newsroom/blog/20260810-cesium-clocks-101-magnetic-vs-optical-pumping"
-  },
-  {
-   "date": "2026-07-31",
-   "date_source": "time",
-   "first_seen": "2026-10-21",
-   "headline": "Why quantum computing depends on atomic-level timing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.oscilloquartz.com/en/newsroom/blog/20260731-why-quantum-computing-depends-on-atomic-level-timing"
   }
  ],
  "profile": {

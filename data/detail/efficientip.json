@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "DDI vs IPAM: Where CMDB and DCIM Fit in Network Automation",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://efficientip.com/blog/ddi-vs-ipam/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://efficientip.com/blog/dns-for-ai-governance/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "DDI for AI-Driven Operations: Key Use Cases",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://efficientip.com/blog/ddi-ai-driven-operations-use-cases/"
   }
  ],
  "profile": {

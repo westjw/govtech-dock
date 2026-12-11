@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "The Week in Water: 26K Pounds of Dioxane Into the Mississippi (December 2026)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ketos.co/resources/the-week-in-water-26k-pounds-of-dioxane-into-the-mississippi-december-2026"
+  },
+  {
    "date": "2026-12-01",
    "date_source": "json-ld",
    "first_seen": "2026-12-01",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://ketos.co/resources/wastewater-aeration-disinfection-whitepaper"
-  },
-  {
-   "date": "2026-10-07",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-08",
-   "headline": "The Week in Water: 122,000 Readings and Counting",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ketos.co/resources/the-week-in-water-parasite-outlasts-chlorine-october-2026"
   }
  ],
  "profile": {

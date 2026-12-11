@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-11",
+   "headline": "CLEAR Travel Tips: Holiday Travel Tips From CLEAR and Expedia",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://clearme.com/blog/holiday-travel-tips"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://clearme.com/blog/can-you-bring-food-through-tsa"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-21",
-   "headline": "The Busiest Travel Days of the Year and How to Plan for Them",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://clearme.com/blog/busiest-travel-days-of-the-year"
   }
  ],
  "profile": {
