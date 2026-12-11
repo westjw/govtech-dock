@@ -4031,8 +4031,8 @@
    "state": null,
    "approx_count": 250,
    "companies": 62,
-   "hiring": 17,
-   "open_roles": 241
+   "hiring": 16,
+   "open_roles": 237
   },
   {
    "tag": "Illinois Chapter of APCO 2026",
@@ -4717,7 +4717,7 @@
    "approx_count": 129,
    "companies": 57,
    "hiring": 26,
-   "open_roles": 325
+   "open_roles": 323
   },
   {
    "tag": "North Carolina League of Municipalities 2027",
@@ -4807,7 +4807,7 @@
    "approx_count": null,
    "companies": 51,
    "hiring": 24,
-   "open_roles": 303
+   "open_roles": 301
   },
   {
    "tag": "AACE 2026",
@@ -4928,7 +4928,7 @@
    "approx_count": null,
    "companies": 58,
    "hiring": 12,
-   "open_roles": 195
+   "open_roles": 193
   },
   {
    "tag": "ACCG Advancing Georgia's Counties 2026",
@@ -5654,7 +5654,7 @@
    "approx_count": null,
    "companies": 40,
    "hiring": 18,
-   "open_roles": 241
+   "open_roles": 239
   },
   {
    "tag": "ICC 2026",
@@ -7438,7 +7438,7 @@
    "approx_count": null,
    "companies": 163,
    "hiring": 49,
-   "open_roles": 447
+   "open_roles": 445
   },
   {
    "tag": "AAPA 2026",
@@ -7767,7 +7767,7 @@
    "approx_count": null,
    "companies": 52,
    "hiring": 18,
-   "open_roles": 51
+   "open_roles": 49
   },
   {
    "tag": "PWX 2026",
@@ -8501,7 +8501,7 @@
    "approx_count": null,
    "companies": 16,
    "hiring": 7,
-   "open_roles": 54
+   "open_roles": 52
   },
   {
    "tag": "ASTHO 2026",
@@ -9118,7 +9118,7 @@
    "approx_count": null,
    "companies": 136,
    "hiring": 24,
-   "open_roles": 338
+   "open_roles": 336
   },
   {
    "tag": "NAST 2026",
@@ -9404,15 +9404,15 @@
  "manual_postings": 117,
  "manual_already_fetched": 1,
  "totals": {
-  "postings": 3402,
-  "quota_carrying_postings": 847,
-  "openings": 2945,
-  "quota_carrying": 702,
-  "us": 1852,
-  "non_us": 475,
+  "postings": 3396,
+  "quota_carrying_postings": 841,
+  "openings": 2939,
+  "quota_carrying": 696,
+  "us": 1851,
+  "non_us": 470,
   "families": {
    "engineering": 514,
-   "gtm": 1092,
+   "gtm": 1086,
    "ops": 76,
    "field": 278,
    "ga": 160,
@@ -9424,10 +9424,10 @@
    "policy": 10
   },
   "sectors": {
-   "Public Safety": 482,
+   "Public Safety": 480,
    "Public Works": 220,
    "Transit & Parking": 334,
-   "General Gov": 793,
+   "General Gov": 789,
    "Parks & Rec": 36,
    "K-12 Schools": 313,
    "Utilities & Energy": 33,
@@ -9444,7 +9444,7 @@
    "text": 520
   },
   "jd_read_postings": 1761,
-  "jd_unread_postings": 1641
+  "jd_unread_postings": 1635
  },
  "claim_at": null,
  "hq_post_at": "https://hq.sledjobs.com/recruit",
@@ -10524,18 +10524,18 @@
     "FDIC International 2026"
    ],
    "conference": "IACP 2026",
-   "open_roles": 3,
-   "open_postings": 3,
-   "quota_roles": 2,
-   "quota_postings": 2,
+   "open_roles": 1,
+   "open_postings": 1,
+   "quota_roles": 0,
+   "quota_postings": 0,
    "families": {
-    "gtm": 3
+    "gtm": 1
    },
    "phase": null,
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 91,
+   "offtopic_dropped": 93,
    "federal_dropped": 7,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -10556,8 +10556,11 @@
    "source": "IACP 2026; ICMA 2025; ICMA 2026; NLC City Summit 2026; IAFC FRI 2026; APTA 2026; ACA Congress 2026; NCSL Legislative Summit 2026; DISTRIBUTECH 2026; DISTRIBUTECH 2027; FDIC International 2026",
    "researched": true,
    "claimed": null,
-   "seller_debut": true,
-   "unread_waiting": 87
+   "unread_waiting": 89,
+   "unlisted": {
+    "b2b": 87,
+    "abroad": 1
+   }
   },
   {
    "id": "brinc",
@@ -91489,7 +91492,6 @@
    "source": "competitor sweep",
    "researched": null,
    "claimed": null,
-   "unread_waiting": 1,
    "phase_unlisted": 1
   },
   {
@@ -163513,6 +163515,9 @@
     "on": "2026-12-10"
    },
    "unread_waiting": 1,
+   "unlisted": {
+    "b2b": 1
+   },
    "phase_unlisted": 1
   },
   {
@@ -170290,18 +170295,16 @@
     "APCO 2026"
    ],
    "conference": "APCO 2026",
-   "open_roles": 4,
-   "open_postings": 4,
-   "quota_roles": 4,
-   "quota_postings": 4,
-   "families": {
-    "gtm": 4
-   },
+   "open_roles": 0,
+   "open_postings": 0,
+   "quota_roles": 0,
+   "quota_postings": 0,
+   "families": {},
    "phase": "selling: a go-to-market push",
    "unreadable": null,
    "roles_from_storage": null,
    "sled_only": null,
-   "offtopic_dropped": 10,
+   "offtopic_dropped": 14,
    "federal_dropped": null,
    "shares_board_with": null,
    "board_owner_unverified": null,
@@ -170315,9 +170318,12 @@
    "source": "conference sweep: APCO 2026",
    "researched": true,
    "claimed": null,
-   "read_since": "2026-10-20",
-   "unread_waiting": 6,
-   "phase_unlisted": 6
+   "unread_waiting": 10,
+   "unlisted": {
+    "b2b": 6,
+    "abroad": 4
+   },
+   "phase_unlisted": 10
   },
   {
    "id": "alpharoute",
@@ -197229,68 +197235,6 @@
    "source": "ats",
    "opening_postings": 1,
    "opening_locations": 1
-  },
-  {
-   "id": "skydio::View & Apply for Account Executive - Japan at Tokyo, Japan::11b01acd",
-   "opening_id": "skydio::View & Apply for Account Executive - Japan at Tokyo, Japan",
-   "company": "Skydio",
-   "company_id": "skydio",
-   "title": "View & Apply for Account Executive - Japan at Tokyo, Japan",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.skydio.com/jobs/c08e9bd2-fd15-46c4-9245-c96946e0c8ab/?gh_jid=c08e9bd2-fd15-46c4-9245-c96946e0c8ab",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
-  },
-  {
-   "id": "skydio::View & Apply for Sales Director, Utilities at US Remote::52f9e8b9",
-   "opening_id": "skydio::View & Apply for Sales Director, Utilities at US Remote",
-   "company": "Skydio",
-   "company_id": "skydio",
-   "title": "View & Apply for Sales Director, Utilities at US Remote",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "",
-   "is_us": true,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://www.skydio.com/jobs/42514cee-ed2a-4f32-aae3-3b497edbf72b/?gh_jid=42514cee-ed2a-4f32-aae3-3b497edbf72b",
-   "sector": "Public Safety",
-   "category": "Police",
-   "also": null,
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 0
   },
   {
    "id": "skydio::View & Apply for Solutions Engineer - State, Local, Educational (SLED) at US Remote::093ea51d",
@@ -306229,130 +306173,6 @@
    "opening_locations": 1
   },
   {
-   "id": "absolute-software::Account Executive, Enterprise - Brazil::87e46695",
-   "opening_id": "absolute-software::Account Executive, Enterprise - Brazil",
-   "company": "Absolute Software",
-   "company_id": "absolute-software",
-   "title": "Account Executive, Enterprise - Brazil",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "senior",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote, Brazil",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/absolute/job/oJjXAfwj",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "absolute-software::Account Executive, India (Government & Commercial accounts)::8ad5f93f",
-   "opening_id": "absolute-software::Account Executive, India (Government & Commercial accounts)",
-   "company": "Absolute Software",
-   "company_id": "absolute-software",
-   "title": "Account Executive, India (Government & Commercial accounts)",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Delhi, India",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/absolute/job/o0vpAfwe",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-12-03",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "absolute-software::Account Executive, Japan::3e97e55b",
-   "opening_id": "absolute-software::Account Executive, Japan",
-   "company": "Absolute Software",
-   "company_id": "absolute-software",
-   "title": "Account Executive, Japan",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "not stated",
-   "location": "Tokyo, Japan",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/absolute/job/otW4yfwL",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
-   "id": "absolute-software::Account Executive, Mexico::4fe55aa8",
-   "opening_id": "absolute-software::Account Executive, Mexico",
-   "company": "Absolute Software",
-   "company_id": "absolute-software",
-   "title": "Account Executive, Mexico",
-   "family": "gtm",
-   "quota_carrying": true,
-   "seniority": "mid",
-   "territory": {
-    "states": [],
-    "region": null,
-    "stated": false
-   },
-   "office": null,
-   "states": [],
-   "region": null,
-   "work_mode": "remote",
-   "location": "Remote, Mexico",
-   "is_us": false,
-   "jd_seen": false,
-   "comp": null,
-   "url": "https://jobs.jobvite.com/absolute/job/o9AUAfwX",
-   "sector": "General Gov",
-   "category": "IT & AI Platforms",
-   "also": null,
-   "first_seen": "2026-11-28",
-   "source": "ats",
-   "opening_postings": 1,
-   "opening_locations": 1
-  },
-  {
    "id": "bk-technologies::Director of Marketing::1457407e",
    "opening_id": "bk-technologies::Director of Marketing",
    "company": "BK Technologies",
@@ -319901,7 +319721,7 @@
   "unchecked": 114
  },
  "redrawn": {
-  "at": "2026-12-11T00:30:01Z",
-  "inputs": "e1718bca32939f025c72b2b8ea43d719298645dad35d65ca8074ad3b64617f73"
+  "at": "2026-12-11T00:43:47Z",
+  "inputs": "a311bc099c8e5541b2a1172a20362989213796f7929d411433b0b8baa6a50c11"
  }
 }

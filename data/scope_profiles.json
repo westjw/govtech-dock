@@ -27826,5 +27826,192 @@
   ],
   "read_on": "2026-12-10",
   "by": "agent:role-review-ci-2026-12-10"
+ },
+ "absolute-software": {
+  "does": "Sells firmware-embedded endpoint security, device tracking, self-healing security controls, and zero trust secure access software primarily to enterprises across industries, including healthcare, manufacturing, energy, and some state government and education customers.",
+  "buyers_why": "The pages show predominantly commercial and enterprise case studies (manufacturing supply chain, energy company, European MSP, NHS Trust, non-profit healthcare, Asplundh) with only one case study mentioning a 'State Government Agency'. No education customers or SLED-specific programs, pricing, or sales motions are described on these pages.",
+  "generic_title_rule": "A generic title like 'Account Executive' at Absolute most likely refers to a commercial enterprise or vertical-market sales role, since the pages emphasize IT and security teams at private companies and only mention one state government case study with no dedicated SLED or public-sector sales organization described.",
+  "buyers": "business-first",
+  "confidence": "low",
+  "gov_line": [],
+  "gov_markers": [
+   "state government agency"
+  ],
+  "non_gov_markers": [
+   "IT management teams",
+   "enterprise",
+   "manufacturing supply chain",
+   "MSP",
+   "healthcare organization",
+   "CISO"
+  ],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://www.absolute.com/solutions/cybersecurity-and-compliance",
+    "quote": "A state government agency blocks rogue assets and strengthens endpoint security with the Absolute Security solution."
+   },
+   {
+    "url": "https://www.absolute.com/solutions/it-management",
+    "quote": "An electrical distributor automates patch management and vulnerability remediation with the Absolute Security solution."
+   },
+   {
+    "url": "https://www.absolute.com/solutions/cybersecurity-and-compliance",
+    "quote": "Torbay and South Devon NHS Trust improves device security with Absolute Secure Endpoint, protecting patient data and maintaining compliance."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "druid-ai": {
+  "does": "Vendor of a conversational/work-agent AI platform (chat, voice, service-desk automation) sold across industries including healthcare, higher education, financial services, insurance, retail, MSPs and enterprise back-office/IT support.",
+  "buyers_why": "Pages show a horizontal enterprise AI platform. One dedicated solution page targets higher education (universities, admissions, financial aid, student retention) with public university case studies like Georgia Southern, but another dedicated page targets healthcare (hospitals, clinics) and the homepage highlights MSPs, insurers, logistics and finance clients (Liberty Global, MatrixCare, SpaMedica, Rivermore Finance). Higher ed includes public universities but the bulk of named customers and solution pages are commercial/healthcare, so government/public-sector buyers are a real but non-dominant segment.",
+  "generic_title_rule": "A generic title like 'Account Executive' is not tied to any buyer segment on these pages; reps appear organized by industry vertical (e.g., Healthcare, Higher Education, Enterprise, MSP) rather than by government vs. commercial, so the title alone gives no signal without an accompanying vertical or industry qualifier.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Higher Education AI Agents"
+  ],
+  "gov_markers": [
+   "university",
+   "admissions",
+   "financial aid",
+   "student services",
+   "public university",
+   "enrollment"
+  ],
+  "non_gov_markers": [
+   "healthcare",
+   "hospitals",
+   "clinics",
+   "insurers",
+   "MSP",
+   "retail",
+   "banks",
+   "enterprise",
+   "shared services"
+  ],
+  "federal_markers": [
+   "FAFSA & financial aid FAQs (federal/private)"
+  ],
+  "sources": [
+   {
+    "url": "https://www.druidai.com/solutions/higher-education-ai-agents",
+    "quote": "Global universities and schools trust DRUID AI Agents"
+   },
+   {
+    "url": "https://www.druidai.com/solutions/ai-agents-for-healthcare",
+    "quote": "Global hospitals and clinics trust Druid AI Agents"
+   },
+   {
+    "url": "https://www.druidai.com/",
+    "quote": "Georgia Southern University used Druid AI to expand student engagement and support enrollment."
+   },
+   {
+    "url": "https://www.druidai.com/",
+    "quote": "Liberty Global deployed Druid agents across shared services, freeing teams from repetitive employee requests."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "schoolmint": {
+  "does": "Sells K-12 enrollment management, school choice, student recruitment marketing, and lottery/registration software to public school districts, charter management organizations, and individual schools.",
+  "buyers_why": "The pages consistently describe customers as public school districts, charter management organizations, and individual K-12 schools (e.g., Duluth Public Schools, CCSD, CodeRVA Regional High magnet school lottery). All case studies and product messaging target public and charter education entities, not private businesses.",
+  "generic_title_rule": "A generic title like 'Account Executive' at SchoolMint almost certainly sells enrollment/school choice software to public school districts, charter school networks, and individual K-12 schools, since that is the company's entire customer base.",
+  "buyers": "government-first",
+  "confidence": "high",
+  "gov_line": [
+   "K-12 Enrollment Solutions",
+   "District/CMO Enrollment",
+   "Single-Site Charter Schools"
+  ],
+  "gov_markers": [
+   "school district",
+   "public schools",
+   "charter schools",
+   "K-12",
+   "school choice",
+   "CMO"
+  ],
+  "non_gov_markers": [],
+  "federal_markers": [],
+  "sources": [
+   {
+    "url": "https://schoolmint.com/",
+    "quote": "As school choice expands and student recruitment grows more competitive, SchoolMint will help you overcome your toughest enrollment challenges."
+   },
+   {
+    "url": "https://schoolmint.com/category/case-study/",
+    "quote": "How Duluth Public Schools Increased Enrollment by 200+ Students with Targeted Digital Advertising"
+   },
+   {
+    "url": "https://schoolmint.com/category/case-study/",
+    "quote": "Managing School Choice at Scale: CCSD\u2019s Approach to Complex Enrollment Workflows"
+   },
+   {
+    "url": "https://schoolmint.com/our-story/",
+    "quote": "Matt Coats serves as Chief Evangelist at SchoolMint, where he partners with large urban school districts to address urgent enrollment challenges."
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
+ },
+ "skydio": {
+  "does": "Makes autonomous drones (X10, R10, F10 Lightrunner) and command software (DFR Command, Security Command, Asset Command, ISR Command) for drone-as-first-responder public safety programs, physical security patrols, infrastructure inspection, and defense/border security use cases.",
+  "buyers_why": "The pages emphasize police/fire DFR programs (1,500+ public safety agencies, named police departments), campus/education, transit, and government infrastructure (Caltrans, U.S. Border Patrol), but also show commercial and industrial customers (LNG Canada flare monitoring, corporate physical security, base security) and general enterprise security use cases, indicating both government and business buyers are real.",
+  "generic_title_rule": "A generic title like Account Executive likely maps to a named vertical (e.g., Law Enforcement, Public Safety/DFR, Campus & Education, Transit) when paired with gov markers; without such markers it may instead target commercial/industrial physical security or inspection customers.",
+  "buyers": "mixed",
+  "confidence": "medium",
+  "gov_line": [
+   "Law Enforcement",
+   "Campus & Education",
+   "Metro Transit",
+   "Fire Service",
+   "Search & Rescue"
+  ],
+  "gov_markers": [
+   "Law Enforcement",
+   "Campus & Education",
+   "Metro Transit",
+   "Fire Service",
+   "Search & Rescue",
+   "public safety agencies",
+   "police department",
+   "911 calls for service"
+  ],
+  "non_gov_markers": [
+   "Department of Corrections Security",
+   "Border Security",
+   "Base Security",
+   "physical security",
+   "corporate sites",
+   "LNG Canada"
+  ],
+  "federal_markers": [
+   "U.S. Border Patrol",
+   "Base Security",
+   "Border Security"
+  ],
+  "sources": [
+   {
+    "url": "https://www.skydio.com/solutions/dfr",
+    "quote": "More than 1,500 public safety agencies make an immediate impact with Skydio."
+   },
+   {
+    "url": "https://www.skydio.com/",
+    "quote": "Caltrans saved $100K on a single bridge inspection"
+   },
+   {
+    "url": "https://www.skydio.com/",
+    "quote": "U.S. Border Patrol improves safety with security drones"
+   },
+   {
+    "url": "https://www.skydio.com/solutions/physical-security",
+    "quote": "Department of Corrections Security Border Security Base Security"
+   }
+  ],
+  "read_on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
  }
 }

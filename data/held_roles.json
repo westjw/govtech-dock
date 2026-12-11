@@ -273,6 +273,66 @@
    "source": "ats"
   },
   {
+   "id": "absolute-software::Account Executive, Enterprise - Brazil::87e46695",
+   "opening_id": "absolute-software::Account Executive, Enterprise - Brazil",
+   "company": "Absolute Software",
+   "company_id": "absolute-software",
+   "title": "Account Executive, Enterprise - Brazil",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": false,
+   "location": "Remote, Brazil",
+   "url": "https://jobs.jobvite.com/absolute/job/oJjXAfwj",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "absolute-software::Account Executive, India (Government & Commercial accounts)::8ad5f93f",
+   "opening_id": "absolute-software::Account Executive, India (Government & Commercial accounts)",
+   "company": "Absolute Software",
+   "company_id": "absolute-software",
+   "title": "Account Executive, India (Government & Commercial accounts)",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Delhi, India",
+   "url": "https://jobs.jobvite.com/absolute/job/o0vpAfwe",
+   "first_seen": "2026-12-03",
+   "source": "ats"
+  },
+  {
+   "id": "absolute-software::Account Executive, Japan::3e97e55b",
+   "opening_id": "absolute-software::Account Executive, Japan",
+   "company": "Absolute Software",
+   "company_id": "absolute-software",
+   "title": "Account Executive, Japan",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Tokyo, Japan",
+   "url": "https://jobs.jobvite.com/absolute/job/otW4yfwL",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
+   "id": "absolute-software::Account Executive, Mexico::4fe55aa8",
+   "opening_id": "absolute-software::Account Executive, Mexico",
+   "company": "Absolute Software",
+   "company_id": "absolute-software",
+   "title": "Account Executive, Mexico",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "Remote, Mexico",
+   "url": "https://jobs.jobvite.com/absolute/job/o9AUAfwX",
+   "first_seen": "2026-11-28",
+   "source": "ats"
+  },
+  {
    "id": "absolute-software::Business Development Manager, MSP::cd8da0ce",
    "opening_id": "absolute-software::Business Development Manager, MSP",
    "company": "Absolute Software",
@@ -115081,21 +115141,6 @@
    "source": "ats"
   },
   {
-   "id": "schoolmint::Sales Development Representative::a7101db4",
-   "opening_id": "schoolmint::Sales Development Representative",
-   "company": "SchoolMint",
-   "company_id": "schoolmint",
-   "title": "Sales Development Representative",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Lafayette, Louisiana",
-   "url": "https://job-boards.greenhouse.io/schoolmint/jobs/8977297002",
-   "first_seen": "2026-12-10",
-   "source": "ats"
-  },
-  {
    "id": "securityscorecard::Country Manager, Japan::96677bca",
    "opening_id": "securityscorecard::Country Manager, Japan",
    "company": "SecurityScorecard",
@@ -117856,6 +117901,21 @@
    "source": "ats"
   },
   {
+   "id": "skydio::View & Apply for Account Executive - Japan at Tokyo, Japan::11b01acd",
+   "opening_id": "skydio::View & Apply for Account Executive - Japan at Tokyo, Japan",
+   "company": "Skydio",
+   "company_id": "skydio",
+   "title": "View & Apply for Account Executive - Japan at Tokyo, Japan",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": false,
+   "location": "",
+   "url": "https://www.skydio.com/jobs/c08e9bd2-fd15-46c4-9245-c96946e0c8ab/?gh_jid=c08e9bd2-fd15-46c4-9245-c96946e0c8ab",
+   "first_seen": "2026-12-10",
+   "source": "ats"
+  },
+  {
    "id": "skydio::View & Apply for Accounts Payable Accountant at US CA San Mateo::4733b675",
    "opening_id": "skydio::View & Apply for Accounts Payable Accountant at US CA San Mateo",
    "company": "Skydio",
@@ -118722,6 +118782,21 @@
    "is_us": true,
    "location": "",
    "url": "https://www.skydio.com/jobs/f72f1fa5-d3d6-459e-8722-a94ce92ad1c8/?gh_jid=f72f1fa5-d3d6-459e-8722-a94ce92ad1c8",
+   "first_seen": "2026-12-10",
+   "source": "ats"
+  },
+  {
+   "id": "skydio::View & Apply for Sales Director, Utilities at US Remote::52f9e8b9",
+   "opening_id": "skydio::View & Apply for Sales Director, Utilities at US Remote",
+   "company": "Skydio",
+   "company_id": "skydio",
+   "title": "View & Apply for Sales Director, Utilities at US Remote",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "senior",
+   "is_us": true,
+   "location": "",
+   "url": "https://www.skydio.com/jobs/42514cee-ed2a-4f32-aae3-3b497edbf72b/?gh_jid=42514cee-ed2a-4f32-aae3-3b497edbf72b",
    "first_seen": "2026-12-10",
    "source": "ats"
   },
@@ -161412,6 +161487,14 @@
    "title": "Senior Software Engineer",
    "url": "https://teamnorthwoods.bamboohr.com/careers/231",
    "first_seen": "2026-10-13"
+  },
+  {
+   "id": "schoolmint::Sales Development Representative::a7101db4",
+   "opening_id": "schoolmint::Sales Development Representative",
+   "company_id": "schoolmint",
+   "title": "Sales Development Representative",
+   "url": "https://job-boards.greenhouse.io/schoolmint/jobs/8977297002",
+   "first_seen": "2026-12-10"
   },
   {
    "id": "social-news-desk::Sales Account Executive::d60eff73",
