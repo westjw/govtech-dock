@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "5 Ways Municipal Software Can Help Stretch Your Budget",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://cloudpermit.com/blog/5-ways-municipal-software-can-help-stretch-your-budget"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://cloudpermit.com/blog/small-municipalities-should-think-bigger-about-technology"
-  },
-  {
-   "date": "2026-09-03",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "The Numbers Every Municipal Leader Should Be Watching",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://cloudpermit.com/blog/the-numbers-every-municipal-leader-should-be-watching"
   }
  ],
  "profile": {

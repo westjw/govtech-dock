@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "November\u2019s outages highlight the cost of untested patches",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Stuck in AI pilot mode? A practical path to enterprise-ready QE",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "What\u2019s next for QE in government in 2027",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "Oracle AI World 2026 recap: The key to confidence is tested business processes",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-30",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "How Itecor Paris helped a French luxury house move 14,000 Selenium tests to Tricentis Tosca in eight months",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-26",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-02",
    "headline": "2026.3: How NeoLoad\u2019s latest release helps teams avoid rushed rework before go-live",
    "kind": "press",

@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "IN-DEPTH: Activists revisit take-privates",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/in-depth-activists-revisit-take-privates"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "10 reasons why you won\u2019t want to miss Diligent Elevate 2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.diligent.com/resources/blog/reasons-not-to-miss-elevate"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.diligent.com/resources/blog/ss2-21-reporting-requirements"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "What will it take to keep operations and organizations resilient in 2027?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/resilience-guide-cyber-resilience"
-  },
-  {
-   "date": "2026-11-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "What does credible, defensible ethics and culture look like in 2027?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.diligent.com/resources/blog/resilience-guide-corporate-ethics"
   }
  ],
  "profile": {

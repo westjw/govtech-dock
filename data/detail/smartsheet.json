@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Smartsheet Named a Leader in the IDC MarketScape: Worldwide Team Collaboration Applications 2026-2027",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-named-leader-idc-marketscape-worldwide-team-collaboration"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Smartsheet Appoints Aleksandra Hochstein as Regional Vice President, DACH",
+   "kind": "leadership",
+   "kind_rule": "Appoints",
+   "url": "https://www.smartsheet.com/content-center/news/smartsheet-appoints-aleksandra-hochstein-regional-vice-president-dach"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-09",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.smartsheet.com/content-center/news/smartsheet-adds-chatgpt-microsoft-copilot-and-google-cloud-gemini-enterprise"
-  },
-  {
-   "date": "2026-05-04",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Smartsheet Appoints Josh Schauer as Chief Financial Officer",
-   "kind": "leadership",
-   "kind_rule": "as Chief",
-   "url": "https://www.smartsheet.com/content-center/news/smartsheet-appoints-josh-schauer-chief-financial-officer"
-  },
-  {
-   "date": "2026-04-16",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "Smartsheet Research Reveals Traditional Thinking on Metrics is Holding AI Adoption Back",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.smartsheet.com/content-center/news/smartsheet-research-reveals-traditional-thinking-metrics-holding-ai-adoption"
   }
  ],
  "profile": {

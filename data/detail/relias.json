@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "7 Direct Support Professional Skills You Need to Succeed as a DSP",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/supporting-quality-of-life-do-your-dsps-have-the-skills-and-motivation-they-need"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Supporting the Healthcare Workforce During the Busiest Season",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.relias.com/blog/supporting-the-healthcare-workforce-during-the-busiest-season"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.relias.com/blog/organization-trauma-informed-approach"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "How to Use Elicit-Provide-Elicit in Motivational Interviewing",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/elicit-provide-elicit-motivational-interviewing"
-  },
-  {
-   "date": "2026-11-17",
-   "date_source": "index-text",
-   "first_seen": "2026-11-17",
-   "headline": "Quick Guide to Person-Centered Planning",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.relias.com/blog/person-centered-planning"
   }
  ],
  "profile": {

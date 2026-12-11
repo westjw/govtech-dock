@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Rethinking public transit in a changing Rochester",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://ridewithvia.com/resources/rethinking-public-transit-in-a-changing-rochester"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-01",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Ethiad Rail and Citymapper partner to make end-to-end journey planning easier across the UAE",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "Voters keep saying yes to transit.",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-11-25",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-25",
    "headline": "A win at the polls",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-17",
    "headline": "Via launches two new services and expands a third service in New Jersey",
    "kind": "product",
@@ -92,21 +101,12 @@
   },
   {
    "date": "2026-11-10",
-   "date_source": "time",
+   "date_source": "json-ld",
    "first_seen": "2026-11-10",
    "headline": "Designing Service-to-Service Networking - Via's Internal Communication Layer",
    "kind": "press",
    "kind_rule": null,
    "url": "https://ridewithvia.com/resources/designing-service-to-service-networking-vias-internal-communication-layer?hsLang=en"
-  },
-  {
-   "date": "2026-10-31",
-   "date_source": "time",
-   "first_seen": "2026-10-31",
-   "headline": "Getting Every Rider Ready for a Big Transit Network Change",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://ridewithvia.com/resources/getting-every-rider-ready-for-a-big-transit-network-change"
   }
  ],
  "profile": {

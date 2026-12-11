@@ -1,10 +1,19 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "10 AI Prompts for Selling to Public Agencies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.withpavilion.com/about/resources/10-ai-prompts-for-selling-to-public-agencies"
+  },
+  {
    "date": "2026-11-20",
    "date_source": "index-text",
    "first_seen": "2026-11-21",
-   "headline": "recap November 20, 2026 How to buy what you need, faster: a Pavilion walkthrough Resource title Read more",
+   "headline": "How to buy what you need, faster: a Pavilion walkthrough",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.withpavilion.com/about/resources/how-to-buy-what-you-need-faster-pavilion-walkthrough"
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.withpavilion.com/about/resources/agency-contacts-find-the-right-person-at-any-sled-agency"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "byline",
-   "first_seen": "2026-09-05",
-   "headline": "AVI-SPL wins new public sector deals faster with Pavilion",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.withpavilion.com/about/resources/avi-spl-wins-new-public-sector-deals-faster-with-pavilion"
   }
  ],
  "profile": {

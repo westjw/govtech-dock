@@ -1,6 +1,33 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Prevention vs. Prosecution: Loss Prevention Survey Data on Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/prevention-vs-prosecution"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "The Hierarchy of Site Needs",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/the-hierarchy-of-site-needs"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Physical Protection Without the Digital Vulnerabilities",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/resources/physical-protection-without-the-digital-vulnerabilities"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -28,7 +55,7 @@
    "url": "https://www.lvt.com/blog/an-empty-property-shouldnt-be-an-open-invitation-how-to-keep-vacant-properties-protected"
   },
   {
-   "date": "2026-12-02",
+   "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-11-18",
    "headline": "Auto Tracking Spotlight: Intelligent Targeting and Active Deterrence",
@@ -64,6 +91,15 @@
    "url": "https://www.lvt.com/blog/auto-tracking-spotlight-follows-bad-actors"
   },
   {
+   "date": "2026-12-02",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "The Intelligent Deterrence Package: Security That Acts Like a Live Operator",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.lvt.com/blog/the-intelligent-deterrence-package"
+  },
+  {
    "date": "2026-11-30",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -71,42 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.lvt.com/blog/beyond-the-rollover-budget-optimizing-physical-security-budget-spend"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Perimeter Analytics and Evidence Gathering Against High-Value Retail Theft",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/perimeter-analytics-and-evidence-gathering-against-high-value-retail-theft"
-  },
-  {
-   "date": "2026-11-24",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Solar Powered Security Camera Benefits",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/solar-powered-security-camera-benefits"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-24",
-   "headline": "How Much Does a Security Guard Cost in 2026? A Guide to Remote Monitoring",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/how-much-does-a-security-guard-cost-in-2026-a-guide-to-remote-monitoring"
-  },
-  {
-   "date": "2026-11-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-27",
-   "headline": "The Enterprise Security Litmus Test: 8 Features Worth Paying For",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.lvt.com/blog/the-enterprise-security-litmus-test-8-features-worth-paying-for"
   }
  ],
  "profile": {

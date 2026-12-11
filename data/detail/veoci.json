@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "What We See in the 2026 El Ni\u00f1o Data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.veoci.com/blog/el-nino-data-2026"
+  },
+  {
    "date": "2026-11-24",
    "date_source": "index-text",
    "first_seen": "2026-11-24",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.veoci.com/blog/practitioners-profile-chuck-chapman-emergency-management"
-  },
-  {
-   "date": "2026-09-15",
-   "date_source": "index-text",
-   "first_seen": "2026-09-28",
-   "headline": "Security Is the Part of Veoci You Shouldn't Have to Think About",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.veoci.com/blog/veoci-security"
   }
  ],
  "profile": {

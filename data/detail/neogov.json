@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "time",
+   "first_seen": "2026-12-10",
+   "headline": "NEOGOV report finds increasingly competitive public sector job market",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.neogov.com/newsroom/public-sector-job-market-is-more-competitive-neogov-report-2026"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "time",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.neogov.com/blog/public-sector-digital-transformation"
-  },
-  {
-   "date": "2026-04-27",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Tackling Government Workforce Challenges: Introducing Public Voices by NEOGOV",
-   "kind": "product",
-   "kind_rule": "Introducing",
-   "url": "https://blog.neogov.com/press/public-voices-podcast-neogov"
   }
  ],
  "profile": {

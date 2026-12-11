@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-07",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "GDPR Compliance Requirements for Device Management",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/gdpr-compliance-requirements-for-device-management"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "index-text",
    "first_seen": "2026-12-09",
@@ -8,6 +17,15 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/secure-access-solutions-for-work-from-anywhere"
+  },
+  {
+   "date": "2026-12-03",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Anthropic\u2019s Quantum Breakthrough Provides a Look into the Future: Take Steps Now to Get Ahead of the Threat",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.absolute.com/blog/anthropics-quantum-breakthrough-provides-a-look-into-the-future-take-steps-now-to-get-ahead-of-the-threat"
   },
   {
    "date": "2026-12-02",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.absolute.com/blog/november-2026-patch-tuesday-the-exploited-bug-is-rated-moderate"
-  },
-  {
-   "date": "2026-11-03",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "Automated vs. Autonomous vs. Agentic: Why the Words Matter",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/automated-vs-autonomous-vs-agentic-why-the-words-matter"
-  },
-  {
-   "date": "2026-10-30",
-   "date_source": "index-text",
-   "first_seen": "2026-11-12",
-   "headline": "AI for Resilience. Resilience for AI.",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.absolute.com/blog/ai-for-resilience-resilience-for-ai"
   }
  ],
  "profile": {

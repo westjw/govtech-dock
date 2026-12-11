@@ -10,6 +10,33 @@
    "url": "https://eunasolutions.com/resources/eunaverse-2027-euna-solutions-customer-conference/"
   },
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Grant Management Cost Justification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/grant-management-cost-justification/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What\u2019s the ROI of Modern Budgeting Software? Run the Numbers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/budget-cost-justification/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "What\u2019s the ROI of Modern Procurement Software? Run the Numbers",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://eunasolutions.com/resources/procurement-cost-justification/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "json-ld",
    "first_seen": "2026-12-08",
@@ -80,33 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://eunasolutions.com/resources/bead-pitfalls-state-governments/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Ensuring Nonprofit Grant Management Compliance: 4 Tips",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/nonprofit-grant-management-compliance/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "Payment Collection for Tickets, Fines, and Fees Without More Reconciliation Work",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/payment-collection-for-tickets-fines-and-fees/"
-  },
-  {
-   "date": "2026-11-25",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-25",
-   "headline": "How to Detect Fraudulent Surety Bonds in Government Procurement",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://eunasolutions.com/resources/how-to-detect-fraudulent-surety-bonds/"
   }
  ],
  "profile": {

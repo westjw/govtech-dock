@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "og:published",
+   "first_seen": "2026-12-10",
+   "headline": "Forrester\u2019s 2027 Budget Guidance: Rethinking What Counts as High Risk",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.igel.com/blog/forrester-budget-planning-guide-secure-endpoint-os/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-09",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-11-17",
-   "date_source": "index-text",
+   "date_source": "og:published",
    "first_seen": "2026-11-17",
    "headline": "The FAA Disruption Is a Warning: America Must Engineer for Cyber Survivability",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.igel.com/blog/zero-trust-operational-technology/"
-  },
-  {
-   "date": "2026-10-19",
-   "date_source": "index-text",
-   "first_seen": "2026-10-21",
-   "headline": "AI Worms Are Changing the Cybersecurity Equation",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.igel.com/blog/ai-worms-zero-trust-critical-infrastructure-security/"
   }
  ],
  "profile": {

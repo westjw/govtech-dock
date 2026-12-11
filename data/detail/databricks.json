@@ -1,6 +1,51 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Genie for Financial Services brings proven AI to banks, insurers and capital markets firms, grounded in their own governed data.",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/genie-for-financial-services"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Turn usage signals into answers with Computer, by DevRev, in Genie One",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/turn-usage-signals-answers-computer-devrev-genie-one"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Power Genie Agents with SNOMED CT and other industry ontologies",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/power-genie-agents-snomed-ct-and-other-industry-ontologies"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Genie Code CLI is Generally Available: A local coding agent for data and AI",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/genie-code-cli-generally-available-local-coding-agent-data-and-ai"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Surface and govern cloud secrets with Unity Catalog",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.databricks.com/blog/surface-and-govern-cloud-secrets-unity-catalog"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -47,7 +92,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "SQL: The Supply Chain Scanner Gets a Sequel",
    "kind": "press",
@@ -56,57 +101,12 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "Databricks Expands Middle East Presence with New Office in the UAE",
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.databricks.com/blog/databricks-expands-middle-east-presence-new-office-uae"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-07",
-   "headline": "Accelerating Vector Search in the Lakehouse with Vector Optimization",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/accelerating-vector-search-lakehouse-vector-optimization"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-07",
-   "headline": "How Verana Health accelerated clinical research and patient treatments with Databricks Genie",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-verana-health-accelerated-clinical-research-and-patient-treatments-databricks-genie"
-  },
-  {
-   "date": "2026-12-07",
-   "date_source": "index-text",
-   "first_seen": "2026-12-07",
-   "headline": "LTAP in action: Lakebase Postgres now supports real-time analytics on live operational data",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/ltap-action-lakebase-postgres-now-supports-real-time-analytics-live-operational-data"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "Fair and adaptive admission control for multi-tenant systems",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/fair-and-adaptive-admission-control-multi-tenant-systems"
-  },
-  {
-   "date": "2026-12-04",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-04",
-   "headline": "How to read Unity Catalog Iceberg tables on GCP",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.databricks.com/blog/how-read-unity-catalog-iceberg-tables-gcp"
   }
  ],
  "profile": {

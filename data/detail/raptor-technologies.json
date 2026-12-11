@@ -1,8 +1,26 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Key Strategies for K-12 Parent-Student Reunification",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://raptortech.com/resources/blog/key-strategies-for-k-12-parent-student-reunification/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Raptor Alert Integrates with Brivo to Help Secure Schools by Linking Emergency Response and Door Control",
+   "kind": "product",
+   "kind_rule": "Integrates with",
+   "url": "https://raptortech.com/resources/news/raptor-alert-integrates-with-brivo-to-help-secure-schools/"
+  },
+  {
    "date": "2026-12-08",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-08",
    "headline": "Raptor Launches Three Platform Tiers to Help Schools Keep Their Safety Goals on Track as Budgets Tighten",
    "kind": "product",
@@ -11,7 +29,7 @@
   },
   {
    "date": "2026-12-03",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-12-03",
    "headline": "Rethinking How Schools Manage Student Movement",
    "kind": "press",
@@ -20,7 +38,7 @@
   },
   {
    "date": "2026-11-19",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-19",
    "headline": "K-12 Accident and Injury Trend Data for Better Incident Prevention",
    "kind": "press",
@@ -29,7 +47,7 @@
   },
   {
    "date": "2026-11-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-16",
    "headline": "Raptor Technologies and Blue Spear Solutions Bring Bleeding Control Training to Schools Nationwide",
    "kind": "press",
@@ -38,7 +56,7 @@
   },
   {
    "date": "2026-11-12",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-12",
    "headline": "Clay County Schools Improve Elementary Event Check-Ins With Raptor EventSafe\u2122",
    "kind": "press",
@@ -47,7 +65,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-11",
    "headline": "K-12 Safety Drill Guidance for Autistic Students",
    "kind": "press",
@@ -56,7 +74,7 @@
   },
   {
    "date": "2026-11-02",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-11-03",
    "headline": "How Schools Can Address Online Grooming and Radicalization",
    "kind": "press",
@@ -65,7 +83,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Digital Hall Passes: A Better Approach to Hall and Bathroom Pass Management",
    "kind": "press",
@@ -83,30 +101,12 @@
   },
   {
    "date": "2026-10-15",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-15",
    "headline": "Bullying Prevention in Schools: Challenges and Opportunities",
    "kind": "press",
    "kind_rule": null,
    "url": "https://raptortech.com/resources/blog/bullying-prevention-in-schools-challenges-and-opportunities/"
-  },
-  {
-   "date": "2026-10-14",
-   "date_source": "index-text",
-   "first_seen": "2026-10-14",
-   "headline": "18 Proven Strategies for Combatting School Vandalism on Halloween (and Year-Round)",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/blog/proven-strategies-for-combatting-school-vandalism-on-halloween-and-year-round/"
-  },
-  {
-   "date": "2026-10-12",
-   "date_source": "index-text",
-   "first_seen": "2026-10-13",
-   "headline": "Are Your Substitute Teachers Prepared for Campus Emergencies?",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://raptortech.com/resources/blog/empower-substitute-teachers-to-keep-students-safe/"
   }
  ],
  "profile": {

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-09",
    "headline": "NemesIIS Under Attack: Critical .NET Framework Flaw Threatens IIS Servers",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Critical TeamViewer RCE: Why the Server-Side Safeguard Isn\u2019t Enough",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2026-12-08",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-08",
    "headline": "Exploited PingIDM Vulnerabilities: Why Upgrading May Not Be Enough",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-07",
    "headline": "Microsoft Exchange Server Zero-Day Vulnerability",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2026-12-05",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-12-05",
    "headline": "Acronis Backup for cPanel & WHM and Plesk Vulnerability",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2026-11-13",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-15",
    "headline": "Microsoft 365 Outage Exposes a Risk Bigger Than Downtime",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-12",
    "headline": "What If N-central Were Compromised, but Customer Endpoints Remained Protected?",
    "kind": "press",

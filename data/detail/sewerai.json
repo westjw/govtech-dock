@@ -92,7 +92,7 @@
   },
   {
    "date": "2026-09-28",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-10-05",
    "headline": "Burns & McDonnell and SewerAI Announce Strategic Partnership to Help Utilities Modernize Infrastructure Management",
    "kind": "press",

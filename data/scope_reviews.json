@@ -7645,10 +7645,10 @@
  },
  "onestream::Account Executive": {
   "verdict": "UNCLEAR",
-  "why": "agree: the only line that differs from the Higher Education ad is the experience asked for ('3\u20135+ years of B2B sales experience'), which does not say who the buyers are. 'Modern enterprises' is template shared with the Higher Education ad. It leans corporate. But the ad names no buyer, and OneStream's open list has no state or local government seller besides the Higher Education seat, so where public accounts sit is not shown.",
+  "why": "The ad gives no buyer-specific language, only generic enterprise/B2B sales terms, and the company profile indicates business-first buyers with no evidence of a state/local seat; held-until-read company requires a quote naming public sector buyers which is absent.",
   "quote": null,
-  "on": "2026-11-21",
-  "by": "agent:scope-review-2026-11-21"
+  "on": "2026-12-10",
+  "by": "agent:role-review-ci-2026-12-10"
  },
  "onestream::Account Executive- Higher Education": {
   "verdict": "SLED",

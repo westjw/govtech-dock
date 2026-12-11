@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "CrowdStrike\u2019s OpenClaw Research Exposes the Limits of LLM Self-Enforced Security",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-openclaw-research-exposes-llm-self-enforced-security-limitations/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "New Details Emerge on VAPOR PANDA\u2019s Ongoing Global ARTEX Campaign",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.crowdstrike.com/en-us/blog/new-details-vapor-panda-global-artex-campaign/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "index-text",
    "first_seen": "2026-12-09",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.crowdstrike.com/en-us/blog/securing-kubernetes-falcon-runtime-protection/"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "index-text",
-   "first_seen": "2026-12-02",
-   "headline": "How CrowdStrike SafeMind Decision Models Catch Malicious Prompts at Scale",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-safemind-decision-models-catch-malicious-prompts/"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "index-text",
-   "first_seen": "2026-12-01",
-   "headline": "Inside the Agents of Chaos Challenge: Winners, Insights, and Lessons Learned",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.crowdstrike.com/en-us/blog/crowdstrike-agents-of-chaos-challenge-winners-and-findings/"
   }
  ],
  "profile": {

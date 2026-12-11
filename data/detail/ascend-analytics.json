@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "CAISO 6.1 Market Outlook: California and the Hard Part of Decarbonization - Maybe It\u2019s Just Not That Into You | December 10, 2026, 11am MT",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.ascendanalytics.com/blog/caiso-6-1-market-outlook-december-10-2026-11am-mt"
+  },
+  {
    "date": "2026-11-17",
    "date_source": "json-ld",
    "first_seen": "2026-11-30",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.ascendanalytics.com/blog/ercot-load-continues-to-reach-record-highs"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-06",
-   "headline": "Ascend Analytics Surpasses 5 GW of Battery Storage Assets Managed with SmartBidder",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.ascendanalytics.com/blog/ascend-analytics-surpasses-5-gw-of-battery-storage-assets-managed-with-smartbidder"
   }
  ],
  "profile": {

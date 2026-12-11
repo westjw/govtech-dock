@@ -1,8 +1,17 @@
 {
  "news": [
   {
-   "date": "2026-12-09",
+   "date": "2026-12-10",
    "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "EHR to general ledger reconciliation for behavioral health",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.sage.com/en-us/blog/ehr-general-ledger-reconciliation-behavioral-health/"
+  },
+  {
+   "date": "2026-12-09",
+   "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "Agentic AI in finance: is your SaaS audit-ready and set up for AI governance?",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "Healthcare finance system readiness: reporting, process, or software?",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "card-date",
+   "date_source": "json-ld",
    "first_seen": "2026-12-07",
    "headline": "How Morning Brew Inc. moves to a two-day close as it scales",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.sage.com/en-us/blog/performance-improvement-plan/"
-  },
-  {
-   "date": "2026-11-20",
-   "date_source": "card-date",
-   "first_seen": "2026-11-21",
-   "headline": "Community Health Center Fund through 31 December 2026: a cash runway plan",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.sage.com/en-us/blog/cash-runway-plan-fqhc-community-health-center-cfo/"
   }
  ]
 }

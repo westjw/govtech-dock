@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "card-date",
+   "first_seen": "2026-12-10",
+   "headline": "AI\u2019s Impact on Entry-Level Jobs: What It Costs Main Street",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://implan.com/resources/blog/ai-impact-on-entry-level-jobs/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "card-date",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://implan.com/resources/blog/us-canada-tariffs-forward-linkages-mrio/"
-  },
-  {
-   "date": "2026-08-31",
-   "date_source": "card-date",
-   "first_seen": "2026-10-21",
-   "headline": "Warning: Your \u201cIMPLAN Analysis\u201d From a Generic AI Chatbot May Be Completely Fabricated",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://implan.com/resources/blog/fake-implan-analysis-ai/"
   }
  ],
  "profile": {

@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "6 questions agencies should ask before choosing a federal engagement platform",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://granicus.com/blog/6-questions-agencies-should-ask-before-choosing-a-federal-engagement-platform/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://granicus.com/blog/reducing-avoidable-calls-with-clearer-digital-services/"
-  },
-  {
-   "date": "2026-09-30",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-05",
-   "headline": "Protecting government\u2019s role as the source of truth in an AI-driven world",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://granicus.com/blog/protecting-governments-role-as-the-source-of-truth-in-an-ai-driven-world/"
   }
  ],
  "profile": {

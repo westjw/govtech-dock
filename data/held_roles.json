@@ -3513,22 +3513,6 @@
    "source": "ats"
   },
   {
-   "id": "adsystech::Project Analyst::a64b14aa",
-   "opening_id": "adsystech::Project Analyst",
-   "company": "Adsystech",
-   "company_id": "adsystech",
-   "title": "Project Analyst",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.adsystech.com/analyst",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "adtran::Apprenticeship - Industrial Clerk (M/F/D) // Ausbildung - Industriekaufmann/-kauffrau (M/W/D)::a40c80bd",
    "opening_id": "adtran::Apprenticeship - Industrial Clerk (M/F/D) // Ausbildung - Industriekaufmann/-kauffrau (M/W/D)",
    "company": "Adtran",
@@ -4097,53 +4081,6 @@
    "url": "https://job-boards.greenhouse.io/aidashinc/jobs/4434771009",
    "first_seen": "2026-10-06",
    "source": "ats"
-  },
-  {
-   "id": "aidkit::Controller::d5d16b9b",
-   "opening_id": "aidkit::Controller",
-   "company": "AidKit",
-   "company_id": "aidkit",
-   "title": "Controller",
-   "family": "ga",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Remote (United States)",
-   "url": "https://jobs.ashbyhq.com/aidkit/c05f270b-e045-4b1e-8bf1-3f5025c176ee",
-   "first_seen": "2026-10-08",
-   "source": "ats"
-  },
-  {
-   "id": "airbadge::AirBadge Application Specialist: open to candidates based on the West Coast::35456e89",
-   "opening_id": "airbadge::AirBadge Application Specialist: open to candidates based on the West Coast",
-   "company": "AirBadge",
-   "company_id": "airbadge",
-   "title": "AirBadge Application Specialist: open to candidates based on the West Coast",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://airbadge.us/experienced-trusted-agent-or-credentialing-office-professional/",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "airbadge::Work from Home Opportunity for Experienced Web Application Developer::0e987447",
-   "opening_id": "airbadge::Work from Home Opportunity for Experienced Web Application Developer",
-   "company": "AirBadge",
-   "company_id": "airbadge",
-   "title": "Work from Home Opportunity for Experienced Web Application Developer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://airbadge.us/web-application-developer/",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "airgarage::Account Executive Manager (West Region)::0098828b",
@@ -5198,22 +5135,6 @@
    "url": "https://alteryx.wd108.myworkdayjobs.com/en-US/AlteryxCareers/job/US---Remote/Sr-Partner-Sales-Engineer_R12446",
    "first_seen": "2026-10-20",
    "source": "ats"
-  },
-  {
-   "id": "altumint-inc::Director of Account Management::791cb0ed",
-   "opening_id": "altumint-inc::Director of Account Management",
-   "company": "Altumint, Inc.",
-   "company_id": "altumint-inc",
-   "title": "Director of Account Management",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://pod4.app.loxo.co/job/NDA1NDYta3BpZWVuYXBiYTJzcXJxYw==",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "am::Product Specialist , Quartex::dba7117c",
@@ -7422,22 +7343,6 @@
    "read_by": "page-reader"
   },
   {
-   "id": "atac-corporation::Senior Aviation Analyst::6b7ef8e2",
-   "opening_id": "atac-corporation::Senior Aviation Analyst",
-   "company": "ATAC Corporation",
-   "company_id": "atac-corporation",
-   "title": "Senior Aviation Analyst",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.atac.com/careers/",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "athena-security::Account Executive::e4eaed3d",
    "opening_id": "athena-security::Account Executive",
    "company": "Athena Security",
@@ -7805,22 +7710,6 @@
    "url": "https://jobs.ashbyhq.com/auror/570d8583-9f22-49ae-a1a7-58dd0f475c9e",
    "first_seen": "2026-09-16",
    "source": "ats"
-  },
-  {
-   "id": "avail-technologies::Field Engineer II::0d74ad0a",
-   "opening_id": "avail-technologies::Field Engineer II",
-   "company": "Avail Technologies",
-   "company_id": "avail-technologies",
-   "title": "Field Engineer II",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://availtec.com/careers/field-engineer-ii/",
-   "first_seen": "2026-10-09",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "aveva-software-llc::Account Executive, CONNECT Platform (Atlanta)::d4b89a3c",
@@ -9834,22 +9723,6 @@
    "source": "ats"
   },
   {
-   "id": "basemap::WPF Desktop Developer::706a721e",
-   "opening_id": "basemap::WPF Desktop Developer",
-   "company": "Basemap",
-   "company_id": "basemap",
-   "title": "WPF Desktop Developer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "Guildford",
-   "url": "https://basemap.co.uk/careers/wpf-desktop-developer",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "becs-technology::Electronics Technician::279496f2",
    "opening_id": "becs-technology::Electronics Technician",
    "company": "BECS Technology",
@@ -11348,22 +11221,6 @@
    "url": "https://bb.wd3.myworkdayjobs.com/en-US/BlackBerry/job/Boston-Massachusetts/QNX--Senior-Product---Industry-Marketing-Manager--Robotics---Embedded-Systems-_20260137-1",
    "first_seen": "2026-12-04",
    "source": "ats"
-  },
-  {
-   "id": "blitz::Senior Interior Designer::02f5f2b8",
-   "opening_id": "blitz::Senior Interior Designer",
-   "company": "Blitz",
-   "company_id": "blitz",
-   "title": "Senior Interior Designer",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "Remote",
-   "url": "https://blitzpermits.ai/careers",
-   "first_seen": "2026-12-09",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "blr::Client Success Manager::97cdf10b",
@@ -18628,51 +18485,6 @@
    "source": "ats"
   },
   {
-   "id": "caseworthy::Sales Development Representative (SDR)::d56e286c",
-   "opening_id": "caseworthy::Sales Development Representative (SDR)",
-   "company": "CaseWorthy",
-   "company_id": "caseworthy",
-   "title": "Sales Development Representative (SDR)",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Remote - USA",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/1d1e59c7-5489-4941-a56e-e93b421869b2/CaseWorthy-LLC",
-   "first_seen": "2026-11-11",
-   "source": "ats"
-  },
-  {
-   "id": "caseworthy::Senior Platform Product Manager I - Shared Modules::d56e286c",
-   "opening_id": "caseworthy::Senior Platform Product Manager I - Shared Modules",
-   "company": "CaseWorthy",
-   "company_id": "caseworthy",
-   "title": "Senior Platform Product Manager I - Shared Modules",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Remote - USA",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/1d1e59c7-5489-4941-a56e-e93b421869b2/CaseWorthy-LLC",
-   "first_seen": "2026-11-18",
-   "source": "ats"
-  },
-  {
-   "id": "caseworthy::Tier 3 Technical Support Engineer::d56e286c",
-   "opening_id": "caseworthy::Tier 3 Technical Support Engineer",
-   "company": "CaseWorthy",
-   "company_id": "caseworthy",
-   "title": "Tier 3 Technical Support Engineer",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Remote - USA",
-   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/1d1e59c7-5489-4941-a56e-e93b421869b2/CaseWorthy-LLC",
-   "first_seen": "2026-11-11",
-   "source": "ats"
-  },
-  {
    "id": "cellebrite::AI Engineer::622fb980",
    "opening_id": "cellebrite::AI Engineer",
    "company": "Cellebrite",
@@ -23465,38 +23277,6 @@
    "read_by": "page-reader"
   },
   {
-   "id": "common-sense-ai::Founding Marketing Associate::b6d1ed5e",
-   "opening_id": "common-sense-ai::Founding Marketing Associate",
-   "company": "Common Sense AI",
-   "company_id": "common-sense-ai",
-   "title": "Founding Marketing Associate",
-   "family": "gtm",
-   "quota_carrying": false,
-   "seniority": "junior",
-   "is_us": true,
-   "location": "Los Angeles, CA",
-   "url": "https://www.commonsensetech.ai/careers",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "common-sense-ai::Product Designer::b6d1ed5e",
-   "opening_id": "common-sense-ai::Product Designer",
-   "company": "Common Sense AI",
-   "company_id": "common-sense-ai",
-   "title": "Product Designer",
-   "family": "product",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Los Angeles, CA",
-   "url": "https://www.commonsensetech.ai/careers",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "concourse-tech::Biz Ops, Growth::28c981e0",
    "opening_id": "concourse-tech::Biz Ops, Growth",
    "company": "Concourse Tech",
@@ -24835,22 +24615,6 @@
    "source": "ats"
   },
   {
-   "id": "corveris::Founding Engineer::d7bc9df7",
-   "opening_id": "corveris::Founding Engineer",
-   "company": "Corveris",
-   "company_id": "corveris",
-   "title": "Founding Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "San Francisco",
-   "url": "https://www.corveris.com/careers",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
    "id": "cotiviti::AI Governance Director::aca3ee9c",
    "opening_id": "cotiviti::AI Governance Director",
    "company": "Cotiviti",
@@ -25841,38 +25605,6 @@
    "location": "",
    "url": "https://courtreserve.com/about/",
    "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "courtsmart::Audio/Video Technician::050e6c54",
-   "opening_id": "courtsmart::Audio/Video Technician",
-   "company": "CourtSmart",
-   "company_id": "courtsmart",
-   "title": "Audio/Video Technician",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.courtsmart.com/employment/av-tech/",
-   "first_seen": "2026-09-03",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "courtsmart::Software Developer::db90284c",
-   "opening_id": "courtsmart::Software Developer",
-   "company": "CourtSmart",
-   "company_id": "courtsmart",
-   "title": "Software Developer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.courtsmart.com/employment/software-developer/",
-   "first_seen": "2026-09-03",
    "source": "ats",
    "read_by": "page-reader"
   },
@@ -29776,38 +29508,6 @@
    "url": "https://jobs.ashbyhq.com/dailypay/1ba58eef-8228-4bdb-a062-17882c947674",
    "first_seen": "2026-12-01",
    "source": "ats"
-  },
-  {
-   "id": "darwin-ai::Forward Deployed Engineer::f2e00a98",
-   "opening_id": "darwin-ai::Forward Deployed Engineer",
-   "company": "Darwin AI",
-   "company_id": "darwin-ai",
-   "title": "Forward Deployed Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Remote, United States",
-   "url": "https://www.darwingov.com/careers/forward-deployed-engineer",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "darwin-ai::Process Automation Lead (Agentic Ontologist)::be32b80a",
-   "opening_id": "darwin-ai::Process Automation Lead (Agentic Ontologist)",
-   "company": "Darwin AI",
-   "company_id": "darwin-ai",
-   "title": "Process Automation Lead (Agentic Ontologist)",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": true,
-   "location": "Field-based, United States",
-   "url": "https://www.darwingov.com/careers/process-automation-lead",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "dataminr::Customer Success Manager, International Public Sector::b8ed0b6e",
@@ -35999,38 +35699,6 @@
    "url": "https://recruiting.paylocity.com/recruiting/jobs/All/71dd2780-25a5-421a-9c99-959c6be49e8c/Zhone-Technologies-Inc",
    "first_seen": "2026-09-02",
    "source": "ats"
-  },
-  {
-   "id": "e-plansoft::Customer Education Lead::33276a8d",
-   "opening_id": "e-plansoft::Customer Education Lead",
-   "company": "e-PlanSoft",
-   "company_id": "e-plansoft",
-   "title": "Customer Education Lead",
-   "family": "other",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.eplansoft.com/careers",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
-  },
-  {
-   "id": "e-plansoft::Customer Support Lead::33276a8d",
-   "opening_id": "e-plansoft::Customer Support Lead",
-   "company": "e-PlanSoft",
-   "company_id": "e-plansoft",
-   "title": "Customer Support Lead",
-   "family": "cs",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.eplansoft.com/careers",
-   "first_seen": "2026-12-10",
-   "source": "ats",
-   "read_by": "page-reader"
   },
   {
    "id": "eagleview::Channel GTM Manager::972612f4",
@@ -54843,36 +54511,6 @@
    "source": "ats"
   },
   {
-   "id": "hapco::Design Engineer::7d197b34",
-   "opening_id": "hapco::Design Engineer",
-   "company": "Hapco",
-   "company_id": "hapco",
-   "title": "Design Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.hapco.com/jobs/design-engineer/",
-   "first_seen": "2026-12-01",
-   "source": "ats"
-  },
-  {
-   "id": "hapco::Product Engineer::1264bbf8",
-   "opening_id": "hapco::Product Engineer",
-   "company": "Hapco",
-   "company_id": "hapco",
-   "title": "Product Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": null,
-   "location": "",
-   "url": "https://www.hapco.com/jobs/product-engineer-i/",
-   "first_seen": "2026-09-11",
-   "source": "ats"
-  },
-  {
    "id": "harris::(Remote) Assistant Director, Revenue Cycle Management::b3835068",
    "opening_id": "harris::(Remote) Assistant Director, Revenue Cycle Management",
    "company": "Harris",
@@ -72120,6 +71758,21 @@
    "location": "Ireland",
    "url": "https://jobs.ashbyhq.com/kodex/4bb2df0a-74e5-4ee4-bc21-f3e0961c2dec",
    "first_seen": "2026-08-26",
+   "source": "ats"
+  },
+  {
+   "id": "korterra::National Account Executive::8b98e3ee",
+   "opening_id": "korterra::National Account Executive",
+   "company": "KorTerra",
+   "company_id": "korterra",
+   "title": "National Account Executive",
+   "family": "gtm",
+   "quota_carrying": true,
+   "seniority": "mid",
+   "is_us": true,
+   "location": "Chanhassen, MN",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/e59abee0-efc3-46c6-a3e3-a6ff4612cbdd/Korterra-Inc",
+   "first_seen": "2026-12-04",
    "source": "ats"
   },
   {
@@ -93630,51 +93283,6 @@
    "location": "Linkoping, SE",
    "url": "https://niradynamics.teamtailor.com/jobs/8711629-spend-your-summer-engineering-the-future-of-mobility-with-nira-dynamics",
    "first_seen": "2026-12-03",
-   "source": "ats"
-  },
-  {
-   "id": "northwoods::IT Director::fc6ca7f9",
-   "opening_id": "northwoods::IT Director",
-   "company": "Northwoods",
-   "company_id": "northwoods",
-   "title": "IT Director",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://teamnorthwoods.bamboohr.com/careers/233",
-   "first_seen": "2026-11-19",
-   "source": "ats"
-  },
-  {
-   "id": "northwoods::Manager of Professional Services::510e80c7",
-   "opening_id": "northwoods::Manager of Professional Services",
-   "company": "Northwoods",
-   "company_id": "northwoods",
-   "title": "Manager of Professional Services",
-   "family": "field",
-   "quota_carrying": false,
-   "seniority": "mid",
-   "is_us": true,
-   "location": "Dublin, Ohio, United States",
-   "url": "https://teamnorthwoods.bamboohr.com/careers/234",
-   "first_seen": "2026-11-20",
-   "source": "ats"
-  },
-  {
-   "id": "northwoods::Senior Software Engineer::bd22a03c",
-   "opening_id": "northwoods::Senior Software Engineer",
-   "company": "Northwoods",
-   "company_id": "northwoods",
-   "title": "Senior Software Engineer",
-   "family": "engineering",
-   "quota_carrying": false,
-   "seniority": "senior",
-   "is_us": null,
-   "location": "",
-   "url": "https://teamnorthwoods.bamboohr.com/careers/231",
-   "first_seen": "2026-10-13",
    "source": "ats"
   },
   {
@@ -161150,6 +160758,46 @@
  ],
  "let_in": [
   {
+   "id": "adsystech::Project Analyst::a64b14aa",
+   "opening_id": "adsystech::Project Analyst",
+   "company_id": "adsystech",
+   "title": "Project Analyst",
+   "url": "https://www.adsystech.com/analyst",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "aidkit::Controller::d5d16b9b",
+   "opening_id": "aidkit::Controller",
+   "company_id": "aidkit",
+   "title": "Controller",
+   "url": "https://jobs.ashbyhq.com/aidkit/c05f270b-e045-4b1e-8bf1-3f5025c176ee",
+   "first_seen": "2026-10-08"
+  },
+  {
+   "id": "airbadge::AirBadge Application Specialist: open to candidates based on the West Coast::35456e89",
+   "opening_id": "airbadge::AirBadge Application Specialist: open to candidates based on the West Coast",
+   "company_id": "airbadge",
+   "title": "AirBadge Application Specialist: open to candidates based on the West Coast",
+   "url": "https://airbadge.us/experienced-trusted-agent-or-credentialing-office-professional/",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "airbadge::Work from Home Opportunity for Experienced Web Application Developer::0e987447",
+   "opening_id": "airbadge::Work from Home Opportunity for Experienced Web Application Developer",
+   "company_id": "airbadge",
+   "title": "Work from Home Opportunity for Experienced Web Application Developer",
+   "url": "https://airbadge.us/web-application-developer/",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "altumint-inc::Director of Account Management::791cb0ed",
+   "opening_id": "altumint-inc::Director of Account Management",
+   "company_id": "altumint-inc",
+   "title": "Director of Account Management",
+   "url": "https://pod4.app.loxo.co/job/NDA1NDYta3BpZWVuYXBiYTJzcXJxYw==",
+   "first_seen": "2026-12-09"
+  },
+  {
    "id": "aquanuity-inc::Assistant Finance Manager::94a438e7",
    "opening_id": "aquanuity-inc::Assistant Finance Manager",
    "company_id": "aquanuity-inc",
@@ -161187,6 +160835,38 @@
    "company_id": "aquasight",
    "title": "Software Director (Hybrid)",
    "url": "https://www.aquasight.io/careers",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "atac-corporation::Senior Aviation Analyst::6b7ef8e2",
+   "opening_id": "atac-corporation::Senior Aviation Analyst",
+   "company_id": "atac-corporation",
+   "title": "Senior Aviation Analyst",
+   "url": "https://www.atac.com/careers/",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "avail-technologies::Field Engineer II::0d74ad0a",
+   "opening_id": "avail-technologies::Field Engineer II",
+   "company_id": "avail-technologies",
+   "title": "Field Engineer II",
+   "url": "https://availtec.com/careers/field-engineer-ii/",
+   "first_seen": "2026-10-09"
+  },
+  {
+   "id": "basemap::WPF Desktop Developer::706a721e",
+   "opening_id": "basemap::WPF Desktop Developer",
+   "company_id": "basemap",
+   "title": "WPF Desktop Developer",
+   "url": "https://basemap.co.uk/careers/wpf-desktop-developer",
+   "first_seen": "2026-12-09"
+  },
+  {
+   "id": "blitz::Senior Interior Designer::02f5f2b8",
+   "opening_id": "blitz::Senior Interior Designer",
+   "company_id": "blitz",
+   "title": "Senior Interior Designer",
+   "url": "https://blitzpermits.ai/careers",
    "first_seen": "2026-12-09"
   },
   {
@@ -161358,6 +161038,30 @@
    "first_seen": "2026-12-10"
   },
   {
+   "id": "caseworthy::Sales Development Representative (SDR)::d56e286c",
+   "opening_id": "caseworthy::Sales Development Representative (SDR)",
+   "company_id": "caseworthy",
+   "title": "Sales Development Representative (SDR)",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/1d1e59c7-5489-4941-a56e-e93b421869b2/CaseWorthy-LLC",
+   "first_seen": "2026-11-11"
+  },
+  {
+   "id": "caseworthy::Senior Platform Product Manager I - Shared Modules::d56e286c",
+   "opening_id": "caseworthy::Senior Platform Product Manager I - Shared Modules",
+   "company_id": "caseworthy",
+   "title": "Senior Platform Product Manager I - Shared Modules",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/1d1e59c7-5489-4941-a56e-e93b421869b2/CaseWorthy-LLC",
+   "first_seen": "2026-11-18"
+  },
+  {
+   "id": "caseworthy::Tier 3 Technical Support Engineer::d56e286c",
+   "opening_id": "caseworthy::Tier 3 Technical Support Engineer",
+   "company_id": "caseworthy",
+   "title": "Tier 3 Technical Support Engineer",
+   "url": "https://recruiting.paylocity.com/recruiting/jobs/All/1d1e59c7-5489-4941-a56e-e93b421869b2/CaseWorthy-LLC",
+   "first_seen": "2026-11-11"
+  },
+  {
    "id": "collective-data::Data Engineer \u2013 Client Implementation::e534b59e",
    "opening_id": "collective-data::Data Engineer \u2013 Client Implementation",
    "company_id": "collective-data",
@@ -161379,6 +161083,62 @@
    "company_id": "collective-data",
    "title": "Technical Support Advisor",
    "url": "https://collectivedata.com/careers/",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "common-sense-ai::Founding Marketing Associate::b6d1ed5e",
+   "opening_id": "common-sense-ai::Founding Marketing Associate",
+   "company_id": "common-sense-ai",
+   "title": "Founding Marketing Associate",
+   "url": "https://www.commonsensetech.ai/careers",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "common-sense-ai::Product Designer::b6d1ed5e",
+   "opening_id": "common-sense-ai::Product Designer",
+   "company_id": "common-sense-ai",
+   "title": "Product Designer",
+   "url": "https://www.commonsensetech.ai/careers",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "corveris::Founding Engineer::d7bc9df7",
+   "opening_id": "corveris::Founding Engineer",
+   "company_id": "corveris",
+   "title": "Founding Engineer",
+   "url": "https://www.corveris.com/careers",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "courtsmart::Audio/Video Technician::050e6c54",
+   "opening_id": "courtsmart::Audio/Video Technician",
+   "company_id": "courtsmart",
+   "title": "Audio/Video Technician",
+   "url": "https://www.courtsmart.com/employment/av-tech/",
+   "first_seen": "2026-09-03"
+  },
+  {
+   "id": "courtsmart::Software Developer::db90284c",
+   "opening_id": "courtsmart::Software Developer",
+   "company_id": "courtsmart",
+   "title": "Software Developer",
+   "url": "https://www.courtsmart.com/employment/software-developer/",
+   "first_seen": "2026-09-03"
+  },
+  {
+   "id": "darwin-ai::Forward Deployed Engineer::f2e00a98",
+   "opening_id": "darwin-ai::Forward Deployed Engineer",
+   "company_id": "darwin-ai",
+   "title": "Forward Deployed Engineer",
+   "url": "https://www.darwingov.com/careers/forward-deployed-engineer",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "darwin-ai::Process Automation Lead (Agentic Ontologist)::be32b80a",
+   "opening_id": "darwin-ai::Process Automation Lead (Agentic Ontologist)",
+   "company_id": "darwin-ai",
+   "title": "Process Automation Lead (Agentic Ontologist)",
+   "url": "https://www.darwingov.com/careers/process-automation-lead",
    "first_seen": "2026-12-10"
   },
   {
@@ -161430,6 +161190,22 @@
    "first_seen": "2026-12-10"
   },
   {
+   "id": "e-plansoft::Customer Education Lead::33276a8d",
+   "opening_id": "e-plansoft::Customer Education Lead",
+   "company_id": "e-plansoft",
+   "title": "Customer Education Lead",
+   "url": "https://www.eplansoft.com/careers",
+   "first_seen": "2026-12-10"
+  },
+  {
+   "id": "e-plansoft::Customer Support Lead::33276a8d",
+   "opening_id": "e-plansoft::Customer Support Lead",
+   "company_id": "e-plansoft",
+   "title": "Customer Support Lead",
+   "url": "https://www.eplansoft.com/careers",
+   "first_seen": "2026-12-10"
+  },
+  {
    "id": "e-ring-software-solutions-inc::Senior Software Analyst II::9006cb13",
    "opening_id": "e-ring-software-solutions-inc::Senior Software Analyst II",
    "company_id": "e-ring-software-solutions-inc",
@@ -161460,6 +161236,22 @@
    "title": "Mid-Market Account Executive",
    "url": "https://handtevy.bamboohr.com/careers/110",
    "first_seen": "2026-12-03"
+  },
+  {
+   "id": "hapco::Design Engineer::7d197b34",
+   "opening_id": "hapco::Design Engineer",
+   "company_id": "hapco",
+   "title": "Design Engineer",
+   "url": "https://www.hapco.com/jobs/design-engineer/",
+   "first_seen": "2026-12-01"
+  },
+  {
+   "id": "hapco::Product Engineer::1264bbf8",
+   "opening_id": "hapco::Product Engineer",
+   "company_id": "hapco",
+   "title": "Product Engineer",
+   "url": "https://www.hapco.com/jobs/product-engineer-i/",
+   "first_seen": "2026-09-11"
   },
   {
    "id": "imagetrend::Enterprise Sales Director, Fire & EMS::0c3a1f23",
@@ -161596,6 +161388,30 @@
    "title": "Vice President, Payments",
    "url": "https://kevgroup.com/open-positions/?gh_jid=5319157007",
    "first_seen": "2026-12-08"
+  },
+  {
+   "id": "northwoods::IT Director::fc6ca7f9",
+   "opening_id": "northwoods::IT Director",
+   "company_id": "northwoods",
+   "title": "IT Director",
+   "url": "https://teamnorthwoods.bamboohr.com/careers/233",
+   "first_seen": "2026-11-19"
+  },
+  {
+   "id": "northwoods::Manager of Professional Services::510e80c7",
+   "opening_id": "northwoods::Manager of Professional Services",
+   "company_id": "northwoods",
+   "title": "Manager of Professional Services",
+   "url": "https://teamnorthwoods.bamboohr.com/careers/234",
+   "first_seen": "2026-11-20"
+  },
+  {
+   "id": "northwoods::Senior Software Engineer::bd22a03c",
+   "opening_id": "northwoods::Senior Software Engineer",
+   "company_id": "northwoods",
+   "title": "Senior Software Engineer",
+   "url": "https://teamnorthwoods.bamboohr.com/careers/231",
+   "first_seen": "2026-10-13"
   },
   {
    "id": "social-news-desk::Sales Account Executive::d60eff73",

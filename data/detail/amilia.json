@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Amilia becomes a Hubspot Technology partner",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.amilia.com/newsroom/amilia-becomes-a-hubspot-technology-partner"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "index-text",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.amilia.com/blog/better-together-amilia-award-winners-muncie-ymca"
-  },
-  {
-   "date": "2026-11-04",
-   "date_source": "index-text",
-   "first_seen": "2026-11-04",
-   "headline": "How Escondido's P&R team automates admin work with Amilia",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.amilia.com/blog/amilia-the-parks-and-tech-podcast-episode-escondido"
   }
  ],
  "profile": {

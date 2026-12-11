@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "GTA VI Release Sparks a New Wave of Malware",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/gta-vi-malware"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Deepfake Awareness Training | Managed SAT Episode Generator for Employees",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.huntress.com/blog/deepfake-awareness-training-episode-generator"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.huntress.com/blog/device-code-phishing-m365-registrations"
-  },
-  {
-   "date": "2026-12-02",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "AD RMS Part 3: The Forgery Crosses the Trust",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/ad-rms-the-forgery-crosses-the-trust"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-02",
-   "headline": "Endpoint Attack Prevention with Huntress Managed ESPM",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.huntress.com/blog/managed-espm-endpoint-attack-prevention"
   }
  ],
  "profile": {

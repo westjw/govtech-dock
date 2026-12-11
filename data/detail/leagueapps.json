@@ -1,8 +1,17 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Ultimate Youth Sports Website Guide: How to Get Found, Build Trust, and Drive Registrations",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://leagueapps.com/blog/youth-sports-website-guide/"
+  },
+  {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "6 Youth Sports Leadership Lessons From NBA Executives",
    "kind": "press",
@@ -11,7 +20,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "6 Ways to Grow Youth Sports Revenue Beyond Registration",
    "kind": "press",
@@ -20,7 +29,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Develop the Whole Athlete: How to Build Better People, Not Just Better Players",
    "kind": "press",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "How to Lead Parents: What Youth Sports Can Learn From Schools",
    "kind": "press",
@@ -38,7 +47,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "What Do Parents Really Want? How to Turn Families Into Partners",
    "kind": "press",
@@ -47,7 +56,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "How to Scale a Youth Sports Club Without Doing Everything Yourself",
    "kind": "press",
@@ -56,7 +65,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "The Future of Youth Sports: 6 Trends Every Operator Should Know",
    "kind": "press",
@@ -65,7 +74,7 @@
   },
   {
    "date": "2026-10-27",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-10-27",
    "headline": "Why Safety Is the Single Best Growth Strategy for Youth Sports Clubs",
    "kind": "press",
@@ -83,7 +92,7 @@
   },
   {
    "date": "2026-09-16",
-   "date_source": "index-text",
+   "date_source": "json-ld",
    "first_seen": "2026-09-28",
    "headline": "How to Grow a Youth Sports Club: 9 Data Points to Know",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://leagueapps.com/blog/switch-youth-sports-management-software/"
-  },
-  {
-   "date": "2026-09-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-09-05",
-   "headline": "Sports Program Insurance: How to Protect the Business Behind Your Program",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://leagueapps.com/blog/sports-program-insurance/"
   }
  ],
  "profile": {

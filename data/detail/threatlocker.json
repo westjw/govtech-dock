@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "ThreatLocker Threat Intelligence on NemesIIS zero-day: Proof of concept and how to protect yourself",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-12-09",
-   "date_source": "json-ld",
+   "date_source": "card-date",
    "first_seen": "2026-12-09",
    "headline": "How to securely deploy AI coding assistants",
    "kind": "press",

@@ -2,7 +2,7 @@
  "news": [
   {
    "date": "2026-04-17",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Metadata Properties Explained: How Structured Data Improves Sensor Accuracy and Insights",
    "kind": "press",
@@ -11,7 +11,7 @@
   },
   {
    "date": "2026-01-29",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "SenSource Receives Modern Library Award",
    "kind": "press",
@@ -20,7 +20,7 @@
   },
   {
    "date": "2025-09-24",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "How Real-Time Ride Notifications Could Transform the Amusement Park Guest Experience",
    "kind": "press",
@@ -29,7 +29,7 @@
   },
   {
    "date": "2025-08-04",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Unboxing the Outdoor Sensor",
    "kind": "press",
@@ -38,7 +38,7 @@
   },
   {
    "date": "2025-07-29",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Back to School: How Universities Are Using Traffic Data to Improve Campus Planning",
    "kind": "press",
@@ -47,7 +47,7 @@
   },
   {
    "date": "2025-07-03",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-10-21",
    "headline": "Maintaining Detection: How SenSource Ensures Reliable Data",
    "kind": "press",
@@ -56,7 +56,7 @@
   },
   {
    "date": "2025-06-16",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "2025 Torch Award for Marketplace Trust",
    "kind": "press",
@@ -65,7 +65,7 @@
   },
   {
    "date": "2025-06-10",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Adult & Child Counts: People Counting Data Explained",
    "kind": "press",
@@ -74,7 +74,7 @@
   },
   {
    "date": "2025-05-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Why Investing in Technology Makes Sense During Uncertain Economic Times",
    "kind": "press",
@@ -83,7 +83,7 @@
   },
   {
    "date": "2025-01-31",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "People Counting Data Explained: U-Turn Traffic",
    "kind": "press",
@@ -92,7 +92,7 @@
   },
   {
    "date": "2024-12-10",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "End of Year Foot Traffic Reports",
    "kind": "press",
@@ -101,7 +101,7 @@
   },
   {
    "date": "2024-10-08",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Understanding Office People Counters: A Key to Optimizing Space",
    "kind": "press",

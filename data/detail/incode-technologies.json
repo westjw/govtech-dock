@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Your vendor's VPAT is a pinky promise. The DoJ rule expects more",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://incode.com/blog/your-vendors-vpat-is-a-pinky-promise-the-doj-rule-expects-more/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -29,7 +38,7 @@
   },
   {
    "date": "2026-12-07",
-   "date_source": "json-ld",
+   "date_source": "time",
    "first_seen": "2026-12-09",
    "headline": "Incode and Purdue Lab to Build Deepfake Detection Benchmark",
    "kind": "press",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://incode.com/newsroom/ricardo-amper-endeavor-mexico-outlier-of-the-year/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "json-ld",
-   "first_seen": "2026-11-18",
-   "headline": "Incode Extends Fraud Protection to AI Agents With Biometric Liveness",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://incode.com/press/biometric-update-incode-know-your-agent-liveness/"
   }
  ],
  "profile": {

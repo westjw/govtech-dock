@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "index-text",
+   "first_seen": "2026-12-10",
+   "headline": "Mac onboarding: where the digital employee experience begins",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.jamf.com/blog/mac-onboarding-digital-employee-experience/"
+  },
+  {
    "date": "2026-12-08",
    "date_source": "index-text",
    "first_seen": "2026-12-08",
@@ -98,15 +107,6 @@
    "kind": "product",
    "kind_rule": "Now available",
    "url": "https://www.jamf.com/blog/jnuc-session-videos-now-available/"
-  },
-  {
-   "date": "2026-11-18",
-   "date_source": "index-text",
-   "first_seen": "2026-11-18",
-   "headline": "What happens when TCC gets bypassed? A look at Music.app race conditions",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.jamf.com/blog/music-app-race-conditions-tcc-bypass/"
   }
  ],
  "profile": {

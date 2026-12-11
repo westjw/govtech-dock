@@ -10,6 +10,15 @@
    "url": "https://www.docusign.com/blog/california-saas-sales-tax-2027"
   },
   {
+   "date": "2026-12-04",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Moving eSignature to Azure Meant Sharding its Database First",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.docusign.com/blog/how-we-migrated-esign-to-microsoft-azure-part-1"
+  },
+  {
    "date": "2026-11-16",
    "date_source": "json-ld",
    "first_seen": "2026-11-16",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.docusign.com/blog/from-investment-to-impact-modernizing-agreement-management-for-the-rural-health-transformation-program"
-  },
-  {
-   "date": "2026-10-23",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-24",
-   "headline": "Financial Institutions Can Now Use Mobile Driver\u2019s Licenses to Meet CIP Requirements",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.docusign.com/blog/financial-institutions-can-now-use-mobile-drivers-licenses-to-meet-cip-requirements"
   }
  ],
  "profile": {

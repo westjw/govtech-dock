@@ -1,6 +1,24 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Geotab's response to .NET Framework vulnerability (CVE-2026-142748)",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/nemesiis-vulnerability-response-cve-2026-142748/"
+  },
+  {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "The electrification answers already in your fleet data",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.geotab.com/blog/fleet-electrification-planning-telematics-data/"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -56,7 +74,7 @@
   },
   {
    "date": "2026-11-11",
-   "date_source": "json-ld",
+   "date_source": "index-text",
    "first_seen": "2026-11-11",
    "headline": "GPS fleet tracking small businesses: A complete guide",
    "kind": "press",
@@ -89,24 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.geotab.com/blog/best-dot-compliance-software/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "index-text",
-   "first_seen": "2026-10-29",
-   "headline": "Connecting Fleets Without Slowing Them Down",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/minds-behind-the-miles-melissa-hoffman/"
-  },
-  {
-   "date": "2026-10-29",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-29",
-   "headline": "OTR trucking: How to improve driver safety and fleet efficiency",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.geotab.com/blog/otr-trucking/"
   }
  ],
  "profile": {

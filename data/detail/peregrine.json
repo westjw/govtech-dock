@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Peregrine wins a 2026 EMS World Innovation Award",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://www.peregrine.io/resources/ems-world-innovation-award-2026"
+  },
+  {
    "date": "2026-12-03",
    "date_source": "json-ld",
    "first_seen": "2026-12-03",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://www.peregrine.io/resources/fire-rescue-wellness-data-burnout-webinar-recap"
-  },
-  {
-   "date": "2026-10-20",
-   "date_source": "json-ld",
-   "first_seen": "2026-10-20",
-   "headline": "Boynton Beach Police Department: Unlocking access to 3 CAD/RMS systems in 90 days",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://www.peregrine.io/resources/boynton-beach-police-department-unlocking-access-to-3-cadrms-systems-in-90-days"
   }
  ],
  "profile": {

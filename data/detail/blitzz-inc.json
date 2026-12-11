@@ -1,6 +1,15 @@
 {
  "news": [
   {
+   "date": "2026-12-10",
+   "date_source": "json-ld",
+   "first_seen": "2026-12-10",
+   "headline": "Call Centre Metrics Industry Standards: Example",
+   "kind": "press",
+   "kind_rule": null,
+   "url": "https://blitzz.co/blog/call-centre-metrics-industry-standards-example"
+  },
+  {
    "date": "2026-12-09",
    "date_source": "json-ld",
    "first_seen": "2026-12-09",
@@ -98,15 +107,6 @@
    "kind": "press",
    "kind_rule": null,
    "url": "https://blitzz.co/blog/how-insurance-adjusters-use-agentic-ai-to-close-claims-faster"
-  },
-  {
-   "date": "2026-12-01",
-   "date_source": "json-ld",
-   "first_seen": "2026-12-01",
-   "headline": "Jobsite Environmental Audit App Guide",
-   "kind": "press",
-   "kind_rule": null,
-   "url": "https://blitzz.co/blog/jobsite-environmental-audit-app-photo-documentation-audit-trail"
   }
  ],
  "profile": {
